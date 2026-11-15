@@ -113,10 +113,9 @@ const HEARTBEAT_LOG_INTERVAL_MS = 300000;
  * @param {Object} [opciones.stateManager] - Referencia al state-manager
  * @returns {Promise<boolean>} True si se inicializó correctamente
  *
- * No espera a nada asíncrono —ni red ni temporizadores—, y así tiene que seguir: hijo2 y hijo4 registran su
- * `DOMContentLoaded` después de `await bus.inicializarMensajeria(...)`, y llegan a tiempo porque este `await` se resuelve
- * sin salir del módulo. Si esta función esperara a la red, ese evento pasaría antes y los dos se quedarían sin los handlers
- * de sus botones, sin ningún error (guía §36.5, punto 9).
+ * No espera a nada asíncrono —ni red ni temporizadores—. Si un día esperara (a un servidor, por ejemplo), cada hijo
+ * conectaría sus botones y diría «preparado» más tarde, en el mismo orden: ninguno registra detrás de este `await` nada
+ * que dependa de un evento que ya haya podido pasar (guía §26.13 y §36.5, punto 9).
  */
 export async function inicializarMensajeria(opciones = {}) {
     if (inicializado) {

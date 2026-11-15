@@ -128,9 +128,10 @@
             // 2. Registrar controladores
             registrarControladores();
 
-            // Nota: la lógica de menú (parte visible) se inicializa solo cuando el padre
-            // confirma que los controladores están listos (PADRE_CONFIRMA_HIJO_LISTO).
-            // Esto evita mostrar UI antes de la confirmación del padre.
+            // 3. Los botones del menú, conectados ya: el HIJO_PREPARADO de abajo dice que funcionan (el arranque de los
+            //    seis hijos, guía §26.13; spec 187). Conectarlos no enseña nada: la interfaz sigue oculta hasta la
+            //    confirmación del padre (mostrarUI). Si falta un botón, lanza: sin HIJO_PREPARADO, el supervisor lo recarga.
+            inicializarLogicaMenu();
 
             estadoMenu.inicializado = true;
             logger.info(`${logPrefix} Componente inicializado correctamente`);
@@ -224,8 +225,7 @@
                     // Preparado para futuras solicitudes de datos adicionales del padre
                     logger.debug(`${controladorPrefix} Componente listo para recibir datos adicionales si es necesario`);
 
-                    // Inicializar la lógica de menú visible y mostrar UI ahora que el padre confirmó
-                    try { inicializarLogicaMenu(); } catch (e) { logger.warn(`${controladorPrefix} inicializarLogicaMenu falló:`, e); }
+                    // La interfaz, ahora que el padre confirmó; sus botones están conectados desde el arranque (init).
                     mostrarUI();
 
                     return {

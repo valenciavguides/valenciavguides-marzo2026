@@ -695,8 +695,7 @@ function verificarDistanciaYActualizarBotones() {
 
 // ── Spin behavior (AVENTURA) ──
 // Botones glow-activo giran cada 3 s hasta ser pulsados; se reinicia en cada CAMBIO_PARADA.
-// Definido a nivel de módulo para que _resetSpinsAventura sea accesible desde los controladores
-// de mensajes registrados fuera del bloque DOMContentLoaded.
+// Definido a nivel de módulo: lo usan los botones, que se conectan al cargar, y los controladores de mensajes.
 const _spinState = new Map(); // id → { intervalId, pressed }
 
 function _iniciarSpinBtn(btn) {
@@ -756,10 +755,9 @@ function _spinAlPulsar(btn) {
     });
 }
 
-// Este listener se registra después del `await bus.inicializarMensajeria(...)` del principio del módulo, y llega a tiempo
-// porque esa función no espera a nada asíncrono (js/mensajeria.js): si esperara a la red, DOMContentLoaded pasaría antes y
-// los botones de abajo se quedarían sin handlers, sin ningún error (guía §36.5, punto 9).
-document.addEventListener('DOMContentLoaded', async () => {
+// Los botones de hijo2, conectados aquí, al cargar el módulo: un <script type="module"> corre con la página ya leída
+// entera, sin esperar a ningún evento, y el HIJO_PREPARADO de más abajo sale después, así que dice que funcionan (el
+// arranque de los seis hijos, guía §26.13; spec 187).
     actualizarEstadoBotones();
 
     _resetSpinsAventura();
@@ -880,7 +878,6 @@ elementosDOM.btnMapaJpg?.addEventListener('click', async () => {
     }
 });
 
-}); // Fin del DOMContentLoaded
 
 // ==================== CONTROLADORES DE MENSAJES ====================
 

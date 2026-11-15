@@ -1098,6 +1098,19 @@
         // Instrumentación: confirmar que los controladores GPS fueron registrados
         logger.debug('[hijo5] Controladores GPS registrados y listos para recibir mensajes');
 
+        // Los botones de hijo5, conectados antes del HIJO_PREPARADO de abajo, que así dice que funcionan (el arranque de
+        // los seis hijos, guía §26.13; spec 187).
+        const btnGPS = document.getElementById('gps-casa-btn');
+        if (btnGPS) {
+            btnGPS.onclick = manejarClickGPS;
+            logger.debug('[hijo5] Evento click vinculado al botón GPS');
+        } else {
+            logger.error('[hijo5] Botón GPS no encontrado en el DOM');
+        }
+
+        // Marcar como inicializado
+        estado.inicializado = true;
+
         // Enviar HIJO_PREPARADO y esperar PADRE_DATOS antes de enviar HIJO_LISTO
         try {
             await enviarMensaje({
@@ -1115,23 +1128,6 @@
         } catch (e) {
             logger.warn('[hijo5] Error enviando HIJO_PREPARADO:', e);
         }
-
-        // ============================================
-        // INICIALIZACIÓN DE EVENTOS Y DATOS
-        // ============================================
-        logger.info('[hijo5] Inicializando eventos y solicitando datos del padre...');
-
-        // Vincular evento de click al botón GPS
-        const btnGPS = document.getElementById('gps-casa-btn');
-        if (btnGPS) {
-            btnGPS.onclick = manejarClickGPS;
-            logger.debug('[hijo5] Evento click vinculado al botón GPS');
-        } else {
-            logger.error('[hijo5] Botón GPS no encontrado en el DOM');
-        }
-
-        // Marcar como inicializado
-        estado.inicializado = true;
 
         logger.info('[hijo5] Inicialización completada exitosamente', {
             modo: estado.modo,

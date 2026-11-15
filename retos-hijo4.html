@@ -459,8 +459,8 @@
     import logger from './js/logger.js';
     // Los efectos de sonido no son esenciales: si el módulo no carga, este frame sigue sin ellos y lo dice en el log.
     // Un `import` estático impediría ejecutar el módulo entero (sin handshake ni handlers). Y la carga no se espera con
-    // `await`: los handlers se registran dentro de un `DOMContentLoaded`, y un `await` que espere a la red deja pasar ese
-    // evento antes de que se añada el listener, así que no se registraría ninguno.
+    // `await`: el montaje de abajo (sus botones, sus handlers y su HIJO_PREPARADO) no espera a la red por unos sonidos
+    // que no son esenciales.
     let EFECTOS = {};
     let precargarEfectos = () => {};
     let reproducirEfecto = () => {};
@@ -676,11 +676,11 @@
         }, DURACION_TOTAL_MS + 100);
     }
 
-    // Los handlers de este frame, al leerse el documento. El listener se registra después del
-    // `await bus.inicializarMensajeria(...)` de arriba, y llega a tiempo porque esa función no espera a nada asíncrono
-    // (js/mensajeria.js); con un `await` que esperara a la red, DOMContentLoaded pasaría antes y no se registraría ningún
-    // handler (por eso los efectos de sonido no se esperan, arriba; guía §36.5, punto 9).
-    document.addEventListener("DOMContentLoaded", async function() {
+    // El montaje de hijo4 —sus elementos, sus botones y sus handlers del bus— y, al final, su HIJO_PREPARADO: corre aquí,
+    // al cargar el módulo, que lo hace con la página ya leída entera, sin esperar a ningún evento (el arranque de los seis
+    // hijos, guía §26.13; spec 187). Va dentro de una función para que sus nombres no salgan al módulo, y para que su
+    // `return` (si faltan elementos clave) siga parando solo el montaje.
+    await (async function montarHijo4() {
 
         // Asignar los elementos del DOM a las variables globales
         retoDiv = document.getElementById("reto");
@@ -1604,7 +1604,7 @@
         } catch (error) {
             logger.error(`[hijo4] Error en inicialización:`, error);
         }
-    }); // Cierre del DOMContentLoaded listener
+    })();
 
     </script>
 
