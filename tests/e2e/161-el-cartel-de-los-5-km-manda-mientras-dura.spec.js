@@ -11,7 +11,7 @@
  *
  * Todo va contra la aplicación de verdad: el padre real, sus hijos reales y el bus real. Una lectura entra por los dos sitios
  * por los que entra una del GPS en el padre (`_watchPositionSuccess`): la comprobación de los 5 km (`_vv_check5km`) y el paso
- * a funciones-mapa, que la lleva a hijo2; de hijo2 vuelve la franja, o el aviso de precisión.
+ * a funciones-mapa, que la lleva a hijo2 y pide el aviso de precisión; de hijo2 vuelve la franja.
  *
  *   CK-1  Bloqueado, la lectura siguiente no lo tapa: sigue el cartel de los 5 km y «muy lejos» no sale.
  *   CK-2  Cerrado con su ✗, durante su descanso no sale ninguna pantalla de distancia.
@@ -65,13 +65,13 @@ async function lectura(page, p, opciones = {}) {
   await llevarAHijo2(page, p, opciones.precision);
 }
 
-/** Cuenta, ya atendidas, las pantallas que pide hijo2: la franja «muy lejos» y el aviso de precisión. */
+/** Cuenta, ya atendidas, las peticiones: la franja «muy lejos» (de hijo2) y las lecturas no fiables que el mapa le cuenta al padre (el aviso de precisión). */
 const vigilarPeticiones = (page) => page.evaluate(() => {
   globalThis.__pedidas = { muyLejos: 0, precision: 0 };
-  for (const [nombre, clave] of [['showFotoPerdidoOverlay', 'muyLejos'], ['showGpsPrecisionOverlay', 'precision']]) {
+  for (const [nombre, clave, cuenta] of [['showFotoPerdidoOverlay', 'muyLejos', () => true], ['precisionDeLaLectura', 'precision', (fiable) => fiable === false]]) {
     const original = globalThis[nombre];
     globalThis[nombre] = function (...args) {
-      try { return original.apply(this, args); } finally { globalThis.__pedidas[clave]++; }
+      try { return original.apply(this, args); } finally { if (cuenta(...args)) globalThis.__pedidas[clave]++; }
     };
   }
 });
@@ -180,17 +180,17 @@ test.describe('CK — El cartel de los 5 km manda mientras dura el bloqueo', () 
     await arrancar(page, context);
     await bloquear(page);
 
-    // La precisión se estropea (±80 m, por encima de los 50 m de hijo2): hijo2 pide el aviso, una vez por episodio.
+    // La precisión se estropea (±80 m, por encima de los 50 m de CONFIG.GPS.PRECISION_MINIMA): el mapa pide el aviso, una vez por episodio.
     const antes = await pedidas(page, 'precision');
     await context.setGeolocation({ latitude: MADRID.lat, longitude: MADRID.lng, accuracy: 80 });
     await llevarAHijo2(page, MADRID, 80);
-    await esperarPeticion(page, 'precision', antes, 'con ±80 m, hijo2 pide el aviso de precisión');
+    await esperarPeticion(page, 'precision', antes, 'con ±80 m, el mapa pide el aviso de precisión');
     expect(await pantallasDeDistancia(page), 'el aviso de precisión no tapa el cartel de los 5 km').toEqual([BLOQUEO]);
 
-    // Una comprobación con ±20 m en Valencia levanta el bloqueo; para hijo2, la precisión sigue mala.
+    // Una comprobación con ±20 m en Valencia levanta el bloqueo; para el mapa, la precisión sigue mala (no le ha llegado esa lectura).
     await comprobar5km(page, VALENCIA, { medir: true });
     expect(await bloqueado(page), 'de vuelta dentro de los 5 km, el bloqueo se levanta').toBe(false);
-    expect(await pantallasDeDistancia(page), 'sin bloqueo, sale el aviso de precisión que hijo2 había pedido').toEqual([PRECISION]);
+    expect(await pantallasDeDistancia(page), 'sin bloqueo, sale el aviso de precisión que el mapa había pedido').toEqual([PRECISION]);
   });
 
   test('CK-7. Sin reintento: el único botón del cartel es su ✗', async ({ page, context }) => {

@@ -2689,12 +2689,12 @@ Solo hay un modo claro ("Callejero"): un segundo estilo claro resultaría visual
 
 #### Lógica de proximidad y LLEGADA_DETECTADA
 
-El Haversine **no lo calcula hijo2** — lo calcula `funciones-mapa.js` en el padre. Cada posición GPS válida en modo AVENTURA, sea cual sea su precisión, hace que `procesarPosicionGPSParaAventura()` envíe a hijo2 `NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng, accuracy, timestamp }` con la distancia ya calculada — la precisión no filtra esta llamada (ver «Precisión GPS: se procesa siempre, la llegada se confirma por ventana deslizante» más abajo). Hijo2 solo compara contra el umbral:
+El Haversine **no lo calcula hijo2** — lo calcula `funciones-mapa.js` en el padre. Cada posición GPS válida en modo AVENTURA, sea cual sea su precisión, hace que `procesarPosicionGPSParaAventura()` envíe a hijo2 `NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, timestamp }` con la distancia ya calculada y con `fiable`, que dice si la lectura es fiable (su círculo de error, dentro de `CONFIG.GPS.PRECISION_MINIMA`): lo decide el mapa, y solo él (§31.4). La precisión no filtra esta llamada (ver «Precisión GPS: se procesa siempre, la llegada se confirma por ventana deslizante» más abajo). Con una lectura fiable, hijo2 solo compara contra el umbral; con `fiable: false` no compara nada:
 
 **Cómo decide "cuál es el elemento a buscar" antes de calcular la distancia:** dos preguntas distintas, dos fuentes distintas — nunca la misma. "¿Cuál es el elemento GPS actual?" lo responde `_siguienteIdElementoNavegable(aventura, idioma, paradaActualId)`, caminando `DATOS_PADRE[aventura][idioma].elementosIDpadre` (`js/aventuras-ID-padre.js`) **desde la posición del elemento actual del padre incluyéndola** —`globalThis._idDelElementoActual()`, que el Script 2 publica para el mapa: el elemento tiene un solo dueño, el padre, que lo cambia al principio de su `CAMBIO_PARADA`; la copia del mapa (`estadoMapa.paradaActual`) cambia después, al dibujarlo, y es la de lo que el mapa tiene dibujado (si el padre no la ha publicado, se mide contra la copia del mapa y lo dice un error en el log; spec 179)— hasta el primer elemento con `tipo` en `['inicio','parada','tramo']` — esta lista está ya en secuencia real y nunca mezcla las entradas `tipo:"referencia"`. El nombre de la función sugiere "el siguiente", pero busca desde `paradaActual` mismo: ese valor es el elemento ACTIVO (su audio se pide a hijo3 en el mismo `CAMBIO_PARADA` que lo fija, antes de que el usuario llegue físicamente), así que es ese elemento — no el que viene después — el destino GPS correcto mientras esté activo. Buscar desde el índice siguiente saltaría el elemento activo entero y apuntaría siempre uno por delante — nunca se detectaría la llegada real, incluida la parada 0 al empezar la aventura. Con el id resuelto, "¿dónde está en el mapa?" se responde buscando ese mismo id en `AVENTURA_PARADAS` (el array `coordenadas` de `js/coordenadas-aventuras.js`, cacheado en `globalThis.AVENTURA_PARADAS`) por `.id`, que sí tiene `lat`/`lng` reales. Buscar la coordenada directamente en `AVENTURA_PARADAS` por posición de array, en vez de por `.id`, apuntaría a la entrada equivocada del array — una referencia visual (`REF-1`), no la parada o tramo real — por eso la secuencia se resuelve primero en `elementosIDpadre` y las coordenadas se buscan después, por id, en dos pasos separados.
 
 ```text
-Si tipoParada === 'parada':   umbral = 15 m  (fijo en hijo2)
+Si tipoParada === 'parada':   umbral = 15 m  (CONFIG.GPS.RADIO_LLEGADA_M)
 Si tipoParada === 'tramo':    umbral = toleranciaGPS  (calculado y enviado por funciones-mapa.js)
 ```
 
@@ -2708,7 +2708,7 @@ Las pantallas de aviso (su imagen, su ✗ y, salvo el cartel de los 5 km, un bot
 
 | Controlador | Qué hace |
 |---|---|
-| `NAVEGACION.ACTUALIZAR_ESTADO` | Recibe `distanciaAlDestino` (ya calculada por `funciones-mapa.js`), `distanciaAlCamino`, `recorridoSuficiente`, `idParada`, `tipoParada`, `toleranciaGPS` (fuera de rango), `radioLlegada` (15 m, solo para declarar la llegada), `lat`, `lng` y `accuracy`. Una lectura con un `idParada` que no es su elemento actual (el que le da `CAMBIO_PARADA`, que es lo único que lo cambia) está medida contra otro elemento —el mapa sigue midiendo el anterior hasta un segundo después de cada cambio— y de ella solo guarda la posición. Con una de su elemento, actualiza `estadoComponente.posicionActualUsuario`; **solo si `estadoComponente.modo === 'aventura'`**, envía `LLEGADA_DETECTADA` si está en el radio de llegada, y llama `verificarDistanciaYActualizarBotones()` para decidir el botón ubicación y notificar al padre la distancia real respecto a la parada que toca (§31.4) — en CASA, `idParada` puede ser un elemento que el usuario solo está "viendo" con hijo5, no uno visitado de verdad, así que ninguna de estas dos acciones se ejecuta |
+| `NAVEGACION.ACTUALIZAR_ESTADO` | Recibe `distanciaAlDestino` (ya calculada por `funciones-mapa.js`), `distanciaAlCamino`, `recorridoSuficiente`, `idParada`, `tipoParada`, `toleranciaGPS` (fuera de rango), `radioLlegada` (15 m, solo para declarar la llegada), `lat`, `lng` y `fiable` (si la lectura es fiable, que lo decide el mapa); del padre, sin lectura, `retoActivo` y `retoId`. Una lectura con un `idParada` que no es su elemento actual (el que le da `CAMBIO_PARADA`, que es lo único que lo cambia) está medida contra otro elemento —el mapa sigue midiendo el anterior hasta un segundo después de cada cambio— y de ella solo guarda la posición. Con una de su elemento, actualiza `estadoComponente.posicionActualUsuario`; **solo si `estadoComponente.modo === 'aventura'` y la última lectura es fiable**, envía `LLEGADA_DETECTADA` si está en el radio de llegada, y llama `verificarDistanciaYActualizarBotones()` para decidir el botón ubicación y notificar al padre la distancia real respecto a la parada que toca (§31.4) — en CASA, `idParada` puede ser un elemento que el usuario solo está "viendo" con hijo5, no uno visitado de verdad, así que ninguna de estas dos acciones se ejecuta |
 | `SISTEMA.PADRE_DATOS` | Recibe modo inicial (`{ modo, timestamp }`); lo guarda en `estadoComponente.modo` y refresca los botones; envía `HIJO_LISTO` |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Hace la UI visible |
 | `SISTEMA.CAMBIO_MODO` | Reinicia su estado (`_resetarEstadoParaModo`: parada actual, distancia, posición, reto activo, «avanzar», franjas de fuera de rango) y recalcula los botones; la detección de proximidad solo corre en AVENTURA (guarda de modo en `NAVEGACION.ACTUALIZAR_ESTADO`) |
@@ -2738,7 +2738,7 @@ sequenceDiagram
     participant H2 as hijo2
 
     FM->>P: posicion GPS { lat, lng, precision }
-    P->>H2: NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, idParada, toleranciaGPS, radioLlegada, lat, lng, accuracy, … }
+    P->>H2: NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, idParada, toleranciaGPS, radioLlegada, lat, lng, fiable, … }
     H2->>H2: compara distanciaAlDestino contra umbral (Haversine la calcula funciones-mapa)
     alt distanciaAlDestino ≤ 15 m (radio de llegada)
         H2-->>P: NAVEGACION.LLEGADA_DETECTADA { paradaId, distancia }
@@ -3847,8 +3847,6 @@ Todos los tipos están definidos en `js/constants.js` como `TIPOS_MENSAJE.*`:
 | | `NAVEGACION.GPS.ERROR` | Padre → hijo2 (directo vía `enviarMensaje_S1`) | Error de GPS; hijo1/hijo3/hijo4 no tienen handler |
 | | `NAVEGACION.GPS.RESTRINGIDO` | Hijo2 → Padre | Aviso de distancia fuera de rango, en cada posición (`{ idParada, distancia, franja, rangoMaximo, timestampSalioDeRango }`); el padre enseña la pantalla de la franja que decide hijo2 (perdido, lejos, desviado o fuera de rango) |
 | | `NAVEGACION.GPS.DENTRO_DE_RANGO` | Hijo2 → Padre | El usuario vuelve a estar dentro de rango tras haber salido (`{ timestamp }`): el padre oculta las pantallas de distancia y reaplica las reglas del audio y de `retosBtn` |
-| | `NAVEGACION.GPS.PRECISION_INSUFICIENTE` | Hijo2 → Padre | La precisión de la lectura supera `CONFIG.GPS.PRECISION_MINIMA` (`{ accuracy, umbral, timestamp }`; una vez, hasta que se recupere): el padre muestra el aviso de precisión |
-| | `NAVEGACION.GPS.PRECISION_RECUPERADA` | Hijo2 → Padre | La precisión vuelve a ser suficiente (`{ timestamp }`): el padre oculta el aviso |
 | | `NAVEGACION.LLEGADA_DETECTADA` | Hijo2 → Padre | Usuario ha llegado a la parada (solo AVENTURA) |
 | | `NAVEGACION.USUARIO_FUERA_RANGO` | Hijo2 → Padre | Usuario fuera del radio de la parada |
 | | `NAVEGACION.ACTUALIZAR_ESTADO` | Padre → Hijo2 | Actualización de estado de navegación |
@@ -4921,7 +4919,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First + LRU-100); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-45d8aa16ef32'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-b8eac61d482b'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5281,8 +5279,8 @@ Dirección: hijo → padre. `NAVEGACION.GPS.DESACTIVAR` no aparece aquí — no 
 | Campo | Valor |
 |-------|-------|
 | Emisor real | `js/funciones-mapa.js` (`procesarPosicionGPSParaAventura`), en cada lectura del GPS en AVENTURA; y el padre (Script 2, `_hdl_RETO_SOLICITAR` y `_hdl_RETO_COMPLETADO`), al abrir un reto y al completarlo |
-| Payload | Desde el mapa, `{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng, accuracy, timestamp }`; desde el padre, `{ retoActivo: true, retoId, timestamp }` al abrir el reto y `{ retoActivo: false, retoId, timestamp }` al completarlo |
-| Handler en hijo2 | actualiza distancia, modo, flags de proximidad |
+| Payload | Desde el mapa, `{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, timestamp }`; desde el padre, `{ retoActivo: true, retoId, timestamp }` al abrir el reto y `{ retoActivo: false, retoId, timestamp }` al completarlo |
+| Handler en hijo2 | Guarda la distancia, la posición, si la lectura es fiable y el reto abierto; en AVENTURA, con una lectura de su elemento y la última lectura fiable, detecta la llegada y comprueba el rango (§31.4) |
 | Handler en funciones-mapa | Ninguno: el mapa lo manda con el `enviarMensaje` de `js/mensajeria.js`, y el único receptor es hijo2 |
 
 **NAVEGACION.USUARIO_FUERA_RANGO** (hijo2 → padre)
@@ -6796,7 +6794,7 @@ Qué número de mapa está completado lo decide el padre, con la regla del lista
 
 | Parámetro | Valor | Descripción |
 | --- | --- | --- |
-| `PRECISION_MINIMA` | 50 m | **Leída por el runtime, en los dos sensores.** `coordenadas-hijo2.html` la compara contra `accuracy` de cada lectura ANTES de calcular franja o confirmar llegada (§31.4/§25.7), y `procesarPosicionGPSParaAventura()` (`js/funciones-mapa.js`, `lecturaFiable`) antes de su ventana de llegada, de `proximidadReal` y de la línea verde. Ninguno descarta la posición —sigue moviendo la flecha y viajando a hijo2—; los dos evitan sacar conclusiones de distancia con ella mientras la precisión sea peor que este valor (§25.5, «Precisión GPS: se procesa siempre, la llegada se confirma por ventana deslizante»). |
+| `PRECISION_MINIMA` | 50 m | **Leída por el runtime, en el mapa, que es el único que decide si una lectura es fiable.** `procesarPosicionGPSParaAventura()` (`js/funciones-mapa.js`, `lecturaFiable`) la compara con el `accuracy` de cada lectura: con una que no lo es, no la mete en su ventana de llegada ni cambia `proximidadReal` ni la línea verde; se la manda a hijo2 con `fiable: false`, y hijo2 no calcula con ella franja ni llegada; y se lo dice al padre (`precisionDeLaLectura`), que enseña el aviso de señal no fiable (§31.4). Ninguno descarta la posición —sigue moviendo la flecha y viajando a hijo2— (§25.5, «Precisión GPS: se procesa siempre, la llegada se confirma por ventana deslizante»). |
 | `RADIO_LLEGADA_M` | 15 m | El radio de llegada a una parada, al punto de salida y al final de un tramo, y el del círculo naranja: lo usan `_detectarLlegadaParada()` de hijo2 y `radioLlegada()` del mapa. En una parada es también su rango para el fuera de rango (`rangoMaximo`). |
 | `TOLERANCIA_TRAMO_MINIMA_M`, `TOLERANCIA_TRAMO_MARGEN_M` | 35 m, 20 m | La tolerancia de un tramo (`calcularToleranciaGPS()`), para sus botones y su fuera de rango: la mayor distancia entre dos waypoints seguidos más 20 m, y nunca menos de 35. |
 | `CERCA_M` | 50 m | «Cerca»: la proximidad real de los recordatorios (`proximidadReal`), la distancia que quita la línea verde de ubicación y marca la visita de «Ha vuelto», y el final de la franja «fuera». |
@@ -8074,6 +8072,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `182-hijo4-no-recibe-el-cambio-de-parada.spec.js` | 2 | El cambio de parada va a quien lo usa (§10.5): al activar un elemento por su camino real (`NAVEGACION.CAMBIO_PARADA` despachado en el padre, con hijo4 ya inicializado), hijo4 no recibe `NAVEGACION.CAMBIO_PARADA` (CP-1); en esa misma activación, hijo2 e hijo3 sí lo reciben (CP-2, control). |
 | `183-los-numeros-del-gps-salen-de-una-tabla.spec.js` | 2 | Los números del GPS salen de `CONFIG.GPS` (§ «Configuración del GPS»), medidos por el camino real (lecturas por el mapa que juzga hijo2) a un metro de cada frontera: la franja que hijo2 le cuenta al padre al salir de una parada es «fuera» a 49 m, «desviado» a 51 y a 149, «lejos» a 151 y a 1999, y «perdido» a 2001, cada distancia en una salida nueva (BF-1); a 16 m no hay llegada y a 14, con dos lecturas de cuatro, sí (BF-2). Mide la tabla y no una copia: con `LEJOS_M` en 160, cae BF-1. |
 | `184-la-franja-la-decide-hijo2.spec.js` | 3 | La franja de distancia la decide hijo2 y el padre enseña su pantalla (§31.4): con una distancia de 100 m y la franja «lejos», la pantalla de «lejos» (FR-1); de control, con 100 m y «desviado», la de «desviado» (FR-2); y por el camino real, a 151 m de la parada, la de «lejos» (FR-3). Con la cascada del padre por distancia cae FR-1. |
+| `185-la-precision-la-decide-el-mapa.spec.js` | 5 | Si una lectura es fiable lo decide el mapa (§31.4): con ±80 m le manda a hijo2 `fiable: false`, y con ±5 m, `fiable: true` (PM-1); con la señal mala sale el aviso de precisión y el `ACTUALIZAR_ESTADO` del reto, que no trae lectura, no lo quita (PM-2), ni hace que hijo2 saque una franja de la distancia de la lectura mala, a 100 m (PM-3); de control, la primera lectura fiable quita el aviso (PM-4); y ningún mensaje de hijo2 al padre habla de la precisión (PM-5). Con hijo2 sin su comprobación de `fiable`, cae PM-3. |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8604,7 +8603,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 178 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 179 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9122,7 +9121,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-45d8aa16ef32';
+const CACHE_VERSION = 'v-b8eac61d482b';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -9695,7 +9694,7 @@ Si el desarrollador quiere inspeccionar el estado sin reiniciar la sesión (por 
    - `posicionActualUsuario` → `null`
    - `avanzarHabilitadoPorPadre` → `false` — «avanzar» queda apagado hasta que el padre lo encienda (§29.6), también al volver a CASA aunque estuviera encendido en AVENTURA
    - `timestampSalioDeRango` → `null` (dato informativo de cuándo empezó la salida de rango, no gatea ningún countdown visual — ver §31.4)
-   - `fueraDeRangoActivo`, `ayudaFueraDeRangoActiva`, `_notificacionFueraRangoEnviada`, `_notificacionSenalNoFiableEnviada` → `false` — evita que una franja de fuera-de-rango activa antes del cambio de modo quede "pegada" y reaplique la restricción del vídeo indebidamente al volver a AVENTURA, ya sin ninguna franja real detrás
+   - `fueraDeRangoActivo`, `ayudaFueraDeRangoActiva`, `_notificacionFueraRangoEnviada` → `false`, y `lecturaFiable` → `null` — evita que una franja de fuera-de-rango activa antes del cambio de modo quede "pegada" y reaplique la restricción del vídeo indebidamente al volver a AVENTURA, ya sin ninguna franja real detrás; si la señal es fiable lo vuelve a decir la primera lectura del mapa
    - `#btn-ubicacion` → rojo, deshabilitado (comportamiento CASA)
 
    Cubierto por `tests/e2e/38-polyline-y-reset-botones-cambio-modo.spec.js` (PB-2: avanzar genuinamente habilitado en AVENTURA se deshabilita al volver a CASA y no se reactiva solo).
@@ -9945,13 +9944,13 @@ Cuando el usuario está **dentro del radio de acción** de la parada o tramo act
 | `radioLlegada()` (funciones-mapa.js) | **15 m** | Usado por `verificarLlegadaADestino()` y enviado a hijo2 | El radio con el que se declara la llegada, **en paradas y en tramos**. Es el del círculo naranja que ve el usuario. Devuelve `CONFIG.GPS.RADIO_LLEGADA_M`, el mismo número que usa hijo2: los dos sensores miden con él. |
 | `rangoMaximo` parada (hijo2, `CONFIG.GPS.RADIO_LLEGADA_M`) | **15 m** | `verificarDistanciaYActualizarBotones()` en hijo2 | Marca el punto donde arrancan las 4 franjas de aviso por distancia del padre (§31.4). Sale del rango → aviso. Entra → se oculta. |
 | `rangoMaximo` tramo (hijo2, recibido de padre) | **dinámico, mín. 35 m** | `toleranciaGPS` de `calcularToleranciaGPS()` en funciones-mapa.js | Arranque de las franjas de aviso en tramos — **no** la llegada, que usa `radioLlegada`. Ancho a propósito: absorbe el ruido del GPS sin dar falsas alarmas. |
-| `PRECISION_MINIMA` (config.js) | **50 m** | **Leída por el runtime** (hijo2 y `funciones-mapa.js`, ver §31.4/§25.7/§25.5) | Umbral de accuracy por encima del cual ni hijo2 ni el sensor del padre calculan franja ni confirman llegada — no descarta la posición, solo desconfía de la distancia calculada con ella. |
+| `PRECISION_MINIMA` (config.js) | **50 m** | **Leída por el runtime** (`funciones-mapa.js`, que decide si cada lectura es fiable; ver §31.4/§25.7/§25.5) | Umbral de accuracy por encima del cual la lectura no es fiable: ni el mapa ni hijo2 calculan con ella franja ni confirman llegada — no descarta la posición, solo desconfía de la distancia calculada con ella. |
 
 #### Precisión GPS: se procesa siempre, la llegada se confirma por ventana deslizante
 
 Ninguna posición GPS se descarta por su precisión. Las paradas y tramos de esta aplicación están en el centro histórico de Valencia — calles estrechas entre fachadas de piedra que degradan la precisión del GPS de forma constante, no ocasional. Un umbral que descartara la lectura entera cada vez que la precisión supera un valor fijo dejaría a la app sin datos de posición justo en el entorno donde más se usa: la distancia dejaría de recalcularse, la polyline guía dejaría de redibujarse y la llegada no se podría detectar mientras la precisión no mejorase — es decir, exactamente donde más se necesita que siga funcionando.
 
-**Lo que sí hace la precisión: no deja sacar conclusiones de distancia.** Con un círculo de error mayor que `CONFIG.GPS.PRECISION_MINIMA` (50 m), la lectura sigue moviendo la flecha y viajando a hijo2, pero ninguno de los dos sensores saca de ella una conclusión de distancia: hijo2 la descarta antes de su ventana y avisa de señal no fiable (§31.4e), y `procesarPosicionGPSParaAventura()` (`lecturaFiable`) no la mete en su ventana de llegada, no cambia `proximidadReal`, no apunta la visita de «Ha vuelto» (§4.7k) ni quita la línea verde. La posición real puede estar en cualquier punto de ese círculo, así que una lectura así no confirma ninguna llegada. Lo cubren LI-5 de `tests/e2e/32-llegada-inicio-gps-confirmada.spec.js` y PD-2/PD-3 de `tests/e2e/13-gps-tramo-fix.spec.js`.
+**Lo que sí hace la precisión: no deja sacar conclusiones de distancia.** Con un círculo de error mayor que `CONFIG.GPS.PRECISION_MINIMA` (50 m), la lectura sigue moviendo la flecha y viajando a hijo2, pero de ella no sale ninguna conclusión de distancia. Lo decide `procesarPosicionGPSParaAventura()` (`lecturaFiable`): no la mete en su ventana de llegada, no cambia `proximidadReal`, no apunta la visita de «Ha vuelto» (§4.7k) ni quita la línea verde; se la manda a hijo2 con `fiable: false`, y hijo2 no la usa ni para su ventana ni para el rango; y se lo dice al padre, que avisa de señal no fiable (§31.4e). La posición real puede estar en cualquier punto de ese círculo, así que una lectura así no confirma ninguna llegada. Lo cubren LI-5 de `tests/e2e/32-llegada-inicio-gps-confirmada.spec.js`, PD-2/PD-3 de `tests/e2e/13-gps-tramo-fix.spec.js` y `tests/e2e/185-la-precision-la-decide-el-mapa.spec.js`.
 
 En su lugar, la fiabilidad se resuelve donde de verdad importa: en la confirmación de llegada. `procesarPosicionGPSParaAventura()` (`funciones-mapa.js`) y `_detectarLlegadaParada()`/`_detectarLlegadaTramo()` (hijo2) — los dos sensores que evalúan la misma llegada — llevan cada uno su propia **ventana deslizante de las últimas 4 lecturas** dentro/fuera de radio para el elemento activo (`estadoMapa._llegadaVentana` / `estadoComponente._ventanaLlegada.lecturas`, con `_confirmarPorVentana()` en hijo2). Cada lectura empuja un booleano a la ventana (recortada a 4 elementos); en cuanto **2 de esas 4** están dentro del radio — no necesariamente seguidas — se dispara `NAVEGACION.LLEGADA_DETECTADA`. Una lectura puntual ruidosa, aun con buena precisión declarada, que caiga dentro del radio por pura casualidad no basta para confirmar una llegada que no es real: hacen falta 2 de 4, no 1 de 4.
 
@@ -10203,7 +10202,7 @@ Al volver dentro de rango (`NAVEGACION.GPS.DENTRO_DE_RANGO`), `_hdl_NAVEGACION_G
 4. El timer `timestampSalioDeRango` se borra.
 5. La experiencia continúa exactamente donde la dejó.
 
-**Precisión GPS insuficiente — aviso independiente de las 4 franjas.** Si la lectura GPS trae un círculo de error (`accuracy`) mayor que `CONFIG.GPS.PRECISION_MINIMA` (50m, `js/config.js`, sí leída en tiempo de ejecución), hijo2 no calcula ninguna franja ni detecta llegada con esa lectura: con un margen de error igual o mayor que el propio umbral de llegada, la distancia calculada no es fiable en ningún sentido — podría ser en realidad cualquier punto dentro de ese círculo. Se comprueba antes incluso de la detección de llegada, no solo antes del cálculo de franja, para que una lectura de mala precisión no pueda disparar una llegada falsa. Mensajes: `NAVEGACION.GPS.PRECISION_INSUFICIENTE` (hijo2→padre, muestra `gps-precision-overlay`/`imagen-no-gps.png`, mismo icono que `showGpsSignalOverlay` para permiso denegado/sin señal, pero un overlay propio) y `NAVEGACION.GPS.PRECISION_RECUPERADA` (al volver a tener buena precisión, oculta el aviso). No toca `estado.usuarioFueraRango` ni el audio/retosBtn — es ortogonal a las 4 franjas, no una franja más.
+**Precisión GPS insuficiente — aviso independiente de las 4 franjas.** Si una lectura es fiable lo decide un solo sitio, el mapa (`procesarPosicionGPSParaAventura()`, `js/funciones-mapa.js`): no lo es si su círculo de error (`accuracy`) supera `CONFIG.GPS.PRECISION_MINIMA` (50 m, `js/config.js`). Con una lectura así hijo2 no calcula ninguna franja ni detecta llegada —le llega con `fiable: false` en `NAVEGACION.ACTUALIZAR_ESTADO`—: con un margen de error igual o mayor que el propio umbral de llegada, la distancia calculada no es fiable en ningún sentido, y podría ser en realidad cualquier punto dentro de ese círculo. Vale hasta la lectura siguiente, también para el `ACTUALIZAR_ESTADO` del reto abierto o resuelto, que no trae lectura. El aviso lo enseña el padre: el mapa le dice en cada lectura en AVENTURA si es fiable (`precisionDeLaLectura(fiable)`, Script 1), y el padre muestra `gps-precision-overlay` (`imagen-no-gps.png`, el mismo icono que `showGpsSignalOverlay` para permiso denegado/sin señal, pero un overlay propio) una vez por episodio de señal no fiable, y lo oculta con la primera lectura fiable. No toca `estado.usuarioFueraRango` ni el audio/retosBtn — es ortogonal a las 4 franjas, no una franja más.
 
 ---
 
@@ -10701,7 +10700,7 @@ El botón que aparece depende del motivo:
 
 #### ¿Y si el GPS tiene poca precisión?
 
-Con más de 50 m de margen de error (`CONFIG.GPS.PRECISION_MINIMA`), hijo2 no saca ninguna conclusión de distancia con esa lectura —ni llegada ni aviso de lejanía— y el padre muestra un aviso de señal poco precisa, que se retira solo cuando la precisión vuelve (§31.4); `funciones-mapa.js` sí la procesa (marcador, distancia y su propia confirmación de llegada). Por debajo de ese margen la lectura se usa siempre: las paradas están en calles estrechas del centro histórico, donde la precisión del GPS fluctúa constantemente por las fachadas de piedra, y descartar esas lecturas dejaría a la app sin datos de posición justo donde más se necesita. La fiabilidad se gana pidiendo 2 de las últimas 4 lecturas dentro del radio de la parada o tramo antes de confirmar que el usuario ha llegado (no necesariamente seguidas — el ruido real de GPS urbano puede hacer que la distancia oscile alrededor del radio lectura a lectura) — una lectura ruidosa suelta no basta para dar una llegada por buena. Detalle técnico completo en §25.5.
+Con más de 50 m de margen de error (`CONFIG.GPS.PRECISION_MINIMA`) la lectura no es fiable —lo decide el mapa—: ni el mapa ni hijo2 sacan con ella ninguna conclusión de distancia —ni llegada ni aviso de lejanía—, y el padre muestra un aviso de señal poco precisa, que se retira solo cuando la precisión vuelve (§31.4); la flecha sí la sigue. Por debajo de ese margen la lectura se usa siempre: las paradas están en calles estrechas del centro histórico, donde la precisión del GPS fluctúa constantemente por las fachadas de piedra, y descartar esas lecturas dejaría a la app sin datos de posición justo donde más se necesita. La fiabilidad se gana pidiendo 2 de las últimas 4 lecturas dentro del radio de la parada o tramo antes de confirmar que el usuario ha llegado (no necesariamente seguidas — el ruido real de GPS urbano puede hacer que la distancia oscile alrededor del radio lectura a lectura) — una lectura ruidosa suelta no basta para dar una llegada por buena. Detalle técnico completo en §25.5.
 
 ---
 
@@ -11073,7 +11072,7 @@ Después  Padre recibe HIJO_PREPARADO de cada hijo (independiente, por hijo):
 
 | Módulo | Rol | Expone |
 |--------|-----|--------|
-| `constants.js` | Los tipos de mensaje y las constantes compartidas. Define `TIPOS_MENSAJE` (árbol jerárquico de 83 tipos), `MODOS`, `LOG_LEVELS` y `TTL_LIMPIEZA` (solo la parte de mensajería: el TTL de limpieza en móvil y en desktop). | Solo exports. La copia `globalThis.TIPOS_MENSAJE` para los `<script>` clásicos no la publica este módulo: la publica cada frame que la usa (el padre, la selección y `video-intro.html`); los seis hijos no la tienen |
+| `constants.js` | Los tipos de mensaje y las constantes compartidas. Define `TIPOS_MENSAJE` (árbol jerárquico de 81 tipos), `MODOS`, `LOG_LEVELS` y `TTL_LIMPIEZA` (solo la parte de mensajería: el TTL de limpieza en móvil y en desktop). | Solo exports. La copia `globalThis.TIPOS_MENSAJE` para los `<script>` clásicos no la publica este módulo: la publica cada frame que la usa (el padre, la selección y `video-intro.html`); los seis hijos no la tienen |
 | `state-manager.js` | Estado compartido del padre, con acceso serializado: un `SimpleMutex` (Promise chain nativa, sin dependencias externas) por cada uno de los cuatro campos que se leen o escriben desde fuera —`script2Listo`, `estadoPadre`, `controladores` (el Map de handlers) y `heartbeat`—, más `hijosListosPromises`, sin mutex. Solo lo carga el padre. Detalle en «El state-manager (gestor de estado)». | `globalThis.__vv_stateManager` (y `globalThis.__stateManager`) |
 | `logger.js` | Logging centralizado con los cinco niveles de `LOG_LEVELS` (`constants.js`): DEBUG, INFO, WARN, ERROR y NONE. El nivel efectivo sale de `CONFIG.DEBUG.NIVEL_LOG`, que `logger.js` lee **en cada llamada**: primero de `globalThis.__vv_config` y, si su ventana no lo tiene, del `__vv_config` de la ventana padre. No lo importa, porque `logger.js` y `config.js` van en el mismo `Promise.all` de la FASE 1 sin orden garantizado entre ellos, y resolverlo una sola vez dejaría el nivel clavado si el primer log ocurriera antes que `config.js`. **El salto a la ventana padre es lo que hace que el nivel alcance a los hijos**: cada iframe tiene su propio `globalThis` y `config.js` solo publica `__vv_config` en la ventana de arriba, así que sin él ningún hijo recibiría el nivel y todos seguirían logueándolo todo. Mirar hacia arriba en vez de importar `config.js` en cada hijo deja además **una sola fuente del nivel para toda la app**. `setNivel()` permite forzarlo en runtime y, desde esa llamada, gana sobre `CONFIG`. Con `NONE` no sale nada, ni los errores. Cada página que loguea publica su logger en su propio `globalThis` justo tras importarlo — los siete hijos más `puzzle.html`, `video-intro.html` y `mapa-completo.html`. Sin esa línea, sus `(globalThis.logger \|\| console).x` caen al `console` crudo y se saltan el nivel, y **eslint no lo detecta**: su regla `no-console` no marca ese patrón porque el objeto va envuelto en el `\|\|`. Las únicas llamadas a `console` que quedan son tres en scripts clásicos pre-módulo, donde `logger.js` aún no se ha importado; llevan su `// eslint-disable-line no-console` con el motivo, según la convención de `eslint.config.js`. Cubierto por `tests/e2e/59-nivel-de-log.spec.js` y `60-nivel-de-log-alcanza-hijos.spec.js`. Buffer en memoria de 500 entradas (FIFO — elimina la entrada más antigua cuando se llena). **Sin limpieza periódica por TTL** — `TTL_LIMPIEZA.LOGGER` está definido en `constants.js` pero `logger.js` no lo importa ni lo usa. Colorea la consola por nivel. | `default export logger` |
 | `utils.js` | Funciones compartidas: `generarIdUnico(prefijo)` → `prefijo_timestamp_aleatorio`, `canonicalizarModo()` → `'casa'`\|`'aventura'`\|`null`, `normalizarParadas()`, `esIdDeTramo()`, `resolverIdsParada()`, `ajustarTimeoutPorConexion()`, `esCodigoDev()` y `pedirCodigoDev()` (ver §24), `lanzarFuegosArtificiales()` (el motor de fuegos artificiales en canvas, con los números de quien lo llama: el puzzle al resolverse y la escena final de `video-intro.html`, cuyo script clásico lo recibe del módulo por `globalThis`), `consultarPermisoGeolocalizacion()` (la única consulta del permiso de geolocalización: devuelve el estado del permiso, `null` si el navegador no tiene la API de permisos, y rechaza con el error del navegador si la consulta falla; cada sitio decide con la respuesta lo suyo), `pedirPosicionPuntual()` (la única forma de pedir una posición suelta al GPS: `getCurrentPosition` con alta precisión, el plazo de quien la llama y `maximumAge` 0 salvo que pida otro; rechaza con el error del navegador, o con un `Error` si el dispositivo no tiene geolocalización), `retryUntilAvailable()`, `debounce()`, `sleep()`, `escaparHTML()` (la única forma de escapar texto para pintarlo en HTML), `renderTextoConImagenes(contenedor, texto, { claseImagen, altDe })` (pinta un texto con sus marcas `{{IMG:fichero}}` como imágenes en línea, sin pasar el texto como HTML; la usan la ayuda de hijo6 y las pantallas del dispositivo, §7.7), `vibrar()` (la única vibración de la aplicación: un pulso de 300 ms, si el dispositivo tiene `navigator.vibrate`; la usan los carteles y recordatorios del padre, hijo4 y la selección al fallar una respuesta), `rotarFrasesDeCarga(elemento, frases)` (las frases que rotan en las pantallas de carga del padre y de la selección: una al azar cada 5 s, sin repetir la anterior, con un fundido de 400 ms; devuelve con qué pararlas, que cancela también el fundido pendiente y deja el elemento vacío), `ocultarInterfazHastaConfirmar(displayPorDefecto)` (oculta el `body` de un hijo hasta que el padre confirma el apretón de manos y devuelve con qué enseñarlo, con su display propio o el de por defecto; la llaman hijo1 a hijo5 antes de su primer `await`, §26.13), `calcularDistancia()`, `puntoMasCercanoEnLinea()` y la forma única de pedir un dato: `pedirConReintentos()`, `pedirJson()`, `importarConReintentos()` y `msDeRetryAfter()` (§16.1b). Al cargarse instala, solo en los frames que tienen padre, el reporte de errores no controlados hacia el padre (`instalarReporteErroresAlPadre()`, §10.16). | Named exports |
@@ -11583,8 +11582,6 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `SISTEMA.CAMBIO_MODO` | Hijo 5 (botón de cambio de modo), o el propio padre con `despacharLocal` (activación de la aventura, reanudación de sesión con `restaurado: true`, vuelta a CASA) | `_hdl_SISTEMA_CAMBIO_MODO`: único guard de cambio de modo de la app (`estado.sistema.cambiandoModo`: un segundo cambio mientras otro sigue en curso se rechaza con `{ exito: false }`). Al entrar en CASA congela el progreso real (`estado.paradaRealCongelada`), apaga los recordatorios de audio, de saltar el audio y de reto, oculta los carteles de distancia, limpia la polyline de navegación y reinicia `estado.retoActual`. Actualiza el mapa (`manejarCambioModoMapa`; en una reanudación, solo `sincronizarModoMapa`), delega el protocolo con los hijos en `manejarCambioModo` (`js/app.js`, §26.6) y, si sale bien, sincroniza el modo en `vv_aventura_iniciada`, restaura el progreso real congelado al volver a AVENTURA y comprueba el GPS, que no se detiene en ningún modo (§2.4, §2.5) | `SISTEMA.CAMBIO_MODO` a los hijos, que manda `manejarCambioModo`; el handler devuelve `{ exito, modoActual }` o `{ exito: false, error }` | Todos los hijos inicializados | Un solo camino para cambiar de modo (§26.6) |
 | `SISTEMA.ERROR` | Cualquier frame: códigos propios (`AUDIO_CONTROL_FALLIDO`, de hijo3) y `ERROR_NO_CONTROLADO`, que manda la captura automática de errores de `js/utils.js` | `_hdl_SISTEMA_ERROR`: escribe en el log (`warn`) el `codigo`, el `mensaje` y, si viene, el `comando`; con `AUDIO_CONTROL_FALLIDO` llama además a `_marcarAudioNoDisponible()` para activar el botón de saltar (§25.5f) | (ninguna) | — | Recoger los errores que un frame no puede resolver solo (§10.16) |
 | `NAVEGACION.GPS.DENTRO_DE_RANGO` | Hijo 2 (el usuario vuelve a estar dentro de rango tras haber salido; `{ timestamp }`) | `_hdl_NAVEGACION_GPS_DENTRO_DE_RANGO`: oculta las pantallas de distancia, pone `estado.usuarioFueraRango` a `{ activo: false }` y deja el audio, `retosBtn` y «avanzar» como les toca (`actualizarEstadoControlesAudioPadre`, `_sincronizarRetoBtn`, `_sincronizarAvanzar`) | (ninguna) | — | Contrapartida de `NAVEGACION.USUARIO_FUERA_RANGO` |
-| `NAVEGACION.GPS.PRECISION_INSUFICIENTE` | Hijo 2 (la precisión de la lectura supera `CONFIG.GPS.PRECISION_MINIMA`; una sola vez hasta que se recupere; `{ accuracy, umbral, timestamp }`) | `_hdl_NAVEGACION_GPS_PRECISION_INSUFICIENTE`: muestra el aviso de precisión (`showGpsPrecisionOverlay`); no toca `estado.usuarioFueraRango` ni el audio ni `retosBtn` | (ninguna) | — | Avisar de que la señal no es fiable mientras hijo2 deja de calcular franjas y llegada |
-| `NAVEGACION.GPS.PRECISION_RECUPERADA` | Hijo 2 (la precisión vuelve a ser suficiente; `{ timestamp }`) | `_hdl_NAVEGACION_GPS_PRECISION_RECUPERADA`: oculta el aviso de precisión (`hideGpsPrecisionOverlay`) | (ninguna) | — | Quitar el aviso cuando la precisión vuelve a ser suficiente |
 | `NAVEGACION.SUPRIMIR_ROTACION` | Pantalla de selección (al abrir el mapa vintage de la aventura, `{ value: true }`; al cerrarlo, `{ value: false }`) | `_hdl_NAVEGACION_SUPRIMIR_ROTACION`: pone `globalThis.rotationSuppressed` a `!!value`; con `true` oculta `#rotation-message` y con `false` vuelve a decidir con `toggleRotationMessage()`; devuelve `{ suprimido }` | `{ suprimido }`, en el acuse del bus | La pantalla de selección | Que el aviso de girar el dispositivo no estorbe mientras se ve el mapa vintage, que en algunas aventuras es horizontal |
 | `SELECCION.P15_MOSTRADA` | Pantalla de selección (P15, la normativa; `{ timestamp }`) | `_hdl_SELECCION_P15_MOSTRADA`: si `_iframesPreCargadosP15` ya es `true`, ignora el duplicado; si no, carga datos e iframes en paralelo (`_fase2CargarDatos`, `cargarRestoDeiframes`, `cargarHijoCasa`), marca `_iframesPreCargadosP15` y `_codigoValidadoP14` y después activa el GPS (`activarGPS()`; si se deniega, muestra `showGpsSignalOverlay`) | (ninguna) | — | La carga de iframes, datos y GPS espera a que el usuario llegue a P15 (§2.3) |
 | `SELECCION.REINICIAR` | Pantalla de selección (`_avisarReinicioAlPadre()`: el «no» del reto R-2, P16; el ✗ de P3 y el «No» del aviso sin audio) | `_hdl_SELECCION_REINICIAR`: pone `_codigoValidadoP14` e `_iframesPreCargadosP15` a `false` y borra `vv_idioma` | (ninguna) | — | Que la siguiente activación vuelva a cargar iframes y datos (§2.3), y que el idioma guardado lo escriba la siguiente bandera |
@@ -11617,7 +11614,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `AVENTURA.FINALIZADA` | Hijo 1 | Al terminar el último elemento en modo AVENTURA (`_handleFinDeAventura`: `{ aventuraId, idioma, motivo: 'completada', timestamp }`) | Que hijo1 detenga el temporizador y conteste con `AVENTURA.ESTADISTICAS_TIEMPO`, tras lo cual el padre muestra el modal de finalización |
 | `CHAT.ESTADO_PADRE` | Hijo 6 | Cada vez que el usuario abre el asistente, ya listo (al cargarse, el estado de entonces viaja dentro de `PADRE_DATOS`): `{ idioma, aventura, paradaActualNombre, rescate }` | Que hijo6 reconstruya su acordeón con el idioma recibido (en cada apertura) y conozca el contexto para el buzón de sugerencias y el botón de rescate |
 | `MAPA_COMPLETO.VISIBLE` | mapa-completo | Una vez, al hacerse visible el overlay del mapa: tras el `load` de su iframe (en el siguiente fotograma) o, si no llega, a los 1500 ms; con `{ numerosCompletados }` al día (sin el campo si no se pueden calcular, §10.8) | Que el mapa recalcule su vista cuando su contenedor ya tiene tamaño, y repinte los números completados |
-| `NAVEGACION.ACTUALIZAR_ESTADO` | Hijo 2 | En cada posición GPS en modo AVENTURA, con la distancia real (`{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng, accuracy, … }`, `js/funciones-mapa.js`); y puntualmente al abrir un reto (`{ retoActivo: true, retoId }`) y al completarlo (`{ retoActivo: false, retoId }`) | Que hijo2 decida el estado de sus botones y la llegada con la distancia real |
+| `NAVEGACION.ACTUALIZAR_ESTADO` | Hijo 2 | En cada posición GPS en modo AVENTURA, con la distancia real (`{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, … }`, `js/funciones-mapa.js`); y puntualmente al abrir un reto (`{ retoActivo: true, retoId }`) y al completarlo (`{ retoActivo: false, retoId }`) | Que hijo2 decida el estado de sus botones y la llegada con la distancia real |
 | `NAVEGACION.GPS.ESTADO_ACTUALIZADO` | Hijo 2 | Cuando el GPS queda activo (`_finalizarActivacionGPS`: `{ activo: true, permisos: true, precision: null, error: null }`) | Que hijo2 refleje el estado del GPS |
 | `NAVEGACION.GPS.ERROR` | Hijo 2 | Cuando `watchPosition` devuelve un error (`{ codigo, mensaje, contexto: 'watchPosition' }`) | Que hijo2 conozca el fallo del GPS |
 | `UI.ACCION_USUARIO` | Hijo 3 | Cuando el usuario pulsa una acción del desplegable de audio del padre (`{ accion: 'audio_control', comando, audioId, contexto: 'audio_dropdown_padre', timestamp }`); además, el reenvío de la pausa que pide hijo1 | Dar a hijo3 las órdenes de reproducción |
@@ -11716,7 +11713,7 @@ Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y 
 | `NAVEGACION.CAMBIO_PARADA` | Padre (`{ paradaId, parada_id, padreId, padreid, tipo, timestamp, origenCambio }`) | Actualiza `estadoComponente.idParadaActual` y `tipoParadaActual` (solo él los cambia); si el elemento es otro, olvida el fuera de rango del anterior (`_olvidarFueraDeRango`); resetea estado de llegada y distancia; refresca el estado de los 6 botones (`actualizarEstadoBotones`) | (ninguna directa) | — | Actualizar el elemento vigilado por los detectores de proximidad GPS |
 | `CONTROL.HABILITAR` | Padre | Con `control: 'btnAvanzar'`: enciende «avanzar» (`avanzarHabilitadoPorPadre = true`, §29.6) y recalcula los botones; la `razon` solo viaja para la traza. Sin `control`: con `motivo: 'reto_cerrado'` pone `retoActivo` a `false`; en cualquier caso quita el botón activo y recalcula todos según las reglas GPS | (ninguna) | — | El padre decide cuándo puede avanzar el usuario y cuándo recuperan los botones tras cerrarse una vista o un reto |
 | `CONTROL.DESHABILITAR` | Padre | Con `control: 'btnAvanzar'`: apaga «avanzar» (`avanzarHabilitadoPorPadre = false`) y recalcula los botones; sin `control`, recalcula los botones | (ninguna) | — | El padre bloquea el avance (lo decide `_decidirAvanzar`, §29.4) |
-| `NAVEGACION.ACTUALIZAR_ESTADO` | Padre (en cada posición GPS en AVENTURA: `{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng, accuracy, … }`; y puntualmente `{ retoActivo, retoId }`) | Si trae un `idParada` que no es su elemento actual, la lectura está medida contra otro elemento: solo guarda la posición y no sigue. Si no, guarda cada campo que llega (`_aplicarDatosEstado`, que no toca el elemento); en AVENTURA, si la precisión de la lectura es peor que `CONFIG.GPS.PRECISION_MINIMA`, avisa de señal no fiable y no sigue; si no, detecta la llegada (`_detectarLlegadaTramo` o `_detectarLlegadaParada`), refresca los botones y comprueba la distancia al rango real (`verificarDistanciaYActualizarBotones`) | `NAVEGACION.LLEGADA_DETECTADA`, `NAVEGACION.GPS.RESTRINGIDO`, `NAVEGACION.USUARIO_FUERA_RANGO`, `NAVEGACION.GPS.DENTRO_DE_RANGO`, `NAVEGACION.GPS.PRECISION_INSUFICIENTE` o `PRECISION_RECUPERADA`, según el caso | Padre | La distancia real manda sobre los botones y las pantallas de aviso |
+| `NAVEGACION.ACTUALIZAR_ESTADO` | Padre (el mapa, en cada posición GPS en AVENTURA: `{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, … }`; y puntualmente `{ retoActivo, retoId }`, sin lectura) | Si trae un `idParada` que no es su elemento actual, la lectura está medida contra otro elemento: solo guarda la posición y no sigue. Si no, guarda cada campo que llega (`_aplicarDatosEstado`, que no toca el elemento; `fiable` solo lo traen las lecturas, y vale hasta la siguiente); refresca los botones y, en AVENTURA y con la última lectura fiable, detecta la llegada (`_detectarLlegadaTramo` o `_detectarLlegadaParada`) y comprueba la distancia al rango real (`verificarDistanciaYActualizarBotones`) | `NAVEGACION.LLEGADA_DETECTADA`, `NAVEGACION.GPS.RESTRINGIDO`, `NAVEGACION.USUARIO_FUERA_RANGO` o `NAVEGACION.GPS.DENTRO_DE_RANGO`, según el caso | Padre | La distancia real manda sobre los botones y las pantallas de aviso |
 | `NAVEGACION.GPS.ESTADO_ACTUALIZADO` | Padre (`{ activo, permisos, precision, error }`) | En CASA deja el botón de ubicación rojo y deshabilitado («Ubicación no disponible en modo casa»); en AVENTURA no hace nada: el botón lo decide la distancia | (ninguna) | — | Mantener el botón de ubicación coherente con el modo |
 | `NAVEGACION.GPS.ERROR` | Padre (`{ codigo, mensaje, contexto }`) | Deja el error en el log con el código descrito (`PERMISSION_DENIED`, `POSITION_UNAVAILABLE` o `TIMEOUT`) | (ninguna) | — | Dejar constancia del error de GPS en el log |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Padre | Solo escribe en el log que el modo se aplicó | (ninguna) | — | 4.ª fase del protocolo de modo (§26.6) |
@@ -11736,8 +11733,6 @@ Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y 
 | `NAVEGACION.LLEGADA_DETECTADA` | Padre | Para **paradas**: distancia ≤ 15 m (`CONFIG.GPS.RADIO_LLEGADA_M`, en `_detectarLlegadaParada()`). Para **tramos**: distancia ≤ `radioLlegada` = 15 m — el mismo radio que una parada **y** que el círculo naranja que el usuario ve — **y** `recorridoSuficiente`. El mensaje incluye `tipoParada: 'parada'/'tramo'`. | Marcar `pending.llegada=true` en el padre para habilitar la condición de completado de la parada/tramo (requiere llegada + audio + reto) |
 | `NAVEGACION.USUARIO_FUERA_RANGO` | Padre | Una vez, cuando agota la gracia de su franja fuera de rango (`{ distancia, franja, elementoMasCercano, timestamp }`) | Que el padre bloquee el audio, el reto y el avance mientras el usuario está fuera de rango |
 | `NAVEGACION.GPS.DENTRO_DE_RANGO` | Padre | Una vez, cuando el usuario vuelve a estar dentro de rango tras haber salido (`{ timestamp }`) | Que el padre oculte las pantallas de distancia y reaplique las reglas normales |
-| `NAVEGACION.GPS.PRECISION_INSUFICIENTE` | Padre | Una vez, cuando la precisión de la lectura supera `CONFIG.GPS.PRECISION_MINIMA` (`{ accuracy, umbral, timestamp }`); mientras dure no calcula franjas ni llegada | Que el padre muestre el aviso de precisión |
-| `NAVEGACION.GPS.PRECISION_RECUPERADA` | Padre | Cuando la precisión vuelve a ser suficiente (`{ timestamp }`) | Que el padre quite el aviso |
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | Padre | Al pulsar el botón de ubicación (`{ ubicacionUsuario, centrar: true, zoom: 16 }`) | Que el padre dibuje en el mapa la línea desde el usuario hasta el elemento en el que está (lo decide el padre) |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | Padre | Al pulsar el botón de mapa completo (`{}`) | Que el padre abra `mapa-completo.html` en un overlay |
 | `NAVEGACION.MOSTRAR_MAPA_VINTAGE` | Padre | Al pulsar el botón de mapa vintage (`{}`) | Que el padre resuelva y muestre el mapa vintage de la aventura elegida |
@@ -12393,7 +12388,7 @@ Esta sección describe las restricciones GPS y el comportamiento visual de polyl
 
 | Parámetro | Valor | Archivo |
 |-----------|-------|---------|
-| `PRECISION_MINIMA` | 50 m — **leída por el runtime** en hijo2 y en `funciones-mapa.js` (§31.4/§25.7/§25.5): ninguna posición se descarta, pero ninguna peor que este valor sirve para concluir una distancia | `js/config.js` |
+| `PRECISION_MINIMA` | 50 m — **leída por el runtime** en `funciones-mapa.js`, que decide si cada lectura es fiable (§31.4/§25.7/§25.5): ninguna posición se descarta, pero ninguna peor que este valor sirve para concluir una distancia | `js/config.js` |
 | `watchPosition timeout` | 35.000 ms | `codigo-padre.html` |
 
 ### 29.2 Tipos de mensaje de retos
@@ -12542,7 +12537,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-45d8aa16ef32';
+const CACHE_VERSION = 'v-b8eac61d482b';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -12708,7 +12703,7 @@ Ubicación, mapa completo y mapa vintage se agrupan juntos — los tres ayudan a
 
 **La polyline nunca se dibuja sola:** habilitar el botón de ubicación no dibuja nada por sí solo — la polyline hacia el objetivo se traza únicamente si el usuario la pulsa explícitamente.
 
-**Reintento (🛰️🔄, presente en las 4 pantallas):** pide una posición nueva y la introduce en el pipeline normal (`procesarPosicionGPSParaAventura`) — no decide él mismo a qué pantalla saltar: hijo2 recalcula la distancia con la posición fresca (sea cual sea su precisión, salvo que supere `CONFIG.GPS.PRECISION_MINIMA`, ver más abajo) y reenvía `GPS.RESTRINGIDO`/`GPS.DENTRO_DE_RANGO`, lo que hace que la pantalla correcta aparezca sola. Si el intento de geolocalización falla del todo (código 1 permiso, 2 sin señal, 3 timeout), cede el turno a `showGpsSignalOverlay()` — la misma pantalla y lógica que ya cubre esos tres códigos (§31.2/§31.3), sin duplicarla.
+**Reintento (🛰️🔄, presente en las 4 pantallas):** pide una posición nueva y la introduce en el pipeline normal (`procesarPosicionGPSParaAventura`) — no decide él mismo a qué pantalla saltar: el mapa decide si es fiable y hijo2 recalcula la distancia con ella (salvo que el mapa no la dé por fiable, ver más abajo) y reenvía `GPS.RESTRINGIDO`/`GPS.DENTRO_DE_RANGO`, lo que hace que la pantalla correcta aparezca sola. Si el intento de geolocalización falla del todo (código 1 permiso, 2 sin señal, 3 timeout), cede el turno a `showGpsSignalOverlay()` — la misma pantalla y lógica que ya cubre esos tres códigos (§31.2/§31.3), sin duplicarla.
 
 **Las 4 pantallas de franja y la de precisión tienen botón de reintento; el cartel del bloqueo de 5 km, no (§31.6).** El reintento (`_reintentarPosicionGPS()`, el mismo de la pantalla de sin señal con su propio plazo, §31.2) pide la posición nueva y la introduce en el pipeline normal. Pide una sola posición con `pedirPosicionPuntual()` y un plazo de 5 s ajustado a la conexión (`ajustarTimeoutPorConexion(CONFIG.MENSAJERIA.TIMEOUTS.CONFIRMACION)`; los factores, en §26.5), sin cuenta atrás y sin apagar el botón; si el intento falla, muestra la pantalla de sin señal con el error del navegador (`showGpsSignalOverlay`, §31.2).
 
@@ -12725,13 +12720,13 @@ Ubicación, mapa completo y mapa vintage se agrupan juntos — los tres ayudan a
 
 Pasado ese tiempo, la pantalla vuelve a aparecer una vez como recordatorio (de que la app sigue activa) y, en las que lo tienen, nueva ocasión de pulsar reintentar — el ciclo se repite mientras el usuario siga fuera de rango. Volver dentro de rango (`GPS.DENTRO_DE_RANGO`) limpia todos los tiempos de espera pendientes (`_limpiarSnoozeOverlaysDistancia()`), para que la próxima salida de rango empiece de cero; entrar en CASA también. El botón de ubicación oculta las pantallas sin limpiarlos (ver más abajo).
 
-Ese ciclo es el de las 4 pantallas de franja, que hijo2 realimenta en cada posición, y el del cartel del bloqueo de 5 km, que `_check5kmFromRoute()` vuelve a pedir en cada lectura mientras dura el bloqueo (§31.5). El aviso de precisión se pide una sola vez —hijo2 envía `GPS.PRECISION_INSUFICIENTE` una vez por episodio de mala precisión—: cerrado con ✗, no reaparece hasta un episodio nuevo, y entonces solo si su tiempo de espera ha pasado.
+Ese ciclo es el de las 4 pantallas de franja, que hijo2 realimenta en cada posición, y el del cartel del bloqueo de 5 km, que `_check5kmFromRoute()` vuelve a pedir en cada lectura mientras dura el bloqueo (§31.5). El aviso de precisión se pide una sola vez —`precisionDeLaLectura` lo pide una vez por episodio de señal no fiable—: cerrado con ✗, no reaparece hasta un episodio nuevo, y entonces solo si su tiempo de espera ha pasado.
 
-**Qué pantalla sale lo decide un solo sitio:** `_puedeSalirPantallaDistanciaGPS(id)` (Script 1), al principio de cada `show…Overlay()` de la familia, con todo lo que cuenta: el modo (solo en AVENTURA; fuera de él, la pantalla pedida se oculta); el bloqueo de 5 km (`__VV_5KM_BLOCKED`), que manda mientras dura —solo sale su cartel, y al pedirse cualquiera de las seis se ocultan las otras cinco—; y el tiempo de espera de la ✗ de cada una. Sin bloqueo, el cartel del bloqueo no sale. Lo que hijo2 pide durante el bloqueo no sale: las pantallas de franja vuelven con la primera lectura que llega sin bloqueo, y el aviso de precisión queda apuntado (`_avisoPrecisionPedido`, de `GPS.PRECISION_INSUFICIENTE` a `GPS.PRECISION_RECUPERADA`) y sale al levantarse el bloqueo si la precisión no ha vuelto.
+**Qué pantalla sale lo decide un solo sitio:** `_puedeSalirPantallaDistanciaGPS(id)` (Script 1), al principio de cada `show…Overlay()` de la familia, con todo lo que cuenta: el modo (solo en AVENTURA; fuera de él, la pantalla pedida se oculta); el bloqueo de 5 km (`__VV_5KM_BLOCKED`), que manda mientras dura —solo sale su cartel, y al pedirse cualquiera de las seis se ocultan las otras cinco—; y el tiempo de espera de la ✗ de cada una. Sin bloqueo, el cartel del bloqueo no sale. Lo que se pide durante el bloqueo no sale: las pantallas de franja (las pide hijo2) vuelven con la primera lectura que llega sin bloqueo, y el aviso de precisión queda apuntado (`_avisoPrecisionPedido`: lo pide `precisionDeLaLectura`, y lo retiran la primera lectura fiable y su ✗) y sale al levantarse el bloqueo si la precisión no ha vuelto.
 
 **Banda inferior del botón de reintento:** en todas las pantallas de esta familia, la imagen ocupa el espacio flexible superior de `.gps-inner` (`object-fit:contain`, no `position:absolute` cubriendo todo el recuadro) y el botón 🛰️🔄 vive dentro de `.gps-banda-inferior`, una franja de fondo oscuro con altura propia (mín. 5.5rem) debajo de la imagen — así el botón nunca tapa parte de la foto. La píldora de distancia (arriba) y el botón de cierre (esquina superior derecha) siguen posicionados en absoluto sobre la imagen, sin cambios — salvo `gps-precision-overlay` (aviso de precisión), que no tiene píldora de distancia porque no mide una distancia.
 
-**Precisión GPS insuficiente (`NAVEGACION.GPS.PRECISION_INSUFICIENTE`/`PRECISION_RECUPERADA`):** antes de calcular cualquiera de las 4 franjas (y antes incluso de comprobar llegada), hijo2 compara el `accuracy` de la lectura contra `CONFIG.GPS.PRECISION_MINIMA` (50m, `js/config.js`). Si `accuracy` supera ese umbral, ninguna conclusión de distancia es fiable — el punto real podría estar en cualquier lugar dentro de ese círculo de error — así que hijo2 no calcula franja ni detecta llegada con esa lectura, y en su lugar notifica al padre para que muestre `#gps-precision-overlay` (`imagen-no-gps.png`, mismo icono que usa `showGpsSignalOverlay()` para permiso denegado/sin señal — pero un overlay y mecanismo propios, no ese mismo, porque esa función tiene lógica de reintento específica por código de error 1/2/3 que no encaja aquí). No toca `estado.usuarioFueraRango` ni el audio del padre ni el `retosBtn` de hijo3 — es ortogonal a las 4 franjas de distancia, puede aparecer en cualquier momento sea cual sea la franja real.
+**Precisión GPS insuficiente (`precisionDeLaLectura`):** si una lectura es fiable lo decide el mapa, y solo él: `procesarPosicionGPSParaAventura()` compara su `accuracy` contra `CONFIG.GPS.PRECISION_MINIMA` (50 m, `js/config.js`). Si lo supera, ninguna conclusión de distancia es fiable —el punto real podría estar en cualquier lugar dentro de ese círculo de error—: el mapa se la manda a hijo2 con `fiable: false`, y hijo2 no calcula franja ni detecta llegada con ella, ni con el `ACTUALIZAR_ESTADO` del reto que llegue antes de la lectura siguiente. Y en cada lectura en AVENTURA el mapa le dice al padre si es fiable (`globalThis.precisionDeLaLectura(fiable)`, Script 1): el padre muestra `#gps-precision-overlay` (`imagen-no-gps.png`, el mismo icono que usa `showGpsSignalOverlay()` para permiso denegado/sin señal, pero un overlay y un mecanismo propios, porque esa función tiene lógica de reintento específica por código de error 1/2/3 que no encaja aquí) una vez por episodio de señal no fiable, y lo oculta con la primera lectura fiable. Entrar en CASA cierra el episodio, junto con las demás pantallas del GPS (`_hdl_SISTEMA_CAMBIO_MODO`): de vuelta en AVENTURA, la primera lectura no fiable vuelve a pedirlo. No toca `estado.usuarioFueraRango` ni el audio del padre ni el `retosBtn` de hijo3 — es ortogonal a las 4 franjas de distancia, puede aparecer en cualquier momento sea cual sea la franja real. Lo cubre `tests/e2e/185-la-precision-la-decide-el-mapa.spec.js`.
 
 **Al pulsar el botón de ubicación:** hijo2 manda al padre `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` `{ ubicacionUsuario, centrar: true, zoom: 16 }` —su posición y nada más—. El padre oculta las pantallas de aviso (`_ocultarTodasPantallasDistanciaGPS({ conservarDescansos: true })`) sin tocar sus tiempos de espera —para llegar al botón el usuario ha cerrado la pantalla con su ✗, porque la pantalla ocupa toda la vista por encima de hijo2, y la que cerró no vuelve encima de la línea hasta que pase el suyo— y decide el destino: el elemento en el que está el usuario (`estado.elementoActual`), con `_resolverCoordenadasElemento(elementoId)`, que lo busca en la tabla de coordenadas de la aventura (`_entradaDeCoordenadas`); sin elemento, o sin coordenadas para él, `_obtenerCoordenadasFallbackP0()`, el punto de inicio. Con origen y destino resueltos, `dibujarPolylineNavegacion()` (`js/funciones-mapa.js`) traza una línea verde punteada (`#3eff3f`, `line-dasharray:[0,2]` con `line-cap:'round'` — en MapLibre estas unidades son múltiplos del grosor de línea, no píxeles; ese valor da puntos redondos en vez de rayas largas) hasta el destino, y queda protegida 90 segundos frente al redibujado automático de la guía azul (§4.6) — el detalle completo de por qué y cómo vive en esa sección, junto al resto de la lógica de `polylineNavegacion`.
 
@@ -12818,7 +12813,7 @@ En los tres casos el resultado es el mismo: la parada no queda bloqueada, y todo
 | 31.4b | Desviado: 50-150m (gracia 15 min) | `foto-rango-desviado.png` | ídem | ✅ implementado |
 | 31.4c | Lejos: 150-2000m (sin gracia) | `foto-rango-lejos.png` | ídem | ✅ implementado |
 | 31.4d | Perdido: >2000m del elemento actual (sin gracia) | `foto-rango-perdido.jpg` | ídem | ✅ implementado |
-| 31.4e | Precisión GPS insuficiente (accuracy > `CONFIG.GPS.PRECISION_MINIMA`) | `imagen-no-gps.png` | hijo2 → `GPS.PRECISION_INSUFICIENTE`/`PRECISION_RECUPERADA` → padre | ✅ implementado |
+| 31.4e | Precisión GPS insuficiente (accuracy > `CONFIG.GPS.PRECISION_MINIMA`) | `imagen-no-gps.png` | el mapa (`lecturaFiable`) → `precisionDeLaLectura` (padre); a hijo2, `fiable` | ✅ implementado |
 | 31.5 | >5km de toda la ruta (anti-piratería) | `fotogpserror.jpg` | `_watchPositionSuccess` → `_check5kmFromRoute()` (la comprobación, cada 3 min; el cartel, en cada lectura mientras dura) → `_puedeSalirPantallaDistanciaGPS()` | ✅ implementado |
 | 31.6 | El cartel del bloqueo de 5 km, sin reintento | `fotogpserror.jpg` | `_ensureGpsOverlay()`: la imagen y la ✗ | ✅ implementado |
 | 31.7a | AUDIO.ERROR no desbloquea pending | — | `_hdl_AUDIO_ERROR` → `_marcarAudioNoDisponible` marca `pending.audio = true`, habilita retosBtn y muestra el botón de saltar (§25.5f) | ✅ implementado |
@@ -14246,7 +14241,7 @@ Los 6 hijos y `En-busca-del-tesoro.html` nunca comparten `globalThis` con el pad
 Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **113 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
 
 <details>
-<summary><code>codigo-padre.html</code> — 100 identificadores cruzados, de 143 expuestos (19 bloques &lt;script&gt; inline: 5 módulo + 14 clásicos) — clic para desplegar</summary>
+<summary><code>codigo-padre.html</code> — 98 identificadores cruzados, de 143 expuestos (19 bloques &lt;script&gt; inline: 5 módulo + 14 clásicos) — clic para desplegar</summary>
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
@@ -14267,33 +14262,33 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `__VV_5KM_BLOCKED` | módulo 1 (L5518) | módulo 2 | función/objeto |
 | `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3631) | módulo 2 | función/objeto |
 | `__vv_DATOS_AVENTURAS` | módulo 1 (L3630) | módulo 2 | función/objeto |
-| `__VV_GPS_SIGNAL_TIMER` | módulo 1 (L6366) | clásico 12 | estado |
+| `__VV_GPS_SIGNAL_TIMER` | módulo 1 (L6386) | clásico 12 | estado |
 | `__vv_INDICE_AVENTURAS` | módulo 1 (L3614) | módulo 2 | función/objeto |
-| `__VV_INET_OVERLAY_TIMER` | módulo 1 (L6496) | clásico 12 | estado |
+| `__VV_INET_OVERLAY_TIMER` | módulo 1 (L6516) | clásico 12 | estado |
 | `__vv_MAPAS_VINTAGE` | módulo 1 (L3632) | módulo 2 | función/objeto |
 | `__vv_registroScript1` | módulo 1 (L3512) | módulo 2 | estado |
 | `__vv_salidaEnlaceExterno` | módulo 1 (L4770) | módulo 2 | función/objeto |
 | `_apilarEntradaDeAventura` | módulo 1 (L4756) | módulo 2 | función/objeto |
 | `_cerrarDesplegablesDelPadre` | módulo 1 (L4727) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6906) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L8282) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8508) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8408) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6929) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L8305) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L8531) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8431) | módulo 2 | función/objeto |
 | `_devModeActivo` | módulo 1 (L3939) | módulo 2 | estado |
 | `_entradaDeCoordenadas` | módulo 1 (L3705) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8377) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8592) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8484) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8383) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8600) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8252) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7780) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L8400) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L8615) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8507) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8406) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8623) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8275) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7803) | módulo 2 | función/objeto |
 | `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5850) | módulo 2 | función/objeto |
 | `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5870) | módulo 2 | función/objeto |
 | `ajustarTimeoutPorConexion` | módulo 1 (L3764) | módulo 2 | función/objeto |
 | `aventuraSeleccionada` | módulo 1 (L4973) | clásico 7, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7566) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7565) | módulo 2 | función/objeto |
+| `cargarHijoCasa` | módulo 1 (L7589) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7588) | módulo 2 | función/objeto |
 | `CONFIG_PADRE` | módulo 1 (L3856) | módulo 2 | función/objeto |
 | `enviarMensaje` | módulo 1 (L3758) | clásico 7, clásico 8, módulo 2, módulo 4 | función/objeto |
 | `enviarMensajeConConfirmacion` | módulo 1 (L3759) | módulo 2 | función/objeto |
@@ -14301,16 +14296,15 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `estadoPadre` | módulo 1 (L3944) | clásico 7, módulo 2 | función/objeto |
 | `findIndexByPadreIdOrId` | módulo 1 (L4302) | módulo 2 | función/objeto |
 | `getEstadoSafe` | módulo 1 (L4053) | módulo 2 | función/objeto |
-| `hideGpsPrecisionOverlay` | módulo 1 (L6283) | módulo 2 | función/objeto |
 | `hideParentLoadingOverlay` | módulo 1 (L2775) | módulo 2 | función/objeto |
 | `idiomaSeleccionado` | módulo 1 (L4974) | clásico 5, clásico 7, módulo 2 | estado |
 | `limpiarDatosAventura` | módulo 1 (L2812) | módulo 2 | función/objeto |
 | `MODOS` | módulo 1 (L3757) | módulo 2 | función/objeto |
 | `mostrarAvisosDelDispositivo` | módulo 1 (L4593) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7983) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7910) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7720) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7763) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L8006) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7933) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7743) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7786) | módulo 2 | función/objeto |
 | `persistProgressState` | módulo 1 (L4149) | módulo 2 | función/objeto |
 | `registrarControladorSeguro` | módulo 1 (L5062) | módulo 2, módulo 4 | función/objeto |
 | `registrarEvento` | módulo 1 (L5089) | módulo 2 | función/objeto |
@@ -14321,35 +14315,34 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `showFotoFueraRangoOverlay` | módulo 1 (L6051) | módulo 2 | función/objeto |
 | `showFotoLejosOverlay` | módulo 1 (L5981) | módulo 2 | función/objeto |
 | `showFotoPerdidoOverlay` | módulo 1 (L6200) | módulo 2 | función/objeto |
-| `showGpsPrecisionOverlay` | módulo 1 (L6274) | módulo 2 | función/objeto |
-| `showGpsSignalOverlay` | módulo 1 (L6556) | módulo 2 | función/objeto |
-| `showInternetOverlay` | módulo 1 (L6555) | módulo 2 | función/objeto |
+| `showGpsSignalOverlay` | módulo 1 (L6576) | módulo 2 | función/objeto |
+| `showInternetOverlay` | módulo 1 (L6575) | módulo 2 | función/objeto |
 | `showParentLoadingOverlay` | módulo 1 (L2763) | módulo 2 | función/objeto |
 | `TIPOS_MENSAJE` | módulo 1 (L3756) | clásico 7, clásico 8, módulo 2 | función/objeto |
 | `toggleRotationMessage` | módulo 1 (L3917) | clásico 8, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2791) | módulo 2 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L13261) | clásico 12 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9579) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12272) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10795) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L13243) | clásico 7 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12355) | clásico 8 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11344) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11984) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12460) | clásico 8 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9518) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10679) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10814) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10741) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10703) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8769) | módulo 1 | función/objeto |
-| `actualizarEstadoControlesAudioPadre` | módulo 2 (L9513) | módulo 1 | función/objeto |
-| `AVENTURA_PARADAS` | módulo 2 (L8901) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8942) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L12197) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9391) | módulo 1 | función/objeto |
-| `solicitarAudioAHijo3` | módulo 2 (L9383) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L13277) | módulo 2 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L13258) | clásico 12 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9602) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12269) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10792) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L13240) | clásico 7 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12352) | clásico 8 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11341) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11981) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12457) | clásico 8 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9541) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10676) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10811) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10738) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10700) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8792) | módulo 1 | función/objeto |
+| `actualizarEstadoControlesAudioPadre` | módulo 2 (L9536) | módulo 1 | función/objeto |
+| `AVENTURA_PARADAS` | módulo 2 (L8924) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8965) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L12194) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9414) | módulo 1 | función/objeto |
+| `solicitarAudioAHijo3` | módulo 2 (L9406) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L13274) | módulo 2 | función/objeto |
 
 </details>
 
@@ -14393,10 +14386,10 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 
 ### 37.3 Mensajes (`TIPOS_MENSAJE`) — emisor(es) → receptor(es)
 
-Generado con `node tools/verificar-mensajeria.js --todos`. 83 tipos de mensaje. La herramienta lee el código con un parser (acorn) y resuelve cada tipo por su valor —alias de import (`TIPOS_MENSAJE_S1`), `globalThis.TIPOS_MENSAJE?.X?.Y`, constantes locales con ámbito de bloque, literales—; cuenta como emisor un objeto con `tipo` que se pasa a un envío o que lleva `destino`/`datos`, y como receptor una llamada a `registrarControlador`, `registrarControladorSeguro`, `registrarSiNoExiste` o al `registrar` local de `js/app.js`. `*(ninguno detectado)*` significa que ningún fichero cumple esa condición. El único caso de esta tabla es `NAVEGACION.GPS.DESACTIVAR`: nada en el proyecto lo emite ni lo escucha — el propio código (`codigo-padre.html`, junto a `_regCtrl_GPS`) lo deja dicho y conserva la constante a propósito, por si algún día un hijo necesita pedir la desactivación de verdad. `js/mensajeria.js` aparece como emisor o receptor de los tipos que el propio bus construye o atiende sin handler registrado: el acuse `SISTEMA.CONFIRMACION`, el latido y el reenvío de `SISTEMA.ERROR`. Sin `--todos`, la herramienta imprime además los envíos con destino literal que caen en un frame sin handler de ese tipo, los handlers que ninguna emisión alcanza y el residuo (lo que parece emisor o receptor y no resuelve a un tipo).
+Generado con `node tools/verificar-mensajeria.js --todos`. 81 tipos de mensaje. La herramienta lee el código con un parser (acorn) y resuelve cada tipo por su valor —alias de import (`TIPOS_MENSAJE_S1`), `globalThis.TIPOS_MENSAJE?.X?.Y`, constantes locales con ámbito de bloque, literales—; cuenta como emisor un objeto con `tipo` que se pasa a un envío o que lleva `destino`/`datos`, y como receptor una llamada a `registrarControlador`, `registrarControladorSeguro`, `registrarSiNoExiste` o al `registrar` local de `js/app.js`. `*(ninguno detectado)*` significa que ningún fichero cumple esa condición. El único caso de esta tabla es `NAVEGACION.GPS.DESACTIVAR`: nada en el proyecto lo emite ni lo escucha — el propio código (`codigo-padre.html`, junto a `_regCtrl_GPS`) lo deja dicho y conserva la constante a propósito, por si algún día un hijo necesita pedir la desactivación de verdad. `js/mensajeria.js` aparece como emisor o receptor de los tipos que el propio bus construye o atiende sin handler registrado: el acuse `SISTEMA.CONFIRMACION`, el latido y el reenvío de `SISTEMA.ERROR`. Sin `--todos`, la herramienta imprime además los envíos con destino literal que caen en un frame sin handler de ese tipo, los handlers que ninguna emisión alcanza y el residuo (lo que parece emisor o receptor y no resuelve a un tipo).
 
 <details>
-<summary>Tabla completa (83 filas) — clic para desplegar</summary>
+<summary>Tabla completa (81 filas) — clic para desplegar</summary>
 
 | Tipo | Emisor(es) | Receptor(es) |
 |---|---|---|
@@ -14429,8 +14422,6 @@ Generado con `node tools/verificar-mensajeria.js --todos`. 83 tipos de mensaje. 
 | `NAVEGACION.GPS.DESACTIVAR` | *(ninguno detectado)* | *(ninguno detectado)* |
 | `NAVEGACION.GPS.ERROR` | codigo-padre.html | coordenadas-hijo2.html |
 | `NAVEGACION.GPS.ESTADO_ACTUALIZADO` | codigo-padre.html | coordenadas-hijo2.html |
-| `NAVEGACION.GPS.PRECISION_INSUFICIENTE` | coordenadas-hijo2.html | codigo-padre.html |
-| `NAVEGACION.GPS.PRECISION_RECUPERADA` | coordenadas-hijo2.html | codigo-padre.html |
 | `NAVEGACION.GPS.RESTRINGIDO` | coordenadas-hijo2.html | codigo-padre.html |
 | `NAVEGACION.LLEGADA_DETECTADA` | coordenadas-hijo2.html, js/funciones-mapa.js | codigo-padre.html |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | coordenadas-hijo2.html | codigo-padre.html |

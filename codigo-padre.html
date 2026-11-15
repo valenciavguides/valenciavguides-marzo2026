@@ -5527,8 +5527,8 @@
                     (globalThis.logger || console).info(`[PADRE][GPS][5KM] Usuario volvió dentro de la ruta (${Math.round(minDistM)}m) — desbloqueando`);
                     globalThis.__VV_5KM_BLOCKED = false;
                     try { hideGpsOutOfRangeOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-                    // Lo que el bloqueo tapaba vuelve: el aviso de precisión, si hijo2 lo pidió y la precisión
-                    // no ha vuelto (lo pide una vez por episodio). Las pantallas de franja vuelven solas con la
+                    // Lo que el bloqueo tapaba vuelve: el aviso de precisión, si está pedido y la precisión no ha
+                    // vuelto (se pide una vez por episodio, precisionDeLaLectura). Las pantallas de franja vuelven solas con la
                     // lectura siguiente.
                     try { if (_avisoPrecisionPedido) showGpsPrecisionOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
                     try {
@@ -5869,9 +5869,9 @@
         }
         globalThis._ocultarTodasPantallasDistanciaGPS = _ocultarTodasPantallasDistanciaGPS;
 
-        // El aviso de precisión que hijo2 ha pedido y no ha retirado: lo pide una vez por episodio
-        // (GPS.PRECISION_INSUFICIENTE) y lo retira al volver la precisión (GPS.PRECISION_RECUPERADA).
-        // Se apunta aunque el bloqueo de los 5 km no lo deje salir, para que salga al levantarse.
+        // El aviso de precisión pedido y no retirado: lo pide precisionDeLaLectura() una vez por episodio de señal no
+        // fiable, y lo retiran la primera lectura fiable y su ✗. Se apunta aunque el bloqueo de los 5 km no lo deje salir,
+        // para que salga al levantarse.
         let _avisoPrecisionPedido = false;
 
         // Si una pantalla de esta familia puede salir lo decide este sitio, y ningún otro
@@ -5893,9 +5893,9 @@
 
         // El reintento de las pantallas del GPS, uno solo: el de las pantallas de distancia que lo tienen (todas menos el
         // cartel del bloqueo de 5 km), el de la de precisión y el de la de sin señal (docs/estudio-caminos.md, K-17). Pide
-        // una posición y la mete en el pipeline normal: hijo2 recibe la posición actualizada, recalcula distancia y
-        // precisión y reenvía GPS.RESTRINGIDO, GPS.DENTRO_DE_RANGO, GPS.PRECISION_INSUFICIENTE o
-        // GPS.PRECISION_RECUPERADA, que deciden solos qué pantalla corresponde ahora; la posición se procesa siempre, sea
+        // una posición y la mete en el pipeline normal: el mapa decide si es fiable, y con ello el aviso de precisión sale
+        // o se retira (precisionDeLaLectura), y hijo2 recalcula la distancia y reenvía GPS.RESTRINGIDO o
+        // GPS.DENTRO_DE_RANGO, que deciden solos qué pantalla corresponde ahora; la posición se procesa siempre, sea
         // cual sea su precisión. Si el intento falla del todo (código 1 permiso / 2 sin señal / 3 timeout), cede a
         // showGpsSignalOverlay, que cubre esos tres códigos, con el código real: así queda claro que sí se reintentó y
         // cuál es el motivo. El plazo es el de las pantallas de distancia (5 s ajustados a la conexión) salvo que se
@@ -6206,11 +6206,10 @@
             } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
         }
 
-        // Precisión GPS insuficiente (accuracy > CONFIG.GPS.PRECISION_MINIMA) — nueva,
-        // añadida en la ronda 2026-08-16. Distinto de las 4 franjas de arriba: no mide
-        // distancia, mide si el propio dato de posición es fiable — hijo2 no calcula
-        // ninguna franja mientras la precisión sea mala (ver NAVEGACION.GPS.PRECISION_INSUFICIENTE
-        // en coordenadas-hijo2.html), así que este overlay y los 4 de franja nunca compiten
+        // Precisión GPS insuficiente (accuracy > CONFIG.GPS.PRECISION_MINIMA). Distinto de las 4
+        // franjas de arriba: no mide distancia, mide si el propio dato de posición es fiable —
+        // con una lectura no fiable hijo2 no calcula ninguna franja (`fiable`, que le manda el mapa
+        // en ACTUALIZAR_ESTADO), así que este overlay y los 4 de franja nunca compiten
         // entre sí de verdad, pero se añade igualmente al grupo de _ocultarOtrasPantallasDistanciaGPS
         // por seguridad. Reutiliza imagen-no-gps.png (mismo icono que showGpsSignalOverlay
         // para permiso denegado/sin señal) pero es un overlay propio, no ese mismo mecanismo
@@ -6271,6 +6270,8 @@
                 el.classList.add('show');
             } catch (e) { (globalThis.logger || console).warn('[PADRE][GPS][PRECISION] Error mostrando overlay:', e && e.message); }
         }
+        // Publicada como las otras cuatro pantallas de distancia. En la app la piden precisionDeLaLectura() y el fin del
+        // bloqueo de los 5 km, los dos en este script; por el global la abre el spec 164, para probar su ✗.
         globalThis.showGpsPrecisionOverlay = showGpsPrecisionOverlay;
 
         function hideGpsPrecisionOverlay() {
@@ -6280,7 +6281,26 @@
                 if (el) el.classList.remove('show');
             } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
         }
-        globalThis.hideGpsPrecisionOverlay = hideGpsPrecisionOverlay;
+
+        // Si cada lectura es fiable lo decide el mapa (js/funciones-mapa.js, con CONFIG.GPS.PRECISION_MINIMA), y se lo dice
+        // aquí en cada lectura en AVENTURA. El aviso sale una vez por episodio de señal no fiable —cerrado con su ✗, no vuelve
+        // hasta el episodio siguiente— y lo retira la primera lectura fiable. Entrar en CASA cierra el episodio, junto con
+        // las demás pantallas del GPS (_hdl_SISTEMA_CAMBIO_MODO): de vuelta en AVENTURA, la primera lectura no fiable vuelve
+        // a pedirlo.
+        let _episodioSenalNoFiable = false;
+        function precisionDeLaLectura(fiable) {
+            if (!fiable && !_episodioSenalNoFiable) {
+                _episodioSenalNoFiable = true;
+                (globalThis.logger || console).warn(`[PADRE][GPS][PRECISION] Precisión insuficiente (más de ${CONFIG.GPS.PRECISION_MINIMA} m): ninguna conclusión de distancia es fiable`);
+                showGpsPrecisionOverlay();
+            } else if (fiable && _episodioSenalNoFiable) {
+                _episodioSenalNoFiable = false;
+                (globalThis.logger || console).info('[PADRE][GPS][PRECISION] Precisión recuperada');
+                hideGpsPrecisionOverlay();
+            }
+        }
+        // Publicada para el mapa (js/funciones-mapa.js), que la llama en cada lectura.
+        globalThis.precisionDeLaLectura = precisionDeLaLectura;
 
         // ──────────────────────────────────────────────────────────────
         // Utilidad compartida: countdown descendente para overlays
@@ -6891,6 +6911,9 @@
                     // (docs/estudio-caminos.md, K-49): repartido entre esta rama y el final de la secuencia, cada
                     // camino cerraba una parte y la pérdida de uno no la veía ningún test.
                     try { _ocultarTodasPantallasDistanciaGPS(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                    // Con las pantallas se cierra el episodio de señal no fiable: de vuelta en AVENTURA, la primera lectura no
+                    // fiable vuelve a pedir el aviso (precisionDeLaLectura).
+                    _episodioSenalNoFiable = false;
                     estado.usuarioFueraRango = { activo: false, distancia: null, franja: null, elementoMasCercano: null, timestamp: null };
                     // La polyline manual de navegación (verde, botón ubicación) es exclusiva de
                     // AVENTURA — nada la limpiaba al cambiar de modo, así que se quedaba pegada
@@ -10205,28 +10228,6 @@ await _comprobarReanudacionAventura(logPrefix);
             }
         }
 
-        // Precisión GPS insuficiente — hijo2 deja de calcular franjas/llegada mientras dure
-        // (ver coordenadas-hijo2.html, _notificarSenalNoFiable), así que aquí solo hace falta
-        // mostrar el aviso. No toca estado.usuarioFueraRango ni el audio/retosBtn — eso sigue
-        // siendo exclusivo de USUARIO_FUERA_RANGO/GPS.DENTRO_DE_RANGO.
-        async function _hdl_NAVEGACION_GPS_PRECISION_INSUFICIENTE(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[GPS.PRECISION_INSUFICIENTE][${mensaje?.origen || 'desconocido'}]`;
-            try {
-                showGpsPrecisionOverlay();
-            } catch (error) {
-                (globalThis.logger || console).error(`${logPrefix} Error mostrando aviso de precisión insuficiente:`, error);
-            }
-        }
-
-        async function _hdl_NAVEGACION_GPS_PRECISION_RECUPERADA(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[GPS.PRECISION_RECUPERADA][${mensaje?.origen || 'desconocido'}]`;
-            try {
-                hideGpsPrecisionOverlay();
-            } catch (error) {
-                (globalThis.logger || console).error(`${logPrefix} Error ocultando aviso de precisión insuficiente:`, error);
-            }
-        }
-
         function _regCtrl_GPS(TIPOS_MENSAJE) {
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.GPS.ACTIVAR, _hdl_NAVEGACION_GPS_ACTIVAR, { permanente: true });
 
@@ -10240,10 +10241,6 @@ await _comprobarReanudacionAventura(logPrefix);
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.GPS.RESTRINGIDO, _hdl_NAVEGACION_GPS_RESTRINGIDO, { permanente: true });
 
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.GPS.DENTRO_DE_RANGO, _hdl_NAVEGACION_GPS_DENTRO_DE_RANGO, { permanente: true });
-
-        globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.GPS.PRECISION_INSUFICIENTE, _hdl_NAVEGACION_GPS_PRECISION_INSUFICIENTE, { permanente: true });
-
-        globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.GPS.PRECISION_RECUPERADA, _hdl_NAVEGACION_GPS_PRECISION_RECUPERADA, { permanente: true });
         }
 
         async function _obtenerUbicacionUsuario(ubicacionUsuario, logPrefix) {

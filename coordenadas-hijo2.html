@@ -344,7 +344,7 @@ const estadoComponente = {
     ayudaFueraDeRangoActiva: false, // Flag: true en cuanto se detecta fuera de rango real — habilita ubicación/mapas AL INSTANTE, sin esperar la gracia (ver _habilitarAyudaFueraDeRango)
     fueraDeRangoActivo: false, // Flag: true cuando la GRACIA de la franja ya expiró — vídeo deshabilitado y padre notificado, que apaga «avanzar» (ver _procesarFueraDeRangoConfirmado)
     _notificacionFueraRangoEnviada: false, // Evita reenviar NAVEGACION.USUARIO_FUERA_RANGO en cada tick mientras la restricción sigue activa
-    _notificacionSenalNoFiableEnviada: false, // Evita reenviar NAVEGACION.GPS.PRECISION_INSUFICIENTE en cada tick de mala precisión
+    lecturaFiable: null, // Si la última lectura del mapa es fiable (`fiable` de ACTUALIZAR_ESTADO); null hasta la primera
     _ventanaLlegada: { id: null, lecturas: [] }, // Las últimas lecturas dentro o fuera del radio de llegada, del elemento `id` (ver _confirmarPorVentana)
     _ventanaRango: { id: null, lecturas: [] }, // Lo mismo para volver dentro de rango: pide la misma confirmación que la llegada (K-185)
     _llegadaConfirmadaEn: null, // id de la parada cuya llegada ya se confirmó: solo desde ahí alejarse tiene la gracia de su franja (K-185)
@@ -886,8 +886,10 @@ elementosDOM.btnMapaJpg?.addEventListener('click', async () => {
 
 function _aplicarDatosEstado(datos, logPrefix) {
     // El elemento (idParada, tipoParada) no se toma de aquí: lo pone CAMBIO_PARADA, y una lectura de otro elemento ni llega.
-    const { distanciaAlDestino, distanciaAlCamino, tipoParada, toleranciaGPS, retoActivo, lat, lng } = datos;
+    const { distanciaAlDestino, distanciaAlCamino, tipoParada, toleranciaGPS, retoActivo, lat, lng, fiable } = datos;
     if (distanciaAlDestino !== undefined) estadoComponente.distanciaAlDestino = distanciaAlDestino;
+    // Si la lectura es fiable lo decide el mapa; un mensaje sin lectura (el del reto, del padre) no lo trae y no lo cambia.
+    if (typeof fiable === 'boolean') estadoComponente.lecturaFiable = fiable;
     // distanciaAlCamino: distancia al punto más cercano del camino (inicio->waypoints->fin
     // en tramos), no al destino final — solo la usa verificarDistanciaYActualizarBotones()
     // para decidir "fuera de rango". La llegada real en tramos exige además
@@ -910,8 +912,8 @@ function _aplicarDatosEstado(datos, logPrefix) {
 
 // Exige 2 de las últimas 4 lecturas GPS dentro de radio para el mismo elemento antes de
 // dar por confirmada la llegada, y lo mismo para volver dentro de rango (K-185: con una
-// sola lectura, el ruido encendía el audio a 30 m) — aun con la precisión declarada dentro de
-// CONFIG.GPS.PRECISION_MINIMA (las peores ni llegan aquí: ver el handler de ACTUALIZAR_ESTADO), una única lectura ruidosa podría caer
+// sola lectura, el ruido encendía el audio a 30 m) — aun con
+// una lectura que el mapa da por fiable (las que no lo son no llegan aquí: ver el handler de ACTUALIZAR_ESTADO), una única lectura ruidosa podría caer
 // dentro del radio por casualidad aunque el usuario siga lejos de verdad, de ahí que una
 // sola lectura nunca baste. Ventana deslizante (no "2 SEGUIDAS" a secas): con GPS real en
 // calles estrechas del centro histórico, la distancia puede oscilar alrededor del radio
@@ -979,37 +981,13 @@ async function _detectarLlegadaParada(distanciaAlDestino, idParada, logPrefix) {
     }
 }
 
-// 📡 Controlador para actualización de estado GPS (enviado por funciones-mapa.js)
-// Precisión GPS insuficiente: con un círculo de error mayor que CONFIG.GPS.PRECISION_MINIMA
-// no se puede confiar en NINGUNA conclusión de distancia — ni llegada, ni franja de fuera
-// de rango — la posición real podría estar en cualquier punto dentro de ese círculo.
-function _notificarSenalNoFiable(accuracy, logPrefix) {
-    if (!estadoComponente._notificacionSenalNoFiableEnviada) {
-        estadoComponente._notificacionSenalNoFiableEnviada = true;
-        logger.warn(`${logPrefix} ⚠️ Precisión GPS insuficiente (±${accuracy}m > ${CONFIG.GPS.PRECISION_MINIMA}m) — ninguna conclusión de distancia es fiable`);
-        enviarMensaje({
-            tipo: TIPOS_MENSAJE.NAVEGACION.GPS.PRECISION_INSUFICIENTE,
-            destino: 'padre',
-            datos: { accuracy, umbral: CONFIG.GPS.PRECISION_MINIMA, timestamp: Date.now() }
-        }).catch(e => logger.debug(`${logPrefix} Error notificando precisión insuficiente:`, e.message));
-    }
-}
-
-function _notificarSenalRecuperada(logPrefix) {
-    estadoComponente._notificacionSenalNoFiableEnviada = false;
-    logger.info(`${logPrefix} ✅ Precisión GPS recuperada`);
-    enviarMensaje({
-        tipo: TIPOS_MENSAJE.NAVEGACION.GPS.PRECISION_RECUPERADA,
-        destino: 'padre',
-        datos: { timestamp: Date.now() }
-    }).catch(e => logger.debug(`${logPrefix} Error notificando precisión recuperada:`, e.message));
-}
-
+// 📡 NAVEGACION.ACTUALIZAR_ESTADO: cada lectura del mapa (js/funciones-mapa.js), con su distancia y si es fiable, y,
+// sin lectura, el reto abierto o resuelto (del padre).
 registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.ACTUALIZAR_ESTADO, async (mensaje) => {
     const logPrefix = '[hijo2][ACTUALIZAR_ESTADO]';
     try {
         const datos = mensaje.datos;
-        const { distanciaAlDestino, idParada, tipoParada, toleranciaGPS, radioLlegada, accuracy, recorridoSuficiente } = datos;
+        const { distanciaAlDestino, idParada, tipoParada, toleranciaGPS, radioLlegada, recorridoSuficiente } = datos;
         // Una lectura medida contra otro elemento no habla del actual: el mapa sigue midiendo el anterior hasta un segundo
         // después de cada cambio (docs/estudio-caminos.md, K-74). De ella solo vale la posición. El elemento actual de este
         // frame lo pone CAMBIO_PARADA, y solo él (spec 173).
@@ -1020,17 +998,11 @@ registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.ACTUALIZAR_ESTADO, async (me
         }
         _aplicarDatosEstado(datos, logPrefix);
 
-        // Se comprueba ANTES de la detección de llegada y de
-        // verificarDistanciaYActualizarBotones(), no solo dentro de esta última, para que
-        // una lectura de mala precisión no pueda disparar una llegada falsa aunque la
-        // distancia calculada parezca corta (ver JSDoc de _notificarSenalNoFiable arriba).
-        if (estadoComponente.modo === MODOS.AVENTURA && typeof accuracy === 'number' && accuracy > CONFIG.GPS.PRECISION_MINIMA) {
-            _notificarSenalNoFiable(accuracy, logPrefix);
-            return;
-        }
-        if (estadoComponente._notificacionSenalNoFiableEnviada) {
-            _notificarSenalRecuperada(logPrefix);
-        }
+        // De una lectura que el mapa no da por fiable (`fiable: false`: su círculo de error supera
+        // CONFIG.GPS.PRECISION_MINIMA) no se saca ninguna conclusión de distancia —ni llegada, ni rango, ni
+        // franja—: la posición real puede estar en cualquier punto de ese círculo. Vale hasta la lectura
+        // siguiente, también para el mensaje del reto, que no trae lectura (spec 185).
+        const distanciaFiable = estadoComponente.lecturaFiable !== false;
 
         // Solo en AVENTURA: en CASA el usuario "ve" paradas libremente con hijo5 (reutiliza
         // este mismo CAMBIO_PARADA/ACTUALIZAR_ESTADO), así que idParada aquí puede ser
@@ -1040,7 +1012,7 @@ registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.ACTUALIZAR_ESTADO, async (me
         // elementoActual coincidía (coincide, "ver" en CASA también lo actualiza), marcaba
         // pending.llegada=true para una parada nunca visitada de verdad (reporte de uso
         // real 2026-08-10, ver docs/GUIA-COMPLETA.md §24.0/§25.5).
-        if (estadoComponente.modo === MODOS.AVENTURA && typeof distanciaAlDestino === 'number' && idParada) {
+        if (estadoComponente.modo === MODOS.AVENTURA && distanciaFiable && typeof distanciaAlDestino === 'number' && idParada) {
             // Se exige radioLlegada, no toleranciaGPS: son dos numeros distintos y este
             // sensor decide LLEGADA. Sin el campo no se declara ninguna — mejor no detectarla
             // que detectarla con el radio equivocado, que es lo que pasaba antes.
@@ -1052,7 +1024,7 @@ registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.ACTUALIZAR_ESTADO, async (me
         }
 
         actualizarEstadoBotones();
-        if (estadoComponente.modo === MODOS.AVENTURA && estadoComponente.distanciaAlDestino !== null && estadoComponente.distanciaAlDestino !== undefined) {
+        if (estadoComponente.modo === MODOS.AVENTURA && distanciaFiable && estadoComponente.distanciaAlDestino !== null && estadoComponente.distanciaAlDestino !== undefined) {
             verificarDistanciaYActualizarBotones();
         }
         logger.debug(`${logPrefix} 📍 Estado actualizado: distancia=${distanciaAlDestino}m, tolerancia=${toleranciaGPS}m, parada=${idParada}, tipo=${tipoParada}, reto=${estadoComponente.retoActivo}`);
@@ -1231,7 +1203,7 @@ try {
         // Un fuera de rango (ayuda o restricción) de antes del cambio de modo no vale en el modo nuevo: sin esto, la
         // restricción de vídeo y avanzar podía reaplicarse al volver a AVENTURA, sin ninguna franja real detrás.
         _olvidarFueraDeRango('cambio de modo', logPrefix);
-        estadoComponente._notificacionSenalNoFiableEnviada = false;
+        estadoComponente.lecturaFiable = null;
         const btn = elementosDOM.btnUbicacion;
         if (btn) {
             if (modo === MODOS.CASA) {

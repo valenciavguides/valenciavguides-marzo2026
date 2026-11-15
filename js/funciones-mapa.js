@@ -2816,10 +2816,11 @@ async function procesarPosicionGPSParaAventura(posicion) {
         //
         // Una lectura con el círculo de error mayor que CONFIG.GPS.PRECISION_MINIMA (50 m) no
         // sirve para ninguna conclusión de distancia: la posición real puede estar en cualquier
-        // punto de ese círculo. Como hijo2 (_notificarSenalNoFiable), con ella no se confirma una
-        // llegada, no se apunta una visita ni se quita la línea verde, y no cambia la proximidad.
-        // Sí mueve la flecha (arriba) y sí viaja a hijo2, que con ella enseña el aviso de señal no
-        // fiable (docs/estudio-caminos.md, K-182).
+        // punto de ese círculo. Si una lectura es fiable lo decide este sitio, y ningún otro: con una que no
+        // lo es no se confirma una llegada, no se apunta una visita ni se quita la línea verde, y no cambia la
+        // proximidad. Sí mueve la flecha (arriba); viaja a hijo2 con `fiable: false`, y hijo2 no saca de ella
+        // ninguna conclusión de distancia; y el aviso de señal no fiable lo enseña el padre (precisionDeLaLectura,
+        // guía §31.4).
         const lecturaFiable = !(typeof accuracy === 'number' && accuracy > CONFIG.GPS.PRECISION_MINIMA);
         if (estadoMapa.modo === MODOS.AVENTURA) {
             // Proximidad real al elemento activo — a diferencia de gpsVisualActivo (que se
@@ -2829,6 +2830,9 @@ async function procesarPosicionGPSParaAventura(posicion) {
             // reutilizar gpsVisualActivo para eso otra vez (ver GUIA-COMPLETA §25.5c).
             if (lecturaFiable) estadoMapa.proximidadReal = distancia <= CONFIG.GPS.CERCA_M;
             sincronizarEstadoGPSConPadre();
+            // El aviso de señal no fiable lo decide y lo enseña el padre: aquí solo se le dice cómo es esta lectura.
+            if (typeof globalThis.precisionDeLaLectura === 'function') globalThis.precisionDeLaLectura(lecturaFiable);
+            else logger.error(`${logPrefix} precisionDeLaLectura no está: el aviso de señal no fiable no se puede enseñar`);
 
             // 📤 Enviar actualización de distancia a hijo2 (botones) periódicamente
             // CRÍTICO: Incluir toleranciaGPS para que hijo2 ajuste lógica de botones dinámicamente
@@ -2854,10 +2858,9 @@ async function procesarPosicionGPSParaAventura(posicion) {
                         radioLlegada: radioLlegada(),
                         lat: latitude,
                         lng: longitude,
-                        // Círculo de confianza de esta lectura (metros) — hijo2 lo compara
-                        // contra CONFIG.GPS.PRECISION_MINIMA antes de fiarse de cualquier
-                        // conclusión de distancia (llegada, franja de fuera de rango).
-                        accuracy: typeof accuracy === 'number' ? Math.ceil(accuracy) : null,
+                        // Si la lectura es fiable (su círculo de error, dentro de CONFIG.GPS.PRECISION_MINIMA): lo
+                        // decide este sitio, y hijo2 no saca conclusiones de distancia de una que no lo es.
+                        fiable: lecturaFiable,
                         timestamp: Date.now()
                     }
                 });

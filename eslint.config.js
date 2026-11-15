@@ -159,8 +159,6 @@ module.exports = [
         showFotoFueraRangoOverlay: "readonly",
         showFotoDesviadoOverlay: "readonly",
         showFotoPerdidoOverlay: "readonly",
-        showGpsPrecisionOverlay: "readonly",
-        hideGpsPrecisionOverlay: "readonly",
         toggleRotationMessage: "readonly",
         updateLoadingStatus: "readonly",
 
