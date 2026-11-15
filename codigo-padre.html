@@ -4501,7 +4501,8 @@
         }
 
         // ── Las pantallas del dispositivo ─────────────────────────────────────────────
-        // Al empezar una aventura y al continuarla (decisión del usuario), dos pantallas seguidas: la calibración de la
+        // Tras confirmar el idioma en la selección (el «Sí» de P3, antes del vídeo de introducción) y al continuar una
+        // aventura guardada (decisión del usuario), dos pantallas seguidas: la calibración de la
         // brújula y los ajustes del dispositivo (giro automático y ahorro de batería). Una ventana flotante con el aspecto
         // de los carteles (fondo #fff8e7 y borde naranja); el botón del mundo verde (css/boton-mundo-verde.css) pasa de la
         // primera a la segunda, y en la segunda la cierra. No tapa nada que el usuario abra después: queda por debajo de
@@ -4588,7 +4589,7 @@
                 return false;
             });
         }
-        // Publicada porque la activación de la aventura (_hdl_SELECCION_AVENTURA_ACTIVADA) vive en Script 2.
+        // Publicada porque el «Sí» de P3 lo atiende Script 2 (_hdl_SELECCION_IDIOMA_CONFIRMADO).
         globalThis.mostrarAvisosDelDispositivo = mostrarAvisosDelDispositivo;
 
         // ── Diálogo ligero: botón retroceder / vuelta de pestaña externa ─────────────
@@ -11662,6 +11663,22 @@ await _comprobarReanudacionAventura(logPrefix);
             almacen.local.escribir(almacen.CLAVES.IDIOMA, idioma);
         }
 
+        // El «Sí» de P3: el idioma, confirmado. Antes del vídeo de introducción, las dos pantallas del dispositivo, en el idioma
+        // elegido (guía §4.7n), encima de la selección. El acuse vuelve en seguida y el cierre se avisa aparte
+        // (SELECCION.AVISOS_DISPOSITIVO_CERRADOS, que lleva a la selección al vídeo): la ventana se cierra cuando el usuario
+        // quiere, y la fila de este tipo no puede quedarse esperándolo (§10.24, BC-14). Sin textos para el idioma no se
+        // enseñan (lo dice mostrarAvisosDelDispositivo) y la selección sigue igual.
+        async function _hdl_SELECCION_IDIOMA_CONFIRMADO(mensaje) {
+            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[SELECCION.IDIOMA_CONFIRMADO]`;
+            (globalThis.logger || console).info(`${logPrefix} «Sí» de P3 desde ${mensaje?.origen}: las pantallas del dispositivo antes del vídeo`);
+            void globalThis.mostrarAvisosDelDispositivo()
+                .then((enseñadas) => enviarMensaje_S2({ tipo: TIPOS_MENSAJE.SELECCION.AVISOS_DISPOSITIVO_CERRADOS, destino: 'seleccion', datos: { enseñadas } }))
+                .then((enviado) => {
+                    if (!enviado) (globalThis.logger || console).error(`${logPrefix} La selección no ha recibido el cierre de las pantallas: se queda en P3`);
+                });
+            return true;
+        }
+
         async function _fase2CargarDatos(logPrefix) {
             (globalThis.logger || console).info(`${logPrefix} 🚀 Iniciando Fase 2: Cargando datos de aventura...`);
             try {
@@ -11880,8 +11897,6 @@ await _comprobarReanudacionAventura(logPrefix);
                 (globalThis.logger || console).success(`${logPrefix} ✅ Aventura ${aventura} registrada correctamente`);
                 // La entrada del historial que intercepta «atrás»: la apila la función de Script 1.
                 try { globalThis._apilarEntradaDeAventura(); } catch (e) { (globalThis.logger || console).error(`${logPrefix} No se pudo apilar la entrada del «atrás»:`, e?.message || e); }
-                // La aventura empieza: las dos pantallas del dispositivo (las enseña Script 1).
-                void globalThis.mostrarAvisosDelDispositivo();
 
             } catch (error) {
                 (globalThis.logger || console).error(`${logPrefix} Error registrando aventura:`, error, error?.stack);
@@ -12028,6 +12043,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
 
         function _regCtrl_Seleccion(TIPOS_MENSAJE) {
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.SELECCION.IDIOMA_SELECCIONADO, _hdl_SELECCION_IDIOMA_SELECCIONADO, { permanente: true });
+        globalThis.registrarControladorSeguro(TIPOS_MENSAJE.SELECCION.IDIOMA_CONFIRMADO, _hdl_SELECCION_IDIOMA_CONFIRMADO, { permanente: true });
 
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.SELECCION.AVENTURA_SELECCIONADA, _hdl_SELECCION_AVENTURA_SELECCIONADA, { permanente: true });
 

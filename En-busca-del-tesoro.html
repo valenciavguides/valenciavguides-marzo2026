@@ -1379,6 +1379,7 @@
       // La P1 abre un recorrido nuevo: el pago deja de darse por hecho. Se vuelve a ella sin recargar esta
       // pantalla al responder «no» en el reto 2.
       1:  () => { categoriaPagada = null; },
+      3:  () => _mostrarBotonesP3(true),
       4:  () => cargarVideoIntroIframe(),
       6:  () => void cargarPuzzle(),
       7:  () => void cargarAventurasDinamicamente(),
@@ -1914,7 +1915,30 @@
       const EN_BUSCA_IMAGENES = { es: 'en-busca-español.png', en: 'en-busca-ingles.png', fr: 'en-busca-frances.png', it: 'en-busca-italiano.png', nl: 'en-busca-neerlandes.png', ja: 'en-busca-japones.png', de: 'en-busca-aleman.png', zh: 'en-busca-chino-simplificado.png', pl: 'en-busca-polaco.png', pt: 'en-busca-portugues.png', ru: 'en-busca-ruso.png', uk: 'en-busca-ucraniano.png' };
       const imgEl = document.getElementById('en-busca-imagen');
       if (imgEl) imgEl.src = 'imagenes/imagenes-aplicación/' + (EN_BUSCA_IMAGENES[idiomaSeleccionado] || 'en-busca-español.png');
-      void mostrar(4);
+      // El «Sí»: antes del vídeo de introducción, el padre enseña las dos pantallas del dispositivo (guía §4.7n), y al
+      // cerrarlas avisa (SELECCION.AVISOS_DISPOSITIVO_CERRADOS), que es lo que lleva al vídeo. Mientras, los dos botones de P3
+      // se esconden. Va con acuse: sin el del padre no se sigue, los botones vuelven y al pulsar otra vez se repite.
+      _mostrarBotonesP3(false);
+      globalThis.mensajeria.enviarMensajeConConfirmacion({
+        tipo: globalThis.TIPOS_MENSAJE.SELECCION.IDIOMA_CONFIRMADO,
+        destino: 'padre',
+        datos: { timestamp: Date.now() },
+      }).catch((error) => {
+        _log.error('[SELECCION][P3] El padre no ha confirmado el «Sí»; los botones de P3 vuelven:', error);
+        _mostrarBotonesP3(true);
+      });
+    }
+
+    // Los dos botones de P3 («No, cambiar» y «Sí»): el «Sí» los esconde mientras el padre enseña las pantallas del
+    // dispositivo —ya no hacen falta, y en una pantalla ancha quedarían a la vista debajo de la ventana, con un botón verde
+    // igual que el de ella (decisión del usuario)—, y vuelven cada vez que se llega a P3. Con `visibility`, para que nada se
+    // mueva; y sin aceptar pulsaciones desde el primer instante, porque `.btn` tiene un fundido de 0,2 s (transition: all) y
+    // durante él seguirían a la vista: un segundo toque no vuelve a mandar el «Sí».
+    function _mostrarBotonesP3(visibles) {
+      document.querySelectorAll('#pantalla3 button').forEach((b) => {
+        b.style.visibility = visibles ? '' : 'hidden';
+        b.style.pointerEvents = visibles ? '' : 'none';
+      });
     }
 
 
@@ -3177,6 +3201,18 @@
     void registrarControladorSeguro(TIPOS_MENSAJE.SELECCION.VIDEO_INTRO_TERMINADO, async () => {
         _log.info('[SELECCION][P4] video-intro terminado → mostrando P5');
         void mostrar(5);
+        return true;
+    });
+
+    // El otro aviso que mueve esta pantalla desde fuera: las pantallas del dispositivo, cerradas. Las enseña el padre tras el
+    // «Sí» de P3 (SELECCION.IDIOMA_CONFIRMADO, en confirmarIdioma), antes del vídeo de introducción (guía §4.7n).
+    void registrarControladorSeguro(TIPOS_MENSAJE.SELECCION.AVISOS_DISPOSITIVO_CERRADOS, async () => {
+        if (getComputedStyle(document.getElementById('pantalla3')).display === 'none') {
+            _log.error('[SELECCION][P3] Las pantallas del dispositivo se han cerrado y P3 ya no está a la vista: no se va al vídeo');
+            return false;
+        }
+        _log.info('[SELECCION][P3] Pantallas del dispositivo cerradas → mostrando P4 (vídeo)');
+        void mostrar(4);
         return true;
     });
   </script>

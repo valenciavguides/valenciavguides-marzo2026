@@ -1,21 +1,33 @@
 /**
- * 174 — Las pantallas del dispositivo: la brújula y los ajustes, al empezar una aventura y al continuarla
+ * 174 — Las pantallas del dispositivo: la brújula y los ajustes, tras confirmar el idioma y al continuar una aventura
  *
  * POR QUE EXISTE
  *
- * Al empezar una aventura y al continuarla, el padre enseña dos pantallas seguidas (mostrarAvisosDelDispositivo):
- * «Calibración de la brújula» y «Ajustes de su dispositivo» (giro automático y ahorro de batería). Una ventana flotante
- * con el aspecto de los carteles; el botón del mundo verde pasa de la primera a la segunda, y en la segunda la cierra.
- * Textos del usuario, de usted, con el logo en línea, en los 12 idiomas (TRADUCCIONES_AVISOS_DISPOSITIVO).
+ * Tras el «Sí» de P3 (la confirmación del idioma, antes del vídeo de introducción) y al continuar una aventura guardada, el
+ * padre enseña dos pantallas seguidas (mostrarAvisosDelDispositivo): «Calibración de la brújula» y «Ajustes de su
+ * dispositivo» (giro automático y ahorro de batería). Una ventana flotante con el aspecto de los carteles, encima de la
+ * selección; el botón del mundo verde pasa de la primera a la segunda, y en la segunda la cierra. Textos del usuario, de
+ * usted, con el logo en línea, en los 12 idiomas (TRADUCCIONES_AVISOS_DISPOSITIVO), en el idioma elegido. El «Sí» llega al
+ * padre en SELECCION.IDIOMA_CONFIRMADO, y el cierre vuelve a la selección en SELECCION.AVISOS_DISPOSITIVO_CERRADOS, que la
+ * lleva al vídeo; mientras, los dos botones de P3 se esconden (decisión del usuario).
+ *
+ * «Se ve» es su estilo calculado y, además, que lo que hay en el centro de su caja sea ella (EJE 29): una ventana tapada por
+ * otra capa no se ve aunque su estilo diga que sí.
  *
  *   AD-1  La primera pantalla, con su título, su texto y el logo; el botón, pulsado de verdad, pasa a la segunda; y otra
  *         vez, la cierra.
  *   AD-2  Los 12 idiomas tienen los cinco textos, con el logo una vez en cada texto; los del español, los del usuario.
- *   AD-3  Salen al empezar la aventura (el recorrido real hasta «empezar») y otra vez al continuarla tras recargar.
+ *   AD-3  Tras el «Sí» de P3 (pulsado de verdad), en el idioma elegido: los botones de P3 se esconden y el vídeo espera; al
+ *         cerrarlas, el vídeo.
  *   AD-4  No tapan lo que se abre después ni se ven durante la carga o un diálogo: z-index por debajo de los retos, la
- *         imagen, el vídeo, el mapa completo, el chat y las pantallas del GPS; con body.loading, ocultas.
+ *         imagen, el vídeo, el mapa completo, el chat y las pantallas del GPS, y por encima de la selección; con
+ *         body.loading, ocultas.
  *   AD-5  La función que pone el logo en línea (renderTextoConImagenes, js/utils.js) es la de la ayuda de hijo6: sus
  *         respuestas siguen con sus imágenes en línea y sin ninguna marca {{IMG:…}} a la vista.
+ *   AD-6  Al empezar la aventura (P17) no salen; al continuarla tras recargar, sí, en el idioma guardado.
+ *
+ * ROJO ANTES QUE VERDE: con las pantallas al activar la aventura, caen AD-3 (tras el «Sí» se iba directo al vídeo) y AD-6
+ * (salían al empezar).
  */
 'use strict';
 
@@ -43,14 +55,19 @@ const ventana = (page) => page.evaluate(() => {
   const texto = p.querySelector('p');
   const logo = texto.querySelector('img');
   const cs = getComputedStyle(p);
+  const r = p.getBoundingClientRect();
+  const enElCentro = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
   return {
     pantalla: p.dataset.pantalla,
     titulo: p.querySelector('h2').textContent,
     texto: [...texto.childNodes].map((n) => (n.nodeType === 3 ? n.textContent : `[${n.alt}]`)).join(''),
     logo: logo ? { src: decodeURIComponent(logo.getAttribute('src')), clase: logo.className } : null,
-    seVe: cs.visibility === 'visible' && Number(cs.opacity) > 0 && cs.display !== 'none',
+    seVe: cs.visibility === 'visible' && Number(cs.opacity) > 0 && cs.display !== 'none' && !!enElCentro && p.contains(enElCentro),
   };
 });
+
+/** Los textos de la ventana en un idioma, de su tabla. */
+const textosDe = (page, idioma) => page.evaluate(async (i) => (await import('/js/traducciones-ui.js')).TRADUCCIONES_AVISOS_DISPOSITIVO[i], idioma);
 
 async function prepararPagina(page, context) {
   await context.grantPermissions(['geolocation']);
@@ -67,14 +84,16 @@ async function padreALaVista(page) {
   await page.waitForFunction(() => getComputedStyle(document.getElementById('loading-overlay')).display === 'none', null, { timeout: 30_000 });
 }
 
-/** El recorrido real desde elegir hasta la aventura en marcha (el de los specs 128, 131 y 164). */
-async function empezarAventura(page) {
-  await page.waitForFunction(
-    () => document.getElementById('seleccion')?.contentWindow?.mensajeria?.tieneControlador?.('SISTEMA.PADRE_CONFIRMA_HIJO_LISTO') === true,
-    null, { timeout: 30_000 },
-  );
+const seleccionLista = (page) => page.waitForFunction(
+  () => document.getElementById('seleccion')?.contentWindow?.mensajeria?.tieneControlador?.('SISTEMA.PADRE_CONFIRMA_HIJO_LISTO') === true,
+  null, { timeout: 30_000 },
+);
+
+/** El recorrido real desde elegir hasta la aventura en marcha (el de los specs 128, 131 y 164), sin pasar por el «Sí» de P3. */
+async function empezarAventura(page, idioma = 'es') {
+  await seleccionLista(page);
   const f = seleccion(page);
-  await f.evaluate(() => globalThis.seleccionarIdioma('es'));
+  await f.evaluate((i) => globalThis.seleccionarIdioma(i), idioma);
   await f.evaluate(() => mostrar(7));
   await f.waitForFunction(() => document.querySelectorAll('#aventuras-dinamicas button:not([disabled])').length >= 2, null, { timeout: 20_000 });
   await f.evaluate(() => globalThis.seleccionarAventura('Aventura1'));
@@ -138,28 +157,36 @@ test.describe('AD — Las pantallas del dispositivo', () => {
     expect({ ...textos.es, siguiente: undefined }).toEqual({ ...ES, siguiente: undefined });
   });
 
-  test('AD-3. Salen al empezar la aventura y otra vez al continuarla tras recargar', async ({ page, context }) => {
-    test.setTimeout(240_000);
+  test('AD-3. Tras el «Sí» de P3, en el idioma elegido, antes del vídeo; al cerrarlas, el vídeo', async ({ page, context }) => {
+    test.setTimeout(120_000);
     await prepararPagina(page, context);
     await gotoAndWaitForFase1(page);
     await padreALaVista(page);
-    await empezarAventura(page);
-    await expect.poll(async () => (await ventana(page))?.pantalla, { timeout: 15_000, message: 'al empezar, la brújula' }).toBe('brujula');
-    expect((await ventana(page)).seVe).toBe(true);
-    await pulsarSiguiente(page);
-    await pulsarSiguiente(page);
-    expect(await ventana(page)).toBeNull();
+    await seleccionLista(page);
+    const f = seleccion(page);
+    await f.evaluate(() => globalThis.seleccionarIdioma('de'));
+    await f.waitForFunction(() => getComputedStyle(document.getElementById('pantalla3')).display !== 'none', null, { timeout: 10_000 });
+    const de = await textosDe(page, 'de');
 
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('#btn-continuar-aventura', { timeout: 60_000 });
-    expect(await ventana(page), 'el diálogo de continuar va antes que las pantallas').toBeNull();
-    await page.evaluate(() => document.getElementById('btn-continuar-aventura').click());
-    await expect.poll(async () => (await ventana(page))?.pantalla, { timeout: 90_000, message: 'al continuar, la brújula' }).toBe('brujula');
-    await padreALaVista(page);
-    expect((await ventana(page)).seVe).toBe(true);
+    await f.locator('#pantalla3 .btn-mundo-verde').click();
+    await expect.poll(async () => (await ventana(page))?.pantalla, { timeout: 10_000, message: 'tras el «Sí», la brújula' }).toBe('brujula');
+    expect((await ventana(page)).titulo, 'en el idioma elegido').toBe(de.brujulaTitulo);
+    expect((await ventana(page)).seVe, 'a la vista, encima de la selección').toBe(true);
+    expect(await f.evaluate(() => [...document.querySelectorAll('#pantalla3 button')].map((b) => getComputedStyle(b).pointerEvents)),
+      'los dos botones de P3 dejan de aceptar pulsaciones en el acto').toEqual(['none', 'none']);
+    await expect.poll(() => f.evaluate(() => [...document.querySelectorAll('#pantalla3 button')].map((b) => getComputedStyle(b).visibility)),
+      { timeout: 5_000, message: 'y se esconden, al acabar su fundido de 0,2 s' }).toEqual(['hidden', 'hidden']);
+    expect(await f.evaluate(() => getComputedStyle(document.getElementById('pantalla4')).display), 'el vídeo espera').toBe('none');
+
+    await pulsarSiguiente(page);
+    expect((await ventana(page)).titulo).toBe(de.ajustesTitulo);
+    await pulsarSiguiente(page);
+    expect(await ventana(page), 'la segunda pulsación la cierra').toBeNull();
+    await expect.poll(() => f.evaluate(() => getComputedStyle(document.getElementById('pantalla4')).display !== 'none'),
+      { timeout: 10_000, message: 'al cerrarlas, el vídeo' }).toBe(true);
   });
 
-  test('AD-4. Por debajo de lo que se abre después, y oculta durante la carga o un diálogo', async ({ page, context }) => {
+  test('AD-4. Por debajo de lo que se abre después, encima de la selección, y oculta durante la carga o un diálogo', async ({ page, context }) => {
     await prepararPagina(page, context);
     await gotoAndWaitForFase1(page);
     await padreALaVista(page);
@@ -178,11 +205,12 @@ test.describe('AD — Las pantallas del dispositivo', () => {
         porId[id] = z(el);
         if (creado) el.remove();
       }
-      return { ventana: z(document.getElementById('avisos-dispositivo')), media: deClase('media-overlay'), ...porId };
+      return { ventana: z(document.getElementById('avisos-dispositivo')), seleccion: z(document.getElementById('seleccion')), media: deClase('media-overlay'), ...porId };
     });
     expect(capas.ventana).toBe(1000008);
+    expect(capas.seleccion, 'la selección, por debajo de la ventana').toBeLessThan(capas.ventana);
     for (const [capa, valor] of Object.entries(capas)) {
-      if (capa !== 'ventana') expect(valor, `${capa} por encima de la ventana`).toBeGreaterThan(capas.ventana);
+      if (capa !== 'ventana' && capa !== 'seleccion') expect(valor, `${capa} por encima de la ventana`).toBeGreaterThan(capas.ventana);
     }
 
     await page.evaluate(() => document.body.classList.add('loading'));
@@ -227,5 +255,25 @@ test.describe('AD — Las pantallas del dispositivo', () => {
     });
     await expect.poll(async () => (await ayuda()).imagenes, { timeout: 15_000, message: 'la ayuda tiene imágenes en línea' }).toBeGreaterThan(0);
     expect(await ayuda()).toMatchObject({ rutas: true, decorativas: true, marcasALaVista: 0 });
+  });
+
+  test('AD-6. Al empezar la aventura no salen; al continuarla, sí, en el idioma guardado', async ({ page, context }) => {
+    test.setTimeout(240_000);
+    await prepararPagina(page, context);
+    await gotoAndWaitForFase1(page);
+    await padreALaVista(page);
+    await empezarAventura(page, 'de');
+    // VENTANA-OBSERVACION: comprobar que la ventana NO sale al empezar no admite poll; la activación ya ha terminado
+    await page.waitForTimeout(2_000);
+    expect(await ventana(page), 'al empezar la aventura (P17) no salen: salen tras el «Sí» de P3').toBeNull();
+
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#btn-continuar-aventura', { timeout: 60_000 });
+    expect(await ventana(page), 'el diálogo de continuar va antes que las pantallas').toBeNull();
+    await page.locator('#btn-continuar-aventura').click();
+    await expect.poll(async () => (await ventana(page))?.pantalla, { timeout: 90_000, message: 'al continuar, la brújula' }).toBe('brujula');
+    await padreALaVista(page);
+    expect((await ventana(page)).titulo, 'en el idioma guardado').toBe((await textosDe(page, 'de')).brujulaTitulo);
+    expect((await ventana(page)).seVe).toBe(true);
   });
 });
