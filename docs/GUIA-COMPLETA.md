@@ -6272,7 +6272,7 @@ El proyecto tiene dos motores de mapa independientes, cada uno resuelto con la h
 
 `waitForMapLibreAndInitialize()` (llamada desde `ejecutarInicializacionAutomatica()`) espera primero a que la propia librería MapLibre esté cargada (`globalThis.maplibregl !== undefined`) y después a `initializeMap()` — así que, con el gate anterior, tampoco continúa hasta que el estilo esté listo. Como esta espera es la que determina cuándo `ejecutarInicializacionAutomatica()` puede seguir con el resto del arranque (mensajería, datos, iframes) y, más tarde, ocultar `#loading-overlay`, la garantía de "el mapa está listo" se hereda automáticamente en cualquier punto que dependa de esa cadena — no hace falta ninguna comprobación adicional en la pantalla de carga.
 
-No hay ninguna pausa fija (`sleep`) en este punto de la cadena: la única espera es la condición real (`isStyleLoaded()`/`'idle'`), consistente con el resto del arranque, que ya usa temporizadores solo como polling sobre una condición comprobada — nunca como sustituto de ella (`checkMapLibre` cada 100ms sobre `maplibregl`, `tryInit` cada 200ms sobre `inicializarServicioMapa()`, ver el propio `initializeMapService()` dentro de `initializeMap()`).
+No hay ninguna pausa fija (`sleep`) en este punto de la cadena: la única espera es la condición real (`isStyleLoaded()`/`'idle'`), consistente con el resto del arranque, que ya usa temporizadores solo como polling sobre una condición comprobada — nunca como sustituto de ella (`waitForMapLibreAndInitialize()` cada 100 ms sobre `maplibregl` e `initializeMapService()`, dentro de `initializeMap()`, cada 200 ms sobre `inicializarServicioMapa()`, las dos con `retryUntilAvailable()`, abajo).
 
 #### Patrón `retryUntilAvailable()` — polling acotado, no `setTimeout` recursivo a mano
 
@@ -6280,8 +6280,8 @@ No hay ninguna pausa fija (`sleep`) en este punto de la cadena: la única espera
 
 | Función | Condición esperada | Límite | Efecto si se agota |
 |---|---|---|---|
-| `initializeMapService()` / `tryInit` (dentro de `initializeMap()`) | `funcionesMapa.inicializarServicioMapa(map)` devuelve `true` | 150×200ms = 30s | `initializeMap()` rechaza con error explícito |
-| `waitForMapLibreAndInitialize()` / `checkMapLibre` | `globalThis.maplibregl` cargado (CDN local, `js/vendor/`) | 150×100ms = 15s | `logger.error`, `_avisarFalloCargaAppUnaVez()` (ver nota debajo de la tabla) y continúa sin mapa (mismo comportamiento de "resolver igual para no bloquear el arranque") |
+| `initializeMapService()` (dentro de `initializeMap()`) | `funcionesMapa.inicializarServicioMapa(map)` devuelve `true` | 150×200ms = 30s | `initializeMap()` rechaza con error explícito |
+| `waitForMapLibreAndInitialize()` | `globalThis.maplibregl` cargado (CDN local, `js/vendor/`) | 150×100ms = 15s | `logger.error`, `_avisarFalloCargaAppUnaVez()` (ver nota debajo de la tabla) y continúa sin mapa (mismo comportamiento de "resolver igual para no bloquear el arranque") |
 | La espera de Script 2 al final del arranque (Script 1) | `script2Listo` del state-manager (lo marca el registro de los handlers de los dos scripts) | 600×50ms = 30s | `logger.error` y el arranque sigue sin los handlers de Script 2 |
 | `esperarMapaListo()` (Script 2, tras el arranque) | `funcionesMapa.isMapInitialized()` | 100×100ms = 10s | no se ajusta el tamaño del mapa ni se lanza su diagnóstico; queda el `logger.warn` del helper |
 | `limpiarRecursosPorModo()` (`js/app.js`) | `funcionesMapa.isMapInitialized()` | 50×100ms = 5s | la limpieza se hace igualmente |
