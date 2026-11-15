@@ -3726,7 +3726,6 @@
         try {
             // Pasar referencia al stateManager para conexión directa
             await globalThis.mensajeria.inicializarMensajeria({
-                tipo: 'padre',
                 id: 'padre',
                 stateManager: globalThis.__vv_stateManager  // Conexión directa con state-manager
             });

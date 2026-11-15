@@ -3698,6 +3698,7 @@ La comunicación entre `codigo-padre.html` y todos sus iframes usa la API nativa
 
 | Función | Descripción |
 |---------|-------------|
+| `inicializarMensajeria({ id, stateManager? })` | Da nombre al frame (`componenteId`, el `origen` de lo que envía), instala el único listener de `message` y expone la API en `globalThis.mensajeria`. No espera a nada asíncrono —ni red ni temporizadores—, y de eso dependen hijo2 y hijo4, que registran su `DOMContentLoaded` después de esperarla (§36.5, punto 9) |
 | `enviarMensaje({ tipo, datos?, destino })` | Envío estándar — solo acepta formato objeto, sin formato posicional (ver nota más abajo). `destino` es obligatorio: `'padre'`, el nombre de un iframe registrado, o `'broadcast'` para todos los del propio frame; sin él (o con cualquier otro valor) no se envía. Devuelve `Promise<boolean>` — `false` si `tipo` falta, si no hay `destino`, o si el destino no existe; nunca lanza de forma síncrona |
 | `enviarMensajeConConfirmacion(tipoOrMensaje, datos?, opciones?)` | Envío con espera de `SISTEMA.CONFIRMACION`; a diferencia de `enviarMensaje`, sigue aceptando formato dual — objeto `({tipo, datos, destino, ...})` o posicional `(tipo, datos, opciones)` — implementación independiente, no delega en `enviarMensaje`; timeout configurable; añade campo `id` al mensaje para rastrear la confirmación |
 | `registrarControlador(tipo, handler, opciones={})` | Registra un handler para un tipo de mensaje entrante; delega al state-manager si está disponible, o cae en `__vv_manejadoresLocales` |
@@ -4919,7 +4920,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First + LRU-100); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-cbcc1ab1969a'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-afe8dba24f08'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -4941,7 +4942,7 @@ Al cargar el padre, por orden de ejecución:
 1. Módulos `<script type="module">` se evalúan asíncronamente
 2. `js/mensajeria.js` se inicializa → expone `globalThis.mensajeria` → dispara CustomEvent **`mensajeriaReady`**
 3. `js/app.js` escucha `mensajeriaReady` → llama `_registrarHandlersModo()` (registra CAMBIO_MODO_ENTENDIDO/EFECTUADO)
-4. Script 1 llama `globalThis.mensajeria.inicializarMensajeria({ tipo:'padre', id:'padre', stateManager })` → dispara CustomEvent **`mensajeriaReady`** (ya emitido por mensajeria.js)
+4. Script 1 llama `globalThis.mensajeria.inicializarMensajeria({ id:'padre', stateManager })` → dispara CustomEvent **`mensajeriaReady`** (ya emitido por mensajeria.js)
 5. Scripts llaman `registrarControladoresDatos()` desde `controladores-padre.js`
 6. Los iframes hijo se cargan (vía `ejecutarInicializacionAutomatica` o restauración)
 
@@ -9122,7 +9123,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-cbcc1ab1969a';
+const CACHE_VERSION = 'v-afe8dba24f08';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11003,7 +11004,7 @@ Nota de arquitectura: el audio está centralizado en el padre; `audio-hijo3.html
 
 ~400 ms  Script 1 de codigo-padre.html ejecuta:
          await globalThis.mensajeria.inicializarMensajeria({
-             tipo: 'padre', id: 'padre',
+             id: 'padre',
              stateManager: globalThis.__vv_stateManager
          })
          → Registra globalThis.addEventListener('message', manejarMensajeEntrante)
@@ -12540,7 +12541,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-cbcc1ab1969a';
+const CACHE_VERSION = 'v-afe8dba24f08';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -13544,6 +13545,7 @@ Para cada constante definida en `js/constants.js` dentro de `TIPOS_MENSAJE`:
 6. **Cada frame inicializa su bus antes de su primer envío.** `globalThis.mensajeria` existe desde que se importa `js/mensajeria.js`, pero el nombre del frame (`componenteId`) solo existe cuando termina `inicializarMensajeria`: un envío en ese hueco sale sin nombre y el receptor lo descarta. En los once frames se localiza la línea de `inicializarMensajeria` y se sigue cada envío escrito antes de ella hasta saber cuándo se ejecuta; y se mide en ejecución: cada frame apunta cuándo queda inicializado y ningún mensaje suyo llega antes.
 7. **Registro antes de `src`.** Todo contenedor —el padre, selección, hijo4 y hijo6— llama a `registrarIframe` antes de asignar `src`: un iframe que empieza a hablar sin estar registrado es descartado por su contenedor.
 8. **Llamadas vacías.** Ningún mensaje del arranque se envía a un frame que todavía no tiene handler para ese tipo; la señal de que lo tiene es el handshake `HIJO_PREPARADO → PADRE_DATOS → HIJO_LISTO`. Un envío que el bus descarta por destino desconocido, por falta de `origen` o por falta de handler es una llamada vacía aunque no dé ningún error.
+9. **Lo que se registra después de un `await` de nivel superior.** Un módulo con `await` de nivel superior deja que el documento siga mientras espera: `DOMContentLoaded` y el `load` del iframe pueden pasar durante ese `await`. Un `addEventListener('DOMContentLoaded', …)` escrito después de él solo llega a registrarse a tiempo si lo que el `await` espera se resuelve sin salir a la red ni a un temporizador; si no, el evento ya ha pasado y el listener no corre nunca, sin ningún error. En los once frames se localiza cada `await` de nivel superior y cada listener de `DOMContentLoaded` o `load` registrado después, y se anota de qué depende: `inicializarMensajeria` (`js/mensajeria.js`) no espera a nada asíncrono, y de eso dependen hijo2 y hijo4, que registran así los handlers de sus botones (§8.1). Un cambio que haga esperar a ese `await` —al backend, a una configuración remota— se comprueba en esos frames antes de darlo por bueno.
 
 ---
 

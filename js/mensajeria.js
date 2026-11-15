@@ -109,10 +109,14 @@ const HEARTBEAT_LOG_INTERVAL_MS = 300000;
 /**
  * Inicializa el sistema de mensajería
  * @param {Object} opciones - Opciones de configuración
- * @param {string} opciones.tipo - 'padre' o 'hijo'
  * @param {string} [opciones.id] - ID del componente
  * @param {Object} [opciones.stateManager] - Referencia al state-manager
  * @returns {Promise<boolean>} True si se inicializó correctamente
+ *
+ * No espera a nada asíncrono —ni red ni temporizadores—, y así tiene que seguir: hijo2 y hijo4 registran su
+ * `DOMContentLoaded` después de `await bus.inicializarMensajeria(...)`, y llegan a tiempo porque este `await` se resuelve
+ * sin salir del módulo. Si esta función esperara a la red, ese evento pasaría antes y los dos se quedarían sin los handlers
+ * de sus botones, sin ningún error (guía §36.5, punto 9).
  */
 export async function inicializarMensajeria(opciones = {}) {
     if (inicializado) {

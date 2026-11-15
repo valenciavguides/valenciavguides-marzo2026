@@ -676,7 +676,10 @@
         }, DURACION_TOTAL_MS + 100);
     }
 
-    // Asegura que el script se ejecute una vez que el DOM esté completamente cargado.
+    // Los handlers de este frame, al leerse el documento. El listener se registra después del
+    // `await bus.inicializarMensajeria(...)` de arriba, y llega a tiempo porque esa función no espera a nada asíncrono
+    // (js/mensajeria.js); con un `await` que esperara a la red, DOMContentLoaded pasaría antes y no se registraría ningún
+    // handler (por eso los efectos de sonido no se esperan, arriba; guía §36.5, punto 9).
     document.addEventListener("DOMContentLoaded", async function() {
 
         // Asignar los elementos del DOM a las variables globales
