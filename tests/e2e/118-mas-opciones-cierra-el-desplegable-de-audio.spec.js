@@ -46,7 +46,10 @@ test.describe('CM — «Más opciones» cierra el desplegable de audio del padre
     await gotoAndWaitForFase1(page);
     await cargarHijosDelPadre(page);
     await page.waitForFunction(() => !!globalThis.estadoPadre?.hijosPreparados?.has('hijo1-opciones'), null, { timeout: 60_000 });
-    await page.waitForFunction(() => !!document.getElementById('hijo1-opciones')?.contentDocument?.getElementById('mas-opciones'), null, { timeout: 20_000 });
+    // El botón está en el HTML desde el principio, pero su handler lo pone la confirmación del padre
+    // (PADRE_CONFIRMA_HIJO_LISTO → inicializarLogicaMenu de hijo1), que llega después de HIJO_PREPARADO: se espera al
+    // handler, como el spec 76. Un clic antes de él no hace nada y no sale ningún UI.CLOSE_MENUS.
+    await page.waitForFunction(() => typeof document.getElementById('hijo1-opciones')?.contentDocument?.getElementById('mas-opciones')?.onclick === 'function', null, { timeout: 20_000 });
     // El desplegable de audio abierto: es lo que «Más opciones» tiene que cerrar.
     await page.evaluate(() => document.getElementById('audio-control-overlay').classList.add('open'));
   });
