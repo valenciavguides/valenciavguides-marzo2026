@@ -8804,6 +8804,15 @@ await _comprobarReanudacionAventura(logPrefix);
                     await enviarMensaje_S2({ tipo: TIPOS_MENSAJE.AVENTURA.INICIADA, destino: 'hijo1-opciones', datos: { tiempoEstimado: snap.tiempoRestante, pausado: false, timestamp: Date.now() } });
                     logger.info(`[PADRE][SNAPSHOT] ✅ Temporizador restaurado para hijo1: ${snap.tiempoRestante}s`);
                 }
+                if (hijoId === 'hijo2') {
+                    // El hijo2 recargado empieza de cero: lo que le contó del rango al padre el anterior ya no vale. Se olvida
+                    // antes de devolverle su elemento, y la lectura siguiente decide (spec 186). Son suyas las cuatro pantallas
+                    // de franja; la del bloqueo de los 5 km y la de precisión no, y se quedan como están.
+                    if (typeof globalThis._ocultarPantallasDistanciaDelElemento === 'function') globalThis._ocultarPantallasDistanciaDelElemento();
+                    else logger.error('[PADRE][SNAPSHOT] _ocultarPantallasDistanciaDelElemento (Script 1) no está: las pantallas de franja de hijo2 se quedan');
+                    await _olvidarFueraDeRangoDeHijo2('[PADRE][SNAPSHOT]');
+                    logger.info('[PADRE][SNAPSHOT] ✅ Fuera de rango de hijo2 olvidado: el hijo2 recargado empieza de cero');
+                }
                 if (hijoId === 'hijo2' && snap.paradaActual) {
                     // Un solo camino (paso 7 de la lavadora): pasa por despacharLocal,
                     // igual que cualquier otro cambio de parada real, para heredar lo que
@@ -10200,6 +10209,27 @@ await _comprobarReanudacionAventura(logPrefix);
             }
         }
 
+        // Lo que el padre apunta del fuera de rango que le cuenta hijo2 —estado.usuarioFueraRango, y el audio, el botón de
+        // retos y «avanzar», que dependen de él— vuelve a «dentro». Lo hacen la vuelta dentro de rango (GPS.DENTRO_DE_RANGO) y
+        // la recarga de hijo2 por el supervisor (_vv_afterHijoListo): el hijo2 nuevo empieza de cero, y no avisaría de volver
+        // a un rango del que no ha visto salir (spec 186). No se reconfigura nada desde cero: cada botón lo decide un solo sitio
+        // (_sincronizarRetoBtn, _sincronizarAvanzar) mirando el estado que ya hay, con el audio terminado y el elemento
+        // completado incluidos.
+        async function _olvidarFueraDeRangoDeHijo2(logPrefix) {
+            try {
+                estado.usuarioFueraRango = { activo: false };
+                actualizarEstadoControlesAudioPadre();
+                await _sincronizarRetoBtn(logPrefix);
+            } catch (error) {
+                (globalThis.logger || console).warn(`${logPrefix} Error sincronizando audio/retosBtn al olvidar el fuera de rango:`, error);
+            }
+            try {
+                await _sincronizarAvanzar(logPrefix);
+            } catch (error) {
+                (globalThis.logger || console).warn(`${logPrefix} Error sincronizando btnAvanzar al olvidar el fuera de rango:`, error);
+            }
+        }
+
         async function _hdl_NAVEGACION_GPS_DENTRO_DE_RANGO(mensaje) {
             const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[GPS.DENTRO_DE_RANGO][${mensaje?.origen || 'desconocido'}]`;
             try {
@@ -10208,24 +10238,9 @@ await _comprobarReanudacionAventura(logPrefix);
                 (globalThis.logger || console).error(`${logPrefix} Error ocultando pantallas de distancia:`, error);
             }
 
-            // Contrapartida de USUARIO_FUERA_RANGO: limpiar el flag y dejar el audio, el botón de
-            // retos y «avanzar» como les toca AHORA. hijo2 manda este aviso en cada vuelta dentro de
-            // rango, también cuando la gracia no llegó a agotarse y aquí no se había apagado nada: por
-            // eso no se reconfigura nada desde cero — cada botón lo decide un solo sitio
-            // (_sincronizarRetoBtn, _sincronizarAvanzar) mirando el estado que ya hay, con el audio
-            // terminado y el elemento completado incluidos.
-            try {
-                estado.usuarioFueraRango = { activo: false };
-                actualizarEstadoControlesAudioPadre();
-                await _sincronizarRetoBtn(logPrefix);
-            } catch (error) {
-                (globalThis.logger || console).warn(`${logPrefix} Error sincronizando audio/retosBtn al volver dentro de rango:`, error);
-            }
-            try {
-                await _sincronizarAvanzar(logPrefix);
-            } catch (error) {
-                (globalThis.logger || console).warn(`${logPrefix} Error sincronizando btnAvanzar al volver dentro de rango:`, error);
-            }
+            // Contrapartida de USUARIO_FUERA_RANGO: hijo2 manda este aviso en cada vuelta dentro de rango, también cuando la
+            // gracia no llegó a agotarse y aquí no se había apagado nada.
+            await _olvidarFueraDeRangoDeHijo2(logPrefix);
         }
 
         function _regCtrl_GPS(TIPOS_MENSAJE) {

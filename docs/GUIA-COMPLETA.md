@@ -539,7 +539,7 @@ El bus supervisa y recarga a **todos los hijos por igual**: ninguno está exento
 | Iframe | Qué se le devuelve tras recargar |
 |--------|----------------------------------|
 | `hijo1-opciones` | `AVENTURA.INICIADA` con el tiempo restante (`estado.tiempoRestante`) |
-| `hijo2` | `NAVEGACION.CAMBIO_PARADA` (por `despacharLocal`) con `paradaId` = la parada actual |
+| `hijo2` | Primero, el padre olvida el fuera de rango que le contó el hijo2 anterior (`estado.usuarioFueraRango` y las cuatro pantallas de franja, `_olvidarFueraDeRangoDeHijo2`); luego, `NAVEGACION.CAMBIO_PARADA` (por `despacharLocal`) con `paradaId` = la parada actual |
 | `hijo3` | `AUDIO.REPRODUCIR_REQUEST` con el audio en curso. Aparte, en cualquier modo y también en su primera carga, el estado de sus dos controles: el botón de retos (`_sincronizarRetoBtn`, §7.4) y la barra de progreso (`_reenviarProgressBarAHijo3`) |
 | `hijo4` | `RETO.MOSTRAR` con el reto que está a la vista; si no hay ninguno abierto, nada |
 | `seleccion`, `hijo5`, `hijo6-chat` | Nada: vuelven a su primera pantalla (la selección a P1) |
@@ -4919,7 +4919,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First + LRU-100); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-b8eac61d482b'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-cbcc1ab1969a'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8073,6 +8073,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `183-los-numeros-del-gps-salen-de-una-tabla.spec.js` | 2 | Los números del GPS salen de `CONFIG.GPS` (§ «Configuración del GPS»), medidos por el camino real (lecturas por el mapa que juzga hijo2) a un metro de cada frontera: la franja que hijo2 le cuenta al padre al salir de una parada es «fuera» a 49 m, «desviado» a 51 y a 149, «lejos» a 151 y a 1999, y «perdido» a 2001, cada distancia en una salida nueva (BF-1); a 16 m no hay llegada y a 14, con dos lecturas de cuatro, sí (BF-2). Mide la tabla y no una copia: con `LEJOS_M` en 160, cae BF-1. |
 | `184-la-franja-la-decide-hijo2.spec.js` | 3 | La franja de distancia la decide hijo2 y el padre enseña su pantalla (§31.4): con una distancia de 100 m y la franja «lejos», la pantalla de «lejos» (FR-1); de control, con 100 m y «desviado», la de «desviado» (FR-2); y por el camino real, a 151 m de la parada, la de «lejos» (FR-3). Con la cascada del padre por distancia cae FR-1. |
 | `185-la-precision-la-decide-el-mapa.spec.js` | 5 | Si una lectura es fiable lo decide el mapa (§31.4): con ±80 m le manda a hijo2 `fiable: false`, y con ±5 m, `fiable: true` (PM-1); con la señal mala sale el aviso de precisión y el `ACTUALIZAR_ESTADO` del reto, que no trae lectura, no lo quita (PM-2), ni hace que hijo2 saque una franja de la distancia de la lectura mala, a 100 m (PM-3); de control, la primera lectura fiable quita el aviso (PM-4); y ningún mensaje de hijo2 al padre habla de la precisión (PM-5). Con hijo2 sin su comprobación de `fiable`, cae PM-3. |
+| `186-al-recargarse-hijo2-el-padre-olvida-su-fuera-de-rango.spec.js` | 2 | Al recargarse hijo2 por el supervisor (su documento pasa a `about:blank`, como en el 125), el padre olvida el fuera de rango que le contó el hijo2 anterior: con el usuario a 100 m deja de apuntar «fuera» y de enseñar «desviado», y con el usuario dentro sigue así (RH-1); de control, si sigue fuera, el hijo2 recargado se lo vuelve a contar y su pantalla vuelve (RH-2). Con el padre sin olvidarlo, cae RH-1. |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8603,7 +8604,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 179 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 180 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9121,7 +9122,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-b8eac61d482b';
+const CACHE_VERSION = 'v-cbcc1ab1969a';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12058,13 +12059,15 @@ _hdl_SISTEMA_HIJO_LISTO(mensaje)     [codigo-padre.html Script 1]
 | Hijo | Mensaje enviado | Condición |
 |---|---|---|
 | `hijo1` | `AVENTURA.INICIADA { tiempoEstimado: tiempoRestante, pausado: false }` | `tiempoRestante !== undefined` y modo aventura |
-| `hijo2` | `despacharLocal(NAVEGACION.CAMBIO_PARADA { paradaId: snap.paradaActual })` en el padre, no un envío a hijo2: pasa por `_hdl_NAVEGACION_CAMBIO_PARADA`, que avisa a hijo2 | `paradaActual` definida y modo aventura |
+| `hijo2` | Primero olvida el fuera de rango que le contó el hijo2 anterior —`_olvidarFueraDeRangoDeHijo2`: `estado.usuarioFueraRango` a `{ activo: false }`, y el audio, el botón de retos y «avanzar» resincronizados— y quita las cuatro pantallas de franja (`_ocultarPantallasDistanciaDelElemento`); luego `despacharLocal(NAVEGACION.CAMBIO_PARADA { paradaId: snap.paradaActual })` en el padre, no un envío a hijo2: pasa por `_hdl_NAVEGACION_CAMBIO_PARADA`, que avisa a hijo2 | modo aventura (el `CAMBIO_PARADA`, con `paradaActual` definida) |
 | `hijo3` | `AUDIO.REPRODUCIR_REQUEST { audioId, audioData, contexto, autoplay }` | `audioActual !== null` y modo aventura |
 | `hijo4` | `RETO.MOSTRAR { retoId, contexto, retosArray, idioma }` | `retoActual !== null` y modo aventura |
 
 Si el modo no es aventura al momento del reload, el snapshot se descarta sin enviar nada (en modo CASA no hay estado que restaurar).
 
 **Los dos controles de hijo3 no salen del snapshot.** hijo3 nace con el botón de retos y la barra de progreso apagados, así que en cada `HIJO_LISTO` suyo —el primero y los de cada recarga, en cualquier modo— el padre le manda el estado que les toca en ese momento, preguntando al sitio que decide cada uno: `_sincronizarRetoBtn()` (§7.4) y `_reenviarProgressBarAHijo3()`. La barra la decide `actualizarEstadoControlesAudioPadre()`, que avisa a hijo3 solo cuando el estado cambia respecto al último mandado y solo si hijo3 figura en `estado.hijosInicializados`; `_reenviarProgressBarAHijo3()` olvida lo último mandado y la llama. Cubierto por `tests/e2e/125-un-hijo-recargado-queda-como-estaba.spec.js` (HR-1 a HR-4).
+
+**El fuera de rango de hijo2 no sobrevive a su recarga.** Lo decide hijo2 y se lo cuenta al padre (§31.4); el hijo2 recargado empieza de cero, y solo avisa de volver dentro de rango (`GPS.DENTRO_DE_RANGO`) si él mismo vio la salida. Por eso el padre lo olvida al recibirlo, antes de devolverle su elemento, con la misma función que atiende `GPS.DENTRO_DE_RANGO` (`_olvidarFueraDeRangoDeHijo2`), y la lectura siguiente decide: si el usuario sigue fuera, el hijo2 nuevo se lo vuelve a contar y su pantalla vuelve. La pantalla del bloqueo de los 5 km y la de precisión no son de hijo2, y se quedan como están. Cubierto por `tests/e2e/186-al-recargarse-hijo2-el-padre-olvida-su-fuera-de-rango.spec.js` (RH-1 y RH-2).
 
 #### `NAVEGACION.CAMBIO_PARADA` de restauración es una reconfirmación, no un cambio real
 
@@ -12537,7 +12540,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-b8eac61d482b';
+const CACHE_VERSION = 'v-cbcc1ab1969a';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14321,28 +14324,28 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `TIPOS_MENSAJE` | módulo 1 (L3756) | clásico 7, clásico 8, módulo 2 | función/objeto |
 | `toggleRotationMessage` | módulo 1 (L3917) | clásico 8, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2791) | módulo 2 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L13258) | clásico 12 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9602) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12269) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10792) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L13240) | clásico 7 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12352) | clásico 8 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11341) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11981) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12457) | clásico 8 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9541) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10676) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10811) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10738) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10700) | módulo 1 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L13273) | clásico 12 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9611) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12284) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10807) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L13255) | clásico 7 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12367) | clásico 8 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11356) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11996) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12472) | clásico 8 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9550) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10691) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10826) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10753) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10715) | módulo 1 | función/objeto |
 | `_vv_afterHijoListo` | módulo 2 (L8792) | módulo 1 | función/objeto |
-| `actualizarEstadoControlesAudioPadre` | módulo 2 (L9536) | módulo 1 | función/objeto |
-| `AVENTURA_PARADAS` | módulo 2 (L8924) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8965) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L12194) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9414) | módulo 1 | función/objeto |
-| `solicitarAudioAHijo3` | módulo 2 (L9406) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L13274) | módulo 2 | función/objeto |
+| `actualizarEstadoControlesAudioPadre` | módulo 2 (L9545) | módulo 1 | función/objeto |
+| `AVENTURA_PARADAS` | módulo 2 (L8933) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8974) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L12209) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9423) | módulo 1 | función/objeto |
+| `solicitarAudioAHijo3` | módulo 2 (L9415) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L13289) | módulo 2 | función/objeto |
 
 </details>
 
