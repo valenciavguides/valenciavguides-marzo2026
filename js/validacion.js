@@ -2,12 +2,7 @@
  * @fileoverview Sistema de validación para ValenciaVGuides
  * @version 3.0.0
  *
- * Solo validarCoordenadas() tiene caller real hoy (funciones-mapa.js). El resto de esta
- * librería (validarDato/validarMensaje/validarParada/validarSchema/sanitizarString/
- * sanitizarObjeto/registrarValidador, con soporte de tipos, sanitización XSS y schemas)
- * se retiró en la auditoría de 2026-08-03: 0 callers en todo el proyecto, solo
- * alcanzable manualmente vía un agregador de debug sin ningún uso en el flujo real de la
- * app. Ver docs/GUIA-COMPLETA.md §26.3 para el detalle verificado.
+ * La validación de coordenadas geográficas, validarCoordenadas(): la usa js/funciones-mapa.js (guía §26.3).
  */
 
 /**

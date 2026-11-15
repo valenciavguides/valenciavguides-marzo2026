@@ -536,10 +536,8 @@
 
     /* ═══════════════════════════════════════════════════════════════════════════════ */
 
-    // estadoRetos (progreso, estadisticas: tiempoPromedio/intentosPromedio/
-    // aciertosConsecutivos) retirado entero: ningún campo tenía lector real, ni
-    // aquí ni en el padre — decisión explícita del usuario, "no necesito
-    // estadísticas de ningún tipo en esta PWA".
+    // Este frame no guarda estadísticas de los retos (tiempos, intentos, aciertos): decisión del usuario, «no necesito
+    // estadísticas de ningún tipo en esta PWA».
 
     // Duración de la animación de fuegos artificiales
     const DURACION_TOTAL_MS = 3000;
@@ -1355,7 +1353,7 @@
                     // Validación explícita antes de enviar
                     const destinoEntendido = 'padre';
                     const tipoEntendido = TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO;
-                    // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajería (GUIA-COMPLETA.md §26.8).
+                    // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajeria (GUIA-COMPLETA.md §26.8).
 
                     // DEBUG: Console.log directo para diagnóstico (bypass suppress-warnings)
                     if (!tipoEntendido) {

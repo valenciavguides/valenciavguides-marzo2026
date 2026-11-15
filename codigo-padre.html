@@ -1943,7 +1943,7 @@
         }
 
         globalThis.mostrarVideoOverlay = function(urlVideo, _titulo = '', mensajeError = null) {
-            // Sin URL (sinContenido): mostrar la ventana flotante principal con mensaje de aviso
+            // Sin URL: la ventana flotante principal, con su aviso
             if (!urlVideo || !urlVideo.trim() || urlVideo === 'undefined' || urlVideo === 'null') {
                 _mostrarVideoSinUrl(mensajeError);
                 return;
@@ -3428,9 +3428,8 @@
                     document.body.appendChild(_brujulaModoDiv);
 
                     // Initialize map service - wait for funciones-mapa to be available
-                    // Bounded via retryUntilAvailable() (js/utils.js) — antes era un
-                    // setTimeout(tryInit,200) autoreprogramado sin límite, hallazgo de
-                    // la auditoría 2026-08-15 (ver docs/GUIA-COMPLETA.md §11, "Patrón retryUntilAvailable()").
+                    // Con límite, por retryUntilAvailable() (js/utils.js; guía §11, «Patrón retryUntilAvailable()»): una espera
+                    // que se reprograma sola sin límite no se rinde nunca.
                     const initializeMapService = () => {
                         retryUntilAvailable(() => {
                             if (!(globalThis.funcionesMapa && typeof globalThis.funcionesMapa.inicializarServicioMapa === 'function')) return false;
@@ -6625,9 +6624,6 @@
                 // ningun hijo usaba para nada: lo contestaban con otro ACK que el padre no
                 // escucha. Un solo acuse, el del bus (§3.7 del estudio).
 
-                // NOTA: solicitarManejadoresConRetry eliminado (obsoleto)
-                // El sistema actual usa state-manager centralizado sin necesidad de migración manual
-
                 // Enviar PADRE_DATOS para completar el handshake (sigue siendo necesario)
                 try {
                     const datosPadreDatos = {
@@ -7303,9 +7299,8 @@
         }
 
         // Wait for MapLibre GL to load and initialize map
-        // Bounded via retryUntilAvailable() (js/utils.js) — antes era un
-        // setTimeout(checkMapLibre,100) autoreprogramado sin límite, hallazgo de
-        // la auditoría 2026-08-15 (ver docs/GUIA-COMPLETA.md §11, "Patrón retryUntilAvailable()").
+        // Con límite, por retryUntilAvailable() (js/utils.js; guía §11, «Patrón retryUntilAvailable()»): una espera que se
+        // reprograma sola sin límite no se rinde nunca.
         function waitForMapLibreAndInitialize() {
             return retryUntilAvailable(
                 () => globalThis.maplibregl !== undefined && !!maplibregl.Map,
@@ -10624,15 +10619,10 @@ await _comprobarReanudacionAventura(logPrefix);
         // ============================================================
         // EL BOTÓN DE RETOS DE HIJO3: UN SOLO SITIO LO DECIDE
         // ============================================================
-        // Lo encendían o apagaban cinco funciones, cada una mirando su parte: la activación del
-        // elemento, el fin del audio, abrir un reto, cerrarlo y salir de rango. La de la
-        // activación (_configurarRetoBtn), que corría también al volver dentro de rango y al
-        // recargarse hijo3, lo apagaba «hasta que termine el audio» sin mirar si ya había
-        // terminado, y ponía a cero el estado del reto. Un audio saltado no tiene fin que
-        // esperar: en los idiomas sin audio grabado el botón no volvía a encenderse y la parada
-        // quedaba bloqueada (docs/estudio-caminos.md, K-82; lo fija el spec 122).
-        //
-        // Ahora todas preguntan aquí, y aquí se miran TODAS las variables a la vez:
+        // Todos los sitios que tocan este botón preguntan aquí, y aquí se miran TODAS las variables a la vez. Con la
+        // decisión repartida, cada sitio miraría solo su parte, y apagar el botón «hasta que termine el audio» sin mirar si ya
+        // terminó dejaría bloqueada la parada: un audio saltado no tiene fin que esperar, y en los idiomas sin audio grabado
+        // lo están todos (lo fija el spec 122). Las variables:
         //   · si el elemento tiene reto;
         //   · si hay un reto abierto ahora mismo (hijo4 a la vista);
         //   · el modo;
@@ -12740,9 +12730,8 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         (globalThis.logger || console).info(`${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'} Esperando inicialización del mapa...`);
 
         // Esperar a que el mapa esté realmente inicializado antes de invalidar tamaño
-        // Bounded via retryUntilAvailable() (js/utils.js) — antes era
-        // checkMap()/setTimeout(checkMap,100) autoreprogramado sin límite, hallazgo
-        // de la auditoría 2026-08-15 (ver docs/GUIA-COMPLETA.md §11, "Patrón retryUntilAvailable()").
+        // Con límite, por retryUntilAvailable() (js/utils.js; guía §11, «Patrón retryUntilAvailable()»): una espera que se
+        // reprograma sola sin límite no se rinde nunca.
         const esperarMapaListo = () => {
             return globalThis.retryUntilAvailable(
                 () => !!(globalThis.funcionesMapa && typeof globalThis.funcionesMapa.isMapInitialized === 'function' && globalThis.funcionesMapa.isMapInitialized()),

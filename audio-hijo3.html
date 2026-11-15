@@ -359,8 +359,7 @@
         }
         globalThis._guardarAudioEnCache = _guardarAudioEnCache;
 
-        // Función getter: array derivado de la caché acotada (mismo contrato que antes,
-        // .find(a => a.id === audioId), para no tocar los call-sites existentes)
+        // Los audios de la caché acotada, como array: quien los busca usa .find(a => a.id === audioId).
         function obtenerAudioFiles() {
             return Array.from(globalThis.__vv_audioCache.values());
         }
@@ -368,20 +367,8 @@
         // Exponer función globalmente
         globalThis.obtenerAudioFiles = obtenerAudioFiles;
 
-        /* ═══════════════════════════════════════════════════════════════════════════════
-         * ██ BACKUP: Array de audios original - COMENTADO PARA USAR DATOS CENTRALIZADOS
-         * ██ Descomentar solo si falla el flujo centralizado y necesitamos fallback
-         * ═══════════════════════════════════════════════════════════════════════════════
-
-        // Array de audios correspondientes a las paradas y tramos del recorrido
-        // Usando P- para paradas y TR- para tramos, coincidiendo con los IDs del hijo 2
-        /*
-        const audioFiles_BACKUP = [
-        ═══════════════════════════════════════════════════════════════════════════════ */
-
-        // ✅ Exponer función getter globalmente (sustituye la exposición directa del array)
-        // La línea original era: try { globalThis.__vv_audioFiles = audioFiles; } catch (e) { /* ignore */ }
-        // Ahora los audios llegan desde el padre via AUDIO.REPRODUCIR_REQUEST (campo audioData), resuelto por parada
+        // Los audios llegan del padre en AUDIO.REPRODUCIR_REQUEST (con su audioData, resuelto por parada): este frame no
+        // tiene tabla propia.
     </script>
 
     <div class="audio-player-controls">
@@ -1200,16 +1187,10 @@
 
                 const resultado = await cargarYReproducirAudio(audioId, !!autoplay);
 
-                // Un solo camino (paso 8.9 de la lavadora): antes se mandaba ADEMAS un
-                // AUDIO.REPRODUCIR_RESPONSE explicito a 'padre' con este mismo contenido. El
-                // handler que lo recibia (_hdl_AUDIO_REPRODUCIR_RESPONSE) ya no escribe ningun
-                // estado —solo registra el evento—, asi que ese segundo envio no tenia
-                // consumidor real: toda la informacion que el padre necesita ya viaja en el
-                // valor de retorno, que la mensajeria reenvia como acuse
-                // (enviarMensajeConConfirmacion) sea cual sea ese valor, incluido `undefined` —
-                // no hace falta "devolver algo" para que el acuse salga. Sin este return, eso si,
-                // el padre no distinguiria "hijo3 no contesta" de "hijo3 contesta que fallo", y
-                // _enviarAudioRequestConReintento() agotaria sus reintentos en balde.
+                // La respuesta al padre es este valor de retorno: el bus lo devuelve como acuse (enviarMensajeConConfirmacion)
+                // sea cual sea, incluido `undefined`, y lleva todo lo que el padre necesita; no hay otro mensaje de vuelta. Sin
+                // este return, el padre no distinguiría «hijo3 no contesta» de «hijo3 contesta que falló», y
+                // _enviarAudioRequestConReintento() agotaría sus reintentos en balde.
                 return {
                     audioId,
                     exito: resultado.exito === true,
@@ -1218,8 +1199,7 @@
                 };
             } catch (error) {
                 logger.error(`[hijo3] Error procesando REPRODUCIR_REQUEST:`, error);
-                // Mismo motivo que en la rama de exito: el acuse ya lleva `exito:false` y el
-                // mensaje de error, sin necesidad de un AUDIO.REPRODUCIR_RESPONSE aparte.
+                // Como en la rama de éxito, la respuesta es el valor de retorno: el acuse lleva `exito: false` y el error.
                 return {
                     audioId,
                     exito: false,
@@ -1254,7 +1234,7 @@
                 // Validación explícita antes de enviar
                 const destinoEntendido = 'padre';
                 const tipoEntendido = TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO;
-                // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajería (GUIA-COMPLETA.md §26.8).
+                // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajeria (GUIA-COMPLETA.md §26.8).
 
                 // DEBUG: Console.log directo para diagnóstico (bypass suppress-warnings)
                 if (!tipoEntendido) {
@@ -1289,7 +1269,7 @@
                     audioPlayer.currentTime = 0;
                 }
                 currentAudioId = null;
-                // Fix: updateProgressBar no existe, usar DOM directo
+                // La barra de progreso, a cero
                 const progressBar = document.getElementById('progressBar');
                 const progressContainer = document.getElementById('progressContainer');
                 if (progressBar) progressBar.style.width = '0%';

@@ -1150,9 +1150,6 @@ try {
         }
     });
 
-    // NOTA: Controlador SISTEMA.PADRE_PIDE_MANEJADORES eliminado (obsoleto).
-    // El sistema actual usa state-manager centralizado sin necesidad de migración manual.
-
     /**
      * Controlador: SISTEMA.PADRE_CONFIRMA_HIJO_LISTO
      * Descripción: Recibe confirmación del padre de que los controladores están listos
@@ -1250,7 +1247,7 @@ try {
             // Validación explícita antes de enviar
             const destinoEntendido = 'padre';
             const tipoEntendido = TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO;
-            // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajería (GUIA-COMPLETA.md §26.8).
+            // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajeria (GUIA-COMPLETA.md §26.8).
 
             // DEBUG: Console.log directo para diagnóstico (bypass suppress-warnings)
             if (!tipoEntendido) {

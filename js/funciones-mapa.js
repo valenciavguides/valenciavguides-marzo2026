@@ -85,23 +85,9 @@ function calcularToleranciaGPS(elemento) {
     // Paradas e inicios: el MISMO radio que usa _detectarLlegadaParada() en hijo2
     // (CONFIG.GPS.RADIO_LLEGADA_M). Los dos sensores de llegada tienen que medir lo mismo.
     //
-    // POR QUÉ CAMBIÓ
-    //
-    // Aquí había 50 m fijos desde el commit inicial del proyecto. Mientras el sensor de este
-    // módulo estuvo muerto —se autoenviaba LLEGADA_DETECTADA a resolverIdPadre(), un destino
-    // que enviarMensaje() nunca encuentra entre los iframes registrados, así que el mensaje se
-    // descartaba en silencio—
-    // quien decidía la llegada a una parada era hijo2, con su radio de 15 m. Al revivirlo
-    // (6b219a3) empezó a disparar de verdad y, como 50 > 15, pasó a ganar siempre: el radio
-    // efectivo de una parada cambió de 15 a 50 m sin que nadie tocara ningún umbral. Cuatro
-    // días después se afinaba el de hijo2 de 10 a 15 m "porque 10 m resultaba demasiado
-    // estricto en campo" (bfe357f) — sobre un sensor que ya no decidía nada. Reportado en uso
-    // real (una parada dada por alcanzada a 50 m) y reproducido midiendo: llega a 49 m, no
-    // llega a 52 m.
-    //
-    // El suelo de 50 m de los TRAMOS ya se bajó a 35 m por este mismo motivo, demasiado
-    // permisivo, en d96f44c; su comentario decía que ese 50 era "el mismo criterio que la
-    // tolerancia fija de parada". Se bajó la copia y se dejó el original: esto lo termina.
+    // Con dos sensores de llegada y dos radios, manda siempre el más permisivo, y el radio de una parada deja de ser el
+    // decidido sin que nadie toque ningún umbral (medido en uso real: una parada dada por alcanzada a 50 m). Por eso los dos
+    // leen el mismo número.
     if (elemento.tipo !== 'tramo') {
         logger.debug(`📏 Tolerancia GPS para parada "${elemento.id}": ${radioLlegada()}m`);
         return CONFIG.GPS.RADIO_LLEGADA_M;
@@ -2511,10 +2497,6 @@ try {
 } catch (error) {
     logger.error('Error al registrar manejadores de mensajes del mapa:', error);
 }
-
-// Integration tests removed from production code (was: probarFlujosError)
-
-// Llamar pruebas en inicialización si está en entorno de prueba
 
 /**
  * Clean unused markers and routes after state reconciliation
