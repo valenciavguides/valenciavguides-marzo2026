@@ -79,7 +79,7 @@ viven aquí.
 4. **Parchear con un script escrito en disco**, nunca con `node -e`, heredoc, ni `sed -i "…"` entre
    comillas dobles: el shell se come las barras invertidas y los backticks, y rompe literales y
    comentarios sin que el lint lo vea. El working tree está en CRLF, así que ningún ancla debe
-   cruzar un salto de línea. El script aborta si su ancla no aparece exactamente una vez. Después
+   cruzar un salto de línea. El script aborta si su ancla no aparece exactamente una vez. El fin de un bloque no se ancla a una línea que se repite (una `}`, un `});`, una línea en blanco): se busca desde la línea de inicio, o se toma la primera línea única que lo sigue. Después
    de parchear, comprobar que el texto sobrevivió — no basta con que el script diga que aplicó.
 5. **Mientras corre `npx playwright test`, no lanzar nada más** en el proyecto: ni greps, ni lint,
    ni otra tanda. Para iterar, el spec tocado en `--project=chromium`; la tanda de los cuatro
@@ -108,7 +108,7 @@ viven aquí.
    un extractor devuelven **lo que casa**; que algo no salga puede ser que no esté o que el
    patrón no lo viera, y la salida no distingue las dos. Antes de reportar, clasificar la
    afirmación y aplicar su comprobación: **ausencia** ("no existe", "falta", "no lo llama
-   nadie") → búsqueda desnuda del nombre, sin anclas, en todo el repositorio; **recuento**
+   nadie") → búsqueda desnuda del nombre, sin anclas, sin distinguir mayúsculas (`grep -i`), en todo el repositorio (un trozo en minúscula no casa dentro de un nombre en camelCase: `grep fiable` no ve `avisoNoFiable`); **recuento**
    ("son 19") → el extractor tiene que imprimir lo que dejó **sin casar** dentro de su propia
    entrada, o el recuento no se reporta; **ejecución** ("lanza", "no se dispara", "está roto")
    → ejecutarlo o leer las líneas exactas, nunca deducirlo de la salida de otra herramienta.

@@ -13426,7 +13426,7 @@ Esto no es un paso más del protocolo — es lo que se recorre en la cabeza, en 
 
 | Si la frase que voy a escribir es del tipo… | La comprobación obligatoria | Cómo falla sin la comprobación |
 |---|---|---|
-| **Ausencia** — "no existe", "nadie lo llama", "está muerto" | Búsqueda del identificador **pelado**, sin `(`, sin ancla, en TODO el repositorio — no en el fichero donde se investiga | `grep "registrarHijo("` no ve `mensajeria?.registrarHijo?.(...)` (el `?.` rompe la subcadena) ni `registrarIframe_S1(...)` (el sufijo la rompe igual): una función viva parece muerta |
+| **Ausencia** — "no existe", "nadie lo llama", "está muerto" | Búsqueda del identificador **pelado**, sin `(`, sin ancla y sin distinguir mayúsculas (`grep -i`), en TODO el repositorio — no en el fichero donde se investiga | `grep "registrarHijo("` no ve `mensajeria?.registrarHijo?.(...)` (el `?.` rompe la subcadena) ni `registrarIframe_S1(...)` (el sufijo la rompe igual): una función viva parece muerta. Y un trozo en minúscula no casa dentro de un nombre en camelCase: `grep fiable` no ve `avisoNoFiable` |
 | **Recuento** — "son 19", "hay N entradas" | El extractor imprime lo que quedó **sin casar** dentro de su propia entrada, o el número no se reporta | Una regex que exige coma tras cada clave descarta en silencio la última entrada de un objeto —sin coma final— y da 19 en vez de 20 |
 | **Ejecución** — "lanza", "no se dispara", "está roto" | Ejecutarlo o leer las líneas exactas; nunca inferirlo de la salida de otra herramienta | — |
 | **Esto confirma lo que ya esperaba** | Repetirlo con un **método distinto**, diseñado para tumbarlo, antes de reportarlo. Lo que confirma se comprueba con el mismo esfuerzo que lo que contradice, nunca menos | Un grep que "cuadra" con la expectativa se acepta sin repetir, y el que la contradice sí se investiga: esa asimetría deja pasar justo los errores que dan la razón |
@@ -14038,7 +14038,7 @@ Es la regla del inventario un nivel más arriba, aplicada al instrumento: un `gr
 
 | Clase de afirmación | Por qué no basta el patrón | Qué sí la sostiene |
 |---|---|---|
-| **Ausencia** — «X no existe», «falta Y», «no lo llama nadie» | No casar y no estar son indistinguibles | Una búsqueda **desnuda del nombre**, sin anclas ni contexto, en todo el repositorio |
+| **Ausencia** — «X no existe», «falta Y», «no lo llama nadie» | No casar y no estar son indistinguibles | Una búsqueda **desnuda del nombre**, sin anclas ni contexto y sin distinguir mayúsculas, en todo el repositorio |
 | **Recuento** — «son 19», «hay 5 entradas» | Un elemento perdido da un número plausible, no un error | Que el extractor imprima **lo que quedó sin casar** dentro de su propia entrada. Sin control de residuo, el recuento no se reporta |
 | **Ejecución** — «esto lanza», «nunca se dispara», «está roto» | Es una inferencia de tercer grado sobre una lista ya derivada | Ejecutarlo, o leer las líneas exactas del fichero. Nunca deducirlo de la salida de otra herramienta |
 
