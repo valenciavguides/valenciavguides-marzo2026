@@ -13423,11 +13423,11 @@ Cada cambio de escena se ve como una hoja de papel real girando sobre sí misma,
 
 ## 36. Metodología de auditoría completa
 
-Esta sección define el protocolo estándar para pedir una auditoría exhaustiva del proyecto. Cubre 29 ejes de análisis, cada uno con pasos numerados y formato de reporte estandarizado. Cuando se solicite una auditoría completa, Claude debe recorrer **todos** los ejes en orden, sin omitir ninguno. Los ejes 1-27 se aplican leyendo y midiendo el código y sus instrumentos; el EJE 28 es el recorrido real de la aplicación, de principio a fin, con un espía de mensajes (§36.28), y el EJE 29 mide en ejecución lo que el usuario ve y puede tocar (§36.29). La auditoría inversa recorre el camino contrario, del código a la guía (§36.32).
+Esta sección define el protocolo estándar para pedir una auditoría exhaustiva del proyecto. Cubre 30 ejes de análisis, cada uno con pasos numerados y formato de reporte estandarizado. Cuando se solicite una auditoría completa, Claude debe recorrer **todos** los ejes en orden, sin omitir ninguno. Los ejes 1-27 se aplican leyendo y midiendo el código y sus instrumentos; el EJE 28 es el recorrido real de la aplicación, de principio a fin, con un espía de mensajes (§36.28), el EJE 29 mide en ejecución lo que el usuario ve y puede tocar (§36.29), y el EJE 30 comprueba que cada decisión del usuario se cumple en todos los sitios donde vale (§36.30). La auditoría inversa recorre el camino contrario, del código a la guía (§36.33).
 
 ### 36.0 Antes de afirmar cualquier hallazgo: la comprobación por clase
 
-Esto no es un paso más del protocolo — es lo que se recorre en la cabeza, en segundos, antes de escribir CUALQUIER frase de hallazgo dentro de cualquiera de los 29 ejes o de la pasada inversa. Un `grep`, una regex o un extractor devuelven **lo que casa**; que algo no aparezca en su salida no distingue entre "no está" y "el patrón no lo vio" — y esa distinción es exactamente lo que separa un hallazgo real de uno inventado por la propia herramienta de medir.
+Esto no es un paso más del protocolo — es lo que se recorre en la cabeza, en segundos, antes de escribir CUALQUIER frase de hallazgo dentro de cualquiera de los 30 ejes o de la pasada inversa. Un `grep`, una regex o un extractor devuelven **lo que casa**; que algo no aparezca en su salida no distingue entre "no está" y "el patrón no lo vio" — y esa distinción es exactamente lo que separa un hallazgo real de uno inventado por la propia herramienta de medir.
 
 | Si la frase que voy a escribir es del tipo… | La comprobación obligatoria | Cómo falla sin la comprobación |
 |---|---|---|
@@ -13448,7 +13448,7 @@ Esto no es un paso más del protocolo — es lo que se recorre en la cabeza, en 
 
 **Dos disparadores, no uno:**
 
-- **(a) Cuando se pide** una auditoría completa: se recorren los 29 ejes en orden, después la auditoría inversa (§36.32), y se reporta en el formato de §36.31.
+- **(a) Cuando se pide** una auditoría completa: se recorren los 30 ejes en orden, después la auditoría inversa (§36.33), y se reporta en el formato de §36.32.
 - **(b) Siempre que se termina de construir o arreglar algo, antes de darlo por hecho:** una pasada inversa corta sobre el propio cambio. No hace falta que nadie la pida.
 
 > **Pasada inversa (obligatoria antes de dar por terminado un cambio propio)**
@@ -13463,7 +13463,7 @@ Esto no es un paso más del protocolo — es lo que se recorre en la cabeza, en 
 > 8. **Uso por uso de todo lo que el cambio introduce o deja atrás:** por cada import, desestructuración, asignación a `globalThis` y variable intermedia, se cuentan los usos reales. Un cambio que retira algo casi siempre deja restos: el import que servía a lo retirado, la variable que ya vale una constante, el guard que protegía de un caso que ya no existe.
 > 9. **Orden de arranque** (EJE 5). Si el cambio mueve algo al bus o al arranque —un dato que el bus pone por su cuenta, un registro, un handler nuevo—, se comprueba en los once frames que existe antes de su primer uso, leyendo y midiendo.
 
-**Modalidad ligera (no es auditoría formal):** cuando la petición es una opinión o un vistazo general ("qué opinas", "échale un buen vistazo", "si ves algo que no cuadra apúntalo") sin invocar explícitamente "auditoría completa", no aplica el recorrido obligatorio de los 29 ejes de abajo. Es válido partir del contexto ya acumulado en la sesión (código y documentación ya leídos) en vez de releer todo desde cero — pero cada afirmación concreta que se vaya a reportar como hallazgo, y en particular cualquier cosa citada desde memoria como "pendiente"/"sin arreglar", se verifica puntualmente contra el archivo real antes de darla por cierta (la memoria puede estar desactualizada). Se reporta la opinión más los hallazgos ya verificados, sin implementar nada hasta que el usuario confirme qué quiere tocar. Esta modalidad NO sustituye el protocolo completo de abajo: si el usuario pide auditoría completa o "revisa todo en cada sección", aplica cobertura total de los 29 ejes y la auditoría inversa, nunca una muestra priorizada por riesgo.
+**Modalidad ligera (no es auditoría formal):** cuando la petición es una opinión o un vistazo general ("qué opinas", "échale un buen vistazo", "si ves algo que no cuadra apúntalo") sin invocar explícitamente "auditoría completa", no aplica el recorrido obligatorio de los 30 ejes de abajo. Es válido partir del contexto ya acumulado en la sesión (código y documentación ya leídos) en vez de releer todo desde cero — pero cada afirmación concreta que se vaya a reportar como hallazgo, y en particular cualquier cosa citada desde memoria como "pendiente"/"sin arreglar", se verifica puntualmente contra el archivo real antes de darla por cierta (la memoria puede estar desactualizada). Se reporta la opinión más los hallazgos ya verificados, sin implementar nada hasta que el usuario confirme qué quiere tocar. Esta modalidad NO sustituye el protocolo completo de abajo: si el usuario pide auditoría completa o "revisa todo en cada sección", aplica cobertura total de los 30 ejes y la auditoría inversa, nunca una muestra priorizada por riesgo.
 
 **Preparación antes de empezar (solo para la auditoría completa):**
 
@@ -14102,11 +14102,24 @@ Los ejes 1-28 comprueban que el código hace lo que dice. Este comprueba que lo 
 
 ---
 
-### 36.30 Checklist de cierre pre-producción
+### 36.30 EJE 30 — Cada decisión del usuario, en todos los sitios donde vale
 
-El proyecto se desarrolla actualmente en local, sin el flujo de pago implementado, con la producción como objetivo cercano pero no inmediato. Antes de considerar el proyecto listo para ese lanzamiento, los 29 ejes y la auditoría inversa deben cerrarse con este criterio de aceptación — no basta con "auditoría hecha", hace falta "auditoría en verde":
+Los ejes 1-29 comprueban que el código hace lo que dice y que lo que pinta se ve y se puede tocar. Este comprueba que una decisión del usuario de alcance general —«ningún mapa tiene botones de zoom ni de girar», «los textos del usuario, de usted», «el modo, con `MODOS`»— se cumple en **toda la familia** de sitios a la que se aplica, y no solo en el que la motivó. Una decisión aplicada en dos de tres sitios no rompe ningún test ni contradice la guía: el spec y la guía describen los sitios donde está aplicada, y el que se queda fuera solo aparece buscándolo.
 
-1. **0 hallazgos ❌ CRÍTICO y 0 🕳️ HUÉRFANO sin triar** en los 29 ejes y en la auditoría inversa. Los ⚠️ MEDIO deben estar todos con una decisión explícita (corregido, o aceptado y documentado con motivo).
+1. **El catálogo de decisiones.** Se reúnen las decisiones de alcance general, cada una con su enunciado exacto: las convenciones de `CLAUDE.md` («Convenciones de código»), las frases de la guía que dicen «todos», «ningún», «siempre» o «en los once frames», y las que el usuario da en la conversación. La que da en la conversación se escribe, en el mismo trabajo en que se aplica, donde se vuelve a leer: en «Convenciones de código» de `CLAUDE.md` si es de código, y en la sección de la guía que describe la pieza si es de producto.
+2. **La familia de cada decisión.** Por cada una, la lista de sitios a los que se aplica, sacada del concepto y no del nombre de la pieza que la motivó: «los mapas» son todas las vistas que pintan un mapa, sea cual sea lo que lo dibuja (MapLibre, Leaflet o una imagen); «los textos del usuario» son los de los once frames, también los de `alert()`, `title`, `aria-label` y `placeholder`. El censo de partida son los once frames —padre, selección, hijo1 a hijo6, mapa-completo, puzzle y video-intro— y los `js/` que cargan.
+3. **Quién no la cumple.** Por cada miembro de la familia se comprueba la decisión en ese sitio, uno por uno. Un grep por el nombre de lo decidido devuelve a quien lo tiene, nunca a quien le falta (§36.0, fila «Ausencia»): primero se enumera la familia y después se mira cada miembro. Se reportan los que la cumplen, con el método de cada comprobación, y los que no.
+4. **El spec recorre la familia entera.** El spec de una decisión tiene un caso por miembro, y su control de mutación rompe la decisión en un miembro que no es el original: si solo cae al romper el original, no vigila la familia.
+5. **Una decisión nueva abre el eje.** Al recibir una decisión de alcance general, su familia se enumera y se comprueba antes de dar el cambio por terminado, no en la auditoría siguiente.
+
+**Cómo se reporta:** por cada decisión, su enunciado, la familia con cada miembro marcado ✅ o ❌, y el método de cada comprobación.
+
+---
+### 36.31 Checklist de cierre pre-producción
+
+El proyecto se desarrolla actualmente en local, sin el flujo de pago implementado, con la producción como objetivo cercano pero no inmediato. Antes de considerar el proyecto listo para ese lanzamiento, los 30 ejes y la auditoría inversa deben cerrarse con este criterio de aceptación — no basta con "auditoría hecha", hace falta "auditoría en verde":
+
+1. **0 hallazgos ❌ CRÍTICO y 0 🕳️ HUÉRFANO sin triar** en los 30 ejes y en la auditoría inversa. Los ⚠️ MEDIO deben estar todos con una decisión explícita (corregido, o aceptado y documentado con motivo).
 2. **`npm run lint` sin errores** sobre `js/**/*.js` y `*.html` — incluye la regla `no-console` (todo log pasa por el logger centralizado o tiene su excepción documentada en `eslint.config.js`).
 3. **La tanda de los cuatro navegadores en verde** (chromium, firefox, pixel5 e iphone12), no solo chromium, con `npm run test:e2e:vigilada` (§38.1): los cuatro proyectos corren uno detrás de otro, con el vigía térmico. Una pasada cortada por el vigía, por una hibernación o por una suspensión no cuenta (§38.2): se dice hasta dónde llega cada navegador y se repite lo que falta.
 4. **`npm run verificar-mensajeria` sin huérfanos sin revisar** — todo tipo de `TIPOS_MENSAJE` marcado por la herramienta como sin emisor o sin receptor, todo envío al vacío y todo handler inalcanzable se verifican a mano y se clasifican (huérfano real → se elimina; falso positivo del instrumento → se descarta con motivo).
@@ -14118,13 +14131,14 @@ El proyecto se desarrolla actualmente en local, sin el flujo de pago implementad
 10. **`npm run verificar-esperas` sin esperas nuevas** (EJE 23) — la línea base solo baja. Las marcadas como `VENTANA-OBSERVACION` llevan escrito por qué esperar un tiempo fijo es ahí lo correcto.
 11. **Recorrido real completo** (EJE 28) — todas sus variantes llegan a su final, sin elementos atascados y sin descartes del bus sin explicar.
 12. **Lo que se ve y se toca** (EJE 29) — ningún control que el usuario tenga que pulsar queda tapado a ningún tamaño de pantalla, cada control tiene al menos un spec que lo pulsa con un gesto real de ratón y de dedo, y cada familia de control tiene un solo glifo y una sola fuente de estilo.
-13. **Auditoría inversa hecha** (§36.32) — cada pieza del código con uso real está descrita en la guía, y lo que no tiene uso real se ha quitado del código.
+13. **Auditoría inversa hecha** (§36.33) — cada pieza del código con uso real está descrita en la guía, y lo que no tiene uso real se ha quitado del código.
+14. **Cada decisión del usuario, en toda su familia** (EJE 30) — cada decisión de alcance general tiene enumerados los sitios a los que se aplica, cada uno comprobado, y su spec cae al romperla en cualquiera de ellos.
 
-**Por qué hace falta esta lista:** los ejes 1-29 y la auditoría inversa dicen cómo auditar cada aspecto, pero ninguno define cuándo el conjunto completo está "suficientemente limpio" para lanzar. Sin un criterio de cierre explícito, es posible declarar "auditoría completa" con hallazgos ⚠️ o 🕳️ todavía abiertos y perder de vista cuáles quedaron pendientes de una ronda a la siguiente.
+**Por qué hace falta esta lista:** los ejes 1-30 y la auditoría inversa dicen cómo auditar cada aspecto, pero ninguno define cuándo el conjunto completo está "suficientemente limpio" para lanzar. Sin un criterio de cierre explícito, es posible declarar "auditoría completa" con hallazgos ⚠️ o 🕳️ todavía abiertos y perder de vista cuáles quedaron pendientes de una ronda a la siguiente.
 
 ---
 
-### 36.31 Formato del reporte de auditoría
+### 36.32 Formato del reporte de auditoría
 
 Para cada hallazgo, usar exactamente este formato:
 
@@ -14152,7 +14166,7 @@ Fix exacto: el cambio mínimo necesario (código o descripción precisa)
 
 ---
 
-### 36.32 Auditoría inversa: del código a la guía
+### 36.33 Auditoría inversa: del código a la guía
 
 La auditoría recorre la guía y comprueba cada afirmación contra el código (EJE 20). La inversa recorre el código y comprueba que la guía lo cuenta. El objetivo de la guía es que se pueda reproducir la aplicación entera leyéndola: lo que existe en el código con uso real tiene que estar descrito, y lo que no tiene uso real se quita del código, no se documenta.
 

@@ -4125,7 +4125,7 @@ Hallazgos de la auditoría completa de la guía contra el código que no tenían
 
 - **Dónde.** `tests/e2e/` (158 specs), con `gestos-por-control.cjs` del scratchpad (su primera versión daba por «solo nombrados» los que pulsa el spec 164 con `pulsar(frameLocator(…).locator('#…'))`; corregida). Ningún spec pulsa: `#audio-action-play`, `-pause`, `-stop`, `-replay`, `#btn-aceptar-terminos`, `#btn-siguiente-normativa`, `#icono-listado-paradas`, `#botonRetos` (hijo4), `#gps-casa-btn` (hijo5), `#buzon-boton`. Solo por dentro (`element.click()` desde `evaluate`): `#audio-main-toggle-btn` (spec 144), `#audio-action-skip` (122-124, 157, 159, 160), `#retosBtn` de hijo3 (122, 125), `#mas-opciones` (118). Con gesto real de ratón y dedo, 8; solo ratón, 10; los controles creados por JS los cubren el 163 y el 164.
 - **Lo que no cuadra.** Un control tapado o cuyo contenedor se queda el puntero (K-146) sigue en verde: el `click()` desde dentro no pasa por quién recibe el toque.
-- **Pendiente: decisión, sin cambio en la app.** *A)* un spec como el 164 que pulse cada control de la lista con ratón y con dedo y mire su efecto (checklist §36.30, punto 12); *B)* dejarlo.
+- **Pendiente: decisión, sin cambio en la app.** *A)* un spec como el 164 que pulse cada control de la lista con ratón y con dedo y mire su efecto (checklist §36.31, punto 12); *B)* dejarlo.
 - **Relacionado.** K-146 y el spec 164 (EJE 29).
 
 ##### K-159 — 48 claves de carga se mandan y el receptor no las lee, entre ellas el email del código validado — ✅ (extract-payload, ejecutado; el email, leído)
