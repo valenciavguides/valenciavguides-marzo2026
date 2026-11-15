@@ -14115,6 +14115,7 @@ Los ejes 1-29 comprueban que el código hace lo que dice y que lo que pinta se v
 **Cómo se reporta:** por cada decisión, su enunciado, la familia con cada miembro marcado ✅ o ❌, y el método de cada comprobación.
 
 ---
+
 ### 36.31 Checklist de cierre pre-producción
 
 El proyecto se desarrolla actualmente en local, sin el flujo de pago implementado, con la producción como objetivo cercano pero no inmediato. Antes de considerar el proyecto listo para ese lanzamiento, los 30 ejes y la auditoría inversa deben cerrarse con este criterio de aceptación — no basta con "auditoría hecha", hace falta "auditoría en verde":
