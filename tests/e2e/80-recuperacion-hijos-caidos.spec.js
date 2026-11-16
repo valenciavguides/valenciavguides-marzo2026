@@ -22,7 +22,7 @@
  *         responder vuelve a cero al contestar. Es el viaje de vuelta de cada hijo hasta el supervisor.
  *   RC-5  Arranque con la selección rota: sin apretón de manos no arranca la aplicación (la pantalla de carga sigue, sin alert),
  *         el supervisor la recarga y la aplicación arranca sola cuando la selección ya puede completarlo.
- *   RC-6  Sin red, la recarga de un hijo enseña el overlay de sin conexión aunque aún no haya modo, y se va solo con `online`.
+ *   RC-6  Sin red, ni el evento `offline` ni la recarga de un hijo enseñan el aviso de lo que no llega: lo enseña lo que no llega.
  *   RC-7  Un hijo se muestra al estar listo, también si lo recupera el supervisor pasada la gracia: el cargador no se rinde antes.
  *   RC-8  La recuperación es una sola: no hay un segundo registro del estado de los hijos ni una señal propia de fallo.
  *   RC-9  El asistente (hijo6) se carga con los demás hijos y se ve al estar listo, como cualquier hijo: mientras no lo está no se ve, ni pulsando su botón.
@@ -32,7 +32,7 @@
  * restauración se dirige a un id que la mensajería no conoce, y RC-4 falla si un hijo no contesta o su
  * respuesta no llega — en los tres casos la recarga automática queda muerta, o recarga a un hijo sano, sin
  * que ningún otro test lo note. RC-5 falla si la selección vuelve a tener su propio plazo y su propio aviso al usuario (un alert)
- * en vez de esperar al supervisor; RC-6 falla si el overlay vuelve a depender del modo para un hijo caído sin red; RC-7 falla si un
+ * en vez de esperar al supervisor; RC-6 falla si vuelve un disparador suelto del aviso; RC-7 falla si un
  * cargador se rinde a los 30 s y deja oculto a un hijo que el supervisor recupera después; RC-8 falla si vuelve un segundo camino.
  */
 'use strict';
@@ -257,7 +257,7 @@ test.describe('RC-5 — Arranque con la selección que no llega a estar lista', 
   });
 });
 
-test.describe('RC-6 — Sin red, un hijo recargado deja ver el overlay de sin conexión', () => {
+test.describe('RC-6 — Sin red, ni el evento offline ni la recarga de un hijo enseñan el aviso', () => {
   test.beforeEach(async ({ page, context }) => {
     await context.grantPermissions(['geolocation']);
     await context.setGeolocation({ latitude: 39.47876, longitude: -0.37626 });
@@ -267,26 +267,27 @@ test.describe('RC-6 — Sin red, un hijo recargado deja ver el overlay de sin co
     await gotoAndWaitForFase1(page);
   });
 
-  test('RC-6. Con la recarga de un hijo y sin red el overlay sale aunque aún no haya modo, y se va solo al volver la red', async ({ page, context }) => {
-    const overlayVisible = () => page.evaluate(() => document.getElementById('internet-overlay')?.classList.contains('show') === true);
+  test('RC-6. Sin red, ni el evento offline ni la recarga de un hijo enseñan el aviso; lo que no llega, sí, y al volver la red se pide otra vez', async ({ page, context }) => {
+    const avisoVisible = () => page.evaluate(() => document.getElementById('internet-overlay')?.classList.contains('show') === true);
     expect(await page.evaluate(() => globalThis.estadoPadre?.modo?.actual ?? null), 'precondición: todavía no hay modo decidido').toBeNull();
 
-    // Control 1: con red, recargar un hijo no enseña nada
-    await page.evaluate(() => globalThis._vv_beforeHijoReload('hijo2'));
-    expect(await overlayVisible(), 'con red no se enseña el overlay').toBe(false);
-
-    // Control 2: sin red pero sin que se recargue ningún hijo, el evento `offline` solo actúa en AVENTURA
     await context.setOffline(true);
     await expect.poll(() => page.evaluate(() => navigator.onLine), { timeout: 5_000 }).toBe(false);
-    expect(await overlayVisible(), 'el evento offline por sí solo no lo enseña mientras no haya modo AVENTURA').toBe(false);
-
-    // Sin red y con un hijo recargándose: sí
+    expect(await avisoVisible(), 'el evento offline no lo enseña').toBe(false);
     await page.evaluate(() => globalThis._vv_beforeHijoReload('hijo2'));
-    expect(await overlayVisible(), 'sin red, la recarga de un hijo enseña el overlay de sin conexión').toBe(true);
+    expect(await avisoVisible(), 'la recarga de un hijo sin red tampoco').toBe(false);
 
-    // Vuelve la red: se oculta solo
+    // Control: en esta misma pantalla, lo que el usuario ha pedido y no llega sí lo enseña (la lista de lo que falta, spec 191).
+    await page.evaluate(() => {
+      globalThis.__rc6Reintentos = 0;
+      globalThis.mensajeria.apuntarFalta('RC-6', { reintentar: () => { globalThis.__rc6Reintentos++; globalThis.mensajeria.quitarFalta('RC-6'); } });
+    });
+    expect(await avisoVisible(), 'lo que no llega, sí').toBe(true);
+
+    // Vuelve la red: lo que falta se pide otra vez, llega y el aviso se va.
     await context.setOffline(false);
-    await expect.poll(overlayVisible, { timeout: 5_000, message: 'con el evento `online` el overlay se va' }).toBe(false);
+    await expect.poll(avisoVisible, { timeout: 5_000, message: 'con el evento `online` se vuelve a pedir y el aviso se va' }).toBe(false);
+    expect(await page.evaluate(() => globalThis.__rc6Reintentos), 'se volvió a pedir una vez').toBe(1);
   });
 });
 

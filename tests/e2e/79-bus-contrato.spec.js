@@ -37,7 +37,7 @@
  *   BC-12i La respuesta al latido, la misma en todos (`{ latido, timestamp, sano, problemas }`): quien contesta pero no está
  *          entero (una pieza de su montaje no está) se recarga a los tres latidos, y la consola dice qué le falta; el
  *          entero, no (estudio K-70 y K-198).
- *   BC-12j El latido lo contesta el bus: registrar un handler propio para él es un error ruidoso y no se registra.
+ *   BC-12j El latido y lo que falta los atiende el bus: registrar un handler propio para ellos es un error ruidoso y no se registra.
  *   BC-12k Sin el montaje entero no se dice «preparado» (HIJO_PREPARADO), y la consola dice qué falta; entero, sí.
  *   BC-12l Cada botón que se conecta en el HTML (`onclick="…"`) tiene que llamar a una función que existe, o el frame no
  *          está entero; un atributo que no se puede comprobar así se avisa una vez y no cuenta.
@@ -559,14 +559,20 @@ test.describe('BC — Contrato del bus único', () => {
     expect(await padre.evaluate(() => globalThis.__arnes.cargas['hijo']), 'el entero no se recarga').toBe(cargasHijo);
   });
 
-  test('BC-12j. El latido lo contesta el bus: un handler propio para él es un error ruidoso y no se registra', async ({ page }) => {
+  test('BC-12j. El latido y lo que falta los atiende el bus: un handler propio para ellos es un error ruidoso y no se registra', async ({ page }) => {
     const { hijo, logs } = await montar(page);
-    const r = await hijo.evaluate(async () => ({
-      registrado: await globalThis.mensajeria.registrarControlador('SISTEMA.HEARTBEAT', () => {}),
-      tiene: globalThis.mensajeria.tieneControlador('SISTEMA.HEARTBEAT'),
-    }));
-    expect(r, 'no se registra').toEqual({ registrado: false, tiene: false });
-    expect(logs.some((l) => l.tipo === 'error' && /lo contesta el bus/.test(l.texto)), 'y la consola lo dice').toBe(true);
+    const TIPOS = ['SISTEMA.HEARTBEAT', 'SISTEMA.LO_QUE_FALTA', 'SISTEMA.VOLVER_A_PEDIR'];
+    const r = await hijo.evaluate(async (tipos) => {
+      const salida = {};
+      for (const tipo of tipos) {
+        salida[tipo] = { registrado: await globalThis.mensajeria.registrarControlador(tipo, () => {}), tiene: globalThis.mensajeria.tieneControlador(tipo) };
+      }
+      return salida;
+    }, TIPOS);
+    for (const tipo of TIPOS) {
+      expect(r[tipo], `${tipo}: no se registra`).toEqual({ registrado: false, tiene: false });
+      expect(logs.some((l) => l.tipo === 'error' && l.texto.includes(`un handler para ${tipo}, y lo atiende el bus`)), `${tipo}: y la consola lo dice`).toBe(true);
+    }
   });
 
   test('BC-12k. Sin el montaje entero no se dice «preparado», y la consola dice qué falta; entero, sí', async ({ page }) => {

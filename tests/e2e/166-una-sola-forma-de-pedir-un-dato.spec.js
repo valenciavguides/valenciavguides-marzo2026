@@ -31,6 +31,8 @@
  *         leen la respuesta marcada del worker como «sin red» (no como un 503 del servidor); cada intento fallido se
  *         avisa a quien escucha, salvo lo de fondo; y `clasificarFalloConSonda` pregunta a nuestra web cuando nadie
  *         contesta. Estudio K-176, K-199 y K-200.
+ *   PD-10 El número de un fichero que no llega (`errorDeUnFichero`, K-201): una petición `HEAD`, sin descargarlo; un 404
+ *         da su número, el corte de red es «sin red», y un fichero que contesta bien, el servidor sin número.
  *
  * ROJO ANTES QUE VERDE: con las cinco formas de pedir, cae todo salvo el control de PD-5 (el 404 no se reintenta) y PD-2 en
  * chromium y firefox (su texto de error sí contiene «fetch»); PD-2 cae en webkit. PD-9 cae con el `js/utils.js` anterior
@@ -89,12 +91,13 @@ test.describe('PD — una sola forma de pedir un dato', () => {
       if (nCon) conReintentos[rel] = nCon;
     }
     expect(sinParsear, 'cada bloque de script se ha leído').toEqual([]);
-    // Cada fetch que queda, con su motivo: el núcleo (pedirJson) y la pregunta a nuestra propia web cuando nadie contesta
-    // (clasificarFalloConSonda, los dos en js/utils.js), el de la API (fetchWithRetry), la pregunta de si hay
-    // servidor (K-179, por decidir con el backend), la versión desplegada (el aviso de versión nueva, §19) y el envío a
-    // Google Forms (otro origen; se queda hasta que haya backend).
+    // Cada fetch que queda, con su motivo: el núcleo (pedirJson), la pregunta a nuestra propia web cuando nadie contesta
+    // (clasificarFalloConSonda) y la petición pequeña que da el número de un fichero que no llega (errorDeUnFichero), los
+    // tres en js/utils.js; el de la API (fetchWithRetry), la pregunta de si hay servidor (K-179, por decidir con el
+    // backend), la versión desplegada (el aviso de versión nueva, §19) y el envío a Google Forms (otro origen; se queda
+    // hasta que haya backend).
     expect(fetchs, 'los fetch( del código de la app').toEqual({
-      'codigo-padre.html': 1, 'js/api-client.js': 1, 'js/data-loader.js': 1, 'js/feedback-forms.js': 1, 'js/utils.js': 2,
+      'codigo-padre.html': 1, 'js/api-client.js': 1, 'js/data-loader.js': 1, 'js/feedback-forms.js': 1, 'js/utils.js': 3,
     });
     expect(importsDirectos, 'import() de un módulo de datos que no pasa por importarConReintentos').toEqual([]);
     // data-loader.js la llama desde un solo sitio, su importarDatos(), por el que pasan sus siete módulos de datos.
@@ -346,6 +349,26 @@ test.describe('PD — la clase de un fallo y su número', () => {
     sonda = 'no contesta';
     const sinWeb = await page.evaluate(async () => (await import('/js/utils.js')).clasificarFalloConSonda(new TypeError('Failed to fetch')));
     expect(sinWeb, 'nadie contesta, tampoco nuestra web: sin red').toEqual({ clase: 'sin-red', numero: null });
+  });
+
+  test('PD-10. El número de un fichero que no llega: una petición HEAD, sin descargarlo', async ({ page }) => {
+    await paginaEnBlanco(page);
+    const metodos = [];
+    await page.route('**/pd10/**', (route) => {
+      metodos.push(route.request().method());
+      if (route.request().url().endsWith('/no-esta.png')) return route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not Found' });
+      if (route.request().url().endsWith('/cortado.mp3')) return route.abort('failed');
+      return route.fulfill({ status: 200, contentType: 'image/png', body: '' });
+    });
+    const r = await page.evaluate(async () => {
+      const u = await import('/js/utils.js');
+      const de = async (url) => { const e = await u.errorDeUnFichero(url); return { status: e.status ?? null, clase: u.clasificarFallo(e) }; };
+      return { noEsta: await de('/pd10/no-esta.png'), cortado: await de('/pd10/cortado.mp3'), llega: await de('/pd10/llega.png') };
+    });
+    expect(r.noEsta, 'un 404: el servidor, con su número').toEqual({ status: 404, clase: { clase: 'servidor', numero: 404 } });
+    expect(r.cortado, 'el corte de red: sin red').toEqual({ status: null, clase: { clase: 'sin-red', numero: null } });
+    expect(r.llega, 'contesta bien: llega y no se puede leer, el servidor sin número').toEqual({ status: null, clase: { clase: 'servidor', numero: null } });
+    expect(metodos, 'una petición HEAD por fichero, sin descargarlo').toEqual(['HEAD', 'HEAD', 'HEAD']);
   });
 });
 

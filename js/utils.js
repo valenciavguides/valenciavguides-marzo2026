@@ -623,7 +623,32 @@ export async function clasificarFalloConSonda(error, { plazoMs = 3000 } = {}) {
 }
 
 /**
- * Quien escucha cada intento fallido de lo que pide el usuario: «lo que falta» de cada frame (js/lo-que-falta.js), que con
+ * Por qué no llega un fichero que no dice su estado: el evento `error` de una foto, un audio, un vídeo o un script no trae el
+ * número de la respuesta (estudio K-201). Una petición `HEAD` a la misma dirección lo averigua sin descargar el fichero; el
+ * service worker solo atiende `GET`, así que va a la red. Devuelve el error con que clasificar el fallo (clasificarFallo):
+ * el corte de red, tal cual; sin respuesta en el plazo, con `plazoVencido`; una respuesta de error, con su `status`; y si
+ * la dirección contesta bien, un error sin número: el fichero llega y no se puede leer.
+ * @param {string|URL} url
+ * @param {{plazoMs?: number}} [opciones]
+ * @returns {Promise<Error>}
+ */
+export async function errorDeUnFichero(url, { plazoMs = 5000 } = {}) {
+    const control = new AbortController();
+    const temporizador = setTimeout(() => control.abort(), plazoMs);
+    try {
+        const respuesta = await fetch(url, { method: 'HEAD', cache: 'no-store', signal: control.signal });
+        if (!respuesta.ok) return Object.assign(new Error(`${url}: HTTP ${respuesta.status}`), { status: respuesta.status });
+        return new Error(`${url}: llega y no se puede leer`);
+    } catch (error) {
+        if (control.signal.aborted) return Object.assign(new Error(`${url}: sin respuesta en ${plazoMs} ms`), { name: 'TimeoutError', plazoVencido: true });
+        return error;
+    } finally {
+        clearTimeout(temporizador);
+    }
+}
+
+/**
+ * Quien escucha cada intento fallido de lo que pide el usuario: «lo que falta» del bus de cada frame (js/mensajeria.js), que con
  * el primero enseña la imagen de aviso, sin esperar a que se agoten los reintentos (estudio K-176).
  */
 const _oyentesDeIntentosFallidos = new Set();

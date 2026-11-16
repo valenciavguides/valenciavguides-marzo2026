@@ -15,7 +15,7 @@
  * Las 38 ✗ que el usuario puede pulsar (las ocho del tutorial de video-intro son decorativas: las «pulsa» el guante):
  *
  *   EQ-1  Capas del padre: galería, ventana sin imágenes, vídeo sin dirección, vídeo (abierto justo después de cerrar la
- *         de «sin vídeo»), error, mapa completo (se da de baja en el bus) y sin internet — la capa deja de verse.
+ *         de «sin vídeo»), error, mapa completo (se da de baja en el bus) y lo que no llega — la capa deja de verse.
  *   EQ-2  Los seis carteles que tienen abridor (transición, inicio de tramo, llegada, bienvenida a un tramo y a una
  *         parada, recordatorio de rescate) — el cartel desaparece.
  *   EQ-3  Los cuatro recordatorios (audio, saltar el audio, reto) y el aviso de progreso no guardado — desaparecen.
@@ -203,7 +203,7 @@ for (const gesto of ['ratón', 'dedo']) {
           ['vídeo', '#video-overlay', (u) => globalThis.mostrarVideoOverlay(u.VIDEO)],
           ['error', '#error-overlay', () => globalThis.mostrarErrorOverlay('error de prueba')],
           ['mapa completo', '#iframe-overlay', () => globalThis.mostrarIframeOverlay('mapa-completo.html')],
-          ['sin internet', '#internet-overlay', () => globalThis.showInternetOverlay({ forzar: true })],
+          ['lo que no llega', '#internet-overlay', () => globalThis.mensajeria.apuntarFalta('EQ-1', { reintentar: () => {} })],
         ];
         for (const [nombre, capa, abrir] of casos) {
           await page.evaluate(abrir, { IMAGEN, VIDEO });

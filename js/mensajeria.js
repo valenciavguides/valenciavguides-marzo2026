@@ -8,7 +8,7 @@
 
 import { TIPOS_MENSAJE, TTL_LIMPIEZA } from './constants.js';
 import logger from './logger.js';
-import { generarIdUnico } from './utils.js';
+import { generarIdUnico, escucharIntentosFallidos, clasificarFallo, clasificarFalloConSonda } from './utils.js';
 import { esMovil } from './device-detection.js';
 
 /** Latidos seguidos sin respuesta antes de dar a un iframe por caído. */
@@ -166,6 +166,9 @@ export async function inicializarMensajeria(opciones = {}) {
     // Exponer API global
     exponerAPIGlobal();
 
+    // Lo que faltara antes de inicializar no pudo subir a la ventana de arriba: sube ahora (LO QUE FALTA).
+    if (_ultimaLista !== '[]') _cambioEnLoQueFalta({ forzar: true });
+
     logger.info(`[mensajeria] Inicialización completada`);
     return true;
 }
@@ -207,6 +210,14 @@ function exponerAPIGlobal() {
         procesarHeartbeatResponse,
         esperarHijosListos,
         graciaDeArranque,
+
+        // Lo que falta: lo que el usuario ha pedido y no ha llegado
+        conseguir,
+        apuntarFalta,
+        quitarFalta,
+        volverAPedirTodo,
+        loQueFalta,
+        alCambiarLoQueFalta,
 
         // La autocomprobación: «estoy montado entero»
         declararMontaje,
@@ -267,10 +278,10 @@ export async function registrarControlador(tipo, handler, opciones = {}) {
         return false;
     }
 
-    // El latido lo contesta el bus (contestarLatido), igual en todos los frames: un handler propio sería un segundo camino
+    // El latido y lo que falta los atiende el bus (contestarLatido, LO QUE FALTA), igual en todos los frames: un handler propio sería un segundo camino
     // para la misma respuesta, con su propia forma (estudio K-70).
-    if (tipo === TIPOS_MENSAJE.SISTEMA.HEARTBEAT) {
-        logger.error(`[mensajeria] ${componenteId} registra un handler para ${tipo}, y el latido lo contesta el bus: se ignora`);
+    if ([TIPOS_MENSAJE.SISTEMA.HEARTBEAT, TIPOS_MENSAJE.SISTEMA.LO_QUE_FALTA, TIPOS_MENSAJE.SISTEMA.VOLVER_A_PEDIR].includes(tipo)) {
+        logger.error(`[mensajeria] ${componenteId} registra un handler para ${tipo}, y lo atiende el bus: se ignora`);
         return false;
     }
 
@@ -797,6 +808,17 @@ function manejarMensajeEntrante(event) {
         return;
     }
 
+    // Lo que falta de un iframe propio, y «volver a pedirlo» de la ventana de arriba: los atiende el bus (LO QUE FALTA, abajo).
+    if (mensaje.tipo === TIPOS_MENSAJE.SISTEMA.LO_QUE_FALTA && _vieneDeIframePropio(event)) {
+        _deMisIframes.set(mensaje.origen, Array.isArray(mensaje.datos?.faltan) ? mensaje.datos.faltan : []);
+        _cambioEnLoQueFalta();
+        return;
+    }
+    if (mensaje.tipo === TIPOS_MENSAJE.SISTEMA.VOLVER_A_PEDIR && event.source === ventanaPadre) {
+        volverAPedirTodo();
+        return;
+    }
+
     // El latido de la ventana de arriba lo contesta el bus, con la autocomprobación de este frame (contestarLatido).
     if (mensaje.tipo === TIPOS_MENSAJE.SISTEMA.HEARTBEAT && event.source === ventanaPadre) {
         contestarLatido(mensaje);
@@ -908,6 +930,7 @@ export function registrarIframe(id, iframe, opciones = {}) {
     // `cargaDesde` es el momento en que el iframe empezó a cargar: de ahí corre la gracia de arranque.
     // `latidosSinRespuesta` y `recargas` son del iframe, no del reloj: viven aquí y no en el state-manager
     // porque nadie más los lee.
+    _deMisIframes.delete(id);
     iframesRegistrados.set(id, {
         id,
         elemento: iframe,
@@ -931,6 +954,7 @@ export function registrarIframe(id, iframe, opciones = {}) {
  */
 export function desregistrarIframe(id) {
     const estaba = iframesRegistrados.delete(id);
+    if (_deMisIframes.delete(id)) _cambioEnLoQueFalta();
     if (estaba) logger.info(`[mensajeria] Iframe dado de baja: ${id}`);
     return estaba;
 }
@@ -1300,6 +1324,7 @@ function recuperarHijo(registro, motivo) {
 function recargarIframe(registro) {
     obtenerStateManager()?.olvidarHijoListo?.(registro.id);
     registro.cargaDesde = Date.now();
+    if (_deMisIframes.delete(registro.id)) _cambioEnLoQueFalta();
     registro.problemas = null;
     registro.latidosSinRespuesta = 0;
 
@@ -1360,6 +1385,189 @@ export function procesarHeartbeatResponse(mensaje) {
     registro.problemas = null;
     registro.latidosSinRespuesta = 0;
     registro.recargas = 0;
+}
+
+// =====================================================
+// LO QUE FALTA: LO QUE EL USUARIO HA PEDIDO Y NO HA LLEGADO
+// =====================================================
+//
+// Cada frame lleva su lista de lo que falta (guía §31.1; estudio K-176): lo que se está pidiendo y ya ha tenido algún
+// intento fallido, y lo que se rindió y espera a volver a pedirse. Sube por el bus hasta el padre: cada frame manda la
+// suya, junto con las de sus iframes, cada vez que cambia (SISTEMA.LO_QUE_FALTA). El padre, con la lista entera, enseña o
+// quita el aviso de lo que no llega (alCambiarLoQueFalta). Su 🌐🔄 pide volver a pedirlo todo, y la petición baja por el
+// bus hasta los nietos (SISTEMA.VOLVER_A_PEDIR). Cada frame vuelve a pedir lo suyo también al volver la red y, mientras le
+// falte algo, con el ritmo de la gracia de arranque (30 s, 60 s, 120 s…). Una sola petición en marcha por cosa: pedir lo
+// que ya se está pidiendo devuelve la misma promesa. Lo que se pide de fondo (deFondo, js/utils.js) no entra.
+
+/** Lo que se está pidiendo: id → { promesa, fallo: {clase, numero, desde}|null, alguienEspera } */
+const _enMarcha = new Map();
+/** Lo que se rindió: id → { reintentar, fallo: {clase, numero, desde} } */
+const _pendientes = new Map();
+/** Lo que falta en cada iframe propio, según su última lista: id del iframe → [{ id, clase, numero, desde }] */
+const _deMisIframes = new Map();
+let _alCambiar = null;
+let _ultimaLista = '[]';
+let _temporizadorDeReintentos = null;
+let _rondasSinLlegar = 0;
+
+/**
+ * El fallo de un intento, con su clase y su número (clasificarFallo, js/utils.js) y el momento. Si nadie contesta y el
+ * teléfono dice que tiene red, se pregunta a nuestra web (clasificarFalloConSonda): si ella contesta, lo que no contesta es
+ * el servidor, y la clase se corrige al llegar la respuesta. El fallo es un objeto compartido por todo lo que marca (un
+ * intento fallido marca todo lo que está en marcha): corregirlo lo corrige en todos.
+ */
+function _falloDe(error) {
+    const fallo = { ...clasificarFallo(error), desde: Date.now() };
+    if (fallo.clase === 'sin-red') {
+        void clasificarFalloConSonda(error).then((clase) => {
+            if (clase.clase === fallo.clase) return;
+            Object.assign(fallo, clase);
+            _cambioEnLoQueFalta();
+        });
+    }
+    return fallo;
+}
+
+/**
+ * Pide algo que el usuario necesita, y si no llega lo apunta en lo que falta. `pedir()` hace la petición entera (con
+ * pedirConReintentos debajo: el plazo y los reintentos son suyos). Con el primer intento fallido, lo que se está pidiendo
+ * entra en la lista (y el padre enseña el aviso); si llega, sale. Si `pedir()` se rinde, queda apuntado para volver a
+ * pedirse, y la promesa rechaza con el error, para que quien llama deje la pantalla esperando. Pedir lo que ya se está
+ * pidiendo devuelve la misma promesa, sin otra petición; pedir lo que se rindió lo pide otra vez. Lo que llega cuando lo
+ * vuelve a pedir el bus (el 🌐🔄, la vuelta de la red o el ritmo de reintentos) y nadie espera su promesa se entrega a
+ * `alLlegarTarde(resultado)`.
+ * @template T
+ * @param {string} id - Qué es, único en este frame: con el mismo id, una sola petición en marcha
+ * @param {() => Promise<T>} pedir
+ * @param {{alLlegarTarde?: (resultado: T) => void}} [opciones]
+ * @returns {Promise<T>}
+ */
+export function conseguir(id, pedir, opciones = {}) {
+    const enMarcha = _enMarcha.get(id);
+    if (enMarcha) {
+        enMarcha.alguienEspera = true;
+        return enMarcha.promesa;
+    }
+    return _pedirLoQueFalta(id, pedir, opciones, true);
+}
+
+/** Una petición de conseguir(). Sin `alguienEspera` la ha pedido el bus, y lo que llega va a `alLlegarTarde`. */
+function _pedirLoQueFalta(id, pedir, opciones, alguienEspera) {
+    const registro = { fallo: null, alguienEspera, promesa: null };
+    // En marcha antes de pedir: si `pedir()` lanza sin esperar a nada, su catch ya lo encuentra apuntado.
+    _enMarcha.set(id, registro);
+    registro.promesa = (async () => {
+        try {
+            const resultado = await pedir();
+            _enMarcha.delete(id);
+            _pendientes.delete(id);
+            _cambioEnLoQueFalta();
+            if (!registro.alguienEspera) {
+                try { opciones.alLlegarTarde?.(resultado); } catch (error) { logger.error(`[mensajeria] ${componenteId}: lo que hace ${id} al llegar tarde ha fallado:`, error); }
+            }
+            return resultado;
+        } catch (error) {
+            _enMarcha.delete(id);
+            _pendientes.set(id, { reintentar: () => _pedirLoQueFalta(id, pedir, opciones, false), fallo: _falloDe(error) });
+            logger.error(`[mensajeria] ${componenteId}: ${id} no ha llegado; se volverá a pedir`, error);
+            _cambioEnLoQueFalta();
+            throw error;
+        }
+    })();
+    return registro.promesa;
+}
+
+/**
+ * Lo que falta y no se pide con conseguir() (una foto, un audio, un vídeo: su elemento reintenta a su manera). Se apunta
+ * con su primer fallo, con lo que hay que hacer para volver a pedirlo; quitarFalta() lo quita cuando llega.
+ * @param {string} id
+ * @param {{reintentar: () => void, error?: *}} falta
+ */
+export function apuntarFalta(id, { reintentar, error = null }) {
+    _pendientes.set(id, { reintentar, fallo: _falloDe(error) });
+    _cambioEnLoQueFalta();
+}
+
+/** Lo apuntado con apuntarFalta() ya ha llegado. */
+export function quitarFalta(id) {
+    if (_pendientes.delete(id)) _cambioEnLoQueFalta();
+}
+
+/**
+ * Vuelve a pedir todo lo que se rindió en este frame (lo que ya se está pidiendo no se pide otra vez) y, con `aLosIframes`,
+ * pide a sus iframes que hagan lo mismo con lo suyo. Lo piden el 🌐🔄 del aviso (en el padre, con los iframes), la vuelta
+ * de la red y el ritmo de reintentos de este frame (solo lo propio: cada frame tiene los suyos).
+ */
+export function volverAPedirTodo({ aLosIframes = true } = {}) {
+    for (const [id, pendiente] of [..._pendientes]) {
+        if (_enMarcha.has(id)) continue;
+        try { void Promise.resolve(pendiente.reintentar()).catch(() => {}); } catch (error) { logger.error(`[mensajeria] ${componenteId}: volver a pedir ${id} ha fallado:`, error); }
+    }
+    if (aLosIframes && iframesRegistrados.size > 0) void enviarMensaje({ destino: 'broadcast', tipo: TIPOS_MENSAJE.SISTEMA.VOLVER_A_PEDIR, datos: {} });
+}
+
+/**
+ * Lo que falta en este frame y en sus iframes: [{ id, clase, numero, desde }]; los de un iframe, con su nombre delante. Lo
+ * que se rindió y se está volviendo a pedir sale una vez, con su fallo más reciente.
+ */
+export function loQueFalta() {
+    const lista = [];
+    for (const [id, pendiente] of _pendientes) lista.push({ id, ...(_enMarcha.get(id)?.fallo ?? pendiente.fallo) });
+    for (const [id, registro] of _enMarcha) if (registro.fallo && !_pendientes.has(id)) lista.push({ id, ...registro.fallo });
+    for (const [iframe, suyos] of _deMisIframes) {
+        if (!iframesRegistrados.has(iframe)) continue;
+        for (const falta of suyos) lista.push({ ...falta, id: `${iframe}/${falta.id}` });
+    }
+    return lista;
+}
+
+/** Solo en el padre: quien enseña o quita el aviso, con la lista entera cada vez que cambia. */
+export function alCambiarLoQueFalta(oyente) {
+    _alCambiar = oyente;
+    if (_ultimaLista !== '[]') oyente(JSON.parse(_ultimaLista));
+}
+
+/**
+ * La lista ha podido cambiar: arma o para el ritmo de reintentos de lo propio y, si la lista es otra (o con `forzar`), la
+ * manda a la ventana de arriba, o en el padre, a quien enseña el aviso.
+ */
+function _cambioEnLoQueFalta({ forzar = false } = {}) {
+    const lista = loQueFalta();
+    const texto = JSON.stringify(lista);
+    if (_pendientes.size > 0 && !_temporizadorDeReintentos) {
+        _temporizadorDeReintentos = setTimeout(_rondaDeReintentos, graciaDeArranque(_rondasSinLlegar));
+    } else if (_pendientes.size === 0 && _temporizadorDeReintentos) {
+        clearTimeout(_temporizadorDeReintentos);
+        _temporizadorDeReintentos = null;
+        _rondasSinLlegar = 0;
+    }
+    if (texto === _ultimaLista && !forzar) return;
+    _ultimaLista = texto;
+    if (ventanaPadre) void enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.LO_QUE_FALTA, datos: { faltan: lista } });
+    else {
+        try { _alCambiar?.(lista); } catch (error) { logger.error('[mensajeria] Quien enseña el aviso de lo que falta ha fallado:', error); }
+    }
+}
+
+function _rondaDeReintentos() {
+    _temporizadorDeReintentos = null;
+    _rondasSinLlegar += 1;
+    volverAPedirTodo({ aLosIframes: false });
+    _cambioEnLoQueFalta();
+}
+
+if (globalThis.window !== undefined) {
+    // Cada intento fallido de lo que pide el usuario (pedirConReintentos, salvo lo de fondo) pone en la lista lo que se está
+    // pidiendo en este frame: el aviso sale con el primero, sin esperar a que se agoten los reintentos. Sin saber de cuál de
+    // las peticiones en marcha es el intento, las marca todas: las que llegan salen enseguida.
+    escucharIntentosFallidos((error) => {
+        if (_enMarcha.size === 0) return;
+        const fallo = _falloDe(error);
+        for (const registro of _enMarcha.values()) registro.fallo = fallo;
+        _cambioEnLoQueFalta();
+    });
+    // Vuelve la red: lo que falta en este frame se pide otra vez enseguida. Cada iframe recibe su propio `online`.
+    globalThis.addEventListener('online', () => volverAPedirTodo({ aLosIframes: false }));
 }
 
 // =====================================================

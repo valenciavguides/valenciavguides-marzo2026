@@ -192,8 +192,9 @@
          * gracia de arranque de los hijos (graciaDeArranque del bus: 30 s, doblada por cada recarga seguida hasta 120 s;
          * hasta que el bus llega, su base). Si no lo está: la consola dice qué falta y qué ficheros no llegaron, sale el
          * aviso de lo que no llega con su clase y su número, y la página se recarga. Tras una recarga suya, el aviso sale
-         * enseguida y se quita en cuanto el padre está entero; su 🌐🔄 y la vuelta de la red recargan en el momento. Las
-         * recargas seguidas se cuentan en sessionStorage (`ARRANQUE_PADRE`), y se olvidan al arrancar entero.
+         * enseguida y se quita en cuanto el padre está entero; su 🌐🔄 y la vuelta de la red recargan en el momento. Mientras
+         * sale el suyo, el aviso de lo que falta (Script 1) espera, y al quitarlo se lo devuelve. Las recargas seguidas se
+         * cuentan en sessionStorage (`ARRANQUE_PADRE`), y se olvidan al arrancar entero.
          */
         (function vigilarElArranqueDelPadre() {
             const almacen = globalThis.almacen;
@@ -213,25 +214,21 @@
                 if (CLAVE) almacen.sesion.escribirJSON(CLAVE, { recargas: anterior.recargas + 1, clase, numero });
                 globalThis.location.reload();
             };
+            let avisando = false;
+            globalThis.vigilanteDelArranque = Object.freeze({ avisando: () => avisando });
             const ensenar = (clase, numero) => {
+                avisando = true;
                 const pintar = () => globalThis.avisoConImagen.mostrar('descarga', {
                     imagen: clase, detalle: numero ?? '', boton: '🌐🔄', etiqueta: 'Reintentar',
                     alPulsar: () => recargar(clase, numero),
                 });
                 if (document.body) pintar(); else document.addEventListener('DOMContentLoaded', pintar, { once: true });
             };
-            /** La clase y el número del fallo, por la forma única de clasificarlo (clasificarFalloConSonda, js/utils.js). */
+            /** La clase y el número del fallo: el número, con la petición pequeña (errorDeUnFichero); la clase, con clasificarFalloConSonda (js/utils.js). */
             async function clasificarElFallo(direccion) {
                 let u;
                 try { u = await import('./js/utils.js'); } catch { return { clase: 'sin-red', numero: null }; }
-                let error = new TypeError('el padre no arranca');
-                if (direccion) {
-                    try {
-                        const respuesta = await fetch(direccion, { cache: 'no-store' });
-                        if (u.esRespuestaSinConexion(respuesta)) error = u.errorSinConexion(direccion);
-                        else if (!respuesta.ok) error = Object.assign(new Error(`${direccion}: HTTP ${respuesta.status}`), { status: respuesta.status });
-                    } catch (e) { error = e; }
-                }
+                const error = direccion ? await u.errorDeUnFichero(direccion) : new TypeError('el padre no arranca');
                 return u.clasificarFalloConSonda(error);
             }
             let terminado = false;
@@ -245,7 +242,11 @@
                     clearInterval(sondeo);
                     globalThis.removeEventListener('online', alVolverLaRed);
                     if (CLAVE) almacen.sesion.borrar(CLAVE);
-                    if (anterior.recargas > 0) globalThis.avisoConImagen.ocultar('descarga');
+                    if (avisando) {
+                        avisando = false;
+                        globalThis.avisoConImagen.ocultar('descarga');
+                        globalThis.actualizarAvisoDeLoQueFalta?.();
+                    }
                     return;
                 }
                 if (Date.now() - inicio < plazoMs()) return;
@@ -6535,51 +6536,47 @@
         }
 
         // ──────────────────────────────────────────────────────────────
-        // Aviso de sin internet (§31.1): imagen-no-internet.png, con el aviso con imagen común (avisoConImagen). Se
-        // oculta solo con el evento `online` del navegador; también con su ✗.
+        // Aviso de lo que no llega (§31.1): la lista de lo que falta, que lleva el bus de cada frame y sube hasta aquí
+        // (LO QUE FALTA, js/mensajeria.js), con el aviso con imagen común (avisoConImagen, tipo 'descarga').
         // ──────────────────────────────────────────────────────────────
-        // El evento `offline` y el audio fallido lo piden sin más, y solo actúan en AVENTURA. El supervisor de hijos lo pide con
-        // `forzar`: un hijo que no carga sin red se da también al arrancar, cuando aún no hay modo, y el usuario tiene que ver por qué
-        // la aplicación no avanza.
-        function showInternetOverlay({ forzar = false } = {}) {
-            try {
-                const modoActual = (globalThis.estadoPadre?.modo?.actual) || (typeof estado !== 'undefined' && estado?.modo?.actual);
-                if (!forzar && modoActual !== MODOS.AVENTURA) return;
-                globalThis.avisoConImagen.mostrar('descarga', {
-                    imagen: 'sin-red', boton: '🌐🔄', etiqueta: 'Reintentar conexión',
-                    alPulsar: () => {
-                        globalThis.avisoConImagen.empezarCuentaAtras('descarga', 15);
-                        if (navigator.onLine) hideInternetOverlay();
-                    },
-                });
-                (globalThis.logger || console).info('[PADRE][INET] Overlay sin internet mostrado');
-            } catch (e) {
-                (globalThis.logger || console).warn('[PADRE][INET] Error mostrando overlay:', e?.message);
+        // En la lista está lo que el usuario ha pedido, en cualquier frame, y ha tenido algún intento fallido o se ha rendido.
+        // El aviso sale con el primer intento fallido y se quita cuando llega todo. Enseña el fallo más reciente: sin red,
+        // imagen-no-internet.png; el servidor, foto-no-servidor.png con el número de su respuesta arriba. Su 🌐🔄 vuelve a
+        // pedirlo todo, en todos los frames, con la cuenta atrás de 15 s; su ✗ lo quita, se sigue pidiendo, y el aviso sale
+        // otra vez solo si falta algo nuevo. En CASA no sale (el cambio de modo lo vuelve a mirar). Mientras el vigilante del
+        // arranque enseña el suyo, tras una recarga del padre, este espera; al quitarlo, el vigilante lo vuelve a mirar.
+        /** Lo que faltaba al pulsar la ✗: eso no vuelve a enseñar el aviso; algo nuevo, sí. */
+        const _faltasCerradas = new Set();
+
+        function actualizarAvisoDeLoQueFalta(faltan = globalThis.mensajeria.loQueFalta()) {
+            const ids = new Set(faltan.map((falta) => falta.id));
+            for (const id of _faltasCerradas) if (!ids.has(id)) _faltasCerradas.delete(id);
+            if (globalThis.vigilanteDelArranque?.avisando() === true) return;
+            const aLaVista = faltan.filter((falta) => !_faltasCerradas.has(falta.id));
+            if (aLaVista.length === 0 || globalThis.estadoPadre?.modo?.actual === MODOS.CASA) {
+                globalThis.avisoConImagen.ocultar('descarga');
+                return;
             }
+            const ultimo = aLaVista.reduce((a, b) => (b.desde > a.desde ? b : a));
+            if (!globalThis.avisoConImagen.visible('descarga')) {
+                (globalThis.logger || console).warn(`[PADRE][LO_QUE_FALTA] Aviso de lo que no llega (${ultimo.clase}${ultimo.numero ? ` ${ultimo.numero}` : ''}): ${aLaVista.map((falta) => falta.id).join(', ')}`);
+            }
+            globalThis.avisoConImagen.mostrar('descarga', {
+                imagen: ultimo.clase, detalle: ultimo.numero ?? '', boton: '🌐🔄', etiqueta: 'Reintentar',
+                alPulsar: () => {
+                    globalThis.avisoConImagen.empezarCuentaAtras('descarga', 15);
+                    globalThis.mensajeria.volverAPedirTodo();
+                },
+                alCerrar: () => {
+                    for (const falta of globalThis.mensajeria.loQueFalta()) _faltasCerradas.add(falta.id);
+                },
+            });
         }
-
-        function hideInternetOverlay() {
-            try { globalThis.avisoConImagen.ocultar('descarga'); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-        }
-
-        // Se oculta solo cuando el navegador recupera la conexión.
-        globalThis.addEventListener('online', hideInternetOverlay);
+        globalThis.actualizarAvisoDeLoQueFalta = actualizarAvisoDeLoQueFalta;
+        globalThis.mensajeria.alCambiarLoQueFalta(actualizarAvisoDeLoQueFalta);
 
         // Exponer overlays de problemas (§30) para que Script 2 pueda llamarlos desde sus handlers
-        try { globalThis.showInternetOverlay = showInternetOverlay; } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
         try { globalThis.showGpsSignalOverlay = showGpsSignalOverlay; } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-
-        // Detección instantánea de pérdida de conexión — el evento 'offline' dispara el
-        // aviso en el momento real en que el dispositivo pierde red, en vez de esperar a
-        // que algo intente cargar y falle. showInternetOverlay() ya filtra por modo AVENTURA
-        // internamente, así que este listener puede quedar registrado siempre sin guard propio.
-        // El disparador reactivo existente (audio fallido + !navigator.onLine) se mantiene
-        // como red de seguridad para dispositivos donde 'offline' no llegue a dispararse.
-        try {
-            globalThis.addEventListener('offline', () => {
-                try { showInternetOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-            });
-        } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
 
         // ============================================================
         // CONTROLADOR CRÍTICO: SISTEMA.HIJO_PREPARADO
@@ -6974,6 +6971,8 @@
                 const resultado = await manejarCambioModo(estado, mensaje);
                 if (resultado.exito) {
                     (globalThis.logger || console).success(`${logPrefix} Cambio de modo exitoso: ${resultado.modoActual}`);
+                    // El aviso de lo que no llega no sale en CASA: con el modo nuevo se vuelve a mirar.
+                    actualizarAvisoDeLoQueFalta();
 
                     // Sincronizar vv_aventura_iniciada.modo con el modo real — antes de este
                     // fix solo se escribía una vez, en la activación inicial (_hdl_SELECCION_AVENTURA_ACTIVADA),
@@ -8772,10 +8771,6 @@ await _comprobarReanudacionAventura(logPrefix);
                 paradaActual: globalThis.estadoPadre?.paradaActual
             };
             logger.warn(`[PADRE][SNAPSHOT] Snapshot tomado para ${hijoId} antes de reload (modo: ${modoActual}, parada: ${globalThis.estadoPadre?.paradaActual}, tiempoRestante: ${estado?.tiempoRestante})`);
-            // Sin conexión, el fallo de un hijo casi seguro es la red: se enseña el overlay de sin conexión (se oculta solo con `online`).
-            if (navigator.onLine === false) {
-                try { globalThis.showInternetOverlay?.({ forzar: true }); } catch (e) { logger.debug('[VV]:', e?.message); } // NOSONAR
-            }
         };
 
         globalThis._vv_afterHijoListo = async function(hijoId) {
@@ -11585,12 +11580,6 @@ await _comprobarReanudacionAventura(logPrefix);
                 // Este audioId ya falló de verdad — hijo3 solo envía AUDIO.ERROR tras agotar
                 // sus propios reintentos (ver audio-hijo3.html).
                 await _marcarAudioNoDisponible(audioId, logPrefix);
-
-                // Mostrar overlay de no-internet si el error coincide con pérdida de conexión
-                if (!navigator.onLine) {
-                    try { globalThis.showInternetOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-                }
-
             } catch (error) {
                 (globalThis.logger || console).error(`${logPrefix} Error procesando error de audio:`, error);
             }
