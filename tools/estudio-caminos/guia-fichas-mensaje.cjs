@@ -43,19 +43,24 @@ const corto = (rel) => ({
 }[rel] || rel);
 
 // ───────────────────────── (1) §10.7
-const HIJOS = ['extrainfo-hijo1.html', 'coordenadas-hijo2.html', 'audio-hijo3.html', 'retos-hijo4.html', 'boton-casa-hijo5.html', 'chat-hijo6.html'];
+// Los ficheros de cada columna de la tabla, por el nombre de su cabecera (la página y los módulos que registran handlers por ella).
+const FICHEROS_DE_COLUMNA = { 'selección': ['En-busca-del-tesoro.html'], hijo1: ['extrainfo-hijo1.html', 'js/capa-con-atras.js'], hijo2: ['coordenadas-hijo2.html'], hijo3: ['audio-hijo3.html'], hijo4: ['retos-hijo4.html'], hijo5: ['boton-casa-hijo5.html'], hijo6: ['chat-hijo6.html', 'js/capa-con-atras.js'] };
+let columnas = null; // los nombres de la cabecera, sin «Mensaje»
 const ini107 = guia.findIndex((l) => l.startsWith('### 10.7 '));
 if (ini107 < 0) throw new Error('no encuentro la sección 10.7');
 const filas = [];
 for (let i = ini107; i < guia.length && !guia[i].startsWith('**Leyenda**'); i++) {
-  if (!guia[i].startsWith('|') || /^\|[-| ]+\|$/.test(guia[i]) || guia[i].startsWith('| Mensaje')) continue;
+  if (guia[i].startsWith('| Mensaje')) { columnas = guia[i].split('|').slice(2, -1).map((s) => s.trim()); continue; }
+  if (!guia[i].startsWith('|') || /^\|[-| ]+\|$/.test(guia[i])) continue;
   const c = guia[i].split('|').slice(1, -1).map((s) => s.trim());
   filas.push({ nombre: c[0], celdas: c.slice(1), linea: i + 1 });
 }
 // «RETO.MOSTRAR/OCULTAR» son dos tipos: RETO.MOSTRAR y RETO.OCULTAR
 const tiposDeFila = (nombre) => {
-  const m = nombre.match(/^(.*\.)?([A-Z_]+)\/([A-Z_]+)$/);
-  return m ? [(m[1] || '') + m[2], (m[1] || '') + m[3]] : [nombre];
+  const partes = nombre.split(/\s*[/,]\s*/).filter(Boolean);
+  if (partes.length < 2) return [nombre];
+  const prefijo = (partes[0].match(/^(.*\.)/) || [, ''])[1];
+  return partes.map((p, k) => (k === 0 || p.includes('.') ? p : prefijo + p));
 };
 let difs = 0;
 console.log('## §10.7 — tabla de cobertura por hijo frente a los handlers del código');
@@ -63,18 +68,21 @@ for (const f of filas) {
   const casan = tiposTodos.filter((c) => tiposDeFila(f.nombre).some((b) => c === b || c.endsWith('.' + b)));
   // ✅ exige un handler de CADA tipo de la fila; ❌ y — exigen que no haya ninguno (— es «no aplica al rol de ese hijo»)
   const buscados = tiposDeFila(f.nombre);
-  HIJOS.forEach((fr, k) => {
+  if (!columnas || columnas.some((c) => !FICHEROS_DE_COLUMNA[c])) throw new Error(`§10.7: cabecera con una columna desconocida: ${columnas}`);
+  columnas.forEach((col, k) => {
+    const ficheros = FICHEROS_DE_COLUMNA[col];
     const guiaDice = (f.celdas[k] || '?');
-    const dice = guiaDice.startsWith('✅') ? 'SI' : guiaDice.startsWith('❌') ? 'NO' : guiaDice.startsWith('—') ? 'n/a' : '?';
-    const tiene = (b) => j.recv.some((r) => r.rel === fr && (canon(r) === b || canon(r).endsWith('.' + b)));
+    const dice = guiaDice.startsWith('✅') ? 'SI' : guiaDice.startsWith('❌') ? 'NO' : guiaDice.startsWith('—') ? 'n/a' : /^bus\b/i.test(guiaDice) ? 'BUS' : '?';
+    const tiene = (b) => j.recv.some((r) => ficheros.includes(r.rel) && (canon(r) === b || canon(r).endsWith('.' + b)));
     const todos = buscados.every(tiene);
     const alguno = buscados.some(tiene);
     let motivo = null;
     if (dice === 'SI' && !todos) motivo = alguno ? 'el código solo registra el handler de parte de los tipos de la fila' : 'el código NO registra el handler';
     else if ((dice === 'NO' || dice === 'n/a') && alguno) motivo = 'el código SÍ registra el handler';
+    else if (dice === 'BUS' && alguno) motivo = 'la guía dice que lo atiende el bus, y el frame registra un handler (BC-12j lo rechaza)';
     if (motivo) {
       difs++;
-      console.log(`  L${f.linea} ${f.nombre}  hijo${k + 1}: la guía dice ${guiaDice}; ${motivo}`);
+      console.log(`  L${f.linea} ${f.nombre}  ${col}: la guía dice ${guiaDice}; ${motivo}`);
     }
   });
 }

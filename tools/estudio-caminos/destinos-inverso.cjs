@@ -18,7 +18,7 @@ for (const r of m.recv) {
   // una emisión alcanza al frame f si: destino literal == f; broadcast; dinámico; o destino 'padre' desde un hijo (PARENT) y f=='padre' / (o el anfitrión: puzzle->hijo4|seleccion, video->seleccion, mapa->padre)
   const alcanza = E.some(e => {
     if (e.d === 'dyn' || e.d === 'broadcast' || e.d === 'otro') return true;
-    if (e.d === 'PARENT') { const ef = FRAME(e.rel); if (ef === 'puzzle') return f === 'hijo4' || f === 'seleccion'; if (ef === 'video') return f === 'seleccion'; if (ef === 'mapa') return f === 'padre'; return f === 'padre'; }
+    if (e.d === 'PARENT') { const ef = FRAME(e.rel); if (ef === 'puzzle') return f === 'hijo4' || f === 'seleccion'; if (ef === 'video') return f === 'seleccion' || f === 'hijo6'; if (ef === 'mapa') return f === 'padre'; return f === 'padre'; }
     return e.d === f;
   });
   if (!alcanza) { n++; out.push(`${r.canon}  handler en ${f} (${r.rel}:${r.line})  — ninguna emisión lo alcanza; emisores: ${E.map(e => FRAME(e.rel) + '→' + e.d).join(', ') || '(ninguno)'}`); }

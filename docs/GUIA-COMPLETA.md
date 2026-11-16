@@ -4107,7 +4107,7 @@ Gestiona la reproducción de audio narrativo por parada y el botón de retos `#r
 
 | Mensaje | Payload clave | Cuándo |
 |---------|---------------|--------|
-| `SISTEMA.HIJO_PREPARADO` | `{ componenteId, version, capacidades:['audio','reproduccion','controles'], timestamp }` | Al arrancar |
+| `SISTEMA.HIJO_PREPARADO` | `{ componenteId, version, tipo:'AUDIO', capacidades:['audio','reproduccion','controles'], timestamp }` | Al arrancar |
 | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | `{ modo, mensajeId }` | Al recibir CAMBIO_MODO |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | `{ modo, exito, mensajeId }` | Tras aplicar modo |
@@ -4150,7 +4150,7 @@ Renderiza y evalúa los retos (opción múltiple, texto libre, puzzles). Se mues
 
 | Mensaje | Payload clave | Cuándo |
 |---------|---------------|--------|
-| `SISTEMA.HIJO_PREPARADO` | `{ componenteId, version, capacidades:['retos','preguntas','validacion'], timestamp }` | Al arrancar |
+| `SISTEMA.HIJO_PREPARADO` | `{ componenteId, version, tipo:'RETO', capacidades:['retos','preguntas','validacion'], timestamp }` | Al arrancar |
 | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO/EFECTUADO` | `{ modo, mensajeId }` | Gestión de cambio de modo |
 | `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
@@ -4196,7 +4196,7 @@ Renderiza y evalúa los retos (opción múltiple, texto libre, puzzles). Se mues
 
 | Mensaje | Payload clave | Cuándo |
 |---------|---------------|--------|
-| `SISTEMA.HIJO_PREPARADO` | `{ componenteId, version, capacidades:['modo-selector','paradas-list'], timestamp }` | Al arrancar |
+| `SISTEMA.HIJO_PREPARADO` | `{ componenteId, version, tipo:'CASA', capacidades:['modo-selector','paradas-list'], timestamp }` | Al arrancar |
 | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO/EFECTUADO` | `{ modo, mensajeId }` | Gestión de cambio de modo |
 | `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
@@ -4228,7 +4228,7 @@ Panel FAQ de solo lectura. Lo carga `cargarRestoDeiframes` con los demás hijos 
 
 | Dirección | Mensaje | Payload clave | Cuándo |
 |-----------|---------|---------------|--------|
-| **→ padre** | `SISTEMA.HIJO_PREPARADO` | `{ componenteId, version, capacidades:['chat','faq'], timestamp }` | Al arrancar |
+| **→ padre** | `SISTEMA.HIJO_PREPARADO` | `{ componenteId, version, tipo:'CHAT', capacidades:['chat','faq'], timestamp }` | Al arrancar |
 | **→ padre** | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
 | **→ padre** | `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
 | **→ padre** | `CHAT.CERRAR` | `{ }` | Usuario pulsa el botón de cerrar |
@@ -5045,7 +5045,7 @@ padre → hijo   SISTEMA.PADRE_CONFIRMA_HIJO_LISTO
 |-------|-------|
 | Emitido por | La pantalla de selección y los seis hijos (hijo1 a hijo6) |
 | Destino | `padre` |
-| Payload | `{ componenteId, version, capacidades[], timestamp }` |
+| Payload | Lo que cada frame pasa a `anunciarPreparado` (su `tipo` y sus `capacidades[]`, y su `version` o su `componenteId`; cada frame, en su sección de §8), más el `timestamp` que pone el bus |
 | Handler en padre | `_hdl_SISTEMA_HIJO_PREPARADO` (codigo-padre.html) |
 | Acción | Registra al hijo en `estado.hijosPreparados` (Set), y envía `PADRE_DATOS` inmediatamente (no espera a los demás hijos). El acuse de recepción es el del propio bus (`SISTEMA.CONFIRMACION`), uno solo |
 | Responde con | `SISTEMA.PADRE_DATOS` |
@@ -5066,7 +5066,7 @@ padre → hijo   SISTEMA.PADRE_CONFIRMA_HIJO_LISTO
 |-------|-------|
 | Emitido por | La pantalla de selección y los seis hijos (tras recibir PADRE_DATOS) |
 | Destino | `padre` |
-| Payload | `{ componenteId, iframeId, timestamp }` |
+| Payload | Lo que cada frame pasa a `enviarHijoListoConReintento` en `datos` —`{ componenteId, iframeId }` los seis hijos; `{ componenteId, capacidades }` la selección—, más el `timestamp` que pone el bus en cada intento |
 | Handler en padre | `_hdl_SISTEMA_HIJO_LISTO` (codigo-padre.html) |
 | Acción | Añade al hijo a `estado.hijosInicializados` y lo marca listo; le envía `PADRE_CONFIRMA_HIJO_LISTO` (con `modoInicial`); tras una recarga del supervisor del latido, le devuelve su estado (`_vv_afterHijoListo`, solo en modo AVENTURA); a hijo3 le manda el estado de `retosBtn` (`_sincronizarRetoBtn`) y el de `progressBar` (`_reenviarProgressBarAHijo3`); con hijo2, hijo3 e hijo4 listos, marca `estado.todosHijosListos` (§26.12.1) |
 
@@ -5743,7 +5743,8 @@ hijo1 envía `UI.CLOSE_MENUS` en cada pulsación de «más opciones», al abrir 
 | PADRE_CONFIRMA_HIJO_LISTO | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ (+ pone `gps-casa-btn` según el modo) | ✅ |
 | CAMBIO_MODO | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ (muestra/oculta #paradas-window) | ✅ |
 | CAMBIO_MODO_APLICADO | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| HEARTBEAT | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| HEARTBEAT | bus | bus | bus | bus | bus | bus | bus |
+| VOLVER_A_PEDIR | bus | bus | bus | bus | bus | bus | bus |
 | SISTEMA.ERROR | — | — | ✅ | — | ✅ | ✅ | — |
 | SISTEMA.NACK | — | — | — | — | ✅ | — | — |
 | CAMBIO_PARADA | — | — | ✅ | ✅ | — | ✅ (clase `actual`) | — |
@@ -5763,7 +5764,7 @@ hijo1 envía `UI.CLOSE_MENUS` en cada pulsación de «más opciones», al abrir 
 | SELECCION.AVISOS_DISPOSITIVO_CERRADOS | ✅ (pasa al vídeo) | — | — | — | — | — | — |
 | UI.CERRAR_CAPA | — | ✅ (su menú) | — | — | — | — | ✅ (su modal interno) |
 
-**Leyenda**: ✅ tiene handler · — no lo tiene: un mensaje de ese tipo que le llegue lo deja el bus en un `debug` («Sin handler para…») y, si pide acuse, en un `warn` sin contestar (§10.6a). Fuera de estos siete frames, `mapa-completo.html` registra `MAPA_COMPLETO.DATOS`, `MAPA_COMPLETO.VISIBLE` y `UI.CERRAR_CAPA`; `puzzle.html` y `video-intro.html` no registran ninguno.
+**Leyenda**: ✅ tiene handler · bus: lo atiende el bus de ese frame, sin handler (el latido, §2.7; «volver a pedir», §31.1; registrar uno es un error, BC-12j) · — no lo tiene: un mensaje de ese tipo que le llegue lo deja el bus en un `debug` («Sin handler para…») y, si pide acuse, en un `warn` sin contestar (§10.6a). Fuera de estos siete frames, `mapa-completo.html` registra `MAPA_COMPLETO.DATOS`, `MAPA_COMPLETO.VISIBLE` y `UI.CERRAR_CAPA`; `puzzle.html` y `video-intro.html` no registran ninguno.
 
 > ℹ️ **UI.CERRAR_CAPA**: lo atiende también `mapa-completo.html` (la ficha de un monumento), que no es uno de los seis hijos. Los registra `js/capa-con-atras.js` (§34.3).
 

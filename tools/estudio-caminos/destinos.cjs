@@ -25,13 +25,17 @@ const DEST = d => {
   return ({ padre: 'padre', 'hijo1-opciones': 'hijo1', hijo1: 'hijo1', hijo2: 'hijo2', hijo3: 'hijo3', hijo4: 'hijo4', hijo5: 'hijo5', 'hijo6-chat': 'hijo6', hijo6: 'hijo6', seleccion: 'seleccion', 'mapa-completo': 'mapa', puzzle: 'puzzle', 'video-intro': 'video', broadcast: 'broadcast' })[s] || 'otro:' + s;
 };
 const recvFrames = {}; for (const r of m.recv) (recvFrames[r.canon] ||= new Set()).add(FRAME(r.rel));
+// Lo que atiende el bus en todo frame que lo carga, sin handler (js/mensajeria.js; guía §10.24, BC-12j).
+for (const t of ['SISTEMA.HEARTBEAT', 'SISTEMA.VOLVER_A_PEDIR', 'SISTEMA.LO_QUE_FALTA']) { recvFrames[t] ||= new Set(); for (const f of ['padre', 'seleccion', 'hijo1', 'hijo2', 'hijo3', 'hijo4', 'hijo5', 'hijo6', 'mapa', 'puzzle', 'video']) recvFrames[t].add(f); }
+// Dónde vive cada nieto: a quién llega su `destino: 'padre'` (como ANFITRION de tools/verificar-mensajeria.js).
+const ANFITRION = { puzzle: ['seleccion', 'hijo4'], video: ['seleccion', 'hijo6'], mapa: ['padre'] };
 const out = []; let malos = 0;
 const porTipo = {};
 for (const e of m.emit) { const d = DEST(e.destino); (porTipo[e.canon] ||= []).push({ ...e, d }); }
 for (const [t, arr] of Object.entries(porTipo).sort()) {
   const R = recvFrames[t] || new Set();
   const lit = arr.filter(e => e.d && !e.d.startsWith('dyn:') && e.d !== 'broadcast');
-  const sinHandler = lit.filter(e => !R.has(e.d));
+  const sinHandler = lit.filter(e => { const anf = e.d === 'padre' ? ANFITRION[FRAME(e.rel)] : null; return anf ? !anf.some((f) => R.has(f)) : !R.has(e.d); });
   const dyn = arr.filter(e => !e.d || e.d.startsWith('dyn:')).length;
   if (sinHandler.length) { malos++; out.push(`${t}  receptores=[${[...R].join(',')}]  EMISIONES AL VACÍO (${sinHandler.length}): ` + sinHandler.map(e => `${e.rel}:${e.line}→${e.d}`).join('  ') + (dyn ? `  (+${dyn} con destino dinámico)` : '')); }
 }

@@ -32,14 +32,43 @@ const g = fs.readFileSync(GUIA, 'utf8').split(/\r?\n/);
 const COMPARTIDOS = ['js/utils.js'];
 const FRAMES = [
   ['selección', /^### 7\.1 /, /^### 8\.4 /, ['En-busca-del-tesoro.html', ...COMPARTIDOS]],
-  ['hijo1', /^### 7\.2 /, /^### 8\.5 /, ['extrainfo-hijo1.html', ...COMPARTIDOS]],
+  ['hijo1', /^### 7\.2 /, /^### 8\.5 /, ['extrainfo-hijo1.html', 'js/capa-con-atras.js', ...COMPARTIDOS]],
   ['hijo2', /^### 7\.3 /, /^### 8\.6 /, ['coordenadas-hijo2.html', ...COMPARTIDOS]],
   ['hijo3', /^### 7\.4 /, /^### 8\.7 /, ['audio-hijo3.html', ...COMPARTIDOS]],
   ['hijo4', /^### 7\.5 /, /^### 8\.8 /, ['retos-hijo4.html', ...COMPARTIDOS]],
   ['hijo5', /^### 7\.6 /, /^### 8\.9 /, ['boton-casa-hijo5.html', ...COMPARTIDOS]],
-  ['hijo6', /^### 7\.7 /, /^### 8\.10 /, ['chat-hijo6.html', ...COMPARTIDOS]],
+  ['hijo6', /^### 7\.7 /, /^### 8\.10 /, ['chat-hijo6.html', 'js/capa-con-atras.js', ...COMPARTIDOS]],
 ];
 const FICHEROS_PADRE = ['codigo-padre.html', 'js/app.js', 'js/funciones-mapa.js', 'js/controladores-padre.js', 'js/mensajeria.js', 'js/state-manager.js', 'js/utils.js'];
+
+// Lo que el bus envía en nombre de cada frame: el «preparado» (lo que la página pasa a `anunciarPreparado`), el «listo» (el `datos`
+// de `enviarHijoListoConReintento`), los dos con el `timestamp` que pone el bus, y la respuesta al latido con su forma única
+// (`contestarLatido`). Se leen de cada página con acorn; un argumento que no es un objeto literal queda opaco.
+const L = require('../lib/analisis-js');
+for (const [, , , ficheros] of FRAMES) {
+  const pagina = ficheros[0];
+  let anuncia = false;
+  for (const { code } of L.bloques(pagina)) {
+    const p = L.parsear(code);
+    if (!p) continue;
+    L.recorrer(p.ast, (n) => {
+      if (n.type !== 'CallExpression') return;
+      const ruta = L.rutaDe(n.callee.type === 'ChainExpression' ? n.callee.expression : n.callee);
+      const nombre = ruta ? ruta[ruta.length - 1] : null;
+      const claves = (o) => (o && o.type === 'ObjectExpression' ? o.properties.filter((x) => x.type === 'Property' && !x.computed).map((x) => x.key.name || x.key.value) : null);
+      if (nombre === 'anunciarPreparado') {
+        anuncia = true;
+        const k = claves(n.arguments[0]);
+        (P['SISTEMA.HIJO_PREPARADO'] ||= []).push({ rel: pagina, keys: [...(k || []), 'timestamp'], opaque: !k });
+      } else if (nombre === 'enviarHijoListoConReintento') {
+        const datos = n.arguments[0] && n.arguments[0].type === 'ObjectExpression' ? n.arguments[0].properties.find((x) => x.type === 'Property' && (x.key.name || x.key.value) === 'datos') : null;
+        const k = datos ? claves(datos.value) : null;
+        (P['SISTEMA.HIJO_LISTO'] ||= []).push({ rel: pagina, keys: [...(k || []), 'timestamp'], opaque: !k });
+      }
+    });
+  }
+  if (anuncia) (P['SISTEMA.HEARTBEAT_RESPONSE'] ||= []).push({ rel: pagina, keys: ['latido', 'timestamp', 'sano', 'problemas'] });
+}
 
 // El código escribe `TIPOS_MENSAJE.PARADAS.READY` y el valor que viaja es `VV:PARADAS:READY`: la guía usa los dos nombres.
 const alias = new Map();
