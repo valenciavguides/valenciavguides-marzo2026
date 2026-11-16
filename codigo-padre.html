@@ -1981,6 +1981,8 @@
             // Marca de propiedad: mientras esté puesta, el fallback global de imágenes rotas
             // (listener de 'error' en captura sobre document) no toca este <img>.
             img.dataset.vvEscalera = '1';
+            // Una carga nueva (también la que pide el 🌐🔄 tras rendirse): la marca de hueco de la rendición anterior no es suya.
+            img.classList.remove('img-fallback');
 
             // Con su primer fallo, a lo que falta, con el número de su respuesta (o el plazo vencido, si no contesta).
             const apuntar = async (errorDelIntento = null) => {

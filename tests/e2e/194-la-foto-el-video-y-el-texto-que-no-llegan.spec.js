@@ -10,8 +10,9 @@
  * falta con su primer fallo y el número de su respuesta (errorDeUnFichero), y salen al llegar o al cerrar la ventana; y la
  * ventana de la imagen se abre cuando su texto ha llegado, como la del reto.
  *
- *   FV-1  Una foto que da 404: con el primer fallo, el aviso del servidor con el 404. Con el fichero ya en su sitio, el
- *         🌐🔄 la trae: se ve, y el aviso se quita.
+ *   FV-1  Una foto que da 404: con el primer fallo, el aviso del servidor con el 404. El fichero se pone en su sitio
+ *         cuando la escalera se ha rendido, así que lo que la trae es el 🌐🔄 (no un escalón suyo): se ve, sin la marca
+ *         de hueco de la rendición, y el aviso se quita.
  *   FV-2  Al cerrar la galería, la foto que no llega sale de lo que falta y el aviso se quita.
  *   FV-3  Un vídeo que da 404: el aviso con el 404; el 🌐🔄 lo trae (sus primeros datos) y el aviso se quita.
  *   FV-4  Sin los párrafos, la ventana de la imagen no se abre y sale el aviso; nada dice «texto no disponible». El 🌐🔄
@@ -22,6 +23,8 @@
  *
  * ROJO ANTES QUE VERDE: con el padre anterior caen los cuatro: sin aviso (FV-1, FV-3), sin nada que quitar (FV-2), y la
  * ventana de la imagen abierta con «texto no disponible» (FV-4).
+ * Y FV-1, con una escalera que no quita su marca de hueco al volver a empezar: la foto llega y sigue marcada (medido con
+ * esa línea quitada, en chromium y en iphone12).
  */
 'use strict';
 
@@ -60,6 +63,7 @@ test.describe('FV — la foto, el vídeo y el texto que no llegan', () => {
   test.use({ serviceWorkers: 'block' });
 
   test('FV-1. Una foto que da 404: el aviso con su número; el 🌐🔄 la trae, se ve y el aviso se quita', async ({ page, context }) => {
+    test.setTimeout(90_000);
     await prepararPadre(page, context);
     const nombre = nombreNuevo('jpg');
     const ruta = path.join(RAIZ, 'imagenes', 'imagenes-aventuras', nombre);
@@ -70,6 +74,11 @@ test.describe('FV — la foto, el vídeo y el texto que no llegan', () => {
       await expect.poll(() => aviso(page), { timeout: 3_000, message: 'con el primer fallo, el aviso del servidor con el 404' })
         .toEqual({ visible: true, imagen: 'foto-no-servidor.png', detalle: '404' });
       expect(await loQueFalta(page)).toEqual([`foto:${url}`]);
+      // La foto se pone en su sitio cuando la escalera se ha rendido (su marca de hueco): si no, un escalón suyo la traería
+      // antes que el 🌐🔄 y el clic competiría con él.
+      await expect.poll(() => page.evaluate(() => document.getElementById('galeria-img')?.classList.contains('img-fallback') === true), {
+        timeout: 30_000, message: 'la escalera se rinde (su marca de hueco)',
+      }).toBe(true);
       fs.copyFileSync(UNA_FOTO, ruta);
       await page.locator('#internet-action').click();
       await expect.poll(() => avisoVisible(page), { timeout: 15_000, message: 'el 🌐🔄 la trae: el aviso se quita' }).toBe(false);

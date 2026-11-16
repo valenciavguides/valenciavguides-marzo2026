@@ -4987,7 +4987,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First + LRU-100); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-37d4e8487906'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-f72ce228befd'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -9219,7 +9219,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-37d4e8487906';
+const CACHE_VERSION = 'v-f72ce228befd';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -10857,7 +10857,7 @@ Cuando la app necesita un recurso que aún no tiene, hay tres respuestas posible
 
 **El spinner no es un cartel: mientras se ve, hay un reintento real en curso.** Un spinner sin nada detrás miente al usuario, que espera creyendo que la app trabaja.
 
-La foto que no llega entra en la lista de lo que falta (§31.1) con su primer fallo (la guarda `_fotoQueFalta`, y `_olvidarFotoQueFalta()` la saca): el `error` del primer intento (todavía no se ha reasignado nada, así que es un fallo de verdad y no el de un aborto), o la gracia agotada sin llegar, que cuenta como un plazo vencido. El número de su respuesta lo da una petición `HEAD` (`errorDeUnFichero`). El aviso sale entonces, con los escalones detrás. La foto sale de la lista al llegar, al pasar a otra foto de la galería y al cerrarla; volverla a pedir (el 🌐🔄, la vuelta de la red, los reintentos lentos) vuelve a empezar su escalera, si la galería sigue enseñándola, y mientras tanto sigue en la lista. Al rendirse la escalera, la carga del hueco transparente no cuenta como llegada: la foto sigue en lo que falta (spec 194).
+La foto que no llega entra en la lista de lo que falta (§31.1) con su primer fallo (la guarda `_fotoQueFalta`, y `_olvidarFotoQueFalta()` la saca): el `error` del primer intento (todavía no se ha reasignado nada, así que es un fallo de verdad y no el de un aborto), o la gracia agotada sin llegar, que cuenta como un plazo vencido. El número de su respuesta lo da una petición `HEAD` (`errorDeUnFichero`). El aviso sale entonces, con los escalones detrás. La foto sale de la lista al llegar, al pasar a otra foto de la galería y al cerrarla; volverla a pedir (el 🌐🔄, la vuelta de la red, los reintentos lentos) vuelve a empezar su escalera, si la galería sigue enseñándola, y mientras tanto sigue en la lista. Al rendirse la escalera, la carga del hueco transparente no cuenta como llegada: la foto sigue en lo que falta (spec 194). Al empezar —la primera vez y cada vez que se vuelve a pedir— la escalera quita la clase `img-fallback` de una rendición anterior (spec 194, FV-1).
 
 #### Implementación para imágenes de parada
 
@@ -10877,8 +10877,8 @@ Las tres se ven midiendo, no leyendo, y las tres dejan la escalera inservible si
 
 1. **Reasignar `img.src` aborta la petición en vuelo y dispara `error`.** Si el manejador de error reintentara, cada reintento provocaría el siguiente en cadena: los tres se consumirían en **14 ms** y el spinner no llegaría a pintarse. Por eso `img.onerror` **solo registra**; quien reintenta es el temporizador.
 2. **Por el mismo motivo, `onerror` tampoco decide rendirse.** El `error` que recibe es casi siempre el del aborto del intento anterior, no el veredicto del que está en curso: rendirse ahí descartaría el último reintento en el mismo instante de lanzarlo, sin tiempo de red.
-3. **El fallback global de imágenes rotas puede derrotarla entera.** Hay un listener de `error` en **fase de captura** sobre `document` (Script 1) que sustituye el `src` de cualquier `<img>` fallida por un SVG transparente para evitar 404 en consola. Corre **antes** que el `onerror` de la escalera, así que la imagen «carga» al instante con el placeholder y la escalera lo toma por éxito.
-   **Se resuelve con un solo dueño:** la escalera marca su imagen con `dataset.vvEscalera = '1'`, el fallback global se salta cualquier `<img>` marcada, y la escalera aplica ese mismo placeholder por su cuenta cuando se rinde de verdad. Al terminar retira la marca.
+3. **El fallback global de imágenes rotas puede derrotarla entera.** Hay un listener de `error` en **fase de captura** sobre `document` (un `<script>` clásico entre Script 1 y Script 2) que sustituye el `src` de cualquier `<img>` fallida por un cuadro gris (`#f0f0f0`) con el texto «img» y le pone la clase `img-fallback`. El 404 sale igual en la consola (medido en Chromium y en WebKit): el `error` llega cuando la petición ya ha fallado. Corre **antes** que el `onerror` de la escalera, así que la imagen «carga» al instante con el placeholder y la escalera lo toma por éxito.
+   **Se resuelve con un solo dueño:** la escalera marca su imagen con `dataset.vvEscalera = '1'`, el fallback global se salta cualquier `<img>` marcada, y la escalera, cuando se rinde de verdad, pone su propio placeholder: un hueco transparente, con la misma clase `img-fallback`. Al terminar retira la marca de dueño. Son dos placeholders distintos para una misma decisión, y los dos guardan la dirección en `dataset.originalSrc`, que no lee nadie (estudio, K-212).
 
 **Comportamiento medido** (`tests/e2e/49-escalera-espera-imagen.spec.js`), con la petición retenida a propósito:
 
@@ -12647,7 +12647,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-37d4e8487906';
+const CACHE_VERSION = 'v-f72ce228befd';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
