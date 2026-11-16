@@ -309,7 +309,7 @@
 
     <!-- Idioma de la interfaz: el de lo que puede salir antes de elegir idioma, o en cualquier momento -->
     <script>
-        // El overlay de carga, el aviso de fallo de carga y el banner de versión nueva pueden salir antes de que el
+        // El overlay de carga y el banner de versión nueva pueden salir antes de que el
         // usuario elija idioma. Hablan en este: el elegido si ya lo hay; si no, el último que se eligió en este
         // dispositivo (`vv_idioma`, que guarda el padre al recibir la elección); si no, español. Está en un bloque
         // clásico temprano para que exista antes que cualquier otro script: el banner puede salir antes de que corra
@@ -6647,7 +6647,7 @@
         globalThis.actualizarAvisoDeLoQueFalta = actualizarAvisoDeLoQueFalta;
         globalThis.mensajeria.alCambiarLoQueFalta(actualizarAvisoDeLoQueFalta);
 
-        // Exponer overlays de problemas (§30) para que Script 2 pueda llamarlos desde sus handlers
+        // Exponer el aviso del GPS (guía §31.2) para que Script 2 pueda llamarlo desde sus handlers
         try { globalThis.showGpsSignalOverlay = showGpsSignalOverlay; } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
 
         // ============================================================

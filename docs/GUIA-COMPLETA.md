@@ -474,13 +474,13 @@ El latido es el **supervisor de los hijos** y está siempre encendido, en cualqu
 
 **Dos reglas, una por cada punto de la vida de un hijo** (`supervisarHijos()`, una vuelta por cada tick del `setInterval`; para cada iframe supervisado, según `hijoEstaListo(id)` del state-manager):
 
-1. **Ya completó el apretón de manos** (`vigilarLatido`): se le envía `SISTEMA.HEARTBEAT { timestamp }` y su contador `latidosSinRespuesta` sube en 1; si llega a 3, está caído. El contador baja a **0** de golpe (no se decrementa) cuando llega su `SISTEMA.HEARTBEAT_RESPONSE` (`procesarHeartbeatResponse()`), para cualquier latido previo y no solo el último: 3 ticks seguidos (15 s) sin ninguna respuesta lo dan por caído, y una sola respuesta en cualquier punto de esa ventana reinicia la cuenta.
+1. **Ya completó el apretón de manos** (`vigilarLatido`): se le envía `SISTEMA.HEARTBEAT { timestamp }` y su contador `latidosSinRespuesta` sube en 1; si llega a 3, está caído. Contesta el bus del hijo, no un handler suyo (`contestarLatido`, `js/mensajeria.js`), con la autocomprobación de su montaje (§2.7b): `SISTEMA.HEARTBEAT_RESPONSE { latido, timestamp, sano, problemas }`, donde `latido` es el `timestamp` del latido al que contesta. El contador baja a **0** de golpe (no se decrementa) cuando llega una respuesta **sana** (`procesarHeartbeatResponse()`), para cualquier latido previo y no solo el último: 3 ticks seguidos (15 s) sin ninguna respuesta sana lo dan por caído, y una sola en cualquier punto de esa ventana reinicia la cuenta. Una respuesta con `sano: false` cuenta como no contestar, y la consola dice qué le falta (`[mensajeria] <id> contesta al latido, pero no está entero: <lo que falta>`), una vez por cada lista distinta. La respuesta a un latido anterior a su última carga (`latido` menor que `cargaDesde`) se ignora.
 2. **Todavía no lo completó** (`vigilarArranque`): no se le envía ningún latido, porque aún no tiene nada que contestar. Tiene la gracia de arranque, medida desde `cargaDesde` (el instante en que empezó a cargar): si se agota, está caído.
 
 **Una sola acción** (`recuperarHijo()` → `recargarIframe()`), ante un caído por cualquiera de las dos reglas:
 
 1. `recargas` (las recargas seguidas del iframe) sube en 1.
-2. `logger.error` lo dice en consola, con quién y por qué: `[mensajeria] <id>: <motivo>. Se recarga su iframe (recarga seguida n.º N).`, con motivo `dejó de contestar al latido (3 seguidos sin respuesta)` o `no completó el apretón de manos (HIJO_LISTO) en N s desde que empezó a cargar`. Salvo el overlay de «sin conexión» (más abajo), no hay ningún aviso al usuario.
+2. `logger.error` lo dice en consola, con quién y por qué: `[mensajeria] <id>: <motivo>. Se recarga su iframe (recarga seguida n.º N).`, con motivo `dejó de contestar al latido (3 seguidos sin respuesta)`, `contesta al latido pero no está entero (<lo que falta>), 3 latidos seguidos` o `no completó el apretón de manos (HIJO_LISTO) en N s desde que empezó a cargar`. La recarga de un hijo no enseña ningún aviso al usuario: el aviso de lo que no llega (§31.1) sale con lo que el usuario ha pedido y no llega.
 3. `olvidarHijoListo(id)` en el state-manager: el iframe deja de estar listo y su apretón empieza de nuevo bajo la regla 2. `cargaDesde` pasa a ser el instante de la recarga y `latidosSinRespuesta` vuelve a 0.
 4. `globalThis._vv_beforeHijoReload(id)`: el padre toma la foto del estado (§2.7a, §26.14). Si falla, la recarga sigue igualmente.
 5. `elemento.src = elemento.src` fuerza la recarga.
@@ -488,8 +488,6 @@ El latido es el **supervisor de los hijos** y está siempre encendido, en cualqu
 No hay tope de recargas: un hijo que no llega a arrancar se reintenta indefinidamente, con la gracia creciente de arriba. `recargas` vuelve a 0 cuando el iframe, estando listo, contesta un latido; una respuesta rezagada de la carga anterior, con el iframe todavía sin estar listo, no lo hace.
 
 **Al volver la red** (evento `online`): los iframes supervisados que no están listos y llevan al menos una recarga (`recargas > 0`) se recargan al momento, sin esperar a que se agote una gracia que a estas alturas puede ser de minutos. Esa recarga no cuenta como recarga seguida y la consola lo dice (`vuelve la conexión; se reintenta su carga`). Solo actúa con el reloj encendido.
-
-**Sin conexión:** si `navigator.onLine` es `false` cuando se recarga un hijo, `_vv_beforeHijoReload` enseña el overlay de «sin conexión» con `showInternetOverlay({ forzar: true })` (§31.1), aunque aún no haya modo. El overlay se oculta solo con el evento `online`.
 
 **La página del hijo, con la red mal:** la recarga pide el HTML del hijo y sus módulos al service worker, que con la red cortada o con un error sirve la copia guardada al momento, y con la red colgada a los 5 s (§19, «El plazo de la red, la copia guardada y la página «sin internet»»). Si no tiene copia, el iframe enseña la página «sin internet», que no completa el apretón de manos: el supervisor lo sigue recargando con su gracia hasta que el hijo vuelve.
 
@@ -500,7 +498,7 @@ El estado del reloj (`activo`, `intervalo`) vive en el state-manager (`getHeartb
 | Mensaje | Dirección | Significado |
 |---------|-----------|-------------|
 | `SISTEMA.HEARTBEAT` | padre → hijo | Latido — "¿sigues vivo?" |
-| `SISTEMA.HEARTBEAT_RESPONSE` | hijo → padre | "Sigo vivo" |
+| `SISTEMA.HEARTBEAT_RESPONSE` | hijo → padre | "Sigo vivo, y estoy entero (o esto me falta)": `{ latido, timestamp, sano, problemas }`. La contesta el bus del hijo (`contestarLatido`); ningún frame registra un handler para `SISTEMA.HEARTBEAT`, y el bus rechaza en voz alta el que lo intente (`registrarControlador` devuelve `false` y la consola lo dice) |
 
 El ciclo lo enciende el padre una vez al cargar (`iniciarHeartbeat()`, llamada directa: no hay mensaje que lo active ni que lo pause).
 
@@ -515,10 +513,10 @@ sequenceDiagram
         alt El iframe ya completó el apretón de manos
             P->>H: SISTEMA.HEARTBEAT { timestamp }
             P->>P: latidosSinRespuesta[hijo]++
-            alt Responde
-                H-->>P: SISTEMA.HEARTBEAT_RESPONSE
+            alt Responde, entero
+                H-->>P: SISTEMA.HEARTBEAT_RESPONSE { latido, timestamp, sano: true, problemas: [] }
                 P->>P: latidosSinRespuesta[hijo] = 0 y recargas[hijo] = 0
-            else latidosSinRespuesta >= 3
+            else latidosSinRespuesta >= 3 (sin respuesta, o con sano: false)
                 P->>P: recuperarHijo: error en consola y recarga del iframe
             end
         else Todavía no lo completó
@@ -550,6 +548,52 @@ El bus supervisa y recarga a **todos los hijos por igual**: ninguno está exento
 
 ---
 
+### 2.7b. La autocomprobación: «estoy montado entero»
+
+Cada hijo declara su montaje al bus antes de decir «preparado» (`declararMontaje({ piezas })`, `js/mensajeria.js`): el bus apunta los handlers que tiene registrados en ese momento y las piezas que el frame nombra (sus botones y lo que no puede faltarle). `comprobarMontaje()` devuelve lo que le falta, en palabras, o una lista vacía si está entero:
+
+- el bus sin arrancar: `el bus no está arrancado`;
+- sin montaje declarado: `no ha declarado su montaje`, y no se mira nada más;
+- un handler de los que tenía registrados al declarar su montaje que no sigue registrado (`tieneControlador`): `falta el handler de <tipo>`;
+- una pieza que no está conectada al documento (`isConnected` falso: el botón no existe, o otro elemento ocupa su sitio): `falta <pieza>`;
+- un atributo de evento del HTML (`onclick="…"`, `onchange="…"`…) que llama a una función que no existe: `un botón del HTML llama a <función>, que no existe`. El atributo que no empieza por una llamada, o que empieza por una palabra reservada (`if (…)`), no se puede comprobar así: la consola lo avisa una vez y no cuenta como falta;
+- con el apretón de manos ya confirmado por el padre, la interfaz todavía oculta: `su interfaz sigue oculta después de la confirmación del padre`.
+
+Se usa en dos sitios, los dos del bus:
+
+1. **El «preparado»** (`anunciarPreparado(datos)`): `SISTEMA.HIJO_PREPARADO` sale solo con el montaje entero. Si falta algo, la consola lo dice (`[mensajeria] <id> no dice «preparado»: no está entero (<lo que falta>). Sin el apretón de manos, el padre lo recarga.`) y el supervisor lo recarga al agotarse su gracia (§2.7).
+2. **El latido** (`contestarLatido`): la respuesta lleva `sano` y `problemas`, y una respuesta con `sano: false` cuenta como no contestar (§2.7).
+
+Las piezas que declara cada hijo:
+
+| Frame | Piezas |
+|-------|--------|
+| `seleccion` | las dieciocho pantallas (`pantalla1` … `pantalla18`) |
+| `hijo1-opciones` | el botón «más opciones» y sus iconos |
+| `hijo2` | los seis botones de la columna de la derecha: avanzar, la imagen, el vídeo, la ubicación, el mapa completo y el mapa antiguo |
+| `hijo3` | el reproductor de audio, la barra del audio y el botón de retos |
+| `hijo4` | la ventana del reto, el botón de retos, la ayuda (🆘❓), saltar el reto (⏩) y seguir (➣🎯) |
+| `hijo5` | el botón del GPS, la ventana de las paradas y su lista |
+| `hijo6-chat` | la lista de preguntas, el botón de cerrar, el buzón, la ventana de los textos y su cierre |
+
+Los nietos (`puzzle`, `video-intro`) y el mapa completo no hacen el apretón de manos y no declaran montaje. Lo fijan el spec 188 (un hijo vivo pero roto por dentro) y BC-12f a BC-12l del 79.
+
+---
+
+### 2.7c. El vigilante del arranque del padre
+
+El padre no tiene a nadie por encima que lo vigile, y si no arranca no hay aplicación. Lo vigila un script clásico de su propio HTML (`vigilarElArranqueDelPadre`, en el `<head>` de `codigo-padre.html`, detrás de `js/proteccion.js`), que corre aunque sus módulos no lleguen:
+
+- **Entero** es: el bus en marcha (`__MENSAJERIA_INICIADA`, Script 1), los handlers de sus scripts registrados (`script2Listo` del state-manager, §30.6) y el mapa creado (`funcionesMapa.isMapInitialized()`).
+- Lo mira cada 500 ms desde que la página empieza a cargar, dentro de la gracia de arranque de los hijos (`mensajeria.graciaDeArranque(recargas)`: 30 s, doblada por cada recarga seguida, hasta 120 s; hasta que el bus llega, 30 s).
+- **Si la gracia se agota sin estar entero:** la consola dice qué falta y qué ficheros no llegaron (`[PADRE][ARRANQUE] El padre no está entero a los N s: falta <lo que falta>; no llegaron: <direcciones>. Se recarga la página (recarga seguida n.º N).`), sale el aviso de lo que no llega (§31.1) con la clase y el número del fallo, y la página se recarga. Los ficheros que no llegaron los apunta el primer script del `<head>` (`__vv_scriptsQueNoLlegaron`: el `error` de cada `<script src>`, escuchado en fase de captura); el número sale de una petición pequeña al primero de ellos (`errorDeUnFichero`, `js/utils.js`, §16.1b), y la clase, de `clasificarFalloConSonda`.
+- Las recargas seguidas se cuentan en `sessionStorage` (`ARRANQUE_PADRE`: `{ recargas, clase, numero }`, §10.19). Tras una recarga suya, el aviso sale enseguida, con la clase y el número guardados, y su 🌐🔄 y la vuelta de la red (`online`) recargan en el momento. Al arrancar entero, la cuenta se borra y el aviso se quita; el aviso de lo que falta (`actualizarAvisoDeLoQueFalta`, §31.1), que espera mientras el vigilante enseña el suyo (`globalThis.vigilanteDelArranque.avisando()`), vuelve a mirar su lista.
+- No hay `alert`: el aviso es la imagen.
+
+**Los módulos que no hacen falta para arrancar** no tumban a quien los importa: `js/feedback-forms.js` (la valoración y el buzón) y `js/video-playback-utils.js` (la espera del vídeo) se cargan con `import()` sin esperar, con un respaldo que lo dice en la consola, en el padre y en los marcos que los usan (la selección, el asistente y el vídeo de introducción). Lo fijan los specs 189 (el padre arranca siempre) y 190.
+
+---
+
 ### 2.8. Controladores y funciones de cambio de modo
 
 **Controladores registrados en `codigo-padre.html`**:
@@ -557,7 +601,7 @@ El bus supervisa y recarga a **todos los hijos por igual**: ninguno está exento
 | Controlador | Script | Tipo de mensaje | Qué hace |
 |-------------|-------|-----------------|----------|
 | `_hdl_SISTEMA_CAMBIO_MODO` | Script 1 | `SISTEMA.CAMBIO_MODO` | Congela/restaura `paradaRealCongelada`, actualiza el mapa directamente y delega en `manejarCambioModo()` — detalle completo en §2.4/§2.5, no es un simple delegador |
-| `HEARTBEAT_RESPONSE` handler | Script 1 | `SISTEMA.HEARTBEAT_RESPONSE` | Pasa la respuesta al bus (`procesarHeartbeatResponse()`): pone a 0 los latidos sin respuesta del hijo y, si ya completó el apretón de manos, sus recargas seguidas |
+| `HEARTBEAT_RESPONSE` handler | Script 1 | `SISTEMA.HEARTBEAT_RESPONSE` | Pasa la respuesta al bus (`procesarHeartbeatResponse()`): la sana pone a 0 los latidos sin respuesta del hijo y sus recargas seguidas; la que dice que le falta algo cuenta como no contestar (§2.7) |
 | `_hdl_NAVEGACION_GPS_ACTIVAR` | Script 2 | `NAVEGACION.GPS.ACTIVAR` | El botón «avanzar» de hijo2: en AVENTURA, si `_decidirAvanzar()` lo permite, progresa al siguiente elemento; después llama a `activarGPS()`, que no abre otro vigilante si ya hay uno activo |
 
 **Funciones internas clave**:
@@ -1600,7 +1644,7 @@ El padre nunca usa polling para esperar que un hijo esté listo. Usa **Promises*
 
 > **Quién recibe heartbeat: todo iframe supervisado que ya completó su apretón de manos, no una lista fija.** `supervisarHijos()` (`js/mensajeria.js`) recorre `[...iframesRegistrados.values()]`, sin lista de reserva ni categorías, y se queda con los registrados con `supervisado: true`. Ese `Map` lo puebla `registrarIframe()`, que los cargadores del padre llaman **antes de asignar el `src`** a través del punto único `globalThis.registrarIframeHijo()` (que registra con `supervisado: true`). Estar registrado es a la vez lo que hace a un iframe alcanzable desde el padre y lo que lo pone bajo vigilancia: no son dos listas que haya que mantener a la par. Entran los siete, también `seleccion`, `hijo1-opciones` y `hijo6-chat`, cada uno cuando `cargarHijo` lo registra (`hijo5` al elegir aventura, el asistente con los demás hijos). El latido solo se le manda al que `hijoEstaListo(id)` (state-manager) da por listo; al que aún no completó el apretón de manos se le deja la gracia de arranque (§2.7).
 >
-> Con los siete cargados, cada uno recibe y contesta un latido por vuelta: el registro contiene `seleccion` (SELECCION), `hijo1-opciones` (EXTRAINFO), `hijo2` (COORDENADAS), `hijo3` (AUDIO), `hijo4` (RETO), `hijo5` (CASA) y `hijo6-chat`, todos con `supervisado: true`. Los siete tienen su controlador de `SISTEMA.HEARTBEAT` y responden `SISTEMA.HEARTBEAT_RESPONSE`, así que ninguno acumula latidos sin respuesta por no estar previsto.
+> Con los siete cargados, cada uno recibe y contesta un latido por vuelta: el registro contiene `seleccion` (SELECCION), `hijo1-opciones` (EXTRAINFO), `hijo2` (COORDENADAS), `hijo3` (AUDIO), `hijo4` (RETO), `hijo5` (CASA) y `hijo6-chat`, todos con `supervisado: true`. En los siete contesta el bus (`contestarLatido`, §2.7), así que ninguno acumula latidos sin respuesta por no tener quien conteste.
 >
 > **De los iframes fijos no se da de baja a nadie.** `desregistrarIframe(id)` existe y lo usan los nietos que van y vienen (el puzzle se crea y se destruye en cada reto, el mapa completo cambia de página en cada apertura), pero ninguno de los siete iframes del padre se retira: una vez registrado, se queda bajo el supervisor para el resto de la sesión — también `seleccion`, que el padre oculta al activarse la aventura pero cuyo JS sigue vivo y sigue contestando. Es inofensivo porque **ningún iframe se retira nunca del DOM**: si alguno se retirara, su entrada quedaría huérfana, acumularía latidos sin respuesta y provocaría una recarga inútil. Medido sobre la app cargada con `seleccion` ya oculta: 9 latidos y 9 respuestas por hijo en 45 s, y cero recargas de iframe.
 >
@@ -1840,11 +1884,11 @@ El archivo `codigo-padre.html` (unas 13.800 líneas) es el **orquestador** de to
 
 | Script | Empieza en (aprox., se desplaza con cada edición — `grep -n '<script type="module">' codigo-padre.html` da el número exacto) | Rol principal |
 |--------|--------|--------------|
-| **Script 1** | ~2669 | Orquestador de arranque: FASE 1 (infraestructura e índice de aventuras) → FASE 3 (iframe de selección). Define también la FASE 2 (datos de pago), que llaman P15 y la reanudación. Registra los handlers del ciclo de vida y del arranque: `SISTEMA.HIJO_PREPARADO`, `SISTEMA.HIJO_LISTO`, `NAVEGACION.SOLICITAR_DATOS_PARADAS`, `SISTEMA.CAMBIO_MODO`, `SISTEMA.HEARTBEAT_RESPONSE`, `UI.ACCION_USUARIO`, `SISTEMA.APLICACION_INICIALIZADA`. Enciende el reloj del supervisor (`iniciarHeartbeat`) en cuanto marca la mensajería iniciada. Contiene también la reanudación de sesión (`ejecutarRestauracionAventura`) y los carteles. Al final carga `js/controladores-padre.js`. |
-| **Script 2** | ~8571 | Handlers de dominio: todos los `NAVEGACION.*` (GPS, CAMBIO_PARADA, LLEGADA_DETECTADA…), `RETO.*`, `SELECCION.*`, `AUDIO.*`, `UI.NAVEGACION_EXTERNA`. Contiene `distribuirDatosAventura`, `marcarParadaCompletada` y `_iniciarTemporizadorAventura`. |
-| **Script 3** | ~13145 | Gestión de visibilidad de iframes (`mostrarHijo4`). El `<script>` clásico que le sigue registra el listener de `visibilitychange` que revalida el tamaño del mapa al volver a la pestaña. |
-| **Script 4** | ~13233 | "Migración de controladores y diagnóstico GPS": registra los controladores de `js/app.js` (`registrarControladoresApp`) y define el diagnóstico de consola `globalThis.diagnosticarGPS()`. **No llega hasta el final del archivo.** |
-| **Script 5** | ~13645 | Panel de logs en pantalla (gesto de 7 toques, ver §24). Último bloque del documento, autocontenido. |
+| **Script 1** | ~2935 | Orquestador de arranque: FASE 1 (infraestructura e índice de aventuras) → FASE 3 (iframe de selección). Define también la FASE 2 (datos de pago), que llaman P15 y la reanudación. Registra los handlers del ciclo de vida y del arranque: `SISTEMA.HIJO_PREPARADO`, `SISTEMA.HIJO_LISTO`, `NAVEGACION.SOLICITAR_DATOS_PARADAS`, `SISTEMA.CAMBIO_MODO`, `SISTEMA.HEARTBEAT_RESPONSE`, `UI.ACCION_USUARIO`, `SISTEMA.APLICACION_INICIALIZADA`. Enciende el reloj del supervisor (`iniciarHeartbeat`) en cuanto marca la mensajería iniciada. Contiene también la reanudación de sesión (`ejecutarRestauracionAventura`) y los carteles. Al final carga `js/controladores-padre.js`. |
+| **Script 2** | ~8797 | Handlers de dominio: todos los `NAVEGACION.*` (GPS, CAMBIO_PARADA, LLEGADA_DETECTADA…), `RETO.*`, `SELECCION.*`, `AUDIO.*`, `UI.NAVEGACION_EXTERNA`. Contiene `distribuirDatosAventura`, `marcarParadaCompletada` y `_iniciarTemporizadorAventura`. |
+| **Script 3** | ~13352 | Gestión de visibilidad de iframes (`mostrarHijo4`). El `<script>` clásico que le sigue registra el listener de `visibilitychange` que revalida el tamaño del mapa al volver a la pestaña. |
+| **Script 4** | ~13438 | "Migración de controladores y diagnóstico GPS": registra los controladores de `js/app.js` (`registrarControladoresApp`) y define el diagnóstico de consola `globalThis.diagnosticarGPS()`. **No llega hasta el final del archivo.** |
+| **Script 5** | ~13850 | Panel de logs en pantalla (gesto de 7 toques, ver §24). Último bloque del documento, autocontenido. |
 
 > **Por qué Script 1 registra solo los handlers del ciclo de vida y Script 2 el resto:** Script 1 debe completar el registro de `HIJO_PREPARADO` / `HIJO_LISTO` / `CAMBIO_MODO` **antes** de asignar `src` a cualquier iframe. Los handlers de dominio (`NAVEGACION.*`, `RETO.*`, `SELECCION.*`) solo son necesarios una vez que los iframes están cargados, por lo que pueden vivir en Script 2 sin riesgo de llegar tarde.
 >
@@ -2149,6 +2193,8 @@ La estructura del estado (`state`) tiene dos niveles diferenciados:
 
 > **Handshake estándar** (igual para todos los hijos): el hijo carga → envía `SISTEMA.HIJO_PREPARADO` → el padre responde con `SISTEMA.PADRE_DATOS { modo, timestamp }` → el hijo procesa y envía `SISTEMA.HIJO_LISTO` → el padre confirma con `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` → el hijo hace visible su UI.
 
+> **Lo que atiende el bus** (igual en todos los frames, sin controlador propio): el latido, `SISTEMA.HEARTBEAT`, que el bus de cada hijo contesta con `SISTEMA.HEARTBEAT_RESPONSE { latido, timestamp, sano, problemas }` y su autocomprobación (§2.7, §2.7b); y lo que falta, `SISTEMA.LO_QUE_FALTA` hacia arriba y `SISTEMA.VOLVER_A_PEDIR` hacia abajo (§31.1). Registrar un controlador para cualquiera de los tres es un error ruidoso (BC-12j), así que no salen en las tablas de controladores de cada hijo.
+
 ```mermaid
 sequenceDiagram
     participant P as Padre
@@ -2229,7 +2275,7 @@ graph TD
 | P3 | `#pantalla3` | `.btn-mundo-verde` (Sí) / `.btn-mundo-rojo` (No) | Click Sí → `confirmarIdioma()`: esconde los dos botones y avisa al padre, que enseña las pantallas del dispositivo (§4.7n); al cerrarlas, P4. No → `volverAElegirIdioma()` → P2 | Sí: `SELECCION.IDIOMA_CONFIRMADO { timestamp }`, con acuse; No: `SELECCION.REINICIAR {}` |
 | P4 | `#pantalla4` | Ninguno propio — `video-intro.html` en iframe con sus propios botones internos (`#btn-skip`, `#end-btns`, ver §35) | `cargarVideoIntroIframe()` crea el iframe la primera vez; la animación de 20 escenas corre sola y avanza a P5 al terminar o al saltarla | `SELECCION.VIDEO_INTRO_TERMINADO` (de video-intro.html a la pantalla, no al padre) → `mostrar(5)` |
 | P5 | `#pantalla5` | `.btn-mundo-verde` (→) | Imagen localizada según idioma (ver mapa de imágenes abajo) | — |
-| P6 | `#pantalla6` | `#btn-continuar-puzzle` (aparece tras completar puzzle) | Mensaje `PUZZLE.COMPLETADO` del sub-iframe; si imagen no disponible → salta a P7 | — |
+| P6 | `#pantalla6` | `#btn-continuar-puzzle` (aparece tras completar puzzle) | Mensaje `PUZZLE.COMPLETADO` (o `PUZZLE.TIMEOUT`) del sub-iframe. P6 no se salta: sin el puzzle, la pantalla espera, sin el botón de continuar (§31.1) | — |
 | P7 | `#pantalla7` | `.btn` aventura (dinámico, 1 por aventura) | Click en tarjeta → `seleccionarAventura(id)`, que avisa al padre y, con su acuse, llama a `continuarTrasElegirAventura()` (sin el acuse se queda en P7). Sin el pago hecho: overlay mapa vintage → cierre → P8. Con el pago hecho para la categoría de esa aventura: P13 directamente. Con el pago hecho, las tarjetas de la otra categoría de precio salen deshabilitadas (ver «Las dos confirmaciones de aventura, el pago hecho y la categoría de precio», más abajo) | `SELECCION.AVENTURA_SELECCIONADA { aventura }` |
 | P8 | `#pantalla8` | `#btn-verificar-reto-r1` | Respuesta correcta al Reto R-1 → `mostrar(9)` | — |
 | P9 | `#pantalla9` | `.btn-mundo-verde` (Confirmar) / `.btn-mundo-rojo` (No) | Primera confirmación de la aventura, antes del pago. Al mostrarse, `_pintarTarjetasDeAventura()` pinta la tarjeta `.aventura-confirmacion-card` con la aventura elegida. Click Confirmar → `confirmarAventura()` → P10, o primero el aviso `#audio-warning-overlay` si la aventura no tiene audio en el idioma elegido; No → P7 | `SELECCION.PREPARAR_HIJOS { idioma, aventura, timestamp }` (al confirmar) |
@@ -2247,11 +2293,27 @@ graph TD
 
 **De dónde lee la demo gratis lo que enseña de cada aventura.** La selección es la demo gratis hasta el código de compra, y enseña además, de la aventura y el idioma elegidos, la normativa (P15), el reto R-2 (P16) y, con `?despedida=1`, los agradecimientos (P18). Todo lo que usa de las aventuras lo lee de la carpeta pública, `publico/`: copias que hace `tools/build-demo.js` de los originales, solo de las piezas que la demo enseña, con una carpeta por tipo y, dentro, una por idioma con el nombre de su fichero de párrafos (`espanol`, `ingles`…; `LANG_ARCHIVO_PARRAFOS` de `js/data-loader.js`). Los originales siguen completos en sus carpetas —son los que irán al backend— y la demo no pide ninguno: no carga nada de `PROTECTED_FILES` (§22.4), así que con `PROTECT_DATA=true` llega igual. El resto de la app pide solo los originales (§22.0, n.º 26 y 29). Las copias las rehace el hook de pre-commit (§21.1).
 
-Todo pasa por un lector, `_leerPublico(ruta)`: pide un JSON de `publico/` por su ruta entera con `pedirJson()` (`js/utils.js`: el plazo y los reintentos de todo lo que la app descarga, §16.1b), una vez por ruta (un fallo no se guarda: la siguiente llamada lo vuelve a pedir). Encima de él:
+Todo pasa por un lector, `_leerPublico(ruta, { deFondo })`: pide un JSON de `publico/` por su ruta entera con `pedirJson()` (`js/utils.js`: el plazo y los reintentos de todo lo que la app descarga, §16.1b), una vez por ruta (un fallo no se guarda: la siguiente llamada lo vuelve a pedir; lo que está en marcha lo comparte quien lo pide mientras tanto). Con `deFondo`, lo que se adelanta antes de que el usuario lo pida: sus intentos fallidos no enseñan el aviso. Encima de él:
 
 - `_textoPublico(nombre, idioma)`: el HTML de los términos (P10), la normativa (P15) o los agradecimientos (P18), de `publico/textos/<idioma>/<nombre>.json`.
 - `_piezasDemo(aventura, idioma)`: los retos R-1 (P8) y R-2 (P16), el audio de introducción (`null` si el original no tiene fichero), si la aventura tiene audio en ese idioma (el aviso de P9) y el texto de introducción (P11), que monta `ensamblarTexto()` de `js/data-loader.js` —la función con la que `cargarTextos()` monta los textos de la aventura— con la entrada `txt-intro` y la copia pública de sus párrafos. Devuelve `null` si a la aventura le falta alguna pieza.
 - El puzzle de introducción (P6): `PZ-intro` de `publico/puzzles/puzzles.json`.
+
+**Cada pantalla pide lo suyo como lo que pide el usuario** (`_conseguir(id, pedir, alLlegarTarde)`, que llama a `conseguir` del bus; §31.1): mientras llega, la pantalla enseña lo que enseña al cargar (el logo girando, §7.1 «Spinner inline»); con el primer intento fallido sale el aviso de lo que no llega del padre, encima de la selección; si se rinde, la pantalla se queda donde está, sin dejar seguir y sin ningún mensaje, y lo que llega más tarde la rellena (`alLlegarTarde`). Una pantalla que vuelve a cargar (otro idioma, otra aventura) pone primero el logo girando: lo de antes no se queda a la vista. Los ids:
+
+| Pantalla | Lo que pide | `id` | Al llegar tarde |
+|---|---|---|---|
+| P6 | el puzzle de introducción | `P6-puzzle` | se monta el puzzle |
+| P7 | el índice de aventuras (`importarConReintentos`) | `P7-indice` | se pintan las aventuras |
+| P8 y P16 | lo de la demo de la aventura (`_piezasDemo`) | `P8-<aventura>-<idioma>`, `P16-<aventura>-<idioma>` | se pinta el reto |
+| P9 | si la aventura tiene audio (`tieneAudiosDisponibles`) | `P9-<aventura>-<idioma>` | nada: la pantalla sigue quieta, y al confirmar otra vez sigue |
+| P10, P15 y P18 | los términos, la normativa y los agradecimientos (`_textoPublico`) | `P10-<idioma>`, `P15-<idioma>`, `P18-<idioma>` | se pinta el texto; el botón, apagado hasta leerlo entero |
+| P11 | lo de la demo (el audio y el texto de introducción) | `P11-<aventura>-<idioma>` | se prepara el audio (y el guante) y se pinta el texto |
+| P14 (con backend) | la comprobación del código | `P14-codigo` | nada: se pulsa otra vez |
+
+**Al elegir el idioma** (`seleccionarIdioma`), los tres textos de la demo —términos, normativa y agradecimientos— se piden de fondo (`_adelantarTextosDeLaDemo(idioma)`): llegan antes de su pantalla. Lo de fondo no enseña el aviso; si no llega, su pantalla lo pide con la regla de siempre.
+
+**P14, con backend.** Lo que no ha llegado (sin red, el servidor caído) no es un código incorrecto: sale el aviso de lo que no llega y la pantalla se queda. Solo la respuesta del servidor que dice que no —un 4xx, salvo el 408 y el 429 (`_esUnaRespuestaQueDiceNo`)— enseña «Código o email incorrectos».
 
 La foto de cada tarjeta (P7, P9 y P13, `IMAGENES_AVENTURAS`) sale de `publico/imagenes/`; el mapa antiguo que se ve al elegir una aventura en P7 (`mostrarMapaVintage()`) es la copia, con el mismo nombre, del que nombra `js/mapa-vintage-aventuras.js` (`publico/imagenes/mapas-vintage/`, §22.0, n.º 13); y `video-intro.html` (P4) lee de `publico/` sus textos de Jaime, su foto, su mapa y su clip (§35). Lo que hay en la carpeta:
 
@@ -2277,9 +2339,9 @@ publico/                               ← copias hechas por tools/build-demo.js
 
 El `file` de `audios.json` nombra ya la copia (`publico/audios/espanol/01-Intro-ESPAÑOL-1.mp3`), y vale `''` cuando el original no tiene fichero.
 
-**Texto introductorio en P11** (`cargarTextoIntro()`, `#texto-intro-contenido`): pinta el texto de bienvenida de la aventura y el idioma elegidos, que le da `_piezasDemo()`: la entrada `txt-intro-{idioma}`, montada por `ensamblarTexto()` de `js/data-loader.js` con la copia pública de sus párrafos, la misma función con la que `cargarTextos()` monta los textos de las paradas. Dos caminos de fallback: el texto falta o llega sin `content`, o la carga lanza (las copias públicas no llegan: fallo real de red o del servidor). Los dos muestran `MSG_TEXTO_INTRO_NO_DISPONIBLE` (`js/traducciones-ui.js`, 12 idiomas, mismo patrón que `MSG_TEXTO_PARADA_NO_DISPONIBLE`, ver §4.7f) traducido al idioma elegido — igual que el resto de fallbacks de contenido de la app, ninguno cae a español fijo. Import dinámico porque este script es clásico, no módulo (no puede usar `import` estático). Cubierto por `tests/e2e/45-texto-intro-fallback-idioma.spec.js` (TI-1: con el japonés elegido, un fallo de red real al pedir las copias de `publico/textos/` muestra el fallback en japonés, nunca español fijo; TI-2: sin fallo, sigue mostrando el texto real de la aventura). Arnés de test: al no poder navegarse directamente (guardia de redirección a `codigo-padre.html` salvo `?despedida=1`), el archivo se inserta como `<iframe>` real y se localiza el frame resultante por URL.
+**Texto introductorio en P11** (`cargarTextoIntro()`, `#texto-intro-contenido`): pinta el texto de bienvenida de la aventura y el idioma elegidos, que le da `_piezasDemo()`: la entrada `txt-intro-{idioma}`, montada por `ensamblarTexto()` de `js/data-loader.js` con la copia pública de sus párrafos, la misma función con la que `cargarTextos()` monta los textos de las paradas. Mientras llega, el logo girando. Si la aventura no tiene ese texto en las copias, o llega sin `content`, muestra `MSG_TEXTO_INTRO_NO_DISPONIBLE` (`js/traducciones-ui.js`, 12 idiomas, mismo patrón que `MSG_TEXTO_PARADA_NO_DISPONIBLE`, ver §4.7f) traducido al idioma elegido, nunca en español fijo; import dinámico porque este script es clásico, no módulo. Si las copias no llegan, no es que el texto no exista: no sale ningún mensaje, sigue el logo girando, y el texto se pinta al llegar (spec 45, TI-1 y TI-3).
 
-**Audio introductorio en P11** (`cargarAudioIntro()`, `#audio-intro-player`): toma de `_piezasDemo()` el `audioIntro` de la aventura y el idioma elegidos (`{ id, title, file }` de la entrada `audio-intro-{idioma}`, con `file` apuntando a su copia de `publico/audios/<idioma>/`, o `null` si el original no tiene fichero) y asigna `audioIntro.file` como fuente (§12). Solo español tiene fichero grabado — los otros 11 idiomas tienen la entrada `file:""` (mismo hueco que el audio de las paradas, §25.5f). Si `audioIntro.file` está vacío o no existe, `#audio-player-container` se oculta entero (`display:none` — nada que reproducir) y `#btn-siguiente-audio-intro` se habilita directamente, sin esperar ningún evento de reproducción — coherente con el aviso de P9 (`tieneAudiosDisponibles()`/`mostrarAvisoSinAudio()`, más abajo en esta sección), donde el usuario ya aceptó continuar sin audio.
+**Audio introductorio en P11** (`cargarAudioIntro()`, `#audio-intro-player`): toma de `_piezasDemo()` el `audioIntro` de la aventura y el idioma elegidos (`{ id, title, file }` de la entrada `audio-intro-{idioma}`, con `file` apuntando a su copia de `publico/audios/<idioma>/`, o `null` si el original no tiene fichero) y lo pone en el `src` del `<audio>`, sin `<source>`: el `error` de una carga que falla le llega al `<audio>`, y el fichero que no llega va a la lista de lo que falta (`P11-audio`) con el número de su respuesta (`errorDeUnFichero`), y sale al llegar sus metadatos (§31.1). Si lo de la demo no llega, no se sabe si hay audio: el reproductor se esconde hasta que llegue, y el guante no sale (ni «sin audio» ni un reproductor vacío). Solo español tiene fichero grabado — los otros 11 idiomas tienen la entrada `file:""` (mismo hueco que el audio de las paradas, §25.5f). Si `audioIntro.file` está vacío o no existe, `#audio-player-container` se oculta entero (`display:none` — nada que reproducir) y `#btn-siguiente-audio-intro` se habilita directamente, sin esperar ningún evento de reproducción — coherente con el aviso de P9 (`tieneAudiosDisponibles()`/`mostrarAvisoSinAudio()`, más abajo en esta sección), donde el usuario ya aceptó continuar sin audio.
 
 **Reproductor propio, no `<audio controls>` nativo:** el control nativo del navegador se dibuja de forma distinta en cada navegador/SO, así que nada de esta página puede señalar de forma fiable un punto fijo dentro de él (ver el guante-hint más abajo). `#audio-intro-player` existe (necesario para la reproducción real) pero oculto (`display:none`, sin atributo `controls`); la interfaz visible es propia:
 
@@ -2338,7 +2400,7 @@ Marcado HTML reutilizable (las clases `.spinner-inline-circular-bg` / `.spinner-
 </span>
 ```
 
-El spinner es el contenido inicial del elemento; cuando la función de carga asigna `.innerHTML` o `.textContent`, lo sustituye por completo — no requiere lógica de ocultar/mostrar ni limpieza manual. Los mensajes de error de fallback de cada función (p. ej. "Error cargando reto", "Error cargando términos. Por favor, continúa.") son texto plano — no llevan spinner porque no hay nada cargando.
+El spinner es el contenido inicial del elemento, y cada función de carga lo vuelve a poner al empezar (`_ESPERANDO_HTML`); cuando asigna `.innerHTML` o `.textContent`, lo sustituye por completo — no requiere lógica de ocultar/mostrar ni limpieza manual. Si lo que pide no llega, el spinner sigue: no hay ningún mensaje de error, y el aviso de lo que no llega lo enseña el padre (§31.1). P11 también lo enseña mientras llega su texto.
 
 **`#gps-denegado-p14` (icono, sin texto)**: oculto por defecto (`display:none`). `_irANormativa()` consulta el permiso con `consultarPermisoGeolocalizacion()` (`js/utils.js`, la única consulta de la app; la toma con `import()` dinámico, porque es un script clásico); si `state === 'denied'`, muestra este bloque y no avanza. Contenido: imagen `imagenes/imagenes-aplicación/imagen-no-gps.png` + emoji `🛰️→🌐→⚙️` (satélite → navegador → ajustes, mismo lenguaje visual que `#gps-signal-overlay` del padre — ver §31.2 y §31.3). Sin texto traducible: el significado se entiende por la secuencia de iconos: el usuario corrige el permiso en los ajustes del navegador y vuelve a pulsar la flecha de `#btn-iniciar-aventura`.
 
@@ -2430,7 +2492,6 @@ flowchart TD
 |---|---|
 | `SISTEMA.PADRE_DATOS` | Recibe modo inicial (`{ modo, timestamp }`); actualiza variables internas; envía `HIJO_LISTO` |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Hace visible la UI (aquí visible desde el inicio) |
-| `SISTEMA.HEARTBEAT` | Responde con `HEARTBEAT_RESPONSE` |
 | `SISTEMA.CAMBIO_MODO` | Responde con `CAMBIO_MODO_ENTENDIDO` + `CAMBIO_MODO_EFECTUADO` |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Solo escribe en el log que el modo se aplicó (4.ª fase del protocolo de modo, §26.6) |
 
@@ -2448,7 +2509,7 @@ flowchart TD
 | `SELECCION.DEV_MODE_TOGGLE` | Modo desarrollador (ver §24) | `{}` |
 | `SELECCION.CODIGO_VALIDADO` | Al pulsar "Iniciar" en P14 con activación aceptada por el backend (modo `'api'`) o, hoy sin backend (modo `'local'`), nunca — ver §16.2 — y GPS no denegado (via `_irANormativa()`). **En modo DEV (ver §24) P14 se salta** — nunca se envía `CODIGO_VALIDADO`; `mostrar()` redirige directamente a P15 sin pasar por `_irANormativa()`. | `{ aventura, idioma, email, timestamp }` — el handler padre (`_hdl_SELECCION_CODIGO_VALIDADO`) es no-op; la carga real la hace `P15_MOSTRADA` |
 | `SELECCION.AVENTURA_ACTIVADA` | Al pulsar el botón de los logos (P17, `iniciarAventura()`), a la que se llega con la respuesta afirmativa de P16 (Reto R-2) | `{ aventura, idioma, terminosAceptados, timestamp }` — el padre usa fast-path si iframes ya cargados desde P15 (`_iframesPreCargadosP15`) |
-| `SISTEMA.HEARTBEAT_RESPONSE` | Respuesta al heartbeat | `{ timestamp }` |
+| `SISTEMA.HEARTBEAT_RESPONSE` | Respuesta al latido; la contesta el bus (`contestarLatido`, §2.7) | `{ latido, timestamp, sano, problemas }` |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` / `CAMBIO_MODO_EFECTUADO` | Al recibir `CAMBIO_MODO` | — |
 
 **Modo CASA vs AVENTURA**: este iframe no cambia con el modo — es la pantalla de onboarding pre-aventura; solo cumple el protocolo (`CAMBIO_MODO_ENTENDIDO` y `CAMBIO_MODO_EFECTUADO`, sin efecto visual). Tras `AVENTURA_ACTIVADA` el padre lo oculta y no interactúa con él hasta una posible reanudación o reinicio.
@@ -2546,7 +2607,6 @@ Mensajes del temporizador:
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Solo escribe en el log que el modo se aplicó (4.ª fase del protocolo de modo, §26.6) |
 | `AVENTURA.INICIADA` | Inicia la cuenta atrás con el tiempo recibido |
 | `AVENTURA.FINALIZADA` | Detiene el temporizador |
-| `SISTEMA.HEARTBEAT` | Responde con `HEARTBEAT_RESPONSE` |
 | `UI.CERRAR_CAPA` | Lo manda el padre cuando el botón atrás le toca al menú abierto: lo cierra con `ocultarTodos()` (registrado por `js/capa-con-atras.js`, §34.3) |
 
 #### Mensajes que envía al padre
@@ -2563,7 +2623,8 @@ Mensajes del temporizador:
 | `CONTROL.DEV_CINCO_TOQUES` | Gesto oculto de activación del modo DEV (Factor 2 — detalle en §24) | `{ timestamp }` — el padre abre modal de código DEV |
 | `AVENTURA.TIEMPO_ACTUALIZADO` | Cada 1 s mientras corre el temporizador | `{ tiempoRestante, tiempoTotal, porcentajeRestante, estado, tiempoFormateado, timestamp }` |
 | `AVENTURA.TIEMPO_AGOTADO` | Cuando el contador llega a 0 | `{ mensaje, redirigir }` |
-| `SISTEMA.HEARTBEAT_RESPONSE` / `CAMBIO_MODO_ENTENDIDO` / `CAMBIO_MODO_EFECTUADO` | Estándar | — |
+| `SISTEMA.HEARTBEAT_RESPONSE` | Respuesta al latido; la contesta el bus (`contestarLatido`, §2.7) | `{ latido, timestamp, sano, problemas }` |
+| `CAMBIO_MODO_ENTENDIDO` / `CAMBIO_MODO_EFECTUADO` | Estándar | — |
 
 ```mermaid
 sequenceDiagram
@@ -2716,7 +2777,6 @@ Las pantallas de aviso (su imagen, su ✗ y, salvo el cartel de los 5 km, un bot
 | `SISTEMA.CAMBIO_MODO` | Reinicia su estado (`_resetarEstadoParaModo`: parada actual, distancia, posición, reto activo, «avanzar», franjas de fuera de rango) y recalcula los botones; la detección de proximidad solo corre en AVENTURA (guarda de modo en `NAVEGACION.ACTUALIZAR_ESTADO`) |
 | `NAVEGACION.CAMBIO_PARADA` | Actualiza `estadoComponente.idParadaActual` y `tipoParadaActual` (solo él los cambia); si el elemento es otro, olvida el fuera de rango del anterior (`_olvidarFueraDeRango`, §31.4); resetea `distanciaAlDestino` y `_llegadaNotificada` y deja «avanzar» apagado hasta que el padre diga cómo queda; llama `actualizarEstadoBotones()` y `_resetSpinsAventura()` |
 | `CONTROL.HABILITAR` / `CONTROL.DESHABILITAR` | Con `control: 'btnAvanzar'`: enciende o apaga el botón de avanzar, sin mirar nada más (`avanzarHabilitadoPorPadre`, §29.6). Sin `control` (p. ej. `motivo: 'reto_cerrado'` o `'vista_cerrada'`): recalcula los botones del mapa según las reglas GPS |
-| `SISTEMA.HEARTBEAT` | Responde con `HEARTBEAT_RESPONSE` |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Solo escribe en el log que el modo se aplicó (4.ª fase del protocolo de modo, §26.6) |
 | `NAVEGACION.GPS.ESTADO_ACTUALIZADO` | En CASA deja el botón de ubicación rojo y deshabilitado (título «Ubicación no disponible en modo casa»); en AVENTURA no hace nada: el botón lo decide la distancia |
 
@@ -2794,11 +2854,12 @@ El estado de este botón lo decide **un solo sitio** del padre, `_sincronizarRet
 |---|---|---|---|
 | 1 | El elemento no tiene `reto_id` | Apagado | `parada_sin_reto_aventura` / `parada_sin_reto_casa` |
 | 2 | Hay un reto abierto (el iframe de hijo4 lleva la clase `visible`) | Apagado | `reto_solicitado` |
-| 3 | El modo no es AVENTURA | Encendido | `parada_con_reto_casa` |
-| 4 | El usuario está fuera de rango con la gracia agotada (`estado.usuarioFueraRango.activo`) | Apagado | `fuera_de_rango` |
-| 5 | El elemento no tiene `audio_id` | Encendido | `parada_con_reto_sin_audio_aventura` |
-| 6 | El audio del elemento ha terminado | Encendido | `audio_finalizado` |
-| 7 | Cualquier otro caso | Apagado | `esperar_fin_audio_aventura` |
+| 3 | Algún reto del elemento se está pidiendo o no ha llegado (`globalThis.mensajeria.estadoDe('reto-<id>')` no es `null`, §31.1) | Apagado | `reto_sin_llegar` |
+| 4 | El modo no es AVENTURA | Encendido | `parada_con_reto_casa` |
+| 5 | El usuario está fuera de rango con la gracia agotada (`estado.usuarioFueraRango.activo`) | Apagado | `fuera_de_rango` |
+| 6 | El elemento no tiene `audio_id` | Encendido | `parada_con_reto_sin_audio_aventura` |
+| 7 | El audio del elemento ha terminado | Encendido | `audio_finalizado` |
+| 8 | Cualquier otro caso | Apagado | `esperar_fin_audio_aventura` |
 
 **«Audio terminado» es un dato del elemento, con una sola fuente:** su ficha (`estado.pendingCompleciones[clave].audio`). Lo marcan por igual las tres vías —el audio escuchado entero (`AUDIO.FIN_REPRODUCCION`), el botón de saltar (§25.5f) y el audio dado por no disponible (`_marcarAudioNoDisponible`)—, y `_audioTerminadoEn()` lo lee sin crear la ficha. Un elemento completado no tiene ficha (se borra al completarse) y cuenta como audio terminado si figura en `estado.paradasCompletadas`.
 
@@ -2808,7 +2869,8 @@ El estado de este botón lo decide **un solo sitio** del padre, `_sincronizarRet
 |---|---|
 | Se activa un elemento (`NAVEGACION.CAMBIO_PARADA`, también cuando se reactiva el mismo) | `_hdl_NAVEGACION_CAMBIO_PARADA`, tras `_asegurarRetoActualDe()` |
 | Termina el audio del elemento (escuchado, saltado o no disponible) | `_procesarFinAudioElemento` |
-| Se abre un reto | `_hdl_RETO_SOLICITAR`, con hijo4 a la vista |
+| Se pide un reto (se apaga mientras llega), no llega, o se abre con hijo4 a la vista | `_hdl_RETO_SOLICITAR` |
+| Un reto que no llegó llega más tarde (el 🌐🔄, la vuelta de la red, el ritmo lento) | `_conseguirReto`, en su `alLlegarTarde` |
 | Se cierra un reto | `_hdl_RETO_OCULTAR` |
 | El usuario sale de rango con la gracia agotada | `_hdl_NAVEGACION_USUARIO_FUERA_RANGO` |
 | El usuario vuelve dentro de rango | `_hdl_NAVEGACION_GPS_DENTRO_DE_RANGO` |
@@ -2841,7 +2903,7 @@ if (control === 'retosBtn') {
 }
 ```
 
-Al pulsar `#retosBtn` (cuando está habilitado), hijo3 envía `RETO.SOLICITAR_RETO` al padre. El padre lo recibe en `_hdl_RETO_SOLICITAR`, elige el siguiente reto sin hacer de la cola de `estado.retoActual` (o el primero del elemento, si no queda ninguno) y envía `RETO.MOSTRAR` a hijo4.
+Al pulsar `#retosBtn` (cuando está habilitado), hijo3 envía `RETO.SOLICITAR_RETO` al padre. El padre lo recibe en `_hdl_RETO_SOLICITAR`, elige el siguiente reto sin hacer de la cola de `estado.retoActual` (o el primero del elemento, si no queda ninguno), pide sus datos (`_conseguirReto`) y, cuando han llegado, enseña hijo4 y le envía `RETO.MOSTRAR` (§13, «Flujo de comunicación de retos»).
 
 #### Controles globales de audio (viven en el PADRE, no en hijo3)
 
@@ -2872,14 +2934,13 @@ hijo3 no contesta un comando ejecutado con éxito: la reproducción se refleja p
 | `NAVEGACION.CAMBIO_PARADA` | Quita clase `.activo` del `#retosBtn` y resetea spin si hay animación activa |
 | `SISTEMA.CAMBIO_MODO` | Pausa y resetea el audio en curso (`currentTime=0`, barra a 0 %) y olvida el audio actual; actualiza `estado.modo.actual` y llama a `sincronizarSeekPorModo(modo)` (clase `modo-casa`/`modo-aventura` del body y habilitación de la barra de progreso); responde `CAMBIO_MODO_ENTENDIDO` y `CAMBIO_MODO_EFECTUADO` |
 | `UI.ACCION_USUARIO` | `accion:'audio_control'` → controla `<audio>` via comandos (`play/pause/stop/replay`) |
-| `SISTEMA.HEARTBEAT` | Responde con `HEARTBEAT_RESPONSE` |
 
 #### Mensajes que envía al padre
 
 | Tipo | Cuándo | Payload relevante |
 |------|--------|-------------------|
 | `AUDIO.FIN_REPRODUCCION` | Evento `ended` del audio | `{ audioId, estado: 'finalizado' }` |
-| `AUDIO.ESTADO_ACTUALIZADO` | Eventos `play` y `pause` del audio | `{ audioId, estado: 'reproduciendo'/'pausado' }` |
+| `AUDIO.ESTADO_ACTUALIZADO` | Eventos `play` y `pause` del audio, y la llegada de un audio que no había llegado | `{ audioId, estado: 'reproduciendo'/'pausado'/'listo' }` |
 | `AUDIO.ERROR` | Si el archivo no carga | `{ audioId, error }` |
 | `RETO.SOLICITAR_RETO` | Click en `#retosBtn` (habilitado) | `{ contexto: 'manual', audioId }` |
 | Estándar | Handshake + heartbeat + modo | — |
@@ -3101,7 +3162,6 @@ camino con acuse de uno sin él.
 | `RETO.ESTADO_CASA` | Modo CASA: gestiona habilitación del panel según tipo de elemento activo |
 | `RETO.CONFIRMADO` | Padre confirma recepción de `RETO.MOSTRADO` — fase 3 del protocolo RETO |
 | `SISTEMA.CAMBIO_MODO` | Si no hay un reto en curso, limpia el estado del reto y su interfaz; aplica el modo (`sincronizarEstadoModo`: `estado.modo.actual` y clase del body); responde `CAMBIO_MODO_ENTENDIDO` y `CAMBIO_MODO_EFECTUADO` |
-| `SISTEMA.HEARTBEAT` | Responde con `HEARTBEAT_RESPONSE` |
 
 #### Mensajes que envía al padre
 
@@ -3262,7 +3322,6 @@ wrap.classList.add('marquee');
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Solo escribe en el log que el modo se aplicó (4.ª fase del protocolo de modo, §26.6) |
 | `NAVEGACION.RESPUESTA_DATOS_PARADAS` | Recibe la lista de paradas del padre → `generarBotonesParadas()` |
 | `NAVEGACION.CAMBIO_PARADA` | Marca como actual (clase `actual`) el botón de esa parada o tramo y se la quita a los demás: `_resaltarBotonParada` resuelve su índice en `estado.aventuraParadas` y llama a `_marcarBotonActual`, la única función que pone la clase, que llaman también el click del propio botón y la generación de los botones (si hay `paradaActualIndex`); `NAVEGACION.CAMBIO_PARADA_CONFIRMADO` marca el mismo botón |
-| `SISTEMA.HEARTBEAT` | Responde con `HEARTBEAT_RESPONSE` |
 | `SISTEMA.ERROR` | Recibe errores del sistema del padre |
 
 #### Mensajes que envía al padre
@@ -3376,8 +3435,8 @@ Cuando `RESPUESTAS_CHAT[clave][idioma].enlace` no es `null`, `construirFAQ()` a�
 
 | `enlace` | Qué hace `abrirModalEnlace()` | Origen del contenido |
 |---|---|---|
-| `'terminos'` | `import('./js/terminos-aventuras.js')` (lazy, cacheado en `_cacheModuloEnlace` tras la primera vez) → pinta `TERMINOS_AVENTURAS.terminos_idiomas[idioma]` como HTML dentro de `#chat-modal-contenido` | El original; la selección (P10) enseña su copia pública (§7.1) |
-| `'agradecimientos'` | Igual, con `import('./js/agradecimientos-aventuras.js')` → `AGRADECIMIENTOS_AVENTURAS.agradecimientos_idiomas[idioma]` | El original; la selección (P18) enseña su copia pública (§7.1) |
+| `'terminos'` | `abrirModalTexto('terminos', …)`: pide el texto como lo que pide el usuario, con `conseguir('texto-terminos', …)` del bus (§31.1), que importa `./js/terminos-aventuras.js` con `importarConReintentos`; al llegar, lo guarda en `_cacheModuloEnlace` y pinta `TERMINOS_AVENTURAS.terminos_idiomas[idioma]` como HTML dentro de `#chat-modal-contenido`. La ventana se abre cuando el texto ha llegado: con el primer intento fallido sale el aviso de lo que no llega del padre; si se rinde, la ventana no se abre, y lo que llega más tarde (el 🌐🔄 del aviso, la vuelta de la red, los reintentos lentos) se guarda: la ventana se abre al pulsar otra vez (spec 196, NA-1) | El original; la selección (P10) enseña su copia pública (§7.1) |
+| `'agradecimientos'` | Igual, con `texto-agradecimientos` y `./js/agradecimientos-aventuras.js` → `AGRADECIMIENTOS_AVENTURAS.agradecimientos_idiomas[idioma]` | El original; la selección (P18) enseña su copia pública (§7.1) |
 | `'video-intro'` | Crea un `<iframe src="video-intro.html?lang=IDIOMA&replay=1">` dentro de `#chat-modal-contenido` (sin cachear — se recrea cada vez) | `video-intro.html`, el mismo fichero que reproduce la introducción en `En-busca-del-tesoro.html` P4; avisa por el bus a su ventana de arriba, que aquí es hijo6 (lo registra como `'video-intro'` antes de darle `src`, y lo da de baja al cerrar el modal). El `&replay=1` sí lo condiciona a este contexto: habilita `#btn-skip` desde el arranque en vez de esperar a la escena 4 (§35.5b) — el usuario ya ha visto la intro antes, así que puede salir en cualquier momento |
 
 El modal se muestra y se oculta en dos únicos sitios, `mostrarModal()` y `cerrarModal()`. `cerrarModal()` vacía `#chat-modal-contenido.innerHTML` al cerrar —esto detiene el `<iframe>` del vídeo si estaba reproduciéndose (destruye su documento) en vez de solo ocultarlo— y da de baja `'video-intro'` en el bus. Lo llaman la ✕ del modal (`#chat-modal-cerrar`), el handler de `SELECCION.VIDEO_INTRO_TERMINADO` —el aviso que `video-intro.html` emite siempre al terminar, por el bus— y el botón atrás del dispositivo: el modal es la capa de hijo6 que «atrás» cierra antes que el propio asistente (`js/capa-con-atras.js`, §34.3). Cada uno de los dos sitios avisa al padre (`UI.CAPA_ABIERTA { abierta }`).
@@ -3394,7 +3453,6 @@ Las respuestas del FAQ son estáticas, iguales en cualquier parada. El estado qu
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Cancela el timer de reintentos de `HIJO_LISTO` |
 | `CHAT.ESTADO_PADRE` | Actualiza `estadoPadre` interno y reconstruye el FAQ (`actualizarIdioma()` con el idioma recibido): así se refrescan el idioma y el botón de rescate en cada apertura |
 | `SISTEMA.CAMBIO_MODO` | Envía `CAMBIO_MODO_ENTENDIDO` + `CAMBIO_MODO_EFECTUADO { exito: true }` al padre |
-| `SISTEMA.HEARTBEAT` | Responde con `HEARTBEAT_RESPONSE` |
 | `SELECCION.VIDEO_INTRO_TERMINADO` | Lo manda el `video-intro.html` del modal al terminar: cierra el modal (`cerrarModal()`) |
 | `UI.CERRAR_CAPA` | Lo manda el padre cuando el botón atrás le toca al modal interno: lo cierra con `cerrarModal()` (registrado por `js/capa-con-atras.js`, §34.3) |
 
@@ -3406,7 +3464,7 @@ Las respuestas del FAQ son estáticas, iguales en cualquier parada. El estado qu
 | `SISTEMA.HIJO_LISTO` | Tras procesar `PADRE_DATOS` (con reintentos cada 1s, máx 30) | `{ componenteId, iframeId, timestamp }` |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Al recibir `CAMBIO_MODO` | `{ modo, timestamp, mensajeId }` |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Al recibir `CAMBIO_MODO` | `{ modo, exito: true, timestamp, mensajeId }` |
-| `SISTEMA.HEARTBEAT_RESPONSE` | Respuesta al heartbeat | `{ timestamp, estado: 'activo'/'inicializando' }` |
+| `SISTEMA.HEARTBEAT_RESPONSE` | Respuesta al latido; la contesta el bus (`contestarLatido`, §2.7) | `{ latido, timestamp, sano, problemas }` |
 | `CHAT.CERRAR` | Al pulsar la ✕ de la cabecera (`#btn-cerrar`) | — (sin `datos`) |
 | `CHAT.RESCATE_SOLICITADO` | Al pulsar el botón del rescate, con acuse (plazo `ajustarTimeoutPorConexion(5000)`) | `{}` |
 | `UI.CAPA_ABIERTA` | Al arrancar (`{ abierta: false }`) y cada vez que el modal interno se abre o se cierra | `{ abierta }` |
@@ -3483,11 +3541,13 @@ Esos son los dos únicos campos que la página necesita, y coinciden con lo úni
 **La configuración llega por URL; `puzzle.html` no la busca.** Quien invoca el puzzle ya la tiene resuelta y la pasa:
 
 - **desde hijo4** — el padre añade `reto.imagenPuzzle` al resolver el reto, y `retos-hijo4.html` la concatena al `reto.src` que trae `js/retos-aventuras.js` (`puzzle.html?id=PZ-01`);
-- **desde P6** — `En-busca-del-tesoro.html` ya la tiene para comprobar que el fichero existe, y la pone en la URL.
+- **desde P6** — `En-busca-del-tesoro.html` la lee de la copia pública de los puzzles (`publico/puzzles/puzzles.json`, `PZ-intro`) y la pone en la URL.
 
 > `puzzle.html` ignora cualquier parámetro de la URL que no sea `id` o `imagen`: no hay ningún `urlParams.get()` para otro nombre.
 
 **Si falta `imagen`** (`puzzleConfigValido = false`): se muestra `#errorMsg` con el texto del error. La lógica específica del puzzle (imagen, canvas, piezas, temporizador, listeners de `#restartBtn`/`#pauseBtn`) queda encapsulada en `if (puzzleConfigValido) {...}`, así que el resto del script sigue ejecutándose con normalidad y los botones quedan con su listener registrado — ver más abajo, §13 "Saltar un reto o puzzle roto".
+
+**Si la imagen no llega** (`img.onerror`), no es un puzzle roto, y no sale `#errorMsg`: la imagen va a la lista de lo que falta como `puzzle-imagen` (`apuntarFalta`, §31.1), con el número de su respuesta (`errorDeUnFichero`, una petición `HEAD`; si mientras tanto la imagen ha llegado, no se apunta). Sale el aviso de lo que no llega del padre —la lista sube por el bus desde el puzzle, por su contenedor— y el puzzle espera. Volverla a pedir (el 🌐🔄 del aviso, la vuelta de la red, los reintentos lentos) le vuelve a poner su `src`; al llegar (`img.onload`), sale de la lista y el puzzle se monta (`init()`), spec 196, NA-3. Una imagen que llega sin dimensiones sí es un puzzle roto: `#errorMsg` lo dice.
 
 #### Elementos UI y botones
 
@@ -3707,7 +3767,7 @@ La comunicación entre `codigo-padre.html` y todos sus iframes usa la API nativa
 | `registrarIframe(id, elemento, opciones={})` | Registra un iframe por su ID para que `enviarMensaje` lo resuelva. `opciones.supervisado === true` lo pone bajo el supervisor del latido (§2.7): se vigila y, si no está sano, se recarga; los iframes que no hacen el apretón de manos (mapa completo, puzzle, vídeo) se registran sin ello. El registro guarda `{ id, elemento, supervisado, cargaDesde, latidosSinRespuesta, recargas }`. No guarda el `contentWindow`: lo lee del elemento en cada envío, porque recargar un iframe lo sustituye |
 | `desregistrarIframe(id)` | Da de baja un iframe: deja de recibírsele y sus mensajes dejan de aceptarse. Para los que van y vienen (el puzzle de cada reto, el mapa completo) |
 | `despacharLocal(mensaje)` | Entrega un mensaje a los handlers de **este mismo frame**, por la misma fila que los que llegan de fuera. Es la única forma correcta de que un frame se mande algo a sí mismo: `enviarMensaje` no puede, porque uno no está entre sus propios iframes registrados |
-| `iniciarHeartbeat(intervalo=5000)` | Enciende el reloj del supervisor, una vez por sesión (idempotente; el padre lo llama al cargar y no se apaga). Cada `intervalo` ms, `supervisarHijos()` recorre los iframes registrados con `supervisado: true`: al que `hijoEstaListo` da por listo le envía `SISTEMA.HEARTBEAT` y cuenta un latido sin respuesta; al que no, le deja su gracia de arranque (`LATIDOS_DE_GRACIA` × intervalo × 2^recargas, con un máximo de 4×). Si un listo suma `MAX_LATIDOS_SIN_RESPUESTA` (3) latidos seguidos sin `HEARTBEAT_RESPONSE`, o a un no listo se le agota la gracia, `recuperarHijo()` lo dice por consola (`logger.error`) y `recargarIframe()` olvida su apretón de manos (`olvidarHijoListo`), avisa a `globalThis._vv_beforeHijoReload(hijoId)` para que el padre tome un snapshot del estado y recarga el iframe por self-assign (`elemento.src = elemento.src`). El estado del reloj (`activo`, `intervalo`) vive en el state-manager |
+| `iniciarHeartbeat(intervalo=5000)` | Enciende el reloj del supervisor, una vez por sesión (idempotente; el padre lo llama al cargar y no se apaga). Cada `intervalo` ms, `supervisarHijos()` recorre los iframes registrados con `supervisado: true`: al que `hijoEstaListo` da por listo le envía `SISTEMA.HEARTBEAT` y cuenta un latido sin respuesta; al que no, le deja su gracia de arranque (`LATIDOS_DE_GRACIA` × intervalo × 2^recargas, con un máximo de 4×). Si un listo suma `MAX_LATIDOS_SIN_RESPUESTA` (3) latidos seguidos sin una `HEARTBEAT_RESPONSE` sana (la que dice que le falta algo cuenta como no contestar), o a un no listo se le agota la gracia, `recuperarHijo()` lo dice por consola (`logger.error`) y `recargarIframe()` olvida su apretón de manos (`olvidarHijoListo`), avisa a `globalThis._vv_beforeHijoReload(hijoId)` para que el padre tome un snapshot del estado y recarga el iframe por self-assign (`elemento.src = elemento.src`). El estado del reloj (`activo`, `intervalo`) vive en el state-manager |
 | `procesarHeartbeatResponse(mensaje)` | Pone a 0 los `latidosSinRespuesta` del iframe que responde y, si ya completó el apretón de manos (`hijoEstaListo`), también sus `recargas` seguidas |
 
 **Los hijos** envían siempre con `globalThis.parent.postMessage(mensaje, location.origin)`.
@@ -3746,8 +3806,8 @@ sequenceDiagram
     alt Listo
         P->>H: SISTEMA.HEARTBEAT { timestamp }
         Note over P: latidosSinRespuesta[hijoId]++
-        alt Hijo responde (camino feliz)
-            H->>P: SISTEMA.HEARTBEAT_RESPONSE { timestamp, componente, estado }
+        alt Hijo responde, entero (camino feliz)
+            H->>P: SISTEMA.HEARTBEAT_RESPONSE { latido, timestamp, sano: true, problemas: [] }
             Note over P: latidosSinRespuesta[hijoId] = 0 y recargas[hijoId] = 0
         else latidosSinRespuesta[hijoId] >= MAX_LATIDOS_SIN_RESPUESTA (3)
             Note over P: recuperarHijo(hijoId)
@@ -3825,11 +3885,13 @@ Todos los tipos están definidos en `js/constants.js` como `TIPOS_MENSAJE.*`:
 | | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Hijo → Padre | "Cambio aplicado en mi UI" |
 | | `SISTEMA.CAMBIO_MODO_APLICADO` | Padre → Hijos | 4.ª fase del protocolo de modo: un mensaje a cada hijo inicializado, cuando el padre ha recogido los `EFECTUADO`; quien lo atiende solo lo escribe en el log |
 | | `SISTEMA.HEARTBEAT` | Padre → Hijos | Latido "¿sigues vivo?" |
-| | `SISTEMA.HEARTBEAT_RESPONSE` | Hijo → Padre | "Sigo activo" |
+| | `SISTEMA.HEARTBEAT_RESPONSE` | Hijo → Padre | "Sigo vivo, y estoy entero (o esto me falta)": `{ latido, timestamp, sano, problemas }`; la contesta el bus (`contestarLatido`, §2.7) |
 | | `SISTEMA.NACK` | Cualquiera | Rechazo de mensaje |
 | | `SISTEMA.CONFIRMACION` | Receptor → emisor | ACK de `enviarMensajeConConfirmacion` (lo construye el bus con `idOriginal`) |
 | | `SISTEMA.ERROR` | Cualquiera | Notificación de error |
 | | `SISTEMA.APLICACION_INICIALIZADA` | Padre → Padre (`despacharLocal`) | App completamente lista: el padre se lo despacha a sí mismo cuando hijo2, hijo3 e hijo4 han declarado `HIJO_LISTO`; su handler solo registra el evento |
+| | `SISTEMA.LO_QUE_FALTA` | Hijo → Padre (y nieto → su contenedor) | "Esto es lo que me falta": `{ faltan: [{ id, clase, numero, desde }] }`, la lista entera del frame con las de sus iframes, cada vez que cambia. La atiende el bus (§31.1) |
+| | `SISTEMA.VOLVER_A_PEDIR` | Padre → Hijos (y contenedor → nietos) | "Vuelve a pedir lo que no ha llegado": `{}`. La manda el 🌐🔄 del aviso de lo que no llega; la atiende el bus, que lo vuelve a pedir y la pasa a sus iframes (§31.1) |
 | **SELECCION** | `SELECCION.IDIOMA_SELECCIONADO` | Tesoro → Padre | Usuario eligió idioma (P2) |
 | | `SELECCION.IDIOMA_CONFIRMADO` | Tesoro → Padre | Usuario confirmó el idioma (P3): el padre enseña las pantallas del dispositivo (§4.7n) |
 | | `SELECCION.AVISOS_DISPOSITIVO_CERRADOS` | Padre → Tesoro | Las pantallas del dispositivo se han cerrado: la selección pasa al vídeo (P4) |
@@ -3960,7 +4022,7 @@ sequenceDiagram
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Padre | Solo escribe en el log que el modo se aplicó |
 | `SELECCION.VIDEO_INTRO_TERMINADO` | video-intro.html (sub-iframe activo de P4, ver §35) | Lo atiende el handler que `En-busca-del-tesoro.html` registra en el bus para ese tipo (`registrarControladorSeguro`), que llama a `mostrar(5)`. No reenvía al padre. |
 
-> La pantalla de selección no recibe `CAMBIO_PARADA`. Sí recibe `SISTEMA.HEARTBEAT` desde que su cargador la registra y completa su apretón de manos — el handler de heartbeat de la pantalla responde correctamente. Está supervisada como cualquier hijo: si deja de contestar tres latidos, o no completa su apretón dentro de su gracia de arranque, el bus la recarga y vuelve a su primera pantalla (§2.7); el padre no le devuelve nada tras recargar (§2.7a).
+> La pantalla de selección no recibe `CAMBIO_PARADA`. Sí recibe `SISTEMA.HEARTBEAT` desde que su cargador la registra y completa su apretón de manos, y lo contesta su bus (§2.7). Está supervisada como cualquier hijo: si deja de contestar tres latidos, o no completa su apretón dentro de su gracia de arranque, el bus la recarga y vuelve a su primera pantalla (§2.7); el padre no le devuelve nada tras recargar (§2.7a).
 
 ---
 
@@ -3974,7 +4036,7 @@ Panel lateral izquierdo con opciones extra (gastronomía, información, historia
 | **→ padre** | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
 | **→ padre** | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | `{ modo, mensajeId }` | Al recibir SISTEMA.CAMBIO_MODO |
 | **→ padre** | `SISTEMA.CAMBIO_MODO_EFECTUADO` | `{ modo, exito, mensajeId }` | Tras aplicar cambio de modo en UI |
-| **→ padre** | `SISTEMA.HEARTBEAT_RESPONSE` | `{ timestamp, componente, estado }` | Al recibir HEARTBEAT |
+| **→ padre** | `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
 | **→ padre** | `UI.CLOSE_MENUS` | `{ timestamp }` | Usuario pulsa botón "más opciones" |
 | **→ padre** | `UI.NAVEGACION_EXTERNA` | `{ url, icono }` | Usuario pulsa enlace externo |
 | **→ padre** | `TEMPORIZADOR.TOGGLE` | `{ tiempoRestante, tiempoTotal, estado, modoAventura, tiempoFormateado }` | Usuario activa/pausa el temporizador |
@@ -3990,7 +4052,7 @@ Panel lateral izquierdo con opciones extra (gastronomía, información, historia
 | **padre →** | `AVENTURA.FINALIZADA` | `{ }` | Detiene el temporizador y manda sus estadísticas al padre (`AVENTURA.ESTADISTICAS_TIEMPO`) |
 | **padre →** | `AVENTURA.DETENER` | `{ motivo, aventuraAnterior, aventuraNueva }` | Cancela el temporizador antes de cambiar de aventura |
 
-> hijo1 recibe `SISTEMA.HEARTBEAT` desde que su cargador lo registra y completa su apretón de manos (tiene el handler y responde). Si deja de contestar tres latidos, el bus recarga su iframe y el padre le devuelve el tiempo restante (§2.7a). Ni `DATOS.CARGAR_*`, ni participa en el flujo de paradas.
+> hijo1 recibe `SISTEMA.HEARTBEAT` desde que su cargador lo registra y completa su apretón de manos (lo contesta su bus). Si deja de contestar tres latidos, el bus recarga su iframe y el padre le devuelve el tiempo restante (§2.7a). Ni `DATOS.CARGAR_*`, ni participa en el flujo de paradas.
 >
 > **ID real del iframe**: `hijo1-opciones` (no `hijo1`). Todos los mensajes dirigidos a este hijo usan `destino:'hijo1-opciones'`.
 
@@ -4008,7 +4070,7 @@ Gestiona los 6 botones de navegación —solo piden: lo que enseñan lo resuelve
 | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | `{ modo, mensajeId }` | Al recibir CAMBIO_MODO |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | `{ modo, exito, mensajeId }` | Tras aplicar modo en UI |
-| `SISTEMA.HEARTBEAT_RESPONSE` | `{ timestamp, estado:'activo'/'inicializando', gpsActivo, paradaActual }` | Al recibir HEARTBEAT |
+| `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
 | `NAVEGACION.GPS.ACTIVAR` | `{ activar:bool, idParada, distancia }` | Toggle GPS — click en `#btn-avanzar` |
 | `NAVEGACION.GPS.RESTRINGIDO` | `{ idParada, distancia, franja, rangoMaximo, timestampSalioDeRango }` | GPS fuera de rango — solo se envía si `idParadaActual !== null` (guard: evitar envío con ID nulo antes del primer `ACTUALIZAR_ESTADO`) |
 | `NAVEGACION.USUARIO_FUERA_RANGO` | `{ distancia, franja, elementoMasCercano, timestamp }` | Usuario salió del radio de la parada activa, gracia de su franja ya expirada (§31.4/§25.7) |
@@ -4025,7 +4087,7 @@ Gestiona los 6 botones de navegación —solo piden: lo que enseñan lo resuelve
 | `SISTEMA.PADRE_DATOS` | `{ modo, timestamp }` | Init estado y UI | ✓ | ✓ |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | `{ timestamp, mensaje }` | Muestra UI | ✓ | ✓ |
 | `SISTEMA.CAMBIO_MODO` | `{ modo, mensajeId }` | Reinicia su estado (`_resetarEstadoParaModo`) y recalcula los botones; la detección de proximidad solo corre en AVENTURA | ✓ | ✓ |
-| `SISTEMA.HEARTBEAT` | `{ timestamp }` | Responde `HEARTBEAT_RESPONSE` | — | ✓ |
+| `SISTEMA.HEARTBEAT` | `{ timestamp }` | Sin handler: lo contesta el bus con `HEARTBEAT_RESPONSE` (§2.7) | ✓ | ✓ |
 | `NAVEGACION.CAMBIO_PARADA` | `{ paradaId, parada_id, padreId, padreid, tipo, timestamp, origenCambio }` — el id y el tipo de su elemento, sin su contenido | Actualiza `estadoComponente.idParadaActual` y `tipoParadaActual` (solo él los cambia); si el elemento es otro, olvida el fuera de rango del anterior; resetea estado GPS/llegada y deja «avanzar» apagado hasta que el padre diga cómo queda; llama `actualizarEstadoBotones()` | ✓ | ✓ |
 | `NAVEGACION.GPS.ESTADO_ACTUALIZADO` | `{ activo, permisos, precision }` | En CASA deja el botón de ubicación rojo y deshabilitado; en AVENTURA no hace nada (el botón lo decide la distancia) | ✓ | ✓ |
 | `NAVEGACION.GPS.ERROR` | `{ codigo, mensaje, contexto }` | Deja el error en el log; no muestra nada | ✓ | ✓ |
@@ -4049,8 +4111,8 @@ Gestiona la reproducción de audio narrativo por parada y el botón de retos `#r
 | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | `{ modo, mensajeId }` | Al recibir CAMBIO_MODO |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | `{ modo, exito, mensajeId }` | Tras aplicar modo |
-| `SISTEMA.HEARTBEAT_RESPONSE` | `{ timestamp }` | Al recibir HEARTBEAT |
-| `AUDIO.ESTADO_ACTUALIZADO` | `{ audioId, estado:'reproduciendo'/'pausado' }` | Al hacer play/pause |
+| `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
+| `AUDIO.ESTADO_ACTUALIZADO` | `{ audioId, estado:'reproduciendo'/'pausado'/'listo' }` | Al hacer play/pause, y cuando llega un audio que no había llegado (`'listo'`) |
 | `AUDIO.FIN_REPRODUCCION` | `{ audioId, estado:'finalizado' }` | Audio termina de forma natural |
 | `AUDIO.ERROR` | `{ audioId, error }` | Error durante reproducción |
 | `RETO.SOLICITAR_RETO` | `{ contexto:'manual', audioId }` | Usuario pulsa `#retosBtn` (cuando está habilitado) |
@@ -4064,7 +4126,7 @@ Gestiona la reproducción de audio narrativo por parada y el botón de retos `#r
 | `SISTEMA.PADRE_DATOS` | `{ modo, timestamp }` | Init | ✓ | ✓ |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | `{ timestamp, mensaje }` | Muestra UI | ✓ | ✓ |
 | `SISTEMA.CAMBIO_MODO` | `{ modo, mensajeId }` | Pausa y resetea el audio en curso y olvida el audio actual; actualiza el modo y llama a `sincronizarSeekPorModo(modo)` (clase del body y habilitación de la barra de progreso) | ✓ | ✓ |
-| `SISTEMA.HEARTBEAT` | `{ timestamp }` | Responde `HEARTBEAT_RESPONSE` | ✓ | ✓ |
+| `SISTEMA.HEARTBEAT` | `{ timestamp }` | Sin handler: lo contesta el bus con `HEARTBEAT_RESPONSE` (§2.7) | ✓ | ✓ |
 | `AUDIO.REPRODUCIR_REQUEST` | `{ audioId, audioData:{id,title,file}, autoplay:false }` | Guarda `audioData` en la caché local acotada (máx. 2 ids: parada actual + 1 anterior); asigna `audio.src`; resetea la barra de progreso a 0 (`_resetearProgresoVisual()`, también se llama al terminar el audio anterior — ver §7.4); el padre siempre envía `autoplay:false` — el usuario reproduce desde los controles del padre. Si `audioData` viene ausente (p. ej. respuesta a `SOLICITAR_AUDIOS` desde `js/controladores-padre.js`, que sí lo incluye) o el id no está en caché, pide `DATOS.SOLICITAR_AUDIOS` | ✓ (manual) | ✓ (automático al entrar en parada) |
 | `CONTROL.HABILITAR` | `{ control:'retosBtn', razon, retoId }` | `retosBtn.disabled=false`, opacity 1 | ✓ si el elemento tiene reto_id | ✓ con el audio del elemento terminado (§7.4) |
 | `CONTROL.DESHABILITAR` | `{ control:'retosBtn', razon, retoId }` | `retosBtn.disabled=true`, opacity 0.5 | ✓ tramos/sin reto, o con un reto abierto | ✓ al activarse el elemento, con un reto abierto o fuera de rango |
@@ -4091,7 +4153,7 @@ Renderiza y evalúa los retos (opción múltiple, texto libre, puzzles). Se mues
 | `SISTEMA.HIJO_PREPARADO` | `{ componenteId, version, capacidades:['retos','preguntas','validacion'], timestamp }` | Al arrancar |
 | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO/EFECTUADO` | `{ modo, mensajeId }` | Gestión de cambio de modo |
-| `SISTEMA.HEARTBEAT_RESPONSE` | `{ timestamp }` | Al recibir HEARTBEAT |
+| `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
 | `RETO.SOLICITAR_RETO` | `{ contexto:'hijo4-botonRetos' }` | Usuario pulsa `#botonRetos` en hijo4 (igual que `#retosBtn` en hijo3 pero sin `audioId`) |
 | `RETO.COMPLETADO` | `{ retoId, correcto: true }` | El usuario cumple el reto (lo acierta, lo salta o cierra el puzzle) |
 | `RETO.OCULTAR` | `{ retoId }` | Usuario pulsa "siguiente" / cierra el reto |
@@ -4105,7 +4167,7 @@ Renderiza y evalúa los retos (opción múltiple, texto libre, puzzles). Se mues
 | `SISTEMA.PADRE_DATOS` | `{ modo, timestamp }` | Init | ✓ | ✓ |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | `{ timestamp, mensaje }` | Muestra UI | ✓ | ✓ |
 | `SISTEMA.CAMBIO_MODO` | `{ modo, mensajeId }` | Si no hay un reto en curso, limpia el estado del reto y su interfaz; aplica el modo (`sincronizarEstadoModo`: `estado.modo.actual` y clase del body) | ✓ | ✓ |
-| `SISTEMA.HEARTBEAT` | `{ timestamp }` | Responde `HEARTBEAT_RESPONSE` | ✓ | ✓ |
+| `SISTEMA.HEARTBEAT` | `{ timestamp }` | Sin handler: lo contesta el bus con `HEARTBEAT_RESPONSE` (§2.7) | ✓ | ✓ |
 | `RETO.MOSTRAR` | `{ retoId, retosArray:[reto], idioma }` | Guarda el reto en la caché local acotada (máx. 2 ids); renderiza el reto, muestra overlay; responde con `RETO.MOSTRADO`. Si `retosArray` viene vacío y el id no está en caché, pide `DATOS.SOLICITAR_RETOS` | ✓ | ✓ |
 | `RETO.CONFIRMADO` | `{ retoId }` | Padre confirma recepción de `RETO.MOSTRADO` — fase 3 del protocolo RETO | ✓ | ✓ |
 | `RETO.HABILITAR` | `{ paradaId, razon:'audio_escuchado_1vez'/'sin_audio' }` | Muestra y habilita `#botonRetos-wrapper` | — | ✓ |
@@ -4137,7 +4199,7 @@ Renderiza y evalúa los retos (opción múltiple, texto libre, puzzles). Se mues
 | `SISTEMA.HIJO_PREPARADO` | `{ componenteId, version, capacidades:['modo-selector','paradas-list'], timestamp }` | Al arrancar |
 | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO/EFECTUADO` | `{ modo, mensajeId }` | Gestión de cambio de modo |
-| `SISTEMA.HEARTBEAT_RESPONSE` | `{ timestamp, componenteId, estado:{ inicializado, modo, paradasCargadas } }` | Al recibir HEARTBEAT |
+| `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
 | `SISTEMA.CAMBIO_MODO` | `{ modo, timestamp, origen:'boton-gps' }` | Usuario pulsa botón GPS 🛰️ |
 | `NAVEGACION.CAMBIO_PARADA` | `{ paradaId, parada_id, padreId, padreid, origen:'hijo5' }` | Usuario pulsa un botón de parada |
 | `NAVEGACION.SOLICITAR_DATOS_PARADAS` | `{}` | Al conectarse y al volver a la pestaña sin paradas (solo en CASA), y tras un `CAMBIO_MODO` a AVENTURA |
@@ -4151,7 +4213,7 @@ Renderiza y evalúa los retos (opción múltiple, texto libre, puzzles). Se mues
 | `SISTEMA.PADRE_DATOS` | `{ modo, timestamp }` | Registra modo inicial; confirma con `HIJO_LISTO`; **no** sincroniza botón GPS | ✓ | ✓ |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | `{ timestamp, mensaje, modoInicial }` | Sincroniza `#gps-casa-btn` vía `modoInicial`; muestra UI; desencadena `SOLICITAR_DATOS_PARADAS` | ✓ | ✓ |
 | `SISTEMA.CAMBIO_MODO` | `{ modo, mensajeId }` | Actualiza botón GPS (rojo OFF / verde ON), modo UI | ✓ | ✓ |
-| `SISTEMA.HEARTBEAT` | `{ timestamp }` | Responde `HEARTBEAT_RESPONSE` | ✓ | ✓ |
+| `SISTEMA.HEARTBEAT` | `{ timestamp }` | Sin handler: lo contesta el bus con `HEARTBEAT_RESPONSE` (§2.7) | ✓ | ✓ |
 | `NAVEGACION.RESPUESTA_DATOS_PARADAS` | `{ paradas[], timestamp, aventura }` | Actualiza/regenera botones de paradas | ✓ | ✓ |
 | `NAVEGACION.CAMBIO_PARADA` | `{ paradaId, parada_id, padreId, padreid, … }` | Marca como actual el botón de esa parada o tramo y se lo quita a los demás, salvo que `exito` sea `false` | ✓ | ✓ |
 | `NAVEGACION.CAMBIO_PARADA_CONFIRMADO` | `{ paradaId, audio, reto }` | Confirmación final con metadatos | ✓ | ✓ |
@@ -4168,11 +4230,11 @@ Panel FAQ de solo lectura. Lo carga `cargarRestoDeiframes` con los demás hijos 
 |-----------|---------|---------------|--------|
 | **→ padre** | `SISTEMA.HIJO_PREPARADO` | `{ componenteId, version, capacidades:['chat','faq'], timestamp }` | Al arrancar |
 | **→ padre** | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
-| **→ padre** | `SISTEMA.HEARTBEAT_RESPONSE` | `{ timestamp, estado:'activo'/'inicializando' }` | Al recibir HEARTBEAT |
+| **→ padre** | `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
 | **→ padre** | `CHAT.CERRAR` | `{ }` | Usuario pulsa el botón de cerrar |
 | **padre →** | `SISTEMA.PADRE_DATOS` | `{ modo, timestamp }` más el resultado de `construirEstadoChat()` (idioma, aventura, parada actual y rescate) | Mezcla los datos en `estadoPadre`, reconstruye el acordeón con el idioma recibido y arranca el handshake `HIJO_LISTO` |
 | **padre →** | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | `{ timestamp, mensaje }` | Handshake OK |
-| **padre →** | `SISTEMA.HEARTBEAT` | `{ timestamp }` | hijo6 recibe el pulso cuando está cargado y ha completado su apretón de manos (su cargador lo registra en `iframesRegistrados` antes de asignarle `src`, con los demás hijos); si dejara de contestar, se recarga como cualquier otro hijo (§2.7a) |
+| **padre →** | `SISTEMA.HEARTBEAT` | `{ timestamp }` | hijo6 recibe el pulso cuando está cargado y ha completado su apretón de manos (su cargador lo registra en `iframesRegistrados` antes de asignarle `src`, con los demás hijos); lo contesta su bus (§2.7), y si dejara de contestar, se recarga como cualquier otro hijo (§2.7a) |
 | **padre →** | `SISTEMA.CAMBIO_MODO` | `{ modo }` | Contesta el protocolo (`CAMBIO_MODO_ENTENDIDO` y `CAMBIO_MODO_EFECTUADO`) y nada más: no cambia nada visible |
 | **padre →** | `CHAT.ESTADO_PADRE` | `{ idioma, ...estadoPadre }` | Reconstruye el acordeón con el idioma y el estado del rescate recibidos; el resto de campos (parada, aventura) solo queda disponible como contexto del buzón de sugerencias |
 
@@ -4368,7 +4430,7 @@ El iframe `seleccion` carga `En-busca-del-tesoro.html`. La navegación interna u
 | P3 | Confirmación de idioma | ➣: `confirmarIdioma()` → precarga imagen P5, esconde sus dos botones y avisa al padre; P4 al cerrarse las pantallas del dispositivo (§4.7n); ✗: `volverAElegirIdioma()` → `mostrar(2)` | ➣: `SELECCION.IDIOMA_CONFIRMADO`; ✗: `SELECCION.REINICIAR` |
 | P4 | `video-intro.html` en iframe — 20 escenas animadas (ver §35) | Corre sola; `#btn-skip` la salta; al terminar dispara `SELECCION.VIDEO_INTRO_TERMINADO` → `mostrar(5)` | — (mensaje interno de la pantalla, no llega al padre) |
 | P5 | Splash "En Busca del Tesoro" — imagen localizada según idioma (ver **Mapa de imágenes P5** en §9) | → `mostrar(6)` | — |
-| P6 | Puzzle (si imagen INTRO no disponible → salta a P7) | `completarPuzzle()` → `mostrar(7)` | — |
+| P6 | Puzzle | `completarPuzzle()` → `mostrar(7)` | — |
 | P7 | Lista de aventuras (carga dinámica); con el pago hecho, las de la otra categoría de precio salen deshabilitadas | clic en tarjeta → `seleccionarAventura(id)` → `continuarTrasElegirAventura()`: `mostrarMapaVintage()` → cierre → P8; con el pago hecho para la categoría de la aventura elegida, `mostrar(13)` (§7.1) | `SELECCION.AVENTURA_SELECCIONADA { aventura }` |
 | P8 | Reto R-1 | `verificarRetoR1()` → respuesta correcta → `mostrar(9)` | — |
 | P9 | Confirmación de aventura, antes del pago; la tarjeta se pinta al mostrarse (`_pintarTarjetasDeAventura()`) | ➣: `confirmarAventura()` → `notificarPadrePreparacion()` → `mostrar(10)`; ✗: `mostrar(7)` | `SELECCION.PREPARAR_HIJOS { idioma, aventura, timestamp }` |
@@ -4751,7 +4813,7 @@ El padre solo tiene un diseño de "pantalla de carga": círculo naranja con el l
 2. **Preparación de aventura tras P17** — `showParentLoadingOverlay('Preparando aventura...', ..., idioma)` (ver diagrama §9.5). Aquí el idioma ya se conoce (viene en `mensaje.datos.idioma` de `SELECCION.AVENTURA_ACTIVADA`) y se pasa explícitamente.
 3. **Reanudación de sesión** — `ejecutarReanudacion()` llama a `globalThis.showParentLoadingOverlay('', '', 10, idioma)` (mismo `idioma` ya resuelto en `mostrarDialogoReanudacion`) y, en su `finally`, a `globalThis.hideParentLoadingOverlay()`. El overlay es el mismo elemento reutilizado que el del arranque en frío, con sus media queries, así que se escala igual en cualquier viewport.
 
-El texto sale siempre de `TRADUCCIONES_REANUDACION[idioma].frasesCarga` (13 frases × 12 idiomas, `js/traducciones-ui.js`), y lo rota `rotarFrasesDeCarga(elemento, frases)` de `js/utils.js`, la misma función en las dos pantallas de carga: una frase al azar cada 5 s, sin repetir la anterior, con un fundido de 400 ms; la función que devuelve las para, cancela también el fundido pendiente (ninguna frase vuelve a pintarse después) y deja el elemento vacío. Cuando no hay idioma explícito (caso 1), habla en el idioma de la interfaz, `globalThis.idiomaDeLaInterfaz()`: el elegido si ya lo hay; si no, `localStorage['vv_idioma']` (el último idioma que el usuario eligió en este dispositivo); si no, español. Esa función, en un bloque clásico temprano del padre para que exista antes que cualquier otro script, es la única regla del idioma de lo que puede salir antes de que el usuario elija: este overlay, el aviso de fallo de carga (`_avisarFalloCargaAppUnaVez`) y el banner de versión nueva. Todo lo que solo ocurre con la aventura en marcha lee `globalThis.idiomaSeleccionado` directamente, sin reserva. La selección de frase es aleatoria pero nunca repite la misma dos veces seguidas, y cambia cada 5 segundos. `font-size` usa `clamp(0.95rem,3.7vmin,1.2rem)` con `white-space:nowrap` + `text-overflow:ellipsis` — nunca un tamaño fijo, se adapta a la pantalla, y está pensado para que quepa en una sola línea incluso la frase más larga de las 12 traducciones (neerlandés, 46 caracteres); el `ellipsis` es solo una red de seguridad para un viewport más estrecho del que se ha probado, no el comportamiento esperado en un dispositivo real.
+El texto sale siempre de `TRADUCCIONES_REANUDACION[idioma].frasesCarga` (13 frases × 12 idiomas, `js/traducciones-ui.js`), y lo rota `rotarFrasesDeCarga(elemento, frases)` de `js/utils.js`, la misma función en las dos pantallas de carga: una frase al azar cada 5 s, sin repetir la anterior, con un fundido de 400 ms; la función que devuelve las para, cancela también el fundido pendiente (ninguna frase vuelve a pintarse después) y deja el elemento vacío. Cuando no hay idioma explícito (caso 1), habla en el idioma de la interfaz, `globalThis.idiomaDeLaInterfaz()`: el elegido si ya lo hay; si no, `localStorage['vv_idioma']` (el último idioma que el usuario eligió en este dispositivo); si no, español. Esa función, en un bloque clásico temprano del padre para que exista antes que cualquier otro script, es la única regla del idioma de lo que puede salir antes de que el usuario elija: este overlay y el banner de versión nueva. Todo lo que solo ocurre con la aventura en marcha lee `globalThis.idiomaSeleccionado` directamente, sin reserva. La selección de frase es aleatoria pero nunca repite la misma dos veces seguidas, y cambia cada 5 segundos. `font-size` usa `clamp(0.95rem,3.7vmin,1.2rem)` con `white-space:nowrap` + `text-overflow:ellipsis` — nunca un tamaño fijo, se adapta a la pantalla, y está pensado para que quepa en una sola línea incluso la frase más larga de las 12 traducciones (neerlandés, 46 caracteres); el `ellipsis` es solo una red de seguridad para un viewport más estrecho del que se ha probado, no el comportamiento esperado en un dispositivo real.
 
 El círculo (`#loading-spinner-shell`) usa `min(85vmin,85vw,70vh)` con `margin-top:-3.6vh` para dejar hueco de sobra respecto a la barra de progreso, encogido en dos `@media (max-aspect-ratio: ...)`: `64vmin/56vh` (≤3/4) y `58vmin/50vh` (≤9/16). El hueco entre el círculo y `#loading-progress-wrap` se mantiene positivo (6–13.5px, comprobado con `getBoundingClientRect()`, no a ojo) en cualquier relación de aspecto probada, incluida 1080×2400 (ratio ≈0.45) — nada queda cortado por los bordes de la pantalla. `showParentLoadingOverlay()` arranca la rotación de frases (reiniciándola si ya había una corriendo) y `hideParentLoadingOverlay()` la detiene junto con el resto del estado visual del overlay.
 
@@ -4925,7 +4987,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First + LRU-100); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-1d0183d5209d'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-37d4e8487906'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5030,10 +5092,9 @@ El padre enciende un ciclo de heartbeat al cargar, para supervisar que los hijos
 |-------|-------|
 | Emitido por | Padre (intervalo periódico, siempre encendido) → cada iframe supervisado que ya completó su apretón de manos, uno a uno por el bus |
 | Payload | `{ timestamp }` |
-| Handler en hijos | pantalla de selección, hijo1, hijo2, hijo3, hijo4, hijo5, hijo6 |
-| Acción hijo | Responde `SISTEMA.HEARTBEAT_RESPONSE`. Quien lleva la cuenta es el padre: `procesarHeartbeatResponse()` (`js/mensajeria.js`) pone a 0 los `latidosSinRespuesta` del iframe en su registro |
+| Handler en hijos | Ninguno: lo atiende el bus de cada frame antes de buscar un handler, y registrar uno es un error ruidoso (BC-12j) |
+| Acción hijo | El bus contesta `SISTEMA.HEARTBEAT_RESPONSE { latido, timestamp, sano, problemas }` (`contestarLatido`): `latido` es el `timestamp` del latido al que contesta, y `sano` y `problemas` salen de la autocomprobación del frame (`comprobarMontaje`, §2.7b). Quien lleva la cuenta es el padre: `procesarHeartbeatResponse()` (`js/mensajeria.js`) |
 | Handler en padre | Ninguno: el padre solo emite este mensaje. Ningún emisor se lo manda (el bus no se envía a sí mismo y los hijos no lo emiten), así que no registra handler |
-| hijo5 en visibilitychange | `boton-casa-hijo5.html` — además del handler normal, hijo5 envía proactivamente `SISTEMA.HEARTBEAT_RESPONSE` al padre cuando la pestaña vuelve a ser visible (`razon:'visibilitychange'`), sin esperar un HEARTBEAT entrante |
 
 El ciclo de `SISTEMA.HEARTBEAT` se enciende una vez, con una llamada directa a `iniciarHeartbeat()` al cargar el padre (§2.7): no hay ningún mensaje de por medio para encenderlo, y ni el cambio de modo ni el `visibilitychange` del padre lo tocan.
 
@@ -5041,10 +5102,11 @@ El ciclo de `SISTEMA.HEARTBEAT` se enciende una vez, con una llamada directa a `
 
 | Campo | Valor |
 |-------|-------|
-| Emitido por | La pantalla de selección y los seis hijos |
+| Emitido por | El bus de la pantalla de selección y de los seis hijos (`contestarLatido`), al recibir el latido |
 | Destino | `padre` |
+| Payload | `{ latido, timestamp, sano, problemas }` |
 | Handler en padre | Callback anónimo registrado con `registrarControladorSeguro(TIPOS_MENSAJE_S1.SISTEMA.HEARTBEAT_RESPONSE, ...)` en el Script 1 de `codigo-padre.html` — no es una función `_hdl_*` con nombre |
-| Acción | Pasa la respuesta al bus: `procesarHeartbeatResponse()` (`js/mensajeria.js`) pone a 0 los `latidosSinRespuesta` del iframe y, si ya completó su apretón de manos, sus `recargas` seguidas |
+| Acción | Pasa la respuesta al bus, `procesarHeartbeatResponse()` (`js/mensajeria.js`): la que contesta a un latido de antes de la última recarga del iframe no cuenta (es del iframe anterior); la sana pone a 0 sus `latidosSinRespuesta` y sus `recargas` seguidas; la que no está sana cuenta como no contestar, y la consola dice qué le falta, una vez cada vez que cambia |
 
 ---
 
@@ -5351,7 +5413,7 @@ Dirección: hijo → padre. `NAVEGACION.GPS.DESACTIVAR` no aparece aquí — no 
 | Campo | Valor |
 |-------|-------|
 | Emitido por | hijo3, en los eventos `play` y `pause` de su `<audio>` |
-| Payload | `{ audioId, estado: 'reproduciendo'/'pausado' }` |
+| Payload | `{ audioId, estado: 'reproduciendo'/'pausado'/'listo' }` |
 | Handler en padre | `_hdl_AUDIO_ESTADO_ACTUALIZADO` |
 | Acción | Actualiza `estado.audioActual`, refresca controles de audio del padre |
 
@@ -5391,7 +5453,7 @@ Dirección: hijo → padre. `NAVEGACION.GPS.DESACTIVAR` no aparece aquí — no 
 | Campo | Valor |
 |-------|-------|
 | Emitido por | Padre en `_hdl_RETO_SOLICITAR` (`contexto: 'manual'`), al avanzar al siguiente reto de una cola (`'secuencial'`), al recargarse hijo4 (el último enviado, del snapshot de recuperación) y en `js/controladores-padre.js` como respuesta a un cache-miss (`DATOS.SOLICITAR_RETOS`, `'solicitud_hijo'`) |
-| Payload | `{ retoId, contexto, retosArray:[retoData], idioma }` — `retoData` resuelto vía `cargarRetos()`, protección pasiva por parada (ver §16); en `_hdl_RETO_SOLICITAR`, un puzzle lleva además `imagenPuzzle` (`cargarPuzzle()`) |
+| Payload | `{ retoId, contexto, retosArray:[retoData], idioma }` — `retoData` lo prepara `cargarRetoParaMostrar()` (`js/data-loader.js`: el reto de `cargarRetos()` y, si es un puzzle, su `imagenPuzzle` de `cargarPuzzle()`), protección pasiva por parada (ver §16), por un solo camino para los tres que preparan un reto (`_conseguirReto`, §13) |
 | Handler en hijo4 | sí |
 | Acción | Guarda el reto en su caché local acotada (máx. 2 ids); muestra el panel de reto al usuario |
 
@@ -5593,7 +5655,7 @@ Dirección: hijo → padre. `NAVEGACION.GPS.DESACTIVAR` no aparece aquí — no 
 | Acción | Llega en cada apertura del asistente (`construirEstadoChat`), siempre con el idioma y con el estado del rescate. Hijo6 lo mezcla en `estadoPadre` —de donde salen el botón de rescate (`rescate`) y el contexto del buzón de sugerencias (`aventura`, `paradaActualNombre`)— y reconstruye el acordeón y los textos del buzón con `actualizarIdioma()`, el mismo camino que `SISTEMA.PADRE_DATOS`. Las respuestas del FAQ no contienen marcadores dinámicos: es un acordeón de preguntas y respuestas estático, sin IA/LLM implicado (ver §7.7 y §27) |
 | Nota | hijo6 no tiene handlers de CAMBIO_PARADA — recibe contexto solo vía ESTADO_PADRE |
 
-hijo6 envía: `SISTEMA.HIJO_LISTO`, `SISTEMA.HEARTBEAT_RESPONSE`, `SISTEMA.HIJO_PREPARADO`, `SISTEMA.CAMBIO_MODO_ENTENDIDO` y `SISTEMA.CAMBIO_MODO_EFECTUADO` (los dos seguidos, en cuanto le llega un `CAMBIO_MODO`), `UI.CAPA_ABIERTA` (desde `js/capa-con-atras.js`, por su modal interno), `CHAT.RESCATE_SOLICITADO` (con acuse, §25.19) y `CHAT.CERRAR` (al padre, por el bus, cuando el usuario cierra el panel desde dentro de hijo6). No inicia flujos de aventura.
+hijo6 envía: `SISTEMA.HIJO_LISTO`, `SISTEMA.HEARTBEAT_RESPONSE` (la contesta su bus), `SISTEMA.HIJO_PREPARADO`, `SISTEMA.CAMBIO_MODO_ENTENDIDO` y `SISTEMA.CAMBIO_MODO_EFECTUADO` (los dos seguidos, en cuanto le llega un `CAMBIO_MODO`), `UI.CAPA_ABIERTA` (desde `js/capa-con-atras.js`, por su modal interno), `CHAT.RESCATE_SOLICITADO` (con acuse, §25.19) y `CHAT.CERRAR` (al padre, por el bus, cuando el usuario cierra el panel desde dentro de hijo6). No inicia flujos de aventura.
 
 ---
 
@@ -5860,7 +5922,7 @@ Emitido por `_hijoListo_onTodosListos` en padre cuando hijo2 + hijo3 + hijo4 com
 
 #### DATOS.SOLICITAR_RETOS
 
-`DATOS.SOLICITAR_RETOS { retoId, motivo: 'cache_miss', timestamp }` — hijo4 pide un reto concreto que no encontró en su caché local acotada. El padre resuelve solo ese id vía `cargarRetos()` y responde, sin acuse, `RETO.MOSTRAR { retoId, retosArray:[reto], contexto: 'solicitud_hijo', idioma }` — nunca reenvía la aventura completa (protección pasiva por parada, ver §16). **Flujo activo.**
+`DATOS.SOLICITAR_RETOS { retoId, motivo: 'cache_miss', timestamp }` — hijo4 pide un reto concreto que no encontró en su caché local acotada. El padre prepara solo ese id, por la misma función que el reto que pide el usuario (`_conseguirReto`: el reto y, si es un puzzle, la imagen de su puzzle), y responde, sin acuse, `RETO.MOSTRAR { retoId, retosArray:[reto], contexto: 'solicitud_hijo', idioma }` — nunca reenvía la aventura completa (protección pasiva por parada, ver §16). **Flujo activo.**
 
 #### Diagnóstico del heartbeat: consultarHeartbeat
 
@@ -6039,6 +6101,7 @@ codigo-padre.html arranca
 | Clave | Escritor | Lector | Contenido |
 |-------|---------|--------|-----------|
 | `vbg_session_token` | `js/api-client.js` `TokenManager.setToken()`, con `almacen.sesion` | `js/api-client.js`, `js/data-loader.js` (en modo API) | JWT de autenticación con el backend. Se incluye como `Authorization: Bearer` en cada petición. Se borra al cerrar sesión o al recibir 401. |
+| `vv_arranque_padre` (`ARRANQUE_PADRE`) | el vigilante del arranque del padre (`codigo-padre.html`, script clásico del `<head>`, §2.7c), al recargar la página porque el padre no está entero | el mismo vigilante, al cargar la página | `{ recargas, clase, numero }`: las recargas seguidas del padre sin arrancar entero, y la clase y el número del fallo, para enseñar el aviso enseguida tras la recarga. Se borra al arrancar entero |
 
 **Limpieza total:** `js/reciclaje-digital.js` llama `almacen.sesion.vaciar()` — borra todas las claves de sessionStorage de golpe (no selectivamente). Se invoca desde la pantalla de "reciclaje digital" / reset total de la app.
 
@@ -6057,9 +6120,9 @@ En modo `'local'`, `data-loader.js` hace dos tipos de fetch:
 | Módulos JS de datos (`coordenadas-aventuras.js`, `textos-aventuras.js`, etc.) | `import()` dinámico | Mismo origen |
 | Archivos JSON de párrafos (`parrafos-texto-{idioma}.json`) | `fetch(url)` | Mismo origen (`/js/parrafos-textos/`) |
 
-Los archivos JSON de párrafos **no están en el APP_SHELL del SW** — `cargarMapaParrafos` los pide con `pedirJson()` (`js/utils.js`: plazo de 15 s por intento y 4 reintentos, §16.1b) y el SW los sirve con Network First en producción. Si al final no llegan, `cargarMapaParrafos` devuelve `{}` y `cargarTextos` **no cachea** el resultado, permitiendo reintento en la próxima llamada. `_handleMostrarImagen` pide los textos a `cargarTextos` en cada pulsación del botón de imagen y busca el del elemento por su `texto_id`, así que un fallo anterior no lo deja sin texto para siempre; si no encuentra texto con contenido, muestra un aviso traducido en el propio panel de texto en vez de dejarlo en blanco (§4.7f).
+Los archivos JSON de párrafos **no están en el APP_SHELL del SW** — `cargarMapaParrafos` los pide con `pedirJson()` (`js/utils.js`: plazo de 15 s por intento y 4 reintentos, §16.1b) y el SW los sirve con Network First en producción. Si al final no llegan, `cargarMapaParrafos` lanza y no guarda nada en `parrafosCache`, y `cargarTextos` lanza también, sin guardar nada en `dataCache`: la próxima vez se vuelven a pedir. `_handleMostrarImagen` pide el texto del elemento como lo que pide el usuario (`conseguir`, id `texto-<texto_id>`, §31.1) y lo busca por su `texto_id`: si no llega, la ventana de la imagen no se abre (sale el aviso de lo que no llega) y se abre con la pulsación siguiente cuando ha llegado; si el texto no está en los datos o no tiene contenido, la ventana sale con un aviso traducido en el propio panel de texto (§4.7f).
 
-> **Invariante crítico del logger en `data-loader.js`:** El logger público solo expone `.info()`, `.warn()`, `.error()`, `.debug()` — **no expone `.log()`**. El try-catch de `cargarMapaParrafos` engloba también la línea de confirmación de éxito; si esa línea lanza (p.ej. llamando a un método inexistente del logger), el catch convierte el fetch exitoso en `{}` silenciosamente y `parrafosCache` nunca se popula. Cualquier log de confirmación en el success-path debe usar exclusivamente métodos del API pública del logger.
+> **Invariante crítico del logger en `data-loader.js`:** El logger público solo expone `.info()`, `.warn()`, `.error()`, `.debug()` — **no expone `.log()`**. La línea de confirmación de `cargarMapaParrafos` va antes de guardar el mapa en `parrafosCache`: si lanzara (p.ej. llamando a un método inexistente del logger), el mapa que sí ha llegado se daría por no llegado y los textos del idioma saldrían como «no llega». Cualquier log de confirmación en el success-path debe usar exclusivamente métodos del API pública del logger.
 
 En modo `'api'` (pendiente de activar, con `BACKEND_READY`), pide por `ApiClient` (`js/api-client.js`, con `fetchWithRetry()`) al backend previsto (Express + JWT, §16.2), que no existe todavía.
 
@@ -6102,14 +6165,14 @@ Los parámetros URL son un canal de comunicación de un solo sentido: el compone
 
 | Parámetro | Archivo que lo lee | Línea | Cadena de prioridad / default |
 |-----------|-------------------|-------|-------------------------------|
-| `?id=` | `puzzle.html` | 172 | Obligatorio — sin él no hay puzzle |
+| `?id=` | `puzzle.html` | 173 | Obligatorio — sin él no hay puzzle |
 | `?imagen=` | `puzzle.html` | 188 | La imagen ya resuelta por quien lo invoca — `puzzle.html` no la busca (§16). |
 | `?despedida=1` | `En-busca-del-tesoro.html` | — | Activa `modoDespedida`, salta a P18 (agradecimientos), ejecuta `limpiarDatosAventura` + pausa 2 s + `location.replace('codigo-padre.html')` (P1) al pulsar botón verde. No recarga: la misma dirección con `?despedida=1` volvería a mostrar P18 |
-| `?vv_debug=1` | `js/proteccion.js` | 25 | Flag booleano — `proteccion.js` no instala ninguna capa (§26.8) |
-| `?vv_hard_protect=1` | `js/proteccion.js` | 27 | Flag booleano — protección fuerte (teclas, detectores y borrado); fuera de los entornos de pruebas: en `localhost` no tiene efecto |
+| `?vv_debug=1` | `js/proteccion.js` | 24 | Flag booleano — `proteccion.js` no instala ninguna capa (§26.8) |
+| `?vv_hard_protect=1` | `js/proteccion.js` | 26 | Flag booleano — protección fuerte (teclas, detectores y borrado); fuera de los entornos de pruebas: en `localhost` no tiene efecto |
 | `?debug=1` | `js/suppress-warnings.js` | 82 | Flag booleano — activa logging verboso en consola; lo mismo que `vv_debug_verbose` a `'1'` (§10.18), que escribe `globalThis.__vv_debugVerbose(true)` desde la consola |
-| `?lang=` | `video-intro.html` | 534 | Obligatorio: el idioma lo dice siempre quien abre el vídeo (la selección y el asistente); sin él, un `error` en consola y el vídeo sin bocadillos |
-| `?replay=1` | `video-intro.html` | 574 | Lo pone el asistente al volver a ver el vídeo: el botón de saltar está activo desde el arranque, en vez de esperar al final de la escena 4 |
+| `?lang=` | `video-intro.html` | 535 | Obligatorio: el idioma lo dice siempre quien abre el vídeo (la selección y el asistente); sin él, un `error` en consola y el vídeo sin bocadillos |
+| `?replay=1` | `video-intro.html` | 589 | Lo pone el asistente al volver a ver el vídeo: el botón de saltar está activo desde el arranque, en vez de esperar al final de la escena 4 |
 
 **Emisores internos** (quién construye estas URLs):
 
@@ -6185,7 +6248,7 @@ export const MAPEO_IDIOMAS = {
 
 Todo lo anterior de esta sección describe mensajes concretos; esto describe el bus mismo — lo
 que cualquier mensaje, de cualquier tipo, puede dar por hecho. Las 21 garantías (BC-0 a BC-20,
-con BC-12 en ocho partes) son lo primero que se rompería si alguien tocara `js/mensajeria.js` sin
+con BC-12 en doce partes) son lo primero que se rompería si alguien tocara `js/mensajeria.js` sin
 volver a leer este apartado.
 
 **Enrutamiento**
@@ -6241,9 +6304,13 @@ volver a leer este apartado.
 | BC-12c | El reloj es uno: el bus no ofrece ninguna forma de pausar ni de adelantar el latido, y el estado del latido no guarda ninguna pausa |
 | BC-12d | Un iframe supervisado que no hace el apretón de manos no recibe latidos: se recarga al agotarse su gracia de arranque y la consola lo dice |
 | BC-12e | Cada recarga seguida duplica la gracia de arranque, hasta 4×, y no más |
-| BC-12f | Quien contesta estando listo vuelve a la gracia base (sus `recargas` a 0); una respuesta rezagada de un iframe que no está listo no lo hace |
+| BC-12f | Quien contesta sano estando listo vuelve a la gracia base (sus `recargas` a 0); una respuesta rezagada de un iframe que no está listo, o la que contesta a un latido de antes de su última recarga, no lo hace |
 | BC-12g | Al volver la red (`online`), el iframe que ya falló y no está listo se reintenta al momento, sin contar como recarga seguida |
 | BC-12h | Al volver la red no se reintenta a quien todavía no ha fallado |
+| BC-12i | La respuesta al latido tiene la misma forma en todos los frames, `{ latido, timestamp, sano, problemas }`, y la contesta el bus (`contestarLatido`, §2.7): quien contesta sin estar entero (una pieza de su montaje no está) cuenta como no contestar, se recarga a los tres latidos y la consola dice qué le falta; el entero, no |
+| BC-12j | El latido, `SISTEMA.LO_QUE_FALTA` y `SISTEMA.VOLVER_A_PEDIR` los atiende el bus, antes de buscar un handler: registrar un handler propio para cualquiera de los tres es un error ruidoso (`registrarControlador` devuelve `false` y la consola lo dice) y no se registra |
+| BC-12k | Sin el montaje entero no se dice «preparado»: `anunciarPreparado` no envía `SISTEMA.HIJO_PREPARADO`, y la consola dice qué falta (§2.7b); entero, sí |
+| BC-12l | Cada atributo de evento del HTML (`onclick="…"`) que empieza por una llamada tiene que llamar a una función que existe, o el frame no está entero; el que no se puede comprobar así se avisa una vez y no cuenta |
 
 Control: BC-0 monta el arnés con el bus real y la jerarquía correcta (padre → hijo → nieto) —
 si BC-0 falla, ninguno de los otros 20 casos es fiable, porque el problema está en el montaje,
@@ -6281,22 +6348,22 @@ No hay ninguna pausa fija (`sleep`) en este punto de la cadena: la única espera
 | Función | Condición esperada | Límite | Efecto si se agota |
 |---|---|---|---|
 | `initializeMapService()` (dentro de `initializeMap()`) | `funcionesMapa.inicializarServicioMapa(map)` devuelve `true` | 150×200ms = 30s | `initializeMap()` rechaza con error explícito |
-| `waitForMapLibreAndInitialize()` | `globalThis.maplibregl` cargado (CDN local, `js/vendor/`) | 150×100ms = 15s | `logger.error`, `_avisarFalloCargaAppUnaVez()` (ver nota debajo de la tabla) y continúa sin mapa (mismo comportamiento de "resolver igual para no bloquear el arranque") |
+| `waitForMapLibreAndInitialize()` | `globalThis.maplibregl` cargado (CDN local, `js/vendor/`) | 150×100ms = 15s | `logger.error` y el arranque sigue sin mapa: el padre no está entero, y su vigilante del arranque (§2.7c) lo dice y recarga la página |
 | La espera de Script 2 al final del arranque (Script 1) | `script2Listo` del state-manager (lo marca el registro de los handlers de los dos scripts) | 600×50ms = 30s | `logger.error` y el arranque sigue sin los handlers de Script 2 |
 | `esperarMapaListo()` (Script 2, tras el arranque) | `funcionesMapa.isMapInitialized()` | 100×100ms = 10s | no se ajusta el tamaño del mapa ni se lanza su diagnóstico; queda el `logger.warn` del helper |
 | `limpiarRecursosPorModo()` (`js/app.js`) | `funcionesMapa.isMapInitialized()` | 50×100ms = 5s | la limpieza se hace igualmente |
 | `_drenarColaErrores()` (`js/utils.js`, en los hijos) | `globalThis.mensajeria.enviarMensaje` disponible | 40×250ms = 10s | `logger.error` con la cola entera de errores de arranque que no llegaron al padre |
 
-**`_avisarFalloCargaAppUnaVez()` (`codigo-padre.html`, Script 1) — aviso de último recurso compartido por dos fallos de infraestructura reales, no solo `waitForMapLibreAndInitialize()`:**
+**Si el padre se queda sin terminar.** Los dos fallos de infraestructura que lo dejan a medias escriben su error en la consola y el arranque sigue:
 
-| Origen | Qué falla | Efecto sin este aviso |
-|---|---|---|
-| `waitForMapLibreAndInitialize()` (esta tabla) | MapLibre no carga en 15s | El mapa nunca aparece, sin ninguna explicación |
-| Bloque `__pendingDistribucion` y `_distribuirDatosRest()` | `distribuirDatosAventura` no está disponible al agotarse su sondeo: 40 × 250 ms (10 s) en el bloque `__pendingDistribucion` y 120 × 250 ms (30 s) en `_distribuirDatosRest()`, la de la reanudación. Las dos sondean con plazo, sea cual sea el punto en que Script 2 se haya cortado (spec 156) | Script 2 sin terminar (sin sus handlers ni la lista de paradas del padre): la app queda rota sin decírselo al usuario |
+| Origen | Qué falla |
+|---|---|
+| `waitForMapLibreAndInitialize()` (esta tabla) | MapLibre no carga en 15 s: el mapa no se crea |
+| Bloque `__pendingDistribucion` y `_distribuirDatosRest()` | `distribuirDatosAventura` no está disponible al agotarse su sondeo: 40 × 250 ms (10 s) en el bloque `__pendingDistribucion` y 120 × 250 ms (30 s) en `_distribuirDatosRest()`, la de la reanudación. Las dos sondean con plazo, sea cual sea el punto en que Script 2 se haya cortado |
 
-Los dos son fallos genuinamente raros (requieren un fallo real de carga de módulos o red, no una condición que ocurra en uso normal). `_avisarFalloCargaAppUnaVez()` usa `alert()` nativo del navegador (ver §4.7f/§10.18/§10.20) con el mensaje ya traducido de `MSG_ERROR_CARGA_APP` (`js/traducciones-ui.js`, 12 idiomas), pidiendo recargar la página. Un `alert()` bloquea toda la interacción hasta que el usuario lo cierra — deliberado aquí: los dos casos son fallos de arranque/fondo, no reacciones a una acción directa del usuario, así que no hay nada que interrumpir, y conviene garantizar que el aviso se vea de verdad en vez de un toast sutil que podría pasar desapercibido. Guarda de una sola vez por sesión (`_avisoFalloCargaAppMostrado`) — si el origen es compartido (un despliegue roto podría disparar más de uno de los dos a la vez), no tiene sentido apilar varios `alert()` seguidos por el mismo motivo de fondo. Expuesta en `globalThis` para pruebas.
+Los dos dejan el padre sin estar entero (sin mapa, o sin `script2Listo`), y quien lo resuelve es su vigilante del arranque (§2.7c): pasada la gracia, la consola dice qué falta, sale el aviso de lo que no llega con su clase y su número, y la página se recarga (spec 189).
 
-**Riesgo real en tests con reloj simulado (`page.clock.install()`) que no estabilizan MapLibre:** `waitForMapLibreAndInitialize()` espera MapLibre real con `retryUntilAvailable()` (150 intentos × 100ms = 15s). Un test que instala `page.clock.install()` sin `page.addInitScript({path: MAPLIBRE_STUB})` hace que esa espera corra sobre el MISMO reloj simulado que el test avanza a mano — si el test acumula más de 15s de `page.clock.runFor(...)`, cruza el umbral y `_avisarFalloCargaAppUnaVez()` dispara un `alert()` real a mitad de test, que puede desincronizar cualquier temporizador que el test esté verificando en ese momento (sin el stub, `34-recordatorio-reto.spec.js` RR-3 acumularía 32s de reloj simulado — 10s + 22s — y cruzaría el umbral; `29-recordatorio-audio.spec.js` tendría el mismo hueco, con un test que acumula 60s, aunque ahí no rompería ninguna aserción). Los tres archivos que arrancan `codigo-padre.html` con reloj simulado (`29-recordatorio-audio.spec.js`, `34-recordatorio-reto.spec.js`, `35-guardian-anti-solape-carteles.spec.js`) llevan el stub. Otros cuatro archivos sin el stub (`18-boton-deshabilitado-color.spec.js`, `26-reto-completado-boton-verde.spec.js`, `31-sincronizar-modo-ambas-direcciones.spec.js`, `43-saltar-reto-puzzle-roto.spec.js`) no lo necesitan — cargan una página hijo suelta con `page.goto()` directo (`coordenadas-hijo2.html`/`retos-hijo4.html`/`puzzle.html`), nunca `codigo-padre.html`, así que nunca llaman a `waitForMapLibreAndInitialize()`. Cualquier test nuevo que combine `page.clock.install()` con `gotoAndWaitForFase1()` debe incluir `MAPLIBRE_STUB` (patrón ya usado en la mayoría de la suite, ver `tests/e2e/helpers/maplibre-stub.js`) para no heredar este riesgo.
+**Tests con reloj simulado (`page.clock.install()`) y MapLibre:** `waitForMapLibreAndInitialize()` espera MapLibre real con `retryUntilAvailable()` (150 intentos × 100 ms = 15 s), y el vigilante del arranque del padre (§2.7c) mide su gracia con `Date.now()` y un `setInterval`: los dos corren sobre el MISMO reloj simulado que el test avanza a mano. Un test que instala `page.clock.install()` sin `page.addInitScript({path: MAPLIBRE_STUB})` deja el padre sin mapa, y si acumula más de la gracia (30 s) de `page.clock.runFor(...)`, el vigilante recarga la página a mitad de test. Los tres archivos que arrancan `codigo-padre.html` con reloj simulado (`29-recordatorio-audio.spec.js`, `34-recordatorio-reto.spec.js`, `35-guardian-anti-solape-carteles.spec.js`) llevan el stub. Otros cuatro archivos sin el stub (`18-boton-deshabilitado-color.spec.js`, `26-reto-completado-boton-verde.spec.js`, `31-sincronizar-modo-ambas-direcciones.spec.js`, `43-saltar-reto-puzzle-roto.spec.js`) no lo necesitan — cargan una página hijo suelta con `page.goto()` directo (`coordenadas-hijo2.html`/`retos-hijo4.html`/`puzzle.html`), nunca `codigo-padre.html`, así que nunca llaman a `waitForMapLibreAndInitialize()`. Cualquier test nuevo que combine `page.clock.install()` con `gotoAndWaitForFase1()` debe incluir `MAPLIBRE_STUB` (patrón ya usado en la mayoría de la suite, ver `tests/e2e/helpers/maplibre-stub.js`).
 
 ### Cuándo se activa el GPS por primera vez
 
@@ -6960,6 +7027,8 @@ Si `cargarYReproducirAudio()` recibe un `audioId` que no está en la caché loca
 
 Al confirmar la aventura (P9 de `En-busca-del-tesoro.html`, función `confirmarAventura()`), `tieneAudiosDisponibles(aventura, idioma)` comprueba si la aventura elegida tiene algún audio grabado en el idioma elegido: lee `tieneAudio` de `publico/audios/<idioma>/audios.json`, que `tools/build-demo.js` pone a `true` cuando alguna entrada de esa aventura en ese idioma tiene `file` no vacío en `js/audios-aventuras.js`. Si no tiene ninguno, aparece un **modal overlay**:
 
+Si la lista de audios de la demo no llega, la respuesta es «no lo sé», no «no hay audio»: el modal no sale, la pantalla no sigue, y sale el aviso de lo que no llega (§31.1). Al llegar, la pantalla sigue quieta, y el usuario confirma otra vez (spec 195, SE-3).
+
 > "Los audios para este idioma aún no están disponibles. Puedes continuar la aventura sin audio. ¿Deseas continuar?"
 >
 > [SÍ, continuar sin audio] → avanza a P10 (términos)  
@@ -7024,7 +7093,7 @@ Un reto es el mismo en los doce idiomas: el mismo número (`reto`), el mismo `id
 
 #### Inicialización
 
-Protección pasiva por parada (ver §16): no hay una carga masiva de retos al activar la aventura. Cada vez que hijo4 necesita mostrar un reto (`RETO.SOLICITAR_RETO` o al completar uno con más en cola), el padre resuelve ese `retoId` concreto vía `cargarRetos()` y envía `RETO.MOSTRAR { retoId, retosArray:[reto] }`. hijo4 añade el reto a su caché local acotada (máx. 2 ids). Si un `retoId` no está en esa caché, hijo4 lo solicita con `DATOS.SOLICITAR_RETOS { retoId }`.
+Protección pasiva por parada (ver §16): no hay una carga masiva de retos al activar la aventura. Cada vez que hijo4 necesita mostrar un reto (`RETO.SOLICITAR_RETO` o al completar uno con más en cola), el padre prepara ese `retoId` concreto y envía `RETO.MOSTRAR { retoId, retosArray:[reto] }`. Un reto se prepara por un solo camino, `cargarRetoParaMostrar(aventura, idioma, retoId)` (`js/data-loader.js`): el reto (de `cargarRetos()`) y, si es un puzzle, la imagen de su puzzle en `imagenPuzzle` (de `cargarPuzzle()`; puzzle.html no importa `puzzles-aventuras.js`). Lo piden los tres que preparan un reto —el primero del elemento, el siguiente de su cola y el que pide hijo4 cuando no lo tiene— por `_conseguirReto(retoId, logPrefix)` (Script 2 de `codigo-padre.html`, publicada para `js/controladores-padre.js`), como lo que pide el usuario (`conseguir`, id `reto-<retoId>`, §31.1). hijo4 añade el reto a su caché local acotada (máx. 2 ids). Si un `retoId` no está en esa caché, hijo4 lo solicita con `DATOS.SOLICITAR_RETOS { retoId }`.
 
 #### MODO AVENTURA
 
@@ -7035,7 +7104,7 @@ El audio es el requisito de entrada, cuando existe audio en esa parada:
 3. El audio termina → hijo3 envía `AUDIO.FIN_REPRODUCCION` a padre.
 4. Padre habilita `retosBtn` en hijo3 (`CONTROL.HABILITAR`) y envía `RETO.HABILITAR` a hijo4 con `{ razon: 'audio_escuchado_1vez' }` → hijo4 muestra y habilita `#botonRetos`.
 5. Usuario pulsa `retosBtn` (hijo3) o `#botonRetos` (hijo4) → se envía `RETO.SOLICITAR_RETO` a padre.
-6. Padre localiza el `retoId` para esa parada, espera a que hijo4 esté listo (`crearPromiseHijoListo`, sin plazo), llama `mostrarHijo4()`, envía `RETO.MOSTRAR` con `{ retoId, retosArray, idioma }`.
+6. Padre localiza el `retoId` para esa parada y pide sus datos (`_conseguirReto`); mientras llegan, el botón de retos está apagado (`reto_sin_llegar`). Con el reto, espera a que hijo4 esté listo (`crearPromiseHijoListo`, sin plazo), llama `mostrarHijo4()` y envía `RETO.MOSTRAR` con `{ retoId, retosArray, idioma }`. Si el reto no llega, la ventana no se abre: sale el aviso de lo que no llega (§31.1), el botón sigue apagado, y cuando llega (el 🌐🔄, la vuelta de la red, el ritmo lento) se vuelve a encender para que el usuario lo pulse otra vez; la ventana no se abre sola (spec 192).
 7. hijo4 renderiza el reto, oculta `#botonRetos`.
 8. Usuario responde bien → `#btnNextAfterReto` se pone verde; hijo4 guarda el acierto, pero todavía no lo manda.
 9. Usuario pulsa `#btnNextAfterReto` → hijo4 envía `RETO.COMPLETADO` (con acuse) y después `RETO.OCULTAR` → el padre apunta el reto: si hay cola, envía el siguiente `RETO.MOSTRAR`; si se agota, lo anota en la ficha (`pending.reto`) e intenta completar el elemento; y con `RETO.OCULTAR` oculta hijo4.
@@ -7429,6 +7498,8 @@ Este mecanismo **no depende del tamaño total del archivo** — solo espera a qu
 
 **Por qué reintenta en vez de solo informar del fallo:** un corte momentáneo de cobertura móvil (caminando por la calle, que es el uso real de esta app) es habitual y transitorio — verificado con una prueba real (dos fallos de red simulados seguidos de un tercer intento exitoso): el vídeo termina reproduciéndose con normalidad tras los reintentos, en vez de quedarse roto para siempre a la primera desconexión.
 
+**El vídeo que no llega.** El `<video>` de la ventana del vídeo lleva la dirección en su propio `src`, sin `<source>`: el `error` de una carga que falla le llega al `<video>`, que es el que escuchan los reintentos de `reproducirVideoConBuffer()` y `mostrarVideoOverlay()` (con un `<source>` dentro, el `error` le llega solo a la etiqueta `<source>`, `video.error` se queda vacío y nadie se entera). Con su primer fallo, el vídeo que el usuario está mirando entra en la lista de lo que falta (§31.1; lo guarda `_videoQueFalta`, y `_olvidarVideoQueFalta()` lo saca) con el número de su respuesta (`errorDeUnFichero`, una petición `HEAD`): sale el aviso, con los reintentos detrás. Sale de la lista al llegar sus primeros datos (`loadeddata`) y al cerrar la ventana; volverlo a pedir (el 🌐🔄, la vuelta de la red, los reintentos lentos) lo recarga (`video.load()`). La precarga de fondo no lo apunta: solo lo que el usuario ha pedido (spec 194).
+
 **Dos casos borde que el diseño cubre explícitamente:**
 
 - **Acumulación de listeners `stalled`/`waiting` en `<video>` reutilizados:** `mostrarVideoOverlay()` reutiliza el mismo elemento `<video>` entre paradas distintas dentro de una misma aventura (no lo recrea cada vez). Los handlers `stalled`/`waiting` están definidos como funciones **con nombre a nivel de módulo** (no closures anónimas creadas en cada llamada) precisamente por esto: `addEventListener` con la misma referencia de función es un no-op la segunda vez (deduplica según especificación DOM), así que `reproducirVideoConBuffer()` puede llamarse muchas veces sobre el mismo elemento sin acumular listeners duplicados. El listener de `error`, en cambio, se registra sin `{once:true}` a propósito: cada `video.load()` de reintento puede volver a disparar `error`, y hace falta seguir escuchándolo para reintentar de nuevo.
@@ -7437,7 +7508,7 @@ Este mecanismo **no depende del tamaño total del archivo** — solo espera a qu
 
   **Un solo elemento hace los dos trabajos —precargar y reproducir— y de ahí salen dos protecciones distintas, ambas necesarias:**
 
-  1. **`_precargarVideoParada()` se abstiene si el overlay está `visible`.** Asignar `source.src` y llamar a `video.load()` sobre un vídeo que el usuario está viendo se lo cambiaría por el del tramo siguiente a mitad de reproducción. Es alcanzable: el vídeo del tramo es la vista previa del camino, **nada lo cierra al cambiar de parada** (solo el botón de cerrar, `Escape`, o un cambio de MODO vía `limpiarRecursosPorModo()` en `js/app.js`, que llama a `globalThis.cerrarVideoOverlay()`), y la llegada a la parada siguiente la dispara el GPS. Al posponerse no hay reintento: ese tramo se queda sin precarga y su vídeo se descarga al pulsar `#btn-video` —`reproducirVideoConBuffer()` espera a `canplaythrough`, así que funciona, solo tarda más—. Intercambio deliberado: perder una precarga en un caso raro frente a pisarle el vídeo al usuario.
+  1. **`_precargarVideoParada()` se abstiene si el overlay está `visible`.** Asignar el `src` a un vídeo que el usuario está viendo se lo cambiaría por el del tramo siguiente a mitad de reproducción. Es alcanzable: el vídeo del tramo es la vista previa del camino, **nada lo cierra al cambiar de parada** (solo el botón de cerrar, `Escape`, o un cambio de MODO vía `limpiarRecursosPorModo()` en `js/app.js`, que llama a `globalThis.cerrarVideoOverlay()`), y la llegada a la parada siguiente la dispara el GPS. Al posponerse no hay reintento: ese tramo se queda sin precarga y su vídeo se descarga al pulsar `#btn-video` —`reproducirVideoConBuffer()` espera a `canplaythrough`, así que funciona, solo tarda más—. Intercambio deliberado: perder una precarga en un caso raro frente a pisarle el vídeo al usuario.
   2. **`_onStalled`/`_onWaiting` comprueban `!videoEl.paused && !videoEl.ended` antes de reanudar.** Cubre la ventana que la protección anterior no alcanza: los ~400 ms entre `cerrarVideoOverlay()` y el `remove()`, en los que `visible` ya es `false` pero el elemento sigue vivo y con los listeners armados. Sin el guard, un `stalled` durante una precarga ahí dispararía `play()` y el vídeo se reproduciría sin que nadie pulsara `#btn-video`, el único camino legítimo. Los vídeos no llevan pista de audio, así que no se oiría nada: el usuario se lo encontraría empezado o terminado al abrirlo, más el gasto de datos y batería. `paused` es `false` durante un `stalled`/`waiting` real —la especificación no pausa el elemento por falta de datos, solo refleja si se pidió reproducir—, así que la recuperación legítima a mitad de reproducción no cambia. Mismo criterio que aplican los tres listeners de red de `audio-hijo3.html` y que su propio seek usa en `wasPlayingDuringSeek`.
 
   **De dónde sale la URL del vídeo: de `coordenadas-aventuras.js`, no de `elementosIDpadre`.** `_precargarVideoParada()` usa `elementosIDpadre` solo para el **orden** —qué elemento va después de la parada activa, que es su cometido— y resuelve la URL con `_entradaDeCoordenadas(tramo_id)`, que la busca en `globalThis.__vv_DATOS_AVENTURAS[aventura]['coordenadas-hijo2.html'].coordenadas`. Es la misma función que usa el camino de reproducción al pulsar `#btn-video` (`_hdl_UI_ACCION_USUARIO`). Una sola fuente para el mismo dato; si precarga y reproducción leyeran de sitios distintos, podrían acabar apuntando a vídeos distintos.
@@ -7453,7 +7524,7 @@ Esperar a `canplaythrough` resuelve la reproducción, pero no el tiempo de esper
 
 **En `codigo-padre.html` — `_precargarVideoParada(elementosIDpadre, parada, logPrefix)`:** llamada dentro de `_hdl_NAVEGACION_CAMBIO_PARADA`, junto a `_solicitarAudioParaParada` (mismo patrón: precarga el audio de cada elemento activado). El vídeo de un tramo es una vista previa del camino que hay que ver *antes* de empezar a andarlo, así que se precarga cuando se activa la **parada anterior** (no el tramo mismo — para entonces ya sería tarde): busca en `elementosIDpadre` el elemento siguiente al que se acaba de activar, y si es un tramo con `.video`, pone ese `src` en el `<video>` persistente de `#video-overlay` (lo da `_ventanaVideoConReproductor()`, que lo crea si no existe) y llama a `video.load()` — sin mostrar el overlay, sin `.play()`. Preload nunca implica reproducción: nada en este camino llama a `.play()` hasta que el usuario pulsa el botón de verdad. El `<video>` lleva `fetchpriority="low"` durante la precarga, para no competir por ancho de banda con el audio de la parada actual (que el usuario está escuchando en ese momento, y sí es urgente); `mostrarVideoOverlay()` lo devuelve a `"auto"` en cuanto el usuario lo pide de verdad.
 
-`mostrarVideoOverlay()` comprueba si el `src` que se le pide ya coincide con lo que `_precargarVideoParada` dejó cargándose — si coincide, **no** vuelve a llamar `video.load()` (eso reiniciaría la descarga y tiraría el buffer ya conseguido), solo continúa directo a `reproducirVideoConBuffer()`. Si no coincide (el usuario pidió un vídeo que no se había precargado, o no había `.video` en el tramo siguiente), se comporta como sin precarga: `source.src` nuevo + `video.load()`.
+`mostrarVideoOverlay()` comprueba si el `src` que se le pide ya coincide con lo que `_precargarVideoParada` dejó cargándose. Si coincide y la precarga no ha fallado (`video.error` vacío), **no** lo vuelve a pedir (eso reiniciaría la descarga y tiraría el buffer ya conseguido): le devuelve la prioridad normal y continúa directo a `reproducirVideoConBuffer()`. Si coincide pero la precarga falló, lo vuelve a pedir (`video.load()`), en vez de dejar el reproductor vacío. Si no coincide (el usuario pidió un vídeo que no se había precargado, o no había `.video` en el tramo siguiente), se le pone el `src` nuevo, que empieza la carga.
 
 **Por qué `#video-overlay` no puede ser `display:none` mientras precarga:** la clase compartida `.media-overlay` (la usan también el overlay de imagen y el de error) es `display:none` hasta que se le añade `.visible`. Varios navegadores móviles pausan o ralentizan mucho la precarga de un `<video>` cuyo antepasado es `display:none` (lo tratan como "no es real todavía", ahorro de datos) — el mismo problema que tiene el vídeo de precarga de `video-intro.html` (ver más abajo). `#video-overlay` sobrescribe el estado no-`.visible` a "presente pero imperceptible" en vez de `display:none`: `width`/`height:1px`, `padding:0`, `opacity:0`, `pointer-events:none`, `overflow:hidden` — sigue en el árbol de render (el navegador lo trata como contenido real y continúa precargando el `<video>` de dentro) pero no se ve ni se puede tocar. `padding:0` es necesario aparte de `height:1px` porque `.media-overlay` es `box-sizing:border-box` con `padding: var(--gap-superior) 0 var(--gap-inferior) 0` — sin anularlo, el navegador no puede bajar de esa suma de padding aunque se pida `height:1px`. `#video-overlay.visible` restaura el tamaño completo y el padding real.
 
@@ -7461,7 +7532,7 @@ Esperar a `canplaythrough` resuelve la reproducción, pero no el tiempo de esper
 
 Verificado end-to-end con Playwright, no solo por lectura de código: el `<video>` de precarga alcanza `readyState 4` (buffer completo) en ~3s sobre una conexión local normal sin haberse mostrado ni reproducido nunca (`paused:true` durante toda la precarga); mover el elemento con `replaceWith` conserva `readyState`/buffer intactos; y pedir el mismo `src` que ya se estaba precargando no vuelve a disparar el evento `loadstart` (confirmando que no se reinicia la descarga).
 
-`js/video-playback-utils.js` está en `APP_SHELL` (`sw.js`) — se importa como módulo ES tanto en Script 1 de `codigo-padre.html` como en el `<script type="module">` de `video-intro.html` (que expone la función en `globalThis` para que el resto del archivo, que es un `<script>` clásico, pueda usarla).
+`js/video-playback-utils.js` está en `APP_SHELL` (`sw.js`). Se carga con `import()` sin esperar, en Script 1 de `codigo-padre.html` y en el `<script type="module">` de `video-intro.html` (que publica la función en `globalThis` para el resto del archivo, que es un `<script>` clásico): no hace falta para arrancar, y si no llega, un respaldo arranca el vídeo sin esperar a que cargue y lo dice en la consola (§2.7c, spec 190).
 
 ---
 
@@ -7510,7 +7581,7 @@ El spec 153 (F2-3) lo comprueba con la API simulada: la fase 2 y el puzzle de un
 
 El módulo `js/data-loader.js` implementa las dos ramas (modo `'local'` / modo `'api'`) para `cargarTextos`, `cargarCoordenadas`, `cargarAudios`, `cargarRetos`, `cargarPuzzle` y `cargarIndice`, y todo lo de pago que lee el padre pasa por ellas. La fase 2 (`globalThis.__cargarDatosAventuraDiferidos`, `codigo-padre.html`) carga con `cargarCoordenadas()` y `cargarAudios()` las coordenadas y los audios de la aventura elegida en su idioma, y nada más (§7.1). Los retos y los textos se resuelven bajo demanda por `cargarRetos()`/`cargarTextos()` (§6): `cargarTextos()` la usan la ventana de la imagen, para el texto del elemento (`_buscarTextoDelElemento`), y el listado de paradas. **`cargarAudios()` y `cargarRetos()` forman parte de la protección pasiva por parada** (ver arriba): `_solicitarAudioParaParada()` (`codigo-padre.html`) y los handlers `SOLICITAR_AUDIOS`/`SOLICITAR_RETOS` (`js/controladores-padre.js`) las llaman para resolver el contenido de cada parada en el momento en que se activa — el mismo código funciona en los dos modos. `cargarIndice()` no la llama nadie: el índice no es de pago y lo importa la fase 1.
 
-**Puzzles — la imagen viaja con el reto, no la busca `puzzle.html`:** los retos de `tipo:'puzzle'` (`retos-aventuras.js`) llevan el id de su puzzle (`PZ-01`) y un campo `src` con la página (`"puzzle.html?id=PZ-01"`). Al pedirse el reto (`_hdl_RETO_SOLICITAR`), el padre pide ese puzzle a `cargarPuzzle(aventura, id)` —en modo `'local'`, el grupo de `puzzles-aventuras.js` bajo la clave `INTRO`, con sus ids únicos; en modo `'api'`, `/puzzles/:id/:puzzleId`— y añade su imagen al reto como `reto.imagenPuzzle`; hijo4 la concatena a ese `src` y crea el `<iframe>`. **`puzzle.html` no importa `puzzles-aventuras.js`** ni busca nada: lee `id` e `imagen` de su URL y monta con eso (§13). El puzzle de P6 de la demo gratis sale de la copia pública (`publico/puzzles/puzzles.json`, §7.1).
+**Puzzles — la imagen viaja con el reto, no la busca `puzzle.html`:** los retos de `tipo:'puzzle'` (`retos-aventuras.js`) llevan el id de su puzzle (`PZ-01`) y un campo `src` con la página (`"puzzle.html?id=PZ-01"`). Al prepararse el reto (`cargarRetoParaMostrar`, el único camino: lo piden por `_conseguirReto` el primer reto del elemento, el siguiente de su cola y el que pide hijo4, §13), se pide ese puzzle a `cargarPuzzle(aventura, id)` —en modo `'local'`, el grupo de `puzzles-aventuras.js` bajo la clave `INTRO`, con sus ids únicos; en modo `'api'`, `/puzzles/:id/:puzzleId`— y añade su imagen al reto como `reto.imagenPuzzle`; hijo4 la concatena a ese `src` y crea el `<iframe>`. **`puzzle.html` no importa `puzzles-aventuras.js`** ni busca nada: lee `id` e `imagen` de su URL y monta con eso (§13). El puzzle de P6 de la demo gratis sale de la copia pública (`publico/puzzles/puzzles.json`, §7.1).
 
 ### 16.1b Prevenir cuellos de botella del backend antes de que exista
 
@@ -7534,7 +7605,7 @@ Todo lo que la app descarga a demanda pasa por `pedirConReintentos(pedir, opcion
 
 **El plazo y los reintentos.** Cada intento tiene 15 s (`PLAZO_PETICION_MS`) **hasta la respuesta entera**: el intento recibe una señal (`AbortSignal`) que se aborta al vencer, y quien hace un `fetch` se la pasa, así que corta también un cuerpo que se queda a medias. Un intento que no se puede abortar (un `import()`) se da por perdido igual. Después del primero hay 4 reintentos (`REINTENTOS_PETICION`), con una espera que empieza en 1 s (`ESPERA_BASE_REINTENTO_MS`) y se dobla: 1, 2, 4 y 8 s. Sin respuesta y sin copia en el service worker, son hasta unos 90 s antes de rendirse; con la red cortada, unos 15.
 
-**Qué se reintenta.** El plazo vencido, un 5xx, un 429 y el corte de red. El corte de red se reconoce por `error.name === 'TypeError'`, el único dato que coincide en los tres motores; el mensaje cambia (medido con una sonda, `fetch` a un host inexistente):
+**Qué se reintenta.** El plazo vencido, un 5xx, un 429, un 408 (el servidor se cansó de esperar la petición: es un plazo) y el corte de red, también cuando lo contesta el service worker (su respuesta inventada sin red, marcada con `X-VV-Sin-Conexion: 1`: `pedirJson` y `fetchWithRetry` la leen como un corte, con `sinRed`, y no como un 503 del servidor; §19). El corte de red se reconoce por `error.name === 'TypeError'`, el único dato que coincide en los tres motores; el mensaje cambia (medido con una sonda, `fetch` a un host inexistente):
 
 | Motor | `error.name` | `error.message` |
 |---|---|---|
@@ -7542,13 +7613,21 @@ Todo lo que la app descarga a demanda pasa por `pedirConReintentos(pedir, opcion
 | Firefox | `TypeError` | `"NetworkError when attempting to fetch resource."` |
 | WebKit (iPhone/Safari) | `TypeError` | `"Load failed"` |
 
-Un `import()` que no llega también es un `TypeError`, y no dice su estado HTTP, así que se reintenta siempre. Un 4xx es la respuesta del servidor y no se reintenta (un 401, además, borra el token); un JSON mal formado (`SyntaxError`; en `ApiClient`, el código `PARSE_ERROR`) tampoco. **Un 429 espera lo que dice su `Retry-After`** (segundos o una fecha, `msDeRetryAfter()`), si es más que la espera de ese reintento.
+Un `import()` que no llega también es un `TypeError`, y no dice su estado HTTP, así que se reintenta siempre. Cualquier otro 4xx es la respuesta del servidor y no se reintenta (un 401, además, borra el token); un JSON mal formado (`SyntaxError`; en `ApiClient`, el código `PARSE_ERROR`) tampoco. **Un 429 espera lo que dice su `Retry-After`** (segundos o una fecha, `msDeRetryAfter()`), si es más que la espera de ese reintento.
 
-**Un `import()` que falla queda recordado.** El navegador no vuelve a pedir en ese documento la misma dirección de un `import()` que falló (medido en los tres motores). Por eso cada reintento de `importarConReintentos()` cambia la dirección con un `_v` que no se repite nunca —el mismo parámetro que el service worker quita de la clave de su caché (§19), así que no deja copias de más—, y la vez siguiente que se pide el mismo módulo vuelve a llegar. Una dirección relativa se resuelve contra la página, no contra el módulo que llama: un módulo de `js/` pasa `new URL('./x.js', import.meta.url)`.
+**Un `import()` que falla queda recordado.** El navegador no vuelve a pedir en ese documento la misma dirección de un `import()` que falló (medido en los tres motores). Por eso cada reintento de `importarConReintentos()` cambia la dirección con un `_v` que no se repite nunca —el mismo parámetro que el service worker quita de la clave de su caché (§19), así que no deja copias de más—, y una dirección que ya falló en ese documento se pide desde el primer intento con otro `_v` (`_importsFallidos`): lo que se vuelve a pedir más tarde (el 🌐🔄 del aviso de lo que no llega, la vuelta de la red) llega al primer intento. Una dirección relativa se resuelve contra la página, no contra el módulo que llama: un módulo de `js/` pasa `new URL('./x.js', import.meta.url)`.
 
-**Al rendirse,** lanza el error del último intento, y cada llamador hace con él lo suyo: `fetchWithRetry()` lo convierte en un `ApiClientError` (el del servidor o, sin respuesta, `TIMEOUT`, `OFFLINE` si el teléfono declara no tener red, o `NETWORK_ERROR`); `cargarMapaParrafos` devuelve `{}`; las `cargarX` y `_leerPublico` lo lanzan; video-intro empieza sin los textos de Jaime. El plazo vencido llega con `name === 'TimeoutError'` y `plazoVencido: true`. Cada reintento y cada rendición los escribe la consola (`[pedir] …`).
+**Al rendirse,** lanza el error del último intento, y cada llamador hace con él lo suyo: `fetchWithRetry()` lo convierte en un `ApiClientError` (el del servidor o, sin respuesta, `TIMEOUT`, `OFFLINE` si el teléfono declara no tener red, o `NETWORK_ERROR`); las `cargarX` (también `cargarTextos` cuando no llegan los párrafos: `cargarMapaParrafos` lanza, y el fallo no se guarda) y `_leerPublico` lo lanzan, y quien pide para el usuario lo apunta en la lista de lo que falta (§31.1). El plazo vencido llega con `name === 'TimeoutError'` y `plazoVencido: true`. Cada reintento y cada rendición los escribe la consola (`[pedir] …`).
 
-**Fuera de este camino** quedan, cada uno por su motivo: la pregunta de si hay servidor (`hayBackendDisponible()`, 2,5 s y sin reintento; estudio, K-179), la versión desplegada (`version.json`, que se vuelve a preguntar en el siguiente disparador, §19), el envío a Google Forms (`js/feedback-forms.js`, otro origen) y el `import` estático de `aventuras-ID-padre.js` en Script 1 del padre. El spec 166 lo vigila leyendo el código (PD-0).
+**Cada intento fallido se avisa** a quien escucha (`escucharIntentosFallidos(oyente)`, que devuelve con qué dejar de escuchar): la lista de lo que falta del bus de cada frame (§31.1), que con el primero enseña el aviso sin esperar a que se agoten los reintentos. Lo que se pide antes de que el usuario lo pida va con `deFondo: true` (`pedirConReintentos(pedir, { deFondo })`, `pedirJson(url, { deFondo })`), y sus intentos fallidos no se avisan.
+
+**La clase de un fallo y su número** (`clasificarFallo(error)`, la forma única de clasificarlo, para el aviso de lo que no llega): `{ clase: 'sin-red', numero: null }` si el teléfono dice que no tiene red (`navigator.onLine === false`), si nadie contesta (el corte de red, el plazo vencido, los códigos `OFFLINE`, `NETWORK_ERROR` y `TIMEOUT` de `ApiClient`), con un 408 o con la respuesta marcada del service worker (`sinRed`); `{ clase: 'servidor', numero }` con cualquier otro estado HTTP (un 5xx, un 429, un 4xx), y sin número si lo que llega no se puede leer. `clasificarFalloConSonda(error)` hace lo mismo y, si nadie contesta pero el teléfono dice que tiene red, pregunta a nuestra propia web por `version.json` (que el service worker nunca guarda; 3 s): si contesta, hay internet y lo que no contesta es el servidor de los datos (`servidor`, sin número). Con un solo servidor para la web y los datos, si él no contesta tampoco contesta la web, y sale `sin-red`. La respuesta marcada del service worker no se pregunta: su `fetch` a la misma web ya falló.
+
+**El número de un fichero que no llega.** El evento `error` de una foto, un audio, un vídeo o un script no trae el estado HTTP. `errorDeUnFichero(url, { plazoMs = 5000 })` lo averigua con una petición `HEAD` a la misma dirección, sin descargar el fichero (el service worker solo atiende `GET`: va a la red), y devuelve el error con que clasificarlo: el corte de red, tal cual; sin respuesta en el plazo, con `plazoVencido`; una respuesta de error, con su `status`; y si la dirección contesta bien, un error sin número (el fichero llega y no se puede leer). Lo usan la foto de la galería, el audio de hijo3 y de P11, el vídeo, la imagen del puzzle y el vigilante del arranque del padre (§2.7c).
+
+**Las marcas del service worker.** `CABECERA_SIN_CONEXION` (`'X-VV-Sin-Conexion'`), `esRespuestaSinConexion(respuesta)` y `errorSinConexion(descripcion)` (un error con `sinRed: true`): el nombre de la cabecera está escrito también en `sw.js`, que no puede importar este módulo.
+
+**Fuera de este camino** quedan, cada uno por su motivo: la pregunta de si hay servidor (`hayBackendDisponible()`, 2,5 s y sin reintento; estudio, K-179), la versión desplegada (`version.json`, que se vuelve a preguntar en el siguiente disparador, §19), la pregunta a nuestra web cuando nadie contesta (`clasificarFalloConSonda`, de arriba), la petición pequeña de un fichero que no llega (`errorDeUnFichero`, de arriba), el envío a Google Forms (`js/feedback-forms.js`, otro origen) y el `import` estático de `aventuras-ID-padre.js` en Script 1 del padre. El spec 166 lo vigila leyendo el código (PD-0).
 
 **El contrato de la respuesta de la API.** Una respuesta es buena si llega con estado 2xx y sin `error` (`assertApiSuccess()` de `js/api-client.js`); `exito: true` puede venir y no se mira. Es el único contrato: `data-loader.js` no tiene cliente propio y pide por `ApiClient`. Los endpoints de `ApiClient`: autenticación, aventuras, coordenadas, textos, audios, retos (y `validarReto()`, la validación en el servidor), puzzles y los granulares por parada y tramo (`getParada`, `getTramo`, `getAudioParada`, `getReto`), que no llama nadie: la descarga bajo demanda pide la lista entera de la aventura en su idioma (arriba).
 
@@ -7943,7 +8022,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `41-temporizador-compra-real-y-devmode.spec.js` | 3 | `_iniciarTemporizadorAventura()` (§7.2, §9.10 paso 8): al reanudar sesión, el tiempo enviado a hijo1 descuenta el tiempo real transcurrido desde `datosGuardados.timestamp` (la compra), no el que quedaba al cerrar la app — con 1h real transcurrida, Aventura1 (216000s/60h) envía ~212400s, nunca los 216000s completos (TW-1); en modo dev no se envía `AVENTURA.INICIADA` en absoluto, aunque el modo sea AVENTURA y haya reanudación — no hay compra real que cronometrar mientras se prueba la app (TW-2); sin reanudación ni tiempo restante previo (arranque nuevo), se envía el máximo completo sin descontar nada (TW-3) |
 | `43-saltar-reto-puzzle-roto.spec.js` | 4 | Botón ⏩ (§13, "Saltar un reto o puzzle roto"): en `puzzle.html`, un puzzle válido se salta montando las piezas de verdad y avisando `PUZZLE.COMPLETADO` (PZ-1); uno roto/no encontrado hace lo mismo sin excepciones (PZ-2); en `retos-hijo4.html`, un reto de opción válido se salta marcando la respuesta correcta en el selector y habilita el mundo verde, que sí intenta el envío de `RETO.COMPLETADO` al pulsarlo (RT-1); un reto roto/no encontrado deja el botón de saltar habilitado (a diferencia del resto de controles) y también habilita el mundo verde (RT-2) |
 | `44-boton-saltar-audio.spec.js` | 28 | Botón ⏩ de saltar audio no disponible (`#audio-action-skip`, §25.5f): cubre el caso "la parada o el tramo tiene `audio_id` asignado pero el fichero real no existe" —hoy la norma en 11 de los 12 idiomas mientras no se termine de grabar— y también un fallo de reproducción en runtime. Su recordatorio «pulse saltar» (§25.5g) sale a los 10 s con proximidad, se cierra a los 7 s y vuelve a los 20 s (G-1), se apaga para siempre al pulsar el botón (G-2), se reinicia con el elemento (G-3) y no sale con el botón de saltar oculto (G-4). |
-| `45-texto-intro-fallback-idioma.spec.js` | 6 | P11 (`En-busca-del-tesoro.html`, §7.1) — grupo TI, `cargarTextoIntro()`: con un idioma no español, un fallo real de red pidiendo las copias de `publico/textos/` muestra el fallback traducido en ESE idioma, nunca español fijo (TI-1); sin fallo, sigue mostrando el texto real de la aventura (TI-2). Grupo AI, `cargarAudioIntro()`: sin fichero real de audio (inglés), `#btn-siguiente-audio-intro` se habilita directamente en vez de quedar bloqueado esperando un evento `play` que nunca llega (AI-1); con fichero real (español), el botón sigue exigiendo el `play` real como siempre (AI-2). `En-busca-del-tesoro.html` se inserta como `<iframe>` real en el arnés — navegarlo directamente dispara su guardia de redirección a `codigo-padre.html` |
+| `45-texto-intro-fallback-idioma.spec.js` | 7 | P11 (`En-busca-del-tesoro.html`, §7.1) — grupo TI, `cargarTextoIntro()`: sin las copias de `publico/textos/` (un 500), no sale ningún aviso de «no disponible»: el texto espera con el logo girando y queda en la lista de lo que falta (TI-1, §31.1); sin fallo, sale el texto real de la aventura (TI-2); y si las copias no traen el texto de la aventura, el aviso sale traducido en el idioma elegido, nunca en español fijo (TI-3). Grupo AI, `cargarAudioIntro()`: sin fichero real de audio (inglés), `#btn-siguiente-audio-intro` se habilita directamente en vez de quedar bloqueado esperando un evento `play` que nunca llega (AI-1); con fichero real (español), el botón sigue exigiendo el `play` real como siempre (AI-2). `En-busca-del-tesoro.html` se inserta como `<iframe>` real en el arnés — navegarlo directamente dispara su guardia de redirección a `codigo-padre.html` |
 | `46-reanudacion-un-solo-camino.spec.js` | 9 | La reanudación de sesión usa el mismo camino que cualquier cambio de modo (§9.10 paso 8). Grupo RU: el modo arranca sin decidir (`null`), no en CASA (RU-0); reanudar aplica el modo persistido pasando por `_hdl_SISTEMA_CAMBIO_MODO` — verificado por un efecto que solo produce el handler, la sincronización del mapa de su rama `restaurado:true` (`sincronizarModoMapa`), no por el mero valor del modo, y con el latido —que es del bus y no depende del modo— encendido (RU-1); el flag `dev` se restaura del campo persistido, de modo que dev+AVENTURA es representable (RU-2) y dev+CASA deja `#hijo5` visible (RU-2b); **reanudar en CASA sin dev no borra la sesión que está restaurando** (RU-3, el caso que `_transicionarAModoCasa()` destruiría sin su guard); un cambio a CASA que no es reanudación sí limpia el progreso, o sea que el guard no desactiva el abandono real (RU-4); y "ya estoy en ese modo" reenvía la propagación a los hijos en vez de devolver `exito:true` sin que nadie se entere (RU-5). Grupo RC, por arranque real con `localStorage` sembrado: una sesión de Aventura1 con 61 h (ventana de compra 60 h) no se ofrece para reanudar (RC-1) y una de 2 h sí (RC-2) |
 | `47-reescalado-marcador-usuario-y-chat.spec.js` | 8 | Dos contratos que comparten arranque. Grupo MU (§4.6, escalado dinámico): con una única lectura de GPS y el zoom cambiado después, el marcador de posición propia se reescala, y encoge al acercar como corresponde a su familia — se ejercita disparando el evento de zoom del mapa, no llamando a `reescalarMarcadorUsuario()` a mano, porque el fallo que cubre no es que esa función no funcione sino que nadie la invoque (MU-1); y ese reescalado conserva `.gps-arrow-heading`, el div que `actualizarRotacionFlechaGPS()` busca en cada lectura de brújula — sin él la flecha dejaría de girar en silencio (MU-2); y el invariante de fondo de todo el sistema de escalado — al acercar el zoom, la polyline ENGORDA y el icono ENCOGE, cada familia en su sentido — medido sobre los valores reales con los que nacen (MU-3, el que cae si alguien intenta "unificar" las dos curvas). Y los 📌/🎯 de ruta reaccionan al zoom, disparando el pipeline real de cambio de parada (`NAVEGACION.CAMBIO_PARADA` despachado con `despacharLocal`, el mismo que usa el botón avanzar) en vez de fabricar el marcador a mano (MU-4). **MU-4 solo puede fallar porque `tests/e2e/helpers/maplibre-stub.js` reproduce las clases que el MapLibre real añade a cada `Marker`**: sin ellas, una comparación estricta de `className` funciona en el arnés y falla en producción, así que ninguna prueba puede detectar ese fallo por mucho que lo intente. Grupo CH (§7.7): al cargar los hijos con `cargarRestoDeiframes()` (el camino de P15, la reanudación y la ruta fallback), `hijo6-chat` queda en `iframesRegistrados` (CH-1) y un envío del padre a ese destino no resuelve `false` por destino desconocido (CH-2); y lo que el padre le entrega —el `PADRE_DATOS` del apretón de manos y el `CHAT.ESTADO_PADRE` de cada apertura, escuchados dentro del propio asistente— lleva solo los campos que este lee: `idioma`, `rescate`, `aventura` y `paradaActualNombre` (CH-3); y ese `paradaActualNombre`, al abrir el asistente, es el nombre del elemento en curso (`estadoPadre.elementoActual`), no el de la entrada que tenga el mismo índice en otra tabla (CH-4). El arnés envuelve `maplibregl.Map`/`Marker` del stub para poder cambiar el zoom y leer el elemento real del marcador — el `addTo()` del stub es un no-op y el elemento nunca llega al documento |
 | `48-precarga-video-no-pisa-abierto.spec.js` | 3 | `_precargarVideoParada()` (§15). El `<video>` que precarga y el que reproduce son EL MISMO elemento, así que precargar el vídeo del tramo siguiente no puede pisar uno que el usuario tenga abierto. |
@@ -7975,8 +8054,8 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `76-pausa-audio-enlace-externo.spec.js` | 2 | Abrir una página informativa pausa el audio (§34.2): al pulsar Gastronomía, Información, Historia o Páginas oficiales, hijo1 pide la pausa al padre con `UI.ACCION_USUARIO { accion: 'audio_control', comando: 'pause' }` y el padre la reenvía a hijo3. PA-1, control: el padre manda la pausa por el bus y hijo3 pausa (se espía `pause()` del `<audio>`, que su handler llama sin condiciones, así que no hace falta que suene nada). PA-2, camino real: pulsar el icono de Gastronomía en hijo1 pausa el audio de hijo3. |
 | `77-volver-atras-desde-despedida.spec.js` | 2 | Restaurada desde la caché de atrás (bfcache), la app conserva sus iframes y sigue hablando con ellos (§28.3): tras `pagehide(persisted)` y `pageshow(persisted)` el padre mantiene sus iframes (VA-1) y sigue hablando con sus hijos (VA-2). Los cuatro navegadores de Playwright no restauran nunca desde la caché de atrás, así que se disparan a mano los dos eventos que lanza el navegador al guardar y restaurar la página, con `persisted: true`; el spec no dice si un navegador concreto guardaría esta página. |
 | `78-latido-unico-siempre-encendido.spec.js` | 4 | El latido es uno solo y no se apaga (§2.7). HC-1, control: un latido enviado por el bus a hijo2 llega a su escucha. HC-2, camino real: el reloj está encendido desde el arranque, antes de que haya modo, y sigue encendido al pasar a CASA y a AVENTURA, sin estado de pausa. HC-3, camino real: en CASA, durante tres intervalos y medio, hijo2 recibe un latido por vuelta del reloj, todos del bus y sin ningún hueco más corto que el intervalo: no hay un segundo emisor. HC-4: volver a la pestaña (`visibilitychange`) no manda ningún latido, pero sigue revalidando el tamaño del mapa. |
-| `79-bus-contrato.spec.js` | 28 | El contrato del bus único `js/mensajeria.js` (§10.24), medido con el bus real y un arnés de padre → hijo → nieto, un iframe intruso sin registrar y tres iframes mudos que no contestan al latido (uno ya listo, uno que nunca hace el apretón de manos y uno sin supervisar). BC-0, control del arnés; BC-1, envío arriba, abajo y «a todos», que no sube ni llega a los nietos; BC-2, un iframe sin registrar no llega a ningún handler; BC-3, un mensaje sin `origen` se descarta y se avisa; BC-4, el acuse resuelve con lo devuelto y rechaza diciendo por qué (`fallo-handler`, `sin-respuesta`, `no-enviado`); BC-5, sin handler no se contesta y el emisor agota su plazo; BC-6, registrar un tipo dos veces es un error ruidoso y se queda el primero; BC-7, un frame sin padre ni iframes no envía y lo avisa una sola vez; BC-8, `desregistrarIframe` corta el envío y la recepción; BC-9, la fila de un tipo sobrevive a un fallo sin objeto de error; BC-10, `despacharLocal` pasa por la misma fila que los mensajes que llegan; BC-11, un error sin capturar en el nieto llega al padre con el nombre del nieto; BC-12a a BC-12h, el latido llega solo a los supervisados que ya hicieron el apretón de manos (a), un listo que no contesta se recarga tras tres latidos y la consola dice cuál y por qué (b), el reloj no se puede parar ni adelantar (c), un iframe sin apretón no recibe latidos y se recarga al agotarse su gracia (d), que se duplica por recarga seguida hasta 4× (e), vuelve a la base cuando contesta estando listo (f), al volver la red se reintenta al momento sin contar como recarga seguida (g) y no se reintenta a quien no ha fallado (h); BC-13 y BC-14, un handler roto no deja una promesa rechazada sin dueño y uno que no termina nunca no deja su tipo parado; BC-15 y BC-16, el `origen` lo pone el bus y se comprueba al recibir (un iframe registrado que dice ser otro se descarta y se avisa); BC-17, con el bus importado pero sin inicializar no se envía nada; BC-18, enviarse algo a uno mismo no sale y avisa, para eso está `despacharLocal`; BC-19, un envío sin `destino` no sale y avisa; BC-20, `destino: 'todos'` no es sinónimo de `'broadcast'` y se descarta como destino desconocido. |
-| `80-recuperacion-hijos-caidos.spec.js` | 10 | El supervisor del bus recupera a un hijo que deja de estar sano (§2.7, §26.14), contra la aplicación real: supervisa a todos los hijos por igual y a ninguno de los iframes que no hacen el apretón de manos. RC-1, control: tras la carga los hijos están registrados en el bus y se puede leer si están supervisados; RC-2, todos los hijos registrados están supervisados y los iframes sin apretón no; RC-3, la restauración de hijo1 llega a hijo1: el snapshot se dirige a `hijo1-opciones`, el id con el que está registrado; RC-4, cada hijo contesta al latido y su respuesta llega a la cuenta del bus; RC-5, con la selección sin apretón de manos la aplicación no arranca (la pantalla de carga sigue y la selección está a la vista debajo de ella, sin `alert`), el supervisor la recarga y la aplicación arranca sola cuando ya puede completarlo; RC-6, sin red, la recarga de un hijo enseña el overlay de sin conexión aunque aún no haya modo, y se va solo con `online`; RC-7, un hijo se muestra al estar listo aunque lo recupere el supervisor pasada la gracia de 30 s: sin apretón de manos no se ve ninguno de los hijos de la aventura y la carga no termina, y al completarlo tras la recarga del supervisor se ven todos, mientras que hijo5 no cambia; RC-8, la recuperación de un hijo es una sola: quién está listo lo dicen `hijosInicializados` y el registro de iframes del bus, y ningún tipo de mensaje avisa del fallo de un hijo; RC-9, el asistente (hijo6) se carga con los demás hijos y se ve al estar listo como cualquier hijo: mientras no lo está no se ve, ni pulsando su botón, y ya listo su botón lo enseña; RC-10, hijo4 recibe el reto cuando está listo: con hijo4 recuperándose la petición espera y hijo4 no se muestra mientras tanto. El spec 79 (BC-12) prueba el mecanismo con un arnés; este lo prueba contra la aplicación real. |
+| `79-bus-contrato.spec.js` | 32 | El contrato del bus único `js/mensajeria.js` (§10.24), medido con el bus real y un arnés de padre → hijo → nieto, un iframe intruso sin registrar y tres iframes mudos que no contestan al latido (uno ya listo, uno que nunca hace el apretón de manos y uno sin supervisar). BC-0, control del arnés; BC-1, envío arriba, abajo y «a todos», que no sube ni llega a los nietos; BC-2, un iframe sin registrar no llega a ningún handler; BC-3, un mensaje sin `origen` se descarta y se avisa; BC-4, el acuse resuelve con lo devuelto y rechaza diciendo por qué (`fallo-handler`, `sin-respuesta`, `no-enviado`); BC-5, sin handler no se contesta y el emisor agota su plazo; BC-6, registrar un tipo dos veces es un error ruidoso y se queda el primero; BC-7, un frame sin padre ni iframes no envía y lo avisa una sola vez; BC-8, `desregistrarIframe` corta el envío y la recepción; BC-9, la fila de un tipo sobrevive a un fallo sin objeto de error; BC-10, `despacharLocal` pasa por la misma fila que los mensajes que llegan; BC-11, un error sin capturar en el nieto llega al padre con el nombre del nieto; BC-12a a BC-12l, el latido llega solo a los supervisados que ya hicieron el apretón de manos (a), un listo que no contesta se recarga tras tres latidos y la consola dice cuál y por qué (b), el reloj no se puede parar ni adelantar (c), un iframe sin apretón no recibe latidos y se recarga al agotarse su gracia (d), que se duplica por recarga seguida hasta 4× (e), la respuesta sana lo devuelve a la gracia base y la que contesta a un latido de antes de su recarga no (f), al volver la red se reintenta al momento sin contar como recarga seguida (g), no se reintenta a quien no ha fallado (h), la respuesta tiene la misma forma en todos (`{ latido, timestamp, sano, problemas }`) y quien contesta sin estar entero se recarga a los tres latidos con lo que le falta en la consola (i), el latido y lo que falta los atiende el bus y un handler propio para ellos no se registra y se dice (j), sin el montaje entero no se dice «preparado» (k) y un `onclick="…"` del HTML que llama a una función que no existe deja el frame sin estar entero (l); BC-13 y BC-14, un handler roto no deja una promesa rechazada sin dueño y uno que no termina nunca no deja su tipo parado; BC-15 y BC-16, el `origen` lo pone el bus y se comprueba al recibir (un iframe registrado que dice ser otro se descarta y se avisa); BC-17, con el bus importado pero sin inicializar no se envía nada; BC-18, enviarse algo a uno mismo no sale y avisa, para eso está `despacharLocal`; BC-19, un envío sin `destino` no sale y avisa; BC-20, `destino: 'todos'` no es sinónimo de `'broadcast'` y se descarta como destino desconocido. |
+| `80-recuperacion-hijos-caidos.spec.js` | 10 | El supervisor del bus recupera a un hijo que deja de estar sano (§2.7, §26.14), contra la aplicación real: supervisa a todos los hijos por igual y a ninguno de los iframes que no hacen el apretón de manos. RC-1, control: tras la carga los hijos están registrados en el bus y se puede leer si están supervisados; RC-2, todos los hijos registrados están supervisados y los iframes sin apretón no; RC-3, la restauración de hijo1 llega a hijo1: el snapshot se dirige a `hijo1-opciones`, el id con el que está registrado; RC-4, cada hijo contesta al latido y su respuesta llega a la cuenta del bus; RC-5, con la selección sin apretón de manos la aplicación no arranca (la pantalla de carga sigue y la selección está a la vista debajo de ella, sin `alert`), el supervisor la recarga y la aplicación arranca sola cuando ya puede completarlo; RC-6, sin red, ni el evento `offline` ni la recarga de un hijo enseñan el aviso de lo que no llega; lo que no llega, sí, y al volver la red se pide otra vez y el aviso se va; RC-7, un hijo se muestra al estar listo aunque lo recupere el supervisor pasada la gracia de 30 s: sin apretón de manos no se ve ninguno de los hijos de la aventura y la carga no termina, y al completarlo tras la recarga del supervisor se ven todos, mientras que hijo5 no cambia; RC-8, la recuperación de un hijo es una sola: quién está listo lo dicen `hijosInicializados` y el registro de iframes del bus, y ningún tipo de mensaje avisa del fallo de un hijo; RC-9, el asistente (hijo6) se carga con los demás hijos y se ve al estar listo como cualquier hijo: mientras no lo está no se ve, ni pulsando su botón, y ya listo su botón lo enseña; RC-10, hijo4 recibe el reto cuando está listo: con hijo4 recuperándose la petición espera y hijo4 no se muestra mientras tanto. El spec 79 (BC-12) prueba el mecanismo con un arnés; este lo prueba contra la aplicación real. |
 | `81-hijo1-habla-por-el-bus.spec.js` | 4 | hijo1 habla por el bus del propio frame (`globalThis.mensajeria`) y no por envoltorios propios (§10.16). H1-1, control: un `SISTEMA.ERROR` enviado a mano desde hijo1 llega a la ventana del padre; H1-2, hijo1 tiene el bus montado y se identifica con el id con el que está registrado; H1-3, camino real: un error lanzado dentro de hijo1 llega al padre por la captura automática de `js/utils.js`; H1-4, hijo1 contesta al latido y la respuesta llega al padre (un hijo supervisado cuya respuesta no llega se da por caído a los tres latidos y el bus le recarga el iframe). |
 | `82-seleccion-usa-la-aventura-elegida.spec.js` | 2 | La pantalla de selección usa la aventura que el usuario eligió. `En-busca-del-tesoro.html` tiene dos ámbitos, un `<script>` clásico con la lógica de pantallas y un `<script type="module">` con la mensajería, y la elección llega del módulo al clásico porque el módulo escribe el `let` del script clásico por su nombre (`globalThis.x = v` crearía una propiedad aparte, que el clásico no lee). SA-1, control: la aventura elegida queda en ese `let`, la única fuente (el módulo la escribe y la lee por su nombre); SA-2, el mapa vintage que se muestra es el de la aventura elegida y no el de la primera. |
 | `83-hijo5-habla-por-el-bus.spec.js` | 4 | hijo5 habla por el bus del propio frame (§10.16). H5-1, control: un `SISTEMA.ERROR` enviado a mano desde hijo5 llega a la ventana del padre; H5-2, hijo5 tiene el bus montado y se identifica con el id con el que está registrado; H5-3, hijo5 contesta al latido y la respuesta llega al padre; H5-5, camino real: un error lanzado dentro de hijo5 llega al padre por la captura automática de `js/utils.js`. El modo le llega por un solo camino, que cubre el spec 84 (CM-hijo5). |
@@ -8045,12 +8124,11 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `148-reanudar-por-el-identificador.spec.js` | 3 | Al reanudar, el elemento en curso lo decide su identificador guardado (`elementoActualId`), y el índice y la parada salen de él: con el índice y la parada de otro elemento, reanuda en el del identificador (KR-1); con un identificador que no está en los datos, lo dice con un error, sigue desde la parada por defecto y repone los rescates usados (KR-2); con los tres datos de acuerdo, reanuda en ese elemento (KR-3, control). Por el camino real: la sesión guardada en el dispositivo, la recarga y «Continuar» |
 | `149-la-demo-gratis-con-su-carpeta-publica.spec.js` | 8 | La demo gratis lee lo suyo de las copias de `publico/` y el resto de la app, de los originales: la lista de rutas protegidas del spec es la de `PROTECTED_FILES` de `js/server.js` (DM-0); con todo lo protegido contestando 403 y el service worker bloqueado, en español el puzzle de P6, el reto R-1 de P8, el paso a P10 sin aviso, los términos de P10, el audio (de `publico/audios/espanol/`) y el texto de P11, la normativa de P15, el reto R-2 de P16 y los agradecimientos de P18 salen de `publico/`, y no se pide nada protegido (DM-1); en inglés, sin audio, sale el aviso de P9, P11 enseña el texto sin reproductor y sale el R-2 (DM-2); cada copia pública es la de su original —los retos 1 y 2, el audio de introducción, si hay audio, el texto que monta `cargarTextos()`, el puzzle, los términos, la normativa, los agradecimientos y los textos de Jaime— en las siete aventuras y los doce idiomas (DM-3); las siete tarjetas de P7 y la de P9 llevan su foto de `publico/imagenes/` y el mapa que sale al elegir cada aventura en P7 (`mostrarMapaVintage()`) es de `publico/imagenes/mapas-vintage/`, todo carga y no se pide nada protegido (DM-4); `video-intro.html` (P4) no pide ninguna ruta protegida ni importa los textos de Jaime de `js/`, su foto, su mapa y su clip están en `publico/`, y su primer bocadillo es el texto público del idioma (DM-5); fuera de la demo nadie apunta a `publico/`, y cada mapa de `js/mapa-vintage-aventuras.js` está en `imagenes/mapas-vintage/` y tiene su copia (DM-6); y `publico/` está al día: el generador no ve copias desfasadas, ficheros de más ni piezas que falten, y cada medio de `publico/` es idéntico byte a byte a su original (DM-7) |
 | `150-los-desplegables-del-mapa-caben-enteros.spec.js` | 3 | Los dos desplegables del mapa (`#selector-tipo-mapa` y `#brujula-modo`) se abren enteros, sin desplazamiento interno, en tres pantallas: un iPhone con las barras de Safari (390×664), un Android corriente (393×727) y el iPhone con la app instalada (390×844). En cada una, con la banda del logo a la vista como al activarse la aventura, cada desplegable abierto enseña todo su contenido (DE-1) y su borde de arriba queda por debajo de la banda (DE-2) |
-| `151-cada-ruta-del-service-worker-en-un-sitio.spec.js` | 4 | Cada ruta de media la decide un solo sitio de `sw.js`: ninguna carpeta de `esMedia()` es de las que el manejador `fetch` deja ir antes directas a red (audios y vídeos), y las dos listas se leen enteras —cada `startsWith(` de `esMedia()` y cada vuelta temprana del manejador— (SW-1); la imagen del aviso de sin conexión del padre (`_ensureInternetOverlay`) está en `APP_SHELL`, porque el aviso sale justo cuando no hay red (SW-2); y `APP_SHELL` no lleva nada de `PROTECTED_FILES` (`js/server.js`): las dos listas se leen enteras y se comparan como las compara el servidor, por prefijo y sin distinguir mayúsculas (SW-3, §22.9); y lo que cargan las páginas de `APP_SHELL` —sus `<script src>`, sus hojas de estilo y los imports estáticos de sus páginas y módulos— está en `APP_SHELL`, con cada etiqueta leída (SW-4) |
+| `151-cada-ruta-del-service-worker-en-un-sitio.spec.js` | 4 | Cada ruta de media la decide un solo sitio de `sw.js`: ninguna carpeta de `esMedia()` es de las que el manejador `fetch` deja ir antes directas a red (audios y vídeos), y las dos listas se leen enteras —cada `startsWith(` de `esMedia()` y cada vuelta temprana del manejador— (SW-1); las imágenes de los avisos con imagen del padre (`avisoConImagen.IMAGENES`: sin GPS, sin red y servidor) están en `APP_SHELL`, porque los avisos salen justo cuando no hay red (SW-2); y `APP_SHELL` no lleva nada de `PROTECTED_FILES` (`js/server.js`): las dos listas se leen enteras y se comparan como las compara el servidor, por prefijo y sin distinguir mayúsculas (SW-3, §22.9); y lo que cargan las páginas de `APP_SHELL` —sus `<script src>`, sus hojas de estilo y los imports estáticos de sus páginas y módulos— está en `APP_SHELL`, con cada etiqueta leída (SW-4) |
 | `152-hijo2-pide-y-el-padre-resuelve.spec.js` | 4 | hijo2 no guarda listas: pide, y el padre resuelve con sus datos (§9.6, §10.5): al repartir los datos y activar una parada, hijo2 no recibe ninguna lista ni petición de coordenadas, y no pide ni confirma nada de eso (H2-1); el botón de imagen solo manda la acción y el padre abre su ventana con la imagen, las imágenes y el texto del elemento actual —el texto, por su `texto_id`— (H2-2); el de vídeo, en un tramo, igual con el vídeo y el nombre del tramo (H2-3); y «volver a la ruta» solo manda la posición, sin el elemento ni su id (H2-4) |
 | `153-la-fase-2-carga-solo-la-aventura-elegida.spec.js` | 4 | La fase 2 carga solo la aventura y el idioma elegidos, por `js/data-loader.js` (§7.1, §22.12): sus globales llevan esa aventura y ese idioma y no hay global de puzzles (F2-1); si cambian, vuelve a cargar (F2-2); con la API simulada y los ficheros protegidos en 403, la fase 2 y `cargarPuzzle()` leen de la API y no piden ningún fichero protegido (F2-3); y el reto de puzzle llega a hijo4 con la imagen de su puzzle (F2-4) |
 | `154-el-listado-titula-por-texto-id.spec.js` | 2 | El listado de paradas titula cada parada con el texto del `texto_id` de su fila de `DATOS_PADRE`, la regla de la ventana de la imagen (§7.2, «Listado de paradas»): en el listado de Aventura1 en español, el título de Av1-P-1 y el de Av1-P-2 salen una vez cada uno (LT-1, control); y con el `texto_id` de Av1-P-1 apuntando al texto de Av1-P-2, el de Av1-P-2 sale dos veces y el de Av1-P-1 ninguna (LT-2) |
 | `155-una-sola-copia-de-cada-ayudante.spec.js` | 14 | Cada ayudante de uso común tiene una sola definición, en `js/` (estudio, K-28): `sleep` solo en `js/utils.js` y sin publicar en `globalThis` (UC-1); el mapa de escape de HTML, una vez, en `escaparHTML` de `js/utils.js` (UC-2); la galería escapa como el resto, y un nombre con comillas dobles llega entero al `alt` de la imagen (UC-3); el título del texto de la galería con etiquetas sale como texto (UC-4, control); la entrada del historial que intercepta «atrás» la apila una sola función del padre, `_apilarEntradaDeAventura()`: `history.pushState` en un solo sitio (UC-5, §34.3); la vibración, una sola llamada a `navigator.vibrate`, la de `vibrar()` de `js/utils.js` (UC-6, §4.7m); las frases de las pantallas de carga, un solo algoritmo, `rotarFrasesDeCarga()` de `js/utils.js` (UC-7), y en las dos pantallas, la del padre (UC-8) y la de arrancar una aventura en la selección (UC-9), rotan con las frases del idioma y, al parar, no vuelve ninguna; los fuegos artificiales en canvas, un solo motor, `lanzarFuegosArtificiales()` de `js/utils.js` (UC-10); la ventana del código de desarrollador y su hash, una sola vez, en `js/utils.js` (UC-11, leído en el fuente), y las tres ventanas, abiertas por su camino real, con su título, su capa y su fondo, que con un código malo dicen «Código incorrecto» y vacían el campo y con Escape se cierran (UC-12 a UC-14; §24) |
-| `156-la-reanudacion-avisa-si-script-2-no-llega.spec.js` | 2 | La reanudación espera a que Script 2 publique `distribuirDatosAventura` con plazo y, si no llega, avisa (§11, el aviso de último recurso de `_avisarFalloCargaAppUnaVez()`; estudio, K-72): con Script 2 cortado en su primera instrucción (la respuesta de `codigo-padre.html` se reescribe, con el service worker bloqueado), tras pulsar «Continuar» sale el aviso de fallo de carga, y ninguno antes de pulsarlo (RE-1; más de un minuto: el arranque espera hasta 30 s a Script 2 y la reanudación otros 30 s); sin corte, la reanudación termina sin ningún aviso (RE-2, control) |
 | `157-avanzar-lo-decide-un-solo-sitio.spec.js` | 4 | «Avanzar» de hijo2 lo decide un solo sitio del padre (§29.4), medido con el padre, los hijos y el botón reales: un tramo sin completar no lo enciende al acercarse a su final, y completado sí (AV-1); una parada a medias no lo enciende al volver de los 5 km, y completada sí (AV-2); con la parada completada, salir de rango sin gracia lo apaga y volver lo enciende (AV-3, control); una pulsación con el botón apagado, fuera de rango, no avanza, y con el botón encendido sí (AV-4) |
 | `158-imagenes-por-idioma.spec.js` | 3 | Las imágenes que dependen del idioma salen en la ventana de la imagen detrás de las fotos de la parada, de la carpeta de su idioma (§4.7f), medido con el padre, los hijos y el botón de hijo2 reales: en español (IM-1) y en inglés (IM-2), Av1-P-5 lleva sus cinco imágenes de `imagenes/imagenes-idiomas/<carpeta>/`; Av1-P-1, sin `imagenes_idioma`, solo sus fotos (IM-3, control) |
 | `159-el-rescate-deja-seguir.spec.js` | 6 | El rescate deja seguir (§25.19, §29.4), medido con el padre, los hijos, el botón del rescate del asistente y el botón «avanzar» reales: rescatado fuera de rango con la gracia agotada, «avanzar» se enciende (RZ-1); completado sin rescate y fuera de rango, sigue apagado (RZ-2, control); se cobra al concederlo, y el cobro y el registro quedan en `vv_progreso` (RZ-3); tras el rescate no sale el cartel de transición (RZ-4); al avanzar se gasta el registro sin cobrar otra vez (RZ-5); y tras recargar y reanudar, el punto rescatado sigue dejando seguir, cobrado una vez (RZ-6) |
@@ -8058,9 +8136,9 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `161-el-cartel-de-los-5-km-manda-mientras-dura.spec.js` | 7 | El cartel del bloqueo de 5 km manda sobre las otras pantallas de distancia mientras dura el bloqueo (§31.4, §31.5), medido con el padre, los hijos y el bus reales, con lecturas que entran por la comprobación de los 5 km y por hijo2: bloqueado, la franja «muy lejos» que pide la lectura siguiente no lo tapa (CK-1); cerrado con su ✗, durante su tiempo de espera no sale ninguna pantalla de distancia (CK-2); pasado ese tiempo, la lectura siguiente lo vuelve a enseñar (CK-3); su imagen y su texto accesible hablan de la zona de la aventura, también cuando vuelve a salir (CK-4); el aviso de precisión no lo tapa, y sale al levantarse el bloqueo si la precisión sigue mala (CK-5); de control, sin bloqueo sale «muy lejos» (CK-6); y el único botón del cartel es su ✗ (CK-7) |
 | `162-ubicacion-respeta-el-descanso-de-las-pantallas.spec.js` | 3 | El botón de ubicación oculta las pantallas de distancia sin tocar sus tiempos de espera (§31.4), medido con el padre, los hijos, el bus y el botón de ubicación de hijo2 reales: «muy lejos», cerrada con su ✗, conserva su espera tras pulsar ubicación y la lectura siguiente no la trae (UD-1); lo mismo el cartel del bloqueo de 5 km (UD-2); y, de control, volver dentro del rango vacía las esperas y, al salir otra vez, «muy lejos» sale enseguida (UD-3) |
 | `163-la-x-del-mapa-antiguo-se-pulsa.spec.js` | 5 | La ✗ del mapa antiguo de la selección (§7.1, «3 overlays adicionales») se pulsa con pulsaciones de verdad, sin llamar a `cerrarMapaVintage()`: un clic de ratón a 1920×1080 cierra el mapa y lleva a P8 (MX-1), y un toque con el dedo a 390×844 también (MX-2); con FREE DEMO y MODO DEV/CASA a la vista, nada tapa la ✗: en su centro y junto a sus cuatro bordes, lo que se pinta arriba es la ✗ (MX-3; el cartel MODO DEV/CASA, §24, se enseña con `display: block`); de control, al cerrar los dos carteles se siguen viendo en P8 (MX-4), y la rueda acerca el mapa y arrastrar la imagen ampliada la mueve (MX-5) |
-| `164-cada-x-cierra-lo-suyo.spec.js` | 18 | Cada ✗ que el usuario puede pulsar, pulsada de verdad con ratón y con dedo (§36.29), cierra lo que le toca: las capas del padre (galería, sin imágenes, vídeo sin dirección, vídeo abierto justo después de cerrar la de «sin vídeo», error, mapa completo, que se da de baja en el bus, y sin internet; EQ-1), los seis carteles con abridor (EQ-2), los recordatorios de audio, de saltar el audio y del reto y el aviso de progreso, con el reloj simulado (EQ-3a-d), la selección —el mapa antiguo y los «no» de P9, P13 y P3— (EQ-4), saltar la intro (EQ-5) y, con la aventura en marcha, el listado, el asistente y su modal —con el modal abierto, la ✗ de la cabecera queda debajo de su fondo—, la ficha de un monumento y el mapa completo, las seis pantallas de distancia, cada una con su descanso apuntado, y la de señal GPS, abierta cuando el vigilante del GPS ya ha dado su primera lectura, porque una lectura buena la quita sola (EQ-6). Antes de cada pulsación en el padre deja pasar 3 s, por el gesto de siete toques (§24), y en EQ-6 apaga los recordatorios, que salen por tiempo real y se pintan encima. El modal de tiempo agotado y las cuatro páginas de hijo1 los pulsan el 130 y el 134 En EQ-1 el cierre se apunta en la página, con su reloj —cuándo llega el clic a la ✗ y cuándo deja de verse la capa—, y se lee sin prisa: con un vídeo sonando, el WebKit de Playwright en Windows puede tardar más de 5 s en contestar aunque la capa ya esté cerrada. Con `cerrarVideoOverlay` sin hacer nada en la ventana que lleva vídeo, EQ-1 cae («vídeo: la ✗ no la cierra»). |
-| `165-el-service-worker-no-deja-la-app-colgada.spec.js` | 14 | El Network First con plazo de `sw.js` (§19, «El plazo de la red, la copia guardada y la página «sin internet»»), con el worker en modo producción y la red controlada por `helpers/red-controlada.js`, en los cuatro navegadores: con la red cortada, con un 503 o un 404, o colgada, la recarga del padre sale de la copia guardada, la colgada al vencer el plazo de 5 s y no antes (SWR-1 a SWR-3); un hijo que se recarga con la red colgada sale de su copia (SWR-4); sin copia, una navegación con la red cortada, con un 503 o colgada recibe la página «sin internet» —su imagen y el botón 🌐🔄, sin texto— y el botón trae la página con la red de vuelta, también dentro del iframe de un hijo (SWR-5, SWR-6); sin copia, un 404 llega tal cual (SWR-7); la respuesta que llega después del plazo sustituye a la copia (SWR-8); un dato sin copia espera a la red pasado el plazo (SWR-9); y la página «sin internet» y su imagen están en `APP_SHELL` (SWR-10). SWR-0 comprueba el instrumento: el worker controla la página, corre en modo producción y sus peticiones pasan por el proxy. |
-| `166-una-sola-forma-de-pedir-un-dato.spec.js` | 10 | La forma única de pedir un dato (§16.1b, «Una sola forma de pedir un dato»), en los cuatro navegadores. Lo dice el código: los `fetch(` que quedan en la app, cada uno con su motivo; ningún `import()` de un módulo de datos fuera de `importarConReintentos()`, salvo el estático de Script 1; `data-loader.js` sin `import` estático y sin cliente propio; la validación en el servidor, solo en `ApiClient.validarReto()`; `ApiClient.getTextos`; el plazo y los reintentos solo en `js/utils.js` (PD-0). El núcleo reintenta el corte de red, el plazo vencido y un 5xx, no un 4xx ni un error de formato, dobla la espera, espera el `Retry-After` de un 429 y aborta la señal de cada intento vencido (PD-1). `fetchWithRetry()` reintenta el corte de red también en WebKit (PD-2), la petición que no contesta (PD-3), la respuesta cuyo cuerpo se queda a medias (PD-4, con `helpers/red-controlada.js`) y un 503, no un 404, y espera el `Retry-After` de un 429 (PD-5). `data-loader.js` reintenta el `import()` de un módulo con otra dirección (`_v`), y un fallo no queda recordado (PD-6, PD-6b); la selección recibe un reto de la demo al tercer intento (PD-7); y con servidor, `data-loader.js` pide por `ApiClient`, acepta la respuesta sin `exito` y trae los textos por `getTextos` (PD-8). |
+| `164-cada-x-cierra-lo-suyo.spec.js` | 18 | Cada ✗ que el usuario puede pulsar, pulsada de verdad con ratón y con dedo (§36.29), cierra lo que le toca: las capas del padre (galería, sin imágenes, vídeo sin dirección, vídeo abierto justo después de cerrar la de «sin vídeo», error, mapa completo, que se da de baja en el bus, y el aviso de lo que no llega; EQ-1), los seis carteles con abridor (EQ-2), los recordatorios de audio, de saltar el audio y del reto y el aviso de progreso, con el reloj simulado (EQ-3a-d), la selección —el mapa antiguo y los «no» de P9, P13 y P3— (EQ-4), saltar la intro (EQ-5) y, con la aventura en marcha, el listado, el asistente y su modal —con el modal abierto, la ✗ de la cabecera queda debajo de su fondo—, la ficha de un monumento y el mapa completo, las seis pantallas de distancia, cada una con su descanso apuntado, y la de señal GPS, abierta cuando el vigilante del GPS ya ha dado su primera lectura, porque una lectura buena la quita sola (EQ-6). Antes de cada pulsación en el padre deja pasar 3 s, por el gesto de siete toques (§24), y en EQ-6 apaga los recordatorios, que salen por tiempo real y se pintan encima. El modal de tiempo agotado y las cuatro páginas de hijo1 los pulsan el 130 y el 134 En EQ-1 el cierre se apunta en la página, con su reloj —cuándo llega el clic a la ✗ y cuándo deja de verse la capa—, y se lee sin prisa: con un vídeo sonando, el WebKit de Playwright en Windows puede tardar más de 5 s en contestar aunque la capa ya esté cerrada. Con `cerrarVideoOverlay` sin hacer nada en la ventana que lleva vídeo, EQ-1 cae («vídeo: la ✗ no la cierra»). |
+| `165-el-service-worker-no-deja-la-app-colgada.spec.js` | 15 | El Network First con plazo de `sw.js` (§19, «El plazo de la red, la copia guardada y la página «sin internet»»), con el worker en modo producción y la red controlada por `helpers/red-controlada.js`, en los cuatro navegadores: con la red cortada, con un 503 o un 404, o colgada, la recarga del padre sale de la copia guardada, la colgada al vencer el plazo de 5 s y no antes (SWR-1 a SWR-3); un hijo que se recarga con la red colgada sale de su copia (SWR-4); sin copia, una navegación con la red cortada, con un 503 o colgada recibe la página «sin internet» —su imagen y el botón 🌐🔄, sin texto— y el botón trae la página con la red de vuelta, también dentro del iframe de un hijo (SWR-5, SWR-6); sin copia, un 404 llega tal cual (SWR-7); la respuesta que llega después del plazo sustituye a la copia (SWR-8); un dato sin copia espera a la red pasado el plazo (SWR-9); la respuesta que se inventa el worker sin red —un dato, la API y una foto sin copia— es un 503 con su marca (`X-VV-Sin-Conexion: 1`, `CABECERA_SIN_CONEXION` de `js/utils.js`), y el 503 de verdad del servidor llega sin ella (SWR-11); y la página «sin internet» y su imagen están en `APP_SHELL` (SWR-10). SWR-0 comprueba el instrumento: el worker controla la página, corre en modo producción y sus peticiones pasan por el proxy. |
+| `166-una-sola-forma-de-pedir-un-dato.spec.js` | 12 | La forma única de pedir un dato (§16.1b, «Una sola forma de pedir un dato»), en los cuatro navegadores. Lo dice el código: los `fetch(` que quedan en la app, cada uno con su motivo; ningún `import()` de un módulo de datos fuera de `importarConReintentos()`, salvo el estático de Script 1; `data-loader.js` sin `import` estático y sin cliente propio; la validación en el servidor, solo en `ApiClient.validarReto()`; `ApiClient.getTextos`; el plazo y los reintentos solo en `js/utils.js` (PD-0). El núcleo reintenta el corte de red, el plazo vencido y un 5xx, no un 4xx ni un error de formato, dobla la espera, espera el `Retry-After` de un 429 y aborta la señal de cada intento vencido (PD-1). `fetchWithRetry()` reintenta el corte de red también en WebKit (PD-2), la petición que no contesta (PD-3), la respuesta cuyo cuerpo se queda a medias (PD-4, con `helpers/red-controlada.js`) y un 503, no un 404, y espera el `Retry-After` de un 429 (PD-5). `data-loader.js` reintenta el `import()` de un módulo con otra dirección (`_v`), y un fallo no queda recordado (PD-6, PD-6b); la selección recibe un reto de la demo al tercer intento (PD-7); y con servidor, `data-loader.js` pide por `ApiClient`, acepta la respuesta sin `exito` y trae los textos por `getTextos` (PD-8). La clase de un fallo y su número (`clasificarFallo`): sin red —el corte, el plazo, un 408 y la respuesta que se inventa el service worker sin red— o el servidor con su número; el 408 se reintenta; `pedirJson` y `fetchWithRetry` leen la respuesta marcada del worker como «sin red»; cada intento fallido se avisa a quien escucha, salvo lo de fondo; y `clasificarFalloConSonda` pregunta a nuestra web cuando nadie contesta (PD-9). El número de un fichero que no llega (`errorDeUnFichero`): una petición `HEAD`, sin descargarlo; un 404 da su número, el corte de red es «sin red», y un fichero que contesta bien, el servidor sin número (PD-10). |
 | `167-el-mapa-antiguo-sin-botones-y-con-su-x-entera.spec.js` | 6 | El mapa antiguo en sus dos sitios —el del padre a pantalla completa, que pide hijo2 (`NAVEGACION.MOSTRAR_MAPA_VINTAGE`), y el de la selección (`#mapa-vintage-overlay`)—, en vertical de móvil (390×844) y en 1920×1080: sin controles de zoom (MA-1), y la ✗ entera y a 8 px o más del borde de arriba de su capa —en el padre, por debajo de la muesca— y del de la derecha (MA-2); de control, la rueda acerca el mapa (MA-3), y la transformación solo desplaza y escala: el mapa no gira (MA-4). La rueda se da con un `WheelEvent` en la página, porque Playwright no la mueve en WebKit móvil. |
 | `168-circulo-y-lineas-con-maplibre-real.spec.js` | 3 | El único spec con el MapLibre de verdad (los demás cargan `helpers/maplibre-stub.js`, cuyo `isStyleLoaded()` dice siempre que sí), con las teselas servidas por `context.route` con retraso (§4.6a): con teselas bajando, `actualizarMarcadorUsuario()` en AVENTURA deja el círculo naranja en el mapa (CR-1) y `dibujarPolylineNavegacion()` deja su línea (CR-2); por el camino real —paso a AVENTURA por su handler, `CAMBIO_PARADA` del inicio con su vuelo a zoom 17 y la primera lectura—, con el mapa ya quieto, el círculo está (CR-3) |
 | `169-llegada-al-inicio-carteles-y-audio.spec.js` | 12 | Lo que decide la posición al llegar al punto de inicio, por el camino real (la selección hasta P17, como el spec 131, y lecturas por `watchPosition`): «Ha llegado» sale con la llegada confirmada y no con una lectura suelta (LL-1) y una sola vez aunque se vaya a CASA y se vuelva (LL-2) (§4.7j); «Ha vuelto a su aventura» no sale la primera vez que se llega con la línea verde puesta (BV-1), y sí a quien ya estuvo y vuelve (BV-2) (§4.7k-l); con la primera lectura a 40 m el audio queda apagado (AU-1), una lectura suelta dentro no lo enciende y la llegada confirmada sí (AU-2) (§25.7), y con el audio apagado no sale «Recuerde pulsar play» (AU-3) (§25.5c); y cada cartel pide solo lo que se puede pulsar, con sus iconos (§4.7h): «Ha llegado» pide play y no «avanzar» (AC-1), en un idioma sin audio grabado pide ⏩ (AC-2), «Ha vuelto a su aventura» con todo apagado no pide nada (AC-3), el de inicio de tramo pide «avanzar», play y la línea azul (AC-4), y «Ha vuelto al camino», play y la línea azul (AC-5) |
@@ -8082,6 +8160,15 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `185-la-precision-la-decide-el-mapa.spec.js` | 5 | Si una lectura es fiable lo decide el mapa (§31.4): con ±80 m le manda a hijo2 `fiable: false`, y con ±5 m, `fiable: true` (PM-1); con la señal mala sale el aviso de precisión y el `ACTUALIZAR_ESTADO` del reto, que no trae lectura, no lo quita (PM-2), ni hace que hijo2 saque una franja de la distancia de la lectura mala, a 100 m (PM-3); de control, la primera lectura fiable quita el aviso (PM-4); y ningún mensaje de hijo2 al padre habla de la precisión (PM-5). Con hijo2 sin su comprobación de `fiable`, cae PM-3. |
 | `186-al-recargarse-hijo2-el-padre-olvida-su-fuera-de-rango.spec.js` | 2 | Al recargarse hijo2 por el supervisor (su documento pasa a `about:blank`, como en el 125), el padre olvida el fuera de rango que le contó el hijo2 anterior: con el usuario a 100 m deja de apuntar «fuera» y de enseñar «desviado», y con el usuario dentro sigue así (RH-1); de control, si sigue fuera, el hijo2 recargado se lo vuelve a contar y su pantalla vuelve (RH-2). Con el padre sin olvidarlo, cae RH-1. |
 | `187-los-seis-hijos-conectan-sus-botones-antes-de-decir-preparado.spec.js` | 6 | Los seis hijos conectan sus botones antes de mandar `HIJO_PREPARADO` (§26.13): en el instante en que cada uno lo manda, solo en el marco vacío, se pulsa uno de sus botones desde el código y sale su mensaje — hijo1 «Más opciones» → `UI.CLOSE_MENUS` (HP-1), hijo2 el mapa completo → `NAVEGACION.MOSTRAR_MAPA_COMPLETO` (HP-2), hijo3 y hijo4 su botón de retos, encendido para pulsarlo → `RETO.SOLICITAR_RETO` (HP-3, HP-4), hijo5 el botón GPS → `SISTEMA.CAMBIO_MODO` (HP-5) e hijo6 la ✗ → `CHAT.CERRAR` (HP-6). Un hijo que conecte un botón después de su «preparado» cae en su caso. |
+| `188-un-hijo-vivo-pero-roto-por-dentro.spec.js` | 4 | La autocomprobación de cada hijo (§2.7b), con el padre real: cada hijo contesta al latido con la misma forma, entero, y `latido` es el del latido al que contesta (RO-1); a hijo2 se le quita el botón del vídeo después de arrancar, contesta que no está entero con lo que le falta, la consola lo dice y a los tres latidos el supervisor lo recarga, y recargado vuelve a estar entero (RO-2); con ese botón con otro nombre al arrancar, hijo2 no dice «preparado» y la consola dice qué falta (RO-3); la selección con un `onclick` que llama a una función que no existe no dice «preparado», y la consola nombra la función (RO-4) |
+| `189-el-padre-arranca-siempre.spec.js` | 4 | El vigilante del arranque del padre (§2.7c), con el service worker bloqueado: el padre entero, sin aviso ni recarga y sin recargas seguidas guardadas (PA-1, control); con Script 2 cortado en su primera instrucción, pasada la gracia la consola dice qué falta, sale el aviso y la página se recarga, y tras la recarga el aviso sale enseguida, sin ningún `alert` (PA-2); con MapLibre contestando un 404, el aviso del servidor con el 404 arriba (PA-3); con `js/feedback-forms.js` contestando un 403, el padre arranca entero igual y la consola dice que la valoración no se enviará (PA-4) |
+| `190-un-modulo-que-no-hace-falta-no-tumba-a-nadie.spec.js` | 2 | Un módulo que no hace falta para arrancar no tumba a quien lo importa (§2.7c): sin `js/feedback-forms.js`, la selección y el asistente dicen «preparado» y la consola dice que la valoración y el buzón no se enviarán (MO-1); sin `js/video-playback-utils.js`, el módulo del vídeo de introducción corre entero y la consola dice que el vídeo arrancará sin esperar a que cargue (MO-2) |
+| `191-lo-que-no-llega.spec.js` | 8 | La lista de lo que falta y su aviso (§31.1), en el padre real con peticiones de prueba por `pedirConReintentos`: el aviso sale con el primer intento fallido, con la imagen del servidor y su número, los reintentos siguen detrás y al llegar se quita (LF-1); un 404 no se reintenta enseguida y queda en la lista, el 🌐🔄 lo vuelve a pedir con su cuenta atrás, y lo que llega cuando nadie lo espera se entrega a `alLlegarTarde` (LF-2); una sola petición en marcha por cosa, y quien espera la promesa recibe lo que llega (LF-3); lo que falta en la selección sube al padre con su nombre delante, y el 🌐🔄 del padre baja hasta ella (LF-4); la ✗ lo quita, el mismo fallo no lo vuelve a enseñar y algo nuevo sí, y lo cerrado se sigue pidiendo (LF-5); lo de fondo no lo enseña (LF-6); nadie contesta y nuestra web sí: el servidor sin número, y ella tampoco: sin red (LF-7); en CASA no sale (LF-8) |
+| `192-la-ventana-del-reto-se-abre-cuando-ha-llegado.spec.js` | 3 | La ventana del reto se abre cuando el reto ha llegado (§13, «Flujo de comunicación de retos»), con el botón de retos de verdad de hijo3: mientras llega, la ventana no se abre y el botón está apagado (RT-1); con el primer intento fallido sale el aviso, el reintento trae el reto y la ventana se abre (RT-2); si se rinde, la ventana no se abre, el aviso sigue y el botón está apagado, el 🌐🔄 lo trae al primer intento, el botón se enciende sin abrir la ventana, y al pulsarlo se abre sin pedirlo otra vez (RT-3) |
+| `193-el-audio-que-no-llega.spec.js` | 2 | El audio que no llega (§31.1), con un 404 de verdad del servidor: con el primer fallo, el aviso del servidor con el 404; al rendirse hijo3 el padre apaga su ▶, y con el fichero ya en su sitio el 🌐🔄 lo trae, el aviso se quita, el ▶ se enciende y el audio no suena solo (AU-1); un audio nuevo saca de lo que falta el que no llegó (AU-2) |
+| `194-la-foto-el-video-y-el-texto-que-no-llegan.spec.js` | 4 | La foto, el vídeo y el texto de la ventana de la imagen (§31.1, §25.18, §15), con 404 de verdad del servidor para los medios: una foto en 404 da el aviso con su número antes de la gracia de la escalera, y el 🌐🔄 la trae (FV-1); al cerrar la galería, la foto sale de lo que falta (FV-2); un vídeo en 404 da el aviso con su número y el 🌐🔄 lo trae (FV-3); sin los párrafos la ventana de la imagen no se abre y sale el aviso, nada dice «texto no disponible», y al llegar se abre con la pulsación siguiente (FV-4) |
+| `195-la-seleccion-espera-lo-que-no-llega.spec.js` | 7 | La selección espera lo que no llega (§7.1, §31.1), con el padre real: P8 sin los retos, P10 sin los términos, P6 sin el puzzle, P15 sin la normativa y P7 sin el índice enseñan lo que enseñan mientras cargan, sin texto de error y sin dejar seguir, con el aviso del padre, y el 🌐🔄 los rellena (SE-1, SE-2, SE-4, SE-5, SE-6); P9 sin la lista de audios ni dice «sin audio» ni sigue, y al llegar se confirma otra vez (SE-3); lo que se adelanta de fondo al elegir idioma no enseña el aviso aunque haya algo del usuario en marcha, y al pedirlo su pantalla, sí (SE-7) |
+| `196-el-asistente-y-los-nietos-esperan-lo-que-no-llega.spec.js` | 3 | El asistente y los nietos (§7.7, §7.8, §31.1): sin los términos, la ventana del asistente no se abre, el 🌐🔄 los trae y se abre con la pulsación siguiente (NA-1); sin los textos de Jaime el vídeo de introducción no empieza, y al llegar empieza con su primer bocadillo, con un Leaflet de mentira (`helpers/leaflet-stub.js`) para que corra sus escenas (NA-2); la imagen del puzzle en 404 da el aviso con su número, sin el error en español, y el 🌐🔄 la trae (NA-3) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8194,7 +8281,7 @@ Gestiona el caché de la aplicación para funcionamiento offline. Usa **dos cach
 | Shell | `vvguides-shell-{CACHE_VERSION}` | **Network First con plazo (5 s)** | HTML, JS, manifest, iconos y la página «sin internet» (`sin-conexion.html`) — contenido versionado |
 | Media | `vvguides-media-v1` | **Cache First + LRU (100 entradas)** | Imágenes de las aventuras y mapas antiguos: los originales (`imagenes/imagenes-aventuras/`, `imagenes/imagenes-idiomas/` e `imagenes/mapas-vintage/`) y sus copias de la demo (`publico/imagenes/`) — **NI vídeos ni audios** |
 | Vídeos y audios (`/videos-aventuras/`, `/audios-aventuras/`, `/publico/audios/`, `/publico/videos/`) | — | **Network Only (sin interceptar)** | El `fetch` handler devuelve sin gestionar la petición (`return` en el listener, antes de llegar a `esMedia()`) para que las peticiones `Range` del `<video>` y del `<audio>` vayan directas a red — cachear respuestas `206 Partial Content` es una fuente conocida de bugs |
-| API | — | **Network Only** | Peticiones a `/api/*` — sin caché, 503 si sin conexión |
+| API | — | **Network Only** | Peticiones a `/api/*` — sin caché, 503 marcado (`X-VV-Sin-Conexion: 1`) si sin conexión |
 
 #### Estrategia detallada
 
@@ -8202,7 +8289,7 @@ Gestiona el caché de la aplicación para funcionamiento offline. Usa **dos cach
 
 **Cache First con LRU (media, sin vídeos ni audios):** busca primero en caché local (rápido, sin consumir datos). Si no está, lo descarga y lo guarda. Si hay más de 100 entradas, elimina las más antiguas. Esto permite uso offline de las imágenes ya vistas. **Vídeos y audios quedan fuera de esta estrategia a propósito**: `esMedia()` (`sw.js`) solo nombra carpetas de imágenes, y el `fetch` handler devuelve sin interceptar las de audio y vídeo —`/videos-aventuras/`, `/audios-aventuras/`, y `/publico/audios/` y `/publico/videos/` (el audio de introducción y el clip de la demo gratis)— *antes* de consultar `esMedia()`. Vídeos y audios siempre van directos a red, sin caché SW en absoluto — para vídeo, ver §15 (`reproducirVideoConBuffer`, que gestiona el buffering en el propio `<video>`); para audio, la razón es la misma que para vídeo (evitar bugs de caché con peticiones Range/206 parciales), y además ya está aceptado que el audio requiere conexión en el momento de reproducirse (§25.17) — esta exclusión lo hace cierto siempre, sin la excepción oculta de una parada que ya se hubiera cacheado antes por casualidad.
 
-**Network Only (API):** las llamadas a la API nunca se cachean; si no hay red, devuelve 503 con mensaje legible.
+**Network Only (API):** las llamadas a la API nunca se cachean; si no hay red, devuelve un 503 con mensaje legible («API no disponible sin conexión»), marcado como el de abajo.
 
 #### El plazo de la red, la copia guardada y la página «sin internet»
 
@@ -8219,6 +8306,7 @@ Gestiona el caché de la aplicación para funcionamiento offline. Usa **dos cach
 - **La respuesta que llega tarde se guarda.** Servida la copia por el plazo, la petición a la red sigue —`event.waitUntil` mantiene vivo el worker hasta que termina— y, si llega buena, sustituye a la copia: la próxima vez sale la nueva.
 - **Sin copia, un 4xx es la respuesta del servidor:** una página que no existe no es «sin internet».
 - **Un dato sin copia espera a la red**, como un módulo de datos de pago la primera vez que se importa (los de `PROTECTED_FILES` no están en la precarga, §22.9): no hay nada que servir en su lugar, y el plazo y los reintentos son de quien lo pide.
+- **El 503 que se inventa el worker no lo manda ningún servidor**, y lo dice: `sinConexion(texto)` (`sw.js`) lo marca con la cabecera `X-VV-Sin-Conexion: 1`. Son tres: el de un dato o un módulo sin copia y sin red («Sin conexión», en esta tabla), el de la API sin red («API no disponible sin conexión») y el de una foto sin copia y sin red («Recurso no disponible sin conexión», la rama de media). La app lo lee como «sin red» (`esRespuestaSinConexion`, §16.1b), no como un servidor caído.
 - **La consola del worker dice cada vez que se usa la copia o la página «sin internet»**, con un `console.warn` que nombra la ruta y el motivo: `[SW] /codigo-padre.html: la red no contestó en 5 s; se sirve la copia guardada` (los otros motivos son `sin conexión` y `la red contestó <estado>`), o `[SW] <ruta>: sin copia guardada; se sirve la página «sin internet»`.
 
 **La página «sin internet» (`sin-conexion.html`).** `paginaSinConexion()` la saca de la caché y la sirve en lugar de la página que no ha llegado; el documento conserva la dirección pedida. Enseña la imagen del aviso de sin conexión del padre (`imagenes/imagenes-aplicación/imagen-no-internet.png`, a pantalla completa, `object-fit: contain` sobre `#222`) y el botón 🌐🔄 con el aspecto de `#internet-action` (§31.1), sobre el hueco inferior (`--gap-inferior`). No lleva texto visible, así que vale para los 12 idiomas, ni ✗, porque detrás no hay nada que enseñar. El botón llama a `location.reload()`: vuelve a pedir al worker esa misma dirección. El evento `online` hace lo mismo sin pulsar. La página no usa el bus ni ningún módulo: le basta la caché. Está en `APP_SHELL` con su imagen (spec 165, SWR-10); si no estuviera guardada, `paginaSinConexion()` sirve el `503` de texto. Dentro de un hijo ocupa su iframe; como no completa el apretón de manos, el supervisor sigue recargándolo con su gracia (§2.7) hasta que el hijo vuelve.
@@ -8612,7 +8700,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 181 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 189 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -8679,7 +8767,7 @@ Abre `http://localhost:8080/codigo-padre.html` en el navegador (o simplemente `h
 | `npm run verificar-media` | Comprueba tamaño, bitrate y perfil de imágenes, audios y vídeos antes de subirlos (`tools/verificar-media.js`) — obligatorio antes de añadir cualquier fichero de media, ver §15 |
 | `npm run verificar-esperas` | Trinquete contra las esperas ciegas de los tests E2E: cuenta los `page.waitForTimeout(n)` y falla si suben respecto a la base de `tools/esperas-base.json` (`tools/verificar-esperas.js`, EJE 23) |
 | `npm run verificar-totales` | Comprueba que los totales precalculados de `js/indice-aventuras.js` (paradas, tramos, retos, monumentos, audios de las 7 aventuras) siguen coincidiendo con los ficheros de datos reales (`tools/verificar-totales-indice.js`) |
-| `npm run verificar-mensajeria` | Detecta tipos de `TIPOS_MENSAJE` sin emisor, sin receptor o sin ninguna referencia, envíos con destino literal que caen en un frame sin handler de ese tipo y handlers que ninguna emisión alcanza (`tools/verificar-mensajeria.js`). Lee el código con un parser, resuelve alias, `?.` y constantes locales por ámbito e imprime su residuo; los destinos que no son literales se dan por buenos. Cada hallazgo se verifica leyendo emisor y receptor |
+| `npm run verificar-mensajeria` | Detecta tipos de `TIPOS_MENSAJE` sin emisor, sin receptor o sin ninguna referencia, envíos con destino literal que caen en un frame sin handler de ese tipo y handlers que ninguna emisión alcanza (`tools/verificar-mensajeria.js`). Lee el código con un parser, resuelve alias, `?.` y constantes locales por ámbito e imprime su residuo; los destinos que no son literales se dan por buenos. Da por atendidos en todo frame que carga el bus, sin handler, el reenvío de `SISTEMA.ERROR`, el latido y lo que falta (`SISTEMA.HEARTBEAT`, `SISTEMA.LO_QUE_FALTA` y `SISTEMA.VOLVER_A_PEDIR`, BC-12j); y el «preparado», el «listo» y la respuesta al latido que envía `js/mensajeria.js` los atribuye solo a los frames cuya página llama a `anunciarPreparado`, no a los nietos que cargan el mismo bus. Cada hallazgo se verifica leyendo emisor y receptor |
 | `npm run verificar-frames` | Matriz de frames × patrones (`tools/verificar-frames.js`): una fila por página del proyecto, una columna por cada patrón que debería ser igual en todas — ocultado del body, uso del bus, capa privada, escuchas y envíos crudos, registro de iframes, acceso a otro frame (cualquier propiedad de `parent` o de `contentWindow` salvo `postMessage`, llamada o lectura, con `?.` incluido; los comentarios no cuentan; `-- --detalle` lista cada coincidencia con su línea y, debajo de la matriz, salen los `js/*.js` compartidos que lo hacen). Es la herramienta para la pregunta **"¿quién *no* lo tiene?"**: un `grep` por nombre devuelve la lista de quien sí lo tiene, y quien no lo tiene no aparece en ninguna parte. Aquí las filas salen del disco y la ausencia es una casilla vacía que se ve |
 | `npm run verificar-docs` | Señala qué secciones de esta guía mencionan ficheros HTML/JS/CSS cambiados en la sesión/rama actual (`tools/verificar-docs.js`) — no verifica que el texto sea correcto, solo evita el fallo de no pararse a mirar. Admite `--since=REF` para comparar contra un punto concreto |
 | `npm run build:demo` | Pone al día a mano la carpeta pública, `publico/`, desde el working tree (`tools/build-demo.js`): escribe los textos y las copias que no coinciden con sus originales; con `-- --comprobar` no escribe y sale con código 1 si algo no está al día, sobra un fichero o falta una pieza — normalmente no hace falta, el hook de pre-commit ya lo hace solo |
@@ -9130,7 +9218,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-1d0183d5209d';
+const CACHE_VERSION = 'v-37d4e8487906';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -9185,7 +9273,7 @@ Cada fichero de datos de `PROTECTED_FILES` se carga por su función de `js/data-
 
 `puzzle.html` no importa `puzzles-aventuras.js`: recibe la imagen por URL de quien lo invoca.
 
-`js/data-loader.js` también exporta `limpiarCacheDatos()`, `getDataMode()`, `asegurarModo()` y `hayBackendDisponible()`, que son independientes de PROTECT_DATA, y `ensamblarTexto()`, con la que la demo gratis monta el texto de introducción con la copia pública de sus párrafos, y `LANG_ARCHIVO_PARRAFOS`, que da también el nombre de la carpeta de cada idioma en `publico/` (§7.1, §21.1).
+`js/data-loader.js` también exporta `limpiarCacheDatos()`, `getDataMode()`, `asegurarModo()` y `hayBackendDisponible()`, que son independientes de PROTECT_DATA, y `ensamblarTexto()`, con la que la demo gratis monta el texto de introducción con la copia pública de sus párrafos, `LANG_ARCHIVO_PARRAFOS`, que da también el nombre de la carpeta de cada idioma en `publico/` (§7.1, §21.1), y `cargarRetoParaMostrar()`, que prepara un reto para enseñarlo con `cargarRetos()` y `cargarPuzzle()` (§13).
 
 **Lo decidido:**
 
@@ -9271,14 +9359,14 @@ La única solución es un **paso de compilación con Babel** que transpile la si
 
 `showGpsSignalOverlay(errorCode, mensajeError)` pinta el `GeolocationPositionError.message` real del navegador en `#gps-signal-detalle`, dentro del overlay de "sin señal GPS". Es una ayuda de diagnóstico para producción — permite ver la causa exacta de un fallo de GPS real (permiso concedido, modo de ubicación en alta precisión, y aun así fallos repetidos de `getCurrentPosition`) sin depender de que alguien tenga la consola del navegador abierta en el móvil.
 
-Es diagnóstico, no una pantalla pensada para un cliente final: expone un mensaje técnico en inglés de la API del navegador (p.ej. "Timeout expired"), que no aporta nada útil a un usuario de pago y rompe el tono del resto de la interfaz. **Quitar antes de que la app tenga clientes reales**: en `_ensureGpsSignalOverlay()` eliminar la creación de `#gps-signal-detalle`, y en cada llamada a `showGpsSignalOverlay(...)` quitar el segundo argumento (el propio parámetro `mensajeError` puede quedarse sin usar o retirarse también, según se prefiera).
+Es diagnóstico, no una pantalla pensada para un cliente final: expone un mensaje técnico en inglés de la API del navegador (p.ej. "Timeout expired"), que no aporta nada útil a un usuario de pago y rompe el tono del resto de la interfaz. **Quitar antes de que la app tenga clientes reales**: en `showGpsSignalOverlay()`, llamar a `avisoConImagen.mostrar('gps', …)` con `detalle: ''`, y en cada llamada a `showGpsSignalOverlay(...)` quitar el segundo argumento (el propio parámetro `mensajeError` puede quedarse sin usar o retirarse también, según se prefiera). La línea de arriba es del aviso común (§31.0): la usa también el aviso de lo que no llega, para el número del servidor.
 
 **Dónde se dispara:** en dos sitios, cubriendo tanto la pérdida de señal durante la aventura como el fallo de la primera búsqueda de posición.
 
 1. Desde `_watchPositionError` (el `watchPosition` continuo) y los botones de reintento manual del propio overlay — la señal se pierde mientras el usuario ya está en marcha.
 2. Desde `_obtenerPosicionInicialGPS()`: si los 3 intentos fallan todos, dispara el overlay con el error real del último intento (o un mensaje genérico si el fallo fue por precisión insuficiente, sin error de navegador propiamente dicho) antes de aplicar el fallback a coordenadas de inicio en `_aplicarFallbackCoordenadasGPS()`. `_gpsIntentarPosicion()` devuelve `{ok, error}` en vez de un booleano suelto precisamente para que este segundo punto tenga acceso al error real de cada intento.
 
-**Posicionamiento del texto:** `#gps-signal-overlay img` es `position:absolute; width:100%; height:100%; z-index:1000` — cubre toda la tarjeta. Por eso `#gps-signal-detalle`, igual que el botón de reintentar y la cuenta atrás, necesita su propio `position:absolute` con `z-index` por encima de la imagen (1015, entre la imagen y el resto de controles) para ser visible — cualquier elemento en flujo normal sin ese tratamiento queda pintado detrás de la imagen aunque exista en el DOM. Se muestra como píldora oscura semitransparente con texto blanco en la parte superior de la tarjeta, mismo tratamiento visual que la cuenta atrás, para leerse encima de cualquier imagen de fondo.
+**Posicionamiento del texto:** la imagen de cada aviso con imagen (`.aviso-imagen-marco img`, §31.0) es `position:absolute; width:100%; height:100%; z-index:1000` y cubre todo el marco. Por eso la línea de arriba (`.aviso-imagen-detalle`, que en este aviso es `#gps-signal-detalle`), igual que el botón de reintentar y la cuenta atrás, lleva su propio `position:absolute` con `z-index` por encima de la imagen (1015, entre la imagen y el botón) para verse: cualquier elemento en flujo normal sin ese tratamiento queda pintado detrás de la imagen aunque exista en el DOM. Se muestra como píldora oscura semitransparente con texto blanco en la parte superior del marco, para leerse encima de cualquier imagen de fondo; vacía, no se ve.
 
 ---
 
@@ -9344,7 +9432,7 @@ El repositorio (`valenciavguides/valenciavguides-marzo2026`) es público en GitH
 | **HIJO_LISTO** | Tercer paso del handshake: el hijo lo envía cuando ya ha procesado el `PADRE_DATOS` que recibió. No es el primer mensaje que manda — ese es `HIJO_PREPARADO` |
 | **CAMBIO_PARADA** | El mensaje más central de la app. El padre lo procesa cada vez que se activa un elemento (parada o tramo) y avisa a hijo2, hijo3 y hijo5, a cada uno con lo que necesita: a hijo2, solo el id y el tipo (§10.5) |
 | **CAMBIO_MODO** | Mensaje que notifica a todos los hijos el cambio entre modo CASA y modo AVENTURA. Cada hijo adapta su interfaz y responde `ENTENDIDO` y `EFECTUADO` (§9.7). **Lo que no hace ninguno es quitar sus handlers**: el bus pone un solo listener por frame para toda su vida y los handlers se registran una vez (§28.1, §32.1); quitarlos en un cambio de modo dejaría al iframe sordo |
-| **Heartbeat** | Ping periódico del padre a los hijos (`SISTEMA.HEARTBEAT`), siempre encendido, para verificar que siguen activos y recargar al que no lo está; los hijos responden con `SISTEMA.HEARTBEAT_RESPONSE` |
+| **Heartbeat** | Ping periódico del padre a los hijos (`SISTEMA.HEARTBEAT`), siempre encendido, para verificar que siguen activos y recargar al que no lo está; el bus de cada hijo responde con `SISTEMA.HEARTBEAT_RESPONSE`, que dice también si el frame está entero (§2.7) |
 | **ACK** | Confirmación de que un mensaje fue recibido correctamente |
 | **registrarControladorSeguro** | El nombre con que cada frame registra un handler del bus (`registrarControlador`, `js/mensajeria.js`): un handler por tipo y frame. En el padre es un envoltorio que además para un segundo registro del mismo tipo (§10.14) |
 
@@ -9810,7 +9898,7 @@ Una vez cargado todo, el usuario ve la primera pantalla con el logo de Valencia 
 
 - **Banda de texto de Jaime I (las 20 escenas):** El caballero (`#knight`) aparece abajo a la izquierda, y el texto de la escena en el idioma seleccionado sale en `#jaime-band` — **una banda a todo el ancho anclada al fondo, no un bocadillo sobre el caballero**: `position:absolute; bottom:0; left:0; width:100%; min-height:20vh`, fondo `#fff8e7`, `z-index:350`, que aparece y desaparece por `opacity` (`.4s`) al poner o quitar la clase `.on`. El texto vive en el `<p>` `#jaime-band-text` (`clamp(15px,4.5vmin,19px)`, color `#1a3a1a`), y a su derecha la banda aloja `#band-next-btn`.
 
-  **La banda ocupa sitio de verdad, no se superpone.** Su altura se publica en la variable CSS `--band-h` del `#stage`, y tanto `#scene-layer` como `#overlay-layer` llevan `bottom:var(--band-h,0px)` con `transition:bottom .4s`: la escena se encoge exactamente lo que crece la banda, a la misma velocidad con la que la banda se funde. El propio caballero se apoya en ella (`bottom:max(20vh,var(--band-h,0px))`). Al ocultarse se devuelve `--band-h` a `0px` y se llama a `MC.map.invalidateSize()`, porque el mapa de la escena acaba de cambiar de tamaño. Las 20 escenas llaman a `showBubble(idx)`, así que todas llevan bocadillo. Los textos son los de `JAIME_SCENES` (`js/traducciones-ui.js`, 12 idiomas), y `video-intro.html` lee su copia pública: el `<script type="module">` pide `publico/textos/<idioma>/jaime.json` —el texto de cada bocadillo, ya en el idioma de `?lang=`— y se lo entrega al `<script>` clásico por `globalThis.__entregarTextosJaime`. `run()` espera a recibirlos (`_textosJaimeListos`, 8 s como mucho) antes de la primera escena; si no llegan, o falta `?lang=` (el módulo dice entonces «Sin ?lang=»), lo dice como error y el vídeo sigue sin bocadillos. El helper `showBubble(idx)` crea el elemento y devuelve `hideBubble()` para eliminarlo al terminar la escena.
+  **La banda ocupa sitio de verdad, no se superpone.** Su altura se publica en la variable CSS `--band-h` del `#stage`, y tanto `#scene-layer` como `#overlay-layer` llevan `bottom:var(--band-h,0px)` con `transition:bottom .4s`: la escena se encoge exactamente lo que crece la banda, a la misma velocidad con la que la banda se funde. El propio caballero se apoya en ella (`bottom:max(20vh,var(--band-h,0px))`). Al ocultarse se devuelve `--band-h` a `0px` y se llama a `MC.map.invalidateSize()`, porque el mapa de la escena acaba de cambiar de tamaño. Las 20 escenas llaman a `showBubble(idx)`, así que todas llevan bocadillo. Los textos son los de `JAIME_SCENES` (`js/traducciones-ui.js`, 12 idiomas), y `video-intro.html` lee su copia pública: el `<script type="module">` pide `publico/textos/<idioma>/jaime.json` —el texto de cada bocadillo, ya en el idioma de `?lang=`— y se lo entrega al `<script>` clásico por `globalThis.__entregarTextosJaime`. `run()` los espera antes de la primera escena (`_textosJaimeListos`), sin plazo: se piden como lo que pide el usuario (`conseguir('textos-jaime', …)`, §31.1), así que con el primer intento fallido sale el aviso de lo que no llega del padre, y si se rinden se siguen pidiendo; cuando llegan, el vídeo empieza (spec 196, NA-2). Sin `?lang=`, o sin carpeta pública para su idioma —un fallo de quien abre el vídeo, no de la red—, no se piden: el módulo lo dice como error («Sin ?lang=…» o «sin carpeta pública para el idioma …») y el vídeo sigue sin bocadillos. El helper `showBubble(idx)` crea el elemento y devuelve `hideBubble()` para eliminarlo al terminar la escena.
 
   **El índice no es el número de escena.** `JAIME_SCENES` tiene **21** entradas (0–20) para 20 escenas, y el orden del array no es el orden de reproducción: `scene2` pide el índice 1 pero se reproduce la segunda, `scene8` pide el 5 y se reproduce la sexta, `sceneListadoParadas` pide el 20 y se reproduce la decimoséptima. Los índices que sí se usan son 0–14 y 16–20; **el 15 vale `null` y ninguna escena lo pide** — es un hueco del array, no una escena muda.
 - **20 escenas animadas** que muestran el mapa, los botones de hijo2, el audio, los retos, los overlays de error GPS/internet, y el modal de fin de aventura. El guantelete (`guantelete_*.png`) actúa de cursor animado.
@@ -10069,7 +10157,7 @@ Cubierto por `tests/e2e/35-guardian-anti-solape-carteles.spec.js` (GS-1..GS-3 pa
 
 1. **Estático** — `hayFicheroAudioReal(audioId)` (`codigo-padre.html`) comprueba el campo `.file` de la referencia en `globalThis.__vv_AUDIOS_AVENTURAS[aventura][idioma]` (poblado en Fase 2, síncrono e independiente del modo de datos), no solo si la referencia existe — eso ya lo hace `obtenerAudioIdActivoPadre()`, que solo mira `estado.elementoActual.audio_id`/`estado.audioActual.id`. Se sabe en el instante en que la parada/tramo se activa, sin necesidad de intentar reproducir nada.
 2. **Runtime, entrega del mensaje** — `AUDIO.REPRODUCIR_REQUEST` nunca llegó a hijo3 pese a los reintentos de `_enviarAudioRequestConReintento()` (§31.7): se llama a `_marcarAudioNoDisponible()` directamente desde el padre, sin pasar por `AUDIO.ERROR` — no hace falta un mensaje de vuelta cuando el problema es precisamente que los mensajes no llegan.
-3. **Runtime, reproducción pasiva/automática** — `estado._audioFalloId === audioId`: hijo3 confirmó que este audioId concreto no se puede reproducir, tras agotar sus propios reintentos automáticos de `stalled`/`waiting`/`error` (ver "Reintentos en hijo3" más abajo). Se marca en `_hdl_AUDIO_ERROR` al recibir `AUDIO.ERROR`, comparando primero contra el elemento activo real (`estado.elementoActual.audio_id === audioId`) para descartar un aviso tardío de una parada ya abandonada. Se limpia solo cuando el audio activo cambia (comparación exacta de id — un cambio de parada/tramo ya lo neutraliza sin resetearlo aparte) o cuando hijo3 confirma que sí está reproduciendo de verdad (`estado.audioActual.estado === 'reproduciendo'`).
+3. **Runtime, reproducción pasiva/automática** — `estado._audioFalloId === audioId`: hijo3 confirmó que este audioId concreto no se puede reproducir, tras agotar sus propios reintentos automáticos de `stalled`/`waiting`/`error` (ver "Reintentos en hijo3" más abajo). Se marca en `_hdl_AUDIO_ERROR` al recibir `AUDIO.ERROR`, comparando primero contra el elemento activo real (`estado.elementoActual.audio_id === audioId`) para descartar un aviso tardío de una parada ya abandonada. Se limpia solo cuando el audio activo cambia (comparación exacta de id — un cambio de parada/tramo ya lo neutraliza sin resetearlo aparte) cuando hijo3 confirma que sí está reproduciendo de verdad (`estado.audioActual.estado === 'reproduciendo'`), o cuando hijo3 dice que ese audio ha llegado después de volver a pedirlo (`_llegoElQueFallo`: `estado.audioActual` con ese `id` y `estado: 'listo'`).
 4. **Runtime, comando manual del usuario** (`AUDIO_CONTROL_FALLIDO`) — distinto del motivo 3: aquí el fallo lo dispara el propio usuario pulsando play/pausa/stop/replay en el desplegable (`_manejarAudioControl()`, §7.4), no la reproducción automática/pasiva. `_hdl_SISTEMA_ERROR` (`codigo-padre.html`), al recibir `SISTEMA.ERROR{codigo:'AUDIO_CONTROL_FALLIDO'}`, resuelve el audioId activo con `obtenerAudioIdActivoPadre()` (el payload de este mensaje no lo trae) y llama a `_marcarAudioNoDisponible()` directamente — sin pasar por reintentos automáticos, porque este es un único intento manual, no una reproducción en curso que pueda recuperarse sola. Así, un fallo persistente en este camino activa el botón de saltar (ver más abajo) igual que los otros tres motivos, en vez de dejar al usuario reintentando indefinidamente sin ninguna vía de rescate real.
 
 Los motivos 2, 3 y 4 comparten el mismo desenlace — `_marcarAudioNoDisponible(audioId, logPrefix)`, función compartida en `codigo-padre.html` — así que da igual si el problema fue de entrega, de reproducción automática o de un comando manual: el usuario ve exactamente el mismo botón, con el mismo efecto.
@@ -10080,6 +10168,7 @@ Los motivos 2, 3 y 4 comparten el mismo desenlace — `_marcarAudioNoDisponible(
 - **`error`** nativo (fallo real de carga): reintenta recargando el mismo `src` (`audioPlayer.load()` + `.play()`) con backoff de `600ms * intento`, hasta `MAX_REINTENTOS_AUDIO = 2` veces. El listener no es `{once:true}` a propósito — cada recarga de reintento puede volver a disparar `error`, y hace falta seguir escuchando para reintentar de nuevo. Agotados los 2 reintentos, envía `AUDIO.ERROR` con el mensaje nativo del navegador.
 - Ambos caminos reutilizan la misma función interna (`_avisarFalloAudioAlPadre`) y el mismo mensaje ya existente (`AUDIO.ERROR`) — el padre no necesita distinguir el origen técnico exacto, solo que este audio no se puede reproducir.
 - El contador de reintentos de `error` y el de `stalled`/`waiting` se resetean ambos en cada `cargarYReproducirAudio()` nuevo — un fallo de una parada anterior nunca cuenta contra la siguiente.
+- **El audio que no llega va a la lista de lo que falta** (§31.1): con su primer `error` (el aviso sale ya, con los reintentos detrás) y al rendirse por atascos sonando, hijo3 lo apunta (`apuntarFalta(audioId, …)`, y lo guarda `_audioQueFalta`) con el número de su respuesta (`errorDeUnFichero`, una petición `HEAD`); si llega mientras se pregunta por el número, no se apunta. Volverlo a pedir (el 🌐🔄 del aviso, la vuelta de la red, los reintentos lentos) lo recarga sin que suene: `audioPlayer.load()`, con los dos contadores a cero. Al llegar (sus metadatos, o el audio otra vez sonando tras un atasco) sale de la lista, y tras un fallo de carga hijo3 se lo dice al padre: `AUDIO.ESTADO_ACTUALIZADO { audioId, estado: 'listo' }`, con el que el padre olvida `_audioFalloId` y vuelve a encender su ▶ (el audio suena cuando el usuario lo pulsa). Un audio nuevo (`cargarYReproducirAudio`, también uno sin fichero grabado) saca el anterior de la lista. Lo fija el spec 193.
 
 **`_marcarAudioNoDisponible(audioId, logPrefix)`** (`codigo-padre.html`) es la función compartida que hace el trabajo real, llamada por tres sitios distintos: `_hdl_AUDIO_ERROR` (ante cualquier `AUDIO.ERROR`, motivo 3), directamente por `_solicitarAudioParaParada()` cuando la entrega del mensaje se agota (motivo 2), y por `_hdl_SISTEMA_ERROR` ante `AUDIO_CONTROL_FALLIDO` (motivo 4, comando manual del usuario). Marca `estado._audioFalloId` (si el audioId sigue siendo el del elemento activo) y refresca los controles; rescata `pending.audio` si no estaba ya resuelto (evita que la parada quede bloqueada) y, en la misma rama, llama a `_procesarFinAudioElemento()` — la misma función que habilita `retosBtn` tras un fin de audio real, así que un rescate automático no deja los retos bloqueados donde el botón de saltar sí los habilitaría; también detiene el recordatorio "pulse play" (§25.5c).
 
@@ -10767,7 +10856,7 @@ Cuando la app necesita un recurso que aún no tiene, hay tres respuestas posible
 
 **El spinner no es un cartel: mientras se ve, hay un reintento real en curso.** Un spinner sin nada detrás miente al usuario, que espera creyendo que la app trabaja.
 
-El escalón «no hay internet de verdad» no forma parte de esta escalera: lo cubre `#internet-overlay` (§31.1), que se enseña por el evento `offline` del navegador, por un audio fallido sin conexión y, cuando se recarga un hijo sin red, por el supervisor (§2.7).
+La foto que no llega entra en la lista de lo que falta (§31.1) con su primer fallo (la guarda `_fotoQueFalta`, y `_olvidarFotoQueFalta()` la saca): el `error` del primer intento (todavía no se ha reasignado nada, así que es un fallo de verdad y no el de un aborto), o la gracia agotada sin llegar, que cuenta como un plazo vencido. El número de su respuesta lo da una petición `HEAD` (`errorDeUnFichero`). El aviso sale entonces, con los escalones detrás. La foto sale de la lista al llegar, al pasar a otra foto de la galería y al cerrarla; volverla a pedir (el 🌐🔄, la vuelta de la red, los reintentos lentos) vuelve a empezar su escalera, si la galería sigue enseñándola, y mientras tanto sigue en la lista. Al rendirse la escalera, la carga del hueco transparente no cuenta como llegada: la foto sigue en lo que falta (spec 194).
 
 #### Implementación para imágenes de parada
 
@@ -11251,7 +11340,7 @@ ha terminado de cargar (`_enviarAudioRequestConReintento()`, §31.7). El acuse s
 
 #### El heartbeat
 
-El padre enciende el reloj del supervisor una vez, al cargar, y cada 5 segundos (ajustados por la conexión), en cualquier modo, envía `SISTEMA.HEARTBEAT` a los iframes supervisados de `iframesRegistrados` (`mensajeria.js`) que ya completaron su apretón de manos. El registro se puebla al cargar: cada cargador llama a `globalThis.registrarIframeHijo()` antes de asignar el `src` — no se necesita cambio de código en el bus para añadir nuevos hijos. Cada hijo responde con `SISTEMA.HEARTBEAT_RESPONSE`. Si uno no responde en 3 latidos consecutivos (`MAX_LATIDOS_SIN_RESPUESTA` en `js/mensajeria.js`), o si uno que aún no completó su apretón agota su gracia de arranque, el bus lo dice por consola (`logger.error`) y lo recarga —a todos por igual—, y el padre le devuelve su estado (§2.7, §2.7a).
+El padre enciende el reloj del supervisor una vez, al cargar, y cada 5 segundos (ajustados por la conexión), en cualquier modo, envía `SISTEMA.HEARTBEAT` a los iframes supervisados de `iframesRegistrados` (`mensajeria.js`) que ya completaron su apretón de manos. El registro se puebla al cargar: cada cargador llama a `globalThis.registrarIframeHijo()` antes de asignar el `src` — no se necesita cambio de código en el bus para añadir nuevos hijos. El bus de cada hijo responde con `SISTEMA.HEARTBEAT_RESPONSE`, que dice también si el frame está entero. Si uno no da una respuesta sana en 3 latidos consecutivos (`MAX_LATIDOS_SIN_RESPUESTA` en `js/mensajeria.js`), o si uno que aún no completó su apretón agota su gracia de arranque, el bus lo dice por consola (`logger.error`) y lo recarga —a todos por igual—, y el padre le devuelve su estado (§2.7, §2.7a).
 
 ---
 
@@ -11530,7 +11619,7 @@ El marcador es una píldora blanca (clase CSS `.monumento-marker` en `mapa-compl
 - **`NAVEGACION.SOLICITAR_DATOS_PARADAS`**: el padre lo maneja directamente desde `DATOS_PADRE` en memoria, sin capa de correlación intermedia.
 - **Logging centralizado y verificado**: toda llamada de log en `js/**/*.js` y en los `<script>` de los HTML de producción pasa por `js/logger.js` (import directo donde el módulo lo permite, o el patrón `(globalThis.logger || console).X(...)` en scripts clásicos/pre-módulo). **`no-console` en verde no prueba que los logs lleguen a ninguna parte**: un envoltorio cuyos métodos sean no-ops (`Function.prototype`, `() => {}`) satisface la regla perfectamente y tira todos los mensajes. Lo que lo prueba es medir salida real en consola — `62-log-seleccion-no-es-mudo.spec.js` lo hace para el envoltorio `_log` de `En-busca-del-tesoro.html`. La regla ESLint `no-console` (en `eslint.config.js`, cubre tanto `js/**/*.js` como `*.html` desde `npm run lint`) impide que se cuele una llamada directa a `console.*` fuera de las excepciones documentadas por archivo (`js/logger.js`, `js/server.js`, `js/vendor/**`, `js/suppress-warnings.js`, y los scripts clásicos pre-módulo de los hijos, cada uno con su comentario explicando por qué el logger no está disponible ahí). `js/suppress-warnings.js` filtra ruido conocido sobrescribiendo `console.warn/error/debug` de forma global y muy temprana (antes de que cargue cualquier módulo) — como `logger.js` llama a esos mismos métodos de `console` internamente, el filtrado aplica también a los logs que pasan por el logger, sin necesidad de duplicar esa lógica.
 - **Almacenamiento por una sola puerta**: todo acceso a `localStorage` y `sessionStorage` pasa por `js/almacenamiento.js` (`globalThis.almacen`, §10.18), que nunca lanza, dice cada fallo una vez y solo acepta las claves registradas en `almacen.CLAVES`; ESLint lo exige (`no-restricted-globals` y `no-restricted-properties`, salvo en ese fichero).
-- **Verificación automática de emisor/receptor**: `npm run verificar-mensajeria` (`tools/verificar-mensajeria.js`) cruza cada tipo de `TIPOS_MENSAJE` contra quién lo emite y quién lo escucha en todo el proyecto, señalando tipos sin receptor, sin emisor o sin ninguno de los dos, los envíos con destino literal que caen en un frame sin handler de ese tipo y los handlers que ninguna emisión alcanza. Lee el código con un parser (acorn) y resuelve alias, `?.` y constantes locales; los destinos dinámicos se dan por buenos y lo que no logra resolver sale en su residuo. Cada hallazgo debe verificarse leyendo el código antes de actuar, tal como exige la metodología de auditoría (§35).
+- **Verificación automática de emisor/receptor**: `npm run verificar-mensajeria` (`tools/verificar-mensajeria.js`) cruza cada tipo de `TIPOS_MENSAJE` contra quién lo emite y quién lo escucha en todo el proyecto, señalando tipos sin receptor, sin emisor o sin ninguno de los dos, los envíos con destino literal que caen en un frame sin handler de ese tipo y los handlers que ninguna emisión alcanza. Lee el código con un parser (acorn) y resuelve alias, `?.` y constantes locales; los destinos dinámicos se dan por buenos y lo que no logra resolver sale en su residuo. Cada hallazgo debe verificarse leyendo el código antes de actuar, tal como exige la metodología de auditoría (§36).
 - **Verificación automática de documentación desactualizada**: `npm run verificar-docs` (`tools/verificar-docs.js`) calcula qué ficheros HTML/JS/CSS cambiaron (working tree + commits sin empujar, o un rango con `--since=REF`) y señala, agrupadas por sección, las menciones de esos ficheros en esta guía — incluye ficheros borrados que sigan mencionados (p.ej., un fichero eliminado que siga citado en el árbol de carpetas de §20 varias ediciones después de borrarse). Busca por nombre de fichero, no por función/mensaje concreto, y no verifica que el texto sea correcto — solo evita el fallo de no pararse a mirar. Pensado para correr antes de cada `git push` que toque código de producción.
 
 ---
@@ -11538,6 +11627,8 @@ El marcador es una píldora blanca (clase CSS `.monumento-marker` en `mapa-compl
 ### 26.12 Catálogo completo de controladores
 
 Referencia exhaustiva de cada handler registrado en el sistema. Para cada controlador se indica: qué mensaje escucha, quién lo envía, qué ejecuta, si genera respuesta y con qué propósito. Los mensajes usan siempre el bus centralizado (`js/mensajeria.js`). Los tipos de mensaje son constantes importadas desde `js/constants.js`. Cubre el padre (§26.12.1 y §26.12.2), la pantalla de selección y los seis hijos (§26.12.3 a §26.12.9) y los tres nietos (§26.12.10). Todos los frames mandan además `SISTEMA.ERROR { codigo: 'ERROR_NO_CONTROLADO', mensaje }` al padre cuando se les escapa una excepción o un rechazo sin capturar (captura automática de `js/utils.js`, §10.16); no se repite en cada tabla.
+
+**Lo que atiende el bus, sin handler.** Tres mensajes no tienen handler en ningún frame: el bus los atiende antes de buscar uno, y registrar uno propio es un error ruidoso (BC-12j). El latido, `SISTEMA.HEARTBEAT`: el bus de cada hijo contesta `SISTEMA.HEARTBEAT_RESPONSE { latido, timestamp, sano, problemas }` con su autocomprobación (`contestarLatido`, §2.7), y la respuesta sí tiene handler en el padre (§26.12.1). La lista de lo que falta, `SISTEMA.LO_QUE_FALTA { faltan }`: cada frame manda la suya, con las de sus iframes, a la ventana de arriba cada vez que cambia, y el bus que la recibe la junta con la suya. Y volver a pedirlo, `SISTEMA.VOLVER_A_PEDIR`: lo manda el padre al pulsar el 🌐🔄 del aviso de lo que no llega, y el bus de cada frame vuelve a pedir lo suyo y lo pasa a sus iframes (§31.1). Por eso ninguno de los tres sale en las tablas de handlers de los frames.
 
 ---
 
@@ -11551,7 +11642,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `SISTEMA.HIJO_LISTO` | Cualquier hijo tras procesar `PADRE_DATOS` | `_hdl_SISTEMA_HIJO_LISTO`: añade al hijo a `hijosInicializados`, avisa al state-manager (`marcarHijoListo`); le contesta `PADRE_CONFIRMA_HIJO_LISTO`; si el hijo viene de una recarga del supervisor del latido, `_vv_afterHijoListo` le devuelve su estado (§2.7a); a hijo3 le manda el estado de `retosBtn` (`_sincronizarRetoBtn`) y el de `progressBar` (`_reenviarProgressBarAHijo3`); cuando hijo2, hijo3 e hijo4 están listos llama `_hijoListo_onTodosListos()`, que marca `estado.todosHijosListos`, registra `TODOS_HIJOS_LISTOS` y se despacha `SISTEMA.APLICACION_INICIALIZADA` | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` (`{ timestamp, mensaje, modoInicial }`) | El hijo que envió la señal | Completar la fase de handshake; saber cuándo la app está 100% operativa |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Cualquier hijo tras recibir `SISTEMA.CAMBIO_MODO` | Anota en un `Map` interno (`_respuestasEntendidoActual`, `js/app.js`) que ese hijo recibió el cambio de modo; `actualizarInterfazModo` espera hasta 5 s a los de todos los hijos y sigue aunque falte alguno (lo avisa en el log) | (ninguna) | — | 2.ª fase del protocolo de cambio de modo; confirmar que el mensaje llegó |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Cualquier hijo tras aplicar el modo visualmente | Anota en un `Map` interno (`_respuestasEfectuadoActual`, `js/app.js`) que el hijo aplicó el modo; no envía nada: `actualizarInterfazModo` espera hasta 10 s a los de todos los hijos y, aunque falte alguno (lo avisa en el log), pasa a la fase siguiente | (ninguna; `SISTEMA.CAMBIO_MODO_APLICADO` lo manda `actualizarInterfazModo`, no este handler) | — | 3.ª fase del protocolo: confirmar que cada hijo aplicó el modo antes de cerrar la 4.ª |
-| `SISTEMA.HEARTBEAT_RESPONSE` | Cualquier hijo en respuesta al heartbeat (hijo5 la manda además por su cuenta al volver la pestaña a primer plano) | Llama a `mensajeria.procesarHeartbeatResponse()`, que pone a 0 los `latidosSinRespuesta` del iframe en su registro y, si ya completó su apretón de manos, sus `recargas` seguidas | (ninguna) | — | Confirmar que el hijo está vivo; si sus latidos sin respuesta llegan a `MAX_LATIDOS_SIN_RESPUESTA=3` (`js/mensajeria.js`), el bus recarga el iframe |
+| `SISTEMA.HEARTBEAT_RESPONSE` | El bus de cualquier hijo, en respuesta al latido (`contestarLatido`) | Llama a `mensajeria.procesarHeartbeatResponse()`: la que contesta a un latido de antes de la última recarga del iframe no cuenta; la sana pone a 0 sus `latidosSinRespuesta` y sus `recargas` seguidas; la que no está sana cuenta como no contestar, y la consola dice qué le falta | (ninguna) | — | Confirmar que el hijo está vivo y entero; si suma `MAX_LATIDOS_SIN_RESPUESTA=3` (`js/mensajeria.js`) sin una respuesta sana, el bus recarga el iframe |
 | `NAVEGACION.CAMBIO_PARADA` | Hijo 5 (lista de paradas) — o internamente despachado con `despacharLocal` (progresión automática / restauración) | Sin aventura elegida (`globalThis.aventuraSeleccionada`) no hace nada: contesta `{ exito: false, error: 'sin_aventura_elegida' }` y lo dice con `logger.error`. Con ella, actualiza el estado del propio padre (`_actualizarEstadoParada`: `estado.paradaActual`, `indiceProgreso` y `elementoActual`); si el elemento es otro, olvida el fuera de rango del anterior (`estado.usuarioFueraRango = { activo: false }`) y quita sus cuatro pantallas de distancia (`_ocultarPantallasDistanciaDelElemento`; el cartel de los 5 km y el aviso de precisión no son de un elemento y se quedan); calcula el índice; resuelve el `audio_id` de la parada vía `cargarAudios()` (`_solicitarAudioParaParada` → `_resolverAudioData`, protección pasiva por parada, ver §16); precarga las imágenes del elemento y el vídeo del tramo siguiente, de la tabla de coordenadas del padre (`_entradaDeCoordenadas`); fan-out `CAMBIO_PARADA` a hijo5 (si el cambio no lo originó él), hijo2 e hijo3 | `NAVEGACION.CAMBIO_PARADA` → Hijo 5 (si origen ≠ 'hijo5'), Hijo 2, Hijo 3; `AUDIO.REPRODUCIR_REQUEST { audioId, audioData }` → Hijo 3 (mismo camino en CASA y AVENTURA); `CONTROL.HABILITAR`/`DESHABILITAR` `retosBtn` → Hijo 3 | Hijo 2, Hijo 3, Hijo 4, Hijo 5 (condicional) | Orquestar la transición completa a una nueva parada, incluida la entrega del audio de esa parada — no de la aventura completa |
 | `AUDIO.FIN_REPRODUCCION` | Hijo 3 al terminar el audio | Actualiza los controles de audio del padre y delega en `_procesarFinAudioElemento`, que es quien resuelve `pending.audio` del elemento y decide si habilitar el reto | `RETO.HABILITAR` → Hijo 4 (solo en AVENTURA y solo si la parada tiene retos, vía `_procesarFinAudioElemento`) | Hijo 4 (condicional) | El reto solo se puede intentar después de escuchar el audio de la parada y únicamente si esa parada tiene reto |
 | `RETO.COMPLETADO` | Hijo 4, con acuse, al pulsar el botón verde tras acertar | Avisa a hijo2 (`ACTUALIZAR_ESTADO { retoActivo: false }`); si queda otro reto en la cola, lo muestra; si no, anota `pending.reto=true` en la ficha y llama a `intentarCompletarElemento`: si llegada + audio (+ reto) ya están a `true`, `marcarParadaCompletada()` habilita `btnAvanzar` (nunca envía `CAMBIO_PARADA` directamente, ver §2.2). El fin de aventura no sale de aquí: lo dispara `progresarSiguienteElemento()` cuando no hay siguiente | (múltiples acciones internas; no hay un único mensaje de respuesta) | — | Avanzar el estado del recorrido tras superar el reto |
@@ -11612,6 +11703,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `SISTEMA.CAMBIO_MODO` | Todos los hijos | Cuando el usuario cambia de modo (CASA/AVENTURA — los únicos dos que existen, `MODOS.CASA`/`MODOS.AVENTURA` en `js/constants.js`) | Iniciar el protocolo de cambio de modo; los hijos deben adaptar su interfaz |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | **Todos los hijos inicializados** (en paralelo) | Cuando `actualizarInterfazModo` termina de esperar `CAMBIO_MODO_EFECTUADO` de todos los hijos (hasta 10 s; si alguno falta, lo avisa en el log y sigue) | Cerrar la 4.ª fase del protocolo de modo; los frames que lo atienden (la selección y hijo1 a hijo5) solo lo escriben en el log |
 | `SISTEMA.HEARTBEAT` | Cada iframe supervisado que ya completó su apretón de manos | Cada 5 s (valor por defecto de `iniciarHeartbeat()`, ajustado por la conexión), en cualquier modo — el ciclo lo enciende el padre una vez con una llamada directa a `iniciarHeartbeat()`, sin mensaje, y no se pausa | Verificar que todos los hijos siguen vivos y respondiendo |
+| `SISTEMA.VOLVER_A_PEDIR` | Todos sus iframes | Al pulsar el 🌐🔄 del aviso de lo que no llega (`volverAPedirTodo()`, `{}`) | Que cada frame vuelva a pedir lo que no ha llegado y lo pase a sus iframes; lo atiende el bus (§31.1) |
 | `NAVEGACION.CAMBIO_PARADA` | Hijo 5 (si el cambio no lo originó él), Hijo 2 e Hijo 3 | Cada vez que cambia la parada o el tramo activo (por una orden de hijo5 o por un despacho dentro del padre: progresión, restauración de sesión, vuelta a AVENTURA) | Informar a cada hijo del elemento activo: a hijo2 con el id y el tipo; a hijo3 con los identificadores; a hijo5 con los identificadores, el tipo y los ids de audio y reto |
 | `AUDIO.REPRODUCIR_REQUEST` | Hijo 3 | Al cambiar de parada | Darle a hijo 3 el audio de la nueva parada para que lo cargue, sin reproducirlo (`autoplay: false`): lo arranca el usuario |
 | `RETO.MOSTRAR` | Hijo 4 | Cuando el usuario pulsa el botón de retos (`RETO.SOLICITAR_RETO`), o al avanzar al siguiente reto de una cola | Renderizar el reto en hijo 4 para que el usuario lo resuelva |
@@ -11643,7 +11735,6 @@ Primera pantalla visible para el usuario. Cubre toda la ventana (`z-index:2000`)
 | `SISTEMA.PADRE_DATOS` | Padre (handshake) | Recibe `{ modo, timestamp }`; escribe el modo en el log y arranca el saludo del bus, `enviarHijoListoConReintento` (§26.13): `HIJO_LISTO` cada segundo hasta la confirmación, 30 como mucho, sin último recurso (un `PADRE_DATOS` repetido se omite) | `SISTEMA.HIJO_LISTO` | Padre | Handshake — el idioma y la aventura los elige la propia pantalla |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | `_onPadreConfirmaHijoListo`: para la serie de `HIJO_LISTO` (`parar()`), anota `modoInicial` en el log y llama a `_activarUI`, que ejecuta `inicializarLogicaSeleccion()` (solo escribe una línea de depuración); devuelve `{ exito: true, estado: 'confirmado', timestamp }`; si falla, manda `SISTEMA.ERROR { error, controlador, timestamp }` al padre y devuelve `{ exito: false, error }` | (ninguna; `SISTEMA.ERROR` si falla) | — | Handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | `_onCambioModo`: si `modo` no es `casa` ni `aventura`, manda `SISTEMA.NACK { error: 'Modo inválido', modoRecibido }` y devuelve `{ exito: false }`; si lo es, manda `CAMBIO_MODO_ENTENDIDO` y enseguida `CAMBIO_MODO_EFECTUADO` y devuelve `{ exito: true }`. Sin efecto visual: esta pantalla gestiona su propia visibilidad. Si algo falla, manda `SISTEMA.ERROR { error, tipo: 'CAMBIO_MODO_FALLIDO' }` | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` (`SISTEMA.NACK` si el modo es inválido) | Padre | Participar en el ciclo de vida del modo aunque no cambie de pantalla internamente |
-| `SISTEMA.HEARTBEAT` | Padre | `_onHeartbeat`: responde inmediatamente con `{ timestamp, componente, estado: 'activo', inicializado, idiomaSeleccionado, aventuraSeleccionada, terminosAceptados, ultimaInteraccion }` | `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmar vida |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Padre | `_onCambioModoAplicado`: solo escribe en el log que el modo se aplicó | (ninguna) | — | 4.ª fase del protocolo de modo (§26.6) |
 | `SELECCION.VIDEO_INTRO_TERMINADO` | video-intro (el iframe de P4, que esta pantalla registra al crearlo) | Pasa a P5 (`mostrar(5)`) y devuelve `true` | (ninguna) | — | Seguir con la incorporación cuando termina el vídeo de introducción |
 | `SELECCION.AVISOS_DISPOSITIVO_CERRADOS` | Padre (al cerrarse las pantallas del dispositivo, tras el «Sí» de P3) | Si P3 está a la vista, pasa a P4 (`mostrar(4)`) y devuelve `true`; si no, lo deja en el log como error y devuelve `false` | (ninguna) | — | Seguir con la incorporación tras las pantallas del dispositivo (§4.7n) |
@@ -11657,7 +11748,7 @@ Primera pantalla visible para el usuario. Cubre toda la ventana (`z-index:2000`)
 | `SISTEMA.HIJO_LISTO` | Padre | Tras procesar `PADRE_DATOS` | Completar el handshake |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Padre | Fase 2 protocolo modo | Sincronización |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Fase 3 protocolo modo | Sincronización |
-| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmación vida | Heartbeat |
+| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Al recibir el latido; la contesta el bus (`contestarLatido`), con `{ latido, timestamp, sano, problemas }` | Que el padre sepa que sigue vivo y entero (§2.7) |
 | `SELECCION.IDIOMA_SELECCIONADO` | Padre | Al pulsar una bandera en P2 (`seleccionarIdioma`, con acuse: `{ idioma, timestamp }`) | Comunicar el idioma elegido; el padre lo guarda y no lo propaga |
 | `SELECCION.IDIOMA_CONFIRMADO` | Padre | Al pulsar «Sí» en P3 (`confirmarIdioma`, con acuse: `{ timestamp }`) | Que el padre enseñe las pantallas del dispositivo antes del vídeo; sin acuse, los botones de P3 vuelven |
 | `SELECCION.AVENTURA_SELECCIONADA` | Padre | Al seleccionar aventura en P7 (`seleccionarAventura`, con acuse: `{ aventura, timestamp }`) | Comunicar la aventura elegida |
@@ -11683,7 +11774,6 @@ Panel lateral izquierdo con un botón "Más opciones" que despliega iconos flota
 | `SISTEMA.PADRE_DATOS` | Padre (handshake) | Recibe `{ modo, timestamp }`; escribe el modo en el log y arranca la secuencia de `HIJO_LISTO` (una vez: cada segundo, hasta 30 veces, mientras no llegue `PADRE_CONFIRMA_HIJO_LISTO`; si se agotan, muestra la UI de todos modos) | `SISTEMA.HIJO_LISTO` | Padre | Handshake |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, anota `modoInicial` en el log, muestra la UI (`mostrarUI`) —los botones del menú están conectados desde el arranque (`inicializarLogicaMenu`, en `init()`, §26.13)—; devuelve `{ exito: true, estado: 'confirmado', timestamp }`; si falla, manda `SISTEMA.ERROR { error, controlador, timestamp }` | (ninguna; `SISTEMA.ERROR` si falla) | — | Handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Comprueba que `modo` sea `casa` o `aventura` (si no, manda `SISTEMA.NACK { error, modoRecibido }`); en `casa` resetea el temporizador a 000:00:00 (`resetearTemporizador`); manda `CAMBIO_MODO_ENTENDIDO` y enseguida `CAMBIO_MODO_EFECTUADO` y devuelve `{ exito: true }`. No muestra ni oculta el panel | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Participar en el protocolo de modo; en CASA el temporizador vuelve a cero |
-| `SISTEMA.HEARTBEAT` | Padre | Responde inmediatamente con `{ timestamp, componente, estado: 'abierto' o 'cerrado' (el menú), inicializado, ultimaInteraccion }` | `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmar vida |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Padre | Solo escribe en el log que el modo se aplicó | (ninguna) | — | 4.ª fase del protocolo de modo (§26.6) |
 | `AVENTURA.INICIADA` | Padre (`{ tiempoEstimado, timestamp }`; al restaurar el temporizador, `{ tiempoEstimado, pausado, timestamp }`) | Si trae `tiempoEstimado`, arranca la cuenta atrás (`iniciarTemporizador`: un tick por segundo) y devuelve `{ exito: true }`; si no, devuelve `{ exito: false, error: 'Sin tiempoEstimado' }` | `AVENTURA.TIEMPO_ACTUALIZADO`, cada segundo | Padre | Arrancar el temporizador de la aventura |
 | `AVENTURA.FINALIZADA` | Padre (`{ aventuraId, idioma, motivo, timestamp }`) | Detiene el temporizador (`detenerTemporizador`) y manda sus estadísticas | `AVENTURA.ESTADISTICAS_TIEMPO` (`{ tiempoTotal, tiempoRestante, tiempoUsado, completado }`) | Padre | Cerrar el cronometraje al terminar la aventura |
@@ -11698,7 +11788,7 @@ Panel lateral izquierdo con un botón "Más opciones" que despliega iconos flota
 | `SISTEMA.HIJO_LISTO` | Padre | Tras recibir `PADRE_DATOS` (se reenvía cada segundo, hasta 30 veces, mientras no llegue `PADRE_CONFIRMA_HIJO_LISTO`) | Handshake |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Padre | Fase 2 protocolo modo | Sincronización |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Fase 3 protocolo modo | Sincronización |
-| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmación vida | Heartbeat |
+| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Al recibir el latido; la contesta el bus (`contestarLatido`), con `{ latido, timestamp, sano, problemas }` | Que el padre sepa que sigue vivo y entero (§2.7) |
 | `TEMPORIZADOR.TOGGLE` | Padre | Al pulsar `#icono-temporizador` (`{ tiempoRestante, tiempoTotal, estado, modoAventura, tiempoFormateado, timestamp }`) | El padre muestra/oculta la ventana del temporizador |
 | `PARADAS.LISTADO_TOGGLE` | Padre | Al pulsar `#icono-listado-paradas` | El padre muestra/oculta la ventana de listado de paradas (ver §7.2) |
 | `UI.CLOSE_MENUS` | Padre | Cada vez que el usuario pulsa «más opciones» (`toggleMenu`: `{ timestamp }`) | Que el padre cierre sus desplegables para que no se solapen |
@@ -11723,7 +11813,6 @@ Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y 
 | `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ modo, timestamp }`; normaliza el modo (`casa`/`aventura`), lo guarda en `estadoComponente.modo` y refresca los 6 botones; envía `HIJO_LISTO` con reintentos | `SISTEMA.HIJO_LISTO` | Padre | Handshake: no lleva datos de la aventura, y hijo2 no guarda ninguna lista |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, aplica `modoInicial` si viene (y refresca los botones) y muestra la UI | (ninguna) | — | Finalizar handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Valida el modo (si es inválido, `SISTEMA.NACK { error, modoRecibido }`); manda `ENTENDIDO`; reinicia su estado (`_resetarEstadoParaModo`: modo, parada actual, distancia, posición, bloqueos del padre, reto activo, franjas de fuera de rango y avisos de señal) y recalcula los botones (en CASA, el de ubicación queda rojo y deshabilitado); manda `EFECTUADO`. Si falla, manda `SISTEMA.ERROR { error, tipo: 'CAMBIO_MODO_FALLIDO' }` | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Ajustar comportamiento de botones según modo AVENTURA/CASA |
-| `SISTEMA.HEARTBEAT` | Padre | Responde inmediatamente con `{ timestamp, estado: 'activo' o 'inicializando', gpsActivo, paradaActual }` | `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmar vida |
 | `NAVEGACION.CAMBIO_PARADA` | Padre (`{ paradaId, parada_id, padreId, padreid, tipo, timestamp, origenCambio }`) | Actualiza `estadoComponente.idParadaActual` y `tipoParadaActual` (solo él los cambia); si el elemento es otro, olvida el fuera de rango del anterior (`_olvidarFueraDeRango`); resetea estado de llegada y distancia; refresca el estado de los 6 botones (`actualizarEstadoBotones`) | (ninguna directa) | — | Actualizar el elemento vigilado por los detectores de proximidad GPS |
 | `CONTROL.HABILITAR` | Padre | Con `control: 'btnAvanzar'`: enciende «avanzar» (`avanzarHabilitadoPorPadre = true`, §29.6) y recalcula los botones; la `razon` solo viaja para la traza. Sin `control`: con `motivo: 'reto_cerrado'` pone `retoActivo` a `false`; en cualquier caso quita el botón activo y recalcula todos según las reglas GPS | (ninguna) | — | El padre decide cuándo puede avanzar el usuario y cuándo recuperan los botones tras cerrarse una vista o un reto |
 | `CONTROL.DESHABILITAR` | Padre | Con `control: 'btnAvanzar'`: apaga «avanzar» (`avanzarHabilitadoPorPadre = false`) y recalcula los botones; sin `control`, recalcula los botones | (ninguna) | — | El padre bloquea el avance (lo decide `_decidirAvanzar`, §29.4) |
@@ -11741,7 +11830,7 @@ Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y 
 | `SISTEMA.HIJO_LISTO` | Padre | Tras procesar `PADRE_DATOS` (se reenvía cada segundo, hasta 30 veces, mientras no llegue `PADRE_CONFIRMA_HIJO_LISTO`) | Handshake |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Padre | Fase 2 protocolo modo | Sincronización |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Fase 3 protocolo modo | Sincronización |
-| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmación vida | Heartbeat |
+| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Al recibir el latido; la contesta el bus (`contestarLatido`), con `{ latido, timestamp, sano, problemas }` | Que el padre sepa que sigue vivo y entero (§2.7) |
 | `NAVEGACION.GPS.ACTIVAR` | Padre | Al pulsar el botón `#btnAvanzar`: con acuse (plazo `ajustarTimeoutPorConexion(5000)`) y `{ activar, idParada, distancia }` | Solicitar al padre que active la progresión y el GPS; el padre gestiona el GPS nativo y no mira `activar` |
 | `NAVEGACION.GPS.RESTRINGIDO` | Padre | En cada posición en que el usuario está fuera del rango real del elemento activo (15 m en una parada; `toleranciaGPS` en un tramo), mientras hay elemento activo (`{ idParada, distancia, franja, rangoMaximo, timestampSalioDeRango }`, con la franja que decide hijo2) | Que el padre muestre la pantalla de aviso de esa franja |
 | `NAVEGACION.LLEGADA_DETECTADA` | Padre | Para **paradas**: distancia ≤ 15 m (`CONFIG.GPS.RADIO_LLEGADA_M`, en `_detectarLlegadaParada()`). Para **tramos**: distancia ≤ `radioLlegada` = 15 m — el mismo radio que una parada **y** que el círculo naranja que el usuario ve — **y** `recorridoSuficiente`. El mensaje incluye `tipoParada: 'parada'/'tramo'`. | Marcar `pending.llegada=true` en el padre para habilitar la condición de completado de la parada/tramo (requiere llegada + audio + reto) |
@@ -11765,7 +11854,6 @@ Gestiona la reproducción del audio de guía de cada parada. Su interfaz son el 
 | `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ modo, timestamp }`; con el modo llama a `sincronizarSeekPorModo(modo)` (clase del body y habilitación de la barra de progreso) y envía `HIJO_LISTO` con reintentos | `SISTEMA.HIJO_LISTO` | Padre | Handshake — el audio en sí llega después, parada a parada |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, muestra la UI y, si viene `modoInicial`, llama a `sincronizarSeekPorModo(modoInicial)` | (ninguna) | — | Handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Pausa y resetea el audio en curso (`currentTime=0`, barra a 0%) **siempre que hay reproducción activa, sea cual sea el modo destino** — no solo al entrar en CASA; olvida el audio actual (`currentAudioId = null`, también si estaba en pausa); actualiza `estado.modo.actual` y llama a `sincronizarSeekPorModo(modo)` (clase CSS del body + recalcula si se puede arrastrar la barra de progreso) | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Ningún audio a medias sobrevive un cambio de modo, en cualquier dirección — el usuario siempre lo retoma desde cero |
-| `SISTEMA.HEARTBEAT` | Padre | Responde | `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmación vida |
 | `AUDIO.REPRODUCIR_REQUEST` | Padre (al activar cada parada — inicio, avance o reanudación, vía `_hdl_NAVEGACION_CAMBIO_PARADA`) | Recibe `{ audioId, audioData:{id,title,file}, autoplay:false }`; guarda `audioData` en su caché local acotada (máx. 2 ids: parada actual + 1 anterior); carga el audio pero NO inicia reproducción automáticamente — el usuario arranca el audio con los controles del desplegable del padre. Si `audioData` falta o el id no está en caché, pide `DATOS.SOLICITAR_AUDIOS` | El acuse `{ audioId, exito, reproducido, autoplayBlocked }` (o `{ audioId, exito: false, error }` si falla); al terminar el audio, el evento `ended` del `<audio>` dispara `FIN_REPRODUCCION` | Padre (en el acuse) | Protección pasiva por parada (§16): entregar solo el audio de la parada activa, no la aventura completa |
 | `UI.ACCION_USUARIO` `{ accion:'audio_control', comando:'play'\|'pause'\|'stop'\|'replay' }` | Padre (botones del desplegable de audio; y el reenvío de la pausa que pide hijo1 al abrir un enlace externo) | Ejecuta el comando sobre el `<audio>`: play inicia reproducción, pause la pausa, stop para y resetea `currentTime=0`, replay vuelve al inicio y reproduce | Nada si el comando se ejecuta (la reproducción se refleja en `AUDIO.ESTADO_ACTUALIZADO` y `AUDIO.FIN_REPRODUCCION`); `SISTEMA.ERROR { codigo: 'AUDIO_CONTROL_FALLIDO', mensaje, comando, timestamp }` si el comando falla (`play()`/`replay()` rechazados por autoplay bloqueado, audio no encontrado o comando no soportado) — nunca se pierde en silencio (§7.4, "Controles globales de audio") | Padre | El padre centraliza el control de audio; hijo3 expone únicamente el elemento `<audio>` |
 | `CONTROL.HABILITAR` / `CONTROL.DESHABILITAR` | Padre | Habilita o deshabilita un control concreto: `retosBtn` (`disabled`, opacidad y `pointer-events`) o `progressBar` (`_seekHabilitadoPorPadre`, que `_actualizarSeekHabilitado()` combina con el modo) | (ninguna) | — | El padre decide cuándo el usuario puede abrir el reto o mover la barra de progreso |
@@ -11780,10 +11868,10 @@ Gestiona la reproducción del audio de guía de cada parada. Su interfaz son el 
 | `SISTEMA.HIJO_LISTO` | Padre | Tras `PADRE_DATOS` | Handshake |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Padre | Fase 2 protocolo modo | Sincronización |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Fase 3 protocolo modo | Sincronización |
-| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmación vida | Heartbeat |
+| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Al recibir el latido; la contesta el bus (`contestarLatido`), con `{ latido, timestamp, sano, problemas }` | Que el padre sepa que sigue vivo y entero (§2.7) |
 | `DATOS.SOLICITAR_AUDIOS { audioId }` | Padre | Cache-miss: `cargarYReproducirAudio()` no encuentra ese id en la caché local acotada | Pedir un audio concreto — el padre lo resuelve y responde con `AUDIO.REPRODUCIR_REQUEST`, no con un reenvío masivo |
 | `AUDIO.FIN_REPRODUCCION` | Padre | Al finalizar el audio (`ended` event) | Notificar al padre; si la parada tiene retos y el modo es AVENTURA, el padre enviará `RETO.HABILITAR` a hijo 4 vía `_procesarFinAudioElemento` |
-| `AUDIO.ESTADO_ACTUALIZADO` | Padre | Cuando el `<audio>` empieza a sonar (`{ audioId, estado: 'reproduciendo' }`) o se pausa (`estado: 'pausado'`), si hay un audio cargado | Que el padre sepa si suena y ajuste sus controles y recordatorios de audio |
+| `AUDIO.ESTADO_ACTUALIZADO` | Padre | Cuando el `<audio>` empieza a sonar (`{ audioId, estado: 'reproduciendo' }`) o se pausa (`estado: 'pausado'`), si hay un audio cargado; y cuando llega un audio que no había llegado (`estado: 'listo'`) | Que el padre sepa si suena y ajuste sus controles y recordatorios de audio; con `'listo'`, que olvide el fallo de ese audio y vuelva a encender su ▶ |
 | `AUDIO.ERROR` | Padre | Cuando el audio no se puede reproducir: error nativo del `<audio>` tras agotar los reintentos, o reproducción atascada (`{ audioId, error }`) | Que el padre dé el audio por no disponible y ofrezca saltarlo (§25.5f) |
 | `RETO.SOLICITAR_RETO` | Padre | Al pulsar `#retosBtn` (`{ contexto: 'manual', audioId }`) | Pedir al padre que muestre el reto de la parada actual |
 | `NAVEGACION.CAMBIO_PARADA_CONFIRMADO` | Padre | Tras procesar `NAVEGACION.CAMBIO_PARADA` (`{ paradaId, parada_id, padreId, padreid, timestamp }`) | Confirmar que conoce la parada activa |
@@ -11801,7 +11889,6 @@ Muestra el reto interactivo de cada parada. Permanece bloqueado (no interactuabl
 | `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ modo, timestamp }`; con el modo llama a `sincronizarEstadoModo(modo)` (`estado.modo.actual` y clase del body) y envía `HIJO_LISTO` con reintentos | `SISTEMA.HIJO_LISTO` | Padre | Handshake — el reto en sí llega después, parada a parada |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, aplica `modoInicial` con `sincronizarEstadoModo` y muestra la UI | (ninguna) | — | Handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Valida el modo (si es inválido, `SISTEMA.NACK`); manda `ENTENDIDO`; si no hay reto en curso (`retoActual` y `estado.retoActualId` vacíos; este último lo fija `mostrarReto()` al abrir un reto, no `NAVEGACION.CAMBIO_PARADA`), limpia el estado del reto y su interfaz (`ocultarControles`); si lo hay, no lo toca y lo avisa en el log; aplica el modo (`sincronizarEstadoModo`) y manda `EFECTUADO`. Si falla, manda `SISTEMA.ERROR { error, tipo: 'CAMBIO_MODO_FALLIDO' }` y `SISTEMA.NACK` | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Que un cambio de modo limpie el reto ya terminado; un reto en curso no se toca |
-| `SISTEMA.HEARTBEAT` | Padre | Responde | `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmación vida |
 | `RETO.MOSTRAR` | Padre (cuando el usuario solicita el reto pulsando el botón, en respuesta a `RETO.SOLICITAR_RETO`; al avanzar al siguiente reto de una cola; al recargarse hijo4, del snapshot; y si hijo4 pide un reto que no tiene, `DATOS.SOLICITAR_RETOS`) — nunca al activar la parada | Recibe `{ retoId, contexto, retosArray:[retoData], idioma }` con el objeto reto ya resuelto; toma `idioma` para sus dos textos propios; lo guarda en su caché local acotada (máx. 2 ids: parada actual + 1 anterior); renderiza pregunta y opciones — el reto queda interactivo en este punto. Si `retosArray` llega vacío y el id no está en caché, pide `DATOS.SOLICITAR_RETOS` | `RETO.MOSTRADO` | Padre | Protección pasiva por parada (§16): entregar solo el reto de la parada activa, no la aventura completa |
 | `RETO.HABILITAR` | Padre (tras `FIN_REPRODUCCION` en modo AVENTURA, solo si la parada tiene retos) | Solo con `razon: 'audio_escuchado_1vez'` o `'sin_audio'`: muestra `#botonRetos-wrapper` y habilita `#botonRetos`; con otra `razon`, nada | (ninguna) | — | El botón de retos solo se activa después de escuchar el audio completo y solo en paradas con reto |
 | `RETO.ESTADO_CASA` | Padre (en `_hdl_NAVEGACION_CAMBIO_PARADA`) | Muestra y habilita `#botonRetos` si `habilitado: true` (parada con reto); lo oculta si `habilitado: false` (tramo o parada sin reto) | (ninguna) | — | Controla la visibilidad del botón de retos en modo CASA según si el elemento actual tiene reto o no |
@@ -11820,7 +11907,7 @@ Muestra el reto interactivo de cada parada. Permanece bloqueado (no interactuabl
 | `SISTEMA.HIJO_LISTO` | Padre | Tras `PADRE_DATOS` | Handshake |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Padre | Fase 2 protocolo modo | Sincronización |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Fase 3 protocolo modo | Sincronización |
-| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmación vida | Heartbeat |
+| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Al recibir el latido; la contesta el bus (`contestarLatido`), con `{ latido, timestamp, sano, problemas }` | Que el padre sepa que sigue vivo y entero (§2.7) |
 | `DATOS.SOLICITAR_RETOS { retoId }` | Padre | Cache-miss: `mostrarReto()` no encuentra ese id en la caché local acotada | Pedir un reto concreto — el padre lo resuelve y responde con `RETO.MOSTRAR`, no con un reenvío masivo |
 | `RETO.COMPLETADO` | Padre | Al pulsar el botón verde (btnNext, o `#btn-puzzle-continuar` en un puzzle) tras responder correctamente, con acuse (`enviarMensajeConConfirmacion`) — no en el momento de responder (`_pendienteCompletado` guarda el resultado hasta ese clic) | Notificar al padre para avanzar el recorrido |
 | `RETO.OCULTAR` | Padre | Cuando el usuario cierra la ventana del reto (botón siguiente/continuar) | Pedir al padre que oculte el iframe hijo4 y el backdrop, y que rehabilite navegación/audio (`CONTROL.HABILITAR` a hijo2/hijo3); el padre responde con `RETO.LIMPIAR_ESTADO` para que este hijo limpie su propio estado |
@@ -11840,7 +11927,6 @@ Herramienta de desarrollo. El iframe arranca oculto (`display:none; visibility:h
 | `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ modo, timestamp }`; escribe el modo en el log (no sincroniza el botón GPS) y envía `HIJO_LISTO` con reintentos; si se agotan, muestra la UI como último recurso | `SISTEMA.HIJO_LISTO` | Padre | Handshake — las paradas se piden después, al recibir `PADRE_CONFIRMA_HIJO_LISTO` |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, sincroniza el botón GPS con `modoInicial`, muestra la UI y pide las paradas al padre | `NAVEGACION.SOLICITAR_DATOS_PARADAS` | Padre | Finalizar handshake y poblar la barra |
 | `SISTEMA.CAMBIO_MODO` | Padre | Valida el mensaje (sin `datos` manda `SISTEMA.ERROR`; con un modo inválido manda `SISTEMA.NACK { error, valoresValidos }`); manda `ENTENDIDO`; guarda el modo y actualiza su interfaz (`_actualizarUIParaModo`: en `casa` muestra la ventana de paradas `#paradas-window` y regenera los botones, en `aventura` la oculta, y el botón GPS pasa a OFF o a ON); en `aventura` pide las paradas al padre (forzado); manda `EFECTUADO`. Si falla, manda `SISTEMA.ERROR { error, tipo: 'CAMBIO_MODO_FALLIDO' }` | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | La lista de paradas solo se ve en CASA |
-| `SISTEMA.HEARTBEAT` | Padre | Responde | `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmación vida |
 | `NAVEGACION.RESPUESTA_DATOS_PARADAS` | Padre | Valida y transforma las paradas (`estado.aventuraParadas`) y, si el modo no es AVENTURA, renderiza los botones de parada/tramo con emoji, código corto y nombre completo (efecto marquee si el nombre no cabe); si algo falla, manda `SISTEMA.ERROR` | (ninguna) | — | Poblar la barra con los botones navegables de la aventura |
 | `NAVEGACION.CAMBIO_PARADA` | Padre (`{ paradaId, parada_id, padreId, padreid, … }`; no lo recibe si el cambio lo originó el propio hijo5) | Marca como actual el botón de esa parada o tramo (`_resaltarBotonParada`), salvo que `exito` sea `false` | (ninguna) | — | Reflejar en la barra la parada activa |
 | `NAVEGACION.CAMBIO_PARADA_CONFIRMADO` | Padre (`{ paradaId, audio, reto, … }`) | Marca como actual el botón de la parada (`_resaltarBotonParada`) y se lo quita a los demás; `audio` y `reto` solo los escribe en el log | (ninguna) | — | Confirmar visualmente la parada activa |
@@ -11855,12 +11941,12 @@ Herramienta de desarrollo. El iframe arranca oculto (`display:none; visibility:h
 | `SISTEMA.HIJO_LISTO` | Padre | Tras recibir `PADRE_DATOS` (se reenvía cada segundo, hasta 30 veces, mientras no llegue `PADRE_CONFIRMA_HIJO_LISTO`) | Handshake |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Padre | Fase 2 protocolo modo | Sincronización |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Fase 3 protocolo modo | Sincronización |
-| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmación vida; además, por su cuenta, al volver la pestaña a primer plano (`razon: 'visibilitychange'`) | Heartbeat |
+| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Al recibir el latido; la contesta el bus (`contestarLatido`), con `{ latido, timestamp, sano, problemas }` | Que el padre sepa que sigue vivo y entero (§2.7) |
 | `NAVEGACION.SOLICITAR_DATOS_PARADAS` | Padre | Al recibir `PADRE_CONFIRMA_HIJO_LISTO`, al recibir `CAMBIO_MODO` a `aventura` (forzada) y al volver la pestaña a primer plano si aún no hay botones; sin forzar, en `aventura` sin ubicación de usuario se omite | Pedir la lista completa de paradas para renderizar botones |
 | `NAVEGACION.CAMBIO_PARADA` | Padre | Al pulsar un botón de parada o tramo | Ordenar al padre que cambie la parada activa |
 | `SISTEMA.CAMBIO_MODO` | Padre | Al pulsar el botón GPS (`{ modo, timestamp, origen: 'boton-gps' }`): pide el modo contrario al actual, `aventura` si está en `casa` y `casa` si está en `aventura`; no cambia su propio estado hasta que el padre confirma el cambio | Solicitar el cambio de modo al padre |
 | `VV:PARADAS:READY` | Padre | Al terminar de generar los botones de parada (`generarBotonesParadas`; `{ count }`) | El padre inyecta estilos directamente para mantener la transparencia del iframe |
-| `SISTEMA.ERROR` | Padre | Errores propios, con `contexto`: `inicializacion-hijo5` (crítico), `click-boton-parada`, `manejarClickGPS`, `solicitarParadasDelPadre`, `NAVEGACION.RESPUESTA_DATOS_PARADAS` y `SISTEMA.HEARTBEAT`; también por datos de mensaje inválidos y por el fallo de `CAMBIO_MODO` (`tipo: 'CAMBIO_MODO_FALLIDO'`) | Avisar al padre de un error propio (§10.16) |
+| `SISTEMA.ERROR` | Padre | Errores propios, con `contexto`: `inicializacion-hijo5` (crítico), `click-boton-parada`, `manejarClickGPS`, `solicitarParadasDelPadre` y `NAVEGACION.RESPUESTA_DATOS_PARADAS`; también por datos de mensaje inválidos y por el fallo de `CAMBIO_MODO` (`tipo: 'CAMBIO_MODO_FALLIDO'`) | Avisar al padre de un error propio (§10.16) |
 | `SISTEMA.NACK` | Padre | Cuando `SISTEMA.CAMBIO_MODO` trae un modo inválido (`{ error, valoresValidos }`) | Rechazar el mensaje (§10.11) |
 
 ---
@@ -11874,7 +11960,6 @@ Panel FAQ de acordeón de dos niveles. No tiene lógica de aventura: salvo el ha
 | `SISTEMA.PADRE_DATOS` | Padre | Mezcla `datos` en `estadoPadre` (idioma, aventura, parada actual y estado del rescate); reconstruye el acordeón con el idioma recibido (los textos salen de `js/traducciones-ui.js`) y arranca la secuencia de `HIJO_LISTO` (una vez: cada segundo, hasta 30 veces, mientras no llegue la confirmación) | `SISTEMA.HIJO_LISTO` | Padre | Renderizar el FAQ en el idioma correcto |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO` | (ninguna) | — | Handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Envía `CAMBIO_MODO_ENTENDIDO` y `CAMBIO_MODO_EFECTUADO` al padre (igual que los demás hijos). El padre gestiona la visibilidad directamente via `display:none/block`, pero hijo6 debe participar en el protocolo para no causar timeouts de 15s en cada transición de modo. | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Participar en el protocolo de modo; sin respuesta el padre espera 15s antes de continuar |
-| `SISTEMA.HEARTBEAT` | Padre | Responde con `{ timestamp, estado: 'activo' o 'inicializando' }` | `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmación vida |
 | `CHAT.ESTADO_PADRE` | Padre (al abrir el asistente, ya listo) | Mezcla los datos en `estadoPadre` y reconstruye el acordeón con el idioma que trae (el padre lo manda siempre) | (ninguna) | — | Refrescar idioma sin recargar el iframe; de lo demás, `rescate` decide la pregunta del atasco, y `aventura` y `paradaActualNombre` son el contexto del buzón de sugerencias |
 | `SELECCION.VIDEO_INTRO_TERMINADO` | video-intro (el vídeo de introducción de su modal, que hijo6 registra al crearlo) | Cierra el modal (`cerrarModal`: da de baja el iframe `video-intro` y vacía el contenido) y devuelve `true` | (ninguna) | — | Cerrar el modal cuando termina el vídeo |
 | `UI.CERRAR_CAPA` | Padre (botón atrás, con el modal interno abierto y encima de todo) | Lo registra `js/capa-con-atras.js`: cierra el modal con `cerrarModal()` y devuelve `true` | `UI.CAPA_ABIERTA { abierta: false }` (lo manda el propio cierre) | Padre | Que «atrás» cierre el modal antes que el asistente (§34.3) |
@@ -11888,7 +11973,7 @@ Panel FAQ de acordeón de dos niveles. No tiene lógica de aventura: salvo el ha
 | `UI.CAPA_ABIERTA` | Padre | Al arrancar (`{ abierta: false }`) y cada vez que el modal interno se abre o se cierra (`{ abierta }`) | Que el padre sepa si el botón atrás tiene que cerrar el modal |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Padre | Fase 2 protocolo modo | Sincronización |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Fase 3 protocolo modo | Sincronización |
-| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Confirmación vida | Heartbeat |
+| `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Al recibir el latido; la contesta el bus (`contestarLatido`), con `{ latido, timestamp, sano, problemas }` | Que el padre sepa que sigue vivo y entero (§2.7) |
 | `CHAT.CERRAR` | Padre | Al pulsar el botón ✕ del panel | Ordenar al padre que oculte el panel de soporte |
 | `CHAT.RESCATE_SOLICITADO` | Padre | Al pulsar el botón de rescate que aparece al final de la respuesta sobre quedarse atascado, si el padre dice que se puede o que se agotaron (`pedirRescate`: con acuse, plazo `ajustarTimeoutPorConexion(5000)`, `datos: {}`) | Pedir al padre un rescate; el padre decide y enseña las pantallas (§25.19) |
 
@@ -12056,7 +12141,6 @@ recargarIframe(registro)             [js/mensajeria.js]
   ↓ llama globalThis._vv_beforeHijoReload(id)
       → toma snapshot de _snapshotRecuperacion + paradaActual
       → guarda en _reloadsPendientes[id]
-      → si navigator.onLine === false: showInternetOverlay({ forzar: true })
   ↓ registro.elemento.src = registro.elemento.src (reload)
 
 ... el iframe se recarga y hace handshake normal ...
@@ -12174,7 +12258,7 @@ El hijo 6 sigue el mismo protocolo de arranque que los demás hijos:
 | Hijo → Padre | `CHAT.RESCATE_SOLICITADO` | Al pulsar el botón de rescate de la pregunta del atasco, con acuse (§25.19) |
 | Hijo → Padre | `UI.CAPA_ABIERTA` | Al abrir y cerrar su modal interno (`js/capa-con-atras.js`, §34.3) |
 | Padre → Hijo | `UI.CERRAR_CAPA` | El botón atrás del dispositivo cierra el modal interno |
-| Padre ↔ Hijo | `SISTEMA.CAMBIO_MODO` → `CAMBIO_MODO_ENTENDIDO` + `CAMBIO_MODO_EFECTUADO`, `SISTEMA.HEARTBEAT` → `HEARTBEAT_RESPONSE` | Protocolo, como los demás hijos |
+| Padre ↔ Hijo | `SISTEMA.CAMBIO_MODO` → `CAMBIO_MODO_ENTENDIDO` + `CAMBIO_MODO_EFECTUADO`, `SISTEMA.HEARTBEAT` → `HEARTBEAT_RESPONSE` | Protocolo, como los demás hijos; el latido lo contesta su bus (§2.7) |
 
 Al recibir `CHAT.ESTADO_PADRE` o `SISTEMA.PADRE_DATOS`, el hijo actualiza `estadoPadre` y reconstruye el acordeón completo, con el idioma y el estado del rescate recibidos. Los otros dos campos de `estadoPadre`, `aventura` y `paradaActualNombre`, no afectan al contenido del FAQ: son el contexto que se adjunta al enviar el buzón de sugerencias (ver §7.7).
 
@@ -12365,12 +12449,11 @@ De ahí que las dos operaciones que un chat conversacional sí necesitaría — 
 
 ### 28.2 Qué limpia cada `pagehide`, y qué no hace falta limpiar
 
-Solo dos hijos registran `pagehide`, y ninguno limpia un listener registry:
+Solo un hijo registra `pagehide`, y no limpia nada:
 
-- **`coordenadas-hijo2.html`**: pone `estadoComponente.inicializado = false` — un flag diagnóstico: su único lector es el payload de su `HEARTBEAT_RESPONSE` (`estado: 'activo'` o `'inicializando'`), que nadie usa para decidir nada.
 - **`audio-hijo3.html`**: solo deja constancia en el log (`logger.info(...)`), sin tocar ningún estado.
 
-El resto de frames (`extrainfo-hijo1.html`, `retos-hijo4.html`, `boton-casa-hijo5.html`, `chat-hijo6.html`, `En-busca-del-tesoro.html`, `mapa-completo.html`, `puzzle.html` y `video-intro.html`) no registran `pagehide` en absoluto — no tienen nada que limpiar: el único listener del bus se destruye con el propio documento cuando el iframe se descarga, y no hay temporizadores ni estado propio que sobreviva a eso.
+El resto de frames (`extrainfo-hijo1.html`, `coordenadas-hijo2.html`, `retos-hijo4.html`, `boton-casa-hijo5.html`, `chat-hijo6.html`, `En-busca-del-tesoro.html`, `mapa-completo.html`, `puzzle.html` y `video-intro.html`) no registran `pagehide` en absoluto — no tienen nada que limpiar: el único listener del bus se destruye con el propio documento cuando el iframe se descarga, y no hay temporizadores ni estado propio que sobreviva a eso.
 
 ### 28.3 El cleanup real vive en el padre y en dos módulos que comparten su ventana
 
@@ -12382,11 +12465,11 @@ if (evento?.persisted === true) {
     logger.info('pagehide con persisted: la página se guarda en la caché de atrás, NO se limpia nada');
     return;
 }
-// Cierre real: quita los iframes, limpia los temporizadores de overlay GPS y de
-// recordatorio de rescate, y vacía __CONTROLADOR_REGISTRADOS.
+// Cierre real: quita los iframes, para el barrido del recordatorio de rescate y la cuenta
+// atrás de los dos avisos con imagen, y vacía __CONTROLADOR_REGISTRADOS.
 ```
 
-- **`codigo-padre.html`** (`_limpiarPagehide`): en un cierre real, quita todos los `<iframe>` del DOM, limpia los temporizadores de overlay GPS y de recordatorio de rescate, y vacía `__CONTROLADOR_REGISTRADOS`. No detiene el latido: el navegador destruye la página con sus temporizadores.
+- **`codigo-padre.html`** (`_limpiarPagehide`): en un cierre real, quita todos los `<iframe>` del DOM, para el barrido del recordatorio de rescate (`__VV_PENDING_CLEANUP`) y la cuenta atrás de los dos avisos con imagen (`avisoConImagen.pararCuentaAtras`, §31.0), y vacía `__CONTROLADOR_REGISTRADOS`. No detiene el latido: el navegador destruye la página con sus temporizadores.
 - **`js/app.js`** y **`js/funciones-mapa.js`**: cada uno registra su propio `pagehide` en la misma ventana del padre (no en un iframe), con la misma guarda `persisted`. En un cierre real, limpian sus propios globales (`globalThis.estado`, `globalThis.funcionesMapa`); la guarda evita que un viaje a la bfcache los borre igual que un cierre real y deje el mapa destruido al volver atrás.
 
 ### 28.4 Cleanup del padre: por qué no hace falta un barrido periódico
@@ -12397,13 +12480,12 @@ El padre no tiene un barrido periódico de controladores. No hace falta: cada do
 
 | Archivo | `pagehide` propio | Qué limpia |
 |---------|----------|-------------|
-| `codigo-padre.html` | ✓ (`_limpiarPagehide`) | Iframes, temporizadores de overlay y de recordatorio de rescate, `__CONTROLADOR_REGISTRADOS` — con guarda `persisted` |
+| `codigo-padre.html` | ✓ (`_limpiarPagehide`) | Iframes, el barrido del recordatorio de rescate, la cuenta atrás de los avisos con imagen, `__CONTROLADOR_REGISTRADOS` — con guarda `persisted` |
 | `js/app.js` | ✓ | `globalThis.estado` — con guarda `persisted` |
 | `js/funciones-mapa.js` | ✓ | `globalThis.funcionesMapa` — con guarda `persisted` |
-| `coordenadas-hijo2.html` | ✓ | Un flag diagnóstico (solo lo lee su `HEARTBEAT_RESPONSE`) — sin guarda `persisted`, pero sin efecto funcional |
 | `audio-hijo3.html` | ✓ | Nada (solo log) |
 | `js/reciclaje-digital.js` | ✓, solo mientras la red de abandono está armada (§25.13) | No limpia: es uno de los tres disparadores de esa red, que ejecuta la limpieza total y se desarma |
-| `extrainfo-hijo1.html`, `retos-hijo4.html`, `boton-casa-hijo5.html`, `chat-hijo6.html`, `En-busca-del-tesoro.html`, `mapa-completo.html`, `puzzle.html`, `video-intro.html` | — | Nada que limpiar: sin `pagehide` propio |
+| `extrainfo-hijo1.html`, `coordenadas-hijo2.html`, `retos-hijo4.html`, `boton-casa-hijo5.html`, `chat-hijo6.html`, `En-busca-del-tesoro.html`, `mapa-completo.html`, `puzzle.html`, `video-intro.html` | — | Nada que limpiar: sin `pagehide` propio |
 
 ---
 
@@ -12564,7 +12646,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-1d0183d5209d';
+const CACHE_VERSION = 'v-37d4e8487906';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -12600,35 +12682,79 @@ Esta sección documenta el comportamiento de la aplicación ante fallos que pued
 
 ---
 
-### 31.1 Sin internet
+### 31.0 Los avisos con imagen (`avisoConImagen`)
 
-**Qué ocurre:** el dispositivo pierde la conexión a internet durante la aventura. Se detecta de tres formas complementarias: al instante, vía el evento `offline` del navegador (`globalThis.addEventListener('offline', showInternetOverlay)`, registrado incondicionalmente — `showInternetOverlay()` ya filtra por modo AVENTURA internamente); y de forma reactiva, como red de seguridad, cuando una petición real (p. ej. un audio) falla con `!navigator.onLine` — por si `offline` no llegara a dispararse en algún dispositivo; y por el supervisor de hijos (§2.7), que al recargar un hijo con `navigator.onLine === false` pide el overlay con `showInternetOverlay({ forzar: true })`, lo que salta el filtro de modo AVENTURA: así sale también al arrancar, con la aplicación aún sin modo decidido, cuando un hijo —típicamente la pantalla de selección— no llega a cargar.
+Los avisos a pantalla completa con imagen del padre son un solo componente, `globalThis.avisoConImagen`, en un script clásico del `<head>` de `codigo-padre.html` (detrás de `js/proteccion.js`): existe aunque los módulos del padre no lleguen, y lo usa también su vigilante del arranque (§2.7c). Hay dos avisos, cada uno con sus ids:
 
-**Qué ve el usuario:** overlay a pantalla completa con `imagen-no-internet.png` (el `<img>` se crea, y la imagen se pide, la primera vez que se enseña el overlay; la imagen está en la precarga del service worker, `APP_SHELL`, así que llega aunque no haya red: spec 151, SW-2). En la parte inferior centrada, botón de reintento sin texto: 🌐🔄. Botón de cierre ✗ (`.btn-cerrar-overlay`, mismo patrón visual que el resto de overlays de la app) en la esquina superior derecha — cerrarlo manualmente no soluciona la falta de conexión, solo oculta el aviso; si la conexión sigue caída, el overlay puede volver a aparecer en el siguiente fallo de red.
+| Aviso | Lo enseña | Ids | `z-index` |
+|---|---|---|---|
+| `'gps'` | sin señal o sin permiso del GPS (§31.2, §31.3) | `#gps-signal-overlay`, `#gps-signal-img`, `#gps-signal-detalle`, `#gps-signal-countdown`, `#gps-signal-action` | 1000041 |
+| `'descarga'` | lo que no llega (§31.1) y el arranque del padre (§2.7c) | `#internet-overlay`, `#internet-overlay-img`, `#internet-overlay-detalle`, `#internet-overlay-countdown`, `#internet-action` | 1000042 |
 
-**Comportamiento del botón:**
+Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación/`): `'gps'`, `imagen-no-gps.png`; `'sin-red'`, `imagen-no-internet.png`; `'servidor'`, `foto-no-servidor.png`. Las tres están en `APP_SHELL`: los avisos salen justo cuando no hay red (spec 151, SW-2).
 
-1. El usuario pulsa 🌐🔄
-2. El botón se deshabilita inmediatamente
-3. Aparece un contador descendente de 15 segundos (cifra pura, sin texto)
-4. No se reintenta ninguna petición: si en ese momento ya hay red (`navigator.onLine`), el overlay se cierra al pulsar; si no, lo cierra el evento `online` en cuanto vuelve
-5. Si la conexión vuelve → el overlay desaparece solo, el botón no importa
-6. Si los 15 segundos expiran sin conexión → el botón se habilita de nuevo para que el usuario pueda reintentar manualmente
+**Cómo es:** el aviso (`.aviso-imagen`) ocupa la pantalla entera, con el fondo transparente; dentro, el marco (`.aviso-imagen-marco`, color `#fff8e7`, 80vw × 80vh, y 90vw × 55vh por debajo de 600 px de ancho) lleva la imagen (`position:absolute`, cubre el marco, `object-fit:contain`, `z-index` 1000), la línea de arriba (`.aviso-imagen-detalle`: el número de la respuesta del servidor, o el diagnóstico del GPS; vacía, no se ve; `z-index` 1015), la cuenta atrás (`.vv-overlay-countdown`), el botón de reintento abajo en el centro (`.aviso-imagen-boton`, sin texto, `z-index` 1020) y la ✗ (`.btn-cerrar-overlay`). Cada aviso se construye la primera vez que se enseña.
+
+**Su API:** `mostrar(tipo, { imagen, detalle, boton, etiqueta, alPulsar, alCerrar })` lo enseña con la imagen, la línea de arriba, el contenido del botón con su etiqueta, y lo que hacen el botón (`alPulsar`) y la ✗ (`alCerrar`, después de quitarlo); `ocultar(tipo)`; `visible(tipo)`; `empezarCuentaAtras(tipo, segundos = 15)` apaga el botón y enseña la cuenta atrás (un reintento no se pide dos veces a la vez), y `pararCuentaAtras(tipo)` lo vuelve a encender. Quitar el aviso para su cuenta atrás.
+
+---
+
+### 31.1 Lo que no llega: sin red o el servidor
+
+**Qué ocurre:** algo que el usuario ha pedido —un reto, un texto, una foto, un audio, un vídeo, lo de una pantalla de la selección— no llega: no hay red, o el servidor contesta con un error. Vale en AVENTURA y en la selección, antes de que haya modo; en CASA, el aviso no sale.
+
+**La lista de lo que falta, en el bus de cada frame** (`js/mensajeria.js`, «LO QUE FALTA»):
+
+- `conseguir(id, pedir, { alLlegarTarde })` pide algo como lo que pide el usuario. La petición la lleva `_pedirLoQueFalta`: lo que está en marcha vive en `_enMarcha`, y lo que se rindió, en `_pendientes`. `pedir()` hace la petición entera, con `pedirConReintentos` debajo (§16.1b): el plazo y los reintentos son suyos. Una sola petición en marcha por `id`: pedir lo que ya se está pidiendo devuelve la misma promesa, sin otra petición. Con el primer intento fallido de lo que pide el usuario en ese frame (cada uno lo avisa `pedirConReintentos` por `escucharIntentosFallidos`), lo que está en marcha entra en la lista; si llega, sale. Si `pedir()` se rinde, queda apuntado para volver a pedirse y la promesa rechaza con el error, para que quien llama deje la pantalla esperando. Lo que llega cuando lo vuelve a pedir el bus, y nadie espera su promesa, se entrega a `alLlegarTarde(resultado)`.
+- `apuntarFalta(id, { reintentar, error })` y `quitarFalta(id)`: lo que no se pide con `conseguir` (una foto, un audio, un vídeo, que su elemento reintenta a su manera). Se apunta con su primer fallo y con lo que hay que hacer para volver a pedirlo, y se quita al llegar.
+- `estadoDe(id)`: `'pidiendo'` mientras se pide (también lo que se rindió y se está volviendo a pedir), `'falta'` si se rindió o está apuntado, y `null` si no falta.
+- `loQueFalta()`: `[{ id, clase, numero, desde }]`, lo de este frame y lo de sus iframes, estos con el nombre del iframe delante (`seleccion/P8-Aventura1-es`, `seleccion/video-intro/textos-jaime`). Lo que se rindió y se está volviendo a pedir sale una vez, con su fallo más reciente.
+- **La clase y el número** de cada fallo (`_falloDe`) salen de `clasificarFallo` (`js/utils.js`, §16.1b): `sin-red` —nadie contesta, el teléfono dice que no tiene red, un 408, o la respuesta que se inventa el service worker sin red— o `servidor` —un 5xx, un 429, un 4xx, o lo que llega roto—, con el número de la respuesta cuando lo hay. Si nadie contesta y el teléfono dice que tiene red, se pregunta a nuestra web (`clasificarFalloConSonda`, por `version.json`): si contesta, lo que no contesta es el servidor, y la clase se corrige al llegar la respuesta. Una foto, un audio o un vídeo no dicen el número de su respuesta: lo averigua una petición `HEAD` a la misma dirección (`errorDeUnFichero`).
+
+**Sube y baja por el bus.** Cada frame manda su lista entera, con las de sus iframes, a la ventana de arriba cada vez que cambia (`_cambioEnLoQueFalta`, con `SISTEMA.LO_QUE_FALTA { faltan }`); la de un iframe que se recarga o se da de baja deja de contar. El 🌐🔄 del aviso pide volver a pedirlo todo, y la petición baja hasta los nietos (`SISTEMA.VOLVER_A_PEDIR`). Los dos tipos los atiende el bus, sin handler: registrar uno es un error ruidoso (§10.24).
+
+**Se vuelve a pedir** lo que se rindió: con el 🌐🔄, en todos los frames; al volver la red (`online`), cada frame lo suyo; y mientras falte algo, cada frame lo suyo con el ritmo de la gracia de arranque (`_rondaDeReintentos`, con `graciaDeArranque`: 30 s, 60 s, 120 s, 120 s…). Lo que ya se está pidiendo no se pide otra vez.
+
+**Lo de fondo no entra.** Lo que se adelanta antes de que el usuario lo pida (`pedirConReintentos(…, { deFondo: true })`: los textos de la demo al elegir idioma; y la precarga de la foto y del vídeo del elemento, que no pasan por la lista) no marca nada ni enseña el aviso. Si el usuario pide lo que no llegó, se pide con la regla de siempre.
+
+**Qué ve el usuario:** el aviso con imagen `'descarga'` (§31.0), encima de todo, con la clase del fallo más reciente: sin red, `imagen-no-internet.png`; el servidor, `foto-no-servidor.png`, con el número de su respuesta en la línea de arriba. Abajo, el botón 🌐🔄; arriba a la derecha, la ✗. Sale con el primer intento fallido de lo que el usuario ha pedido, y se quita cuando llega todo. Lo enseña `actualizarAvisoDeLoQueFalta(faltan)` (Script 1 de `codigo-padre.html`), que el bus llama con la lista entera cada vez que cambia (`alCambiarLoQueFalta`). La consola dice cuándo sale: `[PADRE][LO_QUE_FALTA] Aviso de lo que no llega (<clase> <número>): <ids>`.
+
+**El botón 🌐🔄:**
+
+1. Se apaga y enseña una cuenta atrás de 15 s (cifra pura, sin texto).
+2. Vuelve a pedir todo lo que se rindió, en todos los frames (`volverAPedirTodo()`, y `SISTEMA.VOLVER_A_PEDIR` hacia abajo).
+3. Lo que llega sale de la lista; con la lista vacía, el aviso se quita.
+4. Pasados los 15 s, el botón se enciende otra vez.
+
+**La ✗** quita el aviso, y lo que falta se sigue pidiendo (la vuelta de la red, el ritmo lento). El aviso no vuelve a salir por lo que había al cerrarlo, aunque vuelva a fallar; sí por algo nuevo (`_faltasCerradas`: lo que había al cerrarlo; cada cosa sale del conjunto cuando deja de faltar).
+
+**Cuándo no sale:** en CASA (el cambio de modo lo vuelve a mirar: `_hdl_SISTEMA_CAMBIO_MODO` llama a `actualizarAvisoDeLoQueFalta()`); con el evento `offline` solo, porque el aviso lo enseña lo que no llega y no lo que dice el teléfono; con la recarga de un hijo (§2.7); y mientras el vigilante del arranque del padre enseña el suyo (§2.7c), que al quitarlo le devuelve el aviso.
+
+**Lo que hace cada pantalla mientras le falta lo que pide.** No enseña ningún mensaje que no sea (ni un error en español, ni «no disponible» de algo que existe), no deja seguir, y se rellena al llegar:
+
+| Lo que se pide | Mientras no llega | Al llegar |
+|---|---|---|
+| El reto (el botón de retos de hijo3, §13) | la ventana del reto no se abre y el botón de retos está apagado | el botón se enciende; la ventana se abre al pulsarlo, sin pedirlo otra vez |
+| El texto de la ventana de la imagen (§25.18) | la ventana no se abre, y hijo2 suelta su botón | la ventana se abre con la pulsación siguiente |
+| Una foto de la galería (§25.18) | la escalera sigue con sus escalones; si se rinde, el hueco transparente | la foto |
+| El audio del elemento (hijo3, §7.4) | al rendirse hijo3, el padre da el audio por no disponible y apaga su ▶ (el botón de saltar sigue) | sale de la lista, hijo3 se lo dice al padre (`AUDIO.ESTADO_ACTUALIZADO` con `estado: 'listo'`) y el padre vuelve a encender su ▶; no suena solo |
+| El vídeo de la ventana del vídeo (§15) | el reproductor, con los reintentos de `reproducirVideoConBuffer` | el vídeo |
+| Lo de cada pantalla de la selección (§7.1) | el logo girando, sin dejar seguir | la pantalla se rellena; P9 se confirma otra vez |
+| Las ventanas de texto del asistente (§7.7) | la ventana no se abre | se abre con la pulsación siguiente |
+| Los textos de Jaime (el vídeo de introducción) | el vídeo no empieza | el vídeo empieza |
+| La imagen del puzzle (§7.8) | el puzzle no se monta, sin texto de error | el puzzle |
 
 **Qué sigue funcionando:**
 
-- `postMessage` entre iframes (es local al browser, no necesita internet)
-- Audio ya en reproducción (si el MP3 estaba buffereado)
+- `postMessage` entre iframes (es local al navegador, no necesita internet)
+- Audio ya en reproducción (si el MP3 estaba en el búfer)
 - Los retos de la aventura en su idioma, desde que se pide el primero: `cargarRetos()` los guarda en `dataCache` (`js/data-loader.js`), y el service worker guarda la copia del módulo de retos (§19)
 - GPS y cálculo de posición (independiente de internet)
 - La recarga de la app o de un hijo: el service worker sirve su copia guardada, y si no la tiene, la página «sin internet» (§19)
 
-**Qué queda bloqueado:**
+**Qué queda esperando:** lo que aún no se ha descargado (un audio, una foto, un texto, un reto que no se ha pedido antes) y cualquier llamada a la API del backend. Un audio que no llega no deja la parada bloqueada: hijo3 reintenta y, si se rinde, el padre ofrece saltarlo (§31.7, §25.5f).
 
-- La carga de un audio que aún no se ha descargado: los audios no pasan por la caché del service worker (§19) → `FIN_REPRODUCCION` nunca llega — no deja la parada bloqueada indefinidamente: hijo3 reintenta el audio y, si sigue sin poder, el padre ofrece saltarlo (ver §31.7, §25.5f)
-- Cualquier llamada a la API del backend
-
-**Estado de implementación:** ✅ implementado. El overlay se muestra vía `showInternetOverlay({ forzar = false })` / se oculta vía `hideInternetOverlay()` en `codigo-padre.html` (sin `forzar` solo actúa en modo AVENTURA); se autooculta además con el evento `online` del navegador sin necesidad de que el usuario pulse nada.
+**Estado de implementación:** ✅ implementado. Lo fijan los specs 191 (el mecanismo), 192 (el reto), 193 (el audio), 194 (la foto, el vídeo y el texto de la ventana de la imagen), 195 (la selección) y 196 (el asistente, el vídeo de introducción y el puzzle), y RC-6 del 80 (el evento `offline` y la recarga de un hijo no lo enseñan).
 
 ---
 
@@ -12695,7 +12821,7 @@ No hay countdown ni reintento automático por tiempo — es una decisión del us
 
 **Sin el permiso la aventura no puede continuar** — el GPS es imprescindible para validar llegadas a paradas y tramos. El overlay permanece hasta que el usuario concede el permiso.
 
-**Estado de implementación:** ✅ implementado. El overlay se muestra vía `showGpsSignalOverlay(1)` con botón 🛰️→🌐→⚙️ desde `_watchPositionError`; la vigilancia del permiso y el botón, en `showGpsSignalOverlay` y `_ensureGpsSignalOverlay`.
+**Estado de implementación:** ✅ implementado. El overlay se muestra vía `showGpsSignalOverlay(1)` con botón 🛰️→🌐→⚙️ desde `_watchPositionError`; la vigilancia del permiso, en `showGpsSignalOverlay`, y lo que hace el botón, en `_reintentarDesdeElAvisoGps`. El aviso es el común (§31.0).
 
 **Mismo lenguaje visual antes de empezar la aventura (P14):** `En-busca-del-tesoro.html` reutiliza la misma imagen (`imagen-no-gps.png`) y el mismo emoji (`🛰️→🌐→⚙️`) en `#gps-denegado-p14` cuando `_irANormativa()` detecta `navigator.permissions.query({name:'geolocation'})` en estado `denied` — ver §7.1, tabla de 18 pantallas (fila P14). A diferencia de este overlay del padre, en P14 no hay countdown ni botón propio: es un bloque estático sin texto que se oculta/muestra junto al botón `#btn-iniciar-aventura` ya existente; el usuario corrige el permiso y vuelve a pulsar la misma flecha.
 
@@ -12833,7 +12959,7 @@ En los tres casos el resultado es el mismo: la parada no queda bloqueada, y todo
 
 | # | Problema | Imagen | Detectado por | Estado |
 |---|---|---|---|---|
-| 31.1 | Sin internet | `imagen-no-internet.png` | `offline` (AVENTURA), `AUDIO.ERROR` + `!navigator.onLine` y la recarga de un hijo sin red (`{ forzar: true }`) → `showInternetOverlay()` | ⚠️ parcial — overlay implementado; recuperación auto via evento `online` ✅ |
+| 31.1 | Lo que no llega: sin red o el servidor | `imagen-no-internet.png` o `foto-no-servidor.png` con el número | el primer intento fallido de lo que el usuario ha pedido, en cualquier frame → la lista de lo que falta del bus → `actualizarAvisoDeLoQueFalta()` | ✅ implementado |
 | 31.2 | GPS sin señal (codes 2/3) | `imagen-no-gps.png` | `_watchPositionError` → `showGpsSignalOverlay(code)` | ✅ implementado |
 | 31.3 | GPS sin permiso (code 1) | `imagen-no-gps.png` | `_watchPositionError` → `showGpsSignalOverlay(1)` (botón 🛰️→🌐→⚙️) | ✅ implementado |
 | 31.4a | Fuera de rango: rango real-50m (gracia 7 min) | `foto-rango-fuera.png` | `verificarDistanciaYActualizarBotones` en hijo2 → `GPS.RESTRINGIDO` → padre | ✅ implementado |
@@ -12858,7 +12984,7 @@ Este subsección recoge los comportamientos diferenciados por plataforma que pue
 
 Cuando el usuario deniega el permiso de GPS en iOS, la app no puede volver a solicitarlo desde JavaScript: el usuario lo cambia en Ajustes. La pantalla de GPS denegado hace lo mismo que en el resto de teléfonos: escucha el cambio de permiso (`navigator.permissions`) y reactiva el GPS sola en cuanto pasa a `granted`, y su botón 🛰️→🌐→⚙️ llama a `activarGPS()`. Si Safari no avisa del cambio, al volver de Ajustes el usuario pulsa el botón. Si el usuario concedió el permiso, el overlay desaparece con la primera posición; si no, reaparece.
 
-**Código relevante:** `_ensureGpsSignalOverlay()` en `codigo-padre.html`, en el handler del botón de reintento para `errCode === 1`.
+**Código relevante:** `_reintentarDesdeElAvisoGps(errorCode)` en `codigo-padre.html` (Script 1), lo que hace el botón del aviso del GPS: con `errorCode === 1`, `activarGPS()`.
 
 **Por qué `navigator.permissions.query` no funciona en iOS:** en iOS Safari, esta API devuelve `'prompt'` aunque el permiso haya sido denegado definitivamente. No se puede usar para distinguir estado "denegado" de "pendiente de decisión". La única forma de detectarlo es intentar `getCurrentPosition()` y observar el código de error devuelto.
 
@@ -12928,8 +13054,8 @@ function _limpiarPagehide(evento) {
         logger.info('pagehide con persisted: la pagina se guarda en la cache de atras, NO se limpia nada');
         return;
     }
-    // cierre real: retira iframes, limpia los temporizadores de overlay y de recordatorio de rescate,
-    // y solo AQUÍ vacía __CONTROLADOR_REGISTRADOS
+    // cierre real: retira iframes, para el barrido del recordatorio de rescate y la cuenta atrás
+    // de los avisos con imagen, y solo AQUÍ vacía __CONTROLADOR_REGISTRADOS
 }
 globalThis.addEventListener('pagehide', _limpiarPagehide);
 ```
@@ -12938,14 +13064,10 @@ globalThis.addEventListener('pagehide', _limpiarPagehide);
 del padre, con la misma guarda `persisted` (cubierto por `tests/e2e/108-app-funciones-mapa-persisted.spec.js`)
 — las tres limpiezas del padre conviven, cada una revisando el campo antes de tocar nada.
 
-**De los 6 hijos, solo dos registran su propio `pagehide`, y ninguno limpia mensajería:**
-`coordenadas-hijo2.html` pone `estadoComponente.inicializado = false` (un campo puramente
-diagnóstico: su único lector es el payload de `HEARTBEAT_RESPONSE`, que nadie usa para decidir
-nada) sin mirar `persisted` — una vuelta desde la caché de atrás le hace reportar "inicializando"
-en vez de "activo" en ese diagnóstico, sin ningún efecto funcional; `audio-hijo3.html` solo
-escribe un log y no toca nada. hijo1, hijo4, hijo5 y hijo6 no registran `pagehide` en absoluto.
-Ninguno de los seis necesita limpiar handlers de mensajería al salir: el bus no deja huérfanos
-que limpiar.
+**De los 6 hijos, solo uno registra su propio `pagehide`, y no limpia mensajería:**
+`audio-hijo3.html` solo escribe un log y no toca nada. hijo1, hijo2, hijo4, hijo5 y hijo6 no
+registran `pagehide` en absoluto. Ninguno de los seis necesita limpiar handlers de mensajería al
+salir: el bus no deja huérfanos que limpiar.
 
 Para el estado por archivo, ver §28.5.
 
@@ -13535,7 +13657,7 @@ Las estructuras de datos de las aventuras tienen formas distintas según el tipo
 
 1. Traza cada punto en el codebase donde se accede a estas estructuras. Verifica que el acceso usa la forma correcta (sin clave idioma para TEXTOS, con clave para AUDIOS/RETOS).
 2. Verifica que `cargarTextos(aventura, idioma)` ensambla correctamente: `id` y `title` provienen de `AUDIOS_AVENTURAS`; `content` proviene del mapa de párrafos JSON cargado por `cargarMapaParrafos(idioma)`.
-3. Verifica que `cargarMapaParrafos(idioma)` **no cachea fallos** — si se cachea un resultado vacío, todos los textos del idioma quedan bloqueados en esa sesión sin posibilidad de reintento. Adicionalmente, el try-catch engloba la línea de confirmación de éxito: si esa línea lanza (p.ej. llamando a `.log()` que no existe en el logger público), el catch convierte el fetch exitoso en `{}` silenciosamente. Verificar que el log de éxito usa solo `.info()`, `.warn()`, `.error()` o `.debug()`.
+3. Verifica que `cargarMapaParrafos(idioma)` **no guarda los fallos**: si los párrafos no llegan, lanza sin tocar `parrafosCache`, y `cargarTextos` lanza sin tocar `dataCache` — un resultado vacío guardado dejaría todos los textos del idioma bloqueados en esa sesión sin posibilidad de reintento. Verificar también que su log de confirmación usa solo `.info()`, `.warn()`, `.error()` o `.debug()`: un método que no existe lanzaría después de llegar el mapa.
 4. Verifica que `AUDIOS_AVENTURAS[aventura][idioma]` y `TEXTOS_AVENTURAS[aventura]` tienen el mismo número de entradas por aventura — cada parada debe tener audio y texto.
 
 ---
@@ -14267,130 +14389,133 @@ Los 6 hijos y `En-busca-del-tesoro.html` nunca comparten `globalThis` con el pad
 
 ### 37.2 `globalThis` compartido entre bloques `<script>` inline (todos los archivos)
 
-Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **117 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
+Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **120 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
 
 <details>
-<summary><code>codigo-padre.html</code> — 98 identificadores cruzados, de 143 expuestos (19 bloques &lt;script&gt; inline: 5 módulo + 14 clásicos) — clic para desplegar</summary>
+<summary><code>codigo-padre.html</code> — 100 identificadores cruzados, de 145 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
-| `__setRealActivarGPS` | clásico 3 (L82) | módulo 1 | función/objeto |
-| `activarGPS` | clásico 3 (L72) | módulo 1, módulo 2 | función/objeto |
-| `idiomaDeLaInterfaz` | clásico 5 (L107) | módulo 1, clásico 13 | función/objeto |
-| `handleIframeError` | clásico 6 (L115) | clásico 9 | función/objeto |
-| `handleIframeLoad` | clásico 6 (L184) | clásico 9 | función/objeto |
-| `actualizarVisibilidadSelectorMapa` | clásico 7 (L1391) | clásico 8, módulo 1, módulo 2, módulo 3 | función/objeto |
-| `cerrarChatSoporte` | clásico 7 (L1508) | módulo 1, módulo 2 | función/objeto |
-| `construirEstadoChat` | clásico 7 (L1511) | módulo 1 | función/objeto |
-| `mostrarIframeOverlay` | clásico 8 (L2094) | módulo 2 | función/objeto |
-| `mostrarImagenOverlay` | clásico 8 (L1602) | módulo 1, módulo 2 | función/objeto |
-| `mostrarVideoOverlay` | clásico 8 (L1945) | módulo 1 | función/objeto |
-| `rotationSuppressed` | clásico 8 (L1642) | módulo 1, módulo 2 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3647) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5034) | clásico 12 | estado |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5518) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3631) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3630) | módulo 2 | función/objeto |
-| `__VV_GPS_SIGNAL_TIMER` | módulo 1 (L6386) | clásico 12 | estado |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3614) | módulo 2 | función/objeto |
-| `__VV_INET_OVERLAY_TIMER` | módulo 1 (L6516) | clásico 12 | estado |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3632) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3512) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4770) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4756) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4727) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6929) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L8305) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8531) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8431) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L3938) | módulo 2 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3705) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8400) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8615) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8507) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8406) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8623) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8275) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7803) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5850) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5870) | módulo 2 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L3763) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L4973) | clásico 7, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7589) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7588) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L3855) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L3757) | clásico 7, clásico 8, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L3758) | módulo 2 | función/objeto |
-| `escaparHTML` | módulo 1 (L2808) | clásico 8, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L3943) | clásico 7, módulo 2 | función/objeto |
-| `findIndexByPadreIdOrId` | módulo 1 (L4301) | módulo 2 | función/objeto |
-| `getEstadoSafe` | módulo 1 (L4052) | módulo 2 | función/objeto |
-| `hideParentLoadingOverlay` | módulo 1 (L2775) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L4974) | clásico 5, clásico 7, módulo 2 | estado |
-| `limpiarDatosAventura` | módulo 1 (L2812) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L3756) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4593) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L8006) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7933) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7743) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7786) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4148) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5062) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5089) | módulo 2 | función/objeto |
-| `reproducirVideoConBuffer` | módulo 1 (L2817) | clásico 8 | función/objeto |
-| `resolverIdsParada` | módulo 1 (L2805) | módulo 2 | función/objeto |
-| `retryUntilAvailable` | módulo 1 (L2806) | módulo 2 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L6123) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L6051) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L5981) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6200) | módulo 2 | función/objeto |
-| `showGpsSignalOverlay` | módulo 1 (L6576) | módulo 2 | función/objeto |
-| `showInternetOverlay` | módulo 1 (L6575) | módulo 2 | función/objeto |
-| `showParentLoadingOverlay` | módulo 1 (L2763) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L3755) | clásico 7, clásico 8, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L3916) | clásico 8, módulo 2 | función/objeto |
-| `updateLoadingStatus` | módulo 1 (L2791) | módulo 2 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L13288) | clásico 12 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9611) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12299) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10807) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L13270) | clásico 7 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12382) | clásico 8 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11356) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L12010) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12487) | clásico 8 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9550) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10691) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10826) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10753) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10715) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8792) | módulo 1 | función/objeto |
-| `actualizarEstadoControlesAudioPadre` | módulo 2 (L9545) | módulo 1 | función/objeto |
-| `AVENTURA_PARADAS` | módulo 2 (L8933) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8974) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L12224) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9423) | módulo 1 | función/objeto |
-| `solicitarAudioAHijo3` | módulo 2 (L9415) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L13304) | módulo 2 | función/objeto |
+| `__vv_scriptsQueNoLlegaron` | clásico 1 (L22) | clásico 4 | estado |
+| `mostrarIframeOverlay` | clásico 10 (L2336) | módulo 2 | función/objeto |
+| `mostrarImagenOverlay` | clásico 10 (L1772) | módulo 1, módulo 2 | función/objeto |
+| `mostrarVideoOverlay` | clásico 10 (L2180) | módulo 1 | función/objeto |
+| `rotationSuppressed` | clásico 10 (L1812) | módulo 1, módulo 2 | función/objeto |
+| `avisoConImagen` | clásico 4 (L73) | módulo 1, clásico 14 | estado |
+| `vigilanteDelArranque` | clásico 4 (L218) | módulo 1 | estado |
+| `__setRealActivarGPS` | clásico 5 (L292) | módulo 1 | función/objeto |
+| `activarGPS` | clásico 5 (L282) | módulo 1, módulo 2 | función/objeto |
+| `idiomaDeLaInterfaz` | clásico 7 (L317) | módulo 1, clásico 15 | función/objeto |
+| `handleIframeError` | clásico 8 (L325) | clásico 11 | función/objeto |
+| `handleIframeLoad` | clásico 8 (L394) | clásico 11 | función/objeto |
+| `actualizarVisibilidadSelectorMapa` | clásico 9 (L1561) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
+| `cerrarChatSoporte` | clásico 9 (L1678) | módulo 1, módulo 2 | función/objeto |
+| `construirEstadoChat` | clásico 9 (L1681) | módulo 1 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3902) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5268) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L4075) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5752) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3886) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3885) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3869) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3887) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3767) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L5006) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4992) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4963) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6989) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L8373) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L8599) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8499) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L4174) | módulo 2 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3960) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L8468) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L8683) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8575) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8474) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8691) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8343) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7871) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L6084) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L6104) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6647) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L4018) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L5207) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L7657) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7656) | módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L4091) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L4012) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L4013) | módulo 2 | función/objeto |
+| `escaparHTML` | módulo 1 (L3050) | clásico 10, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L4179) | clásico 9, módulo 2 | función/objeto |
+| `findIndexByPadreIdOrId` | módulo 1 (L4537) | módulo 2 | función/objeto |
+| `getEstadoSafe` | módulo 1 (L4288) | módulo 2 | función/objeto |
+| `hideParentLoadingOverlay` | módulo 1 (L3017) | módulo 2 | función/objeto |
+| `idiomaSeleccionado` | módulo 1 (L5208) | clásico 7, clásico 9, módulo 2 | estado |
+| `limpiarDatosAventura` | módulo 1 (L3054) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L4011) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4829) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L8074) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L8001) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7811) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7854) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4384) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L5296) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L5323) | módulo 2 | función/objeto |
+| `reproducirVideoConBuffer` | módulo 1 (L3067) | clásico 10 | función/objeto |
+| `resolverIdsParada` | módulo 1 (L3047) | módulo 2 | función/objeto |
+| `retryUntilAvailable` | módulo 1 (L3048) | módulo 2 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L6357) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L6285) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L6215) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L6434) | módulo 2 | función/objeto |
+| `showGpsSignalOverlay` | módulo 1 (L6651) | módulo 2 | función/objeto |
+| `showParentLoadingOverlay` | módulo 1 (L3005) | módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L4010) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L4152) | clásico 10, módulo 2 | función/objeto |
+| `updateLoadingStatus` | módulo 1 (L3033) | módulo 2 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L13341) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9677) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12353) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10867) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L13323) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12436) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11416) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L12064) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12541) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9616) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10751) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10886) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10813) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10775) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8856) | módulo 1 | función/objeto |
+| `actualizarEstadoControlesAudioPadre` | módulo 2 (L9611) | módulo 1 | función/objeto |
+| `AVENTURA_PARADAS` | módulo 2 (L8997) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L9038) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L12278) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9487) | módulo 1 | función/objeto |
+| `solicitarAudioAHijo3` | módulo 2 (L9479) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L13357) | módulo 2 | función/objeto |
 
 </details>
 
 <details>
-<summary><code>En-busca-del-tesoro.html</code> — 11 identificadores cruzados, de 31 expuestos (4 bloques) — clic para desplegar</summary>
+<summary><code>En-busca-del-tesoro.html</code> — 12 identificadores cruzados, de 32 expuestos (4 bloques) — clic para desplegar</summary>
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
-| `_devCasaMode` | clásico 3 (L1135) | módulo 1 | estado |
-| `_resetearFlagsContenido` | clásico 3 (L2616) | módulo 1 | función/objeto |
-| `continuarTrasElegirAventura` | clásico 3 (L2637) | módulo 1 | función/objeto |
-| `_pintarTarjetasDeAventura` | módulo 1 (L3001) | clásico 3 | función/objeto |
-| `enviarValoracion` | módulo 1 (L2664) | clásico 3 | función/objeto |
-| `seleccionarAventura` | módulo 1 (L3027) | clásico 3 | función/objeto |
-| `TEXTOS_VALORACION` | módulo 1 (L2662) | clásico 3 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L2703) | clásico 3 | función/objeto |
-| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2661) | clásico 3 | función/objeto |
-| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2660) | clásico 3 | función/objeto |
-| `TRADUCCIONES_REANUDACION` | módulo 1 (L2663) | clásico 3 | función/objeto |
+| `_adelantarTextosDeLaDemo` | clásico 3 (L1211) | módulo 1 | función/objeto |
+| `_devCasaMode` | clásico 3 (L1132) | módulo 1 | estado |
+| `_resetearFlagsContenido` | clásico 3 (L2680) | módulo 1 | función/objeto |
+| `continuarTrasElegirAventura` | clásico 3 (L2701) | módulo 1 | función/objeto |
+| `_pintarTarjetasDeAventura` | módulo 1 (L3045) | clásico 3 | función/objeto |
+| `enviarValoracion` | módulo 1 (L2726) | clásico 3 | estado |
+| `seleccionarAventura` | módulo 1 (L3071) | clásico 3 | función/objeto |
+| `TEXTOS_VALORACION` | módulo 1 (L2730) | clásico 3 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L2770) | clásico 3 | función/objeto |
+| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2729) | clásico 3 | función/objeto |
+| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2728) | clásico 3 | función/objeto |
+| `TRADUCCIONES_REANUDACION` | módulo 1 (L2731) | clásico 3 | función/objeto |
 
 **El estado que el módulo escribe y el clásico lee.** Un `let` de nivel superior del `<script>` clásico es visible y asignable desde los módulos del mismo documento: el módulo de la selección escribe `idiomaSeleccionado`, `aventuraSeleccionada`, `aventuraIniciando`, `timerProgresoCarga` o `modoDespedida` por su nombre, y el clásico lee el valor nuevo. `globalThis.x = v` no sirve: crea una propiedad aparte que el clásico, que lee el `let`, no ve. Si la elección no llegara a su variable, nada la sustituye: la selección no encuentra datos de ninguna aventura, y la activación lleva la aventura vacía, que el padre rechaza en voz alta. Lo cubren `tests/e2e/82-seleccion-usa-la-aventura-elegida.spec.js` y `tests/e2e/135-la-eleccion-se-sabe-siempre.spec.js`.
 
@@ -14403,12 +14528,12 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 
 | Archivo | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|---|
-| `video-intro.html` | `__entregarTextosJaime` | clásico 1 (L581) | módulo 1 | función/objeto |
-| `video-intro.html` | `lanzarFuegosArtificiales` | módulo 1 (L544) | clásico 1 | función/objeto |
-| `video-intro.html` | `reproducirVideoConBuffer` | módulo 1 (L543) | clásico 1 | función/objeto |
-| `video-intro.html` | `TIPOS_MENSAJE` | módulo 1 (L559) | clásico 1 | función/objeto |
+| `video-intro.html` | `__entregarTextosJaime` | clásico 1 (L595) | módulo 1 | función/objeto |
+| `video-intro.html` | `lanzarFuegosArtificiales` | módulo 1 (L558) | clásico 1 | función/objeto |
+| `video-intro.html` | `reproducirVideoConBuffer` | módulo 1 (L551) | clásico 1 | función/objeto |
+| `video-intro.html` | `TIPOS_MENSAJE` | módulo 1 (L573) | clásico 1 | función/objeto |
 | `audio-hijo3.html` | `_guardarAudioEnCache` | módulo 1 (L360) | módulo 2 | función/objeto |
-| `audio-hijo3.html` | `obtenerAudioFiles` | módulo 1 (L369) | módulo 2 | función/objeto |
+| `audio-hijo3.html` | `obtenerAudioFiles` | módulo 1 (L368) | módulo 2 | función/objeto |
 | `retos-hijo4.html` | `ejecutarValidacion` | clásico 2 (L27) | módulo 1 | función/objeto |
 | `chat-hijo6.html` | `cerrarChatVentana` | módulo 1 (L339) | módulo 2 | función/objeto |
 
@@ -14416,10 +14541,10 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 
 ### 37.3 Mensajes (`TIPOS_MENSAJE`) — emisor(es) → receptor(es)
 
-Generado con `node tools/verificar-mensajeria.js --todos`. 83 tipos de mensaje. La herramienta lee el código con un parser (acorn) y resuelve cada tipo por su valor —alias de import (`TIPOS_MENSAJE_S1`), `globalThis.TIPOS_MENSAJE?.X?.Y`, constantes locales con ámbito de bloque, literales—; cuenta como emisor un objeto con `tipo` que se pasa a un envío o que lleva `destino`/`datos`, y como receptor una llamada a `registrarControlador`, `registrarControladorSeguro`, `registrarSiNoExiste` o al `registrar` local de `js/app.js`. `*(ninguno detectado)*` significa que ningún fichero cumple esa condición. El único caso de esta tabla es `NAVEGACION.GPS.DESACTIVAR`: nada en el proyecto lo emite ni lo escucha — el propio código (`codigo-padre.html`, junto a `_regCtrl_GPS`) lo deja dicho y conserva la constante a propósito, por si algún día un hijo necesita pedir la desactivación de verdad. `js/mensajeria.js` aparece como emisor o receptor de los tipos que el propio bus construye o atiende sin handler registrado: el acuse `SISTEMA.CONFIRMACION`, el latido y el reenvío de `SISTEMA.ERROR`. Sin `--todos`, la herramienta imprime además los envíos con destino literal que caen en un frame sin handler de ese tipo, los handlers que ninguna emisión alcanza y el residuo (lo que parece emisor o receptor y no resuelve a un tipo).
+Generado con `node tools/verificar-mensajeria.js --todos`. 85 tipos de mensaje. La herramienta lee el código con un parser (acorn) y resuelve cada tipo por su valor —alias de import (`TIPOS_MENSAJE_S1`), `globalThis.TIPOS_MENSAJE?.X?.Y`, constantes locales con ámbito de bloque, literales—; cuenta como emisor un objeto con `tipo` que se pasa a un envío o que lleva `destino`/`datos`, y como receptor una llamada a `registrarControlador`, `registrarControladorSeguro`, `registrarSiNoExiste` o al `registrar` local de `js/app.js`. `*(ninguno detectado)*` significa que ningún fichero cumple esa condición. El único caso de esta tabla es `NAVEGACION.GPS.DESACTIVAR`: nada en el proyecto lo emite ni lo escucha — el propio código (`codigo-padre.html`, junto a `_regCtrl_GPS`) lo deja dicho y conserva la constante a propósito, por si algún día un hijo necesita pedir la desactivación de verdad. `js/mensajeria.js` aparece como emisor o receptor de los tipos que el propio bus construye o atiende sin handler registrado: el acuse `SISTEMA.CONFIRMACION`, el «preparado» del apretón de manos (`SISTEMA.HIJO_PREPARADO`, que cada hijo dice con `anunciarPreparado`), el latido y su respuesta (`contestarLatido`), la lista de lo que falta (`SISTEMA.LO_QUE_FALTA` y `SISTEMA.VOLVER_A_PEDIR`) y el reenvío de `SISTEMA.ERROR`. Sin `--todos`, la herramienta imprime además los envíos con destino literal que caen en un frame sin handler de ese tipo, los handlers que ninguna emisión alcanza y el residuo (lo que parece emisor o receptor y no resuelve a un tipo).
 
 <details>
-<summary>Tabla completa (83 filas) — clic para desplegar</summary>
+<summary>Tabla completa (85 filas) — clic para desplegar</summary>
 
 | Tipo | Emisor(es) | Receptor(es) |
 |---|---|---|
@@ -14492,13 +14617,15 @@ Generado con `node tools/verificar-mensajeria.js --todos`. 83 tipos de mensaje. 
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, chat-hijo6.html, coordenadas-hijo2.html, extrainfo-hijo1.html, retos-hijo4.html | js/app.js |
 | `SISTEMA.CONFIRMACION` | js/mensajeria.js | js/mensajeria.js |
 | `SISTEMA.ERROR` | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, codigo-padre.html, coordenadas-hijo2.html, extrainfo-hijo1.html, js/app.js, js/funciones-mapa.js, js/mensajeria.js, js/utils.js, retos-hijo4.html | boton-casa-hijo5.html, codigo-padre.html, coordenadas-hijo2.html, js/mensajeria.js, retos-hijo4.html |
-| `SISTEMA.HEARTBEAT` | js/mensajeria.js | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, chat-hijo6.html, coordenadas-hijo2.html, extrainfo-hijo1.html, js/mensajeria.js, retos-hijo4.html |
-| `SISTEMA.HEARTBEAT_RESPONSE` | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, chat-hijo6.html, coordenadas-hijo2.html, extrainfo-hijo1.html, retos-hijo4.html | codigo-padre.html, js/mensajeria.js |
+| `SISTEMA.HEARTBEAT` | js/mensajeria.js | js/mensajeria.js |
+| `SISTEMA.HEARTBEAT_RESPONSE` | js/mensajeria.js | codigo-padre.html, js/mensajeria.js |
 | `SISTEMA.HIJO_LISTO` | js/mensajeria.js | codigo-padre.html |
-| `SISTEMA.HIJO_PREPARADO` | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, chat-hijo6.html, coordenadas-hijo2.html, extrainfo-hijo1.html, retos-hijo4.html | codigo-padre.html |
+| `SISTEMA.HIJO_PREPARADO` | js/mensajeria.js | codigo-padre.html |
+| `SISTEMA.LO_QUE_FALTA` | js/mensajeria.js | js/mensajeria.js |
 | `SISTEMA.NACK` | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, codigo-padre.html, coordenadas-hijo2.html, extrainfo-hijo1.html, retos-hijo4.html | retos-hijo4.html |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | codigo-padre.html | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, chat-hijo6.html, coordenadas-hijo2.html, extrainfo-hijo1.html, retos-hijo4.html |
 | `SISTEMA.PADRE_DATOS` | codigo-padre.html | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, chat-hijo6.html, coordenadas-hijo2.html, extrainfo-hijo1.html, retos-hijo4.html |
+| `SISTEMA.VOLVER_A_PEDIR` | js/mensajeria.js | js/mensajeria.js |
 | `TEMPORIZADOR.TOGGLE` | extrainfo-hijo1.html | codigo-padre.html |
 | `UI.ACCION_USUARIO` | codigo-padre.html, coordenadas-hijo2.html, extrainfo-hijo1.html | audio-hijo3.html, codigo-padre.html |
 | `UI.CAPA_ABIERTA` | js/capa-con-atras.js | codigo-padre.html |
@@ -14511,27 +14638,29 @@ Generado con `node tools/verificar-mensajeria.js --todos`. 83 tipos de mensaje. 
 
 ### 37.4 Assets compartidos (imágenes usadas en 2+ archivos)
 
-Generado con `npm run inventory:assets`. Barre `*.html` de raíz, `js/**`, `tools/**`, `sw.js` y `manifest.json` (79 archivos); `publico/` no, porque son copias de originales que ya se barren — **79 imágenes compartidas de 358 referenciadas en total**. Muchas de las apariciones en `video-intro.html` son porque esa página reutiliza los mismos iconos de audio/mapa en sus propias escenas, no porque dependa del padre — pero un cambio de nombre de fichero rompe ambos igual. Los pares `js/coordenadas-aventuras.js` ↔ `js/puzzles-aventuras.js` (fotos de parada reutilizadas como imagen de puzzle) son el grupo más numeroso — mover o renombrar una de esas fotos rompe el puzzle de esa parada sin que nada lo avise hasta que se prueba. Las fotos que enseña la demo gratis salen también en `tools/build-demo.js` (`MEDIA_DEMO`, la lista de lo que copia a `publico/imagenes/`): si se renombra el original, el generador dice que falta y la comprobación 12 de `npm run verificar-datos` y el DM-7 del spec 149 se ponen en rojo.
+Generado con `npm run inventory:assets`. Barre `*.html` de raíz, `js/**`, `tools/**`, `sw.js` y `manifest.json` (80 archivos); `publico/` no, porque son copias de originales que ya se barren — **80 imágenes compartidas de 360 referenciadas en total**. Muchas de las apariciones en `video-intro.html` son porque esa página reutiliza los mismos iconos de audio/mapa en sus propias escenas, no porque dependa del padre — pero un cambio de nombre de fichero rompe ambos igual. Los pares `js/coordenadas-aventuras.js` ↔ `js/puzzles-aventuras.js` (fotos de parada reutilizadas como imagen de puzzle) son el grupo más numeroso — mover o renombrar una de esas fotos rompe el puzzle de esa parada sin que nada lo avise hasta que se prueba. Las fotos que enseña la demo gratis salen también en `tools/build-demo.js` (`MEDIA_DEMO`, la lista de lo que copia a `publico/imagenes/`): si se renombra el original, el generador dice que falta y la comprobación 12 de `npm run verificar-datos` y el DM-7 del spec 149 se ponen en rojo.
 
 <details>
-<summary>Tabla completa (79 filas) — clic para desplegar</summary>
+<summary>Tabla completa (80 filas) — clic para desplegar</summary>
 
 | Asset | Usado en |
 |---|---|
 | `logo-redondo.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `index.html`, `manifest.json`, `sw.js`, `video-intro.html` |
 | `logo_alargado_3.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `js/agradecimientos-aventuras.js`, `js/normativa-cumplimiento.js`, `js/terminos-aventuras.js` |
+| `imagen-no-internet.png` | `codigo-padre.html`, `sin-conexion.html`, `sw.js`, `video-intro.html` |
 | `plaza_de_la_almoina.jpg` | `En-busca-del-tesoro.html`, `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js`, `tools/build-demo.js` |
 | `plaza_de_la_virgen.jpg` | `En-busca-del-tesoro.html`, `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js`, `tools/build-demo.js` |
-| `serranos_back.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js`, `tools/build-demo.js`, `video-intro.html` |
+| `00_torres_de_serranos_back.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js`, `tools/build-demo.js`, `video-intro.html` |
 | `H4-fotoretos.png` | `audio-hijo3.html`, `codigo-padre.html`, `video-intro.html` |
+| `imagen-no-gps.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `video-intro.html` |
 | `boton-audio-play.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `video-intro.html` |
 | `boton-audio-pausa.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `video-intro.html` |
-| `imagen-no-gps.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `video-intro.html` |
-| `imagen-no-internet.png` | `codigo-padre.html`, `sw.js`, `video-intro.html` |
 | `fotoruta-A-B.png` | `codigo-padre.html`, `coordenadas-hijo2.html`, `video-intro.html` |
 | `pano_cac.jpg` | `En-busca-del-tesoro.html`, `js/coordenadas-aventuras.js`, `tools/build-demo.js` |
-| `cabecera_lake_side.jpg` | `En-busca-del-tesoro.html`, `js/coordenadas-aventuras.js`, `tools/build-demo.js` |
+| `parque_de_cabecera_lake_side.jpg` | `En-busca-del-tesoro.html`, `js/coordenadas-aventuras.js`, `tools/build-demo.js` |
 | `fallas_castillo.jpg` | `En-busca-del-tesoro.html`, `js/coordenadas-aventuras.js`, `tools/build-demo.js` |
+| `plaza_redonda.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js`, `tools/verificar-datos-aventuras.js` |
+| `foto-no-servidor.png` | `codigo-padre.html`, `sw.js` |
 | `fotochat-boton.png` | `codigo-padre.html`, `video-intro.html` |
 | `boton-audio-central.png` | `codigo-padre.html`, `video-intro.html` |
 | `boton-audio-stop.png` | `codigo-padre.html`, `video-intro.html` |
@@ -14584,7 +14713,6 @@ Generado con `npm run inventory:assets`. Barre `*.html` de raíz, `js/**`, `tool
 | `plaza_de_toros_y_estacion_del_norte.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
 | `iglesia_san_nicolas_front.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
 | `torre_santa_catalina.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
-| `plaza_redonda.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
 | `ruinas_turia.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
 | `viveros_entrada.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
 | `puente_assut_2.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |

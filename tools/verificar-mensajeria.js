@@ -84,14 +84,26 @@ const EMISOR_DE_BROADCAST = { 'js/mensajeria.js': ['padre'] };
 const ID_A_FRAME = { 'hijo1-opciones': 'hijo1', 'hijo6-chat': 'hijo6' };
 
 /**
- * Tipos que el propio bus atiende en todo frame que lo carga, sin handler registrado: los errores
+ * Tipos que el propio bus atiende en todo frame que lo carga, sin handler registrado. Los errores
  * de un frame de abajo suben hasta el padre (js/mensajeria.js, "Los errores de un frame de abajo
- * suben hasta el padre de todos"). Un `SISTEMA.ERROR` con `destino: 'padre'` que sale de un frame
- * anidado llega al anfitrión y el bus lo reenvía: no cae "al vacío" aunque el anfitrión no
- * registre nada. `SISTEMA.CONFIRMACION` y `SISTEMA.NACK` NO están aquí: el bus solo atiende los
- * acuses con `idOriginal`, y los envíos sueltos sí caen en "sin handler".
+ * suben hasta el padre de todos"): un `SISTEMA.ERROR` con `destino: 'padre'` que sale de un frame
+ * anidado llega al anfitrión y el bus lo reenvía, así que no cae "al vacío" aunque el anfitrión no
+ * registre nada. El latido (`SISTEMA.HEARTBEAT`, que contesta `contestarLatido`) y lo que falta
+ * (`SISTEMA.LO_QUE_FALTA` de un iframe propio, `SISTEMA.VOLVER_A_PEDIR` de la ventana de arriba) los
+ * atiende el bus antes de buscar un handler, y registrar uno es un error (guía §10.24, BC-12j).
+ * `SISTEMA.CONFIRMACION` y `SISTEMA.NACK` NO están aquí: el bus solo atiende los acuses con
+ * `idOriginal`, y los envíos sueltos sí caen en "sin handler".
  */
-const RELEVOS_DEL_BUS = new Set(['SISTEMA.ERROR']);
+const RELEVOS_DEL_BUS = new Set(['SISTEMA.ERROR', 'SISTEMA.HEARTBEAT', 'SISTEMA.LO_QUE_FALTA', 'SISTEMA.VOLVER_A_PEDIR']);
+
+/**
+ * Lo que js/mensajeria.js envía en nombre de un frame que hace el apretón de manos: el «preparado»
+ * (`anunciarPreparado`), el «listo» (`enviarHijoListoConReintento`) y la respuesta al latido
+ * (`contestarLatido`: el latido solo va a quien hizo el apretón). Lo ejecutan solo los frames cuya
+ * página llama a `anunciarPreparado`; los demás que cargan el bus (los nietos, que no hacen el
+ * apretón) no lo envían nunca, aunque el fichero sea el mismo.
+ */
+const DEL_APRETON = new Set(['SISTEMA.HIJO_PREPARADO', 'SISTEMA.HIJO_LISTO', 'SISTEMA.HEARTBEAT_RESPONSE']);
 
 const RECEPTOR = /(^|\.)(registrarControlador(Seguro)?|registrarSiNoExiste|registrar)$/;
 const EMISION = /enviar|despachar|postMessage|emit|bus\./i;
@@ -301,6 +313,9 @@ async function main() {
     }
 
     const framesDe = (rel) => [...(frames.get(rel) || [rel])];
+    // Los frames que hacen el apretón de manos: su página llama a anunciarPreparado (un comentario que lo cita no cuenta).
+    const delApreton = new Set(L.paginas().filter((rel) => /\banunciarPreparado\s*\(/.test(L.textoSinComentarios(rel).texto)).flatMap(framesDe));
+    const framesQueEnvian = (e) => (e.rel === 'js/mensajeria.js' && DEL_APRETON.has(e.tipo)) ? framesDe(e.rel).filter((f) => delApreton.has(f)) : framesDe(e.rel);
     const porTipo = new Map(tipos.map((t) => [t.valor, { ruta: t.ruta, emisores: [], receptores: [] }]));
     for (const e of emisores) porTipo.get(e.tipo).emisores.push(e);
     for (const r of receptores) porTipo.get(r.tipo).receptores.push(r);
@@ -342,7 +357,7 @@ async function main() {
         if (!e.destinoLiteral || e.destino === 'broadcast') continue;
         const tiene = framesConHandler.get(e.tipo) || new Set();
         const malos = new Set();
-        for (const f of framesDe(e.rel)) {
+        for (const f of framesQueEnvian(e)) {
             const objetivos = destinosDe(e, f);
             if (objetivos.length && !objetivos.some((o) => tiene.has(o))) malos.add(`${f}→${objetivos.join('|')}`);
         }
@@ -361,7 +376,7 @@ async function main() {
                 if (e.local) return framesDe(e.rel).includes(f); // despacharLocal: solo el propio frame
                 if (!e.destinoLiteral) return (EMISOR_DE_BROADCAST[e.rel] || framesDe(e.rel)).some((origen) => origen !== f); // dinámico: a cualquiera menos al propio emisor (el bus no se envía a sí mismo)
                 if (e.destino === 'broadcast') return (EMISOR_DE_BROADCAST[e.rel] || framesDe(e.rel)).some((origen) => origen !== f);
-                return framesDe(e.rel).some((origen) => destinosDe(e, origen).includes(f));
+                return framesQueEnvian(e).some((origen) => destinosDe(e, origen).includes(f));
             });
             if (!alcanza) inalcanzables.push({ ...r, frame: f, emisores: emisoresDelTipo });
         }
