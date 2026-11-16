@@ -573,9 +573,21 @@
   // la derecha), pero autocontenido dentro de este iframe — ver GUIA-COMPLETA §26.
   const _cacheModuloEnlace = {};
 
+  // La ventana de un texto se abre cuando el texto ha llegado (estudio K-202). Se pide como lo que pide el usuario
+  // (conseguir, js/mensajeria.js): con el primer intento fallido sale el aviso de lo que no llega del padre; si se rinde, la
+  // ventana no se abre, y lo que llega más tarde (el 🌐🔄, la vuelta de la red, los reintentos lentos) se guarda: la
+  // ventana se abre al pulsar otra vez.
   async function abrirModalTexto(tipo, importar, propiedad, subPropiedad) {
     if (!_cacheModuloEnlace[tipo]) {
-      const modulo = await importar();
+      let modulo;
+      try {
+        modulo = await globalThis.mensajeria.conseguir(`texto-${tipo}`, importar, {
+          alLlegarTarde: (llegado) => { _cacheModuloEnlace[tipo] = llegado[propiedad][subPropiedad]; },
+        });
+      } catch (error) {
+        logger.error(`[hijo6] El texto «${tipo}» no ha llegado: la ventana no se abre`, error);
+        return;
+      }
       _cacheModuloEnlace[tipo] = modulo[propiedad][subPropiedad];
     }
     const idiomas = _cacheModuloEnlace[tipo];

@@ -527,18 +527,25 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff;font-family:-ap
   import { pedirJson, lanzarFuegosArtificiales } from './js/utils.js';
   import logger from './js/logger.js';
   // Los textos de Jaime: la copia pública del idioma (publico/textos/<idioma>/jaime.json, la hace tools/build-demo.js), por
-  // pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga. El <script> clásico de abajo corre
-  // antes que este módulo y los espera (_textosJaimeListos) 8 s como mucho; las escenas que pasan antes de que lleguen van
-  // sin bocadillo, y si no llegan nunca, se dice como error.
-  const _pedidoTextosJaime = (async () => {
+  // pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga. Sin ellos no se sigue (estudio
+  // K-178): el <script> clásico de abajo, que corre antes que este módulo, los espera (_textosJaimeListos) sin plazo. Se
+  // piden como lo que pide el usuario (conseguir, js/mensajeria.js): con el primer intento fallido sale el aviso de lo que
+  // no llega del padre, y si se rinden se siguen pidiendo; cuando llegan, el vídeo empieza. Sin ?lang= o sin su carpeta (un
+  // fallo de quien abre el vídeo, no de la red) no se piden: se dice como error y el vídeo sigue sin bocadillos.
+  const _idiomaJaime = new URLSearchParams(globalThis.location.search).get('lang');
+  const _carpetaJaime = _idiomaJaime ? LANG_ARCHIVO_PARRAFOS[_idiomaJaime] : null;
+  if (_carpetaJaime) {
+    bus.conseguir('textos-jaime', async () => (await pedirJson(`publico/textos/${_carpetaJaime}/jaime.json`)).escenas, {
+      alLlegarTarde: (escenas) => globalThis.__entregarTextosJaime(escenas),
+    }).then(
+      (escenas) => globalThis.__entregarTextosJaime(escenas),
+      (error) => logger.error('[video-intro] Los textos de Jaime no han llegado; el vídeo los espera:', error?.message),
+    );
+  } else {
     // El idioma lo dice quien abre el vídeo, siempre: la selección (después de elegirlo en P2) y el asistente.
-    const idioma = new URLSearchParams(globalThis.location.search).get('lang');
-    if (!idioma) throw new Error('Sin ?lang=: quien abre el vídeo tiene que decir el idioma');
-    const carpeta = LANG_ARCHIVO_PARRAFOS[idioma];
-    if (!carpeta) throw new Error(`sin carpeta pública para el idioma ${idioma}`);
-    return (await pedirJson(`publico/textos/${carpeta}/jaime.json`)).escenas;
-  })().catch((error) => { logger.error('[video-intro] Sin los textos de Jaime:', error?.message); return null; });
-  void _pedidoTextosJaime.then((escenas) => globalThis.__entregarTextosJaime(escenas));
+    logger.error(`[video-intro] Sin los textos de Jaime: ${_idiomaJaime ? `sin carpeta pública para el idioma ${_idiomaJaime}` : 'Sin ?lang=: quien abre el vídeo tiene que decir el idioma'}`);
+    globalThis.__entregarTextosJaime(null);
+  }
   // La espera del vídeo no hace falta para arrancar (estudio K-53): con import() sin esperar, si js/video-playback-utils.js
   // no llega el vídeo arranca igual, sin esperar a que cargue, y la consola lo dice.
   globalThis.reproducirVideoConBuffer = (video) => {
@@ -582,7 +589,7 @@ const IM = 'publico/imagenes/';
 const _replay = new URLSearchParams(globalThis.location.search).get('replay') === '1';
 // Los textos de Jaime del idioma (un texto por pantalla; null en las que no llevan bocadillo) los trae el
 // <script type="module"> de arriba de su copia pública. Este <script> clásico corre antes, así que se los entrega por
-// __entregarTextosJaime, y run() los espera antes de la primera escena.
+// __entregarTextosJaime, y run() los espera antes de la primera escena, sin plazo.
 let _textosJaime = null;
 const _textosJaimeListos = new Promise((entregados) => {
   globalThis.__entregarTextosJaime = (escenas) => { _textosJaime = escenas; entregados(); };
@@ -1913,9 +1920,9 @@ globalThis._skipVideoIntro = function() {
 
 async function run(){
   MC.init();
-  // La primera escena ya lleva bocadillo: espera a los textos (8 s como mucho; sin ellos, el vídeo sigue sin bocadillos).
-  const [, textosALaHora] = await Promise.all([wait(350), Promise.race([_textosJaimeListos.then(() => true), wait(8000).then(() => false)])]);
-  if (!textosALaHora) (globalThis.logger || console).error('[video-intro] Los textos de Jaime no han llegado en 8 s: el vídeo sigue sin bocadillos');
+  // La primera escena ya lleva bocadillo, y sin los textos no se sigue (estudio K-178): espera a que lleguen, sin plazo.
+  // Mientras no llegan, sale el aviso de lo que no llega del padre (los pide el módulo de arriba).
+  await Promise.all([wait(350), _textosJaimeListos]);
   if (_replay) $('btn-skip').classList.add('on');
   // Precarga en segundo plano desde el arranque de la intro: sceneVid (P10) es
   // la escena 10 de 20, así que el vídeo tiene 9 escenas de animación (varios

@@ -278,14 +278,19 @@ img.onload = () => {
         errorMsg.style.display = "block";
         return;
     }
+    // La imagen que no llegaba ha llegado: sale de lo que falta.
+    bus.quitarFalta('puzzle-imagen');
     init();
     resizePieces(); // Asegurarse de dimensionar correctamente después de la carga
 };
-img.onerror = () => {
-    const errorMsg = document.getElementById("errorMsg");
-    const errorText = document.getElementById("errorText");
-    errorText.textContent = `❌ Error: No se pudo cargar la imagen del puzzle`;
-    errorMsg.style.display = "block";
+// La imagen que no llega va a lo que falta (guía §31.1), con el número de su respuesta (errorDeUnFichero, js/utils.js): sale
+// el aviso de lo que no llega del padre, y el puzzle espera sin texto de error (lo que no llega no es un puzzle roto).
+// Volverla a pedir (el 🌐🔄 del aviso, la vuelta de la red, los reintentos lentos) la carga otra vez.
+img.onerror = async () => {
+    const { errorDeUnFichero } = await import('./js/utils.js');
+    const error = await errorDeUnFichero(imageSrc);
+    if (img.complete && img.naturalWidth > 0) return;
+    bus.apuntarFalta('puzzle-imagen', { reintentar: () => { img.src = imageSrc; }, error });
 };
 img.src = imageSrc;
 
