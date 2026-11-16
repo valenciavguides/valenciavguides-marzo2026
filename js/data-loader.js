@@ -260,6 +260,24 @@ export async function cargarRetos(aventuraId, idioma) {
 }
 
 /**
+ * Lo que hace falta para enseñar un reto: el reto (sin su respuesta) y, si es un puzzle, la imagen de su puzzle en
+ * `imagenPuzzle`: puzzle.html no importa puzzles-aventuras.js, y la imagen viaja con el reto (el reto lleva el id de su
+ * puzzle, y el puzzle se pide solo a él, con cargarPuzzle). Es la única forma de preparar un reto para enseñarlo: el
+ * primero de un elemento, el siguiente de su cola y el que pide hijo4 cuando no lo tiene (codigo-padre.html,
+ * _conseguirReto). Devuelve null si el reto no existe; lanza si algo no llega.
+ */
+export async function cargarRetoParaMostrar(aventuraId, idioma, retoId) {
+    const retos = await cargarRetos(aventuraId, idioma) || [];
+    const reto = retos.find((r) => r && r.id === retoId) || null;
+    if (reto?.tipo === 'puzzle' && !reto.imagenPuzzle) {
+        const puzzle = await cargarPuzzle(aventuraId, reto.id);
+        if (puzzle?.imagen) reto.imagenPuzzle = puzzle.imagen;
+        else (globalThis.logger || console).error(`[DataLoader] Puzzle ${reto.id} sin imagen: el puzzle no podrá montarse`);
+    }
+    return reto;
+}
+
+/**
  * Carga los audios de una aventura en un idioma. En modo 'api', `/audios/:aventuraId/:idioma`
  * responde `{ exito, audios }` con la misma forma que `AUDIOS_AVENTURAS[aventuraId][idioma]` de
  * audios-aventuras.js: `[{ id, title, file }]`.

@@ -9693,6 +9693,23 @@ await _comprobarReanudacionAventura(logPrefix);
             return null;
         }
 
+        // Los datos de un reto para enseñarlo (cargarRetoParaMostrar, js/data-loader.js), pedidos como lo que pide el usuario
+        // (conseguir, js/mensajeria.js; guía §31.1): una sola petición en marcha por reto; con el primer intento fallido sale
+        // el aviso de lo que no llega; mientras llega, y si no llega, el botón de retos está apagado (_decidirRetoBtn), y
+        // cuando llega tarde se vuelve a encender, para que el usuario lo pulse otra vez: la ventana no se abre sola. La
+        // publica para el reto que pide hijo4 cuando no lo tiene (DATOS.SOLICITAR_RETOS, js/controladores-padre.js).
+        function _conseguirReto(retoId, logPrefix) {
+            const aventura = globalThis.aventuraSeleccionada;
+            const idioma = globalThis.idiomaSeleccionado;
+            return globalThis.mensajeria.conseguir(`reto-${retoId}`, async () => {
+                const { cargarRetoParaMostrar } = await import('./js/data-loader.js');
+                const reto = (aventura && idioma) ? await cargarRetoParaMostrar(aventura, idioma, retoId) : null;
+                if (!reto) (globalThis.logger || console).warn(`${logPrefix} Reto ${retoId} no encontrado en ${aventura}/${idioma}`);
+                return reto;
+            }, { alLlegarTarde: () => { void _sincronizarRetoBtn(logPrefix); } });
+        }
+        globalThis._conseguirReto = _conseguirReto;
+
         async function _enviarRetoMostrar(retoIdToUsar, _retosArray, logPrefix, contexto = 'manual') {
             // Tracking para snapshot de reload
             // El idioma de la aventura viaja con el reto: hijo4 lo usa para sus dos textos propios (la reposición tras recargar
@@ -9780,35 +9797,26 @@ await _comprobarReanudacionAventura(logPrefix);
 
                 estado.retoActual.id = retoIdToUsar;
 
+                // La ventana del reto se abre cuando el reto ha llegado (estudio K-176, pieza 4): mientras llega, el botón
+                // de retos se apaga; si no llega, sale el aviso de lo que no llega, la ventana no se abre y el botón sigue
+                // apagado hasta que llegue (_conseguirReto). Protección pasiva por parada: se pide solo este reto, no la
+                // aventura completa (guía §16).
+                const _pedido = _conseguirReto(retoIdToUsar, logPrefix);
+                void _sincronizarRetoBtn(logPrefix);
+                let _retoData;
+                try {
+                    _retoData = await _pedido;
+                } catch (error) {
+                    (globalThis.logger || console).error(`${logPrefix} El reto ${retoIdToUsar} no ha llegado: la ventana no se abre`, error);
+                    await _sincronizarRetoBtn(logPrefix);
+                    return { exito: false, error: `El reto ${retoIdToUsar} no ha llegado` };
+                }
+                const _retosArray = _retoData ? [_retoData] : [];
+
                 // hijo4 se muestra y recibe el reto cuando está listo, como cualquier hijo: si se está recuperando (lo recarga el supervisor del
                 // bus, §2.7) se espera sin plazo a su HIJO_LISTO nuevo.
                 await globalThis.__stateManager.crearPromiseHijoListo('hijo4');
                 await mostrarHijo4();
-
-                // Protección pasiva por parada: resolver solo el reto que se va a mostrar,
-                // no la aventura completa (ver docs/GUIA-COMPLETA.md §16).
-                const _aventura = globalThis.aventuraSeleccionada;
-                const _idioma = globalThis.idiomaSeleccionado;
-                const { cargarRetos: _cRt } = await import('./js/data-loader.js');
-                const _retosAventura = (_aventura && _idioma) ? (await _cRt(_aventura, _idioma) || []) : [];
-                const _retoData = _retosAventura.find(r => r && r.id === retoIdToUsar) || null;
-                if (!_retoData) {
-                    (globalThis.logger || console).warn(`${logPrefix} Reto ${retoIdToUsar} no encontrado en ${_aventura}/${_idioma}`);
-                }
-                // Si el reto es un puzzle, su imagen viaja CON el: puzzle.html no importa
-                // puzzles-aventuras.js. El reto lleva el id de su puzzle, y el puzzle se pide
-                // solo a el, por data-loader (cargarPuzzle: el fichero en modo 'local', la API
-                // en modo 'api'). Lo unico que necesita la pagina es `imagen` (los otros campos
-                // que lee, filas/columnas/tiempo/nombre, no existen en ningun puzzle y siempre
-                // caen a sus valores por defecto).
-                if (_retoData && _retoData.tipo === 'puzzle') {
-                    const _idPuzzle = _retoData.id;
-                    const { cargarPuzzle: _cPz } = await import('./js/data-loader.js');
-                    const _puzzle = await _cPz(_aventura, _idPuzzle);
-                    if (_puzzle?.imagen) _retoData.imagenPuzzle = _puzzle.imagen;
-                    else (globalThis.logger || console).error(`${logPrefix} Puzzle ${_idPuzzle} sin imagen — el puzzle no podra montarse`);
-                }
-                const _retosArray = _retoData ? [_retoData] : [];
 
                 await _enviarRetoMostrar(retoIdToUsar, _retosArray, logPrefix);
 
@@ -9971,20 +9979,12 @@ await _comprobarReanudacionAventura(logPrefix);
                 (globalThis.logger || console).info(`${logPrefix} Reto ${retoId} completado, mostrando siguiente en cola: ${siguienteRetoEnCola}`);
                 estado.retoActual.id = siguienteRetoEnCola;
                 try {
-                    // Protección pasiva por parada: resolver solo este reto, no la aventura completa.
-                    const _aventuraSec = globalThis.aventuraSeleccionada;
-                    const _idiomaSec = globalThis.idiomaSeleccionado;
-                    const { cargarRetos: _cRtSec } = await import('./js/data-loader.js');
-                    const _retosAventuraSec = (_aventuraSec && _idiomaSec) ? (await _cRtSec(_aventuraSec, _idiomaSec) || []) : [];
-                    const _retoDataSec = _retosAventuraSec.find(r => r && r.id === siguienteRetoEnCola) || null;
-                    if (!_retoDataSec) {
-                        (globalThis.logger || console).warn(`${logPrefix} Reto ${siguienteRetoEnCola} no encontrado en ${_aventuraSec}/${_idiomaSec}`);
-                    }
-                    // Un solo camino (paso 8.8 de la lavadora): mismo constructor que
-                    // _hdl_RETO_SOLICITAR — deja _snapshotRecuperacion.retoActual apuntando al
-                    // reto que ya está activo. _hdl_RETO_COMPLETADO lo había puesto a null nada
-                    // más entrar (asumiendo parada cerrada); si queda un siguiente reto en cola,
-                    // esta llamada lo repuebla con el correcto antes de que nada pueda leerlo.
+                    // Protección pasiva por parada: se pide solo este reto, no la aventura completa; por la misma función que el
+                    // primero (_conseguirReto). Un solo camino (paso 8.8 de la lavadora): el mismo constructor que
+                    // _hdl_RETO_SOLICITAR deja _snapshotRecuperacion.retoActual apuntando al reto que ya está activo.
+                    // _hdl_RETO_COMPLETADO lo había puesto a null nada más entrar (asumiendo parada cerrada); si queda un
+                    // siguiente reto en cola, esta llamada lo repuebla con el correcto antes de que nada pueda leerlo.
+                    const _retoDataSec = await _conseguirReto(siguienteRetoEnCola, logPrefix);
                     await _enviarRetoMostrar(siguienteRetoEnCola, _retoDataSec ? [_retoDataSec] : [], logPrefix, 'secuencial');
                 } catch (error_) {
                     (globalThis.logger || console).error(`${logPrefix} Error mostrando siguiente reto en cola:`, error_);
@@ -10658,6 +10658,7 @@ await _comprobarReanudacionAventura(logPrefix);
             const enAventura = estado.modo?.actual === MODOS.AVENTURA;
             if (obtenerRetosIds(elemento).length === 0) return { habilitar: false, razon: enAventura ? 'parada_sin_reto_aventura' : 'parada_sin_reto_casa' };
             if (document.getElementById('hijo4')?.classList.contains('visible')) return { habilitar: false, razon: 'reto_solicitado' };
+            if (obtenerRetosIds(elemento).some((id) => globalThis.mensajeria.estadoDe(`reto-${id}`) !== null)) return { habilitar: false, razon: 'reto_sin_llegar' };
             if (!enAventura) return { habilitar: true, razon: 'parada_con_reto_casa' };
             if (estado.usuarioFueraRango?.activo === true) return { habilitar: false, razon: 'fuera_de_rango' };
             if (!elemento.audio_id) return { habilitar: true, razon: 'parada_con_reto_sin_audio_aventura' };

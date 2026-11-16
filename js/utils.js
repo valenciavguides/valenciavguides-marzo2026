@@ -741,12 +741,15 @@ export function pedirJson(url, opciones = {}) {
 }
 
 let _reimportaciones = 0;
+/** Las direcciones cuyo `import()` ha fallado en este documento (importarConReintentos). */
+const _importsFallidos = new Set();
 
 /**
  * Un módulo de datos con `import()`, por pedirConReintentos. El navegador recuerda un `import()` que falla: la misma
  * dirección no se vuelve a pedir en ese documento (medido en los tres motores). Por eso cada reintento cambia la dirección
  * con un `_v` que no se repite nunca, el mismo parámetro que el service worker quita de la clave de su caché (sw.js), así
- * que no deja copias de más.
+ * que no deja copias de más; y una dirección que ya falló se pide desde el primer intento con otro `_v`: lo que se vuelve
+ * a pedir más tarde (el 🌐🔄 del aviso, la vuelta de la red) llega al primer intento.
  * @param {string|URL} url - Una dirección relativa se resuelve contra la PÁGINA, no contra el módulo que llama: un módulo
  *   de js/ pasa `new URL('./x.js', import.meta.url)`
  * @param {object} [opciones] - Las de pedirConReintentos
@@ -754,8 +757,15 @@ let _reimportaciones = 0;
  */
 export function importarConReintentos(url, opciones = {}) {
     const direccion = new URL(url, globalThis.location?.href);
-    return pedirConReintentos((intento) => {
-        if (intento === 0) return import(direccion.href);
+    return pedirConReintentos(async (intento) => {
+        if (intento === 0 && !_importsFallidos.has(direccion.href)) {
+            try {
+                return await import(direccion.href);
+            } catch (error) {
+                _importsFallidos.add(direccion.href);
+                throw error;
+            }
+        }
         const otra = new URL(direccion.href);
         _reimportaciones += 1;
         otra.searchParams.set('_v', `${Date.now().toString(36)}${_reimportaciones}`);

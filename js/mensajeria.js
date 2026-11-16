@@ -215,6 +215,7 @@ function exponerAPIGlobal() {
         conseguir,
         apuntarFalta,
         quitarFalta,
+        estadoDe,
         volverAPedirTodo,
         loQueFalta,
         alCambiarLoQueFalta,
@@ -1486,6 +1487,19 @@ function _pedirLoQueFalta(id, pedir, opciones, alguienEspera) {
 export function apuntarFalta(id, { reintentar, error = null }) {
     _pendientes.set(id, { reintentar, fallo: _falloDe(error) });
     _cambioEnLoQueFalta();
+}
+
+/**
+ * Cómo va algo de este frame: 'pidiendo' mientras se pide con conseguir() (también lo que se rindió y se está volviendo a
+ * pedir), 'falta' si se rindió o está apuntado con apuntarFalta(), y null si no falta. Lo lee quien apaga lo que depende de
+ * ello mientras no llega (el botón de retos del padre).
+ * @param {string} id
+ * @returns {'pidiendo'|'falta'|null}
+ */
+export function estadoDe(id) {
+    if (_enMarcha.has(id)) return 'pidiendo';
+    if (_pendientes.has(id)) return 'falta';
+    return null;
 }
 
 /** Lo apuntado con apuntarFalta() ya ha llegado. */

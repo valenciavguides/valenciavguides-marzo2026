@@ -83,10 +83,10 @@ export function registrarControladoresDatos({
         }
     }, { permanente: true });
 
-    // Protección pasiva por parada (ver docs/GUIA-COMPLETA.md §16): SOLICITAR_RETOS ya no
-    // reenvía la aventura completa. El hijo pide un retoId concreto (cache-miss local) y el
-    // padre resuelve solo ese reto, respondiendo con el mismo RETO.MOSTRAR que usa el flujo
-    // normal — un único camino para entregar retos, no dos.
+    // Protección pasiva por parada (ver docs/GUIA-COMPLETA.md §16): SOLICITAR_RETOS no reenvía la aventura completa. El
+    // hijo pide un retoId concreto (cache-miss local) y el padre prepara solo ese reto, por la misma función que el reto que
+    // pide el usuario (_conseguirReto, codigo-padre.html: el reto y, si es un puzzle, la imagen de su puzzle), y responde con
+    // el mismo RETO.MOSTRAR que usa el flujo normal: un único camino para preparar un reto y para entregarlo.
     registrarControladorSeguro(TIPOS_MENSAJE.DATOS.SOLICITAR_RETOS, async (mensaje) => {
         const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[SOLICITAR_RETOS][${mensaje?.origen || 'desconocido'}]`;
         try {
@@ -101,13 +101,8 @@ export function registrarControladoresDatos({
                 logger.debug(`${logPrefix} Contexto no listo (aventura/idioma), omitiendo envío`);
                 return;
             }
-            const { cargarRetos } = await import('./data-loader.js');
-            const retos = await cargarRetos(aventura, idioma) || [];
-            const encontrado = retos.find(r => r && r.id === retoId) || null;
-            if (!encontrado) {
-                logger.warn(`${logPrefix} Reto ${retoId} no encontrado en ${aventura}/${idioma}`);
-                return;
-            }
+            const encontrado = await globalThis._conseguirReto(retoId, logPrefix);
+            if (!encontrado) return; // lo dice _conseguirReto
             await enviarMensaje({
                 tipo: TIPOS_MENSAJE.RETO.MOSTRAR,
                 destino: mensaje.origen,
