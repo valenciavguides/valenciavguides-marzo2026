@@ -407,7 +407,7 @@
     // Importado por su efecto: al cargarse instala la captura de `error` y `unhandledrejection`
     // de este frame. El bus ya lo arrastra, pero de ahí no se deduce leyendo este fichero.
     import './js/utils.js';
-    import { resolverIdsParada, ocultarInterfazHastaConfirmar } from './js/utils.js';
+    import { resolverIdsParada, ocultarInterfazHastaConfirmar, errorDeUnFichero } from './js/utils.js';
     import { TIPOS_MENSAJE, MODOS } from './js/constants.js';
     import logger from './js/logger.js';
     // Publica el logger en el globalThis de ESTE iframe. Cada iframe tiene el suyo, y el
@@ -471,6 +471,39 @@
     let _stallsConsecutivos = 0;
     const MAX_STALLS_CONSECUTIVOS = 6;
 
+    // Lo que falta (guía §31.1): el audio que no llega se apunta en la lista del bus con el primer fallo de carga (o al
+    // rendirse por atascos sonando), con el número de su respuesta (errorDeUnFichero, js/utils.js), y sale de ella al
+    // llegar. Volverlo a pedir (el 🌐🔄 del aviso, la vuelta de la red, los reintentos lentos) lo recarga sin que suene:
+    // suena al pulsar ▶. Al llegar, el padre lo sabe (AUDIO.ESTADO_ACTUALIZADO 'listo') y vuelve a encender su ▶, que
+    // había apagado al rendirse este audio. Un audio nuevo deja de pedir el anterior.
+    let _audioQueFalta = null;
+
+    /** Apunta el audio actual en lo que falta, si después de preguntar por su número `sigueFaltando()`. */
+    async function _apuntarAudioQueFalta(sigueFaltando) {
+        const audioId = currentAudioId;
+        const src = audioPlayer.currentSrc || audioPlayer.src;
+        if (!audioId || !src) return;
+        const error = await errorDeUnFichero(src);
+        if (currentAudioId !== audioId || !sigueFaltando()) return;
+        _audioQueFalta = audioId;
+        bus.apuntarFalta(audioId, { reintentar: _volverAPedirAudio, error });
+    }
+
+    function _volverAPedirAudio() {
+        if (!audioPlayer.src) return;
+        _erroresAudioConsecutivos = 0;
+        _stallsConsecutivos = 0;
+        audioPlayer.load();
+    }
+
+    /** Saca el audio de lo que falta; true si estaba. */
+    function _olvidarAudioQueFalta() {
+        if (!_audioQueFalta) return false;
+        bus.quitarFalta(_audioQueFalta);
+        _audioQueFalta = null;
+        return true;
+    }
+
     // ═══════════════════════════════════════════════════════════════════════════
     // 🔧 UTILIDADES - AJUSTE DINÁMICO DE TIMEOUTS
     // ═══════════════════════════════════════════════════════════════════════════
@@ -491,6 +524,8 @@
     // Prepara el audio en el reproductor y opcionalmente lo reproduce.
     // autoplay: boolean (por defecto false) — si es true intentará iniciar reproducción inmediatamente.
     async function cargarYReproducirAudio(audioId, autoplay = false) {
+        // Un audio nuevo: el anterior ya no hace falta, y deja de pedirse.
+        _olvidarAudioQueFalta();
         // ✅ Usar función centralizada que prioriza datos del padre
         const files = obtenerAudioFiles();
         if (!files || !Array.isArray(files) || files.length === 0) {
@@ -860,6 +895,10 @@
 
     audioPlayer.addEventListener('loadedmetadata', () => {
         durationElement.textContent = formatTime(audioPlayer.duration);
+        // El audio que no llegaba ha llegado: sale de lo que falta, y el padre vuelve a encender su ▶.
+        if (_olvidarAudioQueFalta() && currentAudioId) {
+            void enviarMensaje({ tipo: TIPOS_MENSAJE.AUDIO.ESTADO_ACTUALIZADO, destino: 'padre', datos: { audioId: currentAudioId, estado: 'listo' } });
+        }
     });
 
     audioPlayer.addEventListener('play', async () => {
@@ -967,6 +1006,7 @@
     // que se llamó a .play() — es la señal de recuperación real que resetea el contador.
     audioPlayer.addEventListener('playing', () => {
         _stallsConsecutivos = 0;
+        _olvidarAudioQueFalta();
     });
 
     // Cuenta stalled/waiting consecutivos sin una recuperación real entre medias.
@@ -979,6 +1019,7 @@
         if (_stallsConsecutivos <= MAX_STALLS_CONSECUTIVOS) return false;
         logger.warn(`[hijo3] ${_stallsConsecutivos} stalled/waiting consecutivos sin recuperar, se avisa al padre`);
         _avisarFalloAudioAlPadre('reproduccion_atascada');
+        void _apuntarAudioQueFalta(() => _stallsConsecutivos > MAX_STALLS_CONSECUTIVOS);
         return true;
     }
 
@@ -990,6 +1031,9 @@
         // Lo que no es legitimo es el play() posterior: recargar no autoriza a sonar.
         // Se captura ANTES del load(), porque load() deja el elemento en paused.
         const _sonabaAlFallar = !audioPlayer.paused && !audioPlayer.ended;
+        // El primer fallo de este audio lo apunta en lo que falta: el aviso sale ya, con los reintentos detrás. Si mientras
+        // se pregunta por su número llega (sus metadatos), no se apunta.
+        if (_erroresAudioConsecutivos === 0) void _apuntarAudioQueFalta(() => audioPlayer.readyState < audioPlayer.HAVE_METADATA);
         // Fallo real de carga (fallo puntual del servidor para este fichero, corte de
         // cobertura móvil): un fallo aislado no debe avisar al padre a la primera —
         // reintentar recargando el mismo src con backoff, igual que

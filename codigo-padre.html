@@ -9473,9 +9473,11 @@ await _comprobarReanudacionAventura(logPrefix);
 
             // Un fallo confirmado deja de ser relevante en cuanto el audio activo cambia
             // (comparación exacta de audioId — un cambio de parada/tramo ya lo neutraliza
-            // sin necesidad de resetearlo aparte, ver estado._audioFalloId) o en cuanto
-            // hijo3 confirma que sí está reproduciendo de verdad.
-            if (estado._audioFalloId && (estado._audioFalloId !== audioId || estado.audioActual?.estado === 'reproduciendo')) {
+            // sin necesidad de resetearlo aparte, ver estado._audioFalloId), en cuanto
+            // hijo3 confirma que sí está reproduciendo de verdad, o en cuanto dice que ese audio
+            // ha llegado ('listo': se volvió a pedir y llegó; guía §31.1).
+            const _llegoElQueFallo = estado.audioActual?.estado === 'listo' && estado.audioActual?.id === estado._audioFalloId;
+            if (estado._audioFalloId && (estado._audioFalloId !== audioId || estado.audioActual?.estado === 'reproduciendo' || _llegoElQueFallo)) {
                 estado._audioFalloId = null;
             }
 
