@@ -121,7 +121,7 @@ const APP_SHELL = [
 // Así, cualquier cambio real de shell actualiza la versión de caché
 // automáticamente en pre-commit y en dev:watch.
 // El navegador detecta el cambio byte-a-byte y re-registra el SW automáticamente.
-const CACHE_VERSION = 'v-242b63cf8bd5';
+const CACHE_VERSION = 'v-50389e69a992';
 const IS_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = 'vvguides-media-v1';
@@ -153,10 +153,15 @@ function esApi(url) {
   return url.pathname.startsWith('/api/');
 }
 
-function sinConexion() {
-  return new Response('Sin conexión', {
+// La respuesta que se inventa el worker cuando no hay red ni copia: un 503 que no manda ningún servidor. Lleva una marca
+// para que la app la lea como «sin red» y no como un servidor caído (CABECERA_SIN_CONEXION de js/utils.js, que este
+// fichero no puede importar: el nombre está escrito en los dos).
+const CABECERA_SIN_CONEXION = 'X-VV-Sin-Conexion';
+
+function sinConexion(texto = 'Sin conexión') {
+  return new Response(texto, {
     status: 503,
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', [CABECERA_SIN_CONEXION]: '1' }
   });
 }
 
@@ -334,12 +339,7 @@ self.addEventListener('fetch', event => {
   // API: Network Only (sin caché)
   if (esApi(url)) {
     event.respondWith(
-      fetch(event.request).catch(() =>
-        new Response('API no disponible sin conexión', {
-          status: 503,
-          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-        })
-      )
+      fetch(event.request).catch(() => sinConexion('API no disponible sin conexión'))
     );
     return;
   }
@@ -374,12 +374,7 @@ self.addEventListener('fetch', event => {
               });
             }
             return response;
-          }).catch(() =>
-            new Response('Recurso no disponible sin conexión', {
-              status: 503,
-              headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-            })
-          );
+          }).catch(() => sinConexion('Recurso no disponible sin conexión'));
         });
       })
     );

@@ -5,7 +5,7 @@
  * con manejo de errores consistente y mensajes claros en español.
  */
 
-import { pedirConReintentos, msDeRetryAfter } from './utils.js';
+import { pedirConReintentos, msDeRetryAfter, esRespuestaSinConexion, errorSinConexion } from './utils.js';
 
 // Configuración del cliente (dinámica según entorno)
 (function() {
@@ -188,6 +188,8 @@ async function fetchWithRetry(url, options = {}) {
                 headers['Authorization'] = `Bearer ${token}`;
             }
             const response = await fetch(url, { ...options, signal: senal, headers });
+            // Sin red, el service worker contesta por el servidor con un 503 marcado: no es el servidor, es la red.
+            if (esRespuestaSinConexion(response)) throw errorSinConexion(`[API] ${url}`);
             const data = await parseResponseJson(response);
             assertApiSuccess(response, data);
             return data;
@@ -195,7 +197,7 @@ async function fetchWithRetry(url, options = {}) {
     } catch (error) {
         if (error instanceof ApiClientError) throw error;
         if (error?.plazoVencido) throw new ApiClientError('TIMEOUT', 'La solicitud tardó demasiado tiempo');
-        if (error?.name === 'TypeError') {
+        if (error?.name === 'TypeError' || error?.sinRed) {
             if (globalThis.navigator && !globalThis.navigator.onLine) {
                 throw new ApiClientError('OFFLINE', 'No hay conexión a internet');
             }

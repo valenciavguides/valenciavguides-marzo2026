@@ -536,23 +536,108 @@ export function msDeRetryAfter(valor) {
 }
 
 /**
- * Si un fallo merece otro intento: el plazo vencido, un 5xx, un 429 y el corte de red. El corte de red es un `TypeError`
- * en los tres motores (su mensaje cambia: «Failed to fetch», «NetworkError…», «Load failed»), y también lo es el de un
- * `import()` que no llega, que además no dice su estado HTTP. Un 4xx es la respuesta del servidor y no se reintenta; un
- * error de formato (`SyntaxError`) tampoco.
+ * La respuesta que se inventa el service worker cuando no hay red ni copia (`sinConexion`, sw.js) lleva esta cabecera: es
+ * un 503 que no manda ningún servidor, y la app la lee como «sin red», no como un servidor caído (estudio K-199). El nombre
+ * está escrito también en sw.js, que no puede importar este módulo.
+ */
+export const CABECERA_SIN_CONEXION = 'X-VV-Sin-Conexion';
+
+/** ¿Es la respuesta que se inventa el service worker cuando no hay red? */
+export function esRespuestaSinConexion(respuesta) {
+    return respuesta?.headers?.get?.(CABECERA_SIN_CONEXION) === '1';
+}
+
+/** El error de una petición que no ha llegado a ningún servidor (la contestó el service worker, sin red). */
+export function errorSinConexion(descripcion) {
+    const error = new Error(`${descripcion}: sin conexión`);
+    error.sinRed = true;
+    return error;
+}
+
+/**
+ * Si un fallo merece otro intento: el plazo vencido, el corte de red, un 5xx, un 429 y un 408 (el servidor se cansó de
+ * esperar la petición: es un plazo, estudio K-200). El corte de red es un `TypeError` en los tres motores (su mensaje
+ * cambia: «Failed to fetch», «NetworkError…», «Load failed»), y también lo es el de un `import()` que no llega, que además
+ * no dice su estado HTTP; la respuesta que se inventa el service worker sin red llega con `sinRed`. Cualquier otro 4xx es
+ * la respuesta del servidor y aquí no se reintenta; un error de formato (`SyntaxError`) tampoco.
  */
 function _esReintentable(error) {
-    if (error?.plazoVencido) return true;
+    if (error?.plazoVencido || error?.sinRed) return true;
     const estado = error?.status ?? error?.statusCode;
-    if (Number.isInteger(estado) && estado > 0) return estado >= 500 || estado === 429;
+    if (Number.isInteger(estado) && estado > 0) return estado >= 500 || estado === 429 || estado === 408;
     return error?.name === 'TypeError';
 }
 
 function _motivoDelFallo(error) {
     if (error?.plazoVencido) return 'sin respuesta en el plazo';
+    if (error?.sinRed) return 'sin conexión';
     const estado = error?.status ?? error?.statusCode;
     if (Number.isInteger(estado) && estado > 0) return `HTTP ${estado}`;
     return error?.message || String(error);
+}
+
+/**
+ * La clase de un fallo para la imagen de aviso (guía §31.1, estudio K-176), con el número de la respuesta cuando lo hay:
+ * - `sin-red`: el teléfono dice que no tiene red; nadie contesta (el corte o el plazo vencido); el servidor se cansó de
+ *   esperar (408), o contesta el service worker por él. Sin número: no contestó ningún servidor.
+ * - `servidor`: el servidor contesta con un error (un 5xx, un 429 o un 4xx), con su número; o llega algo que no se puede
+ *   leer, sin número.
+ * @param {*} error - El error con que se rinde una petición (el de pedirConReintentos, o un ApiClientError)
+ * @returns {{clase: 'sin-red'|'servidor', numero: number|null}}
+ */
+export function clasificarFallo(error) {
+    const sinRed = { clase: 'sin-red', numero: null };
+    if (globalThis.navigator?.onLine === false) return sinRed;
+    if (error?.plazoVencido || error?.sinRed) return sinRed;
+    if (['OFFLINE', 'NETWORK_ERROR', 'TIMEOUT'].includes(error?.codigo)) return sinRed;
+    const estado = error?.status ?? error?.statusCode;
+    if (estado === 408) return sinRed;
+    if (Number.isInteger(estado) && estado > 0) return { clase: 'servidor', numero: estado };
+    if (error?.name === 'TypeError') return sinRed;
+    return { clase: 'servidor', numero: null };
+}
+
+/**
+ * La clase de un fallo, como clasificarFallo, y además: si nadie contesta pero el teléfono dice que tiene red, se pregunta
+ * a nuestra propia web por `version.json` (el service worker nunca lo guarda: siempre va a la red). Si contesta, hay
+ * internet y lo que no contesta es el servidor de los datos. Con el front y el back en sitios distintos, esto separa
+ * «sin red» de «el servidor no contesta»; con un solo servidor, si él no contesta tampoco contesta la web, y sale «sin
+ * red». La respuesta que se inventa el service worker no se pregunta: su `fetch` a la misma web ya falló.
+ * @param {*} error
+ * @param {{plazoMs?: number}} [opciones]
+ * @returns {Promise<{clase: 'sin-red'|'servidor', numero: number|null}>}
+ */
+export async function clasificarFalloConSonda(error, { plazoMs = 3000 } = {}) {
+    const clase = clasificarFallo(error);
+    if (clase.clase !== 'sin-red' || globalThis.navigator?.onLine === false || error?.sinRed) return clase;
+    const control = new AbortController();
+    const temporizador = setTimeout(() => control.abort(), plazoMs);
+    try {
+        await fetch(`version.json?_v=${Date.now().toString(36)}`, { cache: 'no-store', signal: control.signal });
+        return { clase: 'servidor', numero: null };
+    } catch {
+        return clase;
+    } finally {
+        clearTimeout(temporizador);
+    }
+}
+
+/**
+ * Quien escucha cada intento fallido de lo que pide el usuario: «lo que falta» de cada frame (js/lo-que-falta.js), que con
+ * el primero enseña la imagen de aviso, sin esperar a que se agoten los reintentos (estudio K-176).
+ */
+const _oyentesDeIntentosFallidos = new Set();
+
+/** Escucha cada intento fallido de pedirConReintentos que no sea de fondo. Devuelve con qué dejar de escuchar. */
+export function escucharIntentosFallidos(oyente) {
+    _oyentesDeIntentosFallidos.add(oyente);
+    return () => _oyentesDeIntentosFallidos.delete(oyente);
+}
+
+function _avisarIntentoFallido(error, descripcion) {
+    for (const oyente of _oyentesDeIntentosFallidos) {
+        try { oyente(error, descripcion); } catch (e) { (globalThis.logger || console).error('[pedir] Quien escucha los intentos fallidos falló:', e); }
+    }
 }
 
 /**
@@ -561,10 +646,12 @@ function _motivoDelFallo(error) {
  * intento que no termina en el plazo se da por perdido aunque no se pueda abortar (un `import()`). Entre intentos espera
  * la base doblada en cada uno, o lo que diga un 429 (`error.reintentarTrasMs`) si es más. Al rendirse lanza el error del
  * último intento, y cada llamador lo trata como siempre; el plazo vencido llega con `name === 'TimeoutError'` y
- * `plazoVencido: true`. Cada reintento y cada rendición se dicen en la consola.
+ * `plazoVencido: true`. Cada reintento y cada rendición se dicen en la consola, y cada intento fallido se avisa a quien
+ * escucha (escucharIntentosFallidos), salvo con `deFondo`: lo que se pide antes de que el usuario lo pida (una descarga
+ * adelantada) no enseña la imagen de aviso.
  * @template T
  * @param {(intento: number, señal: AbortSignal) => Promise<T>} pedir
- * @param {{plazoMs?: number, reintentos?: number, esperaBaseMs?: number, descripcion?: string}} [opciones]
+ * @param {{plazoMs?: number, reintentos?: number, esperaBaseMs?: number, descripcion?: string, deFondo?: boolean}} [opciones]
  * @returns {Promise<T>}
  */
 export async function pedirConReintentos(pedir, opciones = {}) {
@@ -573,6 +660,7 @@ export async function pedirConReintentos(pedir, opciones = {}) {
         reintentos = REINTENTOS_PETICION,
         esperaBaseMs = ESPERA_BASE_REINTENTO_MS,
         descripcion = 'petición',
+        deFondo = false,
     } = opciones;
     const logger = globalThis.logger || console;
     for (let intento = 0; ; intento++) {
@@ -590,6 +678,7 @@ export async function pedirConReintentos(pedir, opciones = {}) {
         try {
             return await Promise.race([pedir(intento, control.signal), plazo]);
         } catch (error) {
+            if (!deFondo) _avisarIntentoFallido(error, descripcion);
             const reintentable = _esReintentable(error);
             if (intento >= reintentos || !reintentable) {
                 if (reintentable) logger.warn(`[pedir] ${descripcion}: se rinde tras ${intento + 1} intentos (${_motivoDelFallo(error)})`);
@@ -606,7 +695,8 @@ export async function pedirConReintentos(pedir, opciones = {}) {
 
 /**
  * Un JSON que se pide sin token: los párrafos (js/data-loader.js), la demo de la selección y los textos de Jaime. Por
- * pedirConReintentos; una respuesta que no es 2xx falla con su `status`.
+ * pedirConReintentos; una respuesta que no es 2xx falla con su `status`, y la que se inventa el service worker sin red,
+ * con `sinRed`.
  * @param {string|URL} url - Relativa a la página que llama, como cualquier fetch
  * @param {object} [opciones] - Las de pedirConReintentos
  * @returns {Promise<any>}
@@ -614,6 +704,7 @@ export async function pedirConReintentos(pedir, opciones = {}) {
 export function pedirJson(url, opciones = {}) {
     return pedirConReintentos(async (_intento, senal) => {
         const respuesta = await fetch(url, { signal: senal });
+        if (esRespuestaSinConexion(respuesta)) throw errorSinConexion(String(url));
         if (!respuesta.ok) {
             const error = new Error(`${url}: HTTP ${respuesta.status}`);
             error.status = respuesta.status;

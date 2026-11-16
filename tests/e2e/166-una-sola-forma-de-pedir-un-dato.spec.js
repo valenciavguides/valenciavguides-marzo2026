@@ -26,9 +26,15 @@
  *   PD-7  La selección: un reto de la demo cuya descarga falla dos veces llega al tercer intento.
  *   PD-8  `data-loader.js` con servidor: va por `ApiClient` (un 503 se reintenta y la respuesta vale sin `exito`), y los textos
  *         por `getTextos`.
+ *   PD-9  La clase de un fallo para la imagen de aviso (`clasificarFallo`): sin red (corte, plazo, 408, la respuesta que
+ *         se inventa el service worker) o servidor con su número; el 408 se reintenta; `pedirJson` y `fetchWithRetry`
+ *         leen la respuesta marcada del worker como «sin red» (no como un 503 del servidor); cada intento fallido se
+ *         avisa a quien escucha, salvo lo de fondo; y `clasificarFalloConSonda` pregunta a nuestra web cuando nadie
+ *         contesta. Estudio K-176, K-199 y K-200.
  *
  * ROJO ANTES QUE VERDE: con las cinco formas de pedir, cae todo salvo el control de PD-5 (el 404 no se reintenta) y PD-2 en
- * chromium y firefox (su texto de error sí contiene «fetch»); PD-2 cae en webkit.
+ * chromium y firefox (su texto de error sí contiene «fetch»); PD-2 cae en webkit. PD-9 cae con el `js/utils.js` anterior
+ * (sin `clasificarFallo`, el 408 no se reintenta y la respuesta marcada se lee como un 503).
  */
 'use strict';
 
@@ -83,11 +89,12 @@ test.describe('PD — una sola forma de pedir un dato', () => {
       if (nCon) conReintentos[rel] = nCon;
     }
     expect(sinParsear, 'cada bloque de script se ha leído').toEqual([]);
-    // Cada fetch que queda, con su motivo: el núcleo (pedirJson), el de la API (fetchWithRetry), la pregunta de si hay
+    // Cada fetch que queda, con su motivo: el núcleo (pedirJson) y la pregunta a nuestra propia web cuando nadie contesta
+    // (clasificarFalloConSonda, los dos en js/utils.js), el de la API (fetchWithRetry), la pregunta de si hay
     // servidor (K-179, por decidir con el backend), la versión desplegada (el aviso de versión nueva, §19) y el envío a
     // Google Forms (otro origen; se queda hasta que haya backend).
     expect(fetchs, 'los fetch( del código de la app').toEqual({
-      'codigo-padre.html': 1, 'js/api-client.js': 1, 'js/data-loader.js': 1, 'js/feedback-forms.js': 1, 'js/utils.js': 1,
+      'codigo-padre.html': 1, 'js/api-client.js': 1, 'js/data-loader.js': 1, 'js/feedback-forms.js': 1, 'js/utils.js': 2,
     });
     expect(importsDirectos, 'import() de un módulo de datos que no pasa por importarConReintentos').toEqual([]);
     // data-loader.js la llama desde un solo sitio, su importarDatos(), por el que pasan sus siete módulos de datos.
@@ -274,6 +281,71 @@ test.describe('PD — una sola forma de pedir un dato', () => {
     expect(pRetos[0].cabeceras.accept, 'la petición la hace fetchWithRetry (ApiClient)').toBe('application/json');
     expect(r.textos, 'los textos, por getTextos').toEqual(['txt-API-es']);
     expect(pTextos.length, 'una petición de textos').toBe(1);
+  });
+});
+
+test.describe('PD — la clase de un fallo y su número', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  test('PD-9. Sin red o servidor con su número; el 408 se reintenta; la respuesta del worker es «sin red»; lo de fondo no avisa', async ({ page }) => {
+    await paginaEnBlanco(page);
+    const CABECERA = { 'X-VV-Sin-Conexion': '1' };
+    await page.route('**/pd9/marcada.json', (route) => route.fulfill({ status: 503, contentType: 'text/plain', headers: CABECERA, body: 'Sin conexión' }));
+    await page.route('**/pd9/servidor.json', (route) => route.fulfill({ status: 503, contentType: 'text/plain', body: 'Service Unavailable' }));
+    await page.route('**/api/aventuras/PD9', (route) => route.fulfill({ status: 503, contentType: 'text/plain', headers: CABECERA, body: 'API no disponible sin conexión' }));
+    let sonda = 'contesta';
+    await page.route('**/version.json*', (route) => (sonda === 'contesta' ? route.fulfill(json({ version: 'pd9' })) : route.abort('failed')));
+    const r = await page.evaluate(async () => {
+      const u = await import('/js/utils.js');
+      if (typeof u.clasificarFallo !== 'function') return { falta: true };
+      const con = (props) => Object.assign(new Error(props.mensaje || 'fallo'), props);
+      const clases = {
+        corte: u.clasificarFallo(new TypeError('Failed to fetch')),
+        plazo: u.clasificarFallo(con({ plazoVencido: true })),
+        p408: u.clasificarFallo(con({ status: 408 })),
+        p503: u.clasificarFallo(con({ status: 503 })),
+        p404: u.clasificarFallo(con({ status: 404 })),
+        roto: u.clasificarFallo(new SyntaxError('Unexpected token')),
+      };
+      let n408 = 0;
+      const vale408 = await u.pedirConReintentos(async () => {
+        n408++;
+        if (n408 < 3) throw con({ status: 408 });
+        return 'llegó';
+      }, { esperaBaseMs: 10, descripcion: 'PD-9 408' });
+      const rechazo = (p) => p.then(() => null, (e) => ({ sinRed: e.sinRed === true, status: e.status ?? e.statusCode ?? null, codigo: e.codigo ?? null, clase: u.clasificarFallo(e) }));
+      const marcada = await rechazo(u.pedirJson('/pd9/marcada.json', { reintentos: 0 }));
+      const servidor = await rechazo(u.pedirJson('/pd9/servidor.json', { reintentos: 0 }));
+      const { ApiClient } = await import('/js/api-client.js');
+      const api = await rechazo(ApiClient.getAventura('PD9'));
+      const avisados = [];
+      const dejar = u.escucharIntentosFallidos((e) => avisados.push(e.status ?? e.name));
+      await rechazo(u.pedirConReintentos(async () => { throw con({ status: 500 }); }, { reintentos: 1, esperaBaseMs: 10, descripcion: 'PD-9 usuario' }));
+      const delUsuario = avisados.length;
+      await rechazo(u.pedirConReintentos(async () => { throw con({ status: 500 }); }, { reintentos: 1, esperaBaseMs: 10, deFondo: true, descripcion: 'PD-9 fondo' }));
+      const deFondo = avisados.length - delUsuario;
+      dejar();
+      const conSonda = await u.clasificarFalloConSonda(new TypeError('Failed to fetch'));
+      return { clases, n408, vale408, marcada, servidor, api, delUsuario, deFondo, conSonda };
+    });
+    expect(r.falta, 'js/utils.js exporta clasificarFallo').toBeUndefined();
+    expect(r.clases.corte, 'un corte: sin red').toEqual({ clase: 'sin-red', numero: null });
+    expect(r.clases.plazo, 'el plazo vencido: sin red').toEqual({ clase: 'sin-red', numero: null });
+    expect(r.clases.p408, 'un 408: sin red (es un plazo)').toEqual({ clase: 'sin-red', numero: null });
+    expect(r.clases.p503, 'un 503 del servidor: servidor, con su número').toEqual({ clase: 'servidor', numero: 503 });
+    expect(r.clases.p404, 'un 404: servidor, con su número').toEqual({ clase: 'servidor', numero: 404 });
+    expect(r.clases.roto, 'lo que llega roto: servidor, sin número').toEqual({ clase: 'servidor', numero: null });
+    expect({ vale: r.vale408, intentos: r.n408 }, 'el 408 se reintenta hasta llegar').toEqual({ vale: 'llegó', intentos: 3 });
+    expect(r.marcada, 'la respuesta marcada del worker: sin red, no un 503').toMatchObject({ sinRed: true, clase: { clase: 'sin-red', numero: null } });
+    expect(r.servidor, 'un 503 sin la marca: el servidor, con su número').toMatchObject({ sinRed: false, status: 503, clase: { clase: 'servidor', numero: 503 } });
+    expect(r.api.codigo, 'la API con la respuesta marcada: un fallo de red, no un error del servidor').toMatch(/^(NETWORK_ERROR|OFFLINE)$/);
+    expect(r.api.clase, 'y su clase, sin red').toEqual({ clase: 'sin-red', numero: null });
+    expect(r.delUsuario, 'cada intento fallido de lo que pide el usuario se avisa (dos intentos)').toBe(2);
+    expect(r.deFondo, 'lo de fondo no se avisa').toBe(0);
+    expect(r.conSonda, 'nadie contesta, pero nuestra web sí: es el servidor').toEqual({ clase: 'servidor', numero: null });
+    sonda = 'no contesta';
+    const sinWeb = await page.evaluate(async () => (await import('/js/utils.js')).clasificarFalloConSonda(new TypeError('Failed to fetch')));
+    expect(sinWeb, 'nadie contesta, tampoco nuestra web: sin red').toEqual({ clase: 'sin-red', numero: null });
   });
 });
 

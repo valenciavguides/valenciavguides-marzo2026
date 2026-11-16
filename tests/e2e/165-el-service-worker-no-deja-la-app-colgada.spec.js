@@ -29,6 +29,9 @@
  *          servir en su lugar, y el plazo y los reintentos son de quien lo pide. Control: ya hoy.
  *   SWR-10 La página «sin internet» y la imagen que enseña están en la precarga (`APP_SHELL`): se sirven justo cuando
  *          la red no da la página, y entonces ya no se pueden descargar.
+ *   SWR-11 La respuesta que se inventa el worker sin red (un dato sin copia, la API y una foto sin copia) es un 503 con la
+ *          marca `X-VV-Sin-Conexion`, para que la app lo lea como «sin red»; el 503 de verdad del servidor llega sin ella
+ *          (estudio K-199). Control: el 503 del servidor, ya hoy sin marca.
  *
  * CÓMO MIDE: con la red controlada de helpers/red-controlada.js, un proxy en 127.0.0.2 delante del servidor real. Ese
  * origen no es de desarrollo para `sw.js`, así que el worker corre en modo producción, y como el fallo está fuera del
@@ -37,7 +40,8 @@
  * nada más arrancar; el camino es el mismo que el de cualquier hijo (la navegación de su iframe pasa por el worker).
  *
  * ROJO ANTES QUE VERDE: con el Network First sin plazo, SWR-2, SWR-3, SWR-4, SWR-5, SWR-6 y SWR-10 caen; SWR-0, SWR-1,
- * SWR-7, SWR-8 y SWR-9 pasan, y tienen que seguir pasando después.
+ * SWR-7, SWR-8 y SWR-9 pasan, y tienen que seguir pasando después. SWR-11 cae con el worker anterior (sus tres respuestas
+ * sin red, sin la marca); su control (el 503 del servidor, sin marca) pasa con los dos.
  */
 'use strict';
 
@@ -252,6 +256,36 @@ test.describe('SWR — el service worker no deja la app colgada', () => {
     expect(regla.peticiones, 'la regla se ha usado').toBeGreaterThan(0);
     expect(r.carga, `el módulo llega de la red aunque tarde más que el plazo (${JSON.stringify(r)})`).toBe(true);
     expect(r.ms, 'ha esperado a la red').toBeGreaterThanOrEqual(PLAZO_SW_MS + 1500);
+  });
+
+  test('SWR-11. La respuesta que se inventa el worker sin red lleva la marca; la del servidor, no', async ({ page }) => {
+    await arrancar(page);
+    const DATO = '/publico/textos/intro.json';
+    const FOTO = '/imagenes/imagenes-aventuras/plaza_reina.jpg';
+    await olvidarCopia(page, DATO);
+    await olvidarCopia(page, FOTO);
+    const pedir = (ruta) => page.evaluate(async (r) => {
+      const resp = await fetch(`${r}?swr11=${Date.now()}`);
+      return { estado: resp.status, marca: resp.headers.get('X-VV-Sin-Conexion') };
+    }, ruta);
+    const cortes = [
+      red.regla(/^\/publico\/textos\/intro\.json$/, { modo: 'cortada' }),
+      red.regla(/^\/api\/health$/, { modo: 'cortada' }),
+      red.regla(/^\/imagenes\/imagenes-aventuras\/plaza_reina\.jpg$/, { modo: 'cortada' }),
+    ];
+    const dato = await pedir(DATO);
+    const api = await pedir('/api/health');
+    const foto = await pedir(FOTO);
+    for (const c of cortes) expect(c.peticiones, 'cada corte se ha usado').toBeGreaterThan(0);
+    expect(dato, 'un dato sin copia, sin red: el 503 del worker, con su marca').toEqual({ estado: 503, marca: '1' });
+    expect(api, 'la API sin red: el 503 del worker, con su marca').toEqual({ estado: 503, marca: '1' });
+    expect(foto, 'una foto sin copia, sin red: el 503 del worker, con su marca').toEqual({ estado: 503, marca: '1' });
+    red.limpiar();
+    await olvidarCopia(page, DATO);
+    const servidor = red.regla(/^\/publico\/textos\/intro\.json$/, { modo: 'error', estado: 503 });
+    const delServidor = await pedir(DATO);
+    expect(servidor.peticiones, 'la regla se ha usado').toBeGreaterThan(0);
+    expect(delServidor, 'el 503 de verdad del servidor llega sin la marca').toEqual({ estado: 503, marca: null });
   });
 
   test('SWR-10. La página «sin internet» y su imagen están en la precarga', () => {
