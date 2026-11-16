@@ -152,23 +152,17 @@ export const LANG_ARCHIVO_PARRAFOS = {
 // Cache de mapas de párrafos por idioma (reutilizado entre aventuras)
 const parrafosCache = new Map();
 
+/** Los párrafos de un idioma. Si no llegan, lanza (y el fallo no se guarda: la siguiente vez se vuelven a pedir). */
 async function cargarMapaParrafos(idioma) {
     if (parrafosCache.has(idioma)) return parrafosCache.get(idioma);
     const archivo = LANG_ARCHIVO_PARRAFOS[idioma];
     if (!archivo) return {};
-    try {
-        const url = new URL(`./parrafos-textos/parrafos-texto-${archivo}.json`, import.meta.url);
-        const { pedirJson } = await import('./utils.js');
-        const mapa = await pedirJson(url);
-        (globalThis.logger || console).info(`[DataLoader] Párrafos "${idioma}": ${Object.keys(mapa).length} entradas`);
-        parrafosCache.set(idioma, mapa);
-        return mapa;
-    } catch (err) {
-        const logger = globalThis.logger || console;
-        logger.error(`[DataLoader] Error cargando párrafos para "${idioma}":`, err);
-        // No cacheamos el fallo para que el siguiente intento reintente la red
-        return {};
-    }
+    const url = new URL(`./parrafos-textos/parrafos-texto-${archivo}.json`, import.meta.url);
+    const { pedirJson } = await import('./utils.js');
+    const mapa = await pedirJson(url);
+    (globalThis.logger || console).info(`[DataLoader] Párrafos "${idioma}": ${Object.keys(mapa).length} entradas`);
+    parrafosCache.set(idioma, mapa);
+    return mapa;
 }
 
 /**
@@ -195,6 +189,7 @@ export function ensamblarTexto(entrada, idioma, audioMap, mapa) {
  * Carga los textos de una aventura en un idioma.
  * Devuelve array [{id, title, content}] con el HTML ensamblado desde
  * el mapa de párrafos del idioma (modo local) o desde la API (producción).
+ * Si algo no llega (también los párrafos), lanza, y no se guarda nada: la siguiente vez se vuelve a pedir.
  */
 export async function cargarTextos(aventuraId, idioma) {
     const key = getCacheKey('textos', aventuraId, idioma);
@@ -203,7 +198,6 @@ export async function cargarTextos(aventuraId, idioma) {
     }
 
     let result;
-    let _mapaParrafosCargado = true; // false → fetch falló → no cachear
     if (await asegurarModo() === 'local') {
         const { TEXTOS_AVENTURAS } = await importarDatos('textos-aventuras.js');
         const { AUDIOS_AVENTURAS } = await importarDatos('audios-aventuras.js');
@@ -211,15 +205,6 @@ export async function cargarTextos(aventuraId, idioma) {
         const audios = AUDIOS_AVENTURAS[aventuraId]?.[idioma] ?? [];
         const audioMap = new Map(audios.map(a => [a.id, a]));
         const mapa = await cargarMapaParrafos(idioma);
-        const nParrafos = Object.keys(mapa).length;
-
-        // Si el mapa vino vacío y hay entradas que necesitan párrafos, la carga falló.
-        // Marcamos como no cacheable para que el próximo intento reintente la red.
-        if (nParrafos === 0 && entradas.some(e => e.parrafos?.length > 0)) {
-            _mapaParrafosCargado = false;
-            (globalThis.logger || console).warn(`[DataLoader][cargarTextos] ⚠️ Mapa de párrafos vacío para idioma="${idioma}" — contenido de paradas no disponible. Se reintentará en la próxima llamada.`);
-        }
-
         result = entradas.map(entrada => ensamblarTexto(entrada, idioma, audioMap, mapa));
     } else {
         // PRODUCCIÓN: el endpoint debe devolver los textos YA ensamblados por
@@ -233,9 +218,7 @@ export async function cargarTextos(aventuraId, idioma) {
         result = data.textos;
     }
 
-    if (_mapaParrafosCargado) {
-        dataCache.set(key, result);
-    }
+    dataCache.set(key, result);
     return result;
 }
 

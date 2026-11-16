@@ -7,7 +7,7 @@
  *
  * El `<video>` que precarga y el que reproduce son EL MISMO elemento
  * (`#video-overlay video`). Sin guard, llegar a la parada siguiente mientras el
- * usuario tiene el vídeo de un tramo abierto le asignaba `source.src` del tramo
+ * usuario tiene el vídeo de un tramo abierto le asignaba el `src` del tramo
  * siguiente y llamaba a `load()`: le cambiaba el vídeo a mitad de reproducción.
  * Es alcanzable de verdad — nada cierra el overlay al cambiar de parada (solo el
  * botón de cerrar, Escape, o un cambio de MODO vía `limpiarRecursosPorModo()`), y la
@@ -167,14 +167,14 @@ test.describe('PV — _precargarVideoParada() no pisa un vídeo que el usuario e
     );
 
     const srcAntes = await page.evaluate(
-      () => document.querySelector('#video-overlay video source')?.getAttribute('src')
+      () => document.querySelector('#video-overlay video')?.getAttribute('src')
     );
 
     await activarParada(page, objetivo);
     await page.waitForTimeout(400);
 
     const srcDespues = await page.evaluate(
-      () => document.querySelector('#video-overlay video source')?.getAttribute('src')
+      () => document.querySelector('#video-overlay video')?.getAttribute('src')
     );
 
     expect(srcDespues, 'el vídeo que el usuario está viendo no debe cambiar de fuente').toBe(srcAntes);

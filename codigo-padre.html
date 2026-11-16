@@ -1813,6 +1813,7 @@
                 globalThis.toggleRotationMessage?.();
             }
             _galeriaEstado = { imagenes: [], indice: 0, tipo: null, mapa_numero: null };
+            _olvidarFotoQueFalta();
             (globalThis.logger || console).info('Imagen overlay cerrado');
             // Resetear botón activo en hijo2
             if (document.getElementById('hijo2')) {
@@ -1942,14 +1943,25 @@
         //                     reintento reasigna src con un parámetro distinto para forzar
         //                     petición nueva (equivalente a video.load(), que un <img> no tiene).
         //   3. RENDIRSE     — tras MAX reintentos se deja de intentar y se revela lo que haya.
-        //                     El caso "no hay internet de verdad" ya lo cubre el overlay
-        //                     #internet-overlay, que el evento `offline` dispara por su cuenta.
+        //
+        // La foto que no llega entra en la lista de lo que falta (guía §31.1) con su primer fallo —el `error` del primer
+        // intento, o la gracia agotada—, con el número de su respuesta (errorDeUnFichero, js/utils.js): el aviso sale ya,
+        // con los escalones detrás. Sale de la lista al llegar, al pasar a otra foto y al cerrar la galería; volverla a pedir
+        // (el 🌐🔄 del aviso, la vuelta de la red, los reintentos lentos) vuelve a empezar su escalera.
         //
         // Un solo temporizador por render: _galeriaRenderizar cancela el anterior al entrar,
         // así que pasar rápido por las flechas de la galería no acumula escaleras en paralelo.
         const ESPERA_IMAGEN_GRACIA_MS = 4000;
         const ESPERA_IMAGEN_MAX_REINTENTOS = 3;
         let _escaleraImagenTimer = null;
+        /** El id con que está en lo que falta la foto que no llega, o null. */
+        let _fotoQueFalta = null;
+
+        function _olvidarFotoQueFalta() {
+            if (!_fotoQueFalta) return;
+            globalThis.mensajeria?.quitarFalta?.(_fotoQueFalta);
+            _fotoQueFalta = null;
+        }
 
         function _cancelarEscaleraImagen(wrapper) {
             if (_escaleraImagenTimer) { clearTimeout(_escaleraImagenTimer); _escaleraImagenTimer = null; }
@@ -1958,22 +1970,48 @@
 
         function _escaleraCargaImagen(wrapper, img, url) {
             _cancelarEscaleraImagen(wrapper);
+            // Otra foto: la anterior ya no hace falta. La misma (se vuelve a pedir): sigue en lo que falta hasta que llegue.
+            const idEnLoQueFalta = `foto:${url}`;
+            if (_fotoQueFalta !== idEnLoQueFalta) _olvidarFotoQueFalta();
             if (!url) { delete img.dataset.vvEscalera; img.style.opacity = '1'; return; }
 
             let intentos = 0;
+            let llego = false;
+            let apuntada = _fotoQueFalta === idEnLoQueFalta;
             // Marca de propiedad: mientras esté puesta, el fallback global de imágenes rotas
             // (listener de 'error' en captura sobre document) no toca este <img>.
             img.dataset.vvEscalera = '1';
+
+            // Con su primer fallo, a lo que falta, con el número de su respuesta (o el plazo vencido, si no contesta).
+            const apuntar = async (errorDelIntento = null) => {
+                if (apuntada || llego) return;
+                apuntada = true;
+                const error = errorDelIntento ?? await (await import('./js/utils.js')).errorDeUnFichero(url);
+                if (llego || _galeriaEstado.imagenes[_galeriaEstado.indice] !== url) return;
+                _fotoQueFalta = idEnLoQueFalta;
+                globalThis.mensajeria?.apuntarFalta?.(_fotoQueFalta, {
+                    reintentar: () => {
+                        if (_galeriaEstado.imagenes[_galeriaEstado.indice] === url && document.getElementById('galeria-img') === img) _escaleraCargaImagen(wrapper, img, url);
+                    },
+                    error,
+                });
+            };
 
             const terminar = (falloReal = false) => {
                 _cancelarEscaleraImagen(wrapper);
                 delete img.dataset.vvEscalera;
                 if (falloReal) {
                     // Ceder al fallback global ahora que la escalera se ha rendido: mismo
-                    // placeholder transparente que el resto de la app, sin 404 en consola.
+                    // placeholder transparente que el resto de la app, sin 404 en consola. La foto sigue en lo que
+                    // falta, y la carga del placeholder no cuenta como llegada.
+                    img.onload = null;
+                    img.onerror = null;
                     if (!img.dataset.originalSrc) img.dataset.originalSrc = url;
                     img.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="32" height="32"%3E%3Crect width="100%25" height="100%25" fill="transparent"/%3E%3C/svg%3E';
                     img.classList.add('img-fallback');
+                } else {
+                    llego = true;
+                    if (_fotoQueFalta === idEnLoQueFalta) _olvidarFotoQueFalta();
                 }
                 img.style.opacity = '1';
             };
@@ -1985,6 +2023,8 @@
                         terminar(true);
                         return;
                     }
+                    // La gracia agotada sin llegar es un intento fallido: a lo que falta, como un plazo vencido.
+                    if (intentos === 0) void apuntar(Object.assign(new Error(`${url}: sin respuesta en ${ESPERA_IMAGEN_GRACIA_MS} ms`), { name: 'TimeoutError', plazoVencido: true }));
                     intentos++;
                     if (wrapper) wrapper.classList.add('cargando');
                     (globalThis.logger || console).debug(`[PADRE][IMAGEN] Espera larga, reintento ${intentos}/${ESPERA_IMAGEN_MAX_REINTENTOS}: ${url}`);
@@ -2006,16 +2046,17 @@
             // el handler reintentara ahí, cada reintento provocaría el siguiente en cascada
             // y los tres se consumirían en milisegundos, sin que el spinner llegue a verse
             // (medido: 14 ms para los 3). Los reintentos los marca solo el temporizador, con
-            // su cadencia; aquí únicamente se registra el fallo y, si ya no quedan intentos,
-            // se revela lo que haya.
+            // su cadencia.
             img.onerror = () => {
-                // Solo registra. No decide nada, ni siquiera rendirse: el 'error' que llega
-                // aquí es casi siempre el del aborto que provoca la reasignación de src del
-                // reintento anterior, no el veredicto del intento en curso. Si rindiera al
-                // llegar al máximo, el último reintento se descartaría en el mismo instante de
-                // lanzarse, sin tiempo de red (medido). Quien decide es el temporizador, que
-                // da a cada intento su ventana completa.
+                // No decide nada, ni siquiera rendirse: el 'error' que llega aquí es casi siempre
+                // el del aborto que provoca la reasignación de src del reintento anterior, no el
+                // veredicto del intento en curso. Si rindiera al llegar al máximo, el último
+                // reintento se descartaría en el mismo instante de lanzarse, sin tiempo de red
+                // (medido). Quien decide es el temporizador, que da a cada intento su ventana
+                // completa. El del primer intento sí es un fallo de verdad (todavía no se ha
+                // reasignado nada): ese apunta la foto en lo que falta.
                 (globalThis.logger || console).debug(`[PADRE][IMAGEN] Fallo de carga (intento ${intentos}/${ESPERA_IMAGEN_MAX_REINTENTOS}): ${url}`);
+                if (intentos === 0) void apuntar();
             };
             img.src = url;
             programarSiguienteEscalon();
@@ -2083,7 +2124,6 @@
                 <div class="media-contenedor video-contenedor">
                     <button type="button" class="btn-cerrar-overlay" title="Cerrar video"><span class="icono-x-cerrar">✗</span></button>
                     <video controls preload="auto">
-                        <source type="video/mp4">
                         Tu navegador no soporta el elemento video.
                     </video>
                 </div>
@@ -2112,6 +2152,31 @@
             (globalThis.logger || console).error('Error cargando video:', urlVideo);
         }
 
+        // Lo que falta (guía §31.1): el vídeo que se está mirando y no llega, con el número de su respuesta
+        // (errorDeUnFichero); sale al llegar sus primeros datos y al cerrar la ventana. Volverlo a pedir lo recarga. La
+        // precarga de fondo (_precargarVideoParada) no lo apunta: solo lo que el usuario ha pedido.
+        let _videoQueFalta = null;
+        let _apuntandoVideo = false;
+
+        async function _apuntarVideoQueFalta(video, urlVideo) {
+            if (_videoQueFalta || _apuntandoVideo) return;
+            _apuntandoVideo = true;
+            try {
+                const error = await (await import('./js/utils.js')).errorDeUnFichero(urlVideo);
+                if (!video.isConnected || video.readyState >= video.HAVE_CURRENT_DATA) return;
+                _videoQueFalta = `video:${urlVideo}`;
+                globalThis.mensajeria?.apuntarFalta?.(_videoQueFalta, { reintentar: () => { if (video.isConnected) video.load(); }, error });
+            } finally {
+                _apuntandoVideo = false;
+            }
+        }
+
+        function _olvidarVideoQueFalta() {
+            if (!_videoQueFalta) return;
+            globalThis.mensajeria?.quitarFalta?.(_videoQueFalta);
+            _videoQueFalta = null;
+        }
+
         globalThis.mostrarVideoOverlay = function(urlVideo, _titulo = '', mensajeError = null) {
             // Sin URL: la ventana flotante principal, con su aviso
             if (!urlVideo || !urlVideo.trim() || urlVideo === 'undefined' || urlVideo === 'null') {
@@ -2138,21 +2203,27 @@
 
             // Configurar video
             const video = overlay.querySelector('video');
-            const source = video.querySelector('source');
 
-            // Manejar error de carga de video - Sin acción, mantener ventana abierta
-            video.onerror = _videoLoadError.bind(null, urlVideo);
+            // El vídeo que no llega: a lo que falta, con los reintentos de reproducirVideoConBuffer detrás; sale al llegar.
+            video.onerror = () => {
+                _videoLoadError(urlVideo);
+                void _apuntarVideoQueFalta(video, urlVideo);
+            };
+            video.onloadeddata = _olvidarVideoQueFalta;
 
             // Si _precargarVideoParada (ver _hdl_NAVEGACION_CAMBIO_PARADA) ya dejó
             // este mismo vídeo cargándose de fondo, reutilizar ese buffer en vez de
             // reiniciar la descarga con video.load() — y devolver la prioridad a
             // normal ahora que el usuario lo está pidiendo de verdad, no solo precargando.
+            // Una precarga que falló no se reutiliza: se vuelve a pedir.
             const urlAbsoluta = new URL(urlVideo, globalThis.location.href).href;
-            if (source.src === urlAbsoluta) {
+            if (video.src === urlAbsoluta && !video.error) {
                 video.setAttribute('fetchpriority', 'auto');
+            } else if (video.src === urlAbsoluta) {
+                video.setAttribute('fetchpriority', 'auto');
+                video.load();
             } else {
-                source.src = urlVideo;
-                video.load(); // Recargar el video con la nueva fuente
+                video.src = urlVideo;
             }
 
             // Mostrar overlay
@@ -2170,6 +2241,7 @@
         globalThis.cerrarVideoOverlay = function() {
             const overlay = document.getElementById('video-overlay');
             if (overlay) {
+                _olvidarVideoQueFalta();
                 // Pausar video antes de cerrar
                 const video = overlay.querySelector('video');
                 if (video) {
@@ -7075,19 +7147,15 @@
             return { fila, id, entrada: _entradaDeCoordenadas(id) };
         }
 
-        // El texto de un elemento es el de su texto_id, el que lleva su fila de DATOS_PADRE.
+        // El texto de un elemento es el de su texto_id, el que lleva su fila de DATOS_PADRE. null si los datos no lo
+        // tienen; si no llega, lanza (quien lo pide lo apunta en lo que falta: _handleMostrarImagen).
         async function _buscarTextoDelElemento(fila, logPrefix) {
             if (!fila?.texto_id) return null;
-            try {
-                const { cargarTextos: _cTx } = await import('./js/data-loader.js');
-                const textos = await _cTx(globalThis.aventuraSeleccionada, globalThis.idiomaSeleccionado);
-                const texto = (textos || []).find((t) => t?.id === fila.texto_id) || null;
-                if (!texto) (globalThis.logger || console).warn(`${logPrefix} No hay texto ${fila.texto_id} en ${globalThis.aventuraSeleccionada}/${globalThis.idiomaSeleccionado}`);
-                return texto;
-            } catch (textoErr) {
-                (globalThis.logger || console).warn(`${logPrefix} Error buscando el texto ${fila.texto_id}:`, textoErr);
-                return null;
-            }
+            const { cargarTextos: _cTx } = await import('./js/data-loader.js');
+            const textos = await _cTx(globalThis.aventuraSeleccionada, globalThis.idiomaSeleccionado);
+            const texto = (textos || []).find((t) => t?.id === fila.texto_id) || null;
+            if (!texto) (globalThis.logger || console).warn(`${logPrefix} No hay texto ${fila.texto_id} en ${globalThis.aventuraSeleccionada}/${globalThis.idiomaSeleccionado}`);
+            return texto;
         }
 
         async function _handleMostrarImagen(logPrefix) {
@@ -7108,8 +7176,20 @@
             if (!id) mensajeError = 'No hay parada seleccionada';
             else if (!entrada) mensajeError = 'No hay imagen disponible para esta parada';
             else if (imagenes.length === 0) mensajeError = 'No hay imagen disponible para esta parada/tramo';
-            let textoFinal = await _buscarTextoDelElemento(fila, logPrefix);
-            // Sin texto con contenido real, un aviso en el propio hueco del texto — mismo patrón que
+            // La ventana se abre cuando su texto ha llegado, como la del reto (guía §31.1): pedido como lo que pide el usuario
+            // (conseguir, js/mensajeria.js), con el primer intento fallido sale el aviso de lo que no llega; si se rinde, la
+            // ventana no se abre, hijo2 suelta su botón, y al llegar se abre con la pulsación siguiente.
+            let textoFinal = null;
+            if (fila?.texto_id) {
+                try {
+                    textoFinal = await globalThis.mensajeria.conseguir(`texto-${fila.texto_id}`, () => _buscarTextoDelElemento(fila, logPrefix));
+                } catch (error) {
+                    (globalThis.logger || console).error(`${logPrefix} El texto ${fila.texto_id} no ha llegado: la ventana de la imagen no se abre`, error);
+                    await enviarMensaje_S1({ tipo: TIPOS_MENSAJE_S1.CONTROL.HABILITAR, destino: 'hijo2', datos: { motivo: 'vista_cerrada' } });
+                    return;
+                }
+            }
+            // Sin texto en los datos (o sin contenido), un aviso en el propio hueco del texto — mismo patrón que
             // _mostrarVideoSinUrl()/_mostrarOverlaySinImagenes() para vídeo/imagen — en vez de dejarlo en
             // blanco sin ninguna explicación (auditoría 2026-08-19). `content` pasa por
             // _galeriaSanitizarHTML() en _mostrarOverlayGaleria(), que permite <p>/style, así que el HTML
@@ -10535,7 +10615,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 const overlay = _ventanaVideoConReproductor();
 
                 // El <video> que precarga y el que reproduce son EL MISMO elemento, asi que
-                // si el usuario tiene el overlay abierto ahora mismo, asignarle source.src y
+                // si el usuario tiene el overlay abierto ahora mismo, asignarle src y
                 // llamar a load() le cambiaria el video que esta viendo por el del tramo
                 // siguiente, a mitad de reproduccion. Puede pasar de verdad: el video de un
                 // tramo es la vista previa del camino, nada lo cierra al cambiar de parada
@@ -10561,14 +10641,12 @@ await _comprobarReanudacionAventura(logPrefix);
                 }
 
                 const video = overlay.querySelector('video');
-                const source = video.querySelector('source');
                 const urlAbsoluta = new URL(_urlVideoSiguiente, globalThis.location.href).href;
-                if (source.src === urlAbsoluta) return; // ya precargado/precargándose
+                if (video.src === urlAbsoluta) return; // ya precargado/precargándose
 
                 video.setAttribute('fetchpriority', 'low');
                 video.onerror = _videoLoadError.bind(null, _urlVideoSiguiente);
-                source.src = _urlVideoSiguiente;
-                video.load();
+                video.src = _urlVideoSiguiente;
                 (globalThis.logger || console).debug(`${logPrefix} Precargando vídeo del siguiente tramo (${_idSiguiente}): ${_urlVideoSiguiente}`);
             } catch (e) {
                 (globalThis.logger || console).warn(`${logPrefix} Error precargando vídeo del siguiente tramo:`, e);
