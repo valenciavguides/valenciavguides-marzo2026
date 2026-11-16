@@ -42,13 +42,17 @@ test.describe('HP — Los seis hijos conectan sus botones antes de decir «prepa
   CASOS.forEach((caso, i) => {
     test(`HP-${i + 1}. ${caso.hijo}: pulsado en el instante de su «preparado», ${caso.boton} manda ${caso.mensaje}`, async ({ page }) => {
       // Dentro del hijo, antes que su propio código: lo que manda a su padre pasa por aquí; en cuanto sale su
-      // HIJO_PREPARADO, y en la misma llamada, se pulsa el botón.
+      // HIJO_PREPARADO, y en la misma llamada, se pulsa el botón. El hijo se reconoce al enviar y no al instalarse: en
+      // firefox este script corre en el iframe cuando todavía está en blanco (`location.href` vale ''), y esa misma
+      // ventana se reutiliza al cargar la página (como en los specs 47 y 115).
       await page.addInitScript(({ fichero, boton, encender }) => {
-        if (!location.pathname.endsWith(`/${fichero}`)) return;
+        if (window === window.top || window.__gancho187) return;
+        window.__gancho187 = true;
         const padre = window.parent;
         const enviar = padre.postMessage.bind(padre);
         padre.postMessage = function (mensaje, ...resto) {
           enviar(mensaje, ...resto);
+          if (!location.pathname.endsWith(`/${fichero}`)) return;
           if (mensaje?.tipo !== 'SISTEMA.HIJO_PREPARADO' || window.__pulsado) return;
           window.__pulsado = true;
           const b = document.querySelector(boton);

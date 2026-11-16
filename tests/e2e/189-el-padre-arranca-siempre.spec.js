@@ -35,9 +35,13 @@ const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 /** La primera línea de Script 2 después de su cabecera: el corte va justo delante. */
 const ANCLA_SCRIPT_2 = '        // El almacenamiento del dispositivo pasa siempre por js/almacenamiento.js (ver Script 1).';
 
+/** Lo que el aviso enseña, o null si la lectura cae en mitad de una recarga del padre (el vigilante recarga: es lo que se mide). */
+const avisoDelPadre = (page) => page.evaluate(() => ({
+  visible: document.getElementById('internet-overlay')?.classList.contains('show') === true,
+  imagen: decodeURIComponent(document.getElementById('internet-overlay-img')?.getAttribute('src') || '').split('/').pop(),
+  detalle: document.getElementById('internet-overlay-detalle')?.textContent ?? null,
+})).catch((error) => { if (/Execution context was destroyed|navigat/i.test(String(error?.message))) return null; throw error; });
 const avisoVisible = (page) => page.evaluate(() => document.getElementById('internet-overlay')?.classList.contains('show') === true);
-const imagenDelAviso = (page) => page.evaluate(() => decodeURIComponent(document.getElementById('internet-overlay-img')?.getAttribute('src') || ''));
-const detalleDelAviso = (page) => page.evaluate(() => document.getElementById('internet-overlay-detalle')?.textContent ?? null);
 const recargasGuardadas = (page) => page.evaluate(() => globalThis.almacen.sesion.leerJSON(globalThis.almacen.CLAVES.ARRANQUE_PADRE));
 const entero = (page) => page.evaluate(() => globalThis.__MENSAJERIA_INICIADA === true
   && globalThis.__vv_stateManager?.getEstado?.()?.flags?.script2Listo === true
@@ -113,10 +117,9 @@ test.describe('PA — el padre arranca siempre', () => {
     // Después de preparar(): stubCDNResources sirve un MapLibre vacío en esta misma dirección, y gana la ruta registrada la última.
     await page.route('**/js/vendor/maplibre-gl-csp.js*', (route) => route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not Found' }));
     await page.goto('/codigo-padre.html');
-    await expect.poll(async () => (await avisoVisible(page)) && (await detalleDelAviso(page)) === '404', {
-      timeout: 60_000, message: 'pasada la gracia, el aviso con el 404 arriba',
-    }).toBe(true);
-    expect(await imagenDelAviso(page), 'la imagen del servidor').toMatch(/foto-no-servidor\.png$/);
+    await expect.poll(() => avisoDelPadre(page), {
+      timeout: 60_000, message: 'pasada la gracia, el aviso del servidor con el 404 arriba',
+    }).toEqual({ visible: true, imagen: 'foto-no-servidor.png', detalle: '404' });
   });
 
   test('PA-4. Con js/feedback-forms.js contestando un 403: el padre arranca entero igual, y la consola lo dice', async ({ page, context }) => {

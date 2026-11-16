@@ -94,6 +94,10 @@ test.describe('FV — la foto, el vídeo y el texto que no llegan', () => {
   });
 
   test('FV-3. Un vídeo que da 404: el aviso con su número; el 🌐🔄 lo trae y el aviso se quita', async ({ page, context }) => {
+    // Los reintentos propios del vídeo (`reproducirVideoConBuffer`: dos `load()`) traerían el fichero en cuanto está en su
+    // sitio: se pone cuando se han rendido, y así lo que lo trae es el 🌐🔄 (en iphone12, si no, gana el reintento propio).
+    const rendido = { si: false };
+    page.on('console', (m) => { if (/\[video-playback-utils\] error de carga tras \d+ reintentos/.test(m.text())) rendido.si = true; });
     await prepararPadre(page, context);
     const nombre = nombreNuevo('mp4');
     const ruta = path.join(RAIZ, 'videos-aventuras', nombre);
@@ -103,6 +107,7 @@ test.describe('FV — la foto, el vídeo y el texto que no llegan', () => {
       await expect.poll(() => aviso(page), { timeout: 10_000, message: 'con el primer fallo, el aviso del servidor con el 404' })
         .toEqual({ visible: true, imagen: 'foto-no-servidor.png', detalle: '404' });
       expect(await loQueFalta(page)).toEqual([`video:${url}`]);
+      await expect.poll(() => rendido.si, { timeout: 15_000, message: 'los reintentos propios del vídeo se rinden (la consola lo dice)' }).toBe(true);
       fs.copyFileSync(UN_VIDEO, ruta);
       await page.locator('#internet-action').click();
       await expect.poll(() => avisoVisible(page), { timeout: 20_000, message: 'el 🌐🔄 lo trae: el aviso se quita' }).toBe(false);
