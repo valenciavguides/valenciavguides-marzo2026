@@ -884,7 +884,6 @@
           <span id="audio-intro-tiempo" class="audio-intro-tiempo">0:00 / 0:00</span>
         </div>
         <audio id="audio-intro-player" controlsList="nodownload" style="display:none;">
-          <source id="audio-intro-source" src="" type="audio/mpeg">
           Tu navegador no soporta el audio.
         </audio>
       </div>
@@ -894,9 +893,7 @@
       </button>
     </div>
     <div class="audio-overlay" id="texto-intro-contenido">
-      <div style="padding:1.2rem;">
-        <p>Cargando texto introductorio...</p>
-      </div>
+      <div style="padding:1.2rem;"><div class="spinner-inline-wrap"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div></div>
     </div>
   </div>
 
@@ -1160,18 +1157,6 @@
     }
 
     // ============================================================
-    // VERIFICAR SI UNA IMAGEN EXISTE (para puzzle)
-    // ============================================================
-    function verificarImagenExiste(url) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(true);
-        img.onerror = () => resolve(false);
-        img.src = url;
-      });
-    }
-
-    // ============================================================
     // FUNCIÓN PRINCIPAL: MOSTRAR PANTALLA
     // ============================================================
     function actualizarVisibilidadFreeDemo(idPantalla) {
@@ -1185,16 +1170,45 @@
 
     /**
      * Un JSON de la carpeta pública, por su ruta entera (publico/…), una vez por ruta (un fallo no se guarda: se puede volver
-     * a pedir). Por pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga.
+     * a pedir). Por pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga. Con `deFondo`, lo que
+     * se adelanta antes de que el usuario lo pida: sus intentos fallidos no enseñan el aviso. Si el usuario lo pide mientras
+     * va de fondo, le sirve esa misma petición, sin otra, y el aviso sale si se rinde.
      */
-    function _leerPublico(ruta) {
+    function _leerPublico(ruta, { deFondo = false } = {}) {
       if (!_publicoLeido.has(ruta)) {
         _publicoLeido.set(ruta, import('./js/utils.js')
-          .then(({ pedirJson }) => pedirJson(ruta))
+          .then(({ pedirJson }) => pedirJson(ruta, { deFondo }))
           .catch((error) => { _publicoLeido.delete(ruta); throw error; }));
       }
       return _publicoLeido.get(ruta);
     }
+
+    /**
+     * Lo que pide una pantalla, como lo que pide el usuario (conseguir, js/mensajeria.js; estudio K-178): con el primer
+     * intento fallido sale el aviso de lo que no llega del padre, encima de la selección; si se rinde, la pantalla se queda
+     * donde está, sin dejar seguir, y lo que llega más tarde (el 🌐🔄, la vuelta de la red, los reintentos lentos) se le
+     * entrega a `alLlegarTarde` para que la rellene.
+     */
+    function _conseguir(id, pedir, alLlegarTarde = undefined) {
+      return globalThis.mensajeria.conseguir(id, pedir, { alLlegarTarde });
+    }
+
+    /** Lo que enseña una pantalla mientras llega lo que pide: el logo girando. */
+    const _ESPERANDO_HTML = '<div class="spinner-inline-wrap"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div>';
+
+    /**
+     * Al elegir el idioma, los tres textos de la demo (términos, normativa y agradecimientos) se piden de fondo: llegan
+     * antes de su pantalla. Lo de fondo no enseña el aviso; si no llega, se pide al llegar a la pantalla, con la regla de
+     * siempre.
+     */
+    function _adelantarTextosDeLaDemo(idioma) {
+      for (const nombre of ['terminos', 'normativa', 'agradecimientos']) {
+        _carpetaIdioma(idioma)
+          .then((carpeta) => _leerPublico(`publico/textos/${carpeta}/${nombre}.json`, { deFondo: true }))
+          .catch((error) => _log.warn(`[SELECCION] El texto «${nombre}» no se ha adelantado; se pedirá en su pantalla:`, error?.message || error));
+      }
+    }
+    globalThis._adelantarTextosDeLaDemo = _adelantarTextosDeLaDemo;
 
     /** La carpeta pública de un idioma: la de su fichero de párrafos (LANG_ARCHIVO_PARRAFOS de js/data-loader.js). */
     async function _carpetaIdioma(idioma) {
@@ -1228,22 +1242,6 @@
         retoR1: retos[aventura].r1, retoR2: retos[aventura].r2, audioIntro: audio.intro?.file ? audio.intro : null,
         tieneAudio: audio.tieneAudio === true, textoIntro,
       };
-    }
-
-    async function _verificarPuzzleMostrar() {
-      try {
-        const puzzleIntro = (await _leerPublico('publico/puzzles/puzzles.json'))['PZ-intro'];
-        const imagenPuzzle = puzzleIntro?.imagen || 'imagenes/imagenes-aplicación/logo-luna.png';
-        if (!await verificarImagenExiste(imagenPuzzle)) {
-          _log.warn('[SELECCION] Imagen del puzzle no encontrada:', imagenPuzzle, '- Saltando');
-          return false;
-        }
-        _log.info('[SELECCION] Imagen del puzzle encontrada:', imagenPuzzle);
-        return true;
-      } catch (error) {
-        _log.warn('[SELECCION] Error verificando puzzle, saltando:', error);
-        return false;
-      }
     }
 
     function _accionAgradecimientos() {
@@ -1394,7 +1392,7 @@
       11: async () => {
         if (!audioCargado) { await cargarAudioIntro(); }
         if (!textoCargado) { void cargarTextoIntro(); }
-        _iniciarGuantePlayHint();
+        if (audioCargado) _iniciarGuantePlayHint();
       },
       12: () => mostrarPulsoValoracion('P12'),
       13: () => globalThis._pintarTarjetasDeAventura(),
@@ -1455,10 +1453,6 @@
     }
 
     async function mostrar(id) {
-      if (id === 6 && !await _verificarPuzzleMostrar()) {
-        void mostrar(7);
-        return;
-      }
       // Dev mode: saltar P12, P13 y P14, ir directamente a P15
       if (globalThis._devCasaMode && (id === 12 || id === 13 || id === 14)) {
         id = 15;
@@ -1486,21 +1480,24 @@
     // ============================================================
     async function cargarTerminos() {
       const contenedor = document.getElementById('terminos-contenido');
+      const idioma = idiomaSeleccionado;
+      const boton = document.getElementById('btn-aceptar-terminos');
+      if (boton) { boton.disabled = true; boton.style.opacity = '0.3'; }
+      contenedor.innerHTML = _ESPERANDO_HTML;
+      let terminos;
       try {
-        const idioma = idiomaSeleccionado;
-        const terminos = await _textoPublico('terminos', idioma);
-
-        if (terminos && typeof terminos === 'string' && terminos.trim().length > 0) {
-          // El contenido ya es un string HTML
-          contenedor.innerHTML = terminos;
-          terminosCargados = true;
-          _log.info('[SELECCION] Términos cargados para idioma:', idioma);
-        } else {
-          contenedor.innerHTML = '<p>Los términos para este idioma no están disponibles aún.</p>';
-        }
+        terminos = await _conseguir(`P10-${idioma}`, () => _textoPublico('terminos', idioma), () => { if (!terminosCargados) void cargarTerminos(); });
       } catch (error) {
-        _log.error('[SELECCION] Error cargando términos:', error);
-        contenedor.innerHTML = '<p>Error cargando términos. Por favor, continúa.</p>';
+        _log.error('[SELECCION] Los términos no han llegado: P10 los espera', error);
+        return;
+      }
+      if (terminos && typeof terminos === 'string' && terminos.trim().length > 0) {
+        // El contenido ya es un string HTML
+        contenedor.innerHTML = terminos;
+        terminosCargados = true;
+        _log.info('[SELECCION] Términos cargados para idioma:', idioma);
+      } else {
+        contenedor.innerHTML = '<p>Los términos para este idioma no están disponibles aún.</p>';
       }
     }
 
@@ -1548,38 +1545,61 @@
       });
     }
 
+    // Lo que llega tarde de P11 (las piezas de la demo de la aventura): el audio y el texto, cada uno si le faltaba.
+    function _alLlegarP11() {
+      if (!audioCargado) void cargarAudioIntro().then(() => { if (audioCargado) _iniciarGuantePlayHint(); });
+      if (!textoCargado) void cargarTextoIntro();
+    }
+
+    // El fichero del audio de introducción que no llega: a lo que falta con el número de su respuesta (errorDeUnFichero,
+    // js/utils.js), y fuera al llegar sus metadatos. Volverlo a pedir lo recarga, sin que suene.
+    function _vigilarAudioIntro(audioPlayer, file) {
+      const id = 'P11-audio';
+      audioPlayer.onerror = async () => {
+        const { errorDeUnFichero } = await import('./js/utils.js');
+        const error = await errorDeUnFichero(file);
+        if (audioPlayer.readyState >= audioPlayer.HAVE_METADATA) return;
+        globalThis.mensajeria.apuntarFalta(id, { reintentar: () => audioPlayer.load(), error });
+      };
+      audioPlayer.onloadedmetadata = () => globalThis.mensajeria.quitarFalta(id);
+    }
+
     async function cargarAudioIntro() {
       const audioPlayer = document.getElementById('audio-intro-player');
-      const audioSource = document.getElementById('audio-intro-source');
-
+      const container = document.getElementById('audio-player-container');
+      const idioma = idiomaSeleccionado;
+      const aventura = aventuraSeleccionada;
+      let piezas;
       try {
-        const idioma = idiomaSeleccionado;
-        const aventura = aventuraSeleccionada;
-        const audioIntro = (await _piezasDemo(aventura, idioma))?.audioIntro ?? null;
-
-        if (audioIntro && audioIntro.file) {
-          audioSource.src = audioIntro.file;
-          audioPlayer.load();
-          _inicializarControlesAudioIntroPropios(audioPlayer);
-          audioCargado = true;
-          _log.info('[SELECCION] Audio intro cargado:', audioIntro.file);
-        } else {
-          // Sin audio real para este idioma en esta página — P9 ya avisó y el usuario
-          // ya aceptó continuar sin audio (tieneAudiosDisponibles/mostrarAvisoSinAudio).
-          // btn-siguiente-audio-intro solo se habilitaba con el evento 'play' real, que
-          // nunca llega sin fichero — se quedaba bloqueado para siempre (2026-08-19).
-          // Sin fichero, tampoco tiene sentido mostrar un reproductor inerte ni animar el
-          // guante hacia un botón que nunca podrá reproducir nada.
-          _log.warn('[SELECCION] Audio intro no disponible para', aventura, idioma);
-          audioCargado = true;
-          _audioIntroYaReproducido = true;
-          const container = document.getElementById('audio-player-container');
-          if (container) container.style.display = 'none';
-          const btn = document.getElementById('btn-siguiente-audio-intro');
-          if (btn) btn.disabled = false;
-        }
+        piezas = await _conseguir(`P11-${aventura}-${idioma}`, () => _piezasDemo(aventura, idioma), _alLlegarP11);
       } catch (error) {
-        _log.error('[SELECCION] Error cargando audio:', error);
+        // Sin lo de la demo no se sabe si hay audio: ni el reproductor vacío ni «sin audio» (estudio K-178). El reproductor
+        // se esconde hasta que llegue.
+        _log.error('[SELECCION] Lo de la demo no ha llegado: P11 aún no sabe si hay audio', error);
+        if (container) container.style.display = 'none';
+        return;
+      }
+      const audioIntro = piezas?.audioIntro ?? null;
+      if (audioIntro && audioIntro.file) {
+        if (container) container.style.display = 'flex';
+        _vigilarAudioIntro(audioPlayer, audioIntro.file);
+        audioPlayer.src = audioIntro.file;
+        _inicializarControlesAudioIntroPropios(audioPlayer);
+        audioCargado = true;
+        _log.info('[SELECCION] Audio intro cargado:', audioIntro.file);
+      } else {
+        // Sin audio real para este idioma en esta página — P9 ya avisó y el usuario
+        // ya aceptó continuar sin audio (tieneAudiosDisponibles/mostrarAvisoSinAudio).
+        // btn-siguiente-audio-intro solo se habilitaba con el evento 'play' real, que
+        // nunca llega sin fichero — se quedaba bloqueado para siempre (2026-08-19).
+        // Sin fichero, tampoco tiene sentido mostrar un reproductor inerte ni animar el
+        // guante hacia un botón que nunca podrá reproducir nada.
+        _log.warn('[SELECCION] Audio intro no disponible para', aventura, idioma);
+        audioCargado = true;
+        _audioIntroYaReproducido = true;
+        if (container) container.style.display = 'none';
+        const btn = document.getElementById('btn-siguiente-audio-intro');
+        if (btn) btn.disabled = false;
       }
     }
 
@@ -1615,18 +1635,23 @@
       const pregunta = document.getElementById('reto-r1-pregunta');
       const opciones = document.getElementById('reto-r1-opciones');
       const caja = document.getElementById('reto-r1-box');
+      const idioma = idiomaSeleccionado;
+      const aventura = aventuraSeleccionada;
+      // Mientras llega, el logo girando y ninguna opción: las de un reto anterior no se quedan a la vista.
+      pregunta.innerHTML = '<span class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></span>';
+      opciones.innerHTML = '';
+      let piezas;
       try {
-        const idioma = idiomaSeleccionado;
-        const aventura = aventuraSeleccionada;
-        const retoR1 = (await _piezasDemo(aventura, idioma))?.retoR1 ?? null;
-        if (retoR1) {
-          _procesarRetoR1Cargado(retoR1, pregunta, opciones, caja);
-        } else {
-          pregunta.textContent = 'Reto R-1 no encontrado';
-        }
+        piezas = await _conseguir(`P8-${aventura}-${idioma}`, () => _piezasDemo(aventura, idioma), () => { if (!retoCargadoR1) void cargarRetoR1(); });
       } catch (error) {
-        _log.error('[SELECCION] Error cargando reto R1:', error);
-        pregunta.textContent = 'Error cargando reto';
+        _log.error('[SELECCION] El reto R-1 no ha llegado: P8 lo espera', error);
+        return;
+      }
+      const retoR1 = piezas?.retoR1 ?? null;
+      if (retoR1) {
+        _procesarRetoR1Cargado(retoR1, pregunta, opciones, caja);
+      } else {
+        pregunta.textContent = 'Reto R-1 no encontrado';
       }
     }
 
@@ -1707,39 +1732,42 @@
     async function cargarPuzzle() {
       const iframe = document.getElementById('puzzle-iframe');
       const btnContinuar = document.getElementById('btn-continuar-puzzle');
+      let puzzles;
       try {
-        const puzzleIntro = (await _leerPublico('publico/puzzles/puzzles.json'))['PZ-intro'];
-        if (puzzleIntro) {
-          const imagenPuzzle = puzzleIntro.imagen || 'imagenes/imagenes-aplicación/logo-luna.png';
-          // La imagen se pasa por URL: puzzle.html ya no importa puzzles-aventuras.js.
-          // Registrar ANTES del `src`: el bus solo acepta mensajes de un iframe registrado,
-          // y el puzzle avisa en cuanto el usuario termina.
-          globalThis.mensajeria.registrarIframe('puzzle', iframe);
-          iframe.src = `puzzle.html?id=${puzzleIntro.id}&imagen=${encodeURIComponent(imagenPuzzle)}`;
-          _log.info('[SELECCION] Puzzle cargado:', puzzleIntro.id, imagenPuzzle);
-          // Los tipos salen del puente `globalThis.TIPOS_MENSAJE` que publica el
-          // <script type="module"> de abajo: este bloque es un <script> clásico y no puede
-          // importar. Si el puente no estuviera, registrar con `undefined` dejaría la pantalla
-          // del puzzle sin botón de continuar y sin salida, así que se dice en voz alta.
-          const P = globalThis.TIPOS_MENSAJE?.PUZZLE;
-          if (!P) {
-            (globalThis.logger || console).error('[SELECCION] globalThis.TIPOS_MENSAJE.PUZZLE no disponible: el puzzle no podrá completarse');
-            btnContinuar.style.display = 'flex';
-            return;
-          }
-          // Los handlers se registran UNA vez: el bus rechaza en voz alta un segundo
-          // handler para el mismo tipo, y a esta pantalla se puede volver.
-          if (!globalThis._puzzleEscuchado) {
-            globalThis._puzzleEscuchado = true;
-            globalThis.mensajeria.registrarControlador(P.COMPLETADO, _mostrarContinuarPuzzle);
-            globalThis.mensajeria.registrarControlador(P.TIMEOUT, _mostrarContinuarPuzzle);
-          }
-        } else {
-          btnContinuar.style.display = 'flex';
-        }
+        // Si no llega, la pantalla se queda sin el botón de continuar: el puzzle no se salta (estudio K-178).
+        puzzles = await _conseguir('P6-puzzle', () => _leerPublico('publico/puzzles/puzzles.json'), () => { void cargarPuzzle(); });
       } catch (error) {
-        _log.error('[SELECCION] Error cargando puzzle:', error);
+        _log.error('[SELECCION] El puzzle no ha llegado: P6 lo espera', error);
+        return;
+      }
+      const puzzleIntro = puzzles['PZ-intro'];
+      if (!puzzleIntro) {
         btnContinuar.style.display = 'flex';
+        return;
+      }
+      const imagenPuzzle = puzzleIntro.imagen || 'imagenes/imagenes-aplicación/logo-luna.png';
+      // La imagen se pasa por URL: puzzle.html ya no importa puzzles-aventuras.js.
+      // Registrar ANTES del `src`: el bus solo acepta mensajes de un iframe registrado,
+      // y el puzzle avisa en cuanto el usuario termina.
+      globalThis.mensajeria.registrarIframe('puzzle', iframe);
+      iframe.src = `puzzle.html?id=${puzzleIntro.id}&imagen=${encodeURIComponent(imagenPuzzle)}`;
+      _log.info('[SELECCION] Puzzle cargado:', puzzleIntro.id, imagenPuzzle);
+      // Los tipos salen del puente `globalThis.TIPOS_MENSAJE` que publica el
+      // <script type="module"> de abajo: este bloque es un <script> clásico y no puede
+      // importar. Si el puente no estuviera, registrar con `undefined` dejaría la pantalla
+      // del puzzle sin botón de continuar y sin salida, así que se dice en voz alta.
+      const P = globalThis.TIPOS_MENSAJE?.PUZZLE;
+      if (!P) {
+        (globalThis.logger || console).error('[SELECCION] globalThis.TIPOS_MENSAJE.PUZZLE no disponible: el puzzle no podrá completarse');
+        btnContinuar.style.display = 'flex';
+        return;
+      }
+      // Los handlers se registran UNA vez: el bus rechaza en voz alta un segundo
+      // handler para el mismo tipo, y a esta pantalla se puede volver.
+      if (!globalThis._puzzleEscuchado) {
+        globalThis._puzzleEscuchado = true;
+        globalThis.mensajeria.registrarControlador(P.COMPLETADO, _mostrarContinuarPuzzle);
+        globalThis.mensajeria.registrarControlador(P.TIMEOUT, _mostrarContinuarPuzzle);
       }
     }
 
@@ -1839,6 +1867,12 @@
       overlay.querySelector('#_p14-error-ok').addEventListener('click', cerrar);
     }
 
+    /** Un 4xx del servidor, salvo el 408 y el 429 (un plazo y una prisa): su respuesta, no un fallo de la red. */
+    function _esUnaRespuestaQueDiceNo(error) {
+      const estado = error?.status ?? error?.statusCode;
+      return Number.isInteger(estado) && estado >= 400 && estado < 500 && estado !== 408 && estado !== 429;
+    }
+
     async function _irANormativa() {
       const errorDiv = document.getElementById('gps-denegado-p14');
       if (errorDiv) errorDiv.style.display = 'none';
@@ -1860,7 +1894,16 @@
           // nada: el código empieza a contar cuando la aventura arranca (ApiClient.activar, desde el padre). Así
           // quien dice «no» en el reto 2, cierra la app o se queda sin batería antes de empezar no lo pierde.
           const { ApiClient } = await import('./js/api-client.js');
-          const resultado = await ApiClient.comprobarCodigo(codigo, email, aventuraSeleccionada);
+          // Lo que no ha llegado (sin red, el servidor caído) no es un código incorrecto: sale el aviso de lo que no llega y
+          // la pantalla se queda (estudio K-178). La respuesta del servidor que dice que no (un 4xx) es el veredicto.
+          let resultado;
+          try {
+            resultado = await _conseguir('P14-codigo', () => ApiClient.comprobarCodigo(codigo, email, aventuraSeleccionada)
+              .catch((error) => { if (_esUnaRespuestaQueDiceNo(error)) return null; throw error; }));
+          } catch (error) {
+            _log.error('[SELECCION][P14] La comprobación del código no ha llegado: P14 se queda', error?.message || error);
+            return;
+          }
           if (!resultado || !resultado.token) {
             _mostrarErrorAccesoP14();
             return;
@@ -1946,17 +1989,21 @@
       const contenedor = document.getElementById('agradecimientos-contenido');
       const boton = document.getElementById('btn-siguiente-agradecimientos');
       if (boton) { boton.disabled = true; boton.style.opacity = '0.3'; }
+      const idioma = idiomaSeleccionado;
+      contenedor.innerHTML = _ESPERANDO_HTML;
+      let contenido;
       try {
-        const contenido = await _textoPublico('agradecimientos', idiomaSeleccionado);
-        if (contenido && contenido.trim() !== '') {
-          contenedor.innerHTML = contenido;
-          agradecimientosCargados = true;
-        } else {
-          contenedor.innerHTML = '<p>Agradecimientos no disponibles para este idioma.</p>';
-        }
+        contenido = await _conseguir(`P18-${idioma}`, () => _textoPublico('agradecimientos', idioma), () => { if (!agradecimientosCargados) void cargarAgradecimientosOverlay(); });
       } catch (error) {
-        _log.error('[SELECCION] Error cargando agradecimientos:', error);
-        contenedor.innerHTML = '<p>Error cargando agradecimientos.</p>';
+        // El botón sigue apagado: solo lo enciende el texto de verdad, leído hasta abajo.
+        _log.error('[SELECCION] El texto «agradecimientos» no ha llegado: P18 lo espera', error);
+        return;
+      }
+      if (contenido && contenido.trim() !== '') {
+        contenedor.innerHTML = contenido;
+        agradecimientosCargados = true;
+      } else {
+        contenedor.innerHTML = '<p>Agradecimientos no disponibles para este idioma.</p>';
       }
       contenedor.scrollTop = 0;
       checkAgradecimientosScroll();
@@ -2024,17 +2071,21 @@
       const contenedor = document.getElementById('normativa-contenido');
       const boton = document.getElementById('btn-siguiente-normativa');
       if (boton) { boton.disabled = true; boton.style.opacity = '0.3'; }
+      const idioma = idiomaSeleccionado;
+      contenedor.innerHTML = _ESPERANDO_HTML;
+      let contenido;
       try {
-        const contenido = await _textoPublico('normativa', idiomaSeleccionado);
-        if (contenido && contenido.trim() !== '') {
-          contenedor.innerHTML = contenido;
-          normativaCargada = true;
-        } else {
-          contenedor.innerHTML = '<p>Normativa no disponible para este idioma.</p>';
-        }
+        contenido = await _conseguir(`P15-${idioma}`, () => _textoPublico('normativa', idioma), () => { if (!normativaCargada) void cargarNormativaOverlay(); });
       } catch (error) {
-        _log.error('[SELECCION] Error cargando normativa:', error);
-        contenedor.innerHTML = '<p>Error cargando normativa.</p>';
+        // El botón sigue apagado: solo lo enciende el texto de verdad, leído hasta abajo.
+        _log.error('[SELECCION] El texto «normativa» no ha llegado: P15 lo espera', error);
+        return;
+      }
+      if (contenido && contenido.trim() !== '') {
+        contenedor.innerHTML = contenido;
+        normativaCargada = true;
+      } else {
+        contenedor.innerHTML = '<p>Normativa no disponible para este idioma.</p>';
       }
       contenedor.scrollTop = 0;
       checkNormativaScroll();
@@ -2210,14 +2261,9 @@
     // ============================================================
     // DETECCIÓN DE AUDIOS DISPONIBLES
     // ============================================================
+    /** Si la aventura tiene algún audio con fichero en ese idioma (lo calcula tools/build-demo.js). Si no llega, lanza. */
     async function tieneAudiosDisponibles(aventura, idioma) {
-      try {
-        // Si la aventura tiene algún audio con fichero en ese idioma: lo calcula tools/build-demo.js.
-        return (await _piezasDemo(aventura, idioma))?.tieneAudio === true;
-      } catch (error) {
-        _log.warn('[SELECCION] Error comprobando audios:', error);
-        return false;
-      }
+      return (await _piezasDemo(aventura, idioma))?.tieneAudio === true;
     }
 
     function mostrarAvisoSinAudio(idioma) {
@@ -2242,8 +2288,16 @@
     async function confirmarAventura() {
       const idioma = idiomaSeleccionado;
       const aventura = aventuraSeleccionada;
+      let hayAudios;
+      try {
+        hayAudios = await _conseguir(`P9-${aventura}-${idioma}`, () => tieneAudiosDisponibles(aventura, idioma));
+      } catch (error) {
+        // Sin la lista no se sabe: ni «sin audio» ni seguir (estudio K-178). La pantalla se queda, con el aviso de lo que
+        // no llega, y al llegar se pulsa otra vez.
+        _log.error('[SELECCION] No ha llegado si la aventura tiene audio: P9 se queda', error);
+        return;
+      }
       notificarPadrePreparacion();
-      const hayAudios = await tieneAudiosDisponibles(aventura, idioma);
       if (hayAudios) {
         void mostrar(10);
       } else {
@@ -2313,42 +2367,44 @@
       // a la vista mientras llega el índice: se repintan en el acto con lo que vale ahora. Sin esto, quien
       // vuelve con el pago hecho tendría unos instantes encendidas las aventuras de la otra categoría.
       if (INDICE_AVENTURAS_DATOS) _pintarBotonesDeAventura(contenedor);
+      let modulo;
       try {
         // 1. Cargar el índice, con plazo y reintentos (importarConReintentos, js/utils.js). La primera vez, sin parámetros
         //    en la URL: el service worker ya lo pide a la red sin caché HTTP. Un reintento cambia la dirección con `_v`,
-        //    que el service worker quita de la clave de su caché, así que no deja una copia más del índice.
-        const { importarConReintentos } = await import('./js/utils.js');
-        const modulo = await importarConReintentos('./js/indice-aventuras.js');
-        INDICE_AVENTURAS_DATOS = modulo.INDICE_AVENTURAS;
-
-        // 2. Los totales vienen YA en el índice, precalculados.
-        //
-        // Antes se importaban aqui los CUATRO ficheros de datos —aventuras-ID-padre (1,8 MB),
-        // coordenadas (562 KB), retos (946 KB) y audios— para calcular 35 numeros enteros:
-        // ~2 MB de contenido de pago descargados en la pantalla de seleccion, antes de
-        // introducir ningun codigo (§22.12).
-        //
-        // El indice son 8 KB y ya se carga de todos modos. Que los numeros no se queden
-        // obsoletos lo vigila `npm run verificar-totales`, que los recalcula desde la fuente
-        // y falla si difieren — un dato precalculado sin verificador miente en silencio.
-        const _sinTotales = Object.entries(INDICE_AVENTURAS_DATOS)
-          .filter(([, meta]) => meta.totalParadas === undefined)
-          .map(([id]) => id);
-        if (_sinTotales.length > 0) {
-          _log.error(`[SELECCION] Sin totales en el índice para: ${_sinTotales.join(', ')} — regenerar con: npm run verificar-totales -- --escribir`);
-        }
-        const _sinCategoria = Object.keys(INDICE_AVENTURAS_DATOS).filter((id) => _categoriaDe(id) === null);
-        if (_sinCategoria.length > 0) {
-          _log.error(`[SELECCION] Sin categoría ('corta' o 'larga') en el índice para: ${_sinCategoria.join(', ')} — no se pueden elegir; lo comprueba npm run verificar-datos`);
-        }
-
-        const total = _pintarBotonesDeAventura(contenedor);
-        _log.info('[SELECCION] Total aventuras a cargar:', total);
-        _log.info('[SELECCION] Aventuras cargadas dinámicamente para idioma:', idiomaSeleccionado);
+        //    que el service worker quita de la clave de su caché, así que no deja una copia más del índice. Si no llega,
+        //    P7 se queda sin aventuras que elegir, con el aviso de lo que no llega, y al llegar se pintan.
+        modulo = await _conseguir('P7-indice', async () => (await import('./js/utils.js')).importarConReintentos('./js/indice-aventuras.js'),
+          () => { void cargarAventurasDinamicamente(); });
       } catch (error) {
-        _log.error('[SELECCION] Error cargando aventuras:', error);
-        contenedor.innerHTML = '<p style="color:#1a1a1a; text-align:center;">Error cargando aventuras</p>';
+        _log.error('[SELECCION] El índice de aventuras no ha llegado: P7 lo espera', error);
+        return;
       }
+      INDICE_AVENTURAS_DATOS = modulo.INDICE_AVENTURAS;
+
+      // 2. Los totales vienen YA en el índice, precalculados.
+      //
+      // Antes se importaban aqui los CUATRO ficheros de datos —aventuras-ID-padre (1,8 MB),
+      // coordenadas (562 KB), retos (946 KB) y audios— para calcular 35 numeros enteros:
+      // ~2 MB de contenido de pago descargados en la pantalla de seleccion, antes de
+      // introducir ningun codigo (§22.12).
+      //
+      // El indice son 8 KB y ya se carga de todos modos. Que los numeros no se queden
+      // obsoletos lo vigila `npm run verificar-totales`, que los recalcula desde la fuente
+      // y falla si difieren — un dato precalculado sin verificador miente en silencio.
+      const _sinTotales = Object.entries(INDICE_AVENTURAS_DATOS)
+        .filter(([, meta]) => meta.totalParadas === undefined)
+        .map(([id]) => id);
+      if (_sinTotales.length > 0) {
+        _log.error(`[SELECCION] Sin totales en el índice para: ${_sinTotales.join(', ')} — regenerar con: npm run verificar-totales -- --escribir`);
+      }
+      const _sinCategoria = Object.keys(INDICE_AVENTURAS_DATOS).filter((id) => _categoriaDe(id) === null);
+      if (_sinCategoria.length > 0) {
+        _log.error(`[SELECCION] Sin categoría ('corta' o 'larga') en el índice para: ${_sinCategoria.join(', ')} — no se pueden elegir; lo comprueba npm run verificar-datos`);
+      }
+
+      const total = _pintarBotonesDeAventura(contenedor);
+      _log.info('[SELECCION] Total aventuras a cargar:', total);
+      _log.info('[SELECCION] Aventuras cargadas dinámicamente para idioma:', idiomaSeleccionado);
     }
 
     // ============================================================
@@ -2451,10 +2507,9 @@
     async function cargarTextoIntro() {
       const contenedor = document.getElementById('texto-intro-contenido');
       const idioma = idiomaSeleccionado;
-      // Los fallbacks de abajo (texto ausente o vacío, y excepción)
-      // usaban texto español fijo sin mirar el idioma elegido — a diferencia del resto de
-      // la app, que traduce siempre sus avisos de fallback a los 12 idiomas (auditoría
-      // 2026-08-19). Import dinámico porque este es un <script> clásico, no module.
+      const aventura = aventuraSeleccionada;
+      // El aviso de cuando la aventura no tiene texto de introducción en este idioma, traducido como los demás avisos de la
+      // app (MSG_TEXTO_INTRO_NO_DISPONIBLE, 12 idiomas). Import dinámico porque este es un <script> clásico, no module.
       const _mostrarFallbackIntro = async () => {
         try {
           const { MSG_TEXTO_INTRO_NO_DISPONIBLE } = await import('./js/traducciones-ui.js');
@@ -2465,17 +2520,21 @@
           contenedor.innerHTML = '<div style="padding:1.2rem;"><p>Texto introductorio no disponible aún.</p></div>';
         }
       };
+      contenedor.innerHTML = `<div style="padding:1.2rem;">${_ESPERANDO_HTML}</div>`;
+      let piezas;
       try {
-        const textoIntro = (await _piezasDemo(aventuraSeleccionada, idioma))?.textoIntro ?? null;
-        if (textoIntro && textoIntro.content) {
-          contenedor.innerHTML = `<div style="padding:1.2rem;">${textoIntro.content}</div>`;
-          textoCargado = true;
-          _log.info('[SELECCION] Texto intro cargado para idioma:', idioma);
-        } else {
-          await _mostrarFallbackIntro();
-        }
+        piezas = await _conseguir(`P11-${aventura}-${idioma}`, () => _piezasDemo(aventura, idioma), _alLlegarP11);
       } catch (error) {
-        _log.error('[SELECCION] Error cargando texto intro:', error);
+        // Lo que no ha llegado no es un texto que no existe: sigue el logo girando, con el aviso de lo que no llega.
+        _log.error('[SELECCION] El texto de introducción no ha llegado: P11 lo espera', error);
+        return;
+      }
+      const textoIntro = piezas?.textoIntro ?? null;
+      if (textoIntro && textoIntro.content) {
+        contenedor.innerHTML = `<div style="padding:1.2rem;">${textoIntro.content}</div>`;
+        textoCargado = true;
+        _log.info('[SELECCION] Texto intro cargado para idioma:', idioma);
+      } else {
         await _mostrarFallbackIntro();
       }
     }
@@ -2512,18 +2571,23 @@
       const pregunta = document.getElementById('reto-r2-pregunta');
       const opciones = document.getElementById('reto-r2-opciones');
       const caja = document.getElementById('reto-r2-box');
+      const idioma = idiomaSeleccionado;
+      const aventura = aventuraSeleccionada;
+      // Mientras llega, el logo girando y ninguna opción: las de un reto anterior no se quedan a la vista.
+      pregunta.innerHTML = '<span class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></span>';
+      opciones.innerHTML = '';
+      let piezas;
       try {
-        const idioma = idiomaSeleccionado;
-        const aventura = aventuraSeleccionada;
-        const retoR2 = (await _piezasDemo(aventura, idioma))?.retoR2 ?? null;
-        if (retoR2) {
-          _procesarRetoR2Cargado(retoR2, pregunta, opciones, caja);
-        } else {
-          pregunta.textContent = 'Reto R-2 no encontrado';
-        }
+        piezas = await _conseguir(`P16-${aventura}-${idioma}`, () => _piezasDemo(aventura, idioma), () => { if (!retoCargadoR2) void cargarRetoR2(); });
       } catch (error) {
-        _log.error('[SELECCION] Error cargando reto R2:', error);
-        pregunta.textContent = 'Error cargando reto';
+        _log.error('[SELECCION] El reto R-2 no ha llegado: P16 lo espera', error);
+        return;
+      }
+      const retoR2 = piezas?.retoR2 ?? null;
+      if (retoR2) {
+        _procesarRetoR2Cargado(retoR2, pregunta, opciones, caja);
+      } else {
+        pregunta.textContent = 'Reto R-2 no encontrado';
       }
     }
 
@@ -2956,6 +3020,7 @@
 
             // Navegar a confirmación de idioma
             void mostrar(3);
+            globalThis._adelantarTextosDeLaDemo(idioma);
         } catch (error) {
             // Sin el acuse del padre no se sigue: el padre no sabría el idioma elegido. La pantalla se queda en la
             // elección de idioma, y al volver a pulsar se repite el aviso.

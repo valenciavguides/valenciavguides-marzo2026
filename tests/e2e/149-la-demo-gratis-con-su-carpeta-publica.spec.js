@@ -148,7 +148,7 @@ test.describe('DM — la demo gratis con su carpeta pública', () => {
     await expect.poll(() => aLaVista(f), { timeout: 10_000, message: 'P9: con audio en español se sigue a P10, sin aviso' }).toEqual(['pantalla10']);
     await expect.poll(() => textoIgual(f, '#terminos-contenido', esperado.terminos), { timeout: 10_000, message: 'P10: los términos' }).toBe(true);
     await f.evaluate(() => mostrar(11));
-    await expect.poll(() => f.evaluate(() => document.getElementById('audio-intro-source')?.getAttribute('src') || ''), { timeout: 10_000, message: 'P11: el audio de introducción' })
+    await expect.poll(() => f.evaluate(() => document.getElementById('audio-intro-player')?.getAttribute('src') || ''), { timeout: 10_000, message: 'P11: el audio de introducción' })
       .toBe(esperado.audio);
     await expect.poll(() => textoIgual(f, '#texto-intro-contenido', esperado.texto), { timeout: 10_000, message: 'P11: el texto de introducción' }).toBe(true);
     await f.evaluate(() => { void cargarNormativaOverlay(); });

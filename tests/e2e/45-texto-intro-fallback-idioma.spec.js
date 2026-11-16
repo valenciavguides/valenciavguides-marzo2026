@@ -4,13 +4,11 @@
  * Grupo TI — cargarTextoIntro() (En-busca-del-tesoro.html, P11) muestra el texto
  * introductorio del idioma elegido, que monta ensamblarTexto() de js/data-loader.js con las
  * copias públicas de la entrada txt-intro y de sus párrafos (publico/textos/, las hace
- * tools/build-demo.js; ver el spec 149). Si esa carga falla — las copias no llegan, o no
- * traen el texto — los caminos de
- * fallback (texto ausente o vacío, excepción) usaban texto español fijo sin mirar
- * idiomaSeleccionado, a diferencia
- * del resto de la app, que sí traduce sus avisos de fallback a los 12 idiomas (auditoría
- * 2026-08-19). Corregido con MSG_TEXTO_INTRO_NO_DISPONIBLE (js/traducciones-ui.js, 12
- * idiomas), mismo patrón que MSG_TEXTO_PARADA_NO_DISPONIBLE.
+ * tools/build-demo.js; ver el spec 149). Si las copias no traen el texto de la aventura, el aviso
+ * sale en el idioma elegido (MSG_TEXTO_INTRO_NO_DISPONIBLE, js/traducciones-ui.js, 12 idiomas),
+ * no en español fijo (TI-3). Si las copias no llegan, no es que el texto no exista: no sale
+ * ningún aviso de «no disponible»; sigue el logo girando, y el texto queda en la lista de lo
+ * que falta, que enseña el aviso del padre (TI-1; estudio K-178).
  *
  * Grupo AI — cargarAudioIntro() (mismo P11): para 11 de los 12 idiomas, audio-intro-{idioma}
  * existe pero con file:"" (solo español tiene grabación real, mismo hueco documentado en
@@ -62,10 +60,10 @@ async function cargarComoIframe(page) {
 }
 
 test.describe('TI — cargarTextoIntro(): fallback traducido cuando falla la carga del texto (P11)', () => {
-  test('TI-1. Fallo de red cargando las copias públicas del texto con un idioma no español: el fallback sale en ese idioma, no en español fijo', async ({ page }) => {
-    // El texto de introducción se monta con las copias de publico/textos/ (la entrada txt-intro y sus párrafos): se
-    // interceptan esas peticiones para simular un fallo real de red/servidor (el escenario real que dispara el bug). Si la
-    // ruta no casara, el texto real en japonés saldría en vez del aviso y el test caería.
+  test('TI-1. Sin las copias públicas (un 500), ningún «texto no disponible»: el texto espera con el logo girando, en lo que falta', async ({ page }) => {
+    test.setTimeout(60_000);
+    // El texto de introducción se monta con las copias de publico/textos/ (la entrada txt-intro y sus párrafos): un 500 del
+    // servidor en esas peticiones, que se reintenta y se rinde a los 15 s. Lo que no ha llegado no es un texto que no existe.
     await page.route('**/publico/textos/**', (route) => route.fulfill({ status: 500, body: 'error' }));
     const frame = await cargarComoIframe(page);
 
@@ -74,13 +72,16 @@ test.describe('TI — cargarTextoIntro(): fallback traducido cuando falla la car
       aventuraSeleccionada = 'Aventura1'; // la elegida en P7: al llegar a P11 la app ya la tiene
       const contenedor = document.getElementById('texto-intro-contenido');
       await cargarTextoIntro();
-      return contenedor.textContent;
+      return {
+        texto: contenedor.textContent.trim(),
+        esperando: contenedor.querySelector('.spinner-inline-spin') !== null,
+        falta: globalThis.mensajeria.loQueFalta().map((f) => `${f.id} ${f.clase} ${f.numero}`),
+      };
     });
 
-    expect(resultado).toContain('紹介文は現在読み込めませんでした。');
-    expect(resultado, 'No debe caer al español fijo cuando el idioma elegido es otro').not.toContain('Texto introductorio no disponible');
-    expect(resultado, 'No debe caer al español fijo cuando el idioma elegido es otro').not.toContain('No hay textos para este idioma');
-    expect(resultado, 'No debe caer al español fijo cuando el idioma elegido es otro').not.toContain('Error cargando texto');
+    expect(resultado.esperando, 'el logo girando sigue').toBe(true);
+    expect(resultado.texto, 'sin ningún mensaje: ni «no disponible» ni un error').toBe('');
+    expect(resultado.falta, 'el texto, en lo que falta, con el 500 del servidor').toEqual(['P11-Aventura1-ja servidor 500']);
   });
 
   test('TI-2. Carga correcta (sin fallo) sigue mostrando el texto real, no el fallback', async ({ page }) => {
@@ -94,6 +95,21 @@ test.describe('TI — cargarTextoIntro(): fallback traducido cuando falla la car
     });
 
     expect(resultado, 'Con carga real correcta debe mostrar el texto de la aventura, no un aviso de fallback').toContain('Calle de los Serranos');
+  });
+
+  test('TI-3. Sin el texto de introducción de la aventura en las copias: el aviso en el idioma elegido, no en español fijo', async ({ page }) => {
+    // La copia de las entradas de introducción llega, pero sin la de esta aventura: el texto no existe, y lo dice el aviso.
+    await page.route('**/publico/textos/intro.json*', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+    const frame = await cargarComoIframe(page);
+    const resultado = await frame.evaluate(async () => {
+      idiomaSeleccionado = 'ja';
+      aventuraSeleccionada = 'Aventura1';
+      const contenedor = document.getElementById('texto-intro-contenido');
+      await cargarTextoIntro();
+      return contenedor.textContent;
+    });
+    expect(resultado).toContain('紹介文は現在読み込めませんでした。');
+    expect(resultado, 'No debe caer al español fijo cuando el idioma elegido es otro').not.toContain('Texto introductorio no disponible');
   });
 });
 
@@ -122,9 +138,9 @@ test.describe('AI — cargarAudioIntro(): #btn-siguiente-audio-intro no se queda
       aventuraSeleccionada = 'Aventura1'; // la elegida en P7: al llegar a P11 la app ya la tiene
       const btn = document.getElementById('btn-siguiente-audio-intro');
       await cargarAudioIntro();
-      const audioSource = document.getElementById('audio-intro-source');
+      const audio = document.getElementById('audio-intro-player');
       const container = document.getElementById('audio-player-container');
-      return { disabledTrasCargar: btn.disabled, src: audioSource.src, containerDisplay: container.style.display };
+      return { disabledTrasCargar: btn.disabled, src: audio.src, containerDisplay: container.style.display };
     });
 
     expect(resultado.disabledTrasCargar, 'Con audio real disponible, el botón sigue bloqueado hasta que el usuario pulse play de verdad — el fix no debe tocar este camino').toBe(true);
