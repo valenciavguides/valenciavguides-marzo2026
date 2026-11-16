@@ -96,9 +96,10 @@ const APP_SHELL = [
   '/imagenes/imagenes-aplicación/logo-redondo-fondo-blanco.jpg',
   '/imagenes/imagenes-aplicación/logo-splash-192.png',
   '/imagenes/imagenes-aplicación/logo-splash-512.png',
-  // La imagen del aviso de sin conexión (_ensureInternetOverlay de codigo-padre.html): el aviso sale justo cuando no hay
-  // red, y entonces ya no se puede descargar (spec 151, SW-2).
+  // Las imágenes del aviso de lo que no llega (avisoConImagen, codigo-padre.html): sin red y el servidor. Salen justo cuando
+  // la red o el servidor no dan nada, y entonces ya no se pueden descargar (spec 151, SW-2).
   '/imagenes/imagenes-aplicación/imagen-no-internet.png',
+  '/imagenes/imagenes-aplicación/foto-no-servidor.png',
   // La página «sin internet» (redPrimero, más abajo): el worker la sirve en lugar de una página de la app que no llega y
   // de la que no tiene copia, así que tiene que estar guardada antes (spec 165, SWR-10). Enseña la imagen de arriba.
   '/sin-conexion.html',
@@ -121,7 +122,7 @@ const APP_SHELL = [
 // Así, cualquier cambio real de shell actualiza la versión de caché
 // automáticamente en pre-commit y en dev:watch.
 // El navegador detecta el cambio byte-a-byte y re-registra el SW automáticamente.
-const CACHE_VERSION = 'v-9a069f44a4be';
+const CACHE_VERSION = 'v-c9ca3d6e350a';
 const IS_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = 'vvguides-media-v1';

@@ -33,6 +33,7 @@
         DEBUG_VERBOSE: 'vv_debug_verbose',                      // depuración: la consola sin filtrar (js/suppress-warnings.js)
         // ── sessionStorage ──
         TOKEN_SESION: 'vbg_session_token',                      // el token de sesión del backend (js/api-client.js)
+        ARRANQUE_PADRE: 'vv_arranque_padre',                    // las recargas seguidas del padre sin arrancar entero: { recargas, clase, numero } (su vigilante)
     });
 
     /** Las claves de una aventura guardada: lo que se borra al abandonarla. */

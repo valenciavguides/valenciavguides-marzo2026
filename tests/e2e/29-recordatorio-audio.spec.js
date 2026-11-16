@@ -52,12 +52,9 @@ test.describe('RA — Recordatorio periódico de pulsar play', () => {
     // (CM-6) y la memoria feedback_e2e_geolocation_firefox.
     await context.grantPermissions(['geolocation']);
     await context.setGeolocation({ latitude: 39.47876, longitude: -0.37626 });
-    // Sin este stub, retryUntilAvailable() esperando MapLibre real corre sobre el mismo
-    // reloj simulado que este archivo avanza a mano (algunos tests hasta 60s) — cruzar
-    // los 15s reales de esa espera dispara _avisarFalloCargaAppUnaVez() (alert() real) a
-    // mitad de test. No rompía ninguna aserción de este archivo en la práctica (regresión
-    // real confirmada en el espejo de este test, RR-3 de 34-recordatorio-reto.spec.js,
-    // 2026-08-19), pero es el mismo riesgo latente — se cierra aquí también.
+    // Con este stub el mapa se crea al momento y el padre queda entero enseguida. Sin él, MapLibre real no carga en el
+    // arnés, el mapa no se crea, y con el reloj simulado que este archivo avanza a mano (algunos tests hasta 60 s) se
+    // cruzaría la gracia de arranque: el vigilante del arranque del padre recargaría la página a mitad de test (guía §2.7).
     await page.addInitScript({ path: MAPLIBRE_STUB });
     await injectInitSpy(page);
     await stubCDNResources(page);

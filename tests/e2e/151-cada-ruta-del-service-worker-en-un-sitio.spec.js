@@ -10,8 +10,9 @@
  *
  *   SW-1  Ninguna carpeta de `esMedia()` es de las que el manejador ya ha dejado ir a red. Las dos listas se leen enteras:
  *         cada `startsWith(` de `esMedia()` y cada vuelta temprana del manejador tiene que haber casado.
- *   SW-2  La imagen del aviso de sin conexión del padre (`_ensureInternetOverlay`) está en la precarga (`APP_SHELL`): el
- *         aviso sale justo cuando no hay red, y una imagen que no se guardó antes no se puede descargar entonces.
+ *   SW-2  Las imágenes del aviso de lo que no llega (sin red y el servidor, `avisoConImagen` del padre) están en la precarga
+ *         (`APP_SHELL`): el aviso sale justo cuando la red o el servidor no dan nada, y una imagen que no se guardó antes no
+ *         se puede descargar entonces.
  *   SW-3  La precarga no trae nada de lo que el servidor protege (`PROTECTED_FILES` de `js/server.js`, la misma lista): los
  *         datos de pago se descargan cuando la app los importa, tras el pago, nunca al instalarse el service worker.
  *   SW-4  Lo que cargan las páginas de la precarga también está en ella: sus `<script src>`, sus hojas de estilo y los
@@ -56,13 +57,15 @@ test.describe('SW — cada ruta de media en un solo sitio del service worker', (
     const muertas = enMedia.filter((p) => directos.some((d) => p.startsWith(d)));
     expect(muertas, 'carpetas de esMedia() que el manejador ya ha dejado ir a red: esa rama no corre nunca').toEqual([]);
   });
-  test('SW-2. La imagen del aviso de sin conexión está en la precarga: el aviso sale justo cuando no hay red', () => {
+  test('SW-2. Las imágenes del aviso de lo que no llega están en la precarga: salen justo cuando la red o el servidor no dan nada', () => {
     const padre = fs.readFileSync(path.join(RAIZ, 'codigo-padre.html'), 'utf8').replace(/\r\n/g, '\n');
-    const aviso = /function _ensureInternetOverlay\(\) \{([\s\S]*?)\n {8}\}/.exec(padre)?.[1] ?? '';
-    const imagenes = [...aviso.matchAll(/\.src = '([^']+)'/g)].map((m) => m[1]);
-    expect(imagenes, 'el aviso de sin conexión enseña una imagen').toHaveLength(1);
-
-    expect(precargaDelServiceWorker(), `${imagenes[0]}: en APP_SHELL`).toContain(`/${imagenes[0]}`);
+    const bloque = /const IMAGENES = Object\.freeze\(\{([\s\S]*?)\}\);/.exec(padre)?.[1] ?? '';
+    const ruta = /const RUTA = '([^']+)';/.exec(padre)?.[1] ?? '';
+    const imagenes = Object.fromEntries([...bloque.matchAll(/'([a-z-]+)': \{ src: RUTA \+ '([^']+)'/g)].map((m) => [m[1], `${ruta}${m[2]}`]));
+    expect(Object.keys(imagenes).sort(), 'las imágenes del aviso, leídas enteras').toEqual(['gps', 'servidor', 'sin-red']);
+    for (const clase of ['sin-red', 'servidor']) {
+      expect(precargaDelServiceWorker(), `${imagenes[clase]} (${clase}): en APP_SHELL`).toContain(`/${imagenes[clase]}`);
+    }
   });
   test('SW-3. La precarga no trae nada de lo protegido: los datos de pago se descargan al importarlos, tras el pago', () => {
     const servidor = fs.readFileSync(path.join(RAIZ, 'js/server.js'), 'utf8').replace(/\r\n/g, '\n');

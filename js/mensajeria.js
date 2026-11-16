@@ -206,6 +206,7 @@ function exponerAPIGlobal() {
         iniciarHeartbeat,
         procesarHeartbeatResponse,
         esperarHijosListos,
+        graciaDeArranque,
 
         // La autocomprobación: «estoy montado entero»
         declararMontaje,
@@ -1253,13 +1254,24 @@ function vigilarLatido(registro) {
 }
 
 /**
+ * La gracia de arranque tras `recargas` recargas seguidas: `LATIDOS_DE_GRACIA` vueltas del reloj, dobladas por cada recarga
+ * seguida hasta `MULTIPLO_MAX_GRACIA` (30 s, 60 s, 120 s, 120 s… con el intervalo de 5 s). La misma para los hijos
+ * (vigilarArranque) y para el padre, cuyo vigilante del arranque la lee de aquí (guía §2.7).
+ * @param {number} recargas
+ * @returns {number} milisegundos
+ */
+export function graciaDeArranque(recargas) {
+    return LATIDOS_DE_GRACIA * intervaloLatidoMs * Math.min(2 ** recargas, MULTIPLO_MAX_GRACIA);
+}
+
+/**
  * Iframe que todavía no hizo el apretón de manos: no se le manda nada, se le deja la gracia. Cada recarga seguida
  * la duplica (30 s, 60 s, 120 s con el intervalo de 5 s) hasta `MULTIPLO_MAX_GRACIA`, para no recargar a quien
  * tarda porque la conexión es mala una y otra vez antes de que le dé tiempo a terminar. Vuelve a la base en cuanto
  * el hijo contesta un latido (procesarHeartbeatResponse).
  */
 function vigilarArranque(registro) {
-    const gracia = LATIDOS_DE_GRACIA * intervaloLatidoMs * Math.min(2 ** registro.recargas, MULTIPLO_MAX_GRACIA);
+    const gracia = graciaDeArranque(registro.recargas);
     const transcurrido = Date.now() - registro.cargaDesde;
     if (transcurrido >= gracia) {
         recuperarHijo(registro, `no completó el apretón de manos (HIJO_LISTO) en ${Math.round(transcurrido / 1000)} s desde que empezó a cargar`);

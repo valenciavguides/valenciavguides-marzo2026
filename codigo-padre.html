@@ -16,6 +16,16 @@
     <meta http-equiv="Permissions-Policy" content="geolocation=(self)" />
     <title>Aventura 1 - Padre</title>
 
+    <!-- Los scripts que no llegan, desde el primero del <head>: el vigilante del arranque del padre (más abajo, junto a
+         avisoConImagen) los nombra si el padre no queda entero. -->
+    <script>
+        globalThis.__vv_scriptsQueNoLlegaron = [];
+        globalThis.addEventListener('error', (evento) => {
+            const t = evento.target;
+            if (t?.tagName === 'SCRIPT' && t.src) globalThis.__vv_scriptsQueNoLlegaron.push(t.src);
+        }, true);
+    </script>
+
     <!-- Force HTTPS redirect for valenciavguides.es -->
     <script>
         (function() {
@@ -50,6 +60,205 @@
     <script src="js/almacenamiento.js"></script>
         <!-- Add warning suppression script early in the head -->
     <script src="js/proteccion.js"></script>
+
+        <!-- Los avisos con imagen y el vigilante del arranque del padre: un script clásico, que corre aunque los módulos del
+             padre no lleguen (guía §31.1 y §2.7; estudio K-53 y K-204). -->
+    <script>
+        /**
+         * avisoConImagen — el aviso con imagen a pantalla completa (estudio K-204): sin GPS, y lo que no llega (sin red o el
+         * servidor). Cada aviso tiene su imagen, una línea de detalle arriba (el número de la respuesta del servidor, o el
+         * diagnóstico del GPS), la cuenta atrás y el botón de reintento abajo, y la ✗. El mismo marco, el mismo botón y la
+         * misma cuenta atrás para todos; lo que hacen el botón y la ✗ lo dice quien enseña el aviso.
+         */
+        globalThis.avisoConImagen = (function () {
+            const RUTA = 'imagenes/imagenes-aplicación/';
+            const IMAGENES = Object.freeze({
+                'gps': { src: RUTA + 'imagen-no-gps.png', alt: 'GPS sin señal' },
+                'sin-red': { src: RUTA + 'imagen-no-internet.png', alt: 'Sin conexión a internet' },
+                'servidor': { src: RUTA + 'foto-no-servidor.png', alt: 'El servidor no contesta bien' },
+            });
+            // Los ids son los de siempre: los leen otras partes del padre y los specs.
+            const AVISOS = {
+                gps: { aviso: 'gps-signal-overlay', imagen: 'gps-signal-img', detalle: 'gps-signal-detalle', cuenta: 'gps-signal-countdown', boton: 'gps-signal-action' },
+                descarga: { aviso: 'internet-overlay', imagen: 'internet-overlay-img', detalle: 'internet-overlay-detalle', cuenta: 'internet-overlay-countdown', boton: 'internet-action' },
+            };
+            const acciones = {};
+            const cuentas = {};
+            const log = () => globalThis.logger || console;
+
+            function asegurar(tipo) {
+                const ids = AVISOS[tipo];
+                const existente = document.getElementById(ids.aviso);
+                if (existente) return existente;
+                const aviso = document.createElement('div');
+                aviso.id = ids.aviso;
+                aviso.className = 'aviso-imagen';
+                aviso.setAttribute('role', 'alert');
+                aviso.setAttribute('aria-live', 'assertive');
+                const marco = document.createElement('div');
+                marco.className = 'aviso-imagen-marco';
+                const imagen = document.createElement('img');
+                imagen.id = ids.imagen;
+                const detalle = document.createElement('div');
+                detalle.id = ids.detalle;
+                detalle.className = 'aviso-imagen-detalle';
+                const cuenta = document.createElement('div');
+                cuenta.id = ids.cuenta;
+                cuenta.className = 'vv-overlay-countdown';
+                const boton = document.createElement('button');
+                boton.id = ids.boton;
+                boton.type = 'button';
+                boton.className = 'aviso-imagen-boton';
+                boton.addEventListener('click', () => {
+                    try { acciones[tipo]?.alPulsar?.(); } catch (e) { log().warn(`[AVISO][${tipo}] El botón de reintento falló:`, e?.message); }
+                });
+                const cerrar = document.createElement('button');
+                cerrar.className = 'btn-cerrar-overlay';
+                cerrar.type = 'button';
+                cerrar.setAttribute('aria-label', 'Cerrar');
+                cerrar.title = 'Cerrar';
+                cerrar.innerHTML = '<span class="icono-x-cerrar">✗</span>';
+                cerrar.addEventListener('click', () => {
+                    ocultar(tipo);
+                    try { acciones[tipo]?.alCerrar?.(); } catch (e) { log().warn(`[AVISO][${tipo}] La ✗ falló:`, e?.message); }
+                });
+                marco.append(imagen, detalle, cuenta, boton, cerrar);
+                aviso.appendChild(marco);
+                document.body.appendChild(aviso);
+                return aviso;
+            }
+
+            /**
+             * Enseña el aviso `tipo` ('gps' o 'descarga') con la imagen `imagen` ('gps', 'sin-red' o 'servidor'), el `detalle`
+             * de arriba (vacío, no se ve), el `boton` (su contenido, sin texto) con su `etiqueta`, y lo que hacen el botón
+             * (`alPulsar`) y la ✗ (`alCerrar`, después de quitar el aviso).
+             */
+            function mostrar(tipo, { imagen, detalle = '', boton = '🔄', etiqueta = 'Reintentar', alPulsar = null, alCerrar = null } = {}) {
+                const aviso = asegurar(tipo);
+                const ids = AVISOS[tipo];
+                const img = document.getElementById(ids.imagen);
+                const datos = IMAGENES[imagen];
+                if (img && datos && img.getAttribute('src') !== datos.src) { img.src = datos.src; img.alt = datos.alt; }
+                document.getElementById(ids.detalle).textContent = detalle ? String(detalle) : '';
+                const b = document.getElementById(ids.boton);
+                b.innerHTML = `<span style="font-size:20px;line-height:1">${boton}</span>`;
+                b.setAttribute('aria-label', etiqueta);
+                b.title = etiqueta;
+                acciones[tipo] = { alPulsar, alCerrar };
+                aviso.classList.add('show');
+            }
+
+            function ocultar(tipo) {
+                pararCuentaAtras(tipo);
+                document.getElementById(AVISOS[tipo].aviso)?.classList.remove('show');
+            }
+
+            function visible(tipo) {
+                return document.getElementById(AVISOS[tipo].aviso)?.classList.contains('show') === true;
+            }
+
+            /** El botón, apagado `segundos` con su cuenta atrás: un reintento no se pide dos veces a la vez. */
+            function empezarCuentaAtras(tipo, segundos = 15) {
+                pararCuentaAtras(tipo);
+                const ids = AVISOS[tipo];
+                const cuenta = document.getElementById(ids.cuenta);
+                const boton = document.getElementById(ids.boton);
+                if (boton) boton.disabled = true;
+                let quedan = segundos;
+                if (cuenta) cuenta.textContent = String(quedan);
+                cuentas[tipo] = setInterval(() => {
+                    quedan--;
+                    if (cuenta) cuenta.textContent = quedan > 0 ? String(quedan) : '';
+                    if (quedan <= 0) pararCuentaAtras(tipo);
+                }, 1000);
+            }
+
+            function pararCuentaAtras(tipo) {
+                if (cuentas[tipo]) { clearInterval(cuentas[tipo]); cuentas[tipo] = undefined; }
+                const ids = AVISOS[tipo];
+                const cuenta = document.getElementById(ids.cuenta);
+                if (cuenta) cuenta.textContent = '';
+                const boton = document.getElementById(ids.boton);
+                if (boton) boton.disabled = false;
+            }
+
+            return Object.freeze({ IMAGENES, mostrar, ocultar, visible, empezarCuentaAtras, pararCuentaAtras });
+        })();
+
+        /**
+         * El vigilante del arranque del padre (estudio K-53): el padre no tiene a nadie por encima que lo vigile, y si no
+         * arranca no hay aplicación. Mira, desde que la página empieza a cargar, que el padre esté entero —el bus en marcha
+         * (Script 1), los handlers de sus scripts registrados (`script2Listo`, guía §30.6) y el mapa creado— dentro de la
+         * gracia de arranque de los hijos (graciaDeArranque del bus: 30 s, doblada por cada recarga seguida hasta 120 s;
+         * hasta que el bus llega, su base). Si no lo está: la consola dice qué falta y qué ficheros no llegaron, sale el
+         * aviso de lo que no llega con su clase y su número, y la página se recarga. Tras una recarga suya, el aviso sale
+         * enseguida y se quita en cuanto el padre está entero; su 🌐🔄 y la vuelta de la red recargan en el momento. Las
+         * recargas seguidas se cuentan en sessionStorage (`ARRANQUE_PADRE`), y se olvidan al arrancar entero.
+         */
+        (function vigilarElArranqueDelPadre() {
+            const almacen = globalThis.almacen;
+            const CLAVE = almacen?.CLAVES?.ARRANQUE_PADRE;
+            const anterior = (CLAVE && almacen.sesion.leerJSON(CLAVE)) || { recargas: 0 };
+            // La base de la gracia, hasta que el bus llega y la da él: 6 vueltas del reloj de 5 s.
+            const GRACIA_SIN_BUS_MS = 30000;
+            const plazoMs = () => globalThis.mensajeria?.graciaDeArranque?.(anterior.recargas) ?? GRACIA_SIN_BUS_MS;
+            const inicio = Date.now();
+            const noLlegaron = globalThis.__vv_scriptsQueNoLlegaron || [];
+            const faltas = () => [
+                globalThis.__MENSAJERIA_INICIADA === true ? null : 'el bus (Script 1)',
+                globalThis.__vv_stateManager?.getEstado?.()?.flags?.script2Listo === true ? null : 'los handlers de sus scripts (script2Listo)',
+                globalThis.funcionesMapa?.isMapInitialized?.() === true ? null : 'el mapa',
+            ].filter(Boolean);
+            const recargar = (clase, numero) => {
+                if (CLAVE) almacen.sesion.escribirJSON(CLAVE, { recargas: anterior.recargas + 1, clase, numero });
+                globalThis.location.reload();
+            };
+            const ensenar = (clase, numero) => {
+                const pintar = () => globalThis.avisoConImagen.mostrar('descarga', {
+                    imagen: clase, detalle: numero ?? '', boton: '🌐🔄', etiqueta: 'Reintentar',
+                    alPulsar: () => recargar(clase, numero),
+                });
+                if (document.body) pintar(); else document.addEventListener('DOMContentLoaded', pintar, { once: true });
+            };
+            /** La clase y el número del fallo, por la forma única de clasificarlo (clasificarFalloConSonda, js/utils.js). */
+            async function clasificarElFallo(direccion) {
+                let u;
+                try { u = await import('./js/utils.js'); } catch { return { clase: 'sin-red', numero: null }; }
+                let error = new TypeError('el padre no arranca');
+                if (direccion) {
+                    try {
+                        const respuesta = await fetch(direccion, { cache: 'no-store' });
+                        if (u.esRespuestaSinConexion(respuesta)) error = u.errorSinConexion(direccion);
+                        else if (!respuesta.ok) error = Object.assign(new Error(`${direccion}: HTTP ${respuesta.status}`), { status: respuesta.status });
+                    } catch (e) { error = e; }
+                }
+                return u.clasificarFalloConSonda(error);
+            }
+            let terminado = false;
+            if (anterior.recargas > 0) ensenar(anterior.clase || 'sin-red', anterior.numero ?? null);
+            const alVolverLaRed = () => { if (!terminado && anterior.recargas > 0) recargar(anterior.clase, anterior.numero); };
+            globalThis.addEventListener('online', alVolverLaRed);
+            const sondeo = setInterval(async () => {
+                if (terminado) return;
+                if (faltas().length === 0) {
+                    terminado = true;
+                    clearInterval(sondeo);
+                    globalThis.removeEventListener('online', alVolverLaRed);
+                    if (CLAVE) almacen.sesion.borrar(CLAVE);
+                    if (anterior.recargas > 0) globalThis.avisoConImagen.ocultar('descarga');
+                    return;
+                }
+                if (Date.now() - inicio < plazoMs()) return;
+                terminado = true;
+                clearInterval(sondeo);
+                const segundos = Math.round((Date.now() - inicio) / 1000);
+                (globalThis.logger || console).error(`[PADRE][ARRANQUE] El padre no está entero a los ${segundos} s: falta ${faltas().join(', ')}${noLlegaron.length ? `; no llegaron: ${noLlegaron.join(', ')}` : ''}. Se recarga la página (recarga seguida n.º ${anterior.recargas + 1}).`);
+                const { clase, numero } = await clasificarElFallo(noLlegaron[0]);
+                ensenar(clase, numero);
+                recargar(clase, numero);
+            }, 500);
+        })();
+    </script>
         <!-- suppress-warnings.js se carga solo aquí, como en las demás páginas: ningún módulo lo importa (correría dos veces) -->
     <script src="js/suppress-warnings.js" defer></script>
 
@@ -398,12 +607,13 @@
             line-height: 1;
         }
 
-        /* ── Overlay GPS sin señal / sin permiso (§30.2 y §30.3) ── */
-        #gps-signal-overlay {
+        /* ── Los avisos con imagen (§31.1, §31.2 y §31.3): sin GPS, y lo que no llega (sin red o el servidor) ──
+           Los dos con el mismo marco, el mismo botón de reintento, la misma línea de detalle y la misma cuenta atrás: los
+           pinta avisoConImagen (script clásico del <head>). Cada uno a su altura: el de lo que no llega, por encima. */
+        .aviso-imagen {
             position: fixed;
             top: 0; left: 0;
             width: 100vw; width: 100dvw; height: 100vh; height: 100dvh;
-            z-index: 1000041;
             background: transparent;
             display: none;
             justify-content: center;
@@ -413,8 +623,10 @@
             opacity: 0;
             transition: opacity 0.24s ease-in-out;
         }
-        #gps-signal-overlay.show { display: flex; opacity: 1; animation: fadeInMedia 0.4s ease-out; }
-        #gps-signal-overlay .gps-inner {
+        #gps-signal-overlay { z-index: 1000041; }
+        #internet-overlay { z-index: 1000042; }
+        .aviso-imagen.show { display: flex; opacity: 1; animation: fadeInMedia 0.4s ease-out; }
+        .aviso-imagen-marco {
             position: relative;
             width: 80vw; height: 80vh;
             max-width: 96vw; max-height: 96vh;
@@ -427,15 +639,24 @@
             padding: 0.75rem; box-sizing: border-box;
         }
         @media (max-width: 600px) {
-            #gps-signal-overlay .gps-inner { width: 90vw; height: 55vh; padding: 0.625rem; border-radius: 0.625rem; }
+            .aviso-imagen-marco { width: 90vw; height: 55vh; padding: 0.625rem; border-radius: 0.625rem; }
         }
-        #gps-signal-overlay img {
+        .aviso-imagen-marco img {
             position: absolute; top: 0; left: 0;
             width: 100%; height: 100%;
             object-fit: contain; background-color: #222;
             border-radius: 0.5rem; z-index: 1000;
         }
-        #gps-signal-action {
+        /* La línea de arriba: el número de la respuesta del servidor, o el diagnóstico del GPS. Vacía, no se ve. */
+        .aviso-imagen-detalle {
+            position: absolute; top: 0.75rem; left: 50%; transform: translateX(-50%);
+            z-index: 1015;
+            font-size: 0.75rem; color: #fff; text-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.9);
+            background: rgba(0,0,0,0.55); padding: 0.25rem 0.625rem; border-radius: 0.5rem;
+            text-align: center; word-break: break-word; max-width: 85%;
+        }
+        .aviso-imagen-detalle:empty { display: none; }
+        .aviso-imagen-boton {
             position: absolute !important;
             left: 50% !important; transform: translateX(-50%) !important;
             bottom: 1rem;
@@ -448,59 +669,7 @@
             display: inline-flex !important; align-items: center !important; gap: 0.5rem !important;
             z-index: 1020 !important;
         }
-        #gps-signal-action:active { transform: translateX(-50%) scale(0.98); }
-
-        /* ── Overlay sin internet (§30.1) ── */
-        #internet-overlay {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100vw; width: 100dvw; height: 100vh; height: 100dvh;
-            z-index: 1000042;
-            background: transparent;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            padding-top: var(--gap-superior);
-            box-sizing: border-box;
-            opacity: 0;
-            transition: opacity 0.24s ease-in-out;
-        }
-        #internet-overlay.show { display: flex; opacity: 1; animation: fadeInMedia 0.4s ease-out; }
-        #internet-overlay .inet-inner {
-            position: relative;
-            width: 80vw; height: 80vh;
-            max-width: 96vw; max-height: 96vh;
-            background: #fff8e7;
-            border-radius: 0.75rem;
-            box-shadow: 0 1.125rem 3.75rem rgba(0,0,0,0.45);
-            overflow: hidden;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            padding: 0.75rem; box-sizing: border-box;
-        }
-        @media (max-width: 600px) {
-            #internet-overlay .inet-inner { width: 90vw; height: 55vh; padding: 0.625rem; border-radius: 0.625rem; }
-        }
-        #internet-overlay img {
-            position: absolute; top: 0; left: 0;
-            width: 100%; height: 100%;
-            object-fit: contain; background-color: #222;
-            border-radius: 0.5rem; z-index: 1000;
-        }
-        #internet-action {
-            position: absolute !important;
-            left: 50% !important; transform: translateX(-50%) !important;
-            bottom: 1rem;
-            background: rgba(0,0,0,0.95) !important; color: #fff !important;
-            border: none !important;
-            padding: 1.625rem 1.875rem !important;
-            border-radius: 0.875rem !important; font-size: 1.25rem !important;
-            cursor: pointer !important;
-            box-shadow: 0 0.75rem 2.25rem rgba(0,0,0,0.5) !important;
-            display: inline-flex !important; align-items: center !important; gap: 0.5rem !important;
-            z-index: 1020 !important;
-        }
-        #internet-action:active { transform: translateX(-50%) scale(0.98); }
+        .aviso-imagen-boton:active { transform: translateX(-50%) scale(0.98); }
 
         /* Fila de distancia compartida por las pantallas de aviso GPS por distancia
            (foto-fuera-rango / foto-desviado / foto-lejos / foto-perdido / gps-out-of-range) —
@@ -2812,9 +2981,23 @@
         globalThis.limpiarDatosAventura = limpiarDatosAventura;
         globalThis.verificarTimeoutAventura = verificarTimeoutAventura;
         import { TRADUCCIONES_REANUDACION, TRADUCCIONES_FINALIZACION, TEXTOS_VALORACION } from './js/traducciones-ui.js';
-        import { enviarValoracion } from './js/feedback-forms.js';
-        import { reproducirVideoConBuffer } from './js/video-playback-utils.js';
-        globalThis.reproducirVideoConBuffer = reproducirVideoConBuffer;
+        // Dos módulos que no hacen falta para arrancar (estudio K-53): si no llegan, el padre arranca igual —sin enviar la
+        // valoración, o sin la espera del vídeo— y la consola lo dice. Sin `await`: una espera a la red aquí retrasaría lo que
+        // el Script 1 registra detrás (sus `DOMContentLoaded`), como pasa en hijo4 con los efectos de sonido.
+        let enviarValoracion = async () => {
+            (globalThis.logger || console).warn('[PADRE] La valoración no se envía: js/feedback-forms.js no ha llegado');
+            return false;
+        };
+        import('./js/feedback-forms.js')
+            .then((modulo) => { enviarValoracion = modulo.enviarValoracion; })
+            .catch((e) => (globalThis.logger || console).error('[PADRE] No se pudo cargar js/feedback-forms.js: la valoración no se enviará', e));
+        globalThis.reproducirVideoConBuffer = (video) => {
+            (globalThis.logger || console).warn('[PADRE] El vídeo arranca sin esperar a que cargue: js/video-playback-utils.js no ha llegado');
+            return video?.play?.()?.catch?.(() => {});
+        };
+        import('./js/video-playback-utils.js')
+            .then((modulo) => { globalThis.reproducirVideoConBuffer = modulo.reproducirVideoConBuffer; })
+            .catch((e) => (globalThis.logger || console).error('[PADRE] No se pudo cargar js/video-playback-utils.js: el vídeo arrancará sin esperar a que cargue', e));
 
         // El almacenamiento del dispositivo pasa siempre por js/almacenamiento.js, un script clásico del <head> que corre
         // antes que este módulo: ESLint prohíbe localStorage y sessionStorage fuera de él.
@@ -3763,24 +3946,6 @@
             }
         }
 
-        // Aviso de último recurso, compartido por los 2 fallos de infraestructura que
-        // pueden dejar la app rota sin ninguna explicación (distribuirDatosAventura no
-        // disponible ×2 más abajo, MapLibre
-        // no carga) — alert() nativo, para no depender de la misma maquinaria que puede
-        // haber fallado (ver §4.7f/§10.18/§10.20).
-        // Una sola vez por sesión: si el origen es compartido (p. ej. un despliegue roto),
-        // varios de estos podrían dispararse a la vez, y no tiene sentido apilar varios
-        // alert() seguidos por el mismo motivo de fondo (auditoría 2026-08-19).
-        let _avisoFalloCargaAppMostrado = false;
-        async function _avisarFalloCargaAppUnaVez() {
-            if (_avisoFalloCargaAppMostrado) return;
-            _avisoFalloCargaAppMostrado = true;
-            try {
-                const { MSG_ERROR_CARGA_APP } = await import('./js/traducciones-ui.js');
-                alert(MSG_ERROR_CARGA_APP[globalThis.idiomaDeLaInterfaz()]);
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-        }
-
         // 🔥 PROCESAR DISTRIBUCIONES PENDIENTES
         // Si hay distribuciones pendientes esperando a que enviarMensaje_S1 esté disponible
         if (globalThis.__pendingDistribucion) {
@@ -3793,7 +3958,6 @@
                 }
                 if (typeof globalThis.distribuirDatosAventura !== 'function') {
                     (globalThis.logger || console).error('[PADRE] ❌ distribuirDatosAventura no disponible tras 10s — distribución pendiente cancelada');
-                    await _avisarFalloCargaAppUnaVez();
                     globalThis.__pendingDistribucion = undefined;
                 } else {
                     const resultados = await globalThis.distribuirDatosAventura(aventura, idioma);
@@ -4798,16 +4962,15 @@
         }
         async function _distribuirDatosRest(logPrefix, datosGuardados) {
             try {
-                // Una sola espera, con plazo y con el aviso, como la de la distribución pendiente: si Script 2 no llega a
-                // publicar la función (se ha cortado a medias o no ha arrancado), el usuario ve el aviso de fallo de carga
-                // en vez de la pantalla de carga para siempre (docs/estudio-caminos.md, K-72).
+                // Una sola espera, con plazo, como la de la distribución pendiente. Si Script 2 no llega a publicar la función
+                // (se ha cortado a medias o no ha arrancado), el padre no está entero: su vigilante del arranque lo dice y
+                // recarga la página (guía §2.7). Aquí queda el error en la consola, y la reanudación sigue.
                 let _intentos = 0;
                 while (typeof globalThis.distribuirDatosAventura !== 'function' && _intentos++ < 120) {
                     await sleep(250);
                 }
                 if (typeof globalThis.distribuirDatosAventura !== 'function') {
                     (globalThis.logger || console).error(`${logPrefix} ❌ distribuirDatosAventura no disponible tras 30s — la reanudación sigue sin repartir los datos`);
-                    await _avisarFalloCargaAppUnaVez();
                     return;
                 }
                 let res = await globalThis.distribuirDatosAventura(datosGuardados.aventura, datosGuardados.idioma);
@@ -4823,8 +4986,7 @@
                 }
                 (globalThis.logger || console).success(`${logPrefix} ✅ Datos distribuidos a hijos tras reanudación`);
             } catch (distErr) {
-                (globalThis.logger || console).warn(`${logPrefix} Error distribuyendo datos en reanudación:`, distErr);
-                await _avisarFalloCargaAppUnaVez();
+                (globalThis.logger || console).error(`${logPrefix} Error distribuyendo datos en reanudación:`, distErr);
             }
         }
         async function _enviarRespuestaParadasHijosRest(logPrefix, datosGuardados) {
@@ -6302,245 +6464,80 @@
         globalThis.precisionDeLaLectura = precisionDeLaLectura;
 
         // ──────────────────────────────────────────────────────────────
-        // Utilidad compartida: countdown descendente para overlays
+        // Aviso de GPS sin señal o sin permiso (§31.2 y §31.3): imagen-no-gps.png, con el aviso con imagen común
+        // (avisoConImagen, script clásico del <head>; estudio K-204).
         // ──────────────────────────────────────────────────────────────
-        function _startOverlayCountdown(countdownEl, btnEl, seconds) {
-            seconds = seconds || 15;
-            if (btnEl) btnEl.disabled = true;
-            let remaining = seconds;
-            if (countdownEl) countdownEl.textContent = String(remaining);
-            const tid = setInterval(() => {
-                remaining--;
-                if (countdownEl) countdownEl.textContent = remaining > 0 ? String(remaining) : '';
-                if (remaining <= 0) {
-                    clearInterval(tid);
-                    if (btnEl) btnEl.disabled = false;
-                }
-            }, 1000);
-            return tid;
-        }
-
-        // ──────────────────────────────────────────────────────────────
-        // Overlay GPS sin señal / sin permiso (§30.2 y §30.3)
-        // imagen-no-gps.png
-        // ──────────────────────────────────────────────────────────────
-        function _ensureGpsSignalOverlay() {
-            if (document.getElementById('gps-signal-overlay')) return;
-            const el = document.createElement('div');
-            el.id = 'gps-signal-overlay';
-            el.setAttribute('role', 'alert');
-            el.setAttribute('aria-live', 'assertive');
-
-            const inner = document.createElement('div');
-            inner.className = 'gps-inner';
-
-            const img = document.createElement('img');
-            img.id = 'gps-signal-img';
-            img.src = 'imagenes/imagenes-aplicación/imagen-no-gps.png';
-            img.alt = 'GPS sin señal';
-
-            // TEMPORAL — diagnóstico para depurar fallos reales de GPS en producción
-            // (2026-07-23). Mensaje real del navegador (GeolocationPositionError.message)
-            // — el icono ya distingue la categoría (permiso/timeout/no disponible), esto
-            // añade el texto exacto que reporta el SO, para diagnosticar sin depender de
-            // que alguien tenga la consola abierta en el móvil. QUITAR antes de que la
-            // app tenga clientes reales — un cliente de pago no debe ver un mensaje de
-            // error técnico en inglés de la API del navegador. Ver GUIA-COMPLETA §22.0.
-            // La imagen de fondo (#gps-signal-overlay img) es position:absolute con
-            // width/height:100% y z-index:1000 — cubre toda la tarjeta y tapa
-            // cualquier elemento en flujo normal detrás suyo. Igual que el countdown
-            // y el botón de reintento (ambos position:absolute con z-index>1000),
-            // este texto necesita el mismo tratamiento o queda invisible detrás de
-            // la imagen aunque exista en el DOM.
-            const detalle = document.createElement('div');
-            detalle.id = 'gps-signal-detalle';
-            detalle.style.cssText = 'position:absolute;top:0.75rem;left:50%;transform:translateX(-50%);z-index:1015;font-size:0.75rem;color:#fff;text-shadow:0 0.125rem 0.25rem rgba(0,0,0,0.9);background:rgba(0,0,0,0.55);padding:0.25rem 0.625rem;border-radius:0.5rem;text-align:center;word-break:break-word;max-width:85%;';
-
-            const countdown = document.createElement('div');
-            countdown.className = 'vv-overlay-countdown';
-            countdown.id = 'gps-signal-countdown';
-
-            const btn = document.createElement('button');
-            btn.id = 'gps-signal-action';
-            btn.type = 'button';
-            btn.innerHTML = '<span style="font-size:20px;line-height:1">🛰️🔄</span>';
-            btn.addEventListener('click', () => {
-                try {
-                    (globalThis.logger || console).info('[PADRE][GPS][SIGNAL] Reintento manual desde overlay GPS signal');
-                    // Si el error fue PERMISSION_DENIED, reiniciar watchPosition completo
-                    const errCode = parseInt(document.getElementById('gps-signal-action')
-                        ?.getAttribute('data-gps-error-code') || '0');
-                    if (errCode === 1) {
-                        // Con el permiso denegado, el botón vuelve a pedir el GPS en todos los teléfonos: si el usuario lo
-                        // ha permitido en los ajustes, se activa; si no, la pantalla vuelve (K-152, un solo camino).
-                        activarGPS().catch(err => {
-                            (globalThis.logger || console).warn('[PADRE][GPS][SIGNAL] activarGPS falló en reintento:', err?.message);
-                        });
-                        return; // overlay se oculta vía _watchPositionSuccess cuando GPS da posición
-                    }
-                    // Para TIMEOUT / POSITION_UNAVAILABLE: watchPosition ya corre, pedir una posición puntual
-                    const cd = document.getElementById('gps-signal-countdown');
-                    const b = document.getElementById('gps-signal-action');
-                    if (globalThis.__VV_GPS_SIGNAL_TIMER) clearInterval(globalThis.__VV_GPS_SIGNAL_TIMER);
-                    globalThis.__VV_GPS_SIGNAL_TIMER = _startOverlayCountdown(cd, b, 15);
-                    // Con 15 s, los de la cuenta atrás. Llegó una posición real (aunque sea de precisión baja): se procesa
-                    // igualmente, así que el problema de "sin señal" está resuelto y la pantalla se quita.
-                    _reintentarPosicionGPS('[PADRE][GPS][SIGNAL]', { plazoMs: 15000, alAcertar: hideGpsSignalOverlay });
-                } catch (e) { (globalThis.logger || console).warn('[PADRE][GPS][SIGNAL] Error en reintento:', e?.message); }
-            });
-
-            // Cierre manual — mismo patrón que el resto de overlays de la app.
-            const closeBtn = document.createElement('button');
-            closeBtn.className = 'btn-cerrar-overlay';
-            closeBtn.type = 'button';
-            closeBtn.setAttribute('aria-label', 'Cerrar');
-            closeBtn.title = 'Cerrar';
-            closeBtn.innerHTML = '<span class="icono-x-cerrar">✗</span>';
-            closeBtn.addEventListener('click', () => {
-                try { hideGpsSignalOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-            });
-
-            inner.appendChild(img);
-            inner.appendChild(detalle);
-            inner.appendChild(countdown);
-            inner.appendChild(btn);
-            inner.appendChild(closeBtn);
-            el.appendChild(inner);
-            document.body.appendChild(el);
-        }
-
         function showGpsSignalOverlay(errorCode, mensajeError) {
             try {
                 const modoActual = (globalThis.estadoPadre?.modo?.actual) || (typeof estado !== 'undefined' && estado?.modo?.actual);
                 // Mostrar en AVENTURA o cuando el código ya fue validado en P14 (fase previa a aventura)
                 if (modoActual !== MODOS.AVENTURA && !globalThis._codigoValidadoP14) return;
-                _ensureGpsSignalOverlay();
-                const el = document.getElementById('gps-signal-overlay');
-                if (!el) return;
-                const detalleEl = document.getElementById('gps-signal-detalle');
-                if (detalleEl) detalleEl.textContent = mensajeError ? String(mensajeError) : '';
-                const btn = document.getElementById('gps-signal-action');
-                if (btn) {
-                    if (errorCode === 1) {
-                        btn.innerHTML = '<span style="font-size:20px;line-height:1">🛰️→🌐→⚙️</span>';
-                        btn.setAttribute('aria-label', 'Activar permisos GPS');
-                        btn.title = 'Activar permisos GPS';
-                        // Si el permiso vuelve (el usuario lo permite en los ajustes del teléfono), el GPS se activa sin
-                        // pulsar el botón, en todos los teléfonos (K-152). Con un navegador que no avisa del cambio, queda el botón.
-                        if (!globalThis.__vv_gps_perm_watcher) {
-                            globalThis.__vv_gps_perm_watcher = true;
-                            consultarPermisoGeolocalizacion().then(status => {
-                                // Sin la API de permisos no hay nada que vigilar: el vigilante queda libre.
-                                if (!status) { globalThis.__vv_gps_perm_watcher = false; return; }
-                                const onChange = () => {
-                                    if (status.state === 'granted') {
-                                        status.removeEventListener('change', onChange);
-                                        globalThis.__vv_gps_perm_watcher = false;
-                                        activarGPS().catch(() => {});
-                                    }
-                                };
-                                status.addEventListener('change', onChange);
-                            }).catch(() => {});
-                        }
-                    } else if (errorCode === 3) {
-                        // TIMEOUT (sin posición dentro del plazo) — mismo icono base que POSITION_UNAVAILABLE
-                        // (código 2) más ⏳ para distinguir "tardó demasiado" de "no disponible".
-                        btn.innerHTML = '<span style="font-size:20px;line-height:1">🛰️⏳</span>';
-                        btn.setAttribute('aria-label', 'Reintentar GPS (tiempo agotado)');
-                        btn.title = 'GPS tardó demasiado en responder — reintentar';
-                    } else {
-                        // POSITION_UNAVAILABLE (código 2) u otro código no contemplado.
-                        btn.innerHTML = '<span style="font-size:20px;line-height:1">🛰️🔄</span>';
-                        btn.setAttribute('aria-label', 'Reintentar GPS');
-                        btn.title = 'Reintentar GPS';
+                let boton = '🛰️🔄';
+                let etiqueta = 'Reintentar GPS';
+                if (errorCode === 1) {
+                    boton = '🛰️→🌐→⚙️';
+                    etiqueta = 'Activar permisos GPS';
+                    // Si el permiso vuelve (el usuario lo permite en los ajustes del teléfono), el GPS se activa sin
+                    // pulsar el botón, en todos los teléfonos (K-152). Con un navegador que no avisa del cambio, queda el botón.
+                    if (!globalThis.__vv_gps_perm_watcher) {
+                        globalThis.__vv_gps_perm_watcher = true;
+                        consultarPermisoGeolocalizacion().then(status => {
+                            // Sin la API de permisos no hay nada que vigilar: el vigilante queda libre.
+                            if (!status) { globalThis.__vv_gps_perm_watcher = false; return; }
+                            const onChange = () => {
+                                if (status.state === 'granted') {
+                                    status.removeEventListener('change', onChange);
+                                    globalThis.__vv_gps_perm_watcher = false;
+                                    activarGPS().catch(() => {});
+                                }
+                            };
+                            status.addEventListener('change', onChange);
+                        }).catch(() => {});
                     }
-                    // Guardar código de error para que el click handler sepa qué tipo de reintento hacer
-                    btn.setAttribute('data-gps-error-code', errorCode);
+                } else if (errorCode === 3) {
+                    // TIMEOUT (sin posición dentro del plazo): el icono base de POSITION_UNAVAILABLE (código 2) más ⏳, para
+                    // distinguir «tardó demasiado» de «no disponible».
+                    boton = '🛰️⏳';
+                    etiqueta = 'GPS tardó demasiado en responder — reintentar';
                 }
-                el.classList.add('show');
+                // TEMPORAL — diagnóstico para depurar fallos reales de GPS en producción: la línea de detalle lleva el
+                // mensaje real del navegador (GeolocationPositionError.message) —el icono ya distingue la categoría—, para
+                // diagnosticar sin la consola abierta en el móvil. QUITAR antes de que la app tenga clientes reales: un
+                // cliente de pago no debe ver un mensaje de error técnico en inglés de la API del navegador (guía §22.0).
+                globalThis.avisoConImagen.mostrar('gps', {
+                    imagen: 'gps', detalle: mensajeError ? String(mensajeError) : '', boton, etiqueta,
+                    alPulsar: () => _reintentarDesdeElAvisoGps(errorCode),
+                });
                 (globalThis.logger || console).info('[PADRE][GPS][SIGNAL] Overlay GPS sin señal mostrado (code:', errorCode, ')');
             } catch (e) {
                 (globalThis.logger || console).warn('[PADRE][GPS][SIGNAL] Error mostrando overlay:', e?.message);
             }
         }
 
+        // El botón del aviso de GPS. Con el permiso denegado, vuelve a pedir el GPS en todos los teléfonos: si el usuario lo
+        // ha permitido en los ajustes, se activa, y el aviso se quita con la primera posición (_watchPositionSuccess); si no,
+        // el aviso vuelve (K-152, un solo camino). Si no, pide una posición nueva con 15 s de plazo, los de su cuenta atrás:
+        // una posición real, aunque sea de precisión baja, resuelve el «sin señal», y el aviso se quita.
+        function _reintentarDesdeElAvisoGps(errorCode) {
+            (globalThis.logger || console).info('[PADRE][GPS][SIGNAL] Reintento manual desde overlay GPS signal');
+            if (errorCode === 1) {
+                activarGPS().catch(err => {
+                    (globalThis.logger || console).warn('[PADRE][GPS][SIGNAL] activarGPS falló en reintento:', err?.message);
+                });
+                return;
+            }
+            globalThis.avisoConImagen.empezarCuentaAtras('gps', 15);
+            _reintentarPosicionGPS('[PADRE][GPS][SIGNAL]', { plazoMs: 15000, alAcertar: hideGpsSignalOverlay });
+        }
+
         function hideGpsSignalOverlay() {
-            try {
-                if (globalThis.__VV_GPS_SIGNAL_TIMER) { clearInterval(globalThis.__VV_GPS_SIGNAL_TIMER); globalThis.__VV_GPS_SIGNAL_TIMER = undefined; }
-                const cd = document.getElementById('gps-signal-countdown');
-                if (cd) cd.textContent = '';
-                const btn = document.getElementById('gps-signal-action');
-                if (btn) btn.disabled = false;
-                const el = document.getElementById('gps-signal-overlay');
-                if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            try { globalThis.avisoConImagen.ocultar('gps'); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
         }
 
         // ──────────────────────────────────────────────────────────────
-        // Overlay sin internet (§30.1)
-        // imagen-no-internet.png
-        // Se oculta automáticamente con el evento online del browser; también
-        // se puede cerrar manualmente con el botón ✖.
+        // Aviso de sin internet (§31.1): imagen-no-internet.png, con el aviso con imagen común (avisoConImagen). Se
+        // oculta solo con el evento `online` del navegador; también con su ✗.
         // ──────────────────────────────────────────────────────────────
-        function _ensureInternetOverlay() {
-            if (document.getElementById('internet-overlay')) return;
-            const el = document.createElement('div');
-            el.id = 'internet-overlay';
-            el.setAttribute('role', 'alert');
-            el.setAttribute('aria-live', 'assertive');
-
-            const inner = document.createElement('div');
-            inner.className = 'inet-inner';
-
-            const img = document.createElement('img');
-            img.id = 'internet-overlay-img';
-            img.src = 'imagenes/imagenes-aplicación/imagen-no-internet.png';
-            img.alt = 'Sin conexión a internet';
-
-            const countdown = document.createElement('div');
-            countdown.className = 'vv-overlay-countdown';
-            countdown.id = 'internet-overlay-countdown';
-
-            const btn = document.createElement('button');
-            btn.id = 'internet-action';
-            btn.type = 'button';
-            btn.setAttribute('aria-label', 'Reintentar conexión');
-            btn.title = 'Reintentar conexión';
-            btn.innerHTML = '<span style="font-size:20px;line-height:1">🌐🔄</span>';
-            btn.addEventListener('click', () => {
-                try {
-                    const cd = document.getElementById('internet-overlay-countdown');
-                    const b = document.getElementById('internet-action');
-                    if (globalThis.__VV_INET_OVERLAY_TIMER) clearInterval(globalThis.__VV_INET_OVERLAY_TIMER);
-                    globalThis.__VV_INET_OVERLAY_TIMER = _startOverlayCountdown(cd, b, 15);
-                    if (navigator.onLine) hideInternetOverlay();
-                } catch (e) { (globalThis.logger || console).warn('[PADRE][INET] Error en click:', e?.message); }
-            });
-
-            // Cierre manual — mismo patrón que el resto de overlays de la app.
-            const closeBtn = document.createElement('button');
-            closeBtn.className = 'btn-cerrar-overlay';
-            closeBtn.type = 'button';
-            closeBtn.setAttribute('aria-label', 'Cerrar');
-            closeBtn.title = 'Cerrar';
-            closeBtn.innerHTML = '<span class="icono-x-cerrar">✗</span>';
-            closeBtn.addEventListener('click', () => {
-                try { hideInternetOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-            });
-
-            inner.appendChild(img);
-            inner.appendChild(countdown);
-            inner.appendChild(btn);
-            inner.appendChild(closeBtn);
-            el.appendChild(inner);
-            document.body.appendChild(el);
-
-            // Auto-dismiss cuando el navegador recupera conexión
-            globalThis.addEventListener('online', () => {
-                try { hideInternetOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-            }, { once: false });
-        }
-
         // El evento `offline` y el audio fallido lo piden sin más, y solo actúan en AVENTURA. El supervisor de hijos lo pide con
         // `forzar`: un hijo que no carga sin red se da también al arrancar, cuando aún no hay modo, y el usuario tiene que ver por qué
         // la aplicación no avanza.
@@ -6548,10 +6545,13 @@
             try {
                 const modoActual = (globalThis.estadoPadre?.modo?.actual) || (typeof estado !== 'undefined' && estado?.modo?.actual);
                 if (!forzar && modoActual !== MODOS.AVENTURA) return;
-                _ensureInternetOverlay();
-                const el = document.getElementById('internet-overlay');
-                if (!el) return;
-                el.classList.add('show');
+                globalThis.avisoConImagen.mostrar('descarga', {
+                    imagen: 'sin-red', boton: '🌐🔄', etiqueta: 'Reintentar conexión',
+                    alPulsar: () => {
+                        globalThis.avisoConImagen.empezarCuentaAtras('descarga', 15);
+                        if (navigator.onLine) hideInternetOverlay();
+                    },
+                });
                 (globalThis.logger || console).info('[PADRE][INET] Overlay sin internet mostrado');
             } catch (e) {
                 (globalThis.logger || console).warn('[PADRE][INET] Error mostrando overlay:', e?.message);
@@ -6559,16 +6559,11 @@
         }
 
         function hideInternetOverlay() {
-            try {
-                if (globalThis.__VV_INET_OVERLAY_TIMER) { clearInterval(globalThis.__VV_INET_OVERLAY_TIMER); globalThis.__VV_INET_OVERLAY_TIMER = undefined; }
-                const cd = document.getElementById('internet-overlay-countdown');
-                if (cd) cd.textContent = '';
-                const btn = document.getElementById('internet-action');
-                if (btn) btn.disabled = false;
-                const el = document.getElementById('internet-overlay');
-                if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            try { globalThis.avisoConImagen.ocultar('descarga'); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
         }
+
+        // Se oculta solo cuando el navegador recupera la conexión.
+        globalThis.addEventListener('online', hideInternetOverlay);
 
         // Exponer overlays de problemas (§30) para que Script 2 pueda llamarlos desde sus handlers
         try { globalThis.showInternetOverlay = showInternetOverlay; } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
@@ -7307,8 +7302,7 @@
                 { maxIntentos: 150, intervalo: 100, mensaje: '[Mapa] MapLibre GL (CDN)' }
             ).then(async (disponible) => {
                 if (!disponible) {
-                    (globalThis.logger || console).error('MapLibre GL no cargó tras 15s — el mapa no se inicializará');
-                    await _avisarFalloCargaAppUnaVez();
+                    (globalThis.logger || console).error('MapLibre GL no cargó tras 15s — el mapa no se inicializará: el padre no está entero, y su vigilante del arranque recarga la página');
                     return null;
                 }
                 return initializeMap();
@@ -13361,9 +13355,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             try { clearInterval(globalThis.__VV_PENDING_CLEANUP); } catch { }
             globalThis.__VV_PENDING_CLEANUP = undefined;
         }
-        for (const key of ['__VV_GPS_SIGNAL_TIMER', '__VV_INET_OVERLAY_TIMER']) {
-            if (globalThis[key]) { try { clearInterval(globalThis[key]); } catch { } globalThis[key] = undefined; }
-        }
+        for (const tipo of ['gps', 'descarga']) globalThis.avisoConImagen?.pararCuentaAtras(tipo);
         if (globalThis.__CONTROLADOR_REGISTRADOS) {
             try { globalThis.__CONTROLADOR_REGISTRADOS.clear(); } catch { }
         }

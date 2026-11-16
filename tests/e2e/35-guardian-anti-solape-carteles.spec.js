@@ -19,11 +19,9 @@ const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 
 test.describe('GS — Guardián anti-solape entre carteles', () => {
   test.beforeEach(async ({ page }) => {
-    // Sin este stub, retryUntilAvailable() esperando MapLibre real corre sobre el mismo
-    // reloj simulado que este archivo avanza a mano — cruzar los 15s reales de esa espera
-    // dispara _avisarFalloCargaAppUnaVez() (alert() real) a mitad de test y desincroniza
-    // los timers bajo prueba (regresión real confirmada en el espejo de este archivo, RR-3
-    // de 34-recordatorio-reto.spec.js, 2026-08-19).
+    // Con este stub el mapa se crea al momento y el padre queda entero enseguida. Sin él, MapLibre real no carga en el
+    // arnés, el mapa no se crea, y con el reloj simulado que este archivo avanza a mano se cruzaría la gracia de arranque:
+    // el vigilante del arranque del padre recargaría la página a mitad de test (guía §2.7).
     await page.addInitScript({ path: MAPLIBRE_STUB });
     await injectInitSpy(page);
     await stubCDNResources(page);

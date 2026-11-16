@@ -918,21 +918,6 @@ export const MSG_TEXTO_INTRO_NO_DISPONIBLE = {
     uk: 'Не вдалося завантажити вступний текст зараз.'
 };
 
-export const MSG_ERROR_CARGA_APP = {
-    es: 'Ha habido un problema al cargar la aplicación. Por favor, recarga la página.',
-    en: 'There was a problem loading the app. Please reload the page.',
-    fr: "Un problème est survenu lors du chargement de l'application. Veuillez recharger la page.",
-    it: "Si è verificato un problema durante il caricamento dell'app. Ricarica la pagina.",
-    nl: 'Er is een probleem opgetreden bij het laden van de app. Vernieuw de pagina.',
-    ja: 'アプリの読み込み中に問題が発生しました。ページを再読み込みしてください。',
-    de: 'Beim Laden der App ist ein Problem aufgetreten. Bitte lade die Seite neu.',
-    zh: '加载应用时出现问题。请刷新页面。',
-    pl: 'Wystąpił problem podczas ładowania aplikacji. Odśwież stronę.',
-    pt: 'Ocorreu um problema ao carregar a aplicação. Por favor, recarregue a página.',
-    ru: 'При загрузке приложения возникла проблема. Пожалуйста, перезагрузите страницу.',
-    uk: 'Під час завантаження застосунку виникла проблема. Будь ласка, перезавантажте сторінку.'
-};
-
 export const MSG_PROGRESO_NO_GUARDADO = {
     es: 'No se ha podido guardar el progreso en este dispositivo. Si cierra la aplicación, podría perderse.',
     en: "We couldn't save your progress on this device. If you close the app, you might lose it.",

@@ -44,12 +44,10 @@ test.describe('RR — Recordatorio periódico de resolver el reto', () => {
     // (CM-6) y la memoria feedback_e2e_geolocation_firefox.
     await context.grantPermissions(['geolocation']);
     await context.setGeolocation({ latitude: 39.47876, longitude: -0.37626 });
-    // Sin este stub, retryUntilAvailable() esperando MapLibre real corre sobre el MISMO
-    // reloj simulado que el test avanza a mano — con page.clock.install() los 15s reales
-    // de esa espera nunca transcurren solos, así que un test que avanza el reloj más de
-    // 15s cruza ese umbral y dispara _avisarFalloCargaAppUnaVez() (alert() real) a mitad
-    // del test, desincronizando los timers que sí está probando (regresión real detectada
-    // 2026-08-19 en RR-3 tras añadir el alert() a esa rama — ver GUIA-COMPLETA.md).
+    // Con este stub el mapa se crea al momento y el padre queda entero enseguida. Sin él, MapLibre real no carga en el
+    // arnés, el mapa no se crea, y un test que avanza el reloj simulado más allá de la gracia de arranque haría que el
+    // vigilante del arranque del padre recargara la página a mitad de test, desincronizando los temporizadores que sí está
+    // probando (guía §2.7).
     await page.addInitScript({ path: MAPLIBRE_STUB });
     await injectInitSpy(page);
     await stubCDNResources(page);
