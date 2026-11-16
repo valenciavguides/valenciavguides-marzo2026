@@ -4579,6 +4579,14 @@ Origen: la prueba en vivo del usuario en su Android, con `a4cf5a5` publicada (`j
 - **Pendiente: decisión del usuario.** Qué enseña el buzón cuando la sugerencia no sale (y si el texto se conserva para volver a enviarlo).
 - **Relacionado.** K-53, K-176.
 
+##### K-211 — Constructores casi iguales dentro de un mismo fichero: las cinco pantallas de distancia, las tres comprobaciones de «leído hasta abajo», los dos carteles de bienvenida y los dos tamaños de texto del mapa — ✅ (medido con clones-mismo-fichero; leído)
+
+- **Cómo salió.** `tools/estudio-caminos/clones-mismo-fichero.cjs`, en la auditoría que sigue al refuerzo (EJE 12).
+- **Dónde.** *Las pantallas de distancia* (`codigo-padre.html`, Script 1): `_ensureFotoLejosOverlay` (`:6154-6202`), `_ensureFotoFueraRangoOverlay` (`:6224-6272`), `_ensureFotoDesviadoOverlay` (`:6296-6344`), `_ensureFotoPerdidoOverlay` (`:6373-6421`) y `_ensureGpsPrecisionOverlay` (`:6452-6494`), con un parecido de 0,61 a 0,68 entre cada par (unos 300 tokens cada uno); quién sale ya lo decide un solo sitio (`_puedeSalirPantallaDistanciaGPS`, K-145), pero cada una se construye con su copia. *Las comprobaciones de «leído hasta abajo» de la selección*: `checkTerminosScroll` (`En-busca-del-tesoro.html:1149-1157`), `checkAgradecimientosScroll` (`:2012-2020`) y `checkNormativaScroll` (`:2094-2102`), 0,65. *Los carteles de bienvenida*: `mostrarCartelBienvenidaTramo` (`codigo-padre.html:8151-8205`) y `mostrarCartelBienvenidaParada` (`:8212-8266`), 0,63. *Los tamaños de texto del mapa*: `_calcularTextSizeCalles` (`:3146-3154`) y `_calcularTextSizeMonumentos` (`:3206-3213`), 0,64.
+- **Lo que no cuadra.** Una sola decisión con varias copias: un cambio en una (el botón, el texto, el plazo) no llega a las otras, como pasó con los avisos con imagen antes de K-204. No hay ningún fallo medido.
+- **Pendiente: decisión del usuario.** Un constructor común por familia (como `avisoConImagen`), sin cambiar lo que se ve, con un spec que recorra cada miembro; o dejarlas.
+- **Relacionado.** K-204, K-145, K-28.
+
 ### R2.3 Clases barridas sin hallazgo (➖), con su método
 
 Para que "no sale nada" no se confunda con "no se miró":
@@ -5351,6 +5359,7 @@ Cada una lleva su nota fechada dentro de la entrada; esta tabla las resume.
 | 203 | 3 | K-208 | volver a pedir un fichero que no llegó, de una sola forma en los cinco sitios (hoy cinco formas; la del puzzle no vuelve a pedirlo en WebKit, medido) — **pendiente: medir y decisión del usuario** | VISIBLE, SPEC, MEDIR | K-177 (dura), K-176 (dura) | no |
 | 204 | 3 | K-209 | lo que no llega fuera de la lista decidida: el mapa antiguo de P7 (salta la pantalla), el clip del vídeo de Jaime y las imágenes de los avisos del GPS (fuera de la precarga) — **pendiente: decisión del usuario** | VISIBLE, SPEC, MEDIR | K-176 (dura) | no |
 | 205 | 2 | K-210 | el buzón de sugerencias da las gracias aunque la sugerencia no salga — **pendiente: decisión del usuario** | VISIBLE | — | no |
+| 206 | 3 | K-211 | un constructor común para las cinco pantallas de distancia, las tres comprobaciones de «leído hasta abajo», los dos carteles de bienvenida y los dos tamaños de texto del mapa, o dejarlas — **pendiente: decisión del usuario** | SPEC | K-204 (blanda) | no |
 | 94 | 1 | R2.11.8 | retirar `tests/flujo_bidireccional_exhaustivo.json`, sin lector — **hecha (2026-10-19, `f89554d`), con `tests/analyze_controllers_report.json`, que tampoco tiene lector** | — | — | sí |
 | 95 | 1 | K-34 (el generador) | que el generador de §37.2 no cuente como uso un nombre citado en un comentario — **hecha (2026-10-19, `0312bd2`)** | GUÍA (la tabla generada) | — | sí |
 | 96 | 1 | K-93 (resto) | fuera tres publicaciones en `globalThis` que nadie lee fuera de su bloque (`_avisarFalloCargaAppUnaVez`, `_obtenerCoordenadasP0Fallback` y `waitForMapLibreAndInitialize`) y su entrada de `eslint.config.js` — **hecha (2026-10-19, `e57a4e8`)** | GUÍA (§37.2) | — | sí |
