@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Arnés del bus — roto</title>
+</head>
+<body>
+  <!-- Un hijo vivo pero roto por dentro (tests/e2e/79, BC-12i): el bus contesta al latido, pero el montaje que declara
+       nombra una pieza que no está en el documento, así que contesta «no estoy entero». -->
+  <script type="module">
+    import * as bus from '/js/mensajeria.js';
+
+    await bus.inicializarMensajeria({ id: 'roto' });
+    bus.declararMontaje({ piezas: { 'el botón de prueba': document.getElementById('no-existe') } });
+
+    globalThis.__arnesListo = true;
+  </script>
+</body>
+</html>

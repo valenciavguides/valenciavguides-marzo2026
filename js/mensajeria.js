@@ -96,6 +96,16 @@ let _heartbeatIniciando = false;
 let intervaloLatidoMs = 5000;
 
 /**
+ * El montaje de este frame, el que declara justo antes de decir «preparado» (declararMontaje): los tipos con handler en ese
+ * momento y las piezas que conecta. El bus lo vuelve a comprobar en cada latido (la autocomprobación, guía §2.7).
+ * @type {{controladores: string[], piezas: Object<string, Element|null|undefined>}|null}
+ */
+let _montaje = null;
+
+/** Si el padre ya confirmó el apretón de manos (PADRE_CONFIRMA_HIJO_LISTO): desde entonces, la interfaz tiene que verse. */
+let _confirmadoPorElPadre = false;
+
+/**
  * Control de throttling para logs de heartbeat
  * @type {Map<string, number>}
  */
@@ -197,6 +207,11 @@ function exponerAPIGlobal() {
         procesarHeartbeatResponse,
         esperarHijosListos,
 
+        // La autocomprobación: «estoy montado entero»
+        declararMontaje,
+        comprobarMontaje,
+        anunciarPreparado,
+
         // Funciones de consulta
         estaInicializado: () => inicializado,
         getComponenteId: () => componenteId,
@@ -248,6 +263,13 @@ export async function registrarControlador(tipo, handler, opciones = {}) {
     // esquivando a mano esa "carrera de inserción". Se queda el primero y se dice en voz alta.
     if (obtenerMapaManejadores().has(tipo)) {
         logger.error(`[mensajeria] ${componenteId} ya tiene un handler para ${tipo}: se queda el primero y este se ignora`);
+        return false;
+    }
+
+    // El latido lo contesta el bus (contestarLatido), igual en todos los frames: un handler propio sería un segundo camino
+    // para la misma respuesta, con su propia forma (estudio K-70).
+    if (tipo === TIPOS_MENSAJE.SISTEMA.HEARTBEAT) {
+        logger.error(`[mensajeria] ${componenteId} registra un handler para ${tipo}, y el latido lo contesta el bus: se ignora`);
         return false;
     }
 
@@ -774,6 +796,12 @@ function manejarMensajeEntrante(event) {
         return;
     }
 
+    // El latido de la ventana de arriba lo contesta el bus, con la autocomprobación de este frame (contestarLatido).
+    if (mensaje.tipo === TIPOS_MENSAJE.SISTEMA.HEARTBEAT && event.source === ventanaPadre) {
+        contestarLatido(mensaje);
+        return;
+    }
+
     // Buscar handler registrado
     const manejadores = obtenerMapaManejadores();
     const handler = manejadores.get(mensaje.tipo);
@@ -885,7 +913,8 @@ export function registrarIframe(id, iframe, opciones = {}) {
         supervisado: opciones.supervisado === true,
         cargaDesde: Date.now(),
         latidosSinRespuesta: 0,
-        recargas: 0
+        recargas: 0,
+        problemas: null
     });
 
     logger.info(`[mensajeria] Iframe registrado: ${id}${opciones.supervisado === true ? ' (supervisado)' : ''}`);
@@ -943,6 +972,112 @@ export function migrarManejadoresTempranos() {
 export function marcarScript2Listo() {
     logger.info('[mensajeria] Script2 marcado como listo');
     return obtenerStateManager().setScript2Listo(true);
+}
+
+// =====================================================
+// AUTOCOMPROBACIÓN: «ESTOY MONTADO ENTERO»
+// =====================================================
+
+/**
+ * Declara el montaje de este frame: lo que tiene que tener conectado para estar entero (estudio K-198, guía §2.7). Se llama
+ * justo antes de decir «preparado» (anunciarPreparado), con los handlers ya registrados y los botones ya conectados: los
+ * tipos con handler en ese momento quedan apuntados, y `piezas` nombra los elementos que el frame conecta (sus botones,
+ * su reproductor…), cada uno con el nombre con que lo dirá la consola si falta. Desde entonces, el bus lo vuelve a
+ * comprobar en cada latido.
+ * @param {{piezas?: Object<string, Element|null|undefined>}} [montaje]
+ * @returns {string[]} Lo que falta ya al declararlo (vacío si está entero)
+ */
+export function declararMontaje({ piezas = {} } = {}) {
+    _montaje = { controladores: [...obtenerMapaManejadores().keys()], piezas: { ...piezas } };
+    return comprobarMontaje();
+}
+
+/**
+ * Los nombres de función a los que llaman los atributos de evento del documento (`onclick="mostrar(2)"`,
+ * `onchange="void habilitar()"`…) y que no existen: el botón se ve, pero al pulsarlo no hace nada. Un atributo que no empieza
+ * por una llamada a una función no se puede comprobar así: la consola lo avisa una vez, y no cuenta como que falte algo.
+ * @returns {string[]}
+ */
+const _atributosSinComprobarAvisados = new Set();
+const _PALABRAS_RESERVADAS = new Set(['if', 'for', 'while', 'switch', 'return', 'typeof', 'new', 'function', 'catch', 'with', 'do', 'else', 'try', 'delete', 'throw', 'await', 'async', 'class', 'const', 'let', 'var', 'yield', 'super', 'this', 'import']);
+function _funcionesQueFaltanEnLosAtributos() {
+    const documento = globalThis.document;
+    if (typeof documento?.querySelectorAll !== 'function') return [];
+    const faltan = new Set();
+    for (const elemento of documento.querySelectorAll('*')) {
+        for (const atributo of elemento.getAttributeNames()) {
+            if (!atributo.startsWith('on')) continue;
+            const codigo = elemento.getAttribute(atributo) || '';
+            const llamada = /^\s*(?:void\s+)?([A-Za-z_$][\w$]*)\s*\(/.exec(codigo);
+            if (!llamada || _PALABRAS_RESERVADAS.has(llamada[1])) {
+                if (!_atributosSinComprobarAvisados.has(codigo)) {
+                    _atributosSinComprobarAvisados.add(codigo);
+                    logger.warn(`[mensajeria] ${componenteId}: el atributo ${atributo}="${codigo}" no se puede comprobar en la autocomprobación`);
+                }
+                continue;
+            }
+            if (typeof globalThis[llamada[1]] !== 'function') faltan.add(llamada[1]);
+        }
+    }
+    return [...faltan];
+}
+
+/**
+ * Lo que le falta a este frame para estar entero, en palabras; vacío si está entero. Mira que el bus esté arrancado, que
+ * siga teniendo cada handler y cada pieza que declaró (una pieza que no está en el documento —un botón que no existe, o
+ * que se ha sustituido por otro— cuenta como que falta) y, si el padre ya confirmó el apretón de manos, que su interfaz
+ * no siga oculta (la oculta hasta entonces `ocultarInterfazHastaConfirmar`, js/utils.js). Y, en cualquier frame, que cada
+ * botón que se conecta en el propio HTML (`onclick="…"`) llame a una función que existe.
+ * @returns {string[]}
+ */
+export function comprobarMontaje() {
+    const problemas = [];
+    if (!inicializado) problemas.push('el bus no está arrancado');
+    if (!_montaje) {
+        problemas.push('no ha declarado su montaje');
+        return problemas;
+    }
+    for (const tipo of _montaje.controladores) {
+        if (!tieneControlador(tipo)) problemas.push(`falta el handler de ${tipo}`);
+    }
+    for (const [nombre, elemento] of Object.entries(_montaje.piezas)) {
+        if (!elemento?.isConnected) problemas.push(`falta ${nombre}`);
+    }
+    for (const funcion of _funcionesQueFaltanEnLosAtributos()) {
+        problemas.push(`un botón del HTML llama a ${funcion}, que no existe`);
+    }
+    if (_confirmadoPorElPadre && globalThis.document?.body?.style?.display === 'none') {
+        problemas.push('su interfaz sigue oculta después de la confirmación del padre');
+    }
+    return problemas;
+}
+
+/**
+ * El «preparado» del apretón de manos (HIJO_PREPARADO), solo con el montaje entero. Si falta algo, no se dice: la consola
+ * escribe lo que falta, y el supervisor del padre, al no completarse el apretón, recarga el iframe.
+ * @param {Object} [datos] - Lo que va en el HIJO_PREPARADO; se le añade el `timestamp` del momento
+ * @returns {Promise<boolean>} Lo que devuelve el envío (true si salió), o false si no se dice
+ */
+export function anunciarPreparado(datos = {}) {
+    const problemas = comprobarMontaje();
+    if (problemas.length > 0) {
+        logger.error(`[mensajeria] ${componenteId} no dice «preparado»: no está entero (${problemas.join('; ')}). Sin el apretón de manos, el padre lo recarga.`);
+        return Promise.resolve(false);
+    }
+    return enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.HIJO_PREPARADO, datos: { ...datos, timestamp: Date.now() } });
+}
+
+/**
+ * La respuesta al latido, la misma en todos los frames (estudio K-70): a qué latido contesta (`latido`, el `timestamp` que
+ * trae), cuándo contesta, y si está entero, con lo que le falte.
+ */
+function contestarLatido(mensaje) {
+    const problemas = comprobarMontaje();
+    enviarMensaje({
+        destino: 'padre',
+        tipo: TIPOS_MENSAJE.SISTEMA.HEARTBEAT_RESPONSE,
+        datos: { latido: mensaje?.datos?.timestamp ?? null, timestamp: Date.now(), sano: problemas.length === 0, problemas }
+    });
 }
 
 // =====================================================
@@ -1036,6 +1171,9 @@ export function enviarHijoListoConReintento({ datos = {}, prefijoLog = `[${compo
     void intentar();
     return {
         parar() {
+            // Quien para la serie es el controlador de PADRE_CONFIRMA_HIJO_LISTO: desde aquí, la interfaz tiene que verse
+            // (comprobarMontaje), y cada hijo la enseña en ese mismo controlador, sin esperas en medio.
+            _confirmadoPorElPadre = true;
             parada = true;
             if (temporizador) {
                 clearTimeout(temporizador);
@@ -1108,7 +1246,9 @@ function vigilarLatido(registro) {
     // solo llega al máximo quien no contesta a ninguno.
     registro.latidosSinRespuesta += 1;
     if (registro.latidosSinRespuesta >= MAX_LATIDOS_SIN_RESPUESTA) {
-        recuperarHijo(registro, `dejó de contestar al latido (${MAX_LATIDOS_SIN_RESPUESTA} seguidos sin respuesta)`);
+        recuperarHijo(registro, registro.problemas
+            ? `contesta al latido pero no está entero (${registro.problemas}), ${MAX_LATIDOS_SIN_RESPUESTA} latidos seguidos`
+            : `dejó de contestar al latido (${MAX_LATIDOS_SIN_RESPUESTA} seguidos sin respuesta)`);
     }
 }
 
@@ -1148,6 +1288,7 @@ function recuperarHijo(registro, motivo) {
 function recargarIframe(registro) {
     obtenerStateManager()?.olvidarHijoListo?.(registro.id);
     registro.cargaDesde = Date.now();
+    registro.problemas = null;
     registro.latidosSinRespuesta = 0;
 
     // Aviso al padre para que tome el snapshot del estado antes de recargar. Si falla, la recarga sigue:
@@ -1183,17 +1324,30 @@ function reintentarArranquesPorRed() {
 if (globalThis.window !== undefined) globalThis.addEventListener('online', reintentarArranquesPorRed);
 
 /**
- * Procesa una respuesta de heartbeat de un hijo: la cuenta de latidos sin respuesta vuelve a cero y, como quien
- * contesta ya hizo el apretón de manos y está vivo, está sano: la gracia vuelve a su base.
+ * Procesa la respuesta al latido de un hijo (`{ latido, timestamp, sano, problemas }`, la del bus: contestarLatido).
+ *
+ * - La respuesta a un latido de antes de su última recarga es del iframe anterior: no cuenta.
+ * - Sano: la cuenta de latidos sin respuesta vuelve a cero, y como quien contesta ya hizo el apretón de manos (el latido
+ *   solo va a quien lo hizo), también la de recargas seguidas: su gracia vuelve a la base.
+ * - No sano: cuenta como no contestar (la cuenta no vuelve a cero, y al tercero seguido se recarga), y la consola dice
+ *   qué le falta, una vez cada vez que cambia.
  * @param {Object} mensaje - Mensaje HEARTBEAT_RESPONSE
  */
 export function procesarHeartbeatResponse(mensaje) {
     const registro = iframesRegistrados.get(mensaje?.origen);
     if (!registro) return;
 
+    const { latido, sano, problemas } = mensaje.datos || {};
+    if (typeof latido === 'number' && latido < registro.cargaDesde) return;
+    if (sano !== true) {
+        const texto = Array.isArray(problemas) && problemas.length > 0 ? problemas.join('; ') : 'sin decir qué le falta';
+        if (registro.problemas !== texto) logger.error(`[mensajeria] ${registro.id} contesta al latido, pero no está entero: ${texto}`);
+        registro.problemas = texto;
+        return;
+    }
+    registro.problemas = null;
     registro.latidosSinRespuesta = 0;
-    // Una respuesta rezagada, de la carga anterior a una recarga, no demuestra que el iframe nuevo esté sano.
-    if (obtenerStateManager()?.hijoEstaListo(registro.id)) registro.recargas = 0;
+    registro.recargas = 0;
 }
 
 // =====================================================

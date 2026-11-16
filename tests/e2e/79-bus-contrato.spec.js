@@ -31,9 +31,16 @@
  *   BC-12c El reloj es uno y no se puede parar ni adelantar.
  *   BC-12d Un iframe que no hace el apretón no recibe latidos: se recarga al agotarse su gracia.
  *   BC-12e Cada recarga seguida duplica la gracia, hasta 4×, y no más.
- *   BC-12f Quien contesta estando listo vuelve a la gracia base; una respuesta rezagada de un no listo, no.
+ *   BC-12f La respuesta sana devuelve al hijo a la gracia base; la que contesta a un latido de antes de su recarga, no.
  *   BC-12g Al volver la red, el iframe que ya falló se reintenta al momento, sin contar como recarga seguida.
  *   BC-12h Al volver la red no se reintenta a quien todavía no ha fallado.
+ *   BC-12i La respuesta al latido, la misma en todos (`{ latido, timestamp, sano, problemas }`): quien contesta pero no está
+ *          entero (una pieza de su montaje no está) se recarga a los tres latidos, y la consola dice qué le falta; el
+ *          entero, no (estudio K-70 y K-198).
+ *   BC-12j El latido lo contesta el bus: registrar un handler propio para él es un error ruidoso y no se registra.
+ *   BC-12k Sin el montaje entero no se dice «preparado» (HIJO_PREPARADO), y la consola dice qué falta; entero, sí.
+ *   BC-12l Cada botón que se conecta en el HTML (`onclick="…"`) tiene que llamar a una función que existe, o el frame no
+ *          está entero; un atributo que no se puede comprobar así se avisa una vez y no cuenta.
  *   BC-15  El `origen` lo pone el bus: el que pasa quien envía se ignora (enviarMensaje y
  *          despacharLocal).
  *   BC-16  Al recibir de un iframe registrado, su `origen` tiene que ser su nombre de registro:
@@ -483,7 +490,7 @@ test.describe('BC — Contrato del bus único', () => {
     });
   });
 
-  test('BC-12f. Quien contesta estando listo vuelve a la gracia base; una respuesta rezagada de un no listo, no', async ({ page }) => {
+  test('BC-12f. La respuesta sana devuelve al hijo a la gracia base; la que contesta a un latido de antes de su recarga, no', async ({ page }) => {
     test.setTimeout(30_000);
     const { padre } = await montar(page);
     await cargasEstables(page, padre);
@@ -494,18 +501,119 @@ test.describe('BC — Contrato del bus único', () => {
     // Todo en una sola evaluación: sin ningún await por medio el reloj no puede recargarlo entre un paso y otro.
     const r = await padre.evaluate(() => {
       const bus = globalThis.mensajeria;
-      const sm = globalThis.__stateManager;
       const registro = bus.getIframesRegistrados().get('mudo-arranque');
       const antes = registro.recargas;
-      bus.procesarHeartbeatResponse({ origen: 'mudo-arranque' });
-      const trasRespuestaRezagada = registro.recargas;
-      sm.marcarHijoListo('mudo-arranque');
-      bus.procesarHeartbeatResponse({ origen: 'mudo-arranque' });
-      return { antes, trasRespuestaRezagada, trasRespuestaDeSano: registro.recargas };
+      const respuesta = (latido) => ({ latido, timestamp: Date.now(), sano: true, problemas: [] });
+      // Contesta a un latido mandado antes de su última recarga: es del iframe anterior.
+      bus.procesarHeartbeatResponse({ origen: 'mudo-arranque', datos: respuesta(registro.cargaDesde - 1) });
+      const trasRespuestaVieja = registro.recargas;
+      bus.procesarHeartbeatResponse({ origen: 'mudo-arranque', datos: respuesta(Date.now()) });
+      return { antes, trasRespuestaVieja, trasRespuestaDeSano: registro.recargas };
     });
     expect(r.antes, 'precondición: ya llevaba recargas seguidas').toBeGreaterThanOrEqual(2);
-    expect(r.trasRespuestaRezagada, 'una respuesta que llega sin que el iframe haya hecho el apretón no demuestra que esté sano').toBe(r.antes);
-    expect(r.trasRespuestaDeSano, 'una respuesta de un iframe que ya hizo el apretón: sano, y la gracia vuelve a su base').toBe(0);
+    expect(r.trasRespuestaVieja, 'la respuesta a un latido de antes de su recarga no demuestra que el iframe de ahora esté sano').toBe(r.antes);
+    expect(r.trasRespuestaDeSano, 'la respuesta sana a un latido de ahora: la gracia vuelve a su base').toBe(0);
+  });
+
+  test('BC-12i. La respuesta, la misma en todos; quien contesta pero no está entero se recarga a los tres latidos, y la consola dice qué le falta', async ({ page }) => {
+    const { padre, logs } = await montar(page);
+    await cargasEstables(page, padre);
+    // Un hijo que contesta al latido (lo hace el bus) pero que ha declarado una pieza que no está en su documento.
+    await padre.evaluate(() => {
+      const el = document.createElement('iframe');
+      el.id = 'roto';
+      el.name = 'roto';
+      globalThis.__arnes.cargas.roto = 0;
+      globalThis.__arnes.cargasT.roto = [];
+      el.addEventListener('load', () => { globalThis.__arnes.cargas.roto += 1; globalThis.__arnes.cargasT.roto.push(Date.now()); });
+      globalThis.mensajeria.registrarIframe('roto', el, { supervisado: true });
+      globalThis.__stateManager.marcarHijoListo('roto');
+      document.body.appendChild(el);
+      el.src = 'roto.html';
+      globalThis.__respuestas = [];
+      globalThis.addEventListener('message', (e) => {
+        if (e.data?.tipo === 'SISTEMA.HEARTBEAT_RESPONSE') globalThis.__respuestas.push({ origen: e.data.origen, datos: e.data.datos });
+      });
+    });
+    await page.waitForFunction(() => document.getElementById('roto')?.contentWindow?.__arnesListo === true, null, { timeout: 10_000 });
+    const cargasRoto = await padre.evaluate(() => globalThis.__arnes.cargas.roto);
+    const cargasHijo = await padre.evaluate(() => globalThis.__arnes.cargas['hijo']);
+
+    await padre.evaluate(() => globalThis.mensajeria.iniciarHeartbeat(150));
+    await expect.poll(() => padre.evaluate(() => globalThis.__arnes.cargas.roto), {
+      timeout: 4_000,
+      message: 'el hijo que contesta pero no está entero se recarga',
+    }).toBeGreaterThan(cargasRoto);
+
+    const respuestas = await padre.evaluate(() => globalThis.__respuestas);
+    const deHijo = respuestas.find((x) => x.origen === 'hijo')?.datos;
+    const deRoto = respuestas.find((x) => x.origen === 'roto')?.datos;
+    expect(Object.keys(deHijo || {}).sort(), 'la respuesta tiene la misma forma en todos: a qué latido contesta, cuándo, si está entero y qué le falta')
+      .toEqual(['latido', 'problemas', 'sano', 'timestamp']);
+    expect(deHijo, 'el entero: sano, sin problemas').toMatchObject({ sano: true, problemas: [] });
+    expect(typeof deHijo.latido, 'contesta a un latido, con su timestamp').toBe('number');
+    expect(deRoto, 'el roto contesta, pero dice que no está entero y qué le falta').toMatchObject({ sano: false, problemas: ['falta el botón de prueba'] });
+    const errores = logs.filter((l) => l.tipo === 'error' && /roto/.test(l.texto)).map((l) => l.texto);
+    expect(errores.some((t) => /no está entero: falta el botón de prueba/.test(t)), `la consola dice qué le falta (${errores.join(' | ')})`).toBe(true);
+    expect(errores.some((t) => /no está entero \(falta el botón de prueba\).*Se recarga su iframe/.test(t)), 'y que por eso se recarga').toBe(true);
+    expect(await padre.evaluate(() => globalThis.__arnes.cargas['hijo']), 'el entero no se recarga').toBe(cargasHijo);
+  });
+
+  test('BC-12j. El latido lo contesta el bus: un handler propio para él es un error ruidoso y no se registra', async ({ page }) => {
+    const { hijo, logs } = await montar(page);
+    const r = await hijo.evaluate(async () => ({
+      registrado: await globalThis.mensajeria.registrarControlador('SISTEMA.HEARTBEAT', () => {}),
+      tiene: globalThis.mensajeria.tieneControlador('SISTEMA.HEARTBEAT'),
+    }));
+    expect(r, 'no se registra').toEqual({ registrado: false, tiene: false });
+    expect(logs.some((l) => l.tipo === 'error' && /lo contesta el bus/.test(l.texto)), 'y la consola lo dice').toBe(true);
+  });
+
+  test('BC-12k. Sin el montaje entero no se dice «preparado», y la consola dice qué falta; entero, sí', async ({ page }) => {
+    const { padre, hijo, logs } = await montar(page);
+    await escuchar(padre, 'SISTEMA.HIJO_PREPARADO', true);
+    const r = await hijo.evaluate(async () => {
+      const bus = globalThis.mensajeria;
+      bus.declararMontaje({ piezas: { 'el botón que falta': document.getElementById('no-existe') } });
+      const roto = await bus.anunciarPreparado({ prueba: 'roto' });
+      const boton = document.createElement('button');
+      document.body.appendChild(boton);
+      bus.declararMontaje({ piezas: { 'el botón que sí está': boton } });
+      const entero = await bus.anunciarPreparado({ prueba: 'entero' });
+      return { roto, entero };
+    });
+    expect(r, 'sin el montaje entero no se envía; con él, sí').toEqual({ roto: false, entero: true });
+    await expect.poll(() => recibidos(padre, 'SISTEMA.HIJO_PREPARADO'), { timeout: 3_000 }).toHaveLength(1);
+    const [preparado] = await recibidos(padre, 'SISTEMA.HIJO_PREPARADO');
+    expect(preparado, 'llega solo el del montaje entero').toMatchObject({ origen: 'hijo', datos: { prueba: 'entero' } });
+    expect(typeof preparado.datos.timestamp, 'con su timestamp').toBe('number');
+    expect(logs.some((l) => l.tipo === 'error' && /no dice «preparado».*falta el botón que falta/.test(l.texto)), 'la consola dice qué falta').toBe(true);
+  });
+
+  test('BC-12l. Cada botón del HTML llama a una función que existe; el atributo que no se puede comprobar se avisa y no cuenta', async ({ page }) => {
+    const { hijo, logs } = await montar(page);
+    const r = await hijo.evaluate(() => {
+      const bus = globalThis.mensajeria;
+      const conAtributo = (codigo) => {
+        const boton = document.createElement('button');
+        boton.setAttribute('onclick', codigo);
+        document.body.appendChild(boton);
+      };
+      globalThis.funcionQueSiExiste = () => {};
+      conAtributo('funcionQueSiExiste()');
+      conAtributo('void funcionQueSiExiste(1)');
+      const entero = bus.declararMontaje();
+      conAtributo('noExiste()');
+      conAtributo('void tampocoExiste(2)');
+      conAtributo('if (x) y()');
+      return { entero, conFaltas: bus.comprobarMontaje() };
+    });
+    expect(r.entero, 'con funciones que existen, entero').toEqual([]);
+    expect([...r.conFaltas].sort(), 'nombra cada función que no existe; el atributo que no se puede comprobar no cuenta').toEqual([
+      'un botón del HTML llama a noExiste, que no existe',
+      'un botón del HTML llama a tampocoExiste, que no existe',
+    ]);
+    expect(logs.some((l) => l.tipo === 'warning' && l.texto.includes('if (x) y()') && /no se puede comprobar/.test(l.texto)), 'el que no se puede comprobar se avisa').toBe(true);
   });
 
   test('BC-12g. Al volver la red, el iframe que ya falló se reintenta al momento, sin contar como recarga seguida', async ({ page }) => {

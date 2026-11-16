@@ -1376,15 +1376,6 @@
             }
         });
 
-        registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.HEARTBEAT, async (_mensaje) => {
-            await enviarMensaje({
-                destino: 'padre',
-                tipo: TIPOS_MENSAJE.SISTEMA.HEARTBEAT_RESPONSE,
-                datos: { timestamp: Date.now() }
-            });
-        });
-
-
         // Controlador: NAVEGACION.CAMBIO_PARADA (acepta cambio y confirma)
         registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, async (mensaje) => {
             const logPrefix = `[hijo3][NAVEGACION.CAMBIO_PARADA][${mensaje?.origen || 'desconocido'}]`;
@@ -1463,25 +1454,11 @@
         });
 
 
-        // ============================================================
-        // ENVIAR HIJO_PREPARADO AHORA QUE TODOS LOS CONTROLADORES ESTÁN REGISTRADOS
-        // ============================================================
-        try {
-            logger.debug('[hijo3] Todos los controladores registrados; enviando HIJO_PREPARADO ahora');
-            await enviarMensaje({
-                destino: 'padre',
-                tipo: TIPOS_MENSAJE.SISTEMA.HIJO_PREPARADO,
-                datos: {
-                    componenteId: CONFIG_HIJO.COMPONENTE_ID,
-                    version: '1.0.0',
-                    tipo: 'AUDIO',
-                    capacidades: ['audio', 'reproduccion', 'controles'],
-                    timestamp: Date.now()
-                }
-            });
+        // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): el reproductor, su barra y el botón de
+        // retos. Si falta alguno no se dice «preparado», y el padre lo recarga; el bus lo vuelve a mirar en cada latido.
+        bus.declararMontaje({ piezas: { 'el reproductor de audio': audioPlayer, 'la barra del audio': progressContainer, 'el botón de retos': retosBtn } });
+        if (await bus.anunciarPreparado({ componenteId: CONFIG_HIJO.COMPONENTE_ID, version: '1.0.0', tipo: 'AUDIO', capacidades: ['audio', 'reproduccion', 'controles'] })) {
             logger.debug('[hijo3] HIJO_PREPARADO enviado; esperando PADRE_DATOS');
-        } catch (e) {
-            logger.warn('[hijo3] Error enviando HIJO_PREPARADO:', e);
         }
 
         logger.info(`[hijo3] Inicialización completada exitosamente`);

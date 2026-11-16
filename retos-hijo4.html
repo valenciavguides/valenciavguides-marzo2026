@@ -1528,15 +1528,6 @@
                 }
             });
 
-            // Controlador para heartbeat
-            registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.HEARTBEAT, async (_mensaje) => {
-                await enviarMensaje({
-                    destino: 'padre',
-                    tipo: TIPOS_MENSAJE.SISTEMA.HEARTBEAT_RESPONSE,
-                    datos: { timestamp: Date.now() }
-                });
-            });
-
             // NAVEGACION.CAMBIO_PARADA no llega aquí: el padre no se lo manda (specs 133 y 182). El reto abierto
             // lo fija mostrarReto() al recibir RETO.MOSTRAR.
 
@@ -1572,25 +1563,20 @@
                 logger.info(`[hijo4][RETO.CONFIRMADO] Padre confirmó recepción del reto mostrado: ${retoId}`);
             });
 
-            // ============================================================
-            // ENVIAR HIJO_PREPARADO AHORA QUE TODOS LOS CONTROLADORES ESTÁN REGISTRADOS
-            // ============================================================
-            try {
-                logger.debug('[hijo4] Todos los controladores registrados; enviando HIJO_PREPARADO ahora');
-                await enviarMensaje({
-                    destino: 'padre',
-                    tipo: TIPOS_MENSAJE.SISTEMA.HIJO_PREPARADO,
-                    datos: {
-                        componenteId: CONFIG_HIJO.COMPONENTE_ID,
-                        version: '1.0.0',
-                        tipo: 'RETO',
-                        capacidades: ['retos', 'preguntas', 'validacion'],
-                        timestamp: Date.now()
-                    }
-                });
+            // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): la ventana del reto, su botón y los
+            // tres de abajo. Si falta alguno no se dice «preparado», y el padre lo recarga; el bus lo vuelve a mirar en cada
+            // latido.
+            bus.declararMontaje({
+                piezas: {
+                    'la ventana del reto': retoDiv,
+                    'el botón de retos': botonRetos,
+                    'el botón de ayuda (🆘❓)': btnMostrarRespuesta,
+                    'el botón de saltar el reto (⏩)': btnSaltarReto,
+                    'el botón de seguir (➣🎯)': btnNext,
+                },
+            });
+            if (await bus.anunciarPreparado({ componenteId: CONFIG_HIJO.COMPONENTE_ID, version: '1.0.0', tipo: 'RETO', capacidades: ['retos', 'preguntas', 'validacion'] })) {
                 logger.debug('[hijo4] HIJO_PREPARADO enviado; esperando PADRE_DATOS');
-            } catch (e) {
-                logger.warn('[hijo4] Error enviando HIJO_PREPARADO:', e);
             }
 
             // NOTA: HIJO_LISTO se envía SOLO en el controlador PADRE_DATOS con protección de flag

@@ -430,7 +430,6 @@
   let idioma      = null;
   let estadoPadre = {};
   let hijoListoEnviado = false;
-  let inicializado = false;
   // La serie de HIJO_LISTO en marcha (bus.enviarHijoListoConReintento): PADRE_CONFIRMA_HIJO_LISTO la para.
   let _hijoListo = null;
 
@@ -673,7 +672,6 @@
     }
     if (!hijoListoEnviado) {
       hijoListoEnviado = true;
-      inicializado = true;
       _hijoListo = bus.enviarHijoListoConReintento({ datos: { componenteId: CONFIG_HIJO.COMPONENTE_ID, iframeId: CONFIG_HIJO.IFRAME_ID }, prefijoLog: '[hijo6]' });
     }
   });
@@ -682,15 +680,6 @@
     logger.debug('[hijo6] PADRE_CONFIRMA_HIJO_LISTO recibido');
     _hijoListo?.parar();
   });
-
-  registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.HEARTBEAT, async (_mensaje) => {
-    await enviarMensaje({
-      destino: 'padre',
-      tipo: TIPOS_MENSAJE.SISTEMA.HEARTBEAT_RESPONSE,
-      datos: { timestamp: Date.now(), estado: inicializado ? 'activo' : 'inicializando' }
-    });
-  });
-
 
   registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO, async (mensaje) => {
     const modo = mensaje?.datos?.modo;
@@ -718,15 +707,21 @@
     }
   });
 
-  // ── HIJO_PREPARADO — después de registrar todos los controladores ─────────
-  try {
-    await enviarMensaje({
-      destino: 'padre',
-      tipo: TIPOS_MENSAJE.SISTEMA.HIJO_PREPARADO,
-      datos: { componenteId: CONFIG_HIJO.COMPONENTE_ID, version: '1.0.0', tipo: 'CHAT', capacidades: ['chat', 'faq'], timestamp: Date.now() }
-    });
+  // ── El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7) ─────────
+  // La ventana del asistente: su lista de preguntas, su botón de cerrar, el del buzón y la ventana de los textos. Si falta
+  // alguno no se dice «preparado», y el padre lo recarga; el bus lo vuelve a mirar en cada latido.
+  bus.declararMontaje({
+    piezas: {
+      'la lista de preguntas': faqEl,
+      'el botón de cerrar': btnCerrar,
+      'el botón del buzón': buzonBotonEl,
+      'la ventana de los textos': modalOverlayEl,
+      'el cierre de la ventana de los textos': modalCerrarEl,
+    },
+  });
+  if (await bus.anunciarPreparado({ componenteId: CONFIG_HIJO.COMPONENTE_ID, version: '1.0.0', tipo: 'CHAT', capacidades: ['chat', 'faq'] })) {
     logger.debug('[hijo6] HIJO_PREPARADO enviado; esperando PADRE_DATOS');
-  } catch (e) { logger.warn('[hijo6] Error enviando HIJO_PREPARADO:', e && e.message); }
+  }
 
 </script>
 

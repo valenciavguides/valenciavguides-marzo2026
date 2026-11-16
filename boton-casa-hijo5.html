@@ -593,7 +593,6 @@
 
     // Estado del componente
     const estado = {
-        inicializado: false,
         modo: MODOS.CASA,
         aventuraParadas: [], // Array de paradas recibidas del padre
         paradasMapeadas: {}, // Mapeo de IDs locales a IDs del padre
@@ -767,7 +766,7 @@
 
         // NOTA: HIJO_PREPARADO se envía MÁS ABAJO, DESPUÉS de registrar todos los controladores críticos.
         // Esto garantiza que el padre no envíe PADRE_DATOS antes de que los controladores estén listos.
-        // Ver: "// Enviar HIJO_PREPARADO y esperar PADRE_DATOS antes de enviar HIJO_LISTO"
+        // Ver: «El montaje, entero, y el "preparado"», al final del arranque.
 
         // INICIALIZACIÓN ASÍNCRONA: Esperar datos del padre antes de activar UI
         logger.info(`🏠 [hijo5] REGISTRANDO CONTROLADORES ANTES DE ENVIAR HIJO_PREPARADO`);
@@ -899,54 +898,6 @@
                 logger.error(`${logPrefix} Error:`, error);
             }
         });
-
-        // ============================================
-        // CONTROLADOR: SISTEMA.HEARTBEAT
-        // ============================================
-        // Propósito: Responder a heartbeats de conectividad del padre
-        // Origen esperado: padre, mensajeria
-        // Datos requeridos: Ninguno (opcional timestamp)
-        // Respuesta: SISTEMA.HEARTBEAT_RESPONSE con timestamp
-        registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.HEARTBEAT, async (mensaje) => {
-            const logPrefix = `[hijo5][SISTEMA.HEARTBEAT][${mensaje?.origen || 'desconocido'}]`;
-
-            try {
-                // Enviar respuesta con timestamp actual
-                await enviarMensaje({
-                    destino: 'padre',
-                    tipo: TIPOS_MENSAJE.SISTEMA.HEARTBEAT_RESPONSE,
-                    datos: {
-                        timestamp: Date.now(),
-                        componenteId: CONFIG_HIJO.COMPONENTE_ID,
-                        estado: {
-                            inicializado: estado.inicializado,
-                            modo: estado.modo,
-                            paradasCargadas: estado.aventuraParadas?.length || 0
-                        }
-                    }
-                });
-
-
-            } catch (error) {
-                logger.error(`${logPrefix} Error al procesar HEARTBEAT:`, error);
-
-                // Intentar enviar respuesta de error
-                try {
-                    await enviarMensaje({
-                        destino: 'padre',
-                        tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
-                        datos: {
-                            error: error.message,
-                            contexto: 'SISTEMA.HEARTBEAT',
-                            mensajeOriginal: mensaje.tipo
-                        }
-                    });
-                } catch (notifError) {
-                    logger.error(`${logPrefix} Error al notificar error de HEARTBEAT:`, notifError);
-                }
-            }
-        });
-
 
         // ============================================
         // CONTROLADOR: NAVEGACION.RESPUESTA_DATOS_PARADAS
@@ -1108,25 +1059,13 @@
             logger.error('[hijo5] Botón GPS no encontrado en el DOM');
         }
 
-        // Marcar como inicializado
-        estado.inicializado = true;
-
-        // Enviar HIJO_PREPARADO y esperar PADRE_DATOS antes de enviar HIJO_LISTO
-        try {
-            await enviarMensaje({
-                destino: 'padre',
-                tipo: TIPOS_MENSAJE.SISTEMA.HIJO_PREPARADO,
-                datos: {
-                    componenteId: CONFIG_HIJO.COMPONENTE_ID,
-                    version: '1.0.0',
-                    tipo: 'CASA',
-                    capacidades: ['modo-selector', 'paradas-list'],
-                    timestamp: Date.now()
-                }
-            });
+        // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): el botón del GPS y la ventana de las
+        // paradas. Si falta alguno no se dice «preparado», y el padre lo recarga; el bus lo vuelve a mirar en cada latido.
+        bus.declararMontaje({
+            piezas: { 'el botón del GPS': btnGPS, 'la ventana de las paradas': document.getElementById('paradas-window'), 'la lista de las paradas': document.getElementById('lista-paradas') },
+        });
+        if (await bus.anunciarPreparado({ componenteId: CONFIG_HIJO.COMPONENTE_ID, version: '1.0.0', tipo: 'CASA', capacidades: ['modo-selector', 'paradas-list'] })) {
             logger.debug('[hijo5] HIJO_PREPARADO enviado; esperando PADRE_DATOS');
-        } catch (e) {
-            logger.warn('[hijo5] Error enviando HIJO_PREPARADO:', e);
         }
 
         logger.info('[hijo5] Inicialización completada exitosamente', {
@@ -1163,36 +1102,21 @@
     // ============================================
     // Cuando el usuario abre otra pestaña y vuelve, la mensajería puede
     // haberse interrumpido (timeouts expirados, correlaciones perdidas).
-    // Al volver, reenviamos un ping al padre y, si teníamos botones,
-    // nos aseguramos de que sigan funcionales.
+    // Al volver, si teníamos botones, nos aseguramos de que sigan
+    // funcionales; si no, se vuelven a pedir las paradas. Que hijo5 sigue
+    // vivo y entero lo dice su respuesta al latido, que contesta el bus.
     document.addEventListener('visibilitychange', async () => {
         if (document.hidden) return; // Solo actuar al VOLVER a ser visible
 
         const logPrefix = '[hijo5][visibilitychange]';
-        logger.info(`${logPrefix} Pestaña visible de nuevo, verificando conexión con padre...`);
+        logger.info(`${logPrefix} Pestaña visible de nuevo: se revisan los botones de las paradas`);
 
         try {
             // 1. Resetear flag de datos para permitir recepción fresca si es necesario
             //    (no borramos aventuraParadas para no perder la UI)
             estado.datosRecibidos = false;
 
-            // 2. Enviar ping/heartbeat al padre para verificar conexión
-            await enviarMensaje({
-                destino: 'padre',
-                tipo: TIPOS_MENSAJE.SISTEMA.HEARTBEAT_RESPONSE,
-                datos: {
-                    timestamp: Date.now(),
-                    componenteId: CONFIG_HIJO.COMPONENTE_ID,
-                    razon: 'visibilitychange',
-                    estado: {
-                        inicializado: estado.inicializado,
-                        modo: estado.modo,
-                        paradasCargadas: estado.aventuraParadas?.length || 0
-                    }
-                }
-            });
-
-            // 3. Si los botones ya estaban generados, resolicitar datos por si cambiaron
+            // 2. Si los botones ya estaban generados, se regeneran; si no, se piden las paradas
             if (estado.aventuraParadas && estado.aventuraParadas.length > 0) {
                 logger.debug(`${logPrefix} Botones existentes (${estado.aventuraParadas.length}), regenerando UI`);
                 generarBotonesParadas();

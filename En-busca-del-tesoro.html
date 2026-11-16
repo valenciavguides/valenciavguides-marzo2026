@@ -2717,9 +2717,7 @@
     // GESTIÓN DE ESTADO DEL COMPONENTE
     // ============================================================
     const estadoComponente = {
-        inicializado: false,
         terminosAceptados: false,
-        ultimaInteraccion: null,
         hijoListoEnviado: false  // Flag para evitar envío duplicado de HIJO_LISTO
     };
 
@@ -2734,16 +2732,15 @@
     // ============================================================
     // FUNCIÓN DE INICIALIZACIÓN PRINCIPAL
     // ============================================================
-    async function _enviarHijoPreparado(logPrefix) {
-        try {
-            await enviarMensaje({
-                destino: 'padre',
-                tipo: TIPOS_MENSAJE.SISTEMA.HIJO_PREPARADO,
-                datos: { version: CONFIG_HIJO.VERSION, tipo: 'SELECCION', capacidades: ['seleccion', 'idioma', 'aventura'], timestamp: Date.now() }
-            });
+    // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): sus dieciocho pantallas. Que cada botón de
+    // ellas llame a una función que existe (sus `onclick` del HTML) lo mira el bus por su cuenta. Si falta algo no se dice
+    // «preparado», y el padre la recarga; el bus lo vuelve a mirar en cada latido.
+    async function _anunciarPreparado(logPrefix) {
+        bus.declararMontaje({
+            piezas: Object.fromEntries(Array.from({ length: 18 }, (_, i) => [`la pantalla ${i + 1}`, document.getElementById(`pantalla${i + 1}`)])),
+        });
+        if (await bus.anunciarPreparado({ version: CONFIG_HIJO.VERSION, tipo: 'SELECCION', capacidades: ['seleccion', 'idioma', 'aventura'] })) {
             logger.info(`${logPrefix} HIJO_PREPARADO enviado al padre`);
-        } catch (error) {
-            logger.error(`${logPrefix} Error enviando HIJO_PREPARADO:`, error);
         }
     }
 
@@ -2756,9 +2753,8 @@
         try {
             logger.info(`${logPrefix} Iniciando componente...`);
             registrarControladores();
-            estadoComponente.inicializado = true;
             logger.info(`${logPrefix} Componente inicializado correctamente`);
-            await _enviarHijoPreparado(logPrefix);
+            await _anunciarPreparado(logPrefix);
             _checkUrlParams(logPrefix);
         } catch (error) {
             logger.error(`${logPrefix} Error crítico durante inicialización:`, error);
@@ -2864,24 +2860,6 @@
         }
     }
 
-    async function _onHeartbeat() {
-        const controladorPrefix = `${CONFIG_HIJO.LOG_PREFIX}[HEARTBEAT]`;
-        try {
-            const datosRespuesta = {
-                timestamp: Date.now(), componente: CONFIG_HIJO.COMPONENTE_ID, estado: 'activo',
-                inicializado: estadoComponente.inicializado,
-                idiomaSeleccionado, aventuraSeleccionada,
-                terminosAceptados: estadoComponente.terminosAceptados, ultimaInteraccion: estadoComponente.ultimaInteraccion
-            };
-            await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.HEARTBEAT_RESPONSE, datos: datosRespuesta });
-            return { exito: true, timestamp: datosRespuesta.timestamp };
-        } catch (error) {
-            logger.error(`${controladorPrefix} Error en controlador:`, error);
-            return { exito: false, error: error.message };
-        }
-    }
-
-
     async function _onCambioModo(mensaje) {
         const logPrefix = `${CONFIG_HIJO.LOG_PREFIX}[CAMBIO_MODO]`;
         try {
@@ -2929,7 +2907,6 @@
             logger.debug(`${logPrefix} Registrando controladores...`);
             void registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, _onPadreDatos);
             void registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, _onPadreConfirmaHijoListo);
-            void registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.HEARTBEAT, _onHeartbeat);
             void registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO, _onCambioModo);
             void registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_APLICADO, _onCambioModoAplicado);
             logger.info(`${logPrefix} Controladores registrados exitosamente`);
@@ -2948,7 +2925,6 @@
      */
     globalThis.seleccionarIdioma = async function(idioma) {
         try {
-            estadoComponente.ultimaInteraccion = Date.now();
             idiomaSeleccionado = idioma;
 
             // Restablecer flags de contenido al cambiar de idioma
@@ -3026,7 +3002,6 @@
      */
     globalThis.seleccionarAventura = async function(aventura) {
         try {
-            estadoComponente.ultimaInteraccion = Date.now();
             aventuraSeleccionada = aventura;
             logger.info(`[SELECCION] Aventura seleccionada: ${aventura}`);
             // El padre tiene que saber la aventura antes de seguir: va con acuse, y sin él no se avanza (abajo). El idioma
@@ -3110,7 +3085,6 @@
     globalThis.aceptarTerminos = async function() {
         try {
             estadoComponente.terminosAceptados = true;
-            estadoComponente.ultimaInteraccion = Date.now();
 
             // Enviar mensaje al padre (opcional)
             await enviarMensaje({

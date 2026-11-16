@@ -87,8 +87,6 @@
     // ============================================================
     const estadoMenu = {
         abierto: false,
-        inicializado: false,
-        ultimaInteraccion: null,
         hijoListoEnviado: false  // Flag para evitar envío duplicado de HIJO_LISTO
     };
 
@@ -133,24 +131,18 @@
             //    confirmación del padre (mostrarUI). Si falta un botón, lanza: sin HIJO_PREPARADO, el supervisor lo recarga.
             inicializarLogicaMenu();
 
-            estadoMenu.inicializado = true;
             logger.info(`${logPrefix} Componente inicializado correctamente`);
 
-            // Enviar HIJO_PREPARADO al padre
-            try {
-                await enviarMensaje({
-                    destino: 'padre',
-                    tipo: TIPOS_MENSAJE.SISTEMA.HIJO_PREPARADO,
-                    datos: {
-                        version: '1.0.0',
-                        tipo: 'EXTRAINFO',
-                        capacidades: ['opciones', 'configuracion'],
-                        timestamp: Date.now()
-                    }
-                });
+            // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): el botón «más opciones» y cada icono de su
+            // menú. Si falta alguno no se dice «preparado», y el padre lo recarga; el bus lo vuelve a mirar en cada latido.
+            bus.declararMontaje({
+                piezas: Object.fromEntries([
+                    ['el botón «más opciones»', document.getElementById('mas-opciones')],
+                    ...[...iconosArriba, ...iconosAbajo].map((icono) => [`el icono «${icono.nombre}»`, document.getElementById(icono.id)]),
+                ]),
+            });
+            if (await bus.anunciarPreparado({ version: '1.0.0', tipo: 'EXTRAINFO', capacidades: ['opciones', 'configuracion'] })) {
                 logger.info(`${logPrefix} HIJO_PREPARADO enviado al padre`);
-            } catch (error) {
-                logger.error(`${logPrefix} Error enviando HIJO_PREPARADO:`, error);
             }
 
         } catch (error) {
@@ -251,49 +243,6 @@
                     } catch (notifyError) {
                         logger.error(`${controladorPrefix} Error notificando al padre:`, notifyError);
                     }
-
-                    return {
-                        exito: false,
-                        error: error.message
-                    };
-                }
-            });
-
-            // ============================================================
-            // CONTROLADOR 2: SISTEMA.HEARTBEAT
-            // ============================================================
-            /**
-             * Responde al latido del bus (js/mensajeria.js)
-             * @returns {Object} Respuesta de heartbeat
-             */
-            registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.HEARTBEAT, async () => {
-                const controladorPrefix = `${CONFIG_HIJO.LOG_PREFIX}[HEARTBEAT]`;
-
-                try {
-                    // 1. Preparar datos de respuesta
-                    const datosRespuesta = {
-                        timestamp: Date.now(),
-                        componente: CONFIG_HIJO.COMPONENTE_ID,
-                        estado: estadoMenu.abierto ? 'abierto' : 'cerrado',
-                        inicializado: estadoMenu.inicializado,
-                        ultimaInteraccion: estadoMenu.ultimaInteraccion
-                    };
-
-                    // 2. Enviar respuesta
-                    await enviarMensaje({
-                        destino: 'padre',
-                        tipo: TIPOS_MENSAJE.SISTEMA.HEARTBEAT_RESPONSE,
-                        datos: datosRespuesta
-                    });
-
-
-                    return {
-                        exito: true,
-                        timestamp: datosRespuesta.timestamp
-                    };
-
-                } catch (error) {
-                    logger.error(`${controladorPrefix} Error en controlador:`, error);
 
                     return {
                         exito: false,
@@ -439,7 +388,6 @@
 
             estadoMenu.abierto = false;
             avisarMenu(false);
-            estadoMenu.ultimaInteraccion = Date.now();
 
             logger.info(`${logPrefix} Iconos ocultados: ${ocultados}/${todosIconos.length}, errores: ${errores}`);
 
@@ -516,7 +464,6 @@
 
             estadoMenu.abierto = true;
             avisarMenu(true);
-            estadoMenu.ultimaInteraccion = Date.now();
 
             const totalIconos = iconosArriba.length + iconosAbajo.length;
             logger.info(`${logPrefix} Iconos mostrados: ${mostrados}/${totalIconos}, errores: ${errores}`);

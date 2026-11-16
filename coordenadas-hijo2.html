@@ -336,7 +336,6 @@ const estadoComponente = {
     // que el padre diga otra cosa. Este frame no lo enciende por cercanía: con sus propios
     // umbrales, se encendía en un tramo antes de la llegada (docs/estudio-caminos.md, K-86).
     avanzarHabilitadoPorPadre: false,
-    inicializado: false, // Estado de inicialización del componente
     elementosDOM: {}, // Referencias a botones
     retoActivo: false, // Flag para saber si hay un reto en progreso
     posicionActualUsuario: null, // {lat, lng} Posición GPS recibida del padre
@@ -1114,7 +1113,7 @@ try {
 
     // NOTA: HIJO_PREPARADO se envía MÁS ABAJO, DESPUÉS de registrar todos los controladores críticos.
     // Esto garantiza que el padre no envíe PADRE_DATOS antes de que los controladores estén listos.
-    // Ver: "// Enviar HIJO_PREPARADO para indicar que estamos listos para recibir datos del padre"
+    // Ver: «El montaje, entero, y el "preparado"», al final del arranque.
 
     // ==================== CONTROLADORES DE ARRANQUE Y DE MODO ====================
 
@@ -1145,7 +1144,6 @@ try {
         }
         if (!estadoComponente.hijoListoEnviado) {
             estadoComponente.hijoListoEnviado = true;
-            estadoComponente.inicializado = true;
             _hijoListo = bus.enviarHijoListoConReintento({ datos: { componenteId: CONFIG_HIJO.COMPONENTE_ID, iframeId: CONFIG_HIJO.IFRAME_ID }, prefijoLog: '[hijo2]', alAgotarse: mostrarUI });
         }
     });
@@ -1319,39 +1317,6 @@ try {
         }
     });
 
-    /**
-     * Controlador: SISTEMA.HEARTBEAT
-     * Descripción: Responde al latido del bus del padre para verificar que el componente está activo
-     * Origen esperado: padre (js/mensajeria.js)
-     * Respuesta: SISTEMA.HEARTBEAT_RESPONSE
-     *
-     * Datos recibidos: { timestamp: number }
-     * Datos enviados: { timestamp: number, estado: string, gpsActivo: boolean, paradaActual: any }
-     *
-     * Nota: Incluye información del estado interno para diagnóstico
-     */
-    registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.HEARTBEAT, async (mensaje) => {
-        const logPrefix = `[hijo2][HEARTBEAT][${mensaje?.origen || 'desconocido'}]`;
-
-        try {
-            // Responder inmediatamente con estado actual
-            await enviarMensaje({
-                destino: 'padre',
-                tipo: TIPOS_MENSAJE.SISTEMA.HEARTBEAT_RESPONSE,
-                datos: {
-                    timestamp: Date.now(),
-                    estado: estadoComponente.inicializado ? 'activo' : 'inicializando',
-                    gpsActivo: estadoComponente.gpsActivo,
-                    paradaActual: estadoComponente.idParadaActual
-                }
-            });
-
-        } catch (error) {
-            logger.error(`${logPrefix} Error respondiendo heartbeat:`, error);
-        }
-    });
-
-
     // ============================================================
     // HANDLERS GPS
     // ============================================================
@@ -1441,33 +1406,22 @@ try {
         }
     });
 
-    // Notificar al padre que hijo2 está listo
-    logger.debug('[hijo2] Controladores críticos registrados; enviando HIJO_PREPARADO ahora');
-
-    // Enviar HIJO_PREPARADO para indicar que estamos listos para recibir datos del padre
-    try {
-        await enviarMensaje({
-            destino: 'padre',
-            tipo: TIPOS_MENSAJE.SISTEMA.HIJO_PREPARADO,
-            datos: {
-                componenteId: CONFIG_HIJO.COMPONENTE_ID,
-                tipo: 'COORDENADAS',
-                capacidades: ['navegacion', 'coordenadas'],
-                timestamp: Date.now()
-            }
-        });
+    // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): los seis botones de la columna de la derecha.
+    // Se conectan con `?.` más arriba: si falta uno, aquí no se dice «preparado» y el padre lo recarga; el bus lo vuelve a
+    // mirar en cada latido.
+    bus.declararMontaje({
+        piezas: {
+            'el botón de avanzar': elementosDOM.btnAvanzar,
+            'el botón de la imagen': elementosDOM.btnImagen,
+            'el botón del vídeo': elementosDOM.btnVideo,
+            'el botón de la ubicación': elementosDOM.btnUbicacion,
+            'el botón del mapa completo': elementosDOM.btnMapaCompleto,
+            'el botón del mapa antiguo': elementosDOM.btnMapaJpg,
+        },
+    });
+    if (await bus.anunciarPreparado({ componenteId: CONFIG_HIJO.COMPONENTE_ID, tipo: 'COORDENADAS', capacidades: ['navegacion', 'coordenadas'] })) {
         logger.debug('[hijo2] HIJO_PREPARADO enviado, esperando PADRE_DATOS');
-    } catch (e) {
-        logger.warn('[hijo2] Error enviando HIJO_PREPARADO:', e && e.message ? e.message : e);
     }
-
-// Removed stray closing catch block after initialization. The initialization try/catch above is sufficient.
-
-// Implementar pagehide para limpiar recursos
-globalThis.addEventListener('pagehide', () => {
-    logger.info(`[hijo2] Limpiando recursos en pagehide`);
-    estadoComponente.inicializado = false;
-});
 
     // Un solo camino (paso 8.10 de la lavadora): el padre manda SISTEMA.ERROR a este mismo
     // hijo cuando NAVEGACION.GPS.ACTIVAR falla (_hdl_NAVEGACION_GPS_ACTIVAR en

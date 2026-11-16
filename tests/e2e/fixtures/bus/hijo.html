@@ -11,8 +11,9 @@
 
     await bus.inicializarMensajeria({ id: 'hijo' });
 
-    // Como un hijo real: contesta al latido del padre.
-    await bus.registrarControlador('SISTEMA.HEARTBEAT', () => bus.enviarMensaje({ destino: 'padre', tipo: 'SISTEMA.HEARTBEAT_RESPONSE', datos: {} }));
+    // Como un hijo real: declara su montaje (aquí, sin piezas) y el bus contesta por él al latido del padre, con la
+    // autocomprobación (guía §2.7).
+    bus.declararMontaje();
     globalThis.__arnes = { recibidos: {} };
 
     const nieto = document.createElement('iframe');
