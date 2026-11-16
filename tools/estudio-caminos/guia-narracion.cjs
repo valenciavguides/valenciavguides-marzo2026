@@ -11,7 +11,7 @@
  *   de la memoria privada (`[[nota]]`, `project_…`, `feedback_…`), que no existen en el repositorio.
  *
  *   BLANDAS (se leen, y casi siempre son flujo legítimo): cualquier verbo en imperfecto («si el hijo estaba en `hijosDesconectados`, se quita»),
- *   «se …ó» en pretérito, «antes» sin «de», «ahora», y la continuidad («sigue siendo», «sigue sin»). Es donde se esconde la narración que las duras
+ *   «se …ó» en pretérito, «antes» sin «de», «ahora», «hoy», y la continuidad («sigue siendo», «sigue sin»). Es donde se esconde la narración que las duras
  *   no ven: «antes sí lo hacía», «saltaban de golpe», «la causa real detrás del bug donde … apuntaba». La diferencia entre un imperfecto de flujo
  *   (describe el estado previo dentro de un escenario) y uno de incidente (cuenta lo que fallaba) se decide leyendo la frase.
  *
@@ -79,6 +79,7 @@ const REGLAS = [
   ['se + pretérito (blando)', /\bse [a-záéíóúñ]+(?:ó|aron|ió|ieron)\b/gi, true],
   ['antes sin «de» (blando)', /\bantes\b(?! de\b| del\b| que\b| a\b| incluso\b| y después\b)/i, true],
   ['ahora (blando)', /\bahora\b/i, true],
+  ['hoy (blando)', /\bhoy\b/i, true],
   ['continuidad (blanda)', /\b(sigue (siendo|sin|existiendo)|siguen (siendo|sin))\b/i, true],
 ].map(([nombre, re, blanda, filtro]) => [nombre, fronteras(re), blanda, filtro]);
 
@@ -121,6 +122,7 @@ const CASOS = [
   // blandas: deben casar con su regla blanda y no con una dura
   ['La búsqueda fallaba para todos los tramos.', ['imperfecto de incidente']],
   ['Si el hijo estaba en `hijosDesconectados`, se quita del set.', ['imperfecto (blando)']],
+  ['Hoy no lo emite nadie.', ['hoy (blando)']],
   ['Se resolvió luego por el otro camino.', ['se + cambio']],
 ];
 if (process.argv.includes('--autoprueba')) {

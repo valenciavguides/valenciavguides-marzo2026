@@ -56,6 +56,12 @@ Independientes: `extract-storage`, `extract-payload`, `extract-discriminadores`,
 `globals-sin-lector`, `config-lectores`, `config-lectores2`, `recursos-locales`, `listeners-duplicados`, `cadenas-respaldo`,
 `query-params`, `specs-globals-fantasma`, `appshell-existe`, `sw-lista`, `sw-sueltos`, `tipos-citados`.
 
+`descargas` es el censo del EJE 31 de la auditoría (guía §36.31): cada llamada de la app que pide algo a la red —`fetch`, `import()`,
+`new Image()`, `.src =`, `pedirConReintentos`, `pedirJson`, `importarConReintentos` y la API de `js/data-loader.js`— con su cobertura:
+dentro de lo que se pasa a `conseguir` (con la cadena, que no cruza ficheros), de fondo (`deFondo`) o sin clasificar. Lo que está dentro
+del bus, de las utilidades, de `data-loader` y de `api-client` no cuenta como sitio: cuentan sus llamadores. Cada sitio sin clasificar se
+lee y se clasifica a mano; un hueco es lo que el usuario pide y, si no llega, no lo sabe. `--sin` lista solo los sin clasificar.
+
 `verifica-tablas` comprueba el propio documento: que cada tabla de `docs/estudio-caminos.md` tiene el mismo número de celdas en
 todas sus filas, que las entradas K, las mediciones M, las discrepancias G y las erratas E van consecutivas y que ninguna
 referencia apunta a algo que no existe. Sale con código 1 si algo falla.

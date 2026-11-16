@@ -29,18 +29,23 @@ const j = JSON.parse(fs.readFileSync(rutaJson, 'utf8'));
 const GUIA = process.env.ESTUDIO_GUIA ? path.resolve(process.env.ESTUDIO_GUIA) : path.join(ROOT, 'docs/GUIA-COMPLETA.md');
 const guia = fs.readFileSync(GUIA, 'utf8').split(/\r?\n/);
 
-// El bus (js/mensajeria.js) lo carga todo frame pero el latido (SISTEMA.HEARTBEAT) solo lo manda el padre: no se atribuye a los hijos.
+// El bus (js/mensajeria.js) lo carga todo frame, pero no se cuenta entero en los hijos: el latido (SISTEMA.HEARTBEAT) solo lo manda
+// el padre. Lo que el bus hace POR cada hijo que dice «preparado» (anunciarPreparado) se le atribuye a él: lo que envía (BUS_ENVIA_POR_EL_HIJO)
+// y lo que atiende sin handler (BUS_ATIENDE_POR_EL_HIJO). Sin esto, las filas que dicen bien que un hijo manda su «preparado» o
+// recibe el latido salían como sin respaldo (guía §36.27.8).
 const COMPARTIDOS_HIJOS = ['js/utils.js'];
-const TRANSVERSALES = new Set(['SISTEMA.ERROR', 'SISTEMA.NACK', 'SISTEMA.HEARTBEAT', 'SISTEMA.HEARTBEAT_RESPONSE', 'SISTEMA.CAMBIO_MODO_APLICADO', 'SISTEMA.CONFIRMACION']);
+const BUS_ENVIA_POR_EL_HIJO = ['SISTEMA.HIJO_PREPARADO', 'SISTEMA.HIJO_LISTO', 'SISTEMA.HEARTBEAT_RESPONSE', 'SISTEMA.LO_QUE_FALTA'];
+const BUS_ATIENDE_POR_EL_HIJO = ['SISTEMA.HEARTBEAT', 'SISTEMA.VOLVER_A_PEDIR'];
+const TRANSVERSALES = new Set(['SISTEMA.ERROR', 'SISTEMA.NACK', 'SISTEMA.HEARTBEAT', 'SISTEMA.HEARTBEAT_RESPONSE', 'SISTEMA.CAMBIO_MODO_APLICADO', 'SISTEMA.CONFIRMACION', 'SISTEMA.LO_QUE_FALTA', 'SISTEMA.VOLVER_A_PEDIR']);
 const FRAMES = [
   { clave: 'padre', s26: /^#### 26\.12\.1 /, salientes: /^#### 26\.12\.2 /, ficheros: ['codigo-padre.html', 'js/app.js', 'js/funciones-mapa.js', 'js/controladores-padre.js', 'js/mensajeria.js', 'js/state-manager.js', 'js/utils.js'] },
   { clave: 'selección', s7: /^### 7\.1 /, s8: /^### 8\.4 /, s26: /^#### 26\.12\.3 /, ficheros: ['En-busca-del-tesoro.html', ...COMPARTIDOS_HIJOS] },
-  { clave: 'hijo1', s7: /^### 7\.2 /, s8: /^### 8\.5 /, s26: /^#### 26\.12\.4 /, ficheros: ['extrainfo-hijo1.html', ...COMPARTIDOS_HIJOS] },
+  { clave: 'hijo1', s7: /^### 7\.2 /, s8: /^### 8\.5 /, s26: /^#### 26\.12\.4 /, ficheros: ['extrainfo-hijo1.html', 'js/capa-con-atras.js', ...COMPARTIDOS_HIJOS] },
   { clave: 'hijo2', s7: /^### 7\.3 /, s8: /^### 8\.6 /, s26: /^#### 26\.12\.5 /, ficheros: ['coordenadas-hijo2.html', ...COMPARTIDOS_HIJOS] },
   { clave: 'hijo3', s7: /^### 7\.4 /, s8: /^### 8\.7 /, s26: /^#### 26\.12\.6 /, ficheros: ['audio-hijo3.html', ...COMPARTIDOS_HIJOS] },
   { clave: 'hijo4', s7: /^### 7\.5 /, s8: /^### 8\.8 /, s26: /^#### 26\.12\.7 /, ficheros: ['retos-hijo4.html', ...COMPARTIDOS_HIJOS] },
   { clave: 'hijo5', s7: /^### 7\.6 /, s8: /^### 8\.9 /, s26: /^#### 26\.12\.8 /, ficheros: ['boton-casa-hijo5.html', ...COMPARTIDOS_HIJOS] },
-  { clave: 'hijo6', s7: /^### 7\.7 /, s8: /^### 8\.10 /, s26: /^#### 26\.12\.9 /, ficheros: ['chat-hijo6.html', ...COMPARTIDOS_HIJOS] },
+  { clave: 'hijo6', s7: /^### 7\.7 /, s8: /^### 8\.10 /, s26: /^#### 26\.12\.9 /, ficheros: ['chat-hijo6.html', 'js/capa-con-atras.js', ...COMPARTIDOS_HIJOS] },
 ];
 
 // Un tipo es `CATEGORIA.NOMBRE` (o con `:`), salvo los que no llevan categoría: esos solo cuentan si el
@@ -104,6 +109,8 @@ let candidatos1 = 0, candidatos1b = 0, candidatos2 = 0, residuo = 0;
 for (const f of FRAMES) {
   const reg = new Set(j.recv.filter((r) => f.ficheros.includes(r.rel) && r.canon).map((r) => r.canon));
   const emi = new Set(j.emit.filter((r) => f.ficheros.includes(r.rel) && r.canon).map((r) => r.canon));
+  const recibidos = new Set(reg); // lo que el frame recibe: lo que registra y lo que su bus atiende sin handler
+  if (f.clave !== 'padre') { for (const x of BUS_ENVIA_POR_EL_HIJO) emi.add(x); for (const x of BUS_ATIENDE_POR_EL_HIJO) recibidos.add(x); }
 
   // (1) tablas de §26.12
   const i26 = idx(f.s26);
@@ -121,7 +128,7 @@ for (const f of FRAMES) {
   // (1b) las tablas del frame en §7 («Controladores que registra», «Mensajes que envía…») y en §8 («Mensajes que X envía/recibe…», o
   // tablas con columna «Dirección»: `→ padre` = lo manda el frame, `padre →` = lo atiende): las mismas filas sin respaldo (el padre
   // no tiene sección propia en §7/§8).
-  const docH78 = new Set(), docE78 = new Set();
+  const docH78 = new Set(), docR78 = new Set(), docE78 = new Set(); // registra, recibe, envía
   for (const re of [f.s7, f.s8]) {
     const i = re ? idx(re) : -1;
     if (i < 0) continue;
@@ -131,16 +138,18 @@ for (const f of FRAMES) {
         if (porDireccion) {
           const dir = fila[0] || '';
           if (/→\s*padre/.test(dir)) for (const x of tiposDeCelda(fila[1] || '')) docE78.add(x);
-          else if (/padre\s*→/.test(dir)) for (const x of tiposDeCelda(fila[1] || '')) docH78.add(x);
-        } else if (/Controladores que registra|recibe|recibid/i.test(t.etiqueta)) {
+          else if (/padre\s*→/.test(dir)) for (const x of tiposDeCelda(fila[1] || '')) docR78.add(x);
+        } else if (/Controladores que registra/i.test(t.etiqueta)) {
           for (const x of tiposDeCelda(fila[0] || '')) docH78.add(x);
+        } else if (/recibe|recibid/i.test(t.etiqueta)) {
+          for (const x of tiposDeCelda(fila[0] || '')) docR78.add(x);
         } else if (/env[ií]a|enviad/i.test(t.etiqueta)) {
           for (const x of tiposDeCelda(fila[0] || '')) docE78.add(x);
         }
       }
     }
   }
-  const sinRespaldoH78 = [...docH78].filter((t) => !reg.has(t)).sort();
+  const sinRespaldoH78 = [...new Set([...[...docH78].filter((t) => !reg.has(t)), ...[...docR78].filter((t) => !recibidos.has(t))])].sort();
   const sinRespaldoE78 = [...docE78].filter((t) => !emi.has(t)).sort();
 
   // (2) lo que el código tiene y ninguna de las secciones del frame menciona (el padre no tiene sección propia en §7/§8)

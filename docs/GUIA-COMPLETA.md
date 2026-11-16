@@ -13568,11 +13568,11 @@ Cada cambio de escena se ve como una hoja de papel real girando sobre sí misma,
 
 ## 36. Metodología de auditoría completa
 
-Esta sección define el protocolo estándar para pedir una auditoría exhaustiva del proyecto. Cubre 30 ejes de análisis, cada uno con pasos numerados y formato de reporte estandarizado. Cuando se solicite una auditoría completa, Claude debe recorrer **todos** los ejes en orden, sin omitir ninguno. Los ejes 1-27 se aplican leyendo y midiendo el código y sus instrumentos; el EJE 28 es el recorrido real de la aplicación, de principio a fin, con un espía de mensajes (§36.28), el EJE 29 mide en ejecución lo que el usuario ve y puede tocar (§36.29), y el EJE 30 comprueba que cada decisión del usuario se cumple en todos los sitios donde vale (§36.30). La auditoría inversa recorre el camino contrario, del código a la guía (§36.33).
+Esta sección define el protocolo estándar para pedir una auditoría exhaustiva del proyecto. Cubre 31 ejes de análisis, cada uno con pasos numerados y formato de reporte estandarizado. Cuando se solicite una auditoría completa, Claude debe recorrer **todos** los ejes en orden, sin omitir ninguno. Los ejes 1-27 se aplican leyendo y midiendo el código y sus instrumentos; el EJE 28 es el recorrido real de la aplicación, de principio a fin, con un espía de mensajes (§36.28), el EJE 29 mide en ejecución lo que el usuario ve y puede tocar (§36.29), el EJE 30 comprueba que cada decisión del usuario se cumple en todos los sitios donde vale (§36.30), y el EJE 31 sigue cada cosa que el usuario pide y no llega (§36.31). La auditoría inversa recorre el camino contrario, del código a la guía (§36.34).
 
 ### 36.0 Antes de afirmar cualquier hallazgo: la comprobación por clase
 
-Esto no es un paso más del protocolo — es lo que se recorre en la cabeza, en segundos, antes de escribir CUALQUIER frase de hallazgo dentro de cualquiera de los 30 ejes o de la pasada inversa. Un `grep`, una regex o un extractor devuelven **lo que casa**; que algo no aparezca en su salida no distingue entre "no está" y "el patrón no lo vio" — y esa distinción es exactamente lo que separa un hallazgo real de uno inventado por la propia herramienta de medir.
+Esto no es un paso más del protocolo — es lo que se recorre en la cabeza, en segundos, antes de escribir CUALQUIER frase de hallazgo dentro de cualquiera de los 31 ejes o de la pasada inversa. Un `grep`, una regex o un extractor devuelven **lo que casa**; que algo no aparezca en su salida no distingue entre "no está" y "el patrón no lo vio" — y esa distinción es exactamente lo que separa un hallazgo real de uno inventado por la propia herramienta de medir.
 
 | Si la frase que voy a escribir es del tipo… | La comprobación obligatoria | Cómo falla sin la comprobación |
 |---|---|---|
@@ -13593,7 +13593,7 @@ Esto no es un paso más del protocolo — es lo que se recorre en la cabeza, en 
 
 **Dos disparadores, no uno:**
 
-- **(a) Cuando se pide** una auditoría completa: se recorren los 30 ejes en orden, después la auditoría inversa (§36.33), y se reporta en el formato de §36.32.
+- **(a) Cuando se pide** una auditoría completa: se recorren los 31 ejes en orden, después la auditoría inversa (§36.34), y se reporta en el formato de §36.33.
 - **(b) Siempre que se termina de construir o arreglar algo, antes de darlo por hecho:** una pasada inversa corta sobre el propio cambio. No hace falta que nadie la pida.
 
 > **Pasada inversa (obligatoria antes de dar por terminado un cambio propio)**
@@ -13607,8 +13607,10 @@ Esto no es un paso más del protocolo — es lo que se recorre en la cabeza, en 
 > 7. **`npm run lint`.** El bloque `js/**/*.js` de `eslint.config.js` activa pocas reglas y `no-unused-vars` solo se aplica a los HTML: para los `js/*.js` se activa a mano en una pasada temporal.
 > 8. **Uso por uso de todo lo que el cambio introduce o deja atrás:** por cada import, desestructuración, asignación a `globalThis` y variable intermedia, se cuentan los usos reales. Un cambio que retira algo casi siempre deja restos: el import que servía a lo retirado, la variable que ya vale una constante, el guard que protegía de un caso que ya no existe.
 > 9. **Orden de arranque** (EJE 5). Si el cambio mueve algo al bus o al arranque —un dato que el bus pone por su cuenta, un registro, un handler nuevo—, se comprueba en los once frames que existe antes de su primer uso, leyendo y midiendo.
+> 10. **Si el cambio mueve una responsabilidad de sitio** —de cada frame a una pieza que comparten todos (el bus), de un script a otro—, se barre la guía por el nombre de lo que se mueve en todas las tablas de cada frame (§7, §8, §26.12 y las fichas de §10), y se ejecutan las herramientas que comparan la guía con el código (`guia-handlers-por-frame`, `guia-fichas-mensaje`, `guia-payloads`) y las que modelan lo movido (`verificar-mensajeria`, `inventory:conexiones`). Lo que marquen de nuevo se lee primero como posible error del instrumento (EJE 27.8).
+> 11. **Si el cambio aplica una decisión de alcance general**, su familia sale de un extractor del código, por el concepto, y no de la lista de sitios que la motivó (EJE 30): para «lo que el usuario pide y no llega», el censo de descargas (EJE 31).
 
-**Modalidad ligera (no es auditoría formal):** cuando la petición es una opinión o un vistazo general ("qué opinas", "échale un buen vistazo", "si ves algo que no cuadra apúntalo") sin invocar explícitamente "auditoría completa", no aplica el recorrido obligatorio de los 30 ejes de abajo. Es válido partir del contexto ya acumulado en la sesión (código y documentación ya leídos) en vez de releer todo desde cero — pero cada afirmación concreta que se vaya a reportar como hallazgo, y en particular cualquier cosa citada desde memoria como "pendiente"/"sin arreglar", se verifica puntualmente contra el archivo real antes de darla por cierta (la memoria puede estar desactualizada). Se reporta la opinión más los hallazgos ya verificados, sin implementar nada hasta que el usuario confirme qué quiere tocar. Esta modalidad NO sustituye el protocolo completo de abajo: si el usuario pide auditoría completa o "revisa todo en cada sección", aplica cobertura total de los 30 ejes y la auditoría inversa, nunca una muestra priorizada por riesgo.
+**Modalidad ligera (no es auditoría formal):** cuando la petición es una opinión o un vistazo general ("qué opinas", "échale un buen vistazo", "si ves algo que no cuadra apúntalo") sin invocar explícitamente "auditoría completa", no aplica el recorrido obligatorio de los 31 ejes de abajo. Es válido partir del contexto ya acumulado en la sesión (código y documentación ya leídos) en vez de releer todo desde cero — pero cada afirmación concreta que se vaya a reportar como hallazgo, y en particular cualquier cosa citada desde memoria como "pendiente"/"sin arreglar", se verifica puntualmente contra el archivo real antes de darla por cierta (la memoria puede estar desactualizada). Se reporta la opinión más los hallazgos ya verificados, sin implementar nada hasta que el usuario confirme qué quiere tocar. Esta modalidad NO sustituye el protocolo completo de abajo: si el usuario pide auditoría completa o "revisa todo en cada sección", aplica cobertura total de los 31 ejes y la auditoría inversa, nunca una muestra priorizada por riesgo.
 
 **Preparación antes de empezar (solo para la auditoría completa):**
 
@@ -13635,7 +13637,7 @@ Esto no es un paso más del protocolo — es lo que se recorre en la cabeza, en 
 
 ### 36.2 EJE 2 — Scope de funciones entre scripts (codigo-padre.html)
 
-`codigo-padre.html` tiene **5** `<script type="module">` con scope completamente separado (las líneas se desplazan con cada edición del archivo, tratar como aproximadas): Script 1 (2669–8539), Script 2 (8571–13136, etiquetado "Lógica post-carga y funciones auxiliares"), Script 3 (13145–13179, la visibilidad de hijo4, sin comentario de cabecera propio), Script 4 (13233–13328, etiquetado explícitamente "SCRIPT 4: Migración de controladores y diagnóstico GPS" — **no llega hasta el final del archivo**), y un quinto módulo sin numerar (13645–fin) que implementa el panel de logs en pantalla (gesto de 7 toques). Entre los módulos hay además `<script>` clásicos (no-módulo) con su propio scope no-modular: uno entre Script 1 y Script 2 (8541–8564, el respaldo de las imágenes que no cargan), dos entre Script 3 y Script 4 (13182–13195, al volver a la pestaña; 13198–13231, `pagehide`) y dos entre Script 4 y el quinto módulo (13337–13608, el service worker; 13611–13633, el bloqueo de pantalla apagada). Una función definida en Script 2 es **invisible** en Script 1 a menos que esté expuesta via `globalThis.fn = fn` — la misma regla aplica a los 5 módulos entre sí.
+`codigo-padre.html` tiene **5** `<script type="module">` con scope completamente separado (las líneas se desplazan con cada edición del archivo, tratar como aproximadas): Script 1 (2935–8765), Script 2 (8797–13343, etiquetado "Lógica post-carga y funciones auxiliares"), Script 3 (13352–13386, la visibilidad de hijo4, sin comentario de cabecera propio), Script 4 (13438–13533, etiquetado explícitamente "SCRIPT 4: Migración de controladores y diagnóstico GPS" — **no llega hasta el final del archivo**), y un quinto módulo sin numerar (13850–fin) que implementa el panel de logs en pantalla (gesto de 7 toques). Además hay dieciséis `<script>` clásicos (no-módulo) con su propio scope no-modular: once antes de Script 1 (21–2924: entre ellos el recolector de los scripts que no llegan, el aviso con imagen y el vigilante del arranque, `idiomaDeLaInterfaz`, el chat, la galería y la conexión de la carga de los iframes), uno entre Script 1 y Script 2 (8767–8790, el respaldo de las imágenes que no cargan), dos entre Script 3 y Script 4 (13389–13402, al volver a la pestaña; 13405–13436, `pagehide`) y dos entre Script 4 y el quinto módulo (13542–13813, el service worker; 13816–13838, el bloqueo de pantalla apagada). Se miden con `grep -n '<script type="module">'` y la línea de su `</script>`, o con `npm run inventory:conexiones`, que los cuenta igual. Una función definida en Script 2 es **invisible** en Script 1 a menos que esté expuesta via `globalThis.fn = fn` — la misma regla aplica a los 5 módulos entre sí.
 
 1. Para cada función llamada en Script 1 que no está definida en Script 1: verifica que el acceso usa `globalThis.fn(...)`. Una bare call sin `globalThis.` lanza `ReferenceError` en runtime (aunque puede quedar silenciada en un `catch`).
 2. Para cada `globalThis.fn = fn` al final de un script: verifica que `fn` está efectivamente definida en ese mismo script y no viene de otro módulo sin re-exposición explícita.
@@ -13923,6 +13925,9 @@ Para cada sección de `docs/GUIA-COMPLETA.md` que haga afirmaciones concretas so
    - **Código correcto / guía desactualizada** → actualizar guía.
    - **Ambos incorrectos** → investigar.
 4. Áreas prioritarias en cada auditoría: estados de botones, payloads de `postMessage`, radios/umbrales, lista de hijos que reciben cada tipo de mensaje.
+5. **Lo que la guía copia de una herramienta se regenera y se compara**, nunca se da por bueno: las tablas de §37.2-§37.4 (con sus recuentos), el número de tests de cada fila de §18.3 contra `npx playwright test --list` (contar `test(` en el fichero se equivoca con los que se generan en un bucle), y el número de specs del árbol de ficheros contra el disco.
+6. **Las líneas citadas fuera de la forma `L1234`** —la columna «Línea» de §10.21, los «~N» de los módulos del padre (§36.2, la tabla de scripts y `CLAUDE.md`)— se miden de nuevo: `npm run verificar-citas` solo comprueba las `L1234`.
+7. **Cada referencia §N apunta a la sección de su tema**, no solo a una que existe: un renumerado la deja apuntando a otra (el aviso del GPS citado como «§30», que es «Inicialización robusta»). Se comprueban en la guía y en los comentarios del código.
 
 **Por qué hace falta este eje:** validar el código contra sí mismo no basta — hay que cruzar la guía con el código línea a línea. Es fácil que un umbral, un nombre de botón o una lista de destinatarios de un mensaje queden desactualizados en la guía sin que ninguna auditoría de código puro lo detecte, porque el código en sí es internamente consistente.
 
@@ -14114,6 +14119,7 @@ Dónde aparecen dos caminos para una misma decisión:
 | **Pedir datos por red** | Dos módulos con su propio `fetch` contra los mismos endpoints, con garantías distintas (uno reintenta, el otro no; uno tiene timeout, el otro no) |
 | **Apagar o encender un recurso compartido** | Un guard que decide, y además una función explícita que hace lo mismo. Mientras el guard funcione, nadie nota si la función está muerta o rota |
 | **Una función que solo se alcanza a través de un fallo** | Una rama de emergencia que, de paso, hace lo que el camino normal no hace (registrar un frame, rellenar un dato). Mientras el camino normal falla, la función existe; al arreglarlo, desaparece y aflora el fallo que esa rama tapa. Por cada rama de emergencia se listan los efectos que tiene y que el camino normal no tiene |
+| **Un paso común que cada sitio escribe a su manera** | La parte común vive en un solo sitio, pero su último paso lo pone cada llamador como argumento —un `reintentar`, un `alLlegarTarde`, un callback—, y cada uno lo escribe distinto. Uno se equivoca donde los demás no, y solo se ve en el motor donde falla: volver a pedir una imagen poniéndole la misma dirección no la vuelve a pedir en WebKit tras un 404, ni en Chromium y WebKit con la red colgada, y una dirección nueva sí, en los cuatro navegadores (medido). Se buscan los argumentos que los sitios escriben para un mismo propósito y se comparan entre sí |
 
 **Cómo auditarlo:** por cada decisión que el sistema toma, contar cuántos mecanismos pueden resolverla. Si hay dos, preguntar cuál está roto sin que nadie se entere — y comprobarlo desactivando el otro.
 
@@ -14197,6 +14203,14 @@ Es la regla del inventario un nivel más arriba, aplicada al instrumento: un `gr
 
 Cada hallazgo se reporta **con el método pegado** —«medido con», «leído en fichero:línea», «ejecutado»—. Lo que solo esté inferido no sale del borrador: o se termina de comprobar, o se plantea como pregunta, nunca como hallazgo.
 
+#### 27.8 El modelo de una herramienta caduca con el cambio que mueve una responsabilidad
+
+Cada herramienta que mide la aplicación lleva dentro un modelo de ella: quién envía cada mensaje, qué atiende el bus sin handler, qué ficheros forman cada frame, qué tipos aparta. Un cambio que mueve una responsabilidad de sitio —lo que hace cada frame pasa a hacerlo el bus por todos— deja ese modelo atrás, y la herramienta falla en los dos sentidos a la vez: avisa de lo que está bien y calla lo que está mal.
+
+**Los casos que lo fijan.** Con el latido, el «preparado» y la lista de lo que falta en el bus, `verificar-mensajeria` da por «emisión al vacío» `SISTEMA.LO_QUE_FALTA` en todos los frames, y atribuye el apretón de manos a los nietos, que cargan el mismo bus y no lo hacen. `guia-handlers-por-frame`, que no atribuye a cada hijo lo que el bus envía por él, da por sin respaldo las filas que dicen bien que un hijo manda su «preparado»; y si lo que el bus atiende se cuenta como registrado, deja de ver una fila que da a un hijo un handler de latido que no tiene: «registra un handler» y «lo recibe, y lo atiende su bus» son dos afirmaciones distintas.
+
+**Cómo se aplica:** tras un cambio así se ejecutan las herramientas que lo modelan; cada hallazgo nuevo se lee primero como posible error del instrumento; la herramienta se corrige en el mismo trabajo (regla 6 de `CLAUDE.md`), con un control en los dos sentidos —limpia contra la guía actual, y marcando lo que debe marcar contra la copia de un commit anterior (`ESTUDIO_GUIA`)—; y cada lista fija que aparta algo (tipos, ficheros) se vuelve a justificar contra el código actual.
+
 ---
 
 ### 36.28 EJE 28 — Recorrido real de la aplicación con espía de mensajes
@@ -14262,11 +14276,26 @@ Los ejes 1-29 comprueban que el código hace lo que dice y que lo que pinta se v
 
 ---
 
-### 36.31 Checklist de cierre pre-producción
+### 36.31 EJE 31 — Lo que el usuario pide y no llega
 
-El proyecto se desarrolla actualmente en local, sin el flujo de pago implementado, con la producción como objetivo cercano pero no inmediato. Antes de considerar el proyecto listo para ese lanzamiento, los 30 ejes y la auditoría inversa deben cerrarse con este criterio de aceptación — no basta con "auditoría hecha", hace falta "auditoría en verde":
+**La pregunta del eje:** cuando lo que el usuario ha pedido no llega —sin red, con la red colgada o con el servidor contestando un error—, ¿qué ve, puede seguir cuando llega, y lo vuelve a pedir el 🌐🔄? La regla es la de §31.1: con el primer intento fallido, el aviso con su clase y su número; mientras falta, la pantalla quieta, sin un mensaje que no es y sin dejar seguir; y lo que llega más tarde rellena la pantalla o enciende su botón, sin abrir nada solo. Lo que se pide de fondo no enseña nada.
 
-1. **0 hallazgos ❌ CRÍTICO y 0 🕳️ HUÉRFANO sin triar** en los 30 ejes y en la auditoría inversa. Los ⚠️ MEDIO deben estar todos con una decisión explícita (corregido, o aceptado y documentado con motivo).
+1. **El censo sale del código, no de la lista de lo conocido.** `node tools/estudio-caminos/descargas.cjs` enumera cada llamada que pide algo a la red —`fetch`, `import()`, `new Image()`, `.src =`, `setAttribute('src', …)`, `pedirConReintentos`, `pedirJson`, `importarConReintentos` y la API de `js/data-loader.js`— en las páginas y en los `js/`, con su cobertura: dentro de lo que se pasa a `conseguir` (con la cadena de funciones del mismo fichero por la que se llega), de fondo (`deFondo`), o sin clasificar. Lo que está dentro del bus, de las utilidades, de `data-loader` y de `api-client` no es un sitio: lo son sus llamadores. Cada sitio sin clasificar se lee y se clasifica a mano: lo apunta su propio `onerror` (`apuntarFalta`), es el arranque (el vigilante del padre, §2.7c), es un módulo que no hace falta para arrancar y tiene un respaldo ruidoso (§2.7c), es diagnóstico, o es un hueco. Un hueco es un hallazgo: lo que el usuario pide y, si no llega, no lo sabe.
+2. **Cada sitio que pide el usuario, en sus cuatro momentos, medidos:** mientras llega (lo que se ve), con el primer intento fallido (el aviso, con la clase y el número), al rendirse (la pantalla se queda: sin dejar seguir, sin un error en español, sin un «no disponible» de algo que existe) y cuando llega tarde (la pantalla se rellena, o el botón se enciende). Con un 404, con la red colgada y sin red. La red la pone `tests/e2e/helpers/red-controlada.js` (un proxy que ningún motor se salta) o `page.route`; en WebKit, `page.route` no ve los medios, y ahí vale un 404 de verdad con un fichero temporal copiado del repositorio. La conexión cortada no distingue unas formas de otras: el navegador repite la petición él solo.
+3. **El 🌐🔄 vuelve a pedir cada uno, y de la misma forma en todos** (el `reintentar` de cada sitio, o `conseguir`), medida en los cuatro navegadores (EJE 27.1, «un paso común que cada sitio escribe a su manera»). Un spec que lo comprueba deja llegar el fichero cuando los reintentos propios del sitio se han rendido: si llega mientras siguen vivos, el clic compite con ellos y gana el que llega primero.
+4. **Lo que se ve mientras llega, en los doce idiomas** (EJE 9.7): ningún texto fijo en español.
+
+**Por qué existe:** una rendición en silencio no da error, y ningún otro eje la ve: EJE 7 mira los `catch` que no dicen nada, no lo que el usuario tiene delante mientras espera ni si puede seguir cuando llega. Y el censo sale del código porque una carga que no se pide por la lista queda fuera de la regla aunque la pida el usuario: los datos de la aventura que se cargan mientras se lee la normativa (la fase 2, `__cargarDatosAventuraDiferidos`) no pasan por ella.
+
+**Cómo se reporta:** el censo con cada sitio clasificado y el método de cada clasificación; por cada sitio que pide el usuario, sus cuatro momentos, medidos en los cuatro navegadores.
+
+---
+
+### 36.32 Checklist de cierre pre-producción
+
+El proyecto se desarrolla actualmente en local, sin el flujo de pago implementado, con la producción como objetivo cercano pero no inmediato. Antes de considerar el proyecto listo para ese lanzamiento, los 31 ejes y la auditoría inversa deben cerrarse con este criterio de aceptación — no basta con "auditoría hecha", hace falta "auditoría en verde":
+
+1. **0 hallazgos ❌ CRÍTICO y 0 🕳️ HUÉRFANO sin triar** en los 31 ejes y en la auditoría inversa. Los ⚠️ MEDIO deben estar todos con una decisión explícita (corregido, o aceptado y documentado con motivo).
 2. **`npm run lint` sin errores** sobre `js/**/*.js` y `*.html` — incluye la regla `no-console` (todo log pasa por el logger centralizado o tiene su excepción documentada en `eslint.config.js`).
 3. **La tanda de los cuatro navegadores en verde** (chromium, firefox, pixel5 e iphone12), no solo chromium, con `npm run test:e2e:vigilada` (§38.1): los cuatro proyectos corren uno detrás de otro, con el vigía térmico. Una pasada cortada por el vigía, por una hibernación o por una suspensión no cuenta (§38.2): se dice hasta dónde llega cada navegador y se repite lo que falta.
 4. **`npm run verificar-mensajeria` sin huérfanos sin revisar** — todo tipo de `TIPOS_MENSAJE` marcado por la herramienta como sin emisor o sin receptor, todo envío al vacío y todo handler inalcanzable se verifican a mano y se clasifican (huérfano real → se elimina; falso positivo del instrumento → se descarta con motivo).
@@ -14278,14 +14307,16 @@ El proyecto se desarrolla actualmente en local, sin el flujo de pago implementad
 10. **`npm run verificar-esperas` sin esperas nuevas** (EJE 23) — la línea base solo baja. Las marcadas como `VENTANA-OBSERVACION` llevan escrito por qué esperar un tiempo fijo es ahí lo correcto.
 11. **Recorrido real completo** (EJE 28) — todas sus variantes llegan a su final, sin elementos atascados y sin descartes del bus sin explicar.
 12. **Lo que se ve y se toca** (EJE 29) — ningún control que el usuario tenga que pulsar queda tapado a ningún tamaño de pantalla, cada control tiene al menos un spec que lo pulsa con un gesto real de ratón y de dedo, y cada familia de control tiene un solo glifo y una sola fuente de estilo.
-13. **Auditoría inversa hecha** (§36.33) — cada pieza del código con uso real está descrita en la guía, y lo que no tiene uso real se ha quitado del código.
+13. **Auditoría inversa hecha** (§36.34) — cada pieza del código con uso real está descrita en la guía, y lo que no tiene uso real se ha quitado del código.
 14. **Cada decisión del usuario, en toda su familia** (EJE 30) — cada decisión de alcance general tiene enumerados los sitios a los que se aplica, cada uno comprobado, y su spec cae al romperla en cualquiera de ellos.
+15. **Lo que el usuario pide y no llega** (EJE 31) — cada sitio del censo de descargas, clasificado; cada sitio que pide el usuario, con sus cuatro momentos medidos en los cuatro navegadores; y el 🌐🔄 vuelve a pedir cada uno de la misma forma.
+16. **Lo que la guía copia de una herramienta, idéntico a lo que da la herramienta** (EJE 20) — §37.2-§37.4, los tests de cada fila de §18.3 y el número de specs; y `guia-handlers-por-frame`, `guia-fichas-mensaje`, `guia-payloads` y `guia-nombres-citados`, sin candidatos sin leer.
 
-**Por qué hace falta esta lista:** los ejes 1-30 y la auditoría inversa dicen cómo auditar cada aspecto, pero ninguno define cuándo el conjunto completo está "suficientemente limpio" para lanzar. Sin un criterio de cierre explícito, es posible declarar "auditoría completa" con hallazgos ⚠️ o 🕳️ todavía abiertos y perder de vista cuáles quedaron pendientes de una ronda a la siguiente.
+**Por qué hace falta esta lista:** los ejes 1-31 y la auditoría inversa dicen cómo auditar cada aspecto, pero ninguno define cuándo el conjunto completo está "suficientemente limpio" para lanzar. Sin un criterio de cierre explícito, es posible declarar "auditoría completa" con hallazgos ⚠️ o 🕳️ todavía abiertos y perder de vista cuáles quedaron pendientes de una ronda a la siguiente.
 
 ---
 
-### 36.32 Formato del reporte de auditoría
+### 36.33 Formato del reporte de auditoría
 
 Para cada hallazgo, usar exactamente este formato:
 
@@ -14313,7 +14344,7 @@ Fix exacto: el cambio mínimo necesario (código o descripción precisa)
 
 ---
 
-### 36.33 Auditoría inversa: del código a la guía
+### 36.34 Auditoría inversa: del código a la guía
 
 La auditoría recorre la guía y comprueba cada afirmación contra el código (EJE 20). La inversa recorre el código y comprueba que la guía lo cuenta. El objetivo de la guía es que se pueda reproducir la aplicación entera leyéndola: lo que existe en el código con uso real tiene que estar descrito, y lo que no tiene uso real se quita del código, no se documenta.
 
@@ -14321,6 +14352,9 @@ La auditoría recorre la guía y comprueba cada afirmación contra el código (E
 2. **Cada extractor imprime lo que deja sin casar** dentro de su propia entrada (§36.0, fila «Recuento»): sin ese residuo, la lista no se da por completa.
 3. **Por cada pieza, una de tres:** está descrita y lo que dice la guía es cierto; está y la guía no la cuenta, y se escribe; o no tiene uso real (búsqueda desnuda en todo el repositorio, EJE 13) y se quita del código. Un ayudante sencillo también entra: la pregunta no es si es importante, sino si alguien que reproduce la aplicación con la guía lo necesita.
 4. **El sentido contrario lo cubre otra herramienta:** `node tools/estudio-caminos/guia-nombres-citados.cjs` lista los nombres que la guía cita y el código no tiene.
+5. **Las tablas de cada frame, del código a la guía:** cada handler y cada envío reales de cada frame tienen su fila en §7, §8 y §26.12 (`guia-handlers-por-frame`, parte 2), y lo que el bus hace por todos se cuenta una vez (§7, «Lo que atiende el bus»; §26.12).
+6. **El censo de descargas, del código a §31.1:** cada sitio que pide el usuario está en la tabla «Lo que hace cada pantalla mientras le falta lo que pide».
+7. **Las referencias §N de los comentarios del código** apuntan a la sección de su tema (EJE 20, punto 7).
 
 ---
 
