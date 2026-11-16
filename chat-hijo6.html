@@ -367,11 +367,20 @@
     CHAT_ABRIR_ENLACE,
     TRADUCCIONES_RESCATE_BOTON_PEDIR,
   } from './js/traducciones-ui.js';
-  import { enviarSugerencia } from './js/feedback-forms.js';
   import { capaQueSeCierraConAtras } from './js/capa-con-atras.js';
 
   // ── CONFIG ────────────────────────────────────────────────────────────────
   const CONFIG_HIJO = { IFRAME_ID: 'hijo6-chat', COMPONENTE_ID: 'CHAT' };
+
+  // El buzón no hace falta para arrancar (estudio K-53): con import() sin esperar, si js/feedback-forms.js no llega el
+  // asistente arranca igual; el buzón no envía la sugerencia, y la consola lo dice.
+  let enviarSugerencia = async () => {
+    logger.warn('[hijo6] La sugerencia no se envía: js/feedback-forms.js no ha llegado');
+    return false;
+  };
+  import('./js/feedback-forms.js')
+    .then((modulo) => { enviarSugerencia = modulo.enviarSugerencia; })
+    .catch((e) => logger.error('[hijo6] No se pudo cargar js/feedback-forms.js: el buzón no enviará las sugerencias', e));
   globalThis.CONFIG_HIJO = CONFIG_HIJO;
 
   // ==================== MENSAJERÍA ====================

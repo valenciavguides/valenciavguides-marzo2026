@@ -2656,12 +2656,15 @@
     // deduce leyendo este fichero— y por pedirCodigoDev, la ventana del código de desarrollador.
     import { pedirCodigoDev } from './js/utils.js';
     import { TRADUCCIONES_DESPEDIDA, TRADUCCIONES_ACCESO_ERRONEO, TEXTOS_VALORACION, TRADUCCIONES_REANUDACION } from './js/traducciones-ui.js';
-    import { enviarValoracion } from './js/feedback-forms.js';
+    // La valoración no hace falta para arrancar (estudio K-53): con import() sin esperar, si js/feedback-forms.js no llega la
+    // selección arranca igual, sin enviar la valoración (quien la envía mira que la función exista), y la consola lo dice.
+    import('./js/feedback-forms.js')
+      .then((modulo) => { globalThis.enviarValoracion = modulo.enviarValoracion; })
+      .catch((e) => logger.error('[SELECCION] No se pudo cargar js/feedback-forms.js: la valoración no se enviará', e));
     globalThis.TRADUCCIONES_DESPEDIDA = TRADUCCIONES_DESPEDIDA;
     globalThis.TRADUCCIONES_ACCESO_ERRONEO = TRADUCCIONES_ACCESO_ERRONEO;
     globalThis.TEXTOS_VALORACION = TEXTOS_VALORACION;
     globalThis.TRADUCCIONES_REANUDACION = TRADUCCIONES_REANUDACION;
-    globalThis.enviarValoracion = enviarValoracion;
 
     // ==================== MENSAJERÍA ====================
     // Este frame habla por el mismo bus que el padre y que todos los demás: un solo camino, con

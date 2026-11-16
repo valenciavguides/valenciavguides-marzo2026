@@ -525,7 +525,6 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff;font-family:-ap
   import { TIPOS_MENSAJE } from './js/constants.js';
   import { LANG_ARCHIVO_PARRAFOS } from './js/data-loader.js';
   import { pedirJson, lanzarFuegosArtificiales } from './js/utils.js';
-  import { reproducirVideoConBuffer } from './js/video-playback-utils.js';
   import logger from './js/logger.js';
   // Los textos de Jaime: la copia pública del idioma (publico/textos/<idioma>/jaime.json, la hace tools/build-demo.js), por
   // pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga. El <script> clásico de abajo corre
@@ -540,7 +539,15 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff;font-family:-ap
     return (await pedirJson(`publico/textos/${carpeta}/jaime.json`)).escenas;
   })().catch((error) => { logger.error('[video-intro] Sin los textos de Jaime:', error?.message); return null; });
   void _pedidoTextosJaime.then((escenas) => globalThis.__entregarTextosJaime(escenas));
-  globalThis.reproducirVideoConBuffer = reproducirVideoConBuffer;
+  // La espera del vídeo no hace falta para arrancar (estudio K-53): con import() sin esperar, si js/video-playback-utils.js
+  // no llega el vídeo arranca igual, sin esperar a que cargue, y la consola lo dice.
+  globalThis.reproducirVideoConBuffer = (video) => {
+    logger.warn('[video-intro] El vídeo arranca sin esperar a que cargue: js/video-playback-utils.js no ha llegado');
+    return video?.play?.()?.catch?.(() => {});
+  };
+  import('./js/video-playback-utils.js')
+    .then((modulo) => { globalThis.reproducirVideoConBuffer = modulo.reproducirVideoConBuffer; })
+    .catch((e) => logger.error('[video-intro] No se pudo cargar js/video-playback-utils.js: el vídeo arrancará sin esperar a que cargue', e));
   globalThis.lanzarFuegosArtificiales = lanzarFuegosArtificiales;
   // El `<script>` clasico de abajo no puede leer los
   // bindings de este modulo, asi que lo que necesita viaja por globalThis. Sus dos
