@@ -2426,29 +2426,51 @@
       // El truco acertaba con las cinco aventuras numeradas, y por eso nadie lo vio: exige
       // que toda aventura lleve un número en el nombre Y que ese número pegado a la
       // plantilla dé el nombre exacto del fichero. La tabla no exige ninguna de las dos.
-      let rutaMapa = null;
+      // La tabla y la imagen se piden como lo que pide el usuario (§31.1): con el primer intento fallido sale el aviso de
+      // lo que no llega del padre, y si no llegan la pantalla se queda en P7, sin saltarse el mapa. La ventana se abre con la
+      // pulsación siguiente, cuando ya han llegado, como las demás ventanas.
+      let tabla;
       try {
-        const { importarConReintentos } = await import('./js/utils.js');
-        const { MAPAS_VINTAGE } = await importarConReintentos('./js/mapa-vintage-aventuras.js');
-        // La tabla nombra el original (del backend); la demo enseña su copia pública, con el mismo nombre en
-        // publico/imagenes/mapas-vintage/ (la hace tools/build-demo.js).
-        const original = MAPAS_VINTAGE[aventura] || null;
-        rutaMapa = original ? `publico/imagenes/mapas-vintage/${original.split('/').pop()}` : null;
+        tabla = await _conseguir('P7-mapas', async () => (await import('./js/utils.js')).importarConReintentos('./js/mapa-vintage-aventuras.js'));
       } catch (error) {
-        _log.error('[SELECCION] No se pudo cargar la tabla de mapas vintage:', error?.message);
+        _log.error('[SELECCION] La tabla de los mapas antiguos no ha llegado: P7 espera, y se vuelve a pedir:', error?.message || error);
+        return;
       }
+      // La tabla nombra el original (del backend); la demo enseña su copia pública, con el mismo nombre en
+      // publico/imagenes/mapas-vintage/ (la hace tools/build-demo.js).
+      const original = tabla.MAPAS_VINTAGE?.[aventura] || null;
+      const rutaMapa = original ? `publico/imagenes/mapas-vintage/${original.split('/').pop()}` : null;
       if (!rutaMapa) {
         // Una aventura sin mapa no enseña el de otra: se sigue adelante, como al cerrarlo.
         _log.warn('[SELECCION] No hay mapa vintage para', aventura, '— se continúa sin mostrarlo');
         void mostrar(8);
         return;
       }
-
-      img.src = rutaMapa;
+      if (!(await _imagenDelMapa(img, rutaMapa))) return;
       globalThis.configurarZoomMapaVintage?.(document.getElementById('mapa-vintage-wrapper'), img);
       overlay.style.display = 'flex';
       _avisarRotacion(true);
       _log.info('[SELECCION] Mapa vintage mostrado:', rutaMapa);
+    }
+
+    /**
+     * La imagen del mapa antiguo de P7: true cuando ha llegado. Si no llega, va a lo que falta con el número de su respuesta
+     * (errorDeUnFichero), el 🌐🔄 la vuelve a pedir con una dirección nueva (volverAPedir) y, al llegar, sale de la lista.
+     * Ya cargada con esa dirección, no se vuelve a pedir: WebKit no repite el `load` de un <img> al que se le pone la
+     * dirección que ya tiene.
+     */
+    function _imagenDelMapa(img, ruta) {
+      return new Promise((resolve) => {
+        img.onload = () => { globalThis.mensajeria.quitarFalta('P7-mapa'); resolve(true); };
+        img.onerror = async () => {
+          const { errorDeUnFichero, volverAPedir } = await import('./js/utils.js');
+          const error = await errorDeUnFichero(ruta);
+          globalThis.mensajeria.apuntarFalta('P7-mapa', { reintentar: () => volverAPedir(img, ruta), error });
+          resolve(false);
+        };
+        if (img.complete && img.naturalWidth > 0 && img.src === new URL(ruta, location.href).href) { img.onload(); return; }
+        img.src = ruta;
+      });
     }
 
     /**

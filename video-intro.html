@@ -628,6 +628,29 @@ const G = {
 };
 const VIDEO_INTRO_SRC = 'publico/videos/video_intro_ejemplo.mp4';
 
+/**
+ * El clip de sceneVid (en `url`) que no llega va a lo que falta (guía §31.1), como el vídeo de la ventana del padre: con su
+ * primer `error` —o ya, si la precarga falló antes de llegar a la escena—, con el número de su respuesta
+ * (errorDeUnFichero); sale al llegar sus primeros datos y al salir de la escena (lo que devuelve). El 🌐🔄 lo vuelve a
+ * pedir con una dirección nueva (volverAPedir). La escena no se queda esperando al clip: el botón de seguir funciona igual.
+ */
+function _vigilarClipDeJaime(vid, url) {
+  const ID = 'clip-jaime';
+  const falta = () => vid.isConnected && vid.readyState < vid.HAVE_CURRENT_DATA;
+  const apuntar = async () => {
+    if (!falta()) return;
+    const { errorDeUnFichero, volverAPedir } = await import('./js/utils.js');
+    const error = await errorDeUnFichero(url);
+    if (!falta()) return;
+    globalThis.mensajeria?.apuntarFalta?.(ID, { reintentar: () => { if (vid.isConnected) volverAPedir(vid, url); }, error });
+  };
+  const quitar = () => globalThis.mensajeria?.quitarFalta?.(ID);
+  vid.addEventListener('error', apuntar);
+  vid.addEventListener('loadeddata', quitar);
+  if (vid.error) void apuntar();
+  return () => { vid.removeEventListener('error', apuntar); vid.removeEventListener('loadeddata', quitar); quitar(); };
+}
+
 const B = {
   b1:   AI+'H2-fotomapa-moderno.png',
   b2:   AI+'H2-fotomapa-vintage.png',
@@ -1453,6 +1476,7 @@ async function sceneVid(){
     _vid.src = VIDEO_INTRO_SRC;
     _vidSlot.replaceWith(_vid);
   }
+  const _dejarDeVigilarClip = _vid ? _vigilarClipDeJaime(_vid, VIDEO_INTRO_SRC) : () => {};
   const _vidLoading = document.getElementById('vid-loading');
   if (_vid) {
     // reproducirVideoConBuffer (js/video-playback-utils.js, expuesta en globalThis
@@ -1468,6 +1492,7 @@ async function sceneVid(){
   } else {
     clearOv();
   }
+  _dejarDeVigilarClip();
   hideBubble();
   Knight.hide();
 }

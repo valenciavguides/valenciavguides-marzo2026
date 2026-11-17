@@ -2399,7 +2399,7 @@ El spinner es el contenido inicial del elemento, y cada función de carga lo vue
 
 | ID | Cuándo aparece | Elementos clave | Cómo se cierra |
 |----|----------------|-----------------|----------------|
-| `#mapa-vintage-overlay` | Al seleccionar aventura en P7 | `#mapa-vintage-img` (imagen del recorrido, con el zoom de `js/mapa-vintage-zoom.js`: pellizco, rueda y doble clic, sin botones) + la ✗ arriba a la derecha, a 12 px de las esquinas del marco (naranja con borde verde, como la ✗ común), las dos dentro de `#mapa-vintage-wrapper`. La capa lleva `z-index: 2147483647`, el mismo que FREE DEMO, y va después de todas las pantallas en el documento: a igual z-index se pinta encima lo que va después, así que la capa tapa FREE DEMO y MODO DEV/CASA (99999, ver §24) mientras está abierta, y la ✗ queda libre | Clic o toque en la ✗ → `cerrarMapaVintage()` (definida en `En-busca-del-tesoro.html`, que es donde vive este overlay) → P8; los dos carteles se vuelven a ver |
+| `#mapa-vintage-overlay` | Al seleccionar aventura en P7, cuando han llegado la tabla de los mapas y la imagen: si no, P7 se queda, sin saltar a P8, con el aviso de lo que no llega, y la ventana se abre con la pulsación siguiente (§31.1; spec 202) | `#mapa-vintage-img` (imagen del recorrido, con el zoom de `js/mapa-vintage-zoom.js`: pellizco, rueda y doble clic, sin botones) + la ✗ arriba a la derecha, a 12 px de las esquinas del marco (naranja con borde verde, como la ✗ común), las dos dentro de `#mapa-vintage-wrapper`. La capa lleva `z-index: 2147483647`, el mismo que FREE DEMO, y va después de todas las pantallas en el documento: a igual z-index se pinta encima lo que va después, así que la capa tapa FREE DEMO y MODO DEV/CASA (99999, ver §24) mientras está abierta, y la ✗ queda libre | Clic o toque en la ✗ → `cerrarMapaVintage()` (definida en `En-busca-del-tesoro.html`, que es donde vive este overlay) → P8; los dos carteles se vuelven a ver |
 | `#audio-warning-overlay` | Al confirmar en P9 una aventura que no tiene ningún audio en el idioma elegido (`tieneAudio` de `publico/audios/<idioma>/audios.json`) | `#audio-warning-text` + `#audio-warning-yes` (verde) / `#audio-warning-no` (rojo) | Click yes (continúa sin audio) / no (`rechazarSinAudio()` → `volverAElegirIdioma()`: `SELECCION.REINICIAR` al padre y P2) |
 | `#overlay-carga-aventura` | Al pulsar el botón de P17 (`iniciarAventura()`, arranque de aventura) | Logo giratorio (`animation: spin 7s linear infinite`) + `#carga-progreso-barra` + `#carga-progreso-porcentaje` + `#carga-progreso-frase` (frase rotativa, mismo banco que `#loading-overlay` del padre, ver "Frases aleatorias durante la espera") | Se oculta automáticamente cuando el padre confirma carga completa |
 
@@ -4980,7 +4980,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-5375dc70e7b1'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-8d80a60b7a92'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8172,6 +8172,8 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `199-una-imagen-que-no-llega-deja-un-solo-hueco.spec.js` | 2 | Una imagen que no llega deja un solo hueco en todo el padre (§25.18): una imagen sin dueño que da 404, el hueco transparente con su marca `img-fallback` (HU-1); la escalera de la galería, al rendirse, el mismo hueco con la misma marca (HU-2); ninguna guarda su dirección en un atributo |
 | `200-el-buzon-no-da-las-gracias-si-la-sugerencia-no-sale.spec.js` | 3 | El buzón del asistente no da las gracias si la sugerencia no sale (§7.7, §31.1): sin conexión, el texto se queda, sin gracias, la sugerencia entra en la lista de lo que falta con el aviso de «sin internet», y al volver la red se envía sola, el cuadro se vacía y salen las gracias (BZ-1); con el formulario sin contestar, el aviso, y el 🌐🔄 la envía (BZ-2); con red, sale a la primera (BZ-3). `sendBeacon` va de mentira en todos los marcos: ninguna prueba manda nada al formulario de verdad |
 | `201-la-version-cuenta-todo-lo-que-guarda-la-precarga.spec.js` | 2 | `CACHE_VERSION` cuenta todo lo que guarda la precarga (§21.1): cada fichero de `APP_SHELL`, leída entera, es del shell o de lo que la precarga guarda y no es código (CV-1); los bytes de una imagen de la precarga entran en la versión: con otros, el valor sale otro, y con los mismos, el mismo (CV-2) |
+| `202-el-mapa-antiguo-de-p7-espera-lo-suyo.spec.js` | 3 | El mapa antiguo de P7 espera lo suyo (§7.1, §31.1): con la imagen cortada, la ventana no se abre, P7 se queda y la imagen está en lo que falta con el aviso; el 🌐🔄 la trae y no abre la ventana, que se abre al elegir otra vez (MA-1); con la tabla de los mapas cortada, P7 se queda, sin saltar a P8, y con la tabla, al elegir otra vez, se abre (MA-2); con todo llegando, se abre con su imagen (MA-3) |
+| `203-el-clip-de-jaime-que-no-llega.spec.js` | 3 | El clip del vídeo de introducción que no llega sale en el aviso (§31.1, §35): con un 404 de verdad (en WebKit, `page.route` no ve la descarga de un `<video>`), el clip vigilado entra en lo que falta, y con el fichero en su sitio el 🌐🔄 lo trae (CJ-1); si ya ha fallado cuando se empieza a vigilar, entra enseguida y sale al dejar de vigilarlo (CJ-2); la escena del dron lo vigila y deja de vigilarlo al salir (CJ-3) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8705,7 +8707,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 194 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 196 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9222,7 +9224,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-5375dc70e7b1';
+const CACHE_VERSION = 'v-8d80a60b7a92';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12650,7 +12652,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-5375dc70e7b1';
+const CACHE_VERSION = 'v-8d80a60b7a92';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -12747,6 +12749,8 @@ Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación
 | Las ventanas de texto del asistente (§7.7) | la ventana no se abre | se abre con la pulsación siguiente |
 | Los textos de Jaime (el vídeo de introducción) | el vídeo no empieza | el vídeo empieza |
 | La imagen del puzzle (§7.8) | el puzzle no se monta, sin texto de error | el puzzle |
+| El mapa antiguo de P7, su tabla y su imagen (§7.1) | la ventana no se abre y P7 se queda, sin saltar a P8 | la ventana se abre con la pulsación siguiente |
+| El clip del vídeo de introducción (`sceneVid`, §35) | el reproductor, con los reintentos de `reproducirVideoConBuffer`; se puede seguir sin él | el clip |
 | La sugerencia del buzón del asistente (§7.7) | el texto se queda en el cuadro, sin agradecimiento | sale sola; el cuadro se vacía y sale el agradecimiento |
 
 **Qué sigue funcionando:**
@@ -12759,7 +12763,7 @@ Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación
 
 **Qué queda esperando:** lo que aún no se ha descargado (un audio, una foto, un texto, un reto que no se ha pedido antes) y cualquier llamada a la API del backend. Un audio que no llega no deja la parada bloqueada: hijo3 reintenta y, si se rinde, el padre ofrece saltarlo (§31.7, §25.5f).
 
-**Estado de implementación:** ✅ implementado. Lo fijan los specs 191 (el mecanismo), 192 (el reto), 193 (el audio), 194 (la foto, el vídeo y el texto de la ventana de la imagen), 195 (la selección), 196 (el asistente, el vídeo de introducción y el puzzle) y 200 (el buzón), y RC-6 del 80 (el evento `offline` y la recarga de un hijo no lo enseñan).
+**Estado de implementación:** ✅ implementado. Lo fijan los specs 191 (el mecanismo), 192 (el reto), 193 (el audio), 194 (la foto, el vídeo y el texto de la ventana de la imagen), 195 (la selección), 196 (el asistente, el vídeo de introducción y el puzzle), 200 (el buzón), 202 (el mapa antiguo de P7) y 203 (el clip del vídeo de introducción), y RC-6 del 80 (el evento `offline` y la recarga de un hijo no lo enseñan).
 
 ---
 
@@ -13565,7 +13569,7 @@ Cada cambio de escena se ve como una hoja de papel real girando sobre sí misma,
 - `showBubble(idx)` debe llamarse desde el `<script>` clásico, no desde el módulo ES, porque `_textosJaime` y `$` son locales al clásico.
 - `scene2` gestiona GPS/internet (el nombre no lo sugiere) y ocupa la posición 2 del array `run()`, consistente con el orden de display.
 - `sceneVid` **no** tiene atributo `loop`: por especificación, con `loop` el evento `ended` nunca se dispara, lo que dejaría `waitForVideoEnd()` muerto y la única salida real dependiendo de tocar la banda inferior. El vídeo dura 17,6 s reales; la escena avanza cuando termina (`ended`) o el usuario pulsa el botón siguiente (`waitForNextBtn`) — lo que ocurra primero (`Promise.race`). Si el usuario quiere volver a verlo, usa los controles nativos del `<video>`.
-- `sceneVid` usa `reproducirVideoConBuffer()` (`js/video-playback-utils.js`, ver §15) para arrancar la reproducción, sobre un `<video>` que no se crea en esta escena: `run()` lo precarga oculto desde el arranque de la intro (`globalThis._vidPreload`, ver §15) y `sceneVid` lo reutiliza moviéndolo a un hueco (`#vid-slot`) dentro de su overlay — para cuando el usuario llega aquí (escena 10 de 20) suele estar ya bufferizado del todo. Spinner (`#vid-loading`) visible mientras `reproducirVideoConBuffer()` resuelve (evento `canplaythrough`, `error` tras agotar reintentos, o timeout de 15s); al resolver se oculta el spinner y se muestra el vídeo ya reproduciéndose. Mismo helper que usa `mostrarVideoOverlay()` en `codigo-padre.html` — no hay descarga completa previa (blob), el mecanismo escala igual a vídeos de segundos que de minutos.
+- `sceneVid` usa `reproducirVideoConBuffer()` (`js/video-playback-utils.js`, ver §15) para arrancar la reproducción, sobre un `<video>` que no se crea en esta escena: `run()` lo precarga oculto desde el arranque de la intro (`globalThis._vidPreload`, ver §15) y `sceneVid` lo reutiliza moviéndolo a un hueco (`#vid-slot`) dentro de su overlay — para cuando el usuario llega aquí (escena 10 de 20) suele estar ya bufferizado del todo. Spinner (`#vid-loading`) visible mientras `reproducirVideoConBuffer()` resuelve (evento `canplaythrough`, `error` tras agotar reintentos, o timeout de 15s); al resolver se oculta el spinner y se muestra el vídeo ya reproduciéndose. Mismo helper que usa `mostrarVideoOverlay()` en `codigo-padre.html` — no hay descarga completa previa (blob), el mecanismo escala igual a vídeos de segundos que de minutos. El clip que no llega va a lo que falta, como el vídeo de la ventana del padre (`_vigilarClipDeJaime(vid, url)`, §31.1): con su primer `error` —o al entrar en la escena, si la precarga ya ha fallado—, con el número de su respuesta; el 🌐🔄 lo vuelve a pedir con una dirección nueva, y sale de la lista al llegar sus primeros datos o al salir de la escena. La escena no lo espera: el botón de seguir funciona igual (spec 203).
 - `#btn-skip` tiene dos niveles de activación: existe en DOM desde el inicio (`opacity:0.3 grayscale`) y pasa a `.on` (`opacity:1 sin filtro, pointer-events:auto`) solo al terminar la escena 4 (mapa vintage). Al pulsarlo, muestra `#end-btns` en lugar de llamar a `_continuarVideo()` directamente.
 - Los globos de `#end-btns` (rojo ↺ y verde ›) no tienen etiqueta de texto debajo — el área `.end-col` solo contiene el botón.
 
