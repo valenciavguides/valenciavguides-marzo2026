@@ -323,14 +323,18 @@ test.describe('BSA-E — audio-hijo3.html: reintentos de stalled/waiting/error',
     expect(llamadas).toBeGreaterThanOrEqual(1);
   });
 
-  test('E-2. error nativo reintenta recargar con backoff hasta MAX_REINTENTOS_AUDIO (2) antes de dejar de reintentar', async ({ page }) => {
+  test('E-2. error nativo vuelve a pedir el audio con backoff hasta MAX_REINTENTOS_AUDIO (2), cada vez con una dirección nueva', async ({ page }) => {
     await page.goto('/audio-hijo3.html');
     await page.waitForLoadState('domcontentloaded');
 
     const resultado = await page.evaluate(async () => {
       const audioPlayer = document.getElementById('audioPlayer');
-      let loadCount = 0;
-      audioPlayer.load = () => { loadCount++; };
+      // Vuelve a pedirlo con volverAPedir (js/utils.js): una dirección nueva en `src`. Se cuentan las que pone, con un
+      // audio que dice tener su fichero y que no lo descarga de verdad (el `error` lo dispara el test).
+      const FICHERO = new URL('/audios-aventuras/zz-spec44.mp3', location.href).href;
+      const pedidas = [];
+      Object.defineProperty(audioPlayer, 'currentSrc', { get: () => '', configurable: true });
+      Object.defineProperty(audioPlayer, 'src', { get: () => FICHERO, set: (v) => { pedidas.push(v); }, configurable: true });
       audioPlayer.play = () => Promise.resolve();
 
       audioPlayer.dispatchEvent(new Event('error'));
@@ -339,9 +343,15 @@ test.describe('BSA-E — audio-hijo3.html: reintentos de stalled/waiting/error',
       await new Promise((r) => setTimeout(r, 1300));  // backoff 2º reintento: 1200ms
       audioPlayer.dispatchEvent(new Event('error'));  // debe agotar: sin 3er reintento
       await new Promise((r) => setTimeout(r, 300));
-      return { loadCount };
+      return { pedidas };
     });
-    expect(resultado.loadCount, 'debe reintentar exactamente 2 veces (MAX_REINTENTOS_AUDIO)').toBe(2);
+    expect(resultado.pedidas.length, 'debe volver a pedirlo exactamente 2 veces (MAX_REINTENTOS_AUDIO)').toBe(2);
+    for (const d of resultado.pedidas) {
+      const u = new URL(d);
+      expect(u.pathname, 'el mismo fichero').toBe('/audios-aventuras/zz-spec44.mp3');
+      expect(u.searchParams.getAll('_v').length, 'con una dirección nueva').toBe(1);
+    }
+    expect(new Set(resultado.pedidas).size, 'cada vez, otra dirección').toBe(2);
   });
 
   test('E-3. stalled/waiting consecutivos sin recuperar superan el límite y se registra el aviso', async ({ page }) => {

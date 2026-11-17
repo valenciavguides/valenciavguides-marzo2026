@@ -1934,8 +1934,8 @@
         //                     de spinner; con Cache First en el SW la mayoría son instantáneas.
         //   2. AVISO        — aparece el spinner Y SE REINTENTA. El spinner no es un cartel
         //                     decorativo: mientras se ve, hay un reintento real en curso. Cada
-        //                     reintento reasigna src con un parámetro distinto para forzar
-        //                     petición nueva (equivalente a video.load(), que un <img> no tiene).
+        //                     reintento vuelve a pedir la foto con una dirección nueva (volverAPedir,
+        //                     js/utils.js), la forma única de la app de volver a pedir un fichero.
         //   3. RENDIRSE     — tras MAX reintentos se deja de intentar y se revela lo que haya.
         //
         // La foto que no llega entra en la lista de lo que falta (guía §31.1) con su primer fallo —el `error` del primer
@@ -2024,9 +2024,9 @@
                     intentos++;
                     if (wrapper) wrapper.classList.add('cargando');
                     (globalThis.logger || console).debug(`[PADRE][IMAGEN] Espera larga, reintento ${intentos}/${ESPERA_IMAGEN_MAX_REINTENTOS}: ${url}`);
-                    // Cache-busting propio del reintento: sin él el navegador puede devolver
-                    // la misma petición fallida en curso en vez de abrir una nueva.
-                    img.src = `${url}${url.includes('?') ? '&' : '?'}_vvr=${intentos}`;
+                    // Con una dirección nueva (volverAPedir): con la misma, el navegador puede devolver la petición
+                    // fallida en curso en vez de abrir otra, y WebKit no vuelve a pedir un <img> que dio error.
+                    globalThis.volverAPedir(img, url);
                     programarSiguienteEscalon();
                 }, ESPERA_IMAGEN_GRACIA_MS);
             };
@@ -2054,7 +2054,10 @@
                 (globalThis.logger || console).debug(`[PADRE][IMAGEN] Fallo de carga (intento ${intentos}/${ESPERA_IMAGEN_MAX_REINTENTOS}): ${url}`);
                 if (intentos === 0) void apuntar();
             };
-            img.src = url;
+            // La foto que ya está en lo que falta (el 🌐🔄, la vuelta de la red, los reintentos lentos) se vuelve a pedir con
+            // una dirección nueva: con la misma, WebKit no la vuelve a pedir. Una foto nueva, con la suya.
+            if (apuntada) globalThis.volverAPedir(img, url);
+            else img.src = url;
             programarSiguienteEscalon();
         }
 
@@ -2161,7 +2164,7 @@
                 const error = await (await import('./js/utils.js')).errorDeUnFichero(urlVideo);
                 if (!video.isConnected || video.readyState >= video.HAVE_CURRENT_DATA) return;
                 _videoQueFalta = `video:${urlVideo}`;
-                globalThis.mensajeria?.apuntarFalta?.(_videoQueFalta, { reintentar: () => { if (video.isConnected) video.load(); }, error });
+                globalThis.mensajeria?.apuntarFalta?.(_videoQueFalta, { reintentar: () => { if (video.isConnected) globalThis.volverAPedir(video, urlVideo); }, error });
             } finally {
                 _apuntandoVideo = false;
             }
@@ -2204,7 +2207,7 @@
 
             // Si _precargarVideoParada (ver _hdl_NAVEGACION_CAMBIO_PARADA) ya dejó
             // este mismo vídeo cargándose de fondo, reutilizar ese buffer en vez de
-            // reiniciar la descarga con video.load() — y devolver la prioridad a
+            // volver a pedirlo — y devolver la prioridad a
             // normal ahora que el usuario lo está pidiendo de verdad, no solo precargando.
             // Una precarga que falló no se reutiliza: se vuelve a pedir.
             const urlAbsoluta = new URL(urlVideo, globalThis.location.href).href;
@@ -2212,7 +2215,7 @@
                 video.setAttribute('fetchpriority', 'auto');
             } else if (video.src === urlAbsoluta) {
                 video.setAttribute('fetchpriority', 'auto');
-                video.load();
+                globalThis.volverAPedir(video, urlVideo);
             } else {
                 video.src = urlVideo;
             }
@@ -2984,11 +2987,12 @@
             (globalThis.logger || console).debug(`[LOADING] ${message}${details ? ' - ' + details : ''}`);
         };
 
-        import { resolverIdsParada, calcularDistancia, debounce, retryUntilAvailable, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes } from './js/utils.js';
+        import { resolverIdsParada, calcularDistancia, debounce, retryUntilAvailable, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir } from './js/utils.js';
         globalThis.resolverIdsParada = resolverIdsParada;
         globalThis.retryUntilAvailable = retryUntilAvailable;
-        // La galería de imágenes vive en un script clásico, que no puede importar: la toma de aquí.
+        // La galería de imágenes y la ventana del vídeo viven en un script clásico, que no puede importar: las toman de aquí.
         globalThis.escaparHTML = escaparHTML;
+        globalThis.volverAPedir = volverAPedir;
         import { DATOS_PADRE } from './js/aventuras-ID-padre.js';
         // DATOS_PADRE is now imported from module
         import { limpiarDatosAventura, verificarTimeoutAventura, armarRedDeSeguridad } from './js/reciclaje-digital.js';
@@ -10600,7 +10604,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // hace con el vídeo del tramo siguiente, y misma prioridad baja para no competir con
         // el audio, que sí corre prisa en ese momento.
         //
-        // Las imágenes de aventura las sirve el SW con Cache First + LRU (100 entradas, ver
+        // Las imágenes de aventura las sirve el SW con Cache First (100 entradas como mucho, ver
         // sw.js), así que esto solo cuesta la primera vez que se ve cada una; después la
         // petición ni sale a la red. No se guarda el objeto Image: basta con que la respuesta
         // entre en la caché del SW.

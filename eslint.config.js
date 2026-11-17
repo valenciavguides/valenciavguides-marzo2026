@@ -296,6 +296,20 @@ module.exports = [
     },
   },
 
+  // ── Volver a pedir un fichero, de una sola forma ───────────────────────────
+  // Un <img>, un <audio> o un <video> que vuelve a pedir su fichero lo hace con volverAPedir (js/utils.js): con una
+  // dirección nueva, la forma que lo vuelve a pedir en los cuatro navegadores. `.load()` repite la misma dirección.
+  // Ver CLAUDE.md, convenciones.
+  {
+    files: ["js/**/*.js", "*.html"],
+    ignores: ["js/utils.js", "js/vendor/**", "js/server.js"],
+    rules: {
+      "no-restricted-syntax": ["error",
+        { selector: "CallExpression[callee.property.name='load'][arguments.length=0]", message: "Para volver a pedir un fichero, volverAPedir (js/utils.js)." },
+      ],
+    },
+  },
+
   // ── Ignorar carpetas generadas ────────────────────────────────────────────
   {
     ignores: [

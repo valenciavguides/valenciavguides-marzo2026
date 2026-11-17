@@ -407,7 +407,7 @@
     // Importado por su efecto: al cargarse instala la captura de `error` y `unhandledrejection`
     // de este frame. El bus ya lo arrastra, pero de ahí no se deduce leyendo este fichero.
     import './js/utils.js';
-    import { resolverIdsParada, ocultarInterfazHastaConfirmar, errorDeUnFichero } from './js/utils.js';
+    import { resolverIdsParada, ocultarInterfazHastaConfirmar, errorDeUnFichero, volverAPedir } from './js/utils.js';
     import { TIPOS_MENSAJE, MODOS } from './js/constants.js';
     import logger from './js/logger.js';
     // Publica el logger en el globalThis de ESTE iframe. Cada iframe tiene el suyo, y el
@@ -493,7 +493,7 @@
         if (!audioPlayer.src) return;
         _erroresAudioConsecutivos = 0;
         _stallsConsecutivos = 0;
-        audioPlayer.load();
+        volverAPedir(audioPlayer);
     }
 
     /** Saca el audio de lo que falta; true si estaba. */
@@ -1036,9 +1036,9 @@
         if (_erroresAudioConsecutivos === 0) void _apuntarAudioQueFalta(() => audioPlayer.readyState < audioPlayer.HAVE_METADATA);
         // Fallo real de carga (fallo puntual del servidor para este fichero, corte de
         // cobertura móvil): un fallo aislado no debe avisar al padre a la primera —
-        // reintentar recargando el mismo src con backoff, igual que
+        // reintentar pidiéndolo otra vez (volverAPedir, js/utils.js) con backoff, igual que
         // reproducirVideoConBuffer() hace para vídeo (js/video-playback-utils.js). El
-        // listener no es {once:true} a propósito: cada audioPlayer.load() de reintento
+        // listener no es {once:true} a propósito: cada vuelta a pedirlo del reintento
         // puede volver a disparar 'error', y hace falta seguir escuchando para
         // reintentar de nuevo hasta agotar MAX_REINTENTOS_AUDIO.
         if (_erroresAudioConsecutivos < MAX_REINTENTOS_AUDIO) {
@@ -1046,7 +1046,7 @@
             const intento = _erroresAudioConsecutivos;
             logger.warn(`[hijo3] Error de audio, reintento ${intento}/${MAX_REINTENTOS_AUDIO}: ${audioPlayer.currentSrc || audioPlayer.src}`);
             setTimeout(() => {
-                audioPlayer.load();
+                volverAPedir(audioPlayer);
                 if (_sonabaAlFallar) audioPlayer.play().catch(() => {});
             }, 600 * intento);
             return;

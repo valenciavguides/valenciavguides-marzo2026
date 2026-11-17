@@ -9,7 +9,7 @@
  * red puntuales.
  *
  * Si la carga falla del todo (evento `error` — corte de cobertura móvil,
- * timeout de red), reintenta recargar el mismo `src` hasta `maxReintentos`
+ * timeout de red), vuelve a pedirlo (volverAPedir) hasta `maxReintentos`
  * veces con backoff simple, en vez de dejar el vídeo roto para siempre. Cada
  * intento de recuperación (rechazo de `.play()`, error final tras agotar
  * reintentos) se registra vía `logger` para poder diagnosticar fallos reales
@@ -20,6 +20,8 @@
  * descargar el archivo entero antes de reproducir, lo cual no escala a
  * vídeos largos).
  */
+import { volverAPedir } from './utils.js';
+
 // Handlers de recuperación de micro-cortes, definidos una sola vez a nivel de
 // módulo (no dentro de reproducirVideoConBuffer): addEventListener con la MISMA
 // referencia de función es un no-op la segunda vez (deduplica según
@@ -97,7 +99,7 @@ export function reproducirVideoConBuffer(videoEl, { timeoutMs = 15000, maxReinte
 
         // Fallo real de carga (404, corte de red, formato no soportado): un corte
         // momentáneo de cobertura en móvil es habitual y no debe dejar el vídeo
-        // roto para siempre — reintentar recargando el mismo src (con backoff)
+        // roto para siempre — volver a pedirlo (volverAPedir, con backoff)
         // antes de rendirse. Tras agotar los reintentos, arrancar igualmente
         // (mismo comportamiento de antes) para no bloquear la escena indefinidamente.
         const onError = () => {
@@ -111,13 +113,13 @@ export function reproducirVideoConBuffer(videoEl, { timeoutMs = 15000, maxReinte
             (globalThis.logger || console).warn(`[video-playback-utils] error de carga, reintento ${reintentos}/${maxReintentos}: ${videoEl.currentSrc || videoEl.src}`);
             setTimeout(() => {
                 if (resuelto) return;
-                videoEl.load(); // reinicia la descarga desde el mismo src
+                volverAPedir(videoEl);
                 rearmarTimeout();
             }, 600 * reintentos);
         };
 
         videoEl.addEventListener('canplaythrough', onCanPlayThrough, { once: true });
-        // NOT { once: true }: tras cada video.load() de reintento puede volver a
+        // NOT { once: true }: tras cada vuelta a pedirlo puede volver a
         // dispararse 'error', y hace falta seguir escuchándolo para reintentar de nuevo.
         videoEl.addEventListener('error', onError);
         rearmarTimeout();

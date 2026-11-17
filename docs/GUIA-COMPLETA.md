@@ -4977,8 +4977,8 @@ de errores de `js/utils.js`, que en los once llega por `globalThis.mensajeria`.
 El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
-- Media: imágenes de aventuras y mapas vintage (Cache First + LRU-100); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-0f05c0b48d0b'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-4ab789157620'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -7475,7 +7475,7 @@ export function reproducirVideoConBuffer(videoEl, { timeoutMs = 15000, maxReinte
     // para reproducir sin cortes, según el propio navegador) o el timeout de
     // seguridad (15s, se reinicia en cada reintento) si no llega.
     // 'error' (corte de red real, no un simple parón): en vez de rendirse,
-    // recarga el mismo src con video.load() hasta maxReintentos veces (backoff
+    // lo vuelve a pedir con volverAPedir() hasta maxReintentos veces (backoff
     // simple 600ms×intento) — solo se rinde y arranca con lo que haya tras
     // agotar los reintentos.
     // Tras arrancar: listeners 'stalled'/'waiting' reintentan play() para
@@ -7490,7 +7490,7 @@ Este mecanismo **no depende del tamaño total del archivo** — solo espera a qu
 
 **Por qué reintenta en vez de solo informar del fallo:** un corte momentáneo de cobertura móvil (caminando por la calle, que es el uso real de esta app) es habitual y transitorio — verificado con una prueba real (dos fallos de red simulados seguidos de un tercer intento exitoso): el vídeo termina reproduciéndose con normalidad tras los reintentos, en vez de quedarse roto para siempre a la primera desconexión.
 
-**El vídeo que no llega.** El `<video>` de la ventana del vídeo lleva la dirección en su propio `src`, sin `<source>`: el `error` de una carga que falla le llega al `<video>`, que es el que escuchan los reintentos de `reproducirVideoConBuffer()` y `mostrarVideoOverlay()` (con un `<source>` dentro, el `error` le llega solo a la etiqueta `<source>`, `video.error` se queda vacío y nadie se entera). Con su primer fallo, el vídeo que el usuario está mirando entra en la lista de lo que falta (§31.1; lo guarda `_videoQueFalta`, y `_olvidarVideoQueFalta()` lo saca) con el número de su respuesta (`errorDeUnFichero`, una petición `HEAD`): sale el aviso, con los reintentos detrás. Sale de la lista al llegar sus primeros datos (`loadeddata`) y al cerrar la ventana; volverlo a pedir (el 🌐🔄, la vuelta de la red, los reintentos lentos) lo recarga (`video.load()`). La precarga de fondo no lo apunta: solo lo que el usuario ha pedido (spec 194).
+**El vídeo que no llega.** El `<video>` de la ventana del vídeo lleva la dirección en su propio `src`, sin `<source>`: el `error` de una carga que falla le llega al `<video>`, que es el que escuchan los reintentos de `reproducirVideoConBuffer()` y `mostrarVideoOverlay()` (con un `<source>` dentro, el `error` le llega solo a la etiqueta `<source>`, `video.error` se queda vacío y nadie se entera). Con su primer fallo, el vídeo que el usuario está mirando entra en la lista de lo que falta (§31.1; lo guarda `_videoQueFalta`, y `_olvidarVideoQueFalta()` lo saca) con el número de su respuesta (`errorDeUnFichero`, una petición `HEAD`): sale el aviso, con los reintentos detrás. Sale de la lista al llegar sus primeros datos (`loadeddata`) y al cerrar la ventana; volverlo a pedir (el 🌐🔄, la vuelta de la red, los reintentos lentos) lo vuelve a pedir con una dirección nueva (`volverAPedir()`, §16.1b). La precarga de fondo no lo apunta: solo lo que el usuario ha pedido (spec 194).
 
 **Dos casos borde que el diseño cubre explícitamente:**
 
@@ -7516,7 +7516,7 @@ Esperar a `canplaythrough` resuelve la reproducción, pero no el tiempo de esper
 
 **En `codigo-padre.html` — `_precargarVideoParada(elementosIDpadre, parada, logPrefix)`:** llamada dentro de `_hdl_NAVEGACION_CAMBIO_PARADA`, junto a `_solicitarAudioParaParada` (mismo patrón: precarga el audio de cada elemento activado). El vídeo de un tramo es una vista previa del camino que hay que ver *antes* de empezar a andarlo, así que se precarga cuando se activa la **parada anterior** (no el tramo mismo — para entonces ya sería tarde): busca en `elementosIDpadre` el elemento siguiente al que se acaba de activar, y si es un tramo con `.video`, pone ese `src` en el `<video>` persistente de `#video-overlay` (lo da `_ventanaVideoConReproductor()`, que lo crea si no existe) y llama a `video.load()` — sin mostrar el overlay, sin `.play()`. Preload nunca implica reproducción: nada en este camino llama a `.play()` hasta que el usuario pulsa el botón de verdad. El `<video>` lleva `fetchpriority="low"` durante la precarga, para no competir por ancho de banda con el audio de la parada actual (que el usuario está escuchando en ese momento, y sí es urgente); `mostrarVideoOverlay()` lo devuelve a `"auto"` en cuanto el usuario lo pide de verdad.
 
-`mostrarVideoOverlay()` comprueba si el `src` que se le pide ya coincide con lo que `_precargarVideoParada` dejó cargándose. Si coincide y la precarga no ha fallado (`video.error` vacío), **no** lo vuelve a pedir (eso reiniciaría la descarga y tiraría el buffer ya conseguido): le devuelve la prioridad normal y continúa directo a `reproducirVideoConBuffer()`. Si coincide pero la precarga falló, lo vuelve a pedir (`video.load()`), en vez de dejar el reproductor vacío. Si no coincide (el usuario pidió un vídeo que no se había precargado, o no había `.video` en el tramo siguiente), se le pone el `src` nuevo, que empieza la carga.
+`mostrarVideoOverlay()` comprueba si el `src` que se le pide ya coincide con lo que `_precargarVideoParada` dejó cargándose. Si coincide y la precarga no ha fallado (`video.error` vacío), **no** lo vuelve a pedir (eso reiniciaría la descarga y tiraría el buffer ya conseguido): le devuelve la prioridad normal y continúa directo a `reproducirVideoConBuffer()`. Si coincide pero la precarga falló, lo vuelve a pedir (`volverAPedir()`), en vez de dejar el reproductor vacío. Si no coincide (el usuario pidió un vídeo que no se había precargado, o no había `.video` en el tramo siguiente), se le pone el `src` nuevo, que empieza la carga.
 
 **Por qué `#video-overlay` no puede ser `display:none` mientras precarga:** la clase compartida `.media-overlay` (la usan también el overlay de imagen y el de error) es `display:none` hasta que se le añade `.visible`. Varios navegadores móviles pausan o ralentizan mucho la precarga de un `<video>` cuyo antepasado es `display:none` (lo tratan como "no es real todavía", ahorro de datos) — el mismo problema que tiene el vídeo de precarga de `video-intro.html` (ver más abajo). `#video-overlay` sobrescribe el estado no-`.visible` a "presente pero imperceptible" en vez de `display:none`: `width`/`height:1px`, `padding:0`, `opacity:0`, `pointer-events:none`, `overflow:hidden` — sigue en el árbol de render (el navegador lo trata como contenido real y continúa precargando el `<video>` de dentro) pero no se ve ni se puede tocar. `padding:0` es necesario aparte de `height:1px` porque `.media-overlay` es `box-sizing:border-box` con `padding: var(--gap-superior) 0 var(--gap-inferior) 0` — sin anularlo, el navegador no puede bajar de esa suma de padding aunque se pida `height:1px`. `#video-overlay.visible` restaura el tamaño completo y el padding real.
 
@@ -7582,7 +7582,7 @@ Ni local ni GitHub Pages pueden revelar problemas de rendimiento específicos de
 - **CORS con wildcard (`Access-Control-Allow-Origin: '*'`, `js/server.js`):** inofensivo mientras frontend y backend comparten origen. En cuanto vivan en dominios distintos, restringir al dominio real de producción (figura en el checklist de §22.4 como tarea de seguridad; con arquitectura distribuida deja de ser opcional).
 - **La protección pasiva por parada (`_solicitarAudioParaParada()`, §16) es entre el padre y sus hijos, no entre la app y el servidor.** Cada hijo recibe solo el audio o el reto de su parada, pero el padre descarga la lista entera de la aventura en su idioma: las coordenadas y los audios en la Fase 2 (`cargarCoordenadas()`, `cargarAudios()`), los retos y los textos la primera vez que se piden (`cargarRetos()`, `cargarTextos()`), y cada puzzle por su id (`cargarPuzzle()`); después salen de `dataCache` (`js/data-loader.js`). Con backend son, por tanto, unas pocas peticiones por aventura e idioma, no una por parada. Si la protección pasa a pedir al servidor parada a parada (§17), cada cambio de parada disparará una petición nueva, y entonces la latencia *por petición* del backend (no el volumen total de datos) será lo que el usuario note al caminar de parada en parada: habrá que medirla, no suponer que «poco tráfico total» equivale a «rápido».
 - **El plazo de cada petición es de 15 s** (`PLAZO_PETICION_MS` de `js/utils.js`, hasta la respuesta entera) — generoso para latencia de red + procesamiento real de backend, no hace falta tocarlo preventivamente.
-- **Cabeceras de caché en las respuestas del backend:** hoy los ficheros estáticos de media no pasan por caché del Service Worker para vídeo ni audio (ver §19) y sí para imágenes (Cache First + LRU-100). Cuando el backend sirva estos mismos recursos vía API autenticada, hay que decidir explícitamente si esa respuesta es cacheable (`Cache-Control`) o si la autenticación por petición lo impide — no dar por hecho que el comportamiento actual se mantiene solo porque la URL cambió de estática a `/api/...`.
+- **Cabeceras de caché en las respuestas del backend:** los ficheros estáticos de media no pasan por la caché del Service Worker para vídeo ni audio (ver §19) y sí para imágenes (Cache First, 100 entradas como mucho). Cuando el backend sirva estos mismos recursos vía API autenticada, hay que decidir explícitamente si esa respuesta es cacheable (`Cache-Control`) o si la autenticación por petición lo impide — no dar por hecho que el comportamiento actual se mantiene solo porque la URL cambió de estática a `/api/...`.
 - **Cuando el backend exista, repetir la verificación de red real** (`curl` contra el backend real), no solo contra un entorno de desarrollo local del backend — la latencia real entre frontend y backend en producción es la única forma fiable de saber si hace falta CDN delante del backend para media, o si las peticiones por parada son lo bastante rápidas.
 
 #### Una sola forma de pedir un dato: `pedirConReintentos()`
@@ -7607,7 +7607,9 @@ Todo lo que la app descarga a demanda pasa por `pedirConReintentos(pedir, opcion
 
 Un `import()` que no llega también es un `TypeError`, y no dice su estado HTTP, así que se reintenta siempre. Cualquier otro 4xx es la respuesta del servidor y no se reintenta (un 401, además, borra el token); un JSON mal formado (`SyntaxError`; en `ApiClient`, el código `PARSE_ERROR`) tampoco. **Un 429 espera lo que dice su `Retry-After`** (segundos o una fecha, `msDeRetryAfter()`), si es más que la espera de ese reintento.
 
-**Un `import()` que falla queda recordado.** El navegador no vuelve a pedir en ese documento la misma dirección de un `import()` que falló (medido en los tres motores). Por eso cada reintento de `importarConReintentos()` cambia la dirección con un `_v` que no se repite nunca —el mismo parámetro que el service worker quita de la clave de su caché (§19), así que no deja copias de más—, y una dirección que ya falló en ese documento se pide desde el primer intento con otro `_v` (`_importsFallidos`): lo que se vuelve a pedir más tarde (el 🌐🔄 del aviso de lo que no llega, la vuelta de la red) llega al primer intento. Una dirección relativa se resuelve contra la página, no contra el módulo que llama: un módulo de `js/` pasa `new URL('./x.js', import.meta.url)`.
+**Un `import()` que falla queda recordado.** El navegador no vuelve a pedir en ese documento la misma dirección de un `import()` que falló (medido en los tres motores). Por eso cada reintento de `importarConReintentos()` pide con una dirección nueva (`direccionNueva()`: un `_v` que no se repite nunca, el mismo parámetro que el service worker quita de la clave de sus dos cachés, §19, así que no deja copias de más), y una dirección que ya falló en ese documento se pide desde el primer intento con otro `_v` (`_importsFallidos`): lo que se vuelve a pedir más tarde (el 🌐🔄 del aviso de lo que no llega, la vuelta de la red) llega al primer intento. Una dirección relativa se resuelve contra la página, no contra el módulo que llama: un módulo de `js/` pasa `new URL('./x.js', import.meta.url)`.
+
+**Volver a pedir un fichero, de una sola forma.** Una foto, un audio o un vídeo que no llegó se vuelve a pedir con `volverAPedir(elemento, url)` (`js/utils.js`): le pone en `src` una dirección nueva (`direccionNueva()`), la forma que lo vuelve a pedir en los cuatro navegadores, con un 404 y con la red colgada (con la misma dirección, WebKit no vuelve a pedir un `<img>` que dio error). Sin `url`, la del elemento. La usan el 🌐🔄 de cada sitio —la foto de la galería, el vídeo del padre (y su precarga fallida), el audio de hijo3 y el de P11, y la imagen del puzzle— y los reintentos automáticos: el escalón de la escalera (§25.18), los de audio de hijo3 (§25.5f) y los de `reproducirVideoConBuffer()` (§15). El padre la publica en `globalThis.volverAPedir` para sus scripts clásicos. ESLint no deja llamar a `.load()` fuera de `js/utils.js` (`eslint.config.js`). Spec 198.
 
 **Al rendirse,** lanza el error del último intento, y cada llamador hace con él lo suyo: `fetchWithRetry()` lo convierte en un `ApiClientError` (el del servidor o, sin respuesta, `TIMEOUT`, `OFFLINE` si el teléfono declara no tener red, o `NETWORK_ERROR`); las `cargarX` (también `cargarTextos` cuando no llegan los párrafos: `cargarMapaParrafos` lanza, y el fallo no se guarda) y `_leerPublico` lo lanzan, y quien pide para el usuario lo apunta en la lista de lo que falta (§31.1). El plazo vencido llega con `name === 'TimeoutError'` y `plazoVencido: true`. Cada reintento y cada rendición los escribe la consola (`[pedir] …`).
 
@@ -8162,6 +8164,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `195-la-seleccion-espera-lo-que-no-llega.spec.js` | 7 | La selección espera lo que no llega (§7.1, §31.1), con el padre real: P8 sin los retos, P10 sin los términos, P6 sin el puzzle, P15 sin la normativa y P7 sin el índice enseñan lo que enseñan mientras cargan, sin texto de error y sin dejar seguir, con el aviso del padre, y el 🌐🔄 los rellena (SE-1, SE-2, SE-4, SE-5, SE-6); P9 sin la lista de audios ni dice «sin audio» ni sigue, y al llegar se confirma otra vez (SE-3); lo que se adelanta de fondo al elegir idioma no enseña el aviso aunque haya algo del usuario en marcha, y al pedirlo su pantalla, sí (SE-7) |
 | `196-el-asistente-y-los-nietos-esperan-lo-que-no-llega.spec.js` | 3 | El asistente y los nietos (§7.7, §7.8, §31.1): sin los términos, la ventana del asistente no se abre, el 🌐🔄 los trae y se abre con la pulsación siguiente (NA-1); sin los textos de Jaime el vídeo de introducción no empieza, y al llegar empieza con su primer bocadillo, con un Leaflet de mentira (`helpers/leaflet-stub.js`) para que corra sus escenas (NA-2); la imagen del puzzle en 404 da el aviso con su número, sin el error en español, y el 🌐🔄 la trae (NA-3) |
 | `197-una-direccion-de-video-que-no-se-lee-es-un-elemento-sin-video.spec.js` | 2 | Una dirección de vídeo que no se puede leer (§4.7e) abre la ventana de «sin vídeo», como un elemento sin vídeo, y la consola lo escribe como error (AV-1); el padre no tiene otra ventana de error que el aviso de lo que no llega (AV-2). |
+| `198-volver-a-pedir-de-una-sola-forma.spec.js` | 5 | Volver a pedir un fichero, de una sola forma (§16.1b): `volverAPedir()` pide con una dirección nueva cada vez, con el resto igual y un solo `_v` (VP-1); la galería, con su 🌐🔄 (VP-2) y con su escalón (VP-3), y el vídeo del padre con su 🌐🔄 (VP-4), con una dirección nueva; el service worker guarda una imagen pedida con `_v` bajo su dirección de verdad, una sola vez (VP-5, con la red de `helpers/red-controlada.js`). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8272,7 +8275,7 @@ Gestiona el caché de la aplicación para funcionamiento offline. Usa **dos cach
 | Caché | Nombre | Estrategia | Contenido |
 |-------|--------|-----------|-----------|
 | Shell | `vvguides-shell-{CACHE_VERSION}` | **Network First con plazo (5 s)** | HTML, JS, manifest, iconos y la página «sin internet» (`sin-conexion.html`) — contenido versionado |
-| Media | `vvguides-media-v1` | **Cache First + LRU (100 entradas)** | Imágenes de las aventuras y mapas antiguos: los originales (`imagenes/imagenes-aventuras/`, `imagenes/imagenes-idiomas/` e `imagenes/mapas-vintage/`) y sus copias de la demo (`publico/imagenes/`) — **NI vídeos ni audios** |
+| Media | `vvguides-media-v1` | **Cache First, 100 entradas como mucho** | Imágenes de las aventuras y mapas antiguos: los originales (`imagenes/imagenes-aventuras/`, `imagenes/imagenes-idiomas/` e `imagenes/mapas-vintage/`) y sus copias de la demo (`publico/imagenes/`) — **NI vídeos ni audios** |
 | Vídeos y audios (`/videos-aventuras/`, `/audios-aventuras/`, `/publico/audios/`, `/publico/videos/`) | — | **Network Only (sin interceptar)** | El `fetch` handler devuelve sin gestionar la petición (`return` en el listener, antes de llegar a `esMedia()`) para que las peticiones `Range` del `<video>` y del `<audio>` vayan directas a red — cachear respuestas `206 Partial Content` es una fuente conocida de bugs |
 | API | — | **Network Only** | Peticiones a `/api/*` — sin caché, 503 marcado (`X-VV-Sin-Conexion: 1`) si sin conexión |
 
@@ -8280,7 +8283,7 @@ Gestiona el caché de la aplicación para funcionamiento offline. Usa **dos cach
 
 **Network First con plazo (shell):** el shell (HTML/JS) recibe la versión más reciente cuando hay conexión, y la copia guardada cuando la red no la da a tiempo o da un error (detalle en «El plazo de la red, la copia guardada y la página «sin internet»», abajo). `APP_SHELL` lleva todo lo que cargan sus propias páginas —sus `<script src>`, sus hojas de estilo y los imports estáticos de sus páginas y módulos—, para que la app arranque sin red (spec 151, SW-4). `APP_SHELL` incluye los cuatro MP3 de `audios-efectos/` (§12, «Efectos de sonido»), que se sirven con esta estrategia y no con la de media, y la imagen del aviso de sin conexión (`imagen-no-internet.png`, §31.1): ese aviso sale justo cuando no hay red, y sin red la imagen no se puede descargar (spec 151, SW-2). También lleva la página «sin internet» (`sin-conexion.html`), que se sirve justo cuando la red no da una página (spec 165, SWR-10). Los `.json` de `publico/` van también por esta estrategia: se guardan la primera vez que se usan, no al instalar. Los ficheros de datos de pago —los de `PROTECTED_FILES` de `js/server.js`— no están en `APP_SHELL`: el service worker no los descarga al instalarse, y llegan cuando la app los importa, tras el pago (§22.9; spec 151, SW-3).
 
-**Cache First con LRU (media, sin vídeos ni audios):** busca primero en caché local (rápido, sin consumir datos). Si no está, lo descarga y lo guarda. Si hay más de 100 entradas, elimina las más antiguas. Esto permite uso offline de las imágenes ya vistas. **Vídeos y audios quedan fuera de esta estrategia a propósito**: `esMedia()` (`sw.js`) solo nombra carpetas de imágenes, y el `fetch` handler devuelve sin interceptar las de audio y vídeo —`/videos-aventuras/`, `/audios-aventuras/`, y `/publico/audios/` y `/publico/videos/` (el audio de introducción y el clip de la demo gratis)— *antes* de consultar `esMedia()`. Vídeos y audios siempre van directos a red, sin caché SW en absoluto — para vídeo, ver §15 (`reproducirVideoConBuffer`, que gestiona el buffering en el propio `<video>`); para audio, la razón es la misma que para vídeo (evitar bugs de caché con peticiones Range/206 parciales), y además ya está aceptado que el audio requiere conexión en el momento de reproducirse (§25.17) — esta exclusión lo hace cierto siempre, sin la excepción oculta de una parada que ya se hubiera cacheado antes por casualidad.
+**Cache First con un límite de 100 entradas (media, sin vídeos ni audios):** busca primero en la caché local, por la dirección sin `_v` (rápido, sin consumir datos). Si no está, lo descarga y lo guarda bajo esa misma dirección: lo que se vuelve a pedir con otra (`volverAPedir()`, §16.1b) se guarda una sola vez. Si hay más de 100 entradas, borra las guardadas hace más tiempo; encontrar una no la renueva. Esto permite uso offline de las imágenes ya vistas. **Vídeos y audios quedan fuera de esta estrategia a propósito**: `esMedia()` (`sw.js`) solo nombra carpetas de imágenes, y el `fetch` handler devuelve sin interceptar las de audio y vídeo —`/videos-aventuras/`, `/audios-aventuras/`, y `/publico/audios/` y `/publico/videos/` (el audio de introducción y el clip de la demo gratis)— *antes* de consultar `esMedia()`. Vídeos y audios siempre van directos a red, sin caché SW en absoluto — para vídeo, ver §15 (`reproducirVideoConBuffer`, que gestiona el buffering en el propio `<video>`); para audio, la razón es la misma que para vídeo (evitar bugs de caché con peticiones Range/206 parciales), y además ya está aceptado que el audio requiere conexión en el momento de reproducirse (§25.17) — esta exclusión lo hace cierto siempre, sin la excepción oculta de una parada que ya se hubiera cacheado antes por casualidad.
 
 **Network Only (API):** las llamadas a la API nunca se cachean; si no hay red, devuelve un 503 con mensaje legible («API no disponible sin conexión»), marcado como el de abajo.
 
@@ -8374,7 +8377,7 @@ GitHub Pages responde con `Cache-Control: max-age=600` fijo en todas las respues
 
 **Lo que la caché de borde del CDN NO hace, medido:** GitHub Pages sirve tras Fastly, y ese borde **descarta la query string de su clave de caché**. Comprobado contra el dominio real pidiendo el mismo fichero con tres parámetros distintos (`?x=aaa111`, `?x=bbb222`, `?x=ccc333`): las tres respuestas devuelven `X-Cache: HIT` con el mismo `Age`, y una query nueva acierta en la copia que dejó otra query distinta. Por tanto **el cache-busting por query string no sirve para saltarse ese CDN** — solo sirve contra la caché HTTP del navegador, que sí indexa por URL completa. El borde además se refresca en cada despliegue (`Age: 0` inmediatamente después de un push), así que no es el origen de las actualizaciones que no llegan.
 
-Con eso medido, la pieza que resuelve el problema no es pelear con las cachés sino **preguntar por separado qué hay desplegado**, y el `?_v=Date.now()` del botón "Actualizar" cubre exactamente un hueco concreto: que la navegación de recarga la resuelva la caché HTTP del navegador. La copia guardada del Network First se busca con `caches.match(event.request, { ignoreSearch: true })` para que ese parámetro no impida encontrar la entrada precacheada bajo la ruta limpia, y `cache.put()` guarda siempre bajo la URL sin `_v`, para que cada clic no deje otra copia entera de la misma página en una caché que no tiene límite LRU. El mismo `_v` lo ponen los reintentos de `importarConReintentos()` (§16.1b), así que tampoco dejan copias de más.
+Con eso medido, la pieza que resuelve el problema no es pelear con las cachés sino **preguntar por separado qué hay desplegado**, y el `?_v=Date.now()` del botón "Actualizar" cubre exactamente un hueco concreto: que la navegación de recarga la resuelva la caché HTTP del navegador. La copia guardada del Network First se busca con `caches.match(event.request, { ignoreSearch: true })` para que ese parámetro no impida encontrar la entrada precacheada bajo la ruta limpia, y `cache.put()` guarda siempre bajo la URL sin `_v`, para que cada clic no deje otra copia entera de la misma página en una caché que no tiene límite de entradas. El mismo `_v` lo ponen `importarConReintentos()` y `volverAPedir()` (§16.1b), así que tampoco dejan copias de más.
 
 > **Detectar la versión nueva está resuelto; traerla, no.** El botón "Actualizar" hace `location.href` con un `?_v=` nuevo, pero el borde descarta la query string: si la copia de 10 minutos sigue viva, la recarga devuelve **la misma página vieja**, la app vuelve a detectar que está desfasada y el banner reaparece. Desde fuera parece que el botón no hace nada, y el usuario vuelve a pulsar — cada pulsación es una recarga completa, con su pantalla de carga y su barra de progreso empezando de cero. Comportamiento reportado en uso real.
 >
@@ -8578,7 +8581,7 @@ proyecto/
 │   └── mapa-vintage-zoom.css         ← El zoom del mapa antiguo (`.mapa-vintage-zoomable`, de `js/mapa-vintage-zoom.js`); lo enlazan el padre y la selección
 │
 ├── manifest.json                     ← Configuración PWA (iconos, shortcuts, categorías)
-├── sw.js                             ← Service Worker: caché shell (Network First con plazo de 5 s: copia guardada o página «sin internet») + media (Cache First LRU-100, sin vídeos ni audios — los de `videos-aventuras/`, `audios-aventuras/`, `publico/audios/` y `publico/videos/` van siempre directos a red; los efectos de `audios-efectos/` viajan en el shell)
+├── sw.js                             ← Service Worker: caché shell (Network First con plazo de 5 s: copia guardada o página «sin internet») + media (Cache First, 100 entradas como mucho, sin vídeos ni audios — los de `videos-aventuras/`, `audios-aventuras/`, `publico/audios/` y `publico/videos/` van siempre directos a red; los efectos de `audios-efectos/` viajan en el shell)
 ├── version.json                      ← `{ "version": "v-..." }` — la única fuente consultable de qué CACHE_VERSION hay desplegada (§19)
 ├── CNAME                             ← Dominio para GitHub Pages (valenciavguides.es)
 ├── video-intro.html                  ← Cómic animado de Jaime I y María (§35): P4 de la selección, y otra vez desde el asistente
@@ -8693,7 +8696,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 190 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 191 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9211,7 +9214,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-0f05c0b48d0b';
+const CACHE_VERSION = 'v-4ab789157620';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -9454,7 +9457,7 @@ El repositorio (`valenciavguides/valenciavguides-marzo2026`) es público en GitH
 | Término | Significado |
 |---------|-------------|
 | **PWA** | Progressive Web App — aplicación web instalable como app nativa en el dispositivo |
-| **Service Worker** | Script registrado en el navegador (`sw.js`) que gestiona dos niveles de caché: shell (Network First con plazo) y media/imágenes (Cache First + LRU‑100 entradas, no incluye vídeos ni audios — siempre directos a red) |
+| **Service Worker** | Script registrado en el navegador (`sw.js`) que gestiona dos niveles de caché: shell (Network First con plazo) y media/imágenes (Cache First, 100 entradas como mucho, no incluye vídeos ni audios — siempre directos a red) |
 | **Sanitización** | Limpieza de datos de entrada para evitar ataques (XSS, inyección) |
 | **Mutex** | Patrón de promesa compartida usado en `codigo-padre.html` para evitar que operaciones críticas (como `activarGPS()`) se ejecuten en paralelo |
 | **ESLint** | Herramienta de análisis estático de código configurada en `eslint.config.js`. Se ejecuta con `npm run lint` |
@@ -10158,7 +10161,7 @@ Los motivos 2, 3 y 4 comparten el mismo desenlace — `_marcarAudioNoDisponible(
 **Reintentos en hijo3 antes de rendirse** (`audio-hijo3.html`, mismo patrón que `reproducirVideoConBuffer()` en `js/video-playback-utils.js` para vídeo, adaptado — a diferencia de vídeo, audio no tiene un "arrancar igualmente" con el que rendirse: tras agotar los reintentos, avisa al padre):
 
 - **`stalled`/`waiting`** (micro-cortes, buffer vacío): reintenta `audioPlayer.play()` tras 300ms/500ms respectivamente, en silencio, sin avisar a nadie — la inmensa mayoría se recupera solo. Un contador (`MAX_STALLS_CONSECUTIVOS = 6`) cuenta cuántos van seguidos sin una recuperación real entre medias; el evento `playing` (no `play` — confirma que de verdad hay datos fluyendo, no solo que se llamó a `.play()`) lo resetea a cero. Al superarlo, deja de reintentar en silencio y envía `AUDIO.ERROR` al padre con `error: 'reproduccion_atascada'`.
-- **`error`** nativo (fallo real de carga): reintenta recargando el mismo `src` (`audioPlayer.load()` + `.play()`) con backoff de `600ms * intento`, hasta `MAX_REINTENTOS_AUDIO = 2` veces. El listener no es `{once:true}` a propósito — cada recarga de reintento puede volver a disparar `error`, y hace falta seguir escuchando para reintentar de nuevo. Agotados los 2 reintentos, envía `AUDIO.ERROR` con el mensaje nativo del navegador.
+- **`error`** nativo (fallo real de carga): lo vuelve a pedir con una dirección nueva (`volverAPedir()`, §16.1b) y lo reanuda (`.play()`) con backoff de `600ms * intento`, hasta `MAX_REINTENTOS_AUDIO = 2` veces. El listener no es `{once:true}` a propósito — cada vuelta a pedirlo puede volver a disparar `error`, y hace falta seguir escuchando para reintentar de nuevo. Agotados los 2 reintentos, envía `AUDIO.ERROR` con el mensaje nativo del navegador.
 - Ambos caminos reutilizan la misma función interna (`_avisarFalloAudioAlPadre`) y el mismo mensaje ya existente (`AUDIO.ERROR`) — el padre no necesita distinguir el origen técnico exacto, solo que este audio no se puede reproducir.
 - El contador de reintentos de `error` y el de `stalled`/`waiting` se resetean ambos en cada `cargarYReproducirAudio()` nuevo — un fallo de una parada anterior nunca cuenta contra la siguiente.
 - **El audio que no llega va a la lista de lo que falta** (§31.1): con su primer `error` (el aviso sale ya, con los reintentos detrás) y al rendirse por atascos sonando, hijo3 lo apunta (`apuntarFalta(audioId, …)`, y lo guarda `_audioQueFalta`) con el número de su respuesta (`errorDeUnFichero`, una petición `HEAD`); si llega mientras se pregunta por el número, no se apunta. Volverlo a pedir (el 🌐🔄 del aviso, la vuelta de la red, los reintentos lentos) lo recarga sin que suene: `audioPlayer.load()`, con los dos contadores a cero. Al llegar (sus metadatos, o el audio otra vez sonando tras un atasco) sale de la lista, y tras un fallo de carga hijo3 se lo dice al padre: `AUDIO.ESTADO_ACTUALIZADO { audioId, estado: 'listo' }`, con el que el padre olvida `_audioFalloId` y vuelve a encender su ▶ (el audio suena cuando el usuario lo pulsa). Un audio nuevo (`cargarYReproducirAudio`, también uno sin fichero grabado) saca el anterior de la lista. Lo fija el spec 193.
@@ -10844,18 +10847,18 @@ Cuando la app necesita un recurso que aún no tiene, hay tres respuestas posible
 | Escalón | Cuándo | Qué ocurre |
 |---|---|---|
 | **Gracia** | 0 – 4 s | Nada visible. La mayoría de las cargas terminan aquí, sobre todo con `Cache First` del Service Worker |
-| **Aviso** | a partir de 4 s | Aparece el spinner **y se reintenta**. Un reintento por escalón, cada 4 s |
+| **Aviso** | a partir de 4 s | Aparece el spinner **y se reintenta**. Un reintento por escalón, cada 4 s, con una dirección nueva (`volverAPedir()`, §16.1b) |
 | **Rendición** | tras 3 reintentos | Se deja de intentar y se revela el resultado, sea el que sea |
 
 **El spinner no es un cartel: mientras se ve, hay un reintento real en curso.** Un spinner sin nada detrás miente al usuario, que espera creyendo que la app trabaja.
 
-La foto que no llega entra en la lista de lo que falta (§31.1) con su primer fallo (la guarda `_fotoQueFalta`, y `_olvidarFotoQueFalta()` la saca): el `error` del primer intento (todavía no se ha reasignado nada, así que es un fallo de verdad y no el de un aborto), o la gracia agotada sin llegar, que cuenta como un plazo vencido. El número de su respuesta lo da una petición `HEAD` (`errorDeUnFichero`). El aviso sale entonces, con los escalones detrás. La foto sale de la lista al llegar, al pasar a otra foto de la galería y al cerrarla; volverla a pedir (el 🌐🔄, la vuelta de la red, los reintentos lentos) vuelve a empezar su escalera, si la galería sigue enseñándola, y mientras tanto sigue en la lista. Al rendirse la escalera, la carga del hueco transparente no cuenta como llegada: la foto sigue en lo que falta (spec 194). Al empezar —la primera vez y cada vez que se vuelve a pedir— la escalera quita la clase `img-fallback` de una rendición anterior (spec 194, FV-1).
+La foto que no llega entra en la lista de lo que falta (§31.1) con su primer fallo (la guarda `_fotoQueFalta`, y `_olvidarFotoQueFalta()` la saca): el `error` del primer intento (todavía no se ha reasignado nada, así que es un fallo de verdad y no el de un aborto), o la gracia agotada sin llegar, que cuenta como un plazo vencido. El número de su respuesta lo da una petición `HEAD` (`errorDeUnFichero`). El aviso sale entonces, con los escalones detrás. La foto sale de la lista al llegar, al pasar a otra foto de la galería y al cerrarla; volverla a pedir (el 🌐🔄, la vuelta de la red, los reintentos lentos) vuelve a empezar su escalera, si la galería sigue enseñándola, pidiéndola con una dirección nueva (`volverAPedir()`), y mientras tanto sigue en la lista. Al rendirse la escalera, la carga del hueco transparente no cuenta como llegada: la foto sigue en lo que falta (spec 194). Al empezar —la primera vez y cada vez que se vuelve a pedir— la escalera quita la clase `img-fallback` de una rendición anterior (spec 194, FV-1).
 
 #### Implementación para imágenes de parada
 
 Dos piezas complementarias en `codigo-padre.html`:
 
-**1. `_precargarImagenParada(entrada, logPrefix)` — evitar la espera.** Llamada desde `_hdl_NAVEGACION_CAMBIO_PARADA` con la entrada del elemento en la tabla de coordenadas (`_entradaDeCoordenadas`), calienta la caché del Service Worker con `imagen` e `imagen2` —y con las de un campo `imagenes`, que no tiene ninguna entrada (estudio, K-142)— mientras el usuario escucha el audio y resuelve el reto. Usa `new Image()` con `fetchPriority:'low'` para no competir con el audio, que sí corre prisa en ese momento. Mismo criterio que `_precargarVideoParada()` aplica al vídeo del tramo siguiente (§15). Como el SW sirve `/imagenes/imagenes-aventuras/` con **Cache First + LRU de 100 entradas**, esto solo cuesta la primera vez que se ve cada imagen.
+**1. `_precargarImagenParada(entrada, logPrefix)` — evitar la espera.** Llamada desde `_hdl_NAVEGACION_CAMBIO_PARADA` con la entrada del elemento en la tabla de coordenadas (`_entradaDeCoordenadas`), calienta la caché del Service Worker con `imagen` e `imagen2` —y con las de un campo `imagenes`, que no tiene ninguna entrada (estudio, K-142)— mientras el usuario escucha el audio y resuelve el reto. Usa `new Image()` con `fetchPriority:'low'` para no competir con el audio, que sí corre prisa en ese momento. Mismo criterio que `_precargarVideoParada()` aplica al vídeo del tramo siguiente (§15). Como el SW sirve `/imagenes/imagenes-aventuras/` con **Cache First, con 100 entradas como mucho**, esto solo cuesta la primera vez que se ve cada imagen.
 
 > **Verificado en los dos motores** (EI-4): un `new Image()` desatendido **sí dispara la descarga** en Chromium y en WebKit. Se comprueba con `performance.getEntriesByType('resource')` y una marca en la query string, no con `page.route()`: Playwright no intercepta en WebKit las peticiones que nacen de un `new Image()`, y la interceptación devuelve una lista vacía pese a que la descarga ocurre — ver el punto 6 de la sonda del EJE 26 (§36.26).
 
@@ -11166,7 +11169,7 @@ Después  Padre recibe HIJO_PREPARADO de cada hijo (independiente, por hijo):
 | `constants.js` | Los tipos de mensaje y las constantes compartidas. Define `TIPOS_MENSAJE` (árbol jerárquico de 83 tipos), `MODOS`, `LOG_LEVELS` y `TTL_LIMPIEZA` (solo la parte de mensajería: el TTL de limpieza en móvil y en desktop). | Solo exports. La copia `globalThis.TIPOS_MENSAJE` para los `<script>` clásicos no la publica este módulo: la publica cada frame que la usa (el padre, la selección y `video-intro.html`); los seis hijos no la tienen |
 | `state-manager.js` | Estado compartido del padre, con acceso serializado: un `SimpleMutex` (Promise chain nativa, sin dependencias externas) por cada uno de los cuatro campos que se leen o escriben desde fuera —`script2Listo`, `estadoPadre`, `controladores` (el Map de handlers) y `heartbeat`—, más `hijosListosPromises`, sin mutex. Solo lo carga el padre. Detalle en «El state-manager (gestor de estado)». | `globalThis.__vv_stateManager` (y `globalThis.__stateManager`) |
 | `logger.js` | Logging centralizado con los cinco niveles de `LOG_LEVELS` (`constants.js`): DEBUG, INFO, WARN, ERROR y NONE. El nivel efectivo sale de `CONFIG.DEBUG.NIVEL_LOG`, que `logger.js` lee **en cada llamada**: primero de `globalThis.__vv_config` y, si su ventana no lo tiene, del `__vv_config` de la ventana padre. No lo importa, porque `logger.js` y `config.js` van en el mismo `Promise.all` de la FASE 1 sin orden garantizado entre ellos, y resolverlo una sola vez dejaría el nivel clavado si el primer log ocurriera antes que `config.js`. **El salto a la ventana padre es lo que hace que el nivel alcance a los hijos**: cada iframe tiene su propio `globalThis` y `config.js` solo publica `__vv_config` en la ventana de arriba, así que sin él ningún hijo recibiría el nivel y todos seguirían logueándolo todo. Mirar hacia arriba en vez de importar `config.js` en cada hijo deja además **una sola fuente del nivel para toda la app**. `setNivel()` permite forzarlo en runtime y, desde esa llamada, gana sobre `CONFIG`. Con `NONE` no sale nada, ni los errores. Cada página que loguea publica su logger en su propio `globalThis` justo tras importarlo — los siete hijos más `puzzle.html`, `video-intro.html` y `mapa-completo.html`. Sin esa línea, sus `(globalThis.logger \|\| console).x` caen al `console` crudo y se saltan el nivel, y **eslint no lo detecta**: su regla `no-console` no marca ese patrón porque el objeto va envuelto en el `\|\|`. Las únicas llamadas a `console` que quedan son tres en scripts clásicos pre-módulo, donde `logger.js` aún no se ha importado; llevan su `// eslint-disable-line no-console` con el motivo, según la convención de `eslint.config.js`. Cubierto por `tests/e2e/59-nivel-de-log.spec.js` y `60-nivel-de-log-alcanza-hijos.spec.js`. Buffer en memoria de 500 entradas (FIFO — elimina la entrada más antigua cuando se llena). **Sin limpieza periódica por TTL** — `TTL_LIMPIEZA.LOGGER` está definido en `constants.js` pero `logger.js` no lo importa ni lo usa. Colorea la consola por nivel. | `default export logger` |
-| `utils.js` | Funciones compartidas: `generarIdUnico(prefijo)` → `prefijo_timestamp_aleatorio`, `canonicalizarModo()` → `'casa'`\|`'aventura'`\|`null`, `normalizarParadas()`, `esIdDeTramo()`, `resolverIdsParada()`, `ajustarTimeoutPorConexion()`, `esCodigoDev()` y `pedirCodigoDev()` (ver §24), `lanzarFuegosArtificiales()` (el motor de fuegos artificiales en canvas, con los números de quien lo llama: el puzzle al resolverse y la escena final de `video-intro.html`, cuyo script clásico lo recibe del módulo por `globalThis`), `consultarPermisoGeolocalizacion()` (la única consulta del permiso de geolocalización: devuelve el estado del permiso, `null` si el navegador no tiene la API de permisos, y rechaza con el error del navegador si la consulta falla; cada sitio decide con la respuesta lo suyo), `pedirPosicionPuntual()` (la única forma de pedir una posición suelta al GPS: `getCurrentPosition` con alta precisión, el plazo de quien la llama y `maximumAge` 0 salvo que pida otro; rechaza con el error del navegador, o con un `Error` si el dispositivo no tiene geolocalización), `retryUntilAvailable()`, `debounce()`, `sleep()`, `escaparHTML()` (la única forma de escapar texto para pintarlo en HTML), `renderTextoConImagenes(contenedor, texto, { claseImagen, altDe })` (pinta un texto con sus marcas `{{IMG:fichero}}` como imágenes en línea, sin pasar el texto como HTML; la usan la ayuda de hijo6 y las pantallas del dispositivo, §7.7), `vibrar()` (la única vibración de la aplicación: un pulso de 300 ms, si el dispositivo tiene `navigator.vibrate`; la usan los carteles y recordatorios del padre, hijo4 y la selección al fallar una respuesta), `rotarFrasesDeCarga(elemento, frases)` (las frases que rotan en las pantallas de carga del padre y de la selección: una al azar cada 5 s, sin repetir la anterior, con un fundido de 400 ms; devuelve con qué pararlas, que cancela también el fundido pendiente y deja el elemento vacío), `ocultarInterfazHastaConfirmar(displayPorDefecto)` (oculta el `body` de un hijo hasta que el padre confirma el apretón de manos y devuelve con qué enseñarlo, con su display propio o el de por defecto; la llaman hijo1 a hijo5 antes de su primer `await`, §26.13), `calcularDistancia()`, `puntoMasCercanoEnLinea()` y la forma única de pedir un dato: `pedirConReintentos()`, `pedirJson()`, `importarConReintentos()` y `msDeRetryAfter()` (§16.1b). Al cargarse instala, solo en los frames que tienen padre, el reporte de errores no controlados hacia el padre (`instalarReporteErroresAlPadre()`, §10.16). | Named exports |
+| `utils.js` | Funciones compartidas: `generarIdUnico(prefijo)` → `prefijo_timestamp_aleatorio`, `canonicalizarModo()` → `'casa'`\|`'aventura'`\|`null`, `normalizarParadas()`, `esIdDeTramo()`, `resolverIdsParada()`, `ajustarTimeoutPorConexion()`, `esCodigoDev()` y `pedirCodigoDev()` (ver §24), `lanzarFuegosArtificiales()` (el motor de fuegos artificiales en canvas, con los números de quien lo llama: el puzzle al resolverse y la escena final de `video-intro.html`, cuyo script clásico lo recibe del módulo por `globalThis`), `consultarPermisoGeolocalizacion()` (la única consulta del permiso de geolocalización: devuelve el estado del permiso, `null` si el navegador no tiene la API de permisos, y rechaza con el error del navegador si la consulta falla; cada sitio decide con la respuesta lo suyo), `pedirPosicionPuntual()` (la única forma de pedir una posición suelta al GPS: `getCurrentPosition` con alta precisión, el plazo de quien la llama y `maximumAge` 0 salvo que pida otro; rechaza con el error del navegador, o con un `Error` si el dispositivo no tiene geolocalización), `retryUntilAvailable()`, `debounce()`, `sleep()`, `escaparHTML()` (la única forma de escapar texto para pintarlo en HTML), `renderTextoConImagenes(contenedor, texto, { claseImagen, altDe })` (pinta un texto con sus marcas `{{IMG:fichero}}` como imágenes en línea, sin pasar el texto como HTML; la usan la ayuda de hijo6 y las pantallas del dispositivo, §7.7), `vibrar()` (la única vibración de la aplicación: un pulso de 300 ms, si el dispositivo tiene `navigator.vibrate`; la usan los carteles y recordatorios del padre, hijo4 y la selección al fallar una respuesta), `rotarFrasesDeCarga(elemento, frases)` (las frases que rotan en las pantallas de carga del padre y de la selección: una al azar cada 5 s, sin repetir la anterior, con un fundido de 400 ms; devuelve con qué pararlas, que cancela también el fundido pendiente y deja el elemento vacío), `ocultarInterfazHastaConfirmar(displayPorDefecto)` (oculta el `body` de un hijo hasta que el padre confirma el apretón de manos y devuelve con qué enseñarlo, con su display propio o el de por defecto; la llaman hijo1 a hijo5 antes de su primer `await`, §26.13), `calcularDistancia()`, `puntoMasCercanoEnLinea()` y la forma única de pedir un dato: `pedirConReintentos()`, `pedirJson()`, `importarConReintentos()` y `msDeRetryAfter()` (§16.1b), y la de volver a pedir un fichero: `volverAPedir()` y `direccionNueva()` (§16.1b). Al cargarse instala, solo en los frames que tienen padre, el reporte de errores no controlados hacia el padre (`instalarReporteErroresAlPadre()`, §10.16). | Named exports |
 | `device-detection.js` | La lista única de tipos de dispositivo: `tipoDeDispositivo()` devuelve `'movil'`, `'tablet'` o `'pc'`, con el `userAgent` y, para el iPad de iPadOS 13 o posterior (que se presenta como un Mac), la pantalla táctil de varios puntos (`maxTouchPoints > 1`); el resultado se guarda la primera vez. Móvil: iPhone, iPod, Android con «Mobile», Windows Phone, BlackBerry, Opera Mini, webOS o cualquier navegador que se declare «Mobile» (en Chromium, también `navigator.userAgentData.mobile`), salvo las tabletas. Tableta: iPad, Android sin «Mobile», Kindle, Silk, PlayBook o «Tablet». PC: lo demás. `esMovil()` (móvil o tableta) la usan `mensajeria.js`, para elegir el TTL de limpieza de mensajes (`TTL_LIMPIEZA.MENSAJERIA.MOVIL`/`.DESKTOP`, definido en `constants.js`), y `js/proteccion.js`, que en móvil y tableta no compara el tamaño de la ventana (la toma con `import()` dinámico, porque es un script clásico); `esTelefonoMovil()` (solo el teléfono), `codigo-padre.html`, para el aviso de "gira el móvil" en horizontal. | `tipoDeDispositivo()`, `esMovil()`, `esTelefonoMovil()` |
 | `validacion.js` | Solo exporta `validarCoordenadas()` (usada en `funciones-mapa.js`) — sin validación por tipo con soporte de opciones, validación de mensajes, validación de paradas, validación por schema, sanitización XSS de strings/objetos, ni registro de validadores personalizados; el módulo no tiene nada de eso. | `validarCoordenadas()` |
 | `suppress-warnings.js` | Silencia advertencias de consola de librerías de terceros (patrón `mapbox-gl` — MapLibre GL hereda mensajes internos de su origen como fork de Mapbox GL —, fuentes, cookies de terceros, DevTools/source maps, extensiones del navegador). Se carga con `defer` justo tras `proteccion.js`. | — |
@@ -12639,7 +12642,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-0f05c0b48d0b';
+const CACHE_VERSION = 'v-4ab789157620';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -12706,7 +12709,7 @@ Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación
 
 **Sube y baja por el bus.** Cada frame manda su lista entera, con las de sus iframes, a la ventana de arriba cada vez que cambia (`_cambioEnLoQueFalta`, con `SISTEMA.LO_QUE_FALTA { faltan }`); la de un iframe que se recarga o se da de baja deja de contar. El 🌐🔄 del aviso pide volver a pedirlo todo, y la petición baja hasta los nietos (`SISTEMA.VOLVER_A_PEDIR`). Los dos tipos los atiende el bus, sin handler: registrar uno es un error ruidoso (§10.24).
 
-**Se vuelve a pedir** lo que se rindió: con el 🌐🔄, en todos los frames; al volver la red (`online`), cada frame lo suyo; y mientras falte algo, cada frame lo suyo con el ritmo de la gracia de arranque (`_rondaDeReintentos`, con `graciaDeArranque`: 30 s, 60 s, 120 s, 120 s…). Lo que ya se está pidiendo no se pide otra vez.
+**Se vuelve a pedir** lo que se rindió: con el 🌐🔄, en todos los frames; al volver la red (`online`), cada frame lo suyo; y mientras falte algo, cada frame lo suyo con el ritmo de la gracia de arranque (`_rondaDeReintentos`, con `graciaDeArranque`: 30 s, 60 s, 120 s, 120 s…). Lo que ya se está pidiendo no se pide otra vez. Una foto, un audio o un vídeo se vuelve a pedir con una dirección nueva (`volverAPedir()`, §16.1b).
 
 **Lo de fondo no entra.** Lo que se adelanta antes de que el usuario lo pida (`pedirConReintentos(…, { deFondo: true })`: los textos de la demo al elegir idioma; y la precarga de la foto y del vídeo del elemento, que no pasan por la lista) no marca nada ni enseña el aviso. Si el usuario pide lo que no llegó, se pide con la regla de siempre.
 
@@ -14416,17 +14419,17 @@ Los 6 hijos y `En-busca-del-tesoro.html` nunca comparten `globalThis` con el pad
 
 ### 37.2 `globalThis` compartido entre bloques `<script>` inline (todos los archivos)
 
-Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **120 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
+Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **121 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
 
 <details>
-<summary><code>codigo-padre.html</code> — 100 identificadores cruzados, de 143 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
+<summary><code>codigo-padre.html</code> — 101 identificadores cruzados, de 144 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
 | `__vv_scriptsQueNoLlegaron` | clásico 1 (L22) | clásico 4 | estado |
-| `mostrarIframeOverlay` | clásico 10 (L2278) | módulo 2 | función/objeto |
+| `mostrarIframeOverlay` | clásico 10 (L2281) | módulo 2 | función/objeto |
 | `mostrarImagenOverlay` | clásico 10 (L1770) | módulo 1, módulo 2 | función/objeto |
-| `mostrarVideoOverlay` | clásico 10 (L2176) | módulo 1 | función/objeto |
+| `mostrarVideoOverlay` | clásico 10 (L2179) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1806) | módulo 1, módulo 2 | función/objeto |
 | `avisoConImagen` | clásico 4 (L73) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L218) | módulo 1 | estado |
@@ -14438,91 +14441,92 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `actualizarVisibilidadSelectorMapa` | clásico 9 (L1561) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
 | `cerrarChatSoporte` | clásico 9 (L1676) | módulo 1, módulo 2 | función/objeto |
 | `construirEstadoChat` | clásico 9 (L1679) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3843) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5209) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L4016) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5693) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3827) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3826) | módulo 2 | función/objeto |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3810) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3828) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3708) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4947) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4933) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4904) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6930) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L8314) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8540) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8440) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L4115) | módulo 2 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3901) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8409) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8624) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8516) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8415) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8632) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8284) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7812) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L6025) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L6045) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6588) | clásico 4 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L3959) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L5148) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7598) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7597) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L4032) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L3953) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L3954) | módulo 2 | función/objeto |
-| `escaparHTML` | módulo 1 (L2991) | clásico 10, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L4120) | clásico 9, módulo 2 | función/objeto |
-| `findIndexByPadreIdOrId` | módulo 1 (L4478) | módulo 2 | función/objeto |
-| `getEstadoSafe` | módulo 1 (L4229) | módulo 2 | función/objeto |
-| `hideParentLoadingOverlay` | módulo 1 (L2958) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L5149) | clásico 7, clásico 9, módulo 2 | estado |
-| `limpiarDatosAventura` | módulo 1 (L2995) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L3952) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4770) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L8015) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7942) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7752) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7795) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4325) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5237) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5264) | módulo 2 | función/objeto |
-| `reproducirVideoConBuffer` | módulo 1 (L3008) | clásico 10 | función/objeto |
-| `resolverIdsParada` | módulo 1 (L2988) | módulo 2 | función/objeto |
-| `retryUntilAvailable` | módulo 1 (L2989) | módulo 2 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L6298) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L6226) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L6156) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6375) | módulo 2 | función/objeto |
-| `showGpsSignalOverlay` | módulo 1 (L6592) | módulo 2 | función/objeto |
-| `showParentLoadingOverlay` | módulo 1 (L2946) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L3951) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L4093) | clásico 10, módulo 2 | función/objeto |
-| `updateLoadingStatus` | módulo 1 (L2974) | módulo 2 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L13282) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9618) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12294) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10808) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L13264) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12377) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11357) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L12005) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12482) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9557) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10692) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10827) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10754) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10716) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8797) | módulo 1 | función/objeto |
-| `actualizarEstadoControlesAudioPadre` | módulo 2 (L9552) | módulo 1 | función/objeto |
-| `AVENTURA_PARADAS` | módulo 2 (L8938) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8979) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L12219) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9428) | módulo 1 | función/objeto |
-| `solicitarAudioAHijo3` | módulo 2 (L9420) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L13298) | módulo 2 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3847) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5213) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L4020) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5697) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3831) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3830) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3814) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3832) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3712) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4951) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4937) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4908) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6934) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L8318) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L8544) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8444) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L4119) | módulo 2 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3905) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L8413) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L8628) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8520) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8419) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8636) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8288) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7816) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L6029) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L6049) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6592) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L3963) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L5152) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L7602) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7601) | módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L4036) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L3957) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L3958) | módulo 2 | función/objeto |
+| `escaparHTML` | módulo 1 (L2994) | clásico 10, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L4124) | clásico 9, módulo 2 | función/objeto |
+| `findIndexByPadreIdOrId` | módulo 1 (L4482) | módulo 2 | función/objeto |
+| `getEstadoSafe` | módulo 1 (L4233) | módulo 2 | función/objeto |
+| `hideParentLoadingOverlay` | módulo 1 (L2961) | módulo 2 | función/objeto |
+| `idiomaSeleccionado` | módulo 1 (L5153) | clásico 7, clásico 9, módulo 2 | estado |
+| `limpiarDatosAventura` | módulo 1 (L2999) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L3956) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4774) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L8019) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7946) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7756) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7799) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4329) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L5241) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L5268) | módulo 2 | función/objeto |
+| `reproducirVideoConBuffer` | módulo 1 (L3012) | clásico 10 | función/objeto |
+| `resolverIdsParada` | módulo 1 (L2991) | módulo 2 | función/objeto |
+| `retryUntilAvailable` | módulo 1 (L2992) | módulo 2 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L6302) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L6230) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L6160) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L6379) | módulo 2 | función/objeto |
+| `showGpsSignalOverlay` | módulo 1 (L6596) | módulo 2 | función/objeto |
+| `showParentLoadingOverlay` | módulo 1 (L2949) | módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L3955) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L4097) | clásico 10, módulo 2 | función/objeto |
+| `updateLoadingStatus` | módulo 1 (L2977) | módulo 2 | función/objeto |
+| `volverAPedir` | módulo 1 (L2995) | clásico 10 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L13286) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9622) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12298) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10812) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L13268) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12381) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11361) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L12009) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12486) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9561) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10696) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10831) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10758) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10720) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8801) | módulo 1 | función/objeto |
+| `actualizarEstadoControlesAudioPadre` | módulo 2 (L9556) | módulo 1 | función/objeto |
+| `AVENTURA_PARADAS` | módulo 2 (L8942) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8983) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L12223) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9432) | módulo 1 | función/objeto |
+| `solicitarAudioAHijo3` | módulo 2 (L9424) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L13302) | módulo 2 | función/objeto |
 
 </details>
 

@@ -140,7 +140,7 @@
 import * as bus from './js/mensajeria.js';
 import { TIPOS_MENSAJE } from './js/constants.js';
 import logger from './js/logger.js';
-import { lanzarFuegosArtificiales } from './js/utils.js';
+import { lanzarFuegosArtificiales, volverAPedir } from './js/utils.js';
 // Los efectos de sonido no son esenciales: si el módulo no carga, el puzzle sigue sin ellos y lo dice en el log.
 // Un `import` estático impediría ejecutar el módulo entero (sin bus ni botones).
 let EFECTOS = {};
@@ -285,12 +285,13 @@ img.onload = () => {
 };
 // La imagen que no llega va a lo que falta (guía §31.1), con el número de su respuesta (errorDeUnFichero, js/utils.js): sale
 // el aviso de lo que no llega del padre, y el puzzle espera sin texto de error (lo que no llega no es un puzzle roto).
-// Volverla a pedir (el 🌐🔄 del aviso, la vuelta de la red, los reintentos lentos) la carga otra vez.
+// Volverla a pedir (el 🌐🔄 del aviso, la vuelta de la red, los reintentos lentos) la pide con una dirección nueva
+// (volverAPedir): con la misma, WebKit no vuelve a pedir un <img> que dio error.
 img.onerror = async () => {
     const { errorDeUnFichero } = await import('./js/utils.js');
     const error = await errorDeUnFichero(imageSrc);
     if (img.complete && img.naturalWidth > 0) return;
-    bus.apuntarFalta('puzzle-imagen', { reintentar: () => { img.src = imageSrc; }, error });
+    bus.apuntarFalta('puzzle-imagen', { reintentar: () => volverAPedir(img, imageSrc), error });
 };
 img.src = imageSrc;
 

@@ -740,15 +740,49 @@ export function pedirJson(url, opciones = {}) {
     }, { descripcion: String(url), ...opciones });
 }
 
-let _reimportaciones = 0;
+let _direccionesNuevas = 0;
+
+/**
+ * La misma dirección con un `_v` que no se repite nunca: para volver a pedir algo a la red. Un navegador puede no volver a
+ * pedir una dirección que ya pidió: WebKit, la de un `<img>` que dio error; todos, la de un `import()` que falló (medido en
+ * los cuatro navegadores, spec 198). Con una dirección nueva, la pide siempre. El service worker quita `_v` de la clave de
+ * sus dos cachés (sw.js), así que la copia queda bajo la dirección de verdad, una sola vez. `set` cambia el `_v` que ya
+ * llevara: nunca se acumulan.
+ * @param {string|URL} url - Una dirección relativa se resuelve contra la página
+ * @returns {string} La dirección absoluta, con su `_v`
+ */
+export function direccionNueva(url) {
+    const otra = new URL(url, globalThis.location?.href);
+    _direccionesNuevas += 1;
+    otra.searchParams.set('_v', `${Date.now().toString(36)}${_direccionesNuevas}`);
+    return otra.href;
+}
+
+/**
+ * Vuelve a pedir el fichero de un `<img>`, un `<audio>` o un `<video>`: la única forma de la app (ESLint no deja `.load()`
+ * fuera de este fichero). Con una dirección nueva (direccionNueva), la que lo vuelve a pedir en los cuatro navegadores, con
+ * un 404 y con la red colgada (medido; con la misma dirección o con `.load()`, una imagen no se vuelve a pedir en WebKit).
+ * Poner `src` arranca la carga de un `<audio>` o un `<video>`, igual que `.load()`.
+ * @param {HTMLImageElement|HTMLMediaElement} elemento
+ * @param {string} [url] - La dirección del fichero; si no se da, la que el elemento tiene puesta
+ */
+export function volverAPedir(elemento, url) {
+    const direccion = url || elemento.currentSrc || elemento.src;
+    if (!direccion) {
+        (globalThis.logger || console).warn('[utils] volverAPedir: el elemento no tiene ningún fichero que pedir');
+        return;
+    }
+    elemento.src = direccionNueva(direccion);
+}
+
 /** Las direcciones cuyo `import()` ha fallado en este documento (importarConReintentos). */
 const _importsFallidos = new Set();
 
 /**
  * Un módulo de datos con `import()`, por pedirConReintentos. El navegador recuerda un `import()` que falla: la misma
- * dirección no se vuelve a pedir en ese documento (medido en los tres motores). Por eso cada reintento cambia la dirección
- * con un `_v` que no se repite nunca, el mismo parámetro que el service worker quita de la clave de su caché (sw.js), así
- * que no deja copias de más; y una dirección que ya falló se pide desde el primer intento con otro `_v`: lo que se vuelve
+ * dirección no se vuelve a pedir en ese documento (medido en los tres motores). Por eso cada reintento la pide con una dirección
+ * nueva (direccionNueva), que no deja copias de más en la caché del service worker; y una dirección que ya falló se pide
+ * desde el primer intento con otra: lo que se vuelve
  * a pedir más tarde (el 🌐🔄 del aviso, la vuelta de la red) llega al primer intento.
  * @param {string|URL} url - Una dirección relativa se resuelve contra la PÁGINA, no contra el módulo que llama: un módulo
  *   de js/ pasa `new URL('./x.js', import.meta.url)`
@@ -766,10 +800,7 @@ export function importarConReintentos(url, opciones = {}) {
                 throw error;
             }
         }
-        const otra = new URL(direccion.href);
-        _reimportaciones += 1;
-        otra.searchParams.set('_v', `${Date.now().toString(36)}${_reimportaciones}`);
-        return import(otra.href);
+        return import(direccionNueva(direccion.href));
     }, { descripcion: `import ${direccion.pathname}`, ...opciones });
 }
 

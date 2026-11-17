@@ -1559,7 +1559,7 @@
         const { errorDeUnFichero } = await import('./js/utils.js');
         const error = await errorDeUnFichero(file);
         if (audioPlayer.readyState >= audioPlayer.HAVE_METADATA) return;
-        globalThis.mensajeria.apuntarFalta(id, { reintentar: () => audioPlayer.load(), error });
+        globalThis.mensajeria.apuntarFalta(id, { reintentar: async () => (await import('./js/utils.js')).volverAPedir(audioPlayer, file), error });
       };
       audioPlayer.onloadedmetadata = () => globalThis.mensajeria.quitarFalta(id);
     }

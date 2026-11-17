@@ -13,8 +13,8 @@
  * ║  · Shell (HTML/JS/manifest): Network First con plazo (5 s) →     ║
  * ║    copia guardada, o la página «sin internet» (redPrimero)       ║
  * ║  · Imágenes (/imagenes/imagenes-aventuras/, /imagenes/mapas-     ║
- * ║    vintage/ y /publico/imagenes/): Cache First + LRU (máx. 100   ║
- * ║    entradas)                                                     ║
+ * ║    vintage/ y /publico/imagenes/): Cache First, con 100 entradas ║
+ * ║    como mucho (salen las guardadas hace más tiempo)              ║
  * ║  · Audios y vídeos (/audios-aventuras/, /videos-aventuras/,      ║
  * ║    /publico/audios/ y /publico/videos/): sin interceptar, van    ║
  * ║    directos a red (por las peticiones Range)                     ║
@@ -122,7 +122,7 @@ const APP_SHELL = [
 // Así, cualquier cambio real de shell actualiza la versión de caché
 // automáticamente en pre-commit y en dev:watch.
 // El navegador detecta el cambio byte-a-byte y re-registra el SW automáticamente.
-const CACHE_VERSION = 'v-0f05c0b48d0b';
+const CACHE_VERSION = 'v-4ab789157620';
 const IS_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = 'vvguides-media-v1';
@@ -315,7 +315,7 @@ self.addEventListener('fetch', event => {
   // versión hay desplegada; una copia cacheada respondería con la versión
   // vieja y haría imposible detectar que existe una nueva. Además la página lo
   // pide con un parámetro distinto en cada consulta, así que cachearlo dejaría
-  // una entrada basura por consulta en una caché que no tiene límite LRU.
+  // una entrada basura por consulta en una caché que no tiene límite de entradas.
   if (url.pathname === '/version.json') {
     event.respondWith(fetch(new Request(event.request, { cache: 'no-store' })));
     return;
@@ -347,13 +347,17 @@ self.addEventListener('fetch', event => {
 
   // Media: Cache First con límite
   // → Busca primero en caché (rápido, sin consumir datos)
-  // → Si no está, descarga de red y guarda (con límite LRU)
+  // → Si no está, descarga de red y guarda; pasadas MEDIA_CACHE_MAX_ENTRIES, borra las guardadas hace más tiempo
+  // → Clave sin `_v`, como la del shell: lo que se vuelve a pedir con otra dirección (volverAPedir, js/utils.js) se
+  //   guarda y se encuentra bajo la de verdad, una sola vez.
   if (esMedia(url)) {
     event.respondWith(
       caches.open(MEDIA_CACHE_NAME).then(cache => {
-        return cache.match(event.request).then(cached => {
+        const clave = new URL(event.request.url);
+        clave.searchParams.delete('_v');
+        return cache.match(clave.href).then(cached => {
           if (cached) {
-            // Encontrado en caché - actualizar timestamp para LRU
+            // Encontrado en caché.
             return cached;
           }
 
@@ -361,7 +365,7 @@ self.addEventListener('fetch', event => {
           return fetch(event.request).then(response => {
             if (response.ok && response.status !== 206) {
               // Guardar en caché con control de límite
-              cache.put(event.request, response.clone()).then(() => {
+              cache.put(clave.href, response.clone()).then(() => {
                 // Limpiar entradas antiguas si excede el límite
                 cache.keys().then(keys => {
                   if (keys.length > MEDIA_CACHE_MAX_ENTRIES) {
@@ -392,7 +396,7 @@ self.addEventListener('fetch', event => {
   // → Clave de caché normalizada (sin `_v`): el botón "Actualizar" recarga con
   //   un `_v=<timestamp>` distinto cada vez, así que sin normalizar cada intento
   //   dejaría otra copia entera de la misma página en una caché que no tiene
-  //   límite LRU. Todas las variantes de una misma ruta comparten entrada.
+  //   límite de entradas. Todas las variantes de una misma ruta comparten entrada.
   const _claveCache = new URL(event.request.url);
   _claveCache.searchParams.delete('_v');
   event.respondWith(redPrimero(event, _claveCache.toString()));
