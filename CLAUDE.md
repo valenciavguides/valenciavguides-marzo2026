@@ -78,8 +78,8 @@ viven aquí.
    recuerdo.
 4. **Parchear con un script escrito en disco**, nunca con `node -e`, heredoc, ni `sed -i "…"` entre
    comillas dobles: el shell se come las barras invertidas y los backticks, y rompe literales y
-   comentarios sin que el lint lo vea. El working tree está en CRLF, así que ningún ancla debe
-   cruzar un salto de línea. El script aborta si su ancla no aparece exactamente una vez. El fin de un bloque no se ancla a una línea que se repite (una `}`, un `});`, una línea en blanco): se busca desde la línea de inicio, o se toma la primera línea única que lo sigue. Después
+   comentarios sin que el lint lo vea. En el working tree hay ficheros en CRLF y ficheros en LF (cada parche conserva el
+   del suyo; se mide contando bytes, `tr -cd '\r' < f | wc -c` frente a `tr -cd '\n' < f | wc -c`: el grep de Git Bash no ve los CR), así que ningún ancla debe cruzar un salto de línea. El script aborta si su ancla no aparece exactamente una vez. El fin de un bloque no se ancla a una línea que se repite (una `}`, un `});`, una línea en blanco): se busca desde la línea de inicio, o se toma la primera línea única que lo sigue. Después
    de parchear, comprobar que el texto sobrevivió — no basta con que el script diga que aplicó.
 5. **Mientras corre `npx playwright test`, no lanzar nada más** en el proyecto: ni greps, ni lint,
    ni otra tanda. Para iterar, el spec tocado en `--project=chromium`; la tanda de los cuatro

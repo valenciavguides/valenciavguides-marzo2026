@@ -1,7 +1,7 @@
 # Personas con dificultades
 
-Lo pendiente para que la aplicación la puedan usar personas ciegas o con poca visión, personas con movilidad reducida y
-personas con dificultades cognitivas (lectura fácil). Cada punto se anota aquí en cuanto aparece y se resuelve más
+Lo pendiente para que la aplicación la puedan usar personas ciegas o con poca visión, personas con movilidad reducida,
+personas con dificultades cognitivas (lectura fácil) y quien la usa en otro idioma que el español. Cada punto se anota aquí en cuanto aparece y se resuelve más
 adelante, con decisión del usuario; mientras tanto no se toca.
 
 Cada entrada dice qué hay en el código, cómo se ha comprobado y qué falta decidir.
@@ -66,3 +66,36 @@ Sin puntos anotados todavía.
 ## 3. Lectura fácil (dificultades cognitivas)
 
 Sin puntos anotados todavía.
+
+## 4. Quien usa la aplicación en otro idioma que el español
+
+Textos que se ven en pantalla y están escritos en español fijo, sin pasar por `js/traducciones-ui.js`: quien usa la
+aplicación en cualquiera de los otros 11 idiomas los lee en español.
+
+### 4.1 Los retos (hijo4)
+
+- Los tres avisos del navegador (`alert`) de `verificar()` en `retos-hijo4.html`: «Por favor, seleccione una opción.» y
+  «Por favor, seleccione al menos una opción.» salen al pulsar Enviar sin elegir, en el flujo normal; «Error en la
+  validación: …», solo si la validación lanza.
+- El botón de ayuda 🆘❓ escribe «Respuesta correcta: …» o «No hay respuesta correcta disponible para este tipo de reto.».
+- La etiqueta del botón de retos de hijo4, «🧩 Iniciar reto» (`#botonRetos`, escrita en el HTML).
+
+### 4.2 Textos de respaldo para datos que faltan
+
+Solo salen si falta un dato que hoy está completo en los 12 idiomas (`npm run verificar-datos`). En la selección
+(`En-busca-del-tesoro.html`): «Los términos para este idioma no están disponibles aún.», «Agradecimientos no disponibles
+para este idioma.», «Normativa no disponible para este idioma.», «Reto R-1 no encontrado», «Reto R-2 no encontrado» y
+«Texto introductorio no disponible aún.» (este, si no llega `js/traducciones-ui.js`). En el puzzle, «❌ Error: La imagen
+del puzzle no tiene dimensiones válidas». En el mapa completo, el aviso que sale si se abre suelto, fuera de la aventura.
+
+### 4.3 Las cuatro páginas de información de hijo1
+
+`gastronomia.html`, `consejos-valencia.html`, `videos-valencia-historica.html` y `paginas-oficiales-valencia.html` están
+en español (`lang="es"`, sin ningún `<script>` ni elección de idioma), y hijo1 las abre desde su menú en los 12 idiomas.
+
+Encontrados con el barrido de literales en español asignados en ejecución (`tools/estudio-caminos/barrido-i18n.cjs`),
+leyendo cada línea; las páginas, con su `lang` y la búsqueda de `idioma` y `hreflang` en ellas (0). Una búsqueda por
+patrón no demuestra que no haya más.
+
+- **Pendiente: decidir** si pasan a `js/traducciones-ui.js`, en los 12 idiomas y de usted, y si las cuatro páginas se
+  traducen.

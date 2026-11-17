@@ -25,7 +25,7 @@
  *   4. `imagen`, `imagen2` e `imagen3` tienen extensión de imagen
  *   5. No hay ids repetidos dentro de una aventura
  *   6. Toda coordenada cae en un rango lat/lng válido
- *   7. Ningún audio ni reto tiene id vacío, en ninguna aventura ni idioma
+ *   7. Ninguna entrada de audio ni reto tiene id vacío, en ninguna aventura ni idioma (y cuántas entradas tienen fichero)
  *   8. Los retos tienen pregunta y opciones
  *   9. Lo que el índice marca como disponible existe de verdad en los datos
  *  10. Cada aventura del índice dice si es corta o larga (su categoría de precio)
@@ -165,17 +165,19 @@ async function main() {
     check('Todo punto que no es un tramo tiene coordenadas', coordFalta, 'ninguno se las deja');
 
     // ── 7 y 8. Audios y retos, en TODAS las aventuras e idiomas
-    const audioMal = []; let audiosOk = 0;
+    const audioMal = []; let audiosOk = 0; let conFichero = 0; const ficheros = new Set();
     for (const [aventuraId, idiomas] of Object.entries(AUDIOS_AVENTURAS)) {
         for (const [idioma, lista] of Object.entries(idiomas)) {
             if (!Array.isArray(lista)) continue;
             for (const a of lista) {
                 if (!a.id) audioMal.push(`${aventuraId}/${idioma}: una entrada de audio sin id`);
                 else audiosOk++;
+                // Una entrada sin `file` es un audio todavía sin grabar: cuenta como entrada, no como audio.
+                if (typeof a.file === 'string' && a.file.trim()) { conFichero++; ficheros.add(a.file.trim()); }
             }
         }
     }
-    check('Ningún audio tiene id vacío', audioMal, `${audiosOk} audios`);
+    check('Ninguna entrada de audio tiene id vacío', audioMal, `${audiosOk} entradas de audio (${conFichero} con fichero, ${ficheros.size} ficheros distintos)`);
 
     // Cada tipo de reto tiene su forma, y exigirles la misma es acusar en falso: un
     // `puzzle` no lleva pregunta —lleva `src`— y un `texto` no lleva opciones, porque la
@@ -215,7 +217,7 @@ async function main() {
         const hayRetos = Object.values(RETOS_AVENTURAS[aventuraId] || {}).some((l) => Array.isArray(l) && l.length);
         const hayCoords = Object.values(DATOS_AVENTURAS[aventuraId] || {}).some((s) => (s?.coordenadas || []).length);
         if (info.disponible === true) {
-            if (!hayAudios) indiceMal.push(`${aventuraId}: marcada disponible y no tiene audios`);
+            if (!hayAudios) indiceMal.push(`${aventuraId}: marcada disponible y no tiene entradas de audio`);
             if (!hayRetos) indiceMal.push(`${aventuraId}: marcada disponible y no tiene retos`);
             if (!hayCoords) indiceMal.push(`${aventuraId}: marcada disponible y no tiene coordenadas`);
         }
