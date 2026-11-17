@@ -28,10 +28,13 @@
  * USO
  *     node tools/verificar-totales-indice.js            comprueba (falla si hay deriva)
  *     node tools/verificar-totales-indice.js --escribir recalcula y actualiza el índice
+ *     Un flag que no conoce lo para con error, sin hacer nada (tools/lib/argumentos.js).
  */
 
 const fs = require('fs');
 const path = require('path');
+
+require('./lib/argumentos.js').argumentosConocidos('verificar-totales-indice', ['--escribir']);
 
 const RAIZ = path.join(__dirname, '..');
 const RUTA_INDICE = path.join(RAIZ, 'js', 'indice-aventuras.js');

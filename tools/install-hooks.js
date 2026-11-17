@@ -84,4 +84,5 @@ function main() {
     console.log('[install-hooks] Hook de pre-commit instalado en .git/hooks/pre-commit');
 }
 
+require('./lib/argumentos.js').argumentosConocidos('install-hooks', []);
 main();

@@ -11,6 +11,9 @@
  *                                          pre-commit — vuelve a hacer `git add`
  *                                          de lo que reescribe
  *   node tools/build-sw.js --quiet      → sin salida por consola salvo errores
+ *   node tools/build-sw.js --comprobar  → no escribe: sale con 1 si CACHE_VERSION, sus referencias de
+ *                                          docs/GUIA-COMPLETA.md o version.json no están al día
+ *   Un flag que no conoce lo para con error, sin hacer nada (tools/lib/argumentos.js).
  *
  * Qué hace:
  *   1. Descubre automáticamente los ficheros del shell (ficherosDelShell):
@@ -198,18 +201,18 @@ function valorActualCacheVersion(swContent) {
     return m ? m[1] : null;
 }
 
-function aplicarCacheVersion(nuevoValor, { quiet = false } = {}) {
+/**
+ * Lo que cambiaría poner `nuevoValor`, sin escribir nada: { actual, cambioReal, cambios: [{ abs, rel, contenido }] }.
+ * Lo usan aplicarCacheVersion (que lo escribe) y `--comprobar` (que solo lo dice).
+ */
+function planCacheVersion(nuevoValor) {
     const swContent = fs.readFileSync(SW_PATH, 'utf8');
     const actual = valorActualCacheVersion(swContent);
     if (actual == null) throw new Error('No se pudo localizar la línea CACHE_VERSION en sw.js');
 
-    const modificados = [];
+    const cambios = [];
     const cambioReal = actual !== nuevoValor;
-
-    if (cambioReal) {
-        fs.writeFileSync(SW_PATH, swContent.split(actual).join(nuevoValor), 'utf8');
-        modificados.push('sw.js');
-    }
+    if (cambioReal) cambios.push({ abs: SW_PATH, rel: 'sw.js', contenido: swContent.split(actual).join(nuevoValor) });
 
     // La guía se comprueba SIEMPRE, no solo cuando CACHE_VERSION cambia: si sus
     // referencias quedan desfasadas por otra vía (un `git checkout` del fichero, un
@@ -220,10 +223,7 @@ function aplicarCacheVersion(nuevoValor, { quiet = false } = {}) {
     if (fs.existsSync(GUIA_PATH)) {
         const guiaContent = fs.readFileSync(GUIA_PATH, 'utf8');
         const guiaNueva = guiaContent.replace(/v-[0-9a-f]{12}/g, nuevoValor);
-        if (guiaNueva !== guiaContent) {
-            fs.writeFileSync(GUIA_PATH, guiaNueva, 'utf8');
-            modificados.push(path.join('docs', 'GUIA-COMPLETA.md'));
-        }
+        if (guiaNueva !== guiaContent) cambios.push({ abs: GUIA_PATH, rel: path.join('docs', 'GUIA-COMPLETA.md'), contenido: guiaNueva });
     }
 
     // version.json se comprueba siempre, no solo cuando CACHE_VERSION cambia de
@@ -232,10 +232,15 @@ function aplicarCacheVersion(nuevoValor, { quiet = false } = {}) {
     // commit o `npm run dev:watch`.
     const versionJsonNuevo = JSON.stringify({ version: nuevoValor }, null, 2) + '\n';
     const versionJsonActual = fs.existsSync(VERSION_JSON_PATH) ? fs.readFileSync(VERSION_JSON_PATH, 'utf8') : null;
-    if (versionJsonActual !== versionJsonNuevo) {
-        fs.writeFileSync(VERSION_JSON_PATH, versionJsonNuevo, 'utf8');
-        modificados.push('version.json');
-    }
+    if (versionJsonActual !== versionJsonNuevo) cambios.push({ abs: VERSION_JSON_PATH, rel: 'version.json', contenido: versionJsonNuevo });
+
+    return { actual, cambioReal, cambios };
+}
+
+function aplicarCacheVersion(nuevoValor, { quiet = false } = {}) {
+    const { actual, cambioReal, cambios } = planCacheVersion(nuevoValor);
+    for (const c of cambios) fs.writeFileSync(c.abs, c.contenido, 'utf8');
+    const modificados = cambios.map((c) => c.rel);
 
     if (!modificados.length) {
         if (!quiet) console.log(`[build-sw] CACHE_VERSION ya está al día (${actual}) — nada que hacer.`);
@@ -254,8 +259,21 @@ function aplicarCacheVersion(nuevoValor, { quiet = false } = {}) {
 function main(opts = {}) {
     const staged = opts.staged ?? process.argv.includes('--staged');
     const quiet = opts.quiet ?? process.argv.includes('--quiet');
+    const comprobar = opts.comprobar ?? process.argv.includes('--comprobar');
     try {
         const nuevoValor = computeCacheVersion({ staged, quiet });
+        if (comprobar) {
+            const { actual, cambios } = planCacheVersion(nuevoValor);
+            const pendientes = cambios.map((c) => c.rel);
+            if (pendientes.length) {
+                const cual = actual === nuevoValor ? `CACHE_VERSION es ${actual}, y no lo dicen` : `CACHE_VERSION es ${actual} y tendría que ser ${nuevoValor}; no están al día`;
+                console.error(`[build-sw] ${cual}: ${pendientes.join(', ')} (npm run build:sw)`);
+                process.exitCode = 1;
+            } else if (!quiet) {
+                console.log(`[build-sw] CACHE_VERSION está al día (${actual}).`);
+            }
+            return { version: nuevoValor, pendientes };
+        }
         const modificados = aplicarCacheVersion(nuevoValor, { quiet });
         if (staged && modificados.length) {
             execFileSync('git', ['add', ...modificados], { cwd: ROOT });
@@ -269,8 +287,9 @@ function main(opts = {}) {
 }
 
 // Los lectores también los usa tools/build-demo.js, que lee sus fuentes del mismo modo.
-module.exports = { computeCacheVersion, aplicarCacheVersion, main, ficherosDelShell, leerStaged, leerWorkingTree, normalizarFinalesLinea };
+module.exports = { computeCacheVersion, planCacheVersion, aplicarCacheVersion, main, ficherosDelShell, leerStaged, leerWorkingTree, normalizarFinalesLinea };
 
 if (require.main === module) {
+    require('./lib/argumentos.js').argumentosConocidos('build-sw', ['--staged', '--comprobar', '--quiet']);
     main();
 }

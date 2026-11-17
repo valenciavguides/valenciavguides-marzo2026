@@ -130,6 +130,7 @@ Cada decisión de código tiene una sola forma. Esta lista recoge las ya decidid
 - **Volver a pedir un fichero:** un `<img>`, un `<audio>` o un `<video>` que vuelve a pedir su fichero lo hace con `volverAPedir` (`js/utils.js`), con una dirección nueva (`_v`), la forma que vale en los cuatro navegadores; ESLint no deja `.load()` fuera de `js/utils.js`.
 - **El modo:** siempre `MODOS.CASA` / `MODOS.AVENTURA` (`js/constants.js`), nunca el literal `'casa'` / `'aventura'`; solo `constants.js` escribe los dos valores.
 - **Audios, carpeta y nombre:** cada audio va en `audios-aventuras/<carpeta del idioma>/`, con la carpeta de `LANG_ARCHIVO_PARRAFOS` (`js/data-loader.js`: `espanol`, `ingles`…), y su fichero en minúsculas, sin espacios ni tildes; `npm run verificar-datos` lo exige.
+- **Herramientas que escriben (`tools/`):** un flag que no conocen las para con error, sin hacer nada (`tools/lib/argumentos.js`); «solo comprobar» se dice `--comprobar` en todas.
 
 ## Documentación de autoridad
 

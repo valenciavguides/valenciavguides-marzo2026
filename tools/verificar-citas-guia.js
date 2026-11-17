@@ -27,8 +27,9 @@
  *
  * Uso:
  *   node tools/verificar-citas-guia.js            informe completo
- *   node tools/verificar-citas-guia.js --check    sale con código 1 si hay alguna MAL o FUERA
+ *   node tools/verificar-citas-guia.js --comprobar  sale con código 1 si hay alguna MAL o FUERA
  *   node tools/verificar-citas-guia.js --lista    solo las que fallan, una por línea
+ *   Un flag que no conoce lo para con error, sin hacer nada (tools/lib/argumentos.js).
  */
 'use strict';
 
@@ -289,7 +290,7 @@ function main() {
         return;
     }
 
-    if (process.argv.includes('--check') && fallan.length) {
+    if (process.argv.includes('--comprobar') && fallan.length) {
         console.error(`\n[verificar-citas-guia] ${fallan.length} citas apuntan a otro sitio.`);
         process.exit(1);
     }
@@ -385,4 +386,5 @@ function limpiar(fallan, enSeco) {
     if (!enSeco) fs.writeFileSync(GUIA, lineas.join(nl), 'utf8');
 }
 
+require('./lib/argumentos.js').argumentosConocidos('verificar-citas-guia', ['--comprobar', '--lista', '--ok', '--sin-resolver', '--limpiar', '--limpiar-seco']);
 main();

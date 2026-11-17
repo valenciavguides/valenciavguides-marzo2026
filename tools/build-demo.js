@@ -11,6 +11,7 @@
  *   node tools/build-demo.js --comprobar  → no escribe: sale con 1 si una copia no está al día o falta, si sobra un fichero
  *                                            en publico/ o si falta una pieza en los originales
  *   node tools/build-demo.js --quiet      → sin salida por consola salvo errores
+ *   Un flag que no conoce lo para con error, sin hacer nada (tools/lib/argumentos.js).
  *
  * Qué copia. Las aventuras y los idiomas salen de js/indice-aventuras.js; la carpeta de cada idioma es la de su fichero de
  * párrafos (LANG_ARCHIVO_PARRAFOS de js/data-loader.js: espanol, ingles…).
@@ -313,5 +314,6 @@ async function main(opts = {}) {
 module.exports = { generarPublico, revisarPublico, main };
 
 if (require.main === module) {
+    require('./lib/argumentos.js').argumentosConocidos('build-demo', ['--staged', '--comprobar', '--quiet']);
     main();
 }

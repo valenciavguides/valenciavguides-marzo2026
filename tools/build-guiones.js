@@ -7,6 +7,7 @@
  *   node tools/build-guiones.js              rehace, en el disco, los que no están al día (npm run build:guiones)
  *   node tools/build-guiones.js --comprobar  no escribe: sale con 1 si alguno no está al día o si sobra un fichero
  *   node tools/build-guiones.js --staged     lee del índice de git y hace `git add` de lo que rehace (el modo del hook)
+ *   Un flag que no conoce lo para con error, sin hacer nada (tools/lib/argumentos.js).
  *
  * POR QUÉ EXISTE
  *
@@ -36,6 +37,8 @@ const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const SALIDA = 'docs/aventuras_ordenado';
 const GENERADORES = ['tools/generar-guiones-aventuras.mjs', 'tools/generar-tramos-para-videos.mjs'];
+// Lo que los generadores importan de tools/: su comprobación de la línea de órdenes.
+const APOYO = ['tools/lib/argumentos.js'];
 // Lo que leen los dos generadores: sus `import` de datos y el JSON de párrafos en español. package.json va para que
 // Node trate los módulos de datos igual que en el proyecto.
 const FUENTES = [
@@ -65,7 +68,7 @@ const sinCR = (b) => b.toString('utf8').replace(/\r\n/g, '\n');
 function generar({ staged = false } = {}) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vv-guiones-'));
     try {
-        for (const rel of [...GENERADORES, ...FUENTES]) {
+        for (const rel of [...GENERADORES, ...APOYO, ...FUENTES]) {
             const datos = leer(rel, staged);
             if (datos == null) throw new Error(`no se pudo leer ${rel} (${staged ? 'índice de git' : 'disco'})`);
             fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true });
@@ -138,5 +141,6 @@ function main(opts = {}) {
 module.exports = { revisar, main };
 
 if (require.main === module) {
+    require('./lib/argumentos.js').argumentosConocidos('build-guiones', ['--staged', '--comprobar']);
     main();
 }

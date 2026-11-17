@@ -71,5 +71,6 @@ function main() {
 }
 
 if (require.main === module) {
+    require('./lib/argumentos.js').argumentosConocidos('watch-sw', []);
     main();
 }

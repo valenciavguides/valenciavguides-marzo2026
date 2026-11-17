@@ -12,8 +12,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { DATOS_AVENTURAS } from '../js/coordenadas-aventuras.js';
 import { INDICE_AVENTURAS } from '../js/indice-aventuras.js';
+
+createRequire(import.meta.url)('./lib/argumentos.js').argumentosConocidos('generar-tramos-para-videos', []);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_PATH = path.join(ROOT, 'docs', 'aventuras_ordenado', 'tramos-para-videos.md');

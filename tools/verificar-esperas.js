@@ -36,10 +36,13 @@
  *     node tools/verificar-esperas.js              comprueba contra la base
  *     node tools/verificar-esperas.js --actualizar baja la base (solo si ha bajado)
  *     node tools/verificar-esperas.js --listar     enseña dónde están
+ *     Un flag que no conoce lo para con error, sin hacer nada (tools/lib/argumentos.js).
  */
 
 const fs = require('fs');
 const path = require('path');
+
+require('./lib/argumentos.js').argumentosConocidos('verificar-esperas', ['--actualizar', '--listar']);
 
 const DIR_TESTS = path.join(__dirname, '..', 'tests', 'e2e');
 const FICHERO_BASE = path.join(__dirname, 'esperas-base.json');

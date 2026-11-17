@@ -21,7 +21,8 @@
  * USO
  *
  *   npm run sync:master-test          comprueba y reescribe si hace falta
- *   npm run sync:master-test -- --check   solo comprueba; sale con codigo 1 si esta desfasado
+ *   npm run sync:master-test -- --comprobar   solo comprueba; sale con codigo 1 si esta desfasado
+ *   Un flag que no conoce lo para con error, sin hacer nada (tools/lib/argumentos.js).
  */
 'use strict';
 
@@ -68,7 +69,7 @@ function construirCatalogo() {
 }
 
 function main() {
-    const soloComprobar = process.argv.includes('--check');
+    const soloComprobar = require('./lib/argumentos.js').argumentosConocidos('sync-master-test', ['--comprobar']).has('--comprobar');
     const original = fs.readFileSync(MASTER, 'utf8');
     const nl = original.includes('\r\n') ? '\r\n' : '\n';
 
