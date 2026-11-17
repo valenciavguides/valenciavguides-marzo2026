@@ -4980,7 +4980,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-34406686b96e'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-34ee985bd33c'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8169,6 +8169,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `196-el-asistente-y-los-nietos-esperan-lo-que-no-llega.spec.js` | 3 | El asistente y los nietos (§7.7, §7.8, §31.1): sin los términos, la ventana del asistente no se abre, el 🌐🔄 los trae y se abre con la pulsación siguiente (NA-1); sin los textos de Jaime el vídeo de introducción no empieza, y al llegar empieza con su primer bocadillo, con un Leaflet de mentira (`helpers/leaflet-stub.js`) para que corra sus escenas (NA-2); la imagen del puzzle en 404 da el aviso con su número, sin el error en español, y el 🌐🔄 la trae (NA-3) |
 | `197-una-direccion-de-video-que-no-se-lee-es-un-elemento-sin-video.spec.js` | 2 | Una dirección de vídeo que no se puede leer (§4.7e) abre la ventana de «sin vídeo», como un elemento sin vídeo, y la consola lo escribe como error (AV-1); el padre no tiene otra ventana de error que el aviso de lo que no llega (AV-2). |
 | `198-volver-a-pedir-de-una-sola-forma.spec.js` | 5 | Volver a pedir un fichero, de una sola forma (§16.1b): `volverAPedir()` pide con una dirección nueva cada vez, con el resto igual y un solo `_v` (VP-1); la galería, con su 🌐🔄 (VP-2) y con su escalón (VP-3), y el vídeo del padre con su 🌐🔄 (VP-4), con una dirección nueva; el service worker guarda una imagen pedida con `_v` bajo su dirección de verdad, una sola vez (VP-5, con la red de `helpers/red-controlada.js`). |
+| `199-una-imagen-que-no-llega-deja-un-solo-hueco.spec.js` | 2 | Una imagen que no llega deja un solo hueco en todo el padre (§25.18): una imagen sin dueño que da 404, el hueco transparente con su marca `img-fallback` (HU-1); la escalera de la galería, al rendirse, el mismo hueco con la misma marca (HU-2); ninguna guarda su dirección en un atributo |
 | `200-el-buzon-no-da-las-gracias-si-la-sugerencia-no-sale.spec.js` | 3 | El buzón del asistente no da las gracias si la sugerencia no sale (§7.7, §31.1): sin conexión, el texto se queda, sin gracias, la sugerencia entra en la lista de lo que falta con el aviso de «sin internet», y al volver la red se envía sola, el cuadro se vacía y salen las gracias (BZ-1); con el formulario sin contestar, el aviso, y el 🌐🔄 la envía (BZ-2); con red, sale a la primera (BZ-3). `sendBeacon` va de mentira en todos los marcos: ninguna prueba manda nada al formulario de verdad |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
@@ -8703,7 +8704,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 192 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 193 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9220,7 +9221,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-34406686b96e';
+const CACHE_VERSION = 'v-34ee985bd33c';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -10878,8 +10879,8 @@ Las tres se ven midiendo, no leyendo, y las tres dejan la escalera inservible si
 
 1. **Reasignar `img.src` aborta la petición en vuelo y dispara `error`.** Si el manejador de error reintentara, cada reintento provocaría el siguiente en cadena: los tres se consumirían en **14 ms** y el spinner no llegaría a pintarse. Por eso `img.onerror` **solo registra**; quien reintenta es el temporizador.
 2. **Por el mismo motivo, `onerror` tampoco decide rendirse.** El `error` que recibe es casi siempre el del aborto del intento anterior, no el veredicto del que está en curso: rendirse ahí descartaría el último reintento en el mismo instante de lanzarlo, sin tiempo de red.
-3. **El fallback global de imágenes rotas puede derrotarla entera.** Hay un listener de `error` en **fase de captura** sobre `document` (un `<script>` clásico entre Script 1 y Script 2) que sustituye el `src` de cualquier `<img>` fallida por un cuadro gris (`#f0f0f0`) con el texto «img» y le pone la clase `img-fallback`. El 404 sale igual en la consola (medido en Chromium y en WebKit): el `error` llega cuando la petición ya ha fallado. Corre **antes** que el `onerror` de la escalera, así que la imagen «carga» al instante con el placeholder y la escalera lo toma por éxito.
-   **Se resuelve con un solo dueño:** la escalera marca su imagen con `dataset.vvEscalera = '1'`, el fallback global se salta cualquier `<img>` marcada, y la escalera, cuando se rinde de verdad, pone su propio placeholder: un hueco transparente, con la misma clase `img-fallback`. Al terminar retira la marca de dueño. Son dos placeholders distintos para una misma decisión, y los dos guardan la dirección en `dataset.originalSrc`, que no lee nadie (estudio, K-212).
+3. **El fallback global de imágenes rotas puede derrotarla entera.** Hay un listener de `error` en **fase de captura** sobre `document` (un `<script>` clásico entre Script 1 y Script 2) que sustituye el `src` de cualquier `<img>` fallida por el hueco de una imagen que no llega (`globalThis.ponerHuecoDeImagen`, que define ese mismo `<script>`: un SVG transparente, con la clase `img-fallback`). El 404 sale igual en la consola (medido en Chromium y en WebKit): el `error` llega cuando la petición ya ha fallado. Corre **antes** que el `onerror` de la escalera, así que la imagen «carga» al instante con el hueco y la escalera lo toma por éxito.
+   **Se resuelve con un solo dueño:** la escalera marca su imagen con `dataset.vvEscalera = '1'`, el fallback global se salta cualquier `<img>` marcada, y la escalera, cuando se rinde de verdad, pone el mismo hueco con la misma función (`ponerHuecoDeImagen`). Al terminar retira la marca de dueño. El hueco es uno solo en todo el padre: lo fija el spec 199.
 
 **Comportamiento medido** (`tests/e2e/49-escalera-espera-imagen.spec.js`), con la petición retenida a propósito:
 
@@ -10888,7 +10889,7 @@ Las tres se ven midiendo, no leyendo, y las tres dejan la escalera inservible si
 4s     SPIN    spinner + reintento 1
 8s     SPIN    reintento 2
 12s    SPIN    reintento 3
-16s    ·!      se rinde y aplica el placeholder (clase img-fallback)
+16s    ·!      se rinde y pone el hueco (clase img-fallback)
 ```
 
 Y una imagen que carga con normalidad pasa a `opacity:1` sin que el spinner llegue a aparecer.
@@ -10899,7 +10900,7 @@ Y una imagen que carga con normalidad pasa a `opacity:1` sin que el spinner lleg
 
 | Recurso | Reintenta | Espera visible | Salida si falla |
 |---|---|---|---|
-| **Imagen** | ✅ escalera | ✅ spinner de la escalera | placeholder |
+| **Imagen** | ✅ escalera | ✅ spinner de la escalera | el hueco transparente |
 | **Audio** | ✅ `audio-hijo3.html` (§25.5f) | **no, a propósito** | botón de saltar (§25.5f) |
 | **Vídeo** | ✅ `reproducirVideoConBuffer()` (§15) | ya tiene el suyo | — |
 | **Datos** | ✅ `pedirConReintentos()` (§16.1b): 15 s por intento y 4 reintentos | ninguna | el error del último intento; cada llamador hace lo suyo |
@@ -12648,7 +12649,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-34406686b96e';
+const CACHE_VERSION = 'v-34ee985bd33c';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
