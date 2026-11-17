@@ -10,9 +10,11 @@
  *
  *   SW-1  Ninguna carpeta de `esMedia()` es de las que el manejador ya ha dejado ir a red. Las dos listas se leen enteras:
  *         cada `startsWith(` de `esMedia()` y cada vuelta temprana del manejador tiene que haber casado.
- *   SW-2  Las imágenes del aviso de lo que no llega (sin red y el servidor, `avisoConImagen` del padre) están en la precarga
- *         (`APP_SHELL`): el aviso sale justo cuando la red o el servidor no dan nada, y una imagen que no se guardó antes no
- *         se puede descargar entonces.
+ *   SW-2  Las imágenes del aviso con imagen del padre (`avisoConImagen`: sin GPS, sin red y el servidor) están en la precarga
+ *         (`APP_SHELL`): el aviso sale justo cuando la red, el servidor o el GPS no dan nada, y una imagen que no se guardó
+ *         antes no se puede descargar entonces.
+ *   SW-5  Las imágenes de las pantallas del GPS del padre (las de distancia y la de precisión) están en la precarga: salen
+ *         andando, donde puede no haber red. Se leen del código: cada `gps-overlay-img` con su `src`, todas casadas.
  *   SW-3  La precarga no trae nada de lo que el servidor protege (`PROTECTED_FILES` de `js/server.js`, la misma lista): los
  *         datos de pago se descargan cuando la app los importa, tras el pago, nunca al instalarse el service worker.
  *   SW-4  Lo que cargan las páginas de la precarga también está en ella: sus `<script src>`, sus hojas de estilo y los
@@ -20,7 +22,7 @@
  *         tiene que haber leído; los imports dinámicos (los datos de pago, entre ellos) no cuentan.
  *
  * ROJO ANTES QUE VERDE: con `/audios-aventuras/` y `/videos-aventuras/` en `esMedia()`, SW-1 cae nombrando las dos; sin la
- * imagen en `APP_SHELL`, SW-2 cae nombrándola; con los ficheros de datos de pago en `APP_SHELL`, SW-3 cae nombrándolos; sin
+ * imagen en `APP_SHELL`, SW-2 cae nombrándola (y SW-5, con las del GPS); con los ficheros de datos de pago en `APP_SHELL`, SW-3 cae nombrándolos; sin
  * el zoom de los mapas antiguos en `APP_SHELL` (los cargan el padre y la selección), SW-4 cae nombrando sus dos ficheros.
  */
 'use strict';
@@ -63,9 +65,22 @@ test.describe('SW — cada ruta de media en un solo sitio del service worker', (
     const ruta = /const RUTA = '([^']+)';/.exec(padre)?.[1] ?? '';
     const imagenes = Object.fromEntries([...bloque.matchAll(/'([a-z-]+)': \{ src: RUTA \+ '([^']+)'/g)].map((m) => [m[1], `${ruta}${m[2]}`]));
     expect(Object.keys(imagenes).sort(), 'las imágenes del aviso, leídas enteras').toEqual(['gps', 'servidor', 'sin-red']);
-    for (const clase of ['sin-red', 'servidor']) {
+    for (const clase of ['gps', 'sin-red', 'servidor']) {
       expect(precargaDelServiceWorker(), `${imagenes[clase]} (${clase}): en APP_SHELL`).toContain(`/${imagenes[clase]}`);
     }
+  });
+  test('SW-5. Las imágenes de las pantallas del GPS están en la precarga: salen andando, donde puede no haber red', () => {
+    const padre = fs.readFileSync(path.join(RAIZ, 'codigo-padre.html'), 'utf8').replace(/\r\n/g, '\n').split('\n');
+    const marcas = padre.map((l, i) => (l.trim() === "img.className = 'gps-overlay-img';" ? i : -1)).filter((i) => i >= 0);
+    const imagenes = []; const sinCasar = [];
+    for (const i of marcas) {
+      const src = /^\s*img\.src = '([^']+)';$/.exec(padre[i + 1] || '')?.[1];
+      if (src) imagenes.push(src); else sinCasar.push(`codigo-padre.html:${i + 2}: ${(padre[i + 1] || '').trim()}`);
+    }
+    expect(sinCasar, 'cada gps-overlay-img lleva su src en la línea siguiente').toEqual([]);
+    expect(imagenes.length, 'las pantallas del GPS, leídas: distancia (fuera, desviado, lejos, perdido, a más de 5 km) y precisión').toBe(6);
+    const faltan = imagenes.filter((src) => !precargaDelServiceWorker().includes(`/${src}`));
+    expect(faltan, 'imágenes de las pantallas del GPS que no están en APP_SHELL').toEqual([]);
   });
   test('SW-3. La precarga no trae nada de lo protegido: los datos de pago se descargan al importarlos, tras el pago', () => {
     const servidor = fs.readFileSync(path.join(RAIZ, 'js/server.js'), 'utf8').replace(/\r\n/g, '\n');

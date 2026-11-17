@@ -100,6 +100,15 @@ const APP_SHELL = [
   // la red o el servidor no dan nada, y entonces ya no se pueden descargar (spec 151, SW-2).
   '/imagenes/imagenes-aplicación/imagen-no-internet.png',
   '/imagenes/imagenes-aplicación/foto-no-servidor.png',
+  // Las imágenes de las pantallas del GPS del padre: las de distancia (fuera, desviado, lejos, perdido y a más de 5 km) y la
+  // de precisión, que es también la del aviso sin GPS. Salen andando, donde puede no haber red: tienen que estar guardadas
+  // antes (spec 151, SW-2 y SW-5).
+  '/imagenes/imagenes-aplicación/fotogpserror.jpg',
+  '/imagenes/imagenes-aplicación/foto-rango-fuera.png',
+  '/imagenes/imagenes-aplicación/foto-rango-desviado.png',
+  '/imagenes/imagenes-aplicación/foto-rango-lejos.png',
+  '/imagenes/imagenes-aplicación/foto-rango-perdido.jpg',
+  '/imagenes/imagenes-aplicación/imagen-no-gps.png',
   // La página «sin internet» (redPrimero, más abajo): el worker la sirve en lugar de una página de la app que no llega y
   // de la que no tiene copia, así que tiene que estar guardada antes (spec 165, SWR-10). Enseña la imagen de arriba.
   '/sin-conexion.html',
@@ -122,7 +131,7 @@ const APP_SHELL = [
 // Así, cualquier cambio real de shell actualiza la versión de caché
 // automáticamente en pre-commit y en dev:watch.
 // El navegador detecta el cambio byte-a-byte y re-registra el SW automáticamente.
-const CACHE_VERSION = 'v-34ee985bd33c';
+const CACHE_VERSION = 'v-f598ec1c78ce';
 const IS_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = 'vvguides-media-v1';
