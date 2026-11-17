@@ -2,6 +2,11 @@
  * aventuras-ID-padre.js
  * Módulo centralizado para el array de elementosIDpadre del padre
  * Estructura: DATOS_PADRE[aventura][idioma].elementosIDpadre = array de elementosIDpadre
+ *
+ * Las dos primeras filas de cada aventura e idioma, pre-intro1 (el puzzle PZ-intro de P6) y pre-intro2 (el reto R-1
+ * de P8), son las piezas de la introducción que se hacen en la selección, que las lee de publico/: no son puntos del
+ * mapa ni tienen texto ni audio propios, y por eso llevan el texto "null" en parada_id, texto_id y audio_id. Las dos
+ * llevan tipo "pre-intro1". Guía §9.2.1.
  */
 
 export const DATOS_PADRE = {

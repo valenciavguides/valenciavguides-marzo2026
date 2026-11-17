@@ -129,6 +129,7 @@ Cada decisión de código tiene una sola forma. Esta lista recoge las ya decidid
 - **Almacenamiento del dispositivo:** todo acceso a `localStorage` y `sessionStorage` pasa por `globalThis.almacen` (`js/almacenamiento.js`), y cada clave está registrada en `almacen.CLAVES`; ESLint lo exige.
 - **Volver a pedir un fichero:** un `<img>`, un `<audio>` o un `<video>` que vuelve a pedir su fichero lo hace con `volverAPedir` (`js/utils.js`), con una dirección nueva (`_v`), la forma que vale en los cuatro navegadores; ESLint no deja `.load()` fuera de `js/utils.js`.
 - **El modo:** siempre `MODOS.CASA` / `MODOS.AVENTURA` (`js/constants.js`), nunca el literal `'casa'` / `'aventura'`; solo `constants.js` escribe los dos valores.
+- **Audios, carpeta y nombre:** cada audio va en `audios-aventuras/<carpeta del idioma>/`, con la carpeta de `LANG_ARCHIVO_PARRAFOS` (`js/data-loader.js`: `espanol`, `ingles`…), y su fichero en minúsculas, sin espacios ni tildes; `npm run verificar-datos` lo exige.
 
 ## Documentación de autoridad
 

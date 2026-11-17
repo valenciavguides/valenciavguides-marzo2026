@@ -7,6 +7,7 @@
  * clave, sin importar en cuántas aventuras aparezcan o cómo se llamen).
  *
  * Uso: node tools/generar-tramos-para-videos.mjs
+ * Lo lanza tools/build-guiones.js en el hook de pre-commit (y `npm run build:guiones`), en una copia con los datos del commit.
  */
 import fs from 'node:fs';
 import path from 'node:path';

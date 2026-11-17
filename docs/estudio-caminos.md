@@ -3769,6 +3769,7 @@ Al contestar al usuario qué queda del estudio, con un script sobre las 111 entr
 - **Método.** Script en Node sobre `DATOS_PADRE` (`paradas-repetidas.mjs`, scratchpad): `parada_id` repetidas en español, por aventura: solo `"null"`, dos veces, en las siete. Los otros idiomas, sin contar.
 - **Lo que ve el usuario.** Nada: el puzzle de P6 y el R-1 de P8 se hacen en la selección, y el padre nunca tiene uno de esos dos elementos como actual. Leído: la aventura empieza en el elemento de tipo `inicio` (`ensureDefaultParada`) y avanza siempre hacia delante. Solo hijo5, herramienta de desarrollo, podría elegirlos a mano (sin comprobar).
 - **Pendiente.** Contar los otros idiomas, leer si el padre activa alguna vez un elemento `pre-intro`, y decidir el dato (`parada_id` vacía de verdad, o la que le toque). Decide el usuario.
+- **Decidida (el usuario): se queda.** Son las piezas de la intro; anotado en la guía §9.2.1 y en la cabecera de `js/aventuras-ID-padre.js`.
 
 ##### K-125 — Volver a elegir idioma: el idioma guardado se borra en cinco de las ocho vueltas y se queda en las otras tres — ✅ (leído; cada recarga y cada salto a la P1 o a las banderas, clasificados)
 
@@ -3843,6 +3844,7 @@ Las ocho vueltas, a la P1 (desde la que se sigue a las banderas) o directamente 
 - **Lo que ve el usuario.** Nada en la app: son documentos de trabajo (guiones y tramos para grabar). Quien los use para planificar ve nombres y fotos que no son los de la app.
 - **Método.** `npm run generar-guiones` y `npm run generar-tramos-video` sobre el árbol limpio, `git diff --ignore-cr-at-eol --stat`, y lectura de las líneas cambiadas (guardadas en el scratchpad de la sesión); después, `git checkout` de los ocho ficheros: no se dejan regenerados.
 - **Recomendación:** regenerarlos (las dos órdenes) y decidir cómo se mantienen al día: rehacerlos en el hook, como la demo; vigilarlos en `verificar-datos`; o regenerarlos a mano antes de usarlos. Decide el usuario.- **Regenerados** con los cambios del usuario (`b9d2020`) y otra vez con la duplicación de K-126 (2026-10-25): los datos vuelven a nombrar los originales de las fotos, y en los guiones solo cambian esas rutas (102 líneas en los ocho ficheros, comprobado con `git diff`). Sigue abierto cómo se mantienen al día.
+- **Hecha (el usuario los usa):** los rehace el hook (`tools/build-guiones.js`) y los vigila `verificar-datos` (17).
 
 #### Familia AC — Lo que salió al cerrar la duplicación de la carpeta pública (2026-10-25)
 
@@ -3939,6 +3941,7 @@ Tres cosas que el usuario reconoció al repasar con él la protección por parad
 - **Por qué importa ahora.** Los once idiomas sin audio grabado aún no tienen carpeta; el nombre que se elija para ellos, y para los ficheros (hoy con mayúsculas, ñ y un espacio, frente a la convención de las imágenes de aventuras: minúsculas, sin acentos, una sola extensión), se fija al grabar.
 - **Relacionado.** K-126 (la carpeta pública y sus copias), la propuesta de las imágenes por idioma (la tanda de imágenes).
 - **Pendiente: decisión** (es la carpeta donde el usuario coloca sus grabaciones). *A)* una sola forma, la de `LANG_ARCHIVO_PARRAFOS`: `audios-aventuras/espanol/`, `ingles/`…, nombres de fichero en minúsculas y sin espacios ni acentos, y las 598 rutas de relleno reescritas con un script; *B)* dejar `español` y fijar la forma solo para los demás idiomas; *C)* dejarlo.
+- **Hecha (A, decisión del usuario):** carpeta `espanol/`, ficheros en minúsculas sin espacios ni tildes; lo vigila `verificar-datos` (16).
 
 ##### K-138 — Al reanudar, si el handler de `CAMBIO_PARADA` no está, la reanudación pide el audio por su cuenta, sin decirlo — ✅ (leído)
 
@@ -5279,12 +5282,12 @@ Cada una lleva su nota fechada dentro de la entrada; esta tabla las resume.
 | 115 | 2 | G-88 | §22.12 frente a `PROTECTED_FILES`, y los módulos protegidos que la selección importaba antes del pago (puzzle de introducción, audio, reto R-1 y texto de introducción) | GUÍA, compra | — | **hecha (2026-10-20, `4a6f08e`): opción A del usuario, `js/demo-aventuras.js` y `audios-demo/`; las imágenes y el vídeo de la demo, en K-126** |
 | 116 | 3 | K-122 | un solo dueño del estado del GPS en el padre: fuera las dos ramas de `manejarGPSActivar()` que no corren y `estadoMapa.gpsActivo`, `.gpsPermisos` y `.gpsError` con su copia en el espejo | SPEC, GUÍA | blanda: K-116 | **hecha (2026-10-19, `aea2670`), con K-116 (decisión del usuario: juntas)** |
 | 117 | 2 | K-123 | el padre carga `suppress-warnings.js` una sola vez, como las demás páginas (fuera los dos `import`) — **hecha (2026-10-19, `54b4e9b`)** | — | blanda: R2.10.7 | sí |
-| 118 | 2 | K-124 | pre-intro1 y pre-intro2 comparten `parada_id: "null"` (texto): contar los otros idiomas y decidir el dato | datos | — | decisión |
+| 118 | 2 | K-124 | pre-intro1 y pre-intro2 comparten `parada_id: "null"` (texto): contar los otros idiomas y decidir el dato — **decidida**: se queda | datos | — | decisión |
 | 119 | 3 | K-125 | el idioma guardado se borra en las ocho vueltas a la elección de idioma: el padre lo borra al recibir `SELECCION.REINICIAR`, que la selección pasa a enviar también en «No, cambiar» (P3) y en el «No» del aviso sin audio | SPEC, BUS, GUÍA | blanda: K-19 | **decidida (2026-10-19 noche, el usuario: A, borrarlo en las ocho); hecha con K-19 (2026-10-20, `de801ba`)** |
 | 120 | 2 | K-126 | las imágenes y el vídeo que enseña la demo gratis (las fotos de las tarjetas de P7, P9 y P13, y la foto y el vídeo de `video-intro.html`) están en carpetas protegidas: decidir dónde van, y dónde irán los audios de Jaime — **hecha (2026-10-20, `e8fcb77`): una sola carpeta pública, `publico/`**; los mapas antiguos, también (`ee2f851`); duplicación: originales en sus carpetas y copias en `publico/` (2026-10-25); abierto: los audios de Jaime (propuesta: `publico/audios/<idioma>/`) | imágenes, GUÍA | blanda: la tanda de imágenes | decisión |
 | 121 | 1 | K-127 | `esMedia()` de `sw.js` lleva dos ramas que no corren (audio y vídeo vuelven antes), y la cabecera del fichero las da por Cache First — **hecha (2026-10-20, `926459d`), spec 151** | GUÍA | — | sí |
 | 122 | 1 | K-128 | `verificar-media` descubre las carpetas de imágenes y lista a mano las de audio y vídeo — **hecha (2026-10-20, `26581b9`)** | — | — | sí |
-| 123 | 1 | K-129 | los guiones generados de `docs/aventuras_ordenado/` van por detrás de los datos y nada los rehace ni lo avisa | — | — | decisión |
+| 123 | 1 | K-129 | los guiones generados de `docs/aventuras_ordenado/` van por detrás de los datos y nada los rehace ni lo avisa — **hecha** | — | — | decisión |
 | 124 | 4 | K-130 | la decisión 12 —**hecha (2026-10-26)**: hijo2 no guarda listas; pide, y el padre resuelve (V2, la que eligió el usuario)—, la 13 (el aviso de pendiente a hijo2: quitarlo o hacerlo funcionar, pregunta al usuario) y la cola de varios retos, que el diseño ya no prevé (un reto por parada) | BUS, SPEC, GUÍA | — | sí, con OK expreso |
 | 125 | 5 | K-131 | hasta dónde carga el padre: la aventura elegida —**A, hecha (2026-10-26)**: la fase 2 por data-loader, solo la elegida, y el puzzle por `cargarPuzzle()`— o elemento a elemento borrando los anteriores (B, lo que prefiere el usuario: **preparada**, el mapa del cambio en la guía, §22.4; el mapa completo enseña la ruta entera tras el pago) | GUÍA, VISIBLE | dura: el backend | decisión |
 | 126 | 2 | K-132 | la bandera de cada idioma en un solo sitio (el catálogo o P2) | — | — | decisión |
@@ -5292,7 +5295,7 @@ Cada una lleva su nota fechada dentro de la entrada; esta tabla las resume.
 | 128 | 3 | K-134 | el nombre de la tabla de coordenadas de cada aventura (`'coordenadas-hijo2.html'`), que hijo2 no usa | GUÍA | blanda: K-131 | decisión |
 | 129 | 3 | K-135 | «atrás» decide si la ventana del vídeo está abierta por su clase `visible`, no por la geometría —**hecha (2026-10-26)**: las ventanas de medios, por su clase; spec 131, BA-12— | SPEC | — | sí |
 | 130 | 3 | K-136 | hijo5 recibe su lista de paradas por un solo camino: pide y el padre contesta (el patrón de la decisión 12), o un solo empuje del padre | BUS, SPEC, MEDIR (hijo5 recargado en AVENTURA) | blanda: K-130 | decisión |
-| 131 | 2 | K-137 | una sola forma para la carpeta de idioma de los audios de pago (hoy `español`, frente a `espanol` de la copia pública y de los párrafos) y para sus nombres de fichero, antes de grabar los otros once idiomas | DATOS (598 rutas de relleno) | blanda: K-126 | decisión |
+| 131 | 2 | K-137 | una sola forma para la carpeta de idioma de los audios de pago (hoy `español`, frente a `espanol` de la copia pública y de los párrafos) y para sus nombres de fichero, antes de grabar los otros once idiomas — **hecha** | DATOS (598 rutas de relleno) | blanda: K-126 | decisión |
 | 132 | 2 | K-138 | el audio de la reanudación por un solo camino: fuera el respaldo que lo pide por su cuenta cuando falta el handler de `CAMBIO_PARADA` (solo corre con Script 2 roto), o que sea ruidoso | GUÍA | blanda: K-72 | decisión |
 | 133 | 3 | K-139 | el estado del padre con un solo nombre (`estadoPadre`), o el alias `globalThis.estado` sin el objeto vacío de respaldo | SPEC (41 ficheros lo usan) | blanda: K-62, R2.10 | decisión |
 | 134 | 2 | K-140 | fuera las reservas «sin clave» de la compleción y las ramas de error que avanzan sin pulsar, o que completen por `marcarParadaCompletada` — **hecha (2026-10-28, `f8cb22c`): A; y fuera `_audioFinalizadoSinReto`, que no podía llegar a sus reservas** | SPEC | blanda: K-86, K-85 | sí |

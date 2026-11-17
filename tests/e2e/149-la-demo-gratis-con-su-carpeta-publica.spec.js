@@ -330,7 +330,7 @@ test.describe('DM — la demo gratis con su carpeta pública', () => {
       [/^publico\/imagenes\/mapas-vintage\/([^/]+)$/, 'imagenes/mapas-vintage/'],
       [/^publico\/imagenes\/([^/]+)$/, 'imagenes/imagenes-aventuras/'],
       [/^publico\/videos\/([^/]+)$/, 'videos-aventuras/'],
-      [/^publico\/audios\/[^/]+\/([^/]+\.mp3)$/, 'audios-aventuras/español/'],
+      [/^publico\/audios\/([^/]+\/[^/]+\.mp3)$/, 'audios-aventuras/'],
     ];
     const medios = [];
     (function recorrer(rel) {

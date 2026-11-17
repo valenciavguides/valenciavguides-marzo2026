@@ -97,7 +97,7 @@ La aplicación soporta **12 idiomas**: español, inglés, francés, italiano, ne
 Actualmente hay **7 aventuras** definidas en `js/indice-aventuras.js`, todas con `disponible: true` (aparecen en la pantalla de selección): **Aventuras 1, 2, 3, 4, 5, Fallas y 34km**. `disponible: true` solo controla si la aventura es seleccionable — no garantiza que el contenido esté completo, y el nivel de completitud varía mucho según el tipo de contenido:
 
 - **Rutas GPS** (`coordenadas-aventuras.js`): completas en las 7 aventuras, incluidas las referencias visuales (una entrada `tipo:"referencia"` por cada pin numerado del mapa de cada aventura — ver §26.10).
-- **Audios narrados** (`audios-aventuras.js`, campo `file`): la estructura de metadatos (título, id) existe con el mismo número de entradas en cada idioma en las 7 aventuras. **11 de los 12 idiomas** (todos salvo español) tienen `file:""` en el 100% de sus entradas (verificado por conteo exhaustivo: 0 excepciones en 6.578 entradas no-español repartidas en las 7 aventuras — 598 entradas × 11 idiomas) — sin audio real, el sistema lo gestiona sin romper el flujo (`file:""` → sin reproducción, ver §7.4). **El español es distinto y no está simplemente "más avanzado":** sus `file` nunca están vacíos (598 entradas en total, entre 47 en Aventura Fallas y 237 en Av34km según la aventura — verificado), pero todas apuntan solo a 2 ficheros compartidos: el audio de introducción de cada aventura (`audio-intro-es`, 7 entradas) a `audios-aventuras/español/01-Intro-ESPAÑOL-1.mp3` (la demo gratis enseña su copia de `publico/audios/espanol/`), y las otras 591 a `audios-aventuras/español/02-Intro ESPAÑOL-2.mp3` (verificado por conteo) — no hay ninguna narración distinta por parada todavía. `_resolverAudioData()` (`codigo-padre.html`) no distingue placeholder de contenido real — simplemente reenvía el `file` que encuentre, así que **un usuario en español oye el mismo clip (`02-Intro ESPAÑOL-2.mp3`) repetido en cada parada de cada aventura**, no silencio. Ver §12 para el detalle completo por aventura.
+- **Audios narrados** (`audios-aventuras.js`, campo `file`): la estructura de metadatos (título, id) existe con el mismo número de entradas en cada idioma en las 7 aventuras. **11 de los 12 idiomas** (todos salvo español) tienen `file:""` en el 100% de sus entradas (verificado por conteo exhaustivo: 0 excepciones en 6.578 entradas no-español repartidas en las 7 aventuras — 598 entradas × 11 idiomas) — sin audio real, el sistema lo gestiona sin romper el flujo (`file:""` → sin reproducción, ver §7.4). **El español es distinto y no está simplemente "más avanzado":** sus `file` nunca están vacíos (598 entradas en total, entre 47 en Aventura Fallas y 237 en Av34km según la aventura — verificado), pero todas apuntan solo a 2 ficheros compartidos: el audio de introducción de cada aventura (`audio-intro-es`, 7 entradas) a `audios-aventuras/espanol/01-intro-espanol-1.mp3` (la demo gratis enseña su copia de `publico/audios/espanol/`), y las otras 591 a `audios-aventuras/espanol/02-intro-espanol-2.mp3` (verificado por conteo) — no hay ninguna narración distinta por parada todavía. `_resolverAudioData()` (`codigo-padre.html`) no distingue placeholder de contenido real — simplemente reenvía el `file` que encuentre, así que **un usuario en español oye el mismo clip (`02-intro-espanol-2.mp3`) repetido en cada parada de cada aventura**, no silencio. Ver §12 para el detalle completo por aventura.
 - **Textos narrativos** (párrafos): completos en las 7 aventuras y los 12 idiomas — ver §14.
 - **Retos**: completos en las 7 aventuras y los 12 idiomas.
 
@@ -2322,13 +2322,13 @@ publico/                               ← copias hechas por tools/build-demo.js
 ├── puzzles/puzzles.json               ← { "PZ-intro": { id, imagen } } (P6)
 ├── audios/<idioma>/
 │   ├── audios.json                    ← { aventura: { intro: { id, title, file }, tieneAudio } } (P9 y P11)
-│   └── 01-Intro-ESPAÑOL-1.mp3         ← la copia del audio de introducción (solo en espanol/)
+│   └── 01-intro-espanol-1.mp3         ← la copia del audio de introducción (solo en espanol/)
 ├── imagenes/                          ← la copia de cada foto de tarjeta y de la de video-intro.html
 │   └── mapas-vintage/                 ← la copia de cada mapa antiguo
 └── videos/video_intro_ejemplo.mp4     ← la copia del clip de sceneVid
 ```
 
-El `file` de `audios.json` nombra ya la copia (`publico/audios/espanol/01-Intro-ESPAÑOL-1.mp3`), y vale `''` cuando el original no tiene fichero.
+El `file` de `audios.json` nombra ya la copia (`publico/audios/espanol/01-intro-espanol-1.mp3`), y vale `''` cuando el original no tiene fichero.
 
 **Texto introductorio en P11** (`cargarTextoIntro()`, `#texto-intro-contenido`): pinta el texto de bienvenida de la aventura y el idioma elegidos, que le da `_piezasDemo()`: la entrada `txt-intro-{idioma}`, montada por `ensamblarTexto()` de `js/data-loader.js` con la copia pública de sus párrafos, la misma función con la que `cargarTextos()` monta los textos de las paradas. Mientras llega, el logo girando. Si la aventura no tiene ese texto en las copias, o llega sin `content`, muestra `MSG_TEXTO_INTRO_NO_DISPONIBLE` (`js/traducciones-ui.js`, 12 idiomas, mismo patrón que `MSG_TEXTO_PARADA_NO_DISPONIBLE`, ver §4.7f) traducido al idioma elegido, nunca en español fijo; import dinámico porque este script es clásico, no módulo. Si las copias no llegan, no es que el texto no exista: no sale ningún mensaje, sigue el logo girando, y el texto se pinta al llegar (spec 45, TI-1 y TI-3).
 
@@ -4343,14 +4343,16 @@ DATOS_PADRE[aventura][idioma].elementosIDpadre = [
 | Campo | Tipo | Descripción | Ejemplo |
 |-------|------|-------------|---------|
 | `padreid` | string | ID canónico del padre | `"padre-P0"`, `"padre-TR1"` |
-| `tipo` | string | Tipo de elemento | `"pre-intro1"`, `"intro"`, `"inicio"`, `"parada"`, `"tramo"`, `"fin"` |
+| `tipo` | string | Tipo de elemento: `"pre-intro1"` (las dos filas previas a la intro, ver abajo), `"intro"`, `"inicio"`, `"parada"` o `"tramo"` | `"parada"` |
 | `nombre` | string | Nombre descriptivo | `"Torres de Serranos (start)"` |
-| `parada_id` | string | ID de parada (null para tramos) | `"Av1-P-0"` |
+| `parada_id` | string | ID del punto del mapa; la intro lleva `"intro"`, las dos filas pre-intro el texto `"null"`, y los tramos no lo llevan (llevan `tramo_id`) | `"Av1-P-0"` |
 | `tramo_id` | string | ID de tramo (solo en tramos) | `"Av1-TR-1"` |
 | `numero_mapa` | number\|null\|string | Número en el mapa turístico. La aplicación no lo lee: el número de mapa que enseña sale de `coordenadas-aventuras.js` (`mapa_numero`), y `npm run verificar-datos` comprueba que los dos dicen lo mismo, en los 12 idiomas | `1`, `"1→1"`, `null` |
-| `texto_id` | string | Clave de texto narrativo | `"txt-Av1-P0-es"` |
-| `audio_id` | string | Clave de audio | `"audio-Av1-P-0-es"` |
-| `reto_id` | string\|null | ID de reto (null si no hay) | `"R3-Av1-es"` |
+| `texto_id` | string | Clave de texto narrativo; el texto `"null"` en las dos filas pre-intro | `"txt-Av1-P0-es"` |
+| `audio_id` | string | Clave de audio; el texto `"null"` en las dos filas pre-intro | `"audio-Av1-P-0-es"` |
+| `reto_id` | string | ID de reto; un elemento sin reto no lleva el campo (los tramos y las paradas sin reto) | `"R3-Av1-es"` |
+
+**Las dos filas previas a la intro.** Cada aventura empieza, en cada idioma, por `pre-intro1` (el puzzle `PZ-intro` de P6) y `pre-intro2` (el reto R-1 de P8), las dos con `tipo: "pre-intro1"`: son las piezas de la introducción gratis, que se hacen en la selección y que la selección lee de `publico/` (§7.1). No son puntos del mapa ni tienen texto ni audio propios, así que llevan el texto `"null"` en `parada_id`, `texto_id` y `audio_id`; el mapa no dibuja nada para un `parada_id` `"null"` (`js/funciones-mapa.js`, la guarda de «elementos sin ubicación física»). Es un dato a propósito, no un hueco.
 
 **Invariante crítica:** el `parada_id` / `tramo_id` del array DATOS_PADRE debe coincidir exactamente con el `id` en el array de coordenadas (`coordenadas-aventuras.js`). Si difieren, el mapa no puede situar el elemento.
 
@@ -4978,7 +4980,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-4ab789157620'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-cd12e70b3c71'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -6906,19 +6908,19 @@ El `.catch` es solo para logging — nunca bloquea. Las imágenes del elemento s
 
 ### Ubicación de los ficheros
 
-Los audios narrados van en `audios-aventuras/`, con una carpeta por idioma: contenido de pago que el servidor protege (§22.4). El audio de introducción (`audio-intro-{idioma}`) suena también en la demo gratis, antes del pago (P11, §7.1): la demo pide su copia, que `tools/build-demo.js` hace con el mismo nombre en la carpeta pública, en la carpeta de su idioma (con el nombre de su fichero de párrafos):
+Los audios narrados van en `audios-aventuras/`, con una carpeta por idioma: contenido de pago que el servidor protege (§22.4). La carpeta lleva el nombre del fichero de párrafos del idioma (`LANG_ARCHIVO_PARRAFOS` de `js/data-loader.js`: `espanol`, `ingles`, `frances`…), el mismo que usan las copias de `publico/` y las imágenes por idioma, y cada fichero se nombra en minúsculas, sin espacios ni tildes. `npm run verificar-datos` lo comprueba (comprobación 16): un audio de los datos que esté en otra carpeta, con otro nombre o que no exista con esa grafía sale en rojo. El audio de introducción (`audio-intro-{idioma}`) suena también en la demo gratis, antes del pago (P11, §7.1): la demo pide su copia, que `tools/build-demo.js` hace con el mismo nombre en la carpeta pública, en la carpeta de su idioma:
 
 ```text
 audios-aventuras/
-└── español/
-    ├── 01-Intro-ESPAÑOL-1.mp3    ← audio-intro-es, el mismo en las siete aventuras
-    └── 02-Intro ESPAÑOL-2.mp3    ← las otras 591 entradas en español
+└── espanol/
+    ├── 01-intro-espanol-1.mp3    ← audio-intro-es, el mismo en las siete aventuras
+    └── 02-intro-espanol-2.mp3    ← las otras 591 entradas en español
 publico/audios/
 └── espanol/
-    └── 01-Intro-ESPAÑOL-1.mp3    ← la copia del audio de introducción, la que pide la demo
+    └── 01-intro-espanol-1.mp3    ← la copia del audio de introducción, la que pide la demo
 ```
 
-Solo hay audio grabado en español, así que en `audios-aventuras/` solo existe `español/`; los otros 11 idiomas tienen `file: ""` en todas sus entradas (§1). La carpeta de un idioma se crea al añadir su primer MP3.
+Solo hay audio grabado en español, así que la única carpeta de idioma de `audios-aventuras/` es `espanol/`; los otros 11 idiomas tienen `file: ""` en todas sus entradas (§1). La carpeta de un idioma se crea al añadir su primer MP3.
 
 ### ✅ Estándar de codificación de audio: 128 kbps CBR
 
@@ -6983,12 +6985,12 @@ export const AUDIOS_AVENTURAS = {
             {
                 id: "audio-intro-es",
                 title: "Intro",
-                file: "audios-aventuras/español/01-Intro-ESPAÑOL-1.mp3"   // el original; la demo gratis pide su copia de publico/audios/espanol/ (§7.1)
+                file: "audios-aventuras/espanol/01-intro-espanol-1.mp3"   // el original; la demo gratis pide su copia de publico/audios/espanol/ (§7.1)
             },
             {
                 id: "audio-Av1-P-0-es",
                 title: "Parada 0: Torres de Serranos (start)",
-                file: "audios-aventuras/español/02-Intro ESPAÑOL-2.mp3"   // placeholder — mismo fichero genérico reutilizado en toda la aventura, no una grabación propia de esta parada
+                file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"   // placeholder — mismo fichero genérico reutilizado en toda la aventura, no una grabación propia de esta parada
             },
             // ... una entrada por parada y tramo — TODAS en español apuntan a uno de estos 2 MP3 de intro
         ],
@@ -7933,7 +7935,7 @@ test de navegador: es más rápido, no depende del reloj y se puede meter en cua
 | Comando | Qué vigila |
 |---------|-----------|
 | `npm run lint` | ESLint sobre `js/**/*.js` y los `*.html` de la raíz: logger centralizado, sin variables muertas, sin espacios al final de línea |
-| `npm run verificar-datos` | Integridad de los datos de las 7 aventuras: exportaciones, extensiones de imagen y vídeo, ids repetidos, coordenadas en rango, campos de cada tipo de reto, que lo que el índice marca disponible exista, que el índice traiga el nombre y el plazo (`tiempoEstimado`) de cada aventura y el nombre de cada idioma, que la carpeta pública de la demo gratis (`publico/`) esté al día con los originales —los textos y las copias de medios, idénticas byte a byte—, sin ficheros de más y sin piezas que falten, que cada imagen que depende del idioma (`imagenes_idioma`) esté en las doce carpetas de idioma, en `.jpg`, y que cada foto que piden los datos (`imagen`, `imagen2`… de cada punto, en cualquier nivel, y la de cada puzzle) exista con su grafía exacta: lo compara con el listado de la carpeta, porque Windows no distingue mayúsculas y el servidor de producción sí, y una foto que en local se ve sale rota publicada; y que el punto de salida, cada parada y cada tramo del padre (`aventuras-ID-padre.js`) sean el mismo punto del mapa (`coordenadas-aventuras.js`): mismo id, tipo, número de mapa y orden, en todos los idiomas del padre |
+| `npm run verificar-datos` | Integridad de los datos de las 7 aventuras: exportaciones, extensiones de imagen y vídeo, ids repetidos, coordenadas en rango, campos de cada tipo de reto, que lo que el índice marca disponible exista, que el índice traiga el nombre y el plazo (`tiempoEstimado`) de cada aventura y el nombre de cada idioma, que la carpeta pública de la demo gratis (`publico/`) esté al día con los originales —los textos y las copias de medios, idénticas byte a byte—, sin ficheros de más y sin piezas que falten, que cada imagen que depende del idioma (`imagenes_idioma`) esté en las doce carpetas de idioma, en `.jpg`, y que cada foto que piden los datos (`imagen`, `imagen2`… de cada punto, en cualquier nivel, y la de cada puzzle) exista con su grafía exacta: lo compara con el listado de la carpeta, porque Windows no distingue mayúsculas y el servidor de producción sí, y una foto que en local se ve sale rota publicada; y que el punto de salida, cada parada y cada tramo del padre (`aventuras-ID-padre.js`) sean el mismo punto del mapa (`coordenadas-aventuras.js`): mismo id, tipo, número de mapa y orden, en todos los idiomas del padre; y que cada audio con fichero esté en la carpeta de su idioma (la de su fichero de párrafos: `espanol`, `ingles`…), con un nombre en minúsculas, sin espacios ni tildes, y exista con esa grafía; y que los guiones de `docs/aventuras_ordenado/` estén al día con los datos (§21.2) |
 | `node tools/imagenes-referencias.js [aventura]` | Qué referencias de `js/coordenadas-aventuras.js` se han quedado sin foto y qué ficheros de `imagenes/imagenes-aventuras/` podrían ser la suya: compara nombres por palabras, sin las que no distinguen (`de`, `la`, `plaza`, `calle`…), marca `PROBABLE` cuando una candidata gana claramente y `dudosa` cuando empata o no hay nada parecido, y avisa de los ficheros con mayúsculas. Propone, no decide; el informe sale por la consola y no se guarda |
 | `npm run verificar-totales` | Que los totales precalculados del índice cuadren con los datos |
 | `npm run verificar-mensajeria` | Cruza cada tipo de `TIPOS_MENSAJE` con quién lo emite y quién lo escucha, y comprueba que lo emitido llega a un frame que lo atiende |
@@ -7950,7 +7952,7 @@ y escriben sus informes fuera del repo (`ESTUDIO_SALIDA`, por defecto la carpeta
 deben dar sobre el commit base del estudio. `verifica-tablas.cjs` comprueba el propio documento —tablas bien formadas, entradas K,
 mediciones M, discrepancias G y erratas E consecutivas, referencias que existan— y sale con código 1 si algo falla.
 
-Ninguno está en el hook de pre-commit: el hook regenera la demo gratis y recalcula `CACHE_VERSION` (§21.1). Hay que
+Ninguno está en el hook de pre-commit: el hook regenera la demo gratis y los guiones, y recalcula `CACHE_VERSION` (§21.1). Hay que
 lanzarlos a mano.
 
 `tests/master-test.html` es un panel que importa el informe JSON de Playwright y muestra sus
@@ -8656,8 +8658,8 @@ proyecto/
 │       ├── maplibre-gl.css
 │       └── page-flip.browser.js      ← StPageFlip (MIT) — efecto de pasar página en video-intro.html, ver §35.6b
 │
-├── audios-aventuras/                 ← MP3 de contenido de pago, una carpeta por idioma con audio grabado (protegidos por PROTECT_DATA): solo `español/` (ver §12)
-│   └── español/
+├── audios-aventuras/                 ← MP3 de contenido de pago, una carpeta por idioma con audio grabado (protegidos por PROTECT_DATA): solo `espanol/` (ver §12)
+│   └── espanol/
 │
 ├── audios-efectos/                   ← Los cuatro efectos de sonido (MP3 a 128 kbps) y `LICENCIAS.md`. Los precarga el SW (`APP_SHELL`) y no están protegidos (ver §12)
 │
@@ -8682,8 +8684,9 @@ proyecto/
 │
 ├── tools/                            ← Scripts de mantenimiento, no forman parte de la PWA (ver §21, "Scripts npm disponibles")
 │   ├── build-demo.js                 ← Hace la carpeta pública, publico/: copias de lo que enseña la demo gratis (§21.1)
+│   ├── build-guiones.js              ← Rehace los guiones de docs/aventuras_ordenado/ con los dos generadores (§21.2)
 │   ├── build-sw.js                   ← Recalcula CACHE_VERSION en sw.js, version.json y la guía (§21.1)
-│   ├── install-hooks.js              ← Instala el hook de pre-commit que dispara build-demo.js y build-sw.js
+│   ├── install-hooks.js              ← Instala el hook de pre-commit que dispara build-demo.js, build-guiones.js y build-sw.js
 │   ├── inventory.js                  ← Inventario de funciones del proyecto (`npm run inventory`)
 │   ├── inventory-conexiones.js       ← Genera las tablas de §37.2 y §37.4
 │   ├── verificar-mensajeria.js       ← Emisores y receptores por tipo con parser real, envíos al vacío y handlers inalcanzables; genera la tabla de §37.3
@@ -8691,7 +8694,7 @@ proyecto/
 │   ├── lib/analisis-js.js            ← Piezas comunes de las herramientas que leen el código con acorn: bloques de `<script>`, comentarios, identificadores, exports y cierre de imports de cada página
 │   ├── estudio-caminos/              ← Los extractores con los que se mide la aplicación para `docs/estudio-caminos.md`, con su README (§18.2)
 │   ├── inventario-timers.js         ← Los setTimeout/setInterval/watchPosition de producción (`npm run inventory:timers`)
-│   └── ...                           (verificar-frames, verificar-media, verificar-docs, verificar-esperas y su base esperas-base.json, verificar-citas-guia, verificar-datos-aventuras, verificar-totales-indice, sync-master-test, tanda-vigilada y vigia-termico.ps1, imagenes-referencias, generar-guiones-aventuras, generar-tramos-para-videos, watch-sw)
+│   └── ...                           (verificar-frames, verificar-media, verificar-docs, verificar-esperas y su base esperas-base.json, verificar-citas-guia, verificar-datos-aventuras, verificar-totales-indice, sync-master-test, tanda-vigilada y vigia-termico.ps1, imagenes-referencias, generar-guiones-aventuras y generar-tramos-para-videos —los dos generadores que lanza build-guiones—, watch-sw)
 │
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
@@ -8726,7 +8729,7 @@ Solo hace falta una vez al clonar el proyecto:
 npm install
 ```
 
-Instala Playwright y ESLint. El `postinstall` (`tools/install-hooks.js`) instala automáticamente el hook de pre-commit que mantiene al día la carpeta pública de la demo (`publico/`) y `CACHE_VERSION` — ver §21.1.
+Instala Playwright y ESLint. El `postinstall` (`tools/install-hooks.js`) instala automáticamente el hook de pre-commit que mantiene al día la carpeta pública de la demo (`publico/`), los guiones de `docs/aventuras_ordenado/` y `CACHE_VERSION` — ver §21.1.
 
 ### 2. Arrancar el servidor
 
@@ -8769,12 +8772,11 @@ Abre `http://localhost:8080/codigo-padre.html` en el navegador (o simplemente `h
 | `npm run build:demo` | Pone al día a mano la carpeta pública, `publico/`, desde el working tree (`tools/build-demo.js`): escribe los textos y las copias que no coinciden con sus originales; con `-- --comprobar` no escribe y sale con código 1 si algo no está al día, sobra un fichero o falta una pieza — normalmente no hace falta, el hook de pre-commit ya lo hace solo |
 | `npm run build:sw` | Recalcula `CACHE_VERSION` a mano desde el working tree (`tools/build-sw.js`) — normalmente no hace falta, el hook de pre-commit ya lo hace solo |
 | `npm run dev:watch` | Vigila `sw.js` y los ficheros del shell y recalcula `CACHE_VERSION` en vivo mientras se desarrolla (`tools/watch-sw.js`) |
-| `npm run generar-guiones` | Regenera `docs/aventuras_ordenado/AventuraN.md` y `parrafos_ordenados.md` (`tools/generar-guiones-aventuras.mjs`) — cruza coordenadas, textos y párrafos de las 7 aventuras en un guión legible, y cataloga cada párrafo con las aventuras que lo usan. Ver §21.2 |
-| `npm run generar-tramos-video` | Regenera `docs/aventuras_ordenado/tramos-para-videos.md` (`tools/generar-tramos-para-videos.mjs`) — lista los recorridos físicos únicos de todas las aventuras, para planificar dónde grabar. Ver §21.2 |
+| `npm run build:guiones` | Rehace a mano, desde el working tree, los guiones de `docs/aventuras_ordenado/` que no están al día con los datos (`tools/build-guiones.js`, que lanza los dos generadores: `tools/generar-guiones-aventuras.mjs`, el guion de cada aventura y `parrafos_ordenados.md`, y `tools/generar-tramos-para-videos.mjs`, `tramos-para-videos.md`); con `-- --comprobar` no escribe y sale con código 1 si alguno va por detrás — normalmente no hace falta, el hook de pre-commit ya lo hace solo. Ver §21.2 |
 
-> `postinstall` (`tools/install-hooks.js`) instala el hook de pre-commit que mantiene al día automáticamente la carpeta pública `publico/` y `CACHE_VERSION` — se ejecuta solo tras `npm install`, sin acción manual. Ver §21.1 para el sistema completo.
+> `postinstall` (`tools/install-hooks.js`) instala el hook de pre-commit que mantiene al día automáticamente la carpeta pública `publico/`, los guiones de `docs/aventuras_ordenado/` y `CACHE_VERSION` — se ejecuta solo tras `npm install`, sin acción manual. Ver §21.1 para el sistema completo.
 
-### 21.1 Lo que el hook de pre-commit mantiene al día: `CACHE_VERSION` y la demo gratis
+### 21.1 Lo que el hook de pre-commit mantiene al día: `CACHE_VERSION`, la demo gratis y los guiones
 
 `CACHE_VERSION` se actualiza sola cada vez que cambia algún fichero del shell — nunca a mano. Actualizarla manualmente (editar el string en `sw.js` y cada una de sus apariciones en este documento) sería un proceso fácil de dejar a medias, con el riesgo real de olvidar una de las referencias. El sistema, construido en `tools/build-sw.js`, `tools/install-hooks.js` y `tools/watch-sw.js`, lo hace automático:
 
@@ -8807,7 +8809,7 @@ Una pieza que falta en los originales no se inventa: se nombra en la lista `falt
 
 **Lee cada fuente desde su texto, como un módulo `data:`** (`importarTexto()`), para que valga igual el fichero del índice de git (`--staged`, en el hook) que el del disco. Por eso ninguna de las fuentes de `FUENTES` —los módulos de datos, `js/traducciones-ui.js`, `js/normativa-cumplimiento.js` y `js/data-loader.js`, del que solo toma `LANG_ARCHIVO_PARRAFOS`— puede llevar un `import` estático: un módulo `data:` no resuelve una ruta relativa (Node lo rechaza con `ERR_UNSUPPORTED_RESOLVE_REQUEST`), y en el hook el fallo solo se avisa («build-demo falló, continuando sin bloquear el commit»), así que `publico/` dejaría de ponerse al día sin que nada lo parase. `tools/verificar-datos-aventuras.js` importa además `js/data-loader.js` desde el disco, en Node: lo que ese módulo importe se ejecuta también allí.
 
-**`tools/install-hooks.js`** se ejecuta solo desde `postinstall`. Crea `.git/hooks/` si no existe (este repositorio no lo trae por defecto — ni siquiera los ficheros `.sample` habituales de `git init`), y escribe `.git/hooks/pre-commit` marcado con el comentario `vvguides-managed-hook` — la marca permite reinstalarlo de forma idempotente en cada `npm install` sin duplicar nada, y evita pisar un hook de otra herramienta (Husky u otra) si no lleva esa marca, avisando en su lugar. El hook en sí es un envoltorio mínimo: llama a `build-demo.js` y después a `build-sw.js`, los dos en modo `--staged` y cada uno dentro de su `try/catch`, que nunca bloquea el commit (es auto-fix, no un gate de validación), y termina siempre con código 0. El orden importa: los `.json` de `publico/` cuentan para `CACHE_VERSION`, que tiene que contarlos ya al día. Si se ejecuta fuera de un repositorio git (sin `.git`), se omite en silencio — no debe romper `npm install` en ese contexto.
+**`tools/install-hooks.js`** se ejecuta solo desde `postinstall`. Crea `.git/hooks/` si no existe (este repositorio no lo trae por defecto — ni siquiera los ficheros `.sample` habituales de `git init`), y escribe `.git/hooks/pre-commit` marcado con el comentario `vvguides-managed-hook` — la marca permite reinstalarlo de forma idempotente en cada `npm install` sin duplicar nada, y evita pisar un hook de otra herramienta (Husky u otra) si no lleva esa marca, avisando en su lugar. El hook en sí es un envoltorio mínimo: llama a `build-demo.js`, a `build-guiones.js` (§21.2) y después a `build-sw.js`, los tres en modo `--staged` y cada uno dentro de su `try/catch`, que nunca bloquea el commit (es auto-fix, no un gate de validación), y termina siempre con código 0. El orden importa: los `.json` de `publico/` cuentan para `CACHE_VERSION`, que tiene que contarlos ya al día; los guiones no cuentan (`docs/` no es del shell). Si se ejecuta fuera de un repositorio git (sin `.git`), se omite en silencio — no debe romper `npm install` en ese contexto.
 
 **`tools/watch-sw.js`** (`npm run dev:watch`) usa `fs.watch` sobre `sw.js` y cada fichero devuelto por `ficherosDelShell()` — la misma fuente que alimenta el hash, para que lo que se vigila en desarrollo y lo que cuenta como versión no puedan divergir —, con un debounce de 300ms para no recalcular en cada evento suelto del filesystem. Llama al mismo núcleo en modo working-tree (sin `--staged`, no tiene sentido leer del índice de git en modo desarrollo) y no hace `git add` — el usuario decide cuándo commitear.
 
@@ -8817,7 +8819,7 @@ Una pieza que falta en los originales no se inventa: se nombra en la lista `falt
 
 ### 21.2 `docs/aventuras_ordenado/` — guiones legibles y planificación de vídeo, generados
 
-Los ficheros de `docs/aventuras_ordenado/` no son fuente de verdad — se generan cruzando `coordenadas-aventuras.js`, `textos-aventuras.js`, `indice-aventuras.js` y `parrafos-textos/parrafos-texto-espanol.json`, y se regeneran con `npm run generar-guiones`/`npm run generar-tramos-video` cada vez que cambia algún dato de aventuras (nueva parada, párrafo reescrito, imagen distinta). Editarlos a mano no tiene efecto la próxima vez que se regeneran.
+Los ficheros de `docs/aventuras_ordenado/` no son fuente de verdad — se generan cruzando `coordenadas-aventuras.js`, `textos-aventuras.js`, `indice-aventuras.js` y `parrafos-textos/parrafos-texto-espanol.json`, y los rehace solo el hook de pre-commit con los datos que entran en el commit, como `publico/` (§21.1): `tools/build-guiones.js` copia a una carpeta temporal los dos generadores (`tools/generar-guiones-aventuras.mjs` y `tools/generar-tramos-para-videos.mjs`) y lo que leen, del índice de git, los lanza allí, compara cada guion con el del proyecto sin mirar el fin de línea, escribe el que no coincide y hace `git add`. Un fichero de la carpeta que no escribe ningún generador se nombra como «sobra» y no se borra. `npm run build:guiones` los rehace a mano desde el working tree, y `npm run verificar-datos` (comprobación 17) avisa si alguno va por detrás de los datos del disco. Editarlos a mano no tiene efecto: el siguiente commit los rehace. La aplicación no los carga: son documentos de trabajo, para grabar los audios y planificar los vídeos.
 
 **`AventuraN.md`** (uno por aventura: `Aventura1` a `Aventura5`, `AventuraFallas`, `Aventura34km`) — el guión completo de esa aventura en orden real de recorrido: cada Parada y Tramo con su nombre, sus imágenes y el texto en español de cada párrafo que usa (buscado por número, incluidas variantes con sufijo como `682-B`). `tools/generar-guiones-aventuras.mjs` empareja los IDs de `coordenadas-aventuras.js` (`Av1-P-0`, `Av1-TR-1`) con los de `textos-aventuras.js` (`txt-Av1-P0`, `txt-Av1-TR1`) quitando el guion antes del número — el mismo patrón vale para las 7 aventuras, incluidas `AvFallas-P-0`/`Av34km-P-0`. No incluye los marcadores `referencia` del mapa completo ni los párrafos de intro (no pertenecen a ninguna parada/tramo concreto).
 
@@ -9214,7 +9216,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-4ab789157620';
+const CACHE_VERSION = 'v-cd12e70b3c71';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12642,7 +12644,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-4ab789157620';
+const CACHE_VERSION = 'v-cd12e70b3c71';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

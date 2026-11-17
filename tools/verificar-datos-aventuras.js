@@ -34,10 +34,14 @@
  *  13. Cada imagen que depende del idioma (`imagenes_idioma`) está en las doce carpetas de idioma, en .jpg
  *  14. Cada foto que piden los datos (`imagen`, `imagen2`… de cada punto y de cada puzzle) existe con su grafía exacta
  *  15. El punto de salida, cada parada y cada tramo del padre son el mismo punto del mapa: mismo id, tipo, número de mapa y orden
+ *  16. Cada audio con fichero está en la carpeta de su idioma (la de su fichero de párrafos: espanol, ingles…), con un nombre
+ *      en minúsculas, sin espacios ni tildes, y existe con esa grafía
+ *  17. Los guiones de docs/aventuras_ordenado/ están al día con los datos (los rehace el hook: tools/build-guiones.js)
  *
- * Lo que NO comprueba: que los ficheros de audio y vídeo existan en disco; su tamaño y su codificación son
- * `npm run verificar-media`. Las imágenes sí: las fotos de los datos (14), las que enseña la demo (12), cuya copia de
- * publico/ tiene que ser idéntica a su original, y las imágenes por idioma (13). Una que falte es una imagen rota.
+ * Lo que NO comprueba: que los ficheros de vídeo existan en disco; el tamaño y la codificación de los medios son
+ * `npm run verificar-media`. Los audios sí (16), y las imágenes: las fotos de los datos (14), las que enseña la demo (12),
+ * cuya copia de publico/ tiene que ser idéntica a su original, y las imágenes por idioma (13). Uno que falte es un audio
+ * mudo o una imagen rota.
  *
  * Uso:
  *   npm run verificar-datos            informe completo
@@ -354,6 +358,47 @@ async function main() {
         }
     }
     check('El punto de salida, las paradas y los tramos del padre son los puntos del mapa: id, tipo, número y orden', cruceMal, `${cruzados} elementos, todos los idiomas`);
+
+    // ── 16. Cada audio está en la carpeta de SU idioma, con un nombre sin tildes, espacios ni mayúsculas, y existe
+    // La carpeta de cada idioma es la de su fichero de párrafos (LANG_ARCHIVO_PARRAFOS: espanol, ingles…), la misma que usan
+    // las copias de publico/ y las imágenes por idioma: una sola forma de nombrar un idioma en una ruta. El nombre del fichero,
+    // en minúsculas y sin espacios ni tildes, como el de las fotos. Y con la grafía exacta, como las fotos (14): Windows no
+    // distingue mayúsculas y el servidor sí. Una entrada sin `file` es un audio todavía sin grabar: no se mira.
+    const audioRuta = []; let audiosEnSuSitio = 0;
+    for (const [aventuraId, idiomas] of Object.entries(AUDIOS_AVENTURAS)) {
+        for (const [idioma, lista] of Object.entries(idiomas)) {
+            if (!Array.isArray(lista)) continue;
+            const carpeta = LANG_ARCHIVO_PARRAFOS[idioma];
+            for (const a of lista) {
+                const file = typeof a.file === 'string' ? a.file.trim() : '';
+                if (!file) continue;
+                const donde = `${aventuraId}/${idioma}/${a.id}`;
+                if (!carpeta) { audioRuta.push(`${donde}: el idioma «${idioma}» no tiene carpeta en LANG_ARCHIVO_PARRAFOS`); continue; }
+                if (!new RegExp(`^audios-aventuras/${carpeta}/[a-z0-9][a-z0-9._-]*\\.mp3$`).test(file)) {
+                    audioRuta.push(`${donde}: «${file}» tiene que ser audios-aventuras/${carpeta}/<nombre>.mp3, con el nombre en minúsculas, sin espacios ni tildes`);
+                } else if (!existeExacto(file)) audioRuta.push(`${donde}: «${file}» no existe con esa grafía`);
+                else audiosEnSuSitio++;
+            }
+        }
+    }
+    check('Cada audio está en la carpeta de su idioma, con un nombre sin tildes, espacios ni mayúsculas, y existe', audioRuta,
+        `${audiosEnSuSitio} entradas con fichero`);
+
+    // ── 17. Los guiones de docs/aventuras_ordenado/ están al día con los datos
+    // Son documentos de trabajo del autor (la aplicación no los carga) con los que se graba: el hook de pre-commit los rehace
+    // con los datos del commit (tools/build-guiones.js); aquí se para si alguno va por detrás de los datos del disco, si un
+    // generador falla o si sobra un fichero en esa carpeta.
+    const problemasGuiones = [];
+    let guionesOk = 0;
+    try {
+        const guiones = require('./build-guiones.js').revisar({ staged: false });
+        guionesOk = guiones.generados.size - guiones.desfasados.length;
+        problemasGuiones.push(...guiones.desfasados.map((f) => `${f} no está al día con los datos: npm run build:guiones`),
+            ...guiones.sobran.map((f) => `${f} sobra: no lo escribe ningún generador`));
+    } catch (e) {
+        problemasGuiones.push(`los generadores no se pudieron lanzar: ${e.message}`);
+    }
+    check('Los guiones de docs/aventuras_ordenado/ están al día con los datos', problemasGuiones, `${guionesOk} guiones`);
 
     informe();
 }

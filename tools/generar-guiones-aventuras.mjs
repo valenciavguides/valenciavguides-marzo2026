@@ -10,6 +10,7 @@
  * párrafo «sin usar» es un candidato a revisar: puede ser el que un texto debería estar usando.
  *
  * Uso: node tools/generar-guiones-aventuras.mjs
+ * Lo lanza tools/build-guiones.js en el hook de pre-commit (y `npm run build:guiones`), en una copia con los datos del commit.
  */
 import fs from 'node:fs';
 import path from 'node:path';
