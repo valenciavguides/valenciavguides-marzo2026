@@ -194,7 +194,7 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
     test.skip(!antesDePulsar.paradaListaParaAvanzar, `Precondición no disponible: el tramo no quedó listo para avanzar: ${JSON.stringify(antesDePulsar)}`);
 
     // Pulsar btn-avanzar: mismo mensaje real que hijo2 envía al pulsar el botón.
-    await enviarMensajeSintetico(page, 'NAVEGACION.GPS.ACTIVAR', { activar: true });
+    await enviarMensajeSintetico(page, 'NAVEGACION.GPS.ACTIVAR', {});
     await page.waitForTimeout(500);
 
     const despues = await page.evaluate(({ tramoPadreid }) => ({

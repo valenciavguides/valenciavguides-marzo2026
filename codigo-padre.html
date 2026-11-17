@@ -2984,8 +2984,7 @@
             (globalThis.logger || console).debug(`[LOADING] ${message}${details ? ' - ' + details : ''}`);
         };
 
-        import { resolverIdsParada, calcularDistancia, debounce, retryUntilAvailable, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir } from './js/utils.js';
-        globalThis.resolverIdsParada = resolverIdsParada;
+        import { calcularDistancia, debounce, retryUntilAvailable, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir } from './js/utils.js';
         globalThis.retryUntilAvailable = retryUntilAvailable;
         // La galería de imágenes y la ventana del vídeo viven en un script clásico, que no puede importar: las toman de aquí.
         globalThis.escaparHTML = escaparHTML;
@@ -5123,7 +5122,7 @@
             try {
                 const fnAudio = globalThis.solicitarAudioAHijo3 || (typeof solicitarAudioAHijo3 === 'function' ? solicitarAudioAHijo3 : null);
                 if (fnAudio) { await fnAudio(audioId); }
-                else { await enviarMensaje_S1({ tipo: TIPOS_MENSAJE_S1.AUDIO.REPRODUCIR_REQUEST, destino: 'hijo3', datos: { audioId, contexto: 'progresion_aventura', autoplay: false } }); }
+                else { await enviarMensaje_S1({ tipo: TIPOS_MENSAJE_S1.AUDIO.REPRODUCIR_REQUEST, destino: 'hijo3', datos: { audioId, autoplay: false } }); }
                 const fnControles = globalThis.actualizarEstadoControlesAudioPadre || (typeof actualizarEstadoControlesAudioPadre === 'function' ? actualizarEstadoControlesAudioPadre : null);
                 if (fnControles) { fnControles(); } else { (globalThis.logger || console).debug(`${logPrefix} actualizarEstadoControlesAudioPadre aún no disponible en esta fase`); }
                 (globalThis.logger || console).info(`${logPrefix} ✅ Audio solicitado a hijo3: ${audioId}`);
@@ -6916,7 +6915,7 @@
                     // Con las pantallas se cierra el episodio de señal no fiable: de vuelta en AVENTURA, la primera lectura no
                     // fiable vuelve a pedir el aviso (precisionDeLaLectura).
                     _episodioSenalNoFiable = false;
-                    estado.usuarioFueraRango = { activo: false, distancia: null, franja: null, elementoMasCercano: null, timestamp: null };
+                    estado.usuarioFueraRango = { activo: false, distancia: null, franja: null, timestamp: null };
                     // La polyline manual de navegación (verde, botón ubicación) es exclusiva de
                     // AVENTURA — nada la limpiaba al cambiar de modo, así que se quedaba pegada
                     // en pantalla en CASA junto al 🛸 simulado (reporte de uso real 2026-08-17).
@@ -8778,7 +8777,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // capturaba con esa ventana abierta —y solo se crea si el usuario la abre—, dejando a
         // hijo1 sin temporizador que restaurar en cuanto no la hubiera tocado.
         const _snapshotRecuperacion = {
-            audioActual: null,         // { audioId, contexto } del último REPRODUCIR_REQUEST
+            audioActual: null,         // { audioId, audioData, autoplay } del último REPRODUCIR_REQUEST
             retoActual: null           // { retoId, contexto, retosArray, idioma } del último RETO.MOSTRAR
         };
         const _reloadsPendientes = {}; // { [hijoId]: snapshot } — limpiado tras restaurar
@@ -9005,7 +9004,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // Busca un elemento por audio_id
         function findElementoPorAudio(audioId) {
             if (!audioId || !DATOS_PADRE[globalThis.aventuraSeleccionada] || !DATOS_PADRE[globalThis.aventuraSeleccionada][globalThis.idiomaSeleccionado]) return null;
-            return DATOS_PADRE[globalThis.aventuraSeleccionada][globalThis.idiomaSeleccionado].elementosIDpadre.find(e => e.audio_id === audioId || (`audio-${e.parada_id}`) === audioId || e.padreid === audioId || e.parada_id === audioId);
+            return DATOS_PADRE[globalThis.aventuraSeleccionada][globalThis.idiomaSeleccionado].elementosIDpadre.find(e => e.audio_id === audioId);
         }
 
         // Busca un elemento por reto_id
@@ -9019,7 +9018,7 @@ await _comprobarReanudacionAventura(logPrefix);
             if (!retoId || !DATOS_PADRE[globalThis.aventuraSeleccionada] || !DATOS_PADRE[globalThis.aventuraSeleccionada][globalThis.idiomaSeleccionado]) return null;
             return DATOS_PADRE[globalThis.aventuraSeleccionada][globalThis.idiomaSeleccionado].elementosIDpadre.find(e => {
                 const ids = obtenerRetosIds(e);
-                return ids.includes(retoId) || e.padreid === retoId || e.parada_id === retoId;
+                return ids.includes(retoId);
             });
         }
 
@@ -9224,7 +9223,7 @@ await _comprobarReanudacionAventura(logPrefix);
             // Registra, persiste y coordina la progresión cuando una parada/tramo
             // se marca como completado (por hijo2, llegada GPS o reto).
             // ============================================================
-            async function marcarParadaCompletada({ paradaId, origen = 'desconocido', coordenadas = null, distancia = null, causa = 'parada_completada' } = {}) {
+            async function marcarParadaCompletada({ paradaId, origen = 'desconocido', causa = 'parada_completada' } = {}) {
                 const logPrefix = '[PADRE][MARCAR_PARADA]';
 
                 try {
@@ -9245,15 +9244,9 @@ await _comprobarReanudacionAventura(logPrefix);
                     }
 
                     // Registrar en memoria
-                    const registro = {
-                        paradaId: idLimpio,
-                        padreId: `padre-${idLimpio}`,
-                        origen,
-                        coordenadas,
-                        distancia,
-                        causa,
-                        timestamp: Date.now()
-                    };
+                    // Quién lo cerró, por qué y cuándo; su id es la clave. Nadie lee el registro (todos preguntan por la
+                    // clave), así que uno guardado con más campos sigue valiendo.
+                    const registro = { origen, causa, timestamp: Date.now() };
                     estado.paradasCompletadas.set(idLimpio, registro);
                     (globalThis.logger || console).info(`${logPrefix} Registrada parada completada: ${idLimpio}`, registro);
 
@@ -9403,14 +9396,13 @@ await _comprobarReanudacionAventura(logPrefix);
                 (globalThis.logger || console).info(`${logPrefix} Solicitando reproducción de audio ${audioId}`);
                 const audioData = await _resolverAudioData(audioId, logPrefix);
                 // Tracking para snapshot de reload
-                _snapshotRecuperacion.audioActual = { audioId, audioData, contexto: 'progresion_aventura', autoplay: false };
+                _snapshotRecuperacion.audioActual = { audioId, audioData, autoplay: false };
                 // Un solo camino (paso 8.7 de la lavadora): mismo camino reforzado que usa
                 // la progresión normal (_solicitarAudioParaParada) — confirmación real de
                 // hijo3 y reintento si el mensaje se pierde, en vez de un envío liso.
                 await _enviarAudioRequestConReintento({
                     audioId: audioId,
                     audioData,
-                    contexto: 'progresion_aventura',
                     autoplay: false
                 }, logPrefix);
 
@@ -10499,13 +10491,12 @@ await _comprobarReanudacionAventura(logPrefix);
 
         function _solicitarAudioParaParada(parada, estado, solicitudes, logPrefix) {
             if (!parada.audio_id) return;
-            const paradaIdSolicitud = parada.parada_id || parada.tramo_id || parada.audio_id;
             (globalThis.logger || console).debug(`${logPrefix} Solicitando reproducción de audio a hijo3 con ID: ${parada.audio_id} (modo: ${estado.modo?.actual})`);
             solicitudes.audio = _resolverAudioData(parada.audio_id, logPrefix).then(async audioData => {
                 // Tracking para snapshot de reload (igual que _enviarRetoMostrar con retoActual):
                 // sin esto, un reload de hijo3 por heartbeat no puede restaurar el audio en curso.
-                _snapshotRecuperacion.audioActual = { audioId: parada.audio_id, audioData, autoplay: false, contexto: { parada: paradaIdSolicitud, tipo: parada.tipo } };
-                const datosMensaje = { audioId: parada.audio_id, audioData, autoplay: false, contexto: { parada: paradaIdSolicitud, tipo: parada.tipo } };
+                _snapshotRecuperacion.audioActual = { audioId: parada.audio_id, audioData, autoplay: false };
+                const datosMensaje = { audioId: parada.audio_id, audioData, autoplay: false };
                 const entregado = await _enviarAudioRequestConReintento(datosMensaje, logPrefix);
                 if (!entregado) {
                     (globalThis.logger || console).error(`${logPrefix} AUDIO.REPRODUCIR_REQUEST no llegó a hijo3 tras ${MAX_REINTENTOS_ENVIO_AUDIO} intentos — se ofrece saltar en su lugar`);
@@ -11158,16 +11149,8 @@ await _comprobarReanudacionAventura(logPrefix);
 
                 (globalThis.logger || console).success(`${logPrefix} Cambio de parada completado exitosamente`);
 
-                // Devolver confirmación al solicitante
-                return {
-                    exito: true,
-                    paradaId,
-                    paradaActual: paradaId,
-                    audioId: parada.audio_id,
-                    audioIniciado: false,
-                    retoId: parada.reto_id,
-                    mensaje: `Cambio a parada ${paradaId} procesado exitosamente`
-                };
+                // De la respuesta solo se lee si salió bien (o el error).
+                return { exito: true };
 
             } catch (error) {
                 (globalThis.logger || console).error(`${logPrefix} Error procesando cambio de parada:`, error);
@@ -11302,7 +11285,6 @@ await _comprobarReanudacionAventura(logPrefix);
                     activo: true,
                     distancia: distancia,
                     franja: franja,
-                    elementoMasCercano: elementoMasCercano,
                     timestamp: timestamp || Date.now()
                 };
 

@@ -777,11 +777,8 @@ function _spinAlPulsar(btn) {
         tipo: TIPOS_MENSAJE.NAVEGACION.GPS.ACTIVAR,
         destino: 'padre',
         timeout: ajustarTimeoutPorConexion(5000),
-        datos: {
-            activar: estadoComponente.gpsActivo,
-            idParada: estadoComponente.idParadaActual,
-            distancia: estadoComponente.distanciaAlDestino
-        }
+        // Sin datos: el padre decide con lo suyo si se avanza (_decidirAvanzar).
+        datos: {}
         });
 
         logger.info(`[hijo2] GPS ${estadoComponente.gpsActivo ? 'activado' : 'desactivado'}`);

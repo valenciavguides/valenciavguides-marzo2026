@@ -244,7 +244,7 @@ test.describe('AV — «Avanzar» lo decide un solo sitio del padre', () => {
     // Una pulsación que ya iba de camino cuando el botón se apagó: el mismo mensaje que manda el
     // botón, con su acuse, que vuelve cuando el padre ha terminado de atenderla.
     await page.evaluate(() => document.getElementById('hijo2').contentWindow.mensajeria.enviarMensajeConConfirmacion({
-      tipo: 'NAVEGACION.GPS.ACTIVAR', destino: 'padre', datos: { activar: true }, timeout: 15_000,
+      tipo: 'NAVEGACION.GPS.ACTIVAR', destino: 'padre', datos: {}, timeout: 15_000,
     }));
     expect(await elementoActual(page), 'con «avanzar» apagado, la pulsación no avanza').toBe(PARADA.id);
     expect(await page.evaluate(() => globalThis.estado.paradaListaParaAvanzar === true), 'y la parada sigue lista para cuando se pueda').toBe(true);

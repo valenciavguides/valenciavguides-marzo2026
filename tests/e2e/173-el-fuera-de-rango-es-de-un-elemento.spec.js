@@ -4,7 +4,7 @@
  * POR QUE EXISTE
  *
  * hijo2 decide si el usuario está fuera de rango midiendo contra un elemento, y el padre lo apunta
- * (`estado.usuarioFueraRango`) con ese elemento (`elementoMasCercano`). Al cambiar de elemento nadie lo
+ * (`estado.usuarioFueraRango`) si es del elemento actual. Al cambiar de elemento nadie lo
  * olvidaba: el «fuera de rango» del anterior seguía apagando el audio, el botón de retos y «avanzar» del
  * nuevo, con su pantalla de distancia encima, hasta dos lecturas buenas del nuevo. Al entrar en AVENTURA
  * el elemento es el inicio, y sin gracia antes de la llegada (K-185) una sola lectura lejos del inicio
@@ -39,7 +39,7 @@ const LEJOS_DE_LA_PARADA = { lat: 39.47869, lng: -0.37583 };
 
 const padre = (page) => page.evaluate(() => ({
   fueraDeRango: globalThis.estado.usuarioFueraRango?.activo === true,
-  de: globalThis.estado.usuarioFueraRango?.elementoMasCercano ?? null,
+  actual: globalThis._idDelElementoActual?.() ?? null,
   avanzar: globalThis._decidirAvanzar().razon,
   pantallaDesviado: !!document.getElementById('foto-desviado-overlay')?.classList.contains('show'),
 }));
@@ -82,12 +82,12 @@ test.describe('FR — El fuera de rango es de un elemento', () => {
     // En la parada 1, a 100 m del inicio, sin haber llegado a él: fuera de rango del inicio, sin gracia (K-185).
     await expect.poll(async () => { await lectura(page, PARADA); return (await padre(page)).fueraDeRango; },
       { timeout: 15_000, intervals: [300], message: 'precondición: fuera de rango del inicio' }).toBe(true);
-    expect((await padre(page)).de, 'precondición: el fuera de rango es del inicio').toBe(INICIO.id);
+    expect((await padre(page)).actual, 'precondición: el fuera de rango es del inicio, el elemento actual').toBe(INICIO.id);
 
     const cambio = await activar(page, PARADA.id);
     expect(cambio?.exito).toBe(true);
     expect(await padre(page), 'la parada 1 empieza sin el fuera de rango del inicio: «avanzar» espera a la parada')
-      .toEqual({ fueraDeRango: false, de: null, avanzar: 'elemento_sin_completar', pantallaDesviado: false });
+      .toEqual({ fueraDeRango: false, actual: PARADA.id, avanzar: 'elemento_sin_completar', pantallaDesviado: false });
   });
 
   test('FR-2. Una lectura medida contra el elemento anterior, llegada después del cambio, no pone a hijo2 fuera de rango', async ({ page }) => {
@@ -98,24 +98,24 @@ test.describe('FR — El fuera de rango es de un elemento', () => {
       datos: { distanciaAlDestino: 100, distanciaAlCamino: 100, recorridoSuficiente: true, idParada: 'Av1-P-0', tipoParada: 'inicio', toleranciaGPS: 50, radioLlegada: 15, lat: p.lat, lng: p.lng, accuracy: 8 },
     }), PARADA);
     await page.waitForTimeout(1_500); // VENTANA-OBSERVACION: lo que hijo2 contestaría (GPS.RESTRINGIDO, USUARIO_FUERA_RANGO) y el padre aplicaría
-    expect(await padre(page), 'la lectura del inicio no habla de la parada 1').toEqual({ fueraDeRango: false, de: null, avanzar: 'elemento_sin_completar', pantallaDesviado: false });
+    expect(await padre(page), 'la lectura del inicio no habla de la parada 1').toEqual({ fueraDeRango: false, actual: PARADA.id, avanzar: 'elemento_sin_completar', pantallaDesviado: false });
 
     // Control: la misma distancia medida contra la parada 1 sí la pone fuera de rango.
     await expect.poll(async () => { await lectura(page, LEJOS_DE_LA_PARADA); return (await padre(page)).fueraDeRango; },
       { timeout: 15_000, intervals: [300], message: 'control: a 100 m de la parada 1, fuera de rango' }).toBe(true);
-    expect((await padre(page)).de).toBe(PARADA.id);
+    expect((await padre(page)).actual).toBe(PARADA.id);
   });
 
   test('FR-3. El padre no apunta el fuera de rango ni enseña la distancia de un elemento que ya no es el actual', async ({ page }) => {
     expect((await activar(page, PARADA.id))?.exito).toBe(true);
     await desdeHijo2(page, 'NAVEGACION.GPS.RESTRINGIDO', { idParada: INICIO.id, distancia: 100, franja: 'desviado', rangoMaximo: 15, timestampSalioDeRango: Date.now() });
     await desdeHijo2(page, 'NAVEGACION.USUARIO_FUERA_RANGO', { distancia: 100, franja: 'desviado', elementoMasCercano: INICIO.id, timestamp: Date.now() });
-    expect(await padre(page), 'los avisos del inicio no valen para la parada 1').toEqual({ fueraDeRango: false, de: null, avanzar: 'elemento_sin_completar', pantallaDesviado: false });
+    expect(await padre(page), 'los avisos del inicio no valen para la parada 1').toEqual({ fueraDeRango: false, actual: PARADA.id, avanzar: 'elemento_sin_completar', pantallaDesviado: false });
 
     // Controles: los mismos avisos del elemento actual sí se aplican.
     await desdeHijo2(page, 'NAVEGACION.GPS.RESTRINGIDO', { idParada: PARADA.id, distancia: 100, franja: 'desviado', rangoMaximo: 15, timestampSalioDeRango: Date.now() });
     await desdeHijo2(page, 'NAVEGACION.USUARIO_FUERA_RANGO', { distancia: 100, franja: 'desviado', elementoMasCercano: PARADA.id, timestamp: Date.now() });
-    expect(await padre(page)).toEqual({ fueraDeRango: true, de: PARADA.id, avanzar: 'fuera_de_rango', pantallaDesviado: true });
+    expect(await padre(page)).toEqual({ fueraDeRango: true, actual: PARADA.id, avanzar: 'fuera_de_rango', pantallaDesviado: true });
   });
 
   test('FR-4. Control: reactivar el mismo elemento no olvida su fuera de rango', async ({ page }) => {
@@ -124,6 +124,6 @@ test.describe('FR — El fuera de rango es de un elemento', () => {
       { timeout: 15_000, intervals: [300], message: 'precondición: a 100 m de la parada 1, fuera de rango' }).toBe(true);
 
     expect((await activar(page, PARADA.id))?.exito).toBe(true);
-    expect(await padre(page), 'sigue a 100 m de la misma parada').toEqual({ fueraDeRango: true, de: PARADA.id, avanzar: 'fuera_de_rango', pantallaDesviado: true });
+    expect(await padre(page), 'sigue a 100 m de la misma parada').toEqual({ fueraDeRango: true, actual: PARADA.id, avanzar: 'fuera_de_rango', pantallaDesviado: true });
   });
 });

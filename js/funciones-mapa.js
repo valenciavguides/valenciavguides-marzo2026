@@ -1745,7 +1745,7 @@ async function manejarCambiarParada(mensaje) {
             return { exito: false, error: 'Consulta pendiente, encolada' };
         }
 
-        // Validar que la parada existe en AVENTURA_PARADAS (soporta both padreId and paradaId).
+        // Validar que la parada existe en AVENTURA_PARADAS, por su única columna de id, `.id`.
         // paradaId primero: AVENTURA_PARADAS (js/coordenadas-aventuras.js) solo tiene campo
         // .id, con el formato "Av1-TR-1"/"Av1-P-1" — nunca padreid ("padre-TR1"). Priorizar
         // padreId aquí hacía que la búsqueda fallara siempre que llegaba junto a paradaId (el
@@ -1777,15 +1777,7 @@ async function manejarCambiarParada(mensaje) {
             });
         }
 
-        const paradaBase = globalThis.AVENTURA_PARADAS?.find(p =>
-            p.padreid === idToMatch ||
-            p.parada_id === idToMatch ||
-            p.tramo_id === idToMatch ||
-            p.id === idToMatch ||
-            p.parada_id === idSinPrefijo ||
-            p.tramo_id === idSinPrefijo ||
-            p.id === idSinPrefijo
-        );
+        const paradaBase = globalThis.AVENTURA_PARADAS?.find((p) => p.id === idToMatch || p.id === idSinPrefijo);
 
         logger.debug(`${logPrefix} 🔍 Resultado búsqueda: ${paradaBase ? 'ENCONTRADA' : 'NO ENCONTRADA'}`);
         if (paradaBase) {
@@ -2736,7 +2728,7 @@ async function procesarPosicionGPSParaAventura(posicion) {
         // Id del elemento activo — se calcula aquí (antes solo se calculaba más abajo, junto a
         // la detección de llegada) porque el bloque de visibilidad del trazado, justo debajo,
         // también lo necesita para indexar su propio contador de confirmación por 2 lecturas.
-        const derivedParadaId = siguienteParada.parada_id || siguienteParada.tramo_id || (typeof siguienteParada.padreid === 'string' ? siguienteParada.padreid.replace(/^padre-/, '') : siguienteParada.id || null);
+        const derivedParadaId = siguienteParada.id; // la tabla del mapa solo tiene `id`
 
         // ✅ CRÍTICO: Actualizar marcador visual del usuario en el mapa (flecha azul en
         // AVENTURA, 🛸 simulado en CASA — ver actualizarMarcadorUsuario). El GPS nunca se
