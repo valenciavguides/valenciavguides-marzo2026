@@ -148,9 +148,7 @@ module.exports = [
 
         // ── Globals propios — funciones de UI/navegación ─────────────────
         mostrar: "readonly",
-        mostrarErrorOverlay: "readonly",
         mostrarHijo4: "readonly",
-        cerrarErrorOverlay: "readonly",
         cerrarIframeOverlay: "readonly",
         cerrarImagenOverlay: "readonly",
         cerrarVideoOverlay: "readonly",

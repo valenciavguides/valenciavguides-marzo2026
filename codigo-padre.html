@@ -1568,7 +1568,6 @@
                 let backdrop = document.getElementById('backdrop');
                 let imgOverlay = document.getElementById('imagen-overlay');
                 let videoOverlay = document.getElementById('video-overlay');
-                let errorOverlay = document.getElementById('error-overlay');
                 let iframeOverlay = document.getElementById('iframe-overlay');
 
                 let chatActivo = esVisible(chat);
@@ -1576,10 +1575,9 @@
                 let backdropActivo = _estaActivo(backdrop);
                 let imagenActiva = _estaActivo(imgOverlay);
                 let videoActivo = _estaActivo(videoOverlay);
-                let errorActivo = _estaActivo(errorOverlay);
                 let iframeActivo = _estaActivo(iframeOverlay);
 
-                let hayVentanaActiva = chatActivo || hijo4Activo || backdropActivo || imagenActiva || videoActivo || errorActivo || iframeActivo;
+                let hayVentanaActiva = chatActivo || hijo4Activo || backdropActivo || imagenActiva || videoActivo || iframeActivo;
                 if (selector) selector.style.display = hayVentanaActiva ? 'none' : 'flex';
                 if (brujulaModo) brujulaModo.style.display = hayVentanaActiva ? 'none' : 'flex';
             };
@@ -1785,10 +1783,6 @@
 
             if (imagenes.length === 0) {
                 _mostrarOverlaySinImagenes(mensajeError);
-                return;
-            }
-            if (mensajeError) {
-                mostrarErrorOverlay(mensajeError, 'imagen');
                 return;
             }
             _mostrarOverlayGaleria(imagenes, titulo, textoParada, tipo, mapa_numero, objectFit, fullHeight, zoomable);
@@ -2185,19 +2179,14 @@
                 _mostrarVideoSinUrl(mensajeError);
                 return;
             }
-            // Si hay un mensaje de error personalizado (con URL real), mostrarlo en el error overlay
-            if (mensajeError) {
-                (globalThis.logger || console).info('Mostrando overlay de video con mensaje de error personalizado:', mensajeError);
-                mostrarErrorOverlay(mensajeError, 'video');
-                return;
-            }
 
             // Validar que la URL sea válida (absoluta o relativa)
             try {
                 urlVideo.startsWith('http') ? new URL(urlVideo) : new URL(urlVideo, globalThis.location.href);
             } catch (e) {
-                (globalThis.logger || console).warn('Formato de URL inválido:', urlVideo, e?.message);
-                mostrarErrorOverlay(`No se pudo cargar el video: ${urlVideo}`, 'video');
+                // Una dirección que no se puede leer es un dato roto: el elemento no tiene un vídeo que enseñar (spec 197).
+                (globalThis.logger || console).error(`[PADRE][VIDEO] La dirección del vídeo no se puede leer (${e?.message}): ${urlVideo}`);
+                _mostrarVideoSinUrl(null);
                 return;
             }
 
@@ -2277,9 +2266,6 @@
                 if (document.getElementById('video-overlay')?.classList.contains('visible')) {
                     cerrarVideoOverlay();
                 }
-                if (document.getElementById('error-overlay')?.classList.contains('visible')) {
-                    cerrarErrorOverlay();
-                    }
                     if (document.getElementById('iframe-overlay')?.classList.contains('visible')) {
                         cerrarIframeOverlay();
                 }
@@ -2287,58 +2273,11 @@
         });
 
         // ============================================================
-        // SISTEMA DE OVERLAY PARA ERRORES DE IMAGEN/VIDEO
-        // ============================================================
-        globalThis.mostrarErrorOverlay = function(mensajeError, _tipo = 'error') {
-            // Crear overlay de error si no existe
-            let overlay = document.getElementById('error-overlay');
-            if (!overlay) {
-                overlay = document.createElement('div');
-                overlay.id = 'error-overlay';
-                overlay.className = 'media-overlay';
-                overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
-                overlay.innerHTML = `
-                    <div class="media-contenedor" style="background: #fff8e7; padding: 40px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-                        <button type="button" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
-                        <div style="color: #d32f2f; font-size: 48px; margin-bottom: 20px;">⚠️</div>
-                        <h3 style="color: #333; margin: 0 0 15px 0; font-size: 24px;">404</h3>
-                        <p id="error-message" style="color: #666; margin: 0; font-size: 14px; line-height: 1.4; max-width: 500px;"></p>
-                    </div>
-                `;
-                document.body.appendChild(overlay);
-                overlay.querySelector('.btn-cerrar-overlay')?.addEventListener('click', cerrarErrorOverlay);
-            }
-
-            // Configurar mensaje de error
-            const errorMessage = overlay.querySelector('#error-message');
-            errorMessage.textContent = mensajeError;
-
-            // Mostrar overlay
-            overlay.classList.add('visible');
-            globalThis.actualizarVisibilidadSelectorMapa();
-
-            (globalThis.logger || console).info('Error mostrado en overlay:', mensajeError);
-        };
-
-        globalThis.cerrarErrorOverlay = function() {
-            const overlay = document.getElementById('error-overlay');
-            if (overlay) {
-                overlay.classList.remove('visible');
-                globalThis.actualizarVisibilidadSelectorMapa();
-                setTimeout(() => {
-                    overlay.remove();
-                }, 400);
-            }
-            (globalThis.logger || console).info('Error overlay cerrado');
-        };
-
-        // ============================================================
         // SISTEMA DE OVERLAY PARA IFRAMES (p. ej. mapas completos HTML)
         // ============================================================
         globalThis.mostrarIframeOverlay = function(urlIframe, _titulo = '') {
             if (!urlIframe || typeof urlIframe !== 'string') {
-                (globalThis.logger || console).warn('URL iframe inválida:', urlIframe);
-                mostrarErrorOverlay('No se pudo cargar el contenido HTML: URL inválida', 'iframe');
+                (globalThis.logger || console).error('[PADRE][IFRAME] Sin dirección que abrir:', urlIframe);
                 return;
             }
 

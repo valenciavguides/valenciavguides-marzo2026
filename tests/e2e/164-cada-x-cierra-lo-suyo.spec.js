@@ -12,10 +12,10 @@
  * La capa se abre por la vía más corta que ya usa la aplicación: su abridor de `globalThis`, el mensaje que la pide, o el
  * reloj simulado para los recordatorios (como los specs 29, 34 y 35). Lo que se mide es la ✗, no la apertura.
  *
- * Las 38 ✗ que el usuario puede pulsar (las ocho del tutorial de video-intro son decorativas: las «pulsa» el guante):
+ * Las 37 ✗ que el usuario puede pulsar (las ocho del tutorial de video-intro son decorativas: las «pulsa» el guante):
  *
  *   EQ-1  Capas del padre: galería, ventana sin imágenes, vídeo sin dirección, vídeo (abierto justo después de cerrar la
- *         de «sin vídeo»), error, mapa completo (se da de baja en el bus) y lo que no llega — la capa deja de verse.
+ *         de «sin vídeo»), mapa completo (se da de baja en el bus) y lo que no llega — la capa deja de verse.
  *   EQ-2  Los seis carteles que tienen abridor (transición, inicio de tramo, llegada, bienvenida a un tramo y a una
  *         parada, recordatorio de rescate) — el cartel desaparece.
  *   EQ-3  Los cuatro recordatorios (audio, saltar el audio, reto) y el aviso de progreso no guardado — desaparecen.
@@ -201,7 +201,6 @@ for (const gesto of ['ratón', 'dedo']) {
           ['sin imágenes', '#imagen-overlay', () => globalThis.mostrarImagenOverlay('', '', 'sin imagen')],
           ['vídeo sin dirección', '#video-overlay', () => globalThis.mostrarVideoOverlay('', '', 'sin vídeo')],
           ['vídeo', '#video-overlay', (u) => globalThis.mostrarVideoOverlay(u.VIDEO)],
-          ['error', '#error-overlay', () => globalThis.mostrarErrorOverlay('error de prueba')],
           ['mapa completo', '#iframe-overlay', () => globalThis.mostrarIframeOverlay('mapa-completo.html')],
           ['lo que no llega', '#internet-overlay', () => globalThis.mensajeria.apuntarFalta('EQ-1', { reintentar: () => {} })],
         ];
