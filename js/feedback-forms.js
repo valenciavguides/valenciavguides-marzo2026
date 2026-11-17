@@ -3,11 +3,21 @@
  *
  * Sin backend propio: cada función hace un POST directo al endpoint
  * "formResponse" de un Google Form ya creado (mismo mecanismo que usaría el
- * propio formulario al enviarse, sin pasar por su interfaz visual). Fire-and
- * forget con mode:'no-cors' — el navegador no permite leer la respuesta de
- * un origen distinto, así que no hay confirmación de éxito en el cliente;
- * las respuestas se comprueban en la Google Sheet vinculada a cada Form.
+ * propio formulario al enviarse, sin pasar por su interfaz visual), con
+ * mode:'no-cors': el navegador no permite leer la respuesta de un origen
+ * distinto, así que el cliente no sabe si el formulario la aceptó; las
+ * respuestas se comprueban en la Google Sheet vinculada a cada Form.
+ *
+ * Dos formas de salir, una por necesidad (guía §10.20):
+ * - La sugerencia del buzón tiene que saber si ha salido: el buzón la conserva y
+ *   la vuelve a enviar si no (lo que falta, js/mensajeria.js). Sale con fetch, por
+ *   pedirConReintentos (js/utils.js): resuelve cuando la petición ha salido y el
+ *   servidor ha contestado, y rechaza si no sale. sendBeacon no sirve aquí: sin
+ *   conexión también contesta «en cola» (true; medido en los tres motores).
+ * - La valoración sale justo antes de que la página se vaya (fin de aventura,
+ *   «otra aventura»): con sendBeacon, pensado para sobrevivir a esa descarga.
  */
+import { pedirConReintentos } from './utils.js';
 
 const FORM_SUGERENCIAS = {
     url: 'https://docs.google.com/forms/d/e/1FAIpQLSf2knzJxPVJK9DBM7CQA9ZYEaUS_3Xu_nrULEUqYo6saW8YJg/formResponse',
@@ -21,7 +31,19 @@ const FORM_VALORACIONES = {
     entryMomento: 'entry.1393335280',
 };
 
-async function _postFormulario(url, body) {
+/** El POST a un formulario, con o sin señal de plazo: el único fetch de este módulo, para los dos envíos. */
+function _postSinCors(url, body, signal) {
+    return fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body,
+        signal,
+    });
+}
+
+async function _postValoracion(url, body) {
     // navigator.sendBeacon es la API pensada exactamente para esto: estas llamadas
     // casi siempre van seguidas de un location.reload()/location.href= inmediato
     // (fin de aventura, "otra aventura"), y a diferencia de fetch (incluso con
@@ -35,15 +57,9 @@ async function _postFormulario(url, body) {
     } catch (e) {
         (globalThis.logger || console).warn('[feedback-forms] sendBeacon falló, probando fetch:', e?.message);
     }
-    // Fallback (sendBeacon no disponible o cola llena): fetch con keepalive.
+    // Reserva (sendBeacon no disponible o cola llena): el mismo POST, con keepalive.
     try {
-        await fetch(url, {
-            method: 'POST',
-            mode: 'no-cors',
-            keepalive: true,
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body,
-        });
+        await _postSinCors(url, body);
         return true;
     } catch (e) {
         (globalThis.logger || console).warn('[feedback-forms] Envío falló (se descarta, no bloquea la UI):', e?.message);
@@ -52,8 +68,12 @@ async function _postFormulario(url, body) {
 }
 
 /**
+ * La sugerencia del buzón. Resuelve con true cuando ha salido: la petición llega al servidor y este contesta (si el
+ * formulario la aceptó no se puede leer, mode no-cors). Rechaza, con el error del último intento, si no sale tras los
+ * reintentos de pedirConReintentos: sin red, o el servidor no contesta. Sin texto no envía nada y devuelve false.
  * @param {string} mensaje - Texto libre de la sugerencia (obligatorio, no vacío).
  * @param {{idioma?:string, aventura?:string, parada?:string}} contexto - Se concatena al mensaje para dar contexto sin añadir más columnas al Form.
+ * @returns {Promise<boolean>}
  */
 export async function enviarSugerencia(mensaje, contexto = {}) {
     const texto = String(mensaje || '').trim();
@@ -64,7 +84,8 @@ export async function enviarSugerencia(mensaje, contexto = {}) {
     if (contexto.parada) partes.push(`parada:${contexto.parada}`);
     const contextoTxt = partes.length ? ` [${partes.join(' · ')}]` : '';
     const body = new URLSearchParams({ [FORM_SUGERENCIAS.entryMensaje]: texto + contextoTxt });
-    return _postFormulario(FORM_SUGERENCIAS.url, body);
+    await pedirConReintentos((_intento, senal) => _postSinCors(FORM_SUGERENCIAS.url, body, senal), { descripcion: 'la sugerencia del buzón' });
+    return true;
 }
 
 /**
@@ -77,5 +98,5 @@ export async function enviarValoracion({ estrellas, comentario = '', momento }) 
         [FORM_VALORACIONES.entryComentario]: String(comentario || '').trim(),
         [FORM_VALORACIONES.entryMomento]: String(momento || ''),
     });
-    return _postFormulario(FORM_VALORACIONES.url, body);
+    return _postValoracion(FORM_VALORACIONES.url, body);
 }

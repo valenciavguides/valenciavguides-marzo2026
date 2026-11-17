@@ -102,7 +102,7 @@ test.describe('PD — una sola forma de pedir un dato', () => {
     expect(importsDirectos, 'import() de un módulo de datos que no pasa por importarConReintentos').toEqual([]);
     // data-loader.js la llama desde un solo sitio, su importarDatos(), por el que pasan sus siete módulos de datos.
     expect(conReintentos, 'importarConReintentos( por fichero').toEqual({
-      'En-busca-del-tesoro.html': 2, 'chat-hijo6.html': 2, 'codigo-padre.html': 3, 'js/data-loader.js': 1, 'js/utils.js': 1,
+      'En-busca-del-tesoro.html': 2, 'chat-hijo6.html': 3, 'codigo-padre.html': 3, 'js/data-loader.js': 1, 'js/utils.js': 1,
     });
     expect((dataLoaderTexto().match(/\bimportarDatos\('[a-z-]+-aventuras\.js'\)/g) || []).length, 'los siete módulos de datos de data-loader.js, por importarDatos()').toBe(7);
     expect(L.leer('codigo-padre.html').split("import { DATOS_PADRE } from './js/aventuras-ID-padre.js';").length - 1,

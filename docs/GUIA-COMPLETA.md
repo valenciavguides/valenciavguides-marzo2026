@@ -590,7 +590,7 @@ El padre no tiene a nadie por encima que lo vigile, y si no arranca no hay aplic
 - Las recargas seguidas se cuentan en `sessionStorage` (`ARRANQUE_PADRE`: `{ recargas, clase, numero }`, §10.19). Tras una recarga suya, el aviso sale enseguida, con la clase y el número guardados, y su 🌐🔄 y la vuelta de la red (`online`) recargan en el momento. Al arrancar entero, la cuenta se borra y el aviso se quita; el aviso de lo que falta (`actualizarAvisoDeLoQueFalta`, §31.1), que espera mientras el vigilante enseña el suyo (`globalThis.vigilanteDelArranque.avisando()`), vuelve a mirar su lista.
 - No hay `alert`: el aviso es la imagen.
 
-**Los módulos que no hacen falta para arrancar** no tumban a quien los importa: `js/feedback-forms.js` (la valoración y el buzón) y `js/video-playback-utils.js` (la espera del vídeo) se cargan con `import()` sin esperar, con un respaldo que lo dice en la consola, en el padre y en los marcos que los usan (la selección, el asistente y el vídeo de introducción). Lo fijan los specs 189 (el padre arranca siempre) y 190.
+**Los módulos que no hacen falta para arrancar** no tumban a quien los importa: `js/feedback-forms.js` (la valoración) y `js/video-playback-utils.js` (la espera del vídeo) se cargan con `import()` sin esperar, con un respaldo que lo dice en la consola, en el padre y en los marcos que los usan (la selección y el vídeo de introducción). El asistente no lo carga al arrancar: su buzón pide `js/feedback-forms.js` al enviar una sugerencia (§7.7). Lo fijan los specs 189 (el padre arranca siempre) y 190.
 
 ---
 
@@ -3498,7 +3498,7 @@ sequenceDiagram
 
 Debajo del acordeón `#faq`, fuera de sus temas/preguntas, hay una caja fija (`#buzon-sugerencias`) con un `<textarea>` libre y un botón de envío — el canal para que el usuario reporte una pregunta mal formulada, un error, o cualquier propuesta que no encaje en el FAQ. No depende del acordeón ni de ninguna intención concreta: siempre visible, en cualquier idioma, en cualquier modo.
 
-Al pulsar enviar, el texto (más el contexto — idioma activo, y la aventura y la parada actual de `estadoPadre`) se envía mediante `enviarSugerencia()` de `js/feedback-forms.js`. No hay backend propio ni tipo de mensaje nuevo en el bus padre-hijo: es una llamada de red directa, fuera del protocolo `mensajeria`, igual en naturaleza a los `fetch()` de la capa de datos (ver §10.20). El botón se deshabilita brevemente tras el envío y muestra un mensaje de agradecimiento (`TEXTOS_BUZON_SUGERENCIAS`, 12 idiomas, en `js/traducciones-ui.js`).
+Al pulsar enviar, el texto (más el contexto — idioma activo, y la aventura y la parada actual de `estadoPadre`) se envía mediante `enviarSugerencia()` de `js/feedback-forms.js`, que el buzón importa en ese momento (`importarConReintentos`). El envío se pide como lo que pide el usuario (`conseguir('sugerencia', …)` del bus, §31.1): mientras sale, el botón está apagado; si sale, el cuadro se vacía y sale el mensaje de agradecimiento (`TEXTOS_BUZON_SUGERENCIAS`, 12 idiomas, en `js/traducciones-ui.js`) durante 3 s. Si no sale —sin red, o el formulario no contesta—, el texto se queda en el cuadro, sin agradecimiento, la sugerencia entra en la lista de lo que falta (sale el aviso de lo que no llega del padre) y se envía sola al volver la red, con el 🌐🔄 o con el ritmo lento de reintentos; al salir, el cuadro se vacía si sigue con ese texto, y sale el agradecimiento. Hay una sola sugerencia en marcha: pulsar otra vez mientras se envía no la manda dos veces, y con la anterior rendida se envía lo que haya en el cuadro. No hay backend propio ni tipo de mensaje nuevo en el bus padre-hijo: la sugerencia va a la red directamente (§10.20). Lo fija el spec 200.
 
 El destino real (URL de envío, campo de destino) vive únicamente en las constantes internas de `js/feedback-forms.js` — deliberadamente no se documentan aquí porque este fichero es público (ver §22.15); quien necesite gestionar las sugerencias recibidas debe consultar ese módulo directamente, no esta guía.
 
@@ -4980,7 +4980,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-cd12e70b3c71'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-34406686b96e'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -6141,11 +6141,13 @@ En modo `'api'` (pendiente de activar, con `BACKEND_READY`), pide por `ApiClient
 
 #### js/feedback-forms.js — sugerencias y valoraciones (activo, sin backend)
 
-Tercer módulo de red, independiente de los dos anteriores: envía el buzón de sugerencias (§7.7) y las valoraciones (§9.3, §25.5b, §25.11) a un formulario ya creado fuera de la aplicación, sin pasar por `data-loader.js`/`api-client.js` ni por el backend (que no está implementado — ver §16). Expone dos funciones, `enviarSugerencia()` y `enviarValoracion()`, ambas construidas sobre un mismo envío interno de bajo nivel.
+Tercer módulo de red, independiente de los dos anteriores: envía el buzón de sugerencias (§7.7) y las valoraciones (§9.3, §25.5b, §25.11) a un formulario ya creado fuera de la aplicación, sin pasar por `data-loader.js`/`api-client.js` ni por el backend (que no está implementado — ver §16). Expone dos funciones, `enviarSugerencia()` y `enviarValoracion()`; las dos hacen el mismo POST (`_postSinCors`, el único `fetch` del módulo), cada una a su manera.
 
-El envío usa `navigator.sendBeacon()` como mecanismo principal, con `fetch(..., {mode:'no-cors', keepalive:true})` como reserva si `sendBeacon` no está disponible o rechaza la cola. La elección no es arbitraria: varios de estos envíos ocurren justo antes de un `location.reload()`/`location.href=` (fin de aventura — ver §25.11), y un `fetch()` normal —incluso `await`eado— puede quedar cortado a medias (`ERR_ABORTED`) cuando la navegación ocurre inmediatamente después, porque la promesa de un `fetch` en modo `no-cors` puede resolverse antes de que la petición termine realmente de viajar por la red. `sendBeacon()` está diseñado por el navegador exactamente para sobrevivir a la descarga del documento: una vez que devuelve `true`, la entrega queda comprometida independientemente de lo que le pase a la página que la originó.
+**La valoración** usa `navigator.sendBeacon()` como mecanismo principal, con el POST (`fetch(..., {mode:'no-cors', keepalive:true})`) como reserva si `sendBeacon` no está disponible o rechaza la cola. La elección no es arbitraria: varios de estos envíos ocurren justo antes de un `location.reload()`/`location.href=` (fin de aventura — ver §25.11), y un `fetch()` normal —incluso `await`eado— puede quedar cortado a medias (`ERR_ABORTED`) cuando la navegación ocurre inmediatamente después, porque la promesa de un `fetch` en modo `no-cors` puede resolverse antes de que la petición termine realmente de viajar por la red. `sendBeacon()` está diseñado por el navegador exactamente para sobrevivir a la descarga del documento. Su `true` dice que la petición queda en cola, no que haya salido: sin conexión también devuelve `true` (medido en los tres motores).
 
-Como en el resto de la capa `fetch`, el navegador bloquea la lectura de la respuesta (`mode:'no-cors'` la vuelve opaca) — no hay confirmación de éxito en el cliente; la única forma de comprobar que un envío llegó es revisando el destino donde se recogen las respuestas. Este módulo no añade ningún tipo de mensaje nuevo al bus padre-hijo (§8.3): es una llamada de red directa desde donde se dispara cada touchpoint, exactamente igual en naturaleza a los otros dos módulos de esta sección.
+**La sugerencia** sale por el POST con `pedirConReintentos()` (`js/utils.js`, §16.1b: su plazo y sus reintentos): la promesa resuelve cuando la petición ha salido y el servidor ha contestado, y rechaza si no sale, para que el buzón la conserve y la vuelva a enviar (§7.7). Por eso no usa `sendBeacon`: el buzón no se va de la página y necesita saber si ha salido.
+
+Como en el resto de la capa `fetch`, el navegador bloquea la lectura de la respuesta (`mode:'no-cors'` la vuelve opaca) — el cliente sabe, como mucho, que la petición ha salido y el servidor ha contestado (la sugerencia), no si el formulario la aceptó; la única forma de comprobar que un envío llegó es revisando el destino donde se recogen las respuestas. Este módulo no añade ningún tipo de mensaje nuevo al bus padre-hijo (§8.3): es una llamada de red directa desde donde se dispara cada touchpoint, exactamente igual en naturaleza a los otros dos módulos de esta sección.
 
 El destino real de cada envío (URL, identificadores de campo) vive únicamente en las constantes internas del propio fichero — no se reproduce en esta guía por ser un documento público (§22.15); cualquier cambio de destino se hace editando ese módulo directamente.
 
@@ -8158,7 +8160,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `187-los-seis-hijos-conectan-sus-botones-antes-de-decir-preparado.spec.js` | 6 | Los seis hijos conectan sus botones antes de mandar `HIJO_PREPARADO` (§26.13): en el instante en que cada uno lo manda, solo en el marco vacío, se pulsa uno de sus botones desde el código y sale su mensaje — hijo1 «Más opciones» → `UI.CLOSE_MENUS` (HP-1), hijo2 el mapa completo → `NAVEGACION.MOSTRAR_MAPA_COMPLETO` (HP-2), hijo3 y hijo4 su botón de retos, encendido para pulsarlo → `RETO.SOLICITAR_RETO` (HP-3, HP-4), hijo5 el botón GPS → `SISTEMA.CAMBIO_MODO` (HP-5) e hijo6 la ✗ → `CHAT.CERRAR` (HP-6). Un hijo que conecte un botón después de su «preparado» cae en su caso. |
 | `188-un-hijo-vivo-pero-roto-por-dentro.spec.js` | 4 | La autocomprobación de cada hijo (§2.7b), con el padre real: cada hijo contesta al latido con la misma forma, entero, y `latido` es el del latido al que contesta (RO-1); a hijo2 se le quita el botón del vídeo después de arrancar, contesta que no está entero con lo que le falta, la consola lo dice y a los tres latidos el supervisor lo recarga, y recargado vuelve a estar entero (RO-2); con ese botón con otro nombre al arrancar, hijo2 no dice «preparado» y la consola dice qué falta (RO-3); la selección con un `onclick` que llama a una función que no existe no dice «preparado», y la consola nombra la función (RO-4) |
 | `189-el-padre-arranca-siempre.spec.js` | 4 | El vigilante del arranque del padre (§2.7c), con el service worker bloqueado: el padre entero, sin aviso ni recarga y sin recargas seguidas guardadas (PA-1, control); con Script 2 cortado en su primera instrucción, pasada la gracia la consola dice qué falta, sale el aviso y la página se recarga, y tras la recarga el aviso sale enseguida, sin ningún `alert` (PA-2); con MapLibre contestando un 404, el aviso del servidor con el 404 arriba (PA-3); con `js/feedback-forms.js` contestando un 403, el padre arranca entero igual y la consola dice que la valoración no se enviará (PA-4) |
-| `190-un-modulo-que-no-hace-falta-no-tumba-a-nadie.spec.js` | 2 | Un módulo que no hace falta para arrancar no tumba a quien lo importa (§2.7c): sin `js/feedback-forms.js`, la selección y el asistente dicen «preparado» y la consola dice que la valoración y el buzón no se enviarán (MO-1); sin `js/video-playback-utils.js`, el módulo del vídeo de introducción corre entero y la consola dice que el vídeo arrancará sin esperar a que cargue (MO-2) |
+| `190-un-modulo-que-no-hace-falta-no-tumba-a-nadie.spec.js` | 2 | Un módulo que no hace falta para arrancar no tumba a quien lo importa (§2.7c): sin `js/feedback-forms.js`, la selección y el asistente dicen «preparado», la consola dice que la valoración no se enviará y el asistente no lo pide al arrancar (MO-1); sin `js/video-playback-utils.js`, el módulo del vídeo de introducción corre entero y la consola dice que el vídeo arrancará sin esperar a que cargue (MO-2) |
 | `191-lo-que-no-llega.spec.js` | 8 | La lista de lo que falta y su aviso (§31.1), en el padre real con peticiones de prueba por `pedirConReintentos`: el aviso sale con el primer intento fallido, con la imagen del servidor y su número, los reintentos siguen detrás y al llegar se quita (LF-1); un 404 no se reintenta enseguida y queda en la lista, el 🌐🔄 lo vuelve a pedir con su cuenta atrás, y lo que llega cuando nadie lo espera se entrega a `alLlegarTarde` (LF-2); una sola petición en marcha por cosa, y quien espera la promesa recibe lo que llega (LF-3); lo que falta en la selección sube al padre con su nombre delante, y el 🌐🔄 del padre baja hasta ella (LF-4); la ✗ lo quita, el mismo fallo no lo vuelve a enseñar y algo nuevo sí, y lo cerrado se sigue pidiendo (LF-5); lo de fondo no lo enseña (LF-6); nadie contesta y nuestra web sí: el servidor sin número, y ella tampoco: sin red (LF-7); en CASA no sale (LF-8) |
 | `192-la-ventana-del-reto-se-abre-cuando-ha-llegado.spec.js` | 3 | La ventana del reto se abre cuando el reto ha llegado (§13, «Flujo de comunicación de retos»), con el botón de retos de verdad de hijo3: mientras llega, la ventana no se abre y el botón está apagado (RT-1); con el primer intento fallido sale el aviso, el reintento trae el reto y la ventana se abre (RT-2); si se rinde, la ventana no se abre, el aviso sigue y el botón está apagado, el 🌐🔄 lo trae al primer intento, el botón se enciende sin abrir la ventana, y al pulsarlo se abre sin pedirlo otra vez (RT-3) |
 | `193-el-audio-que-no-llega.spec.js` | 2 | El audio que no llega (§31.1), con un 404 de verdad del servidor: con el primer fallo, el aviso del servidor con el 404; al rendirse hijo3 el padre apaga su ▶, y con el fichero ya en su sitio el 🌐🔄 lo trae, el aviso se quita, el ▶ se enciende y el audio no suena solo (AU-1); un audio nuevo saca de lo que falta el que no llegó (AU-2) |
@@ -8167,6 +8169,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `196-el-asistente-y-los-nietos-esperan-lo-que-no-llega.spec.js` | 3 | El asistente y los nietos (§7.7, §7.8, §31.1): sin los términos, la ventana del asistente no se abre, el 🌐🔄 los trae y se abre con la pulsación siguiente (NA-1); sin los textos de Jaime el vídeo de introducción no empieza, y al llegar empieza con su primer bocadillo, con un Leaflet de mentira (`helpers/leaflet-stub.js`) para que corra sus escenas (NA-2); la imagen del puzzle en 404 da el aviso con su número, sin el error en español, y el 🌐🔄 la trae (NA-3) |
 | `197-una-direccion-de-video-que-no-se-lee-es-un-elemento-sin-video.spec.js` | 2 | Una dirección de vídeo que no se puede leer (§4.7e) abre la ventana de «sin vídeo», como un elemento sin vídeo, y la consola lo escribe como error (AV-1); el padre no tiene otra ventana de error que el aviso de lo que no llega (AV-2). |
 | `198-volver-a-pedir-de-una-sola-forma.spec.js` | 5 | Volver a pedir un fichero, de una sola forma (§16.1b): `volverAPedir()` pide con una dirección nueva cada vez, con el resto igual y un solo `_v` (VP-1); la galería, con su 🌐🔄 (VP-2) y con su escalón (VP-3), y el vídeo del padre con su 🌐🔄 (VP-4), con una dirección nueva; el service worker guarda una imagen pedida con `_v` bajo su dirección de verdad, una sola vez (VP-5, con la red de `helpers/red-controlada.js`). |
+| `200-el-buzon-no-da-las-gracias-si-la-sugerencia-no-sale.spec.js` | 3 | El buzón del asistente no da las gracias si la sugerencia no sale (§7.7, §31.1): sin conexión, el texto se queda, sin gracias, la sugerencia entra en la lista de lo que falta con el aviso de «sin internet», y al volver la red se envía sola, el cuadro se vacía y salen las gracias (BZ-1); con el formulario sin contestar, el aviso, y el 🌐🔄 la envía (BZ-2); con red, sale a la primera (BZ-3). `sendBeacon` va de mentira en todos los marcos: ninguna prueba manda nada al formulario de verdad |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8700,7 +8703,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 191 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 192 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9217,7 +9220,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-cd12e70b3c71';
+const CACHE_VERSION = 'v-34406686b96e';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12645,7 +12648,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-cd12e70b3c71';
+const CACHE_VERSION = 'v-34406686b96e';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -12700,7 +12703,7 @@ Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación
 
 ### 31.1 Lo que no llega: sin red o el servidor
 
-**Qué ocurre:** algo que el usuario ha pedido —un reto, un texto, una foto, un audio, un vídeo, lo de una pantalla de la selección— no llega: no hay red, o el servidor contesta con un error. Vale en AVENTURA y en la selección, antes de que haya modo; en CASA, el aviso no sale.
+**Qué ocurre:** algo que el usuario ha pedido —un reto, un texto, una foto, un audio, un vídeo, lo de una pantalla de la selección— no llega, o lo que envía —la sugerencia del buzón— no sale: no hay red, o el servidor contesta con un error. Vale en AVENTURA y en la selección, antes de que haya modo; en CASA, el aviso no sale.
 
 **La lista de lo que falta, en el bus de cada frame** (`js/mensajeria.js`, «LO QUE FALTA»):
 
@@ -12742,6 +12745,7 @@ Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación
 | Las ventanas de texto del asistente (§7.7) | la ventana no se abre | se abre con la pulsación siguiente |
 | Los textos de Jaime (el vídeo de introducción) | el vídeo no empieza | el vídeo empieza |
 | La imagen del puzzle (§7.8) | el puzzle no se monta, sin texto de error | el puzzle |
+| La sugerencia del buzón del asistente (§7.7) | el texto se queda en el cuadro, sin agradecimiento | sale sola; el cuadro se vacía y sale el agradecimiento |
 
 **Qué sigue funcionando:**
 
@@ -12753,7 +12757,7 @@ Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación
 
 **Qué queda esperando:** lo que aún no se ha descargado (un audio, una foto, un texto, un reto que no se ha pedido antes) y cualquier llamada a la API del backend. Un audio que no llega no deja la parada bloqueada: hijo3 reintenta y, si se rinde, el padre ofrece saltarlo (§31.7, §25.5f).
 
-**Estado de implementación:** ✅ implementado. Lo fijan los specs 191 (el mecanismo), 192 (el reto), 193 (el audio), 194 (la foto, el vídeo y el texto de la ventana de la imagen), 195 (la selección) y 196 (el asistente, el vídeo de introducción y el puzzle), y RC-6 del 80 (el evento `offline` y la recarga de un hijo no lo enseñan).
+**Estado de implementación:** ✅ implementado. Lo fijan los specs 191 (el mecanismo), 192 (el reto), 193 (el audio), 194 (la foto, el vídeo y el texto de la ventana de la imagen), 195 (la selección), 196 (el asistente, el vídeo de introducción y el puzzle) y 200 (el buzón), y RC-6 del 80 (el evento `offline` y la recarga de un hijo no lo enseñan).
 
 ---
 

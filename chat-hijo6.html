@@ -372,15 +372,6 @@
   // ── CONFIG ────────────────────────────────────────────────────────────────
   const CONFIG_HIJO = { IFRAME_ID: 'hijo6-chat', COMPONENTE_ID: 'CHAT' };
 
-  // El buzón no hace falta para arrancar (estudio K-53): con import() sin esperar, si js/feedback-forms.js no llega el
-  // asistente arranca igual; el buzón no envía la sugerencia, y la consola lo dice.
-  let enviarSugerencia = async () => {
-    logger.warn('[hijo6] La sugerencia no se envía: js/feedback-forms.js no ha llegado');
-    return false;
-  };
-  import('./js/feedback-forms.js')
-    .then((modulo) => { enviarSugerencia = modulo.enviarSugerencia; })
-    .catch((e) => logger.error('[hijo6] No se pudo cargar js/feedback-forms.js: el buzón no enviará las sugerencias', e));
   globalThis.CONFIG_HIJO = CONFIG_HIJO;
 
   // ==================== MENSAJERÍA ====================
@@ -667,18 +658,32 @@
     buzonGraciasEl.textContent = t.gracias;
   }
 
+  // La sugerencia se pide como lo que pide el usuario (conseguir, js/mensajeria.js; guía §31.1): si no sale (sin red, o
+  // el formulario no contesta), el texto se queda en el cuadro, entra en la lista de lo que falta (sale el aviso del padre)
+  // y se envía sola al volver la red, con el 🌐🔄 o con el ritmo de reintentos; las gracias salen cuando ha salido.
+  // js/feedback-forms.js se importa al enviar: no hace falta para arrancar (K-53). Una sola sugerencia en marcha: pulsar
+  // otra vez mientras se envía no la manda dos veces, y con la anterior rendida se envía lo que haya en el cuadro.
+  function sugerenciaEnviada(mensaje) {
+    if (buzonTextoEl.value.trim() === mensaje) buzonTextoEl.value = '';
+    buzonGraciasEl.classList.add('visible');
+    setTimeout(() => buzonGraciasEl.classList.remove('visible'), 3000);
+  }
+
   buzonBotonEl.addEventListener('click', async () => {
     const mensaje = buzonTextoEl.value.trim();
     if (!mensaje) return;
+    const contexto = { idioma, aventura: estadoPadre.aventura, parada: estadoPadre.paradaActualNombre };
     buzonBotonEl.disabled = true;
-    await enviarSugerencia(mensaje, {
-      idioma,
-      aventura: estadoPadre.aventura,
-      parada: estadoPadre.paradaActualNombre,
-    });
-    buzonTextoEl.value = '';
-    buzonGraciasEl.classList.add('visible');
-    setTimeout(() => { buzonGraciasEl.classList.remove('visible'); buzonBotonEl.disabled = false; }, 3000);
+    try {
+      await globalThis.mensajeria.conseguir('sugerencia',
+        async () => (await importarConReintentos('./js/feedback-forms.js')).enviarSugerencia(mensaje, contexto),
+        { alLlegarTarde: () => sugerenciaEnviada(mensaje) });
+      sugerenciaEnviada(mensaje);
+    } catch (error) {
+      logger.warn('[hijo6] La sugerencia no ha salido: se queda en el buzón y se enviará sola', error);
+    } finally {
+      buzonBotonEl.disabled = false;
+    }
   });
 
   // ── Eventos UI ────────────────────────────────────────────────────────────
