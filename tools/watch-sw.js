@@ -17,7 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { computeCacheVersion, aplicarCacheVersion, ficherosDelShell } = require('./build-sw.js');
+const { computeCacheVersion, aplicarCacheVersion, ficherosDelShell, mediaDeLaPrecarga } = require('./build-sw.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const DEBOUNCE_MS = 300;
@@ -42,9 +42,10 @@ function programarRecalculo() {
 }
 
 function main() {
-    // Misma fuente que el hash (ficherosDelShell en build-sw.js): lo que se vigila
-    // en desarrollo y lo que entra en CACHE_VERSION no pueden divergir.
-    const rutasAVigilar = ['sw.js', ...ficherosDelShell()];
+    // Misma fuente que el hash (ficherosDelShell y mediaDeLaPrecarga en build-sw.js): lo que se
+    // vigila en desarrollo y lo que entra en CACHE_VERSION no pueden divergir. La media es la de la
+    // precarga al arrancar: una imagen que entre después en APP_SHELL se vigila al volver a lanzarlo.
+    const rutasAVigilar = ['sw.js', ...ficherosDelShell(), ...mediaDeLaPrecarga(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'))];
 
     const watchers = [];
     for (const rel of rutasAVigilar) {
@@ -60,7 +61,7 @@ function main() {
         }
     }
 
-    console.log(`[watch-sw] Vigilando ${watchers.length} ficheros del shell. Ctrl+C para salir.`);
+    console.log(`[watch-sw] Vigilando ${watchers.length} ficheros (el shell y la media de la precarga). Ctrl+C para salir.`);
     recalcular();
 
     process.on('SIGINT', () => {

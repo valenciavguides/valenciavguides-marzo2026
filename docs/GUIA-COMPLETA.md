@@ -4980,7 +4980,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-f598ec1c78ce'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-5375dc70e7b1'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8171,6 +8171,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `198-volver-a-pedir-de-una-sola-forma.spec.js` | 5 | Volver a pedir un fichero, de una sola forma (§16.1b): `volverAPedir()` pide con una dirección nueva cada vez, con el resto igual y un solo `_v` (VP-1); la galería, con su 🌐🔄 (VP-2) y con su escalón (VP-3), y el vídeo del padre con su 🌐🔄 (VP-4), con una dirección nueva; el service worker guarda una imagen pedida con `_v` bajo su dirección de verdad, una sola vez (VP-5, con la red de `helpers/red-controlada.js`). |
 | `199-una-imagen-que-no-llega-deja-un-solo-hueco.spec.js` | 2 | Una imagen que no llega deja un solo hueco en todo el padre (§25.18): una imagen sin dueño que da 404, el hueco transparente con su marca `img-fallback` (HU-1); la escalera de la galería, al rendirse, el mismo hueco con la misma marca (HU-2); ninguna guarda su dirección en un atributo |
 | `200-el-buzon-no-da-las-gracias-si-la-sugerencia-no-sale.spec.js` | 3 | El buzón del asistente no da las gracias si la sugerencia no sale (§7.7, §31.1): sin conexión, el texto se queda, sin gracias, la sugerencia entra en la lista de lo que falta con el aviso de «sin internet», y al volver la red se envía sola, el cuadro se vacía y salen las gracias (BZ-1); con el formulario sin contestar, el aviso, y el 🌐🔄 la envía (BZ-2); con red, sale a la primera (BZ-3). `sendBeacon` va de mentira en todos los marcos: ninguna prueba manda nada al formulario de verdad |
+| `201-la-version-cuenta-todo-lo-que-guarda-la-precarga.spec.js` | 2 | `CACHE_VERSION` cuenta todo lo que guarda la precarga (§21.1): cada fichero de `APP_SHELL`, leída entera, es del shell o de lo que la precarga guarda y no es código (CV-1); los bytes de una imagen de la precarga entran en la versión: con otros, el valor sale otro, y con los mismos, el mismo (CV-2) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8704,7 +8705,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 193 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 194 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -8783,14 +8784,14 @@ Abre `http://localhost:8080/codigo-padre.html` en el navegador (o simplemente `h
 
 ### 21.1 Lo que el hook de pre-commit mantiene al día: `CACHE_VERSION`, la demo gratis y los guiones
 
-`CACHE_VERSION` se actualiza sola cada vez que cambia algún fichero del shell — nunca a mano. Actualizarla manualmente (editar el string en `sw.js` y cada una de sus apariciones en este documento) sería un proceso fácil de dejar a medias, con el riesgo real de olvidar una de las referencias. El sistema, construido en `tools/build-sw.js`, `tools/install-hooks.js` y `tools/watch-sw.js`, lo hace automático:
+`CACHE_VERSION` se actualiza sola cada vez que cambia algún fichero del shell o algo de lo que guarda la precarga (una imagen, un sonido) — nunca a mano. Actualizarla manualmente (editar el string en `sw.js` y cada una de sus apariciones en este documento) sería un proceso fácil de dejar a medias, con el riesgo real de olvidar una de las referencias. El sistema, construido en `tools/build-sw.js`, `tools/install-hooks.js` y `tools/watch-sw.js`, lo hace automático:
 
 **`tools/build-sw.js`** es el núcleo — expone `computeCacheVersion({staged})` y `aplicarCacheVersion(valor)`, reusadas por los otros dos scripts (ninguna lógica de hash duplicada), y sus lectores `leerStaged()`, `leerWorkingTree()` y `normalizarFinalesLinea()`, que reusa `tools/build-demo.js`:
 
-1. Descubre los ficheros del shell con `ficherosDelShell()` — `git ls-files` filtrado, **no** una lista escrita a mano. La regla es: *si el navegador lo carga como código (`<script>`, `import`, `<link rel=stylesheet>`) cuenta para la versión; si lo pide como datos (`fetch`/API) no cuenta*. Quedan fuera `js/parrafos-textos/` (datos que se piden en runtime y cuyo destino es la API autenticada — ya llegan frescos por Network First, no necesitan versión nueva), la media, `docs/`, `tests/`, `tools/`, todo lo que empiece por punto (`.github/`, `.claude/`, `.markdownlint.json`…), la configuración de desarrollo, `js/server.js` (nunca llega al navegador), y dos exclusiones obligatorias: `sw.js` (se hashea aparte, normalizado) y **`version.json`** (incluirlo haría el hash dependiente de su propia salida y no convergería nunca — reescritura infinita). Sin git disponible recorre el disco con los mismos filtros. La lista es de **exclusión** a propósito: olvidarse de excluir un fichero de herramientas solo provoca un aviso de versión de más (inofensivo), mientras que olvidarse de incluir uno de app dejaría una actualización sin llegar nunca al cliente.
+1. Descubre los ficheros del shell con `ficherosDelShell()` — `git ls-files` filtrado, **no** una lista escrita a mano. La regla es: *si el navegador lo carga como código (`<script>`, `import`, `<link rel=stylesheet>`) cuenta para la versión; si lo pide como datos (`fetch`/API) no cuenta*. Quedan fuera `js/parrafos-textos/` (datos que se piden en runtime y cuyo destino es la API autenticada — ya llegan frescos por Network First, no necesitan versión nueva), la media que no se precarga, `docs/`, `tests/`, `tools/`, todo lo que empiece por punto (`.github/`, `.claude/`, `.markdownlint.json`…), la configuración de desarrollo, `js/server.js` (nunca llega al navegador), y dos exclusiones obligatorias: `sw.js` (se hashea aparte, normalizado) y **`version.json`** (incluirlo haría el hash dependiente de su propia salida y no convergería nunca — reescritura infinita). Sin git disponible recorre el disco con los mismos filtros. La lista es de **exclusión** a propósito: olvidarse de excluir un fichero de herramientas solo provoca un aviso de versión de más (inofensivo), mientras que olvidarse de incluir uno de app dejaría una actualización sin llegar nunca al cliente. Y lo que la precarga guarda y no es código, con `mediaDeLaPrecarga()`: los ficheros de `APP_SHELL` que no son del shell por su extensión —las imágenes (los logos, las de los avisos, las de las pantallas del GPS) y los sonidos de `audios-efectos/`—, leídos de esa misma lista de `sw.js`, sin otra escrita a mano. Si uno cambia, la versión cambia y el teléfono guarda la copia nueva al actualizarse; sin contarlos, se quedaría con la vieja hasta el siguiente cambio de código (spec 201).
 
    Como la lista sale del índice de git, un fichero nuevo cuenta desde que se hace `git add` — que es siempre antes del commit que lo publica, así que en producción no hay hueco. Un fichero sin trackear no entra, y tampoco llegaría a desplegarse.
-2. Calcula SHA-256 de `sw.js` completo (con la línea `const CACHE_VERSION = '...'` sustituida por un placeholder fijo, para que el valor no se autorreferencie) concatenado con el contenido de cada fichero del shell, en orden alfabético estable.
+2. Calcula SHA-256 de `sw.js` completo (con la línea `const CACHE_VERSION = '...'` sustituida por un placeholder fijo, para que el valor no se autorreferencie) concatenado con el contenido de cada fichero del shell, en orden alfabético estable, y con los bytes de cada fichero de `mediaDeLaPrecarga()`, en el mismo orden y sin normalizar (no son texto; en el modo `--staged` también salen del índice de git).
 3. El valor calculado es `'v-' + hash.slice(0, 12)` — un slug de 12 caracteres hexadecimales, no un nombre descriptivo escrito a mano.
 4. Si difiere del valor actual, sustituye el string exacto (no una regex por contexto) en `sw.js` y en todas sus apariciones dentro de este documento.
 5. Escribe `version.json` en la raíz del repositorio con `{ "version": "<CACHE_VERSION>" }` — siempre, no solo cuando `CACHE_VERSION` cambia de verdad, así se autocorrige si el fichero no existe todavía o si alguien lo edita a mano por error. `codigo-padre.html` lo consulta con su propio cache-busting para saber qué versión hay desplegada sin depender de que `registration.update()` haya detectado ya el `sw.js` nuevo — ver "Los dos datos que deciden si hay que avisar" en §19. `version.json` no está en `PROTECTED_FILES` (`js/server.js`) ni pensado para estarlo: tiene que ser consultable siempre, sin autenticación, desde cualquier estado de la app.
@@ -8816,7 +8817,7 @@ Una pieza que falta en los originales no se inventa: se nombra en la lista `falt
 
 **`tools/install-hooks.js`** se ejecuta solo desde `postinstall`. Crea `.git/hooks/` si no existe (este repositorio no lo trae por defecto — ni siquiera los ficheros `.sample` habituales de `git init`), y escribe `.git/hooks/pre-commit` marcado con el comentario `vvguides-managed-hook` — la marca permite reinstalarlo de forma idempotente en cada `npm install` sin duplicar nada, y evita pisar un hook de otra herramienta (Husky u otra) si no lleva esa marca, avisando en su lugar. El hook en sí es un envoltorio mínimo: llama a `build-demo.js`, a `build-guiones.js` (§21.2) y después a `build-sw.js`, los tres en modo `--staged` y cada uno dentro de su `try/catch`, que nunca bloquea el commit (es auto-fix, no un gate de validación), y termina siempre con código 0. El orden importa: los `.json` de `publico/` cuentan para `CACHE_VERSION`, que tiene que contarlos ya al día; los guiones no cuentan (`docs/` no es del shell). Si se ejecuta fuera de un repositorio git (sin `.git`), se omite en silencio — no debe romper `npm install` en ese contexto.
 
-**`tools/watch-sw.js`** (`npm run dev:watch`) usa `fs.watch` sobre `sw.js` y cada fichero devuelto por `ficherosDelShell()` — la misma fuente que alimenta el hash, para que lo que se vigila en desarrollo y lo que cuenta como versión no puedan divergir —, con un debounce de 300ms para no recalcular en cada evento suelto del filesystem. Llama al mismo núcleo en modo working-tree (sin `--staged`, no tiene sentido leer del índice de git en modo desarrollo) y no hace `git add` — el usuario decide cuándo commitear.
+**`tools/watch-sw.js`** (`npm run dev:watch`) usa `fs.watch` sobre `sw.js` y cada fichero devuelto por `ficherosDelShell()` y por `mediaDeLaPrecarga()` (la de `APP_SHELL` al arrancar) — la misma fuente que alimenta el hash, para que lo que se vigila en desarrollo y lo que cuenta como versión no puedan divergir —, con un debounce de 300ms para no recalcular en cada evento suelto del filesystem. Llama al mismo núcleo en modo working-tree (sin `--staged`, no tiene sentido leer del índice de git en modo desarrollo) y no hace `git add` — el usuario decide cuándo commitear.
 
 **Propiedades garantizadas del sistema:** `computeCacheVersion` es determinista (mismo resultado en dos llamadas sin cambios); tras la normalización CRLF→LF, el modo `--staged` y el modo working-tree dan el mismo hash sobre el mismo estado del repositorio; `npm run build:sw` actualiza `sw.js`, las 4 referencias de este documento y `version.json` a la vez, con el mismo valor, y una segunda ejecución sin cambios reporta "ya está al día" sin reescribir nada; `install-hooks.js` es idempotente y no pisa un hook ajeno. El hook, ejecutado directamente sobre un cambio staged, recalcula y vuelve a hacer `git add` correctamente. `execFileSync` necesita un `maxBuffer` explícito de 64MB: el límite por defecto de Node es 1MB, y ficheros reales del shell como `audios-aventuras.js` o `aventuras-ID-padre.js` (~1,8MB cada uno) lo superan, lanzando `ENOBUFS` en silencio (capturado como "fichero no se pudo leer") si el buffer no se amplía. Con `tools/watch-sw.js` corriendo en segundo plano, un commit real tras el debounce de 300ms deja `git status` limpio — la normalización se aplica incluso con los dos procesos activos a la vez.
 
@@ -9221,7 +9222,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-f598ec1c78ce';
+const CACHE_VERSION = 'v-5375dc70e7b1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12649,7 +12650,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-f598ec1c78ce';
+const CACHE_VERSION = 'v-5375dc70e7b1';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

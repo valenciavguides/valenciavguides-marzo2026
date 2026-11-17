@@ -21,16 +21,22 @@
  *      configuración — descubierto con `git ls-files`, no con una lista escrita
  *      a mano. Un fichero nuevo entra solo; olvidarse de añadirlo es imposible.
  *      Quedan fuera los datos que se piden en runtime (js/parrafos-textos/, cuyo
- *      destino es la API autenticada), la media, y lo que nunca llega al
- *      navegador (docs/, tests/, tools/, config de dev, js/server.js).
+ *      destino es la API autenticada), la media que no se precarga, y lo que nunca
+ *      llega al navegador (docs/, tests/, tools/, config de dev, js/server.js).
  *      La lista es de EXCLUSIÓN a propósito: olvidarse de excluir un fichero de
  *      herramientas solo provoca un aviso de versión de más (inofensivo),
  *      mientras que olvidarse de incluir uno de app dejaría una actualización
  *      sin llegar nunca al cliente.
+ *      Y lo que la precarga guarda y no es código (mediaDeLaPrecarga): las
+ *      imágenes y los sonidos de APP_SHELL, leídos de esa misma lista de sw.js.
+ *      Si uno cambia, la versión cambia y el teléfono guarda la copia nueva al
+ *      actualizarse; sin contarlos, se quedaría con la vieja hasta el siguiente
+ *      cambio de código.
  *   2. Calcula SHA-256 de: sw.js completo con la línea CACHE_VERSION
  *      sustituida por un placeholder fijo (para que el propio valor no se
  *      autorreferencie) + el contenido de cada fichero del shell, en orden
- *      alfabético estable.
+ *      alfabético estable + los bytes de cada fichero de mediaDeLaPrecarga, en
+ *      el mismo orden (sin normalizar: no son texto).
  *   3. El nuevo valor es 'v-' + los 12 primeros caracteres hex del hash.
  *   4. Si difiere del valor actual, reemplaza el string exacto (no regex por
  *      contexto — el mismo mecanismo simple de "sustituir el slug viejo por
@@ -171,7 +177,34 @@ function leerStaged(rutaRelativa) {
     }
 }
 
-function computeCacheVersion({ staged = false, quiet = false } = {}) {
+/** Los bytes de un fichero, del índice de git (staged) o del disco; null si no está. Para lo que no es texto. */
+function leerBinario(rutaRelativa, staged = false) {
+    const rel = rutaRelativa.replace(/^\//, '');
+    if (staged) {
+        try {
+            return execFileSync('git', ['show', `:${rel}`], { cwd: ROOT, maxBuffer: GIT_SHOW_MAX_BUFFER });
+        } catch (_e) {
+            return null;
+        }
+    }
+    const abs = path.join(ROOT, rel);
+    return fs.existsSync(abs) ? fs.readFileSync(abs) : null;
+}
+
+/**
+ * Lo que la precarga guarda y no es código: los ficheros de APP_SHELL (en el texto de sw.js que se le pase) que no son
+ * del shell por su extensión —las imágenes y los sonidos—, sin la barra inicial y en orden alfabético. Cuentan para la
+ * versión por sus bytes (computeCacheVersion). Cada entrada de la lista tiene que casar: si no, para.
+ */
+function mediaDeLaPrecarga(swContent) {
+    const lista = /const APP_SHELL = \[([\s\S]*?)\];/.exec(swContent)?.[1];
+    if (lista == null) throw new Error('No se pudo leer APP_SHELL en sw.js');
+    const entradas = [...lista.matchAll(/^\s*'([^']+)'/gm)].map((m) => m[1]);
+    if (entradas.length !== (lista.match(/^\s*'/gm) || []).length) throw new Error('APP_SHELL tiene entradas que no se han podido leer');
+    return entradas.map((e) => e.replace(/^\//, '')).filter((rel) => rel && !rel.endsWith('/') && !EXT_SHELL.test(rel)).sort();
+}
+
+function computeCacheVersion({ staged = false, quiet = false, leerMedia = leerBinario } = {}) {
     const leer = staged ? leerStaged : leerWorkingTree;
     const swRawSinNormalizar = leer('sw.js');
     if (swRawSinNormalizar == null) throw new Error('No se pudo leer sw.js para calcular el hash');
@@ -186,6 +219,12 @@ function computeCacheVersion({ staged = false, quiet = false } = {}) {
         const contenido = leer(ruta);
         if (contenido == null) { faltantes.push(ruta); continue; }
         hash.update(normalizarFinalesLinea(contenido));
+    }
+    // Lo que la precarga guarda y no es código, por sus bytes: si cambia una imagen o un sonido, cambia la versión.
+    for (const ruta of mediaDeLaPrecarga(swRaw)) {
+        const contenido = leerMedia(ruta, staged);
+        if (contenido == null) { faltantes.push(ruta); continue; }
+        hash.update(contenido);
     }
 
     if (faltantes.length && !quiet) {
@@ -287,7 +326,7 @@ function main(opts = {}) {
 }
 
 // Los lectores también los usa tools/build-demo.js, que lee sus fuentes del mismo modo.
-module.exports = { computeCacheVersion, planCacheVersion, aplicarCacheVersion, main, ficherosDelShell, leerStaged, leerWorkingTree, normalizarFinalesLinea };
+module.exports = { computeCacheVersion, planCacheVersion, aplicarCacheVersion, main, ficherosDelShell, mediaDeLaPrecarga, leerStaged, leerWorkingTree, normalizarFinalesLinea };
 
 if (require.main === module) {
     require('./lib/argumentos.js').argumentosConocidos('build-sw', ['--staged', '--comprobar', '--quiet']);
