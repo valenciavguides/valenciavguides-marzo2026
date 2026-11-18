@@ -14553,16 +14553,16 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 |---|---|---|---|
 | `_adelantarTextosDeLaDemo` | clásico 3 (L1211) | módulo 1 | función/objeto |
 | `_devCasaMode` | clásico 3 (L1132) | módulo 1 | estado |
-| `_resetearFlagsContenido` | clásico 3 (L2680) | módulo 1 | función/objeto |
-| `continuarTrasElegirAventura` | clásico 3 (L2701) | módulo 1 | función/objeto |
-| `_pintarTarjetasDeAventura` | módulo 1 (L3045) | clásico 3 | función/objeto |
-| `enviarValoracion` | módulo 1 (L2726) | clásico 3 | estado |
-| `seleccionarAventura` | módulo 1 (L3071) | clásico 3 | función/objeto |
-| `TEXTOS_VALORACION` | módulo 1 (L2730) | clásico 3 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L2770) | clásico 3 | función/objeto |
-| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2729) | clásico 3 | función/objeto |
-| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2728) | clásico 3 | función/objeto |
-| `TRADUCCIONES_REANUDACION` | módulo 1 (L2731) | clásico 3 | función/objeto |
+| `_resetearFlagsContenido` | clásico 3 (L2702) | módulo 1 | función/objeto |
+| `continuarTrasElegirAventura` | clásico 3 (L2723) | módulo 1 | función/objeto |
+| `_pintarTarjetasDeAventura` | módulo 1 (L3067) | clásico 3 | función/objeto |
+| `enviarValoracion` | módulo 1 (L2748) | clásico 3 | estado |
+| `seleccionarAventura` | módulo 1 (L3093) | clásico 3 | función/objeto |
+| `TEXTOS_VALORACION` | módulo 1 (L2752) | clásico 3 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L2792) | clásico 3 | función/objeto |
+| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2751) | clásico 3 | función/objeto |
+| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2750) | clásico 3 | función/objeto |
+| `TRADUCCIONES_REANUDACION` | módulo 1 (L2753) | clásico 3 | función/objeto |
 
 **El estado que el módulo escribe y el clásico lee.** Un `let` de nivel superior del `<script>` clásico es visible y asignable desde los módulos del mismo documento: el módulo de la selección escribe `idiomaSeleccionado`, `aventuraSeleccionada`, `aventuraIniciando`, `timerProgresoCarga` o `modoDespedida` por su nombre, y el clásico lee el valor nuevo. `globalThis.x = v` no sirve: crea una propiedad aparte que el clásico, que lee el `let`, no ve. Si la elección no llegara a su variable, nada la sustituye: la selección no encuentra datos de ninguna aventura, y la activación lleva la aventura vacía, que el padre rechaza en voz alta. Lo cubren `tests/e2e/82-seleccion-usa-la-aventura-elegida.spec.js` y `tests/e2e/135-la-eleccion-se-sabe-siempre.spec.js`.
 
