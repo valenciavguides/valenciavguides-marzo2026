@@ -160,7 +160,7 @@
 
 **Párrafos:** 557, 558
 
-- **557:** Centre su atención, si es tan amable, a los dos paneles cerámicos que están a su derecha, un poco más arriba de la altura de su cabeza.
+- **557:** Centre su atención, si es tan amable, en los dos paneles cerámicos que están a su derecha, un poco más arriba de la altura de su cabeza.
 - **558:** El más bajo indica el nivel que alcanzó el agua en la riada de 1957. ¿Qué altura marca este panel?
 
 ---
@@ -192,8 +192,8 @@
 
 **Párrafos:** 562, 562-B
 
-- **562:** Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 Kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta Aventura, mencionábamos que en Valencia todavía pueden verse 2 de las torres que defendían los accesos a la ciudad. La primera, es el punto de partida de su aventura. La segunda, se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
-- **562-B:** Las famosas Torres de Quart, aparte de entrada a la ciudad, sirvieron para varios propósitos en su trayectoria: en 1562 fue almacén de pólvora y en 1626 una de sus torres se destinó a prisión para prostitutas. le proporcionará información detallada sobre ese área en su Aventura número 5.
+- **562:** Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad, ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta Aventura, mencionábamos que en Valencia todavía pueden verse dos de las torres que defendían los accesos a la ciudad. La primera es el punto de partida de su aventura. La segunda se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
+- **562-B:** Las famosas Torres de Quart, aparte de entrada a la ciudad, sirvieron para varios propósitos en su trayectoria: en 1562 fueron almacén de pólvora y en 1626 una de sus torres se destinó a prisión para prostitutas. le proporcionará información detallada sobre esa área en su Aventura número 5.
 
 ---
 
@@ -203,7 +203,7 @@
 
 **Párrafos:** 563-C
 
-- **563-C:** Justo a su izquierda, emerge el Instituto Valenciano de Arte Moderno (IVAM) creado a finales de 1986, y que cuenta con dos espacios para sus exposiciones. Sus fondos constan de unas 10.500 obras que ilustran las manifestaciones artísticas básicas del arte del s. XX. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este museo y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
+- **563-C:** Justo a su izquierda, emerge el Instituto Valenciano de Arte Moderno (IVAM), creado a finales de 1986 y que cuenta con dos espacios para sus exposiciones. Sus fondos constan de unas 10.500 obras que ilustran las manifestaciones artísticas básicas del arte del s. XX. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este museo y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
 

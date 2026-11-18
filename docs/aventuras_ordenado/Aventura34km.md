@@ -108,7 +108,7 @@
 **Párrafos:** 241, 570
 
 - **241:** Debido al incremento de vehículos en la Valencia del s. XX, se necesitaban nuevos puentes que comunicasen la ciudad. El Puente de las Flores fue una excelente propuesta que no podía pasar desapercibida en la tierra de las flores, de la luz y del color.
-- **570:** En el transcurso de esta aventura, su mapa le llevará a subir y cruzar este puente, adaptado para su seguridad con carril bici y zonas peatonales, para descubrir algunos de los tesoros arquitectónicos que ofrece la ciudad histórica de Valencia. Pero todavía no de momento, su aventura transcurre en el cauce de este antiguo rio convertido en jardín.
+- **570:** En el transcurso de esta aventura, su mapa le llevará a subir y cruzar este puente, adaptado para su seguridad con carril bici y zonas peatonales, para descubrir algunos de los tesoros arquitectónicos que ofrece la ciudad histórica de Valencia. Pero todavía no: de momento, su aventura transcurre en el cauce de este antiguo río convertido en jardín.
 
 ---
 
@@ -1666,7 +1666,7 @@
 
 **Párrafos:** 557, 558
 
-- **557:** Centre su atención, si es tan amable, a los dos paneles cerámicos que están a su derecha, un poco más arriba de la altura de su cabeza.
+- **557:** Centre su atención, si es tan amable, en los dos paneles cerámicos que están a su derecha, un poco más arriba de la altura de su cabeza.
 - **558:** El más bajo indica el nivel que alcanzó el agua en la riada de 1957. ¿Qué altura marca este panel?
 
 ---
@@ -1698,7 +1698,7 @@
 
 **Párrafos:** 562
 
-- **562:** Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 Kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta Aventura, mencionábamos que en Valencia todavía pueden verse 2 de las torres que defendían los accesos a la ciudad. La primera, es el punto de partida de su aventura. La segunda, se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
+- **562:** Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad, ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta Aventura, mencionábamos que en Valencia todavía pueden verse dos de las torres que defendían los accesos a la ciudad. La primera es el punto de partida de su aventura. La segunda se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
 
 ---
 
@@ -1708,7 +1708,7 @@
 
 **Párrafos:** 563, 4
 
-- **563:** Justo a su izquierda, emerge el Instituto Valenciano de Arte Moderno (IVAM) creado a finales de 1986, y que cuenta con dos espacios para sus exposiciones. En su mapa corresponde al número 57.
+- **563:** Justo a su izquierda, emerge el Instituto Valenciano de Arte Moderno (IVAM), creado a finales de 1986 y que cuenta con dos espacios para sus exposiciones. En su mapa corresponde al número 57.
 - **4:** Sus fondos constan de unas 10.500 obras que ilustran las manifestaciones artísticas básicas del arte del s. XX. Existe un proyecto de futuro que contempla la ampliación del museo con una piel metálica que envolvería por completo el edificio y añadiría una galería en su parte posterior. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este museo y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
@@ -1729,8 +1729,8 @@
 
 **Párrafos:** 565, 566
 
-- **565:** A pesar que el Museo de Prehistoria cumple más de 80 años en la actualidad. Su ubicación actual se realizó en 1982. Para ello se utilizó la antigua Casa de la Beneficencia, incluyendo en el mismo espacio el Museo Etnológico valenciano. En 1995 se abrieron al público las actuales Salas de Prehistoria, Cultura Ibérica y Mundo Romano. En el museo se realizan también talleres didácticos, por tanto, el museo no se limita a sus salas, sino que también se extiende a los yacimientos arqueológicos que están en curso de excavación.
-- **566:** Siendo la Etnología la ciencia que estudia los pueblos y sus culturas en todas sus aspectos y relaciones, el Museo valenciano de Etnología recoge estudios que definen la relación entre las personas y el medio sobre el que actúan. Como, por ejemplo: el habitar en el espacio doméstico, el convivir en los espacios para el encuentro, y el espacio laboral en los lugares de trabajo. El Museo desarrolla, también, programas de investigación, ofrece los servicios de una biblioteca especializada y colabora con numerosos ayuntamientos en la recuperación y difusión del patrimonio local. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres.
+- **565:** A pesar de que el Museo de Prehistoria cumple más de 80 años, su ubicación actual se estableció en 1982. Para ello se utilizó la antigua Casa de la Beneficencia, incluyendo en el mismo espacio el Museo Etnológico valenciano. En 1995 se abrieron al público las actuales Salas de Prehistoria, Cultura Ibérica y Mundo Romano. En el museo se realizan también talleres didácticos; por tanto, el museo no se limita a sus salas, sino que también se extiende a los yacimientos arqueológicos que están en curso de excavación.
+- **566:** Siendo la etnología la ciencia que estudia los pueblos y sus culturas en todos sus aspectos y relaciones, el Museo valenciano de Etnología recoge estudios que definen la relación entre las personas y el medio sobre el que actúan. Por ejemplo: el habitar en el espacio doméstico, el convivir en los espacios para el encuentro y el espacio laboral en los lugares de trabajo. El Museo desarrolla, también, programas de investigación, ofrece los servicios de una biblioteca especializada y colabora con numerosos ayuntamientos en la recuperación y difusión del patrimonio local. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres.
 
 ---
 
@@ -1740,7 +1740,7 @@
 
 **Párrafos:** 567, 218
 
-- **567:** Apenas unos pasos adelante, un magnífico edificio de color blanco es su próximo punto de interés en su busca del tesoro.
+- **567:** Apenas a unos pasos, un magnífico edificio de color blanco es su próximo punto de interés en su búsqueda del tesoro.
 - **218:** En su mapa corresponde al número 60.
 
 ---
@@ -1751,7 +1751,7 @@
 
 **Párrafos:** 568, 127, 569
 
-- **568:** Este edificio fue construido en 1882 para acoger a los niños huérfanos de la ciudad. En la fachada de estilo neogótico destaca un gran balcón realizado en piedra con un gran ventanal de arco y por encima del mismo un gran escudo.
+- **568:** Este edificio fue construido en 1882 para acoger a los niños huérfanos de la ciudad. En la fachada de estilo neogótico destaca un gran balcón realizado en piedra con un gran ventanal de arco y, por encima del mismo, un gran escudo.
 - **127:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 - **569:** ¿Qué corona el escudo? ¿Es una corona? ¿Quizá un murciélago? ¿O tal vez un dragón?
 
@@ -1775,7 +1775,7 @@
 
 - **571:** Las Torres de Quart son unas de las más conocidas puertas de la muralla medieval cristiana de Valencia. En 1442, año de su finalización, las torres cilíndricas se consideraban las más convenientes para resistir el uso de la artillería. Las Torres de Quart fueron edificadas en estilo gótico, aunque por su funcionalidad defensiva, la decoración no es un elemento por el que se pueda caracterizar este monumento.
 - **572:** En el año 1808, Valencia se impuso contra las tropas invasoras de Napoleón en un movimiento patriótico, rechazando al enemigo y obligándole a retirarse sucesivas veces. En el s. XIX el monumento se utilizaba como prisión, esta vez militar. El hecho de que las Torres de Quart estuvieran en uso como prisión es lo que las libró de la demolición de las murallas de Valencia en 1865. En 2007 se realizó una limpieza total del conjunto y se abrieron al público.
-- **573:** Como puede comprobar, hoy en día se siguen pudiendo ver las huellas de los impactos de bala de cañón y las perforaciones de proyectiles de fusil de la artillería francesa durante la guerra de la independencia. ¿Cuántas perforaciones de proyectiles puede contabilizar?
+- **573:** Como puede comprobar, hoy en día se siguen pudiendo ver las huellas de los impactos de bala de cañón y las perforaciones de proyectiles de fusil de la artillería francesa durante la Guerra de la Independencia. ¿Cuántas perforaciones de proyectiles puede contabilizar?
 
 ---
 
@@ -1786,7 +1786,7 @@
 **Párrafos:** 574, 575
 
 - **574:** No se esfuerce, se han contabilizado unas 132 marcas de cañón y más de 1.000 perforaciones de fusil.
-- **575:** Admirando la Fachada principal, centre su atención en su lateral izquierdo, donde todavía se puede contemplar un tramo de la muralla y la famosa estatua del "Palleter". El Palleter, fue un vendedor de cerillos que según cuenta la tradición, el 23 de mayo de 1808, le declaró la guerra a Napoleón Bonaparte.
+- **575:** Admirando la fachada principal, centre su atención en su lateral izquierdo, donde todavía se puede contemplar un tramo de la muralla y la famosa estatua del «Palleter». El Palleter fue un vendedor de cerillos que, según cuenta la tradición, el 23 de mayo de 1808 le declaró la guerra a Napoleón Bonaparte.
 
 ---
 
@@ -1796,7 +1796,7 @@
 
 **Párrafos:** 576, 77
 
-- **576:** Esta Aventura le lleva de vuelta al s. XV tiempos en los cuales Valencia destacó una vez más. En 1409 se creó una institución en la que poder tratar a enfermos psíquicos, el recinto de la actual Biblioteca Pública, su próximo objetivo, fue el primer hospital psiquiátrico de Europa.
+- **576:** Esta Aventura le lleva de vuelta al s. XV, tiempos en los cuales Valencia destacó una vez más. En 1409 se creó una institución en la que poder tratar a enfermos psíquicos: el recinto de la actual Biblioteca Pública, su próximo objetivo, fue el primer hospital psiquiátrico de Europa.
 - **77:** Con las Torres de Quart a su espalda, cruce la avenida y tome la vía acondicionada que sale a su izquierda, hasta el siguiente punto de interés en esta Aventura. Pasadas varias calles, verá a su mano izquierda una zona ajardinada, que en su mapa está indicada con el número 62. ¡Recuerde respetar la normativa vial! Este carril acondicionado para vehículos de movilidad personal recorre el trazado de la antigua muralla de Valencia.
 
 ---
@@ -1807,7 +1807,7 @@
 
 **Párrafos:** 578, 579
 
-- **578:** Su Aventura le conduce, de nuevo, a la Valencia antigua. Acaba usted de pasar por debajo del desaparecido Portal de Torrent, conocido popularmente como La Puerta de los Inocentes. Durante esta Aventura, recorrerá la famosa Calle Hospital que está frente a usted en este momento. No pause esta audioguía y observe a su derecha mientras recorre la calle.
+- **578:** Su Aventura le conduce, de nuevo, a la Valencia antigua. Acaba usted de pasar por debajo del desaparecido Portal de Torrent, conocido popularmente como Puerta de los Inocentes. Durante esta Aventura, recorrerá la famosa Calle del Hospital, que está frente a usted en este momento. No pause esta audioguía y observe a su derecha mientras recorre la calle.
 - **579:** En la Calle del Hospital, una discreta fuente nos da la bienvenida. ¿Qué forma tiene la fuente? ¿Es una concha? ¿Quizá un pez? ¿O tal vez una persona?
 
 ---
@@ -1818,7 +1818,7 @@
 
 **Párrafos:** 580
 
-- **580:** La Ermita de Santa Lucía situada a su derecha, le indica que va en la dirección correcta. El antiguo templo se terminó en 1511. ¿En qué año comenzaron las obras? ¡Mire en la fachada!
+- **580:** La Ermita de Santa Lucía, situada a su derecha, le indica que va en la dirección correcta. El antiguo templo se terminó en 1511. ¿En qué año comenzaron las obras? ¡Mire en la fachada!
 
 ---
 
@@ -1828,8 +1828,8 @@
 
 **Párrafos:** 581, 582, 583
 
-- **581:** Curioso ¿verdad? El campanario tiene un solo muro en el que se abren los espacios para ubicar las campanas. Este elemento arquitectónico conocido como espadaña fue obra de Luis Peseto. Hoy en día, sus dos campanas repican con sonidos actuales y alegran la vida de los transeúntes.
-- **582:** La fachada que puede ver hoy en día se realizó por dos maestros de obras diferentes entre 1860 y 1865. Sebastián Monleón Estellés recibió el encargo de una fachada con tres puertas. Bajo la espadaña luce en una hornacina un busto en bronce de Santa Lucía. De la mano de José Esteve dos esculturas modernas enriquecen la fachada, la de la izquierda simboliza la virtud y la de la derecha el martirio.
+- **581:** Curioso, ¿verdad? El campanario tiene un solo muro en el que se abren los espacios para ubicar las campanas. Este elemento arquitectónico conocido como espadaña fue obra de Luis Peseto. Hoy en día, sus dos campanas repican con sonidos actuales y alegran la vida de los transeúntes.
+- **582:** La fachada que puede ver hoy en día se realizó por dos maestros de obras diferentes entre 1860 y 1865. Sebastián Monleón Estellés recibió el encargo de una fachada con tres puertas. Bajo la espadaña luce en una hornacina un busto en bronce de Santa Lucía. De la mano de José Esteve, dos esculturas modernas enriquecen la fachada: la de la izquierda simboliza la virtud, y la de la derecha, el martirio.
 - **583:** Como últimas aportaciones, mencionaremos, también, que la ermita fue declarada Monumento Histórico-Artístico Nacional en 1963 y en el 2007 Bien de Interés Cultural. ¿Sabría decirme el año de su última rehabilitación? ¡Seguro que ya lo ha visto!
 
 ---
@@ -1851,8 +1851,8 @@
 
 **Párrafos:** 585, 586
 
-- **585:** La "Ruta de la Seda" fue una red de rutas comerciales desde el s. II antes de Cristo. Se extendió por el continente asiático y se afianzó en Europa en el s. XV en los reinos hispánicos y el Mediterráneo occidental, por tanto, la industria de la seda es una actividad que ya en tiempos de los musulmanes tenía mucha importancia y gozaba de gran prestigio en todo Al-Andalus. Dada su localización, La ciudad de Valencia en la época de Al-Ándalus era ya célebre por sus sederías. En el s. XIV ya había sederos locales, mayoritariamente judíos, pero fue de los s. XV al XVIII que el liderazgo de Valencia como centro principal de las sederías españolas era indiscutible, de hecho, el cultivo de la morera precedió al del naranjo en toda la región. La industria sedera fue una de las más potentes de la ciudad llegando a contar más de 3.000 telares. Hoy en día, los vestidos de Fallera mantienen viva la artesanía sedera en telares manuales. Para el traje se emplean de 10 a 15m de seda de más de 20 colores, además de hilo de plata y oro.
-- **586:** Con una fachada de 29 metros, el edificio que puede ver ahora fue adquirido por los sederos valencianos en 1492. Sufrió diversas transformaciones a través de los siglos, siendo la última de las más importantes, porque pasó de estilo gótico a barroco. ¿En qué año se realizaron esas obras? ¿Fue en 1756, quizá en 1492, o en1982? ¿Necesita una Pista? Mire en la fachada del edificio.
+- **585:** La «Ruta de la Seda» fue una red de rutas comerciales desde el s. II antes de Cristo. Se extendió por el continente asiático y se afianzó en Europa en el s. XV en los reinos hispánicos y el Mediterráneo occidental; por tanto, la industria de la seda es una actividad que ya en tiempos de los musulmanes tenía mucha importancia y gozaba de gran prestigio en todo al-Ándalus. Dada su localización, la ciudad de Valencia en la época de al-Ándalus era ya célebre por sus sederías. En el s. XIV ya había sederos locales, mayoritariamente judíos, pero fue de los s. XV al XVIII cuando el liderazgo de Valencia como centro principal de las sederías españolas fue indiscutible; de hecho, el cultivo de la morera precedió al del naranjo en toda la región. La industria sedera fue una de las más potentes de la ciudad, y llegó a contar con más de 3.000 telares. Hoy en día, los vestidos de fallera mantienen viva la artesanía sedera en telares manuales. Para el traje se emplean de 10 a 15 metros de seda de más de 20 colores, además de hilo de plata y oro.
+- **586:** Con una fachada de 29 metros, el edificio que puede ver ahora fue adquirido por los sederos valencianos en 1492. Sufrió diversas transformaciones a través de los siglos; la última fue una de las más importantes, porque pasó del estilo gótico al barroco. ¿En qué año se realizaron esas obras? ¿Fue en 1756, quizá en 1492 o en 1982? ¿Necesita una pista? Mire en la fachada del edificio.
 
 ---
 
@@ -1862,7 +1862,7 @@
 
 **Párrafos:** 587, 396
 
-- **587:** En el interior de este edificio, se ubica el Museo de la Seda; con exposiciones de telas clásicas valencianas de los s. XVII y XVIII en sus salones de suelo de cerámica tradicional. También una colección Compuesta por innumerables documentos que se han ido guardando a lo largo de cinco siglos, siendo este, el museo con el archivo gremial más importante de Europa.
+- **587:** En el interior de este edificio, se ubica el Museo de la Seda, con exposiciones de telas clásicas valencianas de los s. XVII y XVIII en sus salones de suelo de cerámica tradicional. También alberga una colección compuesta por innumerables documentos que se han ido guardando a lo largo de cinco siglos, lo que lo convierte en el museo con el archivo gremial más importante de Europa.
 - **396:** Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este espacio para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 
 ---
@@ -1873,11 +1873,11 @@
 
 **Párrafos:** 588, 589, 590, 591, 592
 
-- **588:** le recomienda adentrarse al parque del hospital que dejó atrás y lo recorra a su propio ritmo, escuchando las notables huellas de su historia. No pause esta audioguía y diríjase, si es tan amable, al punto indicado. Gracias.
-- **589:** Cuentan antiguas leyendas que, un fraile valenciano, llamado Joan Gilabert Jofré, presenció el apedreamiento de un ciudadano con discapacidad mental que fue dejado a su suerte a manos de unos mozalbetes, y se interpuso salvándole la vida con este gesto. Tras ese acto, declarado milagroso, se proponen nuevas medidas que controlarían y estudiarían a la gente de un estado similar, creando, sin saberlo, el primer hospital mental de Europa.
-- **590:** A finales del s. XV se realizó una ampliación para acoger a enfermos no dementes. El parque en el que está entrando tiene sus inicios en 1512, tiempo en el cual, Fernando el Católico decretó la integración de todos los pequeños hospitales de Valencia en uno solo, quedando este espacio como Hospital Provincial. Un hospital bien dotado, bien gestionado, con gran prestigio e instalaciones adecuadas. Para ello, se construyeron dos enfermerías con planta cruciforme. Esta disposición en forma de cruz está muy bien diseñada, ya que desde la torre central se podía controlar al mismo tiempo las cuatro alas del hospital.
-- **591:** Años más tarde, en 1875, se construyeron nuevos edificios y se instaló la facultad de medicina que se mantuvo en este emplazamiento hasta 1948. En 1960 se abrió un nuevo hospital en Valencia con capacidad para albergar a la necesidad de la población. A partir de entonces, el antiguo hospital provincial quedó en desuso y los intereses urbanísticos entraron en acción.
-- **592:** Muchos edificios como la iglesia y uno de los edificios en forma de cruz no pudieron salvarse del derribo. La declaración del conjunto como Monumento Histórico Artístico Nacional en noviembre de 1963 logró salvar una parte de este gran centro hospitalario, quedando en pie el espacio que hoy ocupa la biblioteca, la capilla y diversos restos desperdigados en los jardines que conforman el espacio.
+- **588:** le recomienda adentrarse en el parque del hospital que dejó atrás y recorrerlo a su propio ritmo, escuchando las notables huellas de su historia. No pause esta audioguía y diríjase, si es tan amable, al punto indicado. Gracias.
+- **589:** Cuentan antiguas leyendas que un fraile valenciano llamado Joan Gilabert Jofré presenció el apedreamiento de un ciudadano con discapacidad mental que fue dejado a su suerte a manos de unos mozalbetes, y se interpuso salvándole la vida con este gesto. Tras ese acto, declarado milagroso, se proponen nuevas medidas que controlarían y estudiarían a la gente de un estado similar, creando, sin saberlo, el primer hospital mental de Europa.
+- **590:** A finales del s. XV se realizó una ampliación para acoger a enfermos no dementes. El parque en el que está entrando tiene sus inicios en 1512, tiempo en el cual Fernando el Católico decretó la integración de todos los pequeños hospitales de Valencia en uno solo, quedando este espacio como Hospital Provincial. Un hospital bien dotado, bien gestionado, con gran prestigio e instalaciones adecuadas. Para ello, se construyeron dos enfermerías con planta cruciforme. Esta disposición en forma de cruz está muy bien diseñada, ya que desde la torre central se podían controlar al mismo tiempo las cuatro alas del hospital.
+- **591:** Años más tarde, en 1875, se construyeron nuevos edificios y se instaló la Facultad de Medicina, que se mantuvo en este emplazamiento hasta 1948. En 1960 se abrió un nuevo hospital en Valencia con capacidad para atender las necesidades de la población. A partir de entonces, el antiguo hospital provincial quedó en desuso y los intereses urbanísticos entraron en acción.
+- **592:** Muchos edificios como la iglesia y uno de los edificios en forma de cruz no pudieron salvarse del derribo. La declaración del conjunto como Monumento Histórico-Artístico Nacional en noviembre de 1963 logró salvar una parte de este gran centro hospitalario, quedando en pie el espacio que hoy ocupa la biblioteca, la capilla y diversos restos desperdigados en los jardines que conforman el espacio.
 
 ---
 
@@ -1887,7 +1887,7 @@
 
 **Párrafos:** 592-B
 
-- **592-B:** En 2009 se decide reordenar dichos jardines usando los elementos que quedaban esparcidos, así se crea en 2012 este jardín arqueológico que podemos ver hoy en día. El espacio alberga restos encontrados en las excavaciones procedentes del antiguo hospital renacentista y otros elementos de interés, como pueden ser: restos de la fachada de la antigua Facultad de Medicina, la Ermita de Santa Lucía y el Museo valenciano de la Ilustración (Muvim). En el subsuelo del museo se conservan restos de la antigua muralla cristiana de la ciudad que fue demolida en 1865.
+- **592-B:** En 2009 se decide reordenar dichos jardines usando los elementos que quedaban esparcidos; así se crea en 2012 este jardín arqueológico que podemos ver hoy en día. El espacio alberga restos encontrados en las excavaciones procedentes del antiguo hospital renacentista y otros elementos de interés, como pueden ser los restos de la fachada de la antigua Facultad de Medicina, la Ermita de Santa Lucía y el Museo valenciano de la Ilustración (Muvim). En el subsuelo del museo se conservan restos de la antigua muralla cristiana de la ciudad que fue demolida en 1865.
 
 ---
 

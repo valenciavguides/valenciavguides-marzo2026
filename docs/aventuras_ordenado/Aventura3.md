@@ -166,7 +166,7 @@
 **Párrafos:** 241, 570
 
 - **241:** Debido al incremento de vehículos en la Valencia del s. XX, se necesitaban nuevos puentes que comunicasen la ciudad. El Puente de las Flores fue una excelente propuesta que no podía pasar desapercibida en la tierra de las flores, de la luz y del color.
-- **570:** En el transcurso de esta aventura, su mapa le llevará a subir y cruzar este puente, adaptado para su seguridad con carril bici y zonas peatonales, para descubrir algunos de los tesoros arquitectónicos que ofrece la ciudad histórica de Valencia. Pero todavía no de momento, su aventura transcurre en el cauce de este antiguo rio convertido en jardín.
+- **570:** En el transcurso de esta aventura, su mapa le llevará a subir y cruzar este puente, adaptado para su seguridad con carril bici y zonas peatonales, para descubrir algunos de los tesoros arquitectónicos que ofrece la ciudad histórica de Valencia. Pero todavía no: de momento, su aventura transcurre en el cauce de este antiguo río convertido en jardín.
 
 ---
 

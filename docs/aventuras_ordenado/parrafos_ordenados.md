@@ -2041,7 +2041,7 @@ En la antigua Balansiya musulmana, los gatos eran venerados. Cuenta la historia 
 El escultor Alfonso Yuste Navarro, autor de la recreación de esta fachada de tres alturas de arquitectura típica valenciana, incluyó todo lujo de detalles: el escudo heráldico en el dintel de la puerta y el cartel de la aseguradora de incendios, entre otros. La casa tiene adosada una entrada a una antigua cochera, que es en realidad una jardinera.
 
 **557** (Av4, Av34km)
-Centre su atención, si es tan amable, a los dos paneles cerámicos que están a su derecha, un poco más arriba de la altura de su cabeza.
+Centre su atención, si es tan amable, en los dos paneles cerámicos que están a su derecha, un poco más arriba de la altura de su cabeza.
 
 **558** (Av4, Av34km)
 El más bajo indica el nivel que alcanzó el agua en la riada de 1957. ¿Qué altura marca este panel?
@@ -2056,40 +2056,40 @@ El panel superior indica la estimación del nivel del agua del mar en años veni
 Observe el recorrido de su mapa. Al final de la calle en la que se encuentra, tome la primera a la izquierda e inmediatamente la primera a la derecha. A partir de ese momento, [img] le recomienda hacer uso de su vehículo de movilidad personal respetando en todo momento la señalización vial.
 
 **562** (Av4, Av5, Av34km)
-Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 Kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta Aventura, mencionábamos que en Valencia todavía pueden verse 2 de las torres que defendían los accesos a la ciudad. La primera, es el punto de partida de su aventura. La segunda, se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
+Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad, ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta Aventura, mencionábamos que en Valencia todavía pueden verse dos de las torres que defendían los accesos a la ciudad. La primera es el punto de partida de su aventura. La segunda se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
 
 **562-B** (Av4)
-Las famosas Torres de Quart, aparte de entrada a la ciudad, sirvieron para varios propósitos en su trayectoria: en 1562 fue almacén de pólvora y en 1626 una de sus torres se destinó a prisión para prostitutas. [img] le proporcionará información detallada sobre ese área en su Aventura número 5.
+Las famosas Torres de Quart, aparte de entrada a la ciudad, sirvieron para varios propósitos en su trayectoria: en 1562 fueron almacén de pólvora y en 1626 una de sus torres se destinó a prisión para prostitutas. [img] le proporcionará información detallada sobre esa área en su Aventura número 5.
 
 **563** (Av34km)
-Justo a su izquierda, emerge el Instituto Valenciano de Arte Moderno (IVAM) creado a finales de 1986, y que cuenta con dos espacios para sus exposiciones. En su mapa corresponde al número 57.
+Justo a su izquierda, emerge el Instituto Valenciano de Arte Moderno (IVAM), creado a finales de 1986 y que cuenta con dos espacios para sus exposiciones. En su mapa corresponde al número 57.
 
 **563-B** (Av5)
-Justo a su derecha, emerge el Instituto Valenciano de Arte Moderno (IVAM) creado a finales de 1986, y que cuenta con dos espacios para sus exposiciones. En su mapa corresponde al número 21.
+Justo a su derecha, emerge el Instituto Valenciano de Arte Moderno (IVAM), creado a finales de 1986 y que cuenta con dos espacios para sus exposiciones. En su mapa corresponde al número 21.
 
 **563-C** (Av4)
-Justo a su izquierda, emerge el Instituto Valenciano de Arte Moderno (IVAM) creado a finales de 1986, y que cuenta con dos espacios para sus exposiciones. Sus fondos constan de unas 10.500 obras que ilustran las manifestaciones artísticas básicas del arte del s. XX. Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a este museo y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
+Justo a su izquierda, emerge el Instituto Valenciano de Arte Moderno (IVAM), creado a finales de 1986 y que cuenta con dos espacios para sus exposiciones. Sus fondos constan de unas 10.500 obras que ilustran las manifestaciones artísticas básicas del arte del s. XX. Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a este museo y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 **564** (Av5)
 Vuelva al trazado original de las murallas y diríjase a su derecha. Unos metros más adelante emerge el último punto de interés en esta Aventura.
 
 **565** (Av5, Av34km)
-A pesar que el Museo de Prehistoria cumple más de 80 años en la actualidad. Su ubicación actual se realizó en 1982. Para ello se utilizó la antigua Casa de la Beneficencia, incluyendo en el mismo espacio el Museo Etnológico valenciano. En 1995 se abrieron al público las actuales Salas de Prehistoria, Cultura Ibérica y Mundo Romano. En el museo se realizan también talleres didácticos, por tanto, el museo no se limita a sus salas, sino que también se extiende a los yacimientos arqueológicos que están en curso de excavación.
+A pesar de que el Museo de Prehistoria cumple más de 80 años, su ubicación actual se estableció en 1982. Para ello se utilizó la antigua Casa de la Beneficencia, incluyendo en el mismo espacio el Museo Etnológico valenciano. En 1995 se abrieron al público las actuales Salas de Prehistoria, Cultura Ibérica y Mundo Romano. En el museo se realizan también talleres didácticos; por tanto, el museo no se limita a sus salas, sino que también se extiende a los yacimientos arqueológicos que están en curso de excavación.
 
 **566** (Av5, Av34km)
-Siendo la Etnología la ciencia que estudia los pueblos y sus culturas en todas sus aspectos y relaciones, el Museo valenciano de Etnología recoge estudios que definen la relación entre las personas y el medio sobre el que actúan. Como, por ejemplo: el habitar en el espacio doméstico, el convivir en los espacios para el encuentro, y el espacio laboral en los lugares de trabajo. El Museo desarrolla, también, programas de investigación, ofrece los servicios de una biblioteca especializada y colabora con numerosos ayuntamientos en la recuperación y difusión del patrimonio local. Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres.
+Siendo la etnología la ciencia que estudia los pueblos y sus culturas en todos sus aspectos y relaciones, el Museo valenciano de Etnología recoge estudios que definen la relación entre las personas y el medio sobre el que actúan. Por ejemplo: el habitar en el espacio doméstico, el convivir en los espacios para el encuentro y el espacio laboral en los lugares de trabajo. El Museo desarrolla, también, programas de investigación, ofrece los servicios de una biblioteca especializada y colabora con numerosos ayuntamientos en la recuperación y difusión del patrimonio local. Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres.
 
 **567** (Av5, Av34km)
-Apenas unos pasos adelante, un magnífico edificio de color blanco es su próximo punto de interés en su busca del tesoro.
+Apenas a unos pasos, un magnífico edificio de color blanco es su próximo punto de interés en su búsqueda del tesoro.
 
 **568** (Av5, Av34km)
-Este edificio fue construido en 1882 para acoger a los niños huérfanos de la ciudad. En la fachada de estilo neogótico destaca un gran balcón realizado en piedra con un gran ventanal de arco y por encima del mismo un gran escudo.
+Este edificio fue construido en 1882 para acoger a los niños huérfanos de la ciudad. En la fachada de estilo neogótico destaca un gran balcón realizado en piedra con un gran ventanal de arco y, por encima del mismo, un gran escudo.
 
 **569** (Av5, Av34km)
 ¿Qué corona el escudo? ¿Es una corona? ¿Quizá un murciélago? ¿O tal vez un dragón?
 
 **570** (Av3, Av34km)
-En el transcurso de esta aventura, su mapa le llevará a subir y cruzar este puente, adaptado para su seguridad con carril bici y zonas peatonales, para descubrir algunos de los tesoros arquitectónicos que ofrece la ciudad histórica de Valencia. Pero todavía no de momento, su aventura transcurre en el cauce de este antiguo rio convertido en jardín.
+En el transcurso de esta aventura, su mapa le llevará a subir y cruzar este puente, adaptado para su seguridad con carril bici y zonas peatonales, para descubrir algunos de los tesoros arquitectónicos que ofrece la ciudad histórica de Valencia. Pero todavía no: de momento, su aventura transcurre en el cauce de este antiguo río convertido en jardín.
 
 **571** (Av5, Av34km)
 Las Torres de Quart son unas de las más conocidas puertas de la muralla medieval cristiana de Valencia. En 1442, año de su finalización, las torres cilíndricas se consideraban las más convenientes para resistir el uso de la artillería. Las Torres de Quart fueron edificadas en estilo gótico, aunque por su funcionalidad defensiva, la decoración no es un elemento por el que se pueda caracterizar este monumento.
@@ -2098,34 +2098,34 @@ Las Torres de Quart son unas de las más conocidas puertas de la muralla medieva
 En el año 1808, Valencia se impuso contra las tropas invasoras de Napoleón en un movimiento patriótico, rechazando al enemigo y obligándole a retirarse sucesivas veces. En el s. XIX el monumento se utilizaba como prisión, esta vez militar. El hecho de que las Torres de Quart estuvieran en uso como prisión es lo que las libró de la demolición de las murallas de Valencia en 1865. En 2007 se realizó una limpieza total del conjunto y se abrieron al público.
 
 **573** (Av5, Av34km)
-Como puede comprobar, hoy en día se siguen pudiendo ver las huellas de los impactos de bala de cañón y las perforaciones de proyectiles de fusil de la artillería francesa durante la guerra de la independencia. ¿Cuántas perforaciones de proyectiles puede contabilizar?
+Como puede comprobar, hoy en día se siguen pudiendo ver las huellas de los impactos de bala de cañón y las perforaciones de proyectiles de fusil de la artillería francesa durante la Guerra de la Independencia. ¿Cuántas perforaciones de proyectiles puede contabilizar?
 
 **574** (Av5, Av34km)
 No se esfuerce, se han contabilizado unas 132 marcas de cañón y más de 1.000 perforaciones de fusil.
 
 **575** (Av5, Av34km)
-Admirando la Fachada principal, centre su atención en su lateral izquierdo, donde todavía se puede contemplar un tramo de la muralla y la famosa estatua del "Palleter". El Palleter, fue un vendedor de cerillos que según cuenta la tradición, el 23 de mayo de 1808, le declaró la guerra a Napoleón Bonaparte.
+Admirando la fachada principal, centre su atención en su lateral izquierdo, donde todavía se puede contemplar un tramo de la muralla y la famosa estatua del «Palleter». El Palleter fue un vendedor de cerillos que, según cuenta la tradición, el 23 de mayo de 1808 le declaró la guerra a Napoleón Bonaparte.
 
 **576** (Av5, Av34km)
-Esta Aventura le lleva de vuelta al s. XV tiempos en los cuales Valencia destacó una vez más. En 1409 se creó una institución en la que poder tratar a enfermos psíquicos, el recinto de la actual Biblioteca Pública, su próximo objetivo, fue el primer hospital psiquiátrico de Europa.
+Esta Aventura le lleva de vuelta al s. XV, tiempos en los cuales Valencia destacó una vez más. En 1409 se creó una institución en la que poder tratar a enfermos psíquicos: el recinto de la actual Biblioteca Pública, su próximo objetivo, fue el primer hospital psiquiátrico de Europa.
 
 **577** (Av3)
 Antes de llegar, una calle repleta de locales comerciales a su mano izquierda puede que llame su atención. La calle Colón ofrece todo tipo de posibilidades para los amantes de las compras. Al final de la calle, la Estación del Norte (ferrocarril) y la Plaza de Toros sobresalen en esta vía que traza hoy en día el lugar que ocupaba la muralla de Valencia en el s. XIV. [img] le proporcionará información detallada sobre esta área en su Aventura número 5.
 
 **578** (Av5, Av34km)
-Su Aventura le conduce, de nuevo, a la Valencia antigua. Acaba usted de pasar por debajo del desaparecido Portal de Torrent, conocido popularmente como La Puerta de los Inocentes. Durante esta Aventura, recorrerá la famosa Calle Hospital que está frente a usted en este momento. No pause esta audioguía y observe a su derecha mientras recorre la calle.
+Su Aventura le conduce, de nuevo, a la Valencia antigua. Acaba usted de pasar por debajo del desaparecido Portal de Torrent, conocido popularmente como Puerta de los Inocentes. Durante esta Aventura, recorrerá la famosa Calle del Hospital, que está frente a usted en este momento. No pause esta audioguía y observe a su derecha mientras recorre la calle.
 
 **579** (Av5, Av34km)
 En la Calle del Hospital, una discreta fuente nos da la bienvenida. ¿Qué forma tiene la fuente? ¿Es una concha? ¿Quizá un pez? ¿O tal vez una persona?
 
 **580** (Av5, Av34km)
-La Ermita de Santa Lucía situada a su derecha, le indica que va en la dirección correcta. El antiguo templo se terminó en 1511. ¿En qué año comenzaron las obras? ¡Mire en la fachada!
+La Ermita de Santa Lucía, situada a su derecha, le indica que va en la dirección correcta. El antiguo templo se terminó en 1511. ¿En qué año comenzaron las obras? ¡Mire en la fachada!
 
 **581** (Av5, Av34km)
-Curioso ¿verdad? El campanario tiene un solo muro en el que se abren los espacios para ubicar las campanas. Este elemento arquitectónico conocido como espadaña fue obra de Luis Peseto. Hoy en día, sus dos campanas repican con sonidos actuales y alegran la vida de los transeúntes.
+Curioso, ¿verdad? El campanario tiene un solo muro en el que se abren los espacios para ubicar las campanas. Este elemento arquitectónico conocido como espadaña fue obra de Luis Peseto. Hoy en día, sus dos campanas repican con sonidos actuales y alegran la vida de los transeúntes.
 
 **582** (Av5, Av34km)
-La fachada que puede ver hoy en día se realizó por dos maestros de obras diferentes entre 1860 y 1865. Sebastián Monleón Estellés recibió el encargo de una fachada con tres puertas. Bajo la espadaña luce en una hornacina un busto en bronce de Santa Lucía. De la mano de José Esteve dos esculturas modernas enriquecen la fachada, la de la izquierda simboliza la virtud y la de la derecha el martirio.
+La fachada que puede ver hoy en día se realizó por dos maestros de obras diferentes entre 1860 y 1865. Sebastián Monleón Estellés recibió el encargo de una fachada con tres puertas. Bajo la espadaña luce en una hornacina un busto en bronce de Santa Lucía. De la mano de José Esteve, dos esculturas modernas enriquecen la fachada: la de la izquierda simboliza la virtud, y la de la derecha, el martirio.
 
 **583** (Av5, Av34km)
 Como últimas aportaciones, mencionaremos, también, que la ermita fue declarada Monumento Histórico-Artístico Nacional en 1963 y en el 2007 Bien de Interés Cultural. ¿Sabría decirme el año de su última rehabilitación? ¡Seguro que ya lo ha visto!
@@ -2134,31 +2134,31 @@ Como últimas aportaciones, mencionaremos, también, que la ermita fue declarada
 ¡Preste especial atención! Su próximo objetivo no es el jardín, todavía. Continúe hasta el Colegio del Arte Mayor de la Seda.
 
 **585** (Av5, Av34km)
-La "Ruta de la Seda" fue una red de rutas comerciales desde el s. II antes de Cristo. Se extendió por el continente asiático y se afianzó en Europa en el s. XV en los reinos hispánicos y el Mediterráneo occidental, por tanto, la industria de la seda es una actividad que ya en tiempos de los musulmanes tenía mucha importancia y gozaba de gran prestigio en todo Al-Andalus. Dada su localización, La ciudad de Valencia en la época de Al-Ándalus era ya célebre por sus sederías. En el s. XIV ya había sederos locales, mayoritariamente judíos, pero fue de los s. XV al XVIII que el liderazgo de Valencia como centro principal de las sederías españolas era indiscutible, de hecho, el cultivo de la morera precedió al del naranjo en toda la región. La industria sedera fue una de las más potentes de la ciudad llegando a contar más de 3.000 telares. Hoy en día, los vestidos de Fallera mantienen viva la artesanía sedera en telares manuales. Para el traje se emplean de 10 a 15m de seda de más de 20 colores, además de hilo de plata y oro.
+La «Ruta de la Seda» fue una red de rutas comerciales desde el s. II antes de Cristo. Se extendió por el continente asiático y se afianzó en Europa en el s. XV en los reinos hispánicos y el Mediterráneo occidental; por tanto, la industria de la seda es una actividad que ya en tiempos de los musulmanes tenía mucha importancia y gozaba de gran prestigio en todo al-Ándalus. Dada su localización, la ciudad de Valencia en la época de al-Ándalus era ya célebre por sus sederías. En el s. XIV ya había sederos locales, mayoritariamente judíos, pero fue de los s. XV al XVIII cuando el liderazgo de Valencia como centro principal de las sederías españolas fue indiscutible; de hecho, el cultivo de la morera precedió al del naranjo en toda la región. La industria sedera fue una de las más potentes de la ciudad, y llegó a contar con más de 3.000 telares. Hoy en día, los vestidos de fallera mantienen viva la artesanía sedera en telares manuales. Para el traje se emplean de 10 a 15 metros de seda de más de 20 colores, además de hilo de plata y oro.
 
 **586** (Av5, Av34km)
-Con una fachada de 29 metros, el edificio que puede ver ahora fue adquirido por los sederos valencianos en 1492. Sufrió diversas transformaciones a través de los siglos, siendo la última de las más importantes, porque pasó de estilo gótico a barroco. ¿En qué año se realizaron esas obras? ¿Fue en 1756, quizá en 1492, o en1982? ¿Necesita una Pista? Mire en la fachada del edificio.
+Con una fachada de 29 metros, el edificio que puede ver ahora fue adquirido por los sederos valencianos en 1492. Sufrió diversas transformaciones a través de los siglos; la última fue una de las más importantes, porque pasó del estilo gótico al barroco. ¿En qué año se realizaron esas obras? ¿Fue en 1756, quizá en 1492 o en 1982? ¿Necesita una pista? Mire en la fachada del edificio.
 
 **587** (Av5, Av34km)
-En el interior de este edificio, se ubica el Museo de la Seda; con exposiciones de telas clásicas valencianas de los s. XVII y XVIII en sus salones de suelo de cerámica tradicional. También una colección Compuesta por innumerables documentos que se han ido guardando a lo largo de cinco siglos, siendo este, el museo con el archivo gremial más importante de Europa.
+En el interior de este edificio, se ubica el Museo de la Seda, con exposiciones de telas clásicas valencianas de los s. XVII y XVIII en sus salones de suelo de cerámica tradicional. También alberga una colección compuesta por innumerables documentos que se han ido guardando a lo largo de cinco siglos, lo que lo convierte en el museo con el archivo gremial más importante de Europa.
 
 **588** (Av5, Av34km)
-[img] le recomienda adentrarse al parque del hospital que dejó atrás y lo recorra a su propio ritmo, escuchando las notables huellas de su historia. No pause esta audioguía y diríjase, si es tan amable, al punto indicado. Gracias.
+[img] le recomienda adentrarse en el parque del hospital que dejó atrás y recorrerlo a su propio ritmo, escuchando las notables huellas de su historia. No pause esta audioguía y diríjase, si es tan amable, al punto indicado. Gracias.
 
 **589** (Av2, Av5, Av34km)
-Cuentan antiguas leyendas que, un fraile valenciano, llamado Joan Gilabert Jofré, presenció el apedreamiento de un ciudadano con discapacidad mental que fue dejado a su suerte a manos de unos mozalbetes, y se interpuso salvándole la vida con este gesto. Tras ese acto, declarado milagroso, se proponen nuevas medidas que controlarían y estudiarían a la gente de un estado similar, creando, sin saberlo, el primer hospital mental de Europa.
+Cuentan antiguas leyendas que un fraile valenciano llamado Joan Gilabert Jofré presenció el apedreamiento de un ciudadano con discapacidad mental que fue dejado a su suerte a manos de unos mozalbetes, y se interpuso salvándole la vida con este gesto. Tras ese acto, declarado milagroso, se proponen nuevas medidas que controlarían y estudiarían a la gente de un estado similar, creando, sin saberlo, el primer hospital mental de Europa.
 
 **590** (Av5, Av34km)
-A finales del s. XV se realizó una ampliación para acoger a enfermos no dementes. El parque en el que está entrando tiene sus inicios en 1512, tiempo en el cual, Fernando el Católico decretó la integración de todos los pequeños hospitales de Valencia en uno solo, quedando este espacio como Hospital Provincial. Un hospital bien dotado, bien gestionado, con gran prestigio e instalaciones adecuadas. Para ello, se construyeron dos enfermerías con planta cruciforme. Esta disposición en forma de cruz está muy bien diseñada, ya que desde la torre central se podía controlar al mismo tiempo las cuatro alas del hospital.
+A finales del s. XV se realizó una ampliación para acoger a enfermos no dementes. El parque en el que está entrando tiene sus inicios en 1512, tiempo en el cual Fernando el Católico decretó la integración de todos los pequeños hospitales de Valencia en uno solo, quedando este espacio como Hospital Provincial. Un hospital bien dotado, bien gestionado, con gran prestigio e instalaciones adecuadas. Para ello, se construyeron dos enfermerías con planta cruciforme. Esta disposición en forma de cruz está muy bien diseñada, ya que desde la torre central se podían controlar al mismo tiempo las cuatro alas del hospital.
 
 **591** (Av5, Av34km)
-Años más tarde, en 1875, se construyeron nuevos edificios y se instaló la facultad de medicina que se mantuvo en este emplazamiento hasta 1948. En 1960 se abrió un nuevo hospital en Valencia con capacidad para albergar a la necesidad de la población. A partir de entonces, el antiguo hospital provincial quedó en desuso y los intereses urbanísticos entraron en acción.
+Años más tarde, en 1875, se construyeron nuevos edificios y se instaló la Facultad de Medicina, que se mantuvo en este emplazamiento hasta 1948. En 1960 se abrió un nuevo hospital en Valencia con capacidad para atender las necesidades de la población. A partir de entonces, el antiguo hospital provincial quedó en desuso y los intereses urbanísticos entraron en acción.
 
 **592** (Av5, Av34km)
-Muchos edificios como la iglesia y uno de los edificios en forma de cruz no pudieron salvarse del derribo. La declaración del conjunto como Monumento Histórico Artístico Nacional en noviembre de 1963 logró salvar una parte de este gran centro hospitalario, quedando en pie el espacio que hoy ocupa la biblioteca, la capilla y diversos restos desperdigados en los jardines que conforman el espacio.
+Muchos edificios como la iglesia y uno de los edificios en forma de cruz no pudieron salvarse del derribo. La declaración del conjunto como Monumento Histórico-Artístico Nacional en noviembre de 1963 logró salvar una parte de este gran centro hospitalario, quedando en pie el espacio que hoy ocupa la biblioteca, la capilla y diversos restos desperdigados en los jardines que conforman el espacio.
 
 **592-B** (Av5, Av34km)
-En 2009 se decide reordenar dichos jardines usando los elementos que quedaban esparcidos, así se crea en 2012 este jardín arqueológico que podemos ver hoy en día. El espacio alberga restos encontrados en las excavaciones procedentes del antiguo hospital renacentista y otros elementos de interés, como pueden ser: restos de la fachada de la antigua Facultad de Medicina, la Ermita de Santa Lucía y el Museo valenciano de la Ilustración (Muvim). En el subsuelo del museo se conservan restos de la antigua muralla cristiana de la ciudad que fue demolida en 1865.
+En 2009 se decide reordenar dichos jardines usando los elementos que quedaban esparcidos; así se crea en 2012 este jardín arqueológico que podemos ver hoy en día. El espacio alberga restos encontrados en las excavaciones procedentes del antiguo hospital renacentista y otros elementos de interés, como pueden ser los restos de la fachada de la antigua Facultad de Medicina, la Ermita de Santa Lucía y el Museo valenciano de la Ilustración (Muvim). En el subsuelo del museo se conservan restos de la antigua muralla cristiana de la ciudad que fue demolida en 1865.
 
 **593** (AvFallas)
 Esta Aventura mezcla la tradición Fallera y la historia de Valencia. El objetivo es conocer el origen, la tradición y la trayectoria de esta festividad que Valencia distingue el mes de marzo de todos los demás. Durante su recorrido descubrirá varios puntos icónicos que son imprescindibles para que las Fallas sean posibles tal y como las conocemos hoy en día.

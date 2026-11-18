@@ -241,7 +241,7 @@
 **Párrafos:** 513, 589, 144
 
 - **513:** El Portal de la Valldigna se construyó sobre la propia muralla árabe. Este fue un acceso al barrio de la morería desde el año 1400, año en el cual se retiró la puerta, y el portal quedó tal y como se conserva hoy en día. El arco de medio punto, construido en sillería, fue restaurado en 1965. Por encima del arco, se puede ver una reproducción del retablo original que fue colocado en este mismo punto el año 1589. El retablo escenifica al rey Jaime segundo de Aragón, llamado el Justo, en el acto de la fundación del Monasterio de la Valldigna, que literalmente significa «tierras dignas».
-- **589:** Cuentan antiguas leyendas que, un fraile valenciano, llamado Joan Gilabert Jofré, presenció el apedreamiento de un ciudadano con discapacidad mental que fue dejado a su suerte a manos de unos mozalbetes, y se interpuso salvándole la vida con este gesto. Tras ese acto, declarado milagroso, se proponen nuevas medidas que controlarían y estudiarían a la gente de un estado similar, creando, sin saberlo, el primer hospital mental de Europa.
+- **589:** Cuentan antiguas leyendas que un fraile valenciano llamado Joan Gilabert Jofré presenció el apedreamiento de un ciudadano con discapacidad mental que fue dejado a su suerte a manos de unos mozalbetes, y se interpuso salvándole la vida con este gesto. Tras ese acto, declarado milagroso, se proponen nuevas medidas que controlarían y estudiarían a la gente de un estado similar, creando, sin saberlo, el primer hospital mental de Europa.
 - **144:** le proporcionará información detallada sobre esta área en su Aventura número 5.
 
 ---
