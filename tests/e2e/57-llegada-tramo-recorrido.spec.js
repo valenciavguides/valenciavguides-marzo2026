@@ -146,7 +146,7 @@ async function recorrer(page, { id, modo, precision, corteMetros = 0 }) {
     bus.despacharLocal = function (m) {
       if (m?.tipo === 'NAVEGACION.LLEGADA_DETECTADA') {
         const d = m.datos;
-        notificadas.push(d?.paradaId ?? d?.parada_id ?? d?.id ?? '(sin id)');
+        notificadas.push(d?.idPunto ?? '(sin id)');
       }
       return orig.call(this, m);
     };

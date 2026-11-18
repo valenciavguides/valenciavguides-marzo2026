@@ -80,7 +80,7 @@ test.describe('PM — La precisión de cada lectura la decide el mapa', () => {
   });
 
   test('PM-1. El mapa le dice a hijo2 si la lectura es fiable', async ({ page }) => {
-    const ultimaConLectura = async () => (await recibidosPorHijo2(page)).filter((d) => d.idParada === PARADA.id).at(-1) ?? null;
+    const ultimaConLectura = async () => (await recibidosPorHijo2(page)).filter((d) => d.idPunto === PARADA.id).at(-1) ?? null;
     await lectura(page, alNorte(5), MALA);
     await expect.poll(async () => (await ultimaConLectura())?.fiable, { timeout: 10_000, message: `con ±${MALA} m, no fiable` }).toBe(false);
     await lectura(page, alNorte(5), BUENA);
@@ -100,7 +100,7 @@ test.describe('PM — La precisión de cada lectura la decide el mapa', () => {
   test('PM-3. Con la señal mala y lejos, el mensaje del reto no hace salir una franja', async ({ page }) => {
     const franjas = async () => (await deHijo2(page)).filter((m) => m.tipo === 'NAVEGACION.GPS.RESTRINGIDO' || m.tipo === 'NAVEGACION.USUARIO_FUERA_RANGO');
     await lectura(page, alNorte(100), MALA);
-    await expect.poll(async () => (await recibidosPorHijo2(page)).some((d) => d.idParada === PARADA.id), { timeout: 10_000, message: 'la lectura llega a hijo2' }).toBe(true);
+    await expect.poll(async () => (await recibidosPorHijo2(page)).some((d) => d.idPunto === PARADA.id), { timeout: 10_000, message: 'la lectura llega a hijo2' }).toBe(true);
     await mensajeDelReto(page);
     // hijo2 ya ha atendido la lectura y el mensaje (acuse): se le da un segundo a lo que haya mandado para llegar al padre.
     // VENTANA-OBSERVACION: comprobar que una franja NO sale no admite poll

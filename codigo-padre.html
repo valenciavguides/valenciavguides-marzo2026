@@ -10183,12 +10183,12 @@ await _comprobarReanudacionAventura(logPrefix);
             const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[GPS.RESTRINGIDO][${mensaje?.origen || 'desconocido'}]`;
 
             try {
-                const { distancia, franja, rangoMaximo, idParada } = mensaje.datos || {};
+                const { distancia, franja, rangoMaximo, idPunto } = mensaje.datos || {};
                 if (typeof distancia !== 'number') return;
                 // La distancia es a un elemento: la de uno que ya no es el actual no se enseña (hijo2 la mide justo antes
                 // de recibir el cambio de elemento y llega después; docs/estudio-caminos.md, K-74).
-                if (idParada && idParada !== _idDelElementoActual()) {
-                    (globalThis.logger || console).debug(`${logPrefix} Distancia de ${idParada}, que ya no es el elemento actual (${_idDelElementoActual() || 'ninguno'}): no se enseña`);
+                if (idPunto && idPunto !== _idDelElementoActual()) {
+                    (globalThis.logger || console).debug(`${logPrefix} Distancia de ${idPunto}, que ya no es el elemento actual (${_idDelElementoActual() || 'ninguno'}): no se enseña`);
                     return;
                 }
 
@@ -10961,7 +10961,7 @@ await _comprobarReanudacionAventura(logPrefix);
                     await enviarMensaje_S2({
                         tipo: TIPOS_MENSAJE.RETO.HABILITAR,
                         destino: 'hijo4',
-                        datos: { paradaId: idPunto, razon: 'sin_audio' }
+                        datos: { idPunto, razon: 'sin_audio' }
                     });
                 }
 
@@ -11104,13 +11104,13 @@ await _comprobarReanudacionAventura(logPrefix);
                     return;
                 }
 
-                const paradaId = mensaje.datos?.paradaId || null;
+                const idPunto = mensaje.datos?.idPunto || null;
                 const { coordenadas, distancia } = mensaje.datos || {};
 
-                (globalThis.logger || console).info(`${logPrefix} Llegada detectada por ${mensaje.origen}`, { paradaId, distancia, coordenadas });
+                (globalThis.logger || console).info(`${logPrefix} Llegada detectada por ${mensaje.origen}`, { idPunto, distancia, coordenadas });
 
-                if (!paradaId || _idDelElementoActual() !== paradaId) {
-                    (globalThis.logger || console).warn(`${logPrefix} Llegada detectada para ${paradaId} pero elemento actual es ${_idDelElementoActual() || 'ninguno'}`);
+                if (!idPunto || _idDelElementoActual() !== idPunto) {
+                    (globalThis.logger || console).warn(`${logPrefix} Llegada detectada para ${idPunto} pero elemento actual es ${_idDelElementoActual() || 'ninguno'}`);
                     return;
                 }
 
@@ -11124,7 +11124,7 @@ await _comprobarReanudacionAventura(logPrefix);
 
                 // Audio ya cargado en CAMBIO_PARADA para paradas y tramos (ambos modos, autoplay: false)
                 // Aquí solo se marca la llegada GPS para la lógica de pending
-                (globalThis.logger || console).info(`${logPrefix} Llegada GPS a ${estado.elementoActual?.tipo} ${paradaId} — marcando pending.llegada`);
+                (globalThis.logger || console).info(`${logPrefix} Llegada GPS a ${estado.elementoActual?.tipo} ${idPunto} — marcando pending.llegada`);
                 _marcarPendingPorLlegada(estado.elementoActual, logPrefix);
 
             } catch (error) {
@@ -11162,18 +11162,18 @@ await _comprobarReanudacionAventura(logPrefix);
                     return;
                 }
 
-                const { distancia, franja, elementoMasCercano, timestamp } = mensaje.datos || {};
+                const { distancia, franja, idPunto, timestamp } = mensaje.datos || {};
 
                 // El fuera de rango es del elemento que hijo2 medía: el de uno que ya no es el actual no vale para el nuevo.
                 // Pasa cuando hijo2 lo manda justo antes de recibir el cambio de elemento y llega después de que el padre
                 // haya olvidado el del anterior: apuntarlo lo dejaría pegado, porque hijo2, ya en el elemento nuevo, no
                 // tiene ninguna salida de rango de la que avisar que ha vuelto (docs/estudio-caminos.md, K-74; spec 173).
-                if (elementoMasCercano && elementoMasCercano !== _idDelElementoActual()) {
-                    (globalThis.logger || console).info(`${logPrefix} Fuera de rango de ${elementoMasCercano}, que ya no es el elemento actual (${_idDelElementoActual() || 'ninguno'}): no se apunta`);
+                if (idPunto && idPunto !== _idDelElementoActual()) {
+                    (globalThis.logger || console).info(`${logPrefix} Fuera de rango de ${idPunto}, que ya no es el elemento actual (${_idDelElementoActual() || 'ninguno'}): no se apunta`);
                     return;
                 }
 
-                (globalThis.logger || console).warn(`${logPrefix} Usuario fuera de rango: ${Math.ceil(distancia)}m (franja: ${franja || 'desconocida'}, elemento más cercano: ${elementoMasCercano || 'desconocido'})`);
+                (globalThis.logger || console).warn(`${logPrefix} Usuario fuera de rango: ${Math.ceil(distancia)}m (franja: ${franja || 'desconocida'}, elemento: ${idPunto || 'desconocido'})`);
 
                 // No se limpia la polyline de navegación aquí: procesarPosicionGPSParaAventura()
                 // (js/funciones-mapa.js) la redibuja automáticamente en cada posición GPS mientras
@@ -11309,7 +11309,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 await enviarMensaje_S2({
                     tipo: TIPOS_MENSAJE.RETO.HABILITAR,
                     destino: 'hijo4',
-                    datos: { paradaId: _idDelElementoActual(), razon: 'audio_escuchado_1vez' }
+                    datos: { idPunto: _idDelElementoActual(), razon: 'audio_escuchado_1vez' }
                 });
             }
 

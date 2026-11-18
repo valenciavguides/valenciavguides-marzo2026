@@ -58,7 +58,7 @@ test.describe('BF — Los números del GPS, en sus fronteras', () => {
       globalThis.addEventListener('message', (e) => {
         const m = e.data;
         if (m?.origen === 'hijo2' && (m.tipo === 'NAVEGACION.USUARIO_FUERA_RANGO' || m.tipo === 'NAVEGACION.LLEGADA_DETECTADA')) {
-          globalThis.__deHijo2.push({ tipo: m.tipo, franja: m.datos?.franja ?? null, de: m.datos?.elementoMasCercano ?? m.datos?.paradaId ?? null, distancia: m.datos?.distancia ?? null });
+          globalThis.__deHijo2.push({ tipo: m.tipo, franja: m.datos?.franja ?? null, de: m.datos?.idPunto ?? null, distancia: m.datos?.distancia ?? null });
         }
       });
     });

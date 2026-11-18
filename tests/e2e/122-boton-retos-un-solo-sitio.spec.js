@@ -89,7 +89,7 @@ async function desdeHijo(page, hijo, tipo, datos) {
 
 const volverDentroDeRango = (page) => desdeHijo(page, 'hijo2', 'NAVEGACION.GPS.DENTRO_DE_RANGO', { timestamp: Date.now() });
 const salirDeRangoConLaGraciaAgotada = (page) =>
-  desdeHijo(page, 'hijo2', 'NAVEGACION.USUARIO_FUERA_RANGO', { distancia: 30, franja: 'fuera', elementoMasCercano: PARADA.id, timestamp: Date.now() });
+  desdeHijo(page, 'hijo2', 'NAVEGACION.USUARIO_FUERA_RANGO', { distancia: 30, franja: 'fuera', idPunto: PARADA.id, timestamp: Date.now() });
 const terminarDeEscucharElAudio = (page) =>
   desdeHijo(page, 'hijo3', 'AUDIO.FIN_REPRODUCCION', { audioId: PARADA.audio, duracion: 1, timestamp: Date.now() });
 const saltarElAudio = (page) => page.evaluate(() => document.getElementById('audio-action-skip').click());

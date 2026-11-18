@@ -1484,10 +1484,10 @@
                 logger.info(`${logPrefix} recibido de ${mensaje?.origen}`, mensaje?.datos);
 
                 try {
-                    const { paradaId, razon } = mensaje?.datos || {};
+                    const { idPunto, razon } = mensaje?.datos || {};
 
                     if (razon === 'audio_escuchado_1vez' || razon === 'sin_audio') {
-                        logger.info(`${logPrefix} Habilitando retos (razon: ${razon}) para parada ${paradaId}`);
+                        logger.info(`${logPrefix} Habilitando retos (razon: ${razon}) para el punto ${idPunto}`);
                         const wrapper = document.getElementById('botonRetos-wrapper');
                         if (wrapper) wrapper.style.display = '';
                         // Habilitar botón de retos

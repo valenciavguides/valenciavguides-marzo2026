@@ -2760,7 +2760,7 @@ async function procesarPosicionGPSParaAventura(posicion) {
                         distanciaAlDestino: Math.ceil(distancia),
                         distanciaAlCamino: Math.ceil(distanciaAlCamino),
                         recorridoSuficiente,
-                        idParada: siguienteParada.id,
+                        idPunto: siguienteParada.id,
                         tipoParada: siguienteParada.tipo || 'parada',
                         // DOS números, no uno, porque resuelven decisiones distintas:
                         //   toleranciaGPS — dinámico (≥35 m en tramos). Botones y aviso de
@@ -2913,8 +2913,7 @@ async function procesarPosicionGPSParaAventura(posicion) {
                 estadoMapa._llegadaNotificada = derivedParadaId;
                 logger.info(`${logPrefix} 🎯 Llegada GPS a ${siguienteParada.id} — notificando (pending decide si avanza)`);
                 const _datosLlegada = {
-                    paradaId: derivedParadaId,
-                    parada_id: derivedParadaId,
+                    idPunto: derivedParadaId,
                     tipoParada: siguienteParada.tipo,
                     coordenadas: coordsSiguiente,
                     distancia: distancia,

@@ -592,7 +592,7 @@ function _procesarFueraDeRangoConfirmado(logPrefix, franja, distanciaParaRango) 
         enviarMensaje({
             tipo: TIPOS_MENSAJE.NAVEGACION.USUARIO_FUERA_RANGO,
             destino: 'padre',
-            datos: { distancia: distanciaParaRango ?? estadoComponente.distanciaAlDestino, franja, elementoMasCercano: estadoComponente.idParadaActual || null, timestamp: Date.now() }
+            datos: { distancia: distanciaParaRango ?? estadoComponente.distanciaAlDestino, franja, idPunto: estadoComponente.idParadaActual || null, timestamp: Date.now() }
         }).catch(e => logger.debug(`${logPrefix} Error notificando usuario fuera de rango:`, e.message));
         // La polyline NO se envía sola aquí — solo al pulsar btn-ubicacion (ver su listener
         // de click): así el GPS tiene tiempo de asentarse mientras el usuario reacciona.
@@ -668,7 +668,7 @@ function verificarDistanciaYActualizarBotones() {
         enviarMensaje({
             tipo: TIPOS_MENSAJE.NAVEGACION.GPS.RESTRINGIDO,
             destino: 'padre',
-            datos: { idParada: idParadaActual, distancia: distanciaParaRango, franja, rangoMaximo, timestampSalioDeRango: estadoComponente.timestampSalioDeRango }
+            datos: { idPunto: idParadaActual, distancia: distanciaParaRango, franja, rangoMaximo, timestampSalioDeRango: estadoComponente.timestampSalioDeRango }
         }).catch(e => logger.debug(`${logPrefix} Error notificando GPS restringido:`, e.message));
     }
 
@@ -949,7 +949,7 @@ async function _detectarLlegadaTramo(distanciaAlDestino, radioLlegada, recorrido
             await enviarMensaje({
                 tipo: TIPOS_MENSAJE.NAVEGACION.LLEGADA_DETECTADA,
                 destino: 'padre',
-                datos: { paradaId: idParada, parada_id: idParada, distancia: distanciaAlDestino, tipoParada: 'tramo', timestamp: Date.now() }
+                datos: { idPunto: idParada, distancia: distanciaAlDestino, tipoParada: 'tramo', timestamp: Date.now() }
             }).catch(e => logger.warn(`${logPrefix} Error notificando llegada a tramo:`, e.message));
         }
     } else if (!dentroDeRadio && estadoComponente._llegadaNotificada === idParada && distanciaAlDestino > radioLlegada * CONFIG.GPS.MARGEN_SALIDA) {
@@ -969,7 +969,7 @@ async function _detectarLlegadaParada(distanciaAlDestino, idParada, logPrefix) {
             await enviarMensaje({
                 tipo: TIPOS_MENSAJE.NAVEGACION.LLEGADA_DETECTADA,
                 destino: 'padre',
-                datos: { paradaId: idParada, parada_id: idParada, distancia: distanciaAlDestino, tipoParada: 'parada', timestamp: Date.now() }
+                datos: { idPunto: idParada, distancia: distanciaAlDestino, tipoParada: 'parada', timestamp: Date.now() }
             }).catch(e => logger.warn(`${logPrefix} Error notificando llegada a parada:`, e.message));
         }
     } else if (!dentroDeRadio && estadoComponente._llegadaNotificada === idParada && distanciaAlDestino > CONFIG.GPS.RADIO_LLEGADA_M * CONFIG.GPS.MARGEN_SALIDA) {
@@ -983,13 +983,13 @@ registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.ACTUALIZAR_ESTADO, async (me
     const logPrefix = '[hijo2][ACTUALIZAR_ESTADO]';
     try {
         const datos = mensaje.datos;
-        const { distanciaAlDestino, idParada, tipoParada, toleranciaGPS, radioLlegada, recorridoSuficiente } = datos;
+        const { distanciaAlDestino, idPunto, tipoParada, toleranciaGPS, radioLlegada, recorridoSuficiente } = datos;
         // Una lectura medida contra otro elemento no habla del actual: el mapa sigue midiendo el anterior hasta un segundo
         // después de cada cambio (docs/estudio-caminos.md, K-74). De ella solo vale la posición. El elemento actual de este
         // frame lo pone CAMBIO_PARADA, y solo él (spec 173).
-        if (idParada !== undefined && idParada !== estadoComponente.idParadaActual) {
+        if (idPunto !== undefined && idPunto !== estadoComponente.idParadaActual) {
             if (datos.lat !== undefined && datos.lng !== undefined) estadoComponente.posicionActualUsuario = { lat: datos.lat, lng: datos.lng };
-            logger.debug(`${logPrefix} Lectura de ${idParada} descartada: el elemento actual es ${estadoComponente.idParadaActual || 'ninguno'}`);
+            logger.debug(`${logPrefix} Lectura de ${idPunto} descartada: el elemento actual es ${estadoComponente.idParadaActual || 'ninguno'}`);
             return;
         }
         _aplicarDatosEstado(datos, logPrefix);
@@ -1001,21 +1001,21 @@ registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.ACTUALIZAR_ESTADO, async (me
         const distanciaFiable = estadoComponente.lecturaFiable !== false;
 
         // Solo en AVENTURA: en CASA el usuario "ve" paradas libremente con hijo5 (reutiliza
-        // este mismo CAMBIO_PARADA/ACTUALIZAR_ESTADO), así que idParada aquí puede ser
+        // este mismo CAMBIO_PARADA/ACTUALIZAR_ESTADO), así que idPunto aquí puede ser
         // cualquier parada que esté simplemente mirando, no una que esté visitando de
         // verdad. Sin este guard, si su posición GPS real caía dentro del radio de esa
         // parada mirada, se enviaba LLEGADA_DETECTADA real al padre — que si su propio
         // elementoActual coincidía (coincide, "ver" en CASA también lo actualiza), marcaba
         // pending.llegada=true para una parada nunca visitada de verdad (reporte de uso
         // real 2026-08-10, ver docs/GUIA-COMPLETA.md §24.0/§25.5).
-        if (estadoComponente.modo === MODOS.AVENTURA && distanciaFiable && typeof distanciaAlDestino === 'number' && idParada) {
+        if (estadoComponente.modo === MODOS.AVENTURA && distanciaFiable && typeof distanciaAlDestino === 'number' && idPunto) {
             // Se exige radioLlegada, no toleranciaGPS: son dos numeros distintos y este
             // sensor decide LLEGADA. Sin el campo no se declara ninguna — mejor no detectarla
             // que detectarla con el radio equivocado, que es lo que pasaba antes.
             if (tipoParada === 'tramo' && typeof radioLlegada === 'number') {
-                await _detectarLlegadaTramo(distanciaAlDestino, radioLlegada, recorridoSuficiente, idParada, logPrefix);
+                await _detectarLlegadaTramo(distanciaAlDestino, radioLlegada, recorridoSuficiente, idPunto, logPrefix);
             } else if (tipoParada !== 'tramo') {
-                await _detectarLlegadaParada(distanciaAlDestino, idParada, logPrefix);
+                await _detectarLlegadaParada(distanciaAlDestino, idPunto, logPrefix);
             }
         }
 
@@ -1023,7 +1023,7 @@ registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.ACTUALIZAR_ESTADO, async (me
         if (estadoComponente.modo === MODOS.AVENTURA && distanciaFiable && estadoComponente.distanciaAlDestino !== null && estadoComponente.distanciaAlDestino !== undefined) {
             verificarDistanciaYActualizarBotones();
         }
-        logger.debug(`${logPrefix} 📍 Estado actualizado: distancia=${distanciaAlDestino}m, tolerancia=${toleranciaGPS}m, parada=${idParada}, tipo=${tipoParada}, reto=${estadoComponente.retoActivo}`);
+        logger.debug(`${logPrefix} 📍 Estado actualizado: distancia=${distanciaAlDestino}m, tolerancia=${toleranciaGPS}m, parada=${idPunto}, tipo=${tipoParada}, reto=${estadoComponente.retoActivo}`);
     } catch (error) {
         logger.error(`${logPrefix} Error procesando actualización de estado:`, error);
     }

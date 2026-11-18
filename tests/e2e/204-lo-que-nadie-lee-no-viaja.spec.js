@@ -124,7 +124,7 @@ test.describe('LN — Lo que nadie lee no viaja ni se guarda', () => {
   });
 
   test('LN-4. El fuera de rango que apunta el padre no guarda de qué elemento es', async ({ page }) => {
-    await desdeHijo(page, 'hijo2', 'NAVEGACION.USUARIO_FUERA_RANGO', { distancia: 300, franja: 'lejos', elementoMasCercano: INICIO.id, timestamp: Date.now() });
+    await desdeHijo(page, 'hijo2', 'NAVEGACION.USUARIO_FUERA_RANGO', { distancia: 300, franja: 'lejos', idPunto: INICIO.id, timestamp: Date.now() });
     await expect.poll(() => page.evaluate(() => globalThis.estado.usuarioFueraRango?.activo), { timeout: 10_000, message: 'control: el padre lo apunta' }).toBe(true);
     expect(await page.evaluate(() => Object.keys(globalThis.estado.usuarioFueraRango).sort())).toEqual(['activo', 'distancia', 'franja', 'timestamp']);
   });

@@ -816,7 +816,7 @@ padre  →  AUDIO.REPRODUCIR_REQUEST { audioId, audioData, autoplay:false }  →
 hijo3  →  AUDIO.FIN_REPRODUCCION  →  padre                      ← pending.audio = true
 padre  →  CONTROL.HABILITAR { control: 'retosBtn' }  →  hijo3    ← ahora sí se habilita (si hay reto)
      ... en paralelo, en cualquier momento ...
-hijo2  →  LLEGADA_DETECTADA { paradaId }  →  padre               ← pending.llegada = true
+hijo2  →  LLEGADA_DETECTADA { idPunto }   →  padre               ← pending.llegada = true
      ... cuando llegada + audio (+ reto si presente) están todas a true ...
 padre  →  marcarParadaCompletada() → CONTROL.HABILITAR { control: 'btnAvanzar' }  →  hijo2   ← NO envía CAMBIO_PARADA aquí
      ... [usuario pulsa btn-avanzar] ...
@@ -2689,7 +2689,7 @@ sequenceDiagram
 
 **Propósito**: gestiona los 6 botones de navegación —que solo piden: lo que enseñan (la imagen, el vídeo, la línea de vuelta a la ruta, los mapas) lo resuelve el padre con sus datos; hijo2 no guarda ninguna lista de la aventura y sabe en qué elemento está por `NAVEGACION.CAMBIO_PARADA` (el id y el tipo)—, decide cuándo el usuario está fuera de su rango real y envía `LLEGADA_DETECTADA` cuando recibe confirmación de proximidad. Las pantallas de aviso por distancia (§31.4) viven en el padre, no aquí. **No contiene código de mapa propio** — el mapa con tiles y marcadores vive exclusivamente en `codigo-padre.html` (gestionado por `funciones-mapa.js`).
 
-**Importante**: hijo2 **no tiene `watchPosition` propio** — cero referencias a `geolocation` en todo el fichero. Los únicos `navigator.geolocation.watchPosition()` de la app están bajo `activarGPS()` en `codigo-padre.html`. Las posiciones GPS van: padre → `funciones-mapa.js` → calcula Haversine → envía `NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, idParada, tipoParada, toleranciaGPS, lat, lng }` a hijo2. `_aplicarDatosEstado()` almacena `{ lat, lng }` en `estadoComponente.posicionActualUsuario`, lo que activa `verificarDistanciaYActualizarBotones()` para decidir el botón ubicación y notificar al padre qué pantalla de distancia mostrar (§31.4).
+**Importante**: hijo2 **no tiene `watchPosition` propio** — cero referencias a `geolocation` en todo el fichero. Los únicos `navigator.geolocation.watchPosition()` de la app están bajo `activarGPS()` en `codigo-padre.html`. Las posiciones GPS van: padre → `funciones-mapa.js` → calcula Haversine → envía `NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, idPunto, tipoParada, toleranciaGPS, lat, lng }` a hijo2. `_aplicarDatosEstado()` almacena `{ lat, lng }` en `estadoComponente.posicionActualUsuario`, lo que activa `verificarDistanciaYActualizarBotones()` para decidir el botón ubicación y notificar al padre qué pantalla de distancia mostrar (§31.4).
 
 **Inicialización**: pre-cargado por `cargarRestoDeiframes()`, oculto. Body arranca con clase `hijo2-container`.
 
@@ -2744,7 +2744,7 @@ Solo hay un modo claro ("Callejero"): un segundo estilo claro resultaría visual
 
 #### Lógica de proximidad y LLEGADA_DETECTADA
 
-El Haversine **no lo calcula hijo2** — lo calcula `funciones-mapa.js` en el padre. Cada posición GPS válida en modo AVENTURA, sea cual sea su precisión, hace que `procesarPosicionGPSParaAventura()` envíe a hijo2 `NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, timestamp }` con la distancia ya calculada y con `fiable`, que dice si la lectura es fiable (su círculo de error, dentro de `CONFIG.GPS.PRECISION_MINIMA`): lo decide el mapa, y solo él (§31.4). La precisión no filtra esta llamada (ver «Precisión GPS: se procesa siempre, la llegada se confirma por ventana deslizante» más abajo). Con una lectura fiable, hijo2 solo compara contra el umbral; con `fiable: false` no compara nada:
+El Haversine **no lo calcula hijo2** — lo calcula `funciones-mapa.js` en el padre. Cada posición GPS válida en modo AVENTURA, sea cual sea su precisión, hace que `procesarPosicionGPSParaAventura()` envíe a hijo2 `NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idPunto, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, timestamp }` con la distancia ya calculada y con `fiable`, que dice si la lectura es fiable (su círculo de error, dentro de `CONFIG.GPS.PRECISION_MINIMA`): lo decide el mapa, y solo él (§31.4). La precisión no filtra esta llamada (ver «Precisión GPS: se procesa siempre, la llegada se confirma por ventana deslizante» más abajo). Con una lectura fiable, hijo2 solo compara contra el umbral; con `fiable: false` no compara nada:
 
 **Cómo decide "cuál es el elemento a buscar" antes de calcular la distancia:** dos preguntas distintas, dos fuentes distintas — nunca la misma. "¿Cuál es el elemento GPS actual?" lo responde `_siguienteIdElementoNavegable(paradaActualId)`, caminando los `elementosIDpadre` (`js/aventuras-ID-padre.js`) de la aventura y el idioma elegidos **desde la fila del elemento actual del padre incluyéndola** (la busca `filaPorPunto`) —`globalThis._idDelElementoActual()`, que el Script 2 publica para el mapa: el elemento tiene un solo dueño, el padre, que lo cambia al principio de su `CAMBIO_PARADA`; la copia del mapa (`estadoMapa.paradaActual`) cambia después, al dibujarlo, y es la de lo que el mapa tiene dibujado (si el padre no la ha publicado, se mide contra la copia del mapa y lo dice un error en el log; spec 179)— hasta el primer elemento con `tipo` en `TIPOS_NAVEGABLES` (`js/constants.js`: `['inicio','parada','tramo']`) — esta lista está ya en secuencia real y nunca mezcla las entradas `tipo:"referencia"`. El nombre de la función sugiere "el siguiente", pero busca desde `paradaActualId` mismo: ese valor es el elemento ACTIVO (su audio se pide a hijo3 en el mismo `CAMBIO_PARADA` que lo fija, antes de que el usuario llegue físicamente), así que es ese elemento — no el que viene después — el destino GPS correcto mientras esté activo. Buscar desde el índice siguiente saltaría el elemento activo entero y apuntaría siempre uno por delante — nunca se detectaría la llegada real, incluida la parada 0 al empezar la aventura. Con el id resuelto, "¿dónde está en el mapa?" se responde buscando ese mismo id en `AVENTURA_PARADAS` (el array `coordenadas` de `js/coordenadas-aventuras.js`, cacheado en `globalThis.AVENTURA_PARADAS`) por `.id`, que sí tiene `lat`/`lng` reales. Buscar la coordenada directamente en `AVENTURA_PARADAS` por posición de array, en vez de por `.id`, apuntaría a la entrada equivocada del array — una referencia visual (`REF-1`), no la parada o tramo real — por eso la secuencia se resuelve primero en `elementosIDpadre` y las coordenadas se buscan después, por id, en dos pasos separados.
 
@@ -2753,9 +2753,9 @@ Si tipoParada === 'parada':   umbral = 15 m  (CONFIG.GPS.RADIO_LLEGADA_M)
 Si tipoParada === 'tramo':    umbral = toleranciaGPS  (calculado y enviado por funciones-mapa.js)
 ```
 
-Ese umbral es el del aviso de fuera de rango (`rangoMaximo`). La llegada se mide aparte, a 15 m en paradas y en tramos (`CONFIG.GPS.RADIO_LLEGADA_M`; en un tramo llega como `radioLlegada`): con `distanciaAlDestino` dentro de ese radio en dos de las últimas cuatro lecturas —en un tramo, además con `recorridoSuficiente` (§11)—, hijo2 envía `NAVEGACION.LLEGADA_DETECTADA { paradaId, distancia, timestamp }`. `#btn-avanzar` no depende de ninguna de las dos distancias: lo enciende el padre (§29.4).
+Ese umbral es el del aviso de fuera de rango (`rangoMaximo`). La llegada se mide aparte, a 15 m en paradas y en tramos (`CONFIG.GPS.RADIO_LLEGADA_M`; en un tramo llega como `radioLlegada`): con `distanciaAlDestino` dentro de ese radio en dos de las últimas cuatro lecturas —en un tramo, además con `recorridoSuficiente` (§11)—, hijo2 envía `NAVEGACION.LLEGADA_DETECTADA { idPunto, distancia, timestamp }`. `#btn-avanzar` no depende de ninguna de las dos distancias: lo enciende el padre (§29.4).
 
-Si el usuario supera el umbral (`rangoMaximo`: 15m parada / `toleranciaGPS` tramo, que en un tramo se mide contra `distanciaAlCamino`) respecto a la **parada que toca**, `verificarDistanciaYActualizarBotones()` registra `timestampSalioDeRango` y envía `NAVEGACION.GPS.RESTRINGIDO { idParada, distancia, franja, rangoMaximo, timestampSalioDeRango }` al padre en cada posición, con la franja que decide él —fuera, desviado, lejos o perdido—, y el padre enseña la pantalla de esa franja (§31.4). El botón `#btn-ubicacion` se habilita al instante en las 4 franjas. Cuando el usuario vuelve a estar dentro del umbral real, hijo2 envía `NAVEGACION.GPS.DENTRO_DE_RANGO`, que oculta cualquier pantalla de aviso en el padre.
+Si el usuario supera el umbral (`rangoMaximo`: 15m parada / `toleranciaGPS` tramo, que en un tramo se mide contra `distanciaAlCamino`) respecto a la **parada que toca**, `verificarDistanciaYActualizarBotones()` registra `timestampSalioDeRango` y envía `NAVEGACION.GPS.RESTRINGIDO { idPunto, distancia, franja, rangoMaximo, timestampSalioDeRango }` al padre en cada posición, con la franja que decide él —fuera, desviado, lejos o perdido—, y el padre enseña la pantalla de esa franja (§31.4). El botón `#btn-ubicacion` se habilita al instante en las 4 franjas. Cuando el usuario vuelve a estar dentro del umbral real, hijo2 envía `NAVEGACION.GPS.DENTRO_DE_RANGO`, que oculta cualquier pantalla de aviso en el padre.
 
 Las pantallas de aviso (su imagen, su ✗ y, salvo el cartel de los 5 km, un botón de reintento) viven en el padre — ver §31.4 para su detalle completo.
 
@@ -2763,7 +2763,7 @@ Las pantallas de aviso (su imagen, su ✗ y, salvo el cartel de los 5 km, un bot
 
 | Controlador | Qué hace |
 |---|---|
-| `NAVEGACION.ACTUALIZAR_ESTADO` | Recibe `distanciaAlDestino` (ya calculada por `funciones-mapa.js`), `distanciaAlCamino`, `recorridoSuficiente`, `idParada`, `tipoParada`, `toleranciaGPS` (fuera de rango), `radioLlegada` (15 m, solo para declarar la llegada), `lat`, `lng` y `fiable` (si la lectura es fiable, que lo decide el mapa); del padre, sin lectura, `retoActivo` y `retoId`. Una lectura con un `idParada` que no es su elemento actual (el que le da `CAMBIO_PARADA`, que es lo único que lo cambia) está medida contra otro elemento —el mapa sigue midiendo el anterior hasta un segundo después de cada cambio— y de ella solo guarda la posición. Con una de su elemento, actualiza `estadoComponente.posicionActualUsuario`; **solo si `estadoComponente.modo === 'aventura'` y la última lectura es fiable**, envía `LLEGADA_DETECTADA` si está en el radio de llegada, y llama `verificarDistanciaYActualizarBotones()` para decidir el botón ubicación y notificar al padre la distancia real respecto a la parada que toca (§31.4) — en CASA, `idParada` puede ser un elemento que el usuario solo está "viendo" con hijo5, no uno visitado de verdad, así que ninguna de estas dos acciones se ejecuta |
+| `NAVEGACION.ACTUALIZAR_ESTADO` | Recibe `distanciaAlDestino` (ya calculada por `funciones-mapa.js`), `distanciaAlCamino`, `recorridoSuficiente`, `idPunto`, `tipoParada`, `toleranciaGPS` (fuera de rango), `radioLlegada` (15 m, solo para declarar la llegada), `lat`, `lng` y `fiable` (si la lectura es fiable, que lo decide el mapa); del padre, sin lectura, `retoActivo` y `retoId`. Una lectura con un `idPunto` que no es su elemento actual (el que le da `CAMBIO_PARADA`, que es lo único que lo cambia) está medida contra otro elemento —el mapa sigue midiendo el anterior hasta un segundo después de cada cambio— y de ella solo guarda la posición. Con una de su elemento, actualiza `estadoComponente.posicionActualUsuario`; **solo si `estadoComponente.modo === 'aventura'` y la última lectura es fiable**, envía `LLEGADA_DETECTADA` si está en el radio de llegada, y llama `verificarDistanciaYActualizarBotones()` para decidir el botón ubicación y notificar al padre la distancia real respecto a la parada que toca (§31.4) — en CASA, `idPunto` puede ser un elemento que el usuario solo está "viendo" con hijo5, no uno visitado de verdad, así que ninguna de estas dos acciones se ejecuta |
 | `SISTEMA.PADRE_DATOS` | Recibe modo inicial (`{ modo, timestamp }`); lo guarda en `estadoComponente.modo` y refresca los botones; envía `HIJO_LISTO` |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Hace la UI visible |
 | `SISTEMA.CAMBIO_MODO` | Reinicia su estado (`_resetarEstadoParaModo`: parada actual, distancia, posición, reto activo, «avanzar», franjas de fuera de rango) y recalcula los botones; la detección de proximidad solo corre en AVENTURA (guarda de modo en `NAVEGACION.ACTUALIZAR_ESTADO`) |
@@ -2776,9 +2776,9 @@ Las pantallas de aviso (su imagen, su ✗ y, salvo el cartel de los 5 km, un bot
 
 | Tipo | Cuándo | Payload relevante |
 |------|--------|-------------------|
-| `NAVEGACION.LLEGADA_DETECTADA` | Distancia ≤ umbral | `{ paradaId, parada_id, distancia, tipoParada: 'parada'\|'tramo', timestamp }` |
+| `NAVEGACION.LLEGADA_DETECTADA` | Distancia ≤ umbral | `{ idPunto, distancia, tipoParada: 'parada'\|'tramo', timestamp }` |
 | `NAVEGACION.GPS.ACTIVAR` | Click en `#btn-avanzar` («avanzar»: el padre progresa si `_decidirAvanzar()` lo permite, §29.4) | Sin datos: la pulsación es todo el mensaje |
-| `NAVEGACION.USUARIO_FUERA_RANGO` | Tras la gracia de la franja (0-15 min según franja, ver §31.4/§25.7) en cualquiera de las 4 franjas (>15m parada / `toleranciaGPS` tramo — mismo umbral que `GPS.RESTRINGIDO`) | `{ distancia, franja, elementoMasCercano, timestamp }` |
+| `NAVEGACION.USUARIO_FUERA_RANGO` | Tras la gracia de la franja (0-15 min según franja, ver §31.4/§25.7) en cualquiera de las 4 franjas (>15m parada / `toleranciaGPS` tramo — mismo umbral que `GPS.RESTRINGIDO`) | `{ distancia, franja, idPunto, timestamp }` |
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | Click en `#btn-ubicacion`; pide al padre la línea desde la posición actual hasta el elemento actual (o el punto de inicio): el destino lo decide el padre | `{ ubicacionUsuario, centrar:true, zoom:16 }` |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | Click en `#btn-mapa-completo` | `{}` — la aventura la decide el padre |
 | `NAVEGACION.MOSTRAR_MAPA_VINTAGE` | Click en `#btn-mapa-jpg` | `{}` — la aventura y la URL del JPG las decide el padre |
@@ -2792,10 +2792,10 @@ sequenceDiagram
     participant H2 as hijo2
 
     FM->>P: posicion GPS { lat, lng, precision }
-    P->>H2: NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, idParada, toleranciaGPS, radioLlegada, lat, lng, fiable, … }
+    P->>H2: NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, idPunto, toleranciaGPS, radioLlegada, lat, lng, fiable, … }
     H2->>H2: compara distanciaAlDestino contra umbral (Haversine la calcula funciones-mapa)
     alt distanciaAlDestino ≤ 15 m (radio de llegada)
-        H2-->>P: NAVEGACION.LLEGADA_DETECTADA { paradaId, distancia }
+        H2-->>P: NAVEGACION.LLEGADA_DETECTADA { idPunto, distancia }
         P->>P: _hdl_NAVEGACION_LLEGADA_DETECTADA → pending.llegada=true (NUNCA CAMBIO_PARADA, ver §2.2)
     else distanciaAlDestino > rangoMaximo (15m parada / toleranciaGPS tramo)
         H2-->>P: NAVEGACION.GPS.RESTRINGIDO { distancia, franja, rangoMaximo, timestampSalioDeRango }
@@ -3770,8 +3770,8 @@ La comunicación entre `codigo-padre.html` y todos sus iframes usa la API nativa
     destino:   'hijo2',                       // obligatorio: 'padre', un iframe registrado o 'broadcast' (sin destino no se envía)
     timestamp: Date.now(),                    // ms epoch
     datos: {                                  // payload específico del tipo
-        paradaId: 'Av1-P-2',
-        aventuraId: 'Aventura1'
+        idPunto: 'Av1-P-2',
+        tipo: 'parada'
     }
     // id: 'msg_xxx'  — campo adicional solo en enviarMensajeConConfirmacion, para rastrear la confirmación
 }
@@ -3898,7 +3898,7 @@ Todos los tipos están definidos en `js/constants.js` como `TIPOS_MENSAJE.*`:
 | | `NAVEGACION.GPS.DESACTIVAR` | Sin emisor ni receptor | Constante de `js/constants.js` sin uso: el GPS no se desactiva en ningún momento de la vida de la página (ver §11) |
 | | `NAVEGACION.GPS.ESTADO_ACTUALIZADO` | Padre → hijo2 (directo vía `enviarMensaje_S1`) | Estado del GPS (activo/error/permisos); hijo1/hijo3/hijo4 no tienen handler |
 | | `NAVEGACION.GPS.ERROR` | Padre → hijo2 (directo vía `enviarMensaje_S1`) | Error de GPS; hijo1/hijo3/hijo4 no tienen handler |
-| | `NAVEGACION.GPS.RESTRINGIDO` | Hijo2 → Padre | Aviso de distancia fuera de rango, en cada posición (`{ idParada, distancia, franja, rangoMaximo, timestampSalioDeRango }`); el padre enseña la pantalla de la franja que decide hijo2 (perdido, lejos, desviado o fuera de rango) |
+| | `NAVEGACION.GPS.RESTRINGIDO` | Hijo2 → Padre | Aviso de distancia fuera de rango, en cada posición (`{ idPunto, distancia, franja, rangoMaximo, timestampSalioDeRango }`); el padre enseña la pantalla de la franja que decide hijo2 (perdido, lejos, desviado o fuera de rango) |
 | | `NAVEGACION.GPS.DENTRO_DE_RANGO` | Hijo2 → Padre | El usuario vuelve a estar dentro de rango tras haber salido (`{ timestamp }`): el padre oculta las pantallas de distancia y reaplica las reglas del audio y de `retosBtn` |
 | | `NAVEGACION.LLEGADA_DETECTADA` | Hijo2 → Padre | Usuario ha llegado a la parada (solo AVENTURA) |
 | | `NAVEGACION.USUARIO_FUERA_RANGO` | Hijo2 → Padre | Usuario fuera del radio de la parada |
@@ -4058,12 +4058,12 @@ Gestiona los 6 botones de navegación —solo piden: lo que enseñan lo resuelve
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | `{ modo, exito, mensajeId }` | Tras aplicar modo en UI |
 | `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
 | `NAVEGACION.GPS.ACTIVAR` | Sin datos | «Avanzar»: click en `#btn-avanzar` |
-| `NAVEGACION.GPS.RESTRINGIDO` | `{ idParada, distancia, franja, rangoMaximo, timestampSalioDeRango }` | GPS fuera de rango — solo se envía si `idParadaActual !== null` (guard: evitar envío con ID nulo antes del primer `ACTUALIZAR_ESTADO`) |
-| `NAVEGACION.USUARIO_FUERA_RANGO` | `{ distancia, franja, elementoMasCercano, timestamp }` | Usuario salió del radio de la parada activa, gracia de su franja ya expirada (§31.4/§25.7) |
+| `NAVEGACION.GPS.RESTRINGIDO` | `{ idPunto, distancia, franja, rangoMaximo, timestampSalioDeRango }` | GPS fuera de rango — solo se envía si `idParadaActual !== null` (guard: evitar envío con ID nulo antes del primer `ACTUALIZAR_ESTADO`) |
+| `NAVEGACION.USUARIO_FUERA_RANGO` | `{ distancia, franja, idPunto, timestamp }` | Usuario salió del radio de la parada activa, gracia de su franja ya expirada (§31.4/§25.7) |
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | `{ ubicacionUsuario, centrar:true, zoom:16 }` | Click en `#btn-ubicacion` — pide la línea de vuelta a la ruta; el destino lo decide el padre |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | `{}` | Usuario pulsa `#btn-mapa-completo`; la aventura la decide el padre |
 | `NAVEGACION.MOSTRAR_MAPA_VINTAGE` | `{}` | Usuario pulsa `#btn-mapa-jpg`; la aventura y la URL del JPG las decide el padre |
-| `NAVEGACION.LLEGADA_DETECTADA` | `{ paradaId, parada_id, distancia, tipoParada: 'parada'\|'tramo', timestamp }` | **Solo AVENTURA** — GPS detecta entrada en radio ≤15 m (`radioLlegada`), el mismo en parada y en tramo |
+| `NAVEGACION.LLEGADA_DETECTADA` | `{ idPunto, distancia, tipoParada: 'parada'\|'tramo', timestamp }` | **Solo AVENTURA** — GPS detecta entrada en radio ≤15 m (`radioLlegada`), el mismo en parada y en tramo |
 | `UI.ACCION_USUARIO` | `{ accion:'mostrar-imagen' }` o, en un tramo, `{ accion:'reproducir-video' }` | Usuario pulsa `#btn-imagen` o `#btn-video`; la imagen, el texto y el vídeo los resuelve el padre |
 
 #### Mensajes que hijo2 recibe del padre
@@ -4080,7 +4080,7 @@ Gestiona los 6 botones de navegación —solo piden: lo que enseñan lo resuelve
 | `CONTROL.HABILITAR` | `{ control:'btnAvanzar', razon }` — `'elemento_completado'` o `'elemento_rescatado'` | Enciende «avanzar» (`avanzarHabilitadoPorPadre = true`, §29.6) | — | ✓ |
 | `CONTROL.DESHABILITAR` | `{ control:'btnAvanzar', razon }` — `'no_aventura'`, `'reto_abierto'`, `'fuera_de_zona_5km'`, `'fuera_de_rango'` o `'elemento_sin_completar'` | Apaga «avanzar» (`avanzarHabilitadoPorPadre = false`) | ✓ | ✓ |
 | `CONTROL.HABILITAR` | `{ motivo:'reto_cerrado'/'vista_cerrada' }` | Rehabilita todos los botones de mapa (sin `control` explícito — hijo2 decide qué re-habilitar según `motivo`) | ✓ | ✓ |
-| `NAVEGACION.ACTUALIZAR_ESTADO` | `{ distanciaAlDestino, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng }` | Almacena posición en `posicionActualUsuario`; si la lectura es de su elemento actual, detecta llegada y activa la lógica de fuera de rango (§31.4); de una lectura de otro elemento solo guarda la posición | — | ✓ |
+| `NAVEGACION.ACTUALIZAR_ESTADO` | `{ distanciaAlDestino, idPunto, tipoParada, toleranciaGPS, radioLlegada, lat, lng }` | Almacena posición en `posicionActualUsuario`; si la lectura es de su elemento actual, detecta llegada y activa la lógica de fuera de rango (§31.4); de una lectura de otro elemento solo guarda la posición | — | ✓ |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | `{ modo }` | Solo escribe en el log que el modo se aplicó | ✓ | ✓ |
 
 ---
@@ -4156,7 +4156,7 @@ Renderiza y evalúa los retos (opción múltiple, texto libre, puzzles). Se mues
 | `SISTEMA.HEARTBEAT` | `{ timestamp }` | Sin handler: lo contesta el bus con `HEARTBEAT_RESPONSE` (§2.7) | ✓ | ✓ |
 | `RETO.MOSTRAR` | `{ retoId, retosArray:[reto], idioma }` | Guarda el reto en la caché local acotada (máx. 2 ids); renderiza el reto, muestra overlay; responde con `RETO.MOSTRADO`. Si `retosArray` viene vacío y el id no está en caché, pide `DATOS.SOLICITAR_RETOS` | ✓ | ✓ |
 | `RETO.CONFIRMADO` | `{ retoId }` | Padre confirma recepción de `RETO.MOSTRADO` — fase 3 del protocolo RETO | ✓ | ✓ |
-| `RETO.HABILITAR` | `{ paradaId, razon:'audio_escuchado_1vez'/'sin_audio' }` | Muestra y habilita `#botonRetos-wrapper` | — | ✓ |
+| `RETO.HABILITAR` | `{ idPunto, razon:'audio_escuchado_1vez'/'sin_audio' }` | Muestra y habilita `#botonRetos-wrapper` | — | ✓ |
 | `RETO.ESTADO_CASA` | `{ tipo:'parada'/'tramo', habilitado:bool }` | Muestra/oculta `#botonRetos-wrapper` según posición | ✓ | — |
 | `RETO.LIMPIAR_ESTADO` | `{ retoId, retoSigueActivo }` | Limpia siempre el estado interno del reto; restaura `#botonRetos-wrapper` en modo CASA solo si `retoSigueActivo !== false` (padre envía este mensaje justo después de recibir `RETO.OCULTAR` de este mismo hijo4 — direcciones opuestas, tipos distintos a propósito) | ✓ | ✓ |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | `{ modo }` | Solo escribe en el log que el modo se aplicó | ✓ | ✓ |
@@ -4390,7 +4390,7 @@ La lógica de completado en `intentarCompletarElemento` exige `pending.llegada =
 array de pares `[clave, valor]`, no un objeto plano. El formato en disco es:
 
 ```json
-[["parada-1", {"paradaId":"parada-1","timestamp":...}], ["parada-2", {...}]]
+[["Av1-P-0", {"origen":"padre-pending","causa":"audio_reto","timestamp":...}], ["Av1-TR-1", {"origen":"padre-pending","causa":"audio_llegada_tramo","timestamp":...}]]
 ```
 
 **Restauración**: el JSON parseado ya es un array de `[clave, valor]`, que el
@@ -4627,7 +4627,7 @@ sequenceDiagram
     P->>H2: NAVEGACION.CAMBIO_PARADA { idPunto, tipo }
     P->>H3: NAVEGACION.CAMBIO_PARADA { idPunto }
 
-    H2->>P: NAVEGACION.LLEGADA_DETECTADA { paradaId, parada_id, distancia, tipoParada, timestamp }
+    H2->>P: NAVEGACION.LLEGADA_DETECTADA { idPunto, distancia, tipoParada, timestamp }
     P-->>P: ensurePending(fila) — la entrada existe desde la activación del elemento\n(si faltara, la crea)
     P-->>P: pending.llegada = true → intentarCompletarElemento()
 
@@ -4635,7 +4635,7 @@ sequenceDiagram
     P-->>P: ensurePending — devuelve la entrada existente
     P-->>P: pending.audio = true → intentarCompletarElemento()
     P->>H3: CONTROL.HABILITAR { control: 'retosBtn', razon: 'audio_finalizado', retoId }
-    P->>H4: RETO.HABILITAR { paradaId, razon: 'audio_escuchado_1vez' }
+    P->>H4: RETO.HABILITAR { idPunto, razon: 'audio_escuchado_1vez' }
 
     Note over H3,H4: Usuario pulsa #retosBtn (hijo3) o #botonRetos (hijo4)
     H3->>P: RETO.SOLICITAR_RETO { contexto: 'manual', audioId }
@@ -4977,7 +4977,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-54b22f7f12ae'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-e5407276c774'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5327,7 +5327,7 @@ Dirección: hijo → padre. `NAVEGACION.GPS.DESACTIVAR` no aparece aquí — no 
 | Campo | Valor |
 |-------|-------|
 | Emitido por | hijo2 (`_detectarLlegadaParada`/`_detectarLlegadaTramo`) **y** `js/funciones-mapa.js` (`procesarPosicionGPSParaAventura`) — los dos con el mismo `radioLlegada` de 15 m en parada y en tramo; el segundo, solo en AVENTURA, con la llegada confirmada en 2 de las 4 últimas lecturas y con dedup propio vía `estadoMapa._llegadaNotificada` para no reenviar en cada lectura GPS mientras el usuario permanece en el sitio (se suelta al alejarse más de 1,5 × `toleranciaGPS`) — dos sensores para el mismo hecho (el de hijo2 decide con la distancia y el id que le manda funciones-mapa), ninguno avanza la aventura por sí solo |
-| Payload | `{ paradaId, parada_id, distancia, tipoParada, timestamp }` (funciones-mapa añade `coordenadas`) |
+| Payload | `{ idPunto, distancia, tipoParada, timestamp }` (funciones-mapa añade `coordenadas`) |
 | Handler en padre | `_hdl_NAVEGACION_LLEGADA_DETECTADA` |
 | Acción | Solo en AVENTURA y solo para el elemento actual (con otro id lo deja en un `warn` y no hace nada). Si llegan `coordenadas` —solo las manda funciones-mapa— centra el mapa a zoom 17. Normaliza ID, llama `_marcarPendingPorLlegada` con la fila del elemento actual → `pending.llegada = true` (`_anotarEnFicha`, §9.2.3) → `intentarCompletarElemento` (que solo avanza si además `pending.audio` y, si hay retos, `pending.reto` ya están a `true`) |
 | Nota | Audio NO se envía aquí — ya fue enviado en CAMBIO_PARADA |
@@ -5337,7 +5337,7 @@ Dirección: hijo → padre. `NAVEGACION.GPS.DESACTIVAR` no aparece aquí — no 
 | Campo | Valor |
 |-------|-------|
 | Emisor real | `js/funciones-mapa.js` (`procesarPosicionGPSParaAventura`), en cada lectura del GPS en AVENTURA; y el padre (Script 2, `_hdl_RETO_SOLICITAR` y `_hdl_RETO_COMPLETADO`), al abrir un reto y al completarlo |
-| Payload | Desde el mapa, `{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, timestamp }`; desde el padre, `{ retoActivo: true, retoId, timestamp }` al abrir el reto y `{ retoActivo: false, retoId, timestamp }` al completarlo |
+| Payload | Desde el mapa, `{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idPunto, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, timestamp }`; desde el padre, `{ retoActivo: true, retoId, timestamp }` al abrir el reto y `{ retoActivo: false, retoId, timestamp }` al completarlo |
 | Handler en hijo2 | Guarda la distancia, la posición, si la lectura es fiable y el reto abierto; en AVENTURA, con una lectura de su elemento y la última lectura fiable, detecta la llegada y comprueba el rango (§31.4) |
 | Handler en funciones-mapa | Ninguno: el mapa lo manda con el `enviarMensaje` de `js/mensajeria.js`, y el único receptor es hijo2 |
 
@@ -5346,8 +5346,8 @@ Dirección: hijo → padre. `NAVEGACION.GPS.DESACTIVAR` no aparece aquí — no 
 | Campo | Valor |
 |-------|-------|
 | Handler en padre | `_hdl_NAVEGACION_USUARIO_FUERA_RANGO` |
-| Payload | `{ distancia, franja, elementoMasCercano, timestamp }` |
-| Acción | Solo en AVENTURA, y solo si `elementoMasCercano` es el elemento actual (`_idDelElementoActual()`): el de otro elemento no se apunta. Guarda `estado.usuarioFueraRango` (`{ activo: true, distancia, franja, timestamp }`; de qué elemento es no se guarda: siempre es del actual) y vuelve a decidir los controles que dependen de ello: los de audio del padre (`actualizarEstadoControlesAudioPadre`), `retosBtn` de hijo3 (`_sincronizarRetoBtn`) y «avanzar» (`_sincronizarAvanzar`) (§31.4/§25.7). No toca `pendingCompleciones` |
+| Payload | `{ distancia, franja, idPunto, timestamp }` |
+| Acción | Solo en AVENTURA, y solo si `idPunto` es el elemento actual (`_idDelElementoActual()`): el de otro elemento no se apunta. Guarda `estado.usuarioFueraRango` (`{ activo: true, distancia, franja, timestamp }`; de qué elemento es no se guarda: siempre es del actual) y vuelve a decidir los controles que dependen de ello: los de audio del padre (`actualizarEstadoControlesAudioPadre`), `retosBtn` de hijo3 (`_sincronizarRetoBtn`) y «avanzar» (`_sincronizarAvanzar`) (§31.4/§25.7). No toca `pendingCompleciones` |
 
 **NAVEGACION.MOSTRAR_UBICACION_POLYLINE** (hijo2 → padre)
 
@@ -5434,7 +5434,7 @@ Dirección: hijo → padre. `NAVEGACION.GPS.DESACTIVAR` no aparece aquí — no 
 | Campo | Valor |
 |-------|-------|
 | Emitido por | (1) `_hdl_NAVEGACION_CAMBIO_PARADA`, al activarse en AVENTURA un elemento con reto y **sin audio** (`razon:'sin_audio'`). (2) `_procesarFinAudioElemento`, en AVENTURA, cuando termina el audio de un elemento con reto y hijo4 figura en `estado.hijosInicializados` (`razon:'audio_escuchado_1vez'`). El botón de retos de hijo3 va por su propio camino: lo decide `_sincronizarRetoBtn()` (§7.4) |
-| Payload | `{ paradaId, razon }` |
+| Payload | `{ idPunto, razon }` |
 | Handler en hijo4 | sí |
 | Acción | Solo con `razon: 'audio_escuchado_1vez'` o `'sin_audio'`: muestra `#botonRetos-wrapper` y habilita `#botonRetos`; con otra `razon`, nada |
 
@@ -6479,15 +6479,15 @@ watchPosition (padre)
   → procesarPosicionGPSParaAventura() [funciones-mapa.js]
       calcula distanciaAlDestino (Haversine a siguienteParada.coordenadas/.fin)
       calcula distanciaAlCamino (proyección sobre inicio→waypoints→fin; = distanciaAlDestino si no es tramo)
-  → NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, distanciaAlCamino, idParada, toleranciaGPS, lat, lng } → hijo2
-      si idParada no es el elemento actual de hijo2 (el de CAMBIO_PARADA) → guarda solo posicionActualUsuario, y fin
+  → NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, distanciaAlCamino, idPunto, toleranciaGPS, lat, lng } → hijo2
+      si idPunto no es el elemento actual de hijo2 (el de CAMBIO_PARADA) → guarda solo posicionActualUsuario, y fin
       _aplicarDatosEstado() — guarda posicionActualUsuario + ambas distancias (el elemento no: ese lo pone CAMBIO_PARADA)
       actualizarEstadoBotones()
       verificarDistanciaYActualizarBotones()  ← solo en modo AVENTURA
           distanciaParaRango = distanciaAlCamino si es tramo, distanciaAlDestino si es parada
           si distanciaParaRango ≤ rangoMaximo → _procesarDentroDeRango() → apaga btn-ubicacion y, si venía de fuera, envía GPS.DENTRO_DE_RANGO
               (si venía de fuera, solo con dos de las cuatro últimas lecturas dentro de rango, _confirmarPorVentana; una suelta no cambia nada)
-          si distanciaParaRango > rangoMaximo → envía GPS.RESTRINGIDO { idParada, distancia: distanciaParaRango, franja, rangoMaximo, timestampSalioDeRango } al padre
+          si distanciaParaRango > rangoMaximo → envía GPS.RESTRINGIDO { idPunto, distancia: distanciaParaRango, franja, rangoMaximo, timestampSalioDeRango } al padre
               con la gracia de su franja agotada (7 min «fuera», 15 min «desviado», 0 en «lejos» y «perdido»; en una parada, 0 hasta la llegada confirmada) → _procesarFueraDeRangoConfirmado()
 ```
 
@@ -6506,7 +6506,7 @@ watchPosition (padre)
 
 **Respuesta del padre a `NAVEGACION.USUARIO_FUERA_RANGO`** (se envía una sola vez, al confirmarse fuera de rango en cualquier franja):
 
-- Si `elementoMasCercano` es el elemento actual, registra `estado.usuarioFueraRango = { activo: true, distancia, franja, timestamp }`; si es de otro elemento, no hace nada (§31.4)
+- Si `idPunto` es el elemento actual, registra `estado.usuarioFueraRango = { activo: true, distancia, franja, timestamp }`; si es de otro elemento, no hace nada (§31.4)
 - Deshabilita audio (propio padre) vía `actualizarEstadoControlesAudioPadre()`, apaga `retosBtn` en hijo3 con `_sincronizarRetoBtn()` y «avanzar» en hijo2 con `_sincronizarAvanzar()` (`CONTROL.DESHABILITAR`, `razon:'fuera_de_rango'`) — detalle completo en §25.7
 - No toca la polyline manual de navegación (`polylineNavegacion`, dibujada solo si el usuario pulsó `btn-ubicacion`, ver §4.6): su limpieza corre por su propio criterio (≤50m de `.inicio` en tramos, del punto en paradas) en cada lectura GPS, independiente del ~15m/`toleranciaGPS` de este mensaje — no hay ninguna otra capa automática con la que competir
 
@@ -8258,6 +8258,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `204-lo-que-nadie-lee-no-viaja.spec.js` | 5 | Lo que nadie lee no viaja ni se guarda (§10.5, §10.18): `AUDIO.REPRODUCIR_REQUEST` no lleva `contexto` por ninguno de los tres caminos que lo mandan, la activación de un elemento, la reanudación y la petición de hijo3 (LN-1); «avanzar» (`NAVEGACION.GPS.ACTIVAR`) llega al padre sin datos (LN-2); el registro de un elemento completado es `{ origen, causa, timestamp }`, en memoria y en `vv_paradas_completadas` (LN-3); el fuera de rango que apunta el padre es `{ activo, distancia, franja, timestamp }`, sin el elemento, que es siempre el actual (LN-4); el cambio de parada contesta `{ exito: true }` (LN-5). Cada uno con su control: llegan los tres audios, la pulsación, el elemento completado con su número de punto de clave y el fuera de rango apuntado. |
 | `205-el-elemento-actual-es-su-fila.spec.js` | 6 | El elemento actual del padre es su fila (§9.2.3, §9.10): tras un toque de hijo5, su elemento es la fila de la parada, con su número de punto y su `padreid`, y es lo único que el padre lleva del elemento (EA-1); al entrar en CASA otra vez, lo congelado (`estado.paradaRealCongelada`) es el número de punto (EA-2); la ficha de un elemento no guarda su tipo (EA-3); el padre publica `idPuntoDe`, `claveDe` y `filaPorPunto`: el texto `"null"` de una pre-intro no es un punto, y un punto que no está no tiene fila (EA-4); lo guardado en el dispositivo se reanuda igual: un tramo rescatado y completado vuelve listo para avanzar, con su rescate (EA-5), y una parada a medias, con su ficha (EA-6). |
 | `206-el-cambio-de-parada-lleva-su-numero-de-punto.spec.js` | 4 | El cambio de parada lleva el número de punto del elemento en una sola casilla, `idPunto` (§10.5, §7.6): el padre reparte `{ idPunto }` a hijo3 y a hijo5 y `{ idPunto, tipo }` a hijo2, el evento del mapa es `{ origen, datos: { idPunto } }` y hijo3 confirma `{ idPunto }` (CC-1); la lista de hijo5 es una fila `{ idPunto, tipo, nombre }` por punto del recorrido, en el orden de la tabla del mapa, sin las pre-intro ni la intro (CC-2); el toque de un tramo en hijo5 manda `{ idPunto }` y deja el padre en ese tramo, y la confirmación del mapa marca su botón ella sola (CC-3); una fila de la lista sin número de punto no se pinta y se dice, y una sin nombre sí se pinta (CC-4). |
+| `207-los-avisos-del-gps-llevan-su-numero-de-punto.spec.js` | 4 | Los avisos del GPS y el del botón de retos llevan el número de punto del elemento en una sola casilla, `idPunto` (§10.5): la lectura del mapa a hijo2 (GN-1); la distancia y el fuera de rango de hijo2 al padre, que el padre apunta (GN-2); la llegada de hijo2 y la del mapa, que el padre apunta en la ficha del elemento (GN-3); y el aviso del botón de retos a hijo4 con el audio escuchado, `{ idPunto, razon }` (GN-4). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8793,7 +8794,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 196 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 199 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9311,7 +9312,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-54b22f7f12ae';
+const CACHE_VERSION = 'v-e5407276c774';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -9860,7 +9861,7 @@ Cuando el desarrollador está listo para probar la navegación real, pulsa el bo
 3. Qué hace cada hijo al recibir `CAMBIO_MODO('aventura')`:
    - **hijo2**: `_resetarEstadoParaModo('aventura')` → `estadoComponente.modo = 'aventura'`, y `posicionActualUsuario`/`distanciaAlDestino`/`idParadaActual` quedan a `null` (ver §29) — la rama `if (estadoComponente.posicionActualUsuario) verificarDistanciaYActualizarBotones()` de la propia función nunca llega a ejecutarse aquí, porque `posicionActualUsuario` acaba de resetearse a `null` en la misma llamada; la distancia real se recalcula desde cero en cuanto llega el siguiente `ACTUALIZAR_ESTADO` fresco del padre (paso 3 de más abajo), nunca a partir de un valor que pudiera estar desactualizado tras el tiempo pasado en CASA.
      `verificarDistanciaYActualizarBotones()` usa `estadoComponente.distanciaAlDestino` — la distancia a **la parada que toca** según el índice de progreso actual, calculada por `funciones-mapa.js` y recibida en el último `ACTUALIZAR_ESTADO`. No hace Haversine propio ni comprueba todas las paradas.
-   - **funciones-mapa.js** (vía `manejarCambioModoMapa`): `estadoMapa.modo = MODOS.AVENTURA` — el guard `estadoMapa.modo !== MODOS.AVENTURA` de `procesarPosicionGPSParaAventura` deja de bloquear; las posiciones GPS entrantes vuelven a calcular la distancia a la siguiente parada (`_siguienteIdElementoNavegable()` resuelve el id en `elementosIDpadre`, luego se busca ese id en `AVENTURA_PARADAS` para sus coordenadas — ver más abajo) y enviarla a hijo2 vía `ACTUALIZAR_ESTADO { distanciaAlDestino, idParada, toleranciaGPS, lat, lng }`
+   - **funciones-mapa.js** (vía `manejarCambioModoMapa`): `estadoMapa.modo = MODOS.AVENTURA` — el guard `estadoMapa.modo !== MODOS.AVENTURA` de `procesarPosicionGPSParaAventura` deja de bloquear; las posiciones GPS entrantes vuelven a calcular la distancia a la siguiente parada (`_siguienteIdElementoNavegable()` resuelve el id en `elementosIDpadre`, luego se busca ese id en `AVENTURA_PARADAS` para sus coordenadas — ver más abajo) y enviarla a hijo2 vía `ACTUALIZAR_ESTADO { distanciaAlDestino, idPunto, toleranciaGPS, lat, lng }`
 4. A partir de este momento:
    - `procesarPosicionGPSParaAventura` procesa posiciones: el guard `estadoMapa.modo !== MODOS.AVENTURA` pasa a `false` y la proximidad está activa
    - El `watchPosition` nunca paró — las posiciones GPS siguen llegando sin interrupción
@@ -11323,7 +11324,7 @@ Todo el tráfico entre padre e hijos pasa por `js/mensajeria.js` usando `postMes
 ```javascript
 {
     tipo:                 'NAVEGACION.CAMBIO_PARADA',   // del árbol TIPOS_MENSAJE
-    datos:                { paradaId: 'padre-P5' },      // así lo pide hijo5 (§10.5)
+    datos:                { idPunto: 'Av1-P-5' },        // así lo pide hijo5 (§10.5)
     id:                   'msg_lv3k2a1c_ab3f9xq',        // generarIdUnico('msg'): prefijo_tiempo-en-base-36_aleatorio
     timestamp:            1712456789123,
     origen:               'hijo5',                       // lo pone el bus; sin él se descarta
@@ -11742,7 +11743,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `RETO.COMPLETADO` | Hijo 4, con acuse, al pulsar el botón verde tras acertar | Avisa a hijo2 (`ACTUALIZAR_ESTADO { retoActivo: false }`); si queda otro reto en la cola, lo muestra; si no, anota `pending.reto=true` en la ficha y llama a `intentarCompletarElemento`: si llegada + audio (+ reto) ya están a `true`, `marcarParadaCompletada()` habilita `btnAvanzar` (nunca envía `CAMBIO_PARADA` directamente, ver §2.2). El fin de aventura no sale de aquí: lo dispara `progresarSiguienteElemento()` cuando no hay siguiente | (múltiples acciones internas; no hay un único mensaje de respuesta) | — | Avanzar el estado del recorrido tras superar el reto |
 | `NAVEGACION.LLEGADA_DETECTADA` | Hijo 2 y, dentro del propio padre, `js/funciones-mapa.js` (con `despacharLocal`), al entrar en radio de parada o tramo | Se dispara para **ambos tipos**: paradas (15 m, `CONFIG.GPS.RADIO_LLEGADA_M`, en `_detectarLlegadaParada()`) y tramos (`radioLlegada` = 15 m, el mismo que la parada, **y** `recorridoSuficiente` — distancia real recorrida ≥40% de la longitud del camino, ver §"Distancia recorrida"). El mensaje incluye `tipoParada` ('parada'/'tramo'). El padre distingue por `estado.elementoActual.tipo`: para tramos → solicita audio (`AUDIO.REPRODUCIR_REQUEST`) + llama `_marcarPendingPorLlegada()`; para paradas → solo llama `_marcarPendingPorLlegada()` (audio ya cargado en `CAMBIO_PARADA`). Ambos caminos marcan `pending.llegada=true`, condición necesaria junto con `pending.audio` y `retosOk` para completar la parada/tramo. | — | — | Condición GPS de llegada — aplica a paradas Y tramos; sin ella la parada nunca se completa aunque el usuario escuche el audio y resuelva el reto |
 | `NAVEGACION.GPS.ACTIVAR` | Hijo 2 (al pulsar botón GPS) | `_hdl_NAVEGACION_GPS_ACTIVAR`: solo se procesa en modo AVENTURA (en otro modo contesta con un `SISTEMA.ERROR`); si `_decidirAvanzar()` enciende «avanzar» (§29.4) → pone `estado.paradaListaParaAvanzar` a `false`, se lo dice a hijo2 (`_sincronizarAvanzar()`) y llama `progresarSiguienteElemento()`, que ya revela el siguiente elemento; con «avanzar» apagado no avanza; en todos los casos llama después `activarGPS()` (inicia `watchPosition`) | `SISTEMA.ERROR` (`contexto: 'gps_activar_restringido'` si el modo no es AVENTURA, `'gps_activar'` si algo falla); si sale bien, ninguna | Quien lo pidió | El padre gestiona GPS y progresión; hijo2 envía la señal desde el botón `#btnAvanzar` |
-| `NAVEGACION.GPS.RESTRINGIDO` | Hijo 2 (en cada posición en que el usuario está fuera del rango real del elemento activo; `{ idParada, distancia, franja, rangoMaximo, timestampSalioDeRango }`) | `_hdl_NAVEGACION_GPS_RESTRINGIDO`: si `idParada` no es el elemento actual, no enseña nada (hijo2 la midió justo antes de recibir el cambio de elemento); si lo es, enseña la pantalla de la `franja` que manda hijo2 —«perdido», «lejos», «desviado» o «fuera de rango», esta con `rangoMaximo`—, con la `distancia` escrita; sin una franja conocida no enseña ninguna y lo deja como error en el log; se repite en cada posición mientras el usuario sigue fuera de rango | (ninguna) | — | Que la pantalla de aviso del padre muestre la distancia real |
+| `NAVEGACION.GPS.RESTRINGIDO` | Hijo 2 (en cada posición en que el usuario está fuera del rango real del elemento activo; `{ idPunto, distancia, franja, rangoMaximo, timestampSalioDeRango }`) | `_hdl_NAVEGACION_GPS_RESTRINGIDO`: si `idPunto` no es el elemento actual, no enseña nada (hijo2 la midió justo antes de recibir el cambio de elemento); si lo es, enseña la pantalla de la `franja` que manda hijo2 —«perdido», «lejos», «desviado» o «fuera de rango», esta con `rangoMaximo`—, con la `distancia` escrita; sin una franja conocida no enseña ninguna y lo deja como error en el log; se repite en cada posición mientras el usuario sigue fuera de rango | (ninguna) | — | Que la pantalla de aviso del padre muestre la distancia real |
 | `DATOS.SOLICITAR_AUDIOS` | Hijo 3, cuando `cargarYReproducirAudio()` no encuentra un `audioId` en su caché local acotada (miss — parada visitada hace más de 1 salto, o el `AUDIO.REPRODUCIR_REQUEST` original no incluyó `audioData`) | `js/controladores-padre.js`: resuelve ese `audioId` concreto vía `cargarAudios(aventura, idioma)` — no reenvía la aventura completa | `AUDIO.REPRODUCIR_REQUEST { audioId, audioData: { id, title, file }, autoplay: false }` — el mismo mensaje que usa el flujo normal, no un tipo aparte | Hijo 3 | Recuperación puntual de un audio fuera de la caché de 2 entradas, sin reexponer el resto de la aventura |
 | `DATOS.SOLICITAR_RETOS` | Hijo 4, cuando `mostrarReto()` no encuentra un `retoId` en su caché local acotada | `js/controladores-padre.js`: resuelve ese `retoId` concreto vía `cargarRetos(aventura, idioma)` | `RETO.MOSTRAR { retoId, retosArray: [reto], idioma }` — el mismo mensaje que usa el flujo normal | Hijo 4 | Ídem para retos |
 | `NAVEGACION.SOLICITAR_DATOS_PARADAS` | Hijo 5 | Lee la lista completa de paradas con sus nombres localizados | `NAVEGACION.RESPUESTA_DATOS_PARADAS { paradas, aventura, timestamp }` (una fila `{ idPunto, tipo, nombre }` por punto del recorrido, de `listaDeParadasParaHijo5()`) | Hijo 5 | Hijo 5 necesita los nombres de las paradas para renderizar los botones de la barra de navegación |
@@ -11770,7 +11771,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `UI.CAPA_ABIERTA` | Hijo 1, Hijo 6 y mapa-completo (`{ abierta }`, desde `js/capa-con-atras.js`) | `_hdl_UI_CAPA_ABIERTA`: apunta (`abierta: true`) o quita el iframe registrado de quien lo manda en el `WeakSet` de iframes con capa abierta, que lee el botón atrás con `globalThis._hijosConCapaAbierta()` | (ninguna) | — | Que «atrás» cierre lo que se ha abierto dentro de un hijo antes que lo de debajo (§34.3) |
 | `SISTEMA.APLICACION_INICIALIZADA` | Padre (auto-mensaje tras `_hijoListo_onTodosListos`) | `_hdl_APLICACION_INICIALIZADA`: solo registra el evento. No activa ninguna aventura (ver §10.13) | (ninguna) | — | Punto de bookkeeping: se dispara una sola vez cuando todos los hijos están listos |
 | `NAVEGACION.CAMBIO_PARADA_CONFIRMADO` | Hijo 3 (tras procesar `CAMBIO_PARADA`) | `_hdl_NAVEGACION_CAMBIO_PARADA_CONFIRMADO`: registra la confirmación en el log. No habilita nada ni desbloquea ningún flujo (§10.5) | (ninguna) | — | Diagnóstico: deja en el log que hijo3 procesó el cambio |
-| `NAVEGACION.USUARIO_FUERA_RANGO` | Hijo 2, tras la gracia de su franja (§31.4/§25.7); `{ distancia, franja, elementoMasCercano, timestamp }` | `_hdl_NAVEGACION_USUARIO_FUERA_RANGO`: solo en modo AVENTURA y si `elementoMasCercano` es el elemento actual (el de otro elemento no se apunta); marca `estado.usuarioFueraRango`, refresca los controles de audio del padre (`actualizarEstadoControlesAudioPadre`) y llama a `_sincronizarRetoBtn()`, que apaga `retosBtn` en hijo3 (`CONTROL.DESHABILITAR`; con reto y sin uno abierto, `razon: 'fuera_de_rango'`), y a `_sincronizarAvanzar()`, que apaga «avanzar» en hijo2 (`razon: 'fuera_de_rango'`) | `CONTROL.DESHABILITAR` | Hijo 3 y hijo 2 | Bloquear el audio, el reto y el avance mientras el usuario está confirmado fuera de rango |
+| `NAVEGACION.USUARIO_FUERA_RANGO` | Hijo 2, tras la gracia de su franja (§31.4/§25.7); `{ distancia, franja, idPunto, timestamp }` | `_hdl_NAVEGACION_USUARIO_FUERA_RANGO`: solo en modo AVENTURA y si `idPunto` es el elemento actual (el de otro elemento no se apunta); marca `estado.usuarioFueraRango`, refresca los controles de audio del padre (`actualizarEstadoControlesAudioPadre`) y llama a `_sincronizarRetoBtn()`, que apaga `retosBtn` en hijo3 (`CONTROL.DESHABILITAR`; con reto y sin uno abierto, `razon: 'fuera_de_rango'`), y a `_sincronizarAvanzar()`, que apaga «avanzar» en hijo2 (`razon: 'fuera_de_rango'`) | `CONTROL.DESHABILITAR` | Hijo 3 y hijo 2 | Bloquear el audio, el reto y el avance mientras el usuario está confirmado fuera de rango |
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | Hijo 2 (botón de ubicación) | `_hdl_NAVEGACION_MOSTRAR_UBICACION_POLYLINE`: dibuja una línea en el mapa de aventura desde la posición actual del usuario hasta el elemento actual del padre (`estado.elementoActual`: su punto en una parada, su `.inicio` en un tramo) o, sin elemento, hasta el punto de inicio (`_obtenerCoordenadasFallbackP0`) | (ninguna) | — | Feedback visual de dirección al usuario |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | Hijo 2 (botón de mapa completo) | `_hdl_NAVEGACION_MOSTRAR_MAPA_COMPLETO`: abre `mapa-completo.html` en overlay de pantalla completa, con la aventura elegida (`aventuraSeleccionada`) | (ninguna) | — | Vista interactiva del mapa Leaflet con todas las paradas |
 | `NAVEGACION.MOSTRAR_MAPA_VINTAGE` | Hijo 2 (botón de mapa vintage) | `_hdl_NAVEGACION_MOSTRAR_MAPA_VINTAGE`: muestra imagen JPG del mapa vintage de la aventura elegida (`aventuraSeleccionada`) en overlay | (ninguna) | — | Vista alternativa del mapa con estética histórica |
@@ -11812,7 +11813,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `AVENTURA.FINALIZADA` | Hijo 1 | Al terminar el último elemento en modo AVENTURA (`_handleFinDeAventura`: `{ aventuraId, idioma, motivo: 'completada', timestamp }`) | Que hijo1 detenga el temporizador y conteste con `AVENTURA.ESTADISTICAS_TIEMPO`, tras lo cual el padre muestra el modal de finalización |
 | `CHAT.ESTADO_PADRE` | Hijo 6 | Cada vez que el usuario abre el asistente, ya listo (al cargarse, el estado de entonces viaja dentro de `PADRE_DATOS`): `{ idioma, aventura, paradaActualNombre, rescate }` | Que hijo6 reconstruya su acordeón con el idioma recibido (en cada apertura) y conozca el contexto para el buzón de sugerencias y el botón de rescate |
 | `MAPA_COMPLETO.VISIBLE` | mapa-completo | Una vez, al hacerse visible el overlay del mapa: tras el `load` de su iframe (en el siguiente fotograma) o, si no llega, a los 1500 ms; con `{ numerosCompletados }` al día (sin el campo si no se pueden calcular, §10.8) | Que el mapa recalcule su vista cuando su contenedor ya tiene tamaño, y repinte los números completados |
-| `NAVEGACION.ACTUALIZAR_ESTADO` | Hijo 2 | En cada posición GPS en modo AVENTURA, con la distancia real (`{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, … }`, `js/funciones-mapa.js`); y puntualmente al abrir un reto (`{ retoActivo: true, retoId }`) y al completarlo (`{ retoActivo: false, retoId }`) | Que hijo2 decida el estado de sus botones y la llegada con la distancia real |
+| `NAVEGACION.ACTUALIZAR_ESTADO` | Hijo 2 | En cada posición GPS en modo AVENTURA, con la distancia real (`{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idPunto, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, … }`, `js/funciones-mapa.js`); y puntualmente al abrir un reto (`{ retoActivo: true, retoId }`) y al completarlo (`{ retoActivo: false, retoId }`) | Que hijo2 decida el estado de sus botones y la llegada con la distancia real |
 | `NAVEGACION.GPS.ESTADO_ACTUALIZADO` | Hijo 2 | Cuando el GPS queda activo (`_finalizarActivacionGPS`: `{ activo: true, permisos: true, precision: null, error: null }`) | Que hijo2 refleje el estado del GPS |
 | `NAVEGACION.GPS.ERROR` | Hijo 2 | Cuando `watchPosition` devuelve un error (`{ codigo, mensaje, contexto: 'watchPosition' }`) | Que hijo2 conozca el fallo del GPS |
 | `UI.ACCION_USUARIO` | Hijo 3 | Cuando el usuario pulsa una acción del desplegable de audio del padre (`{ accion: 'audio_control', comando, audioId, contexto: 'audio_dropdown_padre', timestamp }`); además, el reenvío de la pausa que pide hijo1 | Dar a hijo3 las órdenes de reproducción |
@@ -11910,7 +11911,7 @@ Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y 
 | `NAVEGACION.CAMBIO_PARADA` | Padre (`{ idPunto, tipo }`) | Actualiza `estadoComponente.idParadaActual` y `tipoParadaActual` (solo él los cambia); si el elemento es otro, olvida el fuera de rango del anterior (`_olvidarFueraDeRango`); resetea estado de llegada y distancia; refresca el estado de los 6 botones (`actualizarEstadoBotones`) | (ninguna directa) | — | Actualizar el elemento vigilado por los detectores de proximidad GPS |
 | `CONTROL.HABILITAR` | Padre | Con `control: 'btnAvanzar'`: enciende «avanzar» (`avanzarHabilitadoPorPadre = true`, §29.6) y recalcula los botones; la `razon` solo viaja para la traza. Sin `control`: con `motivo: 'reto_cerrado'` pone `retoActivo` a `false`; en cualquier caso quita el botón activo y recalcula todos según las reglas GPS | (ninguna) | — | El padre decide cuándo puede avanzar el usuario y cuándo recuperan los botones tras cerrarse una vista o un reto |
 | `CONTROL.DESHABILITAR` | Padre | Con `control: 'btnAvanzar'`: apaga «avanzar» (`avanzarHabilitadoPorPadre = false`) y recalcula los botones; sin `control`, recalcula los botones | (ninguna) | — | El padre bloquea el avance (lo decide `_decidirAvanzar`, §29.4) |
-| `NAVEGACION.ACTUALIZAR_ESTADO` | Padre (el mapa, en cada posición GPS en AVENTURA: `{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idParada, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, … }`; y puntualmente `{ retoActivo, retoId }`, sin lectura) | Si trae un `idParada` que no es su elemento actual, la lectura está medida contra otro elemento: solo guarda la posición y no sigue. Si no, guarda cada campo que llega (`_aplicarDatosEstado`, que no toca el elemento; `fiable` solo lo traen las lecturas, y vale hasta la siguiente); refresca los botones y, en AVENTURA y con la última lectura fiable, detecta la llegada (`_detectarLlegadaTramo` o `_detectarLlegadaParada`) y comprueba la distancia al rango real (`verificarDistanciaYActualizarBotones`) | `NAVEGACION.LLEGADA_DETECTADA`, `NAVEGACION.GPS.RESTRINGIDO`, `NAVEGACION.USUARIO_FUERA_RANGO` o `NAVEGACION.GPS.DENTRO_DE_RANGO`, según el caso | Padre | La distancia real manda sobre los botones y las pantallas de aviso |
+| `NAVEGACION.ACTUALIZAR_ESTADO` | Padre (el mapa, en cada posición GPS en AVENTURA: `{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idPunto, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, … }`; y puntualmente `{ retoActivo, retoId }`, sin lectura) | Si trae un `idPunto` que no es su elemento actual, la lectura está medida contra otro elemento: solo guarda la posición y no sigue. Si no, guarda cada campo que llega (`_aplicarDatosEstado`, que no toca el elemento; `fiable` solo lo traen las lecturas, y vale hasta la siguiente); refresca los botones y, en AVENTURA y con la última lectura fiable, detecta la llegada (`_detectarLlegadaTramo` o `_detectarLlegadaParada`) y comprueba la distancia al rango real (`verificarDistanciaYActualizarBotones`) | `NAVEGACION.LLEGADA_DETECTADA`, `NAVEGACION.GPS.RESTRINGIDO`, `NAVEGACION.USUARIO_FUERA_RANGO` o `NAVEGACION.GPS.DENTRO_DE_RANGO`, según el caso | Padre | La distancia real manda sobre los botones y las pantallas de aviso |
 | `NAVEGACION.GPS.ESTADO_ACTUALIZADO` | Padre (`{ activo, permisos, precision, error }`) | En CASA deja el botón de ubicación rojo y deshabilitado («Ubicación no disponible en modo casa»); en AVENTURA no hace nada: el botón lo decide la distancia | (ninguna) | — | Mantener el botón de ubicación coherente con el modo |
 | `NAVEGACION.GPS.ERROR` | Padre (`{ codigo, mensaje, contexto }`) | Deja el error en el log con el código descrito (`PERMISSION_DENIED`, `POSITION_UNAVAILABLE` o `TIMEOUT`) | (ninguna) | — | Dejar constancia del error de GPS en el log |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Padre | Solo escribe en el log que el modo se aplicó | (ninguna) | — | 4.ª fase del protocolo de modo (§26.6) |
@@ -11926,9 +11927,9 @@ Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y 
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Fase 3 protocolo modo | Sincronización |
 | `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Al recibir el latido; la contesta el bus (`contestarLatido`), con `{ latido, timestamp, sano, problemas }` | Que el padre sepa que sigue vivo y entero (§2.7) |
 | `NAVEGACION.GPS.ACTIVAR` | Padre | Al pulsar el botón `#btn-avanzar`: con acuse (plazo `ajustarTimeoutPorConexion(5000)`), sin datos | Pedir al padre que avance: progresa si `_decidirAvanzar()` lo permite (§29.4), y después `activarGPS()` |
-| `NAVEGACION.GPS.RESTRINGIDO` | Padre | En cada posición en que el usuario está fuera del rango real del elemento activo (15 m en una parada; `toleranciaGPS` en un tramo), mientras hay elemento activo (`{ idParada, distancia, franja, rangoMaximo, timestampSalioDeRango }`, con la franja que decide hijo2) | Que el padre muestre la pantalla de aviso de esa franja |
+| `NAVEGACION.GPS.RESTRINGIDO` | Padre | En cada posición en que el usuario está fuera del rango real del elemento activo (15 m en una parada; `toleranciaGPS` en un tramo), mientras hay elemento activo (`{ idPunto, distancia, franja, rangoMaximo, timestampSalioDeRango }`, con la franja que decide hijo2) | Que el padre muestre la pantalla de aviso de esa franja |
 | `NAVEGACION.LLEGADA_DETECTADA` | Padre | Para **paradas**: distancia ≤ 15 m (`CONFIG.GPS.RADIO_LLEGADA_M`, en `_detectarLlegadaParada()`). Para **tramos**: distancia ≤ `radioLlegada` = 15 m — el mismo radio que una parada **y** que el círculo naranja que el usuario ve — **y** `recorridoSuficiente`. El mensaje incluye `tipoParada: 'parada'/'tramo'`. | Marcar `pending.llegada=true` en el padre para habilitar la condición de completado de la parada/tramo (requiere llegada + audio + reto) |
-| `NAVEGACION.USUARIO_FUERA_RANGO` | Padre | Una vez, cuando agota la gracia de su franja fuera de rango (`{ distancia, franja, elementoMasCercano, timestamp }`) | Que el padre bloquee el audio, el reto y el avance mientras el usuario está fuera de rango |
+| `NAVEGACION.USUARIO_FUERA_RANGO` | Padre | Una vez, cuando agota la gracia de su franja fuera de rango (`{ distancia, franja, idPunto, timestamp }`) | Que el padre bloquee el audio, el reto y el avance mientras el usuario está fuera de rango |
 | `NAVEGACION.GPS.DENTRO_DE_RANGO` | Padre | Una vez, cuando el usuario vuelve a estar dentro de rango tras haber salido (`{ timestamp }`) | Que el padre oculte las pantallas de distancia y reaplique las reglas normales |
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | Padre | Al pulsar el botón de ubicación (`{ ubicacionUsuario, centrar: true, zoom: 16 }`) | Que el padre dibuje en el mapa la línea desde el usuario hasta el elemento en el que está (lo decide el padre) |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | Padre | Al pulsar el botón de mapa completo (`{}`) | Que el padre abra `mapa-completo.html` en un overlay |
@@ -12740,7 +12741,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-54b22f7f12ae';
+const CACHE_VERSION = 'v-e5407276c774';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -12943,7 +12944,7 @@ Ubicación, mapa completo y mapa vintage se agrupan juntos — los tres ayudan a
 
 **La gracia (7 min "fuera", 15 min "desviado"):** un desvío real y corto — recado rápido junto a la parada, rodeo de una calle en obras — no debería sentirse penalizado al instante. Mientras la gracia de la franja no haya expirado, vídeo/avanzar/audio/reto siguen con su comportamiento normal, como si el usuario no estuviera fuera de rango — solo el botón de ubicación se adelanta y se habilita ya. En una parada (y en el inicio), la gracia empieza con la llegada confirmada, y hasta entonces no hay ninguna (§25.7). "Lejos"/"perdido" no tienen gracia: a esa distancia no es un desvío del recorrido, es mucho más probable un abandono real o un error, y ahí conviene que la app reaccione al instante. El timer de gracia (`estadoComponente.timestampSalioDeRango`, hijo2) se comparte entre las dos franjas con gracia — si el usuario pasa de "fuera" a "desviado" sin volver dentro de rango entre medias, el tiempo ya transcurrido cuenta para la gracia de "desviado", no se reinicia.
 
-**Quién decide qué:** hijo2 calcula la distancia real en cada posición (`verificarDistanciaYActualizarBotones()`) y decide, de forma local, la ayuda (ubicación y mapas) y el vídeo — no espera respuesta del padre para eso. «Avanzar», el audio y el botón de retos los decide el padre, con el `USUARIO_FUERA_RANGO` que hijo2 le manda al agotarse la gracia (§29.4, §25.7). En tramos, la distancia usada aquí es `distanciaAlCamino` (proyección sobre la ruta real), no la línea recta al punto de llegada — ver "Dos métricas de distancia" en la sección anterior; en paradas ambas coinciden siempre. Por separado, envía esa distancia y su franja al padre vía `NAVEGACION.GPS.RESTRINGIDO { idParada, distancia, franja, rangoMaximo, timestampSalioDeRango }`: la franja la decide solo hijo2, con los umbrales de `CONFIG.GPS` (50, 150 y 2.000 metros), y el padre (`_hdl_NAVEGACION_GPS_RESTRINGIDO`) enseña la pantalla de esa franja, sin volver a calcularla (spec 184). Cuando el usuario vuelve dentro del rango real, hijo2 envía `NAVEGACION.GPS.DENTRO_DE_RANGO`, que oculta las 4 pantallas (y el aviso de precisión, ver más abajo) a la vez (`_ocultarTodasPantallasDistanciaGPS()`).
+**Quién decide qué:** hijo2 calcula la distancia real en cada posición (`verificarDistanciaYActualizarBotones()`) y decide, de forma local, la ayuda (ubicación y mapas) y el vídeo — no espera respuesta del padre para eso. «Avanzar», el audio y el botón de retos los decide el padre, con el `USUARIO_FUERA_RANGO` que hijo2 le manda al agotarse la gracia (§29.4, §25.7). En tramos, la distancia usada aquí es `distanciaAlCamino` (proyección sobre la ruta real), no la línea recta al punto de llegada — ver "Dos métricas de distancia" en la sección anterior; en paradas ambas coinciden siempre. Por separado, envía esa distancia y su franja al padre vía `NAVEGACION.GPS.RESTRINGIDO { idPunto, distancia, franja, rangoMaximo, timestampSalioDeRango }`: la franja la decide solo hijo2, con los umbrales de `CONFIG.GPS` (50, 150 y 2.000 metros), y el padre (`_hdl_NAVEGACION_GPS_RESTRINGIDO`) enseña la pantalla de esa franja, sin volver a calcularla (spec 184). Cuando el usuario vuelve dentro del rango real, hijo2 envía `NAVEGACION.GPS.DENTRO_DE_RANGO`, que oculta las 4 pantallas (y el aviso de precisión, ver más abajo) a la vez (`_ocultarTodasPantallasDistanciaGPS()`).
 
 **El fuera de rango es de un elemento.** hijo2 mide contra su elemento actual, que solo le cambia `CAMBIO_PARADA`; una lectura medida contra otro —el mapa sigue midiendo el anterior hasta un segundo después de cada cambio— solo le deja la posición. Cuando el elemento actual pasa a ser otro, hijo2 olvida la salida de rango del anterior, la gracia que corría, la ayuda y la restricción (`_olvidarFueraDeRango`, lo mismo que al cambiar de modo), y el padre olvida `estado.usuarioFueraRango` y quita las cuatro pantallas de franja (`_ocultarPantallasDistanciaDelElemento`; el cartel de los 5 km y el aviso de precisión no son de un elemento y siguen, y los tiempos de espera de las ✗ se conservan): la siguiente lectura decide para el elemento nuevo. Así, quien continúa una aventura o avanza tras un rescate no arrastra al elemento nuevo el fuera de rango del anterior. Reactivar el mismo elemento no olvida nada. Y el padre no aplica un `GPS.RESTRINGIDO` ni un `USUARIO_FUERA_RANGO` de un elemento que no es el actual (`_idDelElementoActual()`), igual que una `LLEGADA_DETECTADA`: hijo2 pudo medirlo justo antes de recibir el cambio. Lo vigila el spec 173.
 
@@ -13947,7 +13948,7 @@ Hay dos rutas de activación del modo dev (ver §24 para el gesto de cada una):
 *Persistencia de `_devModeActivo`:* se resetea a `false` **solo** al recargar la página por completo. El botón GPS que pasa a AVENTURA (`_hdl_SISTEMA_CAMBIO_MODO`, en `codigo-padre.html`) no lo toca, aunque a primera vista parecería inofensivo hacerlo (solo afecta directamente la visibilidad de hijo5): `_transicionarAModoCasa()` usa ese mismo flag para decidir si una vuelta a CASA es abandono real o bootstrap de dev, así que `_devModeActivo` tiene que sobrevivir a cualquier número de vueltas CASA↔AVENTURA dentro de la misma sesión, incluida «elegir otra aventura» en un diálogo de reanudación (vuelta a P1 sin reload) — si se pusiera a `false` en ese punto, la siguiente vuelta a CASA con el mismo botón borraría la sesión guardada en localStorage como si fuera un abandono real. Solo una recarga completa de página lo reinicia.
 
 **Flujo G — GPS→botones, usuario fuera de rango:**
-GPS dispara `_watchPositionSuccess` → `procesarPosicionGPSParaAventura` (funciones-mapa.js) calcula Haversine al elemento activo (`_siguienteIdElementoNavegable`, resuelto a partir del elemento actual del padre, `_idDelElementoActual()` — ver §"Lógica de proximidad y LLEGADA_DETECTADA") → emite `NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, idParada, lat, lng, toleranciaGPS, radioLlegada }` a hijo2 → handler hijo2: llama `actualizarEstadoBotones()` y, si `modo === 'aventura'` y `distanciaAlDestino !== null`, llama `verificarDistanciaYActualizarBotones()` → si la distancia supera `rangoMaximo` (15m parada / `toleranciaGPS` tramo): fija `timestampSalioDeRango` (solo en la primera lectura fuera) y envía `GPS.RESTRINGIDO` al padre en cada posición (el padre elige la pantalla de aviso según la franja, §31.4) → al instante, en las 4 franjas por igual, `_habilitarAyudaFueraDeRango()` habilita `#btn-ubicacion`, `#btn-mapa-completo` y `#btn-mapa-jpg` (verde, los tres — un usuario perdido puede seguir consultando el mapa para orientarse); `#btn-imagen` **no se toca** → cuando el tiempo fuera alcanza la gracia de la franja (`CONFIG.GPS.GRACIA_MS`: 7 min en «fuera», 15 min en «desviado», 0 en «lejos» y «perdido»), `_procesarFueraDeRangoConfirmado()` deshabilita `#btn-video` (`_desactivarBotonesRangoExcedido()`) y hijo2 emite, una sola vez, `NAVEGACION.USUARIO_FUERA_RANGO` al padre → el padre registra `estado.usuarioFueraRango = { activo: true, ... }` (la polyline guía automática no se toca aquí — sigue su propio umbral de distancia, ver §4.6), **y además** deshabilita su propio control de audio (`actualizarEstadoControlesAudioPadre()`) y envía `CONTROL.DESHABILITAR` a hijo3 (`retosBtn`) y a hijo2 (`btnAvanzar`, §29.4) (ver tabla de botones más arriba) → al volver dentro del rango, hijo2 pone `timestampSalioDeRango` a `null` y envía `NAVEGACION.GPS.DENTRO_DE_RANGO`; `_resetarEstadoParaModo` resetea `timestampSalioDeRango = null` en la siguiente vuelta al modo aventura.
+GPS dispara `_watchPositionSuccess` → `procesarPosicionGPSParaAventura` (funciones-mapa.js) calcula Haversine al elemento activo (`_siguienteIdElementoNavegable`, resuelto a partir del elemento actual del padre, `_idDelElementoActual()` — ver §"Lógica de proximidad y LLEGADA_DETECTADA") → emite `NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, idPunto, lat, lng, toleranciaGPS, radioLlegada }` a hijo2 → handler hijo2: llama `actualizarEstadoBotones()` y, si `modo === 'aventura'` y `distanciaAlDestino !== null`, llama `verificarDistanciaYActualizarBotones()` → si la distancia supera `rangoMaximo` (15m parada / `toleranciaGPS` tramo): fija `timestampSalioDeRango` (solo en la primera lectura fuera) y envía `GPS.RESTRINGIDO` al padre en cada posición (el padre elige la pantalla de aviso según la franja, §31.4) → al instante, en las 4 franjas por igual, `_habilitarAyudaFueraDeRango()` habilita `#btn-ubicacion`, `#btn-mapa-completo` y `#btn-mapa-jpg` (verde, los tres — un usuario perdido puede seguir consultando el mapa para orientarse); `#btn-imagen` **no se toca** → cuando el tiempo fuera alcanza la gracia de la franja (`CONFIG.GPS.GRACIA_MS`: 7 min en «fuera», 15 min en «desviado», 0 en «lejos» y «perdido»), `_procesarFueraDeRangoConfirmado()` deshabilita `#btn-video` (`_desactivarBotonesRangoExcedido()`) y hijo2 emite, una sola vez, `NAVEGACION.USUARIO_FUERA_RANGO` al padre → el padre registra `estado.usuarioFueraRango = { activo: true, ... }` (la polyline guía automática no se toca aquí — sigue su propio umbral de distancia, ver §4.6), **y además** deshabilita su propio control de audio (`actualizarEstadoControlesAudioPadre()`) y envía `CONTROL.DESHABILITAR` a hijo3 (`retosBtn`) y a hijo2 (`btnAvanzar`, §29.4) (ver tabla de botones más arriba) → al volver dentro del rango, hijo2 pone `timestampSalioDeRango` a `null` y envía `NAVEGACION.GPS.DENTRO_DE_RANGO`; `_resetarEstadoParaModo` resetea `timestampSalioDeRango = null` en la siguiente vuelta al modo aventura.
 
 ---
 

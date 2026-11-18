@@ -112,7 +112,7 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
     test.skip(!prep.tieneEstado || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
 
     await enviarMensajeSintetico(page, 'NAVEGACION.LLEGADA_DETECTADA', {
-      paradaId: TRAMO_ID, parada_id: TRAMO_ID, tipoParada: 'tramo', distancia: 3, timestamp: Date.now(),
+      idPunto: TRAMO_ID, tipoParada: 'tramo', distancia: 3, timestamp: Date.now(),
     });
     await page.waitForTimeout(400);
 
@@ -132,7 +132,7 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
 
     // 1) Llegada confirmada (mismo mensaje real que envía hijo2 o funciones-mapa.js).
     await enviarMensajeSintetico(page, 'NAVEGACION.LLEGADA_DETECTADA', {
-      paradaId: TRAMO_ID, parada_id: TRAMO_ID, tipoParada: 'tramo', distancia: 3, timestamp: Date.now(),
+      idPunto: TRAMO_ID, tipoParada: 'tramo', distancia: 3, timestamp: Date.now(),
     });
     await page.waitForTimeout(300);
 
@@ -179,7 +179,7 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
     // Mismo camino que AP-2 (llegada + fin de audio) para dejar el tramo completado y
     // esperando confirmación, sin repetir aquí sus aserciones.
     await enviarMensajeSintetico(page, 'NAVEGACION.LLEGADA_DETECTADA', {
-      paradaId: TRAMO_ID, parada_id: TRAMO_ID, tipoParada: 'tramo', distancia: 3, timestamp: Date.now(),
+      idPunto: TRAMO_ID, tipoParada: 'tramo', distancia: 3, timestamp: Date.now(),
     });
     await page.waitForTimeout(300);
     await enviarMensajeSintetico(page, 'AUDIO.FIN_REPRODUCCION', {

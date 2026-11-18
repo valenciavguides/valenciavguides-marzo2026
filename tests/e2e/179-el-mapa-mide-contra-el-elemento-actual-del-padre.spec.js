@@ -34,7 +34,7 @@ const hijo2 = (page) => page.frames().find((f) => f.name() === 'hijo2');
 const escucharLecturas = (page) => hijo2(page).evaluate(() => {
   globalThis.__lecturasDelMapa = [];
   addEventListener('message', (e) => {
-    if (e.data?.tipo === 'NAVEGACION.ACTUALIZAR_ESTADO') globalThis.__lecturasDelMapa.push(e.data?.datos?.idParada ?? null);
+    if (e.data?.tipo === 'NAVEGACION.ACTUALIZAR_ESTADO') globalThis.__lecturasDelMapa.push(e.data?.datos?.idPunto ?? null);
   });
 });
 

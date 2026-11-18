@@ -7,7 +7,7 @@
  * podía marcar pending.llegada=true para una parada que el usuario solo estaba MIRANDO
  * en CASA (no visitando de verdad), porque "ver" una parada en CASA reutiliza el mismo
  * NAVEGACION.CAMBIO_PARADA que un avance real y por tanto actualiza estado.elementoActual
- * — el guard del padre en _hdl_NAVEGACION_LLEGADA_DETECTADA (paradaId debe coincidir con
+ * — el guard del padre en _hdl_NAVEGACION_LLEGADA_DETECTADA (idPunto debe coincidir con
  * elementoActual) no protegía nada en este caso.
  *
  * Causa raíz: varias piezas de procesarPosicionGPSParaAventura() (funciones-mapa.js) y de
@@ -268,7 +268,7 @@ test.describe('CM — hijo2: detección de llegada no se dispara mirando una par
         datos: {
           distanciaAlDestino: 3,
           distanciaAlCamino: 3,
-          idParada: 'Av1-P-1',
+          idPunto: 'Av1-P-1',
           tipoParada: 'parada',
           toleranciaGPS: 50,
           lat: 39.47959, lng: -0.37583,
@@ -308,7 +308,7 @@ test.describe('CM — padre: defensa en profundidad en los handlers de GPS', () 
       globalThis.estado.pendingCompleciones = {};
 
       await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.LLEGADA_DETECTADA', datos: {
-        paradaId: 'P-1', parada_id: 'P-1', tipoParada: 'parada',
+        idPunto: 'P-1', tipoParada: 'parada',
         coordenadas: { lat: 39.47959, lng: -0.37583 }, distancia: 3, timestamp: Date.now(),
       } });
       await new Promise(r => setTimeout(r, 100));
@@ -344,7 +344,7 @@ test.describe('CM — padre: defensa en profundidad en los handlers de GPS', () 
         tipo: 'NAVEGACION.USUARIO_FUERA_RANGO',
         origen: 'hijo2',
         destino: 'padre',
-        datos: { distancia: 999, franja: 'lejos', elementoMasCercano: 'P-1', timestamp: Date.now() },
+        datos: { distancia: 999, franja: 'lejos', idPunto: 'P-1', timestamp: Date.now() },
       }, globalThis.location.origin);
       await new Promise(r => setTimeout(r, 300));
 

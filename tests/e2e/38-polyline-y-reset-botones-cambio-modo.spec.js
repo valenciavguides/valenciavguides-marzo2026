@@ -82,7 +82,7 @@ test.describe('PB-B — Reset de idParadaActual/botones en hijo2 al cambiar de m
     //    escenario "sucio" (parada completada) sea real).
     await cambiarModo('aventura');
     await enviarAHijo2(page, 'NAVEGACION.ACTUALIZAR_ESTADO', {
-      idParada: 'Av1-TR-1', tipoParada: 'tramo', distanciaAlDestino: 5, toleranciaGPS: 50,
+      idPunto: 'Av1-TR-1', tipoParada: 'tramo', distanciaAlDestino: 5, toleranciaGPS: 50,
     });
     // 2. Habilitar avanzar de verdad (mismo mensaje real que envía marcarParadaCompletada()
     //    al confirmar audio+llegada+reto — avanzarHabilitadoPorPadre=true).

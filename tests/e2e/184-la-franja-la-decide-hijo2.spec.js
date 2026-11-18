@@ -56,12 +56,12 @@ test.describe('FJ — La franja la decide hijo2', () => {
   });
 
   test('FR-1. Con 100 m y la franja «lejos», la pantalla de «lejos»', async ({ page }) => {
-    await desdeHijo2(page, 'NAVEGACION.GPS.RESTRINGIDO', { idParada: PARADA.id, distancia: 100, franja: 'lejos', rangoMaximo: 15, timestampSalioDeRango: Date.now() });
+    await desdeHijo2(page, 'NAVEGACION.GPS.RESTRINGIDO', { idPunto: PARADA.id, distancia: 100, franja: 'lejos', rangoMaximo: 15, timestampSalioDeRango: Date.now() });
     await expect.poll(() => pantalla(page), { timeout: 10_000 }).toBe('lejos');
   });
 
   test('FR-2. Control: con 100 m y la franja «desviado», la de «desviado»', async ({ page }) => {
-    await desdeHijo2(page, 'NAVEGACION.GPS.RESTRINGIDO', { idParada: PARADA.id, distancia: 100, franja: 'desviado', rangoMaximo: 15, timestampSalioDeRango: Date.now() });
+    await desdeHijo2(page, 'NAVEGACION.GPS.RESTRINGIDO', { idPunto: PARADA.id, distancia: 100, franja: 'desviado', rangoMaximo: 15, timestampSalioDeRango: Date.now() });
     await expect.poll(() => pantalla(page), { timeout: 10_000 }).toBe('desviado');
   });
 

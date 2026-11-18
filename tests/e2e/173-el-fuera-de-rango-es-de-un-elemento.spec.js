@@ -95,7 +95,7 @@ test.describe('FR — El fuera de rango es de un elemento', () => {
     // Lo que manda el mapa mientras sigue midiendo el inicio (K-74): el usuario, en la parada 1, a 100 m del inicio.
     await page.evaluate((p) => globalThis.mensajeria.enviarMensaje({
       tipo: 'NAVEGACION.ACTUALIZAR_ESTADO', destino: 'hijo2',
-      datos: { distanciaAlDestino: 100, distanciaAlCamino: 100, recorridoSuficiente: true, idParada: 'Av1-P-0', tipoParada: 'inicio', toleranciaGPS: 50, radioLlegada: 15, lat: p.lat, lng: p.lng, accuracy: 8 },
+      datos: { distanciaAlDestino: 100, distanciaAlCamino: 100, recorridoSuficiente: true, idPunto: 'Av1-P-0', tipoParada: 'inicio', toleranciaGPS: 50, radioLlegada: 15, lat: p.lat, lng: p.lng, accuracy: 8 },
     }), PARADA);
     await page.waitForTimeout(1_500); // VENTANA-OBSERVACION: lo que hijo2 contestaría (GPS.RESTRINGIDO, USUARIO_FUERA_RANGO) y el padre aplicaría
     expect(await padre(page), 'la lectura del inicio no habla de la parada 1').toEqual({ fueraDeRango: false, actual: PARADA.id, avanzar: 'elemento_sin_completar', pantallaDesviado: false });
@@ -108,13 +108,13 @@ test.describe('FR — El fuera de rango es de un elemento', () => {
 
   test('FR-3. El padre no apunta el fuera de rango ni enseña la distancia de un elemento que ya no es el actual', async ({ page }) => {
     expect((await activar(page, PARADA.id))?.exito).toBe(true);
-    await desdeHijo2(page, 'NAVEGACION.GPS.RESTRINGIDO', { idParada: INICIO.id, distancia: 100, franja: 'desviado', rangoMaximo: 15, timestampSalioDeRango: Date.now() });
-    await desdeHijo2(page, 'NAVEGACION.USUARIO_FUERA_RANGO', { distancia: 100, franja: 'desviado', elementoMasCercano: INICIO.id, timestamp: Date.now() });
+    await desdeHijo2(page, 'NAVEGACION.GPS.RESTRINGIDO', { idPunto: INICIO.id, distancia: 100, franja: 'desviado', rangoMaximo: 15, timestampSalioDeRango: Date.now() });
+    await desdeHijo2(page, 'NAVEGACION.USUARIO_FUERA_RANGO', { distancia: 100, franja: 'desviado', idPunto: INICIO.id, timestamp: Date.now() });
     expect(await padre(page), 'los avisos del inicio no valen para la parada 1').toEqual({ fueraDeRango: false, actual: PARADA.id, avanzar: 'elemento_sin_completar', pantallaDesviado: false });
 
     // Controles: los mismos avisos del elemento actual sí se aplican.
-    await desdeHijo2(page, 'NAVEGACION.GPS.RESTRINGIDO', { idParada: PARADA.id, distancia: 100, franja: 'desviado', rangoMaximo: 15, timestampSalioDeRango: Date.now() });
-    await desdeHijo2(page, 'NAVEGACION.USUARIO_FUERA_RANGO', { distancia: 100, franja: 'desviado', elementoMasCercano: PARADA.id, timestamp: Date.now() });
+    await desdeHijo2(page, 'NAVEGACION.GPS.RESTRINGIDO', { idPunto: PARADA.id, distancia: 100, franja: 'desviado', rangoMaximo: 15, timestampSalioDeRango: Date.now() });
+    await desdeHijo2(page, 'NAVEGACION.USUARIO_FUERA_RANGO', { distancia: 100, franja: 'desviado', idPunto: PARADA.id, timestamp: Date.now() });
     expect(await padre(page)).toEqual({ fueraDeRango: true, actual: PARADA.id, avanzar: 'fuera_de_rango', pantallaDesviado: true });
   });
 
