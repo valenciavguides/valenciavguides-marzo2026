@@ -534,7 +534,7 @@
 
 **Párrafos:** 155
 
-- **155:** Su próximo objetivo es el monumento del Siglo de Oro valenciano. Un Wall Street de s. XV. La Lonja se construyó entre 1482 y 1497 y fue declarada Patrimonio de la Humanidad en 1996. En su mapa corresponde con el número 16.
+- **155:** Su próximo objetivo es el monumento del Siglo de Oro valenciano. Un Wall Street del s. XV. La Lonja se construyó entre 1482 y 1497 y fue declarada Patrimonio de la Humanidad en 1996. En su mapa corresponde con el número 16.
 
 ---
 

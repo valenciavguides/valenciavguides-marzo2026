@@ -721,79 +721,79 @@ La Catedral de Valencia se erige sobre la antigua seo visigótica, que siglos m�
 [img] le proporcionará información detallada sobre esta área en su Aventura número 3.
 
 **149** (Av2)
-La construcción de la Catedral tardó 500 años en ser finalizada y durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Estos estilos se pueden ver con total claridad en sus tres puertas: Barroca la principal que verá a continuación en esta Aventura, Gótica la que tiene ante usted ahora mismo y Románica en su cara este, de la que ofreceremos más información en nuestra Aventura número 1. En esa misma Aventura se detalla también la plaza que queda detrás de la Catedral, que fue, casualmente, el kilómetro cero de la Valencia Romana.
+La construcción de la Catedral tardó 500 años en ser finalizada y, durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello, en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Estos estilos se pueden ver con total claridad en sus tres puertas: barroca la principal, que verá a continuación en esta Aventura; gótica la que tiene ante usted ahora mismo, y románica la de su cara este, de la que ofreceremos más información en nuestra Aventura número 1. En esa misma Aventura se detalla también la plaza que queda detrás de la Catedral, que fue, casualmente, el kilómetro cero de la Valencia romana.
 
 **150** (Av2, AvFallas)
-Centre su atención al fondo de la plaza, su próximo objetivo es el famoso Miguelete. Una gran torre que sobresale por detrás de la Catedral. Pero antes hablemos del pórtico de la Catedral.
+Dirija su atención al fondo de la plaza: su próximo objetivo es el famoso Miguelete, una gran torre que sobresale por detrás de la Catedral. Pero antes, hablemos del pórtico de la Catedral.
 
 **151** (Av2)
 Una vez decida continuar su aventura, sitúese de vuelta en el centro de esta plaza mirando la fachada de arcos ciegos de la iglesia.
 
 **152** (Av2)
-Hoy en día, ese panel cerámico a la altura del primer piso, ilustra el milagro.
+Hoy en día, ese panel cerámico, a la altura del primer piso, ilustra el milagro.
 
 **153** (AvFallas, Av34km)
-El día 18 se celebra "La nit del foc" (noche del fuego): un espectáculo pirotécnico asombroso que da paso al último día en el cual los monumentos falleros estarán expuestos. El día 19, día de la "cremà" (momento en el que arden los monumentos falleros), siempre coincide con la festividad de San José, Patrón de Valencia.
+El día 18 se celebra «La Nit del Foc» (noche del fuego): un espectáculo pirotécnico asombroso que da paso al último día en el cual los monumentos falleros estarán expuestos. El día 19, día de la «Cremà» (momento en el que arden los monumentos falleros), siempre coincide con la festividad de San José, patrón de los falleros.
 
 **154** (sin usar)
-La Lonja de la Seda es, por excelencia, el monumento del Siglo de Oro valenciano y se ubica a escasos metros de la plaza redonda. El monumento se construyó entre 1482 y 1497 para albergar el Wall Street de la valencia de s. XV. Este centro financiero era necesario ya que la famosa Ruta de la Seda atravesaba la ciudad enriqueciéndola a su paso. [img] le proporcionará información detallada sobre esa área en su Aventura número 1.
+La Lonja de la Seda es, por excelencia, el monumento del Siglo de Oro valenciano y se ubica a escasos metros de la Plaza Redonda. El monumento se construyó entre 1482 y 1497 para albergar el Wall Street de la Valencia del s. XV. Este centro financiero era necesario, ya que la famosa Ruta de la Seda atravesaba la ciudad enriqueciéndola a su paso. [img] le proporcionará información detallada sobre esa área en su Aventura número 1.
 
 **155** (Av5)
-Su próximo objetivo es el monumento del Siglo de Oro valenciano. Un Wall Street de s. XV. La Lonja se construyó entre 1482 y 1497 y fue declarada Patrimonio de la Humanidad en 1996. En su mapa corresponde con el número 16.
+Su próximo objetivo es el monumento del Siglo de Oro valenciano. Un Wall Street del s. XV. La Lonja se construyó entre 1482 y 1497 y fue declarada Patrimonio de la Humanidad en 1996. En su mapa corresponde con el número 16.
 
 **156** (AvFallas)
-Siga su mapa y continúe hasta el final de la calle, donde se abre una plaza conocida como La Plaza de la Virgen. Una de las más icónicas de la ciudad.
+Siga su mapa y continúe hasta el final de la calle, donde se abre una plaza conocida como Plaza de la Virgen, una de las más icónicas de la ciudad.
 
 **157** (AvFallas)
-Destaca, en su parte más alta, una veleta dedicada a este santo famoso por su martirio, uno de los más antiguos que están documentados.
+Destaca, en su parte más alta, una veleta dedicada a este santo, famoso por su martirio, uno de los más antiguos que están documentados.
 
 **158** (sin usar)
-Acérquese, si es tan amable, a la Iglesia de San Lorenzo que corresponde en su mapa al número 4.
+Acérquese, si es tan amable, a la Iglesia de San Lorenzo, que corresponde en su mapa al número 4.
 
 **159** (AvFallas)
-Continúe, si es tan amable hasta el final de la calle, en la cual se abre la famosa Plaza de la Virgen.
+Continúe, si es tan amable, hasta el final de la calle, en la cual se abre la famosa Plaza de la Virgen.
 
 **160** (AvFallas)
-Su aventura continúa en este mismo punto, con la fuente y la plaza delante suya.
+Su aventura continúa en este mismo punto, con la fuente y la plaza delante de usted.
 
 **161** (AvFallas)
-Recuerde que debe situarse con la fuente y la plaza delante suya.
+Recuerde que debe situarse con la fuente y la plaza delante de usted.
 
 **162** (sin usar)
-Su aventura continua a la vuelta de la esquina, desde donde se puede ver la cara principal del Miguelete y también la puerta Barroca de la Catedral de Valencia; la tercera en ser construida.
+Su aventura continúa a la vuelta de la esquina, desde donde se puede ver la cara principal del Miguelete y también la puerta barroca de la Catedral de Valencia, la tercera en ser construida.
 
 **163** (AvFallas)
-A estas alturas de su aventura, ya habrá tenido el gusto de ver a nuestras reinas vestidas de gala. Los vestidos de Fallera mantienen viva la artesanía sedera en telares manuales.
+A estas alturas de su aventura, ya habrá tenido el gusto de ver a nuestras reinas vestidas de gala. Los vestidos de fallera mantienen viva la artesanía sedera en telares manuales.
 
 **164** (AvFallas)
-En esta aventura comentaremos brevemente cada parte. Lo primero que llama la atención son los peinados tradicionales de las falleras. Sin duda, el más conocido de los peinados de España. El moño de fallera se remonta al s. XVIII. Las mujeres recogían su pelo en una coleta y lo separaban en ocho mechones que se "tejían" en forma de ocho, alrededor de una o dos agujas gruesas. Para finalizar, dos trenzas rodeaban el recogido central. Las agujas que sujetan el moño se componen de dos partes: la espada y el cañón, en valenciano "Espasa" y "Canó" Para completar el peinado, se añaden dos rodetes a la altura de las orejas que se sujetan con dos horquillas.
+En esta aventura comentaremos brevemente cada parte. Lo primero que llama la atención son los peinados tradicionales de las falleras. Sin duda, el más conocido de los peinados de España. El moño de fallera se remonta al s. XVIII. Las mujeres recogían su pelo en una coleta y lo separaban en ocho mechones que se «tejían» en forma de ocho, alrededor de una o dos agujas gruesas. Para finalizar, dos trenzas rodeaban el recogido central. Las agujas que sujetan el moño se componen de dos partes: la espada y el cañón, en valenciano «Espasa» y «Canó». Para completar el peinado, se añaden dos rodetes a la altura de las orejas que se sujetan con dos horquillas.
 
 **165** (AvFallas)
 El peinado típico de fallera se remata con una peineta trasera realizada a mano en latón plateado o dorado y dos réplicas de la peineta principal que se colocan en los rodetes laterales.
 
 **166** (AvFallas)
-El traje de fallera, las reinas y protagonistas en estas fiestas populares se compone de: La Falda: Normalmente con motivos florales, está confeccionada a base de seda e hilos de oro y plata. Para el traje se emplean de 10 a 15 metros de seda de diferentes colores El Corpiño: Parte superior del traje, fabricado en la misma tela que la falda y que va acompañada de manteletas. El estilo de la manga cambia dependiendo de la inspiración del siglo del traje. Las manteletas: de materiales como tul, seda, van bordadas de hilo de oro o de plata formando preciosos dibujos, se componen de dos partes: la superior, que es la que se lleva en el corpiño y el delantal. La Camisa y Las enaguas: Suelen ir a conjunto. Son la ropa interior, acompañada de un ahuecador para darle vuelo a la falda. Como Todo vestido de gala se complementa con pendientes de oro o plata y "La Joia", que es el remate central que se coloca en la parte superior del corpiño.
+El traje de fallera, las reinas y protagonistas de estas fiestas populares, se compone de: La falda: normalmente con motivos florales, está confeccionada a base de seda e hilos de oro y plata. Para el traje se emplean de 10 a 15 metros de seda de diferentes colores. El corpiño: parte superior del traje, fabricado en la misma tela que la falda y que va acompañado de manteletas. El estilo de la manga cambia dependiendo de la inspiración del siglo del traje. Las manteletas: de materiales como tul o seda, van bordadas de hilo de oro o de plata formando preciosos dibujos. Se componen de dos partes: la superior, que es la que se lleva en el corpiño, y el delantal. La camisa y las enaguas: suelen ir a juego. Son la ropa interior, acompañada de un ahuecador para darle vuelo a la falda. Como todo vestido de gala, se complementa con pendientes de oro o plata y «La Joia», que es el remate central que se coloca en la parte superior del corpiño.
 
 **167** (AvFallas)
-El Fallero, en cambio, tiene varios trajes diferentes. Hablaremos del que consideramos más tradicional, El traje de Saragüell y que se le reconoce por el Pañuelo que cubre la cabeza llamado Mocador. El traje de Saragüell se compone de: Camisa: normalmente blanca. Jupetí o chaleco: Con motivos que se asemejan a los trajes de fallera. Faixi: fajín que rodea la cintura. Manta: tela rayada que se coloca sobre el hombro. Calces: Normalmente blancas. Espardenyes: Calzado realizado en esparto y algodón típico de la región. Como habrá podido comprobar, la mayoría de la gente en estas fechas lleva puesto el típico Blusón fallero y Pañuelo al cuello: En el s. XVIII surgió una tendencia de camisas holgadas, tanto en el tronco como en las mangas; abiertas por delante y que solían alargarse hasta poco más de la cintura llamados blusones. Los blusones, a lo largo del tiempo sufrieron numerosas variaciones e incluso casi llegaron a extinguirse, pero en Valencia se conserva la tradición de lucirlo en Fallas, dado que protege la ropa que llevamos debajo de quemaduras accidentales y sirve de guardapolvos. El pañuelo, a su vez, sirve para cubrir el cuello y la cara en lugares con mucho humo.
+El fallero, en cambio, tiene varios trajes diferentes. Hablaremos del que consideramos más tradicional, el traje de Saragüell, que se reconoce por el pañuelo que cubre la cabeza, llamado Mocador. El traje de Saragüell se compone de: Camisa: normalmente blanca. Jupetí o chaleco: con motivos que se asemejan a los trajes de fallera. Faixi: fajín que rodea la cintura. Manta: tela rayada que se coloca sobre el hombro. Calces: normalmente blancas. Espardenyes: calzado realizado en esparto y algodón típico de la región. Como habrá podido comprobar, la mayoría de la gente en estas fechas lleva puesto el típico blusón fallero y pañuelo al cuello: En el s. XVIII surgió una tendencia de camisas holgadas, tanto en el tronco como en las mangas, abiertas por delante y que solían alargarse hasta poco más de la cintura, llamadas blusones. Los blusones, a lo largo del tiempo, sufrieron numerosas variaciones e incluso casi llegaron a extinguirse, pero en Valencia se conserva la tradición de lucirlos en Fallas, dado que protege la ropa que llevamos debajo de quemaduras accidentales y sirve de guardapolvos. El pañuelo, a su vez, sirve para cubrir el cuello y la cara en lugares con mucho humo.
 
 **168** (sin usar)
-Su próximo objetivo queda al final de la plaza a su mano derecha.
+Su próximo objetivo queda al final de la plaza, a su mano derecha.
 
 **169** (AvFallas)
 ¿Ha terminado de cruzar la plaza?
 
 **170** (AvFallas)
-Sitúese con la Plaza de la Reina a su espalda y Santa Catalina a su derecha, justo enfrente se abre la calle de San Vicente Mártir, que mantiene su trazado imperturbable desde el siglo cuatro después de cristo. En busca del tesoro recorrerá una de las calles más antiguas de Valencia. Unos metros más adelante se abren dos plazas: una a la izquierda y una a la derecha, empezaremos por la plaza de la izquierda. Hallará la siguiente pista en la famosa Plaza del Ayuntamiento.
+Sitúese con la Plaza de la Reina a su espalda y Santa Catalina a su derecha. Justo enfrente se abre la calle de San Vicente Mártir, que mantiene su trazado imperturbable desde el siglo IV después de Cristo. En busca del tesoro, recorrerá una de las calles más antiguas de Valencia. Unos metros más adelante se abren dos plazas: una a la izquierda y otra a la derecha. Empezaremos por la plaza de la izquierda. Hallará la siguiente pista en la famosa Plaza del Ayuntamiento.
 
 **171** (AvFallas)
-La Plaza del Ayuntamiento se transforma cada año en un espacio en el cual del 1 al 19 de marzo a las dos de la tarde tiene lugar un espectáculo para los sentidos: una cita obligada en la cual los asistentes disfrutan de la sinfonía del ruido; se oyen los masclets, se ve el fuego y el humo y se huele la pólvora, pero sobre todo se siente la vibración que sube por las piernas y recorre todo el cuerpo.
+La Plaza del Ayuntamiento se transforma cada año en un espacio en el cual, del 1 al 19 de marzo, a las dos de la tarde, tiene lugar un espectáculo para los sentidos: una cita obligada en la cual los asistentes disfrutan de la sinfonía del ruido: se oyen los masclets, se ve el fuego y el humo y se huele la pólvora, pero sobre todo se siente la vibración que sube por las piernas y recorre todo el cuerpo.
 
 **172** (AvFallas)
-En el centro de la plaza se abre un espacio diáfano protegido por una valla de gran altura, la cual asegura el espacio para la Mascletà: un disparo pirotécnico que conforma una composición rítmica y muy ruidosa. Al contrario que los fuegos artificiales que buscan la estimulación visual, la Mascletà busca sorprender al espectador con una armonía musical generada a través de una sucesión de explosiones rítmicas.
+En el centro de la plaza se abre un espacio diáfano protegido por una valla de gran altura, la cual asegura el espacio para la Mascletà: un disparo pirotécnico que conforma una composición rítmica y muy ruidosa. Al contrario que los fuegos artificiales, que buscan la estimulación visual, la Mascletà busca sorprender al espectador con una armonía musical generada a través de una sucesión de explosiones rítmicas.
 
 **173** (AvFallas)
-La Mascletà recibe su nombre de los famosos Masclets (petardos de una gran potencia sonora). La denominación "Masclet" deriva del calificativo "mascle", que en valenciano significa varón y también valeroso. Los "mascles" de finales del s. XVIII se tiraban petardos a los pies y apostaban para ver quién aguantaba más explotándoles los petardos y parándolos con los pies. El que más petardos aguantaban era el "més mascle" (el más valeroso) y de ahí el nombre de este evento pirotécnico. Con el tiempo ya empezaron a ponerse los masclets atados por cuerdas y unidos entre si a través de mechas, para que se pudieran disparar todos seguidos. En los "Trams de Tro" (tramos de truenos) era muy común que los hombres corrieran bajo los Masclets como si acompañaran al fuego siendo partícipes y manteniendo esa fama de "mascles" (valerosos) que les precedía.
+La Mascletà recibe su nombre de los famosos Masclets (petardos de una gran potencia sonora). La denominación «Masclet» deriva del calificativo «mascle», que en valenciano significa varón y también valeroso. Los «mascles» de finales del s. XVIII se tiraban petardos a los pies y apostaban para ver quién aguantaba más explotándoles los petardos y parándolos con los pies. El que más petardos aguantaba era el «més mascle» (el más valeroso) y de ahí el nombre de este evento pirotécnico. Con el tiempo ya empezaron a ponerse los masclets atados por cuerdas y unidos entre sí a través de mechas, para que se pudieran disparar todos seguidos. En los «Trams de Tro» (tramos de truenos) era muy común que los hombres corrieran bajo los Masclets como si acompañaran al fuego siendo partícipes y manteniendo esa fama de «mascles» (valerosos) que los precedía.
 
 **174** (AvFallas)
 La primera Mascletà se incorporó al programa oficial en el año 1945. En ese mismo año, también se hizo la primera ofrenda de flores de manera oficial.
@@ -811,28 +811,28 @@ Inicio: conjunto de efectos tanto sonoros como visuales con que empieza el espec
 El cuerpo: es la parte central de la Mascletà, debe ir creciendo en intensidad y volumen de sonido.
 
 **179** (AvFallas)
-Parte aérea: Descarga de truenos aéreos de intensidad mayor, acompañado de colores.
+Parte aérea: descarga de truenos aéreos de intensidad mayor, acompañada de colores.
 
 **180** (AvFallas)
 Terratrèmol (terremoto): parte en la que los Masclets de mayor potencia estallan a gran velocidad.
 
 **181** (AvFallas)
-Las Fallas, fiestas del fuego por excelencia, cargadas de color y detalles espectaculares se mantienen barrocas desde hace siglos. Tras investigar más a fondo cómo controlar la química de los componentes explosivos, Valencia siguió experimentando una mejora continua hasta evolucionar en la Mascletà actual. Por motivos de seguridad, actualmente, el límite de pólvora está establecido en 120 kilogramos por Mascletà. Los valencianos distinguen la armonía musical y critican cada Mascletà aplaudiendo o abucheando al artista.
+Las Fallas, fiestas del fuego por excelencia, cargadas de color y detalles espectaculares, se mantienen barrocas desde hace siglos. Tras investigar más a fondo cómo controlar la química de los componentes explosivos, Valencia siguió experimentando una mejora continua hasta llegar a la Mascletà actual. Por motivos de seguridad, actualmente, el límite de pólvora está establecido en 120 kilogramos por Mascletà. Los valencianos distinguen la armonía musical y critican cada Mascletà aplaudiendo o abucheando al artista.
 
 **182** (AvFallas)
-Cierto es que los valencianos son originales y es que este, es un trabajo que lleva un año entero de realización.
+Cierto es que los valencianos son originales y es que este es un trabajo que lleva un año entero de realización.
 
 **183** (AvFallas)
 ¿Cómo nace el monumento en nuestro siglo?
 
 **184** (AvFallas)
-Cada año, en cada casal fallero se concibe una idea inicial de cómo será su monumento fallero. A continuación, se resume la idea en un boceto o dibujo que debe ser aprobado para que el artista realice una miniatura en 3D en arcilla. A partir de ese momento, la falla, comienza a desarrollarse como algo viviente que exige cuidado y total dedicación. En el taller, la realización del monumento fallero basado en la maqueta inicial, se secciona como si fuera un rompecabezas; se inicia el modelado de los "Ninots" que son las figuras sueltas que complementan el conjunto y que tendrán que ensamblarse con total precisión en su lugar correspondiente en el momento de la "Plantà". Un jurado seleccionará, de entre todas las participantes, las mejores Fallas y estas serán premiadas. Cada año una figura y solamente una se salvará del fuego, a este se le conoce como el "Ninot indultat" (el modelo indultado). En el museo fallero puede ver los Ninots que han sido salvados, así como la evolución de nuestra festividad.
+Cada año, en cada casal fallero se concibe una idea inicial de cómo será su monumento fallero. A continuación, se resume la idea en un boceto o dibujo que debe ser aprobado para que el artista realice una miniatura en 3D en arcilla. A partir de ese momento, la falla comienza a desarrollarse como algo viviente que exige cuidado y total dedicación. En el taller, el monumento fallero, basado en la maqueta inicial, se secciona como si fuera un rompecabezas; se inicia el modelado de los «Ninots», que son las figuras sueltas que complementan el conjunto y que tendrán que ensamblarse con total precisión en su lugar correspondiente en el momento de la «Plantà». Un jurado seleccionará, de entre todas las participantes, las mejores Fallas y estas serán premiadas. Cada año, una figura, y solamente una, se salvará del fuego. Se la conoce como el «Ninot indultat» (el muñeco indultado). En el Museo Fallero puede ver los Ninots que han sido salvados, así como la evolución de nuestra festividad.
 
 **185** (AvFallas)
-Las Fallas de s. XXI reproducen escenas de hechos sociales censurables, ironía, crítica social y sátira en las que se caricaturiza vida social y política siempre con sentido del humor. La popularidad de estas fiestas es muy extendida, llegándose a celebrar hoy en día en más de 88 Pueblos de la Comunidad Valenciana.
+Las Fallas del s. XXI reproducen escenas de hechos sociales censurables, ironía, crítica social y sátira en las que se caricaturiza la vida social y política, siempre con sentido del humor. La popularidad de estas fiestas es muy extendida: hoy en día se celebran en más de 88 pueblos de la Comunidad Valenciana.
 
 **186** (sin usar)
-¿Es buen momento para continuar su Aventura? Recuerde que el botón de pausa puede usarlo a su propio antojo y pulsarlo cuando lo crea conveniente. Después simplemente pulse inicio y continúe resolviendo nuestros retos mientras descubre la ciudad.
+¿Es buen momento para continuar su Aventura? Recuerde que el botón de pausa puede usarlo a su propio antojo y pulsarlo cuando lo crea conveniente. Después, simplemente pulse inicio y continúe resolviendo nuestros retos mientras descubre la ciudad.
 
 **187** (AvFallas)
 Sitúese con la fuente a su espalda y la plaza delante para continuar en busca del tesoro.
