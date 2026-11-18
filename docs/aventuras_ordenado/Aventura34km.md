@@ -1336,8 +1336,8 @@
 **Párrafos:** 484, 485, 486
 
 - **484:** ¿La respuesta? ¡La que tiene ante usted!
-- **485:** No pause esta audioguía. Sitúese con el monumento que acabamos de mencionar a su mano izquierda y continúe, como indica su mapa, por la calle que se abre a su derecha En su mapa corresponde al número 45.
-- **486:** La conocida Calle Caballeros corresponde al eje este-oeste que recorría la antigua ciudad romana, llamada, en aquellos tiempos, la vía Decumanus Maximus. El Conjunto Monumental de la Catedral, la construcción del Palacio de la Generalitat y la cercanía a la Iglesia de San Nicolás, incentivaron el asentamiento de las familias nobles a lo largo de esta conocida calle. Debido a este hecho, el valor histórico y artístico de la Calle Caballeros se basa en ser el punto de concentración del poder de la ciudad. En ella, se ubican numerosos palacetes donde vivían gran parte de la nobleza Valenciana. La Calle Caballeros mantiene su nombre desde 1412. Mantener el mismo nombre durante tanto tiempo es toda una hazaña para una calle de cualquier ciudad.
+- **485:** No pause esta audioguía. Sitúese con el monumento que acabamos de mencionar a su mano izquierda y continúe, como indica su mapa, por la calle que se abre a su derecha. En su mapa corresponde al número 45.
+- **486:** La conocida Calle Caballeros corresponde al eje este-oeste que recorría la antigua ciudad romana, llamada, en aquellos tiempos, la vía Decumanus Maximus. El Conjunto Monumental de la Catedral, la construcción del Palacio de la Generalitat y la cercanía a la Iglesia de San Nicolás incentivaron el asentamiento de las familias nobles a lo largo de esta conocida calle. Debido a este hecho, el valor histórico y artístico de la Calle Caballeros se basa en ser el punto de concentración del poder de la ciudad. En ella, se ubican numerosos palacetes donde vivía gran parte de la nobleza valenciana. La Calle Caballeros mantiene su nombre desde 1412. Mantener el mismo nombre durante tanto tiempo es toda una hazaña para una calle de cualquier ciudad.
 
 ---
 
@@ -1357,9 +1357,9 @@
 
 **Párrafos:** 488, 489, 490
 
-- **488:** La Iglesia de San Nicolás queda a unos metros más adelante, a su izquierda. Preste atención a la entrada porque resulta desproporcionalmente pequeña para lo que es el tamaño del interior del templo y podría pasar desapercibida.
-- **489:** La Iglesia de San Nicolás de Bari y San Pedro Mártir, también conocida como "la pequeña Capilla Sixtina de Valencia" es un templo de estructura gótica con decoración barroca en su interior. Inicialmente construida en 1245 sobre una antigua mezquita árabe, la iglesia sufrió una reforma integral en 1455 dándole su fisionomía gótica actual. En 1693 se cubrió la bóveda gótica con una de estilo barroco, más acorde con la época. Sobre el año 1700, en su interior, se empezó un ambicioso proyecto que recubriría con frescos sus más de 2.000 metros cuadrados. La Iglesia de San Nicolás fue declarada Monumento Histórico Artístico Nacional en 1981, y hoy en día, es una de las iglesias más visitadas de la ciudad de Valencia.
-- **490:** Si se encuentra en horas de visita, le aconseja pulsar pausa y admirar los numerosos e impresionantes detalles de los frescos de la capilla. Cuando decida continuar, observe su mapa que le lleva a rodear la iglesia para poder contemplar sus otras fachadas, dignas también, de mención. Para ello, tome la primera calle que sale a su mano izquierda.
+- **488:** La Iglesia de San Nicolás queda a unos metros más adelante, a su izquierda. Preste atención a la entrada porque resulta desproporcionadamente pequeña para lo que es el tamaño del interior del templo y podría pasar desapercibida.
+- **489:** La Iglesia de San Nicolás de Bari y San Pedro Mártir, también conocida como «la pequeña Capilla Sixtina de Valencia», es un templo de estructura gótica con decoración barroca en su interior. Inicialmente construida en 1245 sobre una antigua mezquita árabe, la iglesia sufrió una reforma integral en 1455, que le dio su fisionomía gótica actual. En 1693 se cubrió la bóveda gótica con una de estilo barroco, más acorde con la época. Sobre el año 1700, en su interior, se empezó un ambicioso proyecto que recubriría con frescos sus más de 2.000 metros cuadrados. La Iglesia de San Nicolás fue declarada Monumento Histórico-Artístico Nacional en 1981 y hoy en día es una de las iglesias más visitadas de la ciudad de Valencia.
+- **490:** Si se encuentra en horas de visita, le aconseja pulsar pausa y admirar los numerosos e impresionantes detalles de los frescos de la capilla. Cuando decida continuar, observe su mapa, que le lleva a rodear la iglesia para poder contemplar sus otras fachadas, dignas también de mención. Para ello, tome la primera calle que sale a su mano izquierda.
 
 ---
 
@@ -1369,7 +1369,7 @@
 
 **Párrafos:** 491, 63
 
-- **491:** Con la puerta de San Nicolás a su izquierda, diríjase a rodear la iglesia y sitúese en el centro de la plaza, desde ahí podrá ver una sencilla portada de estilo gótico.
+- **491:** Con la puerta de San Nicolás a su izquierda, diríjase a rodear la iglesia y sitúese en el centro de la plaza. Desde ahí podrá ver una sencilla portada de estilo gótico.
 - **63:** En su mapa corresponde al número 47.
 
 ---
@@ -1380,9 +1380,9 @@
 
 **Párrafos:** 493, 494, 495, 496
 
-- **493:** La portada fue construida en el s. XV, con arquivoltas que descansan sobre finas columnas. Las arquivoltas son elementos decorativos que resuelven el problema estético que presentan los vanos o desniveles que puede haber en un muro grueso; así se evita la sensación de túnel, que puede llegar a generar, y permite la entrada de más luz en el interior del recinto. El estilo gótico se caracteriza por sus arcos apuntados. Este, en concreto, está sobremontado por un arco conopial. Imagínese que el arco se divide en cuatro segmentos. El resultado sería: dos curvas cóncavas y dos convexas que son características en este tipo de arcos. Justo abajo del vértice de este arco conopial que mencionamos, se encuentra un curioso relieve. Centre su atención... ¿Es una representación de una bandeja... con... con carne? Cuenta la leyenda, que estando San Nicolás de viaje paró en una taberna para cenar y el tabernero le sirvió un plato de carne. Al ir a bendecir su cena, el Santo observó que la carne era humana. Nicolás denunció al tabernero ya que en sus bodegas también fueron encontrados restos despedazados de tres adolescentes que el santo recompuso y resucitó milagrosamente.
-- **494:** Centre su atención sobre este arco conopial, lugar en el cual un rosetón gótico de 1455 ilumina la Iglesia. Este rosetón, que toma la forma de la Estrella de David o Sello Salomónico es similar al que ha visto en la Catedral.
-- **495:** En la parte derecha de la puerta, hay una capilla cerrada por una reja. En ella, se puede ver un panel de cerámica que representa al "Cristo de Fossar". Recibe este nombre por el antiguo cementerio que se ubicaba justo debajo de sus pies.
+- **493:** La portada fue construida en el s. XV, con arquivoltas que descansan sobre finas columnas. Las arquivoltas son elementos decorativos que resuelven el problema estético que presentan los vanos o desniveles que puede haber en un muro grueso; así se evita la sensación de túnel, que puede llegar a generar, y se permite la entrada de más luz en el interior del recinto. El estilo gótico se caracteriza por sus arcos apuntados. Este, en concreto, está sobremontado por un arco conopial. Imagínese que el arco se divide en cuatro segmentos. El resultado sería: dos curvas cóncavas y dos convexas que son características en este tipo de arcos. Justo debajo del vértice de este arco conopial que mencionamos, se encuentra un curioso relieve. Centre su atención... ¿Es una representación de una bandeja... con... con carne? Cuenta la leyenda que, estando San Nicolás de viaje, paró en una taberna para cenar y el tabernero le sirvió un plato de carne. Al ir a bendecir su cena, el santo observó que la carne era humana. Nicolás denunció al tabernero, ya que en sus bodegas también fueron encontrados restos despedazados de tres adolescentes que el santo recompuso y resucitó milagrosamente.
+- **494:** Centre su atención sobre este arco conopial, lugar en el cual un rosetón gótico de 1455 ilumina la iglesia. Este rosetón, que toma la forma de la estrella de David o sello de Salomón, es similar al que ha visto en la Catedral.
+- **495:** En la parte derecha de la puerta, hay una capilla cerrada por una reja. En ella, se puede ver un panel de cerámica que representa al «Cristo de Fossar». Recibe este nombre por el antiguo cementerio que se ubicaba justo debajo de sus pies.
 - **496:** ¿Qué puede verse en este panel cerámico? ¿Son calaveras? ¿Es una cruz? ¿Hay también una paloma?
 
 ---
@@ -1393,8 +1393,8 @@
 
 **Párrafos:** 497, 498
 
-- **497:** El campanario, que queda justo a la derecha, se terminó en 1755 y fue rehabilitado en 2007. Puede observar que la torre se compone de tres cuerpos: El primero, el que alcanza la altura del tejado. El segundo, el que está construido en ladrillo y el tercero es el que aloja las campanas, las cuales se pueden percibir a través de los arcos de medio punto.
-- **498:** ¿Cuántas campanas alberga esta torre? ¿3, 4 ó 5?
+- **497:** El campanario, que queda justo a la derecha, se terminó en 1755 y fue rehabilitado en 2007. Puede observar que la torre se compone de tres cuerpos: El primero, el que alcanza la altura del tejado. El segundo, el que está construido en ladrillo, y el tercero, el que aloja las campanas, las cuales se pueden percibir a través de los arcos de medio punto.
+- **498:** ¿Cuántas campanas alberga esta torre? ¿3, 4 o 5?
 
 ---
 
@@ -1426,7 +1426,7 @@
 
 **Párrafos:** 502, 506, 65
 
-- **502:** Continúe, como indica su mapa, de vuelta hacia la Calle caballeros, que corresponde al número 45 en su mapa. Una vez en Calle Caballeros, tome la senda que sale a su izquierda. Su próximo objetivo se abre en forma de plaza al final de la calle.
+- **502:** Continúe, como indica su mapa, de vuelta hacia la Calle Caballeros, que corresponde al número 45 en su mapa. Una vez en Calle Caballeros, tome la senda que sale a su izquierda. Su próximo objetivo se abre en forma de plaza al final de la calle.
 - **506:** Diríjase, a su propio ritmo, hasta su siguiente punto de interés.
 - **65:** En su mapa corresponde al número 49.
 
@@ -1439,7 +1439,7 @@
 **Párrafos:** 53, 508, 509
 
 - **53:** ¿Se encuentra usted en la Plaza del Tossal? ¿Sí? ¡Bien! En su mapa corresponde al número 49.
-- **508:** La Calle Caballeros, que acaba usted de dejar, corresponde al eje este - oeste de la ciudad ¿Lo recuerda? ¡Perfecto! Con esta referencia a su espalda, la calle perpendicular, por lógica, correspondería a un eje norte - sur. Despliegue y observe su mapa, siga el trazado que proponemos en esta Aventura.
+- **508:** La Calle Caballeros, que acaba usted de dejar, corresponde al eje este-oeste de la ciudad. ¿Lo recuerda? ¡Perfecto! Con esta referencia a su espalda, la calle perpendicular, por lógica, correspondería a un eje norte-sur. Despliegue y observe su mapa, y siga el trazado que proponemos en esta Aventura.
 - **509:** ¿Qué dirección toma la senda establecida? ¿Es hacia el norte? ¿Sur? ¿Se dirige al este? ¿O quizá al oeste?
 
 ---
@@ -1451,7 +1451,7 @@
 **Párrafos:** 510, 511
 
 - **510:** ¡Correcto! Norte. Esta vía, como podrá ver a continuación, se divide en dos: Calle Alta y Calle Baja. Su siguiente destino transcurre por la famosa Calle Baja, pero antes hablemos brevemente de la plaza en la que se encuentra. Volvemos a la época árabe.
-- **511:** Tossal, que significa ligera elevación del terreno, formaba parte de la muralla musulmana, que cerraba la ciudad. El muro ejercía, a su vez, de punto de contención del agua de una rama del Río Turia que, antiguamente, pasaba por aquí. Hoy en día, quedan restos expuestos de esa muralla en una galería subterránea visitable que recibe el mismo nombre que la plaza y se ubica bajo de sus pies. Si se encuentra en horario de visita, le aconseja pulsar pausa y visitar este complejo histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente.
+- **511:** Tossal, que significa ligera elevación del terreno, formaba parte de la muralla musulmana, que cerraba la ciudad. El muro ejercía, a su vez, de punto de contención del agua de una rama del Río Turia que, antiguamente, pasaba por aquí. Hoy en día, quedan restos expuestos de esa muralla en una galería subterránea visitable que recibe el mismo nombre que la plaza y se ubica bajo sus pies. Si se encuentra en horario de visita, le aconseja pulsar pausa y visitar este complejo histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente.
 
 ---
 
@@ -1461,7 +1461,7 @@
 
 **Párrafos:** 512, 66
 
-- **512:** Sitúese con la Calle Caballeros detrás suya y tome la senda que sale a su mano derecha. Como mencionamos anteriormente, observará que la vía se divide. Tome la calle de la derecha y siga hasta su siguiente punto de interés que se ubica en una de esas estrechas calles que se abre a su derecha.
+- **512:** Sitúese con la Calle Caballeros detrás de usted y tome la senda que sale a su mano derecha. Como mencionamos anteriormente, observará que la vía se divide. Tome la calle de la derecha y siga hasta su siguiente punto de interés, que se ubica en una de esas estrechas calles que se abren a su derecha.
 - **66:** En su mapa corresponde al número 50.
 
 ---
@@ -1472,7 +1472,7 @@
 
 **Párrafos:** 513
 
-- **513:** El Portal de la Valldigna se construyó sobre la propia muralla árabe. Éste, fue un acceso al barrio de la morería desde el año 1400, año en el cual se retiró la puerta quedando el portal tal y como se conserva hoy en día. El arco de medio punto, construido en sillería fue restaurado en 1965. Por encima del arco, se puede ver una reproducción del retablo original que fue colocado en este mismo punto el año 1589. El retablo escenifica al rey Jaime Segundo de Aragón, llamado el Justo, en el acto de la fundación del Monasterio de la Valldigna que literalmente significa tierras dignas.
+- **513:** El Portal de la Valldigna se construyó sobre la propia muralla árabe. Este fue un acceso al barrio de la morería desde el año 1400, año en el cual se retiró la puerta, y el portal quedó tal y como se conserva hoy en día. El arco de medio punto, construido en sillería, fue restaurado en 1965. Por encima del arco, se puede ver una reproducción del retablo original que fue colocado en este mismo punto el año 1589. El retablo escenifica al rey Jaime segundo de Aragón, llamado el Justo, en el acto de la fundación del Monasterio de la Valldigna, que literalmente significa «tierras dignas».
 
 ---
 
@@ -1482,7 +1482,7 @@
 
 **Párrafos:** 514, 67
 
-- **514:** Si es tan amable, cruce el portal y adéntrese en el barrio árabe de Valencia. Tome la primera calle a su izquierda. Al final de la calle, todavía, se puede ver una torre de la muralla árabe, la llamada puerta del ángel.
+- **514:** Si es tan amable, cruce el portal y adéntrese en el barrio árabe de Valencia. Tome la primera calle a su izquierda. Al final de la calle, todavía, se puede ver una torre de la muralla árabe, la llamada Puerta del Ángel.
 - **67:** En su mapa corresponde al número 51.
 
 ---
@@ -1493,10 +1493,10 @@
 
 **Párrafos:** 515, 516, 517, 518, 520, 519
 
-- **515:** En el s. XI, después de la caída del Califato de Córdoba, el Antiguo Imperio se dividió en pequeñas facciones llamadas Taifas. Valencia, o Balansiya como se la conocía en tiempos musulmanes, fue la capital de una de esas Taifas. A consecuencia de ello, experimentó un importante crecimiento urbanístico. El incremento de la población y los continuos ataques procedentes del norte de áfrica, incentivó a la población a ampliar la antigua ciudad y su perímetro defensivo. El diseño de la nueva muralla transformaría Valencia y establecería un nuevo perímetro.
-- **516:** Esta se construyó en hormigón y se rellenó de piedras de diversos tamaños. La muralla permitió a los habitantes de Balansiya resistir el duro asedio por parte de Rodrigo Díaz de Vivar, más conocido como El Cid Campeador, en el año 1094, aunque no impidió la conquista. La ciudad fue tomada por los cristianos, y así siguió hasta el año 1144, tiempo en el cual Valencia pasó, de nuevo, a manos musulmanas. En todo este tiempo, una cosa no cambió; las murallas con sus torres seguían en pie.
-- **517:** Incluso después de la reconquista cristiana, en 1238 por parte de Jaime primero el conquistador, la muralla árabe no se destruyó, sino que se mantuvo como medida de protección durante siglo y medio. Este perímetro, del que quedan restos visibles hoy en día, tenía 7 puertas principales y torres estratégicamente colocadas cada 25 metros. La torre que puede ver ahora mismo es de planta semicircular y está realizada en mampostería.
-- **518:** ¿Qué es la mampostería? Es una mezcla de piedras y argamasa; un cemento tradicional compuesto de cal, arena y agua, al que también se le podía añadir barro y paja para aumentar su dureza. La mampostería es un tosco sistema de construcción que permite minimizar los desperdicios de los materiales empleados, y muy adecuado para construcciones de grandes alturas.
+- **515:** En el s. XI, después de la caída del Califato de Córdoba, el antiguo imperio se dividió en pequeñas facciones llamadas taifas. Valencia, o Balansiya como se la conocía en tiempos musulmanes, fue la capital de una de esas taifas. A consecuencia de ello, experimentó un importante crecimiento urbanístico. El incremento de la población y los continuos ataques procedentes del norte de África incentivaron a la población a ampliar la antigua ciudad y su perímetro defensivo. El diseño de la nueva muralla transformaría Valencia y establecería un nuevo perímetro.
+- **516:** Esta se construyó en hormigón y se rellenó de piedras de diversos tamaños. La muralla permitió a los habitantes de Balansiya resistir el duro asedio por parte de Rodrigo Díaz de Vivar, más conocido como el Cid Campeador, en el año 1094, aunque no impidió la conquista. La ciudad fue tomada por los cristianos, y así siguió hasta el año 1144, tiempo en el cual Valencia pasó, de nuevo, a manos musulmanas. En todo este tiempo, una cosa no cambió: las murallas con sus torres seguían en pie.
+- **517:** Incluso después de la reconquista cristiana, en 1238, por parte de Jaime primero el Conquistador, la muralla árabe no se destruyó, sino que se mantuvo como medida de protección durante siglo y medio. Este perímetro, del que quedan restos visibles hoy en día, tenía 7 puertas principales y torres estratégicamente colocadas cada 25 metros. La torre que puede ver ahora mismo es de planta semicircular y está realizada en mampostería.
+- **518:** ¿Qué es la mampostería? Es una mezcla de piedras y argamasa, un cemento tradicional compuesto de cal, arena y agua, al que también se le podía añadir barro y paja para aumentar su dureza. La mampostería es un tosco sistema de construcción que permite minimizar los desperdicios de los materiales empleados, y es muy adecuado para construcciones de grandes alturas.
 - **520:** La nueva ciudad cristiana rodeaba a la árabe con una muralla de 4 kilómetros de extensión y aislaba a los musulmanes conversos en un getto dentro de sus murallas. Los Mudéjares o como se les denominaba en Valencia, Sarraïns, eran musulmanes que a cambio de un cuantioso tributo continuaron viviendo fieles a su credo. Cabe destacar que en la ciudad de Valencia convivieron las tres religiones abrahámicas; la cristiana, la árabe y la judía. A pesar de tener creencias religiosas diferentes, era habitual la política de pactos y los reconocimientos en pos del avance de la ciudad.
 - **519:** ¿Cuántas Puertas tenía la antigua muralla árabe de Balansiya? ¿Eran 5? ¿Quizá 6? ¿O tal vez 7?
 
@@ -2695,6 +2695,6 @@
 **Párrafos:** 475, 503, 507, 526
 
 - **475:** Recuerde que, si se encuentra en horas de visita, le recomienda subir a este tesoro arquitectónico para conocer mejor la historia de la ciudad y sus costumbres.
-- **503:** ¿Ya está de vuelta donde empezó? ¡Enhorabuena! prueba superada! Esperamos de todo corazón, que haya disfrutado de esta aventura tanto como nosotros disfrutamos al diseñarla para usted. Como habrá podido comprobar, la voz ha sido generada con inteligencia artificial para dar vida a cada relato y ofrecerle una experiencia envolvente. Sin embargo, el Alma y el guion de las audioguías de la saga En busca del tesoro son fruto de la participación valenciana, reflejando su pasión, su esencia y su autenticidad en cada historia. Nos complace añadir que esta fusión de tradición y tecnología ha sido pensada para brindarle una experiencia dinámica y cercana que esperamos haya sido de su agrado.
-- **507:** Nos despedimos, no sin antes recordarles que disponemos de más búsquedas del tesoro para continuar jugando y descubriendo Valencia. Al finalizar su aventura, le recomienda aliviar la capacidad de almacenamiento y optimizar el rendimiento de su dispositivo eliminando los posibles archivos descargados. De esta manera, también contribuimos a promover una gestión responsable de los recursos digitales. Gracias.
+- **503:** ¿Ya está de vuelta donde empezó? ¡Enhorabuena! ¡Prueba superada! Esperamos de todo corazón que haya disfrutado de esta aventura tanto como nosotros disfrutamos al diseñarla para usted. Como habrá podido comprobar, la voz ha sido generada con inteligencia artificial para dar vida a cada relato y ofrecerle una experiencia envolvente. Sin embargo, el alma y el guion de las audioguías de la saga en busca del tesoro son fruto de la participación valenciana, reflejando su pasión, su esencia y su autenticidad en cada historia. Nos complace añadir que esta fusión de tradición y tecnología ha sido pensada para brindarle una experiencia dinámica y cercana que esperamos haya sido de su agrado.
+- **507:** Nos despedimos, no sin antes recordarle que disponemos de más búsquedas del tesoro para continuar jugando y descubriendo Valencia. Al finalizar su aventura, le recomienda aliviar la capacidad de almacenamiento y optimizar el rendimiento de su dispositivo eliminando los posibles archivos descargados. De esta manera, también contribuimos a promover una gestión responsable de los recursos digitales. Gracias.
 - **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta Aventura, y le esperamos pronto para más diversión!

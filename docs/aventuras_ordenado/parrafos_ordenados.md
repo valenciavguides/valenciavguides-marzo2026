@@ -1804,13 +1804,13 @@ Actualmente, alberga la sede del Gobierno de la Comunidad Valenciana.
 ¿La respuesta? ¡La que tiene ante usted!
 
 **485** (Av34km)
-No pause esta audioguía. Sitúese con el monumento que acabamos de mencionar a su mano izquierda y continúe, como indica su mapa, por la calle que se abre a su derecha En su mapa corresponde al número 45.
+No pause esta audioguía. Sitúese con el monumento que acabamos de mencionar a su mano izquierda y continúe, como indica su mapa, por la calle que se abre a su derecha. En su mapa corresponde al número 45.
 
 **485-B** (Av2)
-No pause esta audioguía. Sitúese con el monumento que acabamos de mencionar a su mano izquierda y continúe, como indica su mapa, por la calle que se abre a su derecha, en su mapa corresponde al número 4.
+No pause esta audioguía. Sitúese con el monumento que acabamos de mencionar a su mano izquierda y continúe, como indica su mapa, por la calle que se abre a su derecha. En su mapa corresponde al número 4.
 
 **486** (Av1, Av2, AvFallas, Av34km)
-La conocida Calle Caballeros corresponde al eje este-oeste que recorría la antigua ciudad romana, llamada, en aquellos tiempos, la vía Decumanus Maximus. El Conjunto Monumental de la Catedral, la construcción del Palacio de la Generalitat y la cercanía a la Iglesia de San Nicolás, incentivaron el asentamiento de las familias nobles a lo largo de esta conocida calle. Debido a este hecho, el valor histórico y artístico de la Calle Caballeros se basa en ser el punto de concentración del poder de la ciudad. En ella, se ubican numerosos palacetes donde vivían gran parte de la nobleza Valenciana. La Calle Caballeros mantiene su nombre desde 1412. Mantener el mismo nombre durante tanto tiempo es toda una hazaña para una calle de cualquier ciudad.
+La conocida Calle Caballeros corresponde al eje este-oeste que recorría la antigua ciudad romana, llamada, en aquellos tiempos, la vía Decumanus Maximus. El Conjunto Monumental de la Catedral, la construcción del Palacio de la Generalitat y la cercanía a la Iglesia de San Nicolás incentivaron el asentamiento de las familias nobles a lo largo de esta conocida calle. Debido a este hecho, el valor histórico y artístico de la Calle Caballeros se basa en ser el punto de concentración del poder de la ciudad. En ella, se ubican numerosos palacetes donde vivía gran parte de la nobleza valenciana. La Calle Caballeros mantiene su nombre desde 1412. Mantener el mismo nombre durante tanto tiempo es toda una hazaña para una calle de cualquier ciudad.
 
 **487** (Av34km)
 Continúe por la Calle Caballeros hasta el siguiente punto de interés. En su mapa corresponde al número 46.
@@ -1819,40 +1819,40 @@ Continúe por la Calle Caballeros hasta el siguiente punto de interés. En su ma
 Continúe por la Calle Caballeros hasta el siguiente punto de interés. En su mapa corresponde al número 5.
 
 **488** (Av2, Av34km)
-La Iglesia de San Nicolás queda a unos metros más adelante, a su izquierda. Preste atención a la entrada porque resulta desproporcionalmente pequeña para lo que es el tamaño del interior del templo y podría pasar desapercibida.
+La Iglesia de San Nicolás queda a unos metros más adelante, a su izquierda. Preste atención a la entrada porque resulta desproporcionadamente pequeña para lo que es el tamaño del interior del templo y podría pasar desapercibida.
 
 **489** (Av2, Av34km)
-La Iglesia de San Nicolás de Bari y San Pedro Mártir, también conocida como "la pequeña Capilla Sixtina de Valencia" es un templo de estructura gótica con decoración barroca en su interior. Inicialmente construida en 1245 sobre una antigua mezquita árabe, la iglesia sufrió una reforma integral en 1455 dándole su fisionomía gótica actual. En 1693 se cubrió la bóveda gótica con una de estilo barroco, más acorde con la época. Sobre el año 1700, en su interior, se empezó un ambicioso proyecto que recubriría con frescos sus más de 2.000 metros cuadrados. La Iglesia de San Nicolás fue declarada Monumento Histórico Artístico Nacional en 1981, y hoy en día, es una de las iglesias más visitadas de la ciudad de Valencia.
+La Iglesia de San Nicolás de Bari y San Pedro Mártir, también conocida como «la pequeña Capilla Sixtina de Valencia», es un templo de estructura gótica con decoración barroca en su interior. Inicialmente construida en 1245 sobre una antigua mezquita árabe, la iglesia sufrió una reforma integral en 1455, que le dio su fisionomía gótica actual. En 1693 se cubrió la bóveda gótica con una de estilo barroco, más acorde con la época. Sobre el año 1700, en su interior, se empezó un ambicioso proyecto que recubriría con frescos sus más de 2.000 metros cuadrados. La Iglesia de San Nicolás fue declarada Monumento Histórico-Artístico Nacional en 1981 y hoy en día es una de las iglesias más visitadas de la ciudad de Valencia.
 
 **490** (Av2, Av34km)
-Si se encuentra en horas de visita, [img] le aconseja pulsar pausa y admirar los numerosos e impresionantes detalles de los frescos de la capilla. Cuando decida continuar, observe su mapa que le lleva a rodear la iglesia para poder contemplar sus otras fachadas, dignas también, de mención. Para ello, tome la primera calle que sale a su mano izquierda.
+Si se encuentra en horas de visita, [img] le aconseja pulsar pausa y admirar los numerosos e impresionantes detalles de los frescos de la capilla. Cuando decida continuar, observe su mapa, que le lleva a rodear la iglesia para poder contemplar sus otras fachadas, dignas también de mención. Para ello, tome la primera calle que sale a su mano izquierda.
 
 **491** (Av2, Av34km)
-Con la puerta de San Nicolás a su izquierda, diríjase a rodear la iglesia y sitúese en el centro de la plaza, desde ahí podrá ver una sencilla portada de estilo gótico.
+Con la puerta de San Nicolás a su izquierda, diríjase a rodear la iglesia y sitúese en el centro de la plaza. Desde ahí podrá ver una sencilla portada de estilo gótico.
 
 **492** (Av2)
 El objetivo de este cambio constante es poder dar cabida a todo el mundo, por eso cada dos semanas se exponen estilos diferentes y periódicamente se organizan clases abiertas de baile.
 
 **493** (Av2, Av34km)
-La portada fue construida en el s. XV, con arquivoltas que descansan sobre finas columnas. Las arquivoltas son elementos decorativos que resuelven el problema estético que presentan los vanos o desniveles que puede haber en un muro grueso; así se evita la sensación de túnel, que puede llegar a generar, y permite la entrada de más luz en el interior del recinto. El estilo gótico se caracteriza por sus arcos apuntados. Este, en concreto, está sobremontado por un arco conopial. Imagínese que el arco se divide en cuatro segmentos. El resultado sería: dos curvas cóncavas y dos convexas que son características en este tipo de arcos. Justo abajo del vértice de este arco conopial que mencionamos, se encuentra un curioso relieve. Centre su atención... ¿Es una representación de una bandeja... con... con carne? Cuenta la leyenda, que estando San Nicolás de viaje paró en una taberna para cenar y el tabernero le sirvió un plato de carne. Al ir a bendecir su cena, el Santo observó que la carne era humana. Nicolás denunció al tabernero ya que en sus bodegas también fueron encontrados restos despedazados de tres adolescentes que el santo recompuso y resucitó milagrosamente.
+La portada fue construida en el s. XV, con arquivoltas que descansan sobre finas columnas. Las arquivoltas son elementos decorativos que resuelven el problema estético que presentan los vanos o desniveles que puede haber en un muro grueso; así se evita la sensación de túnel, que puede llegar a generar, y se permite la entrada de más luz en el interior del recinto. El estilo gótico se caracteriza por sus arcos apuntados. Este, en concreto, está sobremontado por un arco conopial. Imagínese que el arco se divide en cuatro segmentos. El resultado sería: dos curvas cóncavas y dos convexas que son características en este tipo de arcos. Justo debajo del vértice de este arco conopial que mencionamos, se encuentra un curioso relieve. Centre su atención... ¿Es una representación de una bandeja... con... con carne? Cuenta la leyenda que, estando San Nicolás de viaje, paró en una taberna para cenar y el tabernero le sirvió un plato de carne. Al ir a bendecir su cena, el santo observó que la carne era humana. Nicolás denunció al tabernero, ya que en sus bodegas también fueron encontrados restos despedazados de tres adolescentes que el santo recompuso y resucitó milagrosamente.
 
 **494** (Av34km)
-Centre su atención sobre este arco conopial, lugar en el cual un rosetón gótico de 1455 ilumina la Iglesia. Este rosetón, que toma la forma de la Estrella de David o Sello Salomónico es similar al que ha visto en la Catedral.
+Centre su atención sobre este arco conopial, lugar en el cual un rosetón gótico de 1455 ilumina la iglesia. Este rosetón, que toma la forma de la estrella de David o sello de Salomón, es similar al que ha visto en la Catedral.
 
 **494-B** (Av2)
-Centre su atención sobre este arco conopial, lugar en el cual un rosetón gótico de 1455 ilumina la Iglesia. Este rosetón, que toma la forma de la estrella de David, es muy similar al que verá en la Catedral de Valencia en el transcurso de esta aventura.
+Centre su atención sobre este arco conopial, lugar en el cual un rosetón gótico de 1455 ilumina la iglesia. Este rosetón, que toma la forma de la estrella de David, es muy similar al que verá en la Catedral de Valencia en el transcurso de esta aventura.
 
 **495** (Av2, Av34km)
-En la parte derecha de la puerta, hay una capilla cerrada por una reja. En ella, se puede ver un panel de cerámica que representa al "Cristo de Fossar". Recibe este nombre por el antiguo cementerio que se ubicaba justo debajo de sus pies.
+En la parte derecha de la puerta, hay una capilla cerrada por una reja. En ella, se puede ver un panel de cerámica que representa al «Cristo de Fossar». Recibe este nombre por el antiguo cementerio que se ubicaba justo debajo de sus pies.
 
 **496** (Av2, Av34km)
 ¿Qué puede verse en este panel cerámico? ¿Son calaveras? ¿Es una cruz? ¿Hay también una paloma?
 
 **497** (Av2, Av34km)
-El campanario, que queda justo a la derecha, se terminó en 1755 y fue rehabilitado en 2007. Puede observar que la torre se compone de tres cuerpos: El primero, el que alcanza la altura del tejado. El segundo, el que está construido en ladrillo y el tercero es el que aloja las campanas, las cuales se pueden percibir a través de los arcos de medio punto.
+El campanario, que queda justo a la derecha, se terminó en 1755 y fue rehabilitado en 2007. Puede observar que la torre se compone de tres cuerpos: El primero, el que alcanza la altura del tejado. El segundo, el que está construido en ladrillo, y el tercero, el que aloja las campanas, las cuales se pueden percibir a través de los arcos de medio punto.
 
 **498** (Av2, Av34km)
-¿Cuántas campanas alberga esta torre? ¿3, 4 ó 5?
+¿Cuántas campanas alberga esta torre? ¿3, 4 o 5?
 
 **499** (Av2, Av34km)
 Su mapa del tesoro le indica continuar bordeando la iglesia para ver la última de sus puertas. Una espléndida recreación neogótica de 1864 despide este punto y da paso al siguiente.
@@ -1867,16 +1867,16 @@ Continúe hasta el final de la calle, después gire a su izquierda y siga la cal
 ¿Qué sujeta la figura con sus manos? ¿Un escudo? ¿Es una concha? ¿Quizá una jarra? ¿O tal vez una espada?
 
 **502** (Av34km)
-Continúe, como indica su mapa, de vuelta hacia la Calle caballeros, que corresponde al número 45 en su mapa. Una vez en Calle Caballeros, tome la senda que sale a su izquierda. Su próximo objetivo se abre en forma de plaza al final de la calle.
+Continúe, como indica su mapa, de vuelta hacia la Calle Caballeros, que corresponde al número 45 en su mapa. Una vez en Calle Caballeros, tome la senda que sale a su izquierda. Su próximo objetivo se abre en forma de plaza al final de la calle.
 
 **502-B** (Av2)
-Continúe, como indica su mapa, de vuelta hacia la Calle caballeros, que corresponde al número 4 en su mapa. Una vez en Calle Caballeros, tome la senda que sale a su izquierda. Su próximo objetivo se abre en forma de plaza al final de la calle.
+Continúe, como indica su mapa, de vuelta hacia la Calle Caballeros, que corresponde al número 4 en su mapa. Una vez en Calle Caballeros, tome la senda que sale a su izquierda. Su próximo objetivo se abre en forma de plaza al final de la calle.
 
 **503** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-¿Ya está de vuelta donde empezó? ¡Enhorabuena! prueba superada! Esperamos de todo corazón, que haya disfrutado de esta aventura tanto como nosotros disfrutamos al diseñarla para usted. Como habrá podido comprobar, la voz ha sido generada con inteligencia artificial para dar vida a cada relato y ofrecerle una experiencia envolvente. Sin embargo, el Alma y el guion de las audioguías de la saga En busca del tesoro son fruto de la participación valenciana, reflejando su pasión, su esencia y su autenticidad en cada historia. Nos complace añadir que esta fusión de tradición y tecnología ha sido pensada para brindarle una experiencia dinámica y cercana que esperamos haya sido de su agrado.
+¿Ya está de vuelta donde empezó? ¡Enhorabuena! ¡Prueba superada! Esperamos de todo corazón que haya disfrutado de esta aventura tanto como nosotros disfrutamos al diseñarla para usted. Como habrá podido comprobar, la voz ha sido generada con inteligencia artificial para dar vida a cada relato y ofrecerle una experiencia envolvente. Sin embargo, el alma y el guion de las audioguías de la saga en busca del tesoro son fruto de la participación valenciana, reflejando su pasión, su esencia y su autenticidad en cada historia. Nos complace añadir que esta fusión de tradición y tecnología ha sido pensada para brindarle una experiencia dinámica y cercana que esperamos haya sido de su agrado.
 
 **504** (Av2)
-En el transcurso de su Aventura, centre su atención en las aldabas o picaportes que todavía pueden verse en las puertas de estos antiguos palacetes. Algunos de estos antiguos "timbres" se colocaron a una altura desproporcionada para una persona de estatura media.
+En el transcurso de su Aventura, centre su atención en las aldabas o picaportes que todavía pueden verse en las puertas de estos antiguos palacetes. Algunos de estos antiguos «timbres» se colocaron a una altura desproporcionada para una persona de estatura media.
 
 **505** (Av2)
 ¿Por qué se pusieron tan altos estos picaportes? ¿Para las personas altas? ¿Podría ser para llamar estando encima del caballo? ¿O quizá para no ser molestados?
@@ -1885,10 +1885,10 @@ En el transcurso de su Aventura, centre su atención en las aldabas o picaportes
 Diríjase, a su propio ritmo, hasta su siguiente punto de interés.
 
 **507** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Nos despedimos, no sin antes recordarles que disponemos de más búsquedas del tesoro para continuar jugando y descubriendo Valencia. Al finalizar su aventura, [img] le recomienda aliviar la capacidad de almacenamiento y optimizar el rendimiento de su dispositivo eliminando los posibles archivos descargados. De esta manera, también contribuimos a promover una gestión responsable de los recursos digitales. Gracias.
+Nos despedimos, no sin antes recordarle que disponemos de más búsquedas del tesoro para continuar jugando y descubriendo Valencia. Al finalizar su aventura, [img] le recomienda aliviar la capacidad de almacenamiento y optimizar el rendimiento de su dispositivo eliminando los posibles archivos descargados. De esta manera, también contribuimos a promover una gestión responsable de los recursos digitales. Gracias.
 
 **508** (Av2, Av34km)
-La Calle Caballeros, que acaba usted de dejar, corresponde al eje este - oeste de la ciudad ¿Lo recuerda? ¡Perfecto! Con esta referencia a su espalda, la calle perpendicular, por lógica, correspondería a un eje norte - sur. Despliegue y observe su mapa, siga el trazado que proponemos en esta Aventura.
+La Calle Caballeros, que acaba usted de dejar, corresponde al eje este-oeste de la ciudad. ¿Lo recuerda? ¡Perfecto! Con esta referencia a su espalda, la calle perpendicular, por lógica, correspondería a un eje norte-sur. Despliegue y observe su mapa, y siga el trazado que proponemos en esta Aventura.
 
 **509** (Av2, Av34km)
 ¿Qué dirección toma la senda establecida? ¿Es hacia el norte? ¿Sur? ¿Se dirige al este? ¿O quizá al oeste?
@@ -1897,28 +1897,28 @@ La Calle Caballeros, que acaba usted de dejar, corresponde al eje este - oeste d
 ¡Correcto! Norte. Esta vía, como podrá ver a continuación, se divide en dos: Calle Alta y Calle Baja. Su siguiente destino transcurre por la famosa Calle Baja, pero antes hablemos brevemente de la plaza en la que se encuentra. Volvemos a la época árabe.
 
 **511** (Av2, Av34km)
-Tossal, que significa ligera elevación del terreno, formaba parte de la muralla musulmana, que cerraba la ciudad. El muro ejercía, a su vez, de punto de contención del agua de una rama del Río Turia que, antiguamente, pasaba por aquí. Hoy en día, quedan restos expuestos de esa muralla en una galería subterránea visitable que recibe el mismo nombre que la plaza y se ubica bajo de sus pies. Si se encuentra en horario de visita, [img] le aconseja pulsar pausa y visitar este complejo histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente.
+Tossal, que significa ligera elevación del terreno, formaba parte de la muralla musulmana, que cerraba la ciudad. El muro ejercía, a su vez, de punto de contención del agua de una rama del Río Turia que, antiguamente, pasaba por aquí. Hoy en día, quedan restos expuestos de esa muralla en una galería subterránea visitable que recibe el mismo nombre que la plaza y se ubica bajo sus pies. Si se encuentra en horario de visita, [img] le aconseja pulsar pausa y visitar este complejo histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente.
 
 **512** (Av2, Av34km)
-Sitúese con la Calle Caballeros detrás suya y tome la senda que sale a su mano derecha. Como mencionamos anteriormente, observará que la vía se divide. Tome la calle de la derecha y siga hasta su siguiente punto de interés que se ubica en una de esas estrechas calles que se abre a su derecha.
+Sitúese con la Calle Caballeros detrás de usted y tome la senda que sale a su mano derecha. Como mencionamos anteriormente, observará que la vía se divide. Tome la calle de la derecha y siga hasta su siguiente punto de interés, que se ubica en una de esas estrechas calles que se abren a su derecha.
 
 **513** (Av2, Av34km)
-El Portal de la Valldigna se construyó sobre la propia muralla árabe. Éste, fue un acceso al barrio de la morería desde el año 1400, año en el cual se retiró la puerta quedando el portal tal y como se conserva hoy en día. El arco de medio punto, construido en sillería fue restaurado en 1965. Por encima del arco, se puede ver una reproducción del retablo original que fue colocado en este mismo punto el año 1589. El retablo escenifica al rey Jaime Segundo de Aragón, llamado el Justo, en el acto de la fundación del Monasterio de la Valldigna que literalmente significa tierras dignas.
+El Portal de la Valldigna se construyó sobre la propia muralla árabe. Este fue un acceso al barrio de la morería desde el año 1400, año en el cual se retiró la puerta, y el portal quedó tal y como se conserva hoy en día. El arco de medio punto, construido en sillería, fue restaurado en 1965. Por encima del arco, se puede ver una reproducción del retablo original que fue colocado en este mismo punto el año 1589. El retablo escenifica al rey Jaime segundo de Aragón, llamado el Justo, en el acto de la fundación del Monasterio de la Valldigna, que literalmente significa «tierras dignas».
 
 **514** (Av2, Av34km)
-Si es tan amable, cruce el portal y adéntrese en el barrio árabe de Valencia. Tome la primera calle a su izquierda. Al final de la calle, todavía, se puede ver una torre de la muralla árabe, la llamada puerta del ángel.
+Si es tan amable, cruce el portal y adéntrese en el barrio árabe de Valencia. Tome la primera calle a su izquierda. Al final de la calle, todavía, se puede ver una torre de la muralla árabe, la llamada Puerta del Ángel.
 
 **515** (Av2, Av34km)
-En el s. XI, después de la caída del Califato de Córdoba, el Antiguo Imperio se dividió en pequeñas facciones llamadas Taifas. Valencia, o Balansiya como se la conocía en tiempos musulmanes, fue la capital de una de esas Taifas. A consecuencia de ello, experimentó un importante crecimiento urbanístico. El incremento de la población y los continuos ataques procedentes del norte de áfrica, incentivó a la población a ampliar la antigua ciudad y su perímetro defensivo. El diseño de la nueva muralla transformaría Valencia y establecería un nuevo perímetro.
+En el s. XI, después de la caída del Califato de Córdoba, el antiguo imperio se dividió en pequeñas facciones llamadas taifas. Valencia, o Balansiya como se la conocía en tiempos musulmanes, fue la capital de una de esas taifas. A consecuencia de ello, experimentó un importante crecimiento urbanístico. El incremento de la población y los continuos ataques procedentes del norte de África incentivaron a la población a ampliar la antigua ciudad y su perímetro defensivo. El diseño de la nueva muralla transformaría Valencia y establecería un nuevo perímetro.
 
 **516** (Av2, Av34km)
-Esta se construyó en hormigón y se rellenó de piedras de diversos tamaños. La muralla permitió a los habitantes de Balansiya resistir el duro asedio por parte de Rodrigo Díaz de Vivar, más conocido como El Cid Campeador, en el año 1094, aunque no impidió la conquista. La ciudad fue tomada por los cristianos, y así siguió hasta el año 1144, tiempo en el cual Valencia pasó, de nuevo, a manos musulmanas. En todo este tiempo, una cosa no cambió; las murallas con sus torres seguían en pie.
+Esta se construyó en hormigón y se rellenó de piedras de diversos tamaños. La muralla permitió a los habitantes de Balansiya resistir el duro asedio por parte de Rodrigo Díaz de Vivar, más conocido como el Cid Campeador, en el año 1094, aunque no impidió la conquista. La ciudad fue tomada por los cristianos, y así siguió hasta el año 1144, tiempo en el cual Valencia pasó, de nuevo, a manos musulmanas. En todo este tiempo, una cosa no cambió: las murallas con sus torres seguían en pie.
 
 **517** (Av2, Av34km)
-Incluso después de la reconquista cristiana, en 1238 por parte de Jaime primero el conquistador, la muralla árabe no se destruyó, sino que se mantuvo como medida de protección durante siglo y medio. Este perímetro, del que quedan restos visibles hoy en día, tenía 7 puertas principales y torres estratégicamente colocadas cada 25 metros. La torre que puede ver ahora mismo es de planta semicircular y está realizada en mampostería.
+Incluso después de la reconquista cristiana, en 1238, por parte de Jaime primero el Conquistador, la muralla árabe no se destruyó, sino que se mantuvo como medida de protección durante siglo y medio. Este perímetro, del que quedan restos visibles hoy en día, tenía 7 puertas principales y torres estratégicamente colocadas cada 25 metros. La torre que puede ver ahora mismo es de planta semicircular y está realizada en mampostería.
 
 **518** (Av2, Av34km)
-¿Qué es la mampostería? Es una mezcla de piedras y argamasa; un cemento tradicional compuesto de cal, arena y agua, al que también se le podía añadir barro y paja para aumentar su dureza. La mampostería es un tosco sistema de construcción que permite minimizar los desperdicios de los materiales empleados, y muy adecuado para construcciones de grandes alturas.
+¿Qué es la mampostería? Es una mezcla de piedras y argamasa, un cemento tradicional compuesto de cal, arena y agua, al que también se le podía añadir barro y paja para aumentar su dureza. La mampostería es un tosco sistema de construcción que permite minimizar los desperdicios de los materiales empleados, y es muy adecuado para construcciones de grandes alturas.
 
 **519** (Av2, Av34km)
 ¿Cuántas Puertas tenía la antigua muralla árabe de Balansiya? ¿Eran 5? ¿Quizá 6? ¿O tal vez 7?
