@@ -12,9 +12,9 @@
 
 **Párrafos:** 223, 226, 228
 
-- **223:** ¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico Valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día sólo quedan 2. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres hoy en día visitables, se las consideraban (y aún se las consideran) la entrada principal de la ciudad.
-- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audio guiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver, en ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos, este es facilito.
-- **228:** ¿Sabría decirme cómo se llaman estas Torres?
+- **223:** ¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día solo quedan dos. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres, hoy en día visitables, se las consideraba (y aún se las considera) la entrada principal de la ciudad.
+- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
+- **228:** ¿Sabría decirme cómo se llaman estas torres?
 
 ---
 
@@ -228,7 +228,7 @@
 
 **Párrafos:** 216, 12, 432, 141
 
-- **216:** El siguiente punto de interés es la Puerta Barroca de la Catedral, también llamada Puerta de los hierros, es la puerta que puede ver a mano derecha de la Torre del Miguelete. Hoy en día la puerta principal de la Catedral de Valencia.
+- **216:** El siguiente punto de interés es la puerta barroca de la Catedral, también llamada Puerta de los Hierros, que puede ver a mano derecha de la Torre del Miguelete. Hoy en día es la puerta principal de la Catedral de Valencia.
 - **12:** En su mapa corresponde al número 8.
 - **432:** En nuestro siglo, la Puerta de los Hierros se divide en dos: el lado izquierdo que facilita el acceso a los fieles y también accede a la subida al Miguelete. Desde aquí, se vislumbra también el Altar Mayor, un retablo renacentista adornado con un resplandeciente decorado gótico. El lado derecho ofrece la parte museística de la Catedral. Desde aquí se accede también a las numerosas capillas, entre ellas la de San Vicente Mártir, en la que se expone el brazo incorrupto del Santo. Si se encuentra en horario de visita, le recomienda pulsar pausa y visitar este monumento a su propio ritmo. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360? de toda la ciudad. La panorámica que ofrece el Miguelete a 51 metros de altura permite ver toda la ciudad desde su extenso jardín hasta la Ciudad de las Artes y de las Ciencias. Este es un punto perfecto, para tomar fotos panorámicas de la ciudad Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
@@ -400,7 +400,7 @@
 
 **Párrafos:** 189
 
-- **189:** Observe su mapa del tesoro. Tal como indica, su Aventura continúa en la otra plaza histórica que mencionamos anteriormente. Para llegar hasta allí, sitúese con el Edificio del Ayuntamiento a su izquierda y vuelva hasta la famosa Calle San Vicente mártir. A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes, se funden en la presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda. El Mercado central corresponde al número 15 en su mapa.
+- **189:** Observe su mapa del tesoro. Tal como indica, su Aventura continúa en la otra plaza histórica que mencionamos anteriormente. Para llegar hasta allí, sitúese con el Edificio del Ayuntamiento a su izquierda y vuelva hasta la famosa Calle San Vicente Mártir. A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes se funden con el presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda. El Mercado Central corresponde al número 15 en su mapa.
 
 ---
 
@@ -415,7 +415,7 @@
 - **361:** ¡Imagine que está en una época pasada!
 - **362:** Este monumento dedicado al comercio fue edificado en el lugar que ocupaba el mercado al aire libre que existía desde 1839, llamándose ya desde aquellos tiempos, el Mercado Central, que a su vez se alzó sobre el antiguo mercado o zoco musulmán ubicado fuera de sus murallas. El Mercado Central que podemos ver hoy en día e inaugurado en 1928 está ubicado en un edificio de estilo modernista, en el cual: la cerámica, el hierro, la piedra, y las amplias vidrieras y cúpulas que adornan interior y exterior. Mirando la totalidad del edificio, destaca en una de sus cúpulas una veleta con forma de cotorra.
 - **363:** Cuenta la leyenda que hace alusión a los chismes o cotilleos que siempre han sido habituales en los mercados y por ello se la apoda "la Cotorra del Mercado".
-- **190:** Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Este es un lugar perfecto para obtener unas fotos de su Aventura retomándola desde este mismo punto, una vez lo crea conveniente.
+- **190:** Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Este es un lugar perfecto para obtener unas fotos de su Aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
 - **364:** Siendo un edificio de estilo moderno, el Mercado, se integra perfectamente con los otros dos monumentos importantes de la plaza: la Iglesia de San Juan del Mercado y la Lonja, ambos puntos icónicos de la Valencia del s. XV. Busque la vidriera con los colores de la Señera valenciana en la fachada del edificio. ¿Sabría determinar qué forma tiene? ¿Cuadrangular, Redonda o Triangular?
 
 ---
@@ -484,12 +484,12 @@
 
 **Párrafos:** 191, 192, 193, 194, 195, 196
 
-- **191:** La palabra falla deriva del valenciano medieval, pues era la palabra que denominaba a las antorchas que se colocaban en lo alto de las torres de vigilancia, los caminos o para alumbrar una fiesta. Más adelante la palabra Falla se empleó para referirse a las hogueras y al alumbrado que se encendían en vísperas de las fiestas correspondientes.
-- **192:** A estas alturas es posible que ya haya escuchado alguna de las más de 300 bandas de música que las comisiones falleras contratan para acompañarlas a cualquiera de los actos falleros. La cultura musical está muy arraigada ya que es un elemento muy importante para las fiestas populares. En Fallas no sólo se escuchan bandas, también hay grupos formados por dulzainas y tamboriles, instrumentos de viento y percusión que destacan por encima de las demás bandas.
-- **193:** Las dulzainas y tamboriles, o como nos gusta llamarlo en valenciano Dolçaina i Tabalet, son instrumentos tradicionales que forman parte de la banda sonora de nuestras audioguías.
-- **194:** Al caer la noche también es importante la música, ya que se celebran verbenas con música en vivo y las típicas "discomóviles", que se pueden escuchar en distintos barrios de la ciudad, y están abiertas a todo aquel que quiera disfrutarlas.
-- **195:** Y si piensa que es hora de ir a dormir, hágalo después de disfrutar unos buñuelos de calabaza con chocolate mientras observa la curiosa manera que tienen los falleros de despertar al resto de vecinos tirando al suelo unos petardos los cuales explotan al golpear el suelo.
-- **196:** Hay quien sigue creyendo que los verdaderos inicios de esta celebración (las Fallas) está en los antiguos rituales cuando celebraban el equinoccio de primavera, momento del año en el que el día dura las mismas horas que la noche. El 21 de marzo es una fecha señalada por diversas culturas milenarias como la de un gran poder energético. Fecha que marca el regreso de Perséfone del Hades, es decir, del florecimiento y de la vida. Como tantas otras fiestas paganas, la Iglesia Católica sintiéndose incapaz de erradicarla, la convirtió al cristianismo celebrando el día de San José. Incluso así, durante el s. XIX hubo ocasiones en las que las Fallas estuvieron prohibidas por su carácter satírico dirigido hacia las autoridades del momento.
+- **191:** La palabra falla deriva del valenciano medieval, pues era la palabra que denominaba a las antorchas que se colocaban en lo alto de las torres de vigilancia, en los caminos o para alumbrar una fiesta. Más adelante, la palabra falla se empleó para referirse a las hogueras y al alumbrado que se encendían en vísperas de las fiestas correspondientes.
+- **192:** A estas alturas es posible que ya haya escuchado alguna de las más de 300 bandas de música que las comisiones falleras contratan para acompañarlas a cualquiera de los actos falleros. La cultura musical está muy arraigada, ya que es un elemento muy importante para las fiestas populares. En Fallas no solo se escuchan bandas: también hay grupos formados por dulzainas y tamboriles, instrumentos de viento y percusión que destacan por encima de las demás bandas.
+- **193:** Las dulzainas y tamboriles, o, como nos gusta llamarlos en valenciano, Dolçaina i Tabalet, son instrumentos tradicionales que forman parte de la banda sonora de nuestras audioguías.
+- **194:** Al caer la noche también es importante la música, ya que se celebran verbenas con música en vivo y las típicas «discomóviles», que se pueden escuchar en distintos barrios de la ciudad, y están abiertas a todo aquel que quiera disfrutarlas.
+- **195:** Y si piensa que es hora de ir a dormir, hágalo después de disfrutar unos buñuelos de calabaza con chocolate mientras observa la curiosa manera que tienen los falleros de despertar al resto de vecinos tirando al suelo unos petardos, los cuales explotan al golpear el suelo.
+- **196:** Hay quien sigue creyendo que los verdaderos inicios de esta celebración (las Fallas) están en los antiguos rituales con los que se celebraba el equinoccio de primavera, momento del año en el que el día dura las mismas horas que la noche. El 21 de marzo es una fecha señalada por diversas culturas milenarias como la de un gran poder energético. Fecha que marca el regreso de Perséfone del Hades, es decir, del florecimiento y de la vida. Como a tantas otras fiestas paganas, la Iglesia católica, sintiéndose incapaz de erradicarla, la convirtió al cristianismo celebrando el día de San José. Incluso así, durante el s. XIX hubo ocasiones en las que las Fallas estuvieron prohibidas por su carácter satírico dirigido hacia las autoridades del momento.
 
 ---
 
@@ -511,7 +511,7 @@
 
 **Párrafos:** 197, 397, 27-B
 
-- **197:** Sitúese con la puerta de acceso a la Lonja enfrente suyo.
+- **197:** Sitúese con la puerta de acceso a la Lonja frente a usted.
 - **397:** Desde su nueva perspectiva, con la puerta del monumento de frente, gire a su izquierda y podrá ver una plaza diáfana. Acérquese, si es tan amable a la plaza diáfana que tiene a su izquierda.
 - **27-B:** En su mapa corresponde al número 18.
 
@@ -533,10 +533,10 @@
 
 **Párrafos:** 198, 671, 522, 199
 
-- **198:** Dejando esta plaza a su derecha, el mapa de Tesoro le indica continuar por la calle que tiene ante usted. No pause esta audioguía y observe a su derecha mientras recorre la calle.
+- **198:** Dejando esta plaza a su derecha, el mapa del tesoro le indica continuar por la calle que tiene ante usted. No pause esta audioguía y observe a su derecha mientras recorre la calle.
 - **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el "Barrio del Mercat" hasta el famoso "Barrio del Carmen" numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, ésta dejó una sólida impronta en el territorio valenciano.
 - **522:** El plano de las ciudades islámicas es muy complejo, casi no hay distinción entre calles principales y secundarias. Su forma de crear el trazado urbano es: primero las casas y luego las calles, al contrario que el sistema romano que hacían primero las calles y luego las casas. Por tanto, el entramado irregular lo forman las casas que se van ampliando e invadiendo las calles contiguas modificando su trazado, incluso cortando calles y haciendo callejones sin salida.
-- **199:** Siga su mapa del tesoro, durante el trayecto, a mano derecha, emerge la primera fuente pública de agua potable que hubo en la ciudad. Pulse pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido.
+- **199:** Siga su mapa del tesoro. Durante el trayecto, a mano derecha, emerge la primera fuente pública de agua potable que hubo en la ciudad. Pulse pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido.
 
 ---
 

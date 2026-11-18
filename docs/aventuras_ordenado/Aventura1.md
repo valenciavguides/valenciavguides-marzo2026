@@ -12,9 +12,9 @@
 
 **Párrafos:** 223, 226, 228
 
-- **223:** ¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico Valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día sólo quedan 2. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres hoy en día visitables, se las consideraban (y aún se las consideran) la entrada principal de la ciudad.
-- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audio guiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver, en ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos, este es facilito.
-- **228:** ¿Sabría decirme cómo se llaman estas Torres?
+- **223:** ¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día solo quedan dos. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres, hoy en día visitables, se las consideraba (y aún se las considera) la entrada principal de la ciudad.
+- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
+- **228:** ¿Sabría decirme cómo se llaman estas torres?
 
 ---
 
@@ -687,7 +687,7 @@
 
 **Párrafos:** 198, 671, 522, 32-C
 
-- **198:** Dejando esta plaza a su derecha, el mapa de Tesoro le indica continuar por la calle que tiene ante usted. No pause esta audioguía y observe a su derecha mientras recorre la calle.
+- **198:** Dejando esta plaza a su derecha, el mapa del tesoro le indica continuar por la calle que tiene ante usted. No pause esta audioguía y observe a su derecha mientras recorre la calle.
 - **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el "Barrio del Mercat" hasta el famoso "Barrio del Carmen" numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, ésta dejó una sólida impronta en el territorio valenciano.
 - **522:** El plano de las ciudades islámicas es muy complejo, casi no hay distinción entre calles principales y secundarias. Su forma de crear el trazado urbano es: primero las casas y luego las calles, al contrario que el sistema romano que hacían primero las calles y luego las casas. Por tanto, el entramado irregular lo forman las casas que se van ampliando e invadiendo las calles contiguas modificando su trazado, incluso cortando calles y haciendo callejones sin salida.
 - **32-C:** Siga su mapa del tesoro. Durante el trayecto, a mano derecha, emerge la primera fuente pública de agua potable que hubo en la ciudad. Apodada Fuente del Negrito, corresponde al número 21 en su mapa. Esta es una de sus últimas paradas en esta aventura.

@@ -12,9 +12,9 @@
 
 **Párrafos:** 223, 226, 228
 
-- **223:** ¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico Valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día sólo quedan 2. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres hoy en día visitables, se las consideraban (y aún se las consideran) la entrada principal de la ciudad.
-- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audio guiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver, en ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos, este es facilito.
-- **228:** ¿Sabría decirme cómo se llaman estas Torres?
+- **223:** ¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día solo quedan dos. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres, hoy en día visitables, se las consideraba (y aún se las considera) la entrada principal de la ciudad.
+- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
+- **228:** ¿Sabría decirme cómo se llaman estas torres?
 
 ---
 
@@ -60,7 +60,7 @@
 - **234:** En uno de los lados del puente destaca un edificio con una hermosa cúpula azul flanqueado por dos robustas torres. ¿Puede verlo?
 - **6:** En su mapa corresponde al número 3.
 - **235:** Desde 1946, este edificio da cobijo al Museo de Bellas Artes, uno de los primeros de España; atesorando durante su transición una gran riqueza artística en sus pinturas procedentes de antiguas iglesias y conventos.
-- **224:** Por la importancia de sus colecciones es un claro referente de antiguos maestros valencianos. En 1683, el arquitecto Juan Bautista Pérez, comenzó una construcción que tardaría 60 años en ser finalizada. Su uso original fue colegio de clérigos menores y residencia para misioneros. Aunque durante su trayectoria el edificio tuvo una historia muy variada, sufriendo varias restauraciones, modificaciones y usos: en 1819 fue una academia militar, en 1826 la Casa de la Beneficencia, en 1835 el edificio su usó para almacén de efectos militares y en 1843 se ubicó un hospital militar. Desde el 2017, cumpliendo la función de Museo de Bellas Artes, comenzó a ser también referencia de la dirección que deben tomar los buscadores del tesoro de esta aventura.
+- **224:** Por la importancia de sus colecciones es un claro referente de antiguos maestros valencianos. En 1683, el arquitecto Juan Bautista Pérez comenzó una construcción que tardaría 60 años en ser finalizada. Su uso original fue colegio de clérigos menores y residencia para misioneros. Durante su trayectoria, el edificio tuvo una historia muy variada, sufriendo varias restauraciones, modificaciones y usos: en 1819 fue una academia militar, en 1826 la Casa de la Beneficencia, en 1835 el edificio se usó como almacén de efectos militares y en 1843 se ubicó en él un hospital militar. Desde el 2017, cumpliendo la función de Museo de Bellas Artes, comenzó a ser también referencia de la dirección que deben tomar quienes buscan el tesoro en esta aventura.
 
 ---
 
@@ -410,7 +410,7 @@
 **Párrafos:** 300, 227, 301, 302
 
 - **300:** La Puerta de la Mar fue reconstruida en 1946. Esta, es una réplica de la antigua puerta de entrada a la ciudad que ocupaba este mismo lugar hasta 1868. El punto de acceso fue derribado en 1868 junto con las murallas, El monumento que puede ver hoy en día, es un homenaje a los Caídos durante la Guerra Civil Española entre los años 1936 al 39. El Monumento consta de tres vanos; uno central con arco de medio punto y dos laterales adintelados. En su arco central puede verse una gran cruz de mármol.
-- **227:** Arriba de los vanos laterales encontramos dos relieves, obra dedicadas "Al Valor" y a "La Abnegación".
+- **227:** Arriba de los vanos laterales encontramos dos relieves, dedicados «Al Valor» y a «La Abnegación».
 - **301:** En la parte más alta del cuerpo central que forma el conjunto encontramos un gran escudo de la ciudad de Valencia. Completa la decoración un conjunto de elementos de parafernalia militar en cada esquina.
 - **302:** ¿Recuerda qué animal corona el escudo de Valencia? ¿Es una cabra, un murciélago, un dragón o quizá un león?
 
@@ -611,7 +611,7 @@
 
 - **38:** ¿Ya se encuentra en el punto indicado con el número 27 de su mapa? ¡Bien!
 - **263:** Esta plaza, de planta triangular, recibe el nombre de Plaza del Ayuntamiento desde 1987. Un entorno urbano que ha sufrido diferentes reformas, entre ellas el derribo del Convento de San Francisco en 1891, que permitió un paso directo entre dos barrios comerciales de la ciudad. También en la propia plaza se instauró el mercado de las flores, que desde 1924 hasta nuestros días, ameniza y enriquece la ciudad. En Valencia hay una gran cantidad de fuentes que refrescan el entorno que las rodea. La fuente que podemos ver hoy en día fue construida por Carlos Buigues, e inaugurada en marzo de 1962.
-- **217:** Los edificios que conforman el entorno junto con la actual Plaza del Ayuntamiento están declarados Conjunto Histórico Artístico. A su mano izquierda, en la propia plaza, destaca un edificio de estilo Neoclásico ¿Puede verlo?
+- **217:** Los edificios que conforman el entorno junto con la actual Plaza del Ayuntamiento están declarados Conjunto Histórico-Artístico. A su mano izquierda, en la propia plaza, destaca un edificio de estilo neoclásico. ¿Puede verlo?
 - **40:** En su mapa corresponde al número 28.
 - **334:** El monumento se levanta sobre la antigua Casa de Enseñanza, a la cual se le fueron añadiendo distintas dependencias entre los años 1901 y 1904 sufriendo, además, importantes modificaciones en su exterior. Hoy ocupa una manzana de 6.173 metros cuadrados y tiene fachadas a cuatro calles.
 - **336:** En su fachada principal destaca un gran balcón de piedra realizado entre 1965 y 1967 que se apoya en cuatro columnas.

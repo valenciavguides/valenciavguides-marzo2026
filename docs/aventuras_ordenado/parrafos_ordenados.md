@@ -841,124 +841,124 @@ Sitúese con la fuente a su espalda y la plaza delante para continuar en busca d
 Dejando el Edificio del Ayuntamiento a su espalda, al otro lado de la plaza, emerge un edificio que destaca por su gran torre. Acérquese, si es tan amable, al edificio que corresponde en su mapa al número 13.
 
 **189** (AvFallas)
-Observe su mapa del tesoro. Tal como indica, su Aventura continúa en la otra plaza histórica que mencionamos anteriormente. Para llegar hasta allí, sitúese con el Edificio del Ayuntamiento a su izquierda y vuelva hasta la famosa Calle San Vicente mártir. A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes, se funden en la presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda. El Mercado central corresponde al número 15 en su mapa.
+Observe su mapa del tesoro. Tal como indica, su Aventura continúa en la otra plaza histórica que mencionamos anteriormente. Para llegar hasta allí, sitúese con el Edificio del Ayuntamiento a su izquierda y vuelva hasta la famosa Calle San Vicente Mártir. A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes se funden con el presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda. El Mercado Central corresponde al número 15 en su mapa.
 
 **190** (AvFallas)
-Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Este es un lugar perfecto para obtener unas fotos de su Aventura retomándola desde este mismo punto, una vez lo crea conveniente.
+Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Este es un lugar perfecto para obtener unas fotos de su Aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
 
 **191** (AvFallas)
-La palabra falla deriva del valenciano medieval, pues era la palabra que denominaba a las antorchas que se colocaban en lo alto de las torres de vigilancia, los caminos o para alumbrar una fiesta. Más adelante la palabra Falla se empleó para referirse a las hogueras y al alumbrado que se encendían en vísperas de las fiestas correspondientes.
+La palabra falla deriva del valenciano medieval, pues era la palabra que denominaba a las antorchas que se colocaban en lo alto de las torres de vigilancia, en los caminos o para alumbrar una fiesta. Más adelante, la palabra falla se empleó para referirse a las hogueras y al alumbrado que se encendían en vísperas de las fiestas correspondientes.
 
 **192** (AvFallas)
-A estas alturas es posible que ya haya escuchado alguna de las más de 300 bandas de música que las comisiones falleras contratan para acompañarlas a cualquiera de los actos falleros. La cultura musical está muy arraigada ya que es un elemento muy importante para las fiestas populares. En Fallas no sólo se escuchan bandas, también hay grupos formados por dulzainas y tamboriles, instrumentos de viento y percusión que destacan por encima de las demás bandas.
+A estas alturas es posible que ya haya escuchado alguna de las más de 300 bandas de música que las comisiones falleras contratan para acompañarlas a cualquiera de los actos falleros. La cultura musical está muy arraigada, ya que es un elemento muy importante para las fiestas populares. En Fallas no solo se escuchan bandas: también hay grupos formados por dulzainas y tamboriles, instrumentos de viento y percusión que destacan por encima de las demás bandas.
 
 **193** (AvFallas)
-Las dulzainas y tamboriles, o como nos gusta llamarlo en valenciano Dolçaina i Tabalet, son instrumentos tradicionales que forman parte de la banda sonora de nuestras audioguías.
+Las dulzainas y tamboriles, o, como nos gusta llamarlos en valenciano, Dolçaina i Tabalet, son instrumentos tradicionales que forman parte de la banda sonora de nuestras audioguías.
 
 **194** (AvFallas)
-Al caer la noche también es importante la música, ya que se celebran verbenas con música en vivo y las típicas "discomóviles", que se pueden escuchar en distintos barrios de la ciudad, y están abiertas a todo aquel que quiera disfrutarlas.
+Al caer la noche también es importante la música, ya que se celebran verbenas con música en vivo y las típicas «discomóviles», que se pueden escuchar en distintos barrios de la ciudad, y están abiertas a todo aquel que quiera disfrutarlas.
 
 **195** (AvFallas)
-Y si piensa que es hora de ir a dormir, hágalo después de disfrutar unos buñuelos de calabaza con chocolate mientras observa la curiosa manera que tienen los falleros de despertar al resto de vecinos tirando al suelo unos petardos los cuales explotan al golpear el suelo.
+Y si piensa que es hora de ir a dormir, hágalo después de disfrutar unos buñuelos de calabaza con chocolate mientras observa la curiosa manera que tienen los falleros de despertar al resto de vecinos tirando al suelo unos petardos, los cuales explotan al golpear el suelo.
 
 **196** (AvFallas)
-Hay quien sigue creyendo que los verdaderos inicios de esta celebración (las Fallas) está en los antiguos rituales cuando celebraban el equinoccio de primavera, momento del año en el que el día dura las mismas horas que la noche. El 21 de marzo es una fecha señalada por diversas culturas milenarias como la de un gran poder energético. Fecha que marca el regreso de Perséfone del Hades, es decir, del florecimiento y de la vida. Como tantas otras fiestas paganas, la Iglesia Católica sintiéndose incapaz de erradicarla, la convirtió al cristianismo celebrando el día de San José. Incluso así, durante el s. XIX hubo ocasiones en las que las Fallas estuvieron prohibidas por su carácter satírico dirigido hacia las autoridades del momento.
+Hay quien sigue creyendo que los verdaderos inicios de esta celebración (las Fallas) están en los antiguos rituales con los que se celebraba el equinoccio de primavera, momento del año en el que el día dura las mismas horas que la noche. El 21 de marzo es una fecha señalada por diversas culturas milenarias como la de un gran poder energético. Fecha que marca el regreso de Perséfone del Hades, es decir, del florecimiento y de la vida. Como a tantas otras fiestas paganas, la Iglesia católica, sintiéndose incapaz de erradicarla, la convirtió al cristianismo celebrando el día de San José. Incluso así, durante el s. XIX hubo ocasiones en las que las Fallas estuvieron prohibidas por su carácter satírico dirigido hacia las autoridades del momento.
 
 **197** (AvFallas)
-Sitúese con la puerta de acceso a la Lonja enfrente suyo.
+Sitúese con la puerta de acceso a la Lonja frente a usted.
 
 **198** (Av1, AvFallas)
-Dejando esta plaza a su derecha, el mapa de Tesoro le indica continuar por la calle que tiene ante usted. No pause esta audioguía y observe a su derecha mientras recorre la calle.
+Dejando esta plaza a su derecha, el mapa del tesoro le indica continuar por la calle que tiene ante usted. No pause esta audioguía y observe a su derecha mientras recorre la calle.
 
 **199** (AvFallas)
-Siga su mapa del tesoro, durante el trayecto, a mano derecha, emerge la primera fuente pública de agua potable que hubo en la ciudad. Pulse pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido.
+Siga su mapa del tesoro. Durante el trayecto, a mano derecha, emerge la primera fuente pública de agua potable que hubo en la ciudad. Pulse pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido.
 
 **200** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-¡Hola! ¡Muy buenas! Desde [img], les damos la bienvenida. En primer lugar, queremos agradecerles por elegir esta aventura, en la que se embarcará a través del tiempo, desde la época romana hasta la Valencia del siglo XXI, una ciudad moderna, llena de luz y color. en busca del tesoro es una actividad al aire libre, auto-guiada, interactiva y didáctica, ideal para disfrutar de forma individual o en equipo. También les animamos a descubrir la cultura y gastronomía valenciana a su propio ritmo, simplemente pulsando el botón de pausa.
+¡Hola! ¡Muy buenas! Desde [img], le damos la bienvenida. En primer lugar, queremos agradecerle que haya elegido esta aventura, en la que se embarcará a través del tiempo, desde la época romana hasta la Valencia del siglo XXI, una ciudad moderna, llena de luz y color. En busca del tesoro es una actividad al aire libre, autoguiada, interactiva y didáctica, ideal para disfrutar de forma individual o en equipo. También le animamos a descubrir la cultura y gastronomía valenciana a su propio ritmo, simplemente pulsando el botón de pausa.
 
 **201** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-En busca del tesoro, gracias a sus contenidos accesible en múltiples lenguas, es, además, una excelente herramienta para practicar un idioma que esté aprendiendo, o incluso para sumergirse en uno nuevo.
+En busca del tesoro, gracias a sus contenidos accesibles en múltiples lenguas, es, además, una excelente herramienta para practicar un idioma que esté aprendiendo, o incluso para sumergirse en uno nuevo.
 
 **202** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Bajo nuestro lema "La elección es y será siempre suya", ofrecemos la posibilidad de avanzar al ritmo que prefieran, hacer pausas cuando lo necesiten o incluso convertir la experiencia en una competición amistosa para ver quién completa la aventura primero. Una vez decida que es el momento apropiado, pulsen el botón de Inicio y continúe completando nuestros retos mientras sigue descubriendo la ciudad. Cada pista los llevará a un nuevo destino con nuevas incógnitas que revelarán magníficos tesoros históricos y arquitectónicos de Valencia.
+Bajo nuestro lema «La elección es y será siempre suya», ofrecemos la posibilidad de avanzar al ritmo que prefiera, hacer pausas cuando lo necesite o incluso convertir la experiencia en una competición amistosa para ver quién completa la aventura primero. Una vez decida que es el momento apropiado, pulse el botón de Inicio y continúe completando nuestros retos mientras sigue descubriendo la ciudad. Cada pista le llevará a un nuevo destino con nuevas incógnitas que revelarán magníficos tesoros históricos y arquitectónicos de Valencia.
 
 **203** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Para enriquecer su experiencia incluso más, [img] le incita a entrar en los monumentos visitables como parte de la experiencia de esta Aventura tales como museos, mercados y muchos otros sitios interesantes, algunos gratuitos y otras con un precio simbólico, aunque las entradas a estos últimos no están incluidas con la adquisición de esta aventura.
+Para enriquecer su experiencia incluso más, [img] le incita a entrar en los monumentos visitables como parte de la experiencia de esta Aventura, tales como museos, mercados y muchos otros sitios interesantes, algunos gratuitos y otros con un precio simbólico, aunque las entradas a estos últimos no están incluidas en la adquisición de esta aventura.
 
 **204** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
 Si le parece indicado, nos complacería comenzar esta aventura con una breve introducción a la historia, ubicación y gastronomía valenciana. Esto nos permitirá obtener una visión general del recorrido que nos espera.
 
 **205** (Av1, Av2, Av3, Av4, Av5, AvFallas)
-Recuerde, que el límite de esta aventura son 60 horas desde su comienzo.
+Recuerde que el límite de esta aventura son 60 horas desde su comienzo.
 
 **206** (Av34km)
-Recuerde, que el límite de esta aventura son 150 horas desde su comienzo.
+Recuerde que el límite de esta aventura son 150 horas desde su comienzo.
 
 **207** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Esta Aventura que va a experimentar empezó hace mucho, mucho tiempo. Siglos antes de la llegada de los romanos, el lugar en el que ahora se encuentra Valencia fue ocupado por los íberos. Hablamos del siglo sexto antes de cristo.
+Esta Aventura que va a experimentar empezó hace mucho, mucho tiempo. Siglos antes de la llegada de los romanos, el lugar en el que ahora se encuentra Valencia fue ocupado por los íberos. Hablamos del siglo VI antes de Cristo.
 
 **208** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
 ¡Eso es hace mucho tiempo si piensa en ello!
 
 **209** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Varios siglos después, desde el año 138 antes de cristo, y a lo largo de su historia fue intensamente romanizada, recibiendo el nombre de "Valentia". Sin embargo, la posterior influencia musulmana fue incluso mayor, concretamente, desde el año 711 al 1238 después de nuestra era. Lo que hace un total de unos 500 años.
+Varios siglos después, desde el año 138 antes de Cristo y a lo largo de su historia, fue intensamente romanizada y recibió el nombre de «Valentia». Sin embargo, la posterior influencia musulmana fue incluso mayor, concretamente, del año 711 al 1238 de nuestra era, lo que hace un total de unos 500 años.
 
 **210** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Tal fue la influencia que la población era fundamentalmente musulmana. Recibiendo Valencia, durante este tiempo el nombre de "Balansiya".
+Tal fue la influencia que la población era fundamentalmente musulmana. Durante este tiempo, Valencia recibió el nombre de «Balansiya».
 
 **211** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-No fue hasta 1238 cuando el Rey Jaime primero de Aragón reconquistó Valencia, cristianizando la ciudad y convirtiéndola en un reino independiente del reino de Aragón. Al Reino de Valencia le fueron entregados "Los Fueros" dotando al reino de una identidad política y jurídica propia.
+No fue hasta 1238 cuando el rey Jaime primero de Aragón reconquistó Valencia, cristianizando la ciudad y convirtiéndola en un reino independiente del reino de Aragón. Al Reino de Valencia le fueron entregados «los Fueros», que dotaron al reino de una identidad política y jurídica propia.
 
 **212** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-El fin de la autonomía de la región llegó con Felipe quinto en el s. XVIII. En la Guerra de Sucesión el pueblo valenciano apoyó a su enemigo el archiduque Carlos. Felipe quinto tras ganar la guerra, abolió los Fueros y unió Valencia al gobierno nacional. En 1982, Valencia fue nombrada Capital de la Comunidad Valenciana.
+El fin de la autonomía de la región llegó con Felipe quinto en el s. XVIII. En la Guerra de Sucesión, el pueblo valenciano apoyó a su enemigo, el archiduque Carlos. Felipe quinto, tras ganar la guerra, abolió los Fueros y unió Valencia al gobierno nacional. En 1982, Valencia fue nombrada capital de la Comunidad Valenciana.
 
 **213** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Valencia, la capital del Turia, es actualmente la tercera ciudad más poblada de España. Está situada al este de la Península Ibérica, a orillas del Rio Turia y bañada por el Mar Mediterráneo, el cual, dota a la región de un clima templado con inviernos suaves y unos 340 días de sol al año.
+Valencia, la capital del Turia, es actualmente la tercera ciudad más poblada de España. Está situada al este de la Península Ibérica, a orillas del río Turia y bañada por el mar Mediterráneo, el cual dota a la región de un clima templado con inviernos suaves y unos 340 días de sol al año.
 
 **214** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
 ¿Qué hay en los alrededores de la ciudad?
 
 **215** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Desde Valencia parten una gran variedad de sendas acondicionadas para los amantes del ciclismo y la naturaleza. A unos diez kilómetros al sur de la ciudad se encuentra el parque natural de la Albufera de Valencia. La Albufera es uno de los humedales más grandes de España con una superficie de 2100 hectáreas, a las que hay que añadirle 14.000 hectáreas de marjal dedicadas al cultivo de arroz, que es el principal cultivo de la ciudad, junto con la chufa, la naranja, el níspero y el kaki.
+Desde Valencia parten una gran variedad de sendas acondicionadas para los amantes del ciclismo y la naturaleza. A unos diez kilómetros al sur de la ciudad se encuentra el parque natural de la Albufera de Valencia. La Albufera es uno de los humedales más grandes de España, con una superficie de 2100 hectáreas, a las que hay que añadir 14.000 hectáreas de marjal dedicadas al cultivo de arroz, que es el principal cultivo de la ciudad, junto con la chufa, la naranja, el níspero y el kaki.
 
 **216** (AvFallas)
-El siguiente punto de interés es la Puerta Barroca de la Catedral, también llamada Puerta de los hierros, es la puerta que puede ver a mano derecha de la Torre del Miguelete. Hoy en día la puerta principal de la Catedral de Valencia.
+El siguiente punto de interés es la puerta barroca de la Catedral, también llamada Puerta de los Hierros, que puede ver a mano derecha de la Torre del Miguelete. Hoy en día es la puerta principal de la Catedral de Valencia.
 
 **217** (Av34km)
-Los edificios que conforman el entorno junto con la actual Plaza del Ayuntamiento están declarados Conjunto Histórico Artístico. A su mano izquierda, en la propia plaza, destaca un edificio de estilo Neoclásico ¿Puede verlo?
+Los edificios que conforman el entorno junto con la actual Plaza del Ayuntamiento están declarados Conjunto Histórico-Artístico. A su mano izquierda, en la propia plaza, destaca un edificio de estilo neoclásico. ¿Puede verlo?
 
 **218** (Av34km)
 En su mapa corresponde al número 60.
 
 **219** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Como puede suponer, la gastronomía valenciana se enmarca dentro de la dieta mediterránea. Sin embargo, lo que caracteriza la cocina valenciana es el uso del arroz y su plato estrella mundialmente conocido, la Paella.
+Como puede suponer, la gastronomía valenciana se enmarca dentro de la dieta mediterránea. Sin embargo, lo que caracteriza la cocina valenciana es el uso del arroz y su plato estrella mundialmente conocido, la paella.
 
 **220** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-También son excepcionales su guiso de anguila, el all-i-pebre y el riquísimo ajoaceite pronunciado all-i-oli.
+También son excepcionales su guiso de anguila, el all-i-pebre, y el riquísimo ajoaceite, conocido como all-i-oli.
 
 **221** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Entre la repostería local destaca el turrón, dulce navideño por excelencia, el arnadí de calabaza y la famosa Horchata de Chufa que granizada o líquida y acompañada de sus inseparables "Fartons", harán las delicias de las tardes de verano.
+Entre la repostería local destaca el turrón, dulce navideño por excelencia, el arnadí de calabaza y la famosa Horchata de Chufa, que, granizada o líquida y acompañada de sus inseparables «Fartons», hará las delicias de las tardes de verano.
 
 **222** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Ahora que ya conoce un poco sobre la historia y la gastronomía de nuestra tierra, es momento de comenzar su aventura. ¡Disfrútela! Su aventura comienza en la Calle de los Serranos. Recuerde que, para avanzar en el recorrido, deberá pausar en cada punto de interés, observar el lugar indicado o completar su reto, y luego continuar hacia el próximo destino sugerido y así consecutivamente. ¿Todo listo para comenzar? ¡Allá vamos, buena suerte! Desde la Calle de los Serranos, dirija su atención al final de la vía y visualice las torres que en su mapa queda indicado con el número 1.
+Ahora que ya conoce un poco sobre la historia y la gastronomía de nuestra tierra, es momento de comenzar su aventura. ¡Disfrútela! Su aventura comienza en la Calle de los Serranos. Recuerde que, para avanzar en el recorrido, deberá hacer una pausa en cada punto de interés, observar el lugar indicado o completar su reto, y luego continuar hacia el próximo destino sugerido y así sucesivamente. ¿Todo listo para comenzar? ¡Allá vamos, buena suerte! Desde la Calle de los Serranos, dirija su atención al final de la vía y visualice las torres, que en su mapa quedan indicadas con el número 1.
 
 **223** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico Valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día sólo quedan 2. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres hoy en día visitables, se las consideraban (y aún se las consideran) la entrada principal de la ciudad.
+¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día solo quedan dos. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres, hoy en día visitables, se las consideraba (y aún se las considera) la entrada principal de la ciudad.
 
 **224** (Av3, Av5, Av34km)
-Por la importancia de sus colecciones es un claro referente de antiguos maestros valencianos. En 1683, el arquitecto Juan Bautista Pérez, comenzó una construcción que tardaría 60 años en ser finalizada. Su uso original fue colegio de clérigos menores y residencia para misioneros. Aunque durante su trayectoria el edificio tuvo una historia muy variada, sufriendo varias restauraciones, modificaciones y usos: en 1819 fue una academia militar, en 1826 la Casa de la Beneficencia, en 1835 el edificio su usó para almacén de efectos militares y en 1843 se ubicó un hospital militar. Desde el 2017, cumpliendo la función de Museo de Bellas Artes, comenzó a ser también referencia de la dirección que deben tomar los buscadores del tesoro de esta aventura.
+Por la importancia de sus colecciones es un claro referente de antiguos maestros valencianos. En 1683, el arquitecto Juan Bautista Pérez comenzó una construcción que tardaría 60 años en ser finalizada. Su uso original fue colegio de clérigos menores y residencia para misioneros. Durante su trayectoria, el edificio tuvo una historia muy variada, sufriendo varias restauraciones, modificaciones y usos: en 1819 fue una academia militar, en 1826 la Casa de la Beneficencia, en 1835 el edificio se usó como almacén de efectos militares y en 1843 se ubicó en él un hospital militar. Desde el 2017, cumpliendo la función de Museo de Bellas Artes, comenzó a ser también referencia de la dirección que deben tomar quienes buscan el tesoro en esta aventura.
 
 **225** (Av3, Av5, Av34km)
 Siga hasta el siguiente puente, el Puente de las Flores.
 
 **226** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audio guiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. [img] también le propone retos para resolver, en ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos, este es facilito.
+Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. [img] también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
 
 **227** (Av34km)
-Arriba de los vanos laterales encontramos dos relieves, obra dedicadas "Al Valor" y a "La Abnegación".
+Arriba de los vanos laterales encontramos dos relieves, dedicados «Al Valor» y a «La Abnegación».
 
 **228** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-¿Sabría decirme cómo se llaman estas Torres?
+¿Sabría decirme cómo se llaman estas torres?
 
 **229** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
 ¿Lo ha adivinado? ¡Bravo acaba de adivinar su primer reto, a por el siguiente!
