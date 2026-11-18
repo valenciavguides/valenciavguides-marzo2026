@@ -294,7 +294,7 @@
 **Párrafos:** 702, 346, 143
 
 - **702:** ¿Ya se encuentra en el punto indicado con el número 11 en su mapa? ¡Bien! ¡Continuemos en busca del tesoro!
-- **346:** Si viene en horario de visita, , be le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de Vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa, haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que el es momento, simplemente pulsando play.
+- **346:** Si viene en horario de visita, le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata, nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa: haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que es el momento, simplemente pulsando play.
 - **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
 
 ---
@@ -344,7 +344,7 @@
 **Párrafos:** 476, 355, 464
 
 - **476:** Dirija su atención, desde afuera, ligeramente a la derecha de la basílica.
-- **355:** Admire la Catedral de arriba abajo y podrá contemplar tres galerías superpuestas formadas por vanos con arcos de medio punto. Realizadas en 1566 con un estilo Renacentista; se trata de una tribuna-mirador conocida como "Obra Nueva" destinada a la contemplación de procesiones y actos públicos desde la propia Catedral.
+- **355:** Admire la Catedral de arriba abajo y podrá contemplar tres galerías superpuestas formadas por vanos con arcos de medio punto. Realizadas en 1566 en estilo renacentista, se trata de una tribuna-mirador conocida como «Obra Nueva», destinada a la contemplación de procesiones y actos públicos desde la propia Catedral.
 - **464:** En el centro del monumento sobresale el Cimborrio de estilo gótico. Desde el s. XV se eleva a una altura de 40 metros dejando paso a la luz natural e iluminando la catedral. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, Octogonal o Cuadrangular?
 
 ---

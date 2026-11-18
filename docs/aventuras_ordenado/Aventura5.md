@@ -297,7 +297,7 @@
 
 **Párrafos:** 339
 
-- **339:** Las antiguas leyendas cuentan que en los tiempos en que Valencia era una ciudad árabe, se creía que si los murciélagos volaban sobre la ciudad, esta, seguiría siempre siendo de su propiedad. En 1238, año de la Reconquista, fue precisamente un murciélago el que cambió el curso religioso de la ciudad. Un curso que perdura hasta nuestros días. Durante el asedio a la antigua "Balansiya", mientras el ejército del Rey Jaime Primero dormía, un grupo enemigo se infiltró en el campamento con la intención de matar al rey. La buena fortuna quiso que un murciélago que volaba por los alrededores, colisionara contra un tambor y despertara a las tropas con el estruendo, acto que evitaría la incursión y lograría la toma de la ciudad. Tras ese "milagro" el rey rinde homenaje al animal y lo simboliza en lo alto del escudo. Lo cierto es que los murciélagos siempre han sido de gran ayuda, como las golondrinas o los vencejos, para comer mosquitos y otros insectos voladores, preservando así el bienestar de los ciudadanos.
+- **339:** Las antiguas leyendas cuentan que en los tiempos en que Valencia era una ciudad árabe, se creía que, si los murciélagos volaban sobre la ciudad, esta seguiría siempre siendo de su propiedad. En 1238, año de la Reconquista, fue precisamente un murciélago el que cambió el curso religioso de la ciudad. Un curso que perdura hasta nuestros días. Durante el asedio a la antigua «Balansiya», mientras el ejército del rey Jaime primero dormía, un grupo enemigo se infiltró en el campamento con la intención de matar al rey. La buena fortuna quiso que un murciélago que volaba por los alrededores colisionara contra un tambor y despertara a las tropas con el estruendo, acto que evitaría la incursión y lograría la toma de la ciudad. Tras ese «milagro», el rey rinde homenaje al animal y lo simboliza en lo alto del escudo. Lo cierto es que los murciélagos siempre han sido de gran ayuda, como las golondrinas o los vencejos, para comer mosquitos y otros insectos voladores, preservando así el bienestar de los ciudadanos.
 
 ---
 
@@ -512,9 +512,9 @@
 - **701:** ¿Ya se encuentra enfrente del Mercado Central? ¿Sí? ¡Bien! ¿Continuamos?
 - **22-B:** En su mapa corresponde al número 15.
 - **361:** ¡Imagine que está en una época pasada!
-- **362:** Este monumento dedicado al comercio fue edificado en el lugar que ocupaba el mercado al aire libre que existía desde 1839, llamándose ya desde aquellos tiempos, el Mercado Central, que a su vez se alzó sobre el antiguo mercado o zoco musulmán ubicado fuera de sus murallas. El Mercado Central que podemos ver hoy en día e inaugurado en 1928 está ubicado en un edificio de estilo modernista, en el cual: la cerámica, el hierro, la piedra, y las amplias vidrieras y cúpulas que adornan interior y exterior. Mirando la totalidad del edificio, destaca en una de sus cúpulas una veleta con forma de cotorra.
-- **363:** Cuenta la leyenda que hace alusión a los chismes o cotilleos que siempre han sido habituales en los mercados y por ello se la apoda "la Cotorra del Mercado".
-- **364:** Siendo un edificio de estilo moderno, el Mercado, se integra perfectamente con los otros dos monumentos importantes de la plaza: la Iglesia de San Juan del Mercado y la Lonja, ambos puntos icónicos de la Valencia del s. XV. Busque la vidriera con los colores de la Señera valenciana en la fachada del edificio. ¿Sabría determinar qué forma tiene? ¿Cuadrangular, Redonda o Triangular?
+- **362:** Este monumento dedicado al comercio fue edificado en el lugar que ocupaba el mercado al aire libre que existía desde 1839 y que ya desde aquellos tiempos se llamaba Mercado Central. Este, a su vez, se alzó sobre el antiguo mercado o zoco musulmán ubicado fuera de sus murallas. El Mercado Central que podemos ver hoy en día, inaugurado en 1928, está ubicado en un edificio de estilo modernista en el que destacan la cerámica, el hierro, la piedra y las amplias vidrieras y cúpulas que adornan su interior y su exterior. Mirando la totalidad del edificio, destaca en una de sus cúpulas una veleta con forma de cotorra.
+- **363:** Cuenta la leyenda que hace alusión a los chismes o cotilleos que siempre han sido habituales en los mercados, y por ello se la apoda «la Cotorra del Mercado».
+- **364:** Aun siendo un edificio de estilo moderno, el Mercado se integra perfectamente con los otros dos monumentos importantes de la plaza: la Iglesia de San Juan del Mercado y la Lonja, ambos puntos icónicos de la Valencia del s. XV. Busque la vidriera con los colores de la Señera valenciana en la fachada del edificio. ¿Sabría determinar qué forma tiene? ¿Cuadrangular, redonda o triangular?
 
 ---
 
@@ -544,9 +544,9 @@
 
 **Párrafos:** 372, 373, 374
 
-- **372:** Desde su posición se distinguen cuatro partes, que son: A la derecha la Sala de Contratación o Salón Columnario donde se llevaban a cabo las transacciones.
-- **373:** En el centro la Torre de tres cuerpos empleados para capilla (el piso bajo) y para prisión (los dos pisos superiores) en la cual eran retenidos los ladrones y mercaderes y comerciantes poco honrados hasta que venían las autoridades a hacerse cargo de ellos.
-- **374:** A su izquierda la Sala del Consulado del Mar (1498-1548) construida a posteriori con el fin de que se ocupara y juzgara los asuntos marítimos y mercantiles, siendo este el primer tribunal mercantil que se fundó en España.
+- **372:** Desde su posición se distinguen cuatro partes. A la derecha, la Sala de Contratación o Salón Columnario, donde se llevaban a cabo las transacciones.
+- **373:** En el centro, la torre de tres cuerpos empleados para capilla (el piso bajo) y para prisión (los dos pisos superiores), en la cual eran retenidos los ladrones, mercaderes y comerciantes poco honrados hasta que venían las autoridades a hacerse cargo de ellos.
+- **374:** A su izquierda, la Sala del Consulado del Mar (1498-1548), construida a posteriori con el fin de que se ocupara de los asuntos marítimos y mercantiles y los juzgara, siendo este el primer tribunal mercantil que se fundó en España.
 
 ---
 
@@ -556,7 +556,7 @@
 
 **Párrafos:** 375, 376, 377, 378, 379
 
-- **375:** Le proponemos, desde este punto, hacer juntos una visita en el tiempo a la Lonja de Valencia a través de sus esculturas. Esta actividad, consiste en percatarse de la expresividad y originalidad de sus pórticos y gárgolas talladas por los picapedreros del s. XV:
+- **375:** Le proponemos, desde este punto, hacer juntos una visita en el tiempo a la Lonja de Valencia a través de sus esculturas. Esta actividad consiste en percatarse de la expresividad y originalidad de sus pórticos y gárgolas talladas por los picapedreros del s. XV:
 - **376:** La imagen de unos ángeles sosteniendo un escudo, en uno de los ángulos exteriores del monumento, señal heráldica y celestial muy lejana de las demás figuras, es probablemente, lo más inocente que hallará en los muros de la Lonja de la Seda.
 - **377:** Sitúese ante el que fuera el pórtico principal de entrada, llamada la Puerta de los Pecados queda a la derecha de la fachada que tiene ante usted ahora mismo. Requiere que le preste una atención especial y sepa leer "entre líneas" sus numerosos mensajes sobre la oscuridad del pecado y por tanto del mal. En esta portada es fácil hallar cientos de figuras demoníacas; monstruos, criaturas devoradas por el mal, hechizos, humanos asustados por la lujuria y los pecados capitales, evidencias del erotismo con un marcado acento perverso y lascivo; por tanto, escenas que nos llevan al oscurantismo predominante en esta construcción civil.
 - **378:** En el s. XV, muchos comerciantes, así como la mayoría de los ciudadanos de clase baja no sabían leer ni escribir; de modo que interpretaban las figuras como guía para prevenir el pecado. No hay que olvidar que, en la Capital del Turia, se situaba uno de los mayores prostíbulos de toda Europa. Por eso, en señal de protección, Coronan la puerta la Virgen con el niño.

@@ -615,8 +615,8 @@
 - **40:** En su mapa corresponde al número 28.
 - **334:** El monumento se levanta sobre la antigua Casa de Enseñanza, a la cual se le fueron añadiendo distintas dependencias entre los años 1901 y 1904, y sufrió, además, importantes modificaciones en su exterior. Hoy ocupa una manzana de 6.173 metros cuadrados y tiene fachadas a cuatro calles.
 - **336:** En su fachada principal destaca un gran balcón de piedra realizado entre 1965 y 1967 que se apoya en cuatro columnas.
-- **337:** Por encima de este balcón, sobre la cornisa de la torre central, destaca el escudo municipal sostenido por dos figuras femeninas desnudas: una lleva una paleta de pintor en su mano, alegoría a "Las Artes" y la otra un libro, figura alegórica a "Las Letras".
-- **338:** ¿Recuerda qué animal corona el escudo municipal? ¿Es un dragón, un murciélago o un caballo? ¿puede verlo?
+- **337:** Por encima de este balcón, sobre la cornisa de la torre central, destaca el escudo municipal sostenido por dos figuras femeninas desnudas: una lleva una paleta de pintor en su mano, alegoría de «Las Artes», y la otra, un libro, figura alegórica de «Las Letras».
+- **338:** ¿Recuerda qué animal corona el escudo municipal? ¿Es un dragón, un murciélago o un caballo? ¿Puede verlo?
 
 ---
 
@@ -626,9 +626,9 @@
 
 **Párrafos:** 339, 340, 341, 113
 
-- **339:** Las antiguas leyendas cuentan que en los tiempos en que Valencia era una ciudad árabe, se creía que si los murciélagos volaban sobre la ciudad, esta, seguiría siempre siendo de su propiedad. En 1238, año de la Reconquista, fue precisamente un murciélago el que cambió el curso religioso de la ciudad. Un curso que perdura hasta nuestros días. Durante el asedio a la antigua "Balansiya", mientras el ejército del Rey Jaime Primero dormía, un grupo enemigo se infiltró en el campamento con la intención de matar al rey. La buena fortuna quiso que un murciélago que volaba por los alrededores, colisionara contra un tambor y despertara a las tropas con el estruendo, acto que evitaría la incursión y lograría la toma de la ciudad. Tras ese "milagro" el rey rinde homenaje al animal y lo simboliza en lo alto del escudo. Lo cierto es que los murciélagos siempre han sido de gran ayuda, como las golondrinas o los vencejos, para comer mosquitos y otros insectos voladores, preservando así el bienestar de los ciudadanos.
-- **340:** Dirija su atención, en la gran puerta adintelada que permite el acceso al edificio. Acérquese, si es tan amable, a la puerta principal.
-- **341:** Una vez dentro, lo primero que llama la atención es la gran escalera de mármol que da acceso al piso superior. Durante la guerra civil, de 1936 al 39, esta escalera fue parcialmente destruida, tiempo después se reconstruyó con el diseño original de 1924. El ayuntamiento de Valencia alberga en su interior dos salas importantes: el salón de cristal inaugurado en 1929, una gran sala con iluminación natural a través de vidrieras de colores. También, desde 1927 el Museo Histórico Municipal con piezas especialmente emblemáticas tales como la llave árabe que abría la puerta principal de la ciudad, la espada y el escudo del rey Jaime primero, y el "Penó de la Conquesta", bandera que fue izada en la torre de Ali Bufat de la puerta de Bab al-Sakhar el 28 de septiembre de 1238, la cual marcaba la rendición de la ciudad musulmana de Balansiya a los cristianos del rey Jaime primero.
+- **339:** Las antiguas leyendas cuentan que en los tiempos en que Valencia era una ciudad árabe, se creía que, si los murciélagos volaban sobre la ciudad, esta seguiría siempre siendo de su propiedad. En 1238, año de la Reconquista, fue precisamente un murciélago el que cambió el curso religioso de la ciudad. Un curso que perdura hasta nuestros días. Durante el asedio a la antigua «Balansiya», mientras el ejército del rey Jaime primero dormía, un grupo enemigo se infiltró en el campamento con la intención de matar al rey. La buena fortuna quiso que un murciélago que volaba por los alrededores colisionara contra un tambor y despertara a las tropas con el estruendo, acto que evitaría la incursión y lograría la toma de la ciudad. Tras ese «milagro», el rey rinde homenaje al animal y lo simboliza en lo alto del escudo. Lo cierto es que los murciélagos siempre han sido de gran ayuda, como las golondrinas o los vencejos, para comer mosquitos y otros insectos voladores, preservando así el bienestar de los ciudadanos.
+- **340:** Dirija su atención a la gran puerta adintelada que permite el acceso al edificio. Acérquese, si es tan amable, a la puerta principal.
+- **341:** Una vez dentro, lo primero que llama la atención es la gran escalera de mármol que da acceso al piso superior. Durante la Guerra Civil, de 1936 a 1939, esta escalera fue parcialmente destruida; tiempo después se reconstruyó con el diseño original de 1924. El Ayuntamiento de Valencia alberga en su interior dos salas importantes: el Salón de Cristal, inaugurado en 1929, una gran sala con iluminación natural a través de vidrieras de colores. También, desde 1927, el Museo Histórico Municipal, con piezas especialmente emblemáticas, tales como la llave árabe que abría la puerta principal de la ciudad, la espada y el escudo del rey Jaime primero, y el «Penó de la Conquesta», bandera que fue izada en la torre de Ali Bufat de la puerta de Bab al-Sakhar el 28 de septiembre de 1238, la cual marcaba la rendición de la ciudad musulmana de Balansiya a los cristianos del rey Jaime primero.
 - **113:** Desde el punto 17 de su mapa se puede entrever uno de los puntos más icónicos de Valencia.
 
 ---
@@ -650,8 +650,8 @@
 
 **Párrafos:** 343, 344
 
-- **343:** El Palacio de Comunicaciones, conocido también como el edificio de Correos, es desde 1922 el ente encargado de enviar, recibir, ordenar, manejar, transmitir o entregar el correo, entre otras muchas funciones. Sobre el tejado sobresale una torre de 30 metros de altura rematada con una bola del mundo. Esta torre se colocó en 2014 y es una réplica exacta de la antigua torre de telecomunicaciones que se ubicaba en el mismo lugar. Por el interior de esta torre corre una escalera de caracol que permite la subida al mirador. Por debajo de esta torre, en el cuerpo central dos grupos de seres alados portan mensajes postales y telegráficos uno de los grupos sobre una locomotora y el otro grupo sobre un barco (alegoría a la protección de los mensajeros por tierra y mar).
-- **344:** Sobre la entrada principal, en un arco de medio punto, figuras alegóricas representan a los cinco continentes. ¿Qué porta la figura central? ¿Una Corona, Una Espada o quizá Una Antorcha?
+- **343:** El Palacio de Comunicaciones, conocido también como el edificio de Correos, es desde 1922 el ente encargado de enviar, recibir, ordenar, manejar, transmitir o entregar el correo, entre otras muchas funciones. Sobre el tejado sobresale una torre de 30 metros de altura rematada con una bola del mundo. Esta torre se colocó en 2014 y es una réplica exacta de la antigua torre de telecomunicaciones que se ubicaba en el mismo lugar. Por el interior de esta torre corre una escalera de caracol que permite la subida al mirador. Por debajo de esta torre, en el cuerpo central, dos grupos de seres alados portan mensajes postales y telegráficos: uno de los grupos sobre una locomotora y el otro sobre un barco (alegoría de la protección de los mensajeros por tierra y mar).
+- **344:** Sobre la entrada principal, en un arco de medio punto, figuras alegóricas representan a los cinco continentes. ¿Qué porta la figura central? ¿Una corona, una espada o quizá una antorcha?
 
 ---
 
@@ -672,8 +672,8 @@
 
 **Párrafos:** 345, 347, 348, 42
 
-- **345:** Mirando la fachada de correos diríjase a su mano izquierda, como indica su mapa, hasta la Calle de las Barcas, que es la segunda calle a su mano derecha. le recomienda llegar al siguiente punto de interés a pie, recuerde que debe respetar la normativa vial que, en este caso, el peatón tiene preferencia. No pause esta audio guía y diríjase al punto indicado, gracias. ¡Ánimo son sólo unos cuantos metros! Recuerde, mire el edificio, gire a su izquierda y tome la segunda calle a su derecha.
-- **347:** La Calle de las Barcas, recibe éste nombre porque en esta calle había una sucesión de talleres donde se fabricaban estos pequeños navíos que posteriormente eran trasladados al barrio de pescadores. En su día se llenó de cafetines y tabernas, donde la prostitución y el juego alarmaba a la población. Con el ensanche de la Plaza del Ayuntamiento en 1891, se instalaron en la zona edificios emblemáticos como los que verá a continuación.
+- **345:** Mirando la fachada de Correos, diríjase a su mano izquierda, como indica su mapa, hasta la Calle de las Barcas, que es la segunda calle a su mano derecha. le recomienda llegar al siguiente punto de interés a pie. Recuerde que debe respetar la normativa vial; en este caso, el peatón tiene preferencia. No pause esta audioguía y diríjase al punto indicado, gracias. ¡Ánimo, son solo unos cuantos metros! Recuerde: mire el edificio, gire a su izquierda y tome la segunda calle a su derecha.
+- **347:** La Calle de las Barcas recibe este nombre porque en esta calle había una sucesión de talleres donde se fabricaban estos pequeños navíos que posteriormente eran trasladados al barrio de pescadores. En su día se llenó de cafetines y tabernas, donde la prostitución y el juego alarmaban a la población. Con el ensanche de la Plaza del Ayuntamiento en 1891, se instalaron en la zona edificios emblemáticos como los que verá a continuación.
 - **348:** Continúe hasta el final de la calle, donde podrá ver la antigua sede central del Banco de Valencia.
 - **42:** En su mapa corresponde al número 30.
 
@@ -685,8 +685,8 @@
 
 **Párrafos:** 349, 350
 
-- **349:** A pesar de tener un corte clásico con una composición de chaflán, el edificio incluye elementos típicos valencianos como es su cerámica con motivos florales en el ático y sus esbeltos miradores hacia las calles laterales. La base del edificio, de dos plantas de altura se define mediante la combinación de mármoles de dos colores y una serie de columnas clásicas que sujeta el enrejado e incluye elementos dorados, ofreciendo la imagen de protección buscada por el Banco. La antigua sede central del Banco de Valencia es un tesoro arquitectónico esencial en esta aventura.
-- **350:** ¿Cuantas plantas tiene el edificio?
+- **349:** A pesar de tener un corte clásico con una composición de chaflán, el edificio incluye elementos típicos valencianos como es su cerámica con motivos florales en el ático y sus esbeltos miradores hacia las calles laterales. La base del edificio, de dos plantas de altura, se define mediante la combinación de mármoles de dos colores y una serie de columnas clásicas que sujetan el enrejado e incluye elementos dorados, ofreciendo la imagen de protección buscada por el Banco. La antigua sede central del Banco de Valencia es un tesoro arquitectónico esencial en esta aventura.
+- **350:** ¿Cuántas plantas tiene el edificio?
 
 ---
 
@@ -696,11 +696,11 @@
 
 **Párrafos:** 351, 43, 352, 353, 354
 
-- **351:** Admirando esta fachada, continúe con su aventura tal como indica su mapa, en la calle que se abre a su izquierda hasta el siguiente punto de interés. No pause esta audioguía y diríjase al lugar recomendado. Recuerde respetar la normativa vial. Gracias.
+- **351:** Admirando esta fachada, continúe con su aventura, tal como indica su mapa, por la calle que se abre a su izquierda hasta el siguiente punto de interés. No pause esta audioguía y diríjase al lugar recomendado. Recuerde respetar la normativa vial. Gracias.
 - **43:** El Palacio del Marqués de Dos Aguas corresponde en su mapa al número 31.
-- **352:** En el camino, entre la modernidad de los edificios, destaca una de las diez parroquias fundacionales de la ciudad. Como curiosidad aportaremos que la Iglesia de San Juan de la Cruz quedó en un estado lamentable durante la Guerra Civil Española ocurrida entre 1936 a 1939. El templo fue saqueado destruyendo, al paso de los saqueadores, sus obras de arte y su retablo. Los ocupantes también aprovecharon el espacio como almacén de balística pesada.
-- **353:** Una vez llegue a la iglesia centre su atención, si es tan amable, en las columnas de estilo Salomónico de la puerta adintelada. Porque ofreceremos más información a lo largo de esta Aventura, y este es un lugar para verlas con detalle. Pause esta audioguía si lo cree conveniente.
-- **354:** ¿Ya ha llegado al punto de interés? ¿Todavía no? Esperamos que esta breve historia le amenice el viaje. Cabe destacar que el en año 1496 el Marqués de Rabassa de Perellós adquirió el título Barón de Dos Aguas por una cuantiosa suma, siendo la Baronía elevada Marquesado en 1699. Durante tres siglos la familia Rabassa de Perellós ocuparon altos cargos en la gobernación política, mientras acumulaban dotes y herencias por medio de enlaces matrimoniales. Este edificio ha sufrido, durante su transición, ostentosas modificaciones como muestra de poder y linaje. Hoy en día alberga el Museo Nacional de Cerámica. Por favor, sitúese frente a la Puerta principal de entrada que queda a la vuelta de la esquina.
+- **352:** En el camino, entre la modernidad de los edificios, destaca una de las diez parroquias fundacionales de la ciudad. Como curiosidad aportaremos que la Iglesia de San Juan de la Cruz quedó en un estado lamentable durante la Guerra Civil española, ocurrida entre 1936 y 1939. El templo fue saqueado, y sus obras de arte y su retablo fueron destruidos al paso de los saqueadores. Los ocupantes también aprovecharon el espacio como almacén de balística pesada.
+- **353:** Una vez llegue a la iglesia, centre su atención, si es tan amable, en las columnas de estilo salomónico de la puerta adintelada: ofreceremos más información a lo largo de esta Aventura, y este es un lugar para verlas con detalle. Pause esta audioguía si lo cree conveniente.
+- **354:** ¿Ya ha llegado al punto de interés? ¿Todavía no? Esperamos que esta breve historia le amenice el viaje. Cabe destacar que en el año 1496 el Marqués de Rabassa de Perellós adquirió el título de barón de Dos Aguas por una cuantiosa suma, y la baronía fue elevada a marquesado en 1699. Durante tres siglos la familia Rabassa de Perellós ocupó altos cargos en la gobernación política, mientras acumulaban dotes y herencias por medio de enlaces matrimoniales. Este edificio ha sufrido, durante su transición, ostentosas modificaciones como muestra de poder y linaje. Hoy en día alberga el Museo Nacional de Cerámica. Por favor, sitúese frente a la puerta principal de entrada, que queda a la vuelta de la esquina.
 
 ---
 
@@ -710,8 +710,8 @@
 
 **Párrafos:** 356, 357
 
-- **356:** La composición de esta portada data del s. XVIII. En ella observamos una imagen de la Virgen del Rosario de la que descienden dos caudales de agua junto a dos atalantes que representan los dos ríos más caudalosos de Valencia, el Turia y el Júcar haciendo clara referencia al nombre del marquesado. A los pies de la Virgen podemos observar dos matronas arrodilladas, una con una cornucopia de la que se derraman frutos (Alegoría de agricultura y prosperidad) y otra con una vasija a sus pies repleta de monedas (Alegoría de justicia y magnanimidad). Es en el s. XIX, cuando el heredero de los marqueses realiza una segunda y espectacular reforma basada principalmente en la decoración del interior. Aunque también modifica el exterior del Palacio combinando el estilo rococó con motivos chinescos y afrancesados de la época como son: el uso de rejas en ventanas y balcones o las enormes armaduras que sobresalen de la fachada, dándole su aspecto actual.
-- **357:** En su interior aún podemos observar carrozas del s. XVIII así como los salones decimonónicos, mientras que la segunda planta alberga el museo de cerámica. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este complejo histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente.
+- **356:** La composición de esta portada data del s. XVIII. En ella observamos una imagen de la Virgen del Rosario de la que descienden dos caudales de agua junto a dos atlantes que representan los dos ríos más caudalosos de Valencia, el Turia y el Júcar, haciendo clara referencia al nombre del marquesado. A los pies de la Virgen podemos observar dos matronas arrodilladas, una con una cornucopia de la que se derraman frutos (alegoría de agricultura y prosperidad) y otra con una vasija a sus pies repleta de monedas (alegoría de justicia y magnanimidad). Es en el s. XIX cuando el heredero de los marqueses realiza una segunda y espectacular reforma basada principalmente en la decoración del interior. También modifica el exterior del palacio, combinando el estilo rococó con motivos chinescos y afrancesados de la época, como el uso de rejas en ventanas y balcones o las enormes armaduras que sobresalen de la fachada, dándole su aspecto actual.
+- **357:** En su interior aún podemos observar carrozas del s. XVIII así como los salones decimonónicos, mientras que la segunda planta alberga el Museo de Cerámica. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este complejo histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente.
 
 ---
 
@@ -721,9 +721,9 @@
 
 **Párrafos:** 358, 359, 360, 44
 
-- **358:** Sitúese con la fachada principal del Palacio a su mano izquierda y continúe hasta el final de la calle. Llegará de nuevo a la famosa calle San Vicente Mártir. El trazado de esta vía se mantiene imperturbable desde el siglo cuatro después de cristo. La calle San Vicente Mártir es hoy en día una de las vías más largas de la ciudad. En Esta calle dedicada al Santo Patrón de Valencia gire a la izquierda y continúe su búsqueda del tesoro hasta el final de la calle.
+- **358:** Sitúese con la fachada principal del palacio a su mano izquierda y continúe hasta el final de la calle. Llegará de nuevo a la famosa calle San Vicente Mártir. El trazado de esta vía se mantiene imperturbable desde el siglo IV después de Cristo. La calle San Vicente Mártir es hoy en día una de las vías más largas de la ciudad. En esta calle, dedicada al Santo Patrón de Valencia, gire a la izquierda y continúe su búsqueda del tesoro hasta el final de la calle.
 - **359:** Tome como referencia la Plaza del Ayuntamiento que corresponde al número 27 de su mapa, pero esta vez gire a la derecha.
-- **360:** A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes, se funden en la presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda.
+- **360:** A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes se funden con el presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda.
 - **44:** En su mapa corresponde al número 32.
 
 ---
@@ -737,9 +737,9 @@
 - **701:** ¿Ya se encuentra enfrente del Mercado Central? ¿Sí? ¡Bien! ¿Continuamos?
 - **44:** En su mapa corresponde al número 32.
 - **361:** ¡Imagine que está en una época pasada!
-- **362:** Este monumento dedicado al comercio fue edificado en el lugar que ocupaba el mercado al aire libre que existía desde 1839, llamándose ya desde aquellos tiempos, el Mercado Central, que a su vez se alzó sobre el antiguo mercado o zoco musulmán ubicado fuera de sus murallas. El Mercado Central que podemos ver hoy en día e inaugurado en 1928 está ubicado en un edificio de estilo modernista, en el cual: la cerámica, el hierro, la piedra, y las amplias vidrieras y cúpulas que adornan interior y exterior. Mirando la totalidad del edificio, destaca en una de sus cúpulas una veleta con forma de cotorra.
-- **363:** Cuenta la leyenda que hace alusión a los chismes o cotilleos que siempre han sido habituales en los mercados y por ello se la apoda "la Cotorra del Mercado".
-- **364:** Siendo un edificio de estilo moderno, el Mercado, se integra perfectamente con los otros dos monumentos importantes de la plaza: la Iglesia de San Juan del Mercado y la Lonja, ambos puntos icónicos de la Valencia del s. XV. Busque la vidriera con los colores de la Señera valenciana en la fachada del edificio. ¿Sabría determinar qué forma tiene? ¿Cuadrangular, Redonda o Triangular?
+- **362:** Este monumento dedicado al comercio fue edificado en el lugar que ocupaba el mercado al aire libre que existía desde 1839 y que ya desde aquellos tiempos se llamaba Mercado Central. Este, a su vez, se alzó sobre el antiguo mercado o zoco musulmán ubicado fuera de sus murallas. El Mercado Central que podemos ver hoy en día, inaugurado en 1928, está ubicado en un edificio de estilo modernista en el que destacan la cerámica, el hierro, la piedra y las amplias vidrieras y cúpulas que adornan su interior y su exterior. Mirando la totalidad del edificio, destaca en una de sus cúpulas una veleta con forma de cotorra.
+- **363:** Cuenta la leyenda que hace alusión a los chismes o cotilleos que siempre han sido habituales en los mercados, y por ello se la apoda «la Cotorra del Mercado».
+- **364:** Aun siendo un edificio de estilo moderno, el Mercado se integra perfectamente con los otros dos monumentos importantes de la plaza: la Iglesia de San Juan del Mercado y la Lonja, ambos puntos icónicos de la Valencia del s. XV. Busque la vidriera con los colores de la Señera valenciana en la fachada del edificio. ¿Sabría determinar qué forma tiene? ¿Cuadrangular, redonda o triangular?
 
 ---
 
@@ -761,8 +761,8 @@
 **Párrafos:** 45, 365, 366
 
 - **45:** Su aventura continúa con el edificio que en su mapa corresponde al número 33.
-- **365:** Conocida como Iglesia de San Juan del Mercado, es otro claro ejemplo de parroquia levantada sobre una Mezquita Árabe. Un incendio grave en el año 1300 después de cristo obligó a reconstruirla prácticamente desde sus escombros. Siglos más tarde, otro incendio fue el causante de una nueva reconstrucción dándole su fisionomía Gótica actual, permitiendo mantener parte de su Barroco original. En 1936, durante la Guerra Civil, un tercer incendio asoló la iglesia y sus efectos se repararon en el primer cuarto de s. XXI.
-- **366:** Entre su ornamentación exterior destaca un gran retablo de piedra de la Virgen del Rosario. ¿Qué sostiene la Virgen en su mano? ¿Un rosario? ¿Un niño? ¿quizá una corona?
+- **365:** Conocida como Iglesia de San Juan del Mercado, es otro claro ejemplo de parroquia levantada sobre una mezquita árabe. Un incendio grave en el año 1300 después de Cristo obligó a reconstruirla prácticamente desde sus escombros. Siglos más tarde, otro incendio fue el causante de una nueva reconstrucción dándole su fisionomía gótica actual, permitiendo mantener parte de su barroco original. En 1936, durante la Guerra Civil, un tercer incendio asoló la iglesia y sus efectos se repararon en el primer cuarto del s. XXI.
+- **366:** Entre su ornamentación exterior destaca un gran retablo de piedra de la Virgen del Rosario. ¿Qué sostiene la Virgen en su mano? ¿Un rosario? ¿Un niño? ¿Quizá una corona?
 
 ---
 
@@ -772,7 +772,7 @@
 
 **Párrafos:** 368, 367
 
-- **368:** Un nombre menos conocido para este templo es la "Iglesia de los pillos", porque antiguamente este era el lugar escogido por los niños que, debido a las circunstancias de la época, se dedicaban a hacer pillerías y cometían pequeños hurtos a transeúntes del mercado. Imagine carteristas de la edad media ¿Será esta una profesión histórica?
+- **368:** Un nombre menos conocido para este templo es la «Iglesia de los pillos», porque antiguamente este era el lugar escogido por los niños que, debido a las circunstancias de la época, se dedicaban a hacer pillerías y cometían pequeños hurtos a transeúntes del mercado. Imagine carteristas de la Edad Media. ¿Será esta una profesión histórica?
 - **367:** ¿Qué le entrega el ángel al niño? ¿Es una paloma? ¿Quizá un orbe? ¿O tal vez son alimentos?
 
 ---
@@ -783,7 +783,7 @@
 
 **Párrafos:** 369, 46
 
-- **369:** Admirando este edificio, el siguiente punto de interés queda a su espalda, simplemente gírese.
+- **369:** Mientras admira este edificio, el siguiente punto de interés queda a su espalda: simplemente gírese.
 - **46:** En su mapa corresponde al número 34.
 
 ---
@@ -794,11 +794,11 @@
 
 **Párrafos:** 370, 371, 372, 373, 374
 
-- **370:** La Lonja de la Seda es el monumento del Siglo de Oro valenciano. En su día, la Lonja de Valencia, fue un Wall Street de s. XV. El monumento se construyó entre 1482 y 1497 y fue declarado Patrimonio de la Humanidad en 1996. Este edificio financiero empezó como Lonja de la Seda ya que la famosa "Ruta de la Seda", una ruta comercial que empezaba en África y terminaba en China o la India, pasaba por Valencia. Como aporte diremos que en la famosa ruta se comerciaba también con otros materiales tales como especias, porcelana, hierro o té, pero más allá de su propósito comercial, la Ruta de la Seda era también un espacio de intercambio de ideas y conocimientos. La superficie del monumento se adapta a un solar rectangular y supera los 2.000 metros cuadrados. Su cara sur mira hacia la Plaza del Mercado en donde usted se encuentra ahora mismo. La fachada este da hacia la calle de Pere Compte, maestro constructor del monumento. La cara oeste mira hacia la calle de los Cordellats donde se puede entrever el patio de los naranjos,
+- **370:** La Lonja de la Seda es el monumento del Siglo de Oro valenciano. En su día, la Lonja de Valencia fue un Wall Street del s. XV. El monumento se construyó entre 1482 y 1497 y fue declarado Patrimonio de la Humanidad en 1996. Este edificio financiero empezó como Lonja de la Seda, ya que la famosa «Ruta de la Seda», una ruta comercial que empezaba en África y terminaba en China o la India, pasaba por Valencia. Como aporte diremos que en la famosa ruta se comerciaba también con otros materiales tales como especias, porcelana, hierro o té, pero más allá de su propósito comercial, la Ruta de la Seda era también un espacio de intercambio de ideas y conocimientos. La superficie del monumento se adapta a un solar rectangular y supera los 2.000 metros cuadrados. Su cara sur mira hacia la Plaza del Mercado en donde usted se encuentra ahora mismo. La fachada este da hacia la calle de Pere Compte, maestro constructor del monumento. La cara oeste mira hacia la calle de los Cordellats, donde se puede entrever el Patio de los Naranjos.
 - **371:** Y finalmente, la cara norte hacia la calle de la Lonja y su próxima dirección en esta aventura.
-- **372:** Desde su posición se distinguen cuatro partes, que son: A la derecha la Sala de Contratación o Salón Columnario donde se llevaban a cabo las transacciones.
-- **373:** En el centro la Torre de tres cuerpos empleados para capilla (el piso bajo) y para prisión (los dos pisos superiores) en la cual eran retenidos los ladrones y mercaderes y comerciantes poco honrados hasta que venían las autoridades a hacerse cargo de ellos.
-- **374:** A su izquierda la Sala del Consulado del Mar (1498-1548) construida a posteriori con el fin de que se ocupara y juzgara los asuntos marítimos y mercantiles, siendo este el primer tribunal mercantil que se fundó en España.
+- **372:** Desde su posición se distinguen cuatro partes. A la derecha, la Sala de Contratación o Salón Columnario, donde se llevaban a cabo las transacciones.
+- **373:** En el centro, la torre de tres cuerpos empleados para capilla (el piso bajo) y para prisión (los dos pisos superiores), en la cual eran retenidos los ladrones, mercaderes y comerciantes poco honrados hasta que venían las autoridades a hacerse cargo de ellos.
+- **374:** A su izquierda, la Sala del Consulado del Mar (1498-1548), construida a posteriori con el fin de que se ocupara de los asuntos marítimos y mercantiles y los juzgara, siendo este el primer tribunal mercantil que se fundó en España.
 
 ---
 
@@ -808,7 +808,7 @@
 
 **Párrafos:** 375, 376, 377, 378, 379
 
-- **375:** Le proponemos, desde este punto, hacer juntos una visita en el tiempo a la Lonja de Valencia a través de sus esculturas. Esta actividad, consiste en percatarse de la expresividad y originalidad de sus pórticos y gárgolas talladas por los picapedreros del s. XV:
+- **375:** Le proponemos, desde este punto, hacer juntos una visita en el tiempo a la Lonja de Valencia a través de sus esculturas. Esta actividad consiste en percatarse de la expresividad y originalidad de sus pórticos y gárgolas talladas por los picapedreros del s. XV:
 - **376:** La imagen de unos ángeles sosteniendo un escudo, en uno de los ángulos exteriores del monumento, señal heráldica y celestial muy lejana de las demás figuras, es probablemente, lo más inocente que hallará en los muros de la Lonja de la Seda.
 - **377:** Sitúese ante el que fuera el pórtico principal de entrada, llamada la Puerta de los Pecados queda a la derecha de la fachada que tiene ante usted ahora mismo. Requiere que le preste una atención especial y sepa leer "entre líneas" sus numerosos mensajes sobre la oscuridad del pecado y por tanto del mal. En esta portada es fácil hallar cientos de figuras demoníacas; monstruos, criaturas devoradas por el mal, hechizos, humanos asustados por la lujuria y los pecados capitales, evidencias del erotismo con un marcado acento perverso y lascivo; por tanto, escenas que nos llevan al oscurantismo predominante en esta construcción civil.
 - **378:** En el s. XV, muchos comerciantes, así como la mayoría de los ciudadanos de clase baja no sabían leer ni escribir; de modo que interpretaban las figuras como guía para prevenir el pecado. No hay que olvidar que, en la Capital del Turia, se situaba uno de los mayores prostíbulos de toda Europa. Por eso, en señal de protección, Coronan la puerta la Virgen con el niño.
@@ -1269,7 +1269,7 @@
 
 **Párrafos:** 346, 143
 
-- **346:** Si viene en horario de visita, , be le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de Vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa, haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que el es momento, simplemente pulsando play.
+- **346:** Si viene en horario de visita, le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata, nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa: haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que es el momento, simplemente pulsando play.
 - **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
 
 ---
@@ -1298,7 +1298,7 @@
 - **473:** Precisamente, en el centro de esta plaza se alza, cada año, una estructura de madera que sirve de soporte para "tejer" con flores multicolores el manto de la Patrona de Valencia. La ofrenda de flores a la "Mare de Deu dels Desamparats" tiene sus inicios dentro de la Basílica desde que en 1941 unas hortelanas ofrecieron unos ramos de flores a la Virgen.
 - **474:** Pero en tan solo 8 años, la Ofrenda obligó a los organizadores a realizarla en el exterior de la Basílica. Tal era la devoción que en la fachada del templo se construyeron unos bastidores para depositar los ramos de flores. Años después se incorporan a las Ofrendas los niños y las bandas de música en los pasacalles. Tiempo después se acuerda que, en la Ofrenda, solo se podrá desfilar con trajes regionales y se organizan nuevos itinerarios ya que, en 1964, el desfile se triplicó llegando a reunir más de veinte mil personas. Actualmente la Ofrenda de las flores se inicia el día 17 hasta la madrugada del 19 de marzo llegando a superar los ciento treinta mil Falleras y Falleros dejando la Plaza de la Virgen repleta de flores.
 - **476:** Dirija su atención, desde afuera, ligeramente a la derecha de la basílica.
-- **355:** Admire la Catedral de arriba abajo y podrá contemplar tres galerías superpuestas formadas por vanos con arcos de medio punto. Realizadas en 1566 con un estilo Renacentista; se trata de una tribuna-mirador conocida como "Obra Nueva" destinada a la contemplación de procesiones y actos públicos desde la propia Catedral.
+- **355:** Admire la Catedral de arriba abajo y podrá contemplar tres galerías superpuestas formadas por vanos con arcos de medio punto. Realizadas en 1566 en estilo renacentista, se trata de una tribuna-mirador conocida como «Obra Nueva», destinada a la contemplación de procesiones y actos públicos desde la propia Catedral.
 - **477:** Al fondo, destaca la Puerta Gótica de la Catedral, la segunda en ser construida. Llamada la puerta de los apóstoles por las doce figuras esculpidas en su portada, fue edificada en el s. XIV y está formada por dos cuerpos superpuestos. En el cuerpo inferior, se puede distinguir la portada que destaca del muro con arcos apuntados, propios del estilo gótico y tres arquivoltas con esculturas talladas con ángeles y santos. En el tímpano de la puerta, se puede ver la escultura de Santa María con el niño en brazos. A ambos lados de la virgen se distinguen ángeles tocando instrumentos musicales. No pause esta audioguía y acérquese, si es tan amable, al pórtico.
 - **478:** En el cuerpo superior resalta notablemente el rosetón en piedra que toma la forma del sello de Salomón. Con un diámetro de 6 metros y medio, cumple la función de iluminación de la catedral. El Rosetón, que se puede ver hoy en día, no es el original de 1462, dado que tuvo que ser reemplazado por el deterioro del mismo en 1957.
 - **479:** En su pórtico se celebra, cada jueves, el Tribunal de las Aguas; un juicio rápido y de forma oral que se encarga de solucionar los conflictos derivados del uso y aprovechamiento del agua de riego entre los agricultores. El origen de este tribunal, aunque desconocido, se cree que ya existía un antecedente de época romana, pero su función tal y como se conoce hoy en día se produjo hace más de un milenio durante el reinado árabe.

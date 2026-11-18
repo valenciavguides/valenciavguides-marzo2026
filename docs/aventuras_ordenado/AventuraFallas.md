@@ -296,7 +296,7 @@
 **Párrafos:** 263, 346, 143
 
 - **263:** Esta plaza, de planta triangular, recibe el nombre de Plaza del Ayuntamiento desde 1987. Un entorno urbano que ha sufrido diferentes reformas, entre ellas el derribo del Convento de San Francisco en 1891, que permitió un paso directo entre dos barrios comerciales de la ciudad. También en la propia plaza se instauró el mercado de las flores, que, desde 1924 hasta nuestros días, ameniza y enriquece la ciudad. En Valencia hay una gran cantidad de fuentes que refrescan el entorno que las rodea. La fuente que podemos ver hoy en día fue construida por Carlos Buigues e inaugurada en marzo de 1962.
-- **346:** Si viene en horario de visita, , be le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de Vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa, haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que el es momento, simplemente pulsando play.
+- **346:** Si viene en horario de visita, le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata, nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa: haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que es el momento, simplemente pulsando play.
 - **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
 
 ---
@@ -330,7 +330,7 @@
 - **187:** Sitúese con la fuente a su espalda y la plaza delante para continuar en busca del tesoro.
 - **332:** Los edificios que conforman el entorno junto con la actual Plaza del Ayuntamiento están declarados Conjunto Histórico-Artístico. A su mano derecha, en la propia plaza, destaca un edificio de estilo neoclásico. ¿Puede verlo?
 - **334:** El monumento se levanta sobre la antigua Casa de Enseñanza, a la cual se le fueron añadiendo distintas dependencias entre los años 1901 y 1904, y sufrió, además, importantes modificaciones en su exterior. Hoy ocupa una manzana de 6.173 metros cuadrados y tiene fachadas a cuatro calles.
-- **340:** Dirija su atención, en la gran puerta adintelada que permite el acceso al edificio. Acérquese, si es tan amable, a la puerta principal.
+- **340:** Dirija su atención a la gran puerta adintelada que permite el acceso al edificio. Acérquese, si es tan amable, a la puerta principal.
 - **19:** En su mapa corresponde al número 12.
 
 ---
@@ -342,9 +342,9 @@
 **Párrafos:** 336, 337, 144, 338
 
 - **336:** En su fachada principal destaca un gran balcón de piedra realizado entre 1965 y 1967 que se apoya en cuatro columnas.
-- **337:** Por encima de este balcón, sobre la cornisa de la torre central, destaca el escudo municipal sostenido por dos figuras femeninas desnudas: una lleva una paleta de pintor en su mano, alegoría a "Las Artes" y la otra un libro, figura alegórica a "Las Letras".
+- **337:** Por encima de este balcón, sobre la cornisa de la torre central, destaca el escudo municipal sostenido por dos figuras femeninas desnudas: una lleva una paleta de pintor en su mano, alegoría de «Las Artes», y la otra, un libro, figura alegórica de «Las Letras».
 - **144:** le proporcionará información detallada sobre esta área en su Aventura número 5.
-- **338:** ¿Recuerda qué animal corona el escudo municipal? ¿Es un dragón, un murciélago o un caballo? ¿puede verlo?
+- **338:** ¿Recuerda qué animal corona el escudo municipal? ¿Es un dragón, un murciélago o un caballo? ¿Puede verlo?
 
 ---
 
@@ -377,8 +377,8 @@
 
 **Párrafos:** 343, 344
 
-- **343:** El Palacio de Comunicaciones, conocido también como el edificio de Correos, es desde 1922 el ente encargado de enviar, recibir, ordenar, manejar, transmitir o entregar el correo, entre otras muchas funciones. Sobre el tejado sobresale una torre de 30 metros de altura rematada con una bola del mundo. Esta torre se colocó en 2014 y es una réplica exacta de la antigua torre de telecomunicaciones que se ubicaba en el mismo lugar. Por el interior de esta torre corre una escalera de caracol que permite la subida al mirador. Por debajo de esta torre, en el cuerpo central dos grupos de seres alados portan mensajes postales y telegráficos uno de los grupos sobre una locomotora y el otro grupo sobre un barco (alegoría a la protección de los mensajeros por tierra y mar).
-- **344:** Sobre la entrada principal, en un arco de medio punto, figuras alegóricas representan a los cinco continentes. ¿Qué porta la figura central? ¿Una Corona, Una Espada o quizá Una Antorcha?
+- **343:** El Palacio de Comunicaciones, conocido también como el edificio de Correos, es desde 1922 el ente encargado de enviar, recibir, ordenar, manejar, transmitir o entregar el correo, entre otras muchas funciones. Sobre el tejado sobresale una torre de 30 metros de altura rematada con una bola del mundo. Esta torre se colocó en 2014 y es una réplica exacta de la antigua torre de telecomunicaciones que se ubicaba en el mismo lugar. Por el interior de esta torre corre una escalera de caracol que permite la subida al mirador. Por debajo de esta torre, en el cuerpo central, dos grupos de seres alados portan mensajes postales y telegráficos: uno de los grupos sobre una locomotora y el otro sobre un barco (alegoría de la protección de los mensajeros por tierra y mar).
+- **344:** Sobre la entrada principal, en un arco de medio punto, figuras alegóricas representan a los cinco continentes. ¿Qué porta la figura central? ¿Una corona, una espada o quizá una antorcha?
 
 ---
 
@@ -413,10 +413,10 @@
 - **701:** ¿Ya se encuentra enfrente del Mercado Central? ¿Sí? ¡Bien! ¿Continuamos?
 - **22-B:** En su mapa corresponde al número 15.
 - **361:** ¡Imagine que está en una época pasada!
-- **362:** Este monumento dedicado al comercio fue edificado en el lugar que ocupaba el mercado al aire libre que existía desde 1839, llamándose ya desde aquellos tiempos, el Mercado Central, que a su vez se alzó sobre el antiguo mercado o zoco musulmán ubicado fuera de sus murallas. El Mercado Central que podemos ver hoy en día e inaugurado en 1928 está ubicado en un edificio de estilo modernista, en el cual: la cerámica, el hierro, la piedra, y las amplias vidrieras y cúpulas que adornan interior y exterior. Mirando la totalidad del edificio, destaca en una de sus cúpulas una veleta con forma de cotorra.
-- **363:** Cuenta la leyenda que hace alusión a los chismes o cotilleos que siempre han sido habituales en los mercados y por ello se la apoda "la Cotorra del Mercado".
+- **362:** Este monumento dedicado al comercio fue edificado en el lugar que ocupaba el mercado al aire libre que existía desde 1839 y que ya desde aquellos tiempos se llamaba Mercado Central. Este, a su vez, se alzó sobre el antiguo mercado o zoco musulmán ubicado fuera de sus murallas. El Mercado Central que podemos ver hoy en día, inaugurado en 1928, está ubicado en un edificio de estilo modernista en el que destacan la cerámica, el hierro, la piedra y las amplias vidrieras y cúpulas que adornan su interior y su exterior. Mirando la totalidad del edificio, destaca en una de sus cúpulas una veleta con forma de cotorra.
+- **363:** Cuenta la leyenda que hace alusión a los chismes o cotilleos que siempre han sido habituales en los mercados, y por ello se la apoda «la Cotorra del Mercado».
 - **190:** Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Este es un lugar perfecto para obtener unas fotos de su Aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
-- **364:** Siendo un edificio de estilo moderno, el Mercado, se integra perfectamente con los otros dos monumentos importantes de la plaza: la Iglesia de San Juan del Mercado y la Lonja, ambos puntos icónicos de la Valencia del s. XV. Busque la vidriera con los colores de la Señera valenciana en la fachada del edificio. ¿Sabría determinar qué forma tiene? ¿Cuadrangular, Redonda o Triangular?
+- **364:** Aun siendo un edificio de estilo moderno, el Mercado se integra perfectamente con los otros dos monumentos importantes de la plaza: la Iglesia de San Juan del Mercado y la Lonja, ambos puntos icónicos de la Valencia del s. XV. Busque la vidriera con los colores de la Señera valenciana en la fachada del edificio. ¿Sabría determinar qué forma tiene? ¿Cuadrangular, redonda o triangular?
 
 ---
 
@@ -436,8 +436,8 @@
 
 **Párrafos:** 365, 366
 
-- **365:** Conocida como Iglesia de San Juan del Mercado, es otro claro ejemplo de parroquia levantada sobre una Mezquita Árabe. Un incendio grave en el año 1300 después de cristo obligó a reconstruirla prácticamente desde sus escombros. Siglos más tarde, otro incendio fue el causante de una nueva reconstrucción dándole su fisionomía Gótica actual, permitiendo mantener parte de su Barroco original. En 1936, durante la Guerra Civil, un tercer incendio asoló la iglesia y sus efectos se repararon en el primer cuarto de s. XXI.
-- **366:** Entre su ornamentación exterior destaca un gran retablo de piedra de la Virgen del Rosario. ¿Qué sostiene la Virgen en su mano? ¿Un rosario? ¿Un niño? ¿quizá una corona?
+- **365:** Conocida como Iglesia de San Juan del Mercado, es otro claro ejemplo de parroquia levantada sobre una mezquita árabe. Un incendio grave en el año 1300 después de Cristo obligó a reconstruirla prácticamente desde sus escombros. Siglos más tarde, otro incendio fue el causante de una nueva reconstrucción dándole su fisionomía gótica actual, permitiendo mantener parte de su barroco original. En 1936, durante la Guerra Civil, un tercer incendio asoló la iglesia y sus efectos se repararon en el primer cuarto del s. XXI.
+- **366:** Entre su ornamentación exterior destaca un gran retablo de piedra de la Virgen del Rosario. ¿Qué sostiene la Virgen en su mano? ¿Un rosario? ¿Un niño? ¿Quizá una corona?
 
 ---
 
@@ -447,7 +447,7 @@
 
 **Párrafos:** 368, 367
 
-- **368:** Un nombre menos conocido para este templo es la "Iglesia de los pillos", porque antiguamente este era el lugar escogido por los niños que, debido a las circunstancias de la época, se dedicaban a hacer pillerías y cometían pequeños hurtos a transeúntes del mercado. Imagine carteristas de la edad media ¿Será esta una profesión histórica?
+- **368:** Un nombre menos conocido para este templo es la «Iglesia de los pillos», porque antiguamente este era el lugar escogido por los niños que, debido a las circunstancias de la época, se dedicaban a hacer pillerías y cometían pequeños hurtos a transeúntes del mercado. Imagine carteristas de la Edad Media. ¿Será esta una profesión histórica?
 - **367:** ¿Qué le entrega el ángel al niño? ¿Es una paloma? ¿Quizá un orbe? ¿O tal vez son alimentos?
 
 ---
@@ -458,7 +458,7 @@
 
 **Párrafos:** 369, 24-D
 
-- **369:** Admirando este edificio, el siguiente punto de interés queda a su espalda, simplemente gírese.
+- **369:** Mientras admira este edificio, el siguiente punto de interés queda a su espalda: simplemente gírese.
 - **24-D:** En su mapa corresponde al número 17.
 
 ---
@@ -469,11 +469,11 @@
 
 **Párrafos:** 370, 371, 372, 373, 374, 140
 
-- **370:** La Lonja de la Seda es el monumento del Siglo de Oro valenciano. En su día, la Lonja de Valencia, fue un Wall Street de s. XV. El monumento se construyó entre 1482 y 1497 y fue declarado Patrimonio de la Humanidad en 1996. Este edificio financiero empezó como Lonja de la Seda ya que la famosa "Ruta de la Seda", una ruta comercial que empezaba en África y terminaba en China o la India, pasaba por Valencia. Como aporte diremos que en la famosa ruta se comerciaba también con otros materiales tales como especias, porcelana, hierro o té, pero más allá de su propósito comercial, la Ruta de la Seda era también un espacio de intercambio de ideas y conocimientos. La superficie del monumento se adapta a un solar rectangular y supera los 2.000 metros cuadrados. Su cara sur mira hacia la Plaza del Mercado en donde usted se encuentra ahora mismo. La fachada este da hacia la calle de Pere Compte, maestro constructor del monumento. La cara oeste mira hacia la calle de los Cordellats donde se puede entrever el patio de los naranjos,
+- **370:** La Lonja de la Seda es el monumento del Siglo de Oro valenciano. En su día, la Lonja de Valencia fue un Wall Street del s. XV. El monumento se construyó entre 1482 y 1497 y fue declarado Patrimonio de la Humanidad en 1996. Este edificio financiero empezó como Lonja de la Seda, ya que la famosa «Ruta de la Seda», una ruta comercial que empezaba en África y terminaba en China o la India, pasaba por Valencia. Como aporte diremos que en la famosa ruta se comerciaba también con otros materiales tales como especias, porcelana, hierro o té, pero más allá de su propósito comercial, la Ruta de la Seda era también un espacio de intercambio de ideas y conocimientos. La superficie del monumento se adapta a un solar rectangular y supera los 2.000 metros cuadrados. Su cara sur mira hacia la Plaza del Mercado en donde usted se encuentra ahora mismo. La fachada este da hacia la calle de Pere Compte, maestro constructor del monumento. La cara oeste mira hacia la calle de los Cordellats, donde se puede entrever el Patio de los Naranjos.
 - **371:** Y finalmente, la cara norte hacia la calle de la Lonja y su próxima dirección en esta aventura.
-- **372:** Desde su posición se distinguen cuatro partes, que son: A la derecha la Sala de Contratación o Salón Columnario donde se llevaban a cabo las transacciones.
-- **373:** En el centro la Torre de tres cuerpos empleados para capilla (el piso bajo) y para prisión (los dos pisos superiores) en la cual eran retenidos los ladrones y mercaderes y comerciantes poco honrados hasta que venían las autoridades a hacerse cargo de ellos.
-- **374:** A su izquierda la Sala del Consulado del Mar (1498-1548) construida a posteriori con el fin de que se ocupara y juzgara los asuntos marítimos y mercantiles, siendo este el primer tribunal mercantil que se fundó en España.
+- **372:** Desde su posición se distinguen cuatro partes. A la derecha, la Sala de Contratación o Salón Columnario, donde se llevaban a cabo las transacciones.
+- **373:** En el centro, la torre de tres cuerpos empleados para capilla (el piso bajo) y para prisión (los dos pisos superiores), en la cual eran retenidos los ladrones, mercaderes y comerciantes poco honrados hasta que venían las autoridades a hacerse cargo de ellos.
+- **374:** A su izquierda, la Sala del Consulado del Mar (1498-1548), construida a posteriori con el fin de que se ocupara de los asuntos marítimos y mercantiles y los juzgara, siendo este el primer tribunal mercantil que se fundó en España.
 - **140:** le proporcionará información detallada sobre esta área en su Aventura número 1.
 
 ---
