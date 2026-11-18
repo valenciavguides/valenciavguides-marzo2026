@@ -524,7 +524,7 @@
 **Párrafos:** 644, 33-C
 
 - **644:** Su mapa del tesoro le indica que baje al cauce del río. Para ello, vuelva hacia las torres y siga el carril bici de su izquierda hasta el punto de descenso. Una vez abajo, diríjase al centro del cauce. Un poco más adelante y en dirección al Museo de Bellas Artes se abre un portal del tiempo. Entre cipreses y olivos se pueden contemplar restos del Palacio del Real.
-- **33-C:** En su mapa queda indicado con los números 22 y 24 respectivamente.
+- **33-C:** En su mapa quedan indicados con los números 22 y 24, respectivamente.
 
 ---
 

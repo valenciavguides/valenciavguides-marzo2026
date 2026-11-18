@@ -277,16 +277,16 @@ En su mapa corresponde al número 21.
 En su mapa corresponde al número 21.
 
 **32-C** (Av1)
-Siga su mapa del tesoro y durante el trayecto, a mano derecha, emerge la primera fuente pública de agua potable que hubo en la ciudad. Apodada Fuente del Negrito, corresponde al número 21 en su mapa. Esta una de sus últimas paradas en esta aventura.
+Siga su mapa del tesoro. Durante el trayecto, a mano derecha, emerge la primera fuente pública de agua potable que hubo en la ciudad. Apodada Fuente del Negrito, corresponde al número 21 en su mapa. Esta es una de sus últimas paradas en esta aventura.
 
 **33** (Av3, Av34km)
 En su mapa corresponde al número 22.
 
 **33-B** (Av1)
-Continúe hasta el final de la calle en donde cruza la Calle Caballeros que corresponde en su mapa al número 22. Una vez allí, gire a mano derecha y verá el emblemático edificio del Palacio de la Generalitat que en su mapa refleja el número 23.
+Continúe hasta el final de la calle, en donde cruza la Calle Caballeros, que corresponde en su mapa al número 22. Una vez allí, gire a mano derecha y verá el emblemático edificio del Palacio de la Generalitat, que en su mapa refleja el número 23.
 
 **33-C** (Av4)
-En su mapa queda indicado con los números 22 y 24 respectivamente.
+En su mapa quedan indicados con los números 22 y 24, respectivamente.
 
 **34** (Av34km)
 En su mapa corresponde con el número 23.
@@ -298,7 +298,7 @@ En su mapa corresponde al número 23.
 En su mapa corresponde al número 24.
 
 **35-B** (Av3)
-Tome las escaleras o la rampa que permiten subir a este mirador que en su mapa corresponde al número 24.
+Tome las escaleras o la rampa que permiten subir a este mirador, que en su mapa corresponde al número 24.
 
 **36** (Av4, Av34km)
 En su mapa queda indicado con el número 25.
@@ -325,7 +325,7 @@ En su mapa corresponde al número 29.
 En su mapa corresponde al número 30.
 
 **43** (Av34km)
-El Palacio de Marqués de Dos Aguas corresponde en su mapa al número 31.
+El Palacio del Marqués de Dos Aguas corresponde en su mapa al número 31.
 
 **43-B** (Av3)
 En su mapa corresponde al número 31.
@@ -334,19 +334,19 @@ En su mapa corresponde al número 31.
 En su mapa corresponde al número 32.
 
 **44-B** (Av3)
-Diríjase hacia la puerta, de estilo Románico, de la Catedral que en su mapa corresponde al número 32, de camino observe hacia arriba a la Izquierda. Una torre octogonal de finales del s. XV sobresale detrás de la catedral.
+Diríjase hacia la puerta románica de la Catedral, que en su mapa corresponde al número 32. De camino, observe hacia arriba a la izquierda. Una torre octogonal de finales del s. XV sobresale detrás de la Catedral.
 
 **45** (Av34km x2)
 Su aventura continúa con el edificio que en su mapa corresponde al número 33.
 
 **45-B** (Av3)
-Admirando la puerta más antigua de la Catedral de Valencia, dirija su atención hacia su cara norte. Podrá contemplarla en todo su esplendor desde la Plaza de Décimo Junio Bruto que queda a mano derecha. Diríjase al centro de la plaza. En su mapa corresponde al número 33.
+Admirando la puerta más antigua de la Catedral de Valencia, dirija su atención hacia su cara norte. Podrá contemplarla en todo su esplendor desde la Plaza de Décimo Junio Bruto, que queda a mano derecha. Diríjase al centro de la plaza. En su mapa corresponde al número 33.
 
 **45-C** (Av3)
 Su aventura continúa en este mismo punto, que corresponde en su mapa al número 33.
 
 **45-D** (Av3)
-Sitúese en el centro de la plaza que indica su mapa con el número 33, desde ahí puede verse parte de la cúpula de la basílica casi 19 metros de diámetro y planta ovalada.
+Sitúese en el centro de la plaza que indica su mapa con el número 33. Desde ahí puede verse parte de la cúpula de la Basílica, de casi 19 metros de diámetro y planta ovalada.
 
 **45-E** (Av3)
 En su mapa corresponde al número 33.

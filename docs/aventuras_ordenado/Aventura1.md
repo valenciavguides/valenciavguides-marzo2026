@@ -690,7 +690,7 @@
 - **198:** Dejando esta plaza a su derecha, el mapa de Tesoro le indica continuar por la calle que tiene ante usted. No pause esta audioguía y observe a su derecha mientras recorre la calle.
 - **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el "Barrio del Mercat" hasta el famoso "Barrio del Carmen" numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, ésta dejó una sólida impronta en el territorio valenciano.
 - **522:** El plano de las ciudades islámicas es muy complejo, casi no hay distinción entre calles principales y secundarias. Su forma de crear el trazado urbano es: primero las casas y luego las calles, al contrario que el sistema romano que hacían primero las calles y luego las casas. Por tanto, el entramado irregular lo forman las casas que se van ampliando e invadiendo las calles contiguas modificando su trazado, incluso cortando calles y haciendo callejones sin salida.
-- **32-C:** Siga su mapa del tesoro y durante el trayecto, a mano derecha, emerge la primera fuente pública de agua potable que hubo en la ciudad. Apodada Fuente del Negrito, corresponde al número 21 en su mapa. Esta una de sus últimas paradas en esta aventura.
+- **32-C:** Siga su mapa del tesoro. Durante el trayecto, a mano derecha, emerge la primera fuente pública de agua potable que hubo en la ciudad. Apodada Fuente del Negrito, corresponde al número 21 en su mapa. Esta es una de sus últimas paradas en esta aventura.
 
 ---
 
@@ -711,7 +711,7 @@
 
 **Párrafos:** 33-B, 486, 480-B
 
-- **33-B:** Continúe hasta el final de la calle en donde cruza la Calle Caballeros que corresponde en su mapa al número 22. Una vez allí, gire a mano derecha y verá el emblemático edificio del Palacio de la Generalitat que en su mapa refleja el número 23.
+- **33-B:** Continúe hasta el final de la calle, en donde cruza la Calle Caballeros, que corresponde en su mapa al número 22. Una vez allí, gire a mano derecha y verá el emblemático edificio del Palacio de la Generalitat, que en su mapa refleja el número 23.
 - **486:** La conocida Calle Caballeros corresponde al eje este-oeste que recorría la antigua ciudad romana, llamada, en aquellos tiempos, la vía Decumanus Maximus. El Conjunto Monumental de la Catedral, la construcción del Palacio de la Generalitat y la cercanía a la Iglesia de San Nicolás, incentivaron el asentamiento de las familias nobles a lo largo de esta conocida calle. Debido a este hecho, el valor histórico y artístico de la Calle Caballeros se basa en ser el punto de concentración del poder de la ciudad. En ella, se ubican numerosos palacetes donde vivían gran parte de la nobleza Valenciana. La Calle Caballeros mantiene su nombre desde 1412. Mantener el mismo nombre durante tanto tiempo es toda una hazaña para una calle de cualquier ciudad.
 - **480-B:** Diríjase al emblemático Palacio de la generalitat que en su mapa corresponde al número 23 y es la última parada en esta aventura.
 

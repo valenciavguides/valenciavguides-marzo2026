@@ -395,7 +395,7 @@
 **Párrafos:** 285, 35-B
 
 - **285:** ¡Sigamos con la Búsqueda del Tesoro! Con el Ágora y el Oceanográfic a su espalda, busque una construcción arbórea que quedará delante suya al otro lado de la carretera ¿Puede verla?
-- **35-B:** Tome las escaleras o la rampa que permiten subir a este mirador que en su mapa corresponde al número 24.
+- **35-B:** Tome las escaleras o la rampa que permiten subir a este mirador, que en su mapa corresponde al número 24.
 
 ---
 
@@ -629,7 +629,7 @@
 
 **Párrafos:** 44-B, 426-B, 141
 
-- **44-B:** Diríjase hacia la puerta, de estilo Románico, de la Catedral que en su mapa corresponde al número 32, de camino observe hacia arriba a la Izquierda. Una torre octogonal de finales del s. XV sobresale detrás de la catedral.
+- **44-B:** Diríjase hacia la puerta románica de la Catedral, que en su mapa corresponde al número 32. De camino, observe hacia arriba a la izquierda. Una torre octogonal de finales del s. XV sobresale detrás de la Catedral.
 - **426-B:** Nuestro famoso Miguelete, de estilo gótico valenciano, toma su nombre de su campana principal, la cual desde 1539 hasta hoy en día sigue tocando las horas. El icónico Miguelete cumple la función de campanario y mirador por ser el edificio más alto de la ciudad histórica. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360 grados de toda la ciudad. La panorámica que ofrece a 51 metros de altura permite ver toda la ciudad con su jardín hasta la playa, pasando por la ciudad de las artes y de las ciencias y la hermosa huerta valenciana.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
 
@@ -653,7 +653,7 @@
 
 **Párrafos:** 45-B
 
-- **45-B:** Admirando la puerta más antigua de la Catedral de Valencia, dirija su atención hacia su cara norte. Podrá contemplarla en todo su esplendor desde la Plaza de Décimo Junio Bruto que queda a mano derecha. Diríjase al centro de la plaza. En su mapa corresponde al número 33.
+- **45-B:** Admirando la puerta más antigua de la Catedral de Valencia, dirija su atención hacia su cara norte. Podrá contemplarla en todo su esplendor desde la Plaza de Décimo Junio Bruto, que queda a mano derecha. Diríjase al centro de la plaza. En su mapa corresponde al número 33.
 
 ---
 
@@ -709,7 +709,7 @@
 
 **Párrafos:** 45-D, 454, 455, 455-B, 456
 
-- **45-D:** Sitúese en el centro de la plaza que indica su mapa con el número 33, desde ahí puede verse parte de la cúpula de la basílica casi 19 metros de diámetro y planta ovalada.
+- **45-D:** Sitúese en el centro de la plaza que indica su mapa con el número 33. Desde ahí puede verse parte de la cúpula de la Basílica, de casi 19 metros de diámetro y planta ovalada.
 - **454:** En la parte opuesta a la Basílica, la ornamentación de una finca señorial revela que puede ser importante en esta búsqueda del tesoro.
 - **455:** Valencia es la ciudad española con mayor volumen de obras modernistas debido al importante crecimiento de la ciudad a finales del s. XIX, que supuso la construcción del ensanche y la destrucción de las murallas medievales en 1865. La aparición del Modernismo fue un movimiento de ruptura con los estilos que habían llegado hasta ese momento con la intención de encontrar uno más moderno, juvenil y funcional basado en el uso de nuevos materiales como el hierro, el vidrio y los azulejos derivados de la evolución industrial. Se caracterizó por una cierta exaltación de la huerta, las falleras, las naranjas y los pescadores, entre otros. Esto se demuestra en las obras llenas de mosaicos de colores, esculturas y decoraciones florales. Este movimiento fue impulsado por una nueva clase: la burguesía, que quería reivindicarse a través del arte. Huían de la tradición, de las construcciones robustas, buscaban el movimiento... y el detalle fundamental era la ornamentación y la naturaleza. En Valencia, además, se desarrolló una corriente con características propias, conocida como Modernismo Valenciano.
 - **455-B:** La fachada modernista del edificio tiene grabados con motivos florales y pilastras que imitan troncos. Se pueden apreciar diferentes balcones: unos de piedra y otros de hierro forjado.
