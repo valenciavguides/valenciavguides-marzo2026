@@ -2109,7 +2109,7 @@
 **Párrafos:** 82, 628-B
 
 - **82:** Dirija su atención al conjunto de Bioparc, número 73 en su mapa.
-- **628-B:** Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo, cuando sienta que es el momento siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo por este parque de inspiración milenaria.
+- **628-B:** Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo de este parque de inspiración milenaria.
 
 ---
 
@@ -2162,9 +2162,9 @@
 
 **Párrafos:** 630, 631, 632
 
-- **630:** ¿Se encuentra usted ante el Museo de Historia de Valencia? ¡Bien! ¡Perfecto! El actual Museo de historia está ubicado en los antiguos depósitos de aguas potables construidos en 1850 como parte del proyecto general de abastecimiento hidráulico de la ciudad, siendo este, uno de los primeros en Europa. El agua se canalizó río arriba, se condujo hasta este punto, y desde aquí se distribuyó a las ocho fuentes públicas de la ciudad. Recuerde que, en aquellos tiempos, las fuentes públicas eran las receptoras de la reciente llegada del agua potable a la ciudad.
+- **630:** ¿Se encuentra usted ante el Museo de Historia de Valencia? ¡Bien! ¡Perfecto! El actual Museo de Historia está ubicado en los antiguos depósitos de aguas potables construidos en 1850 como parte del proyecto general de abastecimiento hidráulico de la ciudad, uno de los primeros de Europa. El agua se canalizó río arriba, se condujo hasta este punto, y desde aquí se distribuyó a las ocho fuentes públicas de la ciudad. Recuerde que, en aquellos tiempos, las fuentes públicas eran las receptoras de la reciente llegada del agua potable a la ciudad.
 - **631:** Excavado en el subsuelo y cubierto con 11 bóvedas de ladrillo sujetas por 250 pilastras o columnas de ladrillo, el antiguo depósito garantizaba la acumulación de 9000 metros cúbicos de agua y aprovechaba el desnivel natural del suelo para conseguir la presión de agua necesaria. Con el tiempo y la creciente demanda, fue necesario construir nuevos depósitos acumuladores de agua y este quedó en desuso durante varias décadas. A finales de los años 90, fue respetuosamente restaurado para su uso actual.
-- **632:** Con una superficie de 2.600 metros cuadrados, el Museo interactivo de Historia se dedica a difundir la historia de Valencia desde sus orígenes hasta nuestro tiempo. Este tesoro de la ciudad se inauguró en 2003 con un enfoque museográfico innovador destinado a comunicarse con el visitante. El museo expone numerosos artefactos arqueológicos, arquitectónicos e históricos, pero lo que sin duda destaca de su exposición es el empleo de las nuevas tecnologías audiovisuales. En esta área se puede interactuar con el pasado, eligiendo entre múltiples escenarios que recrean la vida de los habitantes y sus quehaceres cotidianos con el fin de comprender los desvelos y preocupaciones que existían en esa época. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este centro cultural a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe "en busca del tesoro".
+- **632:** Con una superficie de 2.600 metros cuadrados, el Museo interactivo de Historia se dedica a difundir la historia de Valencia desde sus orígenes hasta nuestro tiempo. Este tesoro de la ciudad se inauguró en 2003 con un enfoque museográfico innovador destinado a comunicarse con el visitante. El museo expone numerosos artefactos arqueológicos, arquitectónicos e históricos, pero lo que sin duda destaca de su exposición es el empleo de las nuevas tecnologías audiovisuales. En esta área se puede interactuar con el pasado, eligiendo entre múltiples escenarios que recrean la vida de los habitantes y sus quehaceres cotidianos con el fin de comprender los desvelos y preocupaciones que existían en esa época. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este centro cultural a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
 
@@ -2174,7 +2174,7 @@
 
 **Párrafos:** 633, 91, 415
 
-- **633:** Despliegue y observe su mapa, este le indica que busque de nuevo el cauce del antiguo Río Turia y tomar el carril condicionado a su derecha. ¡Volvemos al casco histórico, pero esto no acaba aquí! Recorra el itinerario sugerido y observará que pasados 5 puentes, le espera su próximo punto de interés.
+- **633:** Despliegue y observe su mapa: le indica que busque de nuevo el cauce del antiguo Río Turia y tome el carril acondicionado a su derecha. ¡Volvemos al casco histórico, pero esto no acaba aquí! Recorra el itinerario sugerido y observará que, pasados cinco puentes, le espera su próximo punto de interés.
 - **91:** En su mapa corresponde al número 75.
 - **415:** El camino requiere que le preste una atención especial, pues le dará paso a una historia oculta en su mapa del tesoro. ¿Será capaz de encontrarla? Una gigantesca concha tallada en piedra que queda a su derecha y adosada al muro de contención dentro del propio jardín desvela parte de la historia trágica de la ciudad.
 
@@ -2187,7 +2187,7 @@
 **Párrafos:** 634, 635
 
 - **634:** Este elemento decorativo tiene sus inicios en 1592. Su finalidad era encauzar el río y prevenir posibles inundaciones, aunque en la Valencia de la Edad Media, este elemento tenía un pasado bastante más oscuro. Cuenta la leyenda popular que este era el temido quemadero. Lugar en el que la Santa Inquisición quemaba a los herejes, esclavos, demonizados, brujas y prostitutas después de haberles imputado la pena máxima.
-- **635:** Centre su atención en el suelo de la rampa que da acceso a la parte superior del puente, todavía sobresalen unos pequeños badenes que facilitaban la vida a los ciudadanos que accedían a este antiguo puerto fluvial. ¿Qué usos pueden tener esos badenes? ¿Parar el agua? ¿Detener las ruedas de los carros y así facilitar la carga y descarga de los animales? ¿O quizá para recoger las algas y suciedades del río?
+- **635:** Centre su atención en el suelo de la rampa que da acceso a la parte superior del puente: todavía sobresalen unos pequeños badenes que facilitaban la vida a los ciudadanos que accedían a este antiguo puerto fluvial. ¿Qué usos pueden tener esos badenes? ¿Parar el agua? ¿Detener las ruedas de los carros y así facilitar la carga y descarga de los animales? ¿O quizá para recoger las algas y suciedades del río?
 
 ---
 
@@ -2197,7 +2197,7 @@
 
 **Párrafos:** 636, 91
 
-- **636:** Despliegue y observe su mapa. Su Aventura continúa por el sendero ajardinado hasta que busca el acceso que asciende de nuevo a la ciudad. Una vez arriba, su siguiente reto se ubica en la estatua que da nombre al puente. El Puente de San José está ubicado en el segundo puente desde su posición, Si es tan amable, sitúese frente a la estatua que se ubica en el centro del puente.
+- **636:** Despliegue y observe su mapa. Su Aventura continúa por el sendero ajardinado hasta el acceso que asciende de nuevo a la ciudad. Una vez arriba, su siguiente reto se ubica en la estatua que da nombre al puente. El Puente de San José es el segundo puente desde su posición. Si es tan amable, sitúese frente a la estatua que se ubica en el centro del puente.
 - **91:** En su mapa corresponde al número 75.
 
 ---
@@ -2208,8 +2208,8 @@
 
 **Párrafos:** 637, 638, 139, 153
 
-- **637:** José de Nazaret, esposo de María Magdalena y Padre Putativo de Jesucristo, era artesano de oficio; por lo que la Comunidad de Valencia lo adopta como su Santo Patrón. El 19 de marzo, Día del Padre, es un día especial en toda España por celebrarse el homenaje a San José. Pero especialmente en Valencia, este, es el día más mágico del año pues es aquí donde se queman las famosas Fallas.
-- **638:** El origen de esta festividad se remonta al s. XVIII. Una antigua tradición de los carpinteros de la ciudad que, en vísperas de la fiesta de su patrón, quemaban en las plazas públicas viejos e inservibles trastos junto con los artilugios de madera sobrantes de su trabajo. Inicialmente, la Falla se componía de piras de materiales combustibles que fueron evolucionando a los monumentos que se pueden ver hoy en día. Las Fallas se han convertido en un atractivo turístico muy importante, porque además de estar catalogadas como Fiesta de Interés Turístico Internacional, en noviembre de 2016 la UNESCO las inscribió en su Lista Representativa del Patrimonio Cultural Inmaterial de la Humanidad.
+- **637:** José de Nazaret, esposo de la Virgen María y padre putativo de Jesucristo, era carpintero de oficio, por lo que los carpinteros de Valencia lo adoptaron como su santo patrón. El 19 de marzo, Día del Padre, es un día especial en toda España por celebrarse el homenaje a San José. Pero especialmente en Valencia este es el día más mágico del año, pues es aquí donde se queman las famosas Fallas.
+- **638:** El origen de esta festividad se remonta al s. XVIII. Una antigua tradición de los carpinteros de la ciudad que, en vísperas de la fiesta de su patrón, quemaban en las plazas públicas viejos e inservibles trastos junto con los artilugios de madera sobrantes de su trabajo. Inicialmente, la falla se componía de piras de materiales combustibles que fueron evolucionando a los monumentos que se pueden ver hoy en día. Las Fallas se han convertido en un atractivo turístico muy importante, porque además de estar catalogadas como Fiesta de Interés Turístico Internacional, en noviembre de 2016 la UNESCO las inscribió en su Lista Representativa del Patrimonio Cultural Inmaterial de la Humanidad.
 - **139:** El monumento fallero es una escultura artística con figuras generalmente de grandes dimensiones llamadas Ninots, las cuales rodean una o más figuras centrales. La falla está realizada en materiales combustibles (cartón, madera, papel, telas). Los monumentos se plantan en las calles para que, después de unos días de exposición en las calles, se puedan quemar completamente. El día 15 de marzo empieza la Plantà (ensamblaje del monumento), y algunos alcanzan los 25 metros de altura. Desde el 16, a las ocho de la mañana, las fallas quedan terminadas y expuestas para optar al primer premio.
 - **153:** El día 18 se celebra «La Nit del Foc» (noche del fuego): un espectáculo pirotécnico asombroso que da paso al último día en el cual los monumentos falleros estarán expuestos. El día 19, día de la «Cremà» (momento en el que arden los monumentos falleros), siempre coincide con la festividad de San José, patrón de los falleros.
 
@@ -2232,9 +2232,9 @@
 **Párrafos:** 640, 641, 642, 643, 233
 
 - **640:** ¿Ha llegado a las torres? Centre su atención.
-- **641:** ¿Sabía que la bandera de Valencia tiene nombre propio? Como puede apreciar, la Real Senyera de Valencia es un emblema tricolor formado por franjas rojas y amarillas horizontales con una franja azul en la zona del mástil. Centre su atención en esa área azul y podrá distinguir la corona que le otorga el grado de Realeza.
-- **642:** A lo largo de su historia, los valencianos han mediado en pactos y se han involucrado en batallas, levantamientos y tomas de control en tiempos críticos. De hecho, en tiempos de guerra, las ciudades colindantes debían seguir al emblema de Valencia que era del cual partían las ordenes. Popularmente se le llamaba "seguir a la Senyera". Por todas estas hazañas, la bandera de Valencia es la única de España que tiene grado de realeza, y por ello no se inclina ante nada ni ante nadie.
-- **643:** Un dato curioso es que, cuando es trasladada, la bandera debe ir con el mástil recto en todo momento. Recuerde que este es un punto perfecto, para hacer una magnífica foto de este monumento declarado de interés histórico artístico.
+- **641:** ¿Sabía que la bandera de Valencia tiene nombre propio? Como puede apreciar, la Real Senyera de Valencia es un emblema tricolor formado por franjas rojas y amarillas horizontales con una franja azul en la zona del mástil. Centre su atención en esa área azul y podrá distinguir la corona que le otorga el grado de realeza.
+- **642:** A lo largo de su historia, los valencianos han mediado en pactos y se han involucrado en batallas, levantamientos y tomas de control en tiempos críticos. De hecho, en tiempos de guerra, las ciudades colindantes debían seguir el emblema de Valencia, del cual partían las órdenes. Popularmente se le llamaba «seguir a la Senyera». Por todas estas hazañas, la bandera de Valencia es la única de España que tiene grado de realeza, y por ello no se inclina ante nada ni ante nadie.
+- **643:** Un dato curioso es que, cuando es trasladada, la bandera debe ir con el mástil recto en todo momento. Recuerde que este es un punto perfecto para hacer una magnífica foto de este monumento declarado de interés histórico-artístico.
 - **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿violeta, verde o azul?
 
 ---
@@ -2258,8 +2258,8 @@
 
 - **706:** ¿Ya se encuentra en el punto indicado con el número 76 en su mapa?
 - **703:** ¡Genial! ¡Continuemos con la búsqueda del tesoro! Observe a su alrededor y podrá ver unas ruinas que destacan entre la ornamentación botánica del jardín del Turia ¿Puede verlas? ¿Sí? Perfecto, porque la siguiente historia esperamos que le sorprenda.
-- **645:** El antiguo Palacio del Real fue construido inicialmente en el s. IX como Almunia, una finca de recreo musulmana en el que los Sultanes de la Taifa de Balansiya se retiraban para descansar. Así continuó durante la época de conquista cristiana y fue en el s. XIV cuando se comenzó a reedificar para convertirse en el palacio de los Reyes de la Corona de Aragón durante su estancia en el Reino de Valencia. El palacio era conocido por "el Palacio de las 300 llaves" en referencia al número de habitaciones que llegó a tener.
-- **646:** Cabe destacar que este palacio ya no existe. De recuerdo, nos queda los grabados que lo representa. En 1810, el antiguo palacio fue desmantelado por los valencianos por razones estratégicas de defensa, ante la posibilidad que pudiera convertirse en una plaza fuerte de las tropas invasoras de Napoleón. Hoy en día, nos quedan vestigios expuestos que delimitan los carriles centrales de ciertos tramos del Jardín del Turia y los famosos Jardines del Real, que en su momento ocupaban una pequeña parte de lo que fueron los Jardines del Palacio. Los Jardines del Real ofrece un paseo con ejemplares centenarios de palmeras, una enorme pajarera que data de 1933, así como un estanque con patos y cisnes, una magnífica rosaleda y también numerosas esculturas y fuentes monumentales. ¡Más importante Aún!, los jardines protegen parte de la historia de Valencia en su interior.
+- **645:** El antiguo Palacio del Real fue construido inicialmente en el s. IX como almunia, una finca de recreo musulmana en la que los sultanes de la taifa de Balansiya se retiraban para descansar. Así continuó durante la época de conquista cristiana y fue en el s. XIV cuando se comenzó a reedificar para convertirse en el palacio de los reyes de la Corona de Aragón durante su estancia en el Reino de Valencia. El palacio era conocido como «el Palacio de las 300 llaves», en referencia al número de habitaciones que llegó a tener.
+- **646:** Cabe destacar que este palacio ya no existe. De recuerdo, nos quedan los grabados que lo representan. En 1810, el antiguo palacio fue desmantelado por los valencianos por razones estratégicas de defensa, ante la posibilidad de que pudiera convertirse en una plaza fuerte de las tropas invasoras de Napoleón. Hoy en día, nos quedan vestigios expuestos que delimitan los carriles centrales de ciertos tramos del Jardín del Turia y los famosos Jardines del Real, que en su momento ocupaban una pequeña parte de lo que fueron los Jardines del Palacio. Los Jardines del Real ofrecen un paseo con ejemplares centenarios de palmeras, una enorme pajarera que data de 1933, así como un estanque con patos y cisnes, una magnífica rosaleda y también numerosas esculturas y fuentes monumentales. ¡Aún más importante! Los jardines protegen parte de la historia de Valencia en su interior.
 
 ---
 
@@ -2280,7 +2280,7 @@
 
 **Párrafos:** 648
 
-- **648:** Admire su entrada principal. Una portada romántica de hierro forjado, que data de 1860. Rodea el vasto recinto una sobria verja del mismo material sostenida por zócalo y pilares de piedra.
+- **648:** Admire su entrada principal, una portada romántica de hierro forjado que data de 1860. Rodea el vasto recinto una sobria verja del mismo material sostenida por zócalo y pilares de piedra.
 
 ---
 
@@ -2290,7 +2290,7 @@
 
 **Párrafos:** 649
 
-- **649:** Esta Aventura le anima a adentrarse en estos jardines que a partir de 1912 se convertirían en Parque Municipal para recreación de quien quiera visitarlo. Dado que es una zona bastante amplia, por comodidad, la hemos numerado individualmente empezando desde la puerta de entrada a los jardines, que corresponde en su mapa al número 1. Desde la entrada se puede admirar la vegetación que destaca por la variedad de su arbolado con ejemplares de gran porte y edad. En el Paseo de las Palmeras predominan las palmeras canarias, washingtonias, así como palmeras datileras. En su mapa corresponde al número 1. no pause esta audioguía y adéntrese en los antiguos jardines del Real.
+- **649:** Esta Aventura le anima a adentrarse en estos jardines, que a partir de 1912 se convirtieron en parque municipal para recreación de quien quiera visitarlos. Dado que es una zona bastante amplia, por comodidad, la hemos numerado individualmente empezando desde la puerta de entrada a los jardines, que corresponde en su mapa al número 1. Desde la entrada se puede admirar la vegetación que destaca por la variedad de su arbolado con ejemplares de gran porte y edad. En el Paseo de las Palmeras predominan las palmeras canarias, washingtonias, así como palmeras datileras. En su mapa corresponde al número 1. No pause esta audioguía y adéntrese en los antiguos jardines del Real.
 
 ---
 
@@ -2416,7 +2416,7 @@
 
 **Párrafos:** 650, 94
 
-- **650:** Con la puerta de los jardines a su espalda, tome el camino de la izquierda, a escasos metros, empieza el carril bici que le permitirá cruzar el famoso puente del Real.
+- **650:** Con la puerta de los jardines a su espalda, tome el camino de la izquierda: a escasos metros empieza el carril bici que le permitirá cruzar el famoso Puente del Real.
 - **94:** En su mapa corresponde al número 78.
 
 ---
@@ -2427,9 +2427,9 @@
 
 **Párrafos:** 651, 652, 653
 
-- **651:** Históricamente se tiene constancia que desde 1332, diversas pasarelas o puentes cruzaban el Turia por este mismo lugar y también de que las continuas crecidas del río los demolían continuamente. Este puente tiene varias curiosidades destacables, como por ejemplo las cuatro esculturas que pueden verse, no son las que se eligieron originariamente. En 1609, el barco que las transportaba desde Génova fue asaltado por unos piratas que se hicieron con todo el cargamento.
-- **652:** Otra anécdota, la más sonada, fue la ocurrida en 1528. El puente, todavía de madera, cedío ante el peso de los cientos de espectadores que se agolpaban para ver pasar al Emperador Carlos primero en su visita a Valencia.
-- **653:** El puente que puede ver hoy en día data de 1598. Tras la riada de 1590 se tomó la decisión de construir una base más sólida para aguantar las fuertes embestidas. En aquellos tiempos, el puente ya contaba con diez arcos de trece metros de luz cada uno. Años más tarde, en 1957, tras otra riada volvió a sufrir daños considerables, y en 1966 se aumentó la anchura del puente, aliviando con ello la creciente actividad de tráfico de la ciudad.
+- **651:** Históricamente se tiene constancia de que desde 1332 diversas pasarelas o puentes cruzaban el Turia por este mismo lugar y también de que las continuas crecidas del río los demolían continuamente. Este puente tiene varias curiosidades destacables; por ejemplo, las cuatro esculturas que pueden verse no son las que se eligieron originariamente. En 1609, el barco que las transportaba desde Génova fue asaltado por unos piratas que se hicieron con todo el cargamento.
+- **652:** Otra anécdota, la más sonada, fue la ocurrida en 1528. El puente, todavía de madera, cedió ante el peso de los cientos de espectadores que se agolpaban para ver pasar al emperador Carlos primero en su visita a Valencia.
+- **653:** El puente que puede ver hoy en día data de 1598. Tras la riada de 1590 se tomó la decisión de construir una base más sólida para aguantar las fuertes embestidas. En aquellos tiempos, el puente ya contaba con diez arcos de trece metros de luz cada uno. Años más tarde, en 1957, tras otra riada, volvió a sufrir daños considerables, y en 1966 se aumentó la anchura del puente, aliviando con ello la creciente actividad de tráfico de la ciudad.
 
 ---
 
@@ -2441,7 +2441,7 @@
 
 - **654:** Cruce el puente y observará una plaza que se abre delante de usted. Ubicada en el Barrio de la Xerea, uno de los más antiguos de la ciudad, la Plaza de Tetuán engloba varios edificios importantes que son dignos de mención.
 - **655:** Su objetivo es el pequeño jardín que se encuentra en el lado opuesto de la plaza. En su mapa corresponde al número 79. No pause esta audioguía y diríjase a su siguiente punto de interés.
-- **656:** En el transcurso hacia su próximo objetivo verá a su izquierda el antiguo Convento de Santo Domingo, un edificio de estilos gótico y barroco, que se remonta a la fundación de la ciudad ya que fue el propio Rey Jaime primero quien colocó la primera piedra en 1239 y en el que hoy en día descansan los restos de varios personajes ilustres de la ciudad. Enfrente, a la derecha, se alza un edificio monumental realizado en piedra blanca que verá con más detalle en el transcurso de esta Aventura.
+- **656:** En el transcurso hacia su próximo objetivo verá a su izquierda el antiguo Convento de Santo Domingo, un edificio de estilos gótico y barroco, que se remonta a la fundación de la ciudad, ya que fue el propio rey Jaime primero quien colocó la primera piedra en 1239 y en el que hoy en día descansan los restos de varios personajes ilustres de la ciudad. Enfrente, a la derecha, se alza un edificio monumental realizado en piedra blanca que verá con más detalle en el transcurso de esta Aventura.
 
 ---
 
@@ -2451,7 +2451,7 @@
 
 **Párrafos:** 657
 
-- **657:** El parque en el que se encuentra tiene sus inicios en 1812. Apodado Parque de la Glorieta fue el primer lugar iluminado de la ciudad. El 9 de octubre de 1844 se colocaron varios faroles de gas repartidos simétricamente por la rotonda y aceras laterales. No es hasta 1852 que se plantan los grandes ficus que, destacan por su monumentalidad y sus grandes raíces.
+- **657:** El parque en el que se encuentra tiene sus inicios en 1812. Apodado Parque de la Glorieta, fue el primer lugar iluminado de la ciudad. El 9 de octubre de 1844 se colocaron varios faroles de gas repartidos simétricamente por la rotonda y aceras laterales. No es hasta 1852 cuando se plantan los grandes ficus, que destacan por su monumentalidad y sus grandes raíces.
 
 ---
 
@@ -2461,7 +2461,7 @@
 
 **Párrafos:** 658, 95
 
-- **658:** Actualmente esos enormes Ficus se encuentran al otro lado del parque. Acérquese a los árboles, si es tan amable, para contemplar su majestuosidad. Detrás de la arboleda se sitúa su próximo punto de interés en esta aventura.
+- **658:** Actualmente esos enormes ficus se encuentran al otro lado del parque. Acérquese a los árboles, si es tan amable, para contemplar su majestuosidad. Detrás de la arboleda se sitúa su próximo punto de interés en esta aventura.
 - **95:** En su mapa corresponde al número 80. Pulse pausa y acérquese al Palacio de Justicia para contemplarlo en su totalidad.
 
 ---
@@ -2472,7 +2472,7 @@
 
 **Párrafos:** 659
 
-- **659:** Admire el Palacio de Justicia. Su actual denominación es el de Tribunal Superior de Justicia de la Comunidad Valenciana. El grandioso edificio que vemos hoy en día data de 1758, último año del reinado de Carlos tercero. El edificio ocupa una gran manzana rectangular, sus fachadas están compuestas por muros de ladrillo visto entre pilastras de piedra y balcones rectos y curvos en el primer piso. Arriba, la cornisa con balaustres, adornos de antorchas y hornacinas vacías muestra el gusto barroco. Las obras fueron iniciadas por el académico valenciano Felipe Rubio Mulet, pero este falleció antes de poder verla acabada, fue su cuñado quien acabó la obra en 1802. En un principio, este edificio fue construido como Aduana. Era el lugar por donde se canalizaba todo el comercio proveniente del mar y hacía de Valencia uno de los centros económicos del s. XVIII. Aunque este espacio se remonta aún más atrás en el tiempo, antiguas crónicas de 1626 ya mencionan una primera aduana que estaba situada en este mismo lugar, junto las murallas de la ciudad y de la antigua puerta de la ciudad llamada "Puerta de la Mar".
+- **659:** Admire el Palacio de Justicia. Su actual denominación es la de Tribunal Superior de Justicia de la Comunidad Valenciana. El grandioso edificio que vemos hoy en día data de 1758, último año del reinado de Carlos tercero. El edificio ocupa una gran manzana rectangular; sus fachadas están compuestas por muros de ladrillo visto entre pilastras de piedra y balcones rectos y curvos en el primer piso. Arriba, la cornisa con balaustres, adornos de antorchas y hornacinas vacías muestra el gusto barroco. Las obras fueron iniciadas por el académico valenciano Felipe Rubio Mulet, pero este falleció antes de poder verla acabada; fue su cuñado quien acabó la obra en 1802. En un principio, este edificio fue construido como aduana. Era el lugar por donde se canalizaba todo el comercio proveniente del mar y hacía de Valencia uno de los centros económicos del s. XVIII. Este espacio se remonta aún más atrás en el tiempo: antiguas crónicas de 1626 ya mencionan una primera aduana que estaba situada en este mismo lugar, junto a las murallas de la ciudad y a la antigua puerta llamada «Puerta de la Mar».
 
 ---
 
@@ -2482,7 +2482,7 @@
 
 **Párrafos:** 660, 96
 
-- **660:** Con el edificio a su espalda, observe el trazado de su mapa del tesoro que le indica continuar el carril bici hacia un imponente edificio blanco de construcción más moderna que queda a mano izquierda. Conocido popularmente como "Centro Cultural Bancaja": este centro se compone de dos edificios que fueron reestructurados en su interior durante los años 80 para la función que ahora cumple. Centre su atención en el edificio más monumental que precede al blanco.
+- **660:** Con el edificio a su espalda, observe el trazado de su mapa del tesoro, que le indica continuar por el carril bici hacia un imponente edificio blanco de construcción más moderna que queda a mano izquierda. Conocido popularmente como «Centro Cultural Bancaja», este centro se compone de dos edificios que fueron reestructurados en su interior durante los años 80 para la función que ahora cumple. Centre su atención en el edificio más monumental que precede al blanco.
 - **96:** Este espacio corresponde en su mapa al número 81.
 
 ---
@@ -2493,8 +2493,8 @@
 
 **Párrafos:** 661, 662
 
-- **661:** Desde su rehabilitación, junto con la del edificio anexo, se dedica íntegramente a fines culturales y oficinas propias de la Entidad. Construido entre 1932 y 1934 sobre el solar de un antiguo palacio de estilo casticista e influencias neo barrocas; el edificio consta de tres cuerpos y terraza. La puerta de entrada adintelada, que hace chaflán, está decorada con guirnaldas de flores y frutos finamente tallados y realizados en piedra. Las fachadas son de piedra en la zona inferior y superior, mientras que en la central predomina la terracota de color rojo; materiales resistentes al paso del tiempo y de muy bajo mantenimiento, los cuales, a su vez, tienen buenas propiedades de aislamiento acústico. En los años 1936 al 37 mientras que Valencia fue capital de la República Española, el edificio se utilizó como Ministerio de Propaganda.
-- **662:** En esta fachada hay un reloj ¿Qué hora marca?
+- **661:** Desde su rehabilitación, junto con la del edificio anexo, se dedica íntegramente a fines culturales y oficinas propias de la entidad. Construido entre 1932 y 1934 sobre el solar de un antiguo palacio, de estilo casticista e influencias neobarrocas, el edificio consta de tres cuerpos y terraza. La puerta de entrada adintelada, que hace chaflán, está decorada con guirnaldas de flores y frutos finamente tallados y realizados en piedra. Las fachadas son de piedra en la zona inferior y superior, mientras que en la central predomina la terracota de color rojo; materiales resistentes al paso del tiempo y de muy bajo mantenimiento, los cuales, a su vez, tienen buenas propiedades de aislamiento acústico. Entre 1936 y 1937, mientras Valencia fue capital de la República española, el edificio se utilizó como Ministerio de Propaganda.
+- **662:** En esta fachada hay un reloj. ¿Qué hora marca?
 
 ---
 
@@ -2504,7 +2504,7 @@
 
 **Párrafos:** 663
 
-- **663:** El edificio anexo, que se caracteriza por su color blanco, puede verse en su totalidad continuando su fachada hasta la vuelta de la esquina, diríjase a ese punto para continuar con su Aventura.
+- **663:** El edificio anexo, que se caracteriza por su color blanco, puede verse en su totalidad continuando su fachada hasta la vuelta de la esquina. Diríjase a ese punto para continuar con su Aventura.
 
 ---
 

@@ -365,7 +365,7 @@
 **Párrafos:** 22-E, 628-B
 
 - **22-E:** Diríjase al punto número 15 en su mapa.
-- **628-B:** Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo, cuando sienta que es el momento siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo por este parque de inspiración milenaria.
+- **628-B:** Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo de este parque de inspiración milenaria.
 
 ---
 
@@ -418,9 +418,9 @@
 
 **Párrafos:** 630, 631, 632
 
-- **630:** ¿Se encuentra usted ante el Museo de Historia de Valencia? ¡Bien! ¡Perfecto! El actual Museo de historia está ubicado en los antiguos depósitos de aguas potables construidos en 1850 como parte del proyecto general de abastecimiento hidráulico de la ciudad, siendo este, uno de los primeros en Europa. El agua se canalizó río arriba, se condujo hasta este punto, y desde aquí se distribuyó a las ocho fuentes públicas de la ciudad. Recuerde que, en aquellos tiempos, las fuentes públicas eran las receptoras de la reciente llegada del agua potable a la ciudad.
+- **630:** ¿Se encuentra usted ante el Museo de Historia de Valencia? ¡Bien! ¡Perfecto! El actual Museo de Historia está ubicado en los antiguos depósitos de aguas potables construidos en 1850 como parte del proyecto general de abastecimiento hidráulico de la ciudad, uno de los primeros de Europa. El agua se canalizó río arriba, se condujo hasta este punto, y desde aquí se distribuyó a las ocho fuentes públicas de la ciudad. Recuerde que, en aquellos tiempos, las fuentes públicas eran las receptoras de la reciente llegada del agua potable a la ciudad.
 - **631:** Excavado en el subsuelo y cubierto con 11 bóvedas de ladrillo sujetas por 250 pilastras o columnas de ladrillo, el antiguo depósito garantizaba la acumulación de 9000 metros cúbicos de agua y aprovechaba el desnivel natural del suelo para conseguir la presión de agua necesaria. Con el tiempo y la creciente demanda, fue necesario construir nuevos depósitos acumuladores de agua y este quedó en desuso durante varias décadas. A finales de los años 90, fue respetuosamente restaurado para su uso actual.
-- **632:** Con una superficie de 2.600 metros cuadrados, el Museo interactivo de Historia se dedica a difundir la historia de Valencia desde sus orígenes hasta nuestro tiempo. Este tesoro de la ciudad se inauguró en 2003 con un enfoque museográfico innovador destinado a comunicarse con el visitante. El museo expone numerosos artefactos arqueológicos, arquitectónicos e históricos, pero lo que sin duda destaca de su exposición es el empleo de las nuevas tecnologías audiovisuales. En esta área se puede interactuar con el pasado, eligiendo entre múltiples escenarios que recrean la vida de los habitantes y sus quehaceres cotidianos con el fin de comprender los desvelos y preocupaciones que existían en esa época. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este centro cultural a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe "en busca del tesoro".
+- **632:** Con una superficie de 2.600 metros cuadrados, el Museo interactivo de Historia se dedica a difundir la historia de Valencia desde sus orígenes hasta nuestro tiempo. Este tesoro de la ciudad se inauguró en 2003 con un enfoque museográfico innovador destinado a comunicarse con el visitante. El museo expone numerosos artefactos arqueológicos, arquitectónicos e históricos, pero lo que sin duda destaca de su exposición es el empleo de las nuevas tecnologías audiovisuales. En esta área se puede interactuar con el pasado, eligiendo entre múltiples escenarios que recrean la vida de los habitantes y sus quehaceres cotidianos con el fin de comprender los desvelos y preocupaciones que existían en esa época. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este centro cultural a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
 
@@ -430,7 +430,7 @@
 
 **Párrafos:** 633, 28-B, 415, 27-B
 
-- **633:** Despliegue y observe su mapa, este le indica que busque de nuevo el cauce del antiguo Río Turia y tomar el carril condicionado a su derecha. ¡Volvemos al casco histórico, pero esto no acaba aquí! Recorra el itinerario sugerido y observará que pasados 5 puentes, le espera su próximo punto de interés.
+- **633:** Despliegue y observe su mapa: le indica que busque de nuevo el cauce del antiguo Río Turia y tome el carril acondicionado a su derecha. ¡Volvemos al casco histórico, pero esto no acaba aquí! Recorra el itinerario sugerido y observará que, pasados cinco puentes, le espera su próximo punto de interés.
 - **28-B:** En su mapa corresponde al número 19.
 - **415:** El camino requiere que le preste una atención especial, pues le dará paso a una historia oculta en su mapa del tesoro. ¿Será capaz de encontrarla? Una gigantesca concha tallada en piedra que queda a su derecha y adosada al muro de contención dentro del propio jardín desvela parte de la historia trágica de la ciudad.
 - **27-B:** En su mapa corresponde al número 18.
@@ -444,7 +444,7 @@
 **Párrafos:** 634, 635
 
 - **634:** Este elemento decorativo tiene sus inicios en 1592. Su finalidad era encauzar el río y prevenir posibles inundaciones, aunque en la Valencia de la Edad Media, este elemento tenía un pasado bastante más oscuro. Cuenta la leyenda popular que este era el temido quemadero. Lugar en el que la Santa Inquisición quemaba a los herejes, esclavos, demonizados, brujas y prostitutas después de haberles imputado la pena máxima.
-- **635:** Centre su atención en el suelo de la rampa que da acceso a la parte superior del puente, todavía sobresalen unos pequeños badenes que facilitaban la vida a los ciudadanos que accedían a este antiguo puerto fluvial. ¿Qué usos pueden tener esos badenes? ¿Parar el agua? ¿Detener las ruedas de los carros y así facilitar la carga y descarga de los animales? ¿O quizá para recoger las algas y suciedades del río?
+- **635:** Centre su atención en el suelo de la rampa que da acceso a la parte superior del puente: todavía sobresalen unos pequeños badenes que facilitaban la vida a los ciudadanos que accedían a este antiguo puerto fluvial. ¿Qué usos pueden tener esos badenes? ¿Parar el agua? ¿Detener las ruedas de los carros y así facilitar la carga y descarga de los animales? ¿O quizá para recoger las algas y suciedades del río?
 
 ---
 
@@ -454,7 +454,7 @@
 
 **Párrafos:** 636, 28-B
 
-- **636:** Despliegue y observe su mapa. Su Aventura continúa por el sendero ajardinado hasta que busca el acceso que asciende de nuevo a la ciudad. Una vez arriba, su siguiente reto se ubica en la estatua que da nombre al puente. El Puente de San José está ubicado en el segundo puente desde su posición, Si es tan amable, sitúese frente a la estatua que se ubica en el centro del puente.
+- **636:** Despliegue y observe su mapa. Su Aventura continúa por el sendero ajardinado hasta el acceso que asciende de nuevo a la ciudad. Una vez arriba, su siguiente reto se ubica en la estatua que da nombre al puente. El Puente de San José es el segundo puente desde su posición. Si es tan amable, sitúese frente a la estatua que se ubica en el centro del puente.
 - **28-B:** En su mapa corresponde al número 19.
 
 ---
@@ -465,8 +465,8 @@
 
 **Párrafos:** 637, 638, 472
 
-- **637:** José de Nazaret, esposo de María Magdalena y Padre Putativo de Jesucristo, era artesano de oficio; por lo que la Comunidad de Valencia lo adopta como su Santo Patrón. El 19 de marzo, Día del Padre, es un día especial en toda España por celebrarse el homenaje a San José. Pero especialmente en Valencia, este, es el día más mágico del año pues es aquí donde se queman las famosas Fallas.
-- **638:** El origen de esta festividad se remonta al s. XVIII. Una antigua tradición de los carpinteros de la ciudad que, en vísperas de la fiesta de su patrón, quemaban en las plazas públicas viejos e inservibles trastos junto con los artilugios de madera sobrantes de su trabajo. Inicialmente, la Falla se componía de piras de materiales combustibles que fueron evolucionando a los monumentos que se pueden ver hoy en día. Las Fallas se han convertido en un atractivo turístico muy importante, porque además de estar catalogadas como Fiesta de Interés Turístico Internacional, en noviembre de 2016 la UNESCO las inscribió en su Lista Representativa del Patrimonio Cultural Inmaterial de la Humanidad.
+- **637:** José de Nazaret, esposo de la Virgen María y padre putativo de Jesucristo, era carpintero de oficio, por lo que los carpinteros de Valencia lo adoptaron como su santo patrón. El 19 de marzo, Día del Padre, es un día especial en toda España por celebrarse el homenaje a San José. Pero especialmente en Valencia este es el día más mágico del año, pues es aquí donde se queman las famosas Fallas.
+- **638:** El origen de esta festividad se remonta al s. XVIII. Una antigua tradición de los carpinteros de la ciudad que, en vísperas de la fiesta de su patrón, quemaban en las plazas públicas viejos e inservibles trastos junto con los artilugios de madera sobrantes de su trabajo. Inicialmente, la falla se componía de piras de materiales combustibles que fueron evolucionando a los monumentos que se pueden ver hoy en día. Las Fallas se han convertido en un atractivo turístico muy importante, porque además de estar catalogadas como Fiesta de Interés Turístico Internacional, en noviembre de 2016 la UNESCO las inscribió en su Lista Representativa del Patrimonio Cultural Inmaterial de la Humanidad.
 - **472:** En Fallas todo es fiesta: el estruendo de la mascletà, los casales, los pasacalles y las bandas de música recorren los más de 700 monumentos falleros. El día 15 de marzo empieza la Plantà o ensamblaje del monumento, y algunos alcanzan los 25 metros de altura. Los monumentos falleros realizados en materiales combustibles como madera, cartón, papel o telas se queman tras unos días de exposición en las calles, dando con este acto la bienvenida a la época primaveral.
 
 ---
@@ -536,8 +536,8 @@
 
 - **705:** ¿Ya se encuentra en el punto indicado con el número 24 en su mapa?
 - **703:** ¡Genial! ¡Continuemos con la búsqueda del tesoro! Observe a su alrededor y podrá ver unas ruinas que destacan entre la ornamentación botánica del jardín del Turia ¿Puede verlas? ¿Sí? Perfecto, porque la siguiente historia esperamos que le sorprenda.
-- **645:** El antiguo Palacio del Real fue construido inicialmente en el s. IX como Almunia, una finca de recreo musulmana en el que los Sultanes de la Taifa de Balansiya se retiraban para descansar. Así continuó durante la época de conquista cristiana y fue en el s. XIV cuando se comenzó a reedificar para convertirse en el palacio de los Reyes de la Corona de Aragón durante su estancia en el Reino de Valencia. El palacio era conocido por "el Palacio de las 300 llaves" en referencia al número de habitaciones que llegó a tener.
-- **646:** Cabe destacar que este palacio ya no existe. De recuerdo, nos queda los grabados que lo representa. En 1810, el antiguo palacio fue desmantelado por los valencianos por razones estratégicas de defensa, ante la posibilidad que pudiera convertirse en una plaza fuerte de las tropas invasoras de Napoleón. Hoy en día, nos quedan vestigios expuestos que delimitan los carriles centrales de ciertos tramos del Jardín del Turia y los famosos Jardines del Real, que en su momento ocupaban una pequeña parte de lo que fueron los Jardines del Palacio. Los Jardines del Real ofrece un paseo con ejemplares centenarios de palmeras, una enorme pajarera que data de 1933, así como un estanque con patos y cisnes, una magnífica rosaleda y también numerosas esculturas y fuentes monumentales. ¡Más importante Aún!, los jardines protegen parte de la historia de Valencia en su interior.
+- **645:** El antiguo Palacio del Real fue construido inicialmente en el s. IX como almunia, una finca de recreo musulmana en la que los sultanes de la taifa de Balansiya se retiraban para descansar. Así continuó durante la época de conquista cristiana y fue en el s. XIV cuando se comenzó a reedificar para convertirse en el palacio de los reyes de la Corona de Aragón durante su estancia en el Reino de Valencia. El palacio era conocido como «el Palacio de las 300 llaves», en referencia al número de habitaciones que llegó a tener.
+- **646:** Cabe destacar que este palacio ya no existe. De recuerdo, nos quedan los grabados que lo representan. En 1810, el antiguo palacio fue desmantelado por los valencianos por razones estratégicas de defensa, ante la posibilidad de que pudiera convertirse en una plaza fuerte de las tropas invasoras de Napoleón. Hoy en día, nos quedan vestigios expuestos que delimitan los carriles centrales de ciertos tramos del Jardín del Turia y los famosos Jardines del Real, que en su momento ocupaban una pequeña parte de lo que fueron los Jardines del Palacio. Los Jardines del Real ofrecen un paseo con ejemplares centenarios de palmeras, una enorme pajarera que data de 1933, así como un estanque con patos y cisnes, una magnífica rosaleda y también numerosas esculturas y fuentes monumentales. ¡Aún más importante! Los jardines protegen parte de la historia de Valencia en su interior.
 
 ---
 
@@ -558,7 +558,7 @@
 
 **Párrafos:** 648
 
-- **648:** Admire su entrada principal. Una portada romántica de hierro forjado, que data de 1860. Rodea el vasto recinto una sobria verja del mismo material sostenida por zócalo y pilares de piedra.
+- **648:** Admire su entrada principal, una portada romántica de hierro forjado que data de 1860. Rodea el vasto recinto una sobria verja del mismo material sostenida por zócalo y pilares de piedra.
 
 ---
 
@@ -568,7 +568,7 @@
 
 **Párrafos:** 649
 
-- **649:** Esta Aventura le anima a adentrarse en estos jardines que a partir de 1912 se convertirían en Parque Municipal para recreación de quien quiera visitarlo. Dado que es una zona bastante amplia, por comodidad, la hemos numerado individualmente empezando desde la puerta de entrada a los jardines, que corresponde en su mapa al número 1. Desde la entrada se puede admirar la vegetación que destaca por la variedad de su arbolado con ejemplares de gran porte y edad. En el Paseo de las Palmeras predominan las palmeras canarias, washingtonias, así como palmeras datileras. En su mapa corresponde al número 1. no pause esta audioguía y adéntrese en los antiguos jardines del Real.
+- **649:** Esta Aventura le anima a adentrarse en estos jardines, que a partir de 1912 se convirtieron en parque municipal para recreación de quien quiera visitarlos. Dado que es una zona bastante amplia, por comodidad, la hemos numerado individualmente empezando desde la puerta de entrada a los jardines, que corresponde en su mapa al número 1. Desde la entrada se puede admirar la vegetación que destaca por la variedad de su arbolado con ejemplares de gran porte y edad. En el Paseo de las Palmeras predominan las palmeras canarias, washingtonias, así como palmeras datileras. En su mapa corresponde al número 1. No pause esta audioguía y adéntrese en los antiguos jardines del Real.
 
 ---
 
@@ -694,7 +694,7 @@
 
 **Párrafos:** 650, 37
 
-- **650:** Con la puerta de los jardines a su espalda, tome el camino de la izquierda, a escasos metros, empieza el carril bici que le permitirá cruzar el famoso puente del Real.
+- **650:** Con la puerta de los jardines a su espalda, tome el camino de la izquierda: a escasos metros empieza el carril bici que le permitirá cruzar el famoso Puente del Real.
 - **37:** En su mapa corresponde al número 26.
 
 ---
@@ -705,9 +705,9 @@
 
 **Párrafos:** 651, 652, 653
 
-- **651:** Históricamente se tiene constancia que desde 1332, diversas pasarelas o puentes cruzaban el Turia por este mismo lugar y también de que las continuas crecidas del río los demolían continuamente. Este puente tiene varias curiosidades destacables, como por ejemplo las cuatro esculturas que pueden verse, no son las que se eligieron originariamente. En 1609, el barco que las transportaba desde Génova fue asaltado por unos piratas que se hicieron con todo el cargamento.
-- **652:** Otra anécdota, la más sonada, fue la ocurrida en 1528. El puente, todavía de madera, cedío ante el peso de los cientos de espectadores que se agolpaban para ver pasar al Emperador Carlos primero en su visita a Valencia.
-- **653:** El puente que puede ver hoy en día data de 1598. Tras la riada de 1590 se tomó la decisión de construir una base más sólida para aguantar las fuertes embestidas. En aquellos tiempos, el puente ya contaba con diez arcos de trece metros de luz cada uno. Años más tarde, en 1957, tras otra riada volvió a sufrir daños considerables, y en 1966 se aumentó la anchura del puente, aliviando con ello la creciente actividad de tráfico de la ciudad.
+- **651:** Históricamente se tiene constancia de que desde 1332 diversas pasarelas o puentes cruzaban el Turia por este mismo lugar y también de que las continuas crecidas del río los demolían continuamente. Este puente tiene varias curiosidades destacables; por ejemplo, las cuatro esculturas que pueden verse no son las que se eligieron originariamente. En 1609, el barco que las transportaba desde Génova fue asaltado por unos piratas que se hicieron con todo el cargamento.
+- **652:** Otra anécdota, la más sonada, fue la ocurrida en 1528. El puente, todavía de madera, cedió ante el peso de los cientos de espectadores que se agolpaban para ver pasar al emperador Carlos primero en su visita a Valencia.
+- **653:** El puente que puede ver hoy en día data de 1598. Tras la riada de 1590 se tomó la decisión de construir una base más sólida para aguantar las fuertes embestidas. En aquellos tiempos, el puente ya contaba con diez arcos de trece metros de luz cada uno. Años más tarde, en 1957, tras otra riada, volvió a sufrir daños considerables, y en 1966 se aumentó la anchura del puente, aliviando con ello la creciente actividad de tráfico de la ciudad.
 
 ---
 

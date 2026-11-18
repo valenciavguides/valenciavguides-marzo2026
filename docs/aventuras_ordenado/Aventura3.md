@@ -98,8 +98,8 @@
 
 - **704:** ¿Ya se encuentra en el punto indicado con el número 6 en su mapa?
 - **703:** ¡Genial! ¡Continuemos con la búsqueda del tesoro! Observe a su alrededor y podrá ver unas ruinas que destacan entre la ornamentación botánica del jardín del Turia ¿Puede verlas? ¿Sí? Perfecto, porque la siguiente historia esperamos que le sorprenda.
-- **645:** El antiguo Palacio del Real fue construido inicialmente en el s. IX como Almunia, una finca de recreo musulmana en el que los Sultanes de la Taifa de Balansiya se retiraban para descansar. Así continuó durante la época de conquista cristiana y fue en el s. XIV cuando se comenzó a reedificar para convertirse en el palacio de los Reyes de la Corona de Aragón durante su estancia en el Reino de Valencia. El palacio era conocido por "el Palacio de las 300 llaves" en referencia al número de habitaciones que llegó a tener.
-- **646-A:** Cabe destacar que este palacio ya no existe. De recuerdo, nos quedan los grabados que lo representa. En 1810, el antiguo palacio fue desmantelado por los valencianos por razones estratégicas de defensa, ante la posibilidad que pudiera convertirse en una plaza fuerte de las tropas invasoras de Napoleón. Hoy en día, nos quedan vestigios expuestos que delimitan los carriles centrales de ciertos tramos del Jardín del Turia y los famosos jardines de viveros, que en su momento ocupaban una pequeña parte de lo que fueron los jardines del palacio.
+- **645:** El antiguo Palacio del Real fue construido inicialmente en el s. IX como almunia, una finca de recreo musulmana en la que los sultanes de la taifa de Balansiya se retiraban para descansar. Así continuó durante la época de conquista cristiana y fue en el s. XIV cuando se comenzó a reedificar para convertirse en el palacio de los reyes de la Corona de Aragón durante su estancia en el Reino de Valencia. El palacio era conocido como «el Palacio de las 300 llaves», en referencia al número de habitaciones que llegó a tener.
+- **646-A:** Cabe destacar que este palacio ya no existe. De recuerdo, nos quedan los grabados que lo representan. En 1810, el antiguo palacio fue desmantelado por los valencianos por razones estratégicas de defensa, ante la posibilidad de que pudiera convertirse en una plaza fuerte de las tropas invasoras de Napoleón. Hoy en día, nos quedan vestigios expuestos que delimitan los carriles centrales de ciertos tramos del Jardín del Turia y los famosos Jardines de Viveros, que en su momento ocupaban una pequeña parte de lo que fueron los jardines del palacio.
 
 ---
 
@@ -121,7 +121,7 @@
 **Párrafos:** 648-B, 649-B
 
 - **648-B:** Admire su entrada principal, una entrada romántica de hierro forjado que data de 1860. Los Jardines de Viveros ofrecen un paseo con ejemplares centenarios de palmeras, una enorme pajarera que data de 1933, así como un estanque con patos y cisnes, como también una magnífica rosaleda y numerosas esculturas y fuentes monumentales. ¡Aún más importante! Los jardines protegen en su interior parte de la historia de Valencia.
-- **649-B:** Si se encuentra en horas de visita, le aconseja pulsar pausa y ¡Disfrutar de estos Jardines a su propio ritmo! Utilice el botón de pausa a su propio antojo, cuando sienta que es el momento apropiado, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. le proporcionará información detallada sobre esta área en su Aventura número 4. Cuando decida continuar en busca del tesoro cruce de nuevo el túnel para acceder al cauce del Jardín del Turia.
+- **649-B:** Si se encuentra en horas de visita, le aconseja pulsar pausa y ¡disfrutar de estos jardines a su propio ritmo! Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento apropiado, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. le proporcionará información detallada sobre esta área en su Aventura número 4. Cuando decida continuar en busca del tesoro, cruce de nuevo el túnel para acceder al cauce del Jardín del Turia.
 
 ---
 
@@ -489,8 +489,8 @@
 
 **Párrafos:** 657, 658, 39, 577
 
-- **657:** El parque en el que se encuentra tiene sus inicios en 1812. Apodado Parque de la Glorieta fue el primer lugar iluminado de la ciudad. El 9 de octubre de 1844 se colocaron varios faroles de gas repartidos simétricamente por la rotonda y aceras laterales. No es hasta 1852 que se plantan los grandes ficus que, destacan por su monumentalidad y sus grandes raíces.
-- **658:** Actualmente esos enormes Ficus se encuentran al otro lado del parque. Acérquese a los árboles, si es tan amable, para contemplar su majestuosidad. Detrás de la arboleda se sitúa su próximo punto de interés en esta aventura.
+- **657:** El parque en el que se encuentra tiene sus inicios en 1812. Apodado Parque de la Glorieta, fue el primer lugar iluminado de la ciudad. El 9 de octubre de 1844 se colocaron varios faroles de gas repartidos simétricamente por la rotonda y aceras laterales. No es hasta 1852 cuando se plantan los grandes ficus, que destacan por su monumentalidad y sus grandes raíces.
+- **658:** Actualmente esos enormes ficus se encuentran al otro lado del parque. Acérquese a los árboles, si es tan amable, para contemplar su majestuosidad. Detrás de la arboleda se sitúa su próximo punto de interés en esta aventura.
 - **39:** En su mapa corresponde al número 27. Acérquese al Palacio de Justicia para contemplarlo en su totalidad.
 - **577:** Antes de llegar, una calle repleta de locales comerciales a su mano izquierda puede que llame su atención. La calle Colón ofrece todo tipo de posibilidades para los amantes de las compras. Al final de la calle, la Estación del Norte (ferrocarril) y la Plaza de Toros sobresalen en esta vía que traza hoy en día el lugar que ocupaba la muralla de Valencia en el s. XIV. le proporcionará información detallada sobre esta área en su Aventura número 5.
 
@@ -502,7 +502,7 @@
 
 **Párrafos:** 659
 
-- **659:** Admire el Palacio de Justicia. Su actual denominación es el de Tribunal Superior de Justicia de la Comunidad Valenciana. El grandioso edificio que vemos hoy en día data de 1758, último año del reinado de Carlos tercero. El edificio ocupa una gran manzana rectangular, sus fachadas están compuestas por muros de ladrillo visto entre pilastras de piedra y balcones rectos y curvos en el primer piso. Arriba, la cornisa con balaustres, adornos de antorchas y hornacinas vacías muestra el gusto barroco. Las obras fueron iniciadas por el académico valenciano Felipe Rubio Mulet, pero este falleció antes de poder verla acabada, fue su cuñado quien acabó la obra en 1802. En un principio, este edificio fue construido como Aduana. Era el lugar por donde se canalizaba todo el comercio proveniente del mar y hacía de Valencia uno de los centros económicos del s. XVIII. Aunque este espacio se remonta aún más atrás en el tiempo, antiguas crónicas de 1626 ya mencionan una primera aduana que estaba situada en este mismo lugar, junto las murallas de la ciudad y de la antigua puerta de la ciudad llamada "Puerta de la Mar".
+- **659:** Admire el Palacio de Justicia. Su actual denominación es la de Tribunal Superior de Justicia de la Comunidad Valenciana. El grandioso edificio que vemos hoy en día data de 1758, último año del reinado de Carlos tercero. El edificio ocupa una gran manzana rectangular; sus fachadas están compuestas por muros de ladrillo visto entre pilastras de piedra y balcones rectos y curvos en el primer piso. Arriba, la cornisa con balaustres, adornos de antorchas y hornacinas vacías muestra el gusto barroco. Las obras fueron iniciadas por el académico valenciano Felipe Rubio Mulet, pero este falleció antes de poder verla acabada; fue su cuñado quien acabó la obra en 1802. En un principio, este edificio fue construido como aduana. Era el lugar por donde se canalizaba todo el comercio proveniente del mar y hacía de Valencia uno de los centros económicos del s. XVIII. Este espacio se remonta aún más atrás en el tiempo: antiguas crónicas de 1626 ya mencionan una primera aduana que estaba situada en este mismo lugar, junto a las murallas de la ciudad y a la antigua puerta llamada «Puerta de la Mar».
 
 ---
 
@@ -512,7 +512,7 @@
 
 **Párrafos:** 660, 40-B
 
-- **660:** Con el edificio a su espalda, observe el trazado de su mapa del tesoro que le indica continuar el carril bici hacia un imponente edificio blanco de construcción más moderna que queda a mano izquierda. Conocido popularmente como "Centro Cultural Bancaja": este centro se compone de dos edificios que fueron reestructurados en su interior durante los años 80 para la función que ahora cumple. Centre su atención en el edificio más monumental que precede al blanco.
+- **660:** Con el edificio a su espalda, observe el trazado de su mapa del tesoro, que le indica continuar por el carril bici hacia un imponente edificio blanco de construcción más moderna que queda a mano izquierda. Conocido popularmente como «Centro Cultural Bancaja», este centro se compone de dos edificios que fueron reestructurados en su interior durante los años 80 para la función que ahora cumple. Centre su atención en el edificio más monumental que precede al blanco.
 - **40-B:** Este espacio corresponde en su mapa al número 28.
 
 ---
@@ -523,8 +523,8 @@
 
 **Párrafos:** 661, 662
 
-- **661:** Desde su rehabilitación, junto con la del edificio anexo, se dedica íntegramente a fines culturales y oficinas propias de la Entidad. Construido entre 1932 y 1934 sobre el solar de un antiguo palacio de estilo casticista e influencias neo barrocas; el edificio consta de tres cuerpos y terraza. La puerta de entrada adintelada, que hace chaflán, está decorada con guirnaldas de flores y frutos finamente tallados y realizados en piedra. Las fachadas son de piedra en la zona inferior y superior, mientras que en la central predomina la terracota de color rojo; materiales resistentes al paso del tiempo y de muy bajo mantenimiento, los cuales, a su vez, tienen buenas propiedades de aislamiento acústico. En los años 1936 al 37 mientras que Valencia fue capital de la República Española, el edificio se utilizó como Ministerio de Propaganda.
-- **662:** En esta fachada hay un reloj ¿Qué hora marca?
+- **661:** Desde su rehabilitación, junto con la del edificio anexo, se dedica íntegramente a fines culturales y oficinas propias de la entidad. Construido entre 1932 y 1934 sobre el solar de un antiguo palacio, de estilo casticista e influencias neobarrocas, el edificio consta de tres cuerpos y terraza. La puerta de entrada adintelada, que hace chaflán, está decorada con guirnaldas de flores y frutos finamente tallados y realizados en piedra. Las fachadas son de piedra en la zona inferior y superior, mientras que en la central predomina la terracota de color rojo; materiales resistentes al paso del tiempo y de muy bajo mantenimiento, los cuales, a su vez, tienen buenas propiedades de aislamiento acústico. Entre 1936 y 1937, mientras Valencia fue capital de la República española, el edificio se utilizó como Ministerio de Propaganda.
+- **662:** En esta fachada hay un reloj. ¿Qué hora marca?
 
 ---
 
@@ -534,7 +534,7 @@
 
 **Párrafos:** 663
 
-- **663:** El edificio anexo, que se caracteriza por su color blanco, puede verse en su totalidad continuando su fachada hasta la vuelta de la esquina, diríjase a ese punto para continuar con su Aventura.
+- **663:** El edificio anexo, que se caracteriza por su color blanco, puede verse en su totalidad continuando su fachada hasta la vuelta de la esquina. Diríjase a ese punto para continuar con su Aventura.
 
 ---
 

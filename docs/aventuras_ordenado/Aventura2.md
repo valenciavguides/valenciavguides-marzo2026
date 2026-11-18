@@ -35,9 +35,9 @@
 
 **Párrafos:** 641, 642, 643
 
-- **641:** ¿Sabía que la bandera de Valencia tiene nombre propio? Como puede apreciar, la Real Senyera de Valencia es un emblema tricolor formado por franjas rojas y amarillas horizontales con una franja azul en la zona del mástil. Centre su atención en esa área azul y podrá distinguir la corona que le otorga el grado de Realeza.
-- **642:** A lo largo de su historia, los valencianos han mediado en pactos y se han involucrado en batallas, levantamientos y tomas de control en tiempos críticos. De hecho, en tiempos de guerra, las ciudades colindantes debían seguir al emblema de Valencia que era del cual partían las ordenes. Popularmente se le llamaba "seguir a la Senyera". Por todas estas hazañas, la bandera de Valencia es la única de España que tiene grado de realeza, y por ello no se inclina ante nada ni ante nadie.
-- **643:** Un dato curioso es que, cuando es trasladada, la bandera debe ir con el mástil recto en todo momento. Recuerde que este es un punto perfecto, para hacer una magnífica foto de este monumento declarado de interés histórico artístico.
+- **641:** ¿Sabía que la bandera de Valencia tiene nombre propio? Como puede apreciar, la Real Senyera de Valencia es un emblema tricolor formado por franjas rojas y amarillas horizontales con una franja azul en la zona del mástil. Centre su atención en esa área azul y podrá distinguir la corona que le otorga el grado de realeza.
+- **642:** A lo largo de su historia, los valencianos han mediado en pactos y se han involucrado en batallas, levantamientos y tomas de control en tiempos críticos. De hecho, en tiempos de guerra, las ciudades colindantes debían seguir el emblema de Valencia, del cual partían las órdenes. Popularmente se le llamaba «seguir a la Senyera». Por todas estas hazañas, la bandera de Valencia es la única de España que tiene grado de realeza, y por ello no se inclina ante nada ni ante nadie.
+- **643:** Un dato curioso es que, cuando es trasladada, la bandera debe ir con el mástil recto en todo momento. Recuerde que este es un punto perfecto para hacer una magnífica foto de este monumento declarado de interés histórico-artístico.
 
 ---
 
