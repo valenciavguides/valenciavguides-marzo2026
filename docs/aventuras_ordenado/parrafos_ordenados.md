@@ -148,7 +148,7 @@ Con el ayuntamiento de frente, tome la senda que queda a su izquierda y siga el 
 En su mapa corresponde al número 11.
 
 **16** (Av34km)
-Desde el punto 11 en su mapa se puede entrever uno de los puntos más icónicos de Valencia.
+Desde el punto 11 de su mapa se puede entrever uno de los puntos más icónicos de Valencia.
 
 **17** (Av34km)
 Los números del 12 al 19 son los monumentos que componen la Ciudad de las Artes y de las Ciencias, y los números 13 y 15 corresponden a los puentes que completan el área.
@@ -1150,7 +1150,7 @@ Este espacio, provisionalmente finalizado en 2009, es una estructura metálica d
 Centre su atención en el complejo que queda detrás del Ágora. A este espacio se le conoce como el Oceanogràfic.
 
 **284** (Av3, Av34km)
-Con una extensión de 110.000 metros cuadrados y un volumen de agua equivalente a 15 piscinas olímpicas, se pueden observar tiburones, belugas, morsas, delfines, leones marinos, pingüinos, estrellas y erizos de mar. Una gran variedad de crustáceos y peces, así como aves típicas procedentes de la Albufera de Valencia, uno de los humedales más grandes de España, situado a unos 12 kilómetros al sur de la ciudad. Inaugurado en 2002, es uno de los mayores acuarios de Europa. En él se representan los principales ecosistemas marinos del planeta: Mediterráneo, Humedales, Mares Templados y Tropicales, Océanos Antártico, Ártico, Islas y Mar Rojo.
+Con una extensión de 110.000 metros cuadrados y un volumen de agua equivalente a 15 piscinas olímpicas, se pueden observar tiburones, belugas, morsas, delfines, leones marinos, pingüinos, estrellas y erizos de mar. Una gran variedad de crustáceos y peces, así como aves típicas procedentes de la Albufera de Valencia, uno de los humedales más grandes de España, situado a unos diez kilómetros al sur de la ciudad. Inaugurado en 2002, es uno de los mayores acuarios de Europa. En él se representan los principales ecosistemas marinos del planeta: Mediterráneo, Humedales, Mares Templados y Tropicales, Océanos Antártico, Ártico, Islas y Mar Rojo.
 
 **285** (Av3, Av34km)
 ¡Sigamos con la búsqueda del tesoro! Con el Ágora y el Oceanogràfic a su espalda, busque una construcción arbórea que quedará delante de usted, al otro lado de la carretera. ¿Puede verla?
@@ -1408,7 +1408,7 @@ Cuenta la leyenda que hace alusión a los chismes o cotilleos que siempre han si
 Aun siendo un edificio de estilo moderno, el Mercado se integra perfectamente con los otros dos monumentos importantes de la plaza: la Iglesia de San Juan del Mercado y la Lonja, ambos puntos icónicos de la Valencia del s. XV. Busque la vidriera con los colores de la Senyera valenciana en la fachada del edificio. ¿Sabría determinar qué forma tiene? ¿Cuadrangular, redonda o triangular?
 
 **365** (Av1, AvFallas, Av34km)
-Conocida como Iglesia de San Juan del Mercado, es otro claro ejemplo de parroquia levantada sobre una mezquita árabe. Un incendio grave en el año 1300 después de Cristo obligó a reconstruirla prácticamente desde sus escombros. Siglos más tarde, otro incendio fue el causante de una nueva reconstrucción dándole su fisionomía gótica actual, permitiendo mantener parte de su barroco original. En 1936, durante la Guerra Civil, un tercer incendio asoló la iglesia y sus efectos se repararon en el primer cuarto del s. XXI.
+Conocida como Iglesia de San Juan del Mercado, es otro claro ejemplo de templo cristiano levantado sobre los restos de una antigua mezquita árabe. Un incendio a comienzos del s. XIV obligó a reconstruirla en estilo gótico. En 1362 sufrió un nuevo incendio que volvió a provocar importantes obras de reconstrucción. Siglos más tarde, un devastador incendio en 1592 dio paso a una nueva reconstrucción que transformaría su aspecto, dotándola de su característica fisonomía barroca actual, aunque conservando parte de su estructura gótica original.
 
 **366** (Av1, AvFallas, Av34km)
 Entre su ornamentación exterior destaca un gran retablo de piedra de la Virgen del Rosario. ¿Qué sostiene la Virgen en su mano? ¿Un rosario? ¿Un niño? ¿Quizá una corona?
@@ -1423,7 +1423,7 @@ Un nombre menos conocido para este templo es la «Iglesia de los pillos», porqu
 Mientras admira este edificio, el siguiente punto de interés queda a su espalda: simplemente gírese.
 
 **370** (Av1, AvFallas, Av34km)
-La Lonja de la Seda es el monumento del Siglo de Oro valenciano. En su día, la Lonja de Valencia fue un Wall Street del s. XV. El monumento se construyó entre 1482 y 1497 y fue declarado Patrimonio de la Humanidad en 1996. Este edificio financiero empezó como Lonja de la Seda, ya que la famosa «Ruta de la Seda», una ruta comercial que empezaba en África y terminaba en China o la India, pasaba por Valencia. Como aporte diremos que en la famosa ruta se comerciaba también con otros materiales tales como especias, porcelana, hierro o té, pero más allá de su propósito comercial, la Ruta de la Seda era también un espacio de intercambio de ideas y conocimientos. La superficie del monumento se adapta a un solar rectangular y supera los 2.000 metros cuadrados. Su cara sur mira hacia la Plaza del Mercado en donde usted se encuentra ahora mismo. La fachada este da hacia la calle de Pere Compte, maestro constructor del monumento. La cara oeste mira hacia la calle de los Cordellats, donde se puede entrever el Patio de los Naranjos.
+La Lonja de la Seda es uno de los monumentos más representativos del Siglo de Oro valenciano. En su día, la Lonja de Valencia fue algo parecido al Wall Street del s. XV, un auténtico centro financiero y comercial donde se cerraban importantes negocios y transacciones mercantiles. Su construcción comenzó en 1482 y el conjunto se completó en 1533. En 1996 fue declarado Patrimonio de la Humanidad por la UNESCO. Conocida como Lonja de la Seda por la importancia que alcanzó este comercio en Valencia, el edificio fue concebido para albergar todo tipo de transacciones comerciales. La ciudad se convirtió en un importante punto de conexión de las rutas comerciales de la seda, que unían Asia con Europa a través del Mediterráneo. Como aporte diremos que en la famosa ruta se comerciaba también con otros materiales tales como especias, porcelana, hierro o té, pero más allá de su propósito comercial, la Ruta de la Seda era también un espacio de intercambio de ideas y conocimientos. La superficie del monumento se adapta a un solar rectangular y supera los 2.000 metros cuadrados. Su cara sur mira hacia la Plaza del Mercado, en donde usted se encuentra ahora mismo. La fachada este da hacia la calle de Pere Compte, maestro constructor del monumento. La cara oeste mira hacia la calle de los Cordellats, donde se puede entrever el Patio de los Naranjos.
 
 **371** (Av1, AvFallas, Av34km)
 Y finalmente, la cara norte hacia la calle de la Lonja y su próxima dirección en esta aventura.
@@ -1495,7 +1495,7 @@ Más adelante, siguiendo el edificio, encontrará la puerta de acceso al monumen
 Sitúese con la puerta de acceso a la Lonja a su espalda y diríjase a su derecha hasta llegar a la antigua puerta que da acceso al edificio: es la última que le queda por ver. Una vez allí, observe atentamente la entrada mientras escucha la siguiente historia.
 
 **394** (Av2, Av34km)
-Los santos «canonizados» oficialmente por la Iglesia católica son alrededor de 10.000. Un proceso largo que puede llegar a durar mucho tiempo debido a la complejidad que representa. El postulante debe ser siervo de Dios; para ello, su vida debe ser ejemplar y virtuosa. Una institución especializada recoge los principales aspectos de su vida y los recopila en virtudes y escritos de la persona. Si sus hazañas fueron heroicas, el Santo Padre lo declara «Persona venerable». Tras realizar el primero de sus milagros, dicha persona será beatificada. Para llegar a ser santo, el postulante debe haber realizado, al menos, tres milagros en los que se demostrara su intercesión.
+Los santos «canonizados» oficialmente por la Iglesia católica son alrededor de 10.000. Un proceso largo que puede llegar a durar mucho tiempo debido a la complejidad que representa. El postulante debe ser siervo de Dios; para ello, su vida debe ser ejemplar y virtuosa. Una institución especializada recoge los principales aspectos de su vida y los recopila en virtudes y escritos de la persona. Si sus hazañas fueron heroicas, el Santo Padre lo declara «Persona venerable». Tras realizar el primero de sus milagros, dicha persona será beatificada. En aquellos tiempos, para llegar a ser santo, el postulante debía haber realizado, al menos, tres milagros en los que se demostrara su intercesión; hoy en día, el número se ha reducido a solamente dos milagros.
 
 **395** (Av2, Av34km)
 Si se encuentra en horario de visita, [img] le recomienda pulsar pausa y visitar este monumento a su propio ritmo para conocer un poco más de la historia de la ciudad.
@@ -1513,7 +1513,7 @@ Este es el lugar donde se encontraba originariamente la Lonja de Valencia. Exist
 Usted está, en este momento, en el lugar donde, según cuenta la tradición, se realizó uno de los milagros más conocidos de Valencia.
 
 **400** (Av2, Av34km)
-En 1358 Vicente Ferrer estaba predicando en las puertas de la antigua Lonja de Valencia. El sermón que ofrecía Vicente Ferrer aquel día recordaba a la gente de bien la necesidad de ayudar a los que sufrían y morían por pobreza e inanición y que era necesaria su caridad. El entonces teólogo de la Catedral de Valencia, para demostrarlo, sacó un pañuelo y lo lanzó al aire mientras decía a esa multitud que siguieran al pañuelo. Allí, donde se detuviese el pañuelo, encontrarían personas realmente necesitadas de su caridad.
+En 1413, según cuenta la tradición, San Vicente Ferrer estaba predicando en la Plaza del Mercado de Valencia, junto a la antigua parroquia de los Santos Juanes. El sermón que ofrecía aquel día recordaba a las buenas gentes la necesidad de ayudar a quienes sufrían y morían a causa de la pobreza y el hambre, apelando a su caridad y solidaridad. El entonces célebre predicador dominico, para demostrar que aquellas personas necesitadas se encontraban mucho más cerca de lo que imaginaban, sacó un pañuelo y lo lanzó al aire mientras pedía a la multitud que lo siguiera. Según cuenta la leyenda, allí donde se detuviese el pañuelo encontrarían a una familia que necesitaba urgentemente de su ayuda. El pañuelo terminó entrando por la ventana de una casa cercana, donde encontraron a una familia que estaba muriendo de hambre. Los vecinos acudieron a socorrerla, dando origen al conocido «Milacre del Mocadoret», uno de los milagros más populares atribuidos a San Vicente Ferrer.
 
 **401** (Av34km)
 El pañuelo voló hasta un punto en concreto y la multitud pudo comprobar cómo en esa casa se encontraba una familia a punto de fallecer en la miseria más absoluta, y la gente, compasiva, socorrió a la familia.
@@ -1912,7 +1912,7 @@ Si es tan amable, cruce el portal y adéntrese en el barrio árabe de Valencia. 
 En el s. XI, después de la caída del Califato de Córdoba, el antiguo imperio se dividió en pequeñas facciones llamadas taifas. Valencia, o Balansiya como se la conocía en tiempos musulmanes, fue la capital de una de esas taifas. A consecuencia de ello, experimentó un importante crecimiento urbanístico. El incremento de la población y los continuos ataques procedentes del norte de África incentivaron a la población a ampliar la antigua ciudad y su perímetro defensivo. El diseño de la nueva muralla transformaría Valencia y establecería un nuevo perímetro.
 
 **516** (Av2, Av34km)
-Esta se construyó en hormigón y se rellenó de piedras de diversos tamaños. La muralla permitió a los habitantes de Balansiya resistir el duro asedio por parte de Rodrigo Díaz de Vivar, más conocido como el Cid Campeador, en el año 1094, aunque no impidió la conquista. La ciudad fue tomada por los cristianos, y así siguió hasta el año 1144, tiempo en el cual Valencia pasó, de nuevo, a manos musulmanas. En todo este tiempo, una cosa no cambió: las murallas con sus torres seguían en pie.
+Esta se construyó en hormigón y se rellenó de piedras de diversos tamaños. La muralla permitió a los habitantes de Balansiya resistir el duro asedio por parte de Rodrigo Díaz de Vivar, más conocido como el Cid Campeador, en el año 1094, aunque no impidió la conquista. La ciudad fue tomada por los cristianos, y así siguió hasta el año 1102, tiempo en el cual Valencia pasó, de nuevo, a manos musulmanas. En todo este tiempo, una cosa no cambió: las murallas con sus torres seguían en pie.
 
 **517** (Av2, Av34km)
 Incluso después de la reconquista cristiana, en 1238, por parte de Jaime primero el Conquistador, la muralla árabe no se destruyó, sino que se mantuvo como medida de protección durante siglo y medio. Este perímetro, del que quedan restos visibles hoy en día, tenía 7 puertas principales y torres estratégicamente colocadas cada 25 metros. La torre que puede ver ahora mismo es de planta semicircular y está realizada en mampostería.
@@ -1972,13 +1972,13 @@ Observe que su mapa le indica continuar por la calle. Durante el trayecto puede 
 La Parroquia de la Santísima Cruz, conocida popularmente como la «Iglesia del Carmen», fue declarada Monumento Histórico-Artístico Nacional en 1983. Pero esta iglesia tiene un pasado mucho más antiguo.
 
 **535** (Av4, Av34km)
-La iglesia del Carmen tuvo sus comienzos en el año 1280. Por aquellos tiempos se situaba en este espacio una modesta casa con huerto que regía la Orden de los Carmelitas. Este sería el origen del futuro Convento del Carmen. Tras una primera ampliación, la primera iglesia se consagró en 1343 y desde entonces ha sufrido reformas graduales. Un claustro gótico de arcos apuntados, el gran refectorio o comedor de los frailes y la sala capitular son claros ejemplos que permanecen de su pasado medieval. En 1555, se reformó la cabecera, o zona del altar, empleando el sistema constructivo tradicional de bóveda de crucería estrellada. Más tarde, se levantó un segundo claustro renacentista, pero los elementos más visibles corresponden ya a la época barroca. En 1613 comenzaron las obras de la fachada-retablo del templo y en 1628 se llevó a cabo una nueva reforma, que duró casi 30 años (hasta 1655), en la que se renovó el interior al gusto barroco de la época. Centre su atención en la fachada principal. Esta extravagante fachada está considerada uno de los mejores retablos manieristas de la ciudad.
+La iglesia del Carmen tuvo sus comienzos en el año 1281. Por aquellos tiempos se situaba en este espacio una modesta casa con huerto que regía la Orden de los Carmelitas. Este sería el origen del futuro Convento del Carmen. Tras una primera ampliación, la primera iglesia se consagró en 1343 y desde entonces ha sufrido reformas graduales. Un claustro gótico de arcos apuntados, el gran refectorio o comedor de los frailes y la sala capitular son claros ejemplos que permanecen de su pasado medieval. En 1555, se reformó la cabecera, o zona del altar, empleando el sistema constructivo tradicional de bóveda de crucería estrellada. Más tarde, se levantó un segundo claustro renacentista, pero los elementos más visibles corresponden ya a la época barroca. En 1613 comenzaron las obras de la fachada-retablo del templo y en 1628 se llevó a cabo una nueva reforma, que duró casi 30 años (hasta 1655), en la que se renovó el interior al gusto barroco de la época. Centre su atención en la fachada principal. Esta extravagante fachada está considerada uno de los mejores retablos manieristas de la ciudad.
 
 **536** (Av4, Av34km)
 El Manierismo es un estilo artístico empleado a finales del s. XVI que se enfocaba en la alteración del orden en los elementos arquitectónicos que tendía a la irrealidad. El retablo de la fachada que tiene ante usted fue realizado en dos fases. La primera, de corte clásico, corresponde al cuerpo inferior y se llevó a cabo durante la primera mitad del s. XVII. Observe las columnas jónicas estriadas que se elevan sobre los zócalos de piedra a ambos lados de la puerta.
 
 **537** (Av4, Av34km)
-La puerta, a su vez, tiene un nicho a cada lado donde se resguardan las esculturas representativas de San Simón Stock, un ermitaño y fraile carmelita inglés, y de San Juan de la Cruz, patrón de los poetas en lengua española y uno de los 36 doctores de la Iglesia.
+La puerta, a su vez, tiene un nicho a cada lado donde se resguardan las esculturas representativas de San Simón Stock, un ermitaño y fraile carmelita inglés, y de San Juan de la Cruz, patrón de los poetas en lengua española y uno de los 38 doctores de la Iglesia.
 
 **538** (Av4, Av34km)
 Encima del dintel de la puerta resalta el escudo de la Orden del Carmen. ¿Qué corona el escudo? ¿Una corona? ¿Una cruz? ¿O quizá una estrella?
@@ -2245,13 +2245,13 @@ Nuestra Aventura número 3 le propone numerosos acertijos adicionales que le con
 El Puente 9 de Octubre es la línea limítrofe de la ciudad de Valencia y la entrada a uno de los tesoros botánicos que ofrece, hoy en día, el antiguo cauce del río. Está a punto de adentrarse en el Parque de Cabecera, situado en el extremo oeste de la ciudad. El Parque de Cabecera es uno de los pulmones de Valencia del que parten diversas rutas ciclistas.
 
 **618** (Av4, Av34km)
-Tome la senda ciclista que queda a la derecha del cauce y adéntrese en el parque. Unos metros más adelante, a su derecha, se alza una pequeña montaña conocida como «el Morró».
+Tome la senda ciclista que queda a la derecha del cauce y adéntrese en el parque. Unos metros más adelante, a su derecha, se alza una pequeña montaña conocida como «El Morró».
 
 **619** (Av4, Av34km)
 Busque el acceso que permite subir a la cumbre y tómese un poco de tiempo para desplegar su mapa y descubrir esta área.
 
 **620** (Av34km)
-El Morro, número 71 en su mapa, es un punto magnífico en el que se ve el Parque de Cabecera completo, y el famoso Bioparc, que corresponde al número 73 en su mapa.
+El Morró, número 71 en su mapa, es un punto magnífico en el que se ve el Parque de Cabecera completo, y el famoso Bioparc, que corresponde al número 73 en su mapa.
 
 **620-B** (Av4)
 El Morro, número 14 en su mapa, es un punto magnífico en el que se ve el Parque de Cabecera completo, y el famoso Bioparc, que corresponde al número 15 en su mapa.
@@ -2581,7 +2581,7 @@ En su mapa corresponde al número 72.
 [img] le recomienda seguir el curso de su mapa y recorrer el paseo. A mitad del paseo, a mano derecha, se ubican las ruinas de lo que sería en su día la Torre de la Reina del ya extinto palacio.
 
 **viv2** (Av4, Av34km)
-A continuación, verá un gran montículo de tierra. Este es un punto perfecto para tomar unas magníficas fotografías de las vistas que ofrece el jardín. El montículo recibe el nombre de Elio, Capitán General de los Reinos de Valencia y Murcia en el s. XIX. Curiosamente, Elio fue decapitado años más tarde en este mismo lugar. Este montículo fue creado con las ruinas del palacio, en el cual se plantaron árboles y flores. Fue en el monte Elio donde se iniciaron los jardines de viveros de la ciudad. Estos puntos corresponden a los números 2 y 3, respectivamente.
+A continuación, verá un gran montículo de tierra. Este es un punto perfecto para tomar unas magníficas fotografías de las vistas que ofrece el jardín. El montículo recibe el nombre de Montañita de Elio, en honor a Francisco Javier de Elío, Capitán General de Valencia a comienzos del s. XIX. Curiosamente, Elío fue ejecutado en 1822, mediante garrote vil, en las inmediaciones de este mismo lugar. Este montículo fue creado en 1814 con los escombros del antiguo Palacio Real, demolido cuatro años antes durante la Guerra de la Independencia. Por orden del propio Elío, los restos se amontonaron formando dos pequeñas elevaciones sobre las que posteriormente se plantaron árboles y flores. Las Montañitas de Elio constituyen uno de los vestigios más antiguos de los actuales Jardines del Real, también conocidos como Viveros, y forman parte de los primeros espacios ajardinados que dieron lugar al parque que hoy conocemos. Estos puntos corresponden a los números 2 y 3, respectivamente.
 
 **viv3** (Av4, Av34km)
 Un poco más adelante, a mano izquierda en el paseo, podemos observar la casa del jardinero mayor, que corresponde al número 4 en su mapa. Hoy en día cumple la función de oficinas de los jardines. Continúe hasta el final del Paseo de las Palmeras y encontrará un divertido circuito urbano en el que los más pequeños aprenden, mientras juegan, a interpretar las señales viales. En su mapa corresponde al número 5. [img] le incita a pulsar pausa y recorrer este circuito a su propio ritmo. Este es un lugar perfecto para obtener unas fotos de su Aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
