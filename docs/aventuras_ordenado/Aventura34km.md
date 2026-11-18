@@ -2598,7 +2598,7 @@
 
 **Párrafos:** 674
 
-- **674:** En el lado opuesto de la plaza se halla el Palacio del Marqués de Campo. ¿Puede verlo? En su mapa corresponde al número 85. El edificio se remonta al s. XVIII, pero en el s. XIX el Marqués de Campo procedió a una completa remodelación. Años después y tras pasar por varias manos, el Ayuntamiento declaró el Palacio Monumento Histórico-Artístico de carácter local. Este hecho, ocurrido en 1973, aumentó su estatus en 1982, cuando obtuvo la categoría de Monumento Histórico-Artístico de carácter provincial. En 1989, tras una costosa y dedicada rehabilitación, el Palacio fue puesto en uso como sede del Museo de la Ciudad. Actualmente el museo alberga importantes colecciones que hasta entonces se hallaban dispersas por distintos edificios. Estas nos ayudan a entender más sobre la historia valenciana desde la fundación romana hasta mediados del s. XIV. Asimismo, el museo también es usado como sala de exposiciones temporales. Repartida por el museo, se puede contemplar una importante colección de arte valenciano del s. XX. En la planta superior se expone una colección de pesas y medidas.
+- **674:** En el lado opuesto de la plaza se halla el Palacio del Marqués de Campo. ¿Puede verlo? En su mapa corresponde al número 85.
 
 ---
 
