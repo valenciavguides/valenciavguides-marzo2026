@@ -19,11 +19,13 @@
  *         por su número de punto) se reanuda igual: un tramo rescatado y completado vuelve listo para avanzar, con su rescate.
  *   EA-6  Y una parada a medias vuelve con su ficha (guardada por su `padreid`). EA-5 y EA-6 son lo que no puede cambiar:
  *         pasan antes y después.
+ *   EA-7  En el padre, el número de punto de una fila lo calcula solo `idPuntoDe`: ningún otro sitio lo saca a mano de
+ *         su `parada_id` y su `tramo_id`. No abre la aplicación: lee el código del padre.
  *
  * Por los caminos reales: el toque, con el botón de hijo5; la reanudación, recargando la página y pulsando «Continuar».
  *
  * ROJO ANTES QUE VERDE: con el padre anterior caen EA-1 (`paradaActual = 'padre-P1'`), EA-2 (congela `padre-P1`), EA-3
- * (la ficha lleva `tipo`) y EA-4 (no hay ayudantes); EA-5 y EA-6 pasan antes y después.
+ * (la ficha lleva `tipo`) y EA-4 (no hay ayudantes); EA-5 y EA-6 pasan antes y después. EA-7 cae con los dos sitios que lo calculaban a mano.
  */
 'use strict';
 
@@ -178,3 +180,16 @@ async function reanudarCon(page, progreso, completadas) {
   await page.waitForSelector('#btn-continuar-aventura', { timeout: 60_000 });
   await page.evaluate(() => document.getElementById('btn-continuar-aventura').click());
 }
+
+test.describe('EA — El número de punto de una fila, de un solo sitio', () => {
+  test('EA-7. En el padre, el número de punto de una fila solo lo calcula idPuntoDe', () => {
+    const fs = require('fs');
+    const codigo = fs.readFileSync(path.join(__dirname, '..', '..', 'codigo-padre.html'), 'utf8').replace(/\r\n/g, '\n');
+    // `parada_id || tramo_id`, o al revés, con o sin `?.`: la forma de sacar el punto de una fila.
+    const RE = /\b(?:parada_id|tramo_id)\s*\|\|\s*[\w$.?]*\b(?:tramo_id|parada_id)\b/g;
+    const lineas = [...codigo.matchAll(RE)].map((m) => codigo.slice(0, m.index).split('\n').length);
+    const inicio = codigo.split('\n').findIndex((l) => l.includes('function idPuntoDe(fila) {')) + 1;
+    expect(inicio, 'idPuntoDe está en el padre').toBeGreaterThan(0);
+    expect(lineas, 'el punto de una fila, solo en la primera línea de idPuntoDe').toEqual([inicio + 1]);
+  });
+});

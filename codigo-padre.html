@@ -10526,7 +10526,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 //
                 // elementosIDpadre sigue mandando en el ORDEN — cuál es el elemento siguiente,
                 // que es su cometido; solo el campo `video` viene de la otra estructura.
-                const _idSiguiente = siguiente.tramo_id || siguiente.parada_id || siguiente.id;
+                const _idSiguiente = globalThis.idPuntoDe(siguiente);
                 const _entradaSiguiente = globalThis._entradaDeCoordenadas(_idSiguiente);
                 const _urlVideoSiguiente = _entradaSiguiente?.video;
                 if (!_urlVideoSiguiente || !_urlVideoSiguiente.trim()) return;
@@ -12332,11 +12332,11 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             // `texto_id`, la misma regla que la ventana de la imagen (_buscarTextoDelElemento,
             // Script 1). Qué texto es el de un elemento lo dicen los datos, no el formato de los ids
             // (docs/estudio-caminos.md, K-133; spec 154).
-            const filaPorId = new Map((DATOS_PADRE[aventura]?.[idioma]?.elementosIDpadre || [])
-                .map((f) => [f.parada_id || f.tramo_id, f]));
+            // La fila, por su número de punto, con filaPorPunto (Script 1), la única búsqueda: mira la aventura y el idioma
+            // elegidos, que son los que recibe esta función (su único llamador es _renderizarListadoParadas).
             const textoPorId = new Map(textos.map((t) => [t?.id, t]));
-            function tituloLocalizado(paradaId) {
-                const textoId = filaPorId.get(paradaId)?.texto_id;
+            function tituloLocalizado(idPunto) {
+                const textoId = globalThis.filaPorPunto(idPunto)?.texto_id;
                 return (textoId && textoPorId.get(textoId)?.title) || null;
             }
 
