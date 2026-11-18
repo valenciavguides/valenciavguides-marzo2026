@@ -40,7 +40,7 @@ async function arrancar(page) {
   );
   const f = seleccion(page);
   await f.evaluate(() => globalThis.seleccionarIdioma('es'));
-  await f.evaluate(() => { aventuraSeleccionada = 'Aventura1'; }); // eslint-disable-line no-undef
+  await f.evaluate(() => { aventuraSeleccionada = 'Aventura1'; });
   return f;
 }
 
@@ -52,7 +52,6 @@ async function arrancar(page) {
 function contestar(f, reto, cual) {
   return f.evaluate(({ reto, cual }) => {
     const inputs = [...document.querySelectorAll(`input[name="reto-${reto}"]`)];
-    // eslint-disable-next-line no-undef
     const correctas = reto === 'r1' ? (retoActualR1?.correctas || []) : [];
     const elegido = cual === 'correcta' ? inputs.find((i) => correctas.includes(i.value))
       : cual === 'equivocada' ? inputs.find((i) => !correctas.includes(i.value))
@@ -73,7 +72,7 @@ function contestar(f, reto, cual) {
 test.describe('MR — La ✓ y la ✗ de los retos de la selección, con el color de su caja', () => {
   test('MR-1. R-1, una opción equivocada: la ✗, en el rojo de su caja', async ({ page }) => {
     const f = await arrancar(page);
-    await f.evaluate(() => mostrar(8)); // eslint-disable-line no-undef
+    await f.evaluate(() => mostrar(8));
     await expect.poll(() => f.evaluate(() => document.querySelectorAll('input[name="reto-r1"]').length), { timeout: 10_000 }).toBeGreaterThan(1);
     const r = await contestar(f, 'r1', 'equivocada');
     expect(r.error, 'hay una opción equivocada').toBeUndefined();
@@ -84,7 +83,7 @@ test.describe('MR — La ✓ y la ✗ de los retos de la selección, con el colo
 
   test('MR-2. R-1, la opción correcta: la ✓, en el verde de su caja', async ({ page }) => {
     const f = await arrancar(page);
-    await f.evaluate(() => mostrar(8)); // eslint-disable-line no-undef
+    await f.evaluate(() => mostrar(8));
     await expect.poll(() => f.evaluate(() => document.querySelectorAll('input[name="reto-r1"]').length), { timeout: 10_000 }).toBeGreaterThan(1);
     const r = await contestar(f, 'r1', 'correcta');
     expect(r.error, 'hay una opción correcta').toBeUndefined();
@@ -95,7 +94,7 @@ test.describe('MR — La ✓ y la ✗ de los retos de la selección, con el colo
 
   test('MR-3. R-2, la opción elegida: la ✓, en el verde de su caja', async ({ page }) => {
     const f = await arrancar(page);
-    await f.evaluate(() => { void cargarRetoR2(); }); // eslint-disable-line no-undef
+    await f.evaluate(() => { void cargarRetoR2(); });
     await expect.poll(() => f.evaluate(() => document.querySelectorAll('input[name="reto-r2"]').length), { timeout: 10_000 }).toBeGreaterThan(1);
     const r = await contestar(f, 'r2', 'primera');
     expect(r.error).toBeUndefined();
