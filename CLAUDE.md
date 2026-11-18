@@ -129,6 +129,7 @@ Cada decisión de código tiene una sola forma. Esta lista recoge las ya decidid
 - **Almacenamiento del dispositivo:** todo acceso a `localStorage` y `sessionStorage` pasa por `globalThis.almacen` (`js/almacenamiento.js`), y cada clave está registrada en `almacen.CLAVES`; ESLint lo exige.
 - **Volver a pedir un fichero:** un `<img>`, un `<audio>` o un `<video>` que vuelve a pedir su fichero lo hace con `volverAPedir` (`js/utils.js`), con una dirección nueva (`_v`), la forma que vale en los cuatro navegadores; ESLint no deja `.load()` fuera de `js/utils.js`.
 - **El modo:** siempre `MODOS.CASA` / `MODOS.AVENTURA` (`js/constants.js`), nunca el literal `'casa'` / `'aventura'`; solo `constants.js` escribe los dos valores.
+- **El número de un elemento:** en todo mensaje viaja en una sola casilla, `idPunto` (el id de su entrada en la tabla del mapa: `Av1-P-1`, `Av1-TR-1`). En el padre, de una fila se saca con `idPuntoDe`, la fila de un número con `filaPorPunto` y la clave de su ficha con `claveDe` (la `padreid`); solo el padre traduce. El spec 207 (GN-5) lo exige en todos los envíos.
 - **Audios, carpeta y nombre:** cada audio va en `audios-aventuras/<carpeta del idioma>/`, con la carpeta de `LANG_ARCHIVO_PARRAFOS` (`js/data-loader.js`: `espanol`, `ingles`…), y su fichero en minúsculas, sin espacios ni tildes; `npm run verificar-datos` lo exige.
 - **Herramientas que escriben (`tools/`):** un flag que no conocen las para con error, sin hacer nada (`tools/lib/argumentos.js`); «solo comprobar» se dice `--comprobar` en todas.
 

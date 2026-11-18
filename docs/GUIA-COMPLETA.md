@@ -1833,14 +1833,6 @@ sequenceDiagram
 
     P->>P: distribuirDatosAventura()
     P->>H5: NAVEGACION.RESPUESTA_DATOS_PARADAS
-    P->>P: restoreProgressFromStorage()
-
-    par CAMBIO_PARADA a hijos críticos
-        P->>H2: NAVEGACION.CAMBIO_PARADA { idPunto, tipo }
-        P->>H3: NAVEGACION.CAMBIO_PARADA { idPunto }
-        P->>H5: NAVEGACION.CAMBIO_PARADA { idPunto }
-    end
-
     par CAMBIO_MODO (datosGuardados.modo) a todos los hijos — caso CASA (solo dev) ilustrado aquí
         P->>H1: SISTEMA.CAMBIO_MODO { modo: casa }
         P->>H2: SISTEMA.CAMBIO_MODO { modo: casa }
@@ -1849,7 +1841,15 @@ sequenceDiagram
         P->>H5: SISTEMA.CAMBIO_MODO { modo: casa }
     end
 
-    P->>H3: solicitarAudioAHijo3(audio_id, autoplay=false)
+    P->>P: restoreProgressFromStorage()
+
+    par CAMBIO_PARADA del elemento guardado (despacharLocal, el mismo handler que cualquier cambio)
+        P->>H2: NAVEGACION.CAMBIO_PARADA { idPunto, tipo }
+        P->>H3: NAVEGACION.CAMBIO_PARADA { idPunto }
+        P->>H5: NAVEGACION.CAMBIO_PARADA { idPunto }
+    end
+
+    P->>H3: AUDIO.REPRODUCIR_REQUEST { audioId, audioData, autoplay: false } — lo pide ese cambio de parada
 
     Note over U,H5: Caso CASA (dev, minoritario): hijo5 visible, usuario pulsa botón GPS para pasar a AVENTURA.<br/>Caso AVENTURA (producción, el real y común): hijo5 permanece oculto, GPS ya activo con validaciones — la reanudación termina aquí, sin ninguna pulsación.
 ```
@@ -8258,7 +8258,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `204-lo-que-nadie-lee-no-viaja.spec.js` | 5 | Lo que nadie lee no viaja ni se guarda (§10.5, §10.18): `AUDIO.REPRODUCIR_REQUEST` no lleva `contexto` por ninguno de los tres caminos que lo mandan, la activación de un elemento, la reanudación y la petición de hijo3 (LN-1); «avanzar» (`NAVEGACION.GPS.ACTIVAR`) llega al padre sin datos (LN-2); el registro de un elemento completado es `{ origen, causa, timestamp }`, en memoria y en `vv_paradas_completadas` (LN-3); el fuera de rango que apunta el padre es `{ activo, distancia, franja, timestamp }`, sin el elemento, que es siempre el actual (LN-4); el cambio de parada contesta `{ exito: true }` (LN-5). Cada uno con su control: llegan los tres audios, la pulsación, el elemento completado con su número de punto de clave y el fuera de rango apuntado. |
 | `205-el-elemento-actual-es-su-fila.spec.js` | 7 | El elemento actual del padre es su fila (§9.2.3, §9.10): tras un toque de hijo5, su elemento es la fila de la parada, con su número de punto y su `padreid`, y es lo único que el padre lleva del elemento (EA-1); al entrar en CASA otra vez, lo congelado (`estado.paradaRealCongelada`) es el número de punto (EA-2); la ficha de un elemento no guarda su tipo (EA-3); el padre publica `idPuntoDe`, `claveDe` y `filaPorPunto`: el texto `"null"` de una pre-intro no es un punto, y un punto que no está no tiene fila (EA-4); lo guardado en el dispositivo se reanuda igual: un tramo rescatado y completado vuelve listo para avanzar, con su rescate (EA-5), y una parada a medias, con su ficha (EA-6); y en el padre, el número de punto de una fila solo lo calcula `idPuntoDe` (EA-7). |
 | `206-el-cambio-de-parada-lleva-su-numero-de-punto.spec.js` | 4 | El cambio de parada lleva el número de punto del elemento en una sola casilla, `idPunto` (§10.5, §7.6): el padre reparte `{ idPunto }` a hijo3 y a hijo5 y `{ idPunto, tipo }` a hijo2, el evento del mapa es `{ origen, datos: { idPunto } }` y hijo3 confirma `{ idPunto }` (CC-1); la lista de hijo5 es una fila `{ idPunto, tipo, nombre }` por punto del recorrido, en el orden de la tabla del mapa, sin las pre-intro ni la intro (CC-2); el toque de un tramo en hijo5 manda `{ idPunto }` y deja el padre en ese tramo, y la confirmación del mapa marca su botón ella sola (CC-3); una fila de la lista sin número de punto no se pinta y se dice, y una sin nombre sí se pinta (CC-4). |
-| `207-los-avisos-del-gps-llevan-su-numero-de-punto.spec.js` | 4 | Los avisos del GPS y el del botón de retos llevan el número de punto del elemento en una sola casilla, `idPunto` (§10.5): la lectura del mapa a hijo2 (GN-1); la distancia y el fuera de rango de hijo2 al padre, que el padre apunta (GN-2); la llegada de hijo2 y la del mapa, que el padre apunta en la ficha del elemento (GN-3); y el aviso del botón de retos a hijo4 con el audio escuchado, `{ idPunto, razon }` (GN-4). |
+| `207-los-avisos-del-gps-llevan-su-numero-de-punto.spec.js` | 5 | Los avisos del GPS y el del botón de retos llevan el número de punto del elemento en una sola casilla, `idPunto` (§10.5): la lectura del mapa a hijo2 (GN-1); la distancia y el fuera de rango de hijo2 al padre, que el padre apunta (GN-2); la llegada de hijo2 y la del mapa, que el padre apunta en la ficha del elemento (GN-3); y el aviso del botón de retos a hijo4 con el audio escuchado, `{ idPunto, razon }` (GN-4); y ningún envío de las páginas ni de `js/` lleva el número de un elemento con otro nombre, leído con el parser (`helpers/claves-de-los-envios.js`), con la lista de los envíos cuyo `datos` no se puede resolver (GN-5). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 

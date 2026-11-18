@@ -14,17 +14,21 @@
  *   GN-3  La llegada, de los dos sensores (hijo2 y el mapa), lleva `idPunto`, sin `paradaId` ni `parada_id`; el padre la
  *         apunta en la ficha del elemento (control de que la lee).
  *   GN-4  Con el audio escuchado, el aviso del botón de retos a hijo4 lleva `{ idPunto, razon }`, sin `paradaId`.
+ *   GN-5  Ningún envío de la aplicación (las páginas y js/) lleva el número de un elemento con otro nombre: lo lee con el
+ *         parser (helpers/claves-de-los-envios.js), y los envíos cuyo `datos` no puede resolver tienen que ser los que
+ *         ya se han mirado. No abre la aplicación.
  *
  * Por los caminos reales: el padre con sus hijos en AVENTURA, las lecturas por el mapa (como el spec 183) y el fin del
  * audio por el bus de hijo3 (como el spec 123).
  *
- * ROJO ANTES QUE VERDE: con los nombres anteriores caen los cuatro, por el nombre de la casilla.
+ * ROJO ANTES QUE VERDE: con los nombres anteriores caen los cuatro, por el nombre de la casilla. GN-5, sobre el código de antes del paso 3, encuentra 20 envíos con nombres viejos, y 8 sobre el de antes de este.
  */
 'use strict';
 
 const { test, expect } = require('@playwright/test');
 const path = require('path');
 const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, cargarHijosDelPadre } = require('./helpers/boot');
+const { clavesDeLosEnvios } = require('./helpers/claves-de-los-envios');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 // Parada real de la Aventura1 (js/aventuras-ID-padre.js y js/coordenadas-aventuras.js), con audio y con reto.
@@ -131,5 +135,21 @@ test.describe('GN — Los avisos del GPS y del botón de retos llevan `idPunto`'
     await expect.poll(async () => (await oido(page, 'hijo4', 'RETO.HABILITAR')).length, { timeout: 15_000, message: 'hijo4 recibe el aviso' }).toBeGreaterThan(0);
     const d = (await oido(page, 'hijo4', 'RETO.HABILITAR')).at(-1);
     expect(d).toEqual({ idPunto: PARADA.id, razon: 'audio_escuchado_1vez' });
+  });
+});
+
+test.describe('GN — Ningún envío lleva el número de un elemento con otro nombre', () => {
+  test('GN-5. En las páginas y en js/, ningún envío lleva idParada, paradaId, parada_id, padreId, padreid ni elementoMasCercano', () => {
+    const NOMBRES = [...NOMBRES_VIEJOS, 'padreId', 'padreid'];
+    const { envios, sinCasar } = clavesDeLosEnvios();
+    expect(envios.length, 'el censo ve los envíos de la aplicación').toBeGreaterThan(100);
+    expect(envios.filter((e) => e.claves.some((k) => NOMBRES.includes(k))).map((e) => `${e.rel}:${e.linea} ${e.tipo}`)).toEqual([]);
+    // Los envíos cuyo `datos` es una llamada o una variable sin objeto en su bloque, mirados uno a uno: ninguno lleva el número.
+    expect(sinCasar.sort()).toEqual([
+      'codigo-padre.html: TIPOS_MENSAJE.CHAT.ESTADO_PADRE, datos = CallExpression',
+      'extrainfo-hijo1.html: TIPOS_MENSAJE.AVENTURA.ESTADISTICAS_TIEMPO, datos = stats',
+      'retos-hijo4.html: TIPOS_MENSAJE.RETO.COMPLETADO, datos = datosCompletado',
+      'retos-hijo4.html: TIPOS_MENSAJE.RETO.COMPLETADO, datos = datosCompletado',
+    ]);
   });
 });
