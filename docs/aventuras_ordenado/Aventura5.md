@@ -101,7 +101,7 @@
 **Párrafos:** 704-B, 703, 645, 646-A
 
 - **704-B:** ¿Ya se encuentra en el punto indicado con el número 3 en su mapa?
-- **703:** ¡Genial! ¡Continuemos con la búsqueda del tesoro! Observe a su alrededor y podrá ver unas ruinas que destacan entre la ornamentación botánica del jardín del Turia ¿Puede verlas? ¿Sí? Perfecto, porque la siguiente historia esperamos que le sorprenda.
+- **703:** ¡Genial! ¡Continuemos con la búsqueda del tesoro! Observe a su alrededor y podrá ver unas ruinas que destacan entre la ornamentación botánica del Jardín del Turia. ¿Puede verlas? ¿Sí? Perfecto, porque la siguiente historia esperamos que le sorprenda.
 - **645:** El antiguo Palacio del Real fue construido inicialmente en el s. IX como almunia, una finca de recreo musulmana en la que los sultanes de la taifa de Balansiya se retiraban para descansar. Así continuó durante la época de conquista cristiana y fue en el s. XIV cuando se comenzó a reedificar para convertirse en el palacio de los reyes de la Corona de Aragón durante su estancia en el Reino de Valencia. El palacio era conocido como «el Palacio de las 300 llaves», en referencia al número de habitaciones que llegó a tener.
 - **646-A:** Cabe destacar que este palacio ya no existe. De recuerdo, nos quedan los grabados que lo representan. En 1810, el antiguo palacio fue desmantelado por los valencianos por razones estratégicas de defensa, ante la posibilidad de que pudiera convertirse en una plaza fuerte de las tropas invasoras de Napoleón. Hoy en día, nos quedan vestigios expuestos que delimitan los carriles centrales de ciertos tramos del Jardín del Turia y los famosos Jardines de Viveros, que en su momento ocupaban una pequeña parte de lo que fueron los jardines del palacio.
 

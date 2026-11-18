@@ -2521,13 +2521,13 @@ No se ponga demasiado cerca de la Mascletà: podría ensuciarse con los papelito
 El reciclaje es fundamental en la era en la que vivimos; por favor, use los contenedores apropiados para ello.
 
 **698** (AvFallas)
-Las Fallas es una tradición en la cual se involucran todo tipo de culturas, creencias religiosas, políticas y sexuales. El respeto es fundamental para conseguir que su estancia durante la fiesta sea digna de recordar.
+Las Fallas son una tradición en la cual se involucran todo tipo de culturas, creencias religiosas, ideas políticas y orientaciones sexuales. El respeto es fundamental para conseguir que su estancia durante la fiesta sea digna de recordar.
 
 **699** (AvFallas)
-Utilice el botón de pausa a su propio antojo. Cuando usted lo decida, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su próximo objetivo queda al final de la plaza a su mano derecha. En su mapa corresponde con el número 10.
+Utilice el botón de pausa a su propio antojo. Cuando usted lo decida, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su próximo objetivo queda al final de la plaza, a su mano derecha. En su mapa corresponde con el número 10.
 
 **700** (Av1)
-¿Ya se encuentra en el edificio de Correos? Recuerde, que corresponde en su mapa al número, 14.
+¿Ya se encuentra en el edificio de Correos? Recuerde que corresponde en su mapa al número 14.
 
 **701** (Av1, Av5, AvFallas, Av34km)
 ¿Ya se encuentra enfrente del Mercado Central? ¿Sí? ¡Bien! ¿Continuamos?
@@ -2536,7 +2536,7 @@ Utilice el botón de pausa a su propio antojo. Cuando usted lo decida, simplemen
 ¿Ya se encuentra en el punto indicado con el número 11 en su mapa? ¡Bien! ¡Continuemos en busca del tesoro!
 
 **703** (Av3, Av4, Av5, Av34km)
-¡Genial! ¡Continuemos con la búsqueda del tesoro! Observe a su alrededor y podrá ver unas ruinas que destacan entre la ornamentación botánica del jardín del Turia ¿Puede verlas? ¿Sí? Perfecto, porque la siguiente historia esperamos que le sorprenda.
+¡Genial! ¡Continuemos con la búsqueda del tesoro! Observe a su alrededor y podrá ver unas ruinas que destacan entre la ornamentación botánica del Jardín del Turia. ¿Puede verlas? ¿Sí? Perfecto, porque la siguiente historia esperamos que le sorprenda.
 
 **704** (Av3)
 ¿Ya se encuentra en el punto indicado con el número 6 en su mapa?
@@ -2554,10 +2554,10 @@ Utilice el botón de pausa a su propio antojo. Cuando usted lo decida, simplemen
 ¿De qué está hecha la Horchata? ¿De chufa, de arroz o de cebada?
 
 **708** (Av4, Av34km)
-En el transcurso de su Aventura podrá terminar de descubrir el majestuoso Parque de Cabecera, pasando por el antiguo molino del sol, recuerde que antiguamente los molinos eran edificios indispensables para moler el grano y con ello producir la harina necesaria para poder elaborar, entre otros, repostería y panadería.
+En el transcurso de su Aventura podrá terminar de descubrir el majestuoso Parque de Cabecera, pasando por el antiguo Molí del Sol. Recuerde que antiguamente los molinos eran edificios indispensables para moler el grano y con ello producir la harina necesaria para poder elaborar, entre otros, repostería y panadería.
 
 **709** (Av4, Av34km)
-El Molí del Sol, construido en 1880, fue el primero de los 18 molinos de la acequia de Rascanya y el último hidráulico edificado en la huerta valenciana, aprovechando el desnivel del terreno para moler trigo y arroz. Tras el enterramiento de la acequia en la década de 1980, el edificio quedó en desuso hasta su restauración en el actual Parque de Cabecera, punto exacto donde hoy nace la Ruta Verde del Parque Fluvial del Turia. Este sendero ciclopeatonal se extiende unos 30 km hacia el oeste por pistas forestales, siguiendo el curso natural del río Turia.
+El Molí del Sol, construido en 1880, fue el primero de los 18 molinos de la acequia de Rascanya y el último hidráulico edificado en la huerta valenciana, aprovechando el desnivel del terreno para moler trigo y arroz. Tras el enterramiento de la acequia en la década de 1980, el edificio quedó en desuso hasta su restauración en el actual Parque de Cabecera, punto exacto donde hoy nace la Ruta Verde del Parque Fluvial del Turia. Este sendero ciclopeatonal se extiende unos 30 kilómetros hacia el oeste por pistas forestales, siguiendo el curso natural del río Turia.
 
 **710** (Av4, Av34km)
 El Museo de Historia de Valencia es probablemente uno de los mejores lugares para continuar aprendiendo sobre esta cultura mediterránea en la que se encuentra hoy.
@@ -2569,61 +2569,61 @@ El siguiente punto de interés en su aventura es un lugar muy especial en el cua
 En su mapa corresponde al número 68.
 
 **713** (Av4, Av34km)
-NaTuria es un espacio educativo y ambiental cuyo objetivo es acercar la naturaleza a la ciudadanía y fomentar hábitos sostenibles en la vida cotidiana mediante exposiciones, cursos, talleres y visitas guiadas centradas en sostenibilidad, reciclaje, biodiversidad y calidad de vida urbana; en su entorno cercano se encuentra una pequeña presa o azud que retiene agua del antiguo cauce del río y forma parte del proyecto paisajístico del parque, recreando un entorno acuático que evoca el antiguo Turia con vegetación de ribera, fauna asociada como aves y anfibios, y zonas de paseo y observación, donde además se sitúa el Molino del Tell, un antiguo molino harinero restaurado integrado en las actividades del propio NaTuria, en el que se explica su historia, la vida sostenible tradicional y la relación histórica de Valencia con el agua, de modo que este conjunto -la presa y el entorno acuático- funciona principalmente como un elemento educativo y simbólico que recuerda el vínculo de la ciudad con su río y promueve el aprendizaje sobre la gestión sostenible del agua.
+NaTuria es un espacio educativo y ambiental cuyo objetivo es acercar la naturaleza a la ciudadanía y fomentar hábitos sostenibles en la vida cotidiana mediante exposiciones, cursos, talleres y visitas guiadas centradas en sostenibilidad, reciclaje, biodiversidad y calidad de vida urbana; en su entorno cercano se encuentra una pequeña presa o azud que retiene agua del antiguo cauce del río y forma parte del proyecto paisajístico del parque, recreando un entorno acuático que evoca el antiguo Turia con vegetación de ribera, fauna asociada como aves y anfibios, y zonas de paseo y observación, donde además se sitúa el Molino del Tell, un antiguo molino harinero restaurado integrado en las actividades del propio NaTuria, en el que se explica su historia, la vida sostenible tradicional y la relación histórica de Valencia con el agua, de modo que este conjunto —la presa y el entorno acuático— funciona principalmente como un elemento educativo y simbólico que recuerda el vínculo de la ciudad con su río y promueve el aprendizaje sobre la gestión sostenible del agua.
 
 **714** (Av34km)
-Admirando la puerta más antigua de la catedral de Valencia, dirija su atención hacia su cara norte. Podrá contemplarla en todo su esplendor desde la Plaza de Décimo Junio Bruto que queda a mano derecha. Diríjase al centro de la plaza. En su mapa corresponde al número 42.
+Admirando la puerta más antigua de la Catedral de Valencia, dirija su atención hacia su cara norte. Podrá contemplarla en todo su esplendor desde la Plaza de Décimo Junio Bruto, que queda a mano derecha. Diríjase al centro de la plaza. En su mapa corresponde al número 42.
 
 **715** (Av34km)
 En su mapa corresponde al número 72.
 
 **viv1** (Av4, Av34km)
-[img] le recomienda seguir el curso de su mapa y recorrer el paseo. A mitad del paseo, a mano derecha se ubican las ruinas de lo que sería en su día la Torre de la Reina del ya extinto palacio.
+[img] le recomienda seguir el curso de su mapa y recorrer el paseo. A mitad del paseo, a mano derecha, se ubican las ruinas de lo que sería en su día la Torre de la Reina del ya extinto palacio.
 
 **viv2** (Av4, Av34km)
-A continuación, verá un gran montículo de tierra. Este es un punto perfecto para tomar unas magníficas fotografías de las vistas que ofrece el jardín. El montículo recibe el nombre de Elio, Capitán General de los Reinos de Valencia y Murcia en el s. XIX. Curiosamente, Elio, fue decapitado años más tarde en este mismo lugar. Este montículo fue creado con las ruinas del palacio, en el cual se plantaron árboles y flores. Fue en el monte Elio donde se iniciaron los jardines de viveros de la ciudad. Estos puntos corresponden a los números 2 y 3 respectivamente.
+A continuación, verá un gran montículo de tierra. Este es un punto perfecto para tomar unas magníficas fotografías de las vistas que ofrece el jardín. El montículo recibe el nombre de Elio, Capitán General de los Reinos de Valencia y Murcia en el s. XIX. Curiosamente, Elio fue decapitado años más tarde en este mismo lugar. Este montículo fue creado con las ruinas del palacio, en el cual se plantaron árboles y flores. Fue en el monte Elio donde se iniciaron los jardines de viveros de la ciudad. Estos puntos corresponden a los números 2 y 3, respectivamente.
 
 **viv3** (Av4, Av34km)
-Un poco más adelante, a mano izquierda en el paseo, podemos observar la casa del jardinero mayor que corresponde al número 4 en su mapa. Hoy en día cumple la función de oficinas de los jardines. Continúe hasta el final del paseo de las palmeras y encontrará un divertido circuito urbano en el que los más pequeños aprenden, mientras juegan, a interpretar las señales viales. En su mapa corresponde al número 5. [img] le incita a pulsar pausa y recorrer este circuito a su propio ritmo, este es un lugar perfecto para obtener unas fotos de su Aventura retomándola desde este mismo punto, una vez lo crea conveniente.
+Un poco más adelante, a mano izquierda en el paseo, podemos observar la casa del jardinero mayor, que corresponde al número 4 en su mapa. Hoy en día cumple la función de oficinas de los jardines. Continúe hasta el final del Paseo de las Palmeras y encontrará un divertido circuito urbano en el que los más pequeños aprenden, mientras juegan, a interpretar las señales viales. En su mapa corresponde al número 5. [img] le incita a pulsar pausa y recorrer este circuito a su propio ritmo. Este es un lugar perfecto para obtener unas fotos de su Aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
 
 **viv4** (Av4, Av34km)
-Sitúese mirando el circuito, gire a su izquierda y adéntrese en la calle Jardineros Mayores. En su mapa, corresponde al número 6. El trazado es una zona pavimentada y bordeada por ejemplares de Jacarandas, naturales de Brasil, y Podocarpus procedentes de China. Esta área se usa en diversos eventos, como, por ejemplo, la feria del libro. Continúe esta senda hasta el final y verá que se abre una explanada. A la izquierda se puede ver un modelo típico de la arquitectura rural valenciana. La conocida Alquería de Canet corresponde al número 7 en su mapa. Enfrente de la alquería se encuentra un museo, en su mapa corresponde al número 8.
+Sitúese mirando el circuito, gire a su izquierda y adéntrese en la calle Jardineros Mayores. En su mapa corresponde al número 6. El trazado es una zona pavimentada y bordeada por ejemplares de jacarandas, naturales de Brasil, y Podocarpus procedentes de China. Esta área se usa en diversos eventos, como, por ejemplo, la Feria del Libro. Continúe esta senda hasta el final y verá que se abre una explanada. A la izquierda se puede ver un modelo típico de la arquitectura rural valenciana. La conocida Alquería de Canet corresponde al número 7 en su mapa. Enfrente de la alquería se encuentra un museo. En su mapa corresponde al número 8.
 
 **viv5** (Av4, Av34km)
 ¿A qué está dedicado el museo? ¿A las ciencias naturales? ¿Tal vez a la arquitectura? ¿O quizá a la historia?
 
 **viv6** (Av4, Av34km)
-En los años 70, este edificio era conocido como "el restaurante de Viveros", hoy en día alberga en su interior, entre otras, una colección donada en 1889 por Don José Rodrigo Botet, ingeniero valenciano, que reunió gran número de restos paleontológicos encontrados en sus excavaciones del continente americano. Destacan el enorme oso de las cavernas (el megaterio) de la Patagonia argentina, huellas petrificadas de dinosaurios, restos fósiles, esqueletos, armadillos acorazados, conchas de mar y numerosos insectos. Todo ello complementado con paneles explicativos, zonas didácticas y audiovisuales.
+En los años 70, este edificio era conocido como «el restaurante de Viveros»; hoy en día alberga en su interior, entre otras, una colección donada en 1889 por don José Rodrigo Botet, ingeniero valenciano, que reunió gran número de restos paleontológicos encontrados en sus excavaciones del continente americano. Destacan el enorme perezoso gigante (el megaterio) de la Patagonia argentina, huellas petrificadas de dinosaurios, restos fósiles, esqueletos, armadillos acorazados, conchas de mar y numerosos insectos. Todo ello complementado con paneles explicativos, zonas didácticas y audiovisuales.
 
 **viv7** (Av4, Av34km)
 El mapa de estos jardines le lleva a alejarse de este punto para volver más tarde. Por ahora, diríjase a la derecha donde le aguarda una zona que recuerda a los jardines de Versalles. En su mapa corresponde al número 9.
 
 **viv8** (Av4, Av34km)
-Una gran farola, de las únicas que existen en la ciudad, nos permite entrever nuestro próximo objetivo.
+Una gran farola, de las pocas que existen en la ciudad, nos permite entrever nuestro próximo objetivo.
 
 **viv9** (Av4, Av34km)
-Unos metros más adelante, en la Rosaleda, emerge una gran fuente circular procedente de la Plaza de la Reina circundada por cerca de seis mil rosas de distintas especies, además, de otras especies ornamentales. La rosaleda, que fue plantada en 1974 y reformada en 2010, corresponde en su mapa al número 10.
+Unos metros más adelante, en la Rosaleda, emerge una gran fuente circular, procedente de la Plaza de la Reina, circundada por cerca de seis mil rosas de distintas especies, además de otras especies ornamentales. La rosaleda, que fue plantada en 1974 y reformada en 2010, corresponde en su mapa al número 10.
 
 **viv10** (Av4, Av34km)
-Saliendo por la parte opuesta de la rosaleda quedan los viveros que se encargarían de suministrar las especies botánicas y flora a la ciudad. [img] le anima a pulsar pausa y explorar esta área botánica a su propio ritmo, pudiendo continuar su búsqueda desde el museo que corresponde al número 8 en su mapa. Recuerde que el botón de pausa puede usarlo a su propio antojo y pulsarlo cuando lo crea conveniente. Después simplemente pulse inicio y continúe resolviendo nuestros retos mientras descubre la ciudad. Los Jardines del Real ofrece una amplia gama de esculturas: El Reposo, La Dama de Elche, Las Cuatro Falsas Estaciones, Despertar y La Fuente de Neptuno, son algunos ejemplares que podrá encontrar en su recorrido.
+Saliendo por la parte opuesta de la rosaleda, quedan los viveros que se encargaban de suministrar las especies botánicas y flora a la ciudad. [img] le anima a pulsar pausa y explorar esta área botánica a su propio ritmo. Podrá continuar su búsqueda desde el museo, que corresponde al número 8 en su mapa. Recuerde que el botón de pausa puede usarlo a su propio antojo y pulsarlo cuando lo crea conveniente. Después, simplemente pulse inicio y continúe resolviendo nuestros retos mientras descubre la ciudad. Los Jardines del Real ofrecen una amplia gama de esculturas: El Reposo, la Dama de Elche, Las Cuatro Falsas Estaciones, Despertar y la Fuente de Neptuno son algunos ejemplares que podrá encontrar en su recorrido.
 
 **viv11** (Av4, Av34km)
-Sitúese, si es tan amable, entre la alquería y el museo; números 7 y 8 respectivamente. Con la Alquería a su mano izquierda y el Museo a su derecha, observe que delante, se abre una plaza destinada a eventos musicales; tales como conciertos y bailes típicos. Al final de este espacio, un tímido lago se presenta a su derecha. Este es el conocido lago de los cisnes, donde aves migratorias, tales como cigüeñas y patos, descansan en éste hábitat protegido para reponer fuerzas antes de emprender su vuelo. En su mapa corresponde al número 11.
+Sitúese, si es tan amable, entre la alquería y el museo, números 7 y 8, respectivamente. Con la alquería a su mano izquierda y el museo a su derecha, observe que delante se abre una plaza destinada a eventos musicales, tales como conciertos y bailes típicos. Al final de este espacio, un tímido lago se presenta a su derecha. Este es el conocido lago de los cisnes, donde aves migratorias, tales como cigüeñas y patos, descansan en este hábitat protegido para reponer fuerzas antes de emprender su vuelo. En su mapa corresponde al número 11.
 
 **viv11-B** (Av4, Av34km)
 Al final de este espacio, un tímido lago se presenta a su derecha. Diríjase al lago de los cisnes. En su mapa corresponde al número 11.
 
 **viv11-C** (Av4, Av34km)
-Este es el conocido lago de los cisnes, donde aves migratorias, tales como cigüeñas y patos, descansan en éste hábitat protegido para reponer fuerzas antes de emprender su vuelo.
+Este es el conocido lago de los cisnes, donde aves migratorias, tales como cigüeñas y patos, descansan en este hábitat protegido para reponer fuerzas antes de emprender su vuelo.
 
 **viv12** (Av4, Av34km)
-¿Qué figura decora la fuente? ¿Es un pato? ¿Una cigüeña? ¿O tal vez un Pez? Pulse pausa y vaya al lugar indicado para completar su reto.
+¿Qué figura decora la fuente? ¿Es un pato? ¿Una cigüeña? ¿O tal vez un pez? Pulse pausa y vaya al lugar indicado para completar su reto.
 
 **viv13** (Av4, Av34km)
 Siguiendo la forma del jardín, una escultura dedicada al agua da la bienvenida a uno de los rincones más discretos del parque. En su mapa corresponde al número 12.
 
 **viv14** (Av4, Av34km)
-La fuente "Al agua", una pieza circular de mármol blanco con un busto en bronce de una mujer y un niño, es mucho más que un elemento decorativo: es una obra simbólica que representa la relación humana con el agua. Situada en un entorno históricamente ligado al riego y la huerta, recuerda la importancia esencial del agua como base de la vida, sin la cual no existirían ni la agricultura ni las ciudades. La composición refuerza este mensaje: el agua simboliza el origen de la vida, la madre el cuidado y la protección, y el niño la continuidad y el futuro.
+La fuente «Al agua», una pieza circular de mármol blanco con un busto en bronce de una mujer y un niño, es mucho más que un elemento decorativo: es una obra simbólica que representa la relación humana con el agua. Situada en un entorno históricamente ligado al riego y la huerta, recuerda la importancia esencial del agua como base de la vida, sin la cual no existirían ni la agricultura ni las ciudades. La composición refuerza este mensaje: el agua simboliza el origen de la vida, la madre el cuidado y la protección, y el niño la continuidad y el futuro.
 
 **viv15** (Av4, Av34km)
-Detrás de la fuente se abre una portada de estilo barroco dedicada a San Julián. Este espacio íntimo esconde dos portadas a los antiguos jardines de palacio que Condes y Duques tenían desde su morada. Hoy en día es un rincón romántico y tranquilo en el que poder relajarse y disfrutar de paz y sosiego en una ciudad en constante movimiento. En su mapa corresponde al número 12. Con la portada y la fuente a su espalda, aventúrese en la zona de los Ficus, árboles de gran envergadura naturales de Australia. [img] le anima a explorar esta área tranquilamente. Retome esta aventura desde la salida de los Jardines del Real, utilizando la misma puerta por la que entró. En su mapa corresponde al número 1.
+Detrás de la fuente se abre una portada de estilo barroco dedicada a San Julián. Este espacio íntimo esconde dos portadas a los antiguos jardines de palacio que condes y duques tenían desde su morada. Hoy en día es un rincón romántico y tranquilo en el que poder relajarse y disfrutar de paz y sosiego en una ciudad en constante movimiento. En su mapa corresponde al número 12. Con la portada y la fuente a su espalda, aventúrese en la zona de los ficus, árboles de gran envergadura naturales de Australia. [img] le anima a explorar esta área tranquilamente. Retome esta aventura desde la salida de los Jardines del Real, utilizando la misma puerta por la que entró. En su mapa corresponde al número 1.

@@ -420,7 +420,7 @@
 
 **Párrafos:** 700, 343, 344
 
-- **700:** ¿Ya se encuentra en el edificio de Correos? Recuerde, que corresponde en su mapa al número, 14.
+- **700:** ¿Ya se encuentra en el edificio de Correos? Recuerde que corresponde en su mapa al número 14.
 - **343:** El Palacio de Comunicaciones, conocido también como el edificio de Correos, es desde 1922 el ente encargado de enviar, recibir, ordenar, manejar, transmitir o entregar el correo, entre otras muchas funciones. Sobre el tejado sobresale una torre de 30 metros de altura rematada con una bola del mundo. Esta torre se colocó en 2014 y es una réplica exacta de la antigua torre de telecomunicaciones que se ubicaba en el mismo lugar. Por el interior de esta torre corre una escalera de caracol que permite la subida al mirador. Por debajo de esta torre, en el cuerpo central, dos grupos de seres alados portan mensajes postales y telegráficos: uno de los grupos sobre una locomotora y el otro sobre un barco (alegoría de la protección de los mensajeros por tierra y mar).
 - **344:** Sobre la entrada principal, en un arco de medio punto, figuras alegóricas representan a los cinco continentes. ¿Qué porta la figura central? ¿Una corona, una espada o quizá una antorcha?
 

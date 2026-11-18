@@ -34,7 +34,7 @@
 - **626:** En Fallas se anda mucho: llevar calzado cómodo es imprescindible. Mientras llega al siguiente punto de interés en su Aventura, desde nos gustaría aportar estos consejos y así tener una experiencia plena de la fiesta.
 - **629:** Utilice el transporte público, sobre todo el metro, en la semana del 15 al 19 de marzo, porque muchas calles estarán cortadas. Aun así, el patinete eléctrico, la bici o incluso, para quien los sepa usar, los patines son geniales modos de transporte.
 - **697:** El reciclaje es fundamental en la era en la que vivimos; por favor, use los contenedores apropiados para ello.
-- **698:** Las Fallas es una tradición en la cual se involucran todo tipo de culturas, creencias religiosas, políticas y sexuales. El respeto es fundamental para conseguir que su estancia durante la fiesta sea digna de recordar.
+- **698:** Las Fallas son una tradición en la cual se involucran todo tipo de culturas, creencias religiosas, ideas políticas y orientaciones sexuales. El respeto es fundamental para conseguir que su estancia durante la fiesta sea digna de recordar.
 - **118:** Las sillas que están en las calles a lo largo de los recorridos de pasacalles son para alquilar. Si las encuentra libres, puede sentarse en ellas. Recuerde que es una gran muestra de respeto ceder el asiento a personas con menor capacidad física que la suya.
 - **130:** Haga un uso responsable del mobiliario urbano y respete los actos públicos. Hay lugares acondicionados para cruzar los diferentes actos y pasacalles. Respete siempre los perímetros de seguridad que están marcados.
 - **666:** En Fallas se oyen petardos a todas horas. Si el ruido le parece muy fuerte, abra la boca y no se tape los oídos: es peor.
@@ -259,7 +259,7 @@
 - **694:** En el trayecto, deberá cruzar la famosa Plaza de la Reina. Una reciente restauración ha actualizado una de las plazas más conocidas del casco histórico, eliminando el tráfico y reformando el parking subterráneo. Tras 18 meses de restauración, la céntrica Plaza de la Reina renace con una peatonalización de más de 12.000 metros cuadrados, ofreciendo unas maravillosas vistas de la Catedral de Valencia. Observe con atención mientras camina: podrá ver la piedra calcárea utilizada en la plaza, la misma con la que se construyó la Catedral. La piedra calcárea se emplea tradicionalmente en Valencia porque no absorbe el calor tanto como el granito, con lo que ayuda en los días calurosos de verano.
 - **13-C:** En su mapa corresponde al número 9.
 - **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia o la tradicional Horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
-- **699:** Utilice el botón de pausa a su propio antojo. Cuando usted lo decida, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su próximo objetivo queda al final de la plaza a su mano derecha. En su mapa corresponde con el número 10.
+- **699:** Utilice el botón de pausa a su propio antojo. Cuando usted lo decida, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su próximo objetivo queda al final de la plaza, a su mano derecha. En su mapa corresponde con el número 10.
 
 ---
 
