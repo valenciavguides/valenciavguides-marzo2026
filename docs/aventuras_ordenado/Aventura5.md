@@ -62,8 +62,8 @@
 
 **Párrafos:** 608, 609, 610
 
-- **608:** 30 años después del desafortunado incidente, el cauce de este río empezaría a tener un nuevo uso en el corazón de Valencia. En primera instancia y a petición gubernamental, el viejo cauce iba a ser destinado a albergar grandes autovías y edificios, además de sufragar la falta de aparcamiento público que sufre la ciudad.
-- **609:** Pero los valencianos, al grito de "el río es nuestro y lo queremos verde" lograron cambiar los planes iniciales, en uno de los mayores jardines urbanos de Europa. Un entorno de aire puro, rodeado de buenas vibraciones.
+- **608:** Treinta años después del desafortunado incidente, el cauce de este río empezaría a tener un nuevo uso en el corazón de Valencia. En primera instancia y a petición gubernamental, el viejo cauce iba a ser destinado a albergar grandes autovías y edificios, además de paliar la falta de aparcamiento público que sufre la ciudad.
+- **609:** Pero los valencianos, al grito de «el río es nuestro y lo queremos verde», lograron cambiar los planes iniciales y convertirlo en uno de los mayores jardines urbanos de Europa. Un entorno de aire puro, rodeado de buenas vibraciones.
 - **610:** ¿Sabría decirme el nombre de este antiguo río?
 
 ---
@@ -158,7 +158,7 @@
 
 **Párrafos:** 605, 225, 10
 
-- **605:** ¡Bravo! Ya ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce... Nuestra Aventura número 3 le propone numerosos acertijos adicionales que le conducirá hasta la famosa Ciudad de las Artes y de las Ciencias, la estampa futurista que simboliza la nueva Valencia. La ciudad de las Artes y de las Ciencias es un conjunto de vanguardia arquitectónico a nivel mundial, donde millones de visitantes acuden cada año para disfrutar de su cultura, su naturaleza y su ciencia.
+- **605:** ¡Bravo! Ya ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce... Nuestra Aventura número 3 le propone numerosos acertijos adicionales que le conducirán hasta la famosa Ciudad de las Artes y de las Ciencias, la estampa futurista que simboliza la nueva Valencia. La Ciudad de las Artes y de las Ciencias es un conjunto de vanguardia arquitectónica a nivel mundial, al que millones de visitantes acuden cada año para disfrutar de su cultura, su naturaleza y su ciencia.
 - **225:** Siga hasta el siguiente puente, el Puente de las Flores.
 - **10:** En su mapa corresponde al número 6.
 
@@ -604,7 +604,7 @@
 **Párrafos:** 571, 594, 572, 573
 
 - **571:** Las Torres de Quart son unas de las más conocidas puertas de la muralla medieval cristiana de Valencia. En 1442, año de su finalización, las torres cilíndricas se consideraban las más convenientes para resistir el uso de la artillería. Las Torres de Quart fueron edificadas en estilo gótico, aunque por su funcionalidad defensiva, la decoración no es un elemento por el que se pueda caracterizar este monumento.
-- **594:** Orientadas hacia el Oeste, las Torres de Quart, aparte de entrada a la ciudad, han servido para varios propósitos en su trayectoria, como, por ejemplo: en 1562 como almacén de pólvora, o en 1626 una de sus torres se destinó a prisión para prostitutas.
+- **594:** Orientadas hacia el oeste, las Torres de Quart, aparte de entrada a la ciudad, han servido para varios propósitos en su trayectoria: por ejemplo, en 1562 como almacén de pólvora, y en 1626 una de sus torres se destinó a prisión para prostitutas.
 - **572:** En el año 1808, Valencia se impuso contra las tropas invasoras de Napoleón en un movimiento patriótico, rechazando al enemigo y obligándole a retirarse sucesivas veces. En el s. XIX el monumento se utilizaba como prisión, esta vez militar. El hecho de que las Torres de Quart estuvieran en uso como prisión es lo que las libró de la demolición de las murallas de Valencia en 1865. En 2007 se realizó una limpieza total del conjunto y se abrieron al público.
 - **573:** Como puede comprobar, hoy en día se siguen pudiendo ver las huellas de los impactos de bala de cañón y las perforaciones de proyectiles de fusil de la artillería francesa durante la Guerra de la Independencia. ¿Cuántas perforaciones de proyectiles puede contabilizar?
 

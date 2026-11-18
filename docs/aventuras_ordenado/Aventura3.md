@@ -57,8 +57,8 @@
 
 **Párrafos:** 608, 609, 610
 
-- **608:** 30 años después del desafortunado incidente, el cauce de este río empezaría a tener un nuevo uso en el corazón de Valencia. En primera instancia y a petición gubernamental, el viejo cauce iba a ser destinado a albergar grandes autovías y edificios, además de sufragar la falta de aparcamiento público que sufre la ciudad.
-- **609:** Pero los valencianos, al grito de "el río es nuestro y lo queremos verde" lograron cambiar los planes iniciales, en uno de los mayores jardines urbanos de Europa. Un entorno de aire puro, rodeado de buenas vibraciones.
+- **608:** Treinta años después del desafortunado incidente, el cauce de este río empezaría a tener un nuevo uso en el corazón de Valencia. En primera instancia y a petición gubernamental, el viejo cauce iba a ser destinado a albergar grandes autovías y edificios, además de paliar la falta de aparcamiento público que sufre la ciudad.
+- **609:** Pero los valencianos, al grito de «el río es nuestro y lo queremos verde», lograron cambiar los planes iniciales y convertirlo en uno de los mayores jardines urbanos de Europa. Un entorno de aire puro, rodeado de buenas vibraciones.
 - **610:** ¿Sabría decirme el nombre de este antiguo río?
 
 ---

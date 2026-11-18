@@ -224,7 +224,7 @@
 
 **Párrafos:** 603
 
-- **603:** Valencia es hoy en día una ciudad bien comunicada y adaptada a las necesidades de sus habitantes. Una de esas necesidades es aprovechar las horas de luz natural para ejercitar el cuerpo y liberar las tensiones acumuladas. Desde el año 1991, año de su inauguración, en el espacio que se abre ante usted se practica atletismo desde el nivel de iniciación hasta el alto rendimiento. Este complejo deportivo se compone de: una pista de atletismo de 400 metros, un campo de fútbol siete o hockey sobre hierba, varias salas de musculación y actividades físicas, además de instalaciones necesarias para un adecuado calentamiento muscular, duchas y vestuarios. Situada en el Barrio de la Petxina, del cual haremos una especial mención en el transcurso de esta aventura, el estadio del Turia es utilizado por bomberos, policías y otros colectivos para mejorar su rendimiento físico.
+- **603:** Valencia es hoy en día una ciudad bien comunicada y adaptada a las necesidades de sus habitantes. Una de esas necesidades es aprovechar las horas de luz natural para ejercitar el cuerpo y liberar las tensiones acumuladas. Desde el año 1991, año de su inauguración, en el espacio que se abre ante usted se practica atletismo desde el nivel de iniciación hasta el alto rendimiento. Este complejo deportivo se compone de una pista de atletismo de 400 metros, un campo de fútbol siete o hockey sobre hierba, varias salas de musculación y actividades físicas, además de instalaciones necesarias para un adecuado calentamiento muscular, duchas y vestuarios. Situado en el Barrio de la Petxina, del cual haremos una especial mención en el transcurso de esta aventura, el estadio del Turia es utilizado por bomberos, policías y otros colectivos para mejorar su rendimiento físico.
 
 ---
 
@@ -234,7 +234,7 @@
 
 **Párrafos:** 604-B
 
-- **604-B:** Su mapa del tesoro le incita a continuar el trayecto del río a su propio ritmo. En el transcurso pasará por debajo del Puente de Campanar, indicado con el número 10. Un puente funcional que, aunque tiene sus inicios en 1937, fue reconstruido en hormigón en 1958 tras la gran riada del Turia. Su próximo objetivo en esta Aventura es una plataforma elevada que le brindarán unas vistas magníficas del espacio en el que se encuentra. En su mapa corresponde al número 11.
+- **604-B:** Su mapa del tesoro le incita a continuar el trayecto del río a su propio ritmo. En el transcurso pasará por debajo del Puente de Campanar, indicado con el número 10. Un puente funcional que, aunque tiene sus inicios en 1937, fue reconstruido en hormigón en 1958 tras la gran riada del Turia. Su próximo objetivo en esta Aventura es una plataforma elevada que le brindará unas vistas magníficas del espacio en el que se encuentra. En su mapa corresponde al número 11.
 
 ---
 
@@ -244,10 +244,10 @@
 
 **Párrafos:** 606, 231, 608, 609, 602, 610
 
-- **606:** le recomienda hacer una breve pausa y mirar a su alrededor. Como habrá podido comprobar, en varias ocasiones, nos hemos referido a este espacio como "el río" y es que, para los valencianos, este sigue siendo su nombre popular.
+- **606:** le recomienda hacer una breve pausa y mirar a su alrededor. Como habrá podido comprobar, en varias ocasiones, nos hemos referido a este espacio como «el río», y es que, para los valencianos, este sigue siendo su nombre popular.
 - **231:** Es cierto que antiguamente las fuentes de agua potable de la ciudad, así como el origen de las acequias para los campos de regadío, tenían su base en el Río Turia. Pero las catastróficas inundaciones que tuvieron lugar el 14 de octubre de 1957 y la posterior desviación del río a una zona más segura de la urbe, junto con la pasión constante de los valencianos, dieron paso al ocio, la cultura y el deporte en este espacio de 9 kilómetros de largo y 200 metros de ancho.
-- **608:** 30 años después del desafortunado incidente, el cauce de este río empezaría a tener un nuevo uso en el corazón de Valencia. En primera instancia y a petición gubernamental, el viejo cauce iba a ser destinado a albergar grandes autovías y edificios, además de sufragar la falta de aparcamiento público que sufre la ciudad.
-- **609:** Pero los valencianos, al grito de "el río es nuestro y lo queremos verde" lograron cambiar los planes iniciales, en uno de los mayores jardines urbanos de Europa. Un entorno de aire puro, rodeado de buenas vibraciones.
+- **608:** Treinta años después del desafortunado incidente, el cauce de este río empezaría a tener un nuevo uso en el corazón de Valencia. En primera instancia y a petición gubernamental, el viejo cauce iba a ser destinado a albergar grandes autovías y edificios, además de paliar la falta de aparcamiento público que sufre la ciudad.
+- **609:** Pero los valencianos, al grito de «el río es nuestro y lo queremos verde», lograron cambiar los planes iniciales y convertirlo en uno de los mayores jardines urbanos de Europa. Un entorno de aire puro, rodeado de buenas vibraciones.
 - **602:** Uno de los elementos que enriquece el Jardín del Turia es el abanico de posibilidades para los amantes del deporte. Campos de fútbol, baloncesto, béisbol, atletismo o rugby invitan a mantenerse en activo. También sus pistas de patinaje y sus numerosas sendas ciclistas amenizan la vida de los valencianos y sus visitantes. Es como una gran concentración de eventos deportivos usando un espacio natural, en un entorno público. El viejo cauce del Río Turia oxigena la ciudad y la mantiene en movimiento.
 - **610:** ¿Sabría decirme el nombre de este antiguo río?
 
@@ -293,10 +293,10 @@
 **Párrafos:** 128, 612, 613, 614, 615
 
 - **128:** Conocido popularmente como Puente Amarillo, este es una plataforma de paso que conecta ambos lados de la ciudad. En su base, aún son visibles los llamados «saltos y rápidos». Son las enormes piedras triangulares que encauzaban y ralentizaban el agua, evitando que golpeara demasiado contra el muro.
-- **612:** El Puente amarillo es uno de los sitios elegidos en valencia para practicar un estilo deportivo emergente, el Parkour; también conocido como el arte del desplazamiento. Esta modalidad incluye en su entrenamiento: escalada, salto, carrera y equilibrio.
+- **612:** El Puente Amarillo es uno de los sitios elegidos en Valencia para practicar un estilo deportivo emergente, el Parkour, también conocido como el arte del desplazamiento. Esta modalidad incluye en su entrenamiento: escalada, salto, carrera y equilibrio.
 - **613:** Parcours, que significa recorrido en francés, es una disciplina física basada en trasladarse de un punto a otro del entorno de la manera más sencilla y eficiente posible, adaptándose a las exigencias del mismo usando solamente su cuerpo.
-- **614:** El practicante de Parkour se llama traceur o traceuse según sea hombre o mujer quien lo practique, se traducen como trazador o trazadora, refiriéndose al acto de trazar el recorrido.
-- **615:** Su práctica implica el respeto a la ciudadanía y al entorno. Su objetivo es no poner en peligro la vida del practicante o las de su entorno, por eso el Parkour no es considerado una actividad física de riesgo. Asimismo, no se trata de una práctica competitiva, por lo que no puede ser considerado un deporte en España ya que el deporte implica una competición.
+- **614:** El practicante de Parkour se llama traceur o traceuse según sea hombre o mujer quien lo practique; se traducen como «trazador» o «trazadora», en referencia al acto de trazar el recorrido.
+- **615:** Su práctica implica el respeto a la ciudadanía y al entorno. Su objetivo es no poner en peligro la vida del practicante o las de su entorno, por eso el Parkour no es considerado una actividad física de riesgo. Asimismo, no se trata de una práctica competitiva, por lo que no puede ser considerado un deporte en España, ya que el deporte implica una competición.
 
 ---
 
@@ -317,7 +317,7 @@
 **Párrafos:** 616, 616-B, 617
 
 - **616:** El conocido Puente 9 de Octubre es una obra del famoso arquitecto valenciano Santiago Calatrava. En el año 1989, año de la inauguración del puente, el arquitecto todavía no era reconocido, pero ya dejaba entrever el rasgo característico de su estilo.
-- **616-B:** Nuestra Aventura número 3 le propone numerosos acertijos adicionales que le conducirá hasta la famosa Ciudad de las Artes y de las Ciencias, la estampa futurista que simboliza la nueva Valencia. La ciudad de las Artes y de las Ciencias es un conjunto de vanguardia arquitectónico a nivel mundial, donde millones de visitantes acuden cada año para disfrutar de su cultura, su naturaleza y su ciencia.
+- **616-B:** Nuestra Aventura número 3 le propone numerosos acertijos adicionales que le conducirán hasta la famosa Ciudad de las Artes y de las Ciencias, la estampa futurista que simboliza la nueva Valencia. La Ciudad de las Artes y de las Ciencias es un conjunto de vanguardia arquitectónica a nivel mundial, al que millones de visitantes acuden cada año para disfrutar de su cultura, su naturaleza y su ciencia.
 - **617:** El Puente 9 de Octubre es la línea limítrofe de la ciudad de Valencia y la entrada a uno de los tesoros botánicos que ofrece, hoy en día, el antiguo cauce del río. Está a punto de adentrarse en el Parque de Cabecera, situado en el extremo oeste de la ciudad. El Parque de Cabecera es uno de los pulmones de Valencia del que parten diversas rutas ciclistas.
 
 ---
@@ -328,7 +328,7 @@
 
 **Párrafos:** 618, 21, 619
 
-- **618:** Tome la senda ciclista que queda a la derecha del cauce y adéntrese en el parque. Unos metros más adelante, a su derecha, se alza una pequeña montaña conocida como "el Morró".
+- **618:** Tome la senda ciclista que queda a la derecha del cauce y adéntrese en el parque. Unos metros más adelante, a su derecha, se alza una pequeña montaña conocida como «el Morró».
 - **21:** Corresponde al número 14 en su mapa.
 - **619:** Busque el acceso que permite subir a la cumbre y tómese un poco de tiempo para desplegar su mapa y descubrir esta área.
 
@@ -340,7 +340,7 @@
 
 **Párrafos:** 620-B, 621, 622
 
-- **620-B:** El Morro, número 14 en su mapa, es un punto magnífico en el que se ve el Parque de cabecera completo, y el famoso Bioparc, que corresponde al número 15 en su mapa.
+- **620-B:** El Morro, número 14 en su mapa, es un punto magnífico en el que se ve el Parque de Cabecera completo, y el famoso Bioparc, que corresponde al número 15 en su mapa.
 - **621:** Este último se divide en zonas bien diferenciadas: a la derecha se encuentra el acceso al parque zoológico. En ese punto se ubican las taquillas para adquirir las entradas.
 - **622:** ¿Puede ver el puente que cruza encima del lago? Ese es el acceso al recinto de las exhibiciones, que queda a su izquierda. Tome asiento y prepárese para disfrutar, porque desde este punto elevado en el que se encuentra en este momento comentaremos varios puntos de su Aventura.
 
@@ -353,8 +353,8 @@
 **Párrafos:** 623, 624, 625
 
 - **623:** El Parque de Cabecera se extiende a 15 metros bajo sus pies y recibe este nombre por encontrarse en la cabecera del antiguo cauce del Río Turia en su entrada a Valencia. Realizado entre 2002 y 2014, el parque gira alrededor de un lago artificial en el cual se pueden realizar paseos en barca. En las aguas de este lago viven carpas, tortugas y ranas, así como patos y cisnes que ya se han acostumbrado a la presencia pacífica de los seres humanos.
-- **624:** En el Parque de Cabecera denotan árboles y arbustos acordes a la climatología mediterránea; en particular especies asociadas a las riberas y al cauce del Río Turia: se aprecian olmos, chopos, álamos y pinos formando pequeños bosquetes. En contacto con el agua habitan especies de plantas anfibias, eneas y juncos que estructuran el lago y cobijan a las especies animales que lo habitan. En el parque también crecen grupos bien estructurados de arbustos y hierbas leñosas como el romero, el tomillo y el esparto, típicos del clima semiárido mediterráneo.
-- **625:** Este parque metropolitano de casi 168.000 metros cuadrados está enfocado en recuperar el paisaje original del Río Turia. El agua mana desde el Molí del Sol y sigue el antiguo curso natural del río hasta desembocar en el lago, dejando a su paso islotes de sedimentación típicos de la geografía mediterránea. Los muros de piedra y los diferentes niveles de terreno brindan un entorno íntimo con amplias vistas. Por Un claro ejemplo: es el lugar en el que se encuentra usted ahora mismo en el que puede ver, a lo lejos, el Parque Natural de la Sierra de Calderona.
+- **624:** En el Parque de Cabecera destacan árboles y arbustos acordes a la climatología mediterránea; en particular especies asociadas a las riberas y al cauce del Río Turia: se aprecian olmos, chopos, álamos y pinos formando pequeños bosquetes. En contacto con el agua habitan especies de plantas anfibias, eneas y juncos que estructuran el lago y cobijan a las especies animales que lo habitan. En el parque también crecen grupos bien estructurados de arbustos y hierbas leñosas como el romero, el tomillo y el esparto, típicos del clima semiárido mediterráneo.
+- **625:** Este parque metropolitano de casi 168.000 metros cuadrados está enfocado en recuperar el paisaje original del Río Turia. El agua mana desde el Molí del Sol y sigue el antiguo curso natural del río hasta desembocar en el lago, dejando a su paso islotes de sedimentación típicos de la geografía mediterránea. Los muros de piedra y los diferentes niveles de terreno brindan un entorno íntimo con amplias vistas. Un claro ejemplo es el lugar en el que se encuentra usted ahora mismo, desde el que puede ver, a lo lejos, el Parque Natural de la Sierra de Calderona.
 
 ---
 
@@ -375,8 +375,8 @@
 
 **Párrafos:** 627, 628
 
-- **627:** Bioparc es el nuevo zoológico valenciano que sustituye a su predecesor desde 2008. El antiguo zoo de Valencia que cerró en 2007 fue fundado en 1965 y estaba ubicado en los famosos Jardines del Real que verá en detalle más adelante en esta Aventura. Al contrario que en el antiguo zoo en el cual los animales estaban hacinados, Bioparc da la sensación de que el visitante se adentra en el hábitat del animal gracias a que su diseño oculta las barreras entre el público y los animales creando un efecto de zooinmersión. Este espacio de 100.000 metros cuadrados recrea la fauna africana y hospeda a más de 800 animales de diversas especies del continente africano, recreando el hábitat de cada animal. Bioparc se divide en cuatro áreas bióticas: sabana seca y sabana húmeda, Madagascar y los bosques de África ecuatorial.
-- **628:** Este innovador proyecto de zooinmersión tiene como objetivo fomentar el cambio en nuestra conducta; amamos a los animales y queremos que ese cambio nos motive a vivir en armonía con el planeta. De ahí su lema: conmover para conservar. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo, cuando sienta que es el momento siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo por este parque de inspiración milenaria. Su Aventura continúa detrás de los majestuosos edificios de su izquierda. El Museo de Historia de Valencia, es probablemente uno de los mejores lugares para continuar aprendiendo sobre esta cultura mediterránea en la que se encuentra hoy.
+- **627:** Bioparc es el nuevo zoológico valenciano que sustituye a su predecesor desde 2008. El antiguo zoo de Valencia, que cerró en 2007, fue fundado en 1965 y estaba ubicado en los famosos Jardines del Real que verá en detalle más adelante en esta Aventura. Al contrario que en el antiguo zoo, en el cual los animales estaban hacinados, Bioparc da la sensación de que el visitante se adentra en el hábitat del animal gracias a que su diseño oculta las barreras entre el público y los animales creando un efecto de zooinmersión. Este espacio de 100.000 metros cuadrados recrea la fauna africana y hospeda a más de 800 animales de diversas especies del continente africano, recreando el hábitat de cada animal. Bioparc se divide en cuatro áreas bióticas: sabana seca y sabana húmeda, Madagascar y los bosques de África ecuatorial.
+- **628:** Este innovador proyecto de zooinmersión tiene como objetivo fomentar el cambio en nuestra conducta; amamos a los animales y queremos que ese cambio nos motive a vivir en armonía con el planeta. De ahí su lema: conmover para conservar. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo de este parque de inspiración milenaria. Su Aventura continúa detrás de los majestuosos edificios de su izquierda. El Museo de Historia de Valencia es probablemente uno de los mejores lugares para continuar aprendiendo sobre esta cultura mediterránea en la que se encuentra hoy.
 
 ---
 
