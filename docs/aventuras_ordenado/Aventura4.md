@@ -259,7 +259,7 @@
 
 **Párrafos:** 711, 15-D
 
-- **711:** El siguiente punto de interés en su aventura es un lugar muy especial en el cual el agua tiene gran importancia. El centro de exposiciones y museo Na Turia actúa como un punto de encuentro ciudadano para promover la sostenibilidad urbana, servir de centro formativo y ofrecer recursos educativos sobre ecología y medio ambiente.
+- **711:** El siguiente punto de interés en su aventura es un lugar muy especial en el cual el agua tiene gran importancia. El centro de exposiciones y museo NaTuria actúa como un punto de encuentro ciudadano para promover la sostenibilidad urbana, servir de centro formativo y ofrecer recursos educativos sobre ecología y medio ambiente.
 - **15-D:** En su mapa corresponde al número 11.
 
 ---
@@ -419,7 +419,7 @@
 **Párrafos:** 630, 631, 632
 
 - **630:** ¿Se encuentra usted ante el Museo de Historia de Valencia? ¡Bien! ¡Perfecto! El actual Museo de Historia está ubicado en los antiguos depósitos de aguas potables construidos en 1850 como parte del proyecto general de abastecimiento hidráulico de la ciudad, uno de los primeros de Europa. El agua se canalizó río arriba, se condujo hasta este punto, y desde aquí se distribuyó a las ocho fuentes públicas de la ciudad. Recuerde que, en aquellos tiempos, las fuentes públicas eran las receptoras de la reciente llegada del agua potable a la ciudad.
-- **631:** Excavado en el subsuelo y cubierto con 11 bóvedas de ladrillo sujetas por 250 pilastras o columnas de ladrillo, el antiguo depósito garantizaba la acumulación de 9000 metros cúbicos de agua y aprovechaba el desnivel natural del suelo para conseguir la presión de agua necesaria. Con el tiempo y la creciente demanda, fue necesario construir nuevos depósitos acumuladores de agua y este quedó en desuso durante varias décadas. A finales de los años 90, fue respetuosamente restaurado para su uso actual.
+- **631:** Excavado en el subsuelo y cubierto con 11 bóvedas de ladrillo sujetas por 250 pilastras o columnas de ladrillo, el antiguo depósito garantizaba la acumulación de 9.000 metros cúbicos de agua y aprovechaba el desnivel natural del suelo para conseguir la presión de agua necesaria. Con el tiempo y la creciente demanda, fue necesario construir nuevos depósitos acumuladores de agua y este quedó en desuso durante varias décadas. A finales de los años 90, fue respetuosamente restaurado para su uso actual.
 - **632:** Con una superficie de 2.600 metros cuadrados, el Museo interactivo de Historia se dedica a difundir la historia de Valencia desde sus orígenes hasta nuestro tiempo. Este tesoro de la ciudad se inauguró en 2003 con un enfoque museográfico innovador destinado a comunicarse con quien lo visita. El museo expone numerosos artefactos arqueológicos, arquitectónicos e históricos, pero lo que sin duda destaca de su exposición es el empleo de las nuevas tecnologías audiovisuales. En esta área se puede interactuar con el pasado, eligiendo entre múltiples escenarios que recrean la vida de los habitantes y sus quehaceres cotidianos con el fin de comprender los desvelos y preocupaciones que existían en esa época. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este centro cultural a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---

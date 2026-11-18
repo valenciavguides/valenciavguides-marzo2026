@@ -1405,7 +1405,7 @@ Este monumento dedicado al comercio fue edificado en el lugar que ocupaba el mer
 Cuenta la leyenda que hace alusión a los chismes o cotilleos que siempre han sido habituales en los mercados, y por ello se la apoda «la Cotorra del Mercado».
 
 **364** (Av1, Av5, AvFallas, Av34km)
-Aun siendo un edificio de estilo moderno, el Mercado se integra perfectamente con los otros dos monumentos importantes de la plaza: la Iglesia de San Juan del Mercado y la Lonja, ambos puntos icónicos de la Valencia del s. XV. Busque la vidriera con los colores de la Señera valenciana en la fachada del edificio. ¿Sabría determinar qué forma tiene? ¿Cuadrangular, redonda o triangular?
+Aun siendo un edificio de estilo moderno, el Mercado se integra perfectamente con los otros dos monumentos importantes de la plaza: la Iglesia de San Juan del Mercado y la Lonja, ambos puntos icónicos de la Valencia del s. XV. Busque la vidriera con los colores de la Senyera valenciana en la fachada del edificio. ¿Sabría determinar qué forma tiene? ¿Cuadrangular, redonda o triangular?
 
 **365** (Av1, AvFallas, Av34km)
 Conocida como Iglesia de San Juan del Mercado, es otro claro ejemplo de parroquia levantada sobre una mezquita árabe. Un incendio grave en el año 1300 después de Cristo obligó a reconstruirla prácticamente desde sus escombros. Siglos más tarde, otro incendio fue el causante de una nueva reconstrucción dándole su fisionomía gótica actual, permitiendo mantener parte de su barroco original. En 1936, durante la Guerra Civil, un tercer incendio asoló la iglesia y sus efectos se repararon en el primer cuarto del s. XXI.
@@ -2290,7 +2290,7 @@ Utilice el transporte público, sobre todo el metro, en la semana del 15 al 19 d
 ¿Se encuentra usted ante el Museo de Historia de Valencia? ¡Bien! ¡Perfecto! El actual Museo de Historia está ubicado en los antiguos depósitos de aguas potables construidos en 1850 como parte del proyecto general de abastecimiento hidráulico de la ciudad, uno de los primeros de Europa. El agua se canalizó río arriba, se condujo hasta este punto, y desde aquí se distribuyó a las ocho fuentes públicas de la ciudad. Recuerde que, en aquellos tiempos, las fuentes públicas eran las receptoras de la reciente llegada del agua potable a la ciudad.
 
 **631** (Av4, Av34km)
-Excavado en el subsuelo y cubierto con 11 bóvedas de ladrillo sujetas por 250 pilastras o columnas de ladrillo, el antiguo depósito garantizaba la acumulación de 9000 metros cúbicos de agua y aprovechaba el desnivel natural del suelo para conseguir la presión de agua necesaria. Con el tiempo y la creciente demanda, fue necesario construir nuevos depósitos acumuladores de agua y este quedó en desuso durante varias décadas. A finales de los años 90, fue respetuosamente restaurado para su uso actual.
+Excavado en el subsuelo y cubierto con 11 bóvedas de ladrillo sujetas por 250 pilastras o columnas de ladrillo, el antiguo depósito garantizaba la acumulación de 9.000 metros cúbicos de agua y aprovechaba el desnivel natural del suelo para conseguir la presión de agua necesaria. Con el tiempo y la creciente demanda, fue necesario construir nuevos depósitos acumuladores de agua y este quedó en desuso durante varias décadas. A finales de los años 90, fue respetuosamente restaurado para su uso actual.
 
 **632** (Av4, Av34km)
 Con una superficie de 2.600 metros cuadrados, el Museo interactivo de Historia se dedica a difundir la historia de Valencia desde sus orígenes hasta nuestro tiempo. Este tesoro de la ciudad se inauguró en 2003 con un enfoque museográfico innovador destinado a comunicarse con quien lo visita. El museo expone numerosos artefactos arqueológicos, arquitectónicos e históricos, pero lo que sin duda destaca de su exposición es el empleo de las nuevas tecnologías audiovisuales. En esta área se puede interactuar con el pasado, eligiendo entre múltiples escenarios que recrean la vida de los habitantes y sus quehaceres cotidianos con el fin de comprender los desvelos y preocupaciones que existían en esa época. Si se encuentra en horas de visita, [img] le aconseja pulsar pausa y visitar este centro cultural a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
@@ -2476,7 +2476,7 @@ Aproximadamente en la mitad de la longitud de la vía, a la derecha, se alza la 
 Observe en la esquina superior un pequeño balcón-mirador cubierto por cúpula, que permite la vista a ambos lados de las calles donde se sitúan las portadas de la iglesia. Curioso, ¿verdad?
 
 **685** (Av34km)
-Unos pasos más adelante, a la derecha de la calle, se alza un edificio construido en estilo gótico. Fue residencia del Papa Rodrigo Borgia en sus numerosas visitas a Valencia. Les Corts Valencianes corresponden en su mapa al número 89. ¿Puede verlo? Hoy en día se dedica a actividades gubernamentales. ¡Enhorabuena! ¡Va por buen camino!
+Unos pasos más adelante, a la derecha de la calle, se alza un edificio construido en estilo gótico. Fue residencia del Papa Rodrigo Borja en sus numerosas visitas a Valencia. Les Corts Valencianes corresponden en su mapa al número 89. ¿Puede verlo? Hoy en día se dedica a actividades gubernamentales. ¡Enhorabuena! ¡Va por buen camino!
 
 **686** (Av1, Av34km)
 El palacio se construyó en el s. XV; su característica principal es su amplia fachada. En la Baja Edad Media el renombre de un apellido o familia también se medía por la envergadura de su palacio. Esta fachada tan extensa hacía presumir un poder y una nobleza superior. A pesar del lujo del palacio, no era la vivienda habitual de sus propietarios, que tenían su residencia permanente en Gandía, una localidad cercana a Valencia.
@@ -2563,7 +2563,7 @@ El Molí del Sol, construido en 1880, fue el primero de los 18 molinos de la ace
 El Museo de Historia de Valencia es probablemente uno de los mejores lugares para continuar aprendiendo sobre esta cultura mediterránea en la que se encuentra hoy.
 
 **711** (Av4, Av34km)
-El siguiente punto de interés en su aventura es un lugar muy especial en el cual el agua tiene gran importancia. El centro de exposiciones y museo Na Turia actúa como un punto de encuentro ciudadano para promover la sostenibilidad urbana, servir de centro formativo y ofrecer recursos educativos sobre ecología y medio ambiente.
+El siguiente punto de interés en su aventura es un lugar muy especial en el cual el agua tiene gran importancia. El centro de exposiciones y museo NaTuria actúa como un punto de encuentro ciudadano para promover la sostenibilidad urbana, servir de centro formativo y ofrecer recursos educativos sobre ecología y medio ambiente.
 
 **712** (Av34km)
 En su mapa corresponde al número 68.
