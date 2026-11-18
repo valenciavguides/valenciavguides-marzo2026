@@ -331,8 +331,8 @@
 **Párrafos:** 146, 450, 451, 452
 
 - **146:** Centre su atención en el edificio que tiene una cúpula ovalada de color azul. Esta es la conocida Basílica de Valencia.
-- **450:** En 1652, comenzaron las obras de la basílica y duraron un total de 14 años. Entre 1652 y 1660 se realizaron las fachadas exteriores. En 1659 se acordó la construcción de un paso elevado que comunicara la Basílica con la Catedral, es conocido como "arco novo" y a principios de 1661 se comenzó la construcción de la cúpula de planta ovalada con sus casi 19 metros de anchura. En 1666 se finalizan las obras de la Basílica y ese mismo año se dispone el traslado de la Virgen desde la Catedral.
-- **451:** La Basílica de Valencia acoge, en su interior, la imagen de nuestra Patrona, la Madre de todos los valencianos: la Virgen de los Desamparados, conocida cariñosamente en Valencia como la Xeperudeta que quiere decir jorobadita en el idioma Valenciano. La Virgen toma este nombre debido a su ligera inclinación hacia delante, lo cual es interpretado como signo de desgaste físico por el esfuerzo y constancia del apoyo y ayuda de las miles de plegarias recibidas por los valencianos. Las plegarias comenzaron a consecuencia de la epidemia de la peste que en 1647 causó cerca de 18.000 víctimas. La devoción, cada vez más ferviente del pueblo valenciano por la Virgen, creó la necesidad de edificar un espacio adecuado para que su imagen pudiera estar expuesta para el pueblo en condiciones adecuadas a tal devoción.
+- **450:** En 1652 comenzaron las obras de la Basílica, que duraron un total de 14 años. Entre 1652 y 1660 se realizaron las fachadas exteriores. En 1659 se acordó la construcción de un paso elevado que comunicara la Basílica con la Catedral, conocido como «arco novo», y a principios de 1661 se comenzó la construcción de la cúpula de planta ovalada con sus casi 19 metros de anchura. En 1666 se finalizan las obras de la Basílica y ese mismo año se dispone el traslado de la Virgen desde la Catedral.
+- **451:** La Basílica de Valencia acoge, en su interior, la imagen de nuestra Patrona, la Madre de todos los valencianos: la Virgen de los Desamparados, conocida cariñosamente en Valencia como la Xeperudeta, que quiere decir «jorobadita» en el idioma valenciano. La Virgen toma este nombre debido a su ligera inclinación hacia delante, lo cual es interpretado como signo de desgaste físico por el esfuerzo y constancia del apoyo y ayuda de los miles de plegarias recibidas por los valencianos. Las plegarias comenzaron a consecuencia de la epidemia de la peste que en 1647 causó cerca de 18.000 víctimas. La devoción, cada vez más ferviente del pueblo valenciano por la Virgen, creó la necesidad de edificar un espacio adecuado para que su imagen pudiera estar expuesta para el pueblo en condiciones adecuadas a tal devoción.
 - **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los Frescos del Famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la virgen. Reza la tradición de pedir un deseo que no sea para si mismo. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
@@ -380,7 +380,7 @@
 **Párrafos:** 440, 426, 19, 695
 
 - **440:** No pause esta audioguía y continúe el trazado de la pared del templo.
-- **426:** El Miguelete es un monumento visitable, de estilo gótico valenciano que toma su nombre de su campana principal, la cual desde 1539 hasta hoy en día sigue tocando las horas. Acérquese al monumento, tal como lo indica su mapa.
+- **426:** El Miguelete es un monumento visitable, de estilo gótico valenciano que toma su nombre de su campana principal, la cual, desde 1539 hasta hoy en día, sigue tocando las horas. Acérquese al monumento, tal como lo indica su mapa.
 - **19:** En su mapa corresponde al número 12.
 - **695:** Su aventura continua a la vuelta de la esquina, desde donde se puede ver la cara principal del miguelete y también la puerta Barroca de la Catedral de Valencia; la tercera en ser construida. En su mapa corresponde al número 13. Pause esta audioguía si lo cree necesario, una vez llegue a su destino, sitúese en un lugar en el que pueda ver la puerta barroca en su totalidad. Gracias.
 
@@ -392,7 +392,7 @@
 
 **Párrafos:** 427
 
-- **427:** El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su Aventura, cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, Octogonal o Cuadrangular?
+- **427:** El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su Aventura cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
 
 ---
 
@@ -402,7 +402,7 @@
 
 **Párrafos:** 428
 
-- **428:** En su origen, la Torre del Miguelete fue diseñada para erigirse separada de la Catedral, pero una reforma en el s. XV hizo que la misma quedara unida a la torre. ¿Cuantas ventanas puede ver?
+- **428:** En su origen, la Torre del Miguelete fue diseñada para erigirse separada de la Catedral, pero una reforma en el s. XV hizo que la misma quedara unida a la Catedral. ¿Cuántas ventanas puede ver?
 
 ---
 
@@ -412,8 +412,8 @@
 
 **Párrafos:** 430, 432, 431
 
-- **430:** Posteriormente, a la construcción del Miguelete, se le incorporó la puerta barroca de la catedral. Hoy en día es su puerta principal. Comúnmente conocida como la "Puerta de los Hierros", une el templo con la Torre del Miguelete y ciñe el espacio con la verja metálica que le da el nombre a la portada. Este grandioso diseño fue proyectado para cubrir la necesidad de producir la ilusión óptica, dando así, mayor sensación de espacio a un lugar relativamente pequeño, cambiando las tradicionales líneas rectas por la de una curvatura cóncava- convexa. En la portada destacan las columnas y el rosetón ovalado que ilumina la Catedral y por encima de este, un altorrelieve que representa la ascensión de la virgen. Corona el ático de la portada, un bajorrelieve con el símbolo del espíritu Santo. Esta portada finalizada en 1741, es el punto de acceso más moderno de la Catedral. Cabe destacar que fue construida gracias a la donación que una ciudadana dejó en su testamento.
-- **432:** En nuestro siglo, la Puerta de los Hierros se divide en dos: el lado izquierdo que facilita el acceso a los fieles y también accede a la subida al Miguelete. Desde aquí, se vislumbra también el Altar Mayor, un retablo renacentista adornado con un resplandeciente decorado gótico. El lado derecho ofrece la parte museística de la Catedral. Desde aquí se accede también a las numerosas capillas, entre ellas la de San Vicente Mártir, en la que se expone el brazo incorrupto del Santo. Si se encuentra en horario de visita, le recomienda pulsar pausa y visitar este monumento a su propio ritmo. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360? de toda la ciudad. La panorámica que ofrece el Miguelete a 51 metros de altura permite ver toda la ciudad desde su extenso jardín hasta la Ciudad de las Artes y de las Ciencias. Este es un punto perfecto, para tomar fotos panorámicas de la ciudad Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
+- **430:** Posteriormente, a la construcción del Miguelete se le incorporó la puerta barroca de la Catedral. Hoy en día es su puerta principal. Comúnmente conocida como la «Puerta de los Hierros», une el templo con la Torre del Miguelete y ciñe el espacio con la verja metálica que le da el nombre a la portada. Este grandioso diseño fue proyectado para cubrir la necesidad de producir la ilusión óptica, dando así, mayor sensación de espacio a un lugar relativamente pequeño, cambiando las tradicionales líneas rectas por las de una curvatura cóncavo-convexa. En la portada destacan las columnas y el rosetón ovalado que ilumina la Catedral y por encima de este, un altorrelieve que representa la Asunción de la Virgen. Corona el ático de la portada un bajorrelieve con el símbolo del Espíritu Santo. Esta portada, finalizada en 1741, es el punto de acceso más moderno de la Catedral. Cabe destacar que fue construida gracias a la donación que una ciudadana dejó en su testamento.
+- **432:** En nuestro siglo, la Puerta de los Hierros se divide en dos: el lado izquierdo, que facilita el acceso a los fieles y también a la subida al Miguelete. Desde aquí, se vislumbra también el Altar Mayor, un retablo renacentista adornado con un resplandeciente decorado gótico. El lado derecho ofrece la parte museística de la Catedral. Desde aquí se accede también a las numerosas capillas, entre ellas la de San Vicente Mártir, en la que se expone el brazo incorrupto del santo. Si se encuentra en horario de visita, le recomienda pulsar pausa y visitar este monumento a su propio ritmo. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360 grados de toda la ciudad. La panorámica que ofrece el Miguelete a 51 metros de altura permite ver toda la ciudad desde su extenso jardín hasta la Ciudad de las Artes y de las Ciencias. Este es un punto perfecto para tomar fotos panorámicas de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 - **431:** ¿Qué se puede ver a más de 35 metros de altura en lo alto de la portada barroca? ¿Es una esfera? ¿Es una cruz? ¿Quizá un murciélago? ¿O un caballo?
 
 ---
@@ -436,9 +436,9 @@
 
 **Párrafos:** 425, 420, 423
 
-- **425:** Cuenta la tradición que la torre de Santa Catalina, es la novia del Miguelete: "Dos amantes que se miran eternamente, pero la timidez no les permite acercarse".
-- **420:** Santa Catalina Mártir es una torre visitable que está considerada como una de las torres barrocas más originales de la arquitectura española. La primera piedra de este campanario se colocó en 1688 y finalmente se terminó en 1705 en su actual estilo barroco. Como puede apreciarse, la torre es de planta hexagonal. Se alza en cuatro pisos, a los que hay que sumar el cuerpo de las campanas y un templete: que es la construcción superior constituida por columnas y un techo, similar a un templo. En cada uno de sus pisos, se abren unas ventanas ricamente decoradas en estilo Barroco que permiten el paso de la luz a la escalera. En el cuerpo de campanas se observa su mayor riqueza decorativa. Admire las columnas salomónicas que están encintadas en cada una de sus aristas. Las columnas reciben este nombre por la creencia de la época, en que así fueron las columnas del Templo de Salomón. Completan, el cuerpo de campanas, los arcos de medio punto que se abren en cada una de las caras de la torre. Como aporte, sobre las 6 campanas que se ubicaban en el campanario desde 1729, diremos que en eran conocidas como "las luteranas", porque procedían de Londres, un país no católico. Lamentablemente, esas campanas tuvieron unos finales diversos.
-- **423:** ¿Que hay en lo más alto de la torre? ¿Puede ser una cruz? ¿Quizá el sol? ¿Tal vez hay una paloma?
+- **425:** Cuenta la tradición que la torre de Santa Catalina es la novia del Miguelete: «Dos amantes que se miran eternamente, pero la timidez no les permite acercarse».
+- **420:** Santa Catalina Mártir es una torre visitable que está considerada como una de las torres barrocas más originales de la arquitectura española. La primera piedra de este campanario se colocó en 1688 y finalmente se terminó en 1705 en su actual estilo barroco. Como puede apreciarse, la torre es de planta hexagonal. Se alza en cuatro pisos, a los que hay que sumar el cuerpo de las campanas y un templete, que es la construcción superior constituida por columnas y un techo, similar a un templo. En cada uno de sus pisos, se abren unas ventanas ricamente decoradas en estilo barroco que permiten el paso de la luz a la escalera. En el cuerpo de campanas se observa su mayor riqueza decorativa. Admire las columnas salomónicas que están encintadas en cada una de sus aristas. Las columnas reciben este nombre por la creencia de la época de que así fueron las columnas del Templo de Salomón. Completan el cuerpo de campanas los arcos de medio punto que se abren en cada una de las caras de la torre. Como aporte, sobre las 6 campanas que se ubicaban en el campanario desde 1729, diremos que eran conocidas como «las luteranas», porque procedían de Londres, capital de un país no católico. Lamentablemente, esas campanas tuvieron unos finales diversos.
+- **423:** ¿Qué hay en lo más alto de la torre? ¿Puede ser una cruz? ¿Quizá el sol? ¿Tal vez hay una paloma?
 
 ---
 
@@ -448,7 +448,7 @@
 
 **Párrafos:** 421, 422
 
-- **421:** Remata la torre un templete de dos pisos sostenido por un conjunto de volutas, llamadas así por su forma de caracol o espiral que sujetan el cuerpo central. Aquí se vuelven a repetir las columnas salomónicas encintadas ¿Puede verlas? El templete se cubre con una cúpula con tejas de piedra en forma de escamas de pez. Sobre la cúpula, se distinguen una bola que representa el globo terráqueo y una veleta que permiten a Santa Catalina superar los 56 metros de altura.
+- **421:** Remata la torre un templete de dos pisos sostenido por un conjunto de volutas, llamadas así por su forma de caracol o espiral, que sujetan el cuerpo central. Aquí se vuelven a repetir las columnas salomónicas encintadas. ¿Puede verlas? El templete se cubre con una cúpula con tejas de piedra en forma de escamas de pez. Sobre la cúpula, se distinguen una bola que representa el globo terráqueo y una veleta que permiten a Santa Catalina superar los 56 metros de altura.
 - **422:** ¿De qué color son las tejas de la cúpula?
 
 ---
@@ -473,7 +473,7 @@
 **Párrafos:** 413, 414
 
 - **413:** Con los años, comenzaron a construirse parroquias de planta cristiana en el lugar que ocupaban las antiguas mezquitas. La Iglesia de Santa Catalina se terminó en 1371. Pero, en 1740, sufrió una reforma que duró 15 años y que supondría una renovación casi total del templo.
-- **414:** Cuenta la leyenda urbana que en el contrato entre el arquitecto y la iglesia no se especificó la construcción de una escalera para subir a la torre por lo que el arquitecto construyó la torre sin acceso a sus niveles superiores. Hoy en día se puede acceder a la torre mediante una escalera de caracol que permite el acceso a la balaustrada. Si se encuentra en horario de visita, le recomienda pulsar pausa y pasear en el interior de este templo, así como, visitar su torre. Su aventura continúa desde este mismo punto en el que se encuentra.
+- **414:** Cuenta la leyenda urbana que en el contrato entre el arquitecto y la iglesia no se especificó la construcción de una escalera para subir a la torre, por lo que el arquitecto construyó la torre sin acceso a sus niveles superiores. Hoy en día se puede acceder a la torre mediante una escalera de caracol que permite el acceso a la balaustrada. Si se encuentra en horario de visita, le recomienda pulsar pausa y pasear por el interior de este templo, así como visitar su torre. Su aventura continúa desde este mismo punto en el que se encuentra.
 
 ---
 
@@ -483,8 +483,8 @@
 
 **Párrafos:** 417, 416
 
-- **417:** Hasta 1520, en esta fachada, se ubicaba la oficina encargada de la vigilancia de los mercados y de la higiene pública; además del control de las pesas y medidas de la ciudad, dado que, a escasos metros, se encontraban las carnicerías y pescaderías de la ciudad. Antiguamente, esta, era la zona comercial y mercantil donde se alojaban la mayoría de los gremios más importantes de la ciudad.
-- **416:** Centre su atención en la fachada que tiene ante usted ahora mismo. En ella se abren tres arcos ciegos. Dos de ellos son lisos el tercero se dejó sin lucir. ¿Qué puede verse en ese arco? ¿Puede ver un rostro? ¿Hay quizá un torso? ¿Y una gárgola?
+- **417:** Hasta 1520, en esta fachada, se ubicaba la oficina encargada de la vigilancia de los mercados y de la higiene pública; además del control de las pesas y medidas de la ciudad, dado que, a escasos metros, se encontraban las carnicerías y pescaderías de la ciudad. Antiguamente, esta era la zona comercial y mercantil donde se alojaban la mayoría de los gremios más importantes de la ciudad.
+- **416:** Centre su atención en la fachada que tiene ante usted ahora mismo. En ella se abren tres arcos ciegos. Dos de ellos son lisos; el tercero se dejó sin lucir. ¿Qué puede verse en ese arco? ¿Puede ver un rostro? ¿Hay quizá un torso? ¿Y una gárgola?
 
 ---
 
@@ -553,7 +553,7 @@
 **Párrafos:** 333, 424, 492
 
 - **333:** ¡Bravo, ya casi ha finalizado su aventura!
-- **424:** No pause esta audioguía. Su mapa del tesoro le indica cruzar la plaza y buscar el acceso que queda en su parte opuesta. A partir del año 2012, esta plaza y la contigua, que queda a su mano izquierda, pasarían de ser de una sucesión de ruinas a dos placetas rehabilitadas que acogen dos espacios para la realización de mercados. En Tapinería, como se le conoce al conjunto de plazas, impera la filosofía de lo efímero; por lo que el género y el estilo cambia cada 15 días.
+- **424:** No pause esta audioguía. Su mapa del tesoro le indica cruzar la plaza y buscar el acceso que queda en su parte opuesta. A partir del año 2012, esta plaza y la contigua, que queda a su mano izquierda, pasarían de ser una sucesión de ruinas a dos placetas rehabilitadas que acogen dos espacios para la realización de mercados. En Tapinería, como se le conoce al conjunto de plazas, impera la filosofía de lo efímero, por lo que el género y el estilo cambian cada 15 días.
 - **492:** El objetivo de este cambio constante es poder dar cabida a todo el mundo, por eso cada dos semanas se exponen estilos diferentes y periódicamente se organizan clases abiertas de baile.
 
 ---

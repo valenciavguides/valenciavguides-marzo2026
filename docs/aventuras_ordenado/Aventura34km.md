@@ -996,7 +996,7 @@
 **Párrafos:** 413, 414
 
 - **413:** Con los años, comenzaron a construirse parroquias de planta cristiana en el lugar que ocupaban las antiguas mezquitas. La Iglesia de Santa Catalina se terminó en 1371. Pero, en 1740, sufrió una reforma que duró 15 años y que supondría una renovación casi total del templo.
-- **414:** Cuenta la leyenda urbana que en el contrato entre el arquitecto y la iglesia no se especificó la construcción de una escalera para subir a la torre por lo que el arquitecto construyó la torre sin acceso a sus niveles superiores. Hoy en día se puede acceder a la torre mediante una escalera de caracol que permite el acceso a la balaustrada. Si se encuentra en horario de visita, le recomienda pulsar pausa y pasear en el interior de este templo, así como, visitar su torre. Su aventura continúa desde este mismo punto en el que se encuentra.
+- **414:** Cuenta la leyenda urbana que en el contrato entre el arquitecto y la iglesia no se especificó la construcción de una escalera para subir a la torre, por lo que el arquitecto construyó la torre sin acceso a sus niveles superiores. Hoy en día se puede acceder a la torre mediante una escalera de caracol que permite el acceso a la balaustrada. Si se encuentra en horario de visita, le recomienda pulsar pausa y pasear por el interior de este templo, así como visitar su torre. Su aventura continúa desde este mismo punto en el que se encuentra.
 
 ---
 
@@ -1006,8 +1006,8 @@
 
 **Párrafos:** 417, 416
 
-- **417:** Hasta 1520, en esta fachada, se ubicaba la oficina encargada de la vigilancia de los mercados y de la higiene pública; además del control de las pesas y medidas de la ciudad, dado que, a escasos metros, se encontraban las carnicerías y pescaderías de la ciudad. Antiguamente, esta, era la zona comercial y mercantil donde se alojaban la mayoría de los gremios más importantes de la ciudad.
-- **416:** Centre su atención en la fachada que tiene ante usted ahora mismo. En ella se abren tres arcos ciegos. Dos de ellos son lisos el tercero se dejó sin lucir. ¿Qué puede verse en ese arco? ¿Puede ver un rostro? ¿Hay quizá un torso? ¿Y una gárgola?
+- **417:** Hasta 1520, en esta fachada, se ubicaba la oficina encargada de la vigilancia de los mercados y de la higiene pública; además del control de las pesas y medidas de la ciudad, dado que, a escasos metros, se encontraban las carnicerías y pescaderías de la ciudad. Antiguamente, esta era la zona comercial y mercantil donde se alojaban la mayoría de los gremios más importantes de la ciudad.
+- **416:** Centre su atención en la fachada que tiene ante usted ahora mismo. En ella se abren tres arcos ciegos. Dos de ellos son lisos; el tercero se dejó sin lucir. ¿Qué puede verse en ese arco? ¿Puede ver un rostro? ¿Hay quizá un torso? ¿Y una gárgola?
 
 ---
 
@@ -1028,8 +1028,8 @@
 
 **Párrafos:** 420, 423
 
-- **420:** Santa Catalina Mártir es una torre visitable que está considerada como una de las torres barrocas más originales de la arquitectura española. La primera piedra de este campanario se colocó en 1688 y finalmente se terminó en 1705 en su actual estilo barroco. Como puede apreciarse, la torre es de planta hexagonal. Se alza en cuatro pisos, a los que hay que sumar el cuerpo de las campanas y un templete: que es la construcción superior constituida por columnas y un techo, similar a un templo. En cada uno de sus pisos, se abren unas ventanas ricamente decoradas en estilo Barroco que permiten el paso de la luz a la escalera. En el cuerpo de campanas se observa su mayor riqueza decorativa. Admire las columnas salomónicas que están encintadas en cada una de sus aristas. Las columnas reciben este nombre por la creencia de la época, en que así fueron las columnas del Templo de Salomón. Completan, el cuerpo de campanas, los arcos de medio punto que se abren en cada una de las caras de la torre. Como aporte, sobre las 6 campanas que se ubicaban en el campanario desde 1729, diremos que en eran conocidas como "las luteranas", porque procedían de Londres, un país no católico. Lamentablemente, esas campanas tuvieron unos finales diversos.
-- **423:** ¿Que hay en lo más alto de la torre? ¿Puede ser una cruz? ¿Quizá el sol? ¿Tal vez hay una paloma?
+- **420:** Santa Catalina Mártir es una torre visitable que está considerada como una de las torres barrocas más originales de la arquitectura española. La primera piedra de este campanario se colocó en 1688 y finalmente se terminó en 1705 en su actual estilo barroco. Como puede apreciarse, la torre es de planta hexagonal. Se alza en cuatro pisos, a los que hay que sumar el cuerpo de las campanas y un templete, que es la construcción superior constituida por columnas y un techo, similar a un templo. En cada uno de sus pisos, se abren unas ventanas ricamente decoradas en estilo barroco que permiten el paso de la luz a la escalera. En el cuerpo de campanas se observa su mayor riqueza decorativa. Admire las columnas salomónicas que están encintadas en cada una de sus aristas. Las columnas reciben este nombre por la creencia de la época de que así fueron las columnas del Templo de Salomón. Completan el cuerpo de campanas los arcos de medio punto que se abren en cada una de las caras de la torre. Como aporte, sobre las 6 campanas que se ubicaban en el campanario desde 1729, diremos que eran conocidas como «las luteranas», porque procedían de Londres, capital de un país no católico. Lamentablemente, esas campanas tuvieron unos finales diversos.
+- **423:** ¿Qué hay en lo más alto de la torre? ¿Puede ser una cruz? ¿Quizá el sol? ¿Tal vez hay una paloma?
 
 ---
 
@@ -1039,7 +1039,7 @@
 
 **Párrafos:** 421, 422
 
-- **421:** Remata la torre un templete de dos pisos sostenido por un conjunto de volutas, llamadas así por su forma de caracol o espiral que sujetan el cuerpo central. Aquí se vuelven a repetir las columnas salomónicas encintadas ¿Puede verlas? El templete se cubre con una cúpula con tejas de piedra en forma de escamas de pez. Sobre la cúpula, se distinguen una bola que representa el globo terráqueo y una veleta que permiten a Santa Catalina superar los 56 metros de altura.
+- **421:** Remata la torre un templete de dos pisos sostenido por un conjunto de volutas, llamadas así por su forma de caracol o espiral, que sujetan el cuerpo central. Aquí se vuelven a repetir las columnas salomónicas encintadas. ¿Puede verlas? El templete se cubre con una cúpula con tejas de piedra en forma de escamas de pez. Sobre la cúpula, se distinguen una bola que representa el globo terráqueo y una veleta que permiten a Santa Catalina superar los 56 metros de altura.
 - **422:** ¿De qué color son las tejas de la cúpula?
 
 ---
@@ -1051,8 +1051,8 @@
 **Párrafos:** 48-B, 425, 426, 48, 694
 
 - **48-B:** Con la Torre de Santa Catalina enfrente, mire, si es tan amable, a su derecha. Dirija su atención al fondo de la plaza: su próximo objetivo es el famoso Miguelete, que sobresale de la Catedral. Este esbelto mirador corresponde en su mapa al número 39. ¿Puede verlo?
-- **425:** Cuenta la tradición que la torre de Santa Catalina, es la novia del Miguelete: "Dos amantes que se miran eternamente, pero la timidez no les permite acercarse".
-- **426:** El Miguelete es un monumento visitable, de estilo gótico valenciano que toma su nombre de su campana principal, la cual desde 1539 hasta hoy en día sigue tocando las horas. Acérquese al monumento, tal como lo indica su mapa.
+- **425:** Cuenta la tradición que la torre de Santa Catalina es la novia del Miguelete: «Dos amantes que se miran eternamente, pero la timidez no les permite acercarse».
+- **426:** El Miguelete es un monumento visitable, de estilo gótico valenciano que toma su nombre de su campana principal, la cual, desde 1539 hasta hoy en día, sigue tocando las horas. Acérquese al monumento, tal como lo indica su mapa.
 - **48:** En su mapa corresponde al número 39.
 - **694:** En el transcurso, deberá cruzar la famosa Plaza de la Reina, una reciente restauración ha actualizado una de las plazas más conocidas del casco histórico, eliminando el tráfico y reformando el parking subterráneo. Tras 18 meses de restauración, la céntrica Plaza de la Reina renace con una peatonalización de más de 12.000 metros cuadrados, ofreciendo unas maravillosas vistas de la Catedral de Valencia. Observe con atención mientras camina, podrá ver la piedra calcárea utilizada en la plaza, la misma con la que se construyó la Catedral. La piedra calcárea se emplea tradicionalmente en Valencia porque no absorbe el calor, tanto como el granito, con lo que ayuda en los días calurosos de verano.
 
@@ -1065,7 +1065,7 @@
 **Párrafos:** 11-C, 427
 
 - **11-C:** Ahora que se encuentra un poco más cerca, puede resolver su siguiente reto.
-- **427:** El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su Aventura, cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, Octogonal o Cuadrangular?
+- **427:** El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su Aventura cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
 
 ---
 
@@ -1075,7 +1075,7 @@
 
 **Párrafos:** 428
 
-- **428:** En su origen, la Torre del Miguelete fue diseñada para erigirse separada de la Catedral, pero una reforma en el s. XV hizo que la misma quedara unida a la torre. ¿Cuantas ventanas puede ver?
+- **428:** En su origen, la Torre del Miguelete fue diseñada para erigirse separada de la Catedral, pero una reforma en el s. XV hizo que la misma quedara unida a la Catedral. ¿Cuántas ventanas puede ver?
 
 ---
 
@@ -1086,8 +1086,8 @@
 **Párrafos:** 429, 430, 432, 431
 
 - **429:** Centre su atención ligeramente a su derecha.
-- **430:** Posteriormente, a la construcción del Miguelete, se le incorporó la puerta barroca de la catedral. Hoy en día es su puerta principal. Comúnmente conocida como la "Puerta de los Hierros", une el templo con la Torre del Miguelete y ciñe el espacio con la verja metálica que le da el nombre a la portada. Este grandioso diseño fue proyectado para cubrir la necesidad de producir la ilusión óptica, dando así, mayor sensación de espacio a un lugar relativamente pequeño, cambiando las tradicionales líneas rectas por la de una curvatura cóncava- convexa. En la portada destacan las columnas y el rosetón ovalado que ilumina la Catedral y por encima de este, un altorrelieve que representa la ascensión de la virgen. Corona el ático de la portada, un bajorrelieve con el símbolo del espíritu Santo. Esta portada finalizada en 1741, es el punto de acceso más moderno de la Catedral. Cabe destacar que fue construida gracias a la donación que una ciudadana dejó en su testamento.
-- **432:** En nuestro siglo, la Puerta de los Hierros se divide en dos: el lado izquierdo que facilita el acceso a los fieles y también accede a la subida al Miguelete. Desde aquí, se vislumbra también el Altar Mayor, un retablo renacentista adornado con un resplandeciente decorado gótico. El lado derecho ofrece la parte museística de la Catedral. Desde aquí se accede también a las numerosas capillas, entre ellas la de San Vicente Mártir, en la que se expone el brazo incorrupto del Santo. Si se encuentra en horario de visita, le recomienda pulsar pausa y visitar este monumento a su propio ritmo. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360? de toda la ciudad. La panorámica que ofrece el Miguelete a 51 metros de altura permite ver toda la ciudad desde su extenso jardín hasta la Ciudad de las Artes y de las Ciencias. Este es un punto perfecto, para tomar fotos panorámicas de la ciudad Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
+- **430:** Posteriormente, a la construcción del Miguelete se le incorporó la puerta barroca de la Catedral. Hoy en día es su puerta principal. Comúnmente conocida como la «Puerta de los Hierros», une el templo con la Torre del Miguelete y ciñe el espacio con la verja metálica que le da el nombre a la portada. Este grandioso diseño fue proyectado para cubrir la necesidad de producir la ilusión óptica, dando así, mayor sensación de espacio a un lugar relativamente pequeño, cambiando las tradicionales líneas rectas por las de una curvatura cóncavo-convexa. En la portada destacan las columnas y el rosetón ovalado que ilumina la Catedral y por encima de este, un altorrelieve que representa la Asunción de la Virgen. Corona el ático de la portada un bajorrelieve con el símbolo del Espíritu Santo. Esta portada, finalizada en 1741, es el punto de acceso más moderno de la Catedral. Cabe destacar que fue construida gracias a la donación que una ciudadana dejó en su testamento.
+- **432:** En nuestro siglo, la Puerta de los Hierros se divide en dos: el lado izquierdo, que facilita el acceso a los fieles y también a la subida al Miguelete. Desde aquí, se vislumbra también el Altar Mayor, un retablo renacentista adornado con un resplandeciente decorado gótico. El lado derecho ofrece la parte museística de la Catedral. Desde aquí se accede también a las numerosas capillas, entre ellas la de San Vicente Mártir, en la que se expone el brazo incorrupto del santo. Si se encuentra en horario de visita, le recomienda pulsar pausa y visitar este monumento a su propio ritmo. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360 grados de toda la ciudad. La panorámica que ofrece el Miguelete a 51 metros de altura permite ver toda la ciudad desde su extenso jardín hasta la Ciudad de las Artes y de las Ciencias. Este es un punto perfecto para tomar fotos panorámicas de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 - **431:** ¿Qué se puede ver a más de 35 metros de altura en lo alto de la portada barroca? ¿Es una esfera? ¿Es una cruz? ¿Quizá un murciélago? ¿O un caballo?
 
 ---
@@ -1098,8 +1098,8 @@
 
 **Párrafos:** 434, 435, 49
 
-- **434:** La construcción de la Catedral tardó 500 años en ser finalizada y durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Su cara norte es su fachada más antigua.
-- **435:** Estos estilos se pueden ver con total claridad en sus tres puertas: la Barroca, la principal, que es la que tiene frente a usted. En la cara oeste se ubica el portal gótico que verá en el transcurso de esta Aventura y el lado este con su entrada de arte románico que será su próximo objetivo.
+- **434:** La construcción de la Catedral tardó 500 años en ser finalizada y, durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello, en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Su cara norte es su fachada más antigua.
+- **435:** Estos estilos se pueden ver con total claridad en sus tres puertas: la barroca, la principal, que es la que tiene frente a usted. En la cara oeste se ubica el portal gótico que verá en el transcurso de esta Aventura y el lado este con su entrada de arte románico que será su próximo objetivo.
 - **49:** Siga el trazado de su mapa, que le indica bordear la Catedral con la fachada a su izquierda. Dicho de otro modo, con la puerta barroca de la Catedral enfrente, gire a su derecha y continúe hasta llegar a la puerta románica del templo. En su mapa corresponde al número 40.
 
 ---
@@ -1110,9 +1110,9 @@
 
 **Párrafos:** 437, 439, 438
 
-- **437:** Acérquese un poco más a la puerta de la Catedral. La puerta de estilo románico de la catedral, también conocida como la puerta del Palau es una portada románica en un templo de características góticas. En su base se tallaron 12 representaciones en cada lado, con pasajes históricos de la Biblia, del Génesis y el Éxodo. Apodada la puerta seca, esta se compone de seis arcos de medio punto con motivos geométricos; en ella se pueden ver figuras de serafines, ángeles, arquillos y delicados follajes sumamente elaborados. Por encima de la arcada se encuentran las cabezas de siete parejas que según la tradición representan a siete matrimonios naturales de Lérida que llegaron trayendo con ellos a trescientas doncellas que debían casarse con los nuevos colonos y de esta manera repoblar Valencia después de la guerra.
-- **439:** En la parte derecha de la puerta, a la altura de las rodillas, encontramos unas marcas longitudinales como unos arañazos. En esta plaza que se encuentra usted ahora mismo, se situaba la plataforma sobre la cual el verdugo ejecutaba a los prisioneros. Antiguos relatos cuentan que esas son las marcas producidas por el verdugo a base de afilar el hacha siempre en el mismo punto, ya que, a escasos metros de la puerta se encontraba el funesto lugar de ejecución, acontecimiento que ¡Por supuesto era público! Y al que se permitía al pueblo acudir y ver como se impartía justicia.
-- **438:** ¿Cuántos Arcos componen la puerta?
+- **437:** Acérquese un poco más a la puerta de la Catedral. La puerta de estilo románico de la Catedral, también conocida como Puerta del Palau, es una portada románica en un templo de características góticas. En su base se tallaron 12 representaciones en cada lado, con pasajes históricos de la Biblia, del Génesis y el Éxodo. Apodada «la puerta seca», esta se compone de seis arcos de medio punto con motivos geométricos; en ella se pueden ver figuras de serafines, ángeles, arquillos y delicados follajes sumamente elaborados. Por encima de la arcada se encuentran las cabezas de siete parejas que, según la tradición, representan a siete matrimonios naturales de Lérida que llegaron trayendo con ellos a trescientas doncellas que debían casarse con los nuevos colonos y de esta manera repoblar Valencia después de la guerra.
+- **439:** En la parte derecha de la puerta, a la altura de las rodillas, encontramos unas marcas longitudinales como unos arañazos. En esta plaza en la que se encuentra usted ahora mismo se situaba la plataforma sobre la cual el verdugo ejecutaba a los prisioneros. Antiguos relatos cuentan que esas son las marcas producidas por el verdugo a base de afilar el hacha siempre en el mismo punto, ya que, a escasos metros de la puerta, se encontraba el funesto lugar de ejecución, acontecimiento que, ¡por supuesto!, era público y al que se permitía al pueblo acudir y ver cómo se impartía justicia.
+- **438:** ¿Cuántos arcos componen la puerta?
 
 ---
 
@@ -1132,8 +1132,8 @@
 
 **Párrafos:** 441, 442
 
-- **441:** ¿Se ha fijado que el muro de la Catedral es redondeado? La Catedral de Valencia se erige sobre la antigua Seo Visigótica que siglos más tarde se convirtió en Mezquita Mayor. En el s. XIII, tras la reconquista, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe, razón por la cual el templo adquiere una forma redondeada, en vez de la tradicional planta de cruz. Entre 1229 y 1245 la Corona de Aragón conquistó el territorio que posteriormente sería conocido como Reino de Valencia. Gracias a las tropas del rey Don Jaime primero, Valencia es reconquistada en 1238. En su honor, años después, un antiguo cuadro de cerámica tradicional Valenciana quedó expuesto en el muro de la catedral. Representa la celebración de la misa que se celebró tras la reconquista.
-- **442:** ¿Qué figura esculpida puede verse en el marco del cuadro? ¿Un dragón, un murciélago o tal vez una corona? Adivina adivinanza!
+- **441:** ¿Se ha fijado que el muro de la Catedral es redondeado? La Catedral de Valencia se erige sobre la antigua seo visigótica, que siglos más tarde se convirtió en Mezquita Mayor. En el s. XIII, tras la reconquista, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe, razón por la cual el templo adquiere una forma redondeada, en vez de la tradicional planta de cruz. Entre 1229 y 1245 la Corona de Aragón conquistó el territorio que posteriormente sería conocido como Reino de Valencia. Gracias a las tropas del rey don Jaime primero, Valencia es reconquistada en 1238. En su honor, años después, un antiguo cuadro de cerámica tradicional valenciana quedó expuesto en el muro de la Catedral. Representa la celebración de la misa que se celebró tras la reconquista.
+- **442:** ¿Qué figura esculpida puede verse en el marco del cuadro? ¿Un dragón, un murciélago o tal vez una corona? ¡Adivina adivinanza!
 
 ---
 
@@ -1143,8 +1143,8 @@
 
 **Párrafos:** 443, 444
 
-- **443:** Justo un paso a la derecha, se abre una pequeña capilla protegida por unas rejas. Este es el lugar donde se realizó la primera misa en la Valencia conquistada por el Rey Jaime primero.
-- **444:** ¿Qué puede verse dentro? ¿Un altar, una bandera, hay también una espada?
+- **443:** Justo un paso a la derecha, se abre una pequeña capilla protegida por unas rejas. Este es el lugar donde se realizó la primera misa en la Valencia conquistada por el rey Jaime primero.
+- **444:** ¿Qué puede verse dentro? ¿Un altar, una bandera? ¿Hay también una espada?
 
 ---
 
@@ -1154,7 +1154,7 @@
 
 **Párrafos:** 445
 
-- **445:** Sobre ésta hay una placa conmemorativa. ¿En qué año fue expuesta dicha placa?
+- **445:** Sobre esta hay una placa conmemorativa. ¿En qué año fue expuesta dicha placa?
 
 ---
 
@@ -1164,8 +1164,8 @@
 
 **Párrafos:** 446, 447, 50, 452, 51-B
 
-- **446:** Unos pasos más adelante, a mano derecha, otra capilla cerrada con rejas, alberga la estatua de San Vicente Ferrer, Patrón de Valencia.
-- **447:** En el edificio que queda enfrente a la Catedral, se alza una imponente puerta negra de bronce en alto relieve con unas pequeñas ventanillas enrejadas a través de las cuales puede contemplar el interior de la Basílica de Valencia.
+- **446:** Unos pasos más adelante, a mano derecha, otra capilla cerrada con rejas alberga la estatua de San Vicente Ferrer, patrón de la Comunidad Valenciana.
+- **447:** En el edificio que queda enfrente de la Catedral se alza una imponente puerta negra de bronce en altorrelieve con unas pequeñas ventanillas enrejadas a través de las cuales puede contemplar el interior de la Basílica de Valencia.
 - **50:** En su mapa corresponde al número 41.
 - **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los Frescos del Famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la virgen. Reza la tradición de pedir un deseo que no sea para si mismo. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
 - **51-B:** Su aventura continúa en este mismo punto, que corresponde en su mapa al número 42.
@@ -1178,8 +1178,8 @@
 
 **Párrafos:** 450, 451
 
-- **450:** En 1652, comenzaron las obras de la basílica y duraron un total de 14 años. Entre 1652 y 1660 se realizaron las fachadas exteriores. En 1659 se acordó la construcción de un paso elevado que comunicara la Basílica con la Catedral, es conocido como "arco novo" y a principios de 1661 se comenzó la construcción de la cúpula de planta ovalada con sus casi 19 metros de anchura. En 1666 se finalizan las obras de la Basílica y ese mismo año se dispone el traslado de la Virgen desde la Catedral.
-- **451:** La Basílica de Valencia acoge, en su interior, la imagen de nuestra Patrona, la Madre de todos los valencianos: la Virgen de los Desamparados, conocida cariñosamente en Valencia como la Xeperudeta que quiere decir jorobadita en el idioma Valenciano. La Virgen toma este nombre debido a su ligera inclinación hacia delante, lo cual es interpretado como signo de desgaste físico por el esfuerzo y constancia del apoyo y ayuda de las miles de plegarias recibidas por los valencianos. Las plegarias comenzaron a consecuencia de la epidemia de la peste que en 1647 causó cerca de 18.000 víctimas. La devoción, cada vez más ferviente del pueblo valenciano por la Virgen, creó la necesidad de edificar un espacio adecuado para que su imagen pudiera estar expuesta para el pueblo en condiciones adecuadas a tal devoción.
+- **450:** En 1652 comenzaron las obras de la Basílica, que duraron un total de 14 años. Entre 1652 y 1660 se realizaron las fachadas exteriores. En 1659 se acordó la construcción de un paso elevado que comunicara la Basílica con la Catedral, conocido como «arco novo», y a principios de 1661 se comenzó la construcción de la cúpula de planta ovalada con sus casi 19 metros de anchura. En 1666 se finalizan las obras de la Basílica y ese mismo año se dispone el traslado de la Virgen desde la Catedral.
+- **451:** La Basílica de Valencia acoge, en su interior, la imagen de nuestra Patrona, la Madre de todos los valencianos: la Virgen de los Desamparados, conocida cariñosamente en Valencia como la Xeperudeta, que quiere decir «jorobadita» en el idioma valenciano. La Virgen toma este nombre debido a su ligera inclinación hacia delante, lo cual es interpretado como signo de desgaste físico por el esfuerzo y constancia del apoyo y ayuda de los miles de plegarias recibidas por los valencianos. Las plegarias comenzaron a consecuencia de la epidemia de la peste que en 1647 causó cerca de 18.000 víctimas. La devoción, cada vez más ferviente del pueblo valenciano por la Virgen, creó la necesidad de edificar un espacio adecuado para que su imagen pudiera estar expuesta para el pueblo en condiciones adecuadas a tal devoción.
 
 ---
 
@@ -2176,7 +2176,7 @@
 
 - **633:** Despliegue y observe su mapa, este le indica que busque de nuevo el cauce del antiguo Río Turia y tomar el carril condicionado a su derecha. ¡Volvemos al casco histórico, pero esto no acaba aquí! Recorra el itinerario sugerido y observará que pasados 5 puentes, le espera su próximo punto de interés.
 - **91:** En su mapa corresponde al número 75.
-- **415:** El camino requiere que le preste una atención especial, pues le dará paso a una historia oculta en su mapa del tesoro. ¿Será capaz de encontrarla? Una gigantesca concha tallada en piedra que queda a su derecha y adosada al muro de contención dentro del propio jardín, desvela parte de la historia trágica de la ciudad.
+- **415:** El camino requiere que le preste una atención especial, pues le dará paso a una historia oculta en su mapa del tesoro. ¿Será capaz de encontrarla? Una gigantesca concha tallada en piedra que queda a su derecha y adosada al muro de contención dentro del propio jardín desvela parte de la historia trágica de la ciudad.
 
 ---
 

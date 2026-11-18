@@ -432,7 +432,7 @@
 
 - **633:** Despliegue y observe su mapa, este le indica que busque de nuevo el cauce del antiguo Río Turia y tomar el carril condicionado a su derecha. ¡Volvemos al casco histórico, pero esto no acaba aquí! Recorra el itinerario sugerido y observará que pasados 5 puentes, le espera su próximo punto de interés.
 - **28-B:** En su mapa corresponde al número 19.
-- **415:** El camino requiere que le preste una atención especial, pues le dará paso a una historia oculta en su mapa del tesoro. ¿Será capaz de encontrarla? Una gigantesca concha tallada en piedra que queda a su derecha y adosada al muro de contención dentro del propio jardín, desvela parte de la historia trágica de la ciudad.
+- **415:** El camino requiere que le preste una atención especial, pues le dará paso a una historia oculta en su mapa del tesoro. ¿Será capaz de encontrarla? Una gigantesca concha tallada en piedra que queda a su derecha y adosada al muro de contención dentro del propio jardín desvela parte de la historia trágica de la ciudad.
 - **27-B:** En su mapa corresponde al número 18.
 
 ---

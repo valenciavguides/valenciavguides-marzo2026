@@ -180,7 +180,7 @@
 
 **Párrafos:** 451, 452, 160
 
-- **451:** La Basílica de Valencia acoge, en su interior, la imagen de nuestra Patrona, la Madre de todos los valencianos: la Virgen de los Desamparados, conocida cariñosamente en Valencia como la Xeperudeta que quiere decir jorobadita en el idioma Valenciano. La Virgen toma este nombre debido a su ligera inclinación hacia delante, lo cual es interpretado como signo de desgaste físico por el esfuerzo y constancia del apoyo y ayuda de las miles de plegarias recibidas por los valencianos. Las plegarias comenzaron a consecuencia de la epidemia de la peste que en 1647 causó cerca de 18.000 víctimas. La devoción, cada vez más ferviente del pueblo valenciano por la Virgen, creó la necesidad de edificar un espacio adecuado para que su imagen pudiera estar expuesta para el pueblo en condiciones adecuadas a tal devoción.
+- **451:** La Basílica de Valencia acoge, en su interior, la imagen de nuestra Patrona, la Madre de todos los valencianos: la Virgen de los Desamparados, conocida cariñosamente en Valencia como la Xeperudeta, que quiere decir «jorobadita» en el idioma valenciano. La Virgen toma este nombre debido a su ligera inclinación hacia delante, lo cual es interpretado como signo de desgaste físico por el esfuerzo y constancia del apoyo y ayuda de los miles de plegarias recibidas por los valencianos. Las plegarias comenzaron a consecuencia de la epidemia de la peste que en 1647 causó cerca de 18.000 víctimas. La devoción, cada vez más ferviente del pueblo valenciano por la Virgen, creó la necesidad de edificar un espacio adecuado para que su imagen pudiera estar expuesta para el pueblo en condiciones adecuadas a tal devoción.
 - **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los Frescos del Famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la virgen. Reza la tradición de pedir un deseo que no sea para si mismo. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
 - **160:** Su aventura continúa en este mismo punto, con la fuente y la plaza delante de usted.
 
@@ -197,7 +197,7 @@
 - **147:** La Catedral de Valencia se erige sobre la antigua seo visigótica, que siglos más tarde se convirtió en Mezquita Mayor, razón por la cual, en su fachada norte, que es la más antigua, el templo adquiere una forma redondeada en lugar de la tradicional planta de cruz. En el s. XIII, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe situada en este mismo lugar.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
 - **150:** Dirija su atención al fondo de la plaza: su próximo objetivo es el famoso Miguelete, una gran torre que sobresale por detrás de la Catedral. Pero antes, hablemos del pórtico de la Catedral.
-- **426:** El Miguelete es un monumento visitable, de estilo gótico valenciano que toma su nombre de su campana principal, la cual desde 1539 hasta hoy en día sigue tocando las horas. Acérquese al monumento, tal como lo indica su mapa.
+- **426:** El Miguelete es un monumento visitable, de estilo gótico valenciano que toma su nombre de su campana principal, la cual, desde 1539 hasta hoy en día, sigue tocando las horas. Acérquese al monumento, tal como lo indica su mapa.
 - **11-B:** En su mapa corresponde al número 7.
 
 ---
@@ -208,7 +208,7 @@
 
 **Párrafos:** 427
 
-- **427:** El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su Aventura, cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, Octogonal o Cuadrangular?
+- **427:** El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su Aventura cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
 
 ---
 
@@ -218,7 +218,7 @@
 
 **Párrafos:** 428
 
-- **428:** En su origen, la Torre del Miguelete fue diseñada para erigirse separada de la Catedral, pero una reforma en el s. XV hizo que la misma quedara unida a la torre. ¿Cuantas ventanas puede ver?
+- **428:** En su origen, la Torre del Miguelete fue diseñada para erigirse separada de la Catedral, pero una reforma en el s. XV hizo que la misma quedara unida a la Catedral. ¿Cuántas ventanas puede ver?
 
 ---
 
@@ -230,7 +230,7 @@
 
 - **216:** El siguiente punto de interés es la puerta barroca de la Catedral, también llamada Puerta de los Hierros, que puede ver a mano derecha de la Torre del Miguelete. Hoy en día es la puerta principal de la Catedral de Valencia.
 - **12:** En su mapa corresponde al número 8.
-- **432:** En nuestro siglo, la Puerta de los Hierros se divide en dos: el lado izquierdo que facilita el acceso a los fieles y también accede a la subida al Miguelete. Desde aquí, se vislumbra también el Altar Mayor, un retablo renacentista adornado con un resplandeciente decorado gótico. El lado derecho ofrece la parte museística de la Catedral. Desde aquí se accede también a las numerosas capillas, entre ellas la de San Vicente Mártir, en la que se expone el brazo incorrupto del Santo. Si se encuentra en horario de visita, le recomienda pulsar pausa y visitar este monumento a su propio ritmo. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360? de toda la ciudad. La panorámica que ofrece el Miguelete a 51 metros de altura permite ver toda la ciudad desde su extenso jardín hasta la Ciudad de las Artes y de las Ciencias. Este es un punto perfecto, para tomar fotos panorámicas de la ciudad Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
+- **432:** En nuestro siglo, la Puerta de los Hierros se divide en dos: el lado izquierdo, que facilita el acceso a los fieles y también a la subida al Miguelete. Desde aquí, se vislumbra también el Altar Mayor, un retablo renacentista adornado con un resplandeciente decorado gótico. El lado derecho ofrece la parte museística de la Catedral. Desde aquí se accede también a las numerosas capillas, entre ellas la de San Vicente Mártir, en la que se expone el brazo incorrupto del santo. Si se encuentra en horario de visita, le recomienda pulsar pausa y visitar este monumento a su propio ritmo. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360 grados de toda la ciudad. La panorámica que ofrece el Miguelete a 51 metros de altura permite ver toda la ciudad desde su extenso jardín hasta la Ciudad de las Artes y de las Ciencias. Este es un punto perfecto para tomar fotos panorámicas de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
 
 ---
@@ -272,8 +272,8 @@
 - **169:** ¿Ha terminado de cruzar la plaza?
 - **419:** Sitúese, si es tan amable, en un punto en el cual pueda ver la torre en su totalidad y disfrute de su tiempo para tomar unas fotos de este magnífico monumento; a la vez permítase conocerlo con más profundidad.
 - **14-C:** En su mapa corresponde con el número 10.
-- **420:** Santa Catalina Mártir es una torre visitable que está considerada como una de las torres barrocas más originales de la arquitectura española. La primera piedra de este campanario se colocó en 1688 y finalmente se terminó en 1705 en su actual estilo barroco. Como puede apreciarse, la torre es de planta hexagonal. Se alza en cuatro pisos, a los que hay que sumar el cuerpo de las campanas y un templete: que es la construcción superior constituida por columnas y un techo, similar a un templo. En cada uno de sus pisos, se abren unas ventanas ricamente decoradas en estilo Barroco que permiten el paso de la luz a la escalera. En el cuerpo de campanas se observa su mayor riqueza decorativa. Admire las columnas salomónicas que están encintadas en cada una de sus aristas. Las columnas reciben este nombre por la creencia de la época, en que así fueron las columnas del Templo de Salomón. Completan, el cuerpo de campanas, los arcos de medio punto que se abren en cada una de las caras de la torre. Como aporte, sobre las 6 campanas que se ubicaban en el campanario desde 1729, diremos que en eran conocidas como "las luteranas", porque procedían de Londres, un país no católico. Lamentablemente, esas campanas tuvieron unos finales diversos.
-- **425:** Cuenta la tradición que la torre de Santa Catalina, es la novia del Miguelete: "Dos amantes que se miran eternamente, pero la timidez no les permite acercarse".
+- **420:** Santa Catalina Mártir es una torre visitable que está considerada como una de las torres barrocas más originales de la arquitectura española. La primera piedra de este campanario se colocó en 1688 y finalmente se terminó en 1705 en su actual estilo barroco. Como puede apreciarse, la torre es de planta hexagonal. Se alza en cuatro pisos, a los que hay que sumar el cuerpo de las campanas y un templete, que es la construcción superior constituida por columnas y un techo, similar a un templo. En cada uno de sus pisos, se abren unas ventanas ricamente decoradas en estilo barroco que permiten el paso de la luz a la escalera. En el cuerpo de campanas se observa su mayor riqueza decorativa. Admire las columnas salomónicas que están encintadas en cada una de sus aristas. Las columnas reciben este nombre por la creencia de la época de que así fueron las columnas del Templo de Salomón. Completan el cuerpo de campanas los arcos de medio punto que se abren en cada una de las caras de la torre. Como aporte, sobre las 6 campanas que se ubicaban en el campanario desde 1729, diremos que eran conocidas como «las luteranas», porque procedían de Londres, capital de un país no católico. Lamentablemente, esas campanas tuvieron unos finales diversos.
+- **425:** Cuenta la tradición que la torre de Santa Catalina es la novia del Miguelete: «Dos amantes que se miran eternamente, pero la timidez no les permite acercarse».
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
 
 ---
@@ -582,9 +582,9 @@
 
 - **2-D:** Dejando este edificio a su mano derecha, se puede ver la Calle de los Serranos, que separa y delimita los barrios de «La Seu» o Barrio de la Catedral, a mano derecha, y el famoso barrio de «El Carmen», a mano izquierda. Continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
 - **289:** Nos despedimos, no sin antes desearle unas buenas Fallas y aconsejarle que no se pierda los castillos de fuegos artificiales que se disparan del 15 al 19 de marzo.
-- **436:** Especialmente el conocido como "La Nit del Foc" (Noche del Fuego) que se dispara la noche del 18 al 19 de marzo, en el cual se congregan más de un millón de personas para presenciarlo ya que se distingue del resto por ser el más largo y espectacular de todos.
-- **448:** El 19 de marzo, día del padre en España y dedicado a San José, finalizan las Fallas con la Nit de la Cremà (la noche de la quema).
-- **449:** Noche en la cual, a partir de las 22 horas que se queman los monumentos infantiles hasta la 1 de la mañana que se quema el monumento de la Plaza del Ayuntamiento, es tradición recorrer Valencia despidiendo las Fallas, viendo arder el trabajo de todo un año. Continúe hasta las torres.
+- **436:** Especialmente el conocido como «La Nit del Foc» (noche del fuego), que se dispara la noche del 18 al 19 de marzo, en el cual se congregan más de un millón de personas para presenciarlo, ya que se distingue del resto por ser el más largo y espectacular de todos.
+- **448:** El 19 de marzo, Día del Padre en España y dedicado a San José, finalizan las Fallas con la Nit de la Cremà (la noche de la quema).
+- **449:** Noche en la cual, desde las 22 horas, cuando se queman los monumentos infantiles, hasta la una de la mañana, cuando se quema el monumento de la Plaza del Ayuntamiento, es tradición recorrer Valencia despidiendo las Fallas y viendo arder el trabajo de todo un año. Continúe hasta las torres.
 
 ---
 

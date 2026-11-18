@@ -144,10 +144,10 @@
 **Párrafos:** 8-C, 434, 440, 441, 442
 
 - **8-C:** Alzando la vista, contemplará la cara norte de la Catedral de Valencia. En su mapa corresponde al número 5.
-- **434:** La construcción de la Catedral tardó 500 años en ser finalizada y durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Su cara norte es su fachada más antigua.
+- **434:** La construcción de la Catedral tardó 500 años en ser finalizada y, durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello, en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Su cara norte es su fachada más antigua.
 - **440:** No pause esta audioguía y continúe el trazado de la pared del templo.
-- **441:** ¿Se ha fijado que el muro de la Catedral es redondeado? La Catedral de Valencia se erige sobre la antigua Seo Visigótica que siglos más tarde se convirtió en Mezquita Mayor. En el s. XIII, tras la reconquista, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe, razón por la cual el templo adquiere una forma redondeada, en vez de la tradicional planta de cruz. Entre 1229 y 1245 la Corona de Aragón conquistó el territorio que posteriormente sería conocido como Reino de Valencia. Gracias a las tropas del rey Don Jaime primero, Valencia es reconquistada en 1238. En su honor, años después, un antiguo cuadro de cerámica tradicional Valenciana quedó expuesto en el muro de la catedral. Representa la celebración de la misa que se celebró tras la reconquista.
-- **442:** ¿Qué figura esculpida puede verse en el marco del cuadro? ¿Un dragón, un murciélago o tal vez una corona? Adivina adivinanza!
+- **441:** ¿Se ha fijado que el muro de la Catedral es redondeado? La Catedral de Valencia se erige sobre la antigua seo visigótica, que siglos más tarde se convirtió en Mezquita Mayor. En el s. XIII, tras la reconquista, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe, razón por la cual el templo adquiere una forma redondeada, en vez de la tradicional planta de cruz. Entre 1229 y 1245 la Corona de Aragón conquistó el territorio que posteriormente sería conocido como Reino de Valencia. Gracias a las tropas del rey don Jaime primero, Valencia es reconquistada en 1238. En su honor, años después, un antiguo cuadro de cerámica tradicional valenciana quedó expuesto en el muro de la Catedral. Representa la celebración de la misa que se celebró tras la reconquista.
+- **442:** ¿Qué figura esculpida puede verse en el marco del cuadro? ¿Un dragón, un murciélago o tal vez una corona? ¡Adivina adivinanza!
 
 ---
 
@@ -157,8 +157,8 @@
 
 **Párrafos:** 443, 444
 
-- **443:** Justo un paso a la derecha, se abre una pequeña capilla protegida por unas rejas. Este es el lugar donde se realizó la primera misa en la Valencia conquistada por el Rey Jaime primero.
-- **444:** ¿Qué puede verse dentro? ¿Un altar, una bandera, hay también una espada?
+- **443:** Justo un paso a la derecha, se abre una pequeña capilla protegida por unas rejas. Este es el lugar donde se realizó la primera misa en la Valencia conquistada por el rey Jaime primero.
+- **444:** ¿Qué puede verse dentro? ¿Un altar, una bandera? ¿Hay también una espada?
 
 ---
 
@@ -168,7 +168,7 @@
 
 **Párrafos:** 445
 
-- **445:** Sobre ésta hay una placa conmemorativa. ¿En qué año fue expuesta dicha placa?
+- **445:** Sobre esta hay una placa conmemorativa. ¿En qué año fue expuesta dicha placa?
 
 ---
 
@@ -178,11 +178,11 @@
 
 **Párrafos:** 446, 355, 447, 11-B, 451, 452
 
-- **446:** Unos pasos más adelante, a mano derecha, otra capilla cerrada con rejas, alberga la estatua de San Vicente Ferrer, Patrón de Valencia.
+- **446:** Unos pasos más adelante, a mano derecha, otra capilla cerrada con rejas alberga la estatua de San Vicente Ferrer, patrón de la Comunidad Valenciana.
 - **355:** Admire la Catedral de arriba abajo y podrá contemplar tres galerías superpuestas formadas por vanos con arcos de medio punto. Realizadas en 1566 en estilo renacentista, se trata de una tribuna-mirador conocida como «Obra Nueva», destinada a la contemplación de procesiones y actos públicos desde la propia Catedral.
-- **447:** En el edificio que queda enfrente a la Catedral, se alza una imponente puerta negra de bronce en alto relieve con unas pequeñas ventanillas enrejadas a través de las cuales puede contemplar el interior de la Basílica de Valencia.
+- **447:** En el edificio que queda enfrente de la Catedral se alza una imponente puerta negra de bronce en altorrelieve con unas pequeñas ventanillas enrejadas a través de las cuales puede contemplar el interior de la Basílica de Valencia.
 - **11-B:** En su mapa corresponde al número 7.
-- **451:** La Basílica de Valencia acoge, en su interior, la imagen de nuestra Patrona, la Madre de todos los valencianos: la Virgen de los Desamparados, conocida cariñosamente en Valencia como la Xeperudeta que quiere decir jorobadita en el idioma Valenciano. La Virgen toma este nombre debido a su ligera inclinación hacia delante, lo cual es interpretado como signo de desgaste físico por el esfuerzo y constancia del apoyo y ayuda de las miles de plegarias recibidas por los valencianos. Las plegarias comenzaron a consecuencia de la epidemia de la peste que en 1647 causó cerca de 18.000 víctimas. La devoción, cada vez más ferviente del pueblo valenciano por la Virgen, creó la necesidad de edificar un espacio adecuado para que su imagen pudiera estar expuesta para el pueblo en condiciones adecuadas a tal devoción.
+- **451:** La Basílica de Valencia acoge, en su interior, la imagen de nuestra Patrona, la Madre de todos los valencianos: la Virgen de los Desamparados, conocida cariñosamente en Valencia como la Xeperudeta, que quiere decir «jorobadita» en el idioma valenciano. La Virgen toma este nombre debido a su ligera inclinación hacia delante, lo cual es interpretado como signo de desgaste físico por el esfuerzo y constancia del apoyo y ayuda de los miles de plegarias recibidas por los valencianos. Las plegarias comenzaron a consecuencia de la epidemia de la peste que en 1647 causó cerca de 18.000 víctimas. La devoción, cada vez más ferviente del pueblo valenciano por la Virgen, creó la necesidad de edificar un espacio adecuado para que su imagen pudiera estar expuesta para el pueblo en condiciones adecuadas a tal devoción.
 - **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los Frescos del Famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la virgen. Reza la tradición de pedir un deseo que no sea para si mismo. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
@@ -264,10 +264,10 @@
 
 - **673:** El origen del Palacio se remonta al s. XIII. Este edificio sufrió continuas reformas, siendo la más importante la realizada en el s. XVIII; en la cual se modifica su interior y su fachada. En 1936, al inicio de la Guerra Civil Española, el edificio fue incendiado sucesivas veces por lo que quedó destruido a excepción de parte de la capilla que se mantuvo ardiendo tres días seguidos. En estos incendios se perdieron cerca de 13.000 volúmenes escritos y el Museo Diocesano con todas las obras de arte que se encontraban en su interior. El actual edificio, de estilo ecléctico, fue reconstruido entre 1941 y 1946.
 - **86:** Diríjase hacia la puerta de estilo románico de la Catedral y observe hacia arriba a la izquierda. Una torre octogonal de finales del s. XV sobresale detrás de la Catedral.
-- **426-B:** Nuestro famoso Miguelete, de estilo gótico valenciano, toma su nombre de su campana principal, la cual desde 1539 hasta hoy en día sigue tocando las horas. El icónico Miguelete cumple la función de campanario y mirador por ser el edificio más alto de la ciudad histórica. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360 grados de toda la ciudad. La panorámica que ofrece a 51 metros de altura permite ver toda la ciudad con su jardín hasta la playa, pasando por la ciudad de las artes y de las ciencias y la hermosa huerta valenciana.
+- **426-B:** Nuestro famoso Miguelete, de estilo gótico valenciano, toma su nombre de su campana principal, la cual, desde 1539 hasta hoy en día, sigue tocando las horas. El icónico Miguelete cumple la función de campanario y mirador por ser el edificio más alto de la ciudad histórica. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360 grados de toda la ciudad. La panorámica que ofrece a 51 metros de altura permite ver toda la ciudad con su jardín hasta la playa, pasando por la Ciudad de las Artes y de las Ciencias y la hermosa huerta valenciana.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
-- **437:** Acérquese un poco más a la puerta de la Catedral. La puerta de estilo románico de la catedral, también conocida como la puerta del Palau es una portada románica en un templo de características góticas. En su base se tallaron 12 representaciones en cada lado, con pasajes históricos de la Biblia, del Génesis y el Éxodo. Apodada la puerta seca, esta se compone de seis arcos de medio punto con motivos geométricos; en ella se pueden ver figuras de serafines, ángeles, arquillos y delicados follajes sumamente elaborados. Por encima de la arcada se encuentran las cabezas de siete parejas que según la tradición representan a siete matrimonios naturales de Lérida que llegaron trayendo con ellos a trescientas doncellas que debían casarse con los nuevos colonos y de esta manera repoblar Valencia después de la guerra.
-- **438:** ¿Cuántos Arcos componen la puerta?
+- **437:** Acérquese un poco más a la puerta de la Catedral. La puerta de estilo románico de la Catedral, también conocida como Puerta del Palau, es una portada románica en un templo de características góticas. En su base se tallaron 12 representaciones en cada lado, con pasajes históricos de la Biblia, del Génesis y el Éxodo. Apodada «la puerta seca», esta se compone de seis arcos de medio punto con motivos geométricos; en ella se pueden ver figuras de serafines, ángeles, arquillos y delicados follajes sumamente elaborados. Por encima de la arcada se encuentran las cabezas de siete parejas que, según la tradición, representan a siete matrimonios naturales de Lérida que llegaron trayendo con ellos a trescientas doncellas que debían casarse con los nuevos colonos y de esta manera repoblar Valencia después de la guerra.
+- **438:** ¿Cuántos arcos componen la puerta?
 
 ---
 
@@ -277,7 +277,7 @@
 
 **Párrafos:** 439
 
-- **439:** En la parte derecha de la puerta, a la altura de las rodillas, encontramos unas marcas longitudinales como unos arañazos. En esta plaza que se encuentra usted ahora mismo, se situaba la plataforma sobre la cual el verdugo ejecutaba a los prisioneros. Antiguos relatos cuentan que esas son las marcas producidas por el verdugo a base de afilar el hacha siempre en el mismo punto, ya que, a escasos metros de la puerta se encontraba el funesto lugar de ejecución, acontecimiento que ¡Por supuesto era público! Y al que se permitía al pueblo acudir y ver como se impartía justicia.
+- **439:** En la parte derecha de la puerta, a la altura de las rodillas, encontramos unas marcas longitudinales como unos arañazos. En esta plaza en la que se encuentra usted ahora mismo se situaba la plataforma sobre la cual el verdugo ejecutaba a los prisioneros. Antiguos relatos cuentan que esas son las marcas producidas por el verdugo a base de afilar el hacha siempre en el mismo punto, ya que, a escasos metros de la puerta, se encontraba el funesto lugar de ejecución, acontecimiento que, ¡por supuesto!, era público y al que se permitía al pueblo acudir y ver cómo se impartía justicia.
 
 ---
 

@@ -630,7 +630,7 @@
 **Párrafos:** 44-B, 426-B, 141
 
 - **44-B:** Diríjase hacia la puerta románica de la Catedral, que en su mapa corresponde al número 32. De camino, observe hacia arriba a la izquierda. Una torre octogonal de finales del s. XV sobresale detrás de la Catedral.
-- **426-B:** Nuestro famoso Miguelete, de estilo gótico valenciano, toma su nombre de su campana principal, la cual desde 1539 hasta hoy en día sigue tocando las horas. El icónico Miguelete cumple la función de campanario y mirador por ser el edificio más alto de la ciudad histórica. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360 grados de toda la ciudad. La panorámica que ofrece a 51 metros de altura permite ver toda la ciudad con su jardín hasta la playa, pasando por la ciudad de las artes y de las ciencias y la hermosa huerta valenciana.
+- **426-B:** Nuestro famoso Miguelete, de estilo gótico valenciano, toma su nombre de su campana principal, la cual, desde 1539 hasta hoy en día, sigue tocando las horas. El icónico Miguelete cumple la función de campanario y mirador por ser el edificio más alto de la ciudad histórica. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360 grados de toda la ciudad. La panorámica que ofrece a 51 metros de altura permite ver toda la ciudad con su jardín hasta la playa, pasando por la Ciudad de las Artes y de las Ciencias y la hermosa huerta valenciana.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
 
 ---
@@ -641,9 +641,9 @@
 
 **Párrafos:** 437, 439, 438
 
-- **437:** Acérquese un poco más a la puerta de la Catedral. La puerta de estilo románico de la catedral, también conocida como la puerta del Palau es una portada románica en un templo de características góticas. En su base se tallaron 12 representaciones en cada lado, con pasajes históricos de la Biblia, del Génesis y el Éxodo. Apodada la puerta seca, esta se compone de seis arcos de medio punto con motivos geométricos; en ella se pueden ver figuras de serafines, ángeles, arquillos y delicados follajes sumamente elaborados. Por encima de la arcada se encuentran las cabezas de siete parejas que según la tradición representan a siete matrimonios naturales de Lérida que llegaron trayendo con ellos a trescientas doncellas que debían casarse con los nuevos colonos y de esta manera repoblar Valencia después de la guerra.
-- **439:** En la parte derecha de la puerta, a la altura de las rodillas, encontramos unas marcas longitudinales como unos arañazos. En esta plaza que se encuentra usted ahora mismo, se situaba la plataforma sobre la cual el verdugo ejecutaba a los prisioneros. Antiguos relatos cuentan que esas son las marcas producidas por el verdugo a base de afilar el hacha siempre en el mismo punto, ya que, a escasos metros de la puerta se encontraba el funesto lugar de ejecución, acontecimiento que ¡Por supuesto era público! Y al que se permitía al pueblo acudir y ver como se impartía justicia.
-- **438:** ¿Cuántos Arcos componen la puerta?
+- **437:** Acérquese un poco más a la puerta de la Catedral. La puerta de estilo románico de la Catedral, también conocida como Puerta del Palau, es una portada románica en un templo de características góticas. En su base se tallaron 12 representaciones en cada lado, con pasajes históricos de la Biblia, del Génesis y el Éxodo. Apodada «la puerta seca», esta se compone de seis arcos de medio punto con motivos geométricos; en ella se pueden ver figuras de serafines, ángeles, arquillos y delicados follajes sumamente elaborados. Por encima de la arcada se encuentran las cabezas de siete parejas que, según la tradición, representan a siete matrimonios naturales de Lérida que llegaron trayendo con ellos a trescientas doncellas que debían casarse con los nuevos colonos y de esta manera repoblar Valencia después de la guerra.
+- **439:** En la parte derecha de la puerta, a la altura de las rodillas, encontramos unas marcas longitudinales como unos arañazos. En esta plaza en la que se encuentra usted ahora mismo se situaba la plataforma sobre la cual el verdugo ejecutaba a los prisioneros. Antiguos relatos cuentan que esas son las marcas producidas por el verdugo a base de afilar el hacha siempre en el mismo punto, ya que, a escasos metros de la puerta, se encontraba el funesto lugar de ejecución, acontecimiento que, ¡por supuesto!, era público y al que se permitía al pueblo acudir y ver cómo se impartía justicia.
+- **438:** ¿Cuántos arcos componen la puerta?
 
 ---
 
@@ -663,8 +663,8 @@
 
 **Párrafos:** 441, 442
 
-- **441:** ¿Se ha fijado que el muro de la Catedral es redondeado? La Catedral de Valencia se erige sobre la antigua Seo Visigótica que siglos más tarde se convirtió en Mezquita Mayor. En el s. XIII, tras la reconquista, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe, razón por la cual el templo adquiere una forma redondeada, en vez de la tradicional planta de cruz. Entre 1229 y 1245 la Corona de Aragón conquistó el territorio que posteriormente sería conocido como Reino de Valencia. Gracias a las tropas del rey Don Jaime primero, Valencia es reconquistada en 1238. En su honor, años después, un antiguo cuadro de cerámica tradicional Valenciana quedó expuesto en el muro de la catedral. Representa la celebración de la misa que se celebró tras la reconquista.
-- **442:** ¿Qué figura esculpida puede verse en el marco del cuadro? ¿Un dragón, un murciélago o tal vez una corona? Adivina adivinanza!
+- **441:** ¿Se ha fijado que el muro de la Catedral es redondeado? La Catedral de Valencia se erige sobre la antigua seo visigótica, que siglos más tarde se convirtió en Mezquita Mayor. En el s. XIII, tras la reconquista, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe, razón por la cual el templo adquiere una forma redondeada, en vez de la tradicional planta de cruz. Entre 1229 y 1245 la Corona de Aragón conquistó el territorio que posteriormente sería conocido como Reino de Valencia. Gracias a las tropas del rey don Jaime primero, Valencia es reconquistada en 1238. En su honor, años después, un antiguo cuadro de cerámica tradicional valenciana quedó expuesto en el muro de la Catedral. Representa la celebración de la misa que se celebró tras la reconquista.
+- **442:** ¿Qué figura esculpida puede verse en el marco del cuadro? ¿Un dragón, un murciélago o tal vez una corona? ¡Adivina adivinanza!
 
 ---
 
@@ -674,8 +674,8 @@
 
 **Párrafos:** 443, 444
 
-- **443:** Justo un paso a la derecha, se abre una pequeña capilla protegida por unas rejas. Este es el lugar donde se realizó la primera misa en la Valencia conquistada por el Rey Jaime primero.
-- **444:** ¿Qué puede verse dentro? ¿Un altar, una bandera, hay también una espada?
+- **443:** Justo un paso a la derecha, se abre una pequeña capilla protegida por unas rejas. Este es el lugar donde se realizó la primera misa en la Valencia conquistada por el rey Jaime primero.
+- **444:** ¿Qué puede verse dentro? ¿Un altar, una bandera? ¿Hay también una espada?
 
 ---
 
@@ -685,7 +685,7 @@
 
 **Párrafos:** 445
 
-- **445:** Sobre ésta hay una placa conmemorativa. ¿En qué año fue expuesta dicha placa?
+- **445:** Sobre esta hay una placa conmemorativa. ¿En qué año fue expuesta dicha placa?
 
 ---
 
@@ -695,8 +695,8 @@
 
 **Párrafos:** 446, 447, 46-B, 452, 45-C
 
-- **446:** Unos pasos más adelante, a mano derecha, otra capilla cerrada con rejas, alberga la estatua de San Vicente Ferrer, Patrón de Valencia.
-- **447:** En el edificio que queda enfrente a la Catedral, se alza una imponente puerta negra de bronce en alto relieve con unas pequeñas ventanillas enrejadas a través de las cuales puede contemplar el interior de la Basílica de Valencia.
+- **446:** Unos pasos más adelante, a mano derecha, otra capilla cerrada con rejas alberga la estatua de San Vicente Ferrer, patrón de la Comunidad Valenciana.
+- **447:** En el edificio que queda enfrente de la Catedral se alza una imponente puerta negra de bronce en altorrelieve con unas pequeñas ventanillas enrejadas a través de las cuales puede contemplar el interior de la Basílica de Valencia.
 - **46-B:** En su mapa corresponde al número 34.
 - **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los Frescos del Famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la virgen. Reza la tradición de pedir un deseo que no sea para si mismo. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
 - **45-C:** Su aventura continúa en este mismo punto, que corresponde en su mapa al número 33.
@@ -791,7 +791,7 @@
 
 **Párrafos:** 433, 2-F
 
-- **433:** Deje la Plaza de la Virgen a su izquierda, continúe hasta el final de la calle y a continuación, a la derecha. Se encontrará en la Calle de los Serranos que separa y delimita a mano derecha los barrios de "La Seu" o barrio de la Catedral, y a mano izquierda el barrio de "El Carmen".
+- **433:** Deje la Plaza de la Virgen a su izquierda, continúe hasta el final de la calle y, a continuación, gire a la derecha. Se encontrará en la Calle de los Serranos, que separa y delimita a mano derecha el barrio de «La Seu» o Barrio de la Catedral, y a mano izquierda el barrio de «El Carmen».
 - **2-F:** ¿Ya está en la Calle de los Serranos? Gire a mano derecha y continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia. En su mapa corresponden al número 1.
 
 ---
