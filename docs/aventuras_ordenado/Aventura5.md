@@ -25,7 +25,7 @@
 **Párrafos:** 229, 5
 
 - **229:** ¿Lo ha adivinado? ¡Bravo acaba de adivinar su primer reto, a por el siguiente!
-- **5:** Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos indicado en su mapa con el número 2.
+- **5:** Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos, indicado en su mapa con el número 2.
 
 ---
 
@@ -135,7 +135,7 @@
 
 **Párrafos:** 7-C
 
-- **7-C:** Tome como referencia el Puente del Real indicado en su mapa con el número 4 y continúe hasta el siguiente puente, el Puente de la Exposición que corresponde al número 5 en su mapa.
+- **7-C:** Tome como referencia el Puente del Real, indicado en su mapa con el número 4, y continúe hasta el siguiente puente, el Puente de la Exposición, que corresponde al número 5 en su mapa.
 
 ---
 
@@ -683,7 +683,7 @@
 
 **Párrafos:** 4
 
-- **4:** Sus fondos constan de unas 10.500 obras que ilustran las manifestaciones artísticas básicas del arte del s. XX. Existe un proyecto de futuro que contempla la ampliación de una piel metálica que envolvería por completo el edificio y añadiría una galería en la parte posterior del edificio. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este museo y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
+- **4:** Sus fondos constan de unas 10.500 obras que ilustran las manifestaciones artísticas básicas del arte del s. XX. Existe un proyecto de futuro que contempla la ampliación del museo con una piel metálica que envolvería por completo el edificio y añadiría una galería en su parte posterior. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este museo y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
 

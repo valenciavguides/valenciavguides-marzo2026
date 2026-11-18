@@ -25,7 +25,7 @@
 **Párrafos:** 229, 2
 
 - **229:** ¿Lo ha adivinado? ¡Bravo acaba de adivinar su primer reto, a por el siguiente!
-- **2:** Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos indicado en su mapa con el número 1.
+- **2:** Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos, indicado en su mapa con el número 1.
 
 ---
 
@@ -143,7 +143,7 @@
 
 **Párrafos:** 8-C, 434, 440, 441, 442
 
-- **8-C:** Alzando la vista contemplará la cara norte de la Catedral de Valencia. En su mapa corresponde al número 5.
+- **8-C:** Alzando la vista, contemplará la cara norte de la Catedral de Valencia. En su mapa corresponde al número 5.
 - **434:** La construcción de la Catedral tardó 500 años en ser finalizada y durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Su cara norte es su fachada más antigua.
 - **440:** No pause esta audioguía y continúe el trazado de la pared del templo.
 - **441:** ¿Se ha fijado que el muro de la Catedral es redondeado? La Catedral de Valencia se erige sobre la antigua Seo Visigótica que siglos más tarde se convirtió en Mezquita Mayor. En el s. XIII, tras la reconquista, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe, razón por la cual el templo adquiere una forma redondeada, en vez de la tradicional planta de cruz. Entre 1229 y 1245 la Corona de Aragón conquistó el territorio que posteriormente sería conocido como Reino de Valencia. Gracias a las tropas del rey Don Jaime primero, Valencia es reconquistada en 1238. En su honor, años después, un antiguo cuadro de cerámica tradicional Valenciana quedó expuesto en el muro de la catedral. Representa la celebración de la misa que se celebró tras la reconquista.
@@ -241,7 +241,7 @@
 
 **Párrafos:** 8-C, 464
 
-- **8-C:** Alzando la vista contemplará la cara norte de la Catedral de Valencia. En su mapa corresponde al número 5.
+- **8-C:** Alzando la vista, contemplará la cara norte de la Catedral de Valencia. En su mapa corresponde al número 5.
 - **464:** En el centro del monumento sobresale el Cimborrio de estilo gótico. Desde el s. XV se eleva a una altura de 40 metros dejando paso a la luz natural e iluminando la catedral. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, Octogonal o Cuadrangular?
 
 ---
@@ -389,7 +389,7 @@
 **Párrafos:** 89, 3-D
 
 - **89:** Para continuar con esta caza del tesoro, cruce de nuevo la calle Colón. Siguiendo el itinerario que marca el mapa, una vía peatonal llena de ocio le llevará directamente al siguiente punto de interés en esta aventura.
-- **3-D:** Apenas unos pasos en este paseo peatonal, a su izquierda, destaca un edificio que recuerda a unos antiguos palacios musulmanes, en su mapa corresponde al número 13.
+- **3-D:** Apenas a unos pasos, en este paseo peatonal, a su izquierda, destaca un edificio que recuerda a unos antiguos palacios musulmanes. En su mapa corresponde al número 13.
 
 ---
 
@@ -734,7 +734,7 @@
 
 **Párrafos:** 2-D
 
-- **2-D:** Dejando este edificio a su mano derecha, se puede ver la Calle de los Serranos que separa y delimita los barrios de "La Seu" o Barrio de la Catedral, a mano derecha y el famoso barrio de "El Carmen" a mano izquierda. Continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
+- **2-D:** Dejando este edificio a su mano derecha, se puede ver la Calle de los Serranos, que separa y delimita los barrios de «La Seu» o Barrio de la Catedral, a mano derecha, y el famoso barrio de «El Carmen», a mano izquierda. Continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
 
 ---
 

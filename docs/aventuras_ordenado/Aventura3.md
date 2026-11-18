@@ -25,7 +25,7 @@
 **Párrafos:** 229, 5
 
 - **229:** ¿Lo ha adivinado? ¡Bravo acaba de adivinar su primer reto, a por el siguiente!
-- **5:** Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos indicado en su mapa con el número 2.
+- **5:** Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos, indicado en su mapa con el número 2.
 
 ---
 
@@ -86,7 +86,7 @@
 
 - **236:** le sugiere seguir el mapa para no desviarse del rumbo y disfrutar del viaje en su plenitud.
 - **644:** Su mapa del tesoro le indica que baje al cauce del río. Para ello, vuelva hacia las torres y siga el carril bici de su izquierda hasta el punto de descenso. Una vez abajo, diríjase al centro del cauce. Un poco más adelante y en dirección al Museo de Bellas Artes se abre un portal del tiempo. Entre cipreses y olivos se pueden contemplar restos del Palacio del Real.
-- **7-B:** En su mapa queda indicado con los números 4 y 6 respectivamente.
+- **7-B:** En su mapa quedan indicados con los números 4 y 6, respectivamente.
 
 ---
 
@@ -131,7 +131,7 @@
 
 **Párrafos:** 12-D
 
-- **12-D:** Tome como referencia el Puente del Real indicado en su mapa con el número 8 y continúe hasta siguiente puente, que corresponde en su mapa al número 9. El Puente de la Exposición.
+- **12-D:** Tome como referencia el Puente del Real, indicado en su mapa con el número 8, y continúe hasta el siguiente puente, que corresponde en su mapa al número 9: el Puente de la Exposición.
 
 ---
 

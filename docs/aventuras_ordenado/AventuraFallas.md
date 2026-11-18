@@ -29,7 +29,7 @@
 - **593:** Esta Aventura mezcla la tradición Fallera y la historia de Valencia. El objetivo es conocer el origen, la tradición y la trayectoria de esta festividad que Valencia distingue el mes de marzo de todos los demás. Durante su recorrido descubrirá varios puntos icónicos que son imprescindibles para que las Fallas sean posibles tal y como las conocemos hoy en día.
 - **129-B:** ¡Valencia en Fallas!
 - **471:** Las Fallas se viven en la calle por el buen tiempo que suele hacer y porque la ciudad se vuelve peatonal. Las calles abarrotadas, la contemplación del monumento fallero y las paradas para refrescarse son varias de las razones por las que Valencia en Fallas es una fiesta incomparable.
-- **5:** Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos indicado en su mapa con el número 2.
+- **5:** Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos, indicado en su mapa con el número 2.
 - **607:** Mientras llega al siguiente punto de interés en su Aventura, desde nos gustaría enriquecer su estancia con estas recomendaciones básicas y así tener una experiencia plena de la fiesta.
 - **626:** En Fallas se anda mucho, llevar calzado cómodo es imprescindible. Mientras llega al siguiente punto de interés en su Aventura, desde nos gustaría aportar estos consejos y así tener una experiencia plena de la fiesta.
 - **629:** Utilice el transporte público, sobre todo el metro en la semana del 15 al 19 de marzo, porque muchas calles estarán cortadas. Aun así, moverse en patinete eléctrico, bici o incluso, para quien los sepa usar, los patines son geniales modos de transporte.
@@ -580,7 +580,7 @@
 
 **Párrafos:** 2-D, 289, 436, 448, 449
 
-- **2-D:** Dejando este edificio a su mano derecha, se puede ver la Calle de los Serranos que separa y delimita los barrios de "La Seu" o Barrio de la Catedral, a mano derecha y el famoso barrio de "El Carmen" a mano izquierda. Continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
+- **2-D:** Dejando este edificio a su mano derecha, se puede ver la Calle de los Serranos, que separa y delimita los barrios de «La Seu» o Barrio de la Catedral, a mano derecha, y el famoso barrio de «El Carmen», a mano izquierda. Continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
 - **289:** Nos despedimos, no sin antes desearles una buenas Fallas y aconsejarles que no se pierdan los castillos de Fuegos artificiales que se disparan del 15 al 19 de marzo.
 - **436:** Especialmente el conocido como "La Nit del Foc" (Noche del Fuego) que se dispara la noche del 18 al 19 de marzo, en el cual se congregan más de un millón de personas para presenciarlo ya que se distingue del resto por ser el más largo y espectacular de todos.
 - **448:** El 19 de marzo, día del padre en España y dedicado a San José, finalizan las Fallas con la Nit de la Cremà (la noche de la quema).

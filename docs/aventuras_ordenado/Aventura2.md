@@ -206,7 +206,7 @@
 
 **Párrafos:** 12-C, 508, 509
 
-- **12-C:** Se encuentra usted en la Plaza del Tossal? ¿Sí? ¡Bien! En su mapa corresponde al número 8.
+- **12-C:** ¿Se encuentra usted en la Plaza del Tossal? ¿Sí? ¡Bien! En su mapa corresponde al número 8.
 - **508:** La Calle Caballeros, que acaba usted de dejar, corresponde al eje este - oeste de la ciudad ¿Lo recuerda? ¡Perfecto! Con esta referencia a su espalda, la calle perpendicular, por lógica, correspondería a un eje norte - sur. Despliegue y observe su mapa, siga el trazado que proponemos en esta Aventura.
 - **509:** ¿Qué dirección toma la senda establecida? ¿Es hacia el norte? ¿Sur? ¿Se dirige al este? ¿O quizá al oeste?
 
@@ -564,7 +564,7 @@
 
 **Párrafos:** 6-C
 
-- **6-C:** Al salir de la plaza, tome la calle que sale a su izquierda y siga su trazado hasta el final. Allí, volverá de nuevo a un monumento que ya ha conocido en esta Aventura. El Palacio de la Generalitat que corresponde al número 3 de su mapa.
+- **6-C:** Al salir de la plaza, tome la calle que sale a su izquierda y siga su trazado hasta el final. Allí, volverá de nuevo a un monumento que ya ha conocido en esta Aventura. El Palacio de la Generalitat, que corresponde al número 3 de su mapa.
 
 ---
 
@@ -574,7 +574,7 @@
 
 **Párrafos:** 2-B
 
-- **2-B:** Llegados al Palau continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia. En su mapa corresponde al número 1.
+- **2-B:** Al llegar al Palau, continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia. En su mapa corresponden al número 1.
 
 ---
 

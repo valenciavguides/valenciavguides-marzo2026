@@ -4,19 +4,19 @@
 Las Fallas fueron declaradas Patrimonio Inmaterial de la Humanidad por la Unesco en 2016.
 
 **2** (Av1)
-Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos indicado en su mapa con el número 1.
+Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos, indicado en su mapa con el número 1.
 
 **2-B** (Av2)
-Llegados al Palau continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia. En su mapa corresponde al número 1.
+Al llegar al Palau, continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia. En su mapa corresponden al número 1.
 
 **2-C** (Av5)
 Vuelva al trazado de las murallas con carril habilitado y continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
 
 **2-D** (Av1, AvFallas)
-Dejando este edificio a su mano derecha, se puede ver la Calle de los Serranos que separa y delimita los barrios de "La Seu" o Barrio de la Catedral, a mano derecha y el famoso barrio de "El Carmen" a mano izquierda. Continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
+Dejando este edificio a su mano derecha, se puede ver la Calle de los Serranos, que separa y delimita los barrios de «La Seu» o Barrio de la Catedral, a mano derecha, y el famoso barrio de «El Carmen», a mano izquierda. Continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
 
 **2-E** (Av4)
-Una vez cruzado el puente gire a su derecha y continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
+Una vez cruzado el puente, gire a su derecha y continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
 
 **2-F** (Av3)
 ¿Ya está en la Calle de los Serranos? Gire a mano derecha y continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia. En su mapa corresponden al número 1.
@@ -25,7 +25,7 @@ Una vez cruzado el puente gire a su derecha y continúe hasta las Torres por las
 ¡Ya le queda muy poco! Continúe hasta el final de la calle, gire a su izquierda. Desde allí ya se vislumbran las Torres. En su mapa corresponden al número 1.
 
 **3** (Av4)
-Diríjase a su siguiente punto de interés, en su mapa corresponde al número 13.
+Diríjase a su siguiente punto de interés. En su mapa corresponde al número 13.
 
 **3-B** (Av3, Av5)
 En su mapa corresponde al número 13.
@@ -34,16 +34,16 @@ En su mapa corresponde al número 13.
 Corresponde al número 13 en su mapa.
 
 **3-D** (Av1)
-Apenas unos pasos en este paseo peatonal, a su izquierda, destaca un edificio que recuerda a unos antiguos palacios musulmanes, en su mapa corresponde al número 13.
+Apenas a unos pasos, en este paseo peatonal, a su izquierda, destaca un edificio que recuerda a unos antiguos palacios musulmanes. En su mapa corresponde al número 13.
 
 **3-E** (Av5)
 Con la Estación del Norte a su espalda, salga del recinto y tome la vía acondicionada que sale a su izquierda. Este carril acondicionado para vehículos de movilidad personal recorre el trazado de la antigua muralla de Valencia. Pasadas varias calles, verá a su mano derecha una zona ajardinada con columnas y palmeras. ¡Recuerde respetar la normativa vial!
 
 **4** (Av5, Av34km)
-Sus fondos constan de unas 10.500 obras que ilustran las manifestaciones artísticas básicas del arte del s. XX. Existe un proyecto de futuro que contempla la ampliación de una piel metálica que envolvería por completo el edificio y añadiría una galería en la parte posterior del edificio. Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a este museo y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
+Sus fondos constan de unas 10.500 obras que ilustran las manifestaciones artísticas básicas del arte del s. XX. Existe un proyecto de futuro que contempla la ampliación del museo con una piel metálica que envolvería por completo el edificio y añadiría una galería en su parte posterior. Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a este museo y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 **5** (Av3, Av5, AvFallas, Av34km)
-Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos indicado en su mapa con el número 2.
+Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos, indicado en su mapa con el número 2.
 
 **5-B** (Av4, AvFallas)
 El siguiente objetivo de su Aventura corresponde en su mapa al número 2.
@@ -55,16 +55,16 @@ En su mapa corresponde al número 3.
 En su mapa corresponde al número 3.
 
 **6-C** (Av2)
-Al salir de la plaza, tome la calle que sale a su izquierda y siga su trazado hasta el final. Allí, volverá de nuevo a un monumento que ya ha conocido en esta Aventura. El Palacio de la Generalitat que corresponde al número 3 de su mapa.
+Al salir de la plaza, tome la calle que sale a su izquierda y siga su trazado hasta el final. Allí, volverá de nuevo a un monumento que ya ha conocido en esta Aventura. El Palacio de la Generalitat, que corresponde al número 3 de su mapa.
 
 **7** (Av4, Av5, AvFallas)
 En su mapa corresponde al número 4.
 
 **7-B** (Av3)
-En su mapa queda indicado con los números 4 y 6 respectivamente.
+En su mapa quedan indicados con los números 4 y 6, respectivamente.
 
 **7-C** (Av5)
-Tome como referencia el Puente del Real indicado en su mapa con el número 4 y continúe hasta el siguiente puente, el Puente de la Exposición que corresponde al número 5 en su mapa.
+Tome como referencia el Puente del Real, indicado en su mapa con el número 4, y continúe hasta el siguiente puente, el Puente de la Exposición, que corresponde al número 5 en su mapa.
 
 **8** (Av3, AvFallas, Av34km x2)
 En su mapa corresponde al número 5.
@@ -73,7 +73,7 @@ En su mapa corresponde al número 5.
 Corresponde al número 5 en su mapa.
 
 **8-C** (Av1 x2)
-Alzando la vista contemplará la cara norte de la Catedral de Valencia. En su mapa corresponde al número 5.
+Alzando la vista, contemplará la cara norte de la Catedral de Valencia. En su mapa corresponde al número 5.
 
 **9** (sin usar)
 [img] le recomienda pulsar pausa y visitar esta área a su propio ritmo.
@@ -103,7 +103,7 @@ Ahora que se encuentra un poco más cerca, puede resolver su siguiente reto.
 En su mapa queda indicado con el número 7.
 
 **11-E** (Av4)
-Despliegue su mapa y observe con atención su recorrido. En esta Aventura [img] le propone cruzar el puente que tiene ante usted y buscar el acceso que le permite acceder al famoso Jardín del Turia de Valencia. En su mapa corresponde al número 7. Dicho acceso se ubica a la parte opuesta y a la izquierda del puente, apenas unos metros siguiendo el muro del antiguo rio. Una vez abajo, siga el curso de su mapa, su próximo objetivo corresponde al número 9.
+Despliegue su mapa y observe con atención su recorrido. En esta Aventura [img] le propone cruzar el puente que tiene ante usted y buscar el acceso que le permite acceder al famoso Jardín del Turia de Valencia. En su mapa corresponde al número 7. Dicho acceso se ubica en la parte opuesta y a la izquierda del puente, apenas a unos metros, siguiendo el muro del antiguo río. Una vez abajo, siga el curso de su mapa. Su próximo objetivo corresponde al número 9.
 
 **12** (Av2, AvFallas, Av34km)
 En su mapa corresponde al número 8.
@@ -112,10 +112,10 @@ En su mapa corresponde al número 8.
 En su mapa corresponde al número 8.
 
 **12-C** (Av2)
-Se encuentra usted en la Plaza del Tossal? ¿Sí? ¡Bien! En su mapa corresponde al número 8.
+¿Se encuentra usted en la Plaza del Tossal? ¿Sí? ¡Bien! En su mapa corresponde al número 8.
 
 **12-D** (Av3)
-Tome como referencia el Puente del Real indicado en su mapa con el número 8 y continúe hasta siguiente puente, que corresponde en su mapa al número 9. El Puente de la Exposición.
+Tome como referencia el Puente del Real, indicado en su mapa con el número 8, y continúe hasta el siguiente puente, que corresponde en su mapa al número 9: el Puente de la Exposición.
 
 **13** (Av5, Av34km)
 En su mapa corresponde con el número 9.

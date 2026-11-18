@@ -213,7 +213,7 @@
 
 **Párrafos:** 11-E, 232
 
-- **11-E:** Despliegue su mapa y observe con atención su recorrido. En esta Aventura le propone cruzar el puente que tiene ante usted y buscar el acceso que le permite acceder al famoso Jardín del Turia de Valencia. En su mapa corresponde al número 7. Dicho acceso se ubica a la parte opuesta y a la izquierda del puente, apenas unos metros siguiendo el muro del antiguo rio. Una vez abajo, siga el curso de su mapa, su próximo objetivo corresponde al número 9.
+- **11-E:** Despliegue su mapa y observe con atención su recorrido. En esta Aventura le propone cruzar el puente que tiene ante usted y buscar el acceso que le permite acceder al famoso Jardín del Turia de Valencia. En su mapa corresponde al número 7. Dicho acceso se ubica en la parte opuesta y a la izquierda del puente, apenas a unos metros, siguiendo el muro del antiguo río. Una vez abajo, siga el curso de su mapa. Su próximo objetivo corresponde al número 9.
 - **232:** En busca del tesoro recorreremos un jardín de inspiración árabe entre Pinos, Olmos, Palmeras, Cipreses, Moreras, Sauces y Naranjos. Un majestuoso espacio verde que, siendo sofisticado, ofrece la imagen de un terreno más bien rústico y natural con un toque actual.
 
 ---
@@ -306,7 +306,7 @@
 
 **Párrafos:** 3
 
-- **3:** Diríjase a su siguiente punto de interés, en su mapa corresponde al número 13.
+- **3:** Diríjase a su siguiente punto de interés. En su mapa corresponde al número 13.
 
 ---
 
@@ -717,7 +717,7 @@
 
 **Párrafos:** 2-E
 
-- **2-E:** Una vez cruzado el puente gire a su derecha y continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
+- **2-E:** Una vez cruzado el puente, gire a su derecha y continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
 
 ---
 
