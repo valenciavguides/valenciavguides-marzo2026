@@ -488,7 +488,7 @@
 **Párrafos:** 471, 687, 145, 126, 233
 
 - **471:** Las Fallas se viven en la calle por el buen tiempo que suele hacer y porque la ciudad se vuelve peatonal. Las calles abarrotadas, la contemplación del monumento fallero y las paradas para refrescarse son varias de las razones por las que Valencia en Fallas es una fiesta incomparable.
-- **687:** Cada 1 de marzo la ciudad se tiñe con el color de las flores y de la pólvora para recibir la primavera y a más de un millón de visitantes. Desde 1954 y desde estas mismas torres, cada año se marca el pistoletazo de salida de las celebraciones falleras. La esperada "Cridà" es la llamada a la fiesta de las falleras mayores de Valencia para quien desee participar.
+- **687:** Cada 1 de marzo la ciudad se tiñe con el color de las flores y de la pólvora para recibir la primavera y a más de un millón de visitantes. Desde 1954 y desde estas mismas torres, cada año se marca el pistoletazo de salida de las celebraciones falleras. La esperada «Cridà» es la llamada a la fiesta que hacen las falleras mayores de Valencia a quien desee participar.
 - **145:** le proporcionará información detallada sobre esta área en su Aventura Especial Fallas.
 - **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 - **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿violeta, verde o azul?
@@ -501,7 +501,7 @@
 
 **Párrafos:** 688
 
-- **688:** Diríjase al centro del puente y observe a izquierda y derecha. A su izquierda está el camino por donde vino, y a su derecha más de tres kilómetros de jardín que desemboca en la famosa Ciudad de las Artes y de las Ciencias. La estampa futurista que simboliza a la nueva Valencia; un conjunto único, de vanguardia arquitectónica a nivel mundial donde millones de visitantes acuden cada año para disfrutar de su cultura, su naturaleza, su arte y su ciencia. le proporcionará información detallada sobre ese área en su Aventura número 3.
+- **688:** Diríjase al centro del puente y observe a izquierda y derecha. A su izquierda está el camino por donde vino, y a su derecha más de tres kilómetros de jardín que desemboca en la famosa Ciudad de las Artes y de las Ciencias. La estampa futurista que simboliza a la nueva Valencia: un conjunto único de vanguardia arquitectónica a nivel mundial, al que millones de visitantes acuden cada año para disfrutar de su cultura, su naturaleza, su arte y su ciencia. le proporcionará información detallada sobre esa área en su Aventura número 3.
 
 ---
 

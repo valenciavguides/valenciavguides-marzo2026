@@ -67,7 +67,7 @@
 **Párrafos:** 52, 686
 
 - **52:** Continúe andando por la calle y, si aún no ha caído en la tentación, fíjese en el importante edificio que emerge a su mano izquierda, indicado en su mapa con el número 2. Este edificio recibe el nombre de Les Corts Valencianes. Un edificio de estilo gótico tardío destinado hoy en día a actividades gubernamentales, que fue en su día residencia de los Borja durante su estancia en Valencia.
-- **686:** El palacio se construyó en el s. XV, su característica principal es su amplia fachada. En la Baja Edad Media el renombre de un apellido o familia también se medía por la envergadura de su palacio. Esta fachada tan extensa hacía presumir un poder y una nobleza superior. A pesar del lujo del Palacio, no era la vivienda habitual de sus propietarios que tenían su residencia permanente en Gandía, una localidad cercana a Valencia.
+- **686:** El palacio se construyó en el s. XV; su característica principal es su amplia fachada. En la Baja Edad Media el renombre de un apellido o familia también se medía por la envergadura de su palacio. Esta fachada tan extensa hacía presumir un poder y una nobleza superior. A pesar del lujo del palacio, no era la vivienda habitual de sus propietarios, que tenían su residencia permanente en Gandía, una localidad cercana a Valencia.
 
 ---
 
@@ -77,10 +77,10 @@
 
 **Párrafos:** 682-B, 462, 684, 683
 
-- **682-B:** Aproximadamente en la mitad de la longitud de la vía, a la derecha, se alza la Iglesia de San Lorenzo. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238. Tras la reconquista y posterior cambio de religión de la ciudad, Jaime Primero, estructuró el espacio urbano.
+- **682-B:** Aproximadamente en la mitad de la longitud de la vía, a la derecha, se alza la Iglesia de San Lorenzo. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238. Tras la reconquista y posterior cambio de religión de la ciudad, Jaime primero estructuró el espacio urbano.
 - **462:** Para ello, concedió la propiedad de todas las mezquitas y cementerios musulmanes al arzobispado que, a su vez, cristianizó estos templos renombrándolos como parroquias dedicadas a santas y santos de la nueva religión que se instauraría en estas tierras. En 1245, la Iglesia de San Lorenzo se eligió como una de las diez parroquias fundacionales de la ciudad. El templo que podemos ver hoy data de 1684, aunque el campanario se construyó años después, en 1747. Desafortunadamente, el terremoto de 1822 lo desplazó de su eje original. ¿Puede verlo? El habitáculo superior aloja dos campanas: Santa Anna, fabricada en 1718, y Domingo, de 1742. Remata el campanario un cupulino con una llamativa veleta donde podemos ver la imagen de San Lorenzo.
-- **684:** Observe en la esquina superior un pequeño balcón-mirador cubierto por cúpula, que permite la vista a ambos lados de las calles donde se sitúan las portadas de la iglesia. Curioso ¿Verdad?
-- **683:** ¿Qué porta San Lorenzo en la mano? ¿Una Paloma, una cuchara o quizá es una Parrilla?
+- **684:** Observe en la esquina superior un pequeño balcón-mirador cubierto por cúpula, que permite la vista a ambos lados de las calles donde se sitúan las portadas de la iglesia. Curioso, ¿verdad?
+- **683:** ¿Qué porta San Lorenzo en la mano? ¿Una paloma, una cuchara o quizá es una parrilla?
 
 ---
 
@@ -262,7 +262,7 @@
 
 **Párrafos:** 673, 86, 426-B, 141, 437, 438
 
-- **673:** El origen del Palacio se remonta al s. XIII. Este edificio sufrió continuas reformas, siendo la más importante la realizada en el s. XVIII; en la cual se modifica su interior y su fachada. En 1936, al inicio de la Guerra Civil Española, el edificio fue incendiado sucesivas veces por lo que quedó destruido a excepción de parte de la capilla que se mantuvo ardiendo tres días seguidos. En estos incendios se perdieron cerca de 13.000 volúmenes escritos y el Museo Diocesano con todas las obras de arte que se encontraban en su interior. El actual edificio, de estilo ecléctico, fue reconstruido entre 1941 y 1946.
+- **673:** El origen del Palacio se remonta al s. XIII. Este edificio sufrió continuas reformas, siendo la más importante la realizada en el s. XVIII, en la cual se modificaron su interior y su fachada. En 1936, al inicio de la Guerra Civil española, el edificio fue incendiado sucesivas veces, por lo que quedó destruido a excepción de parte de la capilla que se mantuvo ardiendo tres días seguidos. En estos incendios se perdieron cerca de 13.000 volúmenes escritos y el Museo Diocesano con todas las obras de arte que se encontraban en su interior. El actual edificio, de estilo ecléctico, fue reconstruido entre 1941 y 1946.
 - **86:** Diríjase hacia la puerta de estilo románico de la Catedral y observe hacia arriba a la izquierda. Una torre octogonal de finales del s. XV sobresale detrás de la Catedral.
 - **426-B:** Nuestro famoso Miguelete, de estilo gótico valenciano, toma su nombre de su campana principal, la cual, desde 1539 hasta hoy en día, sigue tocando las horas. El icónico Miguelete cumple la función de campanario y mirador por ser el edificio más alto de la ciudad histórica. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360 grados de toda la ciudad. La panorámica que ofrece a 51 metros de altura permite ver toda la ciudad con su jardín hasta la playa, pasando por la Ciudad de las Artes y de las Ciencias y la hermosa huerta valenciana.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
@@ -432,7 +432,7 @@
 
 **Párrafos:** 693, 693-B
 
-- **693:** Justo a la izquierda de este edificio se alza otro no menos monumental. Edificio modernista de principios del s. XX. Destaca por sus tres grandes ventanales en chaflán. La carpintería exterior es de madera, con contraventanas de estilo americano en los vanos, balcones de hierro forjado, excepto el balcón central de la planta principal, que se construyó con mampostería. El edificio está rematado con pináculos de inspiración gótica y almenas de inspiración modernista. En su parte superior muestra el rótulo de "LA EQUITATIVA" que era una antigua compañía de seguros, hoy desaparecida, que tenía su sede en este edificio. Sobre el rótulo destaca la diosa de la justicia.
+- **693:** Justo a la izquierda de este edificio se alza otro no menos monumental. Edificio modernista de principios del s. XX. Destaca por sus tres grandes ventanales en chaflán. La carpintería exterior es de madera, con contraventanas de estilo americano en los vanos, balcones de hierro forjado, excepto el balcón central de la planta principal, que se construyó con mampostería. El edificio está rematado con pináculos de inspiración gótica y almenas de inspiración modernista. En su parte superior muestra el rótulo de «LA EQUITATIVA», que era una antigua compañía de seguros, hoy desaparecida, que tenía su sede en este edificio. Sobre el rótulo destaca la diosa de la justicia.
 - **693-B:** ¿Qué porta la figura en la mano? ¿Es una balanza, un libro o quizá una pluma?
 
 ---
@@ -688,7 +688,7 @@
 **Párrafos:** 198, 671, 522, 32-C
 
 - **198:** Dejando esta plaza a su derecha, el mapa del tesoro le indica continuar por la calle que tiene ante usted. No pause esta audioguía y observe a su derecha mientras recorre la calle.
-- **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el "Barrio del Mercat" hasta el famoso "Barrio del Carmen" numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, ésta dejó una sólida impronta en el territorio valenciano.
+- **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el «Barrio del Mercat» hasta el famoso «Barrio del Carmen», numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, esta dejó una sólida impronta en el territorio valenciano.
 - **522:** El plano de las ciudades islámicas es muy complejo, casi no hay distinción entre calles principales y secundarias. Su forma de crear el trazado urbano es: primero las casas y luego las calles, al contrario que el sistema romano, en el que se hacían primero las calles y luego las casas. Por tanto, el entramado irregular lo forman las casas que se van ampliando e invadiendo las calles contiguas modificando su trazado, incluso cortando calles y haciendo callejones sin salida.
 - **32-C:** Siga su mapa del tesoro. Durante el trayecto, a mano derecha, emerge la primera fuente pública de agua potable que hubo en la ciudad. Apodada Fuente del Negrito, corresponde al número 21 en su mapa. Esta es una de sus últimas paradas en esta aventura.
 

@@ -639,7 +639,7 @@
 
 **Párrafos:** 692, 342
 
-- **692:** Le tenemos preparada una curiosidad, mirando el edificio del Ayuntamiento, a la izquierda se alza otro edificio monumental. Destaca sobre la fachada, en su parte superior, la estatua del gran león del Assic realizado en bronce. Símbolo de la entidad aseguradora que ocupaba el edificio antiguamente.
+- **692:** Le tenemos preparada una curiosidad: mirando el edificio del Ayuntamiento, a la izquierda se alza otro edificio monumental. Destaca sobre la fachada, en su parte superior, la estatua del gran león del Assic realizado en bronce. Símbolo de la entidad aseguradora que ocupaba el edificio antiguamente.
 - **342:** Dejando el Edificio del Ayuntamiento a su espalda, al otro lado de la plaza, emerge un edificio que destaca por su gran torre. Acérquese, si es tan amable, al edificio que corresponde en su mapa al número 29.
 
 ---
@@ -661,7 +661,7 @@
 
 **Párrafos:** 693, 693-B
 
-- **693:** Justo a la izquierda de este edificio se alza otro no menos monumental. Edificio modernista de principios del s. XX. Destaca por sus tres grandes ventanales en chaflán. La carpintería exterior es de madera, con contraventanas de estilo americano en los vanos, balcones de hierro forjado, excepto el balcón central de la planta principal, que se construyó con mampostería. El edificio está rematado con pináculos de inspiración gótica y almenas de inspiración modernista. En su parte superior muestra el rótulo de "LA EQUITATIVA" que era una antigua compañía de seguros, hoy desaparecida, que tenía su sede en este edificio. Sobre el rótulo destaca la diosa de la justicia.
+- **693:** Justo a la izquierda de este edificio se alza otro no menos monumental. Edificio modernista de principios del s. XX. Destaca por sus tres grandes ventanales en chaflán. La carpintería exterior es de madera, con contraventanas de estilo americano en los vanos, balcones de hierro forjado, excepto el balcón central de la planta principal, que se construyó con mampostería. El edificio está rematado con pináculos de inspiración gótica y almenas de inspiración modernista. En su parte superior muestra el rótulo de «LA EQUITATIVA», que era una antigua compañía de seguros, hoy desaparecida, que tenía su sede en este edificio. Sobre el rótulo destaca la diosa de la justicia.
 - **693-B:** ¿Qué porta la figura en la mano? ¿Es una balanza, un libro o quizá una pluma?
 
 ---
@@ -1054,7 +1054,7 @@
 - **425:** Cuenta la tradición que la torre de Santa Catalina es la novia del Miguelete: «Dos amantes que se miran eternamente, pero la timidez no les permite acercarse».
 - **426:** El Miguelete es un monumento visitable, de estilo gótico valenciano que toma su nombre de su campana principal, la cual, desde 1539 hasta hoy en día, sigue tocando las horas. Acérquese al monumento, tal como lo indica su mapa.
 - **48:** En su mapa corresponde al número 39.
-- **694:** En el transcurso, deberá cruzar la famosa Plaza de la Reina, una reciente restauración ha actualizado una de las plazas más conocidas del casco histórico, eliminando el tráfico y reformando el parking subterráneo. Tras 18 meses de restauración, la céntrica Plaza de la Reina renace con una peatonalización de más de 12.000 metros cuadrados, ofreciendo unas maravillosas vistas de la Catedral de Valencia. Observe con atención mientras camina, podrá ver la piedra calcárea utilizada en la plaza, la misma con la que se construyó la Catedral. La piedra calcárea se emplea tradicionalmente en Valencia porque no absorbe el calor, tanto como el granito, con lo que ayuda en los días calurosos de verano.
+- **694:** En el trayecto, deberá cruzar la famosa Plaza de la Reina. Una reciente restauración ha actualizado una de las plazas más conocidas del casco histórico, eliminando el tráfico y reformando el parking subterráneo. Tras 18 meses de restauración, la céntrica Plaza de la Reina renace con una peatonalización de más de 12.000 metros cuadrados, ofreciendo unas maravillosas vistas de la Catedral de Valencia. Observe con atención mientras camina: podrá ver la piedra calcárea utilizada en la plaza, la misma con la que se construyó la Catedral. La piedra calcárea se emplea tradicionalmente en Valencia porque no absorbe el calor tanto como el granito, con lo que ayuda en los días calurosos de verano.
 
 ---
 
@@ -2514,7 +2514,7 @@
 
 **Párrafos:** 664
 
-- **664:** Construido en 1891, acoge las distintas dependencias del Centro Cultural y las exposiciones que periódicamente realiza. Un doble acceso monumental permite recrearse en las exposiciones de la fundación. Rematan el edificio una cúpula esmaltada con escamas azules en cada esquina. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este centro cultural a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
+- **664:** Construido en 1891, acoge las distintas dependencias del Centro Cultural y las exposiciones que periódicamente realiza. Un doble acceso monumental permite recrearse en las exposiciones de la fundación. Rematan el edificio cúpulas esmaltadas con escamas azules en cada esquina. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este centro cultural a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
 
@@ -2524,7 +2524,7 @@
 
 **Párrafos:** 665, 97
 
-- **665:** Sitúese, si es tan amable, mirando el edificio Fundación Bancaja y tome la calle que sale a su mano derecha. Al final de la calle se encuentra la Plaza de San Vicente Ferrer.
+- **665:** Sitúese, si es tan amable, mirando el edificio de la Fundación Bancaja y tome la calle que sale a su mano derecha. Al final de la calle se encuentra la Plaza de San Vicente Ferrer.
 - **97:** En su mapa corresponde al número 82.
 
 ---
@@ -2535,8 +2535,8 @@
 
 **Párrafos:** 667, 668
 
-- **667:** En la plaza en la que se encuentra, una fuente se alzó en 1853. Esta es otra de esas 8 fuentes públicas que era receptora de la reciente llegada del agua potable a la ciudad.
-- **668:** ¿Qué sujeta la figura con su mano? ¿Un escudo, un harpa, una jarra o tal vez una espada?
+- **667:** En la plaza en la que se encuentra, una fuente se alzó en 1853. Esta es otra de esas ocho fuentes públicas que eran receptoras de la reciente llegada del agua potable a la ciudad.
+- **668:** ¿Qué sujeta la figura con su mano? ¿Un escudo, un arpa, una jarra o tal vez una espada?
 
 ---
 
@@ -2546,7 +2546,7 @@
 
 **Párrafos:** 669
 
-- **669:** Detrás de la fuente podemos admirar la Iglesia de santo Tomás y San Felipe Neri. Este Templo se construyó entre 1727 y 1736 en ladrillo pintado en rojo. El primer cuerpo se levanta sobre un zócalo de piedra que se articula en ocho grandes pilastras. En el centro se abre una puerta adintelada realizada en piedra. Sobre la portada, dos imágenes femeninas representan a la Virginidad, adornada con las flores de la pureza; y a la Oración. Por eso sujeta el incensario del culto divino. Un alto relieve en el que aparece representada la aparición de la Virgen a San Felipe Neri y el escudo de la monarquía española sobre el dintel de la puerta son dos ejemplos de alto relieve que ofrece este templo. Destaca también su campanario de planta cuadrada, con 45 metros de altura y 106 escalones. Esta iglesia fue Declarada Monumento Histórico Artístico Nacional en 1982.
+- **669:** Detrás de la fuente podemos admirar la Iglesia de Santo Tomás y San Felipe Neri. Este templo se construyó entre 1727 y 1736 en ladrillo pintado en rojo. El primer cuerpo se levanta sobre un zócalo de piedra que se articula en ocho grandes pilastras. En el centro se abre una puerta adintelada realizada en piedra. Sobre la portada, dos imágenes femeninas representan a la Virginidad, adornada con las flores de la pureza, y a la Oración. Por eso, esta última sujeta el incensario del culto divino. Un altorrelieve en el que aparece representada la aparición de la Virgen a San Felipe Neri y el escudo de la monarquía española sobre el dintel de la puerta son dos ejemplos de altorrelieve que ofrece este templo. Destaca también su campanario de planta cuadrada, con 45 metros de altura y 106 escalones. Esta iglesia fue declarada Monumento Histórico-Artístico Nacional en 1982.
 
 ---
 
@@ -2556,7 +2556,7 @@
 
 **Párrafos:** 670
 
-- **670:** Admirando este templo de culto, apenas unos pequeños pasos en la calle de su izquierda se erige otro monumento a destacar en esta aventura. En su mapa corresponde al número 83. No pause esta audioguía y diríjase al punto indicado.
+- **670:** Mientras admira este templo de culto, apenas a unos pequeños pasos, en la calle de su izquierda, se erige otro monumento a destacar en esta aventura. En su mapa corresponde al número 83. No pause esta audioguía y diríjase al punto indicado.
 
 ---
 
@@ -2566,8 +2566,8 @@
 
 **Párrafos:** 671, 672
 
-- **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el "Barrio del Mercat" hasta el famoso "Barrio del Carmen" numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, ésta dejó una sólida impronta en el territorio valenciano.
-- **672:** El s. XIII fue, para Valencia, el tiempo de transición entre el Románico y el gótico, también entre lo islámico y lo cristiano. La Iglesia de san Juan del Hospital conserva reminiscencias de esas transformaciones. El conjunto histórico posee marcadas influencias árabes en la planta rectangular que eran propias del mudéjar. Una ampliación, esta vez de estilo gótico, se llevó a cabo en el año 1316. La capilla hospitalaria funeraria, fue probablemente, la primera manifestación del arte ojival en la Valencia del s. XIII. La Iglesia de san Juan del Hospital fue declarada monumento Artístico Nacional en 1943. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este complejo histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente pulse el botón correspondiente y continúe en busca del tesoro.
+- **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el «Barrio del Mercat» hasta el famoso «Barrio del Carmen», numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, esta dejó una sólida impronta en el territorio valenciano.
+- **672:** El s. XIII fue, para Valencia, el tiempo de transición entre el románico y el gótico, también entre lo islámico y lo cristiano. La Iglesia de San Juan del Hospital conserva reminiscencias de esas transformaciones. El conjunto histórico posee marcadas influencias árabes en la planta rectangular, propia del mudéjar. Una ampliación, esta vez de estilo gótico, se llevó a cabo en el año 1316. La capilla hospitalaria funeraria fue, probablemente, la primera manifestación del arte ojival en la Valencia del s. XIII. La Iglesia de San Juan del Hospital fue declarada Monumento Artístico Nacional en 1943. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este complejo histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
 
@@ -2588,7 +2588,7 @@
 
 **Párrafos:** 673
 
-- **673:** El origen del Palacio se remonta al s. XIII. Este edificio sufrió continuas reformas, siendo la más importante la realizada en el s. XVIII; en la cual se modifica su interior y su fachada. En 1936, al inicio de la Guerra Civil Española, el edificio fue incendiado sucesivas veces por lo que quedó destruido a excepción de parte de la capilla que se mantuvo ardiendo tres días seguidos. En estos incendios se perdieron cerca de 13.000 volúmenes escritos y el Museo Diocesano con todas las obras de arte que se encontraban en su interior. El actual edificio, de estilo ecléctico, fue reconstruido entre 1941 y 1946.
+- **673:** El origen del Palacio se remonta al s. XIII. Este edificio sufrió continuas reformas, siendo la más importante la realizada en el s. XVIII, en la cual se modificaron su interior y su fachada. En 1936, al inicio de la Guerra Civil española, el edificio fue incendiado sucesivas veces, por lo que quedó destruido a excepción de parte de la capilla que se mantuvo ardiendo tres días seguidos. En estos incendios se perdieron cerca de 13.000 volúmenes escritos y el Museo Diocesano con todas las obras de arte que se encontraban en su interior. El actual edificio, de estilo ecléctico, fue reconstruido entre 1941 y 1946.
 
 ---
 
@@ -2598,7 +2598,7 @@
 
 **Párrafos:** 674
 
-- **674:** Al lado opuesto de la plaza, se halla el Palacio del Marqués de Campo ¿Puede verlo? En su mapa corresponde al número 85. El edificio se remonta al s. XVIII, pero en el s. XIX; el Marqués de Campo procedió a una completa remodelación. Años después y tras pasar por varias manos, el Ayuntamiento declaró el Palacio Monumento Histórico Artístico de carácter local. El hecho ocurrido en 1973, aumentó su estatus en 1982 cuando obtuvo la categoría de Monumento Histórico Artístico de carácter provincial. En 1989, tras una costosa y dedicada rehabilitación, el Palacio fue puesto en uso como Sede del Museo de la Ciudad. Actualmente el museo alberga importantes colecciones que hasta entonces se hallaban dispersas por distintos edificios. Estas nos ayudan a entender más sobre la historia Valenciana desde la fundación romana hasta mediados del s. XIV. Asimismo, el museo también es usado como sala de exposiciones temporales, repartidos por el museo se puede contemplar una importante colección de arte valenciano de s. XX. En la planta superior se exponen una colección de pesas y medidas.
+- **674:** En el lado opuesto de la plaza se halla el Palacio del Marqués de Campo. ¿Puede verlo? En su mapa corresponde al número 85. El edificio se remonta al s. XVIII, pero en el s. XIX el Marqués de Campo procedió a una completa remodelación. Años después y tras pasar por varias manos, el Ayuntamiento declaró el Palacio Monumento Histórico-Artístico de carácter local. Este hecho, ocurrido en 1973, aumentó su estatus en 1982, cuando obtuvo la categoría de Monumento Histórico-Artístico de carácter provincial. En 1989, tras una costosa y dedicada rehabilitación, el Palacio fue puesto en uso como sede del Museo de la Ciudad. Actualmente el museo alberga importantes colecciones que hasta entonces se hallaban dispersas por distintos edificios. Estas nos ayudan a entender más sobre la historia valenciana desde la fundación romana hasta mediados del s. XIV. Asimismo, el museo también es usado como sala de exposiciones temporales. Repartida por el museo, se puede contemplar una importante colección de arte valenciano del s. XX. En la planta superior se expone una colección de pesas y medidas.
 
 ---
 
@@ -2608,7 +2608,7 @@
 
 **Párrafos:** 674-B
 
-- **674-B:** El edificio se remonta al s. XVIII, pero en el s. XIX; el Marqués de Campo procedió a una completa remodelación. Años después y tras pasar por varias manos, el Ayuntamiento declaró el Palacio Monumento Histórico Artístico de carácter local. El hecho ocurrido en 1973, aumentó su estatus en 1982 cuando obtuvo la categoría de Monumento Histórico Artístico de carácter provincial. En 1989, tras una costosa y dedicada rehabilitación, el Palacio fue puesto en uso como Sede del Museo de la Ciudad. Actualmente el museo alberga importantes colecciones que hasta entonces se hallaban dispersas por distintos edificios. Estas nos ayudan a entender más sobre la historia Valenciana desde la fundación romana hasta mediados del s.XIV. Asimismo, el museo también es usado como sala de exposiciones temporales, repartidos por el museo se puede contemplar una importante colección de arte valenciano de siglo XX. En la planta superior se exponen una colección de pesas y medidas.
+- **674-B:** El edificio se remonta al s. XVIII, pero en el s. XIX el Marqués de Campo procedió a una completa remodelación. Años después y tras pasar por varias manos, el Ayuntamiento declaró el Palacio Monumento Histórico-Artístico de carácter local. Este hecho, ocurrido en 1973, aumentó su estatus en 1982, cuando obtuvo la categoría de Monumento Histórico-Artístico de carácter provincial. En 1989, tras una costosa y dedicada rehabilitación, el Palacio fue puesto en uso como sede del Museo de la Ciudad. Actualmente el museo alberga importantes colecciones que hasta entonces se hallaban dispersas por distintos edificios. Estas nos ayudan a entender más sobre la historia valenciana desde la fundación romana hasta mediados del s. XIV. Asimismo, el museo también es usado como sala de exposiciones temporales. Repartida por el museo, se puede contemplar una importante colección de arte valenciano del s. XX. En la planta superior se expone una colección de pesas y medidas.
 
 ---
 
@@ -2618,7 +2618,7 @@
 
 **Párrafos:** 675
 
-- **675:** A la izquierda del Museo, una entrada discreta da paso a un punto de interés en esta Aventura. En su mapa corresponde al número 86. en este lugar se encontraba una de las cárceles donde fue encerrado San Vicente Mártir en el s. IV D.C. que murió sin renunciar a su fe tras ser torturado en el año 304 por los romanos. El interior alberga una capilla funeraria en excepcional estado de conservación de época Visigoda, hablamos de los s. VI y VII D.C.. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a estos tesoros históricos para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
+- **675:** A la izquierda del Museo, una entrada discreta da paso a un punto de interés en esta Aventura. En su mapa corresponde al número 86. En este lugar se encontraba una de las cárceles donde fue encerrado San Vicente Mártir en el s. IV d. C., quien murió sin renunciar a su fe tras ser torturado por los romanos en el año 304. El interior alberga una capilla funeraria en excepcional estado de conservación de época visigoda; hablamos de los s. VI y VII d. C. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a estos tesoros históricos para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 
 ---
 
@@ -2628,7 +2628,7 @@
 
 **Párrafos:** 676
 
-- **676:** Continúe por la estrecha calle, al salir de ella justo enfrente se alza el edificio del Almudín, número 87 en su mapa. Almudín deriva de la palabra Arabe "Almud" que es el nombre de una medida de peso, similar a decir Onza o Gramo.
+- **676:** Continúe por la estrecha calle: al salir de ella, justo enfrente, se alza el edificio del Almudín, número 87 en su mapa. Almudín deriva de la palabra árabe «almud», que es el nombre de una medida de peso, similar a decir onza o gramo.
 
 ---
 
@@ -2638,7 +2638,7 @@
 
 **Párrafos:** 678, 677
 
-- **678:** Desde 1307 y levantado sobre un antiguo castillo fortificado musulmán, este edificio ha sido almacén y comercio de trigo y grano de Valencia; por lo que podemos hacernos una idea de la importancia que representaba un edificio de estas características en la Valencia de la edad media. Para ello se creó una compleja red de funcionarios que se encargaban de tan importante tarea. Imagine, a su vez, que la ausencia de grano y harina y por lo tanto de pan podía ser fuente de saqueos y revueltas de consecuencias impredecibles. De ahí la necesidad de tener un lugar ventilado, pero de difícil acceso; fíjese en la altura de las ventanas y sus dimensiones. En la actualidad el edificio de propiedad, está dedicado a Sala Municipal de Exposiciones temporales.
+- **678:** Desde 1307 y levantado sobre un antiguo castillo fortificado musulmán, este edificio ha sido almacén y comercio de trigo y grano de Valencia; por lo que podemos hacernos una idea de la importancia que representaba un edificio de estas características en la Valencia de la Edad Media. Para ello se creó una compleja red de funcionarios que se encargaban de tan importante tarea. Imagine, a su vez, que la ausencia de grano y harina y por lo tanto de pan podía ser fuente de saqueos y revueltas de consecuencias impredecibles. De ahí la necesidad de tener un lugar ventilado, pero de difícil acceso; fíjese en la altura de las ventanas y sus dimensiones. En la actualidad, el edificio, de propiedad municipal, está dedicado a sala de exposiciones temporales.
 - **677:** ¿A qué podría haber sido destinado el edificio? ¿Almacén de grano, carnicería municipal o quizá venta de especias?
 
 ---
@@ -2649,8 +2649,8 @@
 
 **Párrafos:** 679, 681
 
-- **679:** ¡Bravo! Está a punto de finalizar su aventura. Observe su mapa que le indica que salga de nuevo a la Plaza de la Virgen. Esta, debería quedar a su izquierda. Sitúese, con la Fuente de Neptuno a su espalda observando la calle que tiene enfrente.
-- **681:** Nos complacería aportar dos últimos breves detalles que se ubican a izquierda y derecha en el transcurso del camino. En su mapa corresponden a los números 88 y 89 respectivamente.
+- **679:** ¡Bravo! Está a punto de finalizar su aventura. Observe su mapa, que le indica que salga de nuevo a la Plaza de la Virgen. Esta debería quedar a su izquierda. Sitúese con la Fuente de Neptuno a su espalda, observando la calle que tiene enfrente.
+- **681:** Nos complacería aportar dos últimos breves detalles que se ubican a izquierda y derecha en el transcurso del camino. En su mapa corresponden a los números 88 y 89, respectivamente.
 
 ---
 
@@ -2660,10 +2660,10 @@
 
 **Párrafos:** 682, 462, 684, 683
 
-- **682:** Aproximadamente en la mitad de la longitud de la vía, a la izquierda, se alza la Iglesia de San Lorenzo, número 88 en su mapa. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238. Igual que la Iglesia de Santa Catalina, mencionada en esta Aventura. Recuerde que, tras la reconquista y posterior cambio de religión de la ciudad, Jaime Primero, estructuró el espacio urbano.
+- **682:** Aproximadamente en la mitad de la longitud de la vía, a la izquierda, se alza la Iglesia de San Lorenzo, número 88 en su mapa. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238, igual que los de la Iglesia de Santa Catalina, mencionada en esta Aventura. Recuerde que, tras la reconquista y posterior cambio de religión de la ciudad, Jaime primero estructuró el espacio urbano.
 - **462:** Para ello, concedió la propiedad de todas las mezquitas y cementerios musulmanes al arzobispado que, a su vez, cristianizó estos templos renombrándolos como parroquias dedicadas a santas y santos de la nueva religión que se instauraría en estas tierras. En 1245, la Iglesia de San Lorenzo se eligió como una de las diez parroquias fundacionales de la ciudad. El templo que podemos ver hoy data de 1684, aunque el campanario se construyó años después, en 1747. Desafortunadamente, el terremoto de 1822 lo desplazó de su eje original. ¿Puede verlo? El habitáculo superior aloja dos campanas: Santa Anna, fabricada en 1718, y Domingo, de 1742. Remata el campanario un cupulino con una llamativa veleta donde podemos ver la imagen de San Lorenzo.
-- **684:** Observe en la esquina superior un pequeño balcón-mirador cubierto por cúpula, que permite la vista a ambos lados de las calles donde se sitúan las portadas de la iglesia. Curioso ¿Verdad?
-- **683:** ¿Qué porta San Lorenzo en la mano? ¿Una Paloma, una cuchara o quizá es una Parrilla?
+- **684:** Observe en la esquina superior un pequeño balcón-mirador cubierto por cúpula, que permite la vista a ambos lados de las calles donde se sitúan las portadas de la iglesia. Curioso, ¿verdad?
+- **683:** ¿Qué porta San Lorenzo en la mano? ¿Una paloma, una cuchara o quizá es una parrilla?
 
 ---
 
@@ -2673,8 +2673,8 @@
 
 **Párrafos:** 685, 686
 
-- **685:** Unos pasos más adelante, a la derecha de la calle, se alza un edificio construido en estilo gótico. Fue residencia del Papa Rodrigo Borgia en sus numerosas visitas a Valencia. Les Corts Valencianes corresponden en su mapa al número 89 ¿Puede verlo? Hoy en día se dedica a actividades gubernamentales. ¡Enhorabuena! ¡va por buen camino!
-- **686:** El palacio se construyó en el s. XV, su característica principal es su amplia fachada. En la Baja Edad Media el renombre de un apellido o familia también se medía por la envergadura de su palacio. Esta fachada tan extensa hacía presumir un poder y una nobleza superior. A pesar del lujo del Palacio, no era la vivienda habitual de sus propietarios que tenían su residencia permanente en Gandía, una localidad cercana a Valencia.
+- **685:** Unos pasos más adelante, a la derecha de la calle, se alza un edificio construido en estilo gótico. Fue residencia del Papa Rodrigo Borgia en sus numerosas visitas a Valencia. Les Corts Valencianes corresponden en su mapa al número 89. ¿Puede verlo? Hoy en día se dedica a actividades gubernamentales. ¡Enhorabuena! ¡Va por buen camino!
+- **686:** El palacio se construyó en el s. XV; su característica principal es su amplia fachada. En la Baja Edad Media el renombre de un apellido o familia también se medía por la envergadura de su palacio. Esta fachada tan extensa hacía presumir un poder y una nobleza superior. A pesar del lujo del palacio, no era la vivienda habitual de sus propietarios, que tenían su residencia permanente en Gandía, una localidad cercana a Valencia.
 
 ---
 
@@ -2684,7 +2684,7 @@
 
 **Párrafos:** 680
 
-- **680:** ¿Ha llegado al punto sugerido? ¡Bien! no pause esta audioguía. Despliegue su mapa y observará que le incita a volver al punto de partida. ¡Sí, al número 1! ¡Bravo! ¡Esa será su última parada y con ello habrá recorrido 34 kilómetros de tesoros arquitectónicos históricos y también recientes sin salir de la ciudad de Valencia!...bueno...casi. Siga el curso de la calle en la cual numerosos locales le tentarán a degustar la gastronomía local, su objetivo está al final de la calle, girando a la izquierda.
+- **680:** ¿Ha llegado al punto sugerido? ¡Bien! No pause esta audioguía. Despliegue su mapa y observará que le incita a volver al punto de partida. ¡Sí, al número 1! ¡Bravo! ¡Esa será su última parada y con ello habrá recorrido 34 kilómetros de tesoros arquitectónicos históricos y también recientes sin salir de la ciudad de Valencia! Bueno... casi. Siga el curso de la calle, en la cual numerosos locales le tentarán a degustar la gastronomía local. Su objetivo está al final de la calle, girando a la izquierda.
 
 ---
 

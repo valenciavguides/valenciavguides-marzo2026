@@ -544,7 +544,7 @@
 
 **Párrafos:** 664
 
-- **664:** Construido en 1891, acoge las distintas dependencias del Centro Cultural y las exposiciones que periódicamente realiza. Un doble acceso monumental permite recrearse en las exposiciones de la fundación. Rematan el edificio una cúpula esmaltada con escamas azules en cada esquina. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este centro cultural a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
+- **664:** Construido en 1891, acoge las distintas dependencias del Centro Cultural y las exposiciones que periódicamente realiza. Un doble acceso monumental permite recrearse en las exposiciones de la fundación. Rematan el edificio cúpulas esmaltadas con escamas azules en cada esquina. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este centro cultural a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
 
@@ -554,7 +554,7 @@
 
 **Párrafos:** 665, 41
 
-- **665:** Sitúese, si es tan amable, mirando el edificio Fundación Bancaja y tome la calle que sale a su mano derecha. Al final de la calle se encuentra la Plaza de San Vicente Ferrer.
+- **665:** Sitúese, si es tan amable, mirando el edificio de la Fundación Bancaja y tome la calle que sale a su mano derecha. Al final de la calle se encuentra la Plaza de San Vicente Ferrer.
 - **41:** En su mapa corresponde al número 29.
 
 ---
@@ -565,8 +565,8 @@
 
 **Párrafos:** 667-B, 668
 
-- **667-B:** En la plaza en la que se encuentra, una fuente se alzó en 1853; tiempos en el que las fuentes públicas eran las receptoras de la reciente llegada del agua potable a la ciudad. El abastecimiento del agua potable, todavía, no estaba generalizado en las viviendas y había que recogerla en las fuentes públicas para el uso personal.
-- **668:** ¿Qué sujeta la figura con su mano? ¿Un escudo, un harpa, una jarra o tal vez una espada?
+- **667-B:** En la plaza en la que se encuentra, una fuente se alzó en 1853, en unos tiempos en los que las fuentes públicas eran las receptoras de la reciente llegada del agua potable a la ciudad. El abastecimiento del agua potable, todavía, no estaba generalizado en las viviendas y había que recogerla en las fuentes públicas para el uso personal.
+- **668:** ¿Qué sujeta la figura con su mano? ¿Un escudo, un arpa, una jarra o tal vez una espada?
 
 ---
 
@@ -576,7 +576,7 @@
 
 **Párrafos:** 669
 
-- **669:** Detrás de la fuente podemos admirar la Iglesia de santo Tomás y San Felipe Neri. Este Templo se construyó entre 1727 y 1736 en ladrillo pintado en rojo. El primer cuerpo se levanta sobre un zócalo de piedra que se articula en ocho grandes pilastras. En el centro se abre una puerta adintelada realizada en piedra. Sobre la portada, dos imágenes femeninas representan a la Virginidad, adornada con las flores de la pureza; y a la Oración. Por eso sujeta el incensario del culto divino. Un alto relieve en el que aparece representada la aparición de la Virgen a San Felipe Neri y el escudo de la monarquía española sobre el dintel de la puerta son dos ejemplos de alto relieve que ofrece este templo. Destaca también su campanario de planta cuadrada, con 45 metros de altura y 106 escalones. Esta iglesia fue Declarada Monumento Histórico Artístico Nacional en 1982.
+- **669:** Detrás de la fuente podemos admirar la Iglesia de Santo Tomás y San Felipe Neri. Este templo se construyó entre 1727 y 1736 en ladrillo pintado en rojo. El primer cuerpo se levanta sobre un zócalo de piedra que se articula en ocho grandes pilastras. En el centro se abre una puerta adintelada realizada en piedra. Sobre la portada, dos imágenes femeninas representan a la Virginidad, adornada con las flores de la pureza, y a la Oración. Por eso, esta última sujeta el incensario del culto divino. Un altorrelieve en el que aparece representada la aparición de la Virgen a San Felipe Neri y el escudo de la monarquía española sobre el dintel de la puerta son dos ejemplos de altorrelieve que ofrece este templo. Destaca también su campanario de planta cuadrada, con 45 metros de altura y 106 escalones. Esta iglesia fue declarada Monumento Histórico-Artístico Nacional en 1982.
 
 ---
 
@@ -586,7 +586,7 @@
 
 **Párrafos:** 670-B
 
-- **670-B:** Admirando este templo de culto, apenas unos pequeños pasos en la calle de su izquierda se erige otro monumento a destacar en esta aventura. En su mapa corresponde al número 30. No pause esta audioguía y diríjase al punto indicado.
+- **670-B:** Mientras admira este templo de culto, apenas a unos pequeños pasos, en la calle de su izquierda, se erige otro monumento a destacar en esta aventura. En su mapa corresponde al número 30. No pause esta audioguía y diríjase al punto indicado.
 
 ---
 
@@ -596,9 +596,9 @@
 
 **Párrafos:** 671, 522, 672
 
-- **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el "Barrio del Mercat" hasta el famoso "Barrio del Carmen" numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, ésta dejó una sólida impronta en el territorio valenciano.
+- **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el «Barrio del Mercat» hasta el famoso «Barrio del Carmen», numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, esta dejó una sólida impronta en el territorio valenciano.
 - **522:** El plano de las ciudades islámicas es muy complejo, casi no hay distinción entre calles principales y secundarias. Su forma de crear el trazado urbano es: primero las casas y luego las calles, al contrario que el sistema romano, en el que se hacían primero las calles y luego las casas. Por tanto, el entramado irregular lo forman las casas que se van ampliando e invadiendo las calles contiguas modificando su trazado, incluso cortando calles y haciendo callejones sin salida.
-- **672:** El s. XIII fue, para Valencia, el tiempo de transición entre el Románico y el gótico, también entre lo islámico y lo cristiano. La Iglesia de san Juan del Hospital conserva reminiscencias de esas transformaciones. El conjunto histórico posee marcadas influencias árabes en la planta rectangular que eran propias del mudéjar. Una ampliación, esta vez de estilo gótico, se llevó a cabo en el año 1316. La capilla hospitalaria funeraria, fue probablemente, la primera manifestación del arte ojival en la Valencia del s. XIII. La Iglesia de san Juan del Hospital fue declarada monumento Artístico Nacional en 1943. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este complejo histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente pulse el botón correspondiente y continúe en busca del tesoro.
+- **672:** El s. XIII fue, para Valencia, el tiempo de transición entre el románico y el gótico, también entre lo islámico y lo cristiano. La Iglesia de San Juan del Hospital conserva reminiscencias de esas transformaciones. El conjunto histórico posee marcadas influencias árabes en la planta rectangular, propia del mudéjar. Una ampliación, esta vez de estilo gótico, se llevó a cabo en el año 1316. La capilla hospitalaria funeraria fue, probablemente, la primera manifestación del arte ojival en la Valencia del s. XIII. La Iglesia de San Juan del Hospital fue declarada Monumento Artístico Nacional en 1943. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este complejo histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
 
@@ -619,7 +619,7 @@
 
 **Párrafos:** 673
 
-- **673:** El origen del Palacio se remonta al s. XIII. Este edificio sufrió continuas reformas, siendo la más importante la realizada en el s. XVIII; en la cual se modifica su interior y su fachada. En 1936, al inicio de la Guerra Civil Española, el edificio fue incendiado sucesivas veces por lo que quedó destruido a excepción de parte de la capilla que se mantuvo ardiendo tres días seguidos. En estos incendios se perdieron cerca de 13.000 volúmenes escritos y el Museo Diocesano con todas las obras de arte que se encontraban en su interior. El actual edificio, de estilo ecléctico, fue reconstruido entre 1941 y 1946.
+- **673:** El origen del Palacio se remonta al s. XIII. Este edificio sufrió continuas reformas, siendo la más importante la realizada en el s. XVIII, en la cual se modificaron su interior y su fachada. En 1936, al inicio de la Guerra Civil española, el edificio fue incendiado sucesivas veces, por lo que quedó destruido a excepción de parte de la capilla que se mantuvo ardiendo tres días seguidos. En estos incendios se perdieron cerca de 13.000 volúmenes escritos y el Museo Diocesano con todas las obras de arte que se encontraban en su interior. El actual edificio, de estilo ecléctico, fue reconstruido entre 1941 y 1946.
 
 ---
 

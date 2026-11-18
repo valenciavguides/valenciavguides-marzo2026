@@ -499,7 +499,7 @@
 
 **Párrafos:** 691
 
-- **691:** ¡Bravo, acaba de llegar a la mitad de su aventura! Continúe por la famosa calle del hospital. Como indica su mapa, continúe hasta el final de la calle y gire a mano izquierda. Nuestro famoso Mercado Central emerge a su derecha, en su mapa corresponde al número 15.
+- **691:** ¡Bravo, acaba de llegar a la mitad de su aventura! Continúe por la famosa Calle del Hospital. Como indica su mapa, continúe hasta el final de la calle y gire a mano izquierda. Nuestro famoso Mercado Central emerge a su derecha. En su mapa corresponde al número 15.
 
 ---
 

@@ -33,12 +33,12 @@
 - **607:** Mientras llega al siguiente punto de interés en su Aventura, desde nos gustaría enriquecer su estancia con estas recomendaciones básicas y así tener una experiencia plena de la fiesta.
 - **626:** En Fallas se anda mucho: llevar calzado cómodo es imprescindible. Mientras llega al siguiente punto de interés en su Aventura, desde nos gustaría aportar estos consejos y así tener una experiencia plena de la fiesta.
 - **629:** Utilice el transporte público, sobre todo el metro, en la semana del 15 al 19 de marzo, porque muchas calles estarán cortadas. Aun así, el patinete eléctrico, la bici o incluso, para quien los sepa usar, los patines son geniales modos de transporte.
-- **697:** El reciclaje es fundamental en la era en la que vivimos, por favor use los contenedores apropiados para ello.
+- **697:** El reciclaje es fundamental en la era en la que vivimos; por favor, use los contenedores apropiados para ello.
 - **698:** Las Fallas es una tradición en la cual se involucran todo tipo de culturas, creencias religiosas, políticas y sexuales. El respeto es fundamental para conseguir que su estancia durante la fiesta sea digna de recordar.
 - **118:** Las sillas que están en las calles a lo largo de los recorridos de pasacalles son para alquilar. Si las encuentra libres, puede sentarse en ellas. Recuerde que es una gran muestra de respeto ceder el asiento a personas con menor capacidad física que la suya.
 - **130:** Haga un uso responsable del mobiliario urbano y respete los actos públicos. Hay lugares acondicionados para cruzar los diferentes actos y pasacalles. Respete siempre los perímetros de seguridad que están marcados.
-- **666:** En Fallas se oyen petardos a todas horas, si el ruido le parece muy fuerte abra la boca y no se tape los oídos, es peor.
-- **696:** No se ponga demasiado cerca de la Mascletà, podría ensuciarse con los papelitos de colores provenientes de los petardos que explotan. póngase de espaldas al viento, de esta manera evitará el humo y los papelitos.
+- **666:** En Fallas se oyen petardos a todas horas. Si el ruido le parece muy fuerte, abra la boca y no se tape los oídos: es peor.
+- **696:** No se ponga demasiado cerca de la Mascletà: podría ensuciarse con los papelitos de colores provenientes de los petardos que explotan. Póngase de espaldas al viento; de esta manera evitará el humo y los papelitos.
 - **131:** Para entender esta festividad es necesario tener claros ciertos conceptos que faciliten su comprensión. Así pues, se distinguen:
 - **132:** Tiempo de Fallas como festividad de Valencia (del 1 al 19 de marzo).
 - **133:** Falla como asociación de vecinos sin ánimo de lucro que se reúnen durante el año en locales llamados «Casals». Obtienen sus ingresos mediante la venta de participaciones en distintos sorteos, una cuota de socio, ayudas gubernamentales y los premios por clasificación al mejor monumento fallero.
@@ -120,7 +120,7 @@
 **Párrafos:** 156, 682-B, 7
 
 - **156:** Siga su mapa y continúe hasta el final de la calle, donde se abre una plaza conocida como Plaza de la Virgen, una de las más icónicas de la ciudad.
-- **682-B:** Aproximadamente en la mitad de la longitud de la vía, a la derecha, se alza la Iglesia de San Lorenzo. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238. Tras la reconquista y posterior cambio de religión de la ciudad, Jaime Primero, estructuró el espacio urbano.
+- **682-B:** Aproximadamente en la mitad de la longitud de la vía, a la derecha, se alza la Iglesia de San Lorenzo. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238. Tras la reconquista y posterior cambio de religión de la ciudad, Jaime primero estructuró el espacio urbano.
 - **7:** En su mapa corresponde al número 4.
 
 ---
@@ -131,9 +131,9 @@
 
 **Párrafos:** 684, 157, 683
 
-- **684:** Observe en la esquina superior un pequeño balcón-mirador cubierto por cúpula, que permite la vista a ambos lados de las calles donde se sitúan las portadas de la iglesia. Curioso ¿Verdad?
+- **684:** Observe en la esquina superior un pequeño balcón-mirador cubierto por cúpula, que permite la vista a ambos lados de las calles donde se sitúan las portadas de la iglesia. Curioso, ¿verdad?
 - **157:** Destaca, en su parte más alta, una veleta dedicada a este santo, famoso por su martirio, uno de los más antiguos que están documentados.
-- **683:** ¿Qué porta San Lorenzo en la mano? ¿Una Paloma, una cuchara o quizá es una Parrilla?
+- **683:** ¿Qué porta San Lorenzo en la mano? ¿Una paloma, una cuchara o quizá es una parrilla?
 
 ---
 
@@ -256,7 +256,7 @@
 **Párrafos:** 21-D, 694, 13-C, 307, 699
 
 - **21-D:** Dejando la portada barroca de la Catedral a su espalda, enfrente, se abre una plaza que da paso para continuar con su búsqueda del tesoro. Siga el trazado de su mapa, que le lleva a cruzar la plaza. Cruzada la plaza, a su mano derecha, emerge su próximo objetivo. Una esbelta torre barroca se divisa modestamente a la derecha. En su mapa corresponde con el número 10. ¿Puede verla? No pause esta audioguía y diríjase al punto indicado, gracias.
-- **694:** En el transcurso, deberá cruzar la famosa Plaza de la Reina, una reciente restauración ha actualizado una de las plazas más conocidas del casco histórico, eliminando el tráfico y reformando el parking subterráneo. Tras 18 meses de restauración, la céntrica Plaza de la Reina renace con una peatonalización de más de 12.000 metros cuadrados, ofreciendo unas maravillosas vistas de la Catedral de Valencia. Observe con atención mientras camina, podrá ver la piedra calcárea utilizada en la plaza, la misma con la que se construyó la Catedral. La piedra calcárea se emplea tradicionalmente en Valencia porque no absorbe el calor, tanto como el granito, con lo que ayuda en los días calurosos de verano.
+- **694:** En el trayecto, deberá cruzar la famosa Plaza de la Reina. Una reciente restauración ha actualizado una de las plazas más conocidas del casco histórico, eliminando el tráfico y reformando el parking subterráneo. Tras 18 meses de restauración, la céntrica Plaza de la Reina renace con una peatonalización de más de 12.000 metros cuadrados, ofreciendo unas maravillosas vistas de la Catedral de Valencia. Observe con atención mientras camina: podrá ver la piedra calcárea utilizada en la plaza, la misma con la que se construyó la Catedral. La piedra calcárea se emplea tradicionalmente en Valencia porque no absorbe el calor tanto como el granito, con lo que ayuda en los días calurosos de verano.
 - **13-C:** En su mapa corresponde al número 9.
 - **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia o la tradicional Horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
 - **699:** Utilice el botón de pausa a su propio antojo. Cuando usted lo decida, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su próximo objetivo queda al final de la plaza a su mano derecha. En su mapa corresponde con el número 10.
@@ -388,7 +388,7 @@
 
 **Párrafos:** 693-C, 455, 693-B
 
-- **693-C:** Justo a la izquierda de este edificio se alza otro no menos monumental. En su mapa corresponde al número 14. Este, es un edificio modernista de principios del s. XX. Destaca por sus tres grandes ventanales en chaflán. La carpintería exterior es de madera, con contraventanas de estilo americano en los vanos, balcones de hierro forjado, excepto el balcón central de la planta principal, que se construyó con mampostería. El edificio está rematado con pináculos de inspiración gótica y almenas de inspiración modernista. En su parte superior muestra el rótulo de "LA EQUITATIVA" que era una antigua compañía de seguros, hoy desaparecida, que tenía su sede en este edificio. Sobre el rótulo la diosa de la justicia.
+- **693-C:** Justo a la izquierda de este edificio se alza otro no menos monumental. En su mapa corresponde al número 14. Este es un edificio modernista de principios del s. XX. Destaca por sus tres grandes ventanales en chaflán. La carpintería exterior es de madera, con contraventanas de estilo americano en los vanos, balcones de hierro forjado, excepto el balcón central de la planta principal, que se construyó con mampostería. El edificio está rematado con pináculos de inspiración gótica y almenas de inspiración modernista. En su parte superior muestra el rótulo de «LA EQUITATIVA», que era una antigua compañía de seguros, hoy desaparecida, que tenía su sede en este edificio. Sobre el rótulo destaca la diosa de la justicia.
 - **455:** Valencia es la ciudad española con mayor volumen de obras modernistas debido al importante crecimiento de la ciudad a finales del s. XIX, que supuso la construcción del ensanche y la destrucción de las murallas medievales en 1865. El Modernismo fue un movimiento de ruptura con los estilos que habían llegado hasta ese momento con la intención de encontrar uno más moderno, juvenil y funcional basado en el uso de nuevos materiales como el hierro, el vidrio y los azulejos derivados de la evolución industrial. Se caracterizó por una cierta exaltación de la huerta, las falleras, las naranjas y los pescadores, entre otros. Esto se demuestra en las obras llenas de mosaicos de colores, esculturas y decoraciones florales. Este movimiento fue impulsado por una nueva clase: la burguesía, que quería reivindicarse a través del arte. Huían de la tradición, de las construcciones robustas, buscaban el movimiento... y el detalle fundamental era la ornamentación y la naturaleza. En Valencia, además, se desarrolló una corriente con características propias, conocida como Modernismo valenciano.
 - **693-B:** ¿Qué porta la figura en la mano? ¿Es una balanza, un libro o quizá una pluma?
 
@@ -534,7 +534,7 @@
 **Párrafos:** 198, 671, 522, 199
 
 - **198:** Dejando esta plaza a su derecha, el mapa del tesoro le indica continuar por la calle que tiene ante usted. No pause esta audioguía y observe a su derecha mientras recorre la calle.
-- **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el "Barrio del Mercat" hasta el famoso "Barrio del Carmen" numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, ésta dejó una sólida impronta en el territorio valenciano.
+- **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el «Barrio del Mercat» hasta el famoso «Barrio del Carmen», numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, esta dejó una sólida impronta en el territorio valenciano.
 - **522:** El plano de las ciudades islámicas es muy complejo, casi no hay distinción entre calles principales y secundarias. Su forma de crear el trazado urbano es: primero las casas y luego las calles, al contrario que el sistema romano, en el que se hacían primero las calles y luego las casas. Por tanto, el entramado irregular lo forman las casas que se van ampliando e invadiendo las calles contiguas modificando su trazado, incluso cortando calles y haciendo callejones sin salida.
 - **199:** Siga su mapa del tesoro. Durante el trayecto, a mano derecha, emerge la primera fuente pública de agua potable que hubo en la ciudad. Pulse pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido.
 
