@@ -6,7 +6,7 @@
  *   A) La polyline manual del botón ubicación (funcionesMapa.dibujarPolylineNavegacion)
  *      debe limpiarse al entrar en CASA — antes podía quedar dibujada de una sesión de
  *      AVENTURA anterior.
- *   B) coordenadas-hijo2.html: idParadaActual/avanzarHabilitadoPorPadre y el resto
+ *   B) coordenadas-hijo2.html: idPuntoActual/avanzarHabilitadoPorPadre y el resto
  *      de estado de progreso deben resetear al volver a CASA, aunque avanzar hubiera
  *      quedado genuinamente habilitado en AVENTURA (parada completada) — antes
  *      _resetarEstadoParaModo() no tocaba estas propiedades, así que un cambio de modo
@@ -63,7 +63,7 @@ test.describe('PB-A — Polyline manual se limpia al cambiar a CASA', () => {
 // hijo2 se abre DENTRO de helpers/marco-vacio.html, que le hace de padre: un hijo suelto, sin
 // padre, no envía ni recibe por el camino real (ver abrirHijoEnMarco en helpers/boot.js), y el
 // pipeline real de AVENTURA del padre sustituiría el iframe #hijo2 que el test controla.
-test.describe('PB-B — Reset de idParadaActual/botones en hijo2 al cambiar de modo', () => {
+test.describe('PB-B — Reset de idPuntoActual/botones en hijo2 al cambiar de modo', () => {
   const enviarAHijo2 = (page, tipo, datos) => enviarAlHijo(page, { tipo, origen: 'padre', destino: 'hijo2', datos: { ...datos, timestamp: Date.now() } });
 
   test('PB-2. Con avanzar realmente habilitado en AVENTURA (parada completada), CAMBIO_MODO->casa lo deshabilita y al volver a AVENTURA sin completar nada no se rehabilita solo', async ({ page }) => {

@@ -220,7 +220,7 @@ test.describe('CI — Carteles informativos no bloqueantes', () => {
       globalThis.estado.indiceProgreso = idxParada;
       globalThis.estado.retoActual = { id: null, cola: [], colaCompletados: new Set() }; // sin retos pendientes
       const elParada = elementos[idxParada];
-      await globalThis.marcarParadaCompletada({ paradaId: elParada.parada_id || elParada.tramo_id, origen: 'test', causa: 'audio_reto' });
+      await globalThis.marcarParadaCompletada({ idPunto: elParada.parada_id || elParada.tramo_id, origen: 'test', causa: 'audio_reto' });
       return { ok: true };
     });
     test.skip(!disparado.ok, `Precondición de datos no disponible: ${disparado.motivo}`);

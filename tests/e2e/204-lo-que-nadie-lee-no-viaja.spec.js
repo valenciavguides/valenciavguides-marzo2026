@@ -108,7 +108,7 @@ test.describe('LN — Lo que nadie lee no viaja ni se guarda', () => {
   });
 
   test('LN-3. El registro de un elemento completado es { origen, causa, timestamp }, en memoria y en el dispositivo', async ({ page }) => {
-    await page.evaluate((id) => globalThis.marcarParadaCompletada({ paradaId: id, origen: 'spec-204', causa: 'audio_reto' }), PARADA.id);
+    await page.evaluate((id) => globalThis.marcarParadaCompletada({ idPunto: id, origen: 'spec-204', causa: 'audio_reto' }), PARADA.id);
     const visto = await page.evaluate((id) => {
       const enMemoria = globalThis.estado.paradasCompletadas?.get?.(id) ?? null;
       const guardado = (globalThis.almacen.local.leerJSON('vv_paradas_completadas') || []).find(([k]) => k === id)?.[1] ?? null;

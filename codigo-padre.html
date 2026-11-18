@@ -5207,7 +5207,7 @@
                 // defecto de arranque (CASA), así que esas ramas nunca se activaban para el
                 // elemento restaurado. Además, el CAMBIO_MODO que _activarModoRest() difunde a
                 // los hijos dispara en hijo2 _resetarEstadoParaModo(), que resetea
-                // idParadaActual y «avanzar» — con el orden anterior ese reset
+                // idPuntoActual y «avanzar» — con el orden anterior ese reset
                 // llegaba DESPUÉS del CAMBIO_PARADA restaurado y podía borrar los datos de la
                 // parada que se acababan de fijar.
                 await _activarModoRest(logPrefix, datosGuardados);
@@ -6954,7 +6954,7 @@
                     globalThis._codigoValidadoP14 = false;
                     // estado.retoActual (id/cola) es del elemento de
                     // AVENTURA que se dejó atrás — nada lo reseteaba al cambiar de modo (mismo
-                    // patrón que idParadaActual en hijo2, reporte de uso real 2026-08-17). Se
+                    // patrón que idPuntoActual en hijo2, reporte de uso real 2026-08-17). Se
                     // reconstruye limpio al volver a AVENTURA, vía la restauración de más abajo.
                     globalThis._vaciarRetoActual();
                 }
@@ -7036,7 +7036,7 @@
                     // estado.paradaRealCongelada más arriba. Se dispara SIEMPRE que hay un
                     // progreso real congelado, no solo cuando el elemento actual cambió:
                     // manejarCambioModoMapa() (arriba) ya vació estadoMapa.paradaActual
-                    // (funciones-mapa) y hijo2 vació su propio idParadaActual de forma
+                    // (funciones-mapa) y hijo2 vació su propio idPuntoActual de forma
                     // incondicional en CADA cambio de modo, hayas tocado algo en CASA o no.
                     // Si esta restauración solo actuara cuando el elemento actual (el del
                     // padre) cambió, el caso más común — entrar y salir de CASA sin tocar
@@ -9140,11 +9140,11 @@ await _comprobarReanudacionAventura(logPrefix);
                 const tipo = elemento.tipo;
                 if ((tipo === 'parada' || tipo === 'inicio') && _paradaConditionsMet(pending, elemento)) {
                     (globalThis.logger || console).info(`[PADRE][PENDINGS] Parada listada completa por condiciones: audio && retos(${pending.retosCompletadosCount}/${pending.retosTotal}) => ${elemento.parada_id}`);
-                    await marcarParadaCompletada({ paradaId: globalThis.idPuntoDe(elemento), origen: 'padre-pending', causa: 'audio_reto' });
+                    await marcarParadaCompletada({ idPunto: globalThis.idPuntoDe(elemento), origen: 'padre-pending', causa: 'audio_reto' });
                     delete estado.pendingCompleciones[key];
                 } else if (tipo === 'tramo' && pending.audio && pending.llegada) {
                     (globalThis.logger || console).info(`[PADRE][PENDINGS] Tramo completado por condiciones: audio && llegada => ${elemento.tramo_id}`);
-                    await marcarParadaCompletada({ paradaId: globalThis.idPuntoDe(elemento), origen: 'padre-pending', causa: 'audio_llegada_tramo' });
+                    await marcarParadaCompletada({ idPunto: globalThis.idPuntoDe(elemento), origen: 'padre-pending', causa: 'audio_llegada_tramo' });
                     delete estado.pendingCompleciones[key];
                 }
             } catch (e) {
@@ -9230,16 +9230,16 @@ await _comprobarReanudacionAventura(logPrefix);
             // Registra, persiste y coordina la progresión cuando una parada/tramo
             // se marca como completado (por hijo2, llegada GPS o reto).
             // ============================================================
-            async function marcarParadaCompletada({ paradaId, origen = 'desconocido', causa = 'parada_completada' } = {}) {
+            async function marcarParadaCompletada({ idPunto, origen = 'desconocido', causa = 'parada_completada' } = {}) {
                 const logPrefix = '[PADRE][MARCAR_PARADA]';
 
                 try {
-                    if (!paradaId) {
-                        (globalThis.logger || console).warn(`${logPrefix} paradaId ausente — ignorando petición`, { origen, causa });
+                    if (!idPunto) {
+                        (globalThis.logger || console).warn(`${logPrefix} idPunto ausente — ignorando petición`, { origen, causa });
                         return;
                     }
 
-                    const idLimpio = String(paradaId).trim();
+                    const idLimpio = String(idPunto).trim();
 
                     // Inicializar estructura si hace falta
                     if (!estado.paradasCompletadas) estado.paradasCompletadas = new Map();

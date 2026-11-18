@@ -327,7 +327,7 @@ const estadoComponente = {
     gpsActivo: false,
     distanciaAlDestino: null,
     tipoParadaActual: null, // 'parada' o 'tramo'
-    idParadaActual: null,  // 'P-X' o 'TR-X'
+    idPuntoActual: null,  // el número de punto del elemento que se mide (Av1-P-1, Av1-TR-1), del CAMBIO_PARADA
     toleranciaGPS: 50, // Valor de arranque, solo vigente hasta el primer ACTUALIZAR_ESTADO.
     // «Avanzar» lo decide el padre, en un solo sitio (_decidirAvanzar en codigo-padre.html): el
     // modo, un reto abierto, el bloqueo de 5 km, el fuera de rango con la gracia agotada y el
@@ -401,15 +401,15 @@ function activarBoton(boton, titulo = '') {
 //   tolerancia DINÁMICA calculada en funciones-mapa.js (puede pasar de 150 m en tramos largos),
 //   porque el usuario sigue la polyline completa, con sus waypoints.
 
-function _actualizarBotonVideo(elementosDOM, retoActivo, tipoParadaActual, idParadaActual) {
+function _actualizarBotonVideo(elementosDOM, retoActivo, tipoParadaActual, idPuntoActual) {
     if (!elementosDOM.btnVideo) return;
-    const esTramo = tipoParadaActual === 'tramo' || esIdDeTramo(idParadaActual);
+    const esTramo = tipoParadaActual === 'tramo' || esIdDeTramo(idPuntoActual);
     if (retoActivo) {
         desactivarBoton(elementosDOM.btnVideo);
         logger.debug('🎥 Botón video DESACTIVADO: reto activo');
     } else if (esTramo) {
         activarBoton(elementosDOM.btnVideo);
-        logger.debug(`🎥 Botón video ACTIVADO: tramo seleccionado (${idParadaActual})`);
+        logger.debug(`🎥 Botón video ACTIVADO: tramo seleccionado (${idPuntoActual})`);
     } else {
         desactivarBoton(elementosDOM.btnVideo);
         logger.debug('🎥 Botón video DESACTIVADO: no es tramo');
@@ -472,7 +472,7 @@ function actualizarEstadoBotones() {
     const {
         modo,
         tipoParadaActual,
-        idParadaActual,
+        idPuntoActual,
         toleranciaGPS,
         elementosDOM,
         retoActivo
@@ -481,7 +481,7 @@ function actualizarEstadoBotones() {
     // El 50 es el valor de arranque de estadoComponente (arriba), no un umbral: esto solo
     // evita registrar la traza mientras todavía no ha llegado ningún ACTUALIZAR_ESTADO.
     if (tipoParadaActual === 'tramo' && toleranciaGPS !== 50) {
-        logger.debug(`[hijo2] 📏 Usando tolerancia GPS dinámica: ${toleranciaGPS}m para ${idParadaActual}`);
+        logger.debug(`[hijo2] 📏 Usando tolerancia GPS dinámica: ${toleranciaGPS}m para ${idPuntoActual}`);
     }
 
     // «Avanzar», antes que nada: no depende de nada de este frame, tampoco del fuera de rango.
@@ -492,7 +492,7 @@ function actualizarEstadoBotones() {
         return;
     }
 
-    _actualizarBotonVideo(elementosDOM, retoActivo, tipoParadaActual, idParadaActual);
+    _actualizarBotonVideo(elementosDOM, retoActivo, tipoParadaActual, idPuntoActual);
 
     if (elementosDOM.btnImagen) {
         if (retoActivo) {
@@ -592,7 +592,7 @@ function _procesarFueraDeRangoConfirmado(logPrefix, franja, distanciaParaRango) 
         enviarMensaje({
             tipo: TIPOS_MENSAJE.NAVEGACION.USUARIO_FUERA_RANGO,
             destino: 'padre',
-            datos: { distancia: distanciaParaRango ?? estadoComponente.distanciaAlDestino, franja, idPunto: estadoComponente.idParadaActual || null, timestamp: Date.now() }
+            datos: { distancia: distanciaParaRango ?? estadoComponente.distanciaAlDestino, franja, idPunto: estadoComponente.idPuntoActual || null, timestamp: Date.now() }
         }).catch(e => logger.debug(`${logPrefix} Error notificando usuario fuera de rango:`, e.message));
         // La polyline NO se envía sola aquí — solo al pulsar btn-ubicacion (ver su listener
         // de click): así el GPS tiene tiempo de asentarse mientras el usuario reacciona.
@@ -613,13 +613,13 @@ function _procesarFueraDeRangoConfirmado(logPrefix, franja, distanciaParaRango) 
  */
 function verificarDistanciaYActualizarBotones() {
     const logPrefix = '[hijo2][verificarDistanciaYActualizarBotones]';
-    const { distanciaAlDestino, distanciaAlCamino, idParadaActual, tipoParadaActual, toleranciaGPS } = estadoComponente;
+    const { distanciaAlDestino, distanciaAlCamino, idPuntoActual, tipoParadaActual, toleranciaGPS } = estadoComponente;
     if (distanciaAlDestino === undefined || distanciaAlDestino === null) {
         logger.warn(`${logPrefix} No hay distancia a parada actual disponible`);
         return;
     }
 
-    const esTramo = tipoParadaActual === 'tramo' || esIdDeTramo(idParadaActual);
+    const esTramo = tipoParadaActual === 'tramo' || esIdDeTramo(idPuntoActual);
     // El aviso de "fuera de rango" mide desviación del CAMINO, no cercanía al destino —
     // en un tramo, comparar contra el punto de fin marcaba "fuera de rango" nada más
     // empezar a caminar (el propio punto de inicio ya puede estar a varias decenas de
@@ -644,7 +644,7 @@ function verificarDistanciaYActualizarBotones() {
     // Volver dentro de rango pide la misma confirmación que la llegada: dos de las cuatro
     // últimas lecturas. Con una sola, una lectura ruidosa estando a 30 m encendía el audio
     // (docs/estudio-caminos.md, K-185). Quien no ha salido no necesita confirmar nada.
-    const confirmaDentro = _confirmarPorVentana(estadoComponente._ventanaRango, dentroDeRango, idParadaActual);
+    const confirmaDentro = _confirmarPorVentana(estadoComponente._ventanaRango, dentroDeRango, idPuntoActual);
     if (dentroDeRango) {
         if (estadoComponente.timestampSalioDeRango === null || confirmaDentro) _procesarDentroDeRango(btn, logPrefix);
         return;
@@ -652,7 +652,7 @@ function verificarDistanciaYActualizarBotones() {
 
     if (estadoComponente.timestampSalioDeRango === null) {
         estadoComponente.timestampSalioDeRango = ahora;
-        logger.info(`${logPrefix} ⚠️ Usuario SALIÓ de rango real (${rangoMaximo}m) de ${idParadaActual}`);
+        logger.info(`${logPrefix} ⚠️ Usuario SALIÓ de rango real (${rangoMaximo}m) de ${idPuntoActual}`);
     }
 
     // La franja la decide hijo2, y solo hijo2: el padre enseña la pantalla de la que le llega, sin volver a calcularla (spec 184).
@@ -664,11 +664,11 @@ function verificarDistanciaYActualizarBotones() {
 
     // Informar al padre de la distancia real y de su franja en cada posición fuera de rango: con
     // ellas mantiene el número visible actualizado y enseña la pantalla de esa franja (§31.4).
-    if (idParadaActual) {
+    if (idPuntoActual) {
         enviarMensaje({
             tipo: TIPOS_MENSAJE.NAVEGACION.GPS.RESTRINGIDO,
             destino: 'padre',
-            datos: { idPunto: idParadaActual, distancia: distanciaParaRango, franja, rangoMaximo, timestampSalioDeRango: estadoComponente.timestampSalioDeRango }
+            datos: { idPunto: idPuntoActual, distancia: distanciaParaRango, franja, rangoMaximo, timestampSalioDeRango: estadoComponente.timestampSalioDeRango }
         }).catch(e => logger.debug(`${logPrefix} Error notificando GPS restringido:`, e.message));
     }
 
@@ -681,14 +681,14 @@ function verificarDistanciaYActualizarBotones() {
     // tienda a 20 m: antes de la llegada confirmada no hay gracia, y el audio no se
     // enciende hasta llegar (K-185). En un tramo se va andando hacia la llegada, y la
     // gracia, que es para desvíos como unas obras, corre durante el camino.
-    const esperaLaLlegada = !esTramo && estadoComponente._llegadaConfirmadaEn !== idParadaActual;
+    const esperaLaLlegada = !esTramo && estadoComponente._llegadaConfirmadaEn !== idPuntoActual;
     const gracia = esperaLaLlegada ? 0 : CONFIG.GPS.GRACIA_MS[franja];
     const tiempoFuera = ahora - estadoComponente.timestampSalioDeRango;
     if (tiempoFuera >= gracia) {
         _procesarFueraDeRangoConfirmado(logPrefix, franja, distanciaParaRango);
     } else {
         const segundosRestantes = Math.ceil((gracia - tiempoFuera) / 1000);
-        logger.debug(`${logPrefix} ⏳ ${idParadaActual}: en gracia (franja ${franja}), ${segundosRestantes}s restantes antes de restringir vídeo/avanzar`);
+        logger.debug(`${logPrefix} ⏳ ${idPuntoActual}: en gracia (franja ${franja}), ${segundosRestantes}s restantes antes de restringir vídeo/avanzar`);
     }
 }
 
@@ -793,7 +793,7 @@ elementosDOM.btnImagen?.addEventListener('click', async () => {
         // Solo pide la imagen: cuál, con qué texto y de qué elemento lo decide el padre, que tiene
         // los datos de la aventura (docs/estudio-caminos.md, K-130). Igual que los dos mapas (K-107).
         await enviarMensaje({ tipo: TIPOS_MENSAJE.UI.ACCION_USUARIO, destino: 'padre', datos: { accion: 'mostrar-imagen' } });
-        logger.info(`[hijo2] Imagen pedida al padre (elemento ${estadoComponente.idParadaActual || 'ninguno'})`);
+        logger.info(`[hijo2] Imagen pedida al padre (elemento ${estadoComponente.idPuntoActual || 'ninguno'})`);
     } catch (error) {
         logger.error(`[hijo2] Error al pedir la imagen:`, error);
     }
@@ -803,12 +803,12 @@ elementosDOM.btnVideo?.addEventListener('click', async () => {
     try {
         setBotonActivo('btnVideo');
         const esTramo = estadoComponente.tipoParadaActual === 'tramo' ||
-                       esIdDeTramo(estadoComponente.idParadaActual);
+                       esIdDeTramo(estadoComponente.idPuntoActual);
         // El vídeo es de los tramos, y no durante un reto: las mismas condiciones que encienden el botón.
         if (!esTramo || estadoComponente.retoActivo) return;
         // Solo pide el vídeo: cuál lo decide el padre (K-130).
         await enviarMensaje({ tipo: TIPOS_MENSAJE.UI.ACCION_USUARIO, destino: 'padre', datos: { accion: 'reproducir-video' } });
-        logger.info(`[hijo2] Vídeo pedido al padre (tramo ${estadoComponente.idParadaActual})`);
+        logger.info(`[hijo2] Vídeo pedido al padre (tramo ${estadoComponente.idPuntoActual})`);
     } catch (error) {
         logger.error(`[hijo2] Error al pedir el vídeo:`, error);
     }
@@ -881,7 +881,7 @@ elementosDOM.btnMapaJpg?.addEventListener('click', async () => {
 // Ahora se usa ACTUALIZAR_ESTADO que incluye distancia y otros datos
 
 function _aplicarDatosEstado(datos, logPrefix) {
-    // El elemento (idParada, tipoParada) no se toma de aquí: lo pone CAMBIO_PARADA, y una lectura de otro elemento ni llega.
+    // El elemento (idPunto, tipoParada) no se toma de aquí: lo pone CAMBIO_PARADA, y una lectura de otro elemento ni llega.
     const { distanciaAlDestino, distanciaAlCamino, tipoParada, toleranciaGPS, retoActivo, lat, lng, fiable } = datos;
     if (distanciaAlDestino !== undefined) estadoComponente.distanciaAlDestino = distanciaAlDestino;
     // Si la lectura es fiable lo decide el mapa; un mensaje sin lectura (el del reto, del padre) no lo trae y no lo cambia.
@@ -918,9 +918,9 @@ function _aplicarDatosEstado(datos, logPrefix) {
 // el sitio (reproducido con datos reales de Av1-P-1: 20 lecturas alternando 15m/25m nunca
 // confirmaban la llegada con el diseño anterior). 2 de 4 conserva la misma protección
 // contra una lectura suelta sin depender de que el azar alinee dos lecturas consecutivas.
-function _confirmarPorVentana(ventana, dentro, idParada) {
-    if (ventana.id !== idParada) {
-        ventana.id = idParada;
+function _confirmarPorVentana(ventana, dentro, idPunto) {
+    if (ventana.id !== idPunto) {
+        ventana.id = idPunto;
         ventana.lecturas = [];
     }
     ventana.lecturas.push(dentro);
@@ -928,7 +928,7 @@ function _confirmarPorVentana(ventana, dentro, idParada) {
     return ventana.lecturas.filter(Boolean).length >= CONFIG.GPS.CONFIRMACION_LLEGADA;
 }
 
-async function _detectarLlegadaTramo(distanciaAlDestino, radioLlegada, recorridoSuficiente, idParada, logPrefix) {
+async function _detectarLlegadaTramo(distanciaAlDestino, radioLlegada, recorridoSuficiente, idPunto, logPrefix) {
     // radioLlegada son 15 m, los mismos que una parada y los mismos que el círculo naranja
     // que el usuario ve alrededor de su flecha. NO es toleranciaGPS: ese valor (≥35 m en
     // tramos) está dimensionado contra el ruido del GPS y lo siguen usando los botones y el
@@ -941,38 +941,38 @@ async function _detectarLlegadaTramo(distanciaAlDestino, radioLlegada, recorrido
     // sin haber caminado la ruta ni un rodeo equivalente. Si el dato no llega (undefined,
     // versión antigua del mensaje), no bloquea — solo distanciaAlDestino decide.
     const dentroDeRadio = distanciaAlDestino <= radioLlegada && recorridoSuficiente !== false;
-    const confirmada = _confirmarPorVentana(estadoComponente._ventanaLlegada, dentroDeRadio, idParada);
+    const confirmada = _confirmarPorVentana(estadoComponente._ventanaLlegada, dentroDeRadio, idPunto);
     if (dentroDeRadio && confirmada) {
-        if (!estadoComponente._llegadaNotificada || estadoComponente._llegadaNotificada !== idParada) {
-            estadoComponente._llegadaNotificada = idParada;
-            logger.info(`${logPrefix} 🎯 Llegada detectada a tramo ${idParada} (${distanciaAlDestino.toFixed(1)}m ≤ ${radioLlegada}m)`);
+        if (!estadoComponente._llegadaNotificada || estadoComponente._llegadaNotificada !== idPunto) {
+            estadoComponente._llegadaNotificada = idPunto;
+            logger.info(`${logPrefix} 🎯 Llegada detectada a tramo ${idPunto} (${distanciaAlDestino.toFixed(1)}m ≤ ${radioLlegada}m)`);
             await enviarMensaje({
                 tipo: TIPOS_MENSAJE.NAVEGACION.LLEGADA_DETECTADA,
                 destino: 'padre',
-                datos: { idPunto: idParada, distancia: distanciaAlDestino, tipoParada: 'tramo', timestamp: Date.now() }
+                datos: { idPunto, distancia: distanciaAlDestino, tipoParada: 'tramo', timestamp: Date.now() }
             }).catch(e => logger.warn(`${logPrefix} Error notificando llegada a tramo:`, e.message));
         }
-    } else if (!dentroDeRadio && estadoComponente._llegadaNotificada === idParada && distanciaAlDestino > radioLlegada * CONFIG.GPS.MARGEN_SALIDA) {
-        logger.debug(`${logPrefix} 🔄 Usuario salió del rango de ${idParada}, reseteando flag de llegada`);
+    } else if (!dentroDeRadio && estadoComponente._llegadaNotificada === idPunto && distanciaAlDestino > radioLlegada * CONFIG.GPS.MARGEN_SALIDA) {
+        logger.debug(`${logPrefix} 🔄 Usuario salió del rango de ${idPunto}, reseteando flag de llegada`);
         estadoComponente._llegadaNotificada = null;
     }
 }
 
-async function _detectarLlegadaParada(distanciaAlDestino, idParada, logPrefix) {
+async function _detectarLlegadaParada(distanciaAlDestino, idPunto, logPrefix) {
     const dentroDeRadio = distanciaAlDestino <= CONFIG.GPS.RADIO_LLEGADA_M;
-    const confirmada = _confirmarPorVentana(estadoComponente._ventanaLlegada, dentroDeRadio, idParada);
+    const confirmada = _confirmarPorVentana(estadoComponente._ventanaLlegada, dentroDeRadio, idPunto);
     if (dentroDeRadio && confirmada) {
-        estadoComponente._llegadaConfirmadaEn = idParada;
-        if (!estadoComponente._llegadaNotificada || estadoComponente._llegadaNotificada !== idParada) {
-            estadoComponente._llegadaNotificada = idParada;
-            logger.info(`${logPrefix} 🎯 Llegada detectada a parada ${idParada} (${distanciaAlDestino.toFixed(1)}m ≤ ${CONFIG.GPS.RADIO_LLEGADA_M}m)`);
+        estadoComponente._llegadaConfirmadaEn = idPunto;
+        if (!estadoComponente._llegadaNotificada || estadoComponente._llegadaNotificada !== idPunto) {
+            estadoComponente._llegadaNotificada = idPunto;
+            logger.info(`${logPrefix} 🎯 Llegada detectada a parada ${idPunto} (${distanciaAlDestino.toFixed(1)}m ≤ ${CONFIG.GPS.RADIO_LLEGADA_M}m)`);
             await enviarMensaje({
                 tipo: TIPOS_MENSAJE.NAVEGACION.LLEGADA_DETECTADA,
                 destino: 'padre',
-                datos: { idPunto: idParada, distancia: distanciaAlDestino, tipoParada: 'parada', timestamp: Date.now() }
+                datos: { idPunto, distancia: distanciaAlDestino, tipoParada: 'parada', timestamp: Date.now() }
             }).catch(e => logger.warn(`${logPrefix} Error notificando llegada a parada:`, e.message));
         }
-    } else if (!dentroDeRadio && estadoComponente._llegadaNotificada === idParada && distanciaAlDestino > CONFIG.GPS.RADIO_LLEGADA_M * CONFIG.GPS.MARGEN_SALIDA) {
+    } else if (!dentroDeRadio && estadoComponente._llegadaNotificada === idPunto && distanciaAlDestino > CONFIG.GPS.RADIO_LLEGADA_M * CONFIG.GPS.MARGEN_SALIDA) {
         estadoComponente._llegadaNotificada = null;
     }
 }
@@ -987,9 +987,9 @@ registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.ACTUALIZAR_ESTADO, async (me
         // Una lectura medida contra otro elemento no habla del actual: el mapa sigue midiendo el anterior hasta un segundo
         // después de cada cambio (docs/estudio-caminos.md, K-74). De ella solo vale la posición. El elemento actual de este
         // frame lo pone CAMBIO_PARADA, y solo él (spec 173).
-        if (idPunto !== undefined && idPunto !== estadoComponente.idParadaActual) {
+        if (idPunto !== undefined && idPunto !== estadoComponente.idPuntoActual) {
             if (datos.lat !== undefined && datos.lng !== undefined) estadoComponente.posicionActualUsuario = { lat: datos.lat, lng: datos.lng };
-            logger.debug(`${logPrefix} Lectura de ${idPunto} descartada: el elemento actual es ${estadoComponente.idParadaActual || 'ninguno'}`);
+            logger.debug(`${logPrefix} Lectura de ${idPunto} descartada: el elemento actual es ${estadoComponente.idPuntoActual || 'ninguno'}`);
             return;
         }
         _aplicarDatosEstado(datos, logPrefix);
@@ -1186,7 +1186,7 @@ try {
         // de modo — actualizarEstadoBotones() se ejecuta al final de esta función y
         // habilitaba botones (avanzar incluido) como si el usuario ya hubiera elegido algo
         // en el modo nuevo, sin haber tocado nada todavía (reporte de uso real 2026-08-17).
-        estadoComponente.idParadaActual = null;
+        estadoComponente.idPuntoActual = null;
         estadoComponente.distanciaAlDestino = null;
         estadoComponente.posicionActualUsuario = null;
         estadoComponente.avanzarHabilitadoPorPadre = false;
@@ -1380,8 +1380,8 @@ try {
                 (esIdDeTramo(idPunto) ? 'tramo' : 'parada');
 
             // Otro elemento: el fuera de rango del anterior no es suyo. Reactivar el mismo elemento no lo toca.
-            if (idPunto && idPunto !== estadoComponente.idParadaActual) _olvidarFueraDeRango(`elemento nuevo, ${idPunto}`, '[hijo2][CAMBIO_PARADA]');
-            if (idPunto) estadoComponente.idParadaActual = idPunto;
+            if (idPunto && idPunto !== estadoComponente.idPuntoActual) _olvidarFueraDeRango(`elemento nuevo, ${idPunto}`, '[hijo2][CAMBIO_PARADA]');
+            if (idPunto) estadoComponente.idPuntoActual = idPunto;
             estadoComponente.tipoParadaActual = tipoRecibido;
             estadoComponente.distanciaAlDestino = null;
             estadoComponente._llegadaNotificada = null;
