@@ -583,7 +583,7 @@
 
 - **140:** le proporcionará información detallada sobre esta área en su Aventura número 1.
 - **274-C:** Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres. La entrada principal está situada en la parte opuesta del monumento. Este es un punto perfecto, para tomar una foto magnífica de este tesoro que nos ofrece Valencia.
-- **24-B:** Utilice el botón de pausa a su propio antojo, cuando se sienta preparado, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su Aventura continúa, como indica su mapa, a su mano izquierda de vuelta al trazado de las murallas originales. Concretamente a una de las entradas de Valencia que en su mapa corresponde al número 17.
+- **24-B:** Utilice el botón de pausa a su propio antojo. Cuando le parezca oportuno, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su Aventura continúa, como indica su mapa, a su mano izquierda, de vuelta al trazado de las murallas originales. Concretamente, a una de las entradas de Valencia, que en su mapa corresponde al número 17.
 
 ---
 
@@ -593,7 +593,7 @@
 
 **Párrafos:** 24-C
 
-- **24-C:** Dejando la Lonja a su izquierda y el Mercado central a su espalda, diríjase, como indica su mapa al siguiente punto de interés en esta Aventura, el número 17.
+- **24-C:** Dejando la Lonja a su izquierda y el Mercado Central a su espalda, diríjase, como indica su mapa, al siguiente punto de interés en esta Aventura, el número 17.
 
 ---
 

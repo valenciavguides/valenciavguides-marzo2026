@@ -139,10 +139,10 @@ En su mapa corresponde con el número 10.
 En su mapa corresponde al número 11.
 
 **15-B** (Av2)
-Al salir de este tramado, irregular, centre su atención a su mano derecha. Su próximo objetivo en esta búsqueda del tesoro es la famosa Plaza de la Virgen. En su mapa corresponde al número 11.
+Al salir de este entramado irregular, dirija su atención a su mano derecha. Su próximo objetivo en esta búsqueda del tesoro es la famosa Plaza de la Virgen. En su mapa corresponde al número 11.
 
 **15-C** (Av1)
-Con el ayuntamiento de frente, tome la senda que queda a su izquierda y siga el mapa que le lleva hasta el final de la avenida, para luego incorporarse a izquierda. Del otro lado de la avenida emerge la Estación del Norte, un edificio monumental de estilo modernista inaugurado en 1917 que en su mapa corresponde al número 11. Pulse pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido.
+Con el ayuntamiento de frente, tome la senda que queda a su izquierda y siga el mapa, que le lleva hasta el final de la avenida, para luego incorporarse a la izquierda. Del otro lado de la avenida emerge la Estación del Norte, un edificio monumental de estilo modernista inaugurado en 1917, que en su mapa corresponde al número 11. Pulse pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido.
 
 **15-D** (Av4)
 En su mapa corresponde al número 11.
@@ -151,10 +151,10 @@ En su mapa corresponde al número 11.
 Desde el punto 11 en su mapa se puede entrever uno de los puntos más icónicos de Valencia.
 
 **17** (Av34km)
-Desde los números 12 al 19 son los monumentos que componen la Ciudad de las Artes y de las Ciencias, y los números 13 y 15 corresponden a los puentes que completan el área.
+Los números del 12 al 19 son los monumentos que componen la Ciudad de las Artes y de las Ciencias, y los números 13 y 15 corresponden a los puentes que completan el área.
 
 **17-B** (Av3)
-Desde los números 18 al 25 son los monumentos que componen la Ciudad de las Artes y de las Ciencias, y los números 19 y 21 corresponden a los puentes que completan el área.
+Los números del 18 al 25 son los monumentos que componen la Ciudad de las Artes y de las Ciencias, y los números 19 y 21 corresponden a los puentes que completan el área.
 
 **18** (Av34km)
 Corresponden a los números 15 y 18 en su mapa.
@@ -172,7 +172,7 @@ Corresponde al número 12 en su mapa.
 Diríjase hasta el punto 12. Suba hasta el centro del puente siguiendo el carril bici.
 
 **20-C** (Av1)
-Inmediatamente después de la Estación de Ferrocarril, emerge la Plaza de Toros, en su mapa corresponde al número 12.
+Inmediatamente después de la Estación de Ferrocarril, emerge la Plaza de Toros. En su mapa corresponde al número 12.
 
 **21** (Av3, Av4, Av5, Av34km)
 Corresponde al número 14 en su mapa.
@@ -181,10 +181,10 @@ Corresponde al número 14 en su mapa.
 Al final del paseo, un tesoro arquitectónico aparece a mano derecha y en su mapa corresponde al número 14.
 
 **21-C** (Av2)
-Dejando la portada Barroca de la Catedral a su espalda, enfrente, se abre una plaza que da paso para continuar con su búsqueda del Tesoro. Siga el trazado de su mapa que le lleva a cruzar la plaza. Cruzada la Plaza, a su mano derecha, emerge su próximo objetivo. Una esbelta torre barroca se divisa modestamente a la derecha. En su mapa corresponde al número 14. ¿Puede verla?
+Dejando la portada barroca de la Catedral a su espalda, enfrente, se abre una plaza que da paso para continuar con su búsqueda del tesoro. Siga el trazado de su mapa, que le lleva a cruzar la plaza. Cruzada la plaza, a su mano derecha, emerge su próximo objetivo. Una esbelta torre barroca se divisa modestamente a la derecha. En su mapa corresponde al número 14. ¿Puede verla?
 
 **21-D** (AvFallas)
-Dejando la portada Barroca de la Catedral a su espalda, enfrente, se abre una plaza que da paso para continuar con su búsqueda del Tesoro. Siga el trazado de su mapa que le lleva a cruzar la plaza. Cruzada la Plaza, a su mano derecha, emerge su próximo objetivo. Una esbelta torre barroca se divisa modestamente a la derecha. En su mapa corresponde con el número 10 ¿Puede verla? No pause esta audioguía y diríjase al punto indicado, gracias.
+Dejando la portada barroca de la Catedral a su espalda, enfrente, se abre una plaza que da paso para continuar con su búsqueda del tesoro. Siga el trazado de su mapa, que le lleva a cruzar la plaza. Cruzada la plaza, a su mano derecha, emerge su próximo objetivo. Una esbelta torre barroca se divisa modestamente a la derecha. En su mapa corresponde con el número 10. ¿Puede verla? No pause esta audioguía y diríjase al punto indicado, gracias.
 
 **22** (Av1, Av34km)
 En su mapa corresponde al número 15.
@@ -193,16 +193,16 @@ En su mapa corresponde al número 15.
 En su mapa corresponde al número 15.
 
 **22-C** (sin usar)
-Centre su atención al conjunto de Bioparc, número 15 en su mapa.
+Dirija su atención al conjunto de Bioparc, número 15 en su mapa.
 
 **22-D** (sin usar)
-Como indica su mapa, continúe hasta el final de la calle y gire a mano izquierda. Nuestro famoso Mercado Central emerge a su derecha, en su mapa corresponde al número 15.
+Como indica su mapa, continúe hasta el final de la calle y gire a mano izquierda. Nuestro famoso Mercado Central emerge a su derecha. En su mapa corresponde al número 15.
 
 **22-E** (Av3, Av4)
 Diríjase al punto número 15 en su mapa.
 
 **23** (sin usar)
-Si se encuentra en horario de visita, [img] le recomienda pulsar pausa y visitar este monumento a su propio ritmo. Recuerde que no hay prisa, cuando sienta que es el momento indicado, simplemente pulse continuar y siga su Aventura En busca del tesoro valenciano.
+Si se encuentra en horario de visita, [img] le recomienda pulsar pausa y visitar este monumento a su propio ritmo. Recuerde que no hay prisa: cuando sienta que es el momento indicado, simplemente pulse continuar y siga su Aventura en busca del tesoro valenciano.
 
 **23-B** (Av1)
 El Palacio del Marqués de Dos Aguas corresponde en su mapa al número 16.
@@ -217,22 +217,22 @@ En su mapa corresponde al número 16.
 Si se encuentra en horario de visita, [img] le recomienda pulsar pausa y visitar este monumento a su propio ritmo.
 
 **24-B** (Av5)
-Utilice el botón de pausa a su propio antojo, cuando se sienta preparado, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su Aventura continúa, como indica su mapa, a su mano izquierda de vuelta al trazado de las murallas originales. Concretamente a una de las entradas de Valencia que en su mapa corresponde al número 17.
+Utilice el botón de pausa a su propio antojo. Cuando le parezca oportuno, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su Aventura continúa, como indica su mapa, a su mano izquierda, de vuelta al trazado de las murallas originales. Concretamente, a una de las entradas de Valencia, que en su mapa corresponde al número 17.
 
 **24-C** (Av5)
-Dejando la Lonja a su izquierda y el Mercado central a su espalda, diríjase, como indica su mapa al siguiente punto de interés en esta Aventura, el número 17.
+Dejando la Lonja a su izquierda y el Mercado Central a su espalda, diríjase, como indica su mapa, al siguiente punto de interés en esta Aventura, el número 17.
 
 **24-D** (Av1, Av3, Av4, AvFallas, Av34km)
 En su mapa corresponde al número 17.
 
 **24-E** (Av2)
-Mirando la fachada de arcos ciegos de la Iglesia de Santa Catalina, la tercera entrada monumental a este templo data de 1785 y queda a la vuelta de la esquina. Esa es, también, su próxima dirección en esta Aventura. ¡Preste mucha atención! Su mapa le indica rodear este monumento y tomar la primera calle que se abre a su derecha. Al final de esta corta y estrecha calle, a la altura del primer piso se encuentra su próximo punto de interés. En su mapa corresponde al número 17. Recuerde pulsar pausa, después visualice el punto indicado y pulse el botón continuar una vez en el lugar sugerido.
+Mirando la fachada de arcos ciegos de la Iglesia de Santa Catalina, la tercera entrada monumental a este templo data de 1785 y queda a la vuelta de la esquina. Esa es, también, su próxima dirección en esta Aventura. ¡Preste mucha atención! Su mapa le indica rodear este monumento y tomar la primera calle que se abre a su derecha. Al final de esta corta y estrecha calle, a la altura del primer piso, se encuentra su próximo punto de interés. En su mapa corresponde al número 17. Recuerde pulsar pausa, después visualice el punto indicado y pulse el botón continuar una vez en el lugar sugerido.
 
 **24-F** (sin usar)
 En su mapa corresponde al número 17.
 
 **25** (sin usar)
-Siguiendo el cauce del antiguo rio, a unos 50 metros se encuentra la explanada desde donde se disparan los castillos de fuegos artificiales. Si ha tenido la oportunidad de visitarnos durante esta festividad, habrá podido comprobar que a los valencianos les gusta la pólvora.
+Siguiendo el cauce del antiguo río, a unos 50 metros se encuentra la explanada desde donde se disparan los castillos de fuegos artificiales. Si ha tenido la oportunidad de visitarnos durante esta festividad, habrá podido comprobar que a los valencianos les gusta la pólvora.
 
 **26** (sin usar)
 Si se encuentra en horario de visita, [img] le aconseja pulsar pausa y visitar este complejo histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente.

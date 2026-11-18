@@ -347,7 +347,7 @@
 **Párrafos:** 87, 15-C
 
 - **87:** ¡En el siguiente tramo de obstáculos urbanos hay que tener cuidado! Respete la normativa vial, espere a que los semáforos se pongan en verde para cruzar las calles.
-- **15-C:** Con el ayuntamiento de frente, tome la senda que queda a su izquierda y siga el mapa que le lleva hasta el final de la avenida, para luego incorporarse a izquierda. Del otro lado de la avenida emerge la Estación del Norte, un edificio monumental de estilo modernista inaugurado en 1917 que en su mapa corresponde al número 11. Pulse pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido.
+- **15-C:** Con el ayuntamiento de frente, tome la senda que queda a su izquierda y siga el mapa, que le lleva hasta el final de la avenida, para luego incorporarse a la izquierda. Del otro lado de la avenida emerge la Estación del Norte, un edificio monumental de estilo modernista inaugurado en 1917, que en su mapa corresponde al número 11. Pulse pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido.
 
 ---
 
@@ -367,7 +367,7 @@
 
 **Párrafos:** 20-C
 
-- **20-C:** Inmediatamente después de la Estación de Ferrocarril, emerge la Plaza de Toros, en su mapa corresponde al número 12.
+- **20-C:** Inmediatamente después de la Estación de Ferrocarril, emerge la Plaza de Toros. En su mapa corresponde al número 12.
 
 ---
 

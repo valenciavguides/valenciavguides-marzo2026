@@ -283,7 +283,7 @@
 - **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el "Barrio del Mercat" hasta el famoso "Barrio del Carmen" numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, ésta dejó una sólida impronta en el territorio valenciano.
 - **520:** La nueva ciudad cristiana rodeaba a la árabe con una muralla de 4 kilómetros de extensión y aislaba a los musulmanes conversos en un getto dentro de sus murallas. Los Mudéjares o como se les denominaba en Valencia, Sarraïns, eran musulmanes que a cambio de un cuantioso tributo continuaron viviendo fieles a su credo. Cabe destacar que en la ciudad de Valencia convivieron las tres religiones abrahámicas; la cristiana, la árabe y la judía. A pesar de tener creencias religiosas diferentes, era habitual la política de pactos y los reconocimientos en pos del avance de la ciudad.
 - **105:** Al final del recorrido llegará a la Calle de los Serranos, lugar donde empezó su Aventura. Cruce la calle y gire a la derecha. No pause esta audioguía y diríjase al punto indicado, gracias.
-- **15-B:** Al salir de este tramado, irregular, centre su atención a su mano derecha. Su próximo objetivo en esta búsqueda del tesoro es la famosa Plaza de la Virgen. En su mapa corresponde al número 11.
+- **15-B:** Al salir de este entramado irregular, dirija su atención a su mano derecha. Su próximo objetivo en esta búsqueda del tesoro es la famosa Plaza de la Virgen. En su mapa corresponde al número 11.
 
 ---
 
@@ -424,7 +424,7 @@
 
 **Párrafos:** 21-C, 694, 419
 
-- **21-C:** Dejando la portada Barroca de la Catedral a su espalda, enfrente, se abre una plaza que da paso para continuar con su búsqueda del Tesoro. Siga el trazado de su mapa que le lleva a cruzar la plaza. Cruzada la Plaza, a su mano derecha, emerge su próximo objetivo. Una esbelta torre barroca se divisa modestamente a la derecha. En su mapa corresponde al número 14. ¿Puede verla?
+- **21-C:** Dejando la portada barroca de la Catedral a su espalda, enfrente, se abre una plaza que da paso para continuar con su búsqueda del tesoro. Siga el trazado de su mapa, que le lleva a cruzar la plaza. Cruzada la plaza, a su mano derecha, emerge su próximo objetivo. Una esbelta torre barroca se divisa modestamente a la derecha. En su mapa corresponde al número 14. ¿Puede verla?
 - **694:** En el transcurso, deberá cruzar la famosa Plaza de la Reina, una reciente restauración ha actualizado una de las plazas más conocidas del casco histórico, eliminando el tráfico y reformando el parking subterráneo. Tras 18 meses de restauración, la céntrica Plaza de la Reina renace con una peatonalización de más de 12.000 metros cuadrados, ofreciendo unas maravillosas vistas de la Catedral de Valencia. Observe con atención mientras camina, podrá ver la piedra calcárea utilizada en la plaza, la misma con la que se construyó la Catedral. La piedra calcárea se emplea tradicionalmente en Valencia porque no absorbe el calor, tanto como el granito, con lo que ayuda en los días calurosos de verano.
 - **419:** Sitúese, si es tan amable, en un punto en el cual pueda ver la torre en su totalidad y disfrute de su tiempo para tomar unas fotos de este magnífico monumento; a la vez permítase conocerlo con más profundidad.
 
@@ -527,7 +527,7 @@
 
 **Párrafos:** 24-E
 
-- **24-E:** Mirando la fachada de arcos ciegos de la Iglesia de Santa Catalina, la tercera entrada monumental a este templo data de 1785 y queda a la vuelta de la esquina. Esa es, también, su próxima dirección en esta Aventura. ¡Preste mucha atención! Su mapa le indica rodear este monumento y tomar la primera calle que se abre a su derecha. Al final de esta corta y estrecha calle, a la altura del primer piso se encuentra su próximo punto de interés. En su mapa corresponde al número 17. Recuerde pulsar pausa, después visualice el punto indicado y pulse el botón continuar una vez en el lugar sugerido.
+- **24-E:** Mirando la fachada de arcos ciegos de la Iglesia de Santa Catalina, la tercera entrada monumental a este templo data de 1785 y queda a la vuelta de la esquina. Esa es, también, su próxima dirección en esta Aventura. ¡Preste mucha atención! Su mapa le indica rodear este monumento y tomar la primera calle que se abre a su derecha. Al final de esta corta y estrecha calle, a la altura del primer piso, se encuentra su próximo punto de interés. En su mapa corresponde al número 17. Recuerde pulsar pausa, después visualice el punto indicado y pulse el botón continuar una vez en el lugar sugerido.
 
 ---
 
