@@ -370,10 +370,10 @@ En su mapa corresponde al número 35. Esta será su última parada.
 En su mapa corresponde al número 39.
 
 **48-B** (Av34km)
-Con la Torre de Santa Catalina en frente mire, si es tan amable, a su derecha. Centre su atención al fondo de la plaza, su próximo objetivo es el famoso Miguelete que sobresale de la Catedral. Este esbelto mirador corresponde en su mapa al número 39 ¿Puede verlo?
+Con la Torre de Santa Catalina enfrente, mire, si es tan amable, a su derecha. Dirija su atención al fondo de la plaza: su próximo objetivo es el famoso Miguelete, que sobresale de la Catedral. Este esbelto mirador corresponde en su mapa al número 39. ¿Puede verlo?
 
 **49** (Av34km)
-Siga el trazado de su mapa que le indica de bordear la Catedral con la fachada a su izquierda. Dicho de otro modo, con la puerta barroca de la catedral enfrente, gire a su derecha y continúe hasta llegar a la puerta románica del templo. En su mapa corresponde al número 40.
+Siga el trazado de su mapa, que le indica bordear la Catedral con la fachada a su izquierda. Dicho de otro modo, con la puerta barroca de la Catedral enfrente, gire a su derecha y continúe hasta llegar a la puerta románica del templo. En su mapa corresponde al número 40.
 
 **49-B** (Av34km)
 Centre su atención de nuevo en la Catedral de Valencia, número 40 en su mapa.
@@ -382,25 +382,25 @@ Centre su atención de nuevo en la Catedral de Valencia, número 40 en su mapa.
 En su mapa corresponde al número 41.
 
 **51** (Av34km)
-Sitúese en el centro de la plaza que indica su mapa con el número 42, desde ahí puede verse parte de la cúpula de la Basílica de casi 19 metros de anchura y planta ovalada.
+Sitúese en el centro de la plaza que indica su mapa con el número 42. Desde ahí puede verse parte de la cúpula de la Basílica, de casi 19 metros de anchura y planta ovalada.
 
 **51-B** (Av34km)
 Su aventura continúa en este mismo punto, que corresponde en su mapa al número 42.
 
 **51-C** (Av1)
-Sitúese en el centro de la plaza que indica su mapa con el número 4, desde ahí puede verse parte de la cúpula de la Basílica de casi 19 metros de anchura y planta ovalada.
+Sitúese en el centro de la plaza que indica su mapa con el número 4. Desde ahí puede verse parte de la cúpula de la Basílica, de casi 19 metros de anchura y planta ovalada.
 
 **51-D** (Av34km)
 En su mapa corresponde al número 42.
 
 **52** (Av1)
-Continúe andando por la calle y si aún no ha caído en la tentación, fíjese en el edificio importante que emerge a su mano izquierda e indicado en su mapa con el número 2. Este edificio recibe el nombre de Les Corts Valencianes. Un edificio de estilo gótico tardío destinado hoy en día a actividades gubernamentales que fue en su día residencia de los Borjia durante su estancia en Valencia.
+Continúe andando por la calle y, si aún no ha caído en la tentación, fíjese en el importante edificio que emerge a su mano izquierda, indicado en su mapa con el número 2. Este edificio recibe el nombre de Les Corts Valencianes. Un edificio de estilo gótico tardío destinado hoy en día a actividades gubernamentales, que fue en su día residencia de los Borja durante su estancia en Valencia.
 
 **53** (Av34km)
 ¿Se encuentra usted en la Plaza del Tossal? ¿Sí? ¡Bien! En su mapa corresponde al número 49.
 
 **54** (Av1, Av4, Av34km)
-Si se encuentra en horas de visita, [img] le recomienda pulsar pausa, entrar a este ESPACIO y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente.
+Si se encuentra en horas de visita, [img] le recomienda pulsar pausa, entrar a este espacio y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente.
 
 **54-B** (sin usar)
 Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a este espacio para disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente.
@@ -421,7 +421,7 @@ Utilice los botones de pausa y continuar de la manera que prefiera para detener 
 En su mapa corresponde al número 43.
 
 **60** (Av34km)
-Admirando la puerta gótica de la Catedral, su próximo objetivo se alza en la parte opuesta de la plaza. Dese la vuelta y podrá observar frente a usted, un palacio construido en sillería que se desmarca del resto del paisaje urbano. No pause esta audioguía y diríjase, como indica su mapa, a su siguiente punto de interés. En su mapa corresponde al número 44.
+Mientras admira la puerta gótica de la Catedral, su próximo objetivo se alza en la parte opuesta de la plaza. Dese la vuelta y podrá observar, frente a usted, un palacio construido en sillería que se desmarca del resto del paisaje urbano. No pause esta audioguía y diríjase, como indica su mapa, a su siguiente punto de interés. En su mapa corresponde al número 44.
 
 **61** (sin usar)
 [img] le recomienda hacer una breve pausa y mirar a su alrededor.
@@ -469,16 +469,16 @@ En su mapa corresponde al número 56.
 Su próximo punto de interés en esta Aventura corresponde al número 57 en su mapa.
 
 **75** (Av34km)
-[img] le recomienda continuar a pie a partir de este punto. Observe su mapa que le incita a seguir el trazado de las murallas. Sitúese con la puerta principal del IVAM enfrente y gire a su derecha. Una concentración de tres puntos consecutivos, a su izquierda, le aguarda solamente a dos calles de distancia. En su mapa corresponden a los números 58, 59 y 60.
+[img] le recomienda continuar a pie a partir de este punto. Observe su mapa, que le incita a seguir el trazado de las murallas. Sitúese con la puerta principal del IVAM enfrente y gire a su derecha. Una concentración de tres puntos consecutivos, a su izquierda, le aguarda solamente a dos calles de distancia. En su mapa corresponden a los números 58, 59 y 60.
 
 **76** (Av34km)
-Vuelva al trazado original de las murallas y diríjase a su Izquierda. Unos metros más adelante, se alzan las famosas Torres de Quart, indicadas en su mapa con el número 61.
+Vuelva al trazado original de las murallas y diríjase a su izquierda. Unos metros más adelante, se alzan las famosas Torres de Quart, indicadas en su mapa con el número 61.
 
 **76-B** (Av34km)
 Su Aventura le lleva de regreso a las famosas Torres de Quart. En su mapa corresponden al número 61. Para ello, tome la misma senda diseñada para vehículos de movilidad personal y regrese siguiendo el trazado de la muralla hasta la puerta de acceso a la antigua ciudad.
 
 **77** (Av34km)
-Con las Torres de Quart a su espalda, cruce la avenida y tome la vía acondicionada que sale a su izquierda, hasta el siguiente punto de interés en esta Aventura. Pasadas varias calles, verá a su mano izquierda una zona ajardinada, que en su mapa está indicado con el número 62. ¡Recuerde respetar la normativa vial! Este carril acondicionado para vehículos de movilidad personal recorre el trazado de la antigua muralla de Valencia.
+Con las Torres de Quart a su espalda, cruce la avenida y tome la vía acondicionada que sale a su izquierda, hasta el siguiente punto de interés en esta Aventura. Pasadas varias calles, verá a su mano izquierda una zona ajardinada, que en su mapa está indicada con el número 62. ¡Recuerde respetar la normativa vial! Este carril acondicionado para vehículos de movilidad personal recorre el trazado de la antigua muralla de Valencia.
 
 **78** (Av34km)
 En su mapa corresponde al número 63.

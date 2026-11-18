@@ -1050,7 +1050,7 @@
 
 **Párrafos:** 48-B, 425, 426, 48, 694
 
-- **48-B:** Con la Torre de Santa Catalina en frente mire, si es tan amable, a su derecha. Centre su atención al fondo de la plaza, su próximo objetivo es el famoso Miguelete que sobresale de la Catedral. Este esbelto mirador corresponde en su mapa al número 39 ¿Puede verlo?
+- **48-B:** Con la Torre de Santa Catalina enfrente, mire, si es tan amable, a su derecha. Dirija su atención al fondo de la plaza: su próximo objetivo es el famoso Miguelete, que sobresale de la Catedral. Este esbelto mirador corresponde en su mapa al número 39. ¿Puede verlo?
 - **425:** Cuenta la tradición que la torre de Santa Catalina, es la novia del Miguelete: "Dos amantes que se miran eternamente, pero la timidez no les permite acercarse".
 - **426:** El Miguelete es un monumento visitable, de estilo gótico valenciano que toma su nombre de su campana principal, la cual desde 1539 hasta hoy en día sigue tocando las horas. Acérquese al monumento, tal como lo indica su mapa.
 - **48:** En su mapa corresponde al número 39.
@@ -1100,7 +1100,7 @@
 
 - **434:** La construcción de la Catedral tardó 500 años en ser finalizada y durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Su cara norte es su fachada más antigua.
 - **435:** Estos estilos se pueden ver con total claridad en sus tres puertas: la Barroca, la principal, que es la que tiene frente a usted. En la cara oeste se ubica el portal gótico que verá en el transcurso de esta Aventura y el lado este con su entrada de arte románico que será su próximo objetivo.
-- **49:** Siga el trazado de su mapa que le indica de bordear la Catedral con la fachada a su izquierda. Dicho de otro modo, con la puerta barroca de la catedral enfrente, gire a su derecha y continúe hasta llegar a la puerta románica del templo. En su mapa corresponde al número 40.
+- **49:** Siga el trazado de su mapa, que le indica bordear la Catedral con la fachada a su izquierda. Dicho de otro modo, con la puerta barroca de la Catedral enfrente, gire a su derecha y continúe hasta llegar a la puerta románica del templo. En su mapa corresponde al número 40.
 
 ---
 
@@ -1189,7 +1189,7 @@
 
 **Párrafos:** 51, 454, 455, 455-B, 456
 
-- **51:** Sitúese en el centro de la plaza que indica su mapa con el número 42, desde ahí puede verse parte de la cúpula de la Basílica de casi 19 metros de anchura y planta ovalada.
+- **51:** Sitúese en el centro de la plaza que indica su mapa con el número 42. Desde ahí puede verse parte de la cúpula de la Basílica, de casi 19 metros de anchura y planta ovalada.
 - **454:** En la parte opuesta a la Basílica, la ornamentación de una finca señorial revela que puede ser importante en esta búsqueda del tesoro.
 - **455:** Valencia es la ciudad española con mayor volumen de obras modernistas debido al importante crecimiento de la ciudad a finales del s. XIX, que supuso la construcción del ensanche y la destrucción de las murallas medievales en 1865. La aparición del Modernismo fue un movimiento de ruptura con los estilos que habían llegado hasta ese momento con la intención de encontrar uno más moderno, juvenil y funcional basado en el uso de nuevos materiales como el hierro, el vidrio y los azulejos derivados de la evolución industrial. Se caracterizó por una cierta exaltación de la huerta, las falleras, las naranjas y los pescadores, entre otros. Esto se demuestra en las obras llenas de mosaicos de colores, esculturas y decoraciones florales. Este movimiento fue impulsado por una nueva clase: la burguesía, que quería reivindicarse a través del arte. Huían de la tradición, de las construcciones robustas, buscaban el movimiento... y el detalle fundamental era la ornamentación y la naturaleza. En Valencia, además, se desarrolló una corriente con características propias, conocida como Modernismo Valenciano.
 - **455-B:** La fachada modernista del edificio tiene grabados con motivos florales y pilastras que imitan troncos. Se pueden apreciar diferentes balcones: unos de piedra y otros de hierro forjado.
@@ -1312,7 +1312,7 @@
 
 **Párrafos:** 60
 
-- **60:** Admirando la puerta gótica de la Catedral, su próximo objetivo se alza en la parte opuesta de la plaza. Dese la vuelta y podrá observar frente a usted, un palacio construido en sillería que se desmarca del resto del paisaje urbano. No pause esta audioguía y diríjase, como indica su mapa, a su siguiente punto de interés. En su mapa corresponde al número 44.
+- **60:** Mientras admira la puerta gótica de la Catedral, su próximo objetivo se alza en la parte opuesta de la plaza. Dese la vuelta y podrá observar, frente a usted, un palacio construido en sillería que se desmarca del resto del paisaje urbano. No pause esta audioguía y diríjase, como indica su mapa, a su siguiente punto de interés. En su mapa corresponde al número 44.
 
 ---
 
@@ -1719,7 +1719,7 @@
 
 **Párrafos:** 75
 
-- **75:** le recomienda continuar a pie a partir de este punto. Observe su mapa que le incita a seguir el trazado de las murallas. Sitúese con la puerta principal del IVAM enfrente y gire a su derecha. Una concentración de tres puntos consecutivos, a su izquierda, le aguarda solamente a dos calles de distancia. En su mapa corresponden a los números 58, 59 y 60.
+- **75:** le recomienda continuar a pie a partir de este punto. Observe su mapa, que le incita a seguir el trazado de las murallas. Sitúese con la puerta principal del IVAM enfrente y gire a su derecha. Una concentración de tres puntos consecutivos, a su izquierda, le aguarda solamente a dos calles de distancia. En su mapa corresponden a los números 58, 59 y 60.
 
 ---
 
@@ -1763,7 +1763,7 @@
 
 **Párrafos:** 76
 
-- **76:** Vuelva al trazado original de las murallas y diríjase a su Izquierda. Unos metros más adelante, se alzan las famosas Torres de Quart, indicadas en su mapa con el número 61.
+- **76:** Vuelva al trazado original de las murallas y diríjase a su izquierda. Unos metros más adelante, se alzan las famosas Torres de Quart, indicadas en su mapa con el número 61.
 
 ---
 
@@ -1797,7 +1797,7 @@
 **Párrafos:** 576, 77
 
 - **576:** Esta Aventura le lleva de vuelta al s. XV tiempos en los cuales Valencia destacó una vez más. En 1409 se creó una institución en la que poder tratar a enfermos psíquicos, el recinto de la actual Biblioteca Pública, su próximo objetivo, fue el primer hospital psiquiátrico de Europa.
-- **77:** Con las Torres de Quart a su espalda, cruce la avenida y tome la vía acondicionada que sale a su izquierda, hasta el siguiente punto de interés en esta Aventura. Pasadas varias calles, verá a su mano izquierda una zona ajardinada, que en su mapa está indicado con el número 62. ¡Recuerde respetar la normativa vial! Este carril acondicionado para vehículos de movilidad personal recorre el trazado de la antigua muralla de Valencia.
+- **77:** Con las Torres de Quart a su espalda, cruce la avenida y tome la vía acondicionada que sale a su izquierda, hasta el siguiente punto de interés en esta Aventura. Pasadas varias calles, verá a su mano izquierda una zona ajardinada, que en su mapa está indicada con el número 62. ¡Recuerde respetar la normativa vial! Este carril acondicionado para vehículos de movilidad personal recorre el trazado de la antigua muralla de Valencia.
 
 ---
 
@@ -2015,7 +2015,7 @@
 **Párrafos:** 713, 54
 
 - **713:** NaTuria es un espacio educativo y ambiental cuyo objetivo es acercar la naturaleza a la ciudadanía y fomentar hábitos sostenibles en la vida cotidiana mediante exposiciones, cursos, talleres y visitas guiadas centradas en sostenibilidad, reciclaje, biodiversidad y calidad de vida urbana; en su entorno cercano se encuentra una pequeña presa o azud que retiene agua del antiguo cauce del río y forma parte del proyecto paisajístico del parque, recreando un entorno acuático que evoca el antiguo Turia con vegetación de ribera, fauna asociada como aves y anfibios, y zonas de paseo y observación, donde además se sitúa el Molino del Tell, un antiguo molino harinero restaurado integrado en las actividades del propio NaTuria, en el que se explica su historia, la vida sostenible tradicional y la relación histórica de Valencia con el agua, de modo que este conjunto -la presa y el entorno acuático- funciona principalmente como un elemento educativo y simbólico que recuerda el vínculo de la ciudad con su río y promueve el aprendizaje sobre la gestión sostenible del agua.
-- **54:** Si se encuentra en horas de visita, le recomienda pulsar pausa, entrar a este ESPACIO y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente.
+- **54:** Si se encuentra en horas de visita, le recomienda pulsar pausa, entrar a este espacio y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente.
 
 ---
 

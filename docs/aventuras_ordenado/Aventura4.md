@@ -271,7 +271,7 @@
 **Párrafos:** 713, 54
 
 - **713:** NaTuria es un espacio educativo y ambiental cuyo objetivo es acercar la naturaleza a la ciudadanía y fomentar hábitos sostenibles en la vida cotidiana mediante exposiciones, cursos, talleres y visitas guiadas centradas en sostenibilidad, reciclaje, biodiversidad y calidad de vida urbana; en su entorno cercano se encuentra una pequeña presa o azud que retiene agua del antiguo cauce del río y forma parte del proyecto paisajístico del parque, recreando un entorno acuático que evoca el antiguo Turia con vegetación de ribera, fauna asociada como aves y anfibios, y zonas de paseo y observación, donde además se sitúa el Molino del Tell, un antiguo molino harinero restaurado integrado en las actividades del propio NaTuria, en el que se explica su historia, la vida sostenible tradicional y la relación histórica de Valencia con el agua, de modo que este conjunto -la presa y el entorno acuático- funciona principalmente como un elemento educativo y simbólico que recuerda el vínculo de la ciudad con su río y promueve el aprendizaje sobre la gestión sostenible del agua.
-- **54:** Si se encuentra en horas de visita, le recomienda pulsar pausa, entrar a este ESPACIO y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente.
+- **54:** Si se encuentra en horas de visita, le recomienda pulsar pausa, entrar a este espacio y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente.
 
 ---
 
