@@ -78,7 +78,7 @@
 **Párrafos:** 682-B, 462, 684, 683
 
 - **682-B:** Aproximadamente en la mitad de la longitud de la vía, a la derecha, se alza la Iglesia de San Lorenzo. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238. Tras la reconquista y posterior cambio de religión de la ciudad, Jaime Primero, estructuró el espacio urbano.
-- **462:** Para ello, concedió la propiedad de todas las mezquitas y cementerios musulmanes al arzobispado que, a su vez, cristianizó estos templos renombrándolos como Parroquias dedicadas a Santas y Santos de la nueva religión que se instauraría en estas tierras. En 1245, la Iglesia de San Lorenzo se eligió como una de las diez Parroquias fundacionales de la ciudad. El templo que podemos ver hoy data de 1684, aunque el campanario se construyó años después, en 1747. Desafortunadamente el terremoto de 1822 lo desplazó de su eje original ¿Puede verlo? El habitáculo superior aloja dos campanas: Santa Anna fabricada en 1718 y Domingo, de 1742. Remata el campanario un cupulino con una llamativa veleta donde podemos ver la imagen de San Lorenzo.
+- **462:** Para ello, concedió la propiedad de todas las mezquitas y cementerios musulmanes al arzobispado que, a su vez, cristianizó estos templos renombrándolos como parroquias dedicadas a santas y santos de la nueva religión que se instauraría en estas tierras. En 1245, la Iglesia de San Lorenzo se eligió como una de las diez parroquias fundacionales de la ciudad. El templo que podemos ver hoy data de 1684, aunque el campanario se construyó años después, en 1747. Desafortunadamente, el terremoto de 1822 lo desplazó de su eje original. ¿Puede verlo? El habitáculo superior aloja dos campanas: Santa Anna, fabricada en 1718, y Domingo, de 1742. Remata el campanario un cupulino con una llamativa veleta donde podemos ver la imagen de San Lorenzo.
 - **684:** Observe en la esquina superior un pequeño balcón-mirador cubierto por cúpula, que permite la vista a ambos lados de las calles donde se sitúan las portadas de la iglesia. Curioso ¿Verdad?
 - **683:** ¿Qué porta San Lorenzo en la mano? ¿Una Paloma, una cuchara o quizá es una Parrilla?
 
@@ -100,7 +100,7 @@
 
 **Párrafos:** 466, 467
 
-- **466:** La Plaza de la Virgen está rodeada por la Basílica, la Catedral y el Barrio de la Seu o Barrio de la Catedral. En la mitad norte de la plaza llama especialmente la atención una atractiva Fuente Monumental tallada en bronce. Conocida como la Fuente de Neptuno, es la representación alegórica del Río Turia.
+- **466:** La Plaza de la Virgen está rodeada por la Basílica, la Catedral y el Barrio de la Seu o Barrio de la Catedral. En la mitad norte de la plaza llama especialmente la atención una atractiva fuente monumental tallada en bronce. Conocida como la Fuente de Neptuno, es la representación alegórica del Río Turia.
 - **467:** Neptuno sujeta en su mano la cornucopia de la abundancia y está rodeado por figuras femeninas con tocado de labradoras valencianas que representan a las acequias principales que irrigan Valencia. ¿Con qué mano sujeta Neptuno la cornucopia?
 
 ---
@@ -111,8 +111,8 @@
 
 **Párrafos:** 477-B, 479, 141, 468
 
-- **477-B:** Al fondo, destaca la Puerta Gótica de Catedral, la segunda en ser construida.
-- **479:** En su pórtico se celebra, cada jueves, el Tribunal de las Aguas; un juicio rápido y de forma oral que se encarga de solucionar los conflictos derivados del uso y aprovechamiento del agua de riego entre los agricultores. El origen de este tribunal, aunque desconocido, se cree que ya existía un antecedente de época romana, pero su función tal y como se conoce hoy en día se produjo hace más de un milenio durante el reinado árabe.
+- **477-B:** Al fondo, destaca la puerta gótica de la Catedral, la segunda en ser construida.
+- **479:** En su pórtico se celebra, cada jueves, el Tribunal de las Aguas: un juicio rápido y de forma oral que se encarga de solucionar los conflictos derivados del uso y aprovechamiento del agua de riego entre los agricultores. Aunque el origen de este tribunal es desconocido, se cree que ya existía un antecedente de época romana; pero su función, tal y como se conoce hoy en día, surgió hace más de un milenio, durante el reinado árabe.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
 - **468:** ¿Cuántas figuras rodean la fuente?
 
@@ -183,7 +183,7 @@
 - **447:** En el edificio que queda enfrente de la Catedral se alza una imponente puerta negra de bronce en altorrelieve con unas pequeñas ventanillas enrejadas a través de las cuales puede contemplar el interior de la Basílica de Valencia.
 - **11-B:** En su mapa corresponde al número 7.
 - **451:** La Basílica de Valencia acoge, en su interior, la imagen de nuestra Patrona, la Madre de todos los valencianos: la Virgen de los Desamparados, conocida cariñosamente en Valencia como la Xeperudeta, que quiere decir «jorobadita» en el idioma valenciano. La Virgen toma este nombre debido a su ligera inclinación hacia delante, lo cual es interpretado como signo de desgaste físico por el esfuerzo y constancia del apoyo y ayuda de los miles de plegarias recibidas por los valencianos. Las plegarias comenzaron a consecuencia de la epidemia de la peste que en 1647 causó cerca de 18.000 víctimas. La devoción, cada vez más ferviente del pueblo valenciano por la Virgen, creó la necesidad de edificar un espacio adecuado para que su imagen pudiera estar expuesta para el pueblo en condiciones adecuadas a tal devoción.
-- **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los Frescos del Famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la virgen. Reza la tradición de pedir un deseo que no sea para si mismo. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
+- **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los frescos del famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la Virgen. Según la tradición, hay que pedir un deseo para otra persona. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
 
@@ -195,7 +195,7 @@
 
 - **51-C:** Sitúese en el centro de la plaza que indica su mapa con el número 4. Desde ahí puede verse parte de la cúpula de la Basílica, de casi 19 metros de anchura y planta ovalada.
 - **454:** En la parte opuesta a la Basílica, la ornamentación de una finca señorial revela que puede ser importante en esta búsqueda del tesoro.
-- **455:** Valencia es la ciudad española con mayor volumen de obras modernistas debido al importante crecimiento de la ciudad a finales del s. XIX, que supuso la construcción del ensanche y la destrucción de las murallas medievales en 1865. La aparición del Modernismo fue un movimiento de ruptura con los estilos que habían llegado hasta ese momento con la intención de encontrar uno más moderno, juvenil y funcional basado en el uso de nuevos materiales como el hierro, el vidrio y los azulejos derivados de la evolución industrial. Se caracterizó por una cierta exaltación de la huerta, las falleras, las naranjas y los pescadores, entre otros. Esto se demuestra en las obras llenas de mosaicos de colores, esculturas y decoraciones florales. Este movimiento fue impulsado por una nueva clase: la burguesía, que quería reivindicarse a través del arte. Huían de la tradición, de las construcciones robustas, buscaban el movimiento... y el detalle fundamental era la ornamentación y la naturaleza. En Valencia, además, se desarrolló una corriente con características propias, conocida como Modernismo Valenciano.
+- **455:** Valencia es la ciudad española con mayor volumen de obras modernistas debido al importante crecimiento de la ciudad a finales del s. XIX, que supuso la construcción del ensanche y la destrucción de las murallas medievales en 1865. El Modernismo fue un movimiento de ruptura con los estilos que habían llegado hasta ese momento con la intención de encontrar uno más moderno, juvenil y funcional basado en el uso de nuevos materiales como el hierro, el vidrio y los azulejos derivados de la evolución industrial. Se caracterizó por una cierta exaltación de la huerta, las falleras, las naranjas y los pescadores, entre otros. Esto se demuestra en las obras llenas de mosaicos de colores, esculturas y decoraciones florales. Este movimiento fue impulsado por una nueva clase: la burguesía, que quería reivindicarse a través del arte. Huían de la tradición, de las construcciones robustas, buscaban el movimiento... y el detalle fundamental era la ornamentación y la naturaleza. En Valencia, además, se desarrolló una corriente con características propias, conocida como Modernismo valenciano.
 - **455-B:** La fachada modernista del edificio tiene grabados con motivos florales y pilastras que imitan troncos. Se pueden apreciar diferentes balcones: unos de piedra y otros de hierro forjado.
 - **148:** le proporcionará información detallada sobre esta área en su Aventura número 3.
 - **456:** ¿En qué año se edificó esta finca? ¡Pista! Mire en la parte superior de la fachada.
@@ -208,7 +208,7 @@
 
 **Párrafos:** 457, 10-B
 
-- **457:** Una elevación artificial, a mano izquierda de esta finca, invita a continuar en busca del tesoro. ¡Vamos arriba! Este es un punto perfecto, para tomar fotos panorámicas de estos monumentos declarados de interés histórico artístico.
+- **457:** Una elevación artificial, a mano izquierda de esta finca, invita a continuar en busca del tesoro. ¡Vamos arriba! Este es un punto perfecto para tomar fotos panorámicas de estos monumentos declarados de interés histórico-artístico.
 - **10-B:** En su mapa corresponde al número 6.
 
 ---
@@ -219,7 +219,7 @@
 
 **Párrafos:** 458
 
-- **458:** ¡En las inmediaciones se ha abierto un portal del tiempo! ¿Qué se puede ver a través? ¿Una Plaza de Toros, unos Baños Romanos o quizá una Estación de Metro?
+- **458:** ¡En las inmediaciones se ha abierto un portal del tiempo! ¿Qué se puede ver a través? ¿Una Plaza de Toros, unos baños romanos o quizá una estación de metro?
 
 ---
 
@@ -229,9 +229,9 @@
 
 **Párrafos:** 459, 460, 461
 
-- **459:** ¡Exacto! Unos baños romanos ¿Su misión? encontrar la camilla donde se hacían los masajes. ¡Es verdad, sigue en pie!
-- **460:** En el s. XIII, después de la reconquista cristiana sobre esta misma estructura, se levantó el edificio de la Almoina, que dio nombre al lugar. Almoina (que en valenciano significa limosna) era una institución medieval de carácter benéfico que repartía comida entre los más desfavorecidos.
-- **461:** Como puede comprobar, la estructura arquitectónica que envuelve la plaza permite un contacto visual directo con el interior del museo mientras que los espacios exteriores favorecen el diálogo en un entorno en el cual los vestigios del pasado son los verdaderos protagonistas. En este punto se encuentra uno de los mejores centros arqueológicos de Europa y se contemplan ruinas que remontan a la fundación de la ciudad en el año 138 antes de cristo. Esta plaza está considerada como la más antigua de la ciudad. En el pasado, en este mismo lugar, se ubicaba la plaza mayor romana que estaba próxima al foro. Es decir, la zona central de la antigua ciudad de Valentia. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este espacio para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
+- **459:** ¡Exacto! Unos baños romanos. ¿Su misión? Encontrar la camilla donde se hacían los masajes. ¡Es verdad, sigue en pie!
+- **460:** En el s. XIII, después de la reconquista cristiana, sobre esta misma estructura se levantó el edificio de la Almoina, que dio nombre al lugar. Almoina (que en valenciano significa limosna) era una institución medieval de carácter benéfico que repartía comida entre los más desfavorecidos.
+- **461:** Como puede comprobar, la estructura arquitectónica que envuelve la plaza permite un contacto visual directo con el interior del museo mientras que los espacios exteriores favorecen el diálogo en un entorno en el cual los vestigios del pasado son los verdaderos protagonistas. En este punto se encuentra uno de los mejores centros arqueológicos de Europa y se contemplan ruinas que se remontan a la fundación de la ciudad en el año 138 antes de Cristo. Esta plaza está considerada como la más antigua de la ciudad. En el pasado, en este mismo lugar, se ubicaba la plaza mayor romana que estaba próxima al foro. Es decir, la zona central de la antigua ciudad de Valentia. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este espacio para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 
 ---
 
@@ -242,7 +242,7 @@
 **Párrafos:** 8-C, 464
 
 - **8-C:** Alzando la vista, contemplará la cara norte de la Catedral de Valencia. En su mapa corresponde al número 5.
-- **464:** En el centro del monumento sobresale el Cimborrio de estilo gótico. Desde el s. XV se eleva a una altura de 40 metros dejando paso a la luz natural e iluminando la catedral. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, Octogonal o Cuadrangular?
+- **464:** En el centro del monumento sobresale el Cimborrio de estilo gótico. Desde el s. XV se eleva a una altura de 40 metros dejando paso a la luz natural e iluminando la Catedral. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
 
 ---
 
@@ -713,7 +713,7 @@
 
 - **33-B:** Continúe hasta el final de la calle, en donde cruza la Calle Caballeros, que corresponde en su mapa al número 22. Una vez allí, gire a mano derecha y verá el emblemático edificio del Palacio de la Generalitat, que en su mapa refleja el número 23.
 - **486:** La conocida Calle Caballeros corresponde al eje este-oeste que recorría la antigua ciudad romana, llamada, en aquellos tiempos, la vía Decumanus Maximus. El Conjunto Monumental de la Catedral, la construcción del Palacio de la Generalitat y la cercanía a la Iglesia de San Nicolás, incentivaron el asentamiento de las familias nobles a lo largo de esta conocida calle. Debido a este hecho, el valor histórico y artístico de la Calle Caballeros se basa en ser el punto de concentración del poder de la ciudad. En ella, se ubican numerosos palacetes donde vivían gran parte de la nobleza Valenciana. La Calle Caballeros mantiene su nombre desde 1412. Mantener el mismo nombre durante tanto tiempo es toda una hazaña para una calle de cualquier ciudad.
-- **480-B:** Diríjase al emblemático Palacio de la generalitat que en su mapa corresponde al número 23 y es la última parada en esta aventura.
+- **480-B:** Diríjase al emblemático Palacio de la Generalitat, que en su mapa corresponde al número 23 y es la última parada en esta aventura.
 
 ---
 
@@ -723,7 +723,7 @@
 
 **Párrafos:** 481-B, 482-B
 
-- **481-B:** Gozando de numerosas restauraciones y ampliaciones, en las que intervinieron los principales maestros valencianos de su tiempo, el antiguo ayuntamiento de la ciudad, es de estilo gótico valenciano con intervenciones renacentistas. El Palacio de la Generalitat Valenciana, situado en el Barrio de la Seu o Barrio de la Catedral, inició su construcción en 1421 y se amplió en el s. XVI con una gran torre. Los canteros se encargarían del trabajo usando piedra negra de Alcublas, mármol blanco de la Valldigna y piedra de Ribarroja, localidades cercanas a Valencia.
+- **481-B:** Gozando de numerosas restauraciones y ampliaciones, en las que intervinieron los principales maestros valencianos de su tiempo, el antiguo ayuntamiento de la ciudad es de estilo gótico valenciano con intervenciones renacentistas. El Palacio de la Generalitat Valenciana, situado en el Barrio de la Seu o Barrio de la Catedral, inició su construcción en 1421 y se amplió en el s. XVI con una gran torre. Los canteros se encargarían del trabajo usando piedra negra de Alcublas, mármol blanco de la Valldigna y piedra de Ribarroja, localidades cercanas a Valencia.
 - **482-B:** Actualmente, alberga la sede del Gobierno de la Comunidad Valenciana.
 
 ---

@@ -1167,7 +1167,7 @@
 - **446:** Unos pasos más adelante, a mano derecha, otra capilla cerrada con rejas alberga la estatua de San Vicente Ferrer, patrón de la Comunidad Valenciana.
 - **447:** En el edificio que queda enfrente de la Catedral se alza una imponente puerta negra de bronce en altorrelieve con unas pequeñas ventanillas enrejadas a través de las cuales puede contemplar el interior de la Basílica de Valencia.
 - **50:** En su mapa corresponde al número 41.
-- **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los Frescos del Famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la virgen. Reza la tradición de pedir un deseo que no sea para si mismo. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
+- **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los frescos del famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la Virgen. Según la tradición, hay que pedir un deseo para otra persona. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
 - **51-B:** Su aventura continúa en este mismo punto, que corresponde en su mapa al número 42.
 
 ---
@@ -1191,7 +1191,7 @@
 
 - **51:** Sitúese en el centro de la plaza que indica su mapa con el número 42. Desde ahí puede verse parte de la cúpula de la Basílica, de casi 19 metros de anchura y planta ovalada.
 - **454:** En la parte opuesta a la Basílica, la ornamentación de una finca señorial revela que puede ser importante en esta búsqueda del tesoro.
-- **455:** Valencia es la ciudad española con mayor volumen de obras modernistas debido al importante crecimiento de la ciudad a finales del s. XIX, que supuso la construcción del ensanche y la destrucción de las murallas medievales en 1865. La aparición del Modernismo fue un movimiento de ruptura con los estilos que habían llegado hasta ese momento con la intención de encontrar uno más moderno, juvenil y funcional basado en el uso de nuevos materiales como el hierro, el vidrio y los azulejos derivados de la evolución industrial. Se caracterizó por una cierta exaltación de la huerta, las falleras, las naranjas y los pescadores, entre otros. Esto se demuestra en las obras llenas de mosaicos de colores, esculturas y decoraciones florales. Este movimiento fue impulsado por una nueva clase: la burguesía, que quería reivindicarse a través del arte. Huían de la tradición, de las construcciones robustas, buscaban el movimiento... y el detalle fundamental era la ornamentación y la naturaleza. En Valencia, además, se desarrolló una corriente con características propias, conocida como Modernismo Valenciano.
+- **455:** Valencia es la ciudad española con mayor volumen de obras modernistas debido al importante crecimiento de la ciudad a finales del s. XIX, que supuso la construcción del ensanche y la destrucción de las murallas medievales en 1865. El Modernismo fue un movimiento de ruptura con los estilos que habían llegado hasta ese momento con la intención de encontrar uno más moderno, juvenil y funcional basado en el uso de nuevos materiales como el hierro, el vidrio y los azulejos derivados de la evolución industrial. Se caracterizó por una cierta exaltación de la huerta, las falleras, las naranjas y los pescadores, entre otros. Esto se demuestra en las obras llenas de mosaicos de colores, esculturas y decoraciones florales. Este movimiento fue impulsado por una nueva clase: la burguesía, que quería reivindicarse a través del arte. Huían de la tradición, de las construcciones robustas, buscaban el movimiento... y el detalle fundamental era la ornamentación y la naturaleza. En Valencia, además, se desarrolló una corriente con características propias, conocida como Modernismo valenciano.
 - **455-B:** La fachada modernista del edificio tiene grabados con motivos florales y pilastras que imitan troncos. Se pueden apreciar diferentes balcones: unos de piedra y otros de hierro forjado.
 - **456:** ¿En qué año se edificó esta finca? ¡Pista! Mire en la parte superior de la fachada.
 
@@ -1203,8 +1203,8 @@
 
 **Párrafos:** 455-C, 455-D
 
-- **455-C:** En la parte inferior se encuentra la Capilla de San Valero, aquí se encontraba la cárcel donde estuvo preso el obispo Valero antes de ser desterrado en el s. IV después de Cristo. Construida inicialmente en 1719 y reconstruida completamente en 1907, se abre al exterior a través de una puerta adintelada de estilo barroco con pilastras toscanas. En el dintel de la puerta se puede ver un óculo, un poco por encima de la imagen del obispo.
-- **455-D:** Mirando la imagen de san Valero, ¿Qué artefacto podría decirnos que estuvo preso? ¿Las cadenas, el libro o quizás su cara triste?
+- **455-C:** En la parte inferior se encuentra la Capilla de San Valero; aquí se encontraba la cárcel donde estuvo preso el obispo Valero antes de ser desterrado en el s. IV después de Cristo. Construida inicialmente en 1719 y reconstruida completamente en 1907, se abre al exterior a través de una puerta adintelada de estilo barroco con pilastras toscanas. En el dintel de la puerta se puede ver un óculo, un poco por encima de la imagen del obispo.
+- **455-D:** Mirando la imagen de San Valero, ¿qué artefacto podría decirnos que estuvo preso? ¿Las cadenas, el libro o quizás su cara triste?
 
 ---
 
@@ -1214,7 +1214,7 @@
 
 **Párrafos:** 457, 51-D
 
-- **457:** Una elevación artificial, a mano izquierda de esta finca, invita a continuar en busca del tesoro. ¡Vamos arriba! Este es un punto perfecto, para tomar fotos panorámicas de estos monumentos declarados de interés histórico artístico.
+- **457:** Una elevación artificial, a mano izquierda de esta finca, invita a continuar en busca del tesoro. ¡Vamos arriba! Este es un punto perfecto para tomar fotos panorámicas de estos monumentos declarados de interés histórico-artístico.
 - **51-D:** En su mapa corresponde al número 42.
 
 ---
@@ -1225,7 +1225,7 @@
 
 **Párrafos:** 458
 
-- **458:** ¡En las inmediaciones se ha abierto un portal del tiempo! ¿Qué se puede ver a través? ¿Una Plaza de Toros, unos Baños Romanos o quizá una Estación de Metro?
+- **458:** ¡En las inmediaciones se ha abierto un portal del tiempo! ¿Qué se puede ver a través? ¿Una Plaza de Toros, unos baños romanos o quizá una estación de metro?
 
 ---
 
@@ -1235,9 +1235,9 @@
 
 **Párrafos:** 459, 460, 461
 
-- **459:** ¡Exacto! Unos baños romanos ¿Su misión? encontrar la camilla donde se hacían los masajes. ¡Es verdad, sigue en pie!
-- **460:** En el s. XIII, después de la reconquista cristiana sobre esta misma estructura, se levantó el edificio de la Almoina, que dio nombre al lugar. Almoina (que en valenciano significa limosna) era una institución medieval de carácter benéfico que repartía comida entre los más desfavorecidos.
-- **461:** Como puede comprobar, la estructura arquitectónica que envuelve la plaza permite un contacto visual directo con el interior del museo mientras que los espacios exteriores favorecen el diálogo en un entorno en el cual los vestigios del pasado son los verdaderos protagonistas. En este punto se encuentra uno de los mejores centros arqueológicos de Europa y se contemplan ruinas que remontan a la fundación de la ciudad en el año 138 antes de cristo. Esta plaza está considerada como la más antigua de la ciudad. En el pasado, en este mismo lugar, se ubicaba la plaza mayor romana que estaba próxima al foro. Es decir, la zona central de la antigua ciudad de Valentia. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este espacio para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
+- **459:** ¡Exacto! Unos baños romanos. ¿Su misión? Encontrar la camilla donde se hacían los masajes. ¡Es verdad, sigue en pie!
+- **460:** En el s. XIII, después de la reconquista cristiana, sobre esta misma estructura se levantó el edificio de la Almoina, que dio nombre al lugar. Almoina (que en valenciano significa limosna) era una institución medieval de carácter benéfico que repartía comida entre los más desfavorecidos.
+- **461:** Como puede comprobar, la estructura arquitectónica que envuelve la plaza permite un contacto visual directo con el interior del museo mientras que los espacios exteriores favorecen el diálogo en un entorno en el cual los vestigios del pasado son los verdaderos protagonistas. En este punto se encuentra uno de los mejores centros arqueológicos de Europa y se contemplan ruinas que se remontan a la fundación de la ciudad en el año 138 antes de Cristo. Esta plaza está considerada como la más antigua de la ciudad. En el pasado, en este mismo lugar, se ubicaba la plaza mayor romana que estaba próxima al foro. Es decir, la zona central de la antigua ciudad de Valentia. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este espacio para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 
 ---
 
@@ -1248,7 +1248,7 @@
 **Párrafos:** 49-B, 464
 
 - **49-B:** Centre su atención de nuevo en la Catedral de Valencia, número 40 en su mapa.
-- **464:** En el centro del monumento sobresale el Cimborrio de estilo gótico. Desde el s. XV se eleva a una altura de 40 metros dejando paso a la luz natural e iluminando la catedral. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, Octogonal o Cuadrangular?
+- **464:** En el centro del monumento sobresale el Cimborrio de estilo gótico. Desde el s. XV se eleva a una altura de 40 metros dejando paso a la luz natural e iluminando la Catedral. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
 
 ---
 
@@ -1280,7 +1280,7 @@
 
 **Párrafos:** 466, 467
 
-- **466:** La Plaza de la Virgen está rodeada por la Basílica, la Catedral y el Barrio de la Seu o Barrio de la Catedral. En la mitad norte de la plaza llama especialmente la atención una atractiva Fuente Monumental tallada en bronce. Conocida como la Fuente de Neptuno, es la representación alegórica del Río Turia.
+- **466:** La Plaza de la Virgen está rodeada por la Basílica, la Catedral y el Barrio de la Seu o Barrio de la Catedral. En la mitad norte de la plaza llama especialmente la atención una atractiva fuente monumental tallada en bronce. Conocida como la Fuente de Neptuno, es la representación alegórica del Río Turia.
 - **467:** Neptuno sujeta en su mano la cornucopia de la abundancia y está rodeado por figuras femeninas con tocado de labradoras valencianas que representan a las acequias principales que irrigan Valencia. ¿Con qué mano sujeta Neptuno la cornucopia?
 
 ---
@@ -1291,18 +1291,18 @@
 
 **Párrafos:** 469, 470, 471, 472, 473, 474, 476, 355, 477, 478, 479, 478
 
-- **469:** La plaza que se abre ante usted, es uno de los escenarios más queridos para los valencianos, sobre todo durante nuestras fiestas populares, las Fallas.
+- **469:** La plaza que se abre ante usted es uno de los escenarios más queridos para los valencianos, sobre todo durante nuestras fiestas populares, las Fallas.
 - **470:** Cada 1 de marzo la ciudad se tiñe del color de las flores y de la pólvora para recibir a la primavera y a más de un millón de visitantes.
 - **471:** Las Fallas se viven en la calle por el buen tiempo que suele hacer y porque la ciudad se vuelve peatonal. Las calles abarrotadas, la contemplación del monumento fallero y las paradas para refrescarse son varias de las razones por las que Valencia en Fallas es una fiesta incomparable.
-- **472:** En Fallas todo es fiesta: el estruendo de la mascletà, los casales, los pasacalles y las bandas de música recorren los más de 700 monumentos falleros. El día 15 de marzo empieza la Plantà o ensamblamiento del monumento, algunos alcanzando los 25 metros de altura. Los monumentos falleros realizados en materiales combustibles como madera, cartón, papel o telas se queman tras unos días de exposición en las calles, dando con este acto la bienvenida a la época primaveral.
-- **473:** Precisamente, en el centro de esta plaza se alza, cada año, una estructura de madera que sirve de soporte para "tejer" con flores multicolores el manto de la Patrona de Valencia. La ofrenda de flores a la "Mare de Deu dels Desamparats" tiene sus inicios dentro de la Basílica desde que en 1941 unas hortelanas ofrecieron unos ramos de flores a la Virgen.
-- **474:** Pero en tan solo 8 años, la Ofrenda obligó a los organizadores a realizarla en el exterior de la Basílica. Tal era la devoción que en la fachada del templo se construyeron unos bastidores para depositar los ramos de flores. Años después se incorporan a las Ofrendas los niños y las bandas de música en los pasacalles. Tiempo después se acuerda que, en la Ofrenda, solo se podrá desfilar con trajes regionales y se organizan nuevos itinerarios ya que, en 1964, el desfile se triplicó llegando a reunir más de veinte mil personas. Actualmente la Ofrenda de las flores se inicia el día 17 hasta la madrugada del 19 de marzo llegando a superar los ciento treinta mil Falleras y Falleros dejando la Plaza de la Virgen repleta de flores.
-- **476:** Dirija su atención, desde afuera, ligeramente a la derecha de la basílica.
+- **472:** En Fallas todo es fiesta: el estruendo de la mascletà, los casales, los pasacalles y las bandas de música recorren los más de 700 monumentos falleros. El día 15 de marzo empieza la Plantà o ensamblaje del monumento, y algunos alcanzan los 25 metros de altura. Los monumentos falleros realizados en materiales combustibles como madera, cartón, papel o telas se queman tras unos días de exposición en las calles, dando con este acto la bienvenida a la época primaveral.
+- **473:** Precisamente, en el centro de esta plaza se alza, cada año, una estructura de madera que sirve de soporte para «tejer» con flores multicolores el manto de la Patrona de Valencia. La ofrenda de flores a la «Mare de Déu dels Desamparats» tiene sus inicios dentro de la Basílica desde que en 1941 unas hortelanas ofrecieron unos ramos de flores a la Virgen.
+- **474:** Pero en tan solo 8 años, la Ofrenda obligó a los organizadores a realizarla en el exterior de la Basílica. Tal era la devoción que en la fachada del templo se construyeron unos bastidores para depositar los ramos de flores. Años después se incorporan a las Ofrendas los niños y las bandas de música en los pasacalles. Tiempo después se acuerda que, en la Ofrenda, solo se podrá desfilar con trajes regionales y se organizan nuevos itinerarios, ya que, en 1964, el desfile se triplicó y llegó a reunir más de veinte mil personas. Actualmente, la Ofrenda de las flores se celebra desde el día 17 hasta la madrugada del 19 de marzo, llega a superar las ciento treinta mil falleras y falleros, y deja la Plaza de la Virgen repleta de flores.
+- **476:** Dirija su atención, desde afuera, ligeramente a la derecha de la Basílica.
 - **355:** Admire la Catedral de arriba abajo y podrá contemplar tres galerías superpuestas formadas por vanos con arcos de medio punto. Realizadas en 1566 en estilo renacentista, se trata de una tribuna-mirador conocida como «Obra Nueva», destinada a la contemplación de procesiones y actos públicos desde la propia Catedral.
-- **477:** Al fondo, destaca la Puerta Gótica de la Catedral, la segunda en ser construida. Llamada la puerta de los apóstoles por las doce figuras esculpidas en su portada, fue edificada en el s. XIV y está formada por dos cuerpos superpuestos. En el cuerpo inferior, se puede distinguir la portada que destaca del muro con arcos apuntados, propios del estilo gótico y tres arquivoltas con esculturas talladas con ángeles y santos. En el tímpano de la puerta, se puede ver la escultura de Santa María con el niño en brazos. A ambos lados de la virgen se distinguen ángeles tocando instrumentos musicales. No pause esta audioguía y acérquese, si es tan amable, al pórtico.
-- **478:** En el cuerpo superior resalta notablemente el rosetón en piedra que toma la forma del sello de Salomón. Con un diámetro de 6 metros y medio, cumple la función de iluminación de la catedral. El Rosetón, que se puede ver hoy en día, no es el original de 1462, dado que tuvo que ser reemplazado por el deterioro del mismo en 1957.
-- **479:** En su pórtico se celebra, cada jueves, el Tribunal de las Aguas; un juicio rápido y de forma oral que se encarga de solucionar los conflictos derivados del uso y aprovechamiento del agua de riego entre los agricultores. El origen de este tribunal, aunque desconocido, se cree que ya existía un antecedente de época romana, pero su función tal y como se conoce hoy en día se produjo hace más de un milenio durante el reinado árabe.
-- **478:** En el cuerpo superior resalta notablemente el rosetón en piedra que toma la forma del sello de Salomón. Con un diámetro de 6 metros y medio, cumple la función de iluminación de la catedral. El Rosetón, que se puede ver hoy en día, no es el original de 1462, dado que tuvo que ser reemplazado por el deterioro del mismo en 1957.
+- **477:** Al fondo, destaca la puerta gótica de la Catedral, la segunda en ser construida. Llamada Puerta de los Apóstoles por las doce figuras esculpidas en su portada, fue edificada en el s. XIV y está formada por dos cuerpos superpuestos. En el cuerpo inferior, se puede distinguir la portada que destaca del muro con arcos apuntados, propios del estilo gótico, y tres arquivoltas con esculturas talladas con ángeles y santos. En el tímpano de la puerta, se puede ver la escultura de Santa María con el Niño en brazos. A ambos lados de la Virgen se distinguen ángeles tocando instrumentos musicales. No pause esta audioguía y acérquese, si es tan amable, al pórtico.
+- **478:** En el cuerpo superior resalta notablemente el rosetón en piedra que toma la forma del sello de Salomón. Con un diámetro de 6 metros y medio, cumple la función de iluminación de la Catedral. El rosetón que se puede ver hoy en día no es el original de 1462, dado que tuvo que ser reemplazado en 1957 por su deterioro.
+- **479:** En su pórtico se celebra, cada jueves, el Tribunal de las Aguas: un juicio rápido y de forma oral que se encarga de solucionar los conflictos derivados del uso y aprovechamiento del agua de riego entre los agricultores. Aunque el origen de este tribunal es desconocido, se cree que ya existía un antecedente de época romana; pero su función, tal y como se conoce hoy en día, surgió hace más de un milenio, durante el reinado árabe.
+- **478:** En el cuerpo superior resalta notablemente el rosetón en piedra que toma la forma del sello de Salomón. Con un diámetro de 6 metros y medio, cumple la función de iluminación de la Catedral. El rosetón que se puede ver hoy en día no es el original de 1462, dado que tuvo que ser reemplazado en 1957 por su deterioro.
 
 ---
 
@@ -1322,10 +1322,10 @@
 
 **Párrafos:** 481, 482, 482-B, 483
 
-- **481:** El Palacio de la Generalitat Valenciana está situado en el Barrio de la Seu o Barrio de la Catedral e inició su construcción en 1421. Gozando de numerosas restauraciones y ampliaciones, en las que intervinieron los principales maestros valencianos de su tiempo, el antiguo ayuntamiento de la ciudad, es de estilo gótico valenciano con intervenciones renacentistas.
-- **482:** El edificio se amplió en el s. XVI con una segunda gran torre de dimensiones parecidas a la primera. Para construirla, los canteros utilizaron piedra negra de Alcublas, mármol blanco de la Valldigna y piedra de Ribarroja, estas son localidades cercanas a Valencia.
+- **481:** El Palacio de la Generalitat Valenciana está situado en el Barrio de la Seu o Barrio de la Catedral e inició su construcción en 1421. Gozando de numerosas restauraciones y ampliaciones, en las que intervinieron los principales maestros valencianos de su tiempo, el antiguo ayuntamiento de la ciudad es de estilo gótico valenciano con intervenciones renacentistas.
+- **482:** El edificio se amplió en el s. XVI con una segunda gran torre de dimensiones parecidas a la primera. Para construirla, los canteros utilizaron piedra negra de Alcublas, mármol blanco de la Valldigna y piedra de Ribarroja, localidades cercanas a Valencia.
 - **482-B:** Actualmente, alberga la sede del Gobierno de la Comunidad Valenciana.
-- **483:** ¿Cuál de las dos torres creen que es la más nueva, la de la plaza o ésta que tiene delante ahora?
+- **483:** ¿Cuál de las dos torres cree que es la más nueva, la de la plaza o esta que tiene delante ahora?
 
 ---
 
@@ -2577,7 +2577,7 @@
 
 **Párrafos:** 453, 98
 
-- **453:** ¡Bravo! ¡Ya casi ha finalizado su aventura!! Mire el mapa con Cautela, la disposición de la calzada le obliga a seguir una vía única para luego girar a mano derecha, y así obtener una magnífica vista de la Catedral de Valencia. De camino a la Puerta Románica, a su izquierda se ubica el Palacio Arzobispal.
+- **453:** ¡Bravo! ¡Ya casi ha finalizado su aventura! Mire el mapa con cautela: la disposición de la calzada le obliga a seguir una vía única para luego girar a mano derecha, y así obtener una magnífica vista de la Catedral de Valencia. De camino a la puerta románica, a su izquierda se ubica el Palacio Arzobispal.
 - **98:** En su mapa corresponde al número 84.
 
 ---
@@ -2661,7 +2661,7 @@
 **Párrafos:** 682, 462, 684, 683
 
 - **682:** Aproximadamente en la mitad de la longitud de la vía, a la izquierda, se alza la Iglesia de San Lorenzo, número 88 en su mapa. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238. Igual que la Iglesia de Santa Catalina, mencionada en esta Aventura. Recuerde que, tras la reconquista y posterior cambio de religión de la ciudad, Jaime Primero, estructuró el espacio urbano.
-- **462:** Para ello, concedió la propiedad de todas las mezquitas y cementerios musulmanes al arzobispado que, a su vez, cristianizó estos templos renombrándolos como Parroquias dedicadas a Santas y Santos de la nueva religión que se instauraría en estas tierras. En 1245, la Iglesia de San Lorenzo se eligió como una de las diez Parroquias fundacionales de la ciudad. El templo que podemos ver hoy data de 1684, aunque el campanario se construyó años después, en 1747. Desafortunadamente el terremoto de 1822 lo desplazó de su eje original ¿Puede verlo? El habitáculo superior aloja dos campanas: Santa Anna fabricada en 1718 y Domingo, de 1742. Remata el campanario un cupulino con una llamativa veleta donde podemos ver la imagen de San Lorenzo.
+- **462:** Para ello, concedió la propiedad de todas las mezquitas y cementerios musulmanes al arzobispado que, a su vez, cristianizó estos templos renombrándolos como parroquias dedicadas a santas y santos de la nueva religión que se instauraría en estas tierras. En 1245, la Iglesia de San Lorenzo se eligió como una de las diez parroquias fundacionales de la ciudad. El templo que podemos ver hoy data de 1684, aunque el campanario se construyó años después, en 1747. Desafortunadamente, el terremoto de 1822 lo desplazó de su eje original. ¿Puede verlo? El habitáculo superior aloja dos campanas: Santa Anna, fabricada en 1718, y Domingo, de 1742. Remata el campanario un cupulino con una llamativa veleta donde podemos ver la imagen de San Lorenzo.
 - **684:** Observe en la esquina superior un pequeño balcón-mirador cubierto por cúpula, que permite la vista a ambos lados de las calles donde se sitúan las portadas de la iglesia. Curioso ¿Verdad?
 - **683:** ¿Qué porta San Lorenzo en la mano? ¿Una Paloma, una cuchara o quizá es una Parrilla?
 

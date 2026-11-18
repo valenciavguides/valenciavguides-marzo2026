@@ -154,7 +154,7 @@
 
 **Párrafos:** 466, 467
 
-- **466:** La Plaza de la Virgen está rodeada por la Basílica, la Catedral y el Barrio de la Seu o Barrio de la Catedral. En la mitad norte de la plaza llama especialmente la atención una atractiva Fuente Monumental tallada en bronce. Conocida como la Fuente de Neptuno, es la representación alegórica del Río Turia.
+- **466:** La Plaza de la Virgen está rodeada por la Basílica, la Catedral y el Barrio de la Seu o Barrio de la Catedral. En la mitad norte de la plaza llama especialmente la atención una atractiva fuente monumental tallada en bronce. Conocida como la Fuente de Neptuno, es la representación alegórica del Río Turia.
 - **467:** Neptuno sujeta en su mano la cornucopia de la abundancia y está rodeado por figuras femeninas con tocado de labradoras valencianas que representan a las acequias principales que irrigan Valencia. ¿Con qué mano sujeta Neptuno la cornucopia?
 
 ---
@@ -165,9 +165,9 @@
 
 **Párrafos:** 469, 473, 474, 62, 146, 10-B
 
-- **469:** La plaza que se abre ante usted, es uno de los escenarios más queridos para los valencianos, sobre todo durante nuestras fiestas populares, las Fallas.
-- **473:** Precisamente, en el centro de esta plaza se alza, cada año, una estructura de madera que sirve de soporte para "tejer" con flores multicolores el manto de la Patrona de Valencia. La ofrenda de flores a la "Mare de Deu dels Desamparats" tiene sus inicios dentro de la Basílica desde que en 1941 unas hortelanas ofrecieron unos ramos de flores a la Virgen.
-- **474:** Pero en tan solo 8 años, la Ofrenda obligó a los organizadores a realizarla en el exterior de la Basílica. Tal era la devoción que en la fachada del templo se construyeron unos bastidores para depositar los ramos de flores. Años después se incorporan a las Ofrendas los niños y las bandas de música en los pasacalles. Tiempo después se acuerda que, en la Ofrenda, solo se podrá desfilar con trajes regionales y se organizan nuevos itinerarios ya que, en 1964, el desfile se triplicó llegando a reunir más de veinte mil personas. Actualmente la Ofrenda de las flores se inicia el día 17 hasta la madrugada del 19 de marzo llegando a superar los ciento treinta mil Falleras y Falleros dejando la Plaza de la Virgen repleta de flores.
+- **469:** La plaza que se abre ante usted es uno de los escenarios más queridos para los valencianos, sobre todo durante nuestras fiestas populares, las Fallas.
+- **473:** Precisamente, en el centro de esta plaza se alza, cada año, una estructura de madera que sirve de soporte para «tejer» con flores multicolores el manto de la Patrona de Valencia. La ofrenda de flores a la «Mare de Déu dels Desamparats» tiene sus inicios dentro de la Basílica desde que en 1941 unas hortelanas ofrecieron unos ramos de flores a la Virgen.
+- **474:** Pero en tan solo 8 años, la Ofrenda obligó a los organizadores a realizarla en el exterior de la Basílica. Tal era la devoción que en la fachada del templo se construyeron unos bastidores para depositar los ramos de flores. Años después se incorporan a las Ofrendas los niños y las bandas de música en los pasacalles. Tiempo después se acuerda que, en la Ofrenda, solo se podrá desfilar con trajes regionales y se organizan nuevos itinerarios, ya que, en 1964, el desfile se triplicó y llegó a reunir más de veinte mil personas. Actualmente, la Ofrenda de las flores se celebra desde el día 17 hasta la madrugada del 19 de marzo, llega a superar las ciento treinta mil falleras y falleros, y deja la Plaza de la Virgen repleta de flores.
 - **62:** le recomienda hacer una breve pausa y mirar a su alrededor.
 - **146:** Centre su atención en el edificio que tiene una cúpula ovalada de color azul. Esta es la conocida Basílica de Valencia.
 - **10-B:** En su mapa corresponde al número 6.
@@ -181,7 +181,7 @@
 **Párrafos:** 451, 452, 160
 
 - **451:** La Basílica de Valencia acoge, en su interior, la imagen de nuestra Patrona, la Madre de todos los valencianos: la Virgen de los Desamparados, conocida cariñosamente en Valencia como la Xeperudeta, que quiere decir «jorobadita» en el idioma valenciano. La Virgen toma este nombre debido a su ligera inclinación hacia delante, lo cual es interpretado como signo de desgaste físico por el esfuerzo y constancia del apoyo y ayuda de los miles de plegarias recibidas por los valencianos. Las plegarias comenzaron a consecuencia de la epidemia de la peste que en 1647 causó cerca de 18.000 víctimas. La devoción, cada vez más ferviente del pueblo valenciano por la Virgen, creó la necesidad de edificar un espacio adecuado para que su imagen pudiera estar expuesta para el pueblo en condiciones adecuadas a tal devoción.
-- **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los Frescos del Famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la virgen. Reza la tradición de pedir un deseo que no sea para si mismo. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
+- **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los frescos del famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la Virgen. Según la tradición, hay que pedir un deseo para otra persona. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
 - **160:** Su aventura continúa en este mismo punto, con la fuente y la plaza delante de usted.
 
 ---
@@ -193,7 +193,7 @@
 **Párrafos:** 161, 477-B, 147, 141, 150, 426, 11-B
 
 - **161:** Recuerde que debe situarse con la fuente y la plaza delante de usted.
-- **477-B:** Al fondo, destaca la Puerta Gótica de Catedral, la segunda en ser construida.
+- **477-B:** Al fondo, destaca la puerta gótica de la Catedral, la segunda en ser construida.
 - **147:** La Catedral de Valencia se erige sobre la antigua seo visigótica, que siglos más tarde se convirtió en Mezquita Mayor, razón por la cual, en su fachada norte, que es la más antigua, el templo adquiere una forma redondeada en lugar de la tradicional planta de cruz. En el s. XIII, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe situada en este mismo lugar.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
 - **150:** Dirija su atención al fondo de la plaza: su próximo objetivo es el famoso Miguelete, una gran torre que sobresale por detrás de la Catedral. Pero antes, hablemos del pórtico de la Catedral.
@@ -389,7 +389,7 @@
 **Párrafos:** 693-C, 455, 693-B
 
 - **693-C:** Justo a la izquierda de este edificio se alza otro no menos monumental. En su mapa corresponde al número 14. Este, es un edificio modernista de principios del s. XX. Destaca por sus tres grandes ventanales en chaflán. La carpintería exterior es de madera, con contraventanas de estilo americano en los vanos, balcones de hierro forjado, excepto el balcón central de la planta principal, que se construyó con mampostería. El edificio está rematado con pináculos de inspiración gótica y almenas de inspiración modernista. En su parte superior muestra el rótulo de "LA EQUITATIVA" que era una antigua compañía de seguros, hoy desaparecida, que tenía su sede en este edificio. Sobre el rótulo la diosa de la justicia.
-- **455:** Valencia es la ciudad española con mayor volumen de obras modernistas debido al importante crecimiento de la ciudad a finales del s. XIX, que supuso la construcción del ensanche y la destrucción de las murallas medievales en 1865. La aparición del Modernismo fue un movimiento de ruptura con los estilos que habían llegado hasta ese momento con la intención de encontrar uno más moderno, juvenil y funcional basado en el uso de nuevos materiales como el hierro, el vidrio y los azulejos derivados de la evolución industrial. Se caracterizó por una cierta exaltación de la huerta, las falleras, las naranjas y los pescadores, entre otros. Esto se demuestra en las obras llenas de mosaicos de colores, esculturas y decoraciones florales. Este movimiento fue impulsado por una nueva clase: la burguesía, que quería reivindicarse a través del arte. Huían de la tradición, de las construcciones robustas, buscaban el movimiento... y el detalle fundamental era la ornamentación y la naturaleza. En Valencia, además, se desarrolló una corriente con características propias, conocida como Modernismo Valenciano.
+- **455:** Valencia es la ciudad española con mayor volumen de obras modernistas debido al importante crecimiento de la ciudad a finales del s. XIX, que supuso la construcción del ensanche y la destrucción de las murallas medievales en 1865. El Modernismo fue un movimiento de ruptura con los estilos que habían llegado hasta ese momento con la intención de encontrar uno más moderno, juvenil y funcional basado en el uso de nuevos materiales como el hierro, el vidrio y los azulejos derivados de la evolución industrial. Se caracterizó por una cierta exaltación de la huerta, las falleras, las naranjas y los pescadores, entre otros. Esto se demuestra en las obras llenas de mosaicos de colores, esculturas y decoraciones florales. Este movimiento fue impulsado por una nueva clase: la burguesía, que quería reivindicarse a través del arte. Huían de la tradición, de las construcciones robustas, buscaban el movimiento... y el detalle fundamental era la ornamentación y la naturaleza. En Valencia, además, se desarrolló una corriente con características propias, conocida como Modernismo valenciano.
 - **693-B:** ¿Qué porta la figura en la mano? ¿Es una balanza, un libro o quizá una pluma?
 
 ---
@@ -426,7 +426,7 @@
 
 **Párrafos:** 463
 
-- **463:** Sitúese, si es tan amable, en el centro de la plaza con el mercado enfrente suyo. A la derecha del famoso Mercado central, emerge una magnífica Iglesia barroca ¿Puede verla? En su mapa corresponde al número 16. Aproxímese a su próximo objetivo, San Juan del Mercado.
+- **463:** Sitúese, si es tan amable, en el centro de la plaza con el mercado frente a usted. A la derecha del famoso Mercado Central emerge una magnífica iglesia barroca. ¿Puede verla? En su mapa corresponde al número 16. Aproxímese a su próximo objetivo, San Juan del Mercado.
 
 ---
 
@@ -569,7 +569,7 @@
 
 **Párrafos:** 481-B, 482-B
 
-- **481-B:** Gozando de numerosas restauraciones y ampliaciones, en las que intervinieron los principales maestros valencianos de su tiempo, el antiguo ayuntamiento de la ciudad, es de estilo gótico valenciano con intervenciones renacentistas. El Palacio de la Generalitat Valenciana, situado en el Barrio de la Seu o Barrio de la Catedral, inició su construcción en 1421 y se amplió en el s. XVI con una gran torre. Los canteros se encargarían del trabajo usando piedra negra de Alcublas, mármol blanco de la Valldigna y piedra de Ribarroja, localidades cercanas a Valencia.
+- **481-B:** Gozando de numerosas restauraciones y ampliaciones, en las que intervinieron los principales maestros valencianos de su tiempo, el antiguo ayuntamiento de la ciudad es de estilo gótico valenciano con intervenciones renacentistas. El Palacio de la Generalitat Valenciana, situado en el Barrio de la Seu o Barrio de la Catedral, inició su construcción en 1421 y se amplió en el s. XVI con una gran torre. Los canteros se encargarían del trabajo usando piedra negra de Alcublas, mármol blanco de la Valldigna y piedra de Ribarroja, localidades cercanas a Valencia.
 - **482-B:** Actualmente, alberga la sede del Gobierno de la Comunidad Valenciana.
 
 ---

@@ -78,10 +78,10 @@
 
 **Párrafos:** 481, 482, 482-B, 483
 
-- **481:** El Palacio de la Generalitat Valenciana está situado en el Barrio de la Seu o Barrio de la Catedral e inició su construcción en 1421. Gozando de numerosas restauraciones y ampliaciones, en las que intervinieron los principales maestros valencianos de su tiempo, el antiguo ayuntamiento de la ciudad, es de estilo gótico valenciano con intervenciones renacentistas.
-- **482:** El edificio se amplió en el s. XVI con una segunda gran torre de dimensiones parecidas a la primera. Para construirla, los canteros utilizaron piedra negra de Alcublas, mármol blanco de la Valldigna y piedra de Ribarroja, estas son localidades cercanas a Valencia.
+- **481:** El Palacio de la Generalitat Valenciana está situado en el Barrio de la Seu o Barrio de la Catedral e inició su construcción en 1421. Gozando de numerosas restauraciones y ampliaciones, en las que intervinieron los principales maestros valencianos de su tiempo, el antiguo ayuntamiento de la ciudad es de estilo gótico valenciano con intervenciones renacentistas.
+- **482:** El edificio se amplió en el s. XVI con una segunda gran torre de dimensiones parecidas a la primera. Para construirla, los canteros utilizaron piedra negra de Alcublas, mármol blanco de la Valldigna y piedra de Ribarroja, localidades cercanas a Valencia.
 - **482-B:** Actualmente, alberga la sede del Gobierno de la Comunidad Valenciana.
-- **483:** ¿Cuál de las dos torres creen que es la más nueva, la de la plaza o ésta que tiene delante ahora?
+- **483:** ¿Cuál de las dos torres cree que es la más nueva, la de la plaza o esta que tiene delante ahora?
 
 ---
 
@@ -305,7 +305,7 @@
 
 **Párrafos:** 466, 467
 
-- **466:** La Plaza de la Virgen está rodeada por la Basílica, la Catedral y el Barrio de la Seu o Barrio de la Catedral. En la mitad norte de la plaza llama especialmente la atención una atractiva Fuente Monumental tallada en bronce. Conocida como la Fuente de Neptuno, es la representación alegórica del Río Turia.
+- **466:** La Plaza de la Virgen está rodeada por la Basílica, la Catedral y el Barrio de la Seu o Barrio de la Catedral. En la mitad norte de la plaza llama especialmente la atención una atractiva fuente monumental tallada en bronce. Conocida como la Fuente de Neptuno, es la representación alegórica del Río Turia.
 - **467:** Neptuno sujeta en su mano la cornucopia de la abundancia y está rodeado por figuras femeninas con tocado de labradoras valencianas que representan a las acequias principales que irrigan Valencia. ¿Con qué mano sujeta Neptuno la cornucopia?
 
 ---
@@ -316,9 +316,9 @@
 
 **Párrafos:** 469, 472, 473, 690, 468
 
-- **469:** La plaza que se abre ante usted, es uno de los escenarios más queridos para los valencianos, sobre todo durante nuestras fiestas populares, las Fallas.
-- **472:** En Fallas todo es fiesta: el estruendo de la mascletà, los casales, los pasacalles y las bandas de música recorren los más de 700 monumentos falleros. El día 15 de marzo empieza la Plantà o ensamblamiento del monumento, algunos alcanzando los 25 metros de altura. Los monumentos falleros realizados en materiales combustibles como madera, cartón, papel o telas se queman tras unos días de exposición en las calles, dando con este acto la bienvenida a la época primaveral.
-- **473:** Precisamente, en el centro de esta plaza se alza, cada año, una estructura de madera que sirve de soporte para "tejer" con flores multicolores el manto de la Patrona de Valencia. La ofrenda de flores a la "Mare de Deu dels Desamparats" tiene sus inicios dentro de la Basílica desde que en 1941 unas hortelanas ofrecieron unos ramos de flores a la Virgen.
+- **469:** La plaza que se abre ante usted es uno de los escenarios más queridos para los valencianos, sobre todo durante nuestras fiestas populares, las Fallas.
+- **472:** En Fallas todo es fiesta: el estruendo de la mascletà, los casales, los pasacalles y las bandas de música recorren los más de 700 monumentos falleros. El día 15 de marzo empieza la Plantà o ensamblaje del monumento, y algunos alcanzan los 25 metros de altura. Los monumentos falleros realizados en materiales combustibles como madera, cartón, papel o telas se queman tras unos días de exposición en las calles, dando con este acto la bienvenida a la época primaveral.
+- **473:** Precisamente, en el centro de esta plaza se alza, cada año, una estructura de madera que sirve de soporte para «tejer» con flores multicolores el manto de la Patrona de Valencia. La ofrenda de flores a la «Mare de Déu dels Desamparats» tiene sus inicios dentro de la Basílica desde que en 1941 unas hortelanas ofrecieron unos ramos de flores a la Virgen.
 - **690:** Actualmente la Ofrenda de las flores se inicia el día 17 hasta la madrugada del 19 de marzo llegando a superar los ciento treinta mil Falleras y Falleros dejando la Plaza de la Virgen repleta de flores. le proporcionará información detallada sobre esta festividad en su Aventura Especial Fallas.
 - **468:** ¿Cuántas figuras rodean la fuente?
 
@@ -333,7 +333,7 @@
 - **146:** Centre su atención en el edificio que tiene una cúpula ovalada de color azul. Esta es la conocida Basílica de Valencia.
 - **450:** En 1652 comenzaron las obras de la Basílica, que duraron un total de 14 años. Entre 1652 y 1660 se realizaron las fachadas exteriores. En 1659 se acordó la construcción de un paso elevado que comunicara la Basílica con la Catedral, conocido como «arco novo», y a principios de 1661 se comenzó la construcción de la cúpula de planta ovalada con sus casi 19 metros de anchura. En 1666 se finalizan las obras de la Basílica y ese mismo año se dispone el traslado de la Virgen desde la Catedral.
 - **451:** La Basílica de Valencia acoge, en su interior, la imagen de nuestra Patrona, la Madre de todos los valencianos: la Virgen de los Desamparados, conocida cariñosamente en Valencia como la Xeperudeta, que quiere decir «jorobadita» en el idioma valenciano. La Virgen toma este nombre debido a su ligera inclinación hacia delante, lo cual es interpretado como signo de desgaste físico por el esfuerzo y constancia del apoyo y ayuda de los miles de plegarias recibidas por los valencianos. Las plegarias comenzaron a consecuencia de la epidemia de la peste que en 1647 causó cerca de 18.000 víctimas. La devoción, cada vez más ferviente del pueblo valenciano por la Virgen, creó la necesidad de edificar un espacio adecuado para que su imagen pudiera estar expuesta para el pueblo en condiciones adecuadas a tal devoción.
-- **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los Frescos del Famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la virgen. Reza la tradición de pedir un deseo que no sea para si mismo. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
+- **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los frescos del famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la Virgen. Según la tradición, hay que pedir un deseo para otra persona. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
 
 ---
 
@@ -343,9 +343,9 @@
 
 **Párrafos:** 476, 355, 464
 
-- **476:** Dirija su atención, desde afuera, ligeramente a la derecha de la basílica.
+- **476:** Dirija su atención, desde afuera, ligeramente a la derecha de la Basílica.
 - **355:** Admire la Catedral de arriba abajo y podrá contemplar tres galerías superpuestas formadas por vanos con arcos de medio punto. Realizadas en 1566 en estilo renacentista, se trata de una tribuna-mirador conocida como «Obra Nueva», destinada a la contemplación de procesiones y actos públicos desde la propia Catedral.
-- **464:** En el centro del monumento sobresale el Cimborrio de estilo gótico. Desde el s. XV se eleva a una altura de 40 metros dejando paso a la luz natural e iluminando la catedral. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, Octogonal o Cuadrangular?
+- **464:** En el centro del monumento sobresale el Cimborrio de estilo gótico. Desde el s. XV se eleva a una altura de 40 metros dejando paso a la luz natural e iluminando la Catedral. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
 
 ---
 
@@ -367,9 +367,9 @@
 
 **Párrafos:** 477, 478, 479
 
-- **477:** Al fondo, destaca la Puerta Gótica de la Catedral, la segunda en ser construida. Llamada la puerta de los apóstoles por las doce figuras esculpidas en su portada, fue edificada en el s. XIV y está formada por dos cuerpos superpuestos. En el cuerpo inferior, se puede distinguir la portada que destaca del muro con arcos apuntados, propios del estilo gótico y tres arquivoltas con esculturas talladas con ángeles y santos. En el tímpano de la puerta, se puede ver la escultura de Santa María con el niño en brazos. A ambos lados de la virgen se distinguen ángeles tocando instrumentos musicales. No pause esta audioguía y acérquese, si es tan amable, al pórtico.
-- **478:** En el cuerpo superior resalta notablemente el rosetón en piedra que toma la forma del sello de Salomón. Con un diámetro de 6 metros y medio, cumple la función de iluminación de la catedral. El Rosetón, que se puede ver hoy en día, no es el original de 1462, dado que tuvo que ser reemplazado por el deterioro del mismo en 1957.
-- **479:** En su pórtico se celebra, cada jueves, el Tribunal de las Aguas; un juicio rápido y de forma oral que se encarga de solucionar los conflictos derivados del uso y aprovechamiento del agua de riego entre los agricultores. El origen de este tribunal, aunque desconocido, se cree que ya existía un antecedente de época romana, pero su función tal y como se conoce hoy en día se produjo hace más de un milenio durante el reinado árabe.
+- **477:** Al fondo, destaca la puerta gótica de la Catedral, la segunda en ser construida. Llamada Puerta de los Apóstoles por las doce figuras esculpidas en su portada, fue edificada en el s. XIV y está formada por dos cuerpos superpuestos. En el cuerpo inferior, se puede distinguir la portada que destaca del muro con arcos apuntados, propios del estilo gótico, y tres arquivoltas con esculturas talladas con ángeles y santos. En el tímpano de la puerta, se puede ver la escultura de Santa María con el Niño en brazos. A ambos lados de la Virgen se distinguen ángeles tocando instrumentos musicales. No pause esta audioguía y acérquese, si es tan amable, al pórtico.
+- **478:** En el cuerpo superior resalta notablemente el rosetón en piedra que toma la forma del sello de Salomón. Con un diámetro de 6 metros y medio, cumple la función de iluminación de la Catedral. El rosetón que se puede ver hoy en día no es el original de 1462, dado que tuvo que ser reemplazado en 1957 por su deterioro.
+- **479:** En su pórtico se celebra, cada jueves, el Tribunal de las Aguas: un juicio rápido y de forma oral que se encarga de solucionar los conflictos derivados del uso y aprovechamiento del agua de riego entre los agricultores. Aunque el origen de este tribunal es desconocido, se cree que ya existía un antecedente de época romana; pero su función, tal y como se conoce hoy en día, surgió hace más de un milenio, durante el reinado árabe.
 
 ---
 

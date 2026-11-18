@@ -608,7 +608,7 @@
 
 **Párrafos:** 453, 43-B
 
-- **453:** ¡Bravo! ¡Ya casi ha finalizado su aventura!! Mire el mapa con Cautela, la disposición de la calzada le obliga a seguir una vía única para luego girar a mano derecha, y así obtener una magnífica vista de la Catedral de Valencia. De camino a la Puerta Románica, a su izquierda se ubica el Palacio Arzobispal.
+- **453:** ¡Bravo! ¡Ya casi ha finalizado su aventura! Mire el mapa con cautela: la disposición de la calzada le obliga a seguir una vía única para luego girar a mano derecha, y así obtener una magnífica vista de la Catedral de Valencia. De camino a la puerta románica, a su izquierda se ubica el Palacio Arzobispal.
 - **43-B:** En su mapa corresponde al número 31.
 
 ---
@@ -698,7 +698,7 @@
 - **446:** Unos pasos más adelante, a mano derecha, otra capilla cerrada con rejas alberga la estatua de San Vicente Ferrer, patrón de la Comunidad Valenciana.
 - **447:** En el edificio que queda enfrente de la Catedral se alza una imponente puerta negra de bronce en altorrelieve con unas pequeñas ventanillas enrejadas a través de las cuales puede contemplar el interior de la Basílica de Valencia.
 - **46-B:** En su mapa corresponde al número 34.
-- **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los Frescos del Famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la virgen. Reza la tradición de pedir un deseo que no sea para si mismo. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
+- **452:** Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Podrá admirar los frescos del famoso pintor Palomino, que se exponen en esta Basílica desde 1701. También puede dedicarle unas palabras a la Virgen. Según la tradición, hay que pedir un deseo para otra persona. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro.
 - **45-C:** Su aventura continúa en este mismo punto, que corresponde en su mapa al número 33.
 
 ---
@@ -711,7 +711,7 @@
 
 - **45-D:** Sitúese en el centro de la plaza que indica su mapa con el número 33. Desde ahí puede verse parte de la cúpula de la Basílica, de casi 19 metros de diámetro y planta ovalada.
 - **454:** En la parte opuesta a la Basílica, la ornamentación de una finca señorial revela que puede ser importante en esta búsqueda del tesoro.
-- **455:** Valencia es la ciudad española con mayor volumen de obras modernistas debido al importante crecimiento de la ciudad a finales del s. XIX, que supuso la construcción del ensanche y la destrucción de las murallas medievales en 1865. La aparición del Modernismo fue un movimiento de ruptura con los estilos que habían llegado hasta ese momento con la intención de encontrar uno más moderno, juvenil y funcional basado en el uso de nuevos materiales como el hierro, el vidrio y los azulejos derivados de la evolución industrial. Se caracterizó por una cierta exaltación de la huerta, las falleras, las naranjas y los pescadores, entre otros. Esto se demuestra en las obras llenas de mosaicos de colores, esculturas y decoraciones florales. Este movimiento fue impulsado por una nueva clase: la burguesía, que quería reivindicarse a través del arte. Huían de la tradición, de las construcciones robustas, buscaban el movimiento... y el detalle fundamental era la ornamentación y la naturaleza. En Valencia, además, se desarrolló una corriente con características propias, conocida como Modernismo Valenciano.
+- **455:** Valencia es la ciudad española con mayor volumen de obras modernistas debido al importante crecimiento de la ciudad a finales del s. XIX, que supuso la construcción del ensanche y la destrucción de las murallas medievales en 1865. El Modernismo fue un movimiento de ruptura con los estilos que habían llegado hasta ese momento con la intención de encontrar uno más moderno, juvenil y funcional basado en el uso de nuevos materiales como el hierro, el vidrio y los azulejos derivados de la evolución industrial. Se caracterizó por una cierta exaltación de la huerta, las falleras, las naranjas y los pescadores, entre otros. Esto se demuestra en las obras llenas de mosaicos de colores, esculturas y decoraciones florales. Este movimiento fue impulsado por una nueva clase: la burguesía, que quería reivindicarse a través del arte. Huían de la tradición, de las construcciones robustas, buscaban el movimiento... y el detalle fundamental era la ornamentación y la naturaleza. En Valencia, además, se desarrolló una corriente con características propias, conocida como Modernismo valenciano.
 - **455-B:** La fachada modernista del edificio tiene grabados con motivos florales y pilastras que imitan troncos. Se pueden apreciar diferentes balcones: unos de piedra y otros de hierro forjado.
 - **456:** ¿En qué año se edificó esta finca? ¡Pista! Mire en la parte superior de la fachada.
 
@@ -723,7 +723,7 @@
 
 **Párrafos:** 457, 45-E
 
-- **457:** Una elevación artificial, a mano izquierda de esta finca, invita a continuar en busca del tesoro. ¡Vamos arriba! Este es un punto perfecto, para tomar fotos panorámicas de estos monumentos declarados de interés histórico artístico.
+- **457:** Una elevación artificial, a mano izquierda de esta finca, invita a continuar en busca del tesoro. ¡Vamos arriba! Este es un punto perfecto para tomar fotos panorámicas de estos monumentos declarados de interés histórico-artístico.
 - **45-E:** En su mapa corresponde al número 33.
 
 ---
@@ -734,7 +734,7 @@
 
 **Párrafos:** 458
 
-- **458:** ¡En las inmediaciones se ha abierto un portal del tiempo! ¿Qué se puede ver a través? ¿Una Plaza de Toros, unos Baños Romanos o quizá una Estación de Metro?
+- **458:** ¡En las inmediaciones se ha abierto un portal del tiempo! ¿Qué se puede ver a través? ¿Una Plaza de Toros, unos baños romanos o quizá una estación de metro?
 
 ---
 
@@ -744,9 +744,9 @@
 
 **Párrafos:** 459, 460, 461
 
-- **459:** ¡Exacto! Unos baños romanos ¿Su misión? encontrar la camilla donde se hacían los masajes. ¡Es verdad, sigue en pie!
-- **460:** En el s. XIII, después de la reconquista cristiana sobre esta misma estructura, se levantó el edificio de la Almoina, que dio nombre al lugar. Almoina (que en valenciano significa limosna) era una institución medieval de carácter benéfico que repartía comida entre los más desfavorecidos.
-- **461:** Como puede comprobar, la estructura arquitectónica que envuelve la plaza permite un contacto visual directo con el interior del museo mientras que los espacios exteriores favorecen el diálogo en un entorno en el cual los vestigios del pasado son los verdaderos protagonistas. En este punto se encuentra uno de los mejores centros arqueológicos de Europa y se contemplan ruinas que remontan a la fundación de la ciudad en el año 138 antes de cristo. Esta plaza está considerada como la más antigua de la ciudad. En el pasado, en este mismo lugar, se ubicaba la plaza mayor romana que estaba próxima al foro. Es decir, la zona central de la antigua ciudad de Valentia. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este espacio para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
+- **459:** ¡Exacto! Unos baños romanos. ¿Su misión? Encontrar la camilla donde se hacían los masajes. ¡Es verdad, sigue en pie!
+- **460:** En el s. XIII, después de la reconquista cristiana, sobre esta misma estructura se levantó el edificio de la Almoina, que dio nombre al lugar. Almoina (que en valenciano significa limosna) era una institución medieval de carácter benéfico que repartía comida entre los más desfavorecidos.
+- **461:** Como puede comprobar, la estructura arquitectónica que envuelve la plaza permite un contacto visual directo con el interior del museo mientras que los espacios exteriores favorecen el diálogo en un entorno en el cual los vestigios del pasado son los verdaderos protagonistas. En este punto se encuentra uno de los mejores centros arqueológicos de Europa y se contemplan ruinas que se remontan a la fundación de la ciudad en el año 138 antes de Cristo. Esta plaza está considerada como la más antigua de la ciudad. En el pasado, en este mismo lugar, se ubicaba la plaza mayor romana que estaba próxima al foro. Es decir, la zona central de la antigua ciudad de Valentia. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este espacio para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 
 ---
 
@@ -767,7 +767,7 @@
 
 **Párrafos:** 466, 467
 
-- **466:** La Plaza de la Virgen está rodeada por la Basílica, la Catedral y el Barrio de la Seu o Barrio de la Catedral. En la mitad norte de la plaza llama especialmente la atención una atractiva Fuente Monumental tallada en bronce. Conocida como la Fuente de Neptuno, es la representación alegórica del Río Turia.
+- **466:** La Plaza de la Virgen está rodeada por la Basílica, la Catedral y el Barrio de la Seu o Barrio de la Catedral. En la mitad norte de la plaza llama especialmente la atención una atractiva fuente monumental tallada en bronce. Conocida como la Fuente de Neptuno, es la representación alegórica del Río Turia.
 - **467:** Neptuno sujeta en su mano la cornucopia de la abundancia y está rodeado por figuras femeninas con tocado de labradoras valencianas que representan a las acequias principales que irrigan Valencia. ¿Con qué mano sujeta Neptuno la cornucopia?
 
 ---
@@ -778,8 +778,8 @@
 
 **Párrafos:** 477-B, 479, 141, 468
 
-- **477-B:** Al fondo, destaca la Puerta Gótica de Catedral, la segunda en ser construida.
-- **479:** En su pórtico se celebra, cada jueves, el Tribunal de las Aguas; un juicio rápido y de forma oral que se encarga de solucionar los conflictos derivados del uso y aprovechamiento del agua de riego entre los agricultores. El origen de este tribunal, aunque desconocido, se cree que ya existía un antecedente de época romana, pero su función tal y como se conoce hoy en día se produjo hace más de un milenio durante el reinado árabe.
+- **477-B:** Al fondo, destaca la puerta gótica de la Catedral, la segunda en ser construida.
+- **479:** En su pórtico se celebra, cada jueves, el Tribunal de las Aguas: un juicio rápido y de forma oral que se encarga de solucionar los conflictos derivados del uso y aprovechamiento del agua de riego entre los agricultores. Aunque el origen de este tribunal es desconocido, se cree que ya existía un antecedente de época romana; pero su función, tal y como se conoce hoy en día, surgió hace más de un milenio, durante el reinado árabe.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
 - **468:** ¿Cuántas figuras rodean la fuente?
 
