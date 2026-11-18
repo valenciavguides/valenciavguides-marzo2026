@@ -194,7 +194,7 @@
 
 **Párrafos:** 300, 84, 301, 148, 117
 
-- **300:** La Puerta de la Mar fue reconstruida en 1946. Esta, es una réplica de la antigua puerta de entrada a la ciudad que ocupaba este mismo lugar hasta 1868. El punto de acceso fue derribado en 1868 junto con las murallas, El monumento que puede ver hoy en día, es un homenaje a los Caídos durante la Guerra Civil Española entre los años 1936 al 39. El Monumento consta de tres vanos; uno central con arco de medio punto y dos laterales adintelados. En su arco central puede verse una gran cruz de mármol.
+- **300:** La Puerta de la Mar fue reconstruida en 1946. Esta es una réplica de la antigua puerta de entrada a la ciudad que ocupaba este mismo lugar hasta 1868. El punto de acceso fue derribado en 1868 junto con las murallas. El monumento que puede ver hoy en día es un homenaje a los caídos durante la Guerra Civil española, entre los años 1936 y 1939. El monumento consta de tres vanos: uno central con arco de medio punto y dos laterales adintelados. En su arco central puede verse una gran cruz de mármol.
 - **84:** Arriba de los vanos laterales encontramos cuatro relieves, dedicados «Al Valor», «La Abnegación» y, los que podemos ver ahora mismo desde el parque en el que nos encontramos, a «La Paz» y «La Gloria».
 - **301:** En la parte más alta del cuerpo central que forma el conjunto encontramos un gran escudo de la ciudad de Valencia. Completa la decoración un conjunto de elementos de parafernalia militar en cada esquina.
 - **148:** le proporcionará información detallada sobre esta área en su Aventura número 3.
@@ -208,7 +208,7 @@
 
 **Párrafos:** 303, 12-B
 
-- **303:** Despliegue y observe que su mapa del tesoro le indica continuar por el carril acondicionado hasta llegar al próximo punto de interés de esta Aventura ¡Recuerde respetar la normativa vial! La calle Colón, que se abre a su izquierda, es una de las calles comerciales por excelencia y ofrece todo tipo de posibilidades para los amantes de las compras. En esta vía que traza hoy en día el lugar que ocupaba la muralla de la valencia del s. XV, numerosos negocios ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. Continúe, como indica su mapa hasta su siguiente punto de interés. Durante su trayecto, centre su atención en su lado izquierdo.
+- **303:** Despliegue su mapa del tesoro y observe que le indica continuar por el carril acondicionado hasta llegar al próximo punto de interés de esta Aventura. ¡Recuerde respetar la normativa vial! La calle Colón, que se abre a su izquierda, es una de las calles comerciales por excelencia y ofrece todo tipo de posibilidades para los amantes de las compras. En esta vía, que traza hoy en día el lugar que ocupaba la muralla de la Valencia del s. XV, numerosos negocios ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. Continúe, como indica su mapa, hasta su siguiente punto de interés. Durante su trayecto, centre su atención en su lado izquierdo.
 - **12-B:** En su mapa corresponde al número 8.
 
 ---
@@ -219,8 +219,8 @@
 
 **Párrafos:** 304, 305
 
-- **304:** Diseñada en 1901, la Casa de los Dragones, está situada en una de las calles del primer ensanche de Valencia. Llama la atención la peculiar decoración de sus fachadas: fíjese en la locomotora, o el enorme dragón portando un escudo y preste atención también, a la cerrajería minuciosamente diseñada.
-- **305:** ¿Qué puede verse en la locomotora? ¿Será una estrella, un escudo, o tal vez una fecha?
+- **304:** Diseñada en 1901, la Casa de los Dragones está situada en una de las calles del primer ensanche de Valencia. Llama la atención la peculiar decoración de sus fachadas: fíjese en la locomotora o en el enorme dragón que porta un escudo, y preste atención también a la cerrajería minuciosamente diseñada.
+- **305:** ¿Qué puede verse en la locomotora? ¿Será una estrella, un escudo o tal vez una fecha?
 
 ---
 
@@ -232,7 +232,7 @@
 
 - **306:** Dejando este edificio a su izquierda, centre su atención en la plaza siguiente. Su aventura le lleva a uno de los puntos modernos más icónicos de Valencia.
 - **13:** En su mapa corresponde con el número 9.
-- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia, o la tradicional Horchata; una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
+- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia o la tradicional Horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
 
 ---
 
@@ -242,9 +242,9 @@
 
 **Párrafos:** 308, 309, 310
 
-- **308:** El Mercado de Colón, también, fue construido en una de las manzanas del primer Ensanche. Estaba destinado a dar servicio a esta parte de la ciudad, ya que el gran Mercado central, que visitará más adelante en esta Aventura, quedaba bastante alejado. El Mercado de Colón fue construido entre 1914 y 1917. Aunque su inauguración oficial tuvo lugar en la nochebuena de 1916.
-- **309:** Busque su fachada más monumental, se distingue por los elementos decorativos tradicionales valencianos, productos de huerta, animales de granja y productos del mar. Preste especial atención en la escena que ocurre en el mosaico, en valenciano se le conoce con el nombre de Trencadís. La arquitectura valenciana se caracteriza por una serie de elementos decorativos como son la cerámica valenciana, los mosaicos, llamados Trencadís, y los relieves.
-- **310:** ¿Qué elementos pueden verse en esta escena? ¿Un Fallero y una Fallera?, ¿Hay naranjos?, ¿O uvas?
+- **308:** El Mercado de Colón también fue construido en una de las manzanas del primer ensanche. Estaba destinado a dar servicio a esta parte de la ciudad, ya que el gran Mercado Central, que visitará más adelante en esta Aventura, quedaba bastante alejado. El Mercado de Colón fue construido entre 1914 y 1917. Su inauguración oficial, sin embargo, tuvo lugar en la Nochebuena de 1916.
+- **309:** Busque su fachada más monumental, que se distingue por los elementos decorativos tradicionales valencianos: productos de huerta, animales de granja y productos del mar. Preste especial atención a la escena que aparece en el mosaico, que en valenciano se conoce con el nombre de Trencadís. La arquitectura valenciana se caracteriza por una serie de elementos decorativos como son la cerámica valenciana, los mosaicos, llamados Trencadís, y los relieves.
+- **310:** ¿Qué elementos pueden verse en esta escena? ¿Un fallero y una fallera? ¿Hay naranjos? ¿O uvas?
 
 ---
 
@@ -255,7 +255,7 @@
 **Párrafos:** 311, 312
 
 - **311:** Por debajo de esta escena, otro elemento característico de los mercados decora el arco apuntado.
-- **312:** ¿Qué puede ser? ¿Quizá panes?, ¿Puede ver cangrejos también?, ¿Y manzanas?
+- **312:** ¿Qué puede ser? ¿Quizá panes? ¿Puede ver cangrejos también? ¿Y manzanas?
 
 ---
 
@@ -265,7 +265,7 @@
 
 **Párrafos:** 313
 
-- **313:** Centre su atención en las columnas, los salientes de las vigas, los escudos en las torres ... ¿Cuántos animales puede numerar? Entre ellos fíjese que hay vacas, cerdos...
+- **313:** Centre su atención en las columnas, los salientes de las vigas, los escudos en las torres... ¿Cuántos animales puede contar? Entre ellos, fíjese en que hay vacas, cerdos...
 
 ---
 
@@ -275,8 +275,8 @@
 
 **Párrafos:** 314, 307
 
-- **314:** Su Aventura continúa en la otra portada de este monumento. Justo en el lado opuesto del edificio. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente.
-- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia, o la tradicional Horchata; una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
+- **314:** Su Aventura continúa en la otra portada de este monumento, justo en el lado opuesto del edificio. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente.
+- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia o la tradicional Horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
 
 ---
 
@@ -287,7 +287,7 @@
 **Párrafos:** 315, 316
 
 - **315:** La fachada del monumento la forma un gran arco apuntado de 16 metros de altura. El tímpano del arco está cubierto por tejas vidriadas.
-- **316:** En la cúpula del arco destaca un gran escudo de la ciudad realizado en piedra. Corona el escudo de Valencia el mítico murciélago ¿Puede verlo?
+- **316:** En la cúpula del arco destaca un gran escudo de la ciudad realizado en piedra. Corona el escudo de Valencia el mítico murciélago. ¿Puede verlo?
 
 ---
 
@@ -307,7 +307,7 @@
 
 **Párrafos:** 317, 14-B
 
-- **317:** Observe su mapa que le dirige de nuevo al trazado de las murallas. Dejando la última fachada del mercado a su mano izquierda, busque el acceso a su próximo objetivo que le lleva de vuelta a la época medieval.
+- **317:** Observe su mapa, que le dirige de nuevo al trazado de las murallas. Dejando la última fachada del mercado a su mano izquierda, busque el acceso a su próximo objetivo, que le lleva de vuelta a la época medieval.
 - **14-B:** En su mapa corresponde con el número 10.
 
 ---
@@ -318,7 +318,7 @@
 
 **Párrafos:** 318
 
-- **318:** En la Valencia del s. XIV, la ciudad diferenciaba sus culturas en los barrios amurallados con una legislación específica que limitaba sus derechos y movimientos. Si bien era una ciudad católica, en Valencia también convivían musulmanes y judíos que también aportaron, con sus culturas, parte de las bases de la valencia del s. XXI. Estas "Ruinas" que puede ver ahora mismo, son concretamente la puerta de la judería. Una de las doce puertas que tuvo la muralla cristiana de la ciudad de Valencia. Las ruinas de la antigua muralla aparecieron durante las obras de la línea del metro y se decidió dejar el patrimonio a la vista como parte ilustrativa de las obras.
+- **318:** En la Valencia del s. XIV, la ciudad diferenciaba sus culturas en los barrios amurallados con una legislación específica que limitaba sus derechos y movimientos. Si bien era una ciudad católica, en Valencia también convivían musulmanes y judíos que también aportaron, con sus culturas, parte de las bases de la Valencia del s. XXI. Estas «ruinas» que puede ver ahora mismo son concretamente la puerta de la judería. Una de las doce puertas que tuvo la muralla cristiana de la ciudad de Valencia. Las ruinas de la antigua muralla aparecieron durante las obras de la línea del metro y se decidió dejar el patrimonio a la vista como parte ilustrativa de las obras.
 
 ---
 
@@ -339,10 +339,10 @@
 
 **Párrafos:** 320, 321, 323, 322
 
-- **320:** El origen de este tipo de espectáculos era para que los nobles pudieran demostrar su valía ante un toro. Uno de los animales totémicos en la cultura hispana. Tiempos antes de las actuales corridas de toros, el Toreo se hacía a caballo en una plaza de construcción de madera que se ubicaba en este mismo lugar, pero fue demolida por los propios valencianos durante la Guerra de la Independencia para evitar que los franceses se hicieran fuertes en ella.
-- **321:** Ante la gran acogida del toreo a pie, se decidió la construcción de una Plaza de Toros con carácter estable. La actual Plaza de Toros fue iniciada en 1850 y construida por brigadas de presidiarios, la inauguración oficial se realiza en 1861. En su tiempo fue la más grande de España con un ruedo de 52 metros de diámetro, una altura de casi 17 metros y con una capacidad para unos 17.000 espectadores. En 1995 se reduce el número de localidades a unas 12.800 que son los que tiene en la actualidad.
-- **323:** Cabe destacar que en s. XXI la actual Plaza de Toros es, también, un espacio multicultural que ofrece eventos de todo tipo. Como curiosidad diremos que sí se puede saber si hay o no corrida, e incluso la categoría de la misma. Si las banderas ondean en sus mástiles, hay corrida de toros. Si no hay banderas la plaza está cerrada.
-- **322:** ¿Cuántos pisos tiene este Monumento declarado Histórico Artístico Nacional en 1983?
+- **320:** Este tipo de espectáculos nació para que los nobles pudieran demostrar su valía ante un toro, uno de los animales totémicos de la cultura hispana. Tiempo antes de las actuales corridas de toros, el toreo se hacía a caballo en una plaza de construcción de madera que se ubicaba en este mismo lugar, pero fue demolida por los propios valencianos durante la Guerra de la Independencia para evitar que los franceses se hicieran fuertes en ella.
+- **321:** Ante la gran acogida del toreo a pie, se decidió la construcción de una Plaza de Toros con carácter estable. La actual Plaza de Toros fue iniciada en 1850 y construida por brigadas de presidiarios; la inauguración oficial se realizó en 1861. En su tiempo fue la más grande de España, con un ruedo de 52 metros de diámetro, una altura de casi 17 metros y con una capacidad para unos 17.000 espectadores. En 1995 se redujo el número de localidades a unas 12.800, que son las que tiene en la actualidad.
+- **323:** Cabe destacar que en el s. XXI la actual Plaza de Toros es, también, un espacio multicultural que ofrece eventos de todo tipo. Como curiosidad diremos que sí se puede saber si hay o no corrida, e incluso la categoría de la misma. Si las banderas ondean en sus mástiles, hay corrida de toros. Si no hay banderas, la plaza está cerrada.
+- **322:** ¿Cuántos pisos tiene este monumento declarado Histórico-Artístico Nacional en 1983?
 
 ---
 
@@ -352,7 +352,7 @@
 
 **Párrafos:** 324, 20
 
-- **324:** A la derecha de este edificio del s. XIX de estilo neoclásico, realizado en ladrillo emerge su próximo objetivo en esta Aventura.
+- **324:** A la derecha de este edificio del s. XIX de estilo neoclásico, realizado en ladrillo, emerge su próximo objetivo en esta Aventura.
 - **20:** Corresponde al número 12 en su mapa.
 
 ---
@@ -363,8 +363,8 @@
 
 **Párrafos:** 325, 326
 
-- **325:** Un edificio monumental de estilo modernista inaugurado en 1917 y declarado Monumento Histórico Artístico en 1961.
-- **326:** ¡Preste atención a la fachada de la primera torre! ¿Qué Fruta Cítrica natural de Valencia decora la fachada? ¿Son limones, pomelos o naranjas?
+- **325:** Un edificio monumental de estilo modernista inaugurado en 1917 y declarado Monumento Histórico-Artístico en 1961.
+- **326:** ¡Preste atención a la fachada de la primera torre! ¿Qué fruta cítrica natural de Valencia decora la fachada? ¿Son limones, pomelos o naranjas?
 
 ---
 
@@ -374,7 +374,7 @@
 
 **Párrafos:** 327, 330
 
-- **327:** El edificio en si, son dos espacios a las vías y un tercero que conforma la fachada principal del edificio. Admirando el monumento, se pueden ver productos agrícolas que decoran sus fachadas y una gran águila sobre la bola del mundo, símbolo de la velocidad. le incita pulsar pausa y retomar su aventura en el interior del edificio, en el cual descubrirá un lujoso vestíbulo de madera noble.
+- **327:** El edificio en sí son dos espacios junto a las vías y un tercero que conforma la fachada principal del edificio. Admirando el monumento, se pueden ver productos agrícolas que decoran sus fachadas y una gran águila sobre la bola del mundo, símbolo de la velocidad. le incita a pulsar pausa y retomar su aventura en el interior del edificio, en el cual descubrirá un lujoso vestíbulo de madera noble.
 - **330:** En el interior de lo que antiguamente era la cafetería se pueden contemplar mosaicos alegóricos a la huerta valenciana en detalles como la Albufera, las barracas valencianas, los palmerales y el famoso Miguelete. Si se encuentra en horas de visita, le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente.
 
 ---
@@ -385,7 +385,7 @@
 
 **Párrafos:** 328, 329
 
-- **328:** ¿Ya está dentro? Preste atención, enmarcados en las pilastras se ven mosaicos con la frase "Buen Viaje" en diferentes idiomas.
+- **328:** ¿Ya está dentro? Preste atención: enmarcados en las pilastras, se ven mosaicos con la frase «Buen viaje» en diferentes idiomas.
 - **329:** ¿Puede encontrar su idioma?
 
 ---
@@ -627,7 +627,7 @@
 
 **Párrafos:** 333, 27-D
 
-- **333:** ¡Bravo, Ya casi ha finalizado su aventura!
+- **333:** ¡Bravo, ya casi ha finalizado su aventura!
 - **27-D:** Su Aventura continúa, como indica su mapa, siguiendo el trazado de las murallas. Unos metros más adelante le aguardan 3 puntos consecutivos en su Aventura. En su mapa corresponden a los números 18, 19 y 20 consecutivamente.
 
 ---

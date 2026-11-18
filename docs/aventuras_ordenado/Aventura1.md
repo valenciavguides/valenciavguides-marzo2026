@@ -308,9 +308,9 @@
 
 **Párrafos:** 332, 14-C, 334, 335
 
-- **332:** Los edificios que conforman el entorno junto con la actual Plaza del Ayuntamiento están declarados Conjunto Histórico Artístico. A su mano derecha en la propia plaza, destaca un edificio de estilo Neoclásico ¿Puede verlo?
+- **332:** Los edificios que conforman el entorno junto con la actual Plaza del Ayuntamiento están declarados Conjunto Histórico-Artístico. A su mano derecha, en la propia plaza, destaca un edificio de estilo neoclásico. ¿Puede verlo?
 - **14-C:** En su mapa corresponde con el número 10.
-- **334:** El monumento se levanta sobre la antigua Casa de Enseñanza, a la cual se le fueron añadiendo distintas dependencias entre los años 1901 y 1904 sufriendo, además, importantes modificaciones en su exterior. Hoy ocupa una manzana de 6.173 metros cuadrados y tiene fachadas a cuatro calles.
+- **334:** El monumento se levanta sobre la antigua Casa de Enseñanza, a la cual se le fueron añadiendo distintas dependencias entre los años 1901 y 1904, y sufrió, además, importantes modificaciones en su exterior. Hoy ocupa una manzana de 6.173 metros cuadrados y tiene fachadas a cuatro calles.
 - **335:** Acérquese, si es tan amable, a su fachada principal y sitúese para poder verla en su totalidad.
 
 ---
@@ -357,7 +357,7 @@
 
 **Párrafos:** 326
 
-- **326:** ¡Preste atención a la fachada de la primera torre! ¿Qué Fruta Cítrica natural de Valencia decora la fachada? ¿Son limones, pomelos o naranjas?
+- **326:** ¡Preste atención a la fachada de la primera torre! ¿Qué fruta cítrica natural de Valencia decora la fachada? ¿Son limones, pomelos o naranjas?
 
 ---
 
@@ -377,7 +377,7 @@
 
 **Párrafos:** 323-B, 88
 
-- **323-B:** Un Edificio del s. XIX de estilo neoclásico, realizado en ladrillo. Cabe destacar que en el s. XXI la actual Plaza de Toros es, también, un espacio multicultural que ofrece eventos de todo tipo.
+- **323-B:** Un edificio del s. XIX de estilo neoclásico, realizado en ladrillo. Cabe destacar que en el s. XXI la actual Plaza de Toros es, también, un espacio multicultural que ofrece eventos de todo tipo.
 - **88:** Mientras admira estos edificios, la calle que deja a su izquierda traza hoy en día el lugar que ocupaba la muralla de la Valencia del s. XIX. La calle Colón es una de las calles comerciales por excelencia. En esta vía se encuentran numerosos negocios que ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. le proporcionará información detallada sobre esta área en su Aventura número 5.
 
 ---
@@ -665,7 +665,7 @@
 
 **Párrafos:** 333, 397, 31
 
-- **333:** ¡Bravo, Ya casi ha finalizado su aventura!
+- **333:** ¡Bravo, ya casi ha finalizado su aventura!
 - **397:** Desde su nueva perspectiva, con la puerta del monumento de frente, gire a su izquierda y podrá ver una plaza diáfana. Acérquese, si es tan amable a la plaza diáfana que tiene a su izquierda.
 - **31:** Corresponde al número 20 en su mapa.
 

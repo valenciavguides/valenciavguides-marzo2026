@@ -258,7 +258,7 @@
 - **21-D:** Dejando la portada barroca de la Catedral a su espalda, enfrente, se abre una plaza que da paso para continuar con su búsqueda del tesoro. Siga el trazado de su mapa, que le lleva a cruzar la plaza. Cruzada la plaza, a su mano derecha, emerge su próximo objetivo. Una esbelta torre barroca se divisa modestamente a la derecha. En su mapa corresponde con el número 10. ¿Puede verla? No pause esta audioguía y diríjase al punto indicado, gracias.
 - **694:** En el transcurso, deberá cruzar la famosa Plaza de la Reina, una reciente restauración ha actualizado una de las plazas más conocidas del casco histórico, eliminando el tráfico y reformando el parking subterráneo. Tras 18 meses de restauración, la céntrica Plaza de la Reina renace con una peatonalización de más de 12.000 metros cuadrados, ofreciendo unas maravillosas vistas de la Catedral de Valencia. Observe con atención mientras camina, podrá ver la piedra calcárea utilizada en la plaza, la misma con la que se construyó la Catedral. La piedra calcárea se emplea tradicionalmente en Valencia porque no absorbe el calor, tanto como el granito, con lo que ayuda en los días calurosos de verano.
 - **13-C:** En su mapa corresponde al número 9.
-- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia, o la tradicional Horchata; una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
+- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia o la tradicional Horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
 - **699:** Utilice el botón de pausa a su propio antojo. Cuando usted lo decida, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su próximo objetivo queda al final de la plaza a su mano derecha. En su mapa corresponde con el número 10.
 
 ---
@@ -328,8 +328,8 @@
 **Párrafos:** 187, 332, 334, 340, 19
 
 - **187:** Sitúese con la fuente a su espalda y la plaza delante para continuar en busca del tesoro.
-- **332:** Los edificios que conforman el entorno junto con la actual Plaza del Ayuntamiento están declarados Conjunto Histórico Artístico. A su mano derecha en la propia plaza, destaca un edificio de estilo Neoclásico ¿Puede verlo?
-- **334:** El monumento se levanta sobre la antigua Casa de Enseñanza, a la cual se le fueron añadiendo distintas dependencias entre los años 1901 y 1904 sufriendo, además, importantes modificaciones en su exterior. Hoy ocupa una manzana de 6.173 metros cuadrados y tiene fachadas a cuatro calles.
+- **332:** Los edificios que conforman el entorno junto con la actual Plaza del Ayuntamiento están declarados Conjunto Histórico-Artístico. A su mano derecha, en la propia plaza, destaca un edificio de estilo neoclásico. ¿Puede verlo?
+- **334:** El monumento se levanta sobre la antigua Casa de Enseñanza, a la cual se le fueron añadiendo distintas dependencias entre los años 1901 y 1904, y sufrió, además, importantes modificaciones en su exterior. Hoy ocupa una manzana de 6.173 metros cuadrados y tiene fachadas a cuatro calles.
 - **340:** Dirija su atención, en la gran puerta adintelada que permite el acceso al edificio. Acérquese, si es tan amable, a la puerta principal.
 - **19:** En su mapa corresponde al número 12.
 
@@ -501,7 +501,7 @@
 
 - **388:** Observe el mapa con cautela. Desde su perspectiva, le lleva a rodear la Lonja a la vuelta de la esquina. El Patio de los Naranjos, que da paso a una escalera de piedra descubierta que conduce al piso principal del Pabellón del Consulado, amplio local donde antaño celebraban sus sesiones los jueces o cónsules de comercio y articula las tres zonas del edificio.
 - **392:** Más adelante, siguiendo el edificio encontrará la puerta de acceso al monumento. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres. Puede retomar su aventura una vez lo crea conveniente.
-- **333:** ¡Bravo, Ya casi ha finalizado su aventura!
+- **333:** ¡Bravo, ya casi ha finalizado su aventura!
 
 ---
 

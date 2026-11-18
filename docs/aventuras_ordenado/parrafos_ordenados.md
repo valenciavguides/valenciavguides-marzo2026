@@ -1207,7 +1207,7 @@ El puente desemboca en una estructura cilíndrica realizada en ladrillo, mucho m
 Siga con cautela desde este punto, ya que es trazado urbano y se debe respetar la normativa vial. Mire las indicaciones que ofrece su mapa del tesoro y continúe por el carril bici para adentrarse en pleno centro histórico en busca de más pistas. Al final de la avenida, en la rotonda, aguarda su próximo objetivo.
 
 **300** (Av3, Av5, Av34km)
-La Puerta de la Mar fue reconstruida en 1946. Esta, es una réplica de la antigua puerta de entrada a la ciudad que ocupaba este mismo lugar hasta 1868. El punto de acceso fue derribado en 1868 junto con las murallas, El monumento que puede ver hoy en día, es un homenaje a los Caídos durante la Guerra Civil Española entre los años 1936 al 39. El Monumento consta de tres vanos; uno central con arco de medio punto y dos laterales adintelados. En su arco central puede verse una gran cruz de mármol.
+La Puerta de la Mar fue reconstruida en 1946. Esta es una réplica de la antigua puerta de entrada a la ciudad que ocupaba este mismo lugar hasta 1868. El punto de acceso fue derribado en 1868 junto con las murallas. El monumento que puede ver hoy en día es un homenaje a los caídos durante la Guerra Civil española, entre los años 1936 y 1939. El monumento consta de tres vanos: uno central con arco de medio punto y dos laterales adintelados. En su arco central puede verse una gran cruz de mármol.
 
 **301** (Av3, Av5, Av34km)
 En la parte más alta del cuerpo central que forma el conjunto encontramos un gran escudo de la ciudad de Valencia. Completa la decoración un conjunto de elementos de parafernalia militar en cada esquina.
@@ -1216,85 +1216,85 @@ En la parte más alta del cuerpo central que forma el conjunto encontramos un gr
 ¿Recuerda qué animal corona el escudo de Valencia? ¿Es una cabra, un murciélago, un dragón o quizá un león?
 
 **303** (Av5, Av34km)
-Despliegue y observe que su mapa del tesoro le indica continuar por el carril acondicionado hasta llegar al próximo punto de interés de esta Aventura ¡Recuerde respetar la normativa vial! La calle Colón, que se abre a su izquierda, es una de las calles comerciales por excelencia y ofrece todo tipo de posibilidades para los amantes de las compras. En esta vía que traza hoy en día el lugar que ocupaba la muralla de la valencia del s. XV, numerosos negocios ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. Continúe, como indica su mapa hasta su siguiente punto de interés. Durante su trayecto, centre su atención en su lado izquierdo.
+Despliegue su mapa del tesoro y observe que le indica continuar por el carril acondicionado hasta llegar al próximo punto de interés de esta Aventura. ¡Recuerde respetar la normativa vial! La calle Colón, que se abre a su izquierda, es una de las calles comerciales por excelencia y ofrece todo tipo de posibilidades para los amantes de las compras. En esta vía, que traza hoy en día el lugar que ocupaba la muralla de la Valencia del s. XV, numerosos negocios ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. Continúe, como indica su mapa, hasta su siguiente punto de interés. Durante su trayecto, centre su atención en su lado izquierdo.
 
 **304** (Av5, Av34km)
-Diseñada en 1901, la Casa de los Dragones, está situada en una de las calles del primer ensanche de Valencia. Llama la atención la peculiar decoración de sus fachadas: fíjese en la locomotora, o el enorme dragón portando un escudo y preste atención también, a la cerrajería minuciosamente diseñada.
+Diseñada en 1901, la Casa de los Dragones está situada en una de las calles del primer ensanche de Valencia. Llama la atención la peculiar decoración de sus fachadas: fíjese en la locomotora o en el enorme dragón que porta un escudo, y preste atención también a la cerrajería minuciosamente diseñada.
 
 **305** (Av5, Av34km)
-¿Qué puede verse en la locomotora? ¿Será una estrella, un escudo, o tal vez una fecha?
+¿Qué puede verse en la locomotora? ¿Será una estrella, un escudo o tal vez una fecha?
 
 **306** (Av5, Av34km)
 Dejando este edificio a su izquierda, centre su atención en la plaza siguiente. Su aventura le lleva a uno de los puntos modernos más icónicos de Valencia.
 
 **307** (Av5 x2, AvFallas, Av34km)
-Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia, o la tradicional Horchata; una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
+Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia o la tradicional Horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
 
 **308** (Av5, Av34km)
-El Mercado de Colón, también, fue construido en una de las manzanas del primer Ensanche. Estaba destinado a dar servicio a esta parte de la ciudad, ya que el gran Mercado central, que visitará más adelante en esta Aventura, quedaba bastante alejado. El Mercado de Colón fue construido entre 1914 y 1917. Aunque su inauguración oficial tuvo lugar en la nochebuena de 1916.
+El Mercado de Colón también fue construido en una de las manzanas del primer ensanche. Estaba destinado a dar servicio a esta parte de la ciudad, ya que el gran Mercado Central, que visitará más adelante en esta Aventura, quedaba bastante alejado. El Mercado de Colón fue construido entre 1914 y 1917. Su inauguración oficial, sin embargo, tuvo lugar en la Nochebuena de 1916.
 
 **309** (Av5, Av34km)
-Busque su fachada más monumental, se distingue por los elementos decorativos tradicionales valencianos, productos de huerta, animales de granja y productos del mar. Preste especial atención en la escena que ocurre en el mosaico, en valenciano se le conoce con el nombre de Trencadís. La arquitectura valenciana se caracteriza por una serie de elementos decorativos como son la cerámica valenciana, los mosaicos, llamados Trencadís, y los relieves.
+Busque su fachada más monumental, que se distingue por los elementos decorativos tradicionales valencianos: productos de huerta, animales de granja y productos del mar. Preste especial atención a la escena que aparece en el mosaico, que en valenciano se conoce con el nombre de Trencadís. La arquitectura valenciana se caracteriza por una serie de elementos decorativos como son la cerámica valenciana, los mosaicos, llamados Trencadís, y los relieves.
 
 **310** (Av5, Av34km)
-¿Qué elementos pueden verse en esta escena? ¿Un Fallero y una Fallera?, ¿Hay naranjos?, ¿O uvas?
+¿Qué elementos pueden verse en esta escena? ¿Un fallero y una fallera? ¿Hay naranjos? ¿O uvas?
 
 **311** (Av5, Av34km)
 Por debajo de esta escena, otro elemento característico de los mercados decora el arco apuntado.
 
 **312** (Av5, Av34km)
-¿Qué puede ser? ¿Quizá panes?, ¿Puede ver cangrejos también?, ¿Y manzanas?
+¿Qué puede ser? ¿Quizá panes? ¿Puede ver cangrejos también? ¿Y manzanas?
 
 **313** (Av5, Av34km)
-Centre su atención en las columnas, los salientes de las vigas, los escudos en las torres ... ¿Cuántos animales puede numerar? Entre ellos fíjese que hay vacas, cerdos...
+Centre su atención en las columnas, los salientes de las vigas, los escudos en las torres... ¿Cuántos animales puede contar? Entre ellos, fíjese en que hay vacas, cerdos...
 
 **314** (Av5, Av34km)
-Su Aventura continúa en la otra portada de este monumento. Justo en el lado opuesto del edificio. Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente.
+Su Aventura continúa en la otra portada de este monumento, justo en el lado opuesto del edificio. Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente.
 
 **315** (Av5, Av34km)
 La fachada del monumento la forma un gran arco apuntado de 16 metros de altura. El tímpano del arco está cubierto por tejas vidriadas.
 
 **316** (Av5, Av34km)
-En la cúpula del arco destaca un gran escudo de la ciudad realizado en piedra. Corona el escudo de Valencia el mítico murciélago ¿Puede verlo?
+En la cúpula del arco destaca un gran escudo de la ciudad realizado en piedra. Corona el escudo de Valencia el mítico murciélago. ¿Puede verlo?
 
 **317** (Av5, Av34km)
-Observe su mapa que le dirige de nuevo al trazado de las murallas. Dejando la última fachada del mercado a su mano izquierda, busque el acceso a su próximo objetivo que le lleva de vuelta a la época medieval.
+Observe su mapa, que le dirige de nuevo al trazado de las murallas. Dejando la última fachada del mercado a su mano izquierda, busque el acceso a su próximo objetivo, que le lleva de vuelta a la época medieval.
 
 **318** (Av5, Av34km)
-En la Valencia del s. XIV, la ciudad diferenciaba sus culturas en los barrios amurallados con una legislación específica que limitaba sus derechos y movimientos. Si bien era una ciudad católica, en Valencia también convivían musulmanes y judíos que también aportaron, con sus culturas, parte de las bases de la valencia del s. XXI. Estas "Ruinas" que puede ver ahora mismo, son concretamente la puerta de la judería. Una de las doce puertas que tuvo la muralla cristiana de la ciudad de Valencia. Las ruinas de la antigua muralla aparecieron durante las obras de la línea del metro y se decidió dejar el patrimonio a la vista como parte ilustrativa de las obras.
+En la Valencia del s. XIV, la ciudad diferenciaba sus culturas en los barrios amurallados con una legislación específica que limitaba sus derechos y movimientos. Si bien era una ciudad católica, en Valencia también convivían musulmanes y judíos que también aportaron, con sus culturas, parte de las bases de la Valencia del s. XXI. Estas «ruinas» que puede ver ahora mismo son concretamente la puerta de la judería. Una de las doce puertas que tuvo la muralla cristiana de la ciudad de Valencia. Las ruinas de la antigua muralla aparecieron durante las obras de la línea del metro y se decidió dejar el patrimonio a la vista como parte ilustrativa de las obras.
 
 **319** (Av5, Av34km)
 Continúe, como indica su mapa, por el carril adaptado hasta llegar a su próximo punto con retos a resolver.
 
 **320** (Av5, Av34km)
-El origen de este tipo de espectáculos era para que los nobles pudieran demostrar su valía ante un toro. Uno de los animales totémicos en la cultura hispana. Tiempos antes de las actuales corridas de toros, el Toreo se hacía a caballo en una plaza de construcción de madera que se ubicaba en este mismo lugar, pero fue demolida por los propios valencianos durante la Guerra de la Independencia para evitar que los franceses se hicieran fuertes en ella.
+Este tipo de espectáculos nació para que los nobles pudieran demostrar su valía ante un toro, uno de los animales totémicos de la cultura hispana. Tiempo antes de las actuales corridas de toros, el toreo se hacía a caballo en una plaza de construcción de madera que se ubicaba en este mismo lugar, pero fue demolida por los propios valencianos durante la Guerra de la Independencia para evitar que los franceses se hicieran fuertes en ella.
 
 **321** (Av5, Av34km)
-Ante la gran acogida del toreo a pie, se decidió la construcción de una Plaza de Toros con carácter estable. La actual Plaza de Toros fue iniciada en 1850 y construida por brigadas de presidiarios, la inauguración oficial se realiza en 1861. En su tiempo fue la más grande de España con un ruedo de 52 metros de diámetro, una altura de casi 17 metros y con una capacidad para unos 17.000 espectadores. En 1995 se reduce el número de localidades a unas 12.800 que son los que tiene en la actualidad.
+Ante la gran acogida del toreo a pie, se decidió la construcción de una Plaza de Toros con carácter estable. La actual Plaza de Toros fue iniciada en 1850 y construida por brigadas de presidiarios; la inauguración oficial se realizó en 1861. En su tiempo fue la más grande de España, con un ruedo de 52 metros de diámetro, una altura de casi 17 metros y con una capacidad para unos 17.000 espectadores. En 1995 se redujo el número de localidades a unas 12.800, que son las que tiene en la actualidad.
 
 **322** (Av5, Av34km)
-¿Cuántos pisos tiene este Monumento declarado Histórico Artístico Nacional en 1983?
+¿Cuántos pisos tiene este monumento declarado Histórico-Artístico Nacional en 1983?
 
 **323** (Av5, Av34km)
-Cabe destacar que en s. XXI la actual Plaza de Toros es, también, un espacio multicultural que ofrece eventos de todo tipo. Como curiosidad diremos que sí se puede saber si hay o no corrida, e incluso la categoría de la misma. Si las banderas ondean en sus mástiles, hay corrida de toros. Si no hay banderas la plaza está cerrada.
+Cabe destacar que en el s. XXI la actual Plaza de Toros es, también, un espacio multicultural que ofrece eventos de todo tipo. Como curiosidad diremos que sí se puede saber si hay o no corrida, e incluso la categoría de la misma. Si las banderas ondean en sus mástiles, hay corrida de toros. Si no hay banderas, la plaza está cerrada.
 
 **323-B** (Av1)
-Un Edificio del s. XIX de estilo neoclásico, realizado en ladrillo. Cabe destacar que en el s. XXI la actual Plaza de Toros es, también, un espacio multicultural que ofrece eventos de todo tipo.
+Un edificio del s. XIX de estilo neoclásico, realizado en ladrillo. Cabe destacar que en el s. XXI la actual Plaza de Toros es, también, un espacio multicultural que ofrece eventos de todo tipo.
 
 **324** (Av5, Av34km)
-A la derecha de este edificio del s. XIX de estilo neoclásico, realizado en ladrillo emerge su próximo objetivo en esta Aventura.
+A la derecha de este edificio del s. XIX de estilo neoclásico, realizado en ladrillo, emerge su próximo objetivo en esta Aventura.
 
 **325** (Av5, Av34km)
-Un edificio monumental de estilo modernista inaugurado en 1917 y declarado Monumento Histórico Artístico en 1961.
+Un edificio monumental de estilo modernista inaugurado en 1917 y declarado Monumento Histórico-Artístico en 1961.
 
 **326** (Av1, Av5, Av34km)
-¡Preste atención a la fachada de la primera torre! ¿Qué Fruta Cítrica natural de Valencia decora la fachada? ¿Son limones, pomelos o naranjas?
+¡Preste atención a la fachada de la primera torre! ¿Qué fruta cítrica natural de Valencia decora la fachada? ¿Son limones, pomelos o naranjas?
 
 **327** (Av5, Av34km)
-El edificio en si, son dos espacios a las vías y un tercero que conforma la fachada principal del edificio. Admirando el monumento, se pueden ver productos agrícolas que decoran sus fachadas y una gran águila sobre la bola del mundo, símbolo de la velocidad. [img] le incita pulsar pausa y retomar su aventura en el interior del edificio, en el cual descubrirá un lujoso vestíbulo de madera noble.
+El edificio en sí son dos espacios junto a las vías y un tercero que conforma la fachada principal del edificio. Admirando el monumento, se pueden ver productos agrícolas que decoran sus fachadas y una gran águila sobre la bola del mundo, símbolo de la velocidad. [img] le incita a pulsar pausa y retomar su aventura en el interior del edificio, en el cual descubrirá un lujoso vestíbulo de madera noble.
 
 **328** (Av5, Av34km)
-¿Ya está dentro? Preste atención, enmarcados en las pilastras se ven mosaicos con la frase "Buen Viaje" en diferentes idiomas.
+¿Ya está dentro? Preste atención: enmarcados en las pilastras, se ven mosaicos con la frase «Buen viaje» en diferentes idiomas.
 
 **329** (Av5, Av34km)
 ¿Puede encontrar su idioma?
@@ -1303,16 +1303,16 @@ El edificio en si, son dos espacios a las vías y un tercero que conforma la fac
 En el interior de lo que antiguamente era la cafetería se pueden contemplar mosaicos alegóricos a la huerta valenciana en detalles como la Albufera, las barracas valencianas, los palmerales y el famoso Miguelete. Si se encuentra en horas de visita, [img] le aconseja pulsar pausa y visitar este monumento histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente.
 
 **331** (Av34km)
-Salga del edificio si es tan amable, y sitúese de espalda a la estación, luego despliegue y observe su mapa. A medida que sigue el trazado de la ruta, puede ver que le lleva a la Plaza del Ayuntamiento. Desde el centro de la plaza se pueden divisar varios puntos de gran interés. Este es otro de los puntos perfectos para recrearse y tomar unas maravillosas fotografías de los tesoros arquitectónicos que ofrece la ciudad. En su mapa corresponde al número 27. Para llegar a su objetivo cruce la Avenida y adéntrese en la Valencia histórica, recuerde respetar la normativa vial.
+Salga del edificio, si es tan amable, y sitúese de espaldas a la estación. Luego, despliegue y observe su mapa. A medida que sigue el trazado de la ruta, puede ver que le lleva a la Plaza del Ayuntamiento. Desde el centro de la plaza se pueden divisar varios puntos de gran interés. Este es otro de los puntos perfectos para recrearse y tomar unas maravillosas fotografías de los tesoros arquitectónicos que ofrece la ciudad. En su mapa corresponde al número 27. Para llegar a su objetivo, cruce la avenida y adéntrese en la Valencia histórica. Recuerde respetar la normativa vial.
 
 **332** (Av1, AvFallas)
-Los edificios que conforman el entorno junto con la actual Plaza del Ayuntamiento están declarados Conjunto Histórico Artístico. A su mano derecha en la propia plaza, destaca un edificio de estilo Neoclásico ¿Puede verlo?
+Los edificios que conforman el entorno junto con la actual Plaza del Ayuntamiento están declarados Conjunto Histórico-Artístico. A su mano derecha, en la propia plaza, destaca un edificio de estilo neoclásico. ¿Puede verlo?
 
 **333** (Av1, Av2, Av5, AvFallas)
-¡Bravo, Ya casi ha finalizado su aventura!
+¡Bravo, ya casi ha finalizado su aventura!
 
 **334** (Av1, AvFallas, Av34km)
-El monumento se levanta sobre la antigua Casa de Enseñanza, a la cual se le fueron añadiendo distintas dependencias entre los años 1901 y 1904 sufriendo, además, importantes modificaciones en su exterior. Hoy ocupa una manzana de 6.173 metros cuadrados y tiene fachadas a cuatro calles.
+El monumento se levanta sobre la antigua Casa de Enseñanza, a la cual se le fueron añadiendo distintas dependencias entre los años 1901 y 1904, y sufrió, además, importantes modificaciones en su exterior. Hoy ocupa una manzana de 6.173 metros cuadrados y tiene fachadas a cuatro calles.
 
 **335** (Av1)
 Acérquese, si es tan amable, a su fachada principal y sitúese para poder verla en su totalidad.

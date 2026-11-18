@@ -552,7 +552,7 @@
 
 **Párrafos:** 333, 424, 492
 
-- **333:** ¡Bravo, Ya casi ha finalizado su aventura!
+- **333:** ¡Bravo, ya casi ha finalizado su aventura!
 - **424:** No pause esta audioguía. Su mapa del tesoro le indica cruzar la plaza y buscar el acceso que queda en su parte opuesta. A partir del año 2012, esta plaza y la contigua, que queda a su mano izquierda, pasarían de ser de una sucesión de ruinas a dos placetas rehabilitadas que acogen dos espacios para la realización de mercados. En Tapinería, como se le conoce al conjunto de plazas, impera la filosofía de lo efímero; por lo que el género y el estilo cambia cada 15 días.
 - **492:** El objetivo de este cambio constante es poder dar cabida a todo el mundo, por eso cada dos semanas se exponen estilos diferentes y periódicamente se organizan clases abiertas de baile.
 
