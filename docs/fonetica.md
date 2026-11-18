@@ -20,6 +20,8 @@ Glosario de palabras y nombres propios extraídos de `docs/aventuras_ordenado/pa
 | Fallera | ES | /fa.ˈʎe.ɾa/ | |
 | Ninot | VAL | /ni.ˈnɔt/ | La "o" es abierta |
 | Ninot indultat | VAL | /ni.ˈnɔt in.dul.ˈtat/ | "el muñeco indultado" |
+| Ninots | VAL | /ni.ˈnɔts/ | Plural de «Ninot»; la «o» es abierta |
+| La Joia | VAL | /la ˈd͡ʒɔ.ja/ | «La joya»: el remate central del corpiño de la fallera; «j» como en «Generalitat», «o» abierta |
 | Plantà | VAL | /plan.ˈta/ | |
 | Cridà | VAL | /kɾi.ˈða/ | Verificado en Wiktionary ("cridar"): la "d" entre vocales se suaviza a /ð/ |
 | La Cridà | VAL | /la kɾi.ˈða/ | |
@@ -65,6 +67,7 @@ Glosario de palabras y nombres propios extraídos de `docs/aventuras_ordenado/pa
 | Señera | ES | /se.ˈɲe.ɾa/ | |
 | Senyera | VAL | /se.ˈɲe.ɾa/ | Bandera de Valencia — forma valenciana. Verificado en Wiktionary: [seˈɲe.ɾa], la "ny" abre la sílaba tónica, no cierra la anterior |
 | Real Senyera | VAL | /re.ˈal se.ˈɲe.ɾa/ | |
+| Penó de la Conquesta | VAL | /pe.ˈno ðe la koŋ.ˈkes.ta/ | Estandarte de la Conquista |
 
 ---
 
@@ -74,6 +77,9 @@ Glosario de palabras y nombres propios extraídos de `docs/aventuras_ordenado/pa
 |---|---|---|---|
 | Generalitat | VAL | /d͡ʒe.ne.ɾa.li.ˈtat/ | La "g" inicial y la "l·l" NO son como en español — sonido africado /d͡ʒ/ |
 | Palau de la Generalitat | VAL | /pa.ˈlau̯ de la d͡ʒe.ne.ɾa.li.ˈtat/ | "Palau" = "palacio" en valenciano |
+| Palacio de la Generalitat | ES/VAL | /pa.ˈla.θjo ðe la d͡ʒe.ne.ɾa.li.ˈtat/ | «Generalitat» como en valenciano |
+| Les Corts Valencianes | VAL | /les ˈkɔɾts βa.len.si.ˈa.nes/ | El Parlamento valenciano |
+| Torres de Quart | ES/VAL | /ˈto.res ðe ˈkwaɾt/ | «Quart», en valenciano: una sola sílaba |
 | Miguelete | ES | /mi.ɣe.ˈle.te/ | Forma que usa siempre el guion en los 12 idiomas — nunca "Micalet" |
 | Lonja de la Seda | ES | /ˈlon.xa de la ˈse.ða/ | Forma que usa siempre el guion en los 12 idiomas — nunca "Llotja" |
 | Ágora | ES | /ˈa.ɣo.ɾa/ | Del griego, pronunciación española estándar |
@@ -111,6 +117,7 @@ Glosario de palabras y nombres propios extraídos de `docs/aventuras_ordenado/pa
 | Barrio de Roteros | ES | /ˈba.rjo ðe ro.ˈte.ɾos/ | |
 | Calle Caballeros | ES | /ˈka.ʎe ka.βa.ˈʎe.ɾos/ | |
 | Calle de los Serranos | ES | /ˈka.ʎe ðe los se.ˈra.nos/ | |
+| Barrio del Mercat | ES/VAL | /ˈba.rjo ðel meɾ.ˈkat/ | «Mercat», en valenciano |
 | Tossal (Plaza del) | VAL | /to.ˈsal/ | "elevación de terreno" |
 | Portal de la Valldigna | VAL | /poɾ.ˈtal de la βaʎ.ˈdiɣ.na/ | |
 | Monasterio de la Valldigna | ES/VAL | /mo.nas.ˈte.ɾjo ðe la βaʎ.ˈdiɣ.na/ | "tierras dignas" |
@@ -158,6 +165,8 @@ Glosario de palabras y nombres propios extraídos de `docs/aventuras_ordenado/pa
 | José Rodrigo Botet | ES | /xo.ˈse ro.ˈðɾi.ɣo bo.ˈtet/ | |
 | Carlos Buigues | ES | /ˈkaɾ.los ˈbwi.ɣes/ | |
 | Rodrigo Díaz de Vivar | ES | /ro.ˈðɾi.ɣo ˈði.aθ ðe βi.ˈβaɾ/ | |
+| Balansiya | ÁR | /ba.lan.ˈsi.ja/ | Nombre árabe de Valencia |
+| Valentia | LAT | /ba.ˈlen.tja/ | Nombre latino de Valencia, con la lectura española |
 | El Cid Campeador | ES | /el ˈθið kam.pe.a.ˈðoɾ/ | |
 | Napoleón Bonaparte | ES | /na.po.le.ˈon bo.na.ˈpaɾ.te/ | Pronunciación española, no francesa |
 | Felipe Quinto / Felipe V | ES | /fe.ˈli.pe ˈkin.to/ | |
@@ -200,8 +209,10 @@ Glosario de palabras y nombres propios extraídos de `docs/aventuras_ordenado/pa
 | San Valero | ES | /san ba.ˈle.ɾo/ | |
 | Virgen de los Desamparados | ES | /ˈbiɾ.xen de los ðe.sam.pa.ˈɾa.ðos/ | Patrona de Valencia |
 | Mare de Deu dels Desamparats | VAL | /ˈma.ɾe ðe ˈðeu̯ dez ðe.zam.pa.ˈɾats/ | Forma valenciana del mismo nombre |
+| Basílica de la Mare de Deu | ES/VAL | /ba.ˈsi.li.ka ðe la ˈma.ɾe ðe ˈðeu̯/ | Como «Mare de Deu dels Desamparats» |
 | Virgen del Rosario | ES | /ˈbiɾ.xen del ro.ˈsa.ɾjo/ | |
 | Virgen del Carmen | ES | /ˈbiɾ.xen del ˈkaɾ.men/ | |
+| Cristo de Fossar | ES/VAL | /ˈkɾis.to ðe fo.ˈsaɾ/ | «Fossar» = cementerio en valenciano |
 
 ---
 

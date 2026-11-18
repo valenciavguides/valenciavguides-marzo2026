@@ -1,0 +1,29 @@
+Vowels for es-ES	a	a | 2 | alto | cantar | casa
+Vowels for es-ES	i	i | 6 | ibérica | avispa | taxi
+Vowels for es-ES	e	e | 4 | elefante | atento | elefante
+Vowels for es-ES	o	o | 8 | ocaso | encontrar | ocaso
+Vowels for es-ES	u	u | 7 | usted | punta | Juanlu
+Consonant for es-ES	b	b | 21 | baobab | cambio | amb
+Consonant for es-ES	β	 | 21 |  | baobab | baobab
+Consonant for es-ES	t͡ʃ	ch | 19,16 | cheque | coche | Marraquech
+Consonant for es-ES	d	d | 19 | dedo | candado | portland
+Consonant for es-ES	ð	 | 17 |  | dedo | verdad
+Consonant for es-ES	f	f | 18 | fácil | elefante | puf
+Consonant for es-ES	g	g | 20 | ganga | ganga | dóping
+Consonant for es-ES	ɣ	 | 20 |  | agua | tuareg
+Consonant for es-ES	j	j | 6 | iodo | caliente | rey
+Consonant for es-ES	j͡j	jj | 6,6 |  | villa | 
+Consonant for es-ES	k	k | 20 | coche | boca | titánic
+Consonant for es-ES	l	l | 14 | lápiz | ala | cordel
+Consonant for es-ES	ʎ	ll | 14 | llave | conllevar | 
+Consonant for es-ES	m	m | 21 | morder | amar | álbum
+Consonant for es-ES	n	n | 19 | nada | cena | ratón
+Consonant for es-ES	ɲ	nj | 19 | ñaña | arañazo | 
+Consonant for es-ES	p	p | 21 | poca | topo | stop
+Consonant for es-ES	ɾ	r | 19 |  | cara | abrir
+Consonant for es-ES	r	rr | 13 | radio | corre | purr
+Consonant for es-ES	s	s | 15 | saco | vaso | pelos
+Consonant for es-ES	t	t | 19 | toldo | atar | disquet
+Consonant for es-ES	θ	th | 19 | zebra | azul | lápiz
+Consonant for es-ES	w	w | 7 | hueso | agua | guau
+Consonant for es-ES	x	x | 12 | jota | ajo | reloj

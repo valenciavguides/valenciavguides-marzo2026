@@ -7029,6 +7029,67 @@ Si la lista de audios de la demo no llega, la respuesta es «no lo sé», no «n
 
 El modal se muestra en el idioma que el usuario ha seleccionado.
 
+### Cómo se producen los audios narrados
+
+El audio narrado de una parada o de un tramo es la lectura de sus párrafos de `js/parrafos-textos/parrafos-texto-<idioma>.json` con una voz sintética de Azure (texto a voz), escrita en SSML. El texto que se lee es el que enseña la app: una corrección va en ese fichero (§14, «Traducciones»), nunca solo en el texto del audio, para que el audio y la pantalla digan lo mismo.
+
+**Cada idioma, paso a paso:**
+
+1. **Su texto, revisado contra el español**, por bloques de unos 40 párrafos y con los criterios de §14 («Criterios de traducción de los párrafos» y «La revisión, por bloques»). Un idioma sin revisar no tiene Word.
+2. **Su tabla de traducciones de los nombres**, `tools/textos-azure/datos/glosas-<idioma>.tsv`: una línea por nombre, con el nombre en español, un tabulador y su traducción (sin traducción, el nombre va sin aposición). `node tools/textos-azure/generar.cjs <idioma> --terminos` lista los nombres que el idioma deja en español. Se traduce lo que ayuda a entender qué es el sitio —una calle, una plaza, un puente, un palacio—, sin palabras que no estén en el nombre («the famous…»), y la tabla entera la revisa el usuario antes del Word. El español no lleva tabla.
+3. **Sus voces**, en `CONF` de `tools/textos-azure/generar.cjs`: una de hombre y una de mujer, multilingües las dos (solo una voz multilingüe admite `<lang>`), y el logo dicho en ese idioma. `CONF` trae el español (`es-ES-AlvaroNeural`, `es-ES-ElviraNeural`, «Guías de Valencia») y el inglés (`en-US-AndrewMultilingualNeural`, `en-US-AvaMultilingualNeural`, «Valencia Guides»).
+4. **Una prueba corta**: `--prueba` escribe `docs/textos-azure/<idioma>_prueba_pronunciacion.docx`, con cada nombre marcado dentro de la frase del texto donde sale por primera vez (suelto no suena igual que dentro de una frase), en bloques de 20 frases numeradas, con la voz de mujer, la velocidad y las pausas de los párrafos. El usuario la oye en Azure, junto con dos o tres párrafos enteros del Word, y apunta el número de lo que no suena bien.
+5. **El Word**: `node tools/textos-azure/generar.cjs <idioma>` escribe `docs/textos-azure/<idioma>_parrafos_ordenados_fonetica.docx`.
+6. **Un audio por párrafo**: la línea 2 de cada párrafo se pega en el editor SSML de Azure, y se descarga su audio.
+7. **Un audio por parada y por tramo**: los audios de los párrafos de cada parada y de cada tramo (los de su entrada en `js/textos-aventuras.js`, en su orden) se juntan en uno, con música de fondo, que se codifica a 128 kbps CBR («Estándar de codificación de audio», arriba). Va en `audios-aventuras/<carpeta del idioma>/`, en minúsculas, sin espacios ni tildes, con su ruta en el `file` de su entrada de `js/audios-aventuras.js` («Cómo añadir un audio», arriba).
+
+**El Word de un idioma.** Un `.docx` en `docs/textos-azure/`, carpeta fuera de git (`.gitignore`). Lleva un título, dos párrafos de instrucciones y los 876 párrafos del idioma —también los 58 que no salen en ninguna aventura—, en el orden de `docs/aventuras_ordenado/parrafos_ordenados.md`, cada uno en dos líneas:
+
+- **Línea 1, solo de referencia**, que no va al audio: la clave, las aventuras en que sale y la voz, `2-B (Av2) Hombre` o `5 (Av3, Av5, AvFallas, Av34km) Mujer`. Un párrafo que no sale en ninguna aventura lleva `NULL` en el lugar de las aventuras (`2-G (NULL) Hombre`): `NULL` es el campo de las aventuras, no una voz. Las aventuras salen de la cabecera que `tools/build-guiones.js` escribe sobre cada párrafo en `parrafos_ordenados.md` (`**2-B** (Av2)`, `**2-G** (sin usar)`).
+- **Línea 2, el SSML entero** (`<speak>` y `<voice>`), que se pega tal cual en el editor SSML de Azure. Sus comillas son rectas, y al editar el Word se dejan así: con comillas tipográficas, Azure no lee el SSML.
+
+La voz es de hombre en las 421 claves de `tools/textos-azure/datos/voz-hombre.txt` (la lista del usuario, separada por comas; cada entrada se casa con su clave sin distinguir mayúsculas —«VIV3» es `viv3`—, y una entrada que no es ninguna clave para la herramienta) y de mujer en las otras 455. Para cambiar una voz en el Word basta con Buscar y reemplazar su nombre.
+
+**Qué lleva el SSML, y por qué** (cada regla la valida el usuario oyendo el resultado):
+
+| Regla | Idiomas | Por qué |
+|---|---|---|
+| `<prosody rate="-10%">` sobre todo el texto | todos | al 90 % de su velocidad, la voz se entiende bien en todos los idiomas |
+| `<mstts:silence type="Sentenceboundary" value="300ms"/>` y `<mstts:silence type="Comma-exact" value="250ms"/>`, una vez, al principio de la `<voice>` | todos | 300 ms más entre frases y 250 ms exactos en cada coma; Microsoft aplica `mstts:silence` a todo el texto de su `<voice>` |
+| `<break time="250ms"/>` entre «number», «número»… y el número de mapa | todos | el número de mapa se oye aparte. No va delante del número que sigue a otro en una lista («18, 19 and 20»): ahí basta la pausa de la coma o del «and» |
+| Los nombres en español con `<lang xml:lang="es-ES">`, sin fonemas | todos menos el español | la voz multilingüe lee ese trozo como un hispanohablante, sin cambiar de voz. Con fonemas AFI una voz solo tiene sus propios sonidos (la inglesa no tiene la «r», la «j» ni la «ñ» españolas) y suena forzada; con otra voz para el nombre, la entonación se corta |
+| El valenciano, también con `xml:lang="es-ES"` | todos menos el español | con `ca-ES` suena con acento catalán |
+| La traducción del nombre en aposición, la primera vez que sale en cada párrafo | todos menos el español | el texto de la app deja el nombre en español para que el visitante encuentre la placa; el audio dice además qué es: «…the Palacio Arzobispal, the Archbishop's Palace» |
+| `<phoneme alphabet="ipa">` en lo valenciano | español | la voz española lee el castellano sin ayuda; lo valenciano lleva el AFI de `docs/fonetica.md` |
+
+Un trozo real de la línea 2 en inglés:
+
+```xml
+<prosody rate="-10%">…takes you back to the </prosody><lang xml:lang="es-ES"><prosody rate="-10%">Torres de Serranos</prosody></lang><prosody rate="-10%">, the </prosody><lang xml:lang="es-ES"><prosody rate="-10%">Serranos</prosody></lang><prosody rate="-10%"> Towers. On your map it corresponds to number <break time="250ms"/>1. …
+```
+
+**Cómo marca la herramienta** (`tools/textos-azure/generar.cjs`):
+
+1. **Qué nombres.**
+   - En el español, las entradas de `docs/fonetica.md` que no son castellanas (cualquier idioma de la tabla menos `ES` y menos el latín, que se deja a la voz), con un `<phoneme>` en cada palabra.
+   - En los demás idiomas, con `<lang>`: las formas de `docs/fonetica.md` y de `tools/textos-azure/datos/nombres-sin-glosario.txt` (nombres castellanos que el glosario no trae), menos el inglés, el francés y el latín del glosario (Gulliver, parkour) y menos lo que se escribe igual en el idioma y se lee en él (Hades, Zeus, Hera, Gea, Gaia, Corpus Christi).
+   - Y en los demás idiomas, además, cada nombre que la traducción escribe igual que el español en la misma clave: de cada secuencia de palabras con mayúscula de la traducción (con sus «de», «del», «la»… por dentro), el trozo más largo que está en el español de esa clave, sin distinguir mayúsculas («The Iglesia de San Juan del Hospital» da «Iglesia de San Juan del Hospital»; «Calle Colón» casa con «la calle Colón»). De lo detectado no se marca lo que no es castellano aunque se escriba igual (UNESCO, Wall Street, IMAX, Decumanus Maximus…), una palabra genérica suelta (Plaza, Calle, San, El…), ni una palabra sola con mayúscula, sin tilde y que el glosario no conoce, que a principio de frase es casi siempre del propio idioma.
+   - «Valencia» se marca siempre: el nombre de la ciudad se dice en español en todos los idiomas. Un posesivo («Valencia's») no se marca y se queda en el idioma.
+   - Un plural que el glosario no trae se marca como su singular acabado en vocal más «-s» («falleras»).
+2. **La traducción** (`glosas-<idioma>.tsv`) va detrás del nombre, entre comas, solo la primera vez que sale en el párrafo: detrás de la comilla si el nombre va entre comillas, sin la segunda coma si detrás viene un signo de puntuación, y nunca delante de un posesivo. Dentro de la traducción, la parte que es el nombre en español también va con `<lang>` («the Serranos Towers», en el trozo de arriba).
+3. **La velocidad con `<lang>`.** `<prosody>` no puede contener `<lang>` (Microsoft: `<lang>` admite `<prosody>` dentro; `<prosody>` no admite `<lang>`), así que cada trozo de texto lleva su `<prosody>`, y cada `<lang>` el suyo por dentro. En el español, sin `<lang>`, un solo `<prosody>` envuelve el párrafo.
+4. **Los fonemas del español.** El AFI de `docs/fonetica.md` es el del valenciano, y la voz es-ES solo admite los sonidos de su tabla de Microsoft (`tools/textos-azure/datos/fonemas-es-ES.txt`): con un sonido fuera de ella, Azure rechaza el SSML entero. Lo que es-ES no tiene pasa al sonido suyo más cercano: ɛ → e, ɔ → o, ʃ → t͡ʃ, la «j» y la «g» valencianas (d͡ʒ, ʒ) → j͡j, la «y» castellana (ʝ) → j, z → s, v → b, ŋ → n. Un fonema que aun así no está en la tabla para la herramienta.
+5. **Lo que cambia en el texto, solo para el audio:**
+   - El número de mapa (`<mark>N</mark>`) se queda en el número. Las demás etiquetas de la app (`<p>`, `<strong>`, `<i>`, y el `<mark>` con estilo de «60 horas» y «150 horas») se quitan.
+   - El logo (`<img>`) se dice: «Guías de Valencia» en español, «Valencia Guides» en inglés. En español es plural, y el verbo que lo sigue también: «le recomienda» → «le recomiendan» (`VERBO_PLURAL`; un verbo que no está ahí sale como aviso).
+   - En español, «s. XV» → «siglo quince», y «los s. VI y VII» → «los siglos sexto y séptimo».
+   - En inglés, el número del rey en palabras: «James I» → «James the First» (la app dice «James I»).
+   - `ARREGLOS_AUDIO`: una frase que el usuario quiere decir de otra forma solo en el audio, por idioma y por clave, como un par «texto → texto nuevo», con los nombres que el texto nuevo traduce ya (sin aposición). Si el texto no está en el párrafo, la herramienta para. El inglés 370 dice «In its day, the Lonja, or Silk Exchange, was something like the Wall Street of 15th-century Valencia».
+6. **Lo que comprueba antes de escribir**: que cada SSML está bien formado (etiquetas abiertas y cerradas en orden, atributos entre comillas rectas, ningún `&` suelto), que no queda ninguna etiqueta de la app ni ninguna marca interna, que cada logo del texto se dice, que cada entrada de `voz-hombre.txt` es una clave, que cada clave de `parrafos_ordenados.md` está en el idioma y que la tabla de traducciones existe. Con un fallo sale con 1 y no escribe; `--comprobar` lo hace todo sin escribir. Imprime las cuentas del idioma: párrafos, voces, términos marcados, traducciones puestas, pausas antes del número de mapa y logos (en español y en inglés: 876 párrafos, 421 de hombre y 455 de mujer, 261 pausas y 89 logos).
+7. **Escribir el Word** necesita las librerías `docx` y `jszip`, que no son dependencias del proyecto: sin ellas la herramienta lo dice y sale con 1 (`--terminos` y `--comprobar` no las necesitan). El `.docx` sale sin entradas de carpeta en el zip, que Word puede rechazar al abrirlo en la nube.
+
+**Añadir un idioma a la herramienta**: su entrada en `CONF` (código de idioma, voces multilingües, logo) y su tabla de traducciones; y, si su texto escrito no se lee bien tal cual (ordinales, abreviaturas), su regla en `paraAudio()`, como la de los reyes en inglés. En el japonés y el chino, que escriben muchos nombres en su propia escritura, qué se marca está por decidir.
+
 ---
 
 ## 13. Los retos y puzzles
@@ -7363,7 +7424,30 @@ parrafos-texto-ingles.json["200"]      → HTML en inglés
 ... 12 ficheros, un HTML distinto por número de párrafo y por idioma
 ```
 
-Los `title` de cada entrada están traducidos al idioma correspondiente (ej: "Parada 5" en español → "Stop 5" en inglés → "Arrêt 5" en francés). Los nombres de monumentos se mantienen en su nombre original.
+Los `title` de las entradas de `js/audios-aventuras.js` (el título que enseña el reproductor de hijo3, §12) llevan «Parada» o «Tramo» en el idioma de la entrada y el nombre del lugar en castellano, en los 12 idiomas: «Parada 0: Torres de Serranos (start)» en español, «Stop 0: Torres de Serranos (start)» en inglés, «Étape 0: Torres de Serranos (start)» en francés.
+
+#### Criterios de traducción de los párrafos
+
+Cada `parrafos-texto-<idioma>.json` es la traducción del español, clave a clave, y se corrige en él: es la única fuente del texto de la pantalla y del audio (§12, «Cómo se producen los audios narrados»). Los criterios, para los 11 idiomas:
+
+1. **Fiel al español**, de usted, impersonal (sin género para quien lee), sin faltas, y con las comillas de cada idioma.
+2. **Los nombres de lugar, como los escribe el español**: calles, plazas, monumentos, barrios y puentes se quedan en castellano en todos los idiomas («the Plaza de la Virgen»), porque el visitante los busca en las placas de la calle. Dentro de un nombre de lugar todo se queda en castellano, también la persona que nombra («Plaza de San Vicente Ferrer»).
+3. **Las personas se traducen**: santos y reyes llevan su nombre en el idioma («Saint Vincent Ferrer», «James I»). Las traducciones escriben el número del rey en romanos; el español, en letra («Jaime primero»).
+4. **Lo que tiene significado se traduce**: los sobrenombres («el Conquistador» → «the Conqueror», «el Magnánimo» → «the Magnanimous»), la Ruta de la Seda («the Silk Road») y el Jardín de las Hespérides de la mitología («the Garden of the Hesperides»).
+5. **Los términos valencianos y los de las Fallas, como el español**, con sus mayúsculas (Mascletà, ninot, cremà, Senyera…).
+6. **Comidas, bebidas y técnicas, en minúscula**: horchata, fartons, agua de Valencia, trencadís.
+7. **«Aventura» con mayúscula solo en el nombre de una aventura** («Aventura número 3», «Aventura Especial Fallas»; «Adventure number 3», «Special Fallas Adventure»); en el resto del texto, en minúscula.
+8. **Las etiquetas, como el español**: los mismos `<p>` (el mismo número de párrafos en cada clave), los mismos `<strong>` (lo que va en negrita en español va en negrita en todos los idiomas) y un `<mark>` en cada número de mapa.
+9. **La variante de cada idioma se respeta**: el inglés, con la grafía británica («centre», «colour»).
+
+#### La revisión, por bloques
+
+Los textos se revisan de a pocos, nunca todos de una pasada: 876 párrafos por idioma son demasiados para leerlos de un golpe con atención, y en una pasada larga los errores se cuelan. Un bloque de unos 40 párrafos sí se lee entero, clave a clave.
+
+1. Primero el español entero, en el orden del fichero, por bloques de unos 40 párrafos: faltas, usted, coherencia de nombres y datos.
+2. Después cada traducción contra el español, bloque a bloque, con los criterios de arriba. Lo que el español cambia lo recibe cada traducción en su revisión.
+3. Un commit por bloque; el hook de pre-commit rehace los guiones de `docs/aventuras_ordenado/` (§21.1).
+4. Un idioma tiene su Word para los audios cuando su revisión termina (§12).
 
 #### Scroll horizontal en hijo5 — `min-width: 0`
 
@@ -8703,6 +8787,7 @@ proyecto/
 │   ├── lib/argumentos.js             ← La línea de órdenes de las herramientas que escriben ficheros: un flag que no conocen las para con error, sin hacer nada; «solo comprobar» es `--comprobar` en todas
 │   ├── estudio-caminos/              ← Los extractores con los que se mide la aplicación para `docs/estudio-caminos.md`, con su README (§18.2)
 │   ├── inventario-timers.js         ← Los setTimeout/setInterval/watchPosition de producción (`npm run inventory:timers`)
+│   ├── textos-azure/                 ← Los Word con el SSML de los audios narrados, uno por idioma, con sus datos (§12, «Cómo se producen los audios narrados»)
 │   └── ...                           (verificar-frames, verificar-media, verificar-docs, verificar-esperas y su base esperas-base.json, verificar-citas-guia, verificar-datos-aventuras, verificar-totales-indice, sync-master-test, tanda-vigilada y vigia-termico.ps1, imagenes-referencias, generar-guiones-aventuras y generar-tramos-para-videos —los dos generadores que lanza build-guiones—, watch-sw)
 │
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
@@ -8716,7 +8801,8 @@ proyecto/
     ├── estudio-caminos.md            ← Catálogo de los mecanismos que tienen más de un camino para la misma decisión, con su estado y las decisiones abiertas (regla 1b de `CLAUDE.md`)
     ├── contraste-textos-mapa.md      ← Contraste entre el número de mapa que dice el texto y el del recorrido
     ├── personas-dificultades.md      ← Lo pendiente para que la aplicación la puedan usar personas ciegas o con poca visión, con movilidad reducida o con dificultades cognitivas
-    ├── fonetica.md
+    ├── fonetica.md                   ← Pronunciación en AFI de los nombres valencianos y castellanos de los textos: los fonemas del audio en español (§12)
+    ├── textos-azure/                 ← Los Word de los audios narrados, que escribe tools/textos-azure/ (fuera de git)
     ├── plan-produccion-infraestructura.md
     └── aventuras_ordenado/           ← Guiones legibles por aventura + parrafos_ordenados.md y tramos-para-videos.md — generados, no se editan a mano (ver §21)
 ```
