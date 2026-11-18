@@ -52,7 +52,7 @@ test.describe('ER — «Elegir otra aventura» desde el diálogo de reanudación
       'ni la aventura guardada ni el idioma quedan en el dispositivo').toEqual([null, null, null, null]);
     expect(await page.evaluate(() => ({
       aventura: globalThis.aventuraSeleccionada ?? null,
-      parada: globalThis.estadoPadre?.paradaActual ?? null,
+      parada: globalThis._idDelElementoActual?.() ?? null,
       modo: globalThis.estadoPadre?.modo?.actual ?? null,
     })), 'el padre arranca sin ninguna aventura en memoria').toEqual({ aventura: null, parada: null, modo: null });
   });

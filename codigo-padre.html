@@ -2986,6 +2986,30 @@
 
         import { calcularDistancia, debounce, retryUntilAvailable, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir } from './js/utils.js';
         globalThis.retryUntilAvailable = retryUntilAvailable;
+        // El número de punto de una fila de la aventura (DATOS_PADRE): su parada_id o su tramo_id, el id de su entrada en la
+        // tabla del mapa y el que llevan los mensajes. Las filas pre-intro llevan el texto "null" en parada_id: no son un
+        // punto. Es el único sitio que lo saca de una fila; Script 2 lo usa por globalThis.
+        function idPuntoDe(fila) {
+            const id = fila?.parada_id || fila?.tramo_id || null;
+            return id && id !== 'null' ? id : null;
+        }
+        // La clave de la ficha de una fila: su padreid, que llevan todas. Sin ella no hay ficha, y se dice: una clave hecha
+        // con el prefijo «padre-» no sería la de ninguna fila.
+        function claveDe(fila) {
+            if (!fila) return null;
+            if (fila.padreid) return fila.padreid;
+            (globalThis.logger || console).error('[PADRE] Una fila sin padreid no tiene ficha:', fila);
+            return null;
+        }
+        // La fila de la aventura y el idioma elegidos con ese número de punto: la única búsqueda de una fila por su punto.
+        function filaPorPunto(idPunto) {
+            if (!idPunto) return null;
+            const filas = DATOS_PADRE[globalThis.aventuraSeleccionada]?.[globalThis.idiomaSeleccionado]?.elementosIDpadre || [];
+            return filas.find((f) => idPuntoDe(f) === idPunto) || null;
+        }
+        globalThis.idPuntoDe = idPuntoDe;
+        globalThis.claveDe = claveDe;
+        globalThis.filaPorPunto = filaPorPunto;
         // La galería de imágenes y la ventana del vídeo viven en un script clásico, que no puede importar: las toman de aquí.
         globalThis.escaparHTML = escaparHTML;
         globalThis.volverAPedir = volverAPedir;
@@ -4129,7 +4153,6 @@
             // primera transición es siempre real, sea cual sea su destino. Los tres
             // estados posibles son ahora null (sin decidir) | 'casa' | 'aventura'.
             modo: { actual: null },
-            paradaActual: null,
             // Rescates a petición ya gastados (§25.19) — con un tope por aventura (12; 35 en
             // la de 34 km: LIMITES_RESCATE). Persisten en vv_progreso (a
             // diferencia de la distancia recorrida de funciones-mapa.js, que se reinicia
@@ -4236,7 +4259,7 @@
         function _fichaParaGuardar() {
             const elemento = estado.elementoActual;
             if (!elemento) return null;
-            const clave = elemento.padreid || `padre-${elemento.parada_id || elemento.tramo_id}`;
+            const clave = claveDe(elemento);
             const ficha = estado.pendingCompleciones?.[clave];
             if (!ficha) return null;
             return {
@@ -4279,7 +4302,7 @@
                     // El elemento en curso se reanuda por su identificador (elementoActualId; docs/estudio-caminos.md,
                     // K-117). El índice y totalParadas solo los enseña el diálogo de reanudación («parada N de M»).
                     indiceProgreso: typeof estado.indiceProgreso === 'number' ? estado.indiceProgreso : null,
-                    elementoActualId: estado.elementoActual ? (() => { const v = estado.elementoActual.parada_id || estado.elementoActual.tramo_id || estado.elementoActual.padreid; return (v && v !== 'null' && v !== 'undefined') ? v : null; })() : null,
+                    elementoActualId: idPuntoDe(estado.elementoActual),
                     totalParadas: totalParadas,
                     tiempoRestante: typeof estado.tiempoRestante === 'number' ? estado.tiempoRestante : null,
                     // Rescates a petición ya gastados (§25.19) — a diferencia de la
@@ -4417,7 +4440,8 @@
             // sigue sin elemento, desde la parada por defecto (ensureDefaultParada).
             const elementos = DATOS_PADRE[globalThis.aventuraSeleccionada]?.[globalThis.idiomaSeleccionado]?.elementosIDpadre || [];
             const id = obj.elementoActualId;
-            const indice = id ? elementos.findIndex(p => p.parada_id === id || p.tramo_id === id || p.padreid === id) : -1;
+            const fila = filaPorPunto(id);
+            const indice = fila ? elementos.indexOf(fila) : -1;
             if (indice < 0) {
                 estado._fichaGuardada = null;
                 (globalThis.logger || console).error(`${logPrefix} El elemento guardado (${id || 'sin identificador'}) no está en los datos de ${globalThis.aventuraSeleccionada}/${globalThis.idiomaSeleccionado}: se sigue desde la parada por defecto (K-117)`);
@@ -4426,7 +4450,6 @@
             const elemento = elementos[indice];
             estado.elementoActual = elemento;
             estado.indiceProgreso = indice;
-            estado.paradaActual = elemento.parada_id || elemento.tramo_id || elemento.padreid || null;
             (globalThis.logger || console).info(`${logPrefix} Elemento restaurado por su identificador: ${id} (índice ${indice})`);
             // Lo hecho dentro del elemento guardado espera aquí a que ese elemento se active, que
             // es cuando nace su ficha (_hdl_NAVEGACION_CAMBIO_PARADA); _restoreBroadcast lo suelta
@@ -4442,8 +4465,9 @@
             // termine, aquí se suelta, para que no alcance a ninguna activación posterior.
             const soltarFichaGuardada = () => { estado._fichaGuardada = null; };
             try {
-                const padreIdRest = estado.elementoActual?.padreid || (estado.paradaActual ? `padre-${estado.paradaActual}` : null);
-                const datos = { paradaId: estado.paradaActual || null, parada_id: estado.paradaActual || null, padreId: padreIdRest, padreid: padreIdRest, indiceProgreso: estado.indiceProgreso, timestamp: Date.now(), restaurado: true };
+                const idPunto = idPuntoDe(estado.elementoActual);
+                const clave = claveDe(estado.elementoActual);
+                const datos = { paradaId: idPunto, parada_id: idPunto, padreId: clave, padreid: clave, indiceProgreso: estado.indiceProgreso, timestamp: Date.now(), restaurado: true };
                 // El handler de CAMBIO_PARADA vive en Script 2: se le despacha por el bus, con la misma
                 // fila que un cambio de parada que llegue de fuera.
                 globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos })
@@ -4469,20 +4493,12 @@
             }
         }
 
-        // Buscador de índice por id en elementosIDpadre
-        function findIndexByPadreIdOrId(id) {
-            const elementosActuales = DATOS_PADRE[globalThis.aventuraSeleccionada]?.[globalThis.idiomaSeleccionado]?.elementosIDpadre || [];
-            if (!id || !Array.isArray(elementosActuales)) return -1;
-            return elementosActuales.findIndex(p => p.padreid === id || p.parada_id === id || p.tramo_id === id);
-        }
-        globalThis.findIndexByPadreIdOrId = findIndexByPadreIdOrId;
-
         // Asegurar parada por defecto: primer inicio o primera parada
         async function ensureDefaultParada() {
             const logPrefix = '[PADRE][PROGRESO][DEFAULT]';
             try {
-                if (estado.paradaActual) {
-                    (globalThis.logger || console).debug(`${logPrefix} Ya existe paradaActual: ${estado.paradaActual}`);
+                if (estado.elementoActual) {
+                    (globalThis.logger || console).debug(`${logPrefix} Ya hay elemento actual: ${idPuntoDe(estado.elementoActual)}`);
                     return;
                 }
 
@@ -4498,17 +4514,17 @@
                 // Set the estado
                 estado.indiceProgreso = defaultIndex;
                 const ped = paradas[defaultIndex];
-                estado.paradaActual = ped.parada_id || ped.tramo_id || ped.padreid || null;
-                const padreIdDefault = ped.padreid || (estado.paradaActual ? `padre-${estado.paradaActual}` : null);
+                const idPuntoDefault = idPuntoDe(ped);
+                const claveDefault = claveDe(ped);
                 estado.elementoActual = ped;
 
                 // Persist and notify children via full padre pipeline (enriquece datos, solicita audio)
                 persistProgressState();
                 try {
-                    const datosDefault = { paradaId: estado.paradaActual, parada_id: estado.paradaActual, padreId: padreIdDefault, padreid: padreIdDefault, indiceProgreso: estado.indiceProgreso, timestamp: Date.now(), razon: 'default_parada' };
+                    const datosDefault = { paradaId: idPuntoDefault, parada_id: idPuntoDefault, padreId: claveDefault, padreid: claveDefault, indiceProgreso: estado.indiceProgreso, timestamp: Date.now(), razon: 'default_parada' };
                     await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: datosDefault });
                 } catch (e) { (globalThis.logger || console).warn(`${logPrefix} Error notificando parada por defecto`, e); }
-                (globalThis.logger || console).info(`${logPrefix} Parada por defecto establecida: ${estado.paradaActual} (indice ${estado.indiceProgreso})`);
+                (globalThis.logger || console).info(`${logPrefix} Parada por defecto establecida: ${idPuntoDefault} (indice ${estado.indiceProgreso})`);
 
             } catch (e) {
                 (globalThis.logger || console).warn(`${logPrefix} Error asegurando parada por defecto`, e);
@@ -5024,7 +5040,7 @@
         async function _restaurarProgresoRest(logPrefix) {
             // El elemento lo fija restoreProgressFromStorage(), por su identificador (K-117): aquí no se vuelve a fijar.
             if (restoreProgressFromStorage()) {
-                (globalThis.logger || console).info(`${logPrefix} ✅ Progreso restaurado: parada ${estado.paradaActual}, índice ${estado.indiceProgreso}`);
+                (globalThis.logger || console).info(`${logPrefix} ✅ Progreso restaurado: elemento ${idPuntoDe(estado.elementoActual)}, índice ${estado.indiceProgreso}`);
             } else {
                 await ensureDefaultParada();
                 (globalThis.logger || console).info(`${logPrefix} Sin progreso previo, usando parada por defecto`);
@@ -5192,11 +5208,11 @@
                 // progreso ANTES de que _restaurarProgresoRest() lo repusiera (va antes, ver arriba),
                 // así que paradaRealCongelada no tiene el progreso real. Sin este punto, el primer
                 // cambio CASA→AVENTURA de la sesión restaurada deja el mapa vacío:
-                // limpiarRecursosPorModo() borra estado.paradaActual pero la condición
+                // limpiarRecursosPorModo() borra estado.elementoActual pero la condición
                 // `if (modo===AVENTURA && paradaRealCongelada)` es false → no se despacha el
-                // CAMBIO_PARADA → mapa queda vacío y estado.paradaActual queda null.
-                if (estado.modo?.actual === MODOS.CASA && estado.paradaActual) {
-                    estado.paradaRealCongelada = estado.paradaActual;
+                // CAMBIO_PARADA → mapa queda vacío y estado.elementoActual queda null.
+                if (estado.modo?.actual === MODOS.CASA && estado.elementoActual) {
+                    estado.paradaRealCongelada = idPuntoDe(estado.elementoActual);
                     (globalThis.logger || console).debug(`${logPrefix} paradaRealCongelada inicializada desde restauración CASA: ${estado.paradaRealCongelada}`);
                 }
                 await _solicitarRecursosRest(logPrefix);
@@ -6784,7 +6800,7 @@
             const _restaurando = mensaje?.datos?.restaurado === true;
             // Excepción 2 de 3 de la reanudación: no fijar la parada por defecto. En una
             // reanudación este punto se alcanza ANTES de _restaurarProgresoRest(), con
-            // estado.paradaActual todavía a null — así que el guard `if (estado.paradaActual)
+            // estado.elementoActual todavía a null — así que el guard `if (estado.elementoActual)
             // return` de ensureDefaultParada() no la frenaría y activaría el elemento
             // 'inicio', enviando un CAMBIO_PARADA completo (audio incluido) para la parada
             // equivocada, que el progreso real sobrescribe medio segundo después.
@@ -6860,7 +6876,7 @@
             // Sin cubrir la secuencia completa, congelar estado.paradaRealCongelada (justo
             // debajo) y restaurarlo (más abajo) no eran atómicos entre sí: un segundo
             // SISTEMA.CAMBIO_MODO que llegara mientras el primero seguía resolviendo
-            // (freeze→manejarCambioModo→restauración) podía congelar un estado.paradaActual
+            // (freeze→manejarCambioModo→restauración) podía congelar un elemento actual
             // todavía sin restaurar del primero, sustituyendo el progreso real congelado por
             // un valor de exploración en CASA — corrupción real de vv_progreso (reporte de
             // uso real 2026-08-17: progreso real perdido tras alternar CASA/AVENTURA con
@@ -6891,7 +6907,7 @@
                 // avance real, así que sin esto, "ver" algo en CASA movería de verdad el
                 // progreso de la aventura. Se restaura al volver a AVENTURA, más abajo.
                 if (modo === MODOS.CASA) {
-                    estado.paradaRealCongelada = estado.paradaActual || null;
+                    estado.paradaRealCongelada = idPuntoDe(estado.elementoActual);
                     // El recordatorio "pulse play" es exclusivo de AVENTURA (ver más abajo,
                     // donde se arranca) — al entrar en CASA hay que apagarlo explícitamente,
                     // porque el elemento activo no cambia solo por cambiar de modo (no vuelve
@@ -7010,17 +7026,17 @@
 
                     // Restaurar el progreso real al volver a AVENTURA — ver
                     // estado.paradaRealCongelada más arriba. Se dispara SIEMPRE que hay un
-                    // progreso real congelado, no solo cuando estado.paradaActual cambió:
+                    // progreso real congelado, no solo cuando el elemento actual cambió:
                     // manejarCambioModoMapa() (arriba) ya vació estadoMapa.paradaActual
                     // (funciones-mapa) y hijo2 vació su propio idParadaActual de forma
                     // incondicional en CADA cambio de modo, hayas tocado algo en CASA o no.
-                    // Si esta restauración solo actuara cuando estado.paradaActual (el del
+                    // Si esta restauración solo actuara cuando el elemento actual (el del
                     // padre) cambió, el caso más común — entrar y salir de CASA sin tocar
                     // nada — nunca volvería a sincronizar mapa/hijo2, que se quedarían con
                     // el progreso a null hasta la siguiente llegada real por GPS (así se
                     // explicaba que la polyline discontinua apuntara siempre a la parada 0).
                     if (modo === MODOS.AVENTURA && estado.paradaRealCongelada) {
-                        (globalThis.logger || console).info(`${logPrefix} Resincronizando mapa/hijo2 con el progreso real tras CASA: ${estado.paradaActual} → ${estado.paradaRealCongelada}`);
+                        (globalThis.logger || console).info(`${logPrefix} Resincronizando mapa/hijo2 con el progreso real tras CASA: ${idPuntoDe(estado.elementoActual)} → ${estado.paradaRealCongelada}`);
                         try {
                             await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: { paradaId: estado.paradaRealCongelada } });
                         } catch (restErr) {
@@ -7084,7 +7100,7 @@
         // están el nombre, las imágenes, el vídeo y el número de mapa.
         function _elementoActualYEntrada() {
             const fila = estado.elementoActual || null;
-            const id = fila ? (fila.parada_id || fila.tramo_id || null) : null;
+            const id = idPuntoDe(fila);
             return { fila, id, entrada: _entradaDeCoordenadas(id) };
         }
 
@@ -8789,9 +8805,9 @@ await _comprobarReanudacionAventura(logPrefix);
                 tiempoRestante: estado?.tiempoRestante,
                 audioActual: _snapshotRecuperacion.audioActual,
                 retoActual: _snapshotRecuperacion.retoActual,
-                paradaActual: globalThis.estadoPadre?.paradaActual
+                idPunto: globalThis.idPuntoDe(globalThis.estadoPadre?.elementoActual)
             };
-            logger.warn(`[PADRE][SNAPSHOT] Snapshot tomado para ${hijoId} antes de reload (modo: ${modoActual}, parada: ${globalThis.estadoPadre?.paradaActual}, tiempoRestante: ${estado?.tiempoRestante})`);
+            logger.warn(`[PADRE][SNAPSHOT] Snapshot tomado para ${hijoId} antes de reload (modo: ${modoActual}, parada: ${globalThis.idPuntoDe(globalThis.estadoPadre?.elementoActual)}, tiempoRestante: ${estado?.tiempoRestante})`);
         };
 
         globalThis._vv_afterHijoListo = async function(hijoId) {
@@ -8818,17 +8834,17 @@ await _comprobarReanudacionAventura(logPrefix);
                     await _olvidarFueraDeRangoDeHijo2('[PADRE][SNAPSHOT]');
                     logger.info('[PADRE][SNAPSHOT] ✅ Fuera de rango de hijo2 olvidado: el hijo2 recargado empieza de cero');
                 }
-                if (hijoId === 'hijo2' && snap.paradaActual) {
+                if (hijoId === 'hijo2' && snap.idPunto) {
                     // Un solo camino (paso 7 de la lavadora): pasa por despacharLocal,
                     // igual que cualquier otro cambio de parada real, para heredar lo que
-                    // solo dispara _hdl_NAVEGACION_CAMBIO_PARADA — estado.paradaActual del
+                    // solo dispara _hdl_NAVEGACION_CAMBIO_PARADA — el elemento actual del
                     // propio padre, marcadores del mapa, y la precarga de audio/video/imagen
                     // de esa parada. Un envío directo a hijo2 dejaba a hijo2 mostrando la
                     // parada recuperada mientras el padre se quedaba con su estado y sus
                     // precargas desincronizados de lo que el usuario veía.
-                    const _resultadoParadaSnapshot = await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: { paradaId: snap.paradaActual } });
+                    const _resultadoParadaSnapshot = await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: { paradaId: snap.idPunto } });
                     if (_resultadoParadaSnapshot?.exito) {
-                        logger.info(`[PADRE][SNAPSHOT] ✅ Parada restaurada para hijo2: ${snap.paradaActual}`);
+                        logger.info(`[PADRE][SNAPSHOT] ✅ Parada restaurada para hijo2: ${snap.idPunto}`);
                     } else {
                         logger.warn(`[PADRE][SNAPSHOT] Parada NO restaurada para hijo2: ${_resultadoParadaSnapshot?.error || 'sin detalle'}`);
                     }
@@ -9022,16 +9038,6 @@ await _comprobarReanudacionAventura(logPrefix);
             });
         }
 
-        function findElementoPorPadreId(padreIdOrParadaId) {
-            if (!padreIdOrParadaId || !DATOS_PADRE[globalThis.aventuraSeleccionada] || !DATOS_PADRE[globalThis.aventuraSeleccionada][globalThis.idiomaSeleccionado]) return null;
-            const idClean = String(padreIdOrParadaId).replace(/^padre-/, '');
-            // tramo_id incluido a propósito: sin él, un tramo buscado por su id real
-            // (p.ej. "Av1-TR-1", el que envía _marcarPendingPorLlegada) nunca se encontraba,
-            // y el pending de llegada quedaba en una clave distinta ("padre-Av1-TR-1") a la
-            // que usa el resto del pipeline (padreid real "padre-TR1") — llegada y audio no
-            // convergían nunca en el mismo pending para tramos.
-            return DATOS_PADRE[globalThis.aventuraSeleccionada][globalThis.idiomaSeleccionado].elementosIDpadre.find(e => e.padreid === padreIdOrParadaId || e.padreid === `padre-${idClean}` || e.parada_id === padreIdOrParadaId || e.parada_id === idClean || e.tramo_id === padreIdOrParadaId || e.tramo_id === idClean);
-        }
 
         function _buildPendingConfig(elemento) {
             const cfg = elemento.pending || elemento.pendingConfig || {};
@@ -9039,22 +9045,22 @@ await _comprobarReanudacionAventura(logPrefix);
             return { ttlMs };
         }
 
-        function ensurePending(padreId, tipo) {
-            const key = String(padreId || '').trim();
+        // La ficha de una fila (estado.pendingCompleciones, por su clave, claveDe): la que hay, o una nueva a cero.
+        function ensurePending(fila) {
+            const key = globalThis.claveDe(fila);
             if (!key) return null;
             if (!estado.pendingCompleciones) estado.pendingCompleciones = {};
             if (!estado.pendingCompleciones[key]) {
-                const elemento = findElementoPorPadreId(key) || DATOS_PADRE[globalThis.aventuraSeleccionada][globalThis.idiomaSeleccionado].elementosIDpadre.find(p => p.padreid === key || p.parada_id === key || p.tramo_id === key) || {};
-                const { ttlMs } = _buildPendingConfig(elemento);
+                const { ttlMs } = _buildPendingConfig(fila);
                 // Un elemento ya completado no tiene nada pendiente: no se le crea ficha. La
                 // activación ya no se la crea (K-85); se la volvían a crear, mientras esperaba la
                 // pulsación de «avanzar», la llegada del segundo sensor, el audio escuchado otra
                 // vez, el reto resuelto otra vez y el botón de saltar (docs/estudio-caminos.md,
                 // K-73; lo fija el spec 123). Solo en AVENTURA, como la activación: en CASA los
                 // elementos se visitan libremente.
-                if (estado.modo?.actual === MODOS.AVENTURA && _elementoCompletado(elemento)) return null;
-                const retosIds = obtenerRetosIds(elemento);
-                estado.pendingCompleciones[key] = { tipo: tipo || 'parada', llegada: false, audio: false, reto: false, retosTotal: retosIds.length, retosCompletadosCount: 0, timestamp: Date.now(), ttlMs };
+                if (estado.modo?.actual === MODOS.AVENTURA && _elementoCompletado(fila)) return null;
+                const retosIds = obtenerRetosIds(fila);
+                estado.pendingCompleciones[key] = { llegada: false, audio: false, reto: false, retosTotal: retosIds.length, retosCompletadosCount: 0, timestamp: Date.now(), ttlMs };
                 // La ficha es del padre y no se anuncia a los hijos: ninguno la necesita, cada uno recibe lo que le toca por
                 // su propio mensaje. El aviso que se les mandaba no tenía efecto en ninguno (guía §10.15).
             }
@@ -9072,8 +9078,8 @@ await _comprobarReanudacionAventura(logPrefix);
         // Ahora todas anotan aquí. `hecho` dice qué se da por hecho ({ llegada, audio, reto });
         // lo que no se nombra no se toca, y nada vuelve de «hecho» a «sin hacer». Se guarda al
         // momento: persistProgressState() lleva la ficha del elemento actual en vv_progreso.
-        function _anotarEnFicha(clave, tipo, hecho) {
-            const ficha = ensurePending(clave, tipo);
+        function _anotarEnFicha(fila, hecho) {
+            const ficha = ensurePending(fila);
             if (!ficha) return null;
             if (hecho.llegada === true) ficha.llegada = true;
             if (hecho.audio === true) ficha.audio = true;
@@ -9119,24 +9125,21 @@ await _comprobarReanudacionAventura(logPrefix);
             return pending.llegada && pending.audio && retosOk;
         }
 
-        async function intentarCompletarElemento(padreId) {
+        async function intentarCompletarElemento(elemento) {
             try {
-                if (!padreId) return;
-                const key = String(padreId).trim();
+                const key = globalThis.claveDe(elemento);
+                if (!key) return;
                 const pending = estado.pendingCompleciones?.[key];
                 if (!pending) return;
-
-                const elemento = findElementoPorPadreId(padreId) || DATOS_PADRE[globalThis.aventuraSeleccionada][globalThis.idiomaSeleccionado].elementosIDpadre.find(p => p.parada_id === key || p.padreid === padreId || p.tramo_id === key);
-                if (!elemento) return;
 
                 const tipo = elemento.tipo;
                 if ((tipo === 'parada' || tipo === 'inicio') && _paradaConditionsMet(pending, elemento)) {
                     (globalThis.logger || console).info(`[PADRE][PENDINGS] Parada listada completa por condiciones: audio && retos(${pending.retosCompletadosCount}/${pending.retosTotal}) => ${elemento.parada_id}`);
-                    await marcarParadaCompletada({ paradaId: elemento.parada_id || elemento.tramo_id || elemento.padreid, origen: 'padre-pending', causa: 'audio_reto' });
+                    await marcarParadaCompletada({ paradaId: globalThis.idPuntoDe(elemento), origen: 'padre-pending', causa: 'audio_reto' });
                     delete estado.pendingCompleciones[key];
                 } else if (tipo === 'tramo' && pending.audio && pending.llegada) {
                     (globalThis.logger || console).info(`[PADRE][PENDINGS] Tramo completado por condiciones: audio && llegada => ${elemento.tramo_id}`);
-                    await marcarParadaCompletada({ paradaId: elemento.tramo_id || elemento.parada_id || elemento.padreid, origen: 'padre-pending', causa: 'audio_llegada_tramo' });
+                    await marcarParadaCompletada({ paradaId: globalThis.idPuntoDe(elemento), origen: 'padre-pending', causa: 'audio_llegada_tramo' });
                     delete estado.pendingCompleciones[key];
                 }
             } catch (e) {
@@ -9172,7 +9175,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 // Limpieza: eliminar pendientes de elemento anterior si existían
                 const elementoAnterior = obtenerElementoActual();
                 if (elementoAnterior && estado.pendingCompleciones) {
-                    const keyPrev = elementoAnterior.padreid || (`padre-${elementoAnterior.parada_id || elementoAnterior.tramo_id}`);
+                    const keyPrev = globalThis.claveDe(elementoAnterior);
                     if (estado.pendingCompleciones[keyPrev]) {
                         delete estado.pendingCompleciones[keyPrev];
                         (globalThis.logger || console).debug('[PADRE][PROGRESION] Limpiando pendingCompleciones para elemento anterior:', keyPrev);
@@ -9197,12 +9200,12 @@ await _comprobarReanudacionAventura(logPrefix);
                 estado.elementoActual = siguienteElemento;
                 _asegurarRetoActualDe(siguienteElemento);
 
-                (globalThis.logger || console).info(`${logPrefix} Progresando a elemento ${estado.indiceProgreso}: ${siguienteElemento.tipo} ${siguienteElemento.parada_id || siguienteElemento.tramo_id}`);
+                (globalThis.logger || console).info(`${logPrefix} Progresando a elemento ${estado.indiceProgreso}: ${siguienteElemento.tipo} ${globalThis.idPuntoDe(siguienteElemento)}`);
 
                 // Usar NAVEGACION.CAMBIO_PARADA para coordinar el cambio de manera consistente
                 // Esto asegura que todos los hijos reciban la información correcta en el orden adecuado
-                const paradaId = siguienteElemento.parada_id || siguienteElemento.tramo_id || (typeof siguienteElemento.padreid === 'string' ? siguienteElemento.padreid.replace(/^padre-/, '') : undefined);
-                const padreId = siguienteElemento.padreid || (paradaId ? `padre-${paradaId}` : undefined);
+                const paradaId = globalThis.idPuntoDe(siguienteElemento);
+                const padreId = globalThis.claveDe(siguienteElemento);
 
                 if (paradaId) {
                     // CAMBIO_PARADA como fan-out: todos los hijos procesan de forma independiente.
@@ -9232,7 +9235,7 @@ await _comprobarReanudacionAventura(logPrefix);
                         return;
                     }
 
-                    const idLimpio = String(paradaId).replace(/^padre-/, '').trim();
+                    const idLimpio = String(paradaId).trim();
 
                     // Inicializar estructura si hace falta
                     if (!estado.paradasCompletadas) estado.paradasCompletadas = new Map();
@@ -9346,7 +9349,7 @@ await _comprobarReanudacionAventura(logPrefix);
                         //     encarga del resto cuando el usuario pulse avanzar de verdad y
                         //     progresarSiguienteElemento() no encuentre nada.
                         try {
-                            const elementoCompletado = findElementoPorPadreId(idLimpio);
+                            const elementoCompletado = globalThis.filaPorPunto(idLimpio);
                             const idxSiguiente = (typeof estado.indiceProgreso === 'number' ? estado.indiceProgreso : 0) + 1;
                             const elementosSecuencia = DATOS_PADRE?.[globalThis.aventuraSeleccionada]?.[globalThis.idiomaSeleccionado]?.elementosIDpadre;
                             const elementoSiguiente = Array.isArray(elementosSecuencia) ? elementosSecuencia[idxSiguiente] : null;
@@ -9690,15 +9693,6 @@ await _comprobarReanudacionAventura(logPrefix);
 
         // Controladores SISTEMA registrados en Script 1: HIJO_PREPARADO, HIJO_LISTO, CAMBIO_MODO, HEARTBEAT_RESPONSE, APLICACION_INICIALIZADA
 
-        function _encontrarParadaEnElementos(elementosIDpadre, paradaId, idSinPrefijo) {
-            return elementosIDpadre.find(p =>
-                p.padreid === paradaId ||
-                p.parada_id === paradaId ||
-                p.parada_id === idSinPrefijo ||
-                p.tramo_id === idSinPrefijo
-            );
-        }
-
         function _buscarSiguienteRetoEnCola(retoActual) {
             if (!retoActual.cola || retoActual.cola.length === 0) return null;
             for (let i = 0; i < retoActual.cola.length; i++) {
@@ -9781,15 +9775,13 @@ await _comprobarReanudacionAventura(logPrefix);
                     });
                     return { exito: false, error: 'Datos de aventura no disponibles' };
                 }
-                // Buscar parada con multi-criterio (mismo patrón que CAMBIO_PARADA)
-                const _paradaId = estado.paradaActual;
-                const _idSinPrefijo = _paradaId?.startsWith('padre-') ? _paradaId.substring(6) : _paradaId;
-                const paradaEncontrada = _encontrarParadaEnElementos(elementosIDpadre, _paradaId, _idSinPrefijo);
+                // El reto que se pide es el del elemento actual: su fila.
+                const paradaEncontrada = estado.elementoActual || null;
 
                 // La cola de retos del elemento la prepara _asegurarRetoActualDe al activarlo y al avanzar. Si al pedir un
                 // reto no es la de este elemento, es un fallo de esos caminos: se dice, y se prepara por el mismo (K-120).
                 if (paradaEncontrada && !_colaEsDe(paradaEncontrada)) {
-                    (globalThis.logger || console).error(`${logPrefix} La cola de retos no era la del elemento ${paradaEncontrada.padreid || _paradaId} al pedir el reto: se prepara ahora (K-120)`);
+                    (globalThis.logger || console).error(`${logPrefix} La cola de retos no era la del elemento ${globalThis.idPuntoDe(paradaEncontrada)} al pedir el reto: se prepara ahora (K-120)`);
                     _asegurarRetoActualDe(paradaEncontrada);
                 }
 
@@ -9798,8 +9790,8 @@ await _comprobarReanudacionAventura(logPrefix);
                 let retoIdToUsar = _buscarSiguienteRetoEnCola(estado.retoActual);
                 if (!retoIdToUsar && estado.retoActual.cola.length > 0) retoIdToUsar = estado.retoActual.cola[0];
 
-                if (!estado.paradaActual || !retoIdToUsar) {
-                    (globalThis.logger || console).warn(`${logPrefix} No hay parada actual (${estado.paradaActual}) o reto_id definido para parada encontrada: ${paradaEncontrada ? JSON.stringify(paradaEncontrada) : 'null'}`);
+                if (!paradaEncontrada || !retoIdToUsar) {
+                    (globalThis.logger || console).warn(`${logPrefix} No hay elemento actual (${globalThis.idPuntoDe(paradaEncontrada)}) o reto_id definido para parada encontrada: ${paradaEncontrada ? JSON.stringify(paradaEncontrada) : 'null'}`);
                     await enviarMensaje_S2({
                         tipo: TIPOS_MENSAJE.SISTEMA.NACK,
                         destino: mensaje.origen,
@@ -9960,17 +9952,16 @@ await _comprobarReanudacionAventura(logPrefix);
         async function _retoColaCompletada(retoId, completados, estado, logPrefix) {
             (globalThis.logger || console).info(`${logPrefix} Todos los retos de la cola completados (${completados.size}/${(estado.retoActual.cola || []).length}) -> marcando pending.reto`);
             try {
-                const elementoReto = findElementoPorReto(retoId) || findElementoPorPadreId(estado.elementoActual?.padreid);
-                const claveR = elementoReto?.padreid || (elementoReto?.parada_id ? `padre-${elementoReto.parada_id}` : null);
-                if (!claveR) {
+                const elementoReto = findElementoPorReto(retoId) || estado.elementoActual || null;
+                if (!elementoReto) {
                     // Un reto que no es de ningún elemento, sin elemento actual: no hay nada que completar. «Listo para
                     // avanzar» tiene un solo camino, marcarParadaCompletada, que guarda el elemento (docs/estudio-caminos.md,
                     // K-140; spec 160).
                     (globalThis.logger || console).error(`${logPrefix} El reto ${retoId} no es de ningún elemento y no hay elemento actual: no se completa nada`);
                     return;
                 }
-                _anotarEnFicha(claveR, elementoReto?.tipo || 'parada', { reto: true, retosCompletados: completados.size });
-                intentarCompletarElemento(claveR); // marcarParadaCompletada ya distingue por modo
+                _anotarEnFicha(elementoReto, { reto: true, retosCompletados: completados.size });
+                intentarCompletarElemento(elementoReto); // marcarParadaCompletada ya distingue por modo
                 // Apagado permanente real del recordatorio "pulse retos" — aquí, no al abrir
                 // el reto (ver globalThis._marcarRetoPulsadoRecordatorio): esto es la
                 // confirmación genuina de que toda la cola de retos se resolvió.
@@ -10634,14 +10625,9 @@ await _comprobarReanudacionAventura(logPrefix);
         // «hijo4 listo» NO es una de ellas: quien pulsa el botón con hijo4 recuperándose espera
         // a su HIJO_LISTO en _hdl_RETO_SOLICITAR, como con cualquier hijo.
 
-        // El elemento sobre el que se decide: el actual, o el de estado.paradaActual si todavía
-        // no hay elemento (la misma búsqueda que hacían por separado sus dos llamadores).
+        // El elemento sobre el que se decide: el actual.
         function _elementoDelRetoBtn() {
-            if (estado.elementoActual) return estado.elementoActual;
-            const id = estado.paradaActual;
-            if (!id) return null;
-            const elementos = DATOS_PADRE[globalThis.aventuraSeleccionada]?.[globalThis.idiomaSeleccionado]?.elementosIDpadre || [];
-            return _buscarParadaEnDatos(id, id.startsWith('padre-') ? id.substring(6) : id, elementos) || null;
+            return estado.elementoActual || null;
         }
 
         // «Completado» es un dato del elemento con una sola fuente: estado.paradasCompletadas,
@@ -10649,8 +10635,8 @@ await _comprobarReanudacionAventura(logPrefix);
         // a activar un elemento, o le ofrece un rescate, lo pregunta aquí.
         function _elementoCompletado(elemento) {
             if (!elemento) return false;
-            const id = elemento.parada_id || elemento.tramo_id || elemento.padreid;
-            return Boolean(id && estado.paradasCompletadas?.has(String(id).replace(/^padre-/, '').trim()));
+            const id = globalThis.idPuntoDe(elemento);
+            return Boolean(id && estado.paradasCompletadas?.has(id));
         }
 
         // «Audio terminado» es un dato del elemento y vive en un solo sitio: su ficha. Da igual
@@ -10660,7 +10646,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // o el elemento se dio por hecho sin él.
         function _audioTerminadoEn(elemento) {
             if (!elemento) return false;
-            const clave = elemento.padreid || `padre-${elemento.parada_id || elemento.tramo_id}`;
+            const clave = globalThis.claveDe(elemento);
             if (estado.pendingCompleciones?.[clave]?.audio === true) return true;
             return _elementoCompletado(elemento);
         }
@@ -10688,7 +10674,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // sin ellos.
         function _retosHechosEn(elemento) {
             if (!elemento) return false;
-            const clave = elemento.padreid || `padre-${elemento.parada_id || elemento.tramo_id}`;
+            const clave = globalThis.claveDe(elemento);
             if (estado.pendingCompleciones?.[clave]?.reto === true) return true;
             return _elementoCompletado(elemento);
         }
@@ -10778,7 +10764,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // El id del elemento actual: el de su parada o el de su tramo. Con él se decide si un aviso de hijo2 (llegada,
         // distancia, fuera de rango) es del elemento actual o de uno que ya se dejó.
         function _idDelElementoActual() {
-            return estado.elementoActual?.parada_id || estado.elementoActual?.tramo_id || null;
+            return globalThis.idPuntoDe(estado.elementoActual);
         }
         // El mapa (js/funciones-mapa.js) mide cada lectura del GPS contra este elemento, no contra su propia copia, que
         // cambia cuando ha dibujado el nuevo: por eso se publica (K-74, spec 179).
@@ -10818,13 +10804,9 @@ await _comprobarReanudacionAventura(logPrefix);
         // Publicada porque el bloqueo de 5 km (_check5kmFromRoute) vive en Script 1 (scope de módulo separado).
         globalThis._sincronizarAvanzar = _sincronizarAvanzar;
 
-        function _actualizarEstadoParada(paradaId, parada, estado) {
-            estado.paradaActual = paradaId;
+        function _actualizarEstadoParada(parada, indice, estado) {
             estado.elementoActual = parada;
-            try {
-                const idx = findIndexByPadreIdOrId(paradaId);
-                if (idx >= 0) estado.indiceProgreso = idx;
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            if (indice >= 0) estado.indiceProgreso = indice;
             try { persistProgressState(); } catch (e) { (globalThis.logger || console).warn('[CAMBIO_PARADA] persistProgressState failed', e); }
         }
 
@@ -10945,12 +10927,11 @@ await _comprobarReanudacionAventura(logPrefix);
                     };
                 }
 
-                const paradaIdBase = parada.parada_id || parada.tramo_id || parada.id || null;
-                const padreIdNorm = parada.padreid || `padre-${paradaIdBase}`;
+                const paradaIdBase = globalThis.idPuntoDe(parada);
+                const padreIdNorm = globalThis.claveDe(parada);
 
-                const paradaAnterior = estado.paradaActual;
                 const idAnterior = _idDelElementoActual();
-                _actualizarEstadoParada(paradaId, parada, estado);
+                _actualizarEstadoParada(parada, _elementosIDpadre.indexOf(parada), estado);
 
                 // El fuera de rango es del elemento que hijo2 medía: si el actual pasa a ser otro, ya no vale —quien continúa
                 // una aventura o avanza tras un rescate no lo arrastra—, y sus pantallas de distancia se van con él. La
@@ -10985,9 +10966,9 @@ await _comprobarReanudacionAventura(logPrefix);
                 if (fichaGuardada) estado._fichaGuardada = null;
                 if (!yaCompletado) {
                     try {
-                        ensurePending(padreIdNorm, parada.tipo === 'tramo' ? 'tramo' : 'parada');
+                        ensurePending(parada);
                         if (fichaGuardada) {
-                            _anotarEnFicha(padreIdNorm, parada.tipo === 'tramo' ? 'tramo' : 'parada', {
+                            _anotarEnFicha(parada, {
                                 llegada: fichaGuardada.llegada === true,
                                 audio: fichaGuardada.audio === true,
                                 reto: fichaGuardada.reto === true,
@@ -10997,7 +10978,7 @@ await _comprobarReanudacionAventura(logPrefix);
                         }
                     } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
                 }
-                (globalThis.logger || console).success(`${logPrefix} Estado actualizado: ${paradaAnterior} → ${paradaId}`);
+                (globalThis.logger || console).success(`${logPrefix} Estado actualizado: ${idAnterior} → ${paradaIdBase}`);
 
                 const solicitudes = {};
                 _solicitarAudioParaParada(parada, estado, solicitudes, logPrefix);
@@ -11035,7 +11016,7 @@ await _comprobarReanudacionAventura(logPrefix);
                     await enviarMensaje_S2({
                         tipo: TIPOS_MENSAJE.RETO.HABILITAR,
                         destino: 'hijo4',
-                        datos: { paradaId: parada?.parada_id || parada?.tramo_id, razon: 'sin_audio' }
+                        datos: { paradaId: paradaIdBase, razon: 'sin_audio' }
                     });
                 }
 
@@ -11110,7 +11091,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 // Una ficha que vuelve completa de una reanudación se cierra ahora, con el elemento
                 // ya activado: lo normal es que no haga nada, porque un elemento completo ya no
                 // tiene ficha que guardar.
-                if (fichaGuardada && !yaCompletado) await intentarCompletarElemento(padreIdNorm);
+                if (fichaGuardada && !yaCompletado) await intentarCompletarElemento(parada);
 
                 // Recordatorio "pulse play" vs "pulse saltar" — mutuamente excluyentes, solo
                 // en AVENTURA. obtenerAudioIdActivoPadre() ya lee de estado.elementoActual, que
@@ -11174,15 +11155,13 @@ await _comprobarReanudacionAventura(logPrefix);
                 .catch(err => { (globalThis.logger || console).warn(`${logPrefix} Error centrando mapa en llegada:`, err); });
         }
 
-        function _marcarPendingPorLlegada(paradaId, logPrefix) {
+        function _marcarPendingPorLlegada(fila, logPrefix) {
             try {
-                const elemento = findElementoPorPadreId(paradaId) || findElementoPorPadreId(`padre-${paradaId}`) || findElementoPorPadreId(paradaId.replace(/^padre-/, ''));
-                const key = elemento?.padreid || (`padre-${paradaId}`);
-                _anotarEnFicha(key, elemento?.tipo || 'parada', { llegada: true });
+                _anotarEnFicha(fila, { llegada: true });
                 // El cartel de "ha llegado" (mostrarCartelLlegadaParada) ya no dispara aquí:
                 // ahora se decide en marcarParadaCompletada(), con el elemento SIGUIENTE ya
                 // resuelto — necesario para saber su nombre y tipo, que este punto no tiene.
-                intentarCompletarElemento(key);
+                intentarCompletarElemento(fila);
             } catch (err) {
                 (globalThis.logger || console).warn(`${logPrefix} Error marcando pending por llegada:`, err);
             }
@@ -11224,7 +11203,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 // Audio ya cargado en CAMBIO_PARADA para paradas y tramos (ambos modos, autoplay: false)
                 // Aquí solo se marca la llegada GPS para la lógica de pending
                 (globalThis.logger || console).info(`${logPrefix} Llegada GPS a ${estado.elementoActual?.tipo} ${paradaId} — marcando pending.llegada`);
-                _marcarPendingPorLlegada(paradaId, logPrefix);
+                _marcarPendingPorLlegada(estado.elementoActual, logPrefix);
 
             } catch (error) {
                 (globalThis.logger || console).error(`${logPrefix} Error procesando llegada detectada:`, error);
@@ -11408,7 +11387,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 await enviarMensaje_S2({
                     tipo: TIPOS_MENSAJE.RETO.HABILITAR,
                     destino: 'hijo4',
-                    datos: { paradaId: estado.paradaActual, razon: 'audio_escuchado_1vez' }
+                    datos: { paradaId: _idDelElementoActual(), razon: 'audio_escuchado_1vez' }
                 });
             }
 
@@ -11432,13 +11411,12 @@ await _comprobarReanudacionAventura(logPrefix);
 
             const elementoAudio = findElementoPorAudio(audioId);
             if (!elementoAudio) return;
-            const clave = elementoAudio.padreid || `padre-${elementoAudio.parada_id || elementoAudio.tramo_id}`;
-            const pendingAudio = ensurePending(clave, elementoAudio.tipo || 'parada');
+            const pendingAudio = ensurePending(elementoAudio);
             if (!pendingAudio || pendingAudio.audio) return; // sin ficha (elemento ya completado) o ya resuelto por otra vía — idempotencia
 
             (globalThis.logger || console).info(`${logPrefix} Usuario saltó audio no disponible: ${audioId}`);
-            _anotarEnFicha(clave, elementoAudio.tipo || 'parada', { audio: true });
-            intentarCompletarElemento(clave);
+            _anotarEnFicha(elementoAudio, { audio: true });
+            intentarCompletarElemento(elementoAudio);
             globalThis._detenerRecordatorioAudio?.();
             globalThis._detenerRecordatorioSaltarAudio?.();
 
@@ -11498,9 +11476,8 @@ await _comprobarReanudacionAventura(logPrefix);
                     }
 
                     if (elementoAudio && esDelElementoActual) {
-                        const clave = elementoAudio.padreid || `padre-${elementoAudio.parada_id || elementoAudio.tramo_id}`;
-                        _anotarEnFicha(clave, elementoAudio.tipo || 'parada', { audio: true });
-                        intentarCompletarElemento(clave);
+                        _anotarEnFicha(elementoAudio, { audio: true });
+                        intentarCompletarElemento(elementoAudio);
                         // Apagado permanente real del recordatorio "pulse play" — aquí, no al
                         // pulsar el botón (ver globalThis._marcarPlayPulsadoRecordatorio): esto
                         // es la confirmación genuina de que el audio se escuchó entero. El de
@@ -11542,11 +11519,10 @@ await _comprobarReanudacionAventura(logPrefix);
             try {
                 const elementoAudio = findElementoPorAudio(audioId);
                 if (elementoAudio) {
-                    const clave = elementoAudio.padreid || `padre-${elementoAudio.parada_id || elementoAudio.tramo_id}`;
-                    const pendingAudio = ensurePending(clave, elementoAudio.tipo || 'parada');
+                    const pendingAudio = ensurePending(elementoAudio);
                     if (pendingAudio && !pendingAudio.audio) {
-                        _anotarEnFicha(clave, elementoAudio.tipo || 'parada', { audio: true });
-                        intentarCompletarElemento(clave);
+                        _anotarEnFicha(elementoAudio, { audio: true });
+                        intentarCompletarElemento(elementoAudio);
                         // No es una escucha real, pero pending.audio ya quedó satisfecho, así
                         // que el recordatorio tampoco tiene ya sentido.
                         globalThis._detenerRecordatorioAudio?.();
@@ -12797,7 +12773,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             const elemento = est.elementoActual;
             if (!elemento) return { ...base, puede: false, motivo: 'sin-elemento' };
 
-            const id = elemento.parada_id || elemento.tramo_id || elemento.padreid || null;
+            const id = globalThis.idPuntoDe(elemento);
             const con = { ...base, elemento: id, nombre: elemento.nombre || null };
 
             // El punto de inicio queda fuera: llegar hasta él ES empezar la aventura, y
@@ -12811,7 +12787,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             if (_elementoCompletado(elemento)) return { ...con, puede: false, motivo: 'ya-completado' };
 
             // Con la llegada confirmada tampoco: el usuario ya está en el punto.
-            const clave = elemento.padreid || (id ? `padre-${id}` : null);
+            const clave = globalThis.claveDe(elemento);
             const pendiente = clave ? est.pendingCompleciones?.[clave] : null;
             if (pendiente && pendiente.llegada === true) {
                 return { ...con, puede: false, motivo: 'ya-llegado' };
@@ -13076,7 +13052,6 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             }
 
             const elemento = estado.elementoActual;
-            const clave = elemento.padreid || `padre-${elemento.parada_id || elemento.tramo_id}`;
 
             // Cerrar el reto, si había uno abierto. Sin esto el usuario paga y se queda con
             // MENOS que antes: con un reto a la vista «avanzar» queda apagado (_decidirAvanzar), y
@@ -13091,14 +13066,14 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
 
             // La ficha, completa. La señal de retos y la cuenta van las dos porque
             // _paradaConditionsMet mira las dos y grita si discrepan.
-            _anotarEnFicha(clave, elemento.tipo === 'tramo' ? 'tramo' : 'parada', { llegada: true, audio: true, reto: true });
+            _anotarEnFicha(elemento, { llegada: true, audio: true, reto: true });
 
             // El registro del rescate, antes de completar: la compleción ya pregunta por él (sin cartel de
             // transición) y «avanzar» también (un punto rescatado no mira la zona).
-            const elementoId = elemento.parada_id || elemento.tramo_id;
+            const elementoId = globalThis.idPuntoDe(elemento);
             estado.rescateEnCurso = { elementoId };
 
-            await intentarCompletarElemento(clave);
+            await intentarCompletarElemento(elemento);
 
             // Se cobra al concederlo: el punto ya queda completado y guardado (vv_paradas_completadas), así que
             // pagar y recibirlo van juntos (decisión del usuario, docs/estudio-caminos.md, K-91). El cobro y el
@@ -13215,7 +13190,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                 // llegar hasta él ES empezar la aventura.
                 if (!elemento || elemento.tipo === 'inicio') return;
 
-                const clave = elemento.padreid || `padre-${elemento.parada_id || elemento.tramo_id}`;
+                const clave = globalThis.claveDe(elemento);
                 const ficha = est.pendingCompleciones?.[clave];
                 if (!ficha || typeof ficha.timestamp !== 'number') return;
 

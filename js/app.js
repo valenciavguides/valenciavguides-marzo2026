@@ -509,7 +509,6 @@ async function limpiarRecursosPorModo(estado, modo, opciones = {}, restaurado = 
         logger.info(`[APP][LIMPIAR_RECURSOS] Reseteando estado para cambio a modo '${modo}'`);
 
         // Resetear selecciones previas
-        estado.paradaActual = null;
         estado.elementoActual = null;
 
         // Resetear estado GPS — NUNCA tocar aquí estado.gps.activo ni estado.gps.watchId.

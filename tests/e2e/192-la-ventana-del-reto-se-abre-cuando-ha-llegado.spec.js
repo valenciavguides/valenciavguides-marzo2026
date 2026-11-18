@@ -66,7 +66,7 @@ test.describe('RT — la ventana del reto se abre cuando el reto ha llegado', ()
     await page.evaluate(({ id, clave, reto }) => {
       globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
       globalThis.estadoPadre.modo.actual = globalThis.MODOS.AVENTURA;
-      globalThis.estado.paradaActual = id;
+      globalThis.estado.elementoActual = globalThis.filaPorPunto(id);
       globalThis.estado.retoActual = { id: reto, cola: [reto], colaCompletados: new Set() };
       globalThis.estado.pendingCompleciones = { ...(globalThis.estado.pendingCompleciones || {}), [clave]: { audio: true } };
       return globalThis._sincronizarRetoBtn('[spec 192]');

@@ -302,7 +302,6 @@ async function ponerParadaParaRescate(page, audioTerminado) {
     if (!e.modo) e.modo = {};
     e.modo.actual = 'aventura';
     e.elementoActual = parada;
-    e.paradaActual = 'Av1-P-1';
     e.indiceProgreso = elementos.indexOf(parada);
     e.paradasCompletadas = new Map();
     e.tramoSkipsUsados = 0;

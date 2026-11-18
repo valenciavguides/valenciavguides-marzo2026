@@ -491,12 +491,12 @@ test.describe('RC-10 — hijo4 recibe el reto cuando está listo, como cualquier
     // Una parada con reto, como la activa el progreso real.
     const parada = await page.evaluate(() => {
       const els = globalThis.DATOS_PADRE.Aventura1.es.elementosIDpadre;
-      const conReto = els.find((p) => p.reto_id);
-      return conReto ? { padreId: conReto.padreid } : null;
+      const conReto = els.find((p) => p.tipo === 'parada' && p.reto_id);
+      return conReto ? { punto: conReto.parada_id } : null;
     });
     expect(parada, 'la aventura de prueba tiene una parada con reto').not.toBeNull();
-    await page.evaluate((p) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: p.padreId, padreId: p.padreId } }), parada);
-    await expect.poll(() => page.evaluate(() => globalThis.estadoPadre?.paradaActual), { timeout: 10_000 }).not.toBeNull();
+    await page.evaluate((p) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: p.punto } }), parada);
+    await expect.poll(() => page.evaluate(() => globalThis._idDelElementoActual?.() ?? null), { timeout: 10_000, message: 'la parada activada es el elemento actual' }).toBe(parada.punto);
 
     // hijo4 «se está recuperando»: para el state-manager (que es de quien se fía el bus) ya no está listo.
     await page.evaluate(() => {

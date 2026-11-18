@@ -31,7 +31,7 @@ const enCurso = (page) => page.evaluate(() => {
   return {
     elemento: e?.elementoActual?.parada_id || e?.elementoActual?.tramo_id || null,
     indice: typeof e?.indiceProgreso === 'number' ? e.indiceProgreso : null,
-    parada: e?.paradaActual ?? null,
+    parada: globalThis._idDelElementoActual?.() ?? null,
   };
 });
 

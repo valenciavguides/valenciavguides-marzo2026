@@ -85,7 +85,7 @@ async function arrancarAventura(page, aventura) {
   await page.waitForFunction(
     (a) => globalThis.estadoPadre?.modo?.actual === 'aventura' && globalThis.aventuraSeleccionada === a
       && getComputedStyle(document.getElementById('seleccion')).display === 'none'
-      && !document.body.classList.contains('loading') && !!globalThis.estadoPadre?.paradaActual
+      && !document.body.classList.contains('loading') && !!globalThis.estadoPadre?.elementoActual
       && getComputedStyle(document.getElementById('loading-overlay')).display === 'none',
     aventura, { timeout: 60_000 },
   );

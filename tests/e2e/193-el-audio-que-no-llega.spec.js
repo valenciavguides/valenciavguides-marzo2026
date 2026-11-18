@@ -74,7 +74,6 @@ test.describe('AU — el audio que no llega', () => {
     await page.evaluate((p) => {
       globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
       globalThis.estadoPadre.modo.actual = globalThis.MODOS.AVENTURA;
-      globalThis.estado.paradaActual = p.parada_id;
       globalThis.estado.elementoActual = { padreid: p.padreid, tipo: 'parada', parada_id: p.parada_id, audio_id: p.audio };
       globalThis.estado._audioFalloId = null;
     }, PARADA);

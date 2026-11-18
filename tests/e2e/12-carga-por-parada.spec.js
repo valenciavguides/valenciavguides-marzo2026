@@ -154,7 +154,7 @@ test.describe('PP — Protección pasiva por parada (audio/reto en línea, sin b
     const errores = [];
     page.on('console', (msg) => { if (msg.type() === 'error') errores.push(msg.text()); });
     await esperarPipelineListo(page);
-    const antes = await page.evaluate(() => globalThis.estado?.paradaActual ?? null);
+    const antes = await page.evaluate(() => globalThis._idDelElementoActual?.() ?? null);
 
     // Dos formas de que falte: con otra aventura guardada en el navegador, y sin ninguna (la de reserva sería Aventura1).
     for (const { guardada, paradaId } of [{ guardada: 'Aventura2', paradaId: 'Av2-P-1' }, { guardada: null, paradaId: 'Av1-P-1' }]) {
@@ -166,7 +166,7 @@ test.describe('PP — Protección pasiva por parada (audio/reto en línea, sin b
         } });
       }, { guardada, paradaId });
       expect(resultado, `${paradaId}: el padre contesta que no hay aventura elegida`).toEqual({ exito: false, error: 'sin_aventura_elegida' });
-      expect(await page.evaluate(() => globalThis.estado?.paradaActual ?? null), `${paradaId}: la parada no cambia`).toBe(antes);
+      expect(await page.evaluate(() => globalThis._idDelElementoActual?.() ?? null), `${paradaId}: la parada no cambia`).toBe(antes);
       await expect.poll(() => errores.some((t) => t.includes(`el cambio a ${paradaId} no se aplica`)), { timeout: 5000, message: `${paradaId}: lo dice en la consola` }).toBe(true);
     }
   });

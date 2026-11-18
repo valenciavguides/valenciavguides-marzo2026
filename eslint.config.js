@@ -141,7 +141,6 @@ module.exports = [
         // ── Globals propios — funciones de utilidad ───────────────────────
         logger: "readonly",
         getEstadoSafe: "readonly",
-        findIndexByPadreIdOrId: "readonly",
         persistProgressState: "readonly",
         calcularDistancia: "readonly",
         registrarEvento: "readonly",

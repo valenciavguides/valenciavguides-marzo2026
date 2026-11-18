@@ -65,7 +65,7 @@ test.describe('CT — Cartel al completar un tramo seguido de parada', () => {
     // porque llegar ahi de verdad exige completar un tramo entero con GPS real.
     const r = await page.evaluate(async () => {
       const txt = await (await fetch('./codigo-padre.html')).text();
-      const i = txt.indexOf('const elementoCompletado = findElementoPorPadreId(idLimpio);');
+      const i = txt.indexOf('const elementoCompletado = globalThis.filaPorPunto(idLimpio);');
       if (i < 0) return { error: 'no se encontro el reparto de carteles' };
       const bloque = txt.slice(i, i + 1800);
       return {

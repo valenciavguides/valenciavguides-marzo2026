@@ -133,7 +133,7 @@ test.describe('OR — Orden modo/parada en la restauración de sesión', () => {
 
     const estadoFinal = await page.evaluate(() => ({
       modo: globalThis.estado?.modo?.actual,
-      parada: globalThis.estado?.paradaActual ?? null,
+      parada: globalThis._idDelElementoActual?.() ?? null,
       elemento: globalThis.estado?.elementoActual?.parada_id ?? null,
       proximidad: globalThis.estadoPadre?.gps?.proximidadReal,
       hayTimer: typeof globalThis._detenerRecordatorioAudio === 'function',

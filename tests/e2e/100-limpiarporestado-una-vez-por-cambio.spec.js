@@ -7,7 +7,7 @@
  * `_hdl_SISTEMA_CAMBIO_MODO` (padre) llama primero a `funcionesMapa.manejarCambioModoMapa()`
  * (fija `estadoMapa.modo`, llama a `limpiarPorEstado`, resetea la vista del mapa) y justo
  * después a `manejarCambioModo()` (js/app.js), que internamente llama a
- * `limpiarRecursosPorModo()` — esta resetea `estado.paradaActual/tramoActual/elementoActual` y
+ * `limpiarRecursosPorModo()` — esta resetea `estado.elementoActual` y
  * `estado.gps.posicionUsuario` (trabajo real, no duplicado) **y además** vuelve a llamar a
  * `funcionesMapa.limpiarPorEstado({resetCompleto:true})`, el mismo vaciado de
  * marcadores/polylines/rutas que `manejarCambioModoMapa()` ya había hecho.

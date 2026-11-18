@@ -81,7 +81,7 @@ async function arrancar(page, context, idioma = 'es') {
   await f.evaluate(() => { if (getComputedStyle(document.getElementById('mapa-vintage-overlay')).display !== 'none') cerrarMapaVintage(); });  await f.evaluate(() => mostrar(15));  await page.waitForFunction(() => globalThis._iframesPreCargadosP15 === true, null, { timeout: 90_000 });
   await f.evaluate(() => mostrar(17));  await f.evaluate(() => document.querySelector('#pantalla17 .btn-mundo-verde').click());
   await page.waitForFunction(
-    () => globalThis.estadoPadre?.modo?.actual === 'aventura' && !!globalThis.estadoPadre?.paradaActual
+    () => globalThis.estadoPadre?.modo?.actual === 'aventura' && !!globalThis.estadoPadre?.elementoActual
       && !document.body.classList.contains('loading')
       && getComputedStyle(document.getElementById('loading-overlay')).display === 'none',
     null, { timeout: 60_000 },
@@ -253,7 +253,7 @@ test.describe('AC — Cada cartel pide solo lo que se puede pulsar en ese moment
     // un botón apagado no hace nada.
     await expect.poll(() => hijo2(page).evaluate(() => document.getElementById('btn-avanzar').disabled), { timeout: 10_000, message: 'con el inicio completado, «avanzar» se enciende' }).toBe(false);
     await hijo2(page).evaluate(() => document.getElementById('btn-avanzar').click());
-    await page.waitForFunction(() => globalThis.estadoPadre?.paradaActual === 'Av1-TR-1', null, { timeout: 15_000 });
+    await page.waitForFunction(() => globalThis._idDelElementoActual?.() === 'Av1-TR-1', null, { timeout: 15_000 });
     await lectura(page, context, 5);
     await lectura(page, context, 120);
     await lectura(page, context, 125);

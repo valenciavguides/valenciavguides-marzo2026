@@ -2552,7 +2552,7 @@ const _TIPOS_ELEMENTO_NAVEGABLE = ['inicio', 'parada', 'tramo'];
  * `elementosIDpadre` tiene otro formato ("padre-P0") y en `AVENTURA_PARADAS` no existe.
  */
 // El nombre dice "siguiente", pero busca DESDE (incluyendo) paradaActualId, no
-// después de él. estadoMapa.paradaActual/estado.paradaActual (padre) representan
+// después de él. estadoMapa.paradaActual y el elemento actual del padre representan
 // "el elemento activo ahora mismo" — se les asigna ese valor en el mismo instante
 // en que su audio se solicita a hijo3 (_solicitarAudioParaParada, dentro de
 // _hdl_NAVEGACION_CAMBIO_PARADA), ANTES de que el usuario llegue físicamente. Por

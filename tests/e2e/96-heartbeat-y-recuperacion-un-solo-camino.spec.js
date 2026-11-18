@@ -14,7 +14,7 @@
  * NAVEGACION.CAMBIO_PARADA en crudo directo al iframe de hijo2, saltándose por completo
  * `_hdl_NAVEGACION_CAMBIO_PARADA` — el único otro sitio que cambia de parada en toda la app
  * (comentario propio en codigo-padre.html L~7773). Eso deja fuera _actualizarEstadoParada
- * (estado.paradaActual del PADRE, marcadores del mapa), _solicitarAudioParaParada,
+ * (estado.elementoActual del PADRE, marcadores del mapa), _solicitarAudioParaParada,
  * _precargarVideoParada y _precargarImagenParada: hijo2 muestra la parada recuperada, pero el
  * padre se queda con su propio estado desincronizado y sin las precargas de esa parada.
  *
@@ -79,7 +79,7 @@ test.describe('LH/RC2 — Latido sin auto-mensajes muertos; recuperación por el
     await page.evaluate(() => { globalThis.aventuraSeleccionada = 'Aventura1'; globalThis.idiomaSeleccionado = 'es'; });
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: 'Av1-P-0' } }));
-    const paradaActual = await page.evaluate(() => globalThis.estado?.paradaActual || null);
+    const paradaActual = await page.evaluate(() => globalThis._idDelElementoActual?.() || null);
     expect(paradaActual, 'el padre está en la parada pedida: sin ella no hay snapshot que restaurar').toBe('Av1-P-0');
 
     await page.evaluate(() => globalThis._vv_beforeHijoReload('hijo2'));

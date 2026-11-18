@@ -36,7 +36,7 @@ function pedirRetoConCola(page, colaDeLaPrimera) {
   return page.evaluate(async (deLaPrimera) => {
     const { DATOS_PADRE } = await import('/js/aventuras-ID-padre.js');
     const elementos = DATOS_PADRE.Aventura1.es.elementosIDpadre;
-    // Paradas de verdad, que la búsqueda del handler (la primera con esa parada_id) devuelve tal cual.
+    // Paradas de verdad, con reto: la segunda es la actual.
     const conReto = elementos.filter((e) => e.tipo === 'parada' && e.reto_id && e.parada_id
       && elementos.find((p) => p.padreid === e.parada_id || p.parada_id === e.parada_id) === e);
     const [a, b] = conReto;
@@ -44,7 +44,7 @@ function pedirRetoConCola(page, colaDeLaPrimera) {
     globalThis.aventuraSeleccionada = 'Aventura1';
     globalThis.idiomaSeleccionado = 'es';
     const est = globalThis.estadoPadre;
-    est.paradaActual = b.parada_id;
+    est.elementoActual = b;
     const cola = deLaPrimera ? retosDe(a) : retosDe(b);
     est.retoActual = { id: cola[0], cola: [...cola], colaCompletados: new Set() };
     // Sin esperar al despacho entero: acaba mandando el reto a hijo4, que aquí no está cargado. La cola se decide antes.

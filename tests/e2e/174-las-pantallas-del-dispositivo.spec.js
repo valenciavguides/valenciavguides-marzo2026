@@ -104,7 +104,7 @@ async function empezarAventura(page, idioma = 'es') {
   await f.evaluate(() => document.querySelector('#pantalla17 .btn-mundo-verde').click());
   await page.waitForFunction(
     () => globalThis.estadoPadre?.modo?.actual === 'aventura' && globalThis.aventuraSeleccionada === 'Aventura1'
-      && getComputedStyle(document.getElementById('seleccion')).display === 'none' && !!globalThis.estadoPadre?.paradaActual,
+      && getComputedStyle(document.getElementById('seleccion')).display === 'none' && !!globalThis.estadoPadre?.elementoActual,
     null, { timeout: 60_000 },
   );
   await padreALaVista(page);

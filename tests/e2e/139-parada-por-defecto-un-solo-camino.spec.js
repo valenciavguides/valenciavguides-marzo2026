@@ -60,7 +60,7 @@ test.describe('PD — La parada por defecto, por un solo camino', () => {
     await prepararPadre(page);
     await modo(page, 'aventura');
     await enModo(page, 'aventura');
-    await expect.poll(() => page.evaluate(() => globalThis.estado?.paradaActual ?? null), { timeout: 30_000 }).toBe('Av1-P-0');
+    await expect.poll(() => page.evaluate(() => globalThis._idDelElementoActual?.() ?? null), { timeout: 30_000 }).toBe('Av1-P-0');
     expect((await cambios(page)).some((c) => c.id === 'Av1-P-0'), 'el espía ve la activación').toBe(true);
   });
 
@@ -68,7 +68,7 @@ test.describe('PD — La parada por defecto, por un solo camino', () => {
     await prepararPadre(page);
     await modo(page, 'aventura');
     await enModo(page, 'aventura');
-    await expect.poll(() => page.evaluate(() => globalThis.estado?.paradaActual ?? null), { timeout: 30_000 }).toBe('Av1-P-0');
+    await expect.poll(() => page.evaluate(() => globalThis._idDelElementoActual?.() ?? null), { timeout: 30_000 }).toBe('Av1-P-0');
     const r = await page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: id } }), EN_CURSO);
     expect(r?.exito, `${EN_CURSO} tiene que activarse: ${JSON.stringify(r)}`).toBe(true);
     await modo(page, 'casa');

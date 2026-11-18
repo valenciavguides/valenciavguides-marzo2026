@@ -60,7 +60,7 @@ const estadoDeLaSeleccion = (page) => seleccion(page).evaluate(() => {
 const estadoDelPadre = (page) => page.evaluate(() => ({
   modo: globalThis.estadoPadre?.modo?.actual ?? null,
   aventura: globalThis.aventuraSeleccionada ?? null,
-  parada: globalThis.estadoPadre?.paradaActual ?? null,
+  parada: globalThis._idDelElementoActual?.() ?? null,
   aventuraGuardada: localStorage.getItem('vv_aventura_iniciada'),
 }));
 
@@ -81,7 +81,7 @@ async function arrancarAventura(page, aventura) {
     (a) => globalThis.estadoPadre?.modo?.actual === 'aventura' && globalThis.aventuraSeleccionada === a
       && getComputedStyle(document.getElementById('seleccion')).display === 'none'
       && getComputedStyle(document.getElementById('hijo2')).display !== 'none'
-      && !document.body.classList.contains('loading') && !!globalThis.estadoPadre?.paradaActual,
+      && !document.body.classList.contains('loading') && !!globalThis.estadoPadre?.elementoActual,
     aventura, { timeout: 60_000 },
   );
 }

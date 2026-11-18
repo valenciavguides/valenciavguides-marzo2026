@@ -82,7 +82,7 @@ test.describe('F2 — la fase 2 carga solo la aventura elegida', () => {
       await page.evaluate(() => {
         globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
         globalThis.estadoPadre.modo.actual = globalThis.MODOS.AVENTURA;
-        globalThis.estado.paradaActual = 'Av1-P-6';
+        globalThis.estado.elementoActual = globalThis.filaPorPunto('Av1-P-6');
         globalThis.estado.retoActual = { id: 'PZ-01', cola: ['PZ-01'], colaCompletados: new Set() };
       });
       await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: globalThis.TIPOS_MENSAJE.RETO.SOLICITAR_RETO, datos: {} }));

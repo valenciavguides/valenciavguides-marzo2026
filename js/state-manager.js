@@ -35,7 +35,6 @@ const state = {
     // inicialización en codigo-padre.html (globalThis.estadoPadre): arrancar en 'casa'
     // hacía que la primera transición real pudiera confundirse con "ya estamos ahí".
     modo: { actual: null },
-    paradaActual: 0,
     paradas: [],
     todosHijosListos: false,
     gps: {

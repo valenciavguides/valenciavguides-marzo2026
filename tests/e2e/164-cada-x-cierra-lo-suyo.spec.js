@@ -159,7 +159,7 @@ async function arrancarAventura(page) {
   await page.waitForFunction(
     () => globalThis.estadoPadre?.modo?.actual === 'aventura' && globalThis.aventuraSeleccionada === 'Aventura1'
       && getComputedStyle(document.getElementById('seleccion')).display === 'none'
-      && !document.body.classList.contains('loading') && !!globalThis.estadoPadre?.paradaActual
+      && !document.body.classList.contains('loading') && !!globalThis.estadoPadre?.elementoActual
       && getComputedStyle(document.getElementById('loading-overlay')).display === 'none',
     null, { timeout: 60_000 },
   );
