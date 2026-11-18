@@ -4977,7 +4977,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-0783c5e30742'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-29a241b5c989'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -7233,7 +7233,7 @@ El contenido HTML real vive por separado, en `js/parrafos-textos/parrafos-texto-
 
 ### Contenido rico
 
-Los textos incluyen HTML formateado: títulos, párrafos, negritas, saltos de línea. Esto permite que la presentación sea visualmente atractiva sin necesitar un editor de texto complejo.
+Cada párrafo va en `<p>`, y dentro lleva `<strong>` en los nombres de monumentos, calles y plazas (en español, el nombre que va en negrita en un párrafo va en negrita en todos los que lo nombran), `<mark>` en los números de mapa, `<i>` en «en busca del tesoro», el nombre del producto, y en las palabras extranjeras (*parcours*, *traceur*), y el logo como `<img>` (abajo). El límite de tiempo de las introducciones (205 y 206, «60 horas» y «150 horas») va en `<strong><mark style='font-size:1.4em; padding:0 0.15em;'>`. Cómo se ve cada marca en el cuadro de texto: «Estilo visual del cuadro de texto», más abajo.
 
 ### Logo inline en textos
 
@@ -7241,7 +7241,7 @@ En los campos `content`, todas las ocurrencias de "València be Guides" son una 
 
 ```html
 <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides'
-     style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.05em;'>
+     style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>
 ```
 
 Esto garantiza que el logo escala con el tamaño del texto y se ve correctamente en todos los idiomas sin necesidad de traducción.
@@ -7250,6 +7250,7 @@ Esto garantiza que el logo escala con el tamaño del texto y se ve correctamente
 
 - **En `codigo-padre.html`** (`.texto-parada-overlay`): fondo crema (`#fff8e7`), texto negro (`#111`).
 - **En `En-busca-del-tesoro.html`** (P11 `.audio-overlay`): fondo crema (`#fff8e7`), texto negro (`#111`).
+- **El número de mapa** (`<mark>`, en los dos cuadros): fondo amarillo y texto negro, los del navegador para `<mark>`, y `font-size: 1.2em` con `line-height: 1`: 1,2 veces el texto que lo rodea (de 17 a 19 px en el padre, de 19 a 22 px en P11) sin hacer más alta la línea en la que va. Su única definición es `css/numero-mapa.css`, que enlazan `codigo-padre.html` y `En-busca-del-tesoro.html`. El límite de tiempo de 205 y 206 lleva su propio `font-size:1.4em` en línea, que manda sobre ese tamaño.
 
 #### Sistema de diseño unificado para ventanas flotantes y overlays
 
@@ -8586,7 +8587,8 @@ proyecto/
 ├── css/
 │   ├── boton-cerrar.css              ← La ✗ común de toda la PWA: la única definición de su aspecto (§4.3)
 │   ├── boton-mundo-verde.css         ← El botón del mundo verde con la flecha; lo enlaza el padre (§4.7n): la selección, video-intro y hijo4 llevan su propia copia
-│   └── mapa-vintage-zoom.css         ← El zoom del mapa antiguo (`.mapa-vintage-zoomable`, de `js/mapa-vintage-zoom.js`); lo enlazan el padre y la selección
+│   ├── mapa-vintage-zoom.css         ← El zoom del mapa antiguo (`.mapa-vintage-zoomable`, de `js/mapa-vintage-zoom.js`); lo enlazan el padre y la selección
+│   └── numero-mapa.css               ← El número de mapa de los textos (`<mark>`), 1,2 veces el texto que lo rodea; lo enlazan el padre y la selección (§14)
 │
 ├── manifest.json                     ← Configuración PWA (iconos, shortcuts, categorías)
 ├── sw.js                             ← Service Worker: caché shell (Network First con plazo de 5 s: copia guardada o página «sin internet») + media (Cache First, 100 entradas como mucho, sin vídeos ni audios — los de `videos-aventuras/`, `audios-aventuras/`, `publico/audios/` y `publico/videos/` van siempre directos a red; los efectos de `audios-efectos/` viajan en el shell)
@@ -9223,7 +9225,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-0783c5e30742';
+const CACHE_VERSION = 'v-29a241b5c989';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12652,7 +12654,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-0783c5e30742';
+const CACHE_VERSION = 'v-29a241b5c989';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

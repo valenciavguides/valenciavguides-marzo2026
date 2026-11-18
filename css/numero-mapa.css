@@ -1,0 +1,18 @@
+/*
+ * El número de mapa de los textos de las aventuras (`<mark>`, en los párrafos de js/parrafos-textos/): la única definición
+ * de su aspecto. Lo enlazan los dos documentos que enseñan esos textos —el padre, en la ventana del botón de imagen de
+ * hijo2 (`.texto-parada-contenido`), y la selección, en el texto de introducción de P11 (`#texto-intro-contenido`, con el
+ * número 1 de las torres, párrafo 222)—, y ninguno lleva una copia propia.
+ *
+ * El tamaño va en `em`: 1,2 veces el del texto que lo rodea, para que el número se distinga sin salirse de la frase
+ * (el usuario lo pidió «ligeramente más grande para que se vea con más claridad»). En el padre el texto mide
+ * `clamp(14px, 4vmin, 16px)` y el número, de 17 a 19 px; en P11, `clamp(16px, 5vmin, 18px)` y de 19 a 22 px.
+ * `line-height: 1` hace que la línea donde va el número no salga más alta que las demás: con la altura de línea del
+ * texto, que es 1,4 veces el tamaño de letra, la de un número más grande crecería.
+ * El fondo amarillo y el color del texto son los del navegador para `<mark>`. El límite de tiempo de las introducciones
+ * (205 y 206, «60 horas» y «150 horas») lleva su propio tamaño en línea, `font-size:1.4em`, que manda sobre este.
+ */
+mark {
+    font-size: 1.2em;
+    line-height: 1;
+}
