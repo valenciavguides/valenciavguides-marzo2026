@@ -295,7 +295,7 @@
 
 **Párrafos:** 263, 346, 143
 
-- **263:** Esta plaza, de planta triangular, recibe el nombre de Plaza del Ayuntamiento desde 1987. Un entorno urbano que ha sufrido diferentes reformas, entre ellas el derribo del Convento de San Francisco en 1891, que permitió un paso directo entre dos barrios comerciales de la ciudad. También en la propia plaza se instauró el mercado de las flores, que desde 1924 hasta nuestros días, ameniza y enriquece la ciudad. En Valencia hay una gran cantidad de fuentes que refrescan el entorno que las rodea. La fuente que podemos ver hoy en día fue construida por Carlos Buigues, e inaugurada en marzo de 1962.
+- **263:** Esta plaza, de planta triangular, recibe el nombre de Plaza del Ayuntamiento desde 1987. Un entorno urbano que ha sufrido diferentes reformas, entre ellas el derribo del Convento de San Francisco en 1891, que permitió un paso directo entre dos barrios comerciales de la ciudad. También en la propia plaza se instauró el mercado de las flores, que, desde 1924 hasta nuestros días, ameniza y enriquece la ciudad. En Valencia hay una gran cantidad de fuentes que refrescan el entorno que las rodea. La fuente que podemos ver hoy en día fue construida por Carlos Buigues e inaugurada en marzo de 1962.
 - **346:** Si viene en horario de visita, , be le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de Vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa, haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que el es momento, simplemente pulsando play.
 - **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
 
@@ -557,9 +557,9 @@
 
 **Párrafos:** 280, 486, 288
 
-- **280:** Continúe hasta el final de la calle en donde cruza la Calle Caballeros que corresponde en su mapa al número 20. Una vez allí, gire a mano derecha y verá el emblemático edificio del Palacio de la Generalitat que en su mapa refleja el número 21.
+- **280:** Continúe hasta el final de la calle, en donde cruza la Calle Caballeros, que corresponde en su mapa al número 20. Una vez allí, gire a mano derecha y verá el emblemático edificio del Palacio de la Generalitat, que en su mapa refleja el número 21.
 - **486:** La conocida Calle Caballeros corresponde al eje este-oeste que recorría la antigua ciudad romana, llamada, en aquellos tiempos, la vía Decumanus Maximus. El Conjunto Monumental de la Catedral, la construcción del Palacio de la Generalitat y la cercanía a la Iglesia de San Nicolás, incentivaron el asentamiento de las familias nobles a lo largo de esta conocida calle. Debido a este hecho, el valor histórico y artístico de la Calle Caballeros se basa en ser el punto de concentración del poder de la ciudad. En ella, se ubican numerosos palacetes donde vivían gran parte de la nobleza Valenciana. La Calle Caballeros mantiene su nombre desde 1412. Mantener el mismo nombre durante tanto tiempo es toda una hazaña para una calle de cualquier ciudad.
-- **288:** Diríjase al emblemático Palacio de la generalitat que en su mapa corresponde al número 21 y es la última parada en esta aventura.
+- **288:** Diríjase al emblemático Palacio de la Generalitat, que en su mapa corresponde al número 21 y es la última parada en esta aventura.
 
 ---
 
@@ -581,7 +581,7 @@
 **Párrafos:** 2-D, 289, 436, 448, 449
 
 - **2-D:** Dejando este edificio a su mano derecha, se puede ver la Calle de los Serranos, que separa y delimita los barrios de «La Seu» o Barrio de la Catedral, a mano derecha, y el famoso barrio de «El Carmen», a mano izquierda. Continúe hasta las Torres por las que monarcas y nobles accedían al Reino de Valencia y en su mapa corresponden al número 1.
-- **289:** Nos despedimos, no sin antes desearles una buenas Fallas y aconsejarles que no se pierdan los castillos de Fuegos artificiales que se disparan del 15 al 19 de marzo.
+- **289:** Nos despedimos, no sin antes desearle unas buenas Fallas y aconsejarle que no se pierda los castillos de fuegos artificiales que se disparan del 15 al 19 de marzo.
 - **436:** Especialmente el conocido como "La Nit del Foc" (Noche del Fuego) que se dispara la noche del 18 al 19 de marzo, en el cual se congregan más de un millón de personas para presenciarlo ya que se distingue del resto por ser el más largo y espectacular de todos.
 - **448:** El 19 de marzo, día del padre en España y dedicado a San José, finalizan las Fallas con la Nit de la Cremà (la noche de la quema).
 - **449:** Noche en la cual, a partir de las 22 horas que se queman los monumentos infantiles hasta la 1 de la mañana que se quema el monumento de la Plaza del Ayuntamiento, es tradición recorrer Valencia despidiendo las Fallas, viendo arder el trabajo de todo un año. Continúe hasta las torres.

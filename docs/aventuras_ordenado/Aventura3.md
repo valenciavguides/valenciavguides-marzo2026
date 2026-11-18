@@ -296,11 +296,11 @@
 
 - **262:** Le damos la bienvenida a la Ciudad de las Artes y de las Ciencias. Preste una atención especial a su mapa: este magnífico complejo está integrado por seis grandes elementos.
 - **17-B:** Los números del 18 al 25 son los monumentos que componen la Ciudad de las Artes y de las Ciencias, y los números 19 y 21 corresponden a los puentes que completan el área.
-- **264:** Diseñada por Santiago Calatrava y Félix Candela, La Ciudad de las Artes y de las Ciencias, es un conjunto único de vanguardia arquitectónica a nivel mundial dedicado a la divulgación científica y cultural. Los colores azules y blancos y sus audaces líneas identifican a la capital del Turia del s. XXI. La Ciudad de las Artes y de las Ciencias es la estampa futurista que simboliza a la nueva Valencia; una ciudad moderna dentro de la ciudad milenaria, donde millones de visitantes acuden cada año para disfrutar de su cultura, su naturaleza, su arte y su ciencia.
-- **265:** Para que su aventura resulte más sencilla y placentera, hemos organizado los elementos a visitar en dos fases. De esta forma, podrán explorarlos con calma, sin prisas, y disfrutar de cada momento al máximo. Cada fase ha sido pensada para ofrecerles una experiencia más completa y organizada, permitiéndoles aprovechar al máximo todo lo que tienen para ofrecer, mientras disfrutan de cada instante de su recorrido.
-- **266:** El primero: ofrece una vista panorámica de La Ciudad de las Artes y de las Ciencias Bordeando por el lado izquierdo del Jardín del Turia, cruzando el Puente l’Assut de l’Or, y subiendo después al mirador que ofrece l’Umbracle.
+- **264:** Diseñada por Santiago Calatrava y Félix Candela, la Ciudad de las Artes y de las Ciencias es un conjunto único de vanguardia arquitectónica a nivel mundial dedicado a la divulgación científica y cultural. Los colores azules y blancos y sus audaces líneas identifican a la capital del Turia del s. XXI. La Ciudad de las Artes y de las Ciencias es la estampa futurista que simboliza a la nueva Valencia: una ciudad moderna dentro de la ciudad milenaria, a la que millones de visitantes acuden cada año para disfrutar de su cultura, su naturaleza, su arte y su ciencia.
+- **265:** Para que su aventura resulte más sencilla y placentera, hemos organizado los elementos a visitar en dos fases. De esta forma, podrá explorarlos con calma, sin prisas, y disfrutar de cada momento al máximo. Cada fase ha sido pensada para ofrecerle una experiencia más completa y organizada, permitiéndole aprovechar al máximo todo lo que tienen para ofrecer, mientras disfruta de cada instante de su recorrido.
+- **266:** El primero ofrece una vista panorámica de la Ciudad de las Artes y de las Ciencias, bordeando el lado izquierdo del Jardín del Turia, cruzando el Puente de l’Assut de l’Or y subiendo después al mirador que ofrece l’Umbracle.
 - **18-B:** Corresponden a los números 21 y 24 en su mapa.
-- **267:** El segundo: empieza arriba; en el propio mirador, continuando hasta el final y bajando por el acceso que tiene el Palacio de las Artes Reina Sofía en su parte frontal. ¿Está a punto? ¡A disfrutar porque es una maravilla!
+- **267:** El segundo empieza arriba, en el propio mirador, continúa hasta el final y baja por el acceso que tiene el Palacio de las Artes Reina Sofía en su parte frontal. ¿Está a punto? ¡A disfrutar, porque es una maravilla!
 - **27-B:** En su mapa corresponde al número 18.
 
 ---
@@ -311,7 +311,7 @@
 
 **Párrafos:** 268, 269
 
-- **268:** Tomando como referencia el lado izquierdo del jardín, busque una senda ciclista que sube de vuelta a la ciudad y recorre la orilla de este antiguo río. Este carril adaptado para vehículos de movilidad personal, con sus numerosos miradores elevados, ofrece una panorámica excepcional de la Ciudad de las Artes y las Ciencias. La famosa Ciudad de las Artes y las Ciencias resaltará notablemente al fondo y a su derecha, en el entorno verde y ajardinado en el que se encuentra.
+- **268:** Tomando como referencia el lado izquierdo del jardín, busque una senda ciclista que sube de vuelta a la ciudad y recorre la orilla de este antiguo río. Este carril adaptado para vehículos de movilidad personal, con sus numerosos miradores elevados, ofrece una panorámica excepcional de la Ciudad de las Artes y de las Ciencias. La famosa Ciudad de las Artes y de las Ciencias resaltará notablemente al fondo y a su derecha, en el entorno verde y ajardinado en el que se encuentra.
 - **269:** Elija un mirador en el cual se pueda ver el complejo entero.
 
 ---
@@ -322,9 +322,9 @@
 
 **Párrafos:** 270, 27-B, 271
 
-- **270:** Empezaremos con el maravilloso Palacio de les Artes Reina Sofía, ¿lo ve? Es todo blanco y sobresale su techo voladizo.
+- **270:** Empezaremos con el maravilloso Palacio de las Artes Reina Sofía, ¿lo ve? Es todo blanco y sobresale su techo voladizo.
 - **27-B:** En su mapa corresponde al número 18.
-- **271:** Fue inaugurado en 2005 y se dedica a la programación operística, cuenta con capacidad para 3.500 asistentes. Sus Intendentes y Directoras artísticas han logrado emplazar este centro lírico entre los mejores y más reputados de la escena internacional. Por sus 4 salas han pasado artistas tan importantes como Placido Domingo y Luciano Pavarotti.
+- **271:** Fue inaugurado en 2005 y se dedica a la programación operística. Cuenta con capacidad para 3.500 asistentes. Sus intendentes y directoras artísticas han logrado emplazar este centro lírico entre los mejores y más reputados de la escena internacional. Por sus 4 salas han pasado artistas tan importantes como Plácido Domingo y Luciano Pavarotti.
 
 ---
 
@@ -334,10 +334,10 @@
 
 **Párrafos:** 272, 31, 273, 275
 
-- **272:** Centre su atención en El Museo Príncipe Felipe.
+- **272:** Centre su atención en el Museo Príncipe Felipe.
 - **31:** Corresponde al número 20 en su mapa.
 - **273:** ¿Puede verlo? ¡Tiene más de 5.000 ventanas! Como podrá comprobar, a los valencianos les gusta el sol y por eso muchos de sus edificios tienen grandes cristaleras, permitiendo así un ahorro de consumo energético usando una fuente de luz y calor natural y ecológica.
-- **275:** El Museo Príncipe Felipe fue inaugurado en el año 2000 con un total de 26.000 metros cuadrados de exposiciones temporales y permanentes. Este espacio, que bajo el lema "Prohibido no tocar, no sentir y no pensar", es un innovador centro de ciencia interactiva. Su vocación es fomentar el interés hacia el conocimiento científico y tecnológico por medio de la diversión y el entretenimiento. Con este objetivo, se concede gran importancia a la interactividad de las exposiciones. Es, además, sede de diferentes eventos sociales y culturales de la ciudad.
+- **275:** El Museo Príncipe Felipe fue inaugurado en el año 2000 con un total de 26.000 metros cuadrados de exposiciones temporales y permanentes. Este espacio, bajo el lema «Prohibido no tocar, no sentir y no pensar», es un innovador centro de ciencia interactiva. Su vocación es fomentar el interés hacia el conocimiento científico y tecnológico por medio de la diversión y el entretenimiento. Con este objetivo, se concede gran importancia a la interactividad de las exposiciones. Es, además, sede de diferentes eventos sociales y culturales de la ciudad.
 
 ---
 
@@ -358,7 +358,7 @@
 
 **Párrafos:** 277, 278
 
-- **277:** El nombre de este puente se compone de dos palabras: Azud, que en árabe significa barrera o presa, y Or que en Valenciano es Oro. Así pues, l’Assut de l’Or significa presa dorada Aunque este puente también es conocido por su apodo "el puente del arpa".
+- **277:** El nombre de este puente se compone de dos palabras: Azud, que en árabe significa barrera o presa, y Or, que en valenciano es oro. Así pues, l’Assut de l’Or significa presa dorada. Este puente también es conocido por su apodo, «el puente del arpa».
 - **278:** El Puente de l’Assut de l’Or se mantiene en pie gracias a 29 cables que salen de la parte delantera de su mástil de 125 metros de altura. El tablero del puente tiene 180 metros de longitud por 34 metros de anchura. Se terminó completamente en diciembre de 2008 y es uno de los puentes más altos de España.
 
 ---
@@ -379,12 +379,12 @@
 
 **Párrafos:** 281, 33, 282, 283, 34-B, 284
 
-- **281:** El sustantivo Ágora viene del griego y significa Plaza pública de la vida social.
+- **281:** El sustantivo «ágora» viene del griego y significa «plaza pública de la vida social».
 - **33:** En su mapa corresponde al número 22.
-- **282:** Este espacio provisionalmente finalizado en 2009, es una estructura metálica de planta similar a una elipse apuntada. El Ágora mide unos 88 metros de largo por 66 de ancho y 80 de altura, es una gran plaza cubierta que dota al complejo de un espacio multifuncional. Este monumento está concebido como un escenario proyectado para la celebración de congresos, convenciones, conciertos o representaciones con la posibilidad de transformarse en zona para exposiciones. Su área cubierta es de aproximadamente unos 5.000 metros cuadrados. Su forma recuerda, según el propio Calatrava, a dos manos entrelazadas, pues el Ágora constará en su parte superior de unas alas simulando unos dedos que permitirán filtrar la cantidad de luz que entrará en su interior. Este gran espacio interior se concibe como una plaza pública cubierta, de planta diáfana, a nivel de los estanques y paseos adyacentes. El edificio está rodeado por dos lagos que sirven como complemento del espacio interior. En noviembre de 2009, año de su inauguración, se celebró en su interior el Open 500 de tenis de la Comunidad Valenciana.
-- **283:** Centre su atención en el complejo que queda detrás del Ágora. A este espacio se le conoce como El Oceanográfic.
+- **282:** Este espacio, provisionalmente finalizado en 2009, es una estructura metálica de planta similar a una elipse apuntada. El Ágora mide unos 88 metros de largo por 66 de ancho y 80 de altura. Es una gran plaza cubierta que dota al complejo de un espacio multifuncional. Este monumento está concebido como un escenario proyectado para la celebración de congresos, convenciones, conciertos o representaciones con la posibilidad de transformarse en zona para exposiciones. Su área cubierta es de unos 5.000 metros cuadrados. Su forma recuerda, según el propio Calatrava, a dos manos entrelazadas, pues el Ágora constará en su parte superior de unas alas simulando unos dedos que permitirán filtrar la cantidad de luz que entrará en su interior. Este gran espacio interior se concibe como una plaza pública cubierta, de planta diáfana, a nivel de los estanques y paseos adyacentes. El edificio está rodeado por dos lagos que sirven como complemento del espacio interior. En noviembre de 2009, año de su inauguración, se celebró en su interior el Open 500 de tenis de la Comunidad Valenciana.
+- **283:** Centre su atención en el complejo que queda detrás del Ágora. A este espacio se le conoce como el Oceanogràfic.
 - **34-B:** En su mapa corresponde al número 23.
-- **284:** Con una extensión de 110.000 metros cuadrados y un volumen de agua equivalente a 15 piscinas olímpicas, el visitante podrá observar tiburones, Belugas, morsas, delfines, leones marinos, pingüinos, estrellas y erizos de mar. Una gran variedad de crustáceos y peces, así como aves típicas procedentes de la Albufera de Valencia, uno de los humedales más grandes de España situado a unos 12 kilómetros al sur de la ciudad. Inaugurado en 2002 es uno de los mayores acuarios de Europa. En él, se representan los principales ecosistemas marinos del planeta: Mediterráneo, Humedales, Mares Templados y Tropicales, Océanos Antártico, Ártico, Islas y Mar Rojo.
+- **284:** Con una extensión de 110.000 metros cuadrados y un volumen de agua equivalente a 15 piscinas olímpicas, se pueden observar tiburones, belugas, morsas, delfines, leones marinos, pingüinos, estrellas y erizos de mar. Una gran variedad de crustáceos y peces, así como aves típicas procedentes de la Albufera de Valencia, uno de los humedales más grandes de España, situado a unos 12 kilómetros al sur de la ciudad. Inaugurado en 2002, es uno de los mayores acuarios de Europa. En él se representan los principales ecosistemas marinos del planeta: Mediterráneo, Humedales, Mares Templados y Tropicales, Océanos Antártico, Ártico, Islas y Mar Rojo.
 
 ---
 
@@ -394,7 +394,7 @@
 
 **Párrafos:** 285, 35-B
 
-- **285:** ¡Sigamos con la Búsqueda del Tesoro! Con el Ágora y el Oceanográfic a su espalda, busque una construcción arbórea que quedará delante suya al otro lado de la carretera ¿Puede verla?
+- **285:** ¡Sigamos con la búsqueda del tesoro! Con el Ágora y el Oceanogràfic a su espalda, busque una construcción arbórea que quedará delante de usted, al otro lado de la carretera. ¿Puede verla?
 - **35-B:** Tome las escaleras o la rampa que permiten subir a este mirador, que en su mapa corresponde al número 24.
 
 ---
@@ -405,8 +405,8 @@
 
 **Párrafos:** 286, 292
 
-- **286:** l’Umbracle: es un mirador ajardinado en el cual se encuentra el conocido Paseo de las Esculturas. Destaca en esta zona su jardín central arbolado con flora autóctona del Mediterráneo. El suelo de este jardín es de madera de teca debido a su durabilidad natural en condiciones climáticas extremas. Por debajo de este paseo se encuentra el parking del complejo con capacidad para 20 autobuses y 650 vehículos.
-- **292:** ¿De cuántos monumentos se compone la Ciudad de las Artes y las Ciencias?
+- **286:** l’Umbracle es un mirador ajardinado en el cual se encuentra el conocido Paseo de las Esculturas. Destaca en esta zona su jardín central arbolado con flora autóctona del Mediterráneo. El suelo de este jardín es de madera de teca debido a su durabilidad natural en condiciones climáticas extremas. Por debajo de este paseo se encuentra el parking del complejo con capacidad para 20 autobuses y 650 vehículos.
+- **292:** ¿De cuántos monumentos se compone la Ciudad de las Artes y de las Ciencias?
 
 ---
 
@@ -416,7 +416,7 @@
 
 **Párrafos:** 287-B, 290
 
-- **287-B:** Desde este punto comienza el segundo escenario que le proponemos. Su aventura continúa apaciblemente hasta el final del paseo, de vuelta a Reina Sofía que corresponde al número 18 en su mapa. Sitúese mirando al monumento y busque el acceso que baja en su parte frontal obteniendo así un visual más cercano de la Ciudad de las Artes y de las Ciencias. Una vez abajo, emerge l’Hemisfèric que en su mapa corresponde al número 25.
+- **287-B:** Desde este punto comienza el segundo escenario que le proponemos. Su aventura continúa apaciblemente hasta el final del paseo, de vuelta a Reina Sofía, que corresponde al número 18 en su mapa. Sitúese mirando al monumento y busque el acceso que baja en su parte frontal, obteniendo así una visión más cercana de la Ciudad de las Artes y de las Ciencias. Una vez abajo, emerge l’Hemisfèric, que en su mapa corresponde al número 25.
 - **290:** Este es un punto perfecto para tomar unas fotos magníficas de la Ciudad de las Artes y de las Ciencias. ¡Nos vemos abajo!
 
 ---
@@ -427,7 +427,7 @@
 
 **Párrafos:** 291, 707
 
-- **291:** l’Hemisfèric fue el primer edificio que abrió sus puertas al público en la Ciudad de las Artes y de las Ciencias. Inaugurado en 1998 y con capacidad para 300 personas, este espacio se dedica al cine IMAX en 3 Dimensiones Arquitectónicamente hablando, el monumento destaca por la originalidad de sus compuertas que, gracias a un mecanismo especial, se abren y se cierran como si de un ojo real se tratase. le incita a presionar pausa y a disfrutar a su gusto por este complejo futurístico con líneas innovadoras en un entorno de inspiración milenaria. Queda de nuestra mano aportar ciertos detalles que enriquecen nuestra visión de la Ciudad de las Artes y de las Ciencias. Note que la decoración del complejo es un mosaico de cerámica valenciana, legado árabe durante su periodo de colonización; de nuevo volvemos a la cultura árabe cuando admiramos los enormes espacios repletos de agua que magnifican y engrandecen los monumentos que rodea. Una vez decida continuar simplemente pulse el botón correspondiente y continúe en busca del tesoro. El entorno de la Ciudad de las Artes y de las Ciencias es perfecto para gozar del sol de Valencia y disfrutar de una Horchata tradicional valenciana.
+- **291:** l’Hemisfèric fue el primer edificio que abrió sus puertas al público en la Ciudad de las Artes y de las Ciencias. Inaugurado en 1998 y con capacidad para 300 personas, este espacio se dedica al cine IMAX en tres dimensiones. Arquitectónicamente hablando, el monumento destaca por la originalidad de sus compuertas que, gracias a un mecanismo especial, se abren y se cierran como si de un ojo real se tratase. le incita a presionar pausa y a disfrutar a su gusto de este complejo futurístico con líneas innovadoras en un entorno de inspiración milenaria. Queda en nuestra mano aportar ciertos detalles que enriquecen nuestra visión de la Ciudad de las Artes y de las Ciencias. Note que la decoración del complejo es un mosaico de cerámica valenciana, legado árabe durante su periodo de colonización; de nuevo volvemos a la cultura árabe cuando admiramos los enormes espacios repletos de agua que magnifican y engrandecen los monumentos que rodean. Una vez decida continuar, simplemente pulse el botón correspondiente y continúe en busca del tesoro. El entorno de la Ciudad de las Artes y de las Ciencias es perfecto para gozar del sol de Valencia y disfrutar de una Horchata tradicional valenciana.
 - **707:** ¿De qué está hecha la Horchata? ¿De chufa, de arroz o de cebada?
 
 ---
@@ -438,7 +438,7 @@
 
 **Párrafos:** 293, 30-B
 
-- **293:** Su aventura continuará en el Puente de la mar. El puente peatonal del s. XVI, que ya ha conocido en esta aventura.
+- **293:** Su aventura continuará en el Puente de la Mar. El puente peatonal del s. XVI, que ya ha conocido en esta aventura.
 - **30-B:** Una vez decida continuar en busca del tesoro, diríjase por la parte izquierda del viejo cauce hasta el número 11 en su mapa.
 
 ---
@@ -449,8 +449,8 @@
 
 **Párrafos:** 294, 295
 
-- **294:** Debido a los daños que produjeron las diversas crecidas del Río Turia sobre la estructura del Puente de la Mar, que por aquel entonces era de madera, obligaron en 1425 a iniciar la construcción de una estructura más robusta, también de madera, pero otra riada en 1589 lo arrasó en su totalidad. En 1591, Francesc Figueroa se encargó de su reconstrucción en piedra. Las obras concluyeron en 1596. En aquella época, contaba ya con diez arcos apuntados abovedados y un casalicio que resguardaba la Cruz del Puente.
-- **295:** ¿Qué rodea la base del puente? ¿agua, hierba o patos?
+- **294:** Los daños que produjeron las diversas crecidas del Río Turia sobre la estructura del Puente de la Mar, que por aquel entonces era de madera, obligaron en 1425 a iniciar la construcción de una estructura más robusta, también de madera, pero otra riada en 1589 lo arrasó en su totalidad. En 1591, Francesc Figueroa se encargó de su reconstrucción en piedra. Las obras concluyeron en 1596. En aquella época, contaba ya con diez arcos apuntados abovedados y un casalicio que resguardaba la Cruz del Puente.
+- **295:** ¿Qué rodea la base del puente? ¿Agua, hierba o patos?
 
 ---
 
@@ -460,8 +460,8 @@
 
 **Párrafos:** 296-C, 297, 14-B, 298, 299, 245-B, 37
 
-- **296-C:** ¡Enhorabuena! Ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce…¡¡Pero esta Aventura no acaba aquí!! Como podrá comprobar, el mapa del tesoro le lleva de nuevo a la urbe. ¿Vamos a ello?
-- **297:** Diríjase al siguiente puente, el Puente de las Flores inaugurado en 2002 y adornado con 27.500 flores multicolores que varían según la época del año. Por la parte derecha del jardín, un acceso le permite subir y cruzar esta obra de Santiago Calatrava.
+- **296-C:** ¡Enhorabuena! Ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce… ¡¡Pero esta Aventura no acaba aquí!! Como podrá comprobar, el mapa del tesoro le lleva de nuevo a la urbe. ¿Vamos a ello?
+- **297:** Diríjase al siguiente puente, el Puente de las Flores, inaugurado en 2002 y adornado con 27.500 flores multicolores que varían según la época del año. Por la parte derecha del jardín, un acceso le permite subir y cruzar esta obra de Santiago Calatrava.
 - **14-B:** En su mapa corresponde con el número 10.
 - **298:** El puente desemboca en una estructura cilíndrica realizada en ladrillo, mucho más antigua que el puente. Esta estructura era utilizada principalmente para llenar de agua las cisternas de los camiones que se encargaban de la limpieza de las calles.
 - **299:** Siga con cautela desde este punto, ya que es trazado urbano y se debe respetar la normativa vial. Mire las indicaciones que ofrece su mapa del tesoro y continúe por el carril bici para adentrarse en pleno centro histórico en busca de más pistas. Al final de la avenida, en la rotonda, aguarda su próximo objetivo.

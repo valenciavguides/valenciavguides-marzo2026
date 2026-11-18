@@ -181,7 +181,7 @@
 
 **Párrafos:** 296-B, 299, 245, 11-D
 
-- **296-B:** ¡Desde este punto el trazado de esta aventura continua por circuito urbano! Siga con cautela recuerde que, se debe respetar la normativa vial. Mire las indicaciones que ofrece su mapa del tesoro y continúe por el carril adaptado en busca del tesoro. Por la parte izquierda del jardín, un acceso le permite subir y cruzar esta obra adornada con 27.500 flores multicolores.
+- **296-B:** ¡Desde este punto, el trazado de esta aventura continúa por circuito urbano! Siga con cautela: recuerde que se debe respetar la normativa vial. Mire las indicaciones que ofrece su mapa del tesoro y continúe por el carril adaptado en busca del tesoro. Por la parte izquierda del jardín, un acceso le permite subir y cruzar esta obra adornada con 27.500 flores multicolores.
 - **299:** Siga con cautela desde este punto, ya que es trazado urbano y se debe respetar la normativa vial. Mire las indicaciones que ofrece su mapa del tesoro y continúe por el carril bici para adentrarse en pleno centro histórico en busca de más pistas. Al final de la avenida, en la rotonda, aguarda su próximo objetivo.
 - **245:** le recomienda seguir el carril acondicionado y buscar un lugar seguro donde podrá parar para completar el siguiente desafío.
 - **11-D:** En su mapa queda indicado con el número 7.
@@ -582,7 +582,7 @@
 **Párrafos:** 140, 274-C, 24-B
 
 - **140:** le proporcionará información detallada sobre esta área en su Aventura número 1.
-- **274-C:** Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres. La entrada principal está situada en la parte opuesta del monumento. Este es un punto perfecto, para tomar una foto magnífica de este tesoro que nos ofrece Valencia.
+- **274-C:** Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres. La entrada principal está situada en la parte opuesta del monumento. Este es un punto perfecto para tomar una foto magnífica de este tesoro que nos ofrece Valencia.
 - **24-B:** Utilice el botón de pausa a su propio antojo. Cuando le parezca oportuno, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su Aventura continúa, como indica su mapa, a su mano izquierda, de vuelta al trazado de las murallas originales. Concretamente, a una de las entradas de Valencia, que en su mapa corresponde al número 17.
 
 ---
