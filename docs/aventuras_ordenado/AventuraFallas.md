@@ -13,7 +13,7 @@
 **Párrafos:** 223, 226, 228
 
 - **223:** ¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día solo quedan dos. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres, hoy en día visitables, se las consideraba (y aún se las considera) la entrada principal de la ciudad.
-- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
+- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
 - **228:** ¿Sabría decirme cómo se llaman estas torres?
 
 ---
@@ -26,12 +26,12 @@
 
 - **229:** ¿Lo ha adivinado? ¡Bravo, acaba de adivinar su primer reto! ¡A por el siguiente!
 - **129:** ¡Valencia en Fallas!
-- **593:** Esta Aventura mezcla la tradición fallera y la historia de Valencia. El objetivo es conocer el origen, la tradición y la trayectoria de esta festividad, por la que Valencia distingue el mes de marzo de todos los demás. Durante su recorrido descubrirá varios puntos icónicos que son imprescindibles para que las Fallas sean posibles tal y como las conocemos hoy en día.
+- **593:** Esta aventura mezcla la tradición fallera y la historia de Valencia. El objetivo es conocer el origen, la tradición y la trayectoria de esta festividad, por la que Valencia distingue el mes de marzo de todos los demás. Durante su recorrido descubrirá varios puntos icónicos que son imprescindibles para que las Fallas sean posibles tal y como las conocemos hoy en día.
 - **129-B:** ¡Valencia en Fallas!
 - **471:** Las Fallas se viven en la calle por el buen tiempo que suele hacer y porque la ciudad se vuelve peatonal. Las calles abarrotadas, la contemplación del monumento fallero y las paradas para refrescarse son varias de las razones por las que Valencia en Fallas es una fiesta incomparable.
 - **5:** Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos, indicado en su mapa con el número 2.
-- **607:** Mientras llega al siguiente punto de interés en su Aventura, desde nos gustaría enriquecer su estancia con estas recomendaciones básicas y así tener una experiencia plena de la fiesta.
-- **626:** En Fallas se anda mucho: llevar calzado cómodo es imprescindible. Mientras llega al siguiente punto de interés en su Aventura, desde nos gustaría aportar estos consejos y así tener una experiencia plena de la fiesta.
+- **607:** Mientras llega al siguiente punto de interés en su aventura, desde nos gustaría enriquecer su estancia con estas recomendaciones básicas y así tener una experiencia plena de la fiesta.
+- **626:** En Fallas se anda mucho: llevar calzado cómodo es imprescindible. Mientras llega al siguiente punto de interés en su aventura, desde nos gustaría aportar estos consejos y así tener una experiencia plena de la fiesta.
 - **629:** Utilice el transporte público, sobre todo el metro, en la semana del 15 al 19 de marzo, porque muchas calles estarán cortadas. Aun así, el patinete eléctrico, la bici o incluso, para quien los sepa usar, los patines son geniales modos de transporte.
 - **697:** El reciclaje es fundamental en la era en la que vivimos; por favor, use los contenedores apropiados para ello.
 - **698:** Las Fallas son una tradición en la cual se involucran todo tipo de culturas, creencias religiosas, ideas políticas y orientaciones sexuales. El respeto es fundamental para conseguir que su estancia durante la fiesta sea digna de recordar.
@@ -72,7 +72,7 @@
 **Párrafos:** 230, 5-B
 
 - **230:** Diríjase al centro del puente y observe a izquierda y derecha para entender un poco la historia de la ruta que vamos a explorar.
-- **5-B:** El siguiente objetivo de su Aventura corresponde en su mapa al número 2.
+- **5-B:** El siguiente objetivo de su aventura corresponde en su mapa al número 2.
 
 ---
 
@@ -208,7 +208,7 @@
 
 **Párrafos:** 427
 
-- **427:** El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su Aventura cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
+- **427:** El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su aventura cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
 
 ---
 
@@ -258,7 +258,7 @@
 - **21-D:** Dejando la portada barroca de la Catedral a su espalda, enfrente, se abre una plaza que da paso para continuar con su búsqueda del tesoro. Siga el trazado de su mapa, que le lleva a cruzar la plaza. Cruzada la plaza, a su mano derecha, emerge su próximo objetivo. Una esbelta torre barroca se divisa modestamente a la derecha. En su mapa corresponde con el número 10. ¿Puede verla? No pause esta audioguía y diríjase al punto indicado, gracias.
 - **694:** En el trayecto, deberá cruzar la famosa Plaza de la Reina. Una reciente restauración ha actualizado una de las plazas más conocidas del casco histórico, eliminando el tráfico y reformando el parking subterráneo. Tras 18 meses de restauración, la céntrica Plaza de la Reina renace con una peatonalización de más de 12.000 metros cuadrados, ofreciendo unas maravillosas vistas de la Catedral de Valencia. Observe con atención mientras camina: podrá ver la piedra calcárea utilizada en la plaza, la misma con la que se construyó la Catedral. La piedra calcárea se emplea tradicionalmente en Valencia porque no absorbe el calor tanto como el granito, con lo que ayuda en los días calurosos de verano.
 - **13-C:** En su mapa corresponde al número 9.
-- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia o la tradicional Horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
+- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el agua de Valencia o la tradicional horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados fartons.
 - **699:** Utilice el botón de pausa a su propio antojo. Cuando usted lo decida, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su próximo objetivo queda al final de la plaza, a su mano derecha. En su mapa corresponde con el número 10.
 
 ---
@@ -284,7 +284,7 @@
 
 **Párrafos:** 170, 15
 
-- **170:** Sitúese con la Plaza de la Reina a su espalda y Santa Catalina a su derecha. Justo enfrente se abre la calle de San Vicente Mártir, que mantiene su trazado imperturbable desde el siglo IV después de Cristo. En busca del tesoro, recorrerá una de las calles más antiguas de Valencia. Unos metros más adelante se abren dos plazas: una a la izquierda y otra a la derecha. Empezaremos por la plaza de la izquierda. Hallará la siguiente pista en la famosa Plaza del Ayuntamiento.
+- **170:** Sitúese con la Plaza de la Reina a su espalda y Santa Catalina a su derecha. Justo enfrente se abre la calle de San Vicente Mártir, que mantiene su trazado imperturbable desde el s. IV después de Cristo. En busca del tesoro, recorrerá una de las calles más antiguas de Valencia. Unos metros más adelante se abren dos plazas: una a la izquierda y otra a la derecha. Empezaremos por la plaza de la izquierda. Hallará la siguiente pista en la famosa Plaza del Ayuntamiento.
 - **15:** En su mapa corresponde al número 11.
 
 ---
@@ -296,8 +296,8 @@
 **Párrafos:** 263, 346, 143
 
 - **263:** Esta plaza, de planta triangular, recibe el nombre de Plaza del Ayuntamiento desde 1987. Un entorno urbano que ha sufrido diferentes reformas, entre ellas el derribo del Convento de San Francisco en 1891, que permitió un paso directo entre dos barrios comerciales de la ciudad. También en la propia plaza se instauró el mercado de las flores, que, desde 1924 hasta nuestros días, ameniza y enriquece la ciudad. En Valencia hay una gran cantidad de fuentes que refrescan el entorno que las rodea. La fuente que podemos ver hoy en día fue construida por Carlos Buigues e inaugurada en marzo de 1962.
-- **346:** Si viene en horario de visita, le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata, nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa: haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que es el momento, simplemente pulsando play.
-- **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
+- **346:** Si viene en horario de visita, le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: agua de Valencia, un cóctel alcohólico a base de vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una horchata, nuestro zumo de chufa vegano, siempre acompañada de sus queridos fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa: haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su aventura cuando sienta que es el momento, simplemente pulsando play.
+- **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
 
 ---
 
@@ -400,7 +400,7 @@
 
 **Párrafos:** 189
 
-- **189:** Observe su mapa del tesoro. Tal como indica, su Aventura continúa en la otra plaza histórica que mencionamos anteriormente. Para llegar hasta allí, sitúese con el Edificio del Ayuntamiento a su izquierda y vuelva hasta la famosa Calle San Vicente Mártir. A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes se funden con el presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda. El Mercado Central corresponde al número 15 en su mapa.
+- **189:** Observe su mapa del tesoro. Tal como indica, su aventura continúa en la otra plaza histórica que mencionamos anteriormente. Para llegar hasta allí, sitúese con el Edificio del Ayuntamiento a su izquierda y vuelva hasta la famosa Calle San Vicente Mártir. A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes se funden con el presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda. El Mercado Central corresponde al número 15 en su mapa.
 
 ---
 
@@ -415,7 +415,7 @@
 - **361:** ¡Imagine que está en una época pasada!
 - **362:** Este monumento dedicado al comercio fue edificado en el lugar que ocupaba el mercado al aire libre que existía desde 1839 y que ya desde aquellos tiempos se llamaba Mercado Central. Este, a su vez, se alzó sobre el antiguo mercado o zoco musulmán ubicado fuera de sus murallas. El Mercado Central que podemos ver hoy en día, inaugurado en 1928, está ubicado en un edificio de estilo modernista en el que destacan la cerámica, el hierro, la piedra y las amplias vidrieras y cúpulas que adornan su interior y su exterior. Mirando la totalidad del edificio, destaca en una de sus cúpulas una veleta con forma de cotorra.
 - **363:** Cuenta la leyenda que hace alusión a los chismes o cotilleos que siempre han sido habituales en los mercados, y por ello se la apoda «la Cotorra del Mercado».
-- **190:** Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Este es un lugar perfecto para obtener unas fotos de su Aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
+- **190:** Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Este es un lugar perfecto para obtener unas fotos de su aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
 - **364:** Aun siendo un edificio de estilo moderno, el Mercado se integra perfectamente con los otros dos monumentos importantes de la plaza: la Iglesia de San Juan del Mercado y la Lonja, ambos puntos icónicos de la Valencia del s. XV. Busque la vidriera con los colores de la Senyera valenciana en la fachada del edificio. ¿Sabría determinar qué forma tiene? ¿Cuadrangular, redonda o triangular?
 
 ---
@@ -597,4 +597,4 @@
 - **475:** Recuerde que, si se encuentra en horas de visita, le recomienda subir a este tesoro arquitectónico para conocer mejor la historia de la ciudad y sus costumbres.
 - **503:** ¿Ya está de vuelta donde empezó? ¡Enhorabuena! ¡Prueba superada! Esperamos de todo corazón que haya disfrutado de esta aventura tanto como nosotros disfrutamos al diseñarla para usted. Como habrá podido comprobar, la voz ha sido generada con inteligencia artificial para dar vida a cada relato y ofrecerle una experiencia envolvente. Sin embargo, el alma y el guion de las audioguías de la saga en busca del tesoro son fruto de la participación valenciana, reflejando su pasión, su esencia y su autenticidad en cada historia. Nos complace añadir que esta fusión de tradición y tecnología ha sido pensada para brindarle una experiencia dinámica y cercana que esperamos haya sido de su agrado.
 - **507:** Nos despedimos, no sin antes recordarle que disponemos de más búsquedas del tesoro para continuar jugando y descubriendo Valencia. Al finalizar su aventura, le recomienda aliviar la capacidad de almacenamiento y optimizar el rendimiento de su dispositivo eliminando los posibles archivos descargados. De esta manera, también contribuimos a promover una gestión responsable de los recursos digitales. Gracias.
-- **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta Aventura, y le esperamos pronto para más diversión!
+- **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta aventura, y le esperamos pronto para más diversión!

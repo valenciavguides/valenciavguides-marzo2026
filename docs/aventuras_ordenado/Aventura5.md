@@ -13,7 +13,7 @@
 **Párrafos:** 223, 226, 228
 
 - **223:** ¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día solo quedan dos. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres, hoy en día visitables, se las consideraba (y aún se las considera) la entrada principal de la ciudad.
-- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
+- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
 - **228:** ¿Sabría decirme cómo se llaman estas torres?
 
 ---
@@ -40,7 +40,7 @@
 - **641:** ¿Sabía que la bandera de Valencia tiene nombre propio? Como puede apreciar, la Real Senyera de Valencia es un emblema tricolor formado por franjas rojas y amarillas horizontales con una franja azul en la zona del mástil. Centre su atención en esa área azul y podrá distinguir la corona que le otorga el grado de realeza.
 - **642:** A lo largo de su historia, los valencianos han mediado en pactos y se han involucrado en batallas, levantamientos y tomas de control en tiempos críticos. De hecho, en tiempos de guerra, las ciudades colindantes debían seguir el emblema de Valencia, del cual partían las órdenes. Popularmente se le llamaba «seguir a la Senyera». Por todas estas hazañas, la bandera de Valencia es la única de España que tiene grado de realeza, y por ello no se inclina ante nada ni ante nadie.
 - **643:** Un dato curioso es que, cuando es trasladada, la bandera debe ir con el mástil recto en todo momento. Recuerde que este es un punto perfecto para hacer una magnífica foto de este monumento declarado de interés histórico-artístico.
-- **562:** Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad, ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta Aventura, mencionábamos que en Valencia todavía pueden verse dos de las torres que defendían los accesos a la ciudad. La primera es el punto de partida de su aventura. La segunda se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
+- **562:** Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad, ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta aventura, mencionábamos que en Valencia todavía pueden verse dos de las torres que defendían los accesos a la ciudad. La primera es el punto de partida de su aventura. La segunda se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
 - **689:** La aventura que va a explorar recorre buena parte del trazado de la antigua muralla cristiana de Valencia.
 
 ---
@@ -208,7 +208,7 @@
 
 **Párrafos:** 303, 12-B
 
-- **303:** Despliegue su mapa del tesoro y observe que le indica continuar por el carril acondicionado hasta llegar al próximo punto de interés de esta Aventura. ¡Recuerde respetar la normativa vial! La calle Colón, que se abre a su izquierda, es una de las calles comerciales por excelencia y ofrece todo tipo de posibilidades para los amantes de las compras. En esta vía, que traza hoy en día el lugar que ocupaba la muralla de la Valencia del s. XV, numerosos negocios ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. Continúe, como indica su mapa, hasta su siguiente punto de interés. Durante su trayecto, centre su atención en su lado izquierdo.
+- **303:** Despliegue su mapa del tesoro y observe que le indica continuar por el carril acondicionado hasta llegar al próximo punto de interés de esta aventura. ¡Recuerde respetar la normativa vial! La calle Colón, que se abre a su izquierda, es una de las calles comerciales por excelencia y ofrece todo tipo de posibilidades para los amantes de las compras. En esta vía, que traza hoy en día el lugar que ocupaba la muralla de la Valencia del s. XV, numerosos negocios ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. Continúe, como indica su mapa, hasta su siguiente punto de interés. Durante su trayecto, centre su atención en su lado izquierdo.
 - **12-B:** En su mapa corresponde al número 8.
 
 ---
@@ -232,7 +232,7 @@
 
 - **306:** Dejando este edificio a su izquierda, centre su atención en la plaza siguiente. Su aventura le lleva a uno de los puntos modernos más icónicos de Valencia.
 - **13:** En su mapa corresponde con el número 9.
-- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia o la tradicional Horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
+- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el agua de Valencia o la tradicional horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados fartons.
 
 ---
 
@@ -242,8 +242,8 @@
 
 **Párrafos:** 308, 309, 310
 
-- **308:** El Mercado de Colón también fue construido en una de las manzanas del primer ensanche. Estaba destinado a dar servicio a esta parte de la ciudad, ya que el gran Mercado Central, que visitará más adelante en esta Aventura, quedaba bastante alejado. El Mercado de Colón fue construido entre 1914 y 1917. Su inauguración oficial, sin embargo, tuvo lugar en la Nochebuena de 1916.
-- **309:** Busque su fachada más monumental, que se distingue por los elementos decorativos tradicionales valencianos: productos de huerta, animales de granja y productos del mar. Preste especial atención a la escena que aparece en el mosaico, que en valenciano se conoce con el nombre de Trencadís. La arquitectura valenciana se caracteriza por una serie de elementos decorativos como son la cerámica valenciana, los mosaicos, llamados Trencadís, y los relieves.
+- **308:** El Mercado de Colón también fue construido en una de las manzanas del primer ensanche. Estaba destinado a dar servicio a esta parte de la ciudad, ya que el gran Mercado Central, que visitará más adelante en esta aventura, quedaba bastante alejado. El Mercado de Colón fue construido entre 1914 y 1917. Su inauguración oficial, sin embargo, tuvo lugar en la Nochebuena de 1916.
+- **309:** Busque su fachada más monumental, que se distingue por los elementos decorativos tradicionales valencianos: productos de huerta, animales de granja y productos del mar. Preste especial atención a la escena que aparece en el mosaico, que en valenciano se conoce con el nombre de trencadís. La arquitectura valenciana se caracteriza por una serie de elementos decorativos como son la cerámica valenciana, los mosaicos, llamados trencadís, y los relieves.
 - **310:** ¿Qué elementos pueden verse en esta escena? ¿Un fallero y una fallera? ¿Hay naranjos? ¿O uvas?
 
 ---
@@ -275,8 +275,8 @@
 
 **Párrafos:** 314, 307
 
-- **314:** Su Aventura continúa en la otra portada de este monumento, justo en el lado opuesto del edificio. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente.
-- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia o la tradicional Horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
+- **314:** Su aventura continúa en la otra portada de este monumento, justo en el lado opuesto del edificio. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente.
+- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el agua de Valencia o la tradicional horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados fartons.
 
 ---
 
@@ -352,7 +352,7 @@
 
 **Párrafos:** 324, 20
 
-- **324:** A la derecha de este edificio del s. XIX de estilo neoclásico, realizado en ladrillo, emerge su próximo objetivo en esta Aventura.
+- **324:** A la derecha de este edificio del s. XIX de estilo neoclásico, realizado en ladrillo, emerge su próximo objetivo en esta aventura.
 - **20:** Corresponde al número 12 en su mapa.
 
 ---
@@ -396,7 +396,7 @@
 
 **Párrafos:** 576, 3-E, 3-B
 
-- **576:** Esta Aventura le lleva de vuelta al s. XV, tiempos en los cuales Valencia destacó una vez más. En 1409 se creó una institución en la que poder tratar a enfermos psíquicos: el recinto de la actual Biblioteca Pública, su próximo objetivo, fue el primer hospital psiquiátrico de Europa.
+- **576:** Esta aventura le lleva de vuelta al s. XV, tiempos en los cuales Valencia destacó una vez más. En 1409 se creó una institución en la que poder tratar a enfermos psíquicos: el recinto de la actual Biblioteca Pública, su próximo objetivo, fue el primer hospital psiquiátrico de Europa.
 - **3-E:** Con la Estación del Norte a su espalda, salga del recinto y tome la vía acondicionada que sale a su izquierda. Este carril acondicionado para vehículos de movilidad personal recorre el trazado de la antigua muralla de Valencia. Pasadas varias calles, verá a su mano derecha una zona ajardinada con columnas y palmeras. ¡Recuerde respetar la normativa vial!
 - **3-B:** En su mapa corresponde al número 13.
 
@@ -408,7 +408,7 @@
 
 **Párrafos:** 578, 579
 
-- **578:** Su Aventura le conduce, de nuevo, a la Valencia antigua. Acaba usted de pasar por debajo del desaparecido Portal de Torrent, conocido popularmente como Puerta de los Inocentes. Durante esta Aventura, recorrerá la famosa Calle del Hospital, que está frente a usted en este momento. No pause esta audioguía y observe a su derecha mientras recorre la calle.
+- **578:** Su aventura le conduce, de nuevo, a la Valencia antigua. Acaba usted de pasar por debajo del desaparecido Portal de Torrent, conocido popularmente como Puerta de los Inocentes. Durante esta aventura, recorrerá la famosa Calle del Hospital, que está frente a usted en este momento. No pause esta audioguía y observe a su derecha mientras recorre la calle.
 - **579:** En la Calle del Hospital, una discreta fuente nos da la bienvenida. ¿Qué forma tiene la fuente? ¿Es una concha? ¿Quizá un pez? ¿O tal vez una persona?
 
 ---
@@ -524,7 +524,7 @@
 
 **Párrafos:** 274-B
 
-- **274-B:** Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente. Su Aventura continúa en la puerta opuesta a la que usted se encuentra en este momento.
+- **274-B:** Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente. Su aventura continúa en la puerta opuesta a la que usted se encuentra en este momento.
 
 ---
 
@@ -583,7 +583,7 @@
 
 - **140:** le proporcionará información detallada sobre esta área en su Aventura número 1.
 - **274-C:** Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres. La entrada principal está situada en la parte opuesta del monumento. Este es un punto perfecto para tomar una foto magnífica de este tesoro que nos ofrece Valencia.
-- **24-B:** Utilice el botón de pausa a su propio antojo. Cuando le parezca oportuno, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su Aventura continúa, como indica su mapa, a su mano izquierda, de vuelta al trazado de las murallas originales. Concretamente, a una de las entradas de Valencia, que en su mapa corresponde al número 17.
+- **24-B:** Utilice el botón de pausa a su propio antojo. Cuando le parezca oportuno, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su aventura continúa, como indica su mapa, a su mano izquierda, de vuelta al trazado de las murallas originales. Concretamente, a una de las entradas de Valencia, que en su mapa corresponde al número 17.
 
 ---
 
@@ -593,7 +593,7 @@
 
 **Párrafos:** 24-C
 
-- **24-C:** Dejando la Lonja a su izquierda y el Mercado Central a su espalda, diríjase, como indica su mapa, al siguiente punto de interés en esta Aventura, el número 17.
+- **24-C:** Dejando la Lonja a su izquierda y el Mercado Central a su espalda, diríjase, como indica su mapa, al siguiente punto de interés en esta aventura, el número 17.
 
 ---
 
@@ -628,7 +628,7 @@
 **Párrafos:** 333, 27-D
 
 - **333:** ¡Bravo, ya casi ha finalizado su aventura!
-- **27-D:** Su Aventura continúa, como indica su mapa, siguiendo el trazado de las murallas. Unos metros más adelante le aguardan 3 puntos consecutivos en su Aventura. En su mapa corresponden a los números 18, 19 y 20 consecutivamente.
+- **27-D:** Su aventura continúa, como indica su mapa, siguiendo el trazado de las murallas. Unos metros más adelante le aguardan 3 puntos consecutivos en su aventura. En su mapa corresponden a los números 18, 19 y 20 consecutivamente.
 
 ---
 
@@ -672,7 +672,7 @@
 
 **Párrafos:** 564, 563-B
 
-- **564:** Vuelva al trazado original de las murallas y diríjase a su derecha. Unos metros más adelante emerge el último punto de interés en esta Aventura.
+- **564:** Vuelva al trazado original de las murallas y diríjase a su derecha. Unos metros más adelante emerge el último punto de interés en esta aventura.
 - **563-B:** Justo a su derecha, emerge el Instituto Valenciano de Arte Moderno (IVAM), creado a finales de 1986 y que cuenta con dos espacios para sus exposiciones. En su mapa corresponde al número 21.
 
 ---
@@ -706,4 +706,4 @@
 - **475:** Recuerde que, si se encuentra en horas de visita, le recomienda subir a este tesoro arquitectónico para conocer mejor la historia de la ciudad y sus costumbres.
 - **503:** ¿Ya está de vuelta donde empezó? ¡Enhorabuena! ¡Prueba superada! Esperamos de todo corazón que haya disfrutado de esta aventura tanto como nosotros disfrutamos al diseñarla para usted. Como habrá podido comprobar, la voz ha sido generada con inteligencia artificial para dar vida a cada relato y ofrecerle una experiencia envolvente. Sin embargo, el alma y el guion de las audioguías de la saga en busca del tesoro son fruto de la participación valenciana, reflejando su pasión, su esencia y su autenticidad en cada historia. Nos complace añadir que esta fusión de tradición y tecnología ha sido pensada para brindarle una experiencia dinámica y cercana que esperamos haya sido de su agrado.
 - **507:** Nos despedimos, no sin antes recordarle que disponemos de más búsquedas del tesoro para continuar jugando y descubriendo Valencia. Al finalizar su aventura, le recomienda aliviar la capacidad de almacenamiento y optimizar el rendimiento de su dispositivo eliminando los posibles archivos descargados. De esta manera, también contribuimos a promover una gestión responsable de los recursos digitales. Gracias.
-- **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta Aventura, y le esperamos pronto para más diversión!
+- **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta aventura, y le esperamos pronto para más diversión!

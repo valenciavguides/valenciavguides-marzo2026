@@ -13,7 +13,7 @@
 **Párrafos:** 223, 226, 228
 
 - **223:** ¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día solo quedan dos. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres, hoy en día visitables, se las consideraba (y aún se las considera) la entrada principal de la ciudad.
-- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
+- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
 - **228:** ¿Sabría decirme cómo se llaman estas torres?
 
 ---
@@ -68,7 +68,7 @@
 
 **Párrafos:** 104
 
-- **104:** Su Aventura continúa apacible hasta el final de la Calle de los Serranos. Al final de la calle, a su mano izquierda, se encuentra el famoso Palacio de la Generalitat.
+- **104:** Su aventura continúa apacible hasta el final de la Calle de los Serranos. Al final de la calle, a su mano izquierda, se encuentra el famoso Palacio de la Generalitat.
 
 ---
 
@@ -91,7 +91,7 @@
 
 **Párrafos:** 104, 484, 485-B, 486
 
-- **104:** Su Aventura continúa apacible hasta el final de la Calle de los Serranos. Al final de la calle, a su mano izquierda, se encuentra el famoso Palacio de la Generalitat.
+- **104:** Su aventura continúa apacible hasta el final de la Calle de los Serranos. Al final de la calle, a su mano izquierda, se encuentra el famoso Palacio de la Generalitat.
 - **484:** ¿La respuesta? ¡La que tiene ante usted!
 - **485-B:** No pause esta audioguía. Sitúese con el monumento que acabamos de mencionar a su mano izquierda y continúe, como indica su mapa, por la calle que se abre a su derecha. En su mapa corresponde al número 4.
 - **486:** La conocida Calle Caballeros corresponde al eje este-oeste que recorría la antigua ciudad romana, llamada, en aquellos tiempos, la vía Decumanus Maximus. El Conjunto Monumental de la Catedral, la construcción del Palacio de la Generalitat y la cercanía a la Iglesia de San Nicolás incentivaron el asentamiento de las familias nobles a lo largo de esta conocida calle. Debido a este hecho, el valor histórico y artístico de la Calle Caballeros se basa en ser el punto de concentración del poder de la ciudad. En ella, se ubican numerosos palacetes donde vivía gran parte de la nobleza valenciana. La Calle Caballeros mantiene su nombre desde 1412. Mantener el mismo nombre durante tanto tiempo es toda una hazaña para una calle de cualquier ciudad.
@@ -161,7 +161,7 @@
 
 **Párrafos:** 504, 505
 
-- **504:** En el transcurso de su Aventura, centre su atención en las aldabas o picaportes que todavía pueden verse en las puertas de estos antiguos palacetes. Algunos de estos antiguos «timbres» se colocaron a una altura desproporcionada para una persona de estatura media.
+- **504:** En el transcurso de su aventura, centre su atención en las aldabas o picaportes que todavía pueden verse en las puertas de estos antiguos palacetes. Algunos de estos antiguos «timbres» se colocaron a una altura desproporcionada para una persona de estatura media.
 - **505:** ¿Por qué se pusieron tan altos estos picaportes? ¿Para las personas altas? ¿Podría ser para llamar estando encima del caballo? ¿O quizá para no ser molestados?
 
 ---
@@ -207,7 +207,7 @@
 **Párrafos:** 12-C, 508, 509
 
 - **12-C:** ¿Se encuentra usted en la Plaza del Tossal? ¿Sí? ¡Bien! En su mapa corresponde al número 8.
-- **508:** La Calle Caballeros, que acaba usted de dejar, corresponde al eje este-oeste de la ciudad. ¿Lo recuerda? ¡Perfecto! Con esta referencia a su espalda, la calle perpendicular, por lógica, correspondería a un eje norte-sur. Despliegue y observe su mapa, y siga el trazado que proponemos en esta Aventura.
+- **508:** La Calle Caballeros, que acaba usted de dejar, corresponde al eje este-oeste de la ciudad. ¿Lo recuerda? ¡Perfecto! Con esta referencia a su espalda, la calle perpendicular, por lógica, correspondería a un eje norte-sur. Despliegue y observe su mapa, y siga el trazado que proponemos en esta aventura.
 - **509:** ¿Qué dirección toma la senda establecida? ¿Es hacia el norte? ¿Sur? ¿Se dirige al este? ¿O quizá al oeste?
 
 ---
@@ -282,7 +282,7 @@
 - **522:** El plano de las ciudades islámicas es muy complejo, casi no hay distinción entre calles principales y secundarias. Su forma de crear el trazado urbano es: primero las casas y luego las calles, al contrario que el sistema romano, en el que se hacían primero las calles y luego las casas. Por tanto, el entramado irregular lo forman las casas que se van ampliando e invadiendo las calles contiguas modificando su trazado, incluso cortando calles y haciendo callejones sin salida.
 - **671:** Va a adentrarse ahora en el Reino árabe de Valencia. Desde el «Barrio del Mercat» hasta el famoso «Barrio del Carmen», numerosos hallazgos arqueológicos testimonian la importancia alcanzada por la ciudad. Con la reconquista de Valencia por Jaime primero en 1238, se puso fin a cinco siglos de cultura musulmana; aun así, esta dejó una sólida impronta en el territorio valenciano.
 - **520:** La nueva ciudad cristiana rodeaba a la árabe con una muralla de 4 kilómetros de extensión y aislaba a los musulmanes conversos en un gueto dentro de sus murallas. Los mudéjares o, como se los denominaba en Valencia, Sarraïns, eran musulmanes que, a cambio de un cuantioso tributo, continuaron viviendo fieles a su credo. Cabe destacar que en la ciudad de Valencia convivieron las tres religiones abrahámicas: la cristiana, la musulmana y la judía. A pesar de tener creencias religiosas diferentes, era habitual la política de pactos y los reconocimientos en pos del avance de la ciudad.
-- **105:** Al final del recorrido llegará a la Calle de los Serranos, lugar donde empezó su Aventura. Cruce la calle y gire a la derecha. No pause esta audioguía y diríjase al punto indicado, gracias.
+- **105:** Al final del recorrido llegará a la Calle de los Serranos, lugar donde empezó su aventura. Cruce la calle y gire a la derecha. No pause esta audioguía y diríjase al punto indicado, gracias.
 - **15-B:** Al salir de este entramado irregular, dirija su atención a su mano derecha. Su próximo objetivo en esta búsqueda del tesoro es la famosa Plaza de la Virgen. En su mapa corresponde al número 11.
 
 ---
@@ -294,8 +294,8 @@
 **Párrafos:** 702, 346, 143
 
 - **702:** ¿Ya se encuentra en el punto indicado con el número 11 en su mapa? ¡Bien! ¡Continuemos en busca del tesoro!
-- **346:** Si viene en horario de visita, le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata, nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa: haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que es el momento, simplemente pulsando play.
-- **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
+- **346:** Si viene en horario de visita, le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: agua de Valencia, un cóctel alcohólico a base de vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una horchata, nuestro zumo de chufa vegano, siempre acompañada de sus queridos fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa: haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su aventura cuando sienta que es el momento, simplemente pulsando play.
+- **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
 
 ---
 
@@ -356,7 +356,7 @@
 **Párrafos:** 147, 149, 150
 
 - **147:** La Catedral de Valencia se erige sobre la antigua seo visigótica, que siglos más tarde se convirtió en Mezquita Mayor, razón por la cual, en su fachada norte, que es la más antigua, el templo adquiere una forma redondeada en lugar de la tradicional planta de cruz. En el s. XIII, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe situada en este mismo lugar.
-- **149:** La construcción de la Catedral tardó 500 años en ser finalizada y, durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello, en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Estos estilos se pueden ver con total claridad en sus tres puertas: barroca la principal, que verá a continuación en esta Aventura; gótica la que tiene ante usted ahora mismo, y románica la de su cara este, de la que ofreceremos más información en nuestra Aventura número 1. En esa misma Aventura se detalla también la plaza que queda detrás de la Catedral, que fue, casualmente, el kilómetro cero de la Valencia romana.
+- **149:** La construcción de la Catedral tardó 500 años en ser finalizada y, durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello, en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Estos estilos se pueden ver con total claridad en sus tres puertas: barroca la principal, que verá a continuación en esta aventura; gótica la que tiene ante usted ahora mismo, y románica la de su cara este, de la que ofreceremos más información en nuestra Aventura número 1. En esa misma aventura se detalla también la plaza que queda detrás de la Catedral, que fue, casualmente, el kilómetro cero de la Valencia romana.
 - **150:** Dirija su atención al fondo de la plaza: su próximo objetivo es el famoso Miguelete, una gran torre que sobresale por detrás de la Catedral. Pero antes, hablemos del pórtico de la Catedral.
 
 ---
@@ -392,7 +392,7 @@
 
 **Párrafos:** 427
 
-- **427:** El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su Aventura cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
+- **427:** El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su aventura cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
 
 ---
 
@@ -494,7 +494,7 @@
 
 **Párrafos:** 408, 409, 410
 
-- **408:** ¡Tenemos preparada una curiosidad para usted! Valencia está repleta de tesoros arquitectónicos e históricos que vamos desvelando en cada una de nuestras Aventuras.
+- **408:** ¡Tenemos preparada una curiosidad para usted! Valencia está repleta de tesoros arquitectónicos e históricos que vamos desvelando en cada una de nuestras aventuras.
 - **409:** Desde el centro de la plaza se puede ver uno de los edificios más estrechos de Europa. ¿Puede verlo? ¿Se imagina? El primer piso, un comedor; el segundo, la cocina, y así sucesivamente.
 - **410:** ¿Cuánto mide la entrada?
 
@@ -527,7 +527,7 @@
 
 **Párrafos:** 24-E
 
-- **24-E:** Mirando la fachada de arcos ciegos de la Iglesia de Santa Catalina, la tercera entrada monumental a este templo data de 1785 y queda a la vuelta de la esquina. Esa es, también, su próxima dirección en esta Aventura. ¡Preste mucha atención! Su mapa le indica rodear este monumento y tomar la primera calle que se abre a su derecha. Al final de esta corta y estrecha calle, a la altura del primer piso, se encuentra su próximo punto de interés. En su mapa corresponde al número 17. Recuerde pulsar pausa, después visualice el punto indicado y pulse el botón continuar una vez en el lugar sugerido.
+- **24-E:** Mirando la fachada de arcos ciegos de la Iglesia de Santa Catalina, la tercera entrada monumental a este templo data de 1785 y queda a la vuelta de la esquina. Esa es, también, su próxima dirección en esta aventura. ¡Preste mucha atención! Su mapa le indica rodear este monumento y tomar la primera calle que se abre a su derecha. Al final de esta corta y estrecha calle, a la altura del primer piso, se encuentra su próximo punto de interés. En su mapa corresponde al número 17. Recuerde pulsar pausa, después visualice el punto indicado y pulse el botón continuar una vez en el lugar sugerido.
 
 ---
 
@@ -564,7 +564,7 @@
 
 **Párrafos:** 6-C
 
-- **6-C:** Al salir de la plaza, tome la calle que sale a su izquierda y siga su trazado hasta el final. Allí, volverá de nuevo a un monumento que ya ha conocido en esta Aventura. El Palacio de la Generalitat, que corresponde al número 3 de su mapa.
+- **6-C:** Al salir de la plaza, tome la calle que sale a su izquierda y siga su trazado hasta el final. Allí, volverá de nuevo a un monumento que ya ha conocido en esta aventura. El Palacio de la Generalitat, que corresponde al número 3 de su mapa.
 
 ---
 
@@ -587,4 +587,4 @@
 - **475:** Recuerde que, si se encuentra en horas de visita, le recomienda subir a este tesoro arquitectónico para conocer mejor la historia de la ciudad y sus costumbres.
 - **503:** ¿Ya está de vuelta donde empezó? ¡Enhorabuena! ¡Prueba superada! Esperamos de todo corazón que haya disfrutado de esta aventura tanto como nosotros disfrutamos al diseñarla para usted. Como habrá podido comprobar, la voz ha sido generada con inteligencia artificial para dar vida a cada relato y ofrecerle una experiencia envolvente. Sin embargo, el alma y el guion de las audioguías de la saga en busca del tesoro son fruto de la participación valenciana, reflejando su pasión, su esencia y su autenticidad en cada historia. Nos complace añadir que esta fusión de tradición y tecnología ha sido pensada para brindarle una experiencia dinámica y cercana que esperamos haya sido de su agrado.
 - **507:** Nos despedimos, no sin antes recordarle que disponemos de más búsquedas del tesoro para continuar jugando y descubriendo Valencia. Al finalizar su aventura, le recomienda aliviar la capacidad de almacenamiento y optimizar el rendimiento de su dispositivo eliminando los posibles archivos descargados. De esta manera, también contribuimos a promover una gestión responsable de los recursos digitales. Gracias.
-- **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta Aventura, y le esperamos pronto para más diversión!
+- **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta aventura, y le esperamos pronto para más diversión!

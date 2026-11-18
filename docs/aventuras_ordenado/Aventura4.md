@@ -13,7 +13,7 @@
 **Párrafos:** 223, 226, 228
 
 - **223:** ¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día solo quedan dos. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres, hoy en día visitables, se las consideraba (y aún se las considera) la entrada principal de la ciudad.
-- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
+- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
 - **228:** ¿Sabría decirme cómo se llaman estas torres?
 
 ---
@@ -38,10 +38,10 @@
 
 **Párrafos:** 5-B, 530, 531, 532, 396
 
-- **5-B:** El siguiente objetivo de su Aventura corresponde en su mapa al número 2.
+- **5-B:** El siguiente objetivo de su aventura corresponde en su mapa al número 2.
 - **530:** El Museo de las Rocas cobija las históricas Rocas del Corpus Christi: son los carros triunfales que representan temas bíblicos que, tirados por caballos, cada año destacan en la procesión. Desde este museo, comienza la procesión de los once carros triunfales fechados entre 1528 y 2001. Las once estructuras de madera, con forma de barco antiguo, transportan grupos escultóricos alegóricos a los santos de la propia religión.
 - **531:** En el interior del edificio, aparte de las magníficas estructuras de madera, también se pueden ver los trajes de la Moma y los Momos antes mencionados, y también el de los Gigantes y Cabezudos que danzan alrededor en la fiesta. Este punto, que adquirió la categoría de museo en 2017, recoge también una recopilación de fotografías del Corpus desde el s. XIX.
-- **532:** La Casa de las Rocas fue construida entre 1435 y 1447 por orden del rey Pedro Cuarto, llamado el Ceremonioso. Por su cercanía al río, ha sufrido numerosas inundaciones procedentes de cada desbordamiento, lo que dio lugar a que la casa se fuese deteriorando constantemente. Afortunadamente, se solucionó tras el desviamiento del río, que dio lugar al hermoso parque que continuaremos observando en esta Aventura. Este antiguo caserón de dos plantas era, además, la vivienda del Capellán de las Rocas, que se encargaba de la custodia de las mismas. Se entra a la casa por una puerta alta adintelada, en cuya parte superior encontramos un frontón triangular. En su interior encontramos un patio interior cubierto por una techumbre de vigas de madera. Tras su restauración en 1980, se añadió en el piso superior una gran balconada que mira al patio interior. Años después, tras la merecidísima reforma museográfica, se incluyeron paneles explicativos, pantallas audiovisuales y la división y denominación de las diferentes salas.
+- **532:** La Casa de las Rocas fue construida entre 1435 y 1447 por orden del rey Pedro Cuarto, llamado el Ceremonioso. Por su cercanía al río, ha sufrido numerosas inundaciones procedentes de cada desbordamiento, lo que dio lugar a que la casa se fuese deteriorando constantemente. Afortunadamente, se solucionó tras el desviamiento del río, que dio lugar al hermoso parque que continuaremos observando en esta aventura. Este antiguo caserón de dos plantas era, además, la vivienda del Capellán de las Rocas, que se encargaba de la custodia de las mismas. Se entra a la casa por una puerta alta adintelada, en cuya parte superior encontramos un frontón triangular. En su interior encontramos un patio interior cubierto por una techumbre de vigas de madera. Tras su restauración en 1980, se añadió en el piso superior una gran balconada que mira al patio interior. Años después, tras la merecidísima reforma museográfica, se incluyeron paneles explicativos, pantallas audiovisuales y la división y denominación de las diferentes salas.
 - **396:** Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este espacio para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 
 ---
@@ -126,9 +126,9 @@
 
 **Párrafos:** 551, 8-B, 552
 
-- **551:** Su Aventura continúa unos metros más adelante. Es una parada curiosa, porque este es realmente un tesoro cultural valenciano. Siga el trazado de la calle. Al llegar al final, a su mano izquierda, se encuentra la famosa Casa de los Gatos.
+- **551:** Su aventura continúa unos metros más adelante. Es una parada curiosa, porque este es realmente un tesoro cultural valenciano. Siga el trazado de la calle. Al llegar al final, a su mano izquierda, se encuentra la famosa Casa de los Gatos.
 - **8-B:** Corresponde al número 5 en su mapa.
-- **552:** En la fachada resalta una recreación típica de casa valenciana que sirve de entrada para el refugio que cobija a los gatos del barrio. Antiguamente, los felinos mantenían la ciudad limpia de ratas que son portadoras de diversas enfermedades. Hoy en día, en Valencia existen colonias felinas repartidas por toda la ciudad. Durante el transcurso de esta Aventura pasará por algunas, pero por el respeto, el bienestar y el descanso de los animales, mencionaremos solamente esta.
+- **552:** En la fachada resalta una recreación típica de casa valenciana que sirve de entrada para el refugio que cobija a los gatos del barrio. Antiguamente, los felinos mantenían la ciudad limpia de ratas que son portadoras de diversas enfermedades. Hoy en día, en Valencia existen colonias felinas repartidas por toda la ciudad. Durante el transcurso de esta aventura pasará por algunas, pero por el respeto, el bienestar y el descanso de los animales, mencionaremos solamente esta.
 
 ---
 
@@ -182,7 +182,7 @@
 **Párrafos:** 561, 10-C
 
 - **561:** Observe el recorrido de su mapa. Al final de la calle en la que se encuentra, tome la primera a la izquierda e inmediatamente la primera a la derecha. A partir de ese momento, le recomienda hacer uso de su vehículo de movilidad personal respetando en todo momento la señalización vial.
-- **10-C:** Su próximo punto de interés en esta Aventura corresponde al número 6 en su mapa.
+- **10-C:** Su próximo punto de interés en esta aventura corresponde al número 6 en su mapa.
 
 ---
 
@@ -192,7 +192,7 @@
 
 **Párrafos:** 562, 562-B
 
-- **562:** Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad, ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta Aventura, mencionábamos que en Valencia todavía pueden verse dos de las torres que defendían los accesos a la ciudad. La primera es el punto de partida de su aventura. La segunda se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
+- **562:** Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad, ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta aventura, mencionábamos que en Valencia todavía pueden verse dos de las torres que defendían los accesos a la ciudad. La primera es el punto de partida de su aventura. La segunda se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
 - **562-B:** Las famosas Torres de Quart, aparte de entrada a la ciudad, sirvieron para varios propósitos en su trayectoria: en 1562 fueron almacén de pólvora y en 1626 una de sus torres se destinó a prisión para prostitutas. le proporcionará información detallada sobre esa área en su Aventura número 5.
 
 ---
@@ -213,7 +213,7 @@
 
 **Párrafos:** 11-E, 232
 
-- **11-E:** Despliegue su mapa y observe con atención su recorrido. En esta Aventura le propone cruzar el puente que tiene ante usted y buscar el acceso que le permite acceder al famoso Jardín del Turia de Valencia. En su mapa corresponde al número 7. Dicho acceso se ubica en la parte opuesta y a la izquierda del puente, apenas a unos metros, siguiendo el muro del antiguo río. Una vez abajo, siga el curso de su mapa. Su próximo objetivo corresponde al número 9.
+- **11-E:** Despliegue su mapa y observe con atención su recorrido. En esta aventura le propone cruzar el puente que tiene ante usted y buscar el acceso que le permite acceder al famoso Jardín del Turia de Valencia. En su mapa corresponde al número 7. Dicho acceso se ubica en la parte opuesta y a la izquierda del puente, apenas a unos metros, siguiendo el muro del antiguo río. Una vez abajo, siga el curso de su mapa. Su próximo objetivo corresponde al número 9.
 - **232:** En busca del tesoro, recorreremos un jardín de inspiración árabe entre pinos, olmos, palmeras, cipreses, moreras, sauces y naranjos. Un majestuoso espacio verde que, siendo sofisticado, ofrece la imagen de un terreno más bien rústico y natural con un toque actual.
 
 ---
@@ -234,7 +234,7 @@
 
 **Párrafos:** 604-B
 
-- **604-B:** Su mapa del tesoro le incita a continuar el trayecto del río a su propio ritmo. En el transcurso pasará por debajo del Puente de Campanar, indicado con el número 10. Un puente funcional que, aunque tiene sus inicios en 1937, fue reconstruido en hormigón en 1958 tras la gran riada del Turia. Su próximo objetivo en esta Aventura es una plataforma elevada que le brindará unas vistas magníficas del espacio en el que se encuentra. En su mapa corresponde al número 11.
+- **604-B:** Su mapa del tesoro le incita a continuar el trayecto del río a su propio ritmo. En el transcurso pasará por debajo del Puente de Campanar, indicado con el número 10. Un puente funcional que, aunque tiene sus inicios en 1937, fue reconstruido en hormigón en 1958 tras la gran riada del Turia. Su próximo objetivo en esta aventura es una plataforma elevada que le brindará unas vistas magníficas del espacio en el que se encuentra. En su mapa corresponde al número 11.
 
 ---
 
@@ -281,7 +281,7 @@
 
 **Párrafos:** 611, 20
 
-- **611:** En esta Aventura, su próximo objetivo mezcla elementos arquitectónicos históricos con arquitectura actual y como siempre, el deporte está presente. Diríjase, si es tan amable, al siguiente puente.
+- **611:** En esta aventura, su próximo objetivo mezcla elementos arquitectónicos históricos con arquitectura actual y como siempre, el deporte está presente. Diríjase, si es tan amable, al siguiente puente.
 - **20:** Corresponde al número 12 en su mapa.
 
 ---
@@ -342,7 +342,7 @@
 
 - **620-B:** El Morro, número 14 en su mapa, es un punto magnífico en el que se ve el Parque de Cabecera completo, y el famoso Bioparc, que corresponde al número 15 en su mapa.
 - **621:** Este último se divide en zonas bien diferenciadas: a la derecha se encuentra el acceso al parque zoológico. En ese punto se ubican las taquillas para adquirir las entradas.
-- **622:** ¿Puede ver el puente que cruza encima del lago? Ese es el acceso al recinto de las exhibiciones, que queda a su izquierda. Tome asiento y prepárese para disfrutar, porque desde este punto elevado en el que se encuentra en este momento comentaremos varios puntos de su Aventura.
+- **622:** ¿Puede ver el puente que cruza encima del lago? Ese es el acceso al recinto de las exhibiciones, que queda a su izquierda. Tome asiento y prepárese para disfrutar, porque desde este punto elevado en el que se encuentra en este momento comentaremos varios puntos de su aventura.
 
 ---
 
@@ -375,8 +375,8 @@
 
 **Párrafos:** 627, 628
 
-- **627:** Bioparc es el nuevo zoológico valenciano que sustituye a su predecesor desde 2008. El antiguo zoo de Valencia, que cerró en 2007, fue fundado en 1965 y estaba ubicado en los famosos Jardines del Real que verá en detalle más adelante en esta Aventura. Al contrario que en el antiguo zoo, en el cual los animales estaban hacinados, Bioparc da la sensación de adentrarse en el hábitat del animal gracias a que su diseño oculta las barreras entre el público y los animales creando un efecto de zooinmersión. Este espacio de 100.000 metros cuadrados recrea la fauna africana y hospeda a más de 800 animales de diversas especies del continente africano, recreando el hábitat de cada animal. Bioparc se divide en cuatro áreas bióticas: sabana seca y sabana húmeda, Madagascar y los bosques de África ecuatorial.
-- **628:** Este innovador proyecto de zooinmersión tiene como objetivo fomentar el cambio en nuestra conducta; amamos a los animales y queremos que ese cambio nos motive a vivir en armonía con el planeta. De ahí su lema: conmover para conservar. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo de este parque de inspiración milenaria. Su Aventura continúa detrás de los majestuosos edificios de su izquierda. El Museo de Historia de Valencia es probablemente uno de los mejores lugares para continuar aprendiendo sobre esta cultura mediterránea en la que se encuentra hoy.
+- **627:** Bioparc es el nuevo zoológico valenciano que sustituye a su predecesor desde 2008. El antiguo zoo de Valencia, que cerró en 2007, fue fundado en 1965 y estaba ubicado en los famosos Jardines del Real que verá en detalle más adelante en esta aventura. Al contrario que en el antiguo zoo, en el cual los animales estaban hacinados, Bioparc da la sensación de adentrarse en el hábitat del animal gracias a que su diseño oculta las barreras entre el público y los animales creando un efecto de zooinmersión. Este espacio de 100.000 metros cuadrados recrea la fauna africana y hospeda a más de 800 animales de diversas especies del continente africano, recreando el hábitat de cada animal. Bioparc se divide en cuatro áreas bióticas: sabana seca y sabana húmeda, Madagascar y los bosques de África ecuatorial.
+- **628:** Este innovador proyecto de zooinmersión tiene como objetivo fomentar el cambio en nuestra conducta; amamos a los animales y queremos que ese cambio nos motive a vivir en armonía con el planeta. De ahí su lema: conmover para conservar. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo de este parque de inspiración milenaria. Su aventura continúa detrás de los majestuosos edificios de su izquierda. El Museo de Historia de Valencia es probablemente uno de los mejores lugares para continuar aprendiendo sobre esta cultura mediterránea en la que se encuentra hoy.
 
 ---
 
@@ -386,7 +386,7 @@
 
 **Párrafos:** 708, 23-C
 
-- **708:** En el transcurso de su Aventura podrá terminar de descubrir el majestuoso Parque de Cabecera, pasando por el antiguo Molí del Sol. Recuerde que antiguamente los molinos eran edificios indispensables para moler el grano y con ello producir la harina necesaria para poder elaborar, entre otros, repostería y panadería.
+- **708:** En el transcurso de su aventura podrá terminar de descubrir el majestuoso Parque de Cabecera, pasando por el antiguo Molí del Sol. Recuerde que antiguamente los molinos eran edificios indispensables para moler el grano y con ello producir la harina necesaria para poder elaborar, entre otros, repostería y panadería.
 - **23-C:** Corresponde al número 16 en su mapa.
 
 ---
@@ -454,7 +454,7 @@
 
 **Párrafos:** 636, 28-B
 
-- **636:** Despliegue y observe su mapa. Su Aventura continúa por el sendero ajardinado hasta el acceso que asciende de nuevo a la ciudad. Una vez arriba, su siguiente reto se ubica en la estatua que da nombre al puente. El Puente de San José es el segundo puente desde su posición. Si es tan amable, sitúese frente a la estatua que se ubica en el centro del puente.
+- **636:** Despliegue y observe su mapa. Su aventura continúa por el sendero ajardinado hasta el acceso que asciende de nuevo a la ciudad. Una vez arriba, su siguiente reto se ubica en la estatua que da nombre al puente. El Puente de San José es el segundo puente desde su posición. Si es tan amable, sitúese frente a la estatua que se ubica en el centro del puente.
 - **28-B:** En su mapa corresponde al número 19.
 
 ---
@@ -477,7 +477,7 @@
 
 **Párrafos:** 639
 
-- **639:** Retome la senda acondicionada que le lleva de vuelta a las Torres de Serranos. En su mapa corresponde al número 1. Recuerde que no tiene que bajar de nuevo al jardín, su Aventura continúa en terreno urbano. Proceda con precaución a partir de este punto, ya que se trata de un trazado urbano y se debe respetar la normativa vial. Mire las indicaciones que ofrece su mapa del tesoro y continúe por el carril bici para adentrarse en pleno centro histórico en busca de pistas adicionales.
+- **639:** Retome la senda acondicionada que le lleva de vuelta a las Torres de Serranos. En su mapa corresponde al número 1. Recuerde que no tiene que bajar de nuevo al jardín, su aventura continúa en terreno urbano. Proceda con precaución a partir de este punto, ya que se trata de un trazado urbano y se debe respetar la normativa vial. Mire las indicaciones que ofrece su mapa del tesoro y continúe por el carril bici para adentrarse en pleno centro histórico en busca de pistas adicionales.
 
 ---
 
@@ -568,7 +568,7 @@
 
 **Párrafos:** 649
 
-- **649:** Esta Aventura le anima a adentrarse en estos jardines, que a partir de 1912 se convirtieron en parque municipal para recreación de quien quiera visitarlos. Dado que es una zona bastante amplia, por comodidad, la hemos numerado individualmente empezando desde la puerta de entrada a los jardines, que corresponde en su mapa al número 1. Desde la entrada se puede admirar la vegetación que destaca por la variedad de su arbolado con ejemplares de gran porte y edad. En el Paseo de las Palmeras predominan las palmeras canarias, washingtonias, así como palmeras datileras. En su mapa corresponde al número 1. No pause esta audioguía y adéntrese en los antiguos jardines del Real.
+- **649:** Esta aventura le anima a adentrarse en estos jardines, que a partir de 1912 se convirtieron en parque municipal para recreación de quien quiera visitarlos. Dado que es una zona bastante amplia, por comodidad, la hemos numerado individualmente empezando desde la puerta de entrada a los jardines, que corresponde en su mapa al número 1. Desde la entrada se puede admirar la vegetación que destaca por la variedad de su arbolado con ejemplares de gran porte y edad. En el Paseo de las Palmeras predominan las palmeras canarias, washingtonias, así como palmeras datileras. En su mapa corresponde al número 1. No pause esta audioguía y adéntrese en los antiguos jardines del Real.
 
 ---
 
@@ -589,7 +589,7 @@
 
 **Párrafos:** viv3
 
-- **viv3:** Un poco más adelante, a mano izquierda en el paseo, podemos observar la casa del jardinero mayor, que corresponde al número 4 en su mapa. Hoy en día cumple la función de oficinas de los jardines. Continúe hasta el final del Paseo de las Palmeras y encontrará un divertido circuito urbano en el que los más pequeños aprenden, mientras juegan, a interpretar las señales viales. En su mapa corresponde al número 5. le incita a pulsar pausa y recorrer este circuito a su propio ritmo. Este es un lugar perfecto para obtener unas fotos de su Aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
+- **viv3:** Un poco más adelante, a mano izquierda en el paseo, podemos observar la casa del jardinero mayor, que corresponde al número 4 en su mapa. Hoy en día cumple la función de oficinas de los jardines. Continúe hasta el final del Paseo de las Palmeras y encontrará un divertido circuito urbano en el que los más pequeños aprenden, mientras juegan, a interpretar las señales viales. En su mapa corresponde al número 5. le incita a pulsar pausa y recorrer este circuito a su propio ritmo. Este es un lugar perfecto para obtener unas fotos de su aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
 
 ---
 
@@ -730,4 +730,4 @@
 - **475:** Recuerde que, si se encuentra en horas de visita, le recomienda subir a este tesoro arquitectónico para conocer mejor la historia de la ciudad y sus costumbres.
 - **503:** ¿Ya está de vuelta donde empezó? ¡Enhorabuena! ¡Prueba superada! Esperamos de todo corazón que haya disfrutado de esta aventura tanto como nosotros disfrutamos al diseñarla para usted. Como habrá podido comprobar, la voz ha sido generada con inteligencia artificial para dar vida a cada relato y ofrecerle una experiencia envolvente. Sin embargo, el alma y el guion de las audioguías de la saga en busca del tesoro son fruto de la participación valenciana, reflejando su pasión, su esencia y su autenticidad en cada historia. Nos complace añadir que esta fusión de tradición y tecnología ha sido pensada para brindarle una experiencia dinámica y cercana que esperamos haya sido de su agrado.
 - **507:** Nos despedimos, no sin antes recordarle que disponemos de más búsquedas del tesoro para continuar jugando y descubriendo Valencia. Al finalizar su aventura, le recomienda aliviar la capacidad de almacenamiento y optimizar el rendimiento de su dispositivo eliminando los posibles archivos descargados. De esta manera, también contribuimos a promover una gestión responsable de los recursos digitales. Gracias.
-- **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta Aventura, y le esperamos pronto para más diversión!
+- **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta aventura, y le esperamos pronto para más diversión!

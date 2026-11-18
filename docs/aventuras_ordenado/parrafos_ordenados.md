@@ -46,7 +46,7 @@ Sus fondos constan de unas 10.500 obras que ilustran las manifestaciones artíst
 Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos, indicado en su mapa con el número 2.
 
 **5-B** (Av4, AvFallas)
-El siguiente objetivo de su Aventura corresponde en su mapa al número 2.
+El siguiente objetivo de su aventura corresponde en su mapa al número 2.
 
 **6** (Av5, Av34km)
 En su mapa corresponde al número 3.
@@ -55,7 +55,7 @@ En su mapa corresponde al número 3.
 En su mapa corresponde al número 3.
 
 **6-C** (Av2)
-Al salir de la plaza, tome la calle que sale a su izquierda y siga su trazado hasta el final. Allí, volverá de nuevo a un monumento que ya ha conocido en esta Aventura. El Palacio de la Generalitat, que corresponde al número 3 de su mapa.
+Al salir de la plaza, tome la calle que sale a su izquierda y siga su trazado hasta el final. Allí, volverá de nuevo a un monumento que ya ha conocido en esta aventura. El Palacio de la Generalitat, que corresponde al número 3 de su mapa.
 
 **7** (Av4, Av5, AvFallas)
 En su mapa corresponde al número 4.
@@ -88,7 +88,7 @@ En su mapa corresponde al número 6.
 En su mapa corresponde al número 6.
 
 **10-C** (Av4)
-Su próximo punto de interés en esta Aventura corresponde al número 6 en su mapa.
+Su próximo punto de interés en esta aventura corresponde al número 6 en su mapa.
 
 **11** (Av34km)
 Diríjase hasta el punto 7. Suba hasta el centro del puente siguiendo el carril bici.
@@ -103,7 +103,7 @@ Ahora que se encuentra un poco más cerca, puede resolver su siguiente reto.
 En su mapa queda indicado con el número 7.
 
 **11-E** (Av4)
-Despliegue su mapa y observe con atención su recorrido. En esta Aventura [img] le propone cruzar el puente que tiene ante usted y buscar el acceso que le permite acceder al famoso Jardín del Turia de Valencia. En su mapa corresponde al número 7. Dicho acceso se ubica en la parte opuesta y a la izquierda del puente, apenas a unos metros, siguiendo el muro del antiguo río. Una vez abajo, siga el curso de su mapa. Su próximo objetivo corresponde al número 9.
+Despliegue su mapa y observe con atención su recorrido. En esta aventura [img] le propone cruzar el puente que tiene ante usted y buscar el acceso que le permite acceder al famoso Jardín del Turia de Valencia. En su mapa corresponde al número 7. Dicho acceso se ubica en la parte opuesta y a la izquierda del puente, apenas a unos metros, siguiendo el muro del antiguo río. Una vez abajo, siga el curso de su mapa. Su próximo objetivo corresponde al número 9.
 
 **12** (Av2, AvFallas, Av34km)
 En su mapa corresponde al número 8.
@@ -202,7 +202,7 @@ Como indica su mapa, continúe hasta el final de la calle y gire a mano izquierd
 Diríjase al punto número 15 en su mapa.
 
 **23** (sin usar)
-Si se encuentra en horario de visita, [img] le recomienda pulsar pausa y visitar este monumento a su propio ritmo. Recuerde que no hay prisa: cuando sienta que es el momento indicado, simplemente pulse continuar y siga su Aventura en busca del tesoro valenciano.
+Si se encuentra en horario de visita, [img] le recomienda pulsar pausa y visitar este monumento a su propio ritmo. Recuerde que no hay prisa: cuando sienta que es el momento indicado, simplemente pulse continuar y siga su aventura en busca del tesoro valenciano.
 
 **23-B** (Av1)
 El Palacio del Marqués de Dos Aguas corresponde en su mapa al número 16.
@@ -217,16 +217,16 @@ En su mapa corresponde al número 16.
 Si se encuentra en horario de visita, [img] le recomienda pulsar pausa y visitar este monumento a su propio ritmo.
 
 **24-B** (Av5)
-Utilice el botón de pausa a su propio antojo. Cuando le parezca oportuno, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su Aventura continúa, como indica su mapa, a su mano izquierda, de vuelta al trazado de las murallas originales. Concretamente, a una de las entradas de Valencia, que en su mapa corresponde al número 17.
+Utilice el botón de pausa a su propio antojo. Cuando le parezca oportuno, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. Su aventura continúa, como indica su mapa, a su mano izquierda, de vuelta al trazado de las murallas originales. Concretamente, a una de las entradas de Valencia, que en su mapa corresponde al número 17.
 
 **24-C** (Av5)
-Dejando la Lonja a su izquierda y el Mercado Central a su espalda, diríjase, como indica su mapa, al siguiente punto de interés en esta Aventura, el número 17.
+Dejando la Lonja a su izquierda y el Mercado Central a su espalda, diríjase, como indica su mapa, al siguiente punto de interés en esta aventura, el número 17.
 
 **24-D** (Av1, Av3, Av4, AvFallas, Av34km)
 En su mapa corresponde al número 17.
 
 **24-E** (Av2)
-Mirando la fachada de arcos ciegos de la Iglesia de Santa Catalina, la tercera entrada monumental a este templo data de 1785 y queda a la vuelta de la esquina. Esa es, también, su próxima dirección en esta Aventura. ¡Preste mucha atención! Su mapa le indica rodear este monumento y tomar la primera calle que se abre a su derecha. Al final de esta corta y estrecha calle, a la altura del primer piso, se encuentra su próximo punto de interés. En su mapa corresponde al número 17. Recuerde pulsar pausa, después visualice el punto indicado y pulse el botón continuar una vez en el lugar sugerido.
+Mirando la fachada de arcos ciegos de la Iglesia de Santa Catalina, la tercera entrada monumental a este templo data de 1785 y queda a la vuelta de la esquina. Esa es, también, su próxima dirección en esta aventura. ¡Preste mucha atención! Su mapa le indica rodear este monumento y tomar la primera calle que se abre a su derecha. Al final de esta corta y estrecha calle, a la altura del primer piso, se encuentra su próximo punto de interés. En su mapa corresponde al número 17. Recuerde pulsar pausa, después visualice el punto indicado y pulse el botón continuar una vez en el lugar sugerido.
 
 **24-F** (sin usar)
 En su mapa corresponde al número 17.
@@ -250,7 +250,7 @@ En su mapa corresponde al número 18.
 Su aventura continúa con el edificio que en su mapa corresponde al número 18.
 
 **27-D** (Av5)
-Su Aventura continúa, como indica su mapa, siguiendo el trazado de las murallas. Unos metros más adelante le aguardan 3 puntos consecutivos en su Aventura. En su mapa corresponden a los números 18, 19 y 20 consecutivamente.
+Su aventura continúa, como indica su mapa, siguiendo el trazado de las murallas. Unos metros más adelante le aguardan 3 puntos consecutivos en su aventura. En su mapa corresponden a los números 18, 19 y 20 consecutivamente.
 
 **28** (Av1)
 En su mapa corresponde al número 19.
@@ -415,7 +415,7 @@ Si se encuentra en horario de visita, [img] le incita a pausar esta audioguía y
 Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento adecuado, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad.
 
 **58** (sin usar)
-Utilice los botones de pausa y continuar de la manera que prefiera para detener y reanudar su aventura en busca del tesoro, donde y cuando quiera. Puede volver a su Aventura cuando sienta que es el momento oportuno, simplemente pulsando el botón continuar.
+Utilice los botones de pausa y continuar de la manera que prefiera para detener y reanudar su aventura en busca del tesoro, donde y cuando quiera. Puede volver a su aventura cuando sienta que es el momento oportuno, simplemente pulsando el botón continuar.
 
 **59** (Av34km)
 En su mapa corresponde al número 43.
@@ -451,10 +451,10 @@ En su mapa corresponde al número 51.
 ¿Sabría decirme el nombre de la calle?
 
 **69** (Av34km)
-El siguiente objetivo de su Aventura corresponde en su mapa al número 53.
+El siguiente objetivo de su aventura corresponde en su mapa al número 53.
 
 **70** (Av34km)
-[img] le ofrecerá información detallada de esta festividad en el transcurso de esta Aventura.
+[img] le ofrecerá información detallada de esta festividad en el transcurso de esta aventura.
 
 **71** (Av34km)
 En su mapa corresponde al número 54.
@@ -466,7 +466,7 @@ En su mapa corresponde al número 55.
 En su mapa corresponde al número 56.
 
 **74** (Av34km)
-Su próximo punto de interés en esta Aventura corresponde al número 57 en su mapa.
+Su próximo punto de interés en esta aventura corresponde al número 57 en su mapa.
 
 **75** (Av34km)
 [img] le recomienda continuar a pie a partir de este punto. Observe su mapa, que le incita a seguir el trazado de las murallas. Sitúese con la puerta principal del IVAM enfrente y gire a su derecha. Una concentración de tres puntos consecutivos, a su izquierda, le aguarda solamente a dos calles de distancia. En su mapa corresponden a los números 58, 59 y 60.
@@ -475,10 +475,10 @@ Su próximo punto de interés en esta Aventura corresponde al número 57 en su m
 Vuelva al trazado original de las murallas y diríjase a su izquierda. Unos metros más adelante, se alzan las famosas Torres de Quart, indicadas en su mapa con el número 61.
 
 **76-B** (Av34km)
-Su Aventura le lleva de regreso a las famosas Torres de Quart. En su mapa corresponden al número 61. Para ello, tome la misma senda diseñada para vehículos de movilidad personal y regrese siguiendo el trazado de la muralla hasta la puerta de acceso a la antigua ciudad.
+Su aventura le lleva de regreso a las famosas Torres de Quart. En su mapa corresponden al número 61. Para ello, tome la misma senda diseñada para vehículos de movilidad personal y regrese siguiendo el trazado de la muralla hasta la puerta de acceso a la antigua ciudad.
 
 **77** (Av34km)
-Con las Torres de Quart a su espalda, cruce la avenida y tome la vía acondicionada que sale a su izquierda, hasta el siguiente punto de interés en esta Aventura. Pasadas varias calles, verá a su mano izquierda una zona ajardinada, que en su mapa está indicada con el número 62. ¡Recuerde respetar la normativa vial! Este carril acondicionado para vehículos de movilidad personal recorre el trazado de la antigua muralla de Valencia.
+Con las Torres de Quart a su espalda, cruce la avenida y tome la vía acondicionada que sale a su izquierda, hasta el siguiente punto de interés en esta aventura. Pasadas varias calles, verá a su mano izquierda una zona ajardinada, que en su mapa está indicada con el número 62. ¡Recuerde respetar la normativa vial! Este carril acondicionado para vehículos de movilidad personal recorre el trazado de la antigua muralla de Valencia.
 
 **78** (Av34km)
 En su mapa corresponde al número 63.
@@ -565,10 +565,10 @@ Deje esta plaza a su derecha y siga su mapa.
 Sitúese con las torres a su espalda y continúe por la Calle de los Serranos. Unos metros más adelante, a su derecha, emerge un edificio destinado, desde su construcción, a salvar vidas. En su mapa corresponde al número 2. Preste atención, ya que el edificio es muy discreto y podría pasar desapercibido.
 
 **104** (Av2 x2)
-Su Aventura continúa apacible hasta el final de la Calle de los Serranos. Al final de la calle, a su mano izquierda, se encuentra el famoso Palacio de la Generalitat.
+Su aventura continúa apacible hasta el final de la Calle de los Serranos. Al final de la calle, a su mano izquierda, se encuentra el famoso Palacio de la Generalitat.
 
 **105** (Av2)
-Al final del recorrido llegará a la Calle de los Serranos, lugar donde empezó su Aventura. Cruce la calle y gire a la derecha. No pause esta audioguía y diríjase al punto indicado, gracias.
+Al final del recorrido llegará a la Calle de los Serranos, lugar donde empezó su aventura. Cruce la calle y gire a la derecha. No pause esta audioguía y diríjase al punto indicado, gracias.
 
 **106** (sin usar)
 Pulse pausa y pulse de nuevo el botón continuar una vez lo crea conveniente.
@@ -703,7 +703,7 @@ El monumento fallero es una escultura artística con figuras generalmente de gra
 [img] le proporcionará información detallada sobre esta área en su Aventura número 3.
 
 **143** (Av2, AvFallas, Av34km)
-Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
+Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
 
 **144** (Av2, AvFallas)
 [img] le proporcionará información detallada sobre esta área en su Aventura número 5.
@@ -721,7 +721,7 @@ La Catedral de Valencia se erige sobre la antigua seo visigótica, que siglos m�
 [img] le proporcionará información detallada sobre esta área en su Aventura número 3.
 
 **149** (Av2)
-La construcción de la Catedral tardó 500 años en ser finalizada y, durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello, en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Estos estilos se pueden ver con total claridad en sus tres puertas: barroca la principal, que verá a continuación en esta Aventura; gótica la que tiene ante usted ahora mismo, y románica la de su cara este, de la que ofreceremos más información en nuestra Aventura número 1. En esa misma Aventura se detalla también la plaza que queda detrás de la Catedral, que fue, casualmente, el kilómetro cero de la Valencia romana.
+La construcción de la Catedral tardó 500 años en ser finalizada y, durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello, en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Estos estilos se pueden ver con total claridad en sus tres puertas: barroca la principal, que verá a continuación en esta aventura; gótica la que tiene ante usted ahora mismo, y románica la de su cara este, de la que ofreceremos más información en nuestra Aventura número 1. En esa misma aventura se detalla también la plaza que queda detrás de la Catedral, que fue, casualmente, el kilómetro cero de la Valencia romana.
 
 **150** (Av2, AvFallas)
 Dirija su atención al fondo de la plaza: su próximo objetivo es el famoso Miguelete, una gran torre que sobresale por detrás de la Catedral. Pero antes, hablemos del pórtico de la Catedral.
@@ -784,7 +784,7 @@ Su próximo objetivo queda al final de la plaza, a su mano derecha.
 ¿Ha terminado de cruzar la plaza?
 
 **170** (AvFallas)
-Sitúese con la Plaza de la Reina a su espalda y Santa Catalina a su derecha. Justo enfrente se abre la calle de San Vicente Mártir, que mantiene su trazado imperturbable desde el siglo IV después de Cristo. En busca del tesoro, recorrerá una de las calles más antiguas de Valencia. Unos metros más adelante se abren dos plazas: una a la izquierda y otra a la derecha. Empezaremos por la plaza de la izquierda. Hallará la siguiente pista en la famosa Plaza del Ayuntamiento.
+Sitúese con la Plaza de la Reina a su espalda y Santa Catalina a su derecha. Justo enfrente se abre la calle de San Vicente Mártir, que mantiene su trazado imperturbable desde el s. IV después de Cristo. En busca del tesoro, recorrerá una de las calles más antiguas de Valencia. Unos metros más adelante se abren dos plazas: una a la izquierda y otra a la derecha. Empezaremos por la plaza de la izquierda. Hallará la siguiente pista en la famosa Plaza del Ayuntamiento.
 
 **171** (AvFallas)
 La Plaza del Ayuntamiento se transforma cada año en un espacio en el cual, del 1 al 19 de marzo, a las dos de la tarde, tiene lugar un espectáculo para los sentidos: una cita obligada en la cual los asistentes disfrutan de la sinfonía del ruido: se oyen los masclets, se ve el fuego y el humo y se huele la pólvora, pero sobre todo se siente la vibración que sube por las piernas y recorre todo el cuerpo.
@@ -832,7 +832,7 @@ Cada año, en cada casal fallero se concibe una idea inicial de cómo será su m
 Las Fallas del s. XXI reproducen escenas de hechos sociales censurables, ironía, crítica social y sátira en las que se caricaturiza la vida social y política, siempre con sentido del humor. La popularidad de estas fiestas es muy extendida: hoy en día se celebran en más de 88 pueblos de la Comunidad Valenciana.
 
 **186** (sin usar)
-¿Es buen momento para continuar su Aventura? Recuerde que el botón de pausa puede usarlo a su propio antojo y pulsarlo cuando lo crea conveniente. Después, simplemente pulse inicio y continúe resolviendo nuestros retos mientras descubre la ciudad.
+¿Es buen momento para continuar su aventura? Recuerde que el botón de pausa puede usarlo a su propio antojo y pulsarlo cuando lo crea conveniente. Después, simplemente pulse inicio y continúe resolviendo nuestros retos mientras descubre la ciudad.
 
 **187** (AvFallas)
 Sitúese con la fuente a su espalda y la plaza delante para continuar en busca del tesoro.
@@ -841,10 +841,10 @@ Sitúese con la fuente a su espalda y la plaza delante para continuar en busca d
 Dejando el Edificio del Ayuntamiento a su espalda, al otro lado de la plaza, emerge un edificio que destaca por su gran torre. Acérquese, si es tan amable, al edificio que corresponde en su mapa al número 13.
 
 **189** (AvFallas)
-Observe su mapa del tesoro. Tal como indica, su Aventura continúa en la otra plaza histórica que mencionamos anteriormente. Para llegar hasta allí, sitúese con el Edificio del Ayuntamiento a su izquierda y vuelva hasta la famosa Calle San Vicente Mártir. A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes se funden con el presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda. El Mercado Central corresponde al número 15 en su mapa.
+Observe su mapa del tesoro. Tal como indica, su aventura continúa en la otra plaza histórica que mencionamos anteriormente. Para llegar hasta allí, sitúese con el Edificio del Ayuntamiento a su izquierda y vuelva hasta la famosa Calle San Vicente Mártir. A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes se funden con el presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda. El Mercado Central corresponde al número 15 en su mapa.
 
 **190** (AvFallas)
-Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Este es un lugar perfecto para obtener unas fotos de su Aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
+Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Este es un lugar perfecto para obtener unas fotos de su aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
 
 **191** (AvFallas)
 La palabra falla deriva del valenciano medieval, pues era la palabra que denominaba a las antorchas que se colocaban en lo alto de las torres de vigilancia, en los caminos o para alumbrar una fiesta. Más adelante, la palabra falla se empleó para referirse a las hogueras y al alumbrado que se encendían en vísperas de las fiestas correspondientes.
@@ -874,7 +874,7 @@ Dejando esta plaza a su derecha, el mapa del tesoro le indica continuar por la c
 Siga su mapa del tesoro. Durante el trayecto, a mano derecha, emerge la primera fuente pública de agua potable que hubo en la ciudad. Pulse pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido.
 
 **200** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-¡Hola! ¡Muy buenas! Desde [img], le damos la bienvenida. En primer lugar, queremos agradecerle que haya elegido esta aventura, en la que se embarcará a través del tiempo, desde la época romana hasta la Valencia del siglo XXI, una ciudad moderna, llena de luz y color. En busca del tesoro es una actividad al aire libre, autoguiada, interactiva y didáctica, ideal para disfrutar de forma individual o en equipo. También le animamos a descubrir la cultura y gastronomía valenciana a su propio ritmo, simplemente pulsando el botón de pausa.
+¡Hola! ¡Muy buenas! Desde [img], le damos la bienvenida. En primer lugar, queremos agradecerle que haya elegido esta aventura, en la que se embarcará a través del tiempo, desde la época romana hasta la Valencia del s. XXI, una ciudad moderna, llena de luz y color. En busca del tesoro es una actividad al aire libre, autoguiada, interactiva y didáctica, ideal para disfrutar de forma individual o en equipo. También le animamos a descubrir la cultura y gastronomía valenciana a su propio ritmo, simplemente pulsando el botón de pausa.
 
 **201** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
 En busca del tesoro, gracias a sus contenidos accesibles en múltiples lenguas, es, además, una excelente herramienta para practicar un idioma que esté aprendiendo, o incluso para sumergirse en uno nuevo.
@@ -883,7 +883,7 @@ En busca del tesoro, gracias a sus contenidos accesibles en múltiples lenguas, 
 Bajo nuestro lema «La elección es y será siempre suya», ofrecemos la posibilidad de avanzar al ritmo que prefiera, hacer pausas cuando lo necesite o incluso convertir la experiencia en una competición amistosa para ver quién completa la aventura primero. Una vez decida que es el momento apropiado, pulse el botón de Inicio y continúe completando nuestros retos mientras sigue descubriendo la ciudad. Cada pista le llevará a un nuevo destino con nuevas incógnitas que revelarán magníficos tesoros históricos y arquitectónicos de Valencia.
 
 **203** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Para enriquecer su experiencia incluso más, [img] le incita a entrar en los monumentos visitables como parte de la experiencia de esta Aventura, tales como museos, mercados y muchos otros sitios interesantes, algunos gratuitos y otros con un precio simbólico, aunque las entradas a estos últimos no están incluidas en la adquisición de esta aventura.
+Para enriquecer su experiencia incluso más, [img] le incita a entrar en los monumentos visitables como parte de la experiencia de esta aventura, tales como museos, mercados y muchos otros sitios interesantes, algunos gratuitos y otros con un precio simbólico, aunque las entradas a estos últimos no están incluidas en la adquisición de esta aventura.
 
 **204** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
 Si le parece indicado, nos complacería comenzar esta aventura con una breve introducción a la historia, ubicación y gastronomía valenciana. Esto nos permitirá obtener una visión general del recorrido que nos espera.
@@ -895,7 +895,7 @@ Recuerde que el límite de esta aventura son 60 horas desde su comienzo.
 Recuerde que el límite de esta aventura son 150 horas desde su comienzo.
 
 **207** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Esta Aventura que va a experimentar empezó hace mucho, mucho tiempo. Siglos antes de la llegada de los romanos, el lugar en el que ahora se encuentra Valencia fue ocupado por los íberos. Hablamos del siglo VI antes de Cristo.
+Esta aventura que va a experimentar empezó hace mucho, mucho tiempo. Siglos antes de la llegada de los romanos, el lugar en el que ahora se encuentra Valencia fue ocupado por los íberos. Hablamos del s. VI antes de Cristo.
 
 **208** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
 ¡Eso es hace mucho tiempo si piensa en ello!
@@ -937,7 +937,7 @@ Como puede suponer, la gastronomía valenciana se enmarca dentro de la dieta med
 También son excepcionales su guiso de anguila, el all-i-pebre, y el riquísimo ajoaceite, conocido como all-i-oli.
 
 **221** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Entre la repostería local destaca el turrón, dulce navideño por excelencia, el arnadí de calabaza y la famosa Horchata de Chufa, que, granizada o líquida y acompañada de sus inseparables «Fartons», hará las delicias de las tardes de verano.
+Entre la repostería local destaca el turrón, dulce navideño por excelencia, el arnadí de calabaza y la famosa horchata de chufa, que, granizada o líquida y acompañada de sus inseparables «fartons», hará las delicias de las tardes de verano.
 
 **222** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
 Ahora que ya conoce un poco sobre la historia y la gastronomía de nuestra tierra, es momento de comenzar su aventura. ¡Disfrútela! Su aventura comienza en la Calle de los Serranos. Recuerde que, para avanzar en el recorrido, deberá hacer una pausa en cada punto de interés, observar el lugar indicado o completar su reto, y luego continuar hacia el próximo destino sugerido y así sucesivamente. ¿Todo listo para comenzar? ¡Allá vamos, buena suerte! Desde la Calle de los Serranos, dirija su atención al final de la vía y visualice las torres, que en su mapa quedan indicadas con el número 1.
@@ -952,7 +952,7 @@ Por la importancia de sus colecciones es un claro referente de antiguos maestros
 Siga hasta el siguiente puente, el Puente de las Flores.
 
 **226** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. [img] también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
+Como comentábamos en la introducción: en busca del tesoro es una serie de aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. [img] también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
 
 **227** (Av34km)
 Arriba de los vanos laterales encontramos dos relieves, dedicados «Al Valor» y a «La Abnegación».
@@ -1117,7 +1117,7 @@ Centre su atención en el Museo Príncipe Felipe.
 Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente.
 
 **274-B** (Av5)
-Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente. Su Aventura continúa en la puerta opuesta a la que usted se encuentra en este momento.
+Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente. Su aventura continúa en la puerta opuesta a la que usted se encuentra en este momento.
 
 **274-C** (Av5)
 Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres. La entrada principal está situada en la parte opuesta del monumento. Este es un punto perfecto para tomar una foto magnífica de este tesoro que nos ofrece Valencia.
@@ -1174,7 +1174,7 @@ Nos despedimos, no sin antes desearle unas buenas Fallas y aconsejarle que no se
 Este es un punto perfecto para tomar unas fotos magníficas de la Ciudad de las Artes y de las Ciencias. ¡Nos vemos abajo!
 
 **291** (Av3, Av34km)
-l’Hemisfèric fue el primer edificio que abrió sus puertas al público en la Ciudad de las Artes y de las Ciencias. Inaugurado en 1998 y con capacidad para 300 personas, este espacio se dedica al cine IMAX en tres dimensiones. Arquitectónicamente hablando, el monumento destaca por la originalidad de sus compuertas que, gracias a un mecanismo especial, se abren y se cierran como si de un ojo real se tratase. [img] le incita a presionar pausa y a disfrutar a su gusto de este complejo futurístico con líneas innovadoras en un entorno de inspiración milenaria. Queda en nuestra mano aportar ciertos detalles que enriquecen nuestra visión de la Ciudad de las Artes y de las Ciencias. Note que la decoración del complejo es un mosaico de cerámica valenciana, legado árabe durante su periodo de colonización; de nuevo volvemos a la cultura árabe cuando admiramos los enormes espacios repletos de agua que magnifican y engrandecen los monumentos que rodean. Una vez decida continuar, simplemente pulse el botón correspondiente y continúe en busca del tesoro. El entorno de la Ciudad de las Artes y de las Ciencias es perfecto para gozar del sol de Valencia y disfrutar de una Horchata tradicional valenciana.
+l’Hemisfèric fue el primer edificio que abrió sus puertas al público en la Ciudad de las Artes y de las Ciencias. Inaugurado en 1998 y con capacidad para 300 personas, este espacio se dedica al cine IMAX en tres dimensiones. Arquitectónicamente hablando, el monumento destaca por la originalidad de sus compuertas que, gracias a un mecanismo especial, se abren y se cierran como si de un ojo real se tratase. [img] le incita a presionar pausa y a disfrutar a su gusto de este complejo futurístico con líneas innovadoras en un entorno de inspiración milenaria. Queda en nuestra mano aportar ciertos detalles que enriquecen nuestra visión de la Ciudad de las Artes y de las Ciencias. Note que la decoración del complejo es un mosaico de cerámica valenciana, legado árabe durante su periodo de colonización; de nuevo volvemos a la cultura árabe cuando admiramos los enormes espacios repletos de agua que magnifican y engrandecen los monumentos que rodean. Una vez decida continuar, simplemente pulse el botón correspondiente y continúe en busca del tesoro. El entorno de la Ciudad de las Artes y de las Ciencias es perfecto para gozar del sol de Valencia y disfrutar de una horchata tradicional valenciana.
 
 **292** (Av3, Av34km)
 ¿De cuántos monumentos se compone la Ciudad de las Artes y de las Ciencias?
@@ -1189,13 +1189,13 @@ Los daños que produjeron las diversas crecidas del Río Turia sobre la estructu
 ¿Qué rodea la base del puente? ¿Agua, hierba o patos?
 
 **296** (Av34km)
-¡Enhorabuena! Ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce... hasta ahora. ¡¡Pero esta Aventura no acaba aquí!! Como podrá comprobar, el mapa del tesoro le lleva de nuevo a la urbe. ¿Vamos a ello?
+¡Enhorabuena! Ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce... hasta ahora. ¡¡Pero esta aventura no acaba aquí!! Como podrá comprobar, el mapa del tesoro le lleva de nuevo a la urbe. ¿Vamos a ello?
 
 **296-B** (Av5)
 ¡Desde este punto, el trazado de esta aventura continúa por circuito urbano! Siga con cautela: recuerde que se debe respetar la normativa vial. Mire las indicaciones que ofrece su mapa del tesoro y continúe por el carril adaptado en busca del tesoro. Por la parte izquierda del jardín, un acceso le permite subir y cruzar esta obra adornada con 27.500 flores multicolores.
 
 **296-C** (Av3)
-¡Enhorabuena! Ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce… ¡¡Pero esta Aventura no acaba aquí!! Como podrá comprobar, el mapa del tesoro le lleva de nuevo a la urbe. ¿Vamos a ello?
+¡Enhorabuena! Ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce… ¡¡Pero esta aventura no acaba aquí!! Como podrá comprobar, el mapa del tesoro le lleva de nuevo a la urbe. ¿Vamos a ello?
 
 **297** (Av3, Av34km)
 Diríjase al siguiente puente, el Puente de las Flores, inaugurado en 2002 y adornado con 27.500 flores multicolores que varían según la época del año. Por la parte derecha del jardín, un acceso le permite subir y cruzar esta obra de Santiago Calatrava.
@@ -1216,7 +1216,7 @@ En la parte más alta del cuerpo central que forma el conjunto encontramos un gr
 ¿Recuerda qué animal corona el escudo de Valencia? ¿Es una cabra, un murciélago, un dragón o quizá un león?
 
 **303** (Av5, Av34km)
-Despliegue su mapa del tesoro y observe que le indica continuar por el carril acondicionado hasta llegar al próximo punto de interés de esta Aventura. ¡Recuerde respetar la normativa vial! La calle Colón, que se abre a su izquierda, es una de las calles comerciales por excelencia y ofrece todo tipo de posibilidades para los amantes de las compras. En esta vía, que traza hoy en día el lugar que ocupaba la muralla de la Valencia del s. XV, numerosos negocios ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. Continúe, como indica su mapa, hasta su siguiente punto de interés. Durante su trayecto, centre su atención en su lado izquierdo.
+Despliegue su mapa del tesoro y observe que le indica continuar por el carril acondicionado hasta llegar al próximo punto de interés de esta aventura. ¡Recuerde respetar la normativa vial! La calle Colón, que se abre a su izquierda, es una de las calles comerciales por excelencia y ofrece todo tipo de posibilidades para los amantes de las compras. En esta vía, que traza hoy en día el lugar que ocupaba la muralla de la Valencia del s. XV, numerosos negocios ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. Continúe, como indica su mapa, hasta su siguiente punto de interés. Durante su trayecto, centre su atención en su lado izquierdo.
 
 **304** (Av5, Av34km)
 Diseñada en 1901, la Casa de los Dragones está situada en una de las calles del primer ensanche de Valencia. Llama la atención la peculiar decoración de sus fachadas: fíjese en la locomotora o en el enorme dragón que porta un escudo, y preste atención también a la cerrajería minuciosamente diseñada.
@@ -1228,13 +1228,13 @@ Diseñada en 1901, la Casa de los Dragones está situada en una de las calles de
 Dejando este edificio a su izquierda, centre su atención en la plaza siguiente. Su aventura le lleva a uno de los puntos modernos más icónicos de Valencia.
 
 **307** (Av5 x2, AvFallas, Av34km)
-Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia o la tradicional Horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
+Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el agua de Valencia o la tradicional horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados fartons.
 
 **308** (Av5, Av34km)
-El Mercado de Colón también fue construido en una de las manzanas del primer ensanche. Estaba destinado a dar servicio a esta parte de la ciudad, ya que el gran Mercado Central, que visitará más adelante en esta Aventura, quedaba bastante alejado. El Mercado de Colón fue construido entre 1914 y 1917. Su inauguración oficial, sin embargo, tuvo lugar en la Nochebuena de 1916.
+El Mercado de Colón también fue construido en una de las manzanas del primer ensanche. Estaba destinado a dar servicio a esta parte de la ciudad, ya que el gran Mercado Central, que visitará más adelante en esta aventura, quedaba bastante alejado. El Mercado de Colón fue construido entre 1914 y 1917. Su inauguración oficial, sin embargo, tuvo lugar en la Nochebuena de 1916.
 
 **309** (Av5, Av34km)
-Busque su fachada más monumental, que se distingue por los elementos decorativos tradicionales valencianos: productos de huerta, animales de granja y productos del mar. Preste especial atención a la escena que aparece en el mosaico, que en valenciano se conoce con el nombre de Trencadís. La arquitectura valenciana se caracteriza por una serie de elementos decorativos como son la cerámica valenciana, los mosaicos, llamados Trencadís, y los relieves.
+Busque su fachada más monumental, que se distingue por los elementos decorativos tradicionales valencianos: productos de huerta, animales de granja y productos del mar. Preste especial atención a la escena que aparece en el mosaico, que en valenciano se conoce con el nombre de trencadís. La arquitectura valenciana se caracteriza por una serie de elementos decorativos como son la cerámica valenciana, los mosaicos, llamados trencadís, y los relieves.
 
 **310** (Av5, Av34km)
 ¿Qué elementos pueden verse en esta escena? ¿Un fallero y una fallera? ¿Hay naranjos? ¿O uvas?
@@ -1249,7 +1249,7 @@ Por debajo de esta escena, otro elemento característico de los mercados decora 
 Centre su atención en las columnas, los salientes de las vigas, los escudos en las torres... ¿Cuántos animales puede contar? Entre ellos, fíjese en que hay vacas, cerdos...
 
 **314** (Av5, Av34km)
-Su Aventura continúa en la otra portada de este monumento, justo en el lado opuesto del edificio. Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente.
+Su aventura continúa en la otra portada de este monumento, justo en el lado opuesto del edificio. Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente.
 
 **315** (Av5, Av34km)
 La fachada del monumento la forma un gran arco apuntado de 16 metros de altura. El tímpano del arco está cubierto por tejas vidriadas.
@@ -1282,7 +1282,7 @@ Cabe destacar que en el s. XXI la actual Plaza de Toros es, también, un espacio
 Un edificio del s. XIX de estilo neoclásico, realizado en ladrillo. Cabe destacar que en el s. XXI la actual Plaza de Toros es, también, un espacio multicultural que ofrece eventos de todo tipo.
 
 **324** (Av5, Av34km)
-A la derecha de este edificio del s. XIX de estilo neoclásico, realizado en ladrillo, emerge su próximo objetivo en esta Aventura.
+A la derecha de este edificio del s. XIX de estilo neoclásico, realizado en ladrillo, emerge su próximo objetivo en esta aventura.
 
 **325** (Av5, Av34km)
 Un edificio monumental de estilo modernista inaugurado en 1917 y declarado Monumento Histórico-Artístico en 1961.
@@ -1348,7 +1348,7 @@ Sobre la entrada principal, en un arco de medio punto, figuras alegóricas repre
 Mirando la fachada de Correos, diríjase a su mano izquierda, como indica su mapa, hasta la Calle de las Barcas, que es la segunda calle a su mano derecha. [img] le recomienda llegar al siguiente punto de interés a pie. Recuerde que debe respetar la normativa vial; en este caso, el peatón tiene preferencia. No pause esta audioguía y diríjase al punto indicado, gracias. ¡Ánimo, son solo unos cuantos metros! Recuerde: mire el edificio, gire a su izquierda y tome la segunda calle a su derecha.
 
 **346** (Av2, AvFallas, Av34km)
-Si viene en horario de visita, [img] le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata, nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa: haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que es el momento, simplemente pulsando play.
+Si viene en horario de visita, [img] le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: agua de Valencia, un cóctel alcohólico a base de vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una horchata, nuestro zumo de chufa vegano, siempre acompañada de sus queridos fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa: haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su aventura cuando sienta que es el momento, simplemente pulsando play.
 
 **347** (Av1, Av34km)
 La Calle de las Barcas recibe este nombre porque en esta calle había una sucesión de talleres donde se fabricaban estos pequeños navíos que posteriormente eran trasladados al barrio de pescadores. En su día se llenó de cafetines y tabernas, donde la prostitución y el juego alarmaban a la población. Con el ensanche de la Plaza del Ayuntamiento en 1891, se instalaron en la zona edificios emblemáticos como los que verá a continuación.
@@ -1369,7 +1369,7 @@ Admirando esta fachada, continúe con su aventura, tal como indica su mapa, por 
 En el camino, entre la modernidad de los edificios, destaca una de las diez parroquias fundacionales de la ciudad. Como curiosidad aportaremos que la Iglesia de San Juan de la Cruz quedó en un estado lamentable durante la Guerra Civil española, ocurrida entre 1936 y 1939. El templo fue saqueado, y sus obras de arte y su retablo fueron destruidos al paso de los saqueadores. Los ocupantes también aprovecharon el espacio como almacén de balística pesada.
 
 **353** (Av34km)
-Una vez llegue a la iglesia, centre su atención, si es tan amable, en las columnas de estilo salomónico de la puerta adintelada: ofreceremos más información a lo largo de esta Aventura, y este es un lugar para verlas con detalle. Pause esta audioguía si lo cree conveniente.
+Una vez llegue a la iglesia, centre su atención, si es tan amable, en las columnas de estilo salomónico de la puerta adintelada: ofreceremos más información a lo largo de esta aventura, y este es un lugar para verlas con detalle. Pause esta audioguía si lo cree conveniente.
 
 **354** (Av1, Av34km)
 ¿Ya ha llegado al punto de interés? ¿Todavía no? Esperamos que esta breve historia le amenice el viaje. Cabe destacar que en el año 1496 el Marqués de Rabassa de Perellós adquirió el título de barón de Dos Aguas por una cuantiosa suma, y la baronía fue elevada a marquesado en 1699. Durante tres siglos la familia Rabassa de Perellós ocupó altos cargos en la gobernación política, mientras acumulaban dotes y herencias por medio de enlaces matrimoniales. Este edificio ha sufrido, durante su transición, ostentosas modificaciones como muestra de poder y linaje. Hoy en día alberga el Museo Nacional de Cerámica. Por favor, sitúese frente a la puerta principal de entrada, que queda a la vuelta de la esquina.
@@ -1384,7 +1384,7 @@ La composición de esta portada data del s. XVIII. En ella observamos una imagen
 En su interior aún podemos observar carrozas del s. XVIII así como los salones decimonónicos, mientras que la segunda planta alberga el Museo de Cerámica. Si se encuentra en horas de visita, [img] le aconseja pulsar pausa y visitar este complejo histórico a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente.
 
 **358** (Av1, Av34km)
-Sitúese con la fachada principal del palacio a su mano izquierda y continúe hasta el final de la calle. Llegará de nuevo a la famosa calle San Vicente Mártir. El trazado de esta vía se mantiene imperturbable desde el siglo IV después de Cristo. La calle San Vicente Mártir es hoy en día una de las vías más largas de la ciudad. En esta calle, dedicada al Santo Patrón de Valencia, gire a la izquierda y continúe su búsqueda del tesoro hasta el final de la calle.
+Sitúese con la fachada principal del palacio a su mano izquierda y continúe hasta el final de la calle. Llegará de nuevo a la famosa calle San Vicente Mártir. El trazado de esta vía se mantiene imperturbable desde el s. IV después de Cristo. La calle San Vicente Mártir es hoy en día una de las vías más largas de la ciudad. En esta calle, dedicada al Santo Patrón de Valencia, gire a la izquierda y continúe su búsqueda del tesoro hasta el final de la calle.
 
 **359** (Av34km)
 Tome como referencia la Plaza del Ayuntamiento que corresponde al número 27 de su mapa, pero esta vez gire a la derecha.
@@ -1543,7 +1543,7 @@ Desde su rehabilitación en 2012, la Plaza Redonda tiene la apariencia de una pl
 Una vez que decida continuar su aventura, le retamos a encontrar la puerta de salida correcta. ¿Se atreve? Una de las múltiples salidas posibles le conduce a una plaza con varios puntos de interés en su búsqueda del tesoro. Su próximo objetivo es la Plaza Lope de Vega, indicada en su mapa con el número 37.
 
 **408** (Av2, Av34km)
-¡Tenemos preparada una curiosidad para usted! Valencia está repleta de tesoros arquitectónicos e históricos que vamos desvelando en cada una de nuestras Aventuras.
+¡Tenemos preparada una curiosidad para usted! Valencia está repleta de tesoros arquitectónicos e históricos que vamos desvelando en cada una de nuestras aventuras.
 
 **409** (Av2, Av34km)
 Desde el centro de la plaza se puede ver uno de los edificios más estrechos de Europa. ¿Puede verlo? ¿Se imagina? El primer piso, un comedor; el segundo, la cocina, y así sucesivamente.
@@ -1603,7 +1603,7 @@ El Miguelete es un monumento visitable, de estilo gótico valenciano que toma su
 Nuestro famoso Miguelete, de estilo gótico valenciano, toma su nombre de su campana principal, la cual, desde 1539 hasta hoy en día, sigue tocando las horas. El icónico Miguelete cumple la función de campanario y mirador por ser el edificio más alto de la ciudad histórica. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360 grados de toda la ciudad. La panorámica que ofrece a 51 metros de altura permite ver toda la ciudad con su jardín hasta la playa, pasando por la Ciudad de las Artes y de las Ciencias y la hermosa huerta valenciana.
 
 **427** (Av2, AvFallas, Av34km)
-El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su Aventura cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
+El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su aventura cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
 
 **428** (Av2, AvFallas, Av34km)
 En su origen, la Torre del Miguelete fue diseñada para erigirse separada de la Catedral, pero una reforma en el s. XV hizo que la misma quedara unida a la Catedral. ¿Cuántas ventanas puede ver?
@@ -1630,7 +1630,7 @@ Deje la Plaza de la Virgen a su izquierda, continúe hasta el final de la calle 
 La construcción de la Catedral tardó 500 años en ser finalizada y, durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello, en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Su cara norte es su fachada más antigua.
 
 **435** (Av34km)
-Estos estilos se pueden ver con total claridad en sus tres puertas: la barroca, la principal, que es la que tiene frente a usted. En la cara oeste se ubica el portal gótico que verá en el transcurso de esta Aventura y el lado este con su entrada de arte románico que será su próximo objetivo.
+Estos estilos se pueden ver con total claridad en sus tres puertas: la barroca, la principal, que es la que tiene frente a usted. En la cara oeste se ubica el portal gótico que verá en el transcurso de esta aventura y el lado este con su entrada de arte románico que será su próximo objetivo.
 
 **436** (AvFallas)
 Especialmente el conocido como «La Nit del Foc» (noche del fuego), que se dispara la noche del 18 al 19 de marzo, en el cual se congregan más de un millón de personas para presenciarlo, ya que se distingue del resto por ser el más largo y espectacular de todos.
@@ -1876,7 +1876,7 @@ Continúe, como indica su mapa, de vuelta hacia la Calle Caballeros, que corresp
 ¿Ya está de vuelta donde empezó? ¡Enhorabuena! ¡Prueba superada! Esperamos de todo corazón que haya disfrutado de esta aventura tanto como nosotros disfrutamos al diseñarla para usted. Como habrá podido comprobar, la voz ha sido generada con inteligencia artificial para dar vida a cada relato y ofrecerle una experiencia envolvente. Sin embargo, el alma y el guion de las audioguías de la saga en busca del tesoro son fruto de la participación valenciana, reflejando su pasión, su esencia y su autenticidad en cada historia. Nos complace añadir que esta fusión de tradición y tecnología ha sido pensada para brindarle una experiencia dinámica y cercana que esperamos haya sido de su agrado.
 
 **504** (Av2)
-En el transcurso de su Aventura, centre su atención en las aldabas o picaportes que todavía pueden verse en las puertas de estos antiguos palacetes. Algunos de estos antiguos «timbres» se colocaron a una altura desproporcionada para una persona de estatura media.
+En el transcurso de su aventura, centre su atención en las aldabas o picaportes que todavía pueden verse en las puertas de estos antiguos palacetes. Algunos de estos antiguos «timbres» se colocaron a una altura desproporcionada para una persona de estatura media.
 
 **505** (Av2)
 ¿Por qué se pusieron tan altos estos picaportes? ¿Para las personas altas? ¿Podría ser para llamar estando encima del caballo? ¿O quizá para no ser molestados?
@@ -1888,7 +1888,7 @@ Diríjase, a su propio ritmo, hasta su siguiente punto de interés.
 Nos despedimos, no sin antes recordarle que disponemos de más búsquedas del tesoro para continuar jugando y descubriendo Valencia. Al finalizar su aventura, [img] le recomienda aliviar la capacidad de almacenamiento y optimizar el rendimiento de su dispositivo eliminando los posibles archivos descargados. De esta manera, también contribuimos a promover una gestión responsable de los recursos digitales. Gracias.
 
 **508** (Av2, Av34km)
-La Calle Caballeros, que acaba usted de dejar, corresponde al eje este-oeste de la ciudad. ¿Lo recuerda? ¡Perfecto! Con esta referencia a su espalda, la calle perpendicular, por lógica, correspondería a un eje norte-sur. Despliegue y observe su mapa, y siga el trazado que proponemos en esta Aventura.
+La Calle Caballeros, que acaba usted de dejar, corresponde al eje este-oeste de la ciudad. ¿Lo recuerda? ¡Perfecto! Con esta referencia a su espalda, la calle perpendicular, por lógica, correspondería a un eje norte-sur. Despliegue y observe su mapa, y siga el trazado que proponemos en esta aventura.
 
 **509** (Av2, Av34km)
 ¿Qué dirección toma la senda establecida? ¿Es hacia el norte? ¿Sur? ¿Se dirige al este? ¿O quizá al oeste?
@@ -1933,7 +1933,7 @@ La nueva ciudad cristiana rodeaba a la árabe con una muralla de 4 kilómetros d
 El plano de las ciudades islámicas es muy complejo, casi no hay distinción entre calles principales y secundarias. Su forma de crear el trazado urbano es: primero las casas y luego las calles, al contrario que el sistema romano, en el que se hacían primero las calles y luego las casas. Por tanto, el entramado irregular lo forman las casas que se van ampliando e invadiendo las calles contiguas modificando su trazado, incluso cortando calles y haciendo callejones sin salida.
 
 **523** (Av34km)
-Una vez en la Calle de los Serranos, diríjase a las torres donde comenzó su Aventura. Durante el camino, observe a su izquierda y preste atención, ya que el edificio es muy discreto y podría pasar desapercibido. El antiguo búnker de Valencia corresponde al número 52 en su mapa.
+Una vez en la Calle de los Serranos, diríjase a las torres donde comenzó su aventura. Durante el camino, observe a su izquierda y preste atención, ya que el edificio es muy discreto y podría pasar desapercibido. El antiguo búnker de Valencia corresponde al número 52 en su mapa.
 
 **524** (Av2, Av34km)
 Este monumento, hoy en día visitable, sería uno de los primeros refugios civiles en ser construidos durante el periodo de la Guerra Civil española, que aconteció de 1936 a 1939. Debido a la evolución militar, los refugios antiaéreos eran esenciales para mantener a salvo a la población de los ataques y bombardeos producidos por el enemigo. Este, en concreto, fue construido en 1937, año en el cual Valencia fue capital de la República española. El antiguo búnker de guerra podía albergar a unas 400 personas en su interior. En este espacio que salvaguardó la vida de muchos valencianos, hoy en día, se ubica un museo que nos permite presenciar una gran recopilación de artefactos de la época, como también el desarrollo a través de fotografías que reflejan cómo era el día a día entre bombardeos y miseria. Todos estos datos históricos y manuscritos reflejan cómo quedaría Valencia tras la pérdida de miles de vidas humanas y la destrucción de parte de sus monumentos históricos al finalizar la Guerra Civil.
@@ -1945,7 +1945,7 @@ Despliegue su mapa y observará que le indica que tome la tercera senda que sale
 Desde su posición, gírese y deje las torres a su espalda. Con las torres a su espalda, observe su mapa, que le indica que tome la senda que sale a su derecha. A tan solo unos metros en esa calle surge su próximo punto de interés en esta búsqueda del tesoro. En su mapa corresponde al número 2. [img] le recomienda llegar al siguiente punto de interés a pie. Recuerde que debe respetar la normativa vial; en este caso, el peatón tiene preferencia. ¡Ánimo, son solo unos cuantos metros! No pause esta audioguía y diríjase al punto indicado, gracias.
 
 **526** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde [img] le damos las gracias por haber adquirido esta Aventura, y le esperamos pronto para más diversión!
+El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde [img] le damos las gracias por haber adquirido esta aventura, y le esperamos pronto para más diversión!
 
 **527** (Av4, Av34km)
 El Corpus Christi es la fiesta católica para celebrar la Eucaristía; en ella se celebra el sacramento del pan y el vino y se dedica un recuerdo especial a la muerte y la resurrección de Jesús. Su principal finalidad es proclamar y aumentar la fe de los creyentes. Más allá del puro sentido católico, para la sociedad valenciana el Corpus Christi es una muestra de la coexistencia del espíritu festivo y religioso. La ciudad rinde culto 60 días después del Domingo de Resurrección en la llamada Fiesta Grande.
@@ -1963,7 +1963,7 @@ El Museo de las Rocas cobija las históricas Rocas del Corpus Christi: son los c
 En el interior del edificio, aparte de las magníficas estructuras de madera, también se pueden ver los trajes de la Moma y los Momos antes mencionados, y también el de los Gigantes y Cabezudos que danzan alrededor en la fiesta. Este punto, que adquirió la categoría de museo en 2017, recoge también una recopilación de fotografías del Corpus desde el s. XIX.
 
 **532** (Av4, Av34km)
-La Casa de las Rocas fue construida entre 1435 y 1447 por orden del rey Pedro Cuarto, llamado el Ceremonioso. Por su cercanía al río, ha sufrido numerosas inundaciones procedentes de cada desbordamiento, lo que dio lugar a que la casa se fuese deteriorando constantemente. Afortunadamente, se solucionó tras el desviamiento del río, que dio lugar al hermoso parque que continuaremos observando en esta Aventura. Este antiguo caserón de dos plantas era, además, la vivienda del Capellán de las Rocas, que se encargaba de la custodia de las mismas. Se entra a la casa por una puerta alta adintelada, en cuya parte superior encontramos un frontón triangular. En su interior encontramos un patio interior cubierto por una techumbre de vigas de madera. Tras su restauración en 1980, se añadió en el piso superior una gran balconada que mira al patio interior. Años después, tras la merecidísima reforma museográfica, se incluyeron paneles explicativos, pantallas audiovisuales y la división y denominación de las diferentes salas.
+La Casa de las Rocas fue construida entre 1435 y 1447 por orden del rey Pedro Cuarto, llamado el Ceremonioso. Por su cercanía al río, ha sufrido numerosas inundaciones procedentes de cada desbordamiento, lo que dio lugar a que la casa se fuese deteriorando constantemente. Afortunadamente, se solucionó tras el desviamiento del río, que dio lugar al hermoso parque que continuaremos observando en esta aventura. Este antiguo caserón de dos plantas era, además, la vivienda del Capellán de las Rocas, que se encargaba de la custodia de las mismas. Se entra a la casa por una puerta alta adintelada, en cuya parte superior encontramos un frontón triangular. En su interior encontramos un patio interior cubierto por una techumbre de vigas de madera. Tras su restauración en 1980, se añadió en el piso superior una gran balconada que mira al patio interior. Años después, tras la merecidísima reforma museográfica, se incluyeron paneles explicativos, pantallas audiovisuales y la división y denominación de las diferentes salas.
 
 **533** (Av4, Av34km)
 Observe que su mapa le indica continuar por la calle. Durante el trayecto puede observar que los balcones del primer piso son notablemente más estrechos que los del resto de las plantas superiores. ¿Por qué será? Además, algunos de ellos todavía están decorados con cerámica tradicional valenciana. Su próximo punto de interés es la portada de una iglesia barroca que queda a su derecha en la propia calle.
@@ -2023,10 +2023,10 @@ Durante las obras de restauración aparecen numerosos restos arqueológicos en e
 ¿Cuánto cuesta la entrada a este museo?
 
 **551** (Av4, Av34km)
-Su Aventura continúa unos metros más adelante. Es una parada curiosa, porque este es realmente un tesoro cultural valenciano. Siga el trazado de la calle. Al llegar al final, a su mano izquierda, se encuentra la famosa Casa de los Gatos.
+Su aventura continúa unos metros más adelante. Es una parada curiosa, porque este es realmente un tesoro cultural valenciano. Siga el trazado de la calle. Al llegar al final, a su mano izquierda, se encuentra la famosa Casa de los Gatos.
 
 **552** (Av4, Av34km)
-En la fachada resalta una recreación típica de casa valenciana que sirve de entrada para el refugio que cobija a los gatos del barrio. Antiguamente, los felinos mantenían la ciudad limpia de ratas que son portadoras de diversas enfermedades. Hoy en día, en Valencia existen colonias felinas repartidas por toda la ciudad. Durante el transcurso de esta Aventura pasará por algunas, pero por el respeto, el bienestar y el descanso de los animales, mencionaremos solamente esta.
+En la fachada resalta una recreación típica de casa valenciana que sirve de entrada para el refugio que cobija a los gatos del barrio. Antiguamente, los felinos mantenían la ciudad limpia de ratas que son portadoras de diversas enfermedades. Hoy en día, en Valencia existen colonias felinas repartidas por toda la ciudad. Durante el transcurso de esta aventura pasará por algunas, pero por el respeto, el bienestar y el descanso de los animales, mencionaremos solamente esta.
 
 **553** (Av4, Av34km)
 Curioso, ¿verdad? Una recreación de una casa típica valenciana que sirve de puerta de entrada a los gatos del Barrio del Carmen. La Casa de los Gatos se reconstruyó de forma oficial en 2003; no obstante, se sabe que los felinos ya ocupaban este solar desde 1904. Centre su atención en la pequeña placa de cerámica situada a la derecha de la puerta.
@@ -2056,7 +2056,7 @@ El panel superior indica la estimación del nivel del agua del mar en años veni
 Observe el recorrido de su mapa. Al final de la calle en la que se encuentra, tome la primera a la izquierda e inmediatamente la primera a la derecha. A partir de ese momento, [img] le recomienda hacer uso de su vehículo de movilidad personal respetando en todo momento la señalización vial.
 
 **562** (Av4, Av5, Av34km)
-Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad, ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta Aventura, mencionábamos que en Valencia todavía pueden verse dos de las torres que defendían los accesos a la ciudad. La primera es el punto de partida de su aventura. La segunda se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
+Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad, ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta aventura, mencionábamos que en Valencia todavía pueden verse dos de las torres que defendían los accesos a la ciudad. La primera es el punto de partida de su aventura. La segunda se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
 
 **562-B** (Av4)
 Las famosas Torres de Quart, aparte de entrada a la ciudad, sirvieron para varios propósitos en su trayectoria: en 1562 fueron almacén de pólvora y en 1626 una de sus torres se destinó a prisión para prostitutas. [img] le proporcionará información detallada sobre esa área en su Aventura número 5.
@@ -2071,7 +2071,7 @@ Justo a su derecha, emerge el Instituto Valenciano de Arte Moderno (IVAM), cread
 Justo a su izquierda, emerge el Instituto Valenciano de Arte Moderno (IVAM), creado a finales de 1986 y que cuenta con dos espacios para sus exposiciones. Sus fondos constan de unas 10.500 obras que ilustran las manifestaciones artísticas básicas del arte del s. XX. Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a este museo y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
 
 **564** (Av5)
-Vuelva al trazado original de las murallas y diríjase a su derecha. Unos metros más adelante emerge el último punto de interés en esta Aventura.
+Vuelva al trazado original de las murallas y diríjase a su derecha. Unos metros más adelante emerge el último punto de interés en esta aventura.
 
 **565** (Av5, Av34km)
 A pesar de que el Museo de Prehistoria cumple más de 80 años, su ubicación actual se estableció en 1982. Para ello se utilizó la antigua Casa de la Beneficencia, incluyendo en el mismo espacio el Museo Etnológico valenciano. En 1995 se abrieron al público las actuales Salas de Prehistoria, Cultura Ibérica y Mundo Romano. En el museo se realizan también talleres didácticos; por tanto, el museo no se limita a sus salas, sino que también se extiende a los yacimientos arqueológicos que están en curso de excavación.
@@ -2107,13 +2107,13 @@ No se esfuerce, se han contabilizado unas 132 marcas de cañón y más de 1.000 
 Admirando la fachada principal, centre su atención en su lateral izquierdo, donde todavía se puede contemplar un tramo de la muralla y la famosa estatua del «Palleter». El Palleter fue un vendedor de cerillos que, según cuenta la tradición, el 23 de mayo de 1808 le declaró la guerra a Napoleón Bonaparte.
 
 **576** (Av5, Av34km)
-Esta Aventura le lleva de vuelta al s. XV, tiempos en los cuales Valencia destacó una vez más. En 1409 se creó una institución en la que poder tratar a enfermos psíquicos: el recinto de la actual Biblioteca Pública, su próximo objetivo, fue el primer hospital psiquiátrico de Europa.
+Esta aventura le lleva de vuelta al s. XV, tiempos en los cuales Valencia destacó una vez más. En 1409 se creó una institución en la que poder tratar a enfermos psíquicos: el recinto de la actual Biblioteca Pública, su próximo objetivo, fue el primer hospital psiquiátrico de Europa.
 
 **577** (Av3)
 Antes de llegar, una calle repleta de locales comerciales a su mano izquierda puede que llame su atención. La calle Colón ofrece todo tipo de posibilidades para los amantes de las compras. Al final de la calle, la Estación del Norte (ferrocarril) y la Plaza de Toros sobresalen en esta vía que traza hoy en día el lugar que ocupaba la muralla de Valencia en el s. XIV. [img] le proporcionará información detallada sobre esta área en su Aventura número 5.
 
 **578** (Av5, Av34km)
-Su Aventura le conduce, de nuevo, a la Valencia antigua. Acaba usted de pasar por debajo del desaparecido Portal de Torrent, conocido popularmente como Puerta de los Inocentes. Durante esta Aventura, recorrerá la famosa Calle del Hospital, que está frente a usted en este momento. No pause esta audioguía y observe a su derecha mientras recorre la calle.
+Su aventura le conduce, de nuevo, a la Valencia antigua. Acaba usted de pasar por debajo del desaparecido Portal de Torrent, conocido popularmente como Puerta de los Inocentes. Durante esta aventura, recorrerá la famosa Calle del Hospital, que está frente a usted en este momento. No pause esta audioguía y observe a su derecha mientras recorre la calle.
 
 **579** (Av5, Av34km)
 En la Calle del Hospital, una discreta fuente nos da la bienvenida. ¿Qué forma tiene la fuente? ¿Es una concha? ¿Quizá un pez? ¿O tal vez una persona?
@@ -2161,22 +2161,22 @@ Muchos edificios como la iglesia y uno de los edificios en forma de cruz no pudi
 En 2009 se decide reordenar dichos jardines usando los elementos que quedaban esparcidos; así se crea en 2012 este jardín arqueológico que podemos ver hoy en día. El espacio alberga restos encontrados en las excavaciones procedentes del antiguo hospital renacentista y otros elementos de interés, como pueden ser los restos de la fachada de la antigua Facultad de Medicina, la Ermita de Santa Lucía y el Museo valenciano de la Ilustración (Muvim). En el subsuelo del museo se conservan restos de la antigua muralla cristiana de la ciudad que fue demolida en 1865.
 
 **593** (AvFallas)
-Esta Aventura mezcla la tradición fallera y la historia de Valencia. El objetivo es conocer el origen, la tradición y la trayectoria de esta festividad, por la que Valencia distingue el mes de marzo de todos los demás. Durante su recorrido descubrirá varios puntos icónicos que son imprescindibles para que las Fallas sean posibles tal y como las conocemos hoy en día.
+Esta aventura mezcla la tradición fallera y la historia de Valencia. El objetivo es conocer el origen, la tradición y la trayectoria de esta festividad, por la que Valencia distingue el mes de marzo de todos los demás. Durante su recorrido descubrirá varios puntos icónicos que son imprescindibles para que las Fallas sean posibles tal y como las conocemos hoy en día.
 
 **594** (Av5, Av34km)
 Orientadas hacia el oeste, las Torres de Quart, aparte de entrada a la ciudad, han servido para varios propósitos en su trayectoria: por ejemplo, en 1562 como almacén de pólvora, y en 1626 una de sus torres se destinó a prisión para prostitutas.
 
 **595** (Av34km)
-Despliegue y observe su mapa. Con la entrada de Valencia a sus espaldas, al otro lado de la avenida, se abre el antiguo camino que conducía a las torres. Cuando haya cruzado la avenida, tome la segunda calle a su derecha. Esta Aventura le lleva a descubrir uno de los tesoros botánicos de la ciudad. La entrada se ubica a la vuelta de la esquina. ¡Recuerde: es la segunda calle a la derecha! En su mapa corresponde al número 64.
+Despliegue y observe su mapa. Con la entrada de Valencia a sus espaldas, al otro lado de la avenida, se abre el antiguo camino que conducía a las torres. Cuando haya cruzado la avenida, tome la segunda calle a su derecha. Esta aventura le lleva a descubrir uno de los tesoros botánicos de la ciudad. La entrada se ubica a la vuelta de la esquina. ¡Recuerde: es la segunda calle a la derecha! En su mapa corresponde al número 64.
 
 **596** (Av34km)
-El actual Jardín Botánico se origina no muy lejos de aquí en un antiguo huerto de plantas medicinales donde se impartía la enseñanza de la botánica. Fundado en 1567, el Jardín Botánico de la Universidad de Valencia es uno de los más antiguos de Europa. Siglos más tarde, con el apoyo de diversas entidades, la Universidad de Valencia compró el terreno en el que se sitúa el centro de enseñanza. Cabe destacar que el propio Jardín Botánico es regado por la acequia de Rovella, que proporciona al subsuelo los nutrientes necesarios para la vida que alberga en su interior. Afortunadamente, el catedrático de Medicina José Pizcueta mejoró las instalaciones durante los casi 40 años que estuvo a cargo de su supervisión. Con el objetivo de realizar experimentos de climatización, se construyeron varias instalaciones, como un invernadero de madera, una zona sombreada para proteger las plantas del sol o incluso varios invernaderos con diferentes temperaturas y humedades que favorecieron el crecimiento de especies importadas de todos los continentes. Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. En su interior se pueden ver más de 3.000 especies vegetales diferentes, algunas de las cuales son las más antiguas de Europa, conviviendo en un microclima fresco en pleno corazón de Valencia. Su Aventura continúa desde la entrada del Jardín Botánico.
+El actual Jardín Botánico se origina no muy lejos de aquí en un antiguo huerto de plantas medicinales donde se impartía la enseñanza de la botánica. Fundado en 1567, el Jardín Botánico de la Universidad de Valencia es uno de los más antiguos de Europa. Siglos más tarde, con el apoyo de diversas entidades, la Universidad de Valencia compró el terreno en el que se sitúa el centro de enseñanza. Cabe destacar que el propio Jardín Botánico es regado por la acequia de Rovella, que proporciona al subsuelo los nutrientes necesarios para la vida que alberga en su interior. Afortunadamente, el catedrático de Medicina José Pizcueta mejoró las instalaciones durante los casi 40 años que estuvo a cargo de su supervisión. Con el objetivo de realizar experimentos de climatización, se construyeron varias instalaciones, como un invernadero de madera, una zona sombreada para proteger las plantas del sol o incluso varios invernaderos con diferentes temperaturas y humedades que favorecieron el crecimiento de especies importadas de todos los continentes. Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. En su interior se pueden ver más de 3.000 especies vegetales diferentes, algunas de las cuales son las más antiguas de Europa, conviviendo en un microclima fresco en pleno corazón de Valencia. Su aventura continúa desde la entrada del Jardín Botánico.
 
 **597** (sin usar)
-¡Bravo! ¡Esta zona ha quedado libre de pistas y está a punto de finalizar su Aventura! No pause esta audioguía y diríjase al punto indicado.
+¡Bravo! ¡Esta zona ha quedado libre de pistas y está a punto de finalizar su aventura! No pause esta audioguía y diríjase al punto indicado.
 
 **597-B** (sin usar)
-¡Bravo! ¡Esta zona ha quedado libre de pistas y está a punto de finalizar su Aventura! No pause esta audioguía y diríjase al punto indicado.
+¡Bravo! ¡Esta zona ha quedado libre de pistas y está a punto de finalizar su aventura! No pause esta audioguía y diríjase al punto indicado.
 
 **598** (Av34km)
 Observe su mapa y fíjese en que su aventura le lleva de vuelta al antiguo cauce del río. Con la entrada principal del Jardín Botánico frente a usted, gire a su izquierda y doble la esquina, para seguir la pared del propio Jardín Botánico hasta el final de la calle. Una vez allí, cruce la avenida y baje hasta el Parque del Turia. Preste una especial atención por el camino, porque a su izquierda aparecerá uno de los jardines más discretos de la ciudad. En su mapa está indicado con el número 65. Ese jardín está inspirado en la leyenda de Hércules que, en su última hazaña, tuvo que robar las manzanas de oro del Jardín de las Hespérides.
@@ -2197,10 +2197,10 @@ Uno de los elementos que enriquece el Jardín del Turia es el abanico de posibil
 Valencia es hoy en día una ciudad bien comunicada y adaptada a las necesidades de sus habitantes. Una de esas necesidades es aprovechar las horas de luz natural para ejercitar el cuerpo y liberar las tensiones acumuladas. Desde el año 1991, año de su inauguración, en el espacio que se abre ante usted se practica atletismo desde el nivel de iniciación hasta el alto rendimiento. Este complejo deportivo se compone de una pista de atletismo de 400 metros, un campo de fútbol siete o hockey sobre hierba, varias salas de musculación y actividades físicas, además de instalaciones necesarias para un adecuado calentamiento muscular, duchas y vestuarios. Situado en el Barrio de la Petxina, del cual haremos una especial mención en el transcurso de esta aventura, el estadio del Turia es utilizado por bomberos, policías y otros colectivos para mejorar su rendimiento físico.
 
 **604** (Av34km)
-Su mapa del tesoro le incita a continuar el trayecto del río a su propio ritmo. En el transcurso pasará por debajo del Puente de Campanar, indicado con el número 67. Un puente funcional que, aunque tiene sus inicios en 1937, fue reconstruido en hormigón en 1958 tras la gran riada del Turia. Su próximo objetivo en esta Aventura es una plataforma elevada que le brindará unas vistas magníficas del espacio en el que se encuentra. En su mapa corresponde al número 68.
+Su mapa del tesoro le incita a continuar el trayecto del río a su propio ritmo. En el transcurso pasará por debajo del Puente de Campanar, indicado con el número 67. Un puente funcional que, aunque tiene sus inicios en 1937, fue reconstruido en hormigón en 1958 tras la gran riada del Turia. Su próximo objetivo en esta aventura es una plataforma elevada que le brindará unas vistas magníficas del espacio en el que se encuentra. En su mapa corresponde al número 68.
 
 **604-B** (Av4)
-Su mapa del tesoro le incita a continuar el trayecto del río a su propio ritmo. En el transcurso pasará por debajo del Puente de Campanar, indicado con el número 10. Un puente funcional que, aunque tiene sus inicios en 1937, fue reconstruido en hormigón en 1958 tras la gran riada del Turia. Su próximo objetivo en esta Aventura es una plataforma elevada que le brindará unas vistas magníficas del espacio en el que se encuentra. En su mapa corresponde al número 11.
+Su mapa del tesoro le incita a continuar el trayecto del río a su propio ritmo. En el transcurso pasará por debajo del Puente de Campanar, indicado con el número 10. Un puente funcional que, aunque tiene sus inicios en 1937, fue reconstruido en hormigón en 1958 tras la gran riada del Turia. Su próximo objetivo en esta aventura es una plataforma elevada que le brindará unas vistas magníficas del espacio en el que se encuentra. En su mapa corresponde al número 11.
 
 **605** (Av5)
 ¡Bravo! Ya ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce... Nuestra Aventura número 3 le propone numerosos acertijos adicionales que le conducirán hasta la famosa Ciudad de las Artes y de las Ciencias, la estampa futurista que simboliza la nueva Valencia. La Ciudad de las Artes y de las Ciencias es un conjunto de vanguardia arquitectónica a nivel mundial, al que millones de visitantes acuden cada año para disfrutar de su cultura, su naturaleza y su ciencia.
@@ -2209,7 +2209,7 @@ Su mapa del tesoro le incita a continuar el trayecto del río a su propio ritmo.
 [img] le recomienda hacer una breve pausa y mirar a su alrededor. Como habrá podido comprobar, en varias ocasiones, nos hemos referido a este espacio como «el río», y es que, para los valencianos, este sigue siendo su nombre popular.
 
 **607** (AvFallas)
-Mientras llega al siguiente punto de interés en su Aventura, desde [img] nos gustaría enriquecer su estancia con estas recomendaciones básicas y así tener una experiencia plena de la fiesta.
+Mientras llega al siguiente punto de interés en su aventura, desde [img] nos gustaría enriquecer su estancia con estas recomendaciones básicas y así tener una experiencia plena de la fiesta.
 
 **608** (Av3, Av4, Av5, Av34km)
 Treinta años después del desafortunado incidente, el cauce de este río empezaría a tener un nuevo uso en el corazón de Valencia. En primera instancia y a petición gubernamental, el viejo cauce iba a ser destinado a albergar grandes autovías y edificios, además de paliar la falta de aparcamiento público que sufre la ciudad.
@@ -2221,7 +2221,7 @@ Pero los valencianos, al grito de «el río es nuestro y lo queremos verde», lo
 ¿Sabría decirme el nombre de este antiguo río?
 
 **611** (Av4, Av34km)
-En esta Aventura, su próximo objetivo mezcla elementos arquitectónicos históricos con arquitectura actual y como siempre, el deporte está presente. Diríjase, si es tan amable, al siguiente puente.
+En esta aventura, su próximo objetivo mezcla elementos arquitectónicos históricos con arquitectura actual y como siempre, el deporte está presente. Diríjase, si es tan amable, al siguiente puente.
 
 **612** (Av4, Av34km)
 El Puente Amarillo es uno de los sitios elegidos en Valencia para practicar un estilo deportivo emergente, el Parkour, también conocido como el arte del desplazamiento. Esta modalidad incluye en su entrenamiento: escalada, salto, carrera y equilibrio.
@@ -2260,7 +2260,7 @@ El Morro, número 14 en su mapa, es un punto magnífico en el que se ve el Parqu
 Este último se divide en zonas bien diferenciadas: a la derecha se encuentra el acceso al parque zoológico. En ese punto se ubican las taquillas para adquirir las entradas.
 
 **622** (Av4, Av34km)
-¿Puede ver el puente que cruza encima del lago? Ese es el acceso al recinto de las exhibiciones, que queda a su izquierda. Tome asiento y prepárese para disfrutar, porque desde este punto elevado en el que se encuentra en este momento comentaremos varios puntos de su Aventura.
+¿Puede ver el puente que cruza encima del lago? Ese es el acceso al recinto de las exhibiciones, que queda a su izquierda. Tome asiento y prepárese para disfrutar, porque desde este punto elevado en el que se encuentra en este momento comentaremos varios puntos de su aventura.
 
 **623** (Av4, Av34km)
 El Parque de Cabecera se extiende a 15 metros bajo sus pies y recibe este nombre por encontrarse en la cabecera del antiguo cauce del Río Turia en su entrada a Valencia. Realizado entre 2002 y 2014, el parque gira alrededor de un lago artificial en el cual se pueden realizar paseos en barca. En las aguas de este lago viven carpas, tortugas y ranas, así como patos y cisnes que ya se han acostumbrado a la presencia pacífica de los seres humanos.
@@ -2272,13 +2272,13 @@ En el Parque de Cabecera destacan árboles y arbustos acordes a la climatología
 Este parque metropolitano de casi 168.000 metros cuadrados está enfocado en recuperar el paisaje original del Río Turia. El agua mana desde el Molí del Sol y sigue el antiguo curso natural del río hasta desembocar en el lago, dejando a su paso islotes de sedimentación típicos de la geografía mediterránea. Los muros de piedra y los diferentes niveles de terreno brindan un entorno íntimo con amplias vistas. Un claro ejemplo es el lugar en el que se encuentra usted ahora mismo, desde el que puede ver, a lo lejos, el Parque Natural de la Sierra de Calderona.
 
 **626** (AvFallas)
-En Fallas se anda mucho: llevar calzado cómodo es imprescindible. Mientras llega al siguiente punto de interés en su Aventura, desde [img] nos gustaría aportar estos consejos y así tener una experiencia plena de la fiesta.
+En Fallas se anda mucho: llevar calzado cómodo es imprescindible. Mientras llega al siguiente punto de interés en su aventura, desde [img] nos gustaría aportar estos consejos y así tener una experiencia plena de la fiesta.
 
 **627** (Av4, Av34km)
-Bioparc es el nuevo zoológico valenciano que sustituye a su predecesor desde 2008. El antiguo zoo de Valencia, que cerró en 2007, fue fundado en 1965 y estaba ubicado en los famosos Jardines del Real que verá en detalle más adelante en esta Aventura. Al contrario que en el antiguo zoo, en el cual los animales estaban hacinados, Bioparc da la sensación de adentrarse en el hábitat del animal gracias a que su diseño oculta las barreras entre el público y los animales creando un efecto de zooinmersión. Este espacio de 100.000 metros cuadrados recrea la fauna africana y hospeda a más de 800 animales de diversas especies del continente africano, recreando el hábitat de cada animal. Bioparc se divide en cuatro áreas bióticas: sabana seca y sabana húmeda, Madagascar y los bosques de África ecuatorial.
+Bioparc es el nuevo zoológico valenciano que sustituye a su predecesor desde 2008. El antiguo zoo de Valencia, que cerró en 2007, fue fundado en 1965 y estaba ubicado en los famosos Jardines del Real que verá en detalle más adelante en esta aventura. Al contrario que en el antiguo zoo, en el cual los animales estaban hacinados, Bioparc da la sensación de adentrarse en el hábitat del animal gracias a que su diseño oculta las barreras entre el público y los animales creando un efecto de zooinmersión. Este espacio de 100.000 metros cuadrados recrea la fauna africana y hospeda a más de 800 animales de diversas especies del continente africano, recreando el hábitat de cada animal. Bioparc se divide en cuatro áreas bióticas: sabana seca y sabana húmeda, Madagascar y los bosques de África ecuatorial.
 
 **628** (Av4, Av34km)
-Este innovador proyecto de zooinmersión tiene como objetivo fomentar el cambio en nuestra conducta; amamos a los animales y queremos que ese cambio nos motive a vivir en armonía con el planeta. De ahí su lema: conmover para conservar. Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo de este parque de inspiración milenaria. Su Aventura continúa detrás de los majestuosos edificios de su izquierda. El Museo de Historia de Valencia es probablemente uno de los mejores lugares para continuar aprendiendo sobre esta cultura mediterránea en la que se encuentra hoy.
+Este innovador proyecto de zooinmersión tiene como objetivo fomentar el cambio en nuestra conducta; amamos a los animales y queremos que ese cambio nos motive a vivir en armonía con el planeta. De ahí su lema: conmover para conservar. Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo de este parque de inspiración milenaria. Su aventura continúa detrás de los majestuosos edificios de su izquierda. El Museo de Historia de Valencia es probablemente uno de los mejores lugares para continuar aprendiendo sobre esta cultura mediterránea en la que se encuentra hoy.
 
 **628-B** (Av4, Av34km)
 Si se encuentra en horas de visita, [img] le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo de este parque de inspiración milenaria.
@@ -2305,7 +2305,7 @@ Este elemento decorativo tiene sus inicios en 1592. Su finalidad era encauzar el
 Centre su atención en el suelo de la rampa que da acceso a la parte superior del puente: todavía sobresalen unos pequeños badenes que facilitaban la vida a los ciudadanos que accedían a este antiguo puerto fluvial. ¿Qué usos pueden tener esos badenes? ¿Parar el agua? ¿Detener las ruedas de los carros y así facilitar la carga y descarga de los animales? ¿O quizá para recoger las algas y suciedades del río?
 
 **636** (Av4, Av34km)
-Despliegue y observe su mapa. Su Aventura continúa por el sendero ajardinado hasta el acceso que asciende de nuevo a la ciudad. Una vez arriba, su siguiente reto se ubica en la estatua que da nombre al puente. El Puente de San José es el segundo puente desde su posición. Si es tan amable, sitúese frente a la estatua que se ubica en el centro del puente.
+Despliegue y observe su mapa. Su aventura continúa por el sendero ajardinado hasta el acceso que asciende de nuevo a la ciudad. Una vez arriba, su siguiente reto se ubica en la estatua que da nombre al puente. El Puente de San José es el segundo puente desde su posición. Si es tan amable, sitúese frente a la estatua que se ubica en el centro del puente.
 
 **637** (Av4, Av34km)
 José de Nazaret, esposo de la Virgen María y padre putativo de Jesucristo, era carpintero de oficio, por lo que los carpinteros de Valencia lo adoptaron como su santo patrón. El 19 de marzo, Día del Padre, es un día especial en toda España por celebrarse el homenaje a San José. Pero especialmente en Valencia este es el día más mágico del año, pues es aquí donde se queman las famosas Fallas.
@@ -2314,7 +2314,7 @@ José de Nazaret, esposo de la Virgen María y padre putativo de Jesucristo, era
 El origen de esta festividad se remonta al s. XVIII. Una antigua tradición de los carpinteros de la ciudad que, en vísperas de la fiesta de su patrón, quemaban en las plazas públicas viejos e inservibles trastos junto con los artilugios de madera sobrantes de su trabajo. Inicialmente, la falla se componía de piras de materiales combustibles que fueron evolucionando a los monumentos que se pueden ver hoy en día. Las Fallas se han convertido en un atractivo turístico muy importante, porque además de estar catalogadas como Fiesta de Interés Turístico Internacional, en noviembre de 2016 la UNESCO las inscribió en su Lista Representativa del Patrimonio Cultural Inmaterial de la Humanidad.
 
 **639** (Av4, Av34km)
-Retome la senda acondicionada que le lleva de vuelta a las Torres de Serranos. En su mapa corresponde al número 1. Recuerde que no tiene que bajar de nuevo al jardín, su Aventura continúa en terreno urbano. Proceda con precaución a partir de este punto, ya que se trata de un trazado urbano y se debe respetar la normativa vial. Mire las indicaciones que ofrece su mapa del tesoro y continúe por el carril bici para adentrarse en pleno centro histórico en busca de pistas adicionales.
+Retome la senda acondicionada que le lleva de vuelta a las Torres de Serranos. En su mapa corresponde al número 1. Recuerde que no tiene que bajar de nuevo al jardín, su aventura continúa en terreno urbano. Proceda con precaución a partir de este punto, ya que se trata de un trazado urbano y se debe respetar la normativa vial. Mire las indicaciones que ofrece su mapa del tesoro y continúe por el carril bici para adentrarse en pleno centro histórico en busca de pistas adicionales.
 
 **640** (Av34km)
 ¿Ha llegado a las torres? Centre su atención.
@@ -2353,7 +2353,7 @@ Admire su entrada principal, una portada romántica de hierro forjado que data d
 Admire su entrada principal, una entrada romántica de hierro forjado que data de 1860. Los Jardines de Viveros ofrecen un paseo con ejemplares centenarios de palmeras, una enorme pajarera que data de 1933, así como un estanque con patos y cisnes, como también una magnífica rosaleda y numerosas esculturas y fuentes monumentales. ¡Aún más importante! Los jardines protegen en su interior parte de la historia de Valencia.
 
 **649** (Av4, Av34km)
-Esta Aventura le anima a adentrarse en estos jardines, que a partir de 1912 se convirtieron en parque municipal para recreación de quien quiera visitarlos. Dado que es una zona bastante amplia, por comodidad, la hemos numerado individualmente empezando desde la puerta de entrada a los jardines, que corresponde en su mapa al número 1. Desde la entrada se puede admirar la vegetación que destaca por la variedad de su arbolado con ejemplares de gran porte y edad. En el Paseo de las Palmeras predominan las palmeras canarias, washingtonias, así como palmeras datileras. En su mapa corresponde al número 1. No pause esta audioguía y adéntrese en los antiguos jardines del Real.
+Esta aventura le anima a adentrarse en estos jardines, que a partir de 1912 se convirtieron en parque municipal para recreación de quien quiera visitarlos. Dado que es una zona bastante amplia, por comodidad, la hemos numerado individualmente empezando desde la puerta de entrada a los jardines, que corresponde en su mapa al número 1. Desde la entrada se puede admirar la vegetación que destaca por la variedad de su arbolado con ejemplares de gran porte y edad. En el Paseo de las Palmeras predominan las palmeras canarias, washingtonias, así como palmeras datileras. En su mapa corresponde al número 1. No pause esta audioguía y adéntrese en los antiguos jardines del Real.
 
 **649-B** (Av3, Av5)
 Si se encuentra en horas de visita, [img] le aconseja pulsar pausa y ¡disfrutar de estos jardines a su propio ritmo! Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento apropiado, simplemente continúe resolviendo nuestros retos mientras descubre la ciudad. [img] le proporcionará información detallada sobre esta área en su Aventura número 4. Cuando decida continuar en busca del tesoro, cruce de nuevo el túnel para acceder al cauce del Jardín del Turia.
@@ -2377,7 +2377,7 @@ Cruce el puente y observará una plaza que se abre delante de usted. Ubicada en 
 Su objetivo es el pequeño jardín que se encuentra en el lado opuesto de la plaza. En su mapa corresponde al número 79. No pause esta audioguía y diríjase a su siguiente punto de interés.
 
 **656** (Av34km)
-En el transcurso hacia su próximo objetivo verá a su izquierda el antiguo Convento de Santo Domingo, un edificio de estilos gótico y barroco, que se remonta a la fundación de la ciudad, ya que fue el propio rey Jaime primero quien colocó la primera piedra en 1239 y en el que hoy en día descansan los restos de varios personajes ilustres de la ciudad. Enfrente, a la derecha, se alza un edificio monumental realizado en piedra blanca que verá con más detalle en el transcurso de esta Aventura.
+En el transcurso hacia su próximo objetivo verá a su izquierda el antiguo Convento de Santo Domingo, un edificio de estilos gótico y barroco, que se remonta a la fundación de la ciudad, ya que fue el propio rey Jaime primero quien colocó la primera piedra en 1239 y en el que hoy en día descansan los restos de varios personajes ilustres de la ciudad. Enfrente, a la derecha, se alza un edificio monumental realizado en piedra blanca que verá con más detalle en el transcurso de esta aventura.
 
 **657** (Av3, Av34km)
 El parque en el que se encuentra tiene sus inicios en 1812. Apodado Parque de la Glorieta, fue el primer lugar iluminado de la ciudad. El 9 de octubre de 1844 se colocaron varios faroles de gas repartidos simétricamente por la rotonda y aceras laterales. No es hasta 1852 cuando se plantan los grandes ficus, que destacan por su monumentalidad y sus grandes raíces.
@@ -2398,7 +2398,7 @@ Desde su rehabilitación, junto con la del edificio anexo, se dedica íntegramen
 En esta fachada hay un reloj. ¿Qué hora marca?
 
 **663** (Av3, Av34km)
-El edificio anexo, que se caracteriza por su color blanco, puede verse en su totalidad continuando su fachada hasta la vuelta de la esquina. Diríjase a ese punto para continuar con su Aventura.
+El edificio anexo, que se caracteriza por su color blanco, puede verse en su totalidad continuando su fachada hasta la vuelta de la esquina. Diríjase a ese punto para continuar con su aventura.
 
 **664** (Av3, Av34km)
 Construido en 1891, acoge las distintas dependencias del Centro Cultural y las exposiciones que periódicamente realiza. Un doble acceso monumental permite recrearse en las exposiciones de la fundación. Rematan el edificio cúpulas esmaltadas con escamas azules en cada esquina. Si se encuentra en horas de visita, [img] le aconseja pulsar pausa y visitar este centro cultural a su propio ritmo. Puede retomar su aventura una vez lo crea conveniente. Simplemente, pulse el botón correspondiente y continúe en busca del tesoro.
@@ -2443,7 +2443,7 @@ En el lado opuesto de la plaza se halla el Palacio del Marqués de Campo. ¿Pued
 El edificio se remonta al s. XVIII, pero en el s. XIX el Marqués de Campo procedió a una completa remodelación. Años después y tras pasar por varias manos, el Ayuntamiento declaró el Palacio Monumento Histórico-Artístico de carácter local. Este hecho, ocurrido en 1973, aumentó su estatus en 1982, cuando obtuvo la categoría de Monumento Histórico-Artístico de carácter provincial. En 1989, tras una costosa y dedicada rehabilitación, el Palacio fue puesto en uso como sede del Museo de la Ciudad. Actualmente el museo alberga importantes colecciones que hasta entonces se hallaban dispersas por distintos edificios. Estas nos ayudan a entender más sobre la historia valenciana desde la fundación romana hasta mediados del s. XIV. Asimismo, el museo también es usado como sala de exposiciones temporales. Repartida por el museo, se puede contemplar una importante colección de arte valenciano del s. XX. En la planta superior se expone una colección de pesas y medidas.
 
 **675** (Av34km)
-A la izquierda del Museo, una entrada discreta da paso a un punto de interés en esta Aventura. En su mapa corresponde al número 86. En este lugar se encontraba una de las cárceles donde fue encerrado San Vicente Mártir en el s. IV d. C., quien murió sin renunciar a su fe tras ser torturado por los romanos en el año 304. El interior alberga una capilla funeraria en excepcional estado de conservación de época visigoda; hablamos de los s. VI y VII d. C. Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a estos tesoros históricos para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
+A la izquierda del Museo, una entrada discreta da paso a un punto de interés en esta aventura. En su mapa corresponde al número 86. En este lugar se encontraba una de las cárceles donde fue encerrado San Vicente Mártir en el s. IV d. C., quien murió sin renunciar a su fe tras ser torturado por los romanos en el año 304. El interior alberga una capilla funeraria en excepcional estado de conservación de época visigoda; hablamos de los s. VI y VII d. C. Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a estos tesoros históricos para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 
 **676** (Av34km)
 Continúe por la estrecha calle: al salir de ella, justo enfrente, se alza el edificio del Almudín, número 87 en su mapa. Almudín deriva de la palabra árabe «almud», que es el nombre de una medida de peso, similar a decir onza o gramo.
@@ -2464,7 +2464,7 @@ Desde 1307 y levantado sobre un antiguo castillo fortificado musulmán, este edi
 Nos complacería aportar dos últimos breves detalles que se ubican a izquierda y derecha en el transcurso del camino. En su mapa corresponden a los números 88 y 89, respectivamente.
 
 **682** (Av34km)
-Aproximadamente en la mitad de la longitud de la vía, a la izquierda, se alza la Iglesia de San Lorenzo, número 88 en su mapa. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238, igual que los de la Iglesia de Santa Catalina, mencionada en esta Aventura. Recuerde que, tras la reconquista y posterior cambio de religión de la ciudad, Jaime primero estructuró el espacio urbano.
+Aproximadamente en la mitad de la longitud de la vía, a la izquierda, se alza la Iglesia de San Lorenzo, número 88 en su mapa. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238, igual que los de la Iglesia de Santa Catalina, mencionada en esta aventura. Recuerde que, tras la reconquista y posterior cambio de religión de la ciudad, Jaime primero estructuró el espacio urbano.
 
 **682-B** (Av1, AvFallas)
 Aproximadamente en la mitad de la longitud de la vía, a la derecha, se alza la Iglesia de San Lorenzo. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238. Tras la reconquista y posterior cambio de religión de la ciudad, Jaime primero estructuró el espacio urbano.
@@ -2551,10 +2551,10 @@ Utilice el botón de pausa a su propio antojo. Cuando usted lo decida, simplemen
 ¿Ya se encuentra en el punto indicado con el número 76 en su mapa?
 
 **707** (Av3, Av34km)
-¿De qué está hecha la Horchata? ¿De chufa, de arroz o de cebada?
+¿De qué está hecha la horchata? ¿De chufa, de arroz o de cebada?
 
 **708** (Av4, Av34km)
-En el transcurso de su Aventura podrá terminar de descubrir el majestuoso Parque de Cabecera, pasando por el antiguo Molí del Sol. Recuerde que antiguamente los molinos eran edificios indispensables para moler el grano y con ello producir la harina necesaria para poder elaborar, entre otros, repostería y panadería.
+En el transcurso de su aventura podrá terminar de descubrir el majestuoso Parque de Cabecera, pasando por el antiguo Molí del Sol. Recuerde que antiguamente los molinos eran edificios indispensables para moler el grano y con ello producir la harina necesaria para poder elaborar, entre otros, repostería y panadería.
 
 **709** (Av4, Av34km)
 El Molí del Sol, construido en 1880, fue el primero de los 18 molinos de la acequia de Rascanya y el último hidráulico edificado en la huerta valenciana, aprovechando el desnivel del terreno para moler trigo y arroz. Tras el enterramiento de la acequia en la década de 1980, el edificio quedó en desuso hasta su restauración en el actual Parque de Cabecera, punto exacto donde hoy nace la Ruta Verde del Parque Fluvial del Turia. Este sendero ciclopeatonal se extiende unos 30 kilómetros hacia el oeste por pistas forestales, siguiendo el curso natural del río Turia.
@@ -2584,7 +2584,7 @@ En su mapa corresponde al número 72.
 A continuación, verá un gran montículo de tierra. Este es un punto perfecto para tomar unas magníficas fotografías de las vistas que ofrece el jardín. El montículo recibe el nombre de Montañita de Elio, en honor a Francisco Javier de Elío, Capitán General de Valencia a comienzos del s. XIX. Curiosamente, Elío fue ejecutado en 1822, mediante garrote vil, en las inmediaciones de este mismo lugar. Este montículo fue creado en 1814 con los escombros del antiguo Palacio Real, demolido cuatro años antes durante la Guerra de la Independencia. Por orden del propio Elío, los restos se amontonaron formando dos pequeñas elevaciones sobre las que posteriormente se plantaron árboles y flores. Las Montañitas de Elio constituyen uno de los vestigios más antiguos de los actuales Jardines del Real, también conocidos como Viveros, y forman parte de los primeros espacios ajardinados que dieron lugar al parque que hoy conocemos. Estos puntos corresponden a los números 2 y 3, respectivamente.
 
 **viv3** (Av4, Av34km)
-Un poco más adelante, a mano izquierda en el paseo, podemos observar la casa del jardinero mayor, que corresponde al número 4 en su mapa. Hoy en día cumple la función de oficinas de los jardines. Continúe hasta el final del Paseo de las Palmeras y encontrará un divertido circuito urbano en el que los más pequeños aprenden, mientras juegan, a interpretar las señales viales. En su mapa corresponde al número 5. [img] le incita a pulsar pausa y recorrer este circuito a su propio ritmo. Este es un lugar perfecto para obtener unas fotos de su Aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
+Un poco más adelante, a mano izquierda en el paseo, podemos observar la casa del jardinero mayor, que corresponde al número 4 en su mapa. Hoy en día cumple la función de oficinas de los jardines. Continúe hasta el final del Paseo de las Palmeras y encontrará un divertido circuito urbano en el que los más pequeños aprenden, mientras juegan, a interpretar las señales viales. En su mapa corresponde al número 5. [img] le incita a pulsar pausa y recorrer este circuito a su propio ritmo. Este es un lugar perfecto para obtener unas fotos de su aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
 
 **viv4** (Av4, Av34km)
 Sitúese mirando el circuito, gire a su izquierda y adéntrese en la calle Jardineros Mayores. En su mapa corresponde al número 6. El trazado es una zona pavimentada y bordeada por ejemplares de jacarandas, naturales de Brasil, y Podocarpus procedentes de China. Esta área se usa en diversos eventos, como, por ejemplo, la Feria del Libro. Continúe esta senda hasta el final y verá que se abre una explanada. A la izquierda se puede ver un modelo típico de la arquitectura rural valenciana. La conocida Alquería de Canet corresponde al número 7 en su mapa. Enfrente de la alquería se encuentra un museo. En su mapa corresponde al número 8.

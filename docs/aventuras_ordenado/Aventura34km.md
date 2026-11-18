@@ -13,7 +13,7 @@
 **Párrafos:** 223, 226, 228
 
 - **223:** ¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día solo quedan dos. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres, hoy en día visitables, se las consideraba (y aún se las considera) la entrada principal de la ciudad.
-- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
+- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
 - **228:** ¿Sabría decirme cómo se llaman estas torres?
 
 ---
@@ -83,7 +83,7 @@
 
 - **237:** El Puente de la Exposición, comúnmente llamado «Puente de la Peineta», recuerda a un objeto en forma de peine convexo que se utiliza para adornar y sujetar el peinado de las falleras, las reinas de nuestras fiestas populares.
 - **238:** El peinado tradicional de fallera es, sin duda, el más conocido de los peinados de España. El moño de fallera se remonta al s. XVIII, tiempo en el cual las mujeres recogían su pelo en una coleta y lo separaban en ocho mechones que se «tejían» en forma de ocho, alrededor de una o dos agujas gruesas. Para finalizar, dos trenzas rodeaban el recogido central. El peinado típico de fallera se remata con una peineta trasera realizada a mano en latón plateado o dorado. Para completar el peinado, se añaden dos rodetes a la altura de las orejas que se sujetan con dos horquillas y dos réplicas de la peineta principal.
-- **70:** le ofrecerá información detallada de esta festividad en el transcurso de esta Aventura.
+- **70:** le ofrecerá información detallada de esta festividad en el transcurso de esta aventura.
 - **480:** Siguiendo el cauce del antiguo río, a unos tres kilómetros, se encuentra la explanada desde donde se disparan los castillos de fuegos artificiales. Como habrá podido comprobar, a los valencianos les gusta la pólvora.
 - **240:** La tradición de la pólvora nace en Valencia como consecuencia de la victoria borbónica en la batalla de Almansa, concretamente el 25 de abril de 1707, cuando Valencia fue ocupada por las tropas de Felipe quinto. Después, la fábrica de armas fue desmantelada y trasladada a Toledo. En ella se guardaba gran cantidad de armas de fuego de calibre mediano, conocidas como trabucos. Para evitar una revuelta, los trabucos más viejos fueron apilados en el patio de la fábrica y quemados. Tras arder la madera de las culatas, los cañones fueron vendidos como chatarra. Muchos herreros compraron estos restos, pero no los fundieron, sino que los conservaron y adoptaron la costumbre de clavar estos tubos en el suelo, cargarlos de pólvora y después dispararlos para celebrar las fiestas populares en las aldeas y alquerías.
 - **239:** ¿Sabría decirme cómo se llaman estas fiestas populares de Valencia? ¿Será la Tomatina, las hogueras de San Juan o tal vez las Fallas?
@@ -359,8 +359,8 @@
 
 **Párrafos:** 291, 707
 
-- **291:** l’Hemisfèric fue el primer edificio que abrió sus puertas al público en la Ciudad de las Artes y de las Ciencias. Inaugurado en 1998 y con capacidad para 300 personas, este espacio se dedica al cine IMAX en tres dimensiones. Arquitectónicamente hablando, el monumento destaca por la originalidad de sus compuertas que, gracias a un mecanismo especial, se abren y se cierran como si de un ojo real se tratase. le incita a presionar pausa y a disfrutar a su gusto de este complejo futurístico con líneas innovadoras en un entorno de inspiración milenaria. Queda en nuestra mano aportar ciertos detalles que enriquecen nuestra visión de la Ciudad de las Artes y de las Ciencias. Note que la decoración del complejo es un mosaico de cerámica valenciana, legado árabe durante su periodo de colonización; de nuevo volvemos a la cultura árabe cuando admiramos los enormes espacios repletos de agua que magnifican y engrandecen los monumentos que rodean. Una vez decida continuar, simplemente pulse el botón correspondiente y continúe en busca del tesoro. El entorno de la Ciudad de las Artes y de las Ciencias es perfecto para gozar del sol de Valencia y disfrutar de una Horchata tradicional valenciana.
-- **707:** ¿De qué está hecha la Horchata? ¿De chufa, de arroz o de cebada?
+- **291:** l’Hemisfèric fue el primer edificio que abrió sus puertas al público en la Ciudad de las Artes y de las Ciencias. Inaugurado en 1998 y con capacidad para 300 personas, este espacio se dedica al cine IMAX en tres dimensiones. Arquitectónicamente hablando, el monumento destaca por la originalidad de sus compuertas que, gracias a un mecanismo especial, se abren y se cierran como si de un ojo real se tratase. le incita a presionar pausa y a disfrutar a su gusto de este complejo futurístico con líneas innovadoras en un entorno de inspiración milenaria. Queda en nuestra mano aportar ciertos detalles que enriquecen nuestra visión de la Ciudad de las Artes y de las Ciencias. Note que la decoración del complejo es un mosaico de cerámica valenciana, legado árabe durante su periodo de colonización; de nuevo volvemos a la cultura árabe cuando admiramos los enormes espacios repletos de agua que magnifican y engrandecen los monumentos que rodean. Una vez decida continuar, simplemente pulse el botón correspondiente y continúe en busca del tesoro. El entorno de la Ciudad de las Artes y de las Ciencias es perfecto para gozar del sol de Valencia y disfrutar de una horchata tradicional valenciana.
+- **707:** ¿De qué está hecha la horchata? ¿De chufa, de arroz o de cebada?
 
 ---
 
@@ -392,7 +392,7 @@
 
 **Párrafos:** 296, 297, 8, 298, 31, 299, 245, 32
 
-- **296:** ¡Enhorabuena! Ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce... hasta ahora. ¡¡Pero esta Aventura no acaba aquí!! Como podrá comprobar, el mapa del tesoro le lleva de nuevo a la urbe. ¿Vamos a ello?
+- **296:** ¡Enhorabuena! Ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce... hasta ahora. ¡¡Pero esta aventura no acaba aquí!! Como podrá comprobar, el mapa del tesoro le lleva de nuevo a la urbe. ¿Vamos a ello?
 - **297:** Diríjase al siguiente puente, el Puente de las Flores, inaugurado en 2002 y adornado con 27.500 flores multicolores que varían según la época del año. Por la parte derecha del jardín, un acceso le permite subir y cruzar esta obra de Santiago Calatrava.
 - **8:** En su mapa corresponde al número 5.
 - **298:** El puente desemboca en una estructura cilíndrica realizada en ladrillo, mucho más antigua que el puente. Esta estructura era utilizada principalmente para llenar de agua las cisternas de los camiones que se encargaban de la limpieza de las calles.
@@ -422,7 +422,7 @@
 
 **Párrafos:** 303, 33
 
-- **303:** Despliegue su mapa del tesoro y observe que le indica continuar por el carril acondicionado hasta llegar al próximo punto de interés de esta Aventura. ¡Recuerde respetar la normativa vial! La calle Colón, que se abre a su izquierda, es una de las calles comerciales por excelencia y ofrece todo tipo de posibilidades para los amantes de las compras. En esta vía, que traza hoy en día el lugar que ocupaba la muralla de la Valencia del s. XV, numerosos negocios ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. Continúe, como indica su mapa, hasta su siguiente punto de interés. Durante su trayecto, centre su atención en su lado izquierdo.
+- **303:** Despliegue su mapa del tesoro y observe que le indica continuar por el carril acondicionado hasta llegar al próximo punto de interés de esta aventura. ¡Recuerde respetar la normativa vial! La calle Colón, que se abre a su izquierda, es una de las calles comerciales por excelencia y ofrece todo tipo de posibilidades para los amantes de las compras. En esta vía, que traza hoy en día el lugar que ocupaba la muralla de la Valencia del s. XV, numerosos negocios ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. Continúe, como indica su mapa, hasta su siguiente punto de interés. Durante su trayecto, centre su atención en su lado izquierdo.
 - **33:** En su mapa corresponde al número 22.
 
 ---
@@ -455,8 +455,8 @@
 
 **Párrafos:** 308, 309, 310
 
-- **308:** El Mercado de Colón también fue construido en una de las manzanas del primer ensanche. Estaba destinado a dar servicio a esta parte de la ciudad, ya que el gran Mercado Central, que visitará más adelante en esta Aventura, quedaba bastante alejado. El Mercado de Colón fue construido entre 1914 y 1917. Su inauguración oficial, sin embargo, tuvo lugar en la Nochebuena de 1916.
-- **309:** Busque su fachada más monumental, que se distingue por los elementos decorativos tradicionales valencianos: productos de huerta, animales de granja y productos del mar. Preste especial atención a la escena que aparece en el mosaico, que en valenciano se conoce con el nombre de Trencadís. La arquitectura valenciana se caracteriza por una serie de elementos decorativos como son la cerámica valenciana, los mosaicos, llamados Trencadís, y los relieves.
+- **308:** El Mercado de Colón también fue construido en una de las manzanas del primer ensanche. Estaba destinado a dar servicio a esta parte de la ciudad, ya que el gran Mercado Central, que visitará más adelante en esta aventura, quedaba bastante alejado. El Mercado de Colón fue construido entre 1914 y 1917. Su inauguración oficial, sin embargo, tuvo lugar en la Nochebuena de 1916.
+- **309:** Busque su fachada más monumental, que se distingue por los elementos decorativos tradicionales valencianos: productos de huerta, animales de granja y productos del mar. Preste especial atención a la escena que aparece en el mosaico, que en valenciano se conoce con el nombre de trencadís. La arquitectura valenciana se caracteriza por una serie de elementos decorativos como son la cerámica valenciana, los mosaicos, llamados trencadís, y los relieves.
 - **310:** ¿Qué elementos pueden verse en esta escena? ¿Un fallero y una fallera? ¿Hay naranjos? ¿O uvas?
 
 ---
@@ -488,8 +488,8 @@
 
 **Párrafos:** 314, 307
 
-- **314:** Su Aventura continúa en la otra portada de este monumento, justo en el lado opuesto del edificio. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente.
-- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el Agua de Valencia o la tradicional Horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados Fartons.
+- **314:** Su aventura continúa en la otra portada de este monumento, justo en el lado opuesto del edificio. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la gastronomía local que ofrece este maravilloso espacio. Puede retomar su aventura una vez lo crea conveniente.
+- **307:** Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad y disfrutar de un cóctel peculiar como es el agua de Valencia o la tradicional horchata: una refrescante bebida natural que calma la sed, acompañada de sus inseparables bollos esponjosos llamados fartons.
 
 ---
 
@@ -555,7 +555,7 @@
 
 **Párrafos:** 324, 37
 
-- **324:** A la derecha de este edificio del s. XIX de estilo neoclásico, realizado en ladrillo, emerge su próximo objetivo en esta Aventura.
+- **324:** A la derecha de este edificio del s. XIX de estilo neoclásico, realizado en ladrillo, emerge su próximo objetivo en esta aventura.
 - **37:** En su mapa corresponde al número 26.
 
 ---
@@ -699,7 +699,7 @@
 - **351:** Admirando esta fachada, continúe con su aventura, tal como indica su mapa, por la calle que se abre a su izquierda hasta el siguiente punto de interés. No pause esta audioguía y diríjase al lugar recomendado. Recuerde respetar la normativa vial. Gracias.
 - **43:** El Palacio del Marqués de Dos Aguas corresponde en su mapa al número 31.
 - **352:** En el camino, entre la modernidad de los edificios, destaca una de las diez parroquias fundacionales de la ciudad. Como curiosidad aportaremos que la Iglesia de San Juan de la Cruz quedó en un estado lamentable durante la Guerra Civil española, ocurrida entre 1936 y 1939. El templo fue saqueado, y sus obras de arte y su retablo fueron destruidos al paso de los saqueadores. Los ocupantes también aprovecharon el espacio como almacén de balística pesada.
-- **353:** Una vez llegue a la iglesia, centre su atención, si es tan amable, en las columnas de estilo salomónico de la puerta adintelada: ofreceremos más información a lo largo de esta Aventura, y este es un lugar para verlas con detalle. Pause esta audioguía si lo cree conveniente.
+- **353:** Una vez llegue a la iglesia, centre su atención, si es tan amable, en las columnas de estilo salomónico de la puerta adintelada: ofreceremos más información a lo largo de esta aventura, y este es un lugar para verlas con detalle. Pause esta audioguía si lo cree conveniente.
 - **354:** ¿Ya ha llegado al punto de interés? ¿Todavía no? Esperamos que esta breve historia le amenice el viaje. Cabe destacar que en el año 1496 el Marqués de Rabassa de Perellós adquirió el título de barón de Dos Aguas por una cuantiosa suma, y la baronía fue elevada a marquesado en 1699. Durante tres siglos la familia Rabassa de Perellós ocupó altos cargos en la gobernación política, mientras acumulaban dotes y herencias por medio de enlaces matrimoniales. Este edificio ha sufrido, durante su transición, ostentosas modificaciones como muestra de poder y linaje. Hoy en día alberga el Museo Nacional de Cerámica. Por favor, sitúese frente a la puerta principal de entrada, que queda a la vuelta de la esquina.
 
 ---
@@ -721,7 +721,7 @@
 
 **Párrafos:** 358, 359, 360, 44
 
-- **358:** Sitúese con la fachada principal del palacio a su mano izquierda y continúe hasta el final de la calle. Llegará de nuevo a la famosa calle San Vicente Mártir. El trazado de esta vía se mantiene imperturbable desde el siglo IV después de Cristo. La calle San Vicente Mártir es hoy en día una de las vías más largas de la ciudad. En esta calle, dedicada al Santo Patrón de Valencia, gire a la izquierda y continúe su búsqueda del tesoro hasta el final de la calle.
+- **358:** Sitúese con la fachada principal del palacio a su mano izquierda y continúe hasta el final de la calle. Llegará de nuevo a la famosa calle San Vicente Mártir. El trazado de esta vía se mantiene imperturbable desde el s. IV después de Cristo. La calle San Vicente Mártir es hoy en día una de las vías más largas de la ciudad. En esta calle, dedicada al Santo Patrón de Valencia, gire a la izquierda y continúe su búsqueda del tesoro hasta el final de la calle.
 - **359:** Tome como referencia la Plaza del Ayuntamiento que corresponde al número 27 de su mapa, pero esta vez gire a la derecha.
 - **360:** A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes se funden con el presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda.
 - **44:** En su mapa corresponde al número 32.
@@ -972,7 +972,7 @@
 
 **Párrafos:** 408, 409, 410
 
-- **408:** ¡Tenemos preparada una curiosidad para usted! Valencia está repleta de tesoros arquitectónicos e históricos que vamos desvelando en cada una de nuestras Aventuras.
+- **408:** ¡Tenemos preparada una curiosidad para usted! Valencia está repleta de tesoros arquitectónicos e históricos que vamos desvelando en cada una de nuestras aventuras.
 - **409:** Desde el centro de la plaza se puede ver uno de los edificios más estrechos de Europa. ¿Puede verlo? ¿Se imagina? El primer piso, un comedor; el segundo, la cocina, y así sucesivamente.
 - **410:** ¿Cuánto mide la entrada?
 
@@ -1065,7 +1065,7 @@
 **Párrafos:** 11-C, 427
 
 - **11-C:** Ahora que se encuentra un poco más cerca, puede resolver su siguiente reto.
-- **427:** El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su Aventura cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
+- **427:** El icónico Miguelete se compone de cuatro cuerpos de igual altura. Este importante punto de su aventura cumple la función de campanario y de mirador por ser el edificio más alto de la ciudad histórica. ¿Sabría determinar qué geometría tiene? ¿Hexagonal, octogonal o cuadrangular?
 
 ---
 
@@ -1099,7 +1099,7 @@
 **Párrafos:** 434, 435, 49
 
 - **434:** La construcción de la Catedral tardó 500 años en ser finalizada y, durante ese extenso periodo de tiempo, los estilos arquitectónicos cambiaron; por ello, en la Catedral de Valencia se fusionan varios estilos arquitectónicos. Su cara norte es su fachada más antigua.
-- **435:** Estos estilos se pueden ver con total claridad en sus tres puertas: la barroca, la principal, que es la que tiene frente a usted. En la cara oeste se ubica el portal gótico que verá en el transcurso de esta Aventura y el lado este con su entrada de arte románico que será su próximo objetivo.
+- **435:** Estos estilos se pueden ver con total claridad en sus tres puertas: la barroca, la principal, que es la que tiene frente a usted. En la cara oeste se ubica el portal gótico que verá en el transcurso de esta aventura y el lado este con su entrada de arte románico que será su próximo objetivo.
 - **49:** Siga el trazado de su mapa, que le indica bordear la Catedral con la fachada a su izquierda. Dicho de otro modo, con la puerta barroca de la Catedral enfrente, gire a su derecha y continúe hasta llegar a la puerta románica del templo. En su mapa corresponde al número 40.
 
 ---
@@ -1269,8 +1269,8 @@
 
 **Párrafos:** 346, 143
 
-- **346:** Si viene en horario de visita, le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata, nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa: haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que es el momento, simplemente pulsando play.
-- **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
+- **346:** Si viene en horario de visita, le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: agua de Valencia, un cóctel alcohólico a base de vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una horchata, nuestro zumo de chufa vegano, siempre acompañada de sus queridos fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa: haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su aventura cuando sienta que es el momento, simplemente pulsando play.
+- **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
 
 ---
 
@@ -1439,7 +1439,7 @@
 **Párrafos:** 53, 508, 509
 
 - **53:** ¿Se encuentra usted en la Plaza del Tossal? ¿Sí? ¡Bien! En su mapa corresponde al número 49.
-- **508:** La Calle Caballeros, que acaba usted de dejar, corresponde al eje este-oeste de la ciudad. ¿Lo recuerda? ¡Perfecto! Con esta referencia a su espalda, la calle perpendicular, por lógica, correspondería a un eje norte-sur. Despliegue y observe su mapa, y siga el trazado que proponemos en esta Aventura.
+- **508:** La Calle Caballeros, que acaba usted de dejar, corresponde al eje este-oeste de la ciudad. ¿Lo recuerda? ¡Perfecto! Con esta referencia a su espalda, la calle perpendicular, por lógica, correspondería a un eje norte-sur. Despliegue y observe su mapa, y siga el trazado que proponemos en esta aventura.
 - **509:** ¿Qué dirección toma la senda establecida? ¿Es hacia el norte? ¿Sur? ¿Se dirige al este? ¿O quizá al oeste?
 
 ---
@@ -1510,7 +1510,7 @@
 
 - **521:** ¡Observe su mapa con atención! Su objetivo es la conocida Calle de los Serranos, lugar donde comenzó su aventura. No pause esta audioguía. Sitúese admirando la torre mora y tome la calle de la derecha, para, inmediatamente después, girar a la izquierda y luego a la derecha. El camino parece un poco tortuoso, lo sabemos, pero eso tiene una explicación.
 - **522:** El plano de las ciudades islámicas es muy complejo, casi no hay distinción entre calles principales y secundarias. Su forma de crear el trazado urbano es: primero las casas y luego las calles, al contrario que el sistema romano, en el que se hacían primero las calles y luego las casas. Por tanto, el entramado irregular lo forman las casas que se van ampliando e invadiendo las calles contiguas modificando su trazado, incluso cortando calles y haciendo callejones sin salida.
-- **523:** Una vez en la Calle de los Serranos, diríjase a las torres donde comenzó su Aventura. Durante el camino, observe a su izquierda y preste atención, ya que el edificio es muy discreto y podría pasar desapercibido. El antiguo búnker de Valencia corresponde al número 52 en su mapa.
+- **523:** Una vez en la Calle de los Serranos, diríjase a las torres donde comenzó su aventura. Durante el camino, observe a su izquierda y preste atención, ya que el edificio es muy discreto y podría pasar desapercibido. El antiguo búnker de Valencia corresponde al número 52 en su mapa.
 
 ---
 
@@ -1544,10 +1544,10 @@
 
 **Párrafos:** 69, 530, 531, 532, 396
 
-- **69:** El siguiente objetivo de su Aventura corresponde en su mapa al número 53.
+- **69:** El siguiente objetivo de su aventura corresponde en su mapa al número 53.
 - **530:** El Museo de las Rocas cobija las históricas Rocas del Corpus Christi: son los carros triunfales que representan temas bíblicos que, tirados por caballos, cada año destacan en la procesión. Desde este museo, comienza la procesión de los once carros triunfales fechados entre 1528 y 2001. Las once estructuras de madera, con forma de barco antiguo, transportan grupos escultóricos alegóricos a los santos de la propia religión.
 - **531:** En el interior del edificio, aparte de las magníficas estructuras de madera, también se pueden ver los trajes de la Moma y los Momos antes mencionados, y también el de los Gigantes y Cabezudos que danzan alrededor en la fiesta. Este punto, que adquirió la categoría de museo en 2017, recoge también una recopilación de fotografías del Corpus desde el s. XIX.
-- **532:** La Casa de las Rocas fue construida entre 1435 y 1447 por orden del rey Pedro Cuarto, llamado el Ceremonioso. Por su cercanía al río, ha sufrido numerosas inundaciones procedentes de cada desbordamiento, lo que dio lugar a que la casa se fuese deteriorando constantemente. Afortunadamente, se solucionó tras el desviamiento del río, que dio lugar al hermoso parque que continuaremos observando en esta Aventura. Este antiguo caserón de dos plantas era, además, la vivienda del Capellán de las Rocas, que se encargaba de la custodia de las mismas. Se entra a la casa por una puerta alta adintelada, en cuya parte superior encontramos un frontón triangular. En su interior encontramos un patio interior cubierto por una techumbre de vigas de madera. Tras su restauración en 1980, se añadió en el piso superior una gran balconada que mira al patio interior. Años después, tras la merecidísima reforma museográfica, se incluyeron paneles explicativos, pantallas audiovisuales y la división y denominación de las diferentes salas.
+- **532:** La Casa de las Rocas fue construida entre 1435 y 1447 por orden del rey Pedro Cuarto, llamado el Ceremonioso. Por su cercanía al río, ha sufrido numerosas inundaciones procedentes de cada desbordamiento, lo que dio lugar a que la casa se fuese deteriorando constantemente. Afortunadamente, se solucionó tras el desviamiento del río, que dio lugar al hermoso parque que continuaremos observando en esta aventura. Este antiguo caserón de dos plantas era, además, la vivienda del Capellán de las Rocas, que se encargaba de la custodia de las mismas. Se entra a la casa por una puerta alta adintelada, en cuya parte superior encontramos un frontón triangular. En su interior encontramos un patio interior cubierto por una techumbre de vigas de madera. Tras su restauración en 1980, se añadió en el piso superior una gran balconada que mira al patio interior. Años después, tras la merecidísima reforma museográfica, se incluyeron paneles explicativos, pantallas audiovisuales y la división y denominación de las diferentes salas.
 - **396:** Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este espacio para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 
 ---
@@ -1632,9 +1632,9 @@
 
 **Párrafos:** 551, 73, 552
 
-- **551:** Su Aventura continúa unos metros más adelante. Es una parada curiosa, porque este es realmente un tesoro cultural valenciano. Siga el trazado de la calle. Al llegar al final, a su mano izquierda, se encuentra la famosa Casa de los Gatos.
+- **551:** Su aventura continúa unos metros más adelante. Es una parada curiosa, porque este es realmente un tesoro cultural valenciano. Siga el trazado de la calle. Al llegar al final, a su mano izquierda, se encuentra la famosa Casa de los Gatos.
 - **73:** En su mapa corresponde al número 56.
-- **552:** En la fachada resalta una recreación típica de casa valenciana que sirve de entrada para el refugio que cobija a los gatos del barrio. Antiguamente, los felinos mantenían la ciudad limpia de ratas que son portadoras de diversas enfermedades. Hoy en día, en Valencia existen colonias felinas repartidas por toda la ciudad. Durante el transcurso de esta Aventura pasará por algunas, pero por el respeto, el bienestar y el descanso de los animales, mencionaremos solamente esta.
+- **552:** En la fachada resalta una recreación típica de casa valenciana que sirve de entrada para el refugio que cobija a los gatos del barrio. Antiguamente, los felinos mantenían la ciudad limpia de ratas que son portadoras de diversas enfermedades. Hoy en día, en Valencia existen colonias felinas repartidas por toda la ciudad. Durante el transcurso de esta aventura pasará por algunas, pero por el respeto, el bienestar y el descanso de los animales, mencionaremos solamente esta.
 
 ---
 
@@ -1688,7 +1688,7 @@
 **Párrafos:** 561, 74
 
 - **561:** Observe el recorrido de su mapa. Al final de la calle en la que se encuentra, tome la primera a la izquierda e inmediatamente la primera a la derecha. A partir de ese momento, le recomienda hacer uso de su vehículo de movilidad personal respetando en todo momento la señalización vial.
-- **74:** Su próximo punto de interés en esta Aventura corresponde al número 57 en su mapa.
+- **74:** Su próximo punto de interés en esta aventura corresponde al número 57 en su mapa.
 
 ---
 
@@ -1698,7 +1698,7 @@
 
 **Párrafos:** 562
 
-- **562:** Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad, ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta Aventura, mencionábamos que en Valencia todavía pueden verse dos de las torres que defendían los accesos a la ciudad. La primera es el punto de partida de su aventura. La segunda se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
+- **562:** Observe el trazado de la calle en la que se encuentra y trate de imaginar la ciudad fortificada... Los muros se extendían a la izquierda y a la derecha de cada torre defensiva. El muro se inició en 1356 y tiene unos 4 kilómetros de perímetro. En el s. XIX, debido a la expansión de la ciudad, la muralla tuvo que ser derribada para mejorar su salubridad, ya que asfixiaba a la población e impedía construir los nuevos y necesarios ensanches. Concretamente, el derribo se llevó a cabo un 20 de febrero de 1865. A pesar de los años, su trazado es hoy perceptible. En la introducción de esta aventura, mencionábamos que en Valencia todavía pueden verse dos de las torres que defendían los accesos a la ciudad. La primera es el punto de partida de su aventura. La segunda se ubica siguiendo el trazado de la antigua muralla en dirección opuesta.
 
 ---
 
@@ -1796,8 +1796,8 @@
 
 **Párrafos:** 576, 77
 
-- **576:** Esta Aventura le lleva de vuelta al s. XV, tiempos en los cuales Valencia destacó una vez más. En 1409 se creó una institución en la que poder tratar a enfermos psíquicos: el recinto de la actual Biblioteca Pública, su próximo objetivo, fue el primer hospital psiquiátrico de Europa.
-- **77:** Con las Torres de Quart a su espalda, cruce la avenida y tome la vía acondicionada que sale a su izquierda, hasta el siguiente punto de interés en esta Aventura. Pasadas varias calles, verá a su mano izquierda una zona ajardinada, que en su mapa está indicada con el número 62. ¡Recuerde respetar la normativa vial! Este carril acondicionado para vehículos de movilidad personal recorre el trazado de la antigua muralla de Valencia.
+- **576:** Esta aventura le lleva de vuelta al s. XV, tiempos en los cuales Valencia destacó una vez más. En 1409 se creó una institución en la que poder tratar a enfermos psíquicos: el recinto de la actual Biblioteca Pública, su próximo objetivo, fue el primer hospital psiquiátrico de Europa.
+- **77:** Con las Torres de Quart a su espalda, cruce la avenida y tome la vía acondicionada que sale a su izquierda, hasta el siguiente punto de interés en esta aventura. Pasadas varias calles, verá a su mano izquierda una zona ajardinada, que en su mapa está indicada con el número 62. ¡Recuerde respetar la normativa vial! Este carril acondicionado para vehículos de movilidad personal recorre el trazado de la antigua muralla de Valencia.
 
 ---
 
@@ -1807,7 +1807,7 @@
 
 **Párrafos:** 578, 579
 
-- **578:** Su Aventura le conduce, de nuevo, a la Valencia antigua. Acaba usted de pasar por debajo del desaparecido Portal de Torrent, conocido popularmente como Puerta de los Inocentes. Durante esta Aventura, recorrerá la famosa Calle del Hospital, que está frente a usted en este momento. No pause esta audioguía y observe a su derecha mientras recorre la calle.
+- **578:** Su aventura le conduce, de nuevo, a la Valencia antigua. Acaba usted de pasar por debajo del desaparecido Portal de Torrent, conocido popularmente como Puerta de los Inocentes. Durante esta aventura, recorrerá la famosa Calle del Hospital, que está frente a usted en este momento. No pause esta audioguía y observe a su derecha mientras recorre la calle.
 - **579:** En la Calle del Hospital, una discreta fuente nos da la bienvenida. ¿Qué forma tiene la fuente? ¿Es una concha? ¿Quizá un pez? ¿O tal vez una persona?
 
 ---
@@ -1897,7 +1897,7 @@
 
 **Párrafos:** 76-B
 
-- **76-B:** Su Aventura le lleva de regreso a las famosas Torres de Quart. En su mapa corresponden al número 61. Para ello, tome la misma senda diseñada para vehículos de movilidad personal y regrese siguiendo el trazado de la muralla hasta la puerta de acceso a la antigua ciudad.
+- **76-B:** Su aventura le lleva de regreso a las famosas Torres de Quart. En su mapa corresponden al número 61. Para ello, tome la misma senda diseñada para vehículos de movilidad personal y regrese siguiendo el trazado de la muralla hasta la puerta de acceso a la antigua ciudad.
 
 ---
 
@@ -1917,7 +1917,7 @@
 
 **Párrafos:** 595
 
-- **595:** Despliegue y observe su mapa. Con la entrada de Valencia a sus espaldas, al otro lado de la avenida, se abre el antiguo camino que conducía a las torres. Cuando haya cruzado la avenida, tome la segunda calle a su derecha. Esta Aventura le lleva a descubrir uno de los tesoros botánicos de la ciudad. La entrada se ubica a la vuelta de la esquina. ¡Recuerde: es la segunda calle a la derecha! En su mapa corresponde al número 64.
+- **595:** Despliegue y observe su mapa. Con la entrada de Valencia a sus espaldas, al otro lado de la avenida, se abre el antiguo camino que conducía a las torres. Cuando haya cruzado la avenida, tome la segunda calle a su derecha. Esta aventura le lleva a descubrir uno de los tesoros botánicos de la ciudad. La entrada se ubica a la vuelta de la esquina. ¡Recuerde: es la segunda calle a la derecha! En su mapa corresponde al número 64.
 
 ---
 
@@ -1927,7 +1927,7 @@
 
 **Párrafos:** 596
 
-- **596:** El actual Jardín Botánico se origina no muy lejos de aquí en un antiguo huerto de plantas medicinales donde se impartía la enseñanza de la botánica. Fundado en 1567, el Jardín Botánico de la Universidad de Valencia es uno de los más antiguos de Europa. Siglos más tarde, con el apoyo de diversas entidades, la Universidad de Valencia compró el terreno en el que se sitúa el centro de enseñanza. Cabe destacar que el propio Jardín Botánico es regado por la acequia de Rovella, que proporciona al subsuelo los nutrientes necesarios para la vida que alberga en su interior. Afortunadamente, el catedrático de Medicina José Pizcueta mejoró las instalaciones durante los casi 40 años que estuvo a cargo de su supervisión. Con el objetivo de realizar experimentos de climatización, se construyeron varias instalaciones, como un invernadero de madera, una zona sombreada para proteger las plantas del sol o incluso varios invernaderos con diferentes temperaturas y humedades que favorecieron el crecimiento de especies importadas de todos los continentes. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. En su interior se pueden ver más de 3.000 especies vegetales diferentes, algunas de las cuales son las más antiguas de Europa, conviviendo en un microclima fresco en pleno corazón de Valencia. Su Aventura continúa desde la entrada del Jardín Botánico.
+- **596:** El actual Jardín Botánico se origina no muy lejos de aquí en un antiguo huerto de plantas medicinales donde se impartía la enseñanza de la botánica. Fundado en 1567, el Jardín Botánico de la Universidad de Valencia es uno de los más antiguos de Europa. Siglos más tarde, con el apoyo de diversas entidades, la Universidad de Valencia compró el terreno en el que se sitúa el centro de enseñanza. Cabe destacar que el propio Jardín Botánico es regado por la acequia de Rovella, que proporciona al subsuelo los nutrientes necesarios para la vida que alberga en su interior. Afortunadamente, el catedrático de Medicina José Pizcueta mejoró las instalaciones durante los casi 40 años que estuvo a cargo de su supervisión. Con el objetivo de realizar experimentos de climatización, se construyeron varias instalaciones, como un invernadero de madera, una zona sombreada para proteger las plantas del sol o incluso varios invernaderos con diferentes temperaturas y humedades que favorecieron el crecimiento de especies importadas de todos los continentes. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. En su interior se pueden ver más de 3.000 especies vegetales diferentes, algunas de las cuales son las más antiguas de Europa, conviviendo en un microclima fresco en pleno corazón de Valencia. Su aventura continúa desde la entrada del Jardín Botánico.
 
 ---
 
@@ -1979,7 +1979,7 @@
 
 **Párrafos:** 604
 
-- **604:** Su mapa del tesoro le incita a continuar el trayecto del río a su propio ritmo. En el transcurso pasará por debajo del Puente de Campanar, indicado con el número 67. Un puente funcional que, aunque tiene sus inicios en 1937, fue reconstruido en hormigón en 1958 tras la gran riada del Turia. Su próximo objetivo en esta Aventura es una plataforma elevada que le brindará unas vistas magníficas del espacio en el que se encuentra. En su mapa corresponde al número 68.
+- **604:** Su mapa del tesoro le incita a continuar el trayecto del río a su propio ritmo. En el transcurso pasará por debajo del Puente de Campanar, indicado con el número 67. Un puente funcional que, aunque tiene sus inicios en 1937, fue reconstruido en hormigón en 1958 tras la gran riada del Turia. Su próximo objetivo en esta aventura es una plataforma elevada que le brindará unas vistas magníficas del espacio en el que se encuentra. En su mapa corresponde al número 68.
 
 ---
 
@@ -2025,7 +2025,7 @@
 
 **Párrafos:** 611, 79
 
-- **611:** En esta Aventura, su próximo objetivo mezcla elementos arquitectónicos históricos con arquitectura actual y como siempre, el deporte está presente. Diríjase, si es tan amable, al siguiente puente.
+- **611:** En esta aventura, su próximo objetivo mezcla elementos arquitectónicos históricos con arquitectura actual y como siempre, el deporte está presente. Diríjase, si es tan amable, al siguiente puente.
 - **79:** En su mapa corresponde al número 69.
 
 ---
@@ -2085,7 +2085,7 @@
 
 - **620:** El Morró, número 71 en su mapa, es un punto magnífico en el que se ve el Parque de Cabecera completo, y el famoso Bioparc, que corresponde al número 73 en su mapa.
 - **621:** Este último se divide en zonas bien diferenciadas: a la derecha se encuentra el acceso al parque zoológico. En ese punto se ubican las taquillas para adquirir las entradas.
-- **622:** ¿Puede ver el puente que cruza encima del lago? Ese es el acceso al recinto de las exhibiciones, que queda a su izquierda. Tome asiento y prepárese para disfrutar, porque desde este punto elevado en el que se encuentra en este momento comentaremos varios puntos de su Aventura.
+- **622:** ¿Puede ver el puente que cruza encima del lago? Ese es el acceso al recinto de las exhibiciones, que queda a su izquierda. Tome asiento y prepárese para disfrutar, porque desde este punto elevado en el que se encuentra en este momento comentaremos varios puntos de su aventura.
 
 ---
 
@@ -2119,8 +2119,8 @@
 
 **Párrafos:** 627, 628
 
-- **627:** Bioparc es el nuevo zoológico valenciano que sustituye a su predecesor desde 2008. El antiguo zoo de Valencia, que cerró en 2007, fue fundado en 1965 y estaba ubicado en los famosos Jardines del Real que verá en detalle más adelante en esta Aventura. Al contrario que en el antiguo zoo, en el cual los animales estaban hacinados, Bioparc da la sensación de adentrarse en el hábitat del animal gracias a que su diseño oculta las barreras entre el público y los animales creando un efecto de zooinmersión. Este espacio de 100.000 metros cuadrados recrea la fauna africana y hospeda a más de 800 animales de diversas especies del continente africano, recreando el hábitat de cada animal. Bioparc se divide en cuatro áreas bióticas: sabana seca y sabana húmeda, Madagascar y los bosques de África ecuatorial.
-- **628:** Este innovador proyecto de zooinmersión tiene como objetivo fomentar el cambio en nuestra conducta; amamos a los animales y queremos que ese cambio nos motive a vivir en armonía con el planeta. De ahí su lema: conmover para conservar. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo de este parque de inspiración milenaria. Su Aventura continúa detrás de los majestuosos edificios de su izquierda. El Museo de Historia de Valencia es probablemente uno de los mejores lugares para continuar aprendiendo sobre esta cultura mediterránea en la que se encuentra hoy.
+- **627:** Bioparc es el nuevo zoológico valenciano que sustituye a su predecesor desde 2008. El antiguo zoo de Valencia, que cerró en 2007, fue fundado en 1965 y estaba ubicado en los famosos Jardines del Real que verá en detalle más adelante en esta aventura. Al contrario que en el antiguo zoo, en el cual los animales estaban hacinados, Bioparc da la sensación de adentrarse en el hábitat del animal gracias a que su diseño oculta las barreras entre el público y los animales creando un efecto de zooinmersión. Este espacio de 100.000 metros cuadrados recrea la fauna africana y hospeda a más de 800 animales de diversas especies del continente africano, recreando el hábitat de cada animal. Bioparc se divide en cuatro áreas bióticas: sabana seca y sabana húmeda, Madagascar y los bosques de África ecuatorial.
+- **628:** Este innovador proyecto de zooinmersión tiene como objetivo fomentar el cambio en nuestra conducta; amamos a los animales y queremos que ese cambio nos motive a vivir en armonía con el planeta. De ahí su lema: conmover para conservar. Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo de este parque de inspiración milenaria. Su aventura continúa detrás de los majestuosos edificios de su izquierda. El Museo de Historia de Valencia es probablemente uno de los mejores lugares para continuar aprendiendo sobre esta cultura mediterránea en la que se encuentra hoy.
 
 ---
 
@@ -2130,7 +2130,7 @@
 
 **Párrafos:** 708, 715
 
-- **708:** En el transcurso de su Aventura podrá terminar de descubrir el majestuoso Parque de Cabecera, pasando por el antiguo Molí del Sol. Recuerde que antiguamente los molinos eran edificios indispensables para moler el grano y con ello producir la harina necesaria para poder elaborar, entre otros, repostería y panadería.
+- **708:** En el transcurso de su aventura podrá terminar de descubrir el majestuoso Parque de Cabecera, pasando por el antiguo Molí del Sol. Recuerde que antiguamente los molinos eran edificios indispensables para moler el grano y con ello producir la harina necesaria para poder elaborar, entre otros, repostería y panadería.
 - **715:** En su mapa corresponde al número 72.
 
 ---
@@ -2197,7 +2197,7 @@
 
 **Párrafos:** 636, 91
 
-- **636:** Despliegue y observe su mapa. Su Aventura continúa por el sendero ajardinado hasta el acceso que asciende de nuevo a la ciudad. Una vez arriba, su siguiente reto se ubica en la estatua que da nombre al puente. El Puente de San José es el segundo puente desde su posición. Si es tan amable, sitúese frente a la estatua que se ubica en el centro del puente.
+- **636:** Despliegue y observe su mapa. Su aventura continúa por el sendero ajardinado hasta el acceso que asciende de nuevo a la ciudad. Una vez arriba, su siguiente reto se ubica en la estatua que da nombre al puente. El Puente de San José es el segundo puente desde su posición. Si es tan amable, sitúese frente a la estatua que se ubica en el centro del puente.
 - **91:** En su mapa corresponde al número 75.
 
 ---
@@ -2221,7 +2221,7 @@
 
 **Párrafos:** 639
 
-- **639:** Retome la senda acondicionada que le lleva de vuelta a las Torres de Serranos. En su mapa corresponde al número 1. Recuerde que no tiene que bajar de nuevo al jardín, su Aventura continúa en terreno urbano. Proceda con precaución a partir de este punto, ya que se trata de un trazado urbano y se debe respetar la normativa vial. Mire las indicaciones que ofrece su mapa del tesoro y continúe por el carril bici para adentrarse en pleno centro histórico en busca de pistas adicionales.
+- **639:** Retome la senda acondicionada que le lleva de vuelta a las Torres de Serranos. En su mapa corresponde al número 1. Recuerde que no tiene que bajar de nuevo al jardín, su aventura continúa en terreno urbano. Proceda con precaución a partir de este punto, ya que se trata de un trazado urbano y se debe respetar la normativa vial. Mire las indicaciones que ofrece su mapa del tesoro y continúe por el carril bici para adentrarse en pleno centro histórico en busca de pistas adicionales.
 
 ---
 
@@ -2290,7 +2290,7 @@
 
 **Párrafos:** 649
 
-- **649:** Esta Aventura le anima a adentrarse en estos jardines, que a partir de 1912 se convirtieron en parque municipal para recreación de quien quiera visitarlos. Dado que es una zona bastante amplia, por comodidad, la hemos numerado individualmente empezando desde la puerta de entrada a los jardines, que corresponde en su mapa al número 1. Desde la entrada se puede admirar la vegetación que destaca por la variedad de su arbolado con ejemplares de gran porte y edad. En el Paseo de las Palmeras predominan las palmeras canarias, washingtonias, así como palmeras datileras. En su mapa corresponde al número 1. No pause esta audioguía y adéntrese en los antiguos jardines del Real.
+- **649:** Esta aventura le anima a adentrarse en estos jardines, que a partir de 1912 se convirtieron en parque municipal para recreación de quien quiera visitarlos. Dado que es una zona bastante amplia, por comodidad, la hemos numerado individualmente empezando desde la puerta de entrada a los jardines, que corresponde en su mapa al número 1. Desde la entrada se puede admirar la vegetación que destaca por la variedad de su arbolado con ejemplares de gran porte y edad. En el Paseo de las Palmeras predominan las palmeras canarias, washingtonias, así como palmeras datileras. En su mapa corresponde al número 1. No pause esta audioguía y adéntrese en los antiguos jardines del Real.
 
 ---
 
@@ -2311,7 +2311,7 @@
 
 **Párrafos:** viv3
 
-- **viv3:** Un poco más adelante, a mano izquierda en el paseo, podemos observar la casa del jardinero mayor, que corresponde al número 4 en su mapa. Hoy en día cumple la función de oficinas de los jardines. Continúe hasta el final del Paseo de las Palmeras y encontrará un divertido circuito urbano en el que los más pequeños aprenden, mientras juegan, a interpretar las señales viales. En su mapa corresponde al número 5. le incita a pulsar pausa y recorrer este circuito a su propio ritmo. Este es un lugar perfecto para obtener unas fotos de su Aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
+- **viv3:** Un poco más adelante, a mano izquierda en el paseo, podemos observar la casa del jardinero mayor, que corresponde al número 4 en su mapa. Hoy en día cumple la función de oficinas de los jardines. Continúe hasta el final del Paseo de las Palmeras y encontrará un divertido circuito urbano en el que los más pequeños aprenden, mientras juegan, a interpretar las señales viales. En su mapa corresponde al número 5. le incita a pulsar pausa y recorrer este circuito a su propio ritmo. Este es un lugar perfecto para obtener unas fotos de su aventura. Podrá retomarla desde este mismo punto una vez lo crea conveniente.
 
 ---
 
@@ -2441,7 +2441,7 @@
 
 - **654:** Cruce el puente y observará una plaza que se abre delante de usted. Ubicada en el Barrio de la Xerea, uno de los más antiguos de la ciudad, la Plaza de Tetuán engloba varios edificios importantes que son dignos de mención.
 - **655:** Su objetivo es el pequeño jardín que se encuentra en el lado opuesto de la plaza. En su mapa corresponde al número 79. No pause esta audioguía y diríjase a su siguiente punto de interés.
-- **656:** En el transcurso hacia su próximo objetivo verá a su izquierda el antiguo Convento de Santo Domingo, un edificio de estilos gótico y barroco, que se remonta a la fundación de la ciudad, ya que fue el propio rey Jaime primero quien colocó la primera piedra en 1239 y en el que hoy en día descansan los restos de varios personajes ilustres de la ciudad. Enfrente, a la derecha, se alza un edificio monumental realizado en piedra blanca que verá con más detalle en el transcurso de esta Aventura.
+- **656:** En el transcurso hacia su próximo objetivo verá a su izquierda el antiguo Convento de Santo Domingo, un edificio de estilos gótico y barroco, que se remonta a la fundación de la ciudad, ya que fue el propio rey Jaime primero quien colocó la primera piedra en 1239 y en el que hoy en día descansan los restos de varios personajes ilustres de la ciudad. Enfrente, a la derecha, se alza un edificio monumental realizado en piedra blanca que verá con más detalle en el transcurso de esta aventura.
 
 ---
 
@@ -2504,7 +2504,7 @@
 
 **Párrafos:** 663
 
-- **663:** El edificio anexo, que se caracteriza por su color blanco, puede verse en su totalidad continuando su fachada hasta la vuelta de la esquina. Diríjase a ese punto para continuar con su Aventura.
+- **663:** El edificio anexo, que se caracteriza por su color blanco, puede verse en su totalidad continuando su fachada hasta la vuelta de la esquina. Diríjase a ese punto para continuar con su aventura.
 
 ---
 
@@ -2618,7 +2618,7 @@
 
 **Párrafos:** 675
 
-- **675:** A la izquierda del Museo, una entrada discreta da paso a un punto de interés en esta Aventura. En su mapa corresponde al número 86. En este lugar se encontraba una de las cárceles donde fue encerrado San Vicente Mártir en el s. IV d. C., quien murió sin renunciar a su fe tras ser torturado por los romanos en el año 304. El interior alberga una capilla funeraria en excepcional estado de conservación de época visigoda; hablamos de los s. VI y VII d. C. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a estos tesoros históricos para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
+- **675:** A la izquierda del Museo, una entrada discreta da paso a un punto de interés en esta aventura. En su mapa corresponde al número 86. En este lugar se encontraba una de las cárceles donde fue encerrado San Vicente Mártir en el s. IV d. C., quien murió sin renunciar a su fe tras ser torturado por los romanos en el año 304. El interior alberga una capilla funeraria en excepcional estado de conservación de época visigoda; hablamos de los s. VI y VII d. C. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a estos tesoros históricos para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 
 ---
 
@@ -2660,7 +2660,7 @@
 
 **Párrafos:** 682, 462, 684, 683
 
-- **682:** Aproximadamente en la mitad de la longitud de la vía, a la izquierda, se alza la Iglesia de San Lorenzo, número 88 en su mapa. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238, igual que los de la Iglesia de Santa Catalina, mencionada en esta Aventura. Recuerde que, tras la reconquista y posterior cambio de religión de la ciudad, Jaime primero estructuró el espacio urbano.
+- **682:** Aproximadamente en la mitad de la longitud de la vía, a la izquierda, se alza la Iglesia de San Lorenzo, número 88 en su mapa. Los orígenes de la Iglesia de San Lorenzo se remontan a la propia reconquista de Valencia en 1238, igual que los de la Iglesia de Santa Catalina, mencionada en esta aventura. Recuerde que, tras la reconquista y posterior cambio de religión de la ciudad, Jaime primero estructuró el espacio urbano.
 - **462:** Para ello, concedió la propiedad de todas las mezquitas y cementerios musulmanes al arzobispado que, a su vez, cristianizó estos templos renombrándolos como parroquias dedicadas a santas y santos de la nueva religión que se instauraría en estas tierras. En 1245, la Iglesia de San Lorenzo se eligió como una de las diez parroquias fundacionales de la ciudad. El templo que podemos ver hoy data de 1684, aunque el campanario se construyó años después, en 1747. Desafortunadamente, el terremoto de 1822 lo desplazó de su eje original. ¿Puede verlo? El habitáculo superior aloja dos campanas: Santa Anna, fabricada en 1718, y Domingo, de 1742. Remata el campanario un cupulino con una llamativa veleta donde podemos ver la imagen de San Lorenzo.
 - **684:** Observe en la esquina superior un pequeño balcón-mirador cubierto por cúpula, que permite la vista a ambos lados de las calles donde se sitúan las portadas de la iglesia. Curioso, ¿verdad?
 - **683:** ¿Qué porta San Lorenzo en la mano? ¿Una paloma, una cuchara o quizá es una parrilla?
@@ -2697,4 +2697,4 @@
 - **475:** Recuerde que, si se encuentra en horas de visita, le recomienda subir a este tesoro arquitectónico para conocer mejor la historia de la ciudad y sus costumbres.
 - **503:** ¿Ya está de vuelta donde empezó? ¡Enhorabuena! ¡Prueba superada! Esperamos de todo corazón que haya disfrutado de esta aventura tanto como nosotros disfrutamos al diseñarla para usted. Como habrá podido comprobar, la voz ha sido generada con inteligencia artificial para dar vida a cada relato y ofrecerle una experiencia envolvente. Sin embargo, el alma y el guion de las audioguías de la saga en busca del tesoro son fruto de la participación valenciana, reflejando su pasión, su esencia y su autenticidad en cada historia. Nos complace añadir que esta fusión de tradición y tecnología ha sido pensada para brindarle una experiencia dinámica y cercana que esperamos haya sido de su agrado.
 - **507:** Nos despedimos, no sin antes recordarle que disponemos de más búsquedas del tesoro para continuar jugando y descubriendo Valencia. Al finalizar su aventura, le recomienda aliviar la capacidad de almacenamiento y optimizar el rendimiento de su dispositivo eliminando los posibles archivos descargados. De esta manera, también contribuimos a promover una gestión responsable de los recursos digitales. Gracias.
-- **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta Aventura, y le esperamos pronto para más diversión!
+- **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta aventura, y le esperamos pronto para más diversión!

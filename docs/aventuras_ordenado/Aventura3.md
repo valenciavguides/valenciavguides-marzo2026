@@ -13,7 +13,7 @@
 **Párrafos:** 223, 226, 228
 
 - **223:** ¿Ya se encuentra en la Calle de los Serranos visualizando las torres? ¡Perfecto, empecemos! Imponentes como ellas solas, estas torres de finales del s. XIV son de estilo gótico valenciano. Este monumento de arquitectura militar realizado en bloques de sillería fue una de las doce puertas que custodiaban la antigua muralla cristiana de la ciudad de Valencia. Hoy en día solo quedan dos. Aunque su uso principal era militar y defensivo, generalmente se utilizaban también para ceremonias y entradas oficiales de reyes y embajadores. A estas torres, hoy en día visitables, se las consideraba (y aún se las considera) la entrada principal de la ciudad.
-- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de Aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
+- **226:** Como comentábamos en la introducción: en busca del tesoro es una serie de aventuras audioguiadas con recorridos y distancias diferentes que puede hacer a su propio ritmo. también le propone retos para resolver. En ellos le incitaremos a fijarse en ciertos detalles de los monumentos que podrían pasar desapercibidos. Aquí va el primero de sus retos; este es facilito.
 - **228:** ¿Sabría decirme cómo se llaman estas torres?
 
 ---
@@ -427,8 +427,8 @@
 
 **Párrafos:** 291, 707
 
-- **291:** l’Hemisfèric fue el primer edificio que abrió sus puertas al público en la Ciudad de las Artes y de las Ciencias. Inaugurado en 1998 y con capacidad para 300 personas, este espacio se dedica al cine IMAX en tres dimensiones. Arquitectónicamente hablando, el monumento destaca por la originalidad de sus compuertas que, gracias a un mecanismo especial, se abren y se cierran como si de un ojo real se tratase. le incita a presionar pausa y a disfrutar a su gusto de este complejo futurístico con líneas innovadoras en un entorno de inspiración milenaria. Queda en nuestra mano aportar ciertos detalles que enriquecen nuestra visión de la Ciudad de las Artes y de las Ciencias. Note que la decoración del complejo es un mosaico de cerámica valenciana, legado árabe durante su periodo de colonización; de nuevo volvemos a la cultura árabe cuando admiramos los enormes espacios repletos de agua que magnifican y engrandecen los monumentos que rodean. Una vez decida continuar, simplemente pulse el botón correspondiente y continúe en busca del tesoro. El entorno de la Ciudad de las Artes y de las Ciencias es perfecto para gozar del sol de Valencia y disfrutar de una Horchata tradicional valenciana.
-- **707:** ¿De qué está hecha la Horchata? ¿De chufa, de arroz o de cebada?
+- **291:** l’Hemisfèric fue el primer edificio que abrió sus puertas al público en la Ciudad de las Artes y de las Ciencias. Inaugurado en 1998 y con capacidad para 300 personas, este espacio se dedica al cine IMAX en tres dimensiones. Arquitectónicamente hablando, el monumento destaca por la originalidad de sus compuertas que, gracias a un mecanismo especial, se abren y se cierran como si de un ojo real se tratase. le incita a presionar pausa y a disfrutar a su gusto de este complejo futurístico con líneas innovadoras en un entorno de inspiración milenaria. Queda en nuestra mano aportar ciertos detalles que enriquecen nuestra visión de la Ciudad de las Artes y de las Ciencias. Note que la decoración del complejo es un mosaico de cerámica valenciana, legado árabe durante su periodo de colonización; de nuevo volvemos a la cultura árabe cuando admiramos los enormes espacios repletos de agua que magnifican y engrandecen los monumentos que rodean. Una vez decida continuar, simplemente pulse el botón correspondiente y continúe en busca del tesoro. El entorno de la Ciudad de las Artes y de las Ciencias es perfecto para gozar del sol de Valencia y disfrutar de una horchata tradicional valenciana.
+- **707:** ¿De qué está hecha la horchata? ¿De chufa, de arroz o de cebada?
 
 ---
 
@@ -460,7 +460,7 @@
 
 **Párrafos:** 296-C, 297, 14-B, 298, 299, 245-B, 37
 
-- **296-C:** ¡Enhorabuena! Ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce… ¡¡Pero esta Aventura no acaba aquí!! Como podrá comprobar, el mapa del tesoro le lleva de nuevo a la urbe. ¿Vamos a ello?
+- **296-C:** ¡Enhorabuena! Ha recogido todas las pistas y resuelto los acertijos que le proponía el viejo cauce… ¡¡Pero esta aventura no acaba aquí!! Como podrá comprobar, el mapa del tesoro le lleva de nuevo a la urbe. ¿Vamos a ello?
 - **297:** Diríjase al siguiente puente, el Puente de las Flores, inaugurado en 2002 y adornado con 27.500 flores multicolores que varían según la época del año. Por la parte derecha del jardín, un acceso le permite subir y cruzar esta obra de Santiago Calatrava.
 - **14-B:** En su mapa corresponde con el número 10.
 - **298:** El puente desemboca en una estructura cilíndrica realizada en ladrillo, mucho más antigua que el puente. Esta estructura era utilizada principalmente para llenar de agua las cisternas de los camiones que se encargaban de la limpieza de las calles.
@@ -534,7 +534,7 @@
 
 **Párrafos:** 663
 
-- **663:** El edificio anexo, que se caracteriza por su color blanco, puede verse en su totalidad continuando su fachada hasta la vuelta de la esquina. Diríjase a ese punto para continuar con su Aventura.
+- **663:** El edificio anexo, que se caracteriza por su color blanco, puede verse en su totalidad continuando su fachada hasta la vuelta de la esquina. Diríjase a ese punto para continuar con su aventura.
 
 ---
 
@@ -805,4 +805,4 @@
 - **475:** Recuerde que, si se encuentra en horas de visita, le recomienda subir a este tesoro arquitectónico para conocer mejor la historia de la ciudad y sus costumbres.
 - **503:** ¿Ya está de vuelta donde empezó? ¡Enhorabuena! ¡Prueba superada! Esperamos de todo corazón que haya disfrutado de esta aventura tanto como nosotros disfrutamos al diseñarla para usted. Como habrá podido comprobar, la voz ha sido generada con inteligencia artificial para dar vida a cada relato y ofrecerle una experiencia envolvente. Sin embargo, el alma y el guion de las audioguías de la saga en busca del tesoro son fruto de la participación valenciana, reflejando su pasión, su esencia y su autenticidad en cada historia. Nos complace añadir que esta fusión de tradición y tecnología ha sido pensada para brindarle una experiencia dinámica y cercana que esperamos haya sido de su agrado.
 - **507:** Nos despedimos, no sin antes recordarle que disponemos de más búsquedas del tesoro para continuar jugando y descubriendo Valencia. Al finalizar su aventura, le recomienda aliviar la capacidad de almacenamiento y optimizar el rendimiento de su dispositivo eliminando los posibles archivos descargados. De esta manera, también contribuimos a promover una gestión responsable de los recursos digitales. Gracias.
-- **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta Aventura, y le esperamos pronto para más diversión!
+- **526:** El reciclaje es una práctica esencial y debemos extender su relevancia al terreno virtual. Al adoptar este enfoque inteligente, podemos contribuir a una gestión sostenible de los activos en la nube, allanando el camino hacia una huella digital más ligera y sostenible. ¡Desde le damos las gracias por haber adquirido esta aventura, y le esperamos pronto para más diversión!
