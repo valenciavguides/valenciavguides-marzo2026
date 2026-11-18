@@ -499,8 +499,8 @@
 
 **Párrafos:** 388, 392, 333
 
-- **388:** Observe el mapa con cautela. Desde su perspectiva, le lleva a rodear la Lonja a la vuelta de la esquina. El Patio de los Naranjos, que da paso a una escalera de piedra descubierta que conduce al piso principal del Pabellón del Consulado, amplio local donde antaño celebraban sus sesiones los jueces o cónsules de comercio y articula las tres zonas del edificio.
-- **392:** Más adelante, siguiendo el edificio encontrará la puerta de acceso al monumento. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres. Puede retomar su aventura una vez lo crea conveniente.
+- **388:** Observe el mapa con cautela. Desde su perspectiva, le lleva a rodear la Lonja a la vuelta de la esquina. El Patio de los Naranjos da paso a una escalera de piedra descubierta que conduce al piso principal del Pabellón del Consulado, amplio local donde antaño celebraban sus sesiones los jueces o cónsules de comercio, y articula las tres zonas del edificio.
+- **392:** Más adelante, siguiendo el edificio, encontrará la puerta de acceso al monumento. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres. Puede retomar su aventura una vez lo crea conveniente.
 - **333:** ¡Bravo, ya casi ha finalizado su aventura!
 
 ---
@@ -512,7 +512,7 @@
 **Párrafos:** 197, 397, 27-B
 
 - **197:** Sitúese con la puerta de acceso a la Lonja frente a usted.
-- **397:** Desde su nueva perspectiva, con la puerta del monumento de frente, gire a su izquierda y podrá ver una plaza diáfana. Acérquese, si es tan amable a la plaza diáfana que tiene a su izquierda.
+- **397:** Desde su nueva perspectiva, con la puerta del monumento de frente, gire a su izquierda y podrá ver una plaza diáfana. Acérquese, si es tan amable, a la plaza diáfana que tiene a su izquierda.
 - **27-B:** En su mapa corresponde al número 18.
 
 ---
@@ -523,7 +523,7 @@
 
 **Párrafos:** 398
 
-- **398:** Este es el lugar donde se encontraba originariamente la Lonja de Valencia. Existen datos de su existencia desde 1344. En la antigua Lonja se comerciaba con aceite y especias y se mantuvo en pie hasta el s. XIX. Pero debido a la creciente inmigración, los comerciantes del s. XV se vieron obligados a construir un edificio más grande en el cual poder albergar una mayor capacidad para el inesperado aumento de actividad comercial que se produjo en la ciudad durante su siglo de oro.
+- **398:** Este es el lugar donde se encontraba originariamente la Lonja de Valencia. Existen datos de su existencia desde 1344. En la antigua Lonja se comerciaba con aceite y especias y se mantuvo en pie hasta el s. XIX. Pero debido a la creciente inmigración, los comerciantes del s. XV se vieron obligados a construir un edificio más grande en el cual poder albergar una mayor capacidad para el inesperado aumento de actividad comercial que se produjo en la ciudad durante su Siglo de Oro.
 
 ---
 

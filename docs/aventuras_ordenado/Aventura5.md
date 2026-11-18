@@ -557,10 +557,10 @@
 **Párrafos:** 375, 376, 377, 378, 379
 
 - **375:** Le proponemos, desde este punto, hacer juntos una visita en el tiempo a la Lonja de Valencia a través de sus esculturas. Esta actividad consiste en percatarse de la expresividad y originalidad de sus pórticos y gárgolas talladas por los picapedreros del s. XV:
-- **376:** La imagen de unos ángeles sosteniendo un escudo, en uno de los ángulos exteriores del monumento, señal heráldica y celestial muy lejana de las demás figuras, es probablemente, lo más inocente que hallará en los muros de la Lonja de la Seda.
-- **377:** Sitúese ante el que fuera el pórtico principal de entrada, llamada la Puerta de los Pecados queda a la derecha de la fachada que tiene ante usted ahora mismo. Requiere que le preste una atención especial y sepa leer "entre líneas" sus numerosos mensajes sobre la oscuridad del pecado y por tanto del mal. En esta portada es fácil hallar cientos de figuras demoníacas; monstruos, criaturas devoradas por el mal, hechizos, humanos asustados por la lujuria y los pecados capitales, evidencias del erotismo con un marcado acento perverso y lascivo; por tanto, escenas que nos llevan al oscurantismo predominante en esta construcción civil.
-- **378:** En el s. XV, muchos comerciantes, así como la mayoría de los ciudadanos de clase baja no sabían leer ni escribir; de modo que interpretaban las figuras como guía para prevenir el pecado. No hay que olvidar que, en la Capital del Turia, se situaba uno de los mayores prostíbulos de toda Europa. Por eso, en señal de protección, Coronan la puerta la Virgen con el niño.
-- **379:** Por lo tanto, fijándose un poco, podrá encontrar: El barquero que rema a contracorriente: Un hombre con rostro triste manejando un pequeño bote de madera escapa a contracorriente de un monstruo.
+- **376:** La imagen de unos ángeles sosteniendo un escudo, en uno de los ángulos exteriores del monumento, señal heráldica y celestial muy lejana de las demás figuras, es, probablemente, lo más inocente que hallará en los muros de la Lonja de la Seda.
+- **377:** Sitúese ante el que fuera el pórtico principal de entrada. Llamada Puerta de los Pecados, queda a la derecha de la fachada que tiene ante usted ahora mismo. Requiere que le preste una atención especial y sepa leer «entre líneas» sus numerosos mensajes sobre la oscuridad del pecado y por tanto del mal. En esta portada es fácil hallar cientos de figuras demoníacas: monstruos, criaturas devoradas por el mal, hechizos, humanos asustados por la lujuria y los pecados capitales, evidencias del erotismo con un marcado acento perverso y lascivo; por tanto, escenas que nos llevan al oscurantismo predominante en esta construcción civil.
+- **378:** En el s. XV, muchos comerciantes, así como la mayoría de los ciudadanos de clase baja, no sabían leer ni escribir, de modo que interpretaban las figuras como guía para prevenir el pecado. No hay que olvidar que, en la capital del Turia, se situaba uno de los mayores prostíbulos de toda Europa. Por eso, en señal de protección, corona la puerta la Virgen con el Niño.
+- **379:** Por lo tanto, fijándose un poco, podrá encontrar: El barquero que rema a contracorriente: un hombre de rostro triste que maneja un pequeño bote de madera escapa a contracorriente de un monstruo.
 
 ---
 
@@ -570,8 +570,8 @@
 
 **Párrafos:** 380, 381
 
-- **380:** ¿Lo ha visto? ¿Entonces, nuestro hombre huye de esa criatura monstruosa llamada tentación?
-- **381:** Un árbol muerto: símbolo del Pecado, se ve entre las dos hojas de la puerta y cumple la función de parteluz. Observe en la copa del árbol como 4 hombres desnudos se azotan entre sí. ¿Los ha visto todos? ¡Enhorabuena!
+- **380:** ¿Lo ha visto? Entonces, ¿nuestro hombre huye de esa criatura monstruosa llamada tentación?
+- **381:** Un árbol muerto, símbolo del pecado, se ve entre las dos hojas de la puerta y cumple la función de parteluz. Observe en la copa del árbol cómo cuatro hombres desnudos se azotan entre sí. ¿Los ha visto todos? ¡Enhorabuena!
 
 ---
 

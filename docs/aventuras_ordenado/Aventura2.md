@@ -461,8 +461,8 @@
 
 - **119:** No pause esta audioguía y diríjase, como indica su mapa, a su siguiente punto de interés.
 - **22-B:** En su mapa corresponde al número 15.
-- **411:** Esta búsqueda del Tesoro le incita a acercarse a Santa Catalina, desde el centro de la plaza, podrá contemplar la iglesia en su totalidad. Como puede comprobar, la iglesia queda parcialmente envuelta por las casas colindantes y parece bastante tosca por fuera.
-- **412:** Los orígenes de la Iglesia de Santa Catalina Mártir se remontan a la propia reconquista de Valencia en 1238. Tras la reconquista y posterior cambio de religión de la ciudad, Jaime Primero, tratará de estructurar el espacio urbano. Para ello, concede la propiedad de todas las mezquitas y cementerios musulmanes al arzobispado que, a su vez, cristianiza estos templos renombrándolos como parroquias dedicadas a Santas y Santos de la nueva religión que se instauraría en estas tierras. En mayo de 1239, sólo 1 año después de la reconquista, la Parroquia de Santa Catalina pasó a ser una de las diez Parroquias fundacionales de la ciudad. Añadiremos también que, el hecho de la toma de las mezquitas, no era solo un instrumento de cristianización y control eclesiástico de la vida vecinal, sino también, un instrumento de organización administrativa y política; de hecho, el ayuntamiento estaba formado, en parte, por las diferentes parroquias de la ciudad.
+- **411:** Esta búsqueda del tesoro le incita a acercarse a Santa Catalina. Desde el centro de la plaza, podrá contemplar la iglesia en su totalidad. Como puede comprobar, la iglesia queda parcialmente envuelta por las casas colindantes y parece bastante tosca por fuera.
+- **412:** Los orígenes de la Iglesia de Santa Catalina Mártir se remontan a la propia reconquista de Valencia en 1238. Tras la reconquista y posterior cambio de religión de la ciudad, Jaime primero tratará de estructurar el espacio urbano. Para ello, concede la propiedad de todas las mezquitas y cementerios musulmanes al arzobispado que, a su vez, cristianiza estos templos renombrándolos como parroquias dedicadas a santas y santos de la nueva religión que se instauraría en estas tierras. En mayo de 1239, solo un año después de la reconquista, la Parroquia de Santa Catalina pasó a ser una de las diez parroquias fundacionales de la ciudad. Añadiremos también que el hecho de la toma de las mezquitas no era solo un instrumento de cristianización y control eclesiástico de la vida vecinal, sino también un instrumento de organización administrativa y política; de hecho, el ayuntamiento estaba formado, en parte, por las diferentes parroquias de la ciudad.
 
 ---
 
@@ -495,7 +495,7 @@
 **Párrafos:** 408, 409, 410
 
 - **408:** ¡Tenemos preparada una curiosidad para usted! Valencia está repleta de tesoros arquitectónicos e históricos que vamos desvelando en cada una de nuestras Aventuras.
-- **409:** Desde el centro de la plaza se puede ver uno de los edificios más estrechos de Europa ¿Puede verlo? ¿Se imagina? el primer piso un comedor, el segundo la cocina y así sucesivamente.
+- **409:** Desde el centro de la plaza se puede ver uno de los edificios más estrechos de Europa. ¿Puede verlo? ¿Se imagina? El primer piso, un comedor; el segundo, la cocina, y así sucesivamente.
 - **410:** ¿Cuánto mide la entrada?
 
 ---
@@ -506,7 +506,7 @@
 
 **Párrafos:** 405-B, 151
 
-- **405-B:** A la derecha de esta fachada de arcos ciegos de la iglesia se encuentra la famosa Plaza Redonda. La Plaza Redonda es el óculus de Valencia, un ojo mirando al cielo. El antiguo Mercado de carne y pescado, corresponde hoy en día al número 16 en su mapa.
+- **405-B:** A la derecha de esta fachada de arcos ciegos de la iglesia se encuentra la famosa Plaza Redonda. La Plaza Redonda es el óculus de Valencia, un ojo mirando al cielo. El antiguo Mercado de carne y pescado corresponde hoy en día al número 16 en su mapa.
 - **151:** Una vez decida continuar su aventura, sitúese de vuelta en el centro de esta plaza mirando la fachada de arcos ciegos de la iglesia.
 
 ---
@@ -517,7 +517,7 @@
 
 **Párrafos:** 406
 
-- **406:** Desde su rehabilitación en 2012, la Plaza Redonda, tiene la apariencia de una plaza moderna sin perder su toque histórico. En esta plaza se mantiene viva una gran tradición valenciana. Todavía, en la actualidad, pueden verse talleres de encaje de bolillos; una técnica textil que consiste en encajar los hilos sobre un patrón para formar el bordado. Técnica que precisa de habilidades como la atención, concentración, destreza y, sobretodo, la psicomotricidad en los dedos. En el interior de la plaza, todavía, pueden verse tiendas especializadas en puntillas y encajes bordados a mano. También, gozará de magníficos suvenires, todos ellos, de estilo valenciano y bares para degustar nuestras típicas tapas. le recomienda pulsar pausa y visitar esta plaza a su propio ritmo.
+- **406:** Desde su rehabilitación en 2012, la Plaza Redonda tiene la apariencia de una plaza moderna sin perder su toque histórico. En esta plaza se mantiene viva una gran tradición valenciana. Todavía, en la actualidad, pueden verse talleres de encaje de bolillos; una técnica textil que consiste en encajar los hilos sobre un patrón para formar el bordado. Técnica que precisa de habilidades como la atención, concentración, destreza y, sobre todo, la psicomotricidad en los dedos. En el interior de la plaza, todavía, pueden verse tiendas especializadas en puntillas y encajes bordados a mano. También gozará de magníficos suvenires, todos ellos de estilo valenciano, y de bares para degustar nuestras típicas tapas. le recomienda pulsar pausa y visitar esta plaza a su propio ritmo.
 
 ---
 
@@ -537,12 +537,12 @@
 
 **Párrafos:** 394, 399, 152, 400, 401-B, 402
 
-- **394:** Los Santos "Canonizados", oficialmente, por la iglesia católica, son alrededor de 10.000. Un proceso largo que puede llegar a durar mucho tiempo debido a la complejidad que representa. El postulante debe ser siervo de Dios, para ello, su vida debe ser ejemplar y virtuosa. Una institución especializada recoge los principales aspectos de su vida y los recopila en virtudes y escritos de la persona. Si sus hazañas fueron heroicas, el Santo Padre lo declara "Persona venerable". Tras realizar el primero de sus milagros, dicha persona será beatificada. Para llegar a ser Santo, el postulante debía haber realizado, al menos, 3 milagros en los que se demostrara su intercesión.
-- **399:** Usted está, en este momento, en el lugar donde, según, cuenta la tradición, se realizó uno de los milagros más conocidos de Valencia.
+- **394:** Los santos «canonizados» oficialmente por la Iglesia católica son alrededor de 10.000. Un proceso largo que puede llegar a durar mucho tiempo debido a la complejidad que representa. El postulante debe ser siervo de Dios; para ello, su vida debe ser ejemplar y virtuosa. Una institución especializada recoge los principales aspectos de su vida y los recopila en virtudes y escritos de la persona. Si sus hazañas fueron heroicas, el Santo Padre lo declara «Persona venerable». Tras realizar el primero de sus milagros, dicha persona será beatificada. Para llegar a ser santo, el postulante debe haber realizado, al menos, tres milagros en los que se demostrara su intercesión.
+- **399:** Usted está, en este momento, en el lugar donde, según cuenta la tradición, se realizó uno de los milagros más conocidos de Valencia.
 - **152:** Hoy en día, ese panel cerámico, a la altura del primer piso, ilustra el milagro.
-- **400:** En 1358 Vicente Ferrer estaba predicando en las puertas de la antigua Lonja de Valencia. El sermón que ofrecía Vicente Ferrer aquel día, recordaba a la gente de bien la necesidad de ayudar a los que sufrían y morían por pobreza e inanición y que era necesaria su caridad. El entonces teólogo de la Catedral de Valencia, para demostrarlo, sacó un pañuelo y lo lanzó al aire mientras decía a esa multitud que siguieran al pañuelo. Allí, donde se detuviese el pañuelo, encontrarían personas realmente necesitadas de su caridad.
-- **401-B:** El pañuelo voló hasta este punto, y la multitud pudo comprobar como en esa casa se encontraba una familia a punto de fallecer en la miseria más absoluta y la gente, compasiva, socorrió a la familia.
-- **402:** De esta manera se interpretó el conocido milagro del Mocaoret, que en valenciano significa pañuelito, que realizaría el futuro Santo de la Comunidad Valenciana.
+- **400:** En 1358 Vicente Ferrer estaba predicando en las puertas de la antigua Lonja de Valencia. El sermón que ofrecía Vicente Ferrer aquel día recordaba a la gente de bien la necesidad de ayudar a los que sufrían y morían por pobreza e inanición y que era necesaria su caridad. El entonces teólogo de la Catedral de Valencia, para demostrarlo, sacó un pañuelo y lo lanzó al aire mientras decía a esa multitud que siguieran al pañuelo. Allí, donde se detuviese el pañuelo, encontrarían personas realmente necesitadas de su caridad.
+- **401-B:** El pañuelo voló hasta este punto, y la multitud pudo comprobar cómo en esa casa se encontraba una familia a punto de fallecer en la miseria más absoluta y la gente, compasiva, socorrió a la familia.
+- **402:** De esta manera se interpretó el conocido milagro del Mocaoret, que en valenciano significa pañuelito, que realizaría el futuro santo de la Comunidad Valenciana.
 
 ---
 

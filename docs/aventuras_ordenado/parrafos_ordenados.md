@@ -1441,43 +1441,43 @@ A su izquierda, la Sala del Consulado del Mar (1498-1548), construida a posterio
 Le proponemos, desde este punto, hacer juntos una visita en el tiempo a la Lonja de Valencia a través de sus esculturas. Esta actividad consiste en percatarse de la expresividad y originalidad de sus pórticos y gárgolas talladas por los picapedreros del s. XV:
 
 **376** (Av1, Av5, Av34km)
-La imagen de unos ángeles sosteniendo un escudo, en uno de los ángulos exteriores del monumento, señal heráldica y celestial muy lejana de las demás figuras, es probablemente, lo más inocente que hallará en los muros de la Lonja de la Seda.
+La imagen de unos ángeles sosteniendo un escudo, en uno de los ángulos exteriores del monumento, señal heráldica y celestial muy lejana de las demás figuras, es, probablemente, lo más inocente que hallará en los muros de la Lonja de la Seda.
 
 **377** (Av1, Av5, Av34km)
-Sitúese ante el que fuera el pórtico principal de entrada, llamada la Puerta de los Pecados queda a la derecha de la fachada que tiene ante usted ahora mismo. Requiere que le preste una atención especial y sepa leer "entre líneas" sus numerosos mensajes sobre la oscuridad del pecado y por tanto del mal. En esta portada es fácil hallar cientos de figuras demoníacas; monstruos, criaturas devoradas por el mal, hechizos, humanos asustados por la lujuria y los pecados capitales, evidencias del erotismo con un marcado acento perverso y lascivo; por tanto, escenas que nos llevan al oscurantismo predominante en esta construcción civil.
+Sitúese ante el que fuera el pórtico principal de entrada. Llamada Puerta de los Pecados, queda a la derecha de la fachada que tiene ante usted ahora mismo. Requiere que le preste una atención especial y sepa leer «entre líneas» sus numerosos mensajes sobre la oscuridad del pecado y por tanto del mal. En esta portada es fácil hallar cientos de figuras demoníacas: monstruos, criaturas devoradas por el mal, hechizos, humanos asustados por la lujuria y los pecados capitales, evidencias del erotismo con un marcado acento perverso y lascivo; por tanto, escenas que nos llevan al oscurantismo predominante en esta construcción civil.
 
 **378** (Av1, Av5, Av34km)
-En el s. XV, muchos comerciantes, así como la mayoría de los ciudadanos de clase baja no sabían leer ni escribir; de modo que interpretaban las figuras como guía para prevenir el pecado. No hay que olvidar que, en la Capital del Turia, se situaba uno de los mayores prostíbulos de toda Europa. Por eso, en señal de protección, Coronan la puerta la Virgen con el niño.
+En el s. XV, muchos comerciantes, así como la mayoría de los ciudadanos de clase baja, no sabían leer ni escribir, de modo que interpretaban las figuras como guía para prevenir el pecado. No hay que olvidar que, en la capital del Turia, se situaba uno de los mayores prostíbulos de toda Europa. Por eso, en señal de protección, corona la puerta la Virgen con el Niño.
 
 **379** (Av1, Av5, Av34km)
-Por lo tanto, fijándose un poco, podrá encontrar: El barquero que rema a contracorriente: Un hombre con rostro triste manejando un pequeño bote de madera escapa a contracorriente de un monstruo.
+Por lo tanto, fijándose un poco, podrá encontrar: El barquero que rema a contracorriente: un hombre de rostro triste que maneja un pequeño bote de madera escapa a contracorriente de un monstruo.
 
 **380** (Av1, Av5, Av34km)
-¿Lo ha visto? ¿Entonces, nuestro hombre huye de esa criatura monstruosa llamada tentación?
+¿Lo ha visto? Entonces, ¿nuestro hombre huye de esa criatura monstruosa llamada tentación?
 
 **381** (Av1, Av5, Av34km)
-Un árbol muerto: símbolo del Pecado, se ve entre las dos hojas de la puerta y cumple la función de parteluz. Observe en la copa del árbol como 4 hombres desnudos se azotan entre sí. ¿Los ha visto todos? ¡Enhorabuena!
+Un árbol muerto, símbolo del pecado, se ve entre las dos hojas de la puerta y cumple la función de parteluz. Observe en la copa del árbol cómo cuatro hombres desnudos se azotan entre sí. ¿Los ha visto todos? ¡Enhorabuena!
 
 **382** (Av1, Av2, AvFallas, Av34km)
 La Fuente del Negrito se inauguró en 1850. En aquellos tiempos, las fuentes públicas eran las receptoras de la reciente llegada del agua potable a la ciudad. El abastecimiento del agua potable, todavía, no estaba generalizado en las viviendas y había que recogerla en las fuentes públicas para el uso personal.
 
 **383** (Av1, Av34km)
-Preste ahora atención a alguna de sus gárgolas, aléjese un poco para verlas en lo alto del edificio:
+Preste ahora atención a algunas de sus gárgolas; aléjese un poco para verlas en lo alto del edificio:
 
 **384** (Av1, Av34km)
-A la derecha un ángel que muestra su pene y se dispone a introducirlo en un jarrón que sostiene con la otra mano. Algo extraño e inusual ¿no le parece?
+A la derecha, un ángel que muestra su pene y se dispone a introducirlo en un jarrón que sostiene con la otra mano. Algo extraño e inusual, ¿no le parece?
 
 **385** (Av1, Av34km)
-En el centro El barbudo y el león: Original y contradictoria escena en la cual el manso es precisamente el león y no el anciano barbudo. En realidad, aquí las evidencias nos llevan a la historia de Sansón venciendo a un león, un paralelismo de la vida de Jesús luchando contra el Demonio.
+En el centro, el barbudo y el león: Original y contradictoria escena en la cual el manso es precisamente el león y no el anciano barbudo. En realidad, aquí las evidencias nos llevan a la historia de Sansón venciendo a un león, un paralelismo de la vida de Jesús luchando contra el Demonio.
 
 **386** (Av1, Av34km)
-¡Aquí va un reto extra! ¡Busque al fornicador de la Lonja! En una de sus ventanas, hallará a un hombre fornicando con el muro del edificio civil más importante de la época. No se le advierte su cabeza, pero sí sus genitales, Y muy claramente. Eso, o está haciendo sus necesidades.
+¡Aquí va un reto extra! ¡Busque al fornicador de la Lonja! En una de sus ventanas, hallará a un hombre fornicando con el muro del edificio civil más importante de la época. No se le advierte su cabeza, pero sí sus genitales, y muy claramente. Eso, o está haciendo sus necesidades.
 
 **387** (Av1, Av34km)
 ¿Lo ha visto? ¡Bravo! ¡Esa era difícil!
 
 **388** (Av1, AvFallas, Av34km)
-Observe el mapa con cautela. Desde su perspectiva, le lleva a rodear la Lonja a la vuelta de la esquina. El Patio de los Naranjos, que da paso a una escalera de piedra descubierta que conduce al piso principal del Pabellón del Consulado, amplio local donde antaño celebraban sus sesiones los jueces o cónsules de comercio y articula las tres zonas del edificio.
+Observe el mapa con cautela. Desde su perspectiva, le lleva a rodear la Lonja a la vuelta de la esquina. El Patio de los Naranjos da paso a una escalera de piedra descubierta que conduce al piso principal del Pabellón del Consulado, amplio local donde antaño celebraban sus sesiones los jueces o cónsules de comercio, y articula las tres zonas del edificio.
 
 **389** (sin usar)
 ¿Es buen momento para comenzar su aventura? Sí, No
@@ -1486,16 +1486,16 @@ Observe el mapa con cautela. Desde su perspectiva, le lleva a rodear la Lonja a 
 Observe la gárgola de la torre. A la izquierda se encuentra una mujer completamente desnuda que toca su sexo con las dos manos.
 
 **391** (Av1, Av34km)
-Una figura carente de sensualidad y erotismo que recrea el acto de la masturbación (pecaminoso según la moral de la época). Volvemos a la lujuria, tema más que predominante en las esculturas que decoran el edificio. Probablemente sea la figura más reconocida, famosa y sorprendente a primera vista de la Lonja de la Seda de Valencia. Desde el s. XV, La Lonja y sus virtuosas figuras cargadas de obscenidad que observan la calle de esta ciudad de Valencia. Estatuas que cobran vida en los muros de un edificio que ya no está en el s. XV, sinó en el s. XXI y cuyos paseantes al mirarlas se detienen y se preguntan: ¿Qué querrán decirnos?
+Una figura carente de sensualidad y erotismo que recrea el acto de la masturbación (pecaminoso según la moral de la época). Volvemos a la lujuria, tema más que predominante en las esculturas que decoran el edificio. Probablemente sea la figura más reconocida, famosa y sorprendente a primera vista de la Lonja de la Seda de Valencia. Desde el s. XV, la Lonja y sus virtuosas figuras cargadas de obscenidad observan la calle de esta ciudad de Valencia. Estatuas que cobran vida en los muros de un edificio que ya no está en el s. XV, sino en el s. XXI, y cuyos paseantes, al mirarlas, se detienen y se preguntan: ¿Qué querrán decirnos?
 
 **392** (Av1, AvFallas, Av34km)
-Más adelante, siguiendo el edificio encontrará la puerta de acceso al monumento. Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres. Puede retomar su aventura una vez lo crea conveniente.
+Más adelante, siguiendo el edificio, encontrará la puerta de acceso al monumento. Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres. Puede retomar su aventura una vez lo crea conveniente.
 
 **393** (Av34km)
-Sitúese con la puerta de acceso a la Lonja a su espalda y diríjase a su derecha hasta llegar a la antigua puerta que da acceso al edificio, es la última que le queda por ver. Una vez allí, observe atentamente la entrada mientras escucha la siguiente historia.
+Sitúese con la puerta de acceso a la Lonja a su espalda y diríjase a su derecha hasta llegar a la antigua puerta que da acceso al edificio: es la última que le queda por ver. Una vez allí, observe atentamente la entrada mientras escucha la siguiente historia.
 
 **394** (Av2, Av34km)
-Los Santos "Canonizados", oficialmente, por la iglesia católica, son alrededor de 10.000. Un proceso largo que puede llegar a durar mucho tiempo debido a la complejidad que representa. El postulante debe ser siervo de Dios, para ello, su vida debe ser ejemplar y virtuosa. Una institución especializada recoge los principales aspectos de su vida y los recopila en virtudes y escritos de la persona. Si sus hazañas fueron heroicas, el Santo Padre lo declara "Persona venerable". Tras realizar el primero de sus milagros, dicha persona será beatificada. Para llegar a ser Santo, el postulante debía haber realizado, al menos, 3 milagros en los que se demostrara su intercesión.
+Los santos «canonizados» oficialmente por la Iglesia católica son alrededor de 10.000. Un proceso largo que puede llegar a durar mucho tiempo debido a la complejidad que representa. El postulante debe ser siervo de Dios; para ello, su vida debe ser ejemplar y virtuosa. Una institución especializada recoge los principales aspectos de su vida y los recopila en virtudes y escritos de la persona. Si sus hazañas fueron heroicas, el Santo Padre lo declara «Persona venerable». Tras realizar el primero de sus milagros, dicha persona será beatificada. Para llegar a ser santo, el postulante debe haber realizado, al menos, tres milagros en los que se demostrara su intercesión.
 
 **395** (Av2, Av34km)
 Si se encuentra en horario de visita, [img] le recomienda pulsar pausa y visitar este monumento a su propio ritmo para conocer un poco más de la historia de la ciudad.
@@ -1504,28 +1504,28 @@ Si se encuentra en horario de visita, [img] le recomienda pulsar pausa y visitar
 Si se encuentra en horas de visita, [img] le recomienda pulsar pausa y entrar a este espacio para conocer mejor la historia de la ciudad. Puede retomar su aventura una vez lo crea conveniente, simplemente pulse el botón correspondiente y continúe en busca del tesoro. Su aventura continúa en este mismo punto.
 
 **397** (Av1, AvFallas, Av34km)
-Desde su nueva perspectiva, con la puerta del monumento de frente, gire a su izquierda y podrá ver una plaza diáfana. Acérquese, si es tan amable a la plaza diáfana que tiene a su izquierda.
+Desde su nueva perspectiva, con la puerta del monumento de frente, gire a su izquierda y podrá ver una plaza diáfana. Acérquese, si es tan amable, a la plaza diáfana que tiene a su izquierda.
 
 **398** (Av1, AvFallas, Av34km)
-Este es el lugar donde se encontraba originariamente la Lonja de Valencia. Existen datos de su existencia desde 1344. En la antigua Lonja se comerciaba con aceite y especias y se mantuvo en pie hasta el s. XIX. Pero debido a la creciente inmigración, los comerciantes del s. XV se vieron obligados a construir un edificio más grande en el cual poder albergar una mayor capacidad para el inesperado aumento de actividad comercial que se produjo en la ciudad durante su siglo de oro.
+Este es el lugar donde se encontraba originariamente la Lonja de Valencia. Existen datos de su existencia desde 1344. En la antigua Lonja se comerciaba con aceite y especias y se mantuvo en pie hasta el s. XIX. Pero debido a la creciente inmigración, los comerciantes del s. XV se vieron obligados a construir un edificio más grande en el cual poder albergar una mayor capacidad para el inesperado aumento de actividad comercial que se produjo en la ciudad durante su Siglo de Oro.
 
 **399** (Av2, Av34km)
-Usted está, en este momento, en el lugar donde, según, cuenta la tradición, se realizó uno de los milagros más conocidos de Valencia.
+Usted está, en este momento, en el lugar donde, según cuenta la tradición, se realizó uno de los milagros más conocidos de Valencia.
 
 **400** (Av2, Av34km)
-En 1358 Vicente Ferrer estaba predicando en las puertas de la antigua Lonja de Valencia. El sermón que ofrecía Vicente Ferrer aquel día, recordaba a la gente de bien la necesidad de ayudar a los que sufrían y morían por pobreza e inanición y que era necesaria su caridad. El entonces teólogo de la Catedral de Valencia, para demostrarlo, sacó un pañuelo y lo lanzó al aire mientras decía a esa multitud que siguieran al pañuelo. Allí, donde se detuviese el pañuelo, encontrarían personas realmente necesitadas de su caridad.
+En 1358 Vicente Ferrer estaba predicando en las puertas de la antigua Lonja de Valencia. El sermón que ofrecía Vicente Ferrer aquel día recordaba a la gente de bien la necesidad de ayudar a los que sufrían y morían por pobreza e inanición y que era necesaria su caridad. El entonces teólogo de la Catedral de Valencia, para demostrarlo, sacó un pañuelo y lo lanzó al aire mientras decía a esa multitud que siguieran al pañuelo. Allí, donde se detuviese el pañuelo, encontrarían personas realmente necesitadas de su caridad.
 
 **401** (Av34km)
-El pañuelo voló hasta un punto en concreto y la multitud pudo comprobar como en esa casa se encontraba una familia a punto de fallecer en la miseria más absoluta y la gente compasiva, socorrió a la familia.
+El pañuelo voló hasta un punto en concreto y la multitud pudo comprobar cómo en esa casa se encontraba una familia a punto de fallecer en la miseria más absoluta, y la gente, compasiva, socorrió a la familia.
 
 **401-B** (Av2)
-El pañuelo voló hasta este punto, y la multitud pudo comprobar como en esa casa se encontraba una familia a punto de fallecer en la miseria más absoluta y la gente, compasiva, socorrió a la familia.
+El pañuelo voló hasta este punto, y la multitud pudo comprobar cómo en esa casa se encontraba una familia a punto de fallecer en la miseria más absoluta y la gente, compasiva, socorrió a la familia.
 
 **402** (Av2, Av34km)
-De esta manera se interpretó el conocido milagro del Mocaoret, que en valenciano significa pañuelito, que realizaría el futuro Santo de la Comunidad Valenciana.
+De esta manera se interpretó el conocido milagro del Mocaoret, que en valenciano significa pañuelito, que realizaría el futuro santo de la Comunidad Valenciana.
 
 **403** (Av34km)
-En esta aventura recorrerá parte del vuelo de ese pañuelo que le conducirá a la famosa Plaza Redonda. Despliegue y observe su mapa que le indica de dejar esta plaza a su izquierda y entre en la calle situada frente a usted. Preste atención al mapa, su próximo objetivo es la famosa Plaza Redonda que se ubica en la cuarta calle a la izquierda y luego la primera a la derecha. ¿Se lo repito?¡Claro con mucho gusto! Cuarta calle a la izquierda y luego la primera a la derecha.
+En esta aventura recorrerá parte del vuelo de ese pañuelo que le conducirá a la famosa Plaza Redonda. Despliegue y observe su mapa, que le indica que deje esta plaza a su izquierda y entre en la calle situada frente a usted. Preste atención al mapa: su próximo objetivo es la famosa Plaza Redonda, que se ubica en la cuarta calle a la izquierda y luego la primera a la derecha. ¿Se lo repito? ¡Claro, con mucho gusto! Cuarta calle a la izquierda y luego la primera a la derecha.
 
 **404** (AvFallas)
 En Fallas todo es fiesta: el estruendo de la mascletà, los casales, los pasacalles, la ofrenda de las flores y las bandas de música recorren los más de 700 monumentos falleros.
@@ -1534,28 +1534,28 @@ En Fallas todo es fiesta: el estruendo de la mascletà, los casales, los pasacal
 El antiguo Mercado de carne y pescado, la Plaza Redonda, es el óculus de Valencia, un ojo mirando al cielo. Corresponde hoy en día al número 36 en su mapa.
 
 **405-B** (Av2)
-A la derecha de esta fachada de arcos ciegos de la iglesia se encuentra la famosa Plaza Redonda. La Plaza Redonda es el óculus de Valencia, un ojo mirando al cielo. El antiguo Mercado de carne y pescado, corresponde hoy en día al número 16 en su mapa.
+A la derecha de esta fachada de arcos ciegos de la iglesia se encuentra la famosa Plaza Redonda. La Plaza Redonda es el óculus de Valencia, un ojo mirando al cielo. El antiguo Mercado de carne y pescado corresponde hoy en día al número 16 en su mapa.
 
 **406** (Av2, Av34km)
-Desde su rehabilitación en 2012, la Plaza Redonda, tiene la apariencia de una plaza moderna sin perder su toque histórico. En esta plaza se mantiene viva una gran tradición valenciana. Todavía, en la actualidad, pueden verse talleres de encaje de bolillos; una técnica textil que consiste en encajar los hilos sobre un patrón para formar el bordado. Técnica que precisa de habilidades como la atención, concentración, destreza y, sobretodo, la psicomotricidad en los dedos. En el interior de la plaza, todavía, pueden verse tiendas especializadas en puntillas y encajes bordados a mano. También, gozará de magníficos suvenires, todos ellos, de estilo valenciano y bares para degustar nuestras típicas tapas. [img] le recomienda pulsar pausa y visitar esta plaza a su propio ritmo.
+Desde su rehabilitación en 2012, la Plaza Redonda tiene la apariencia de una plaza moderna sin perder su toque histórico. En esta plaza se mantiene viva una gran tradición valenciana. Todavía, en la actualidad, pueden verse talleres de encaje de bolillos; una técnica textil que consiste en encajar los hilos sobre un patrón para formar el bordado. Técnica que precisa de habilidades como la atención, concentración, destreza y, sobre todo, la psicomotricidad en los dedos. En el interior de la plaza, todavía, pueden verse tiendas especializadas en puntillas y encajes bordados a mano. También gozará de magníficos suvenires, todos ellos de estilo valenciano, y de bares para degustar nuestras típicas tapas. [img] le recomienda pulsar pausa y visitar esta plaza a su propio ritmo.
 
 **407** (Av34km)
-Una vez que decida continuar su aventura, le retamos a encontrar la puerta de salida correcta. ¿Se atreve? Una de las múltiples salidas posibles le conduce a una plaza con varios puntos de interés en su búsqueda del Tesoro. Su próximo objetivo es la Plaza Lope de Vega, indicada en su mapa con el número 37.
+Una vez que decida continuar su aventura, le retamos a encontrar la puerta de salida correcta. ¿Se atreve? Una de las múltiples salidas posibles le conduce a una plaza con varios puntos de interés en su búsqueda del tesoro. Su próximo objetivo es la Plaza Lope de Vega, indicada en su mapa con el número 37.
 
 **408** (Av2, Av34km)
 ¡Tenemos preparada una curiosidad para usted! Valencia está repleta de tesoros arquitectónicos e históricos que vamos desvelando en cada una de nuestras Aventuras.
 
 **409** (Av2, Av34km)
-Desde el centro de la plaza se puede ver uno de los edificios más estrechos de Europa ¿Puede verlo? ¿Se imagina? el primer piso un comedor, el segundo la cocina y así sucesivamente.
+Desde el centro de la plaza se puede ver uno de los edificios más estrechos de Europa. ¿Puede verlo? ¿Se imagina? El primer piso, un comedor; el segundo, la cocina, y así sucesivamente.
 
 **410** (Av2, Av34km)
 ¿Cuánto mide la entrada?
 
 **411** (Av2, Av34km)
-Esta búsqueda del Tesoro le incita a acercarse a Santa Catalina, desde el centro de la plaza, podrá contemplar la iglesia en su totalidad. Como puede comprobar, la iglesia queda parcialmente envuelta por las casas colindantes y parece bastante tosca por fuera.
+Esta búsqueda del tesoro le incita a acercarse a Santa Catalina. Desde el centro de la plaza, podrá contemplar la iglesia en su totalidad. Como puede comprobar, la iglesia queda parcialmente envuelta por las casas colindantes y parece bastante tosca por fuera.
 
 **412** (Av2, Av34km)
-Los orígenes de la Iglesia de Santa Catalina Mártir se remontan a la propia reconquista de Valencia en 1238. Tras la reconquista y posterior cambio de religión de la ciudad, Jaime Primero, tratará de estructurar el espacio urbano. Para ello, concede la propiedad de todas las mezquitas y cementerios musulmanes al arzobispado que, a su vez, cristianiza estos templos renombrándolos como parroquias dedicadas a Santas y Santos de la nueva religión que se instauraría en estas tierras. En mayo de 1239, sólo 1 año después de la reconquista, la Parroquia de Santa Catalina pasó a ser una de las diez Parroquias fundacionales de la ciudad. Añadiremos también que, el hecho de la toma de las mezquitas, no era solo un instrumento de cristianización y control eclesiástico de la vida vecinal, sino también, un instrumento de organización administrativa y política; de hecho, el ayuntamiento estaba formado, en parte, por las diferentes parroquias de la ciudad.
+Los orígenes de la Iglesia de Santa Catalina Mártir se remontan a la propia reconquista de Valencia en 1238. Tras la reconquista y posterior cambio de religión de la ciudad, Jaime primero tratará de estructurar el espacio urbano. Para ello, concede la propiedad de todas las mezquitas y cementerios musulmanes al arzobispado que, a su vez, cristianiza estos templos renombrándolos como parroquias dedicadas a santas y santos de la nueva religión que se instauraría en estas tierras. En mayo de 1239, solo un año después de la reconquista, la Parroquia de Santa Catalina pasó a ser una de las diez parroquias fundacionales de la ciudad. Añadiremos también que el hecho de la toma de las mezquitas no era solo un instrumento de cristianización y control eclesiástico de la vida vecinal, sino también un instrumento de organización administrativa y política; de hecho, el ayuntamiento estaba formado, en parte, por las diferentes parroquias de la ciudad.
 
 **413** (Av2, Av34km)
 Con los años, comenzaron a construirse parroquias de planta cristiana en el lugar que ocupaban las antiguas mezquitas. La Iglesia de Santa Catalina se terminó en 1371. Pero, en 1740, sufrió una reforma que duró 15 años y que supondría una renovación casi total del templo.

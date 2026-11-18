@@ -578,10 +578,10 @@
 **Párrafos:** 375, 376, 377, 378, 379
 
 - **375:** Le proponemos, desde este punto, hacer juntos una visita en el tiempo a la Lonja de Valencia a través de sus esculturas. Esta actividad consiste en percatarse de la expresividad y originalidad de sus pórticos y gárgolas talladas por los picapedreros del s. XV:
-- **376:** La imagen de unos ángeles sosteniendo un escudo, en uno de los ángulos exteriores del monumento, señal heráldica y celestial muy lejana de las demás figuras, es probablemente, lo más inocente que hallará en los muros de la Lonja de la Seda.
-- **377:** Sitúese ante el que fuera el pórtico principal de entrada, llamada la Puerta de los Pecados queda a la derecha de la fachada que tiene ante usted ahora mismo. Requiere que le preste una atención especial y sepa leer "entre líneas" sus numerosos mensajes sobre la oscuridad del pecado y por tanto del mal. En esta portada es fácil hallar cientos de figuras demoníacas; monstruos, criaturas devoradas por el mal, hechizos, humanos asustados por la lujuria y los pecados capitales, evidencias del erotismo con un marcado acento perverso y lascivo; por tanto, escenas que nos llevan al oscurantismo predominante en esta construcción civil.
-- **378:** En el s. XV, muchos comerciantes, así como la mayoría de los ciudadanos de clase baja no sabían leer ni escribir; de modo que interpretaban las figuras como guía para prevenir el pecado. No hay que olvidar que, en la Capital del Turia, se situaba uno de los mayores prostíbulos de toda Europa. Por eso, en señal de protección, Coronan la puerta la Virgen con el niño.
-- **379:** Por lo tanto, fijándose un poco, podrá encontrar: El barquero que rema a contracorriente: Un hombre con rostro triste manejando un pequeño bote de madera escapa a contracorriente de un monstruo.
+- **376:** La imagen de unos ángeles sosteniendo un escudo, en uno de los ángulos exteriores del monumento, señal heráldica y celestial muy lejana de las demás figuras, es, probablemente, lo más inocente que hallará en los muros de la Lonja de la Seda.
+- **377:** Sitúese ante el que fuera el pórtico principal de entrada. Llamada Puerta de los Pecados, queda a la derecha de la fachada que tiene ante usted ahora mismo. Requiere que le preste una atención especial y sepa leer «entre líneas» sus numerosos mensajes sobre la oscuridad del pecado y por tanto del mal. En esta portada es fácil hallar cientos de figuras demoníacas: monstruos, criaturas devoradas por el mal, hechizos, humanos asustados por la lujuria y los pecados capitales, evidencias del erotismo con un marcado acento perverso y lascivo; por tanto, escenas que nos llevan al oscurantismo predominante en esta construcción civil.
+- **378:** En el s. XV, muchos comerciantes, así como la mayoría de los ciudadanos de clase baja, no sabían leer ni escribir, de modo que interpretaban las figuras como guía para prevenir el pecado. No hay que olvidar que, en la capital del Turia, se situaba uno de los mayores prostíbulos de toda Europa. Por eso, en señal de protección, corona la puerta la Virgen con el Niño.
+- **379:** Por lo tanto, fijándose un poco, podrá encontrar: El barquero que rema a contracorriente: un hombre de rostro triste que maneja un pequeño bote de madera escapa a contracorriente de un monstruo.
 
 ---
 
@@ -591,8 +591,8 @@
 
 **Párrafos:** 380, 381
 
-- **380:** ¿Lo ha visto? ¿Entonces, nuestro hombre huye de esa criatura monstruosa llamada tentación?
-- **381:** Un árbol muerto: símbolo del Pecado, se ve entre las dos hojas de la puerta y cumple la función de parteluz. Observe en la copa del árbol como 4 hombres desnudos se azotan entre sí. ¿Los ha visto todos? ¡Enhorabuena!
+- **380:** ¿Lo ha visto? Entonces, ¿nuestro hombre huye de esa criatura monstruosa llamada tentación?
+- **381:** Un árbol muerto, símbolo del pecado, se ve entre las dos hojas de la puerta y cumple la función de parteluz. Observe en la copa del árbol cómo cuatro hombres desnudos se azotan entre sí. ¿Los ha visto todos? ¡Enhorabuena!
 
 ---
 
@@ -602,8 +602,8 @@
 
 **Párrafos:** 383, 384
 
-- **383:** Preste ahora atención a alguna de sus gárgolas, aléjese un poco para verlas en lo alto del edificio:
-- **384:** A la derecha un ángel que muestra su pene y se dispone a introducirlo en un jarrón que sostiene con la otra mano. Algo extraño e inusual ¿no le parece?
+- **383:** Preste ahora atención a algunas de sus gárgolas; aléjese un poco para verlas en lo alto del edificio:
+- **384:** A la derecha, un ángel que muestra su pene y se dispone a introducirlo en un jarrón que sostiene con la otra mano. Algo extraño e inusual, ¿no le parece?
 
 ---
 
@@ -613,7 +613,7 @@
 
 **Párrafos:** 385
 
-- **385:** En el centro El barbudo y el león: Original y contradictoria escena en la cual el manso es precisamente el león y no el anciano barbudo. En realidad, aquí las evidencias nos llevan a la historia de Sansón venciendo a un león, un paralelismo de la vida de Jesús luchando contra el Demonio.
+- **385:** En el centro, el barbudo y el león: Original y contradictoria escena en la cual el manso es precisamente el león y no el anciano barbudo. En realidad, aquí las evidencias nos llevan a la historia de Sansón venciendo a un león, un paralelismo de la vida de Jesús luchando contra el Demonio.
 
 ---
 
@@ -623,7 +623,7 @@
 
 **Párrafos:** 386, 387
 
-- **386:** ¡Aquí va un reto extra! ¡Busque al fornicador de la Lonja! En una de sus ventanas, hallará a un hombre fornicando con el muro del edificio civil más importante de la época. No se le advierte su cabeza, pero sí sus genitales, Y muy claramente. Eso, o está haciendo sus necesidades.
+- **386:** ¡Aquí va un reto extra! ¡Busque al fornicador de la Lonja! En una de sus ventanas, hallará a un hombre fornicando con el muro del edificio civil más importante de la época. No se le advierte su cabeza, pero sí sus genitales, y muy claramente. Eso, o está haciendo sus necesidades.
 - **387:** ¿Lo ha visto? ¡Bravo! ¡Esa era difícil!
 
 ---
@@ -634,7 +634,7 @@
 
 **Párrafos:** 388
 
-- **388:** Observe el mapa con cautela. Desde su perspectiva, le lleva a rodear la Lonja a la vuelta de la esquina. El Patio de los Naranjos, que da paso a una escalera de piedra descubierta que conduce al piso principal del Pabellón del Consulado, amplio local donde antaño celebraban sus sesiones los jueces o cónsules de comercio y articula las tres zonas del edificio.
+- **388:** Observe el mapa con cautela. Desde su perspectiva, le lleva a rodear la Lonja a la vuelta de la esquina. El Patio de los Naranjos da paso a una escalera de piedra descubierta que conduce al piso principal del Pabellón del Consulado, amplio local donde antaño celebraban sus sesiones los jueces o cónsules de comercio, y articula las tres zonas del edificio.
 
 ---
 
@@ -645,7 +645,7 @@
 **Párrafos:** 390, 391
 
 - **390:** Observe la gárgola de la torre. A la izquierda se encuentra una mujer completamente desnuda que toca su sexo con las dos manos.
-- **391:** Una figura carente de sensualidad y erotismo que recrea el acto de la masturbación (pecaminoso según la moral de la época). Volvemos a la lujuria, tema más que predominante en las esculturas que decoran el edificio. Probablemente sea la figura más reconocida, famosa y sorprendente a primera vista de la Lonja de la Seda de Valencia. Desde el s. XV, La Lonja y sus virtuosas figuras cargadas de obscenidad que observan la calle de esta ciudad de Valencia. Estatuas que cobran vida en los muros de un edificio que ya no está en el s. XV, sinó en el s. XXI y cuyos paseantes al mirarlas se detienen y se preguntan: ¿Qué querrán decirnos?
+- **391:** Una figura carente de sensualidad y erotismo que recrea el acto de la masturbación (pecaminoso según la moral de la época). Volvemos a la lujuria, tema más que predominante en las esculturas que decoran el edificio. Probablemente sea la figura más reconocida, famosa y sorprendente a primera vista de la Lonja de la Seda de Valencia. Desde el s. XV, la Lonja y sus virtuosas figuras cargadas de obscenidad observan la calle de esta ciudad de Valencia. Estatuas que cobran vida en los muros de un edificio que ya no está en el s. XV, sino en el s. XXI, y cuyos paseantes, al mirarlas, se detienen y se preguntan: ¿Qué querrán decirnos?
 
 ---
 
@@ -655,7 +655,7 @@
 
 **Párrafos:** 392
 
-- **392:** Más adelante, siguiendo el edificio encontrará la puerta de acceso al monumento. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres. Puede retomar su aventura una vez lo crea conveniente.
+- **392:** Más adelante, siguiendo el edificio, encontrará la puerta de acceso al monumento. Si se encuentra en horas de visita, le recomienda pulsar pausa y entrar a este monumento para conocer mejor la historia de la ciudad y sus costumbres. Puede retomar su aventura una vez lo crea conveniente.
 
 ---
 
@@ -666,7 +666,7 @@
 **Párrafos:** 333, 397, 31
 
 - **333:** ¡Bravo, ya casi ha finalizado su aventura!
-- **397:** Desde su nueva perspectiva, con la puerta del monumento de frente, gire a su izquierda y podrá ver una plaza diáfana. Acérquese, si es tan amable a la plaza diáfana que tiene a su izquierda.
+- **397:** Desde su nueva perspectiva, con la puerta del monumento de frente, gire a su izquierda y podrá ver una plaza diáfana. Acérquese, si es tan amable, a la plaza diáfana que tiene a su izquierda.
 - **31:** Corresponde al número 20 en su mapa.
 
 ---
@@ -677,7 +677,7 @@
 
 **Párrafos:** 398
 
-- **398:** Este es el lugar donde se encontraba originariamente la Lonja de Valencia. Existen datos de su existencia desde 1344. En la antigua Lonja se comerciaba con aceite y especias y se mantuvo en pie hasta el s. XIX. Pero debido a la creciente inmigración, los comerciantes del s. XV se vieron obligados a construir un edificio más grande en el cual poder albergar una mayor capacidad para el inesperado aumento de actividad comercial que se produjo en la ciudad durante su siglo de oro.
+- **398:** Este es el lugar donde se encontraba originariamente la Lonja de Valencia. Existen datos de su existencia desde 1344. En la antigua Lonja se comerciaba con aceite y especias y se mantuvo en pie hasta el s. XIX. Pero debido a la creciente inmigración, los comerciantes del s. XV se vieron obligados a construir un edificio más grande en el cual poder albergar una mayor capacidad para el inesperado aumento de actividad comercial que se produjo en la ciudad durante su Siglo de Oro.
 
 ---
 
