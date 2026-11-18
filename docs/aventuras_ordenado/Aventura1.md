@@ -35,7 +35,7 @@
 
 **Párrafos:** 126, 233
 
-- **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico artístico.
+- **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 - **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿Violeta, Verde o Azul?
 
 ---
@@ -287,7 +287,7 @@
 
 **Párrafos:** 125
 
-- **125:** Siga el mapa entre la Catedral y el Palacio Arzobispal. Cruce la plaza que tiene enfrente dejando la Catedral a su espalda. Siga el mapa para llegar a la calle San Vicente Mártir, pero ¡Preste atención! Al final de la calle del Santo Patrón, el mapa le indica tomar el camino de la izquierda. Hallará la pista en la Plaza del Ayuntamiento. En su mapa corresponde al número 9. Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad.
+- **125:** Siga el mapa entre la Catedral y el Palacio Arzobispal. Cruce la plaza que tiene enfrente dejando la Catedral a su espalda. Siga el mapa para llegar a la calle San Vicente Mártir, pero ¡preste atención! Al final de la calle del Santo Patrón, el mapa le indica tomar el camino de la izquierda. Hallará la pista en la Plaza del Ayuntamiento. En su mapa corresponde al número 9. Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad.
 
 ---
 

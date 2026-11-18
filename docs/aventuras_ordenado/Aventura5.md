@@ -35,7 +35,7 @@
 
 **Párrafos:** 126, 233, 641, 642, 643, 562, 689
 
-- **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico artístico.
+- **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 - **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿Violeta, Verde o Azul?
 - **641:** ¿Sabía que la bandera de Valencia tiene nombre propio? Como puede apreciar, la Real Senyera de Valencia es un emblema tricolor formado por franjas rojas y amarillas horizontales con una franja azul en la zona del mástil. Centre su atención en esa área azul y podrá distinguir la corona que le otorga el grado de Realeza.
 - **642:** A lo largo de su historia, los valencianos han mediado en pactos y se han involucrado en batallas, levantamientos y tomas de control en tiempos críticos. De hecho, en tiempos de guerra, las ciudades colindantes debían seguir al emblema de Valencia que era del cual partían las ordenes. Popularmente se le llamaba "seguir a la Senyera". Por todas estas hazañas, la bandera de Valencia es la única de España que tiene grado de realeza, y por ello no se inclina ante nada ni ante nadie.
@@ -661,7 +661,7 @@
 **Párrafos:** 568, 127, 569
 
 - **568:** Este edificio fue construido en 1882 para acoger a los niños huérfanos de la ciudad. En la fachada de estilo neogótico destaca un gran balcón realizado en piedra con un gran ventanal de arco y por encima del mismo un gran escudo.
-- **127:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico artístico.
+- **127:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 - **569:** ¿Qué corona el escudo? ¿Es una corona? ¿Quizá un murciélago? ¿O tal vez un dragón?
 
 ---

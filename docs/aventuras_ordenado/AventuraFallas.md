@@ -35,14 +35,14 @@
 - **629:** Utilice el transporte público, sobre todo el metro en la semana del 15 al 19 de marzo, porque muchas calles estarán cortadas. Aun así, moverse en patinete eléctrico, bici o incluso, para quien los sepa usar, los patines son geniales modos de transporte.
 - **697:** El reciclaje es fundamental en la era en la que vivimos, por favor use los contenedores apropiados para ello.
 - **698:** Las Fallas es una tradición en la cual se involucran todo tipo de culturas, creencias religiosas, políticas y sexuales. El respeto es fundamental para conseguir que su estancia durante la fiesta sea digna de recordar.
-- **118:** Las sillas que están en las calles a lo largo de los recorridos de pasacalles son para alquilar. Si encuentra libres se puede sentar en ellas. Recuerde que es una gran muestra de respeto ceder el asiento a personas con menor capacidad física que la suya.
-- **130:** Haga un uso responsable del mobiliario urbano y respete los actos públicos, hay lugares acondicionados para cruzar los diferentes actos y pasacalles. Respete siempre los perímetros de seguridad que están marcados.
+- **118:** Las sillas que están en las calles a lo largo de los recorridos de pasacalles son para alquilar. Si las encuentra libres, puede sentarse en ellas. Recuerde que es una gran muestra de respeto ceder el asiento a personas con menor capacidad física que la suya.
+- **130:** Haga un uso responsable del mobiliario urbano y respete los actos públicos. Hay lugares acondicionados para cruzar los diferentes actos y pasacalles. Respete siempre los perímetros de seguridad que están marcados.
 - **666:** En Fallas se oyen petardos a todas horas, si el ruido le parece muy fuerte abra la boca y no se tape los oídos, es peor.
 - **696:** No se ponga demasiado cerca de la Mascletà, podría ensuciarse con los papelitos de colores provenientes de los petardos que explotan. póngase de espaldas al viento, de esta manera evitará el humo y los papelitos.
 - **131:** Para entender esta festividad es necesario tener claros ciertos conceptos que faciliten su comprensión. Así pues, se distinguen:
 - **132:** Tiempo de Fallas como festividad de Valencia (del 1 al 19 de marzo).
-- **133:** Falla como asociación de vecinos sin ánimo de lucro que se reúnen durante el año en locales llamados "Casals". Obtienen sus ingresos mediante la venta de participaciones en distintos sorteos, una cuota de socio, ayudas gubernamentales y los premios por clasificación al mejor monumento fallero.
-- **134:** Falla: como monumento fallero que será expuesto del 15 al 19 de marzo, se distinguen entre grandes e infantiles. Las fallas se clasifican por sección. La sección especial es la más importante de todas, ya que agrupa a las comisiones falleras que plantan o ensamblan los monumentos Falleros de mayor presupuesto de la ciudad, y que compiten por el premio a la mejor falla. También se otorgan otros premios como el premio de ingenio y gracia e iluminado de las calles.
+- **133:** Falla como asociación de vecinos sin ánimo de lucro que se reúnen durante el año en locales llamados «Casals». Obtienen sus ingresos mediante la venta de participaciones en distintos sorteos, una cuota de socio, ayudas gubernamentales y los premios por clasificación al mejor monumento fallero.
+- **134:** Falla como monumento fallero, que será expuesto del 15 al 19 de marzo. Se distingue entre grandes e infantiles. Las fallas se clasifican por sección. La sección especial es la más importante de todas, ya que agrupa a las comisiones falleras que plantan o ensamblan los monumentos falleros de mayor presupuesto de la ciudad, y que compiten por el premio a la mejor falla. También se otorgan otros premios, como el de ingenio y gracia y el de iluminación de las calles.
 - **135:** Si es tan amable, sitúese en un punto en el que pueda ver las torres, en su totalidad, desde su parte frontal. Gracias.
 
 ---
@@ -53,13 +53,13 @@
 
 **Párrafos:** 137, 126, 141, 470, 404, 138, 139, 153, 233
 
-- **137:** Observe las torres, centre su atención en la gran balconada almenada. Desde 1954, en este mismo punto cada año se marca el pistoletazo de salida de las celebraciones falleras. "La Cridà" es la llamada a la fiesta de las falleras mayores de Valencia a quien quiera participar.
-- **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico artístico.
+- **137:** Observe las torres y centre su atención en la gran balconada almenada. Desde 1954, en este mismo punto, cada año se marca el pistoletazo de salida de las celebraciones falleras. «La Cridà» es la llamada a la fiesta que hacen las falleras mayores de Valencia a quien quiera participar.
+- **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
 - **470:** Cada 1 de marzo la ciudad se tiñe del color de las flores y de la pólvora para recibir a la primavera y a más de un millón de visitantes.
 - **404:** En Fallas todo es fiesta: el estruendo de la mascletà, los casales, los pasacalles, la ofrenda de las flores y las bandas de música recorren los más de 700 monumentos falleros.
-- **138:** Eso son muchos monumentos ¿verdad? Las Fallas como monumento: ¿Qué son?
-- **139:** El monumento fallero es una escultura artística con figuras generalmente de grandes dimensiones llamadas Ninots, las cuales rodean una o más figuras centrales. La falla está realizada en materiales combustibles (cartón, madera, papel, telas), Los monumentos se plantan en las calles para que, después de unos días de exposición en las calles, se pueda quemar completamente. El día 15 de marzo empieza la Plantà (ensamblamiento del monumento) alcanzando algunos los 25 metros de altura. Desde el 16 a las ocho de la mañana las fallas quedan terminadas y expuestas para optar al primer premio.
+- **138:** Eso son muchos monumentos, ¿verdad? Las Fallas como monumento: ¿qué son?
+- **139:** El monumento fallero es una escultura artística con figuras generalmente de grandes dimensiones llamadas Ninots, las cuales rodean una o más figuras centrales. La falla está realizada en materiales combustibles (cartón, madera, papel, telas). Los monumentos se plantan en las calles para que, después de unos días de exposición en las calles, se puedan quemar completamente. El día 15 de marzo empieza la Plantà (ensamblaje del monumento), y algunos alcanzan los 25 metros de altura. Desde el 16, a las ocho de la mañana, las fallas quedan terminadas y expuestas para optar al primer premio.
 - **153:** El día 18 se celebra "La nit del foc" (noche del fuego): un espectáculo pirotécnico asombroso que da paso al último día en el cual los monumentos falleros estarán expuestos. El día 19, día de la "cremà" (momento en el que arden los monumentos falleros), siempre coincide con la festividad de San José, Patrón de Valencia.
 - **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿Violeta, Verde o Azul?
 
@@ -169,7 +169,7 @@
 - **473:** Precisamente, en el centro de esta plaza se alza, cada año, una estructura de madera que sirve de soporte para "tejer" con flores multicolores el manto de la Patrona de Valencia. La ofrenda de flores a la "Mare de Deu dels Desamparats" tiene sus inicios dentro de la Basílica desde que en 1941 unas hortelanas ofrecieron unos ramos de flores a la Virgen.
 - **474:** Pero en tan solo 8 años, la Ofrenda obligó a los organizadores a realizarla en el exterior de la Basílica. Tal era la devoción que en la fachada del templo se construyeron unos bastidores para depositar los ramos de flores. Años después se incorporan a las Ofrendas los niños y las bandas de música en los pasacalles. Tiempo después se acuerda que, en la Ofrenda, solo se podrá desfilar con trajes regionales y se organizan nuevos itinerarios ya que, en 1964, el desfile se triplicó llegando a reunir más de veinte mil personas. Actualmente la Ofrenda de las flores se inicia el día 17 hasta la madrugada del 19 de marzo llegando a superar los ciento treinta mil Falleras y Falleros dejando la Plaza de la Virgen repleta de flores.
 - **62:** le recomienda hacer una breve pausa y mirar a su alrededor.
-- **146:** Centre su atención en el edificio que tiene una cúpula ovalada de color azul. Esta, es la conocida Basílica de Valencia.
+- **146:** Centre su atención en el edificio que tiene una cúpula ovalada de color azul. Esta es la conocida Basílica de Valencia.
 - **10-B:** En su mapa corresponde al número 6.
 
 ---
@@ -194,7 +194,7 @@
 
 - **161:** Recuerde que debe situarse con la fuente y la plaza delante suya.
 - **477-B:** Al fondo, destaca la Puerta Gótica de Catedral, la segunda en ser construida.
-- **147:** La Catedral de Valencia se erige sobre la antigua Seo Visigótica que siglos más tarde se convirtió en Mezquita Mayor, razón por la cual en su fachada norte que es la más antigua, el templo adquiere una forma redondeada en lugar de la tradicional planta de cruz. En el s. XIII, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe situada en este mismo lugar.
+- **147:** La Catedral de Valencia se erige sobre la antigua seo visigótica, que siglos más tarde se convirtió en Mezquita Mayor, razón por la cual, en su fachada norte, que es la más antigua, el templo adquiere una forma redondeada en lugar de la tradicional planta de cruz. En el s. XIII, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe situada en este mismo lugar.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
 - **150:** Centre su atención al fondo de la plaza, su próximo objetivo es el famoso Miguelete. Una gran torre que sobresale por detrás de la Catedral. Pero antes hablemos del pórtico de la Catedral.
 - **426:** El Miguelete es un monumento visitable, de estilo gótico valenciano que toma su nombre de su campana principal, la cual desde 1539 hasta hoy en día sigue tocando las horas. Acérquese al monumento, tal como lo indica su mapa.
@@ -297,7 +297,7 @@
 
 - **263:** Esta plaza, de planta triangular, recibe el nombre de Plaza del Ayuntamiento desde 1987. Un entorno urbano que ha sufrido diferentes reformas, entre ellas el derribo del Convento de San Francisco en 1891, que permitió un paso directo entre dos barrios comerciales de la ciudad. También en la propia plaza se instauró el mercado de las flores, que desde 1924 hasta nuestros días, ameniza y enriquece la ciudad. En Valencia hay una gran cantidad de fuentes que refrescan el entorno que las rodea. La fuente que podemos ver hoy en día fue construida por Carlos Buigues, e inaugurada en marzo de 1962.
 - **346:** Si viene en horario de visita, , be le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de Vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa, haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que el es momento, simplemente pulsando play.
-- **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrute del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
+- **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
 
 ---
 

@@ -35,7 +35,7 @@
 
 **Párrafos:** 126
 
-- **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico artístico.
+- **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 
 ---
 
@@ -629,7 +629,7 @@
 - **339:** Las antiguas leyendas cuentan que en los tiempos en que Valencia era una ciudad árabe, se creía que si los murciélagos volaban sobre la ciudad, esta, seguiría siempre siendo de su propiedad. En 1238, año de la Reconquista, fue precisamente un murciélago el que cambió el curso religioso de la ciudad. Un curso que perdura hasta nuestros días. Durante el asedio a la antigua "Balansiya", mientras el ejército del Rey Jaime Primero dormía, un grupo enemigo se infiltró en el campamento con la intención de matar al rey. La buena fortuna quiso que un murciélago que volaba por los alrededores, colisionara contra un tambor y despertara a las tropas con el estruendo, acto que evitaría la incursión y lograría la toma de la ciudad. Tras ese "milagro" el rey rinde homenaje al animal y lo simboliza en lo alto del escudo. Lo cierto es que los murciélagos siempre han sido de gran ayuda, como las golondrinas o los vencejos, para comer mosquitos y otros insectos voladores, preservando así el bienestar de los ciudadanos.
 - **340:** Dirija su atención, en la gran puerta adintelada que permite el acceso al edificio. Acérquese, si es tan amable, a la puerta principal.
 - **341:** Una vez dentro, lo primero que llama la atención es la gran escalera de mármol que da acceso al piso superior. Durante la guerra civil, de 1936 al 39, esta escalera fue parcialmente destruida, tiempo después se reconstruyó con el diseño original de 1924. El ayuntamiento de Valencia alberga en su interior dos salas importantes: el salón de cristal inaugurado en 1929, una gran sala con iluminación natural a través de vidrieras de colores. También, desde 1927 el Museo Histórico Municipal con piezas especialmente emblemáticas tales como la llave árabe que abría la puerta principal de la ciudad, la espada y el escudo del rey Jaime primero, y el "Penó de la Conquesta", bandera que fue izada en la torre de Ali Bufat de la puerta de Bab al-Sakhar el 28 de septiembre de 1238, la cual marcaba la rendición de la ciudad musulmana de Balansiya a los cristianos del rey Jaime primero.
-- **113:** Desde el punto 17, en su mapa se puede entrever uno de los puntos más icónicos de Valencia.
+- **113:** Desde el punto 17 de su mapa se puede entrever uno de los puntos más icónicos de Valencia.
 
 ---
 
@@ -1270,7 +1270,7 @@
 **Párrafos:** 346, 143
 
 - **346:** Si viene en horario de visita, , be le anima a hacer una pausa y elegir un buen sitio. Es el lugar perfecto para hacer una parada y tomar unas magníficas fotos de los tesoros arquitectónicos que ofrece la ciudad, y disfrutar de una bebida típica: Agua de Valencia, un cóctel alcohólico a base de Vodka, cava y zumo fresco de naranja. O mejor aún... también puede degustar una Horchata nuestro zumo de chufa vegano, siempre acompañada de sus queridos Fartons, un bizcocho en forma de barra que hay que mojar, para que empape, y luego comer. Así disfrutan los valencianos de esta refrescante bebida cultural. Recuerde que no hay prisa, haga lo que le apetezca y no se presione; ¡se supone que es una excursión divertida! Puede volver a su Aventura cuando sienta que el es momento, simplemente pulsando play.
-- **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrute del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
+- **143:** Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
 
 ---
 
@@ -1752,7 +1752,7 @@
 **Párrafos:** 568, 127, 569
 
 - **568:** Este edificio fue construido en 1882 para acoger a los niños huérfanos de la ciudad. En la fachada de estilo neogótico destaca un gran balcón realizado en piedra con un gran ventanal de arco y por encima del mismo un gran escudo.
-- **127:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico artístico.
+- **127:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 - **569:** ¿Qué corona el escudo? ¿Es una corona? ¿Quizá un murciélago? ¿O tal vez un dragón?
 
 ---
@@ -2036,7 +2036,7 @@
 
 **Párrafos:** 128, 612, 613, 614, 615
 
-- **128:** Conocido popularmente como Puente Amarillo, este es una plataforma de paso que conecta ambos lados de la ciudad. En su base, aún son visibles los llamados "saltos y rápidos". Son las enormes piedras triangulares que encauzaban y relentizaban el agua, evitando que golpeara demasiado contra el muro.
+- **128:** Conocido popularmente como Puente Amarillo, este es una plataforma de paso que conecta ambos lados de la ciudad. En su base, aún son visibles los llamados «saltos y rápidos». Son las enormes piedras triangulares que encauzaban y ralentizaban el agua, evitando que golpeara demasiado contra el muro.
 - **612:** El Puente amarillo es uno de los sitios elegidos en valencia para practicar un estilo deportivo emergente, el Parkour; también conocido como el arte del desplazamiento. Esta modalidad incluye en su entrenamiento: escalada, salto, carrera y equilibrio.
 - **613:** Parcours, que significa recorrido en francés, es una disciplina física basada en trasladarse de un punto a otro del entorno de la manera más sencilla y eficiente posible, adaptándose a las exigencias del mismo usando solamente su cuerpo.
 - **614:** El practicante de Parkour se llama traceur o traceuse según sea hombre o mujer quien lo practique, se traducen como trazador o trazadora, refiriéndose al acto de trazar el recorrido.
@@ -2210,7 +2210,7 @@
 
 - **637:** José de Nazaret, esposo de María Magdalena y Padre Putativo de Jesucristo, era artesano de oficio; por lo que la Comunidad de Valencia lo adopta como su Santo Patrón. El 19 de marzo, Día del Padre, es un día especial en toda España por celebrarse el homenaje a San José. Pero especialmente en Valencia, este, es el día más mágico del año pues es aquí donde se queman las famosas Fallas.
 - **638:** El origen de esta festividad se remonta al s. XVIII. Una antigua tradición de los carpinteros de la ciudad que, en vísperas de la fiesta de su patrón, quemaban en las plazas públicas viejos e inservibles trastos junto con los artilugios de madera sobrantes de su trabajo. Inicialmente, la Falla se componía de piras de materiales combustibles que fueron evolucionando a los monumentos que se pueden ver hoy en día. Las Fallas se han convertido en un atractivo turístico muy importante, porque además de estar catalogadas como Fiesta de Interés Turístico Internacional, en noviembre de 2016 la UNESCO las inscribió en su Lista Representativa del Patrimonio Cultural Inmaterial de la Humanidad.
-- **139:** El monumento fallero es una escultura artística con figuras generalmente de grandes dimensiones llamadas Ninots, las cuales rodean una o más figuras centrales. La falla está realizada en materiales combustibles (cartón, madera, papel, telas), Los monumentos se plantan en las calles para que, después de unos días de exposición en las calles, se pueda quemar completamente. El día 15 de marzo empieza la Plantà (ensamblamiento del monumento) alcanzando algunos los 25 metros de altura. Desde el 16 a las ocho de la mañana las fallas quedan terminadas y expuestas para optar al primer premio.
+- **139:** El monumento fallero es una escultura artística con figuras generalmente de grandes dimensiones llamadas Ninots, las cuales rodean una o más figuras centrales. La falla está realizada en materiales combustibles (cartón, madera, papel, telas). Los monumentos se plantan en las calles para que, después de unos días de exposición en las calles, se puedan quemar completamente. El día 15 de marzo empieza la Plantà (ensamblaje del monumento), y algunos alcanzan los 25 metros de altura. Desde el 16, a las ocho de la mañana, las fallas quedan terminadas y expuestas para optar al primer premio.
 - **153:** El día 18 se celebra "La nit del foc" (noche del fuego): un espectáculo pirotécnico asombroso que da paso al último día en el cual los monumentos falleros estarán expuestos. El día 19, día de la "cremà" (momento en el que arden los monumentos falleros), siempre coincide con la festividad de San José, Patrón de Valencia.
 
 ---

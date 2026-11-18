@@ -292,7 +292,7 @@
 
 **Párrafos:** 128, 612, 613, 614, 615
 
-- **128:** Conocido popularmente como Puente Amarillo, este es una plataforma de paso que conecta ambos lados de la ciudad. En su base, aún son visibles los llamados "saltos y rápidos". Son las enormes piedras triangulares que encauzaban y relentizaban el agua, evitando que golpeara demasiado contra el muro.
+- **128:** Conocido popularmente como Puente Amarillo, este es una plataforma de paso que conecta ambos lados de la ciudad. En su base, aún son visibles los llamados «saltos y rápidos». Son las enormes piedras triangulares que encauzaban y ralentizaban el agua, evitando que golpeara demasiado contra el muro.
 - **612:** El Puente amarillo es uno de los sitios elegidos en valencia para practicar un estilo deportivo emergente, el Parkour; también conocido como el arte del desplazamiento. Esta modalidad incluye en su entrenamiento: escalada, salto, carrera y equilibrio.
 - **613:** Parcours, que significa recorrido en francés, es una disciplina física basada en trasladarse de un punto a otro del entorno de la manera más sencilla y eficiente posible, adaptándose a las exigencias del mismo usando solamente su cuerpo.
 - **614:** El practicante de Parkour se llama traceur o traceuse según sea hombre o mujer quien lo practique, se traducen como trazador o trazadora, refiriéndose al acto de trazar el recorrido.
@@ -490,7 +490,7 @@
 - **471:** Las Fallas se viven en la calle por el buen tiempo que suele hacer y porque la ciudad se vuelve peatonal. Las calles abarrotadas, la contemplación del monumento fallero y las paradas para refrescarse son varias de las razones por las que Valencia en Fallas es una fiesta incomparable.
 - **687:** Cada 1 de marzo la ciudad se tiñe con el color de las flores y de la pólvora para recibir la primavera y a más de un millón de visitantes. Desde 1954 y desde estas mismas torres, cada año se marca el pistoletazo de salida de las celebraciones falleras. La esperada "Cridà" es la llamada a la fiesta de las falleras mayores de Valencia para quien desee participar.
 - **145:** le proporcionará información detallada sobre esta área en su Aventura Especial Fallas.
-- **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico artístico.
+- **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 - **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿Violeta, Verde o Azul?
 
 ---

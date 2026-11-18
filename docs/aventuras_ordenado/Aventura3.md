@@ -35,7 +35,7 @@
 
 **Párrafos:** 126, 233
 
-- **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico artístico.
+- **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 - **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿Violeta, Verde o Azul?
 
 ---
@@ -284,7 +284,7 @@
 
 - **261:** Su aventura continúa en una zona recreativa con pistas de patinaje y parques infantiles, que se ubica unos metros más adelante, siguiendo el antiguo cauce.
 - **24-D:** En su mapa corresponde al número 17.
-- **113:** Desde el punto 17, en su mapa se puede entrever uno de los puntos más icónicos de Valencia.
+- **113:** Desde el punto 17 de su mapa se puede entrever uno de los puntos más icónicos de Valencia.
 
 ---
 
@@ -369,7 +369,7 @@
 
 **Párrafos:** 116
 
-- **116:** Esta aventura le lleva a cruzar el puente que ofrece unas vistas magníficas a la Ciudad de las Artes y las Ciencias. Mientras cruza el puente preste especial atención a su izquierda donde sobresale el Ágora. Número 22 en su mapa. Justo detrás, se ubica el conocido Oceanogràfic, el acuario de Valencia. Que corresponde al número 23 en su mapa. Una vez cruzado el puente, sitúese, como indica su mapa, en una zona segura que ofrece unas vistas magníficas de esta área. Esta zona segura que sugerimos, está a la izquierda, conforme bajan del puente.
+- **116:** Esta aventura le lleva a cruzar el puente que ofrece unas vistas magníficas a la Ciudad de las Artes y de las Ciencias. Mientras cruza el puente, preste especial atención a su izquierda, donde sobresale el Ágora. Número 22 en su mapa. Justo detrás, se ubica el conocido Oceanogràfic, el acuario de Valencia. Corresponde al número 23 en su mapa. Una vez cruzado el puente, sitúese, como indica su mapa, en una zona segura que ofrece unas vistas magníficas de esta área. Esta zona segura que sugerimos está a la izquierda, conforme baja del puente.
 
 ---
 

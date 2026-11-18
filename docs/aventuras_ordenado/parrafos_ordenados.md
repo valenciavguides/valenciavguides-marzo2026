@@ -604,25 +604,25 @@ Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, 
 Continúe hasta el Puente de la Exposición, indicado en su mapa con el número 4. Gracias.
 
 **113** (Av3, Av34km)
-Desde el punto 17, en su mapa se puede entrever uno de los puntos más icónicos de Valencia.
+Desde el punto 17 de su mapa se puede entrever uno de los puntos más icónicos de Valencia.
 
 **114** (sin usar)
-¿Ha llegado al punto indicado? ¿Le suena el camino? ¡Bien! Esta vez tome la primera calle a su mano izquierda y siga su trazado en el cual podrá comprobar el trazado árabe que comentábamos antes. Cierto, es como un laberinto ¿Verdad? Siga caminando hasta salir de este tramado irregular.
+¿Ha llegado al punto indicado? ¿Le suena el camino? ¡Bien! Esta vez tome la primera calle a su mano izquierda y siga su trazado, en el cual podrá comprobar el trazado árabe que comentábamos antes. Cierto, es como un laberinto, ¿verdad? Siga caminando hasta salir de este entramado irregular.
 
 **115** (sin usar)
-¿Ha llegado al punto sugerido? ¡Bien! no pause esta audioguía.
+¿Ha llegado al punto sugerido? ¡Bien! No pause esta audioguía.
 
 **115-B** (sin usar)
-¿Ha llegado al punto sugerido? ¡Bien! no pause esta audioguía.
+¿Ha llegado al punto sugerido? ¡Bien! No pause esta audioguía.
 
 **116** (Av3)
-Esta aventura le lleva a cruzar el puente que ofrece unas vistas magníficas a la Ciudad de las Artes y las Ciencias. Mientras cruza el puente preste especial atención a su izquierda donde sobresale el Ágora. Número 22 en su mapa. Justo detrás, se ubica el conocido Oceanogràfic, el acuario de Valencia. Que corresponde al número 23 en su mapa. Una vez cruzado el puente, sitúese, como indica su mapa, en una zona segura que ofrece unas vistas magníficas de esta área. Esta zona segura que sugerimos, está a la izquierda, conforme bajan del puente.
+Esta aventura le lleva a cruzar el puente que ofrece unas vistas magníficas a la Ciudad de las Artes y de las Ciencias. Mientras cruza el puente, preste especial atención a su izquierda, donde sobresale el Ágora. Número 22 en su mapa. Justo detrás, se ubica el conocido Oceanogràfic, el acuario de Valencia. Corresponde al número 23 en su mapa. Una vez cruzado el puente, sitúese, como indica su mapa, en una zona segura que ofrece unas vistas magníficas de esta área. Esta zona segura que sugerimos está a la izquierda, conforme baja del puente.
 
 **117** (Av5)
 ¿Qué puede verse en el vano del arco central?
 
 **118** (AvFallas)
-Las sillas que están en las calles a lo largo de los recorridos de pasacalles son para alquilar. Si encuentra libres se puede sentar en ellas. Recuerde que es una gran muestra de respeto ceder el asiento a personas con menor capacidad física que la suya.
+Las sillas que están en las calles a lo largo de los recorridos de pasacalles son para alquilar. Si las encuentra libres, puede sentarse en ellas. Recuerde que es una gran muestra de respeto ceder el asiento a personas con menor capacidad física que la suya.
 
 **119** (Av2)
 No pause esta audioguía y diríjase, como indica su mapa, a su siguiente punto de interés.
@@ -640,22 +640,22 @@ No pause esta audioguía.
 No pause esta audioguía.
 
 **124** (sin usar)
-Un Edificio del s. XIX de estilo neoclásico, realizado en ladrillo. Cabe destacar que en el s. XXI la actual Plaza de Toros es, también, un espacio multicultural que ofrece eventos de todo tipo.
+Un edificio del s. XIX de estilo neoclásico, realizado en ladrillo. Cabe destacar que en el s. XXI la actual Plaza de Toros es, también, un espacio multicultural que ofrece eventos de todo tipo.
 
 **125** (Av1)
-Siga el mapa entre la Catedral y el Palacio Arzobispal. Cruce la plaza que tiene enfrente dejando la Catedral a su espalda. Siga el mapa para llegar a la calle San Vicente Mártir, pero ¡Preste atención! Al final de la calle del Santo Patrón, el mapa le indica tomar el camino de la izquierda. Hallará la pista en la Plaza del Ayuntamiento. En su mapa corresponde al número 9. Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad.
+Siga el mapa entre la Catedral y el Palacio Arzobispal. Cruce la plaza que tiene enfrente dejando la Catedral a su espalda. Siga el mapa para llegar a la calle San Vicente Mártir, pero ¡preste atención! Al final de la calle del Santo Patrón, el mapa le indica tomar el camino de la izquierda. Hallará la pista en la Plaza del Ayuntamiento. En su mapa corresponde al número 9. Este es un punto perfecto para parar a tomar unas fotos magníficas de los tesoros arquitectónicos que ofrece la ciudad.
 
 **126** (Av1, Av3, Av4, Av5, AvFallas, Av34km)
-Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico artístico.
+Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 
 **126-B** (sin usar)
 [img] le proporcionará información detallada sobre esta área en su Aventura número 1.
 
 **127** (Av5, Av34km)
-Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico artístico.
+Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 
 **128** (Av4, Av34km)
-Conocido popularmente como Puente Amarillo, este es una plataforma de paso que conecta ambos lados de la ciudad. En su base, aún son visibles los llamados "saltos y rápidos". Son las enormes piedras triangulares que encauzaban y relentizaban el agua, evitando que golpeara demasiado contra el muro.
+Conocido popularmente como Puente Amarillo, este es una plataforma de paso que conecta ambos lados de la ciudad. En su base, aún son visibles los llamados «saltos y rápidos». Son las enormes piedras triangulares que encauzaban y ralentizaban el agua, evitando que golpeara demasiado contra el muro.
 
 **129** (AvFallas)
 ¡Valencia en Fallas!
@@ -664,7 +664,7 @@ Conocido popularmente como Puente Amarillo, este es una plataforma de paso que c
 ¡Valencia en Fallas!
 
 **130** (AvFallas)
-Haga un uso responsable del mobiliario urbano y respete los actos públicos, hay lugares acondicionados para cruzar los diferentes actos y pasacalles. Respete siempre los perímetros de seguridad que están marcados.
+Haga un uso responsable del mobiliario urbano y respete los actos públicos. Hay lugares acondicionados para cruzar los diferentes actos y pasacalles. Respete siempre los perímetros de seguridad que están marcados.
 
 **131** (AvFallas)
 Para entender esta festividad es necesario tener claros ciertos conceptos que faciliten su comprensión. Así pues, se distinguen:
@@ -673,25 +673,25 @@ Para entender esta festividad es necesario tener claros ciertos conceptos que fa
 Tiempo de Fallas como festividad de Valencia (del 1 al 19 de marzo).
 
 **133** (AvFallas)
-Falla como asociación de vecinos sin ánimo de lucro que se reúnen durante el año en locales llamados "Casals". Obtienen sus ingresos mediante la venta de participaciones en distintos sorteos, una cuota de socio, ayudas gubernamentales y los premios por clasificación al mejor monumento fallero.
+Falla como asociación de vecinos sin ánimo de lucro que se reúnen durante el año en locales llamados «Casals». Obtienen sus ingresos mediante la venta de participaciones en distintos sorteos, una cuota de socio, ayudas gubernamentales y los premios por clasificación al mejor monumento fallero.
 
 **134** (AvFallas)
-Falla: como monumento fallero que será expuesto del 15 al 19 de marzo, se distinguen entre grandes e infantiles. Las fallas se clasifican por sección. La sección especial es la más importante de todas, ya que agrupa a las comisiones falleras que plantan o ensamblan los monumentos Falleros de mayor presupuesto de la ciudad, y que compiten por el premio a la mejor falla. También se otorgan otros premios como el premio de ingenio y gracia e iluminado de las calles.
+Falla como monumento fallero, que será expuesto del 15 al 19 de marzo. Se distingue entre grandes e infantiles. Las fallas se clasifican por sección. La sección especial es la más importante de todas, ya que agrupa a las comisiones falleras que plantan o ensamblan los monumentos falleros de mayor presupuesto de la ciudad, y que compiten por el premio a la mejor falla. También se otorgan otros premios, como el de ingenio y gracia y el de iluminación de las calles.
 
 **135** (AvFallas)
 Si es tan amable, sitúese en un punto en el que pueda ver las torres, en su totalidad, desde su parte frontal. Gracias.
 
 **136** (sin usar)
-¿Ya ha llegado al punto sugerido? Pause esta audioguía si lo considera necesario. ¡Ánimo le quedan sólo unos metros!
+¿Ya ha llegado al punto sugerido? Pause esta audioguía si lo considera necesario. ¡Ánimo, le quedan solo unos metros!
 
 **137** (AvFallas)
-Observe las torres, centre su atención en la gran balconada almenada. Desde 1954, en este mismo punto cada año se marca el pistoletazo de salida de las celebraciones falleras. "La Cridà" es la llamada a la fiesta de las falleras mayores de Valencia a quien quiera participar.
+Observe las torres y centre su atención en la gran balconada almenada. Desde 1954, en este mismo punto, cada año se marca el pistoletazo de salida de las celebraciones falleras. «La Cridà» es la llamada a la fiesta que hacen las falleras mayores de Valencia a quien quiera participar.
 
 **138** (AvFallas)
-Eso son muchos monumentos ¿verdad? Las Fallas como monumento: ¿Qué son?
+Eso son muchos monumentos, ¿verdad? Las Fallas como monumento: ¿qué son?
 
 **139** (AvFallas, Av34km)
-El monumento fallero es una escultura artística con figuras generalmente de grandes dimensiones llamadas Ninots, las cuales rodean una o más figuras centrales. La falla está realizada en materiales combustibles (cartón, madera, papel, telas), Los monumentos se plantan en las calles para que, después de unos días de exposición en las calles, se pueda quemar completamente. El día 15 de marzo empieza la Plantà (ensamblamiento del monumento) alcanzando algunos los 25 metros de altura. Desde el 16 a las ocho de la mañana las fallas quedan terminadas y expuestas para optar al primer premio.
+El monumento fallero es una escultura artística con figuras generalmente de grandes dimensiones llamadas Ninots, las cuales rodean una o más figuras centrales. La falla está realizada en materiales combustibles (cartón, madera, papel, telas). Los monumentos se plantan en las calles para que, después de unos días de exposición en las calles, se puedan quemar completamente. El día 15 de marzo empieza la Plantà (ensamblaje del monumento), y algunos alcanzan los 25 metros de altura. Desde el 16, a las ocho de la mañana, las fallas quedan terminadas y expuestas para optar al primer premio.
 
 **140** (Av5, AvFallas)
 [img] le proporcionará información detallada sobre esta área en su Aventura número 1.
@@ -703,7 +703,7 @@ El monumento fallero es una escultura artística con figuras generalmente de gra
 [img] le proporcionará información detallada sobre esta área en su Aventura número 3.
 
 **143** (Av2, AvFallas, Av34km)
-Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrute del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
+Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un punto desde el cual podrá contemplar la totalidad de la plaza y simplemente disfrutar del audio de su Aventura. En este claro urbano se desvela un fragmento de varios tesoros arquitectónicos que ofrece la ciudad, reunidos en una sola plaza.
 
 **144** (Av2, AvFallas)
 [img] le proporcionará información detallada sobre esta área en su Aventura número 5.
@@ -712,10 +712,10 @@ Si no se encuentra en horario de apertura, siempre podrá hacer una pausa en un 
 [img] le proporcionará información detallada sobre esta área en su Aventura Especial Fallas.
 
 **146** (Av2, AvFallas)
-Centre su atención en el edificio que tiene una cúpula ovalada de color azul. Esta, es la conocida Basílica de Valencia.
+Centre su atención en el edificio que tiene una cúpula ovalada de color azul. Esta es la conocida Basílica de Valencia.
 
 **147** (Av2, AvFallas)
-La Catedral de Valencia se erige sobre la antigua Seo Visigótica que siglos más tarde se convirtió en Mezquita Mayor, razón por la cual en su fachada norte que es la más antigua, el templo adquiere una forma redondeada en lugar de la tradicional planta de cruz. En el s. XIII, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe situada en este mismo lugar.
+La Catedral de Valencia se erige sobre la antigua seo visigótica, que siglos más tarde se convirtió en Mezquita Mayor, razón por la cual, en su fachada norte, que es la más antigua, el templo adquiere una forma redondeada en lugar de la tradicional planta de cruz. En el s. XIII, la construcción de la Catedral se iba haciendo a medida que se aprovechaba la Mezquita árabe situada en este mismo lugar.
 
 **148** (Av1, Av5, AvFallas)
 [img] le proporcionará información detallada sobre esta área en su Aventura número 3.
