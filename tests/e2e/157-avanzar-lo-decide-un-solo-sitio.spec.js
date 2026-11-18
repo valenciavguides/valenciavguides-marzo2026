@@ -120,7 +120,7 @@ async function arrancar(page, context, punto) {
 
 /** Activa un elemento por el camino real. Recién activado y sin completar, «avanzar» está apagado. */
 async function activar(page, id) {
-  const cambio = await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: i } }), id);
+  const cambio = await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), id);
   expect(cambio?.exito, `${id} tiene que activarse: ${JSON.stringify(cambio)}`).toBe(true);
   expect(await elementoActual(page), `${id} es el elemento actual`).toBe(id);
   await esperarAvanzar(page, true, `recién activado ${id}, sin completar, «avanzar» está apagado`);

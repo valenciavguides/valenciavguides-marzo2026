@@ -89,7 +89,7 @@ async function arrancar(page, context) {
   await cargarHijosDelPadre(page);
   await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4', 'hijo6-chat'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
   await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
-  const cambio = await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: i } }), PARADA);
+  const cambio = await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), PARADA);
   expect(cambio?.exito, `${PARADA} tiene que activarse: ${JSON.stringify(cambio)}`).toBe(true);
   await vigilarMuyLejos(page);
   // Tres comprobaciones seguidas a 300 km declaran el bloqueo; la última deja corriendo la espera de 3 minutos.

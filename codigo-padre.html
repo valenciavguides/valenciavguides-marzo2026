@@ -2985,6 +2985,7 @@
         };
 
         import { calcularDistancia, debounce, retryUntilAvailable, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir } from './js/utils.js';
+        import { TIPOS_NAVEGABLES } from './js/constants.js';
         globalThis.retryUntilAvailable = retryUntilAvailable;
         // El número de punto de una fila de la aventura (DATOS_PADRE): su parada_id o su tramo_id, el id de su entrada en la
         // tabla del mapa y el que llevan los mensajes. Las filas pre-intro llevan el texto "null" en parada_id: no son un
@@ -3010,6 +3011,15 @@
         globalThis.idPuntoDe = idPuntoDe;
         globalThis.claveDe = claveDe;
         globalThis.filaPorPunto = filaPorPunto;
+        // La lista de la ventana de paradas de hijo5: una fila por punto del recorrido (TIPOS_NAVEGABLES, js/constants.js) de
+        // la aventura y el idioma dados, con lo que enseña el botón (tipo y nombre) y lo que manda al pulsarse (idPunto). Solo
+        // la construye este sitio, para los tres envíos de RESPUESTA_DATOS_PARADAS: la reanudación, la petición de hijo5 y el
+        // reparto de la aventura (distribuirDatosAventura, Script 2).
+        function listaDeParadasParaHijo5(aventura, idioma) {
+            const filas = DATOS_PADRE[aventura]?.[idioma]?.elementosIDpadre || [];
+            return filas.filter((f) => TIPOS_NAVEGABLES.includes(f.tipo)).map((f) => ({ idPunto: idPuntoDe(f), tipo: f.tipo, nombre: f.nombre }));
+        }
+        globalThis.listaDeParadasParaHijo5 = listaDeParadasParaHijo5;
         // La galería de imágenes y la ventana del vídeo viven en un script clásico, que no puede importar: las toman de aquí.
         globalThis.escaparHTML = escaparHTML;
         globalThis.volverAPedir = volverAPedir;
@@ -3796,7 +3806,7 @@
 
           { TIPOS_MENSAJE: TIPOS_MENSAJE_S1, MODOS: MODOS_S1 },
 
-          { ajustarTimeoutPorConexion: ajustarTimeoutPorConexion_S1, normalizarParadas: normalizarParadas_S1 },
+          { ajustarTimeoutPorConexion: ajustarTimeoutPorConexion_S1 },
 
           { esTelefonoMovil: esTelefonoMovil_S1 },
 
@@ -4465,9 +4475,7 @@
             // termine, aquí se suelta, para que no alcance a ninguna activación posterior.
             const soltarFichaGuardada = () => { estado._fichaGuardada = null; };
             try {
-                const idPunto = idPuntoDe(estado.elementoActual);
-                const clave = claveDe(estado.elementoActual);
-                const datos = { paradaId: idPunto, parada_id: idPunto, padreId: clave, padreid: clave, indiceProgreso: estado.indiceProgreso, timestamp: Date.now(), restaurado: true };
+                const datos = { idPunto: idPuntoDe(estado.elementoActual) };
                 // El handler de CAMBIO_PARADA vive en Script 2: se le despacha por el bus, con la misma
                 // fila que un cambio de parada que llegue de fuera.
                 globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos })
@@ -4515,13 +4523,12 @@
                 estado.indiceProgreso = defaultIndex;
                 const ped = paradas[defaultIndex];
                 const idPuntoDefault = idPuntoDe(ped);
-                const claveDefault = claveDe(ped);
                 estado.elementoActual = ped;
 
                 // Persist and notify children via full padre pipeline (enriquece datos, solicita audio)
                 persistProgressState();
                 try {
-                    const datosDefault = { paradaId: idPuntoDefault, parada_id: idPuntoDefault, padreId: claveDefault, padreid: claveDefault, indiceProgreso: estado.indiceProgreso, timestamp: Date.now(), razon: 'default_parada' };
+                    const datosDefault = { idPunto: idPuntoDefault };
                     await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: datosDefault });
                 } catch (e) { (globalThis.logger || console).warn(`${logPrefix} Error notificando parada por defecto`, e); }
                 (globalThis.logger || console).info(`${logPrefix} Parada por defecto establecida: ${idPuntoDefault} (indice ${estado.indiceProgreso})`);
@@ -5022,19 +5029,19 @@
         async function _enviarRespuestaParadasHijosRest(logPrefix, datosGuardados) {
             const av = datosGuardados.aventura;
             const id = datosGuardados.idioma;
-            // Un solo camino (paso 8.2 de la lavadora): hijo5 recibe el mismo
-            // normalizarParadas_S1(DATOS_PADRE...) que ya usa el camino de petición
+            // Un solo camino (paso 8.2 de la lavadora): hijo5 recibe la misma lista,
+            // listaDeParadasParaHijo5(), que el camino de petición
             // (SOLICITAR_DATOS_PARADAS, más abajo) — antes recibía una construcción a mano desde
             // __vv_DATOS_AVENTURAS (la tabla cruda de coordenadas), que incluye entradas
             // tipo:"referencia" que DATOS_PADRE nunca mezcla. hijo5 las filtraba al generar botones,
             // pero las dos fuentes podían divergir sin que nada lo detectase. hijo2 no recibe ninguna
             // lista: solo su elemento, por CAMBIO_PARADA (docs/estudio-caminos.md, K-130).
             if (!DATOS_PADRE[av]?.[id]) { (globalThis.logger || console).warn(`${logPrefix} Sin DATOS_PADRE para ${av}/${id} — hijo5 queda sin paradas`); return; }
-            const pNorm = normalizarParadas_S1(DATOS_PADRE[av][id].elementosIDpadre || []);
-            if (pNorm.length === 0) { (globalThis.logger || console).warn(`${logPrefix} DATOS_PADRE sin elementosIDpadre para ${av}/${id}`); return; }
+            const lista = listaDeParadasParaHijo5(av, id);
+            if (lista.length === 0) { (globalThis.logger || console).warn(`${logPrefix} DATOS_PADRE sin puntos del recorrido para ${av}/${id}`); return; }
             try {
-                await enviarMensaje_S1({ destino: 'hijo5', tipo: TIPOS_MENSAJE_S1.NAVEGACION.RESPUESTA_DATOS_PARADAS, datos: { paradas: pNorm, aventura: av, timestamp: Date.now() } });
-                (globalThis.logger || console).info(`${logPrefix} ✅ RESPUESTA_DATOS_PARADAS → hijo5 (${pNorm.length} paradas)`);
+                await enviarMensaje_S1({ destino: 'hijo5', tipo: TIPOS_MENSAJE_S1.NAVEGACION.RESPUESTA_DATOS_PARADAS, datos: { paradas: lista, aventura: av, timestamp: Date.now() } });
+                (globalThis.logger || console).info(`${logPrefix} ✅ RESPUESTA_DATOS_PARADAS → hijo5 (${lista.length} paradas)`);
             } catch (_e5) { (globalThis.logger || console).warn(`${logPrefix} Error enviando RESPUESTA_DATOS_PARADAS a hijo5:`, _e5); }
         }
         async function _restaurarProgresoRest(logPrefix) {
@@ -6758,7 +6765,7 @@
         // CONTROLADOR: NAVEGACION.SOLICITAR_DATOS_PARADAS
         // hijo5 lo envía tras PADRE_CONFIRMA_HIJO_LISTO para poblar sus botones.
         // Registrado en Script 1 para responder incluso antes de que Script 2 esté listo.
-        // Fuente UNICA: DATOS_PADRE (aventuras-ID-padre.js, idioma-aware, normalizarParadas_S1).
+        // Fuente UNICA: DATOS_PADRE (aventuras-ID-padre.js, idioma-aware), por listaDeParadasParaHijo5.
         // Habia un segundo camino a __vv_DATOS_AVENTURAS "por si DATOS_PADRE no ha cargado aun";
         // era inalcanzable y se elimino: DATOS_PADRE es un import ESTATICO de la cabecera de este script y cubre las
         // 7 aventuras x los 12 idiomas de la app, asi que la fuente primaria no puede faltar.
@@ -6778,9 +6785,9 @@
 
                 // Fuente primaria: DATOS_PADRE (más rico, idioma-aware)
                 if (DATOS_PADRE[av]?.[id]) {
-                    const pNorm = normalizarParadas_S1(DATOS_PADRE[av][id].elementosIDpadre || []);
-                    await enviarMensaje_S1({ destino, tipo: TIPOS_MENSAJE_S1.NAVEGACION.RESPUESTA_DATOS_PARADAS, datos: { paradas: pNorm, aventura: av, timestamp: Date.now() } });
-                    (globalThis.logger || console).info(`${logPrefix} ✅ RESPUESTA_DATOS_PARADAS → ${destino} (${pNorm.length} paradas, fuente: DATOS_PADRE)`);
+                    const lista = listaDeParadasParaHijo5(av, id);
+                    await enviarMensaje_S1({ destino, tipo: TIPOS_MENSAJE_S1.NAVEGACION.RESPUESTA_DATOS_PARADAS, datos: { paradas: lista, aventura: av, timestamp: Date.now() } });
+                    (globalThis.logger || console).info(`${logPrefix} ✅ RESPUESTA_DATOS_PARADAS → ${destino} (${lista.length} paradas, fuente: DATOS_PADRE)`);
                     return;
                 }
 
@@ -7038,7 +7045,7 @@
                     if (modo === MODOS.AVENTURA && estado.paradaRealCongelada) {
                         (globalThis.logger || console).info(`${logPrefix} Resincronizando mapa/hijo2 con el progreso real tras CASA: ${idPuntoDe(estado.elementoActual)} → ${estado.paradaRealCongelada}`);
                         try {
-                            await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: { paradaId: estado.paradaRealCongelada } });
+                            await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: { idPunto: estado.paradaRealCongelada } });
                         } catch (restErr) {
                             (globalThis.logger || console).warn(`${logPrefix} Error restaurando progreso real tras CASA:`, restErr?.message);
                         }
@@ -8758,8 +8765,8 @@ await _comprobarReanudacionAventura(logPrefix);
 
         // ============================================================
         // Importación de módulos
-        const { TIPOS_MENSAJE: TIPOS_MENSAJE_S2, MODOS: MODOS_S2 } = await import('./js/constants.js');
-        const { ajustarTimeoutPorConexion: ajustarTimeoutPorConexion_S2, resolverIdsParada: resolverIdsParada_S2, normalizarParadas: normalizarParadas_S2, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, pedirCodigoDev } = await import('./js/utils.js');
+        const { TIPOS_MENSAJE: TIPOS_MENSAJE_S2, MODOS: MODOS_S2, TIPOS_NAVEGABLES: TIPOS_NAVEGABLES_S2 } = await import('./js/constants.js');
+        const { ajustarTimeoutPorConexion: ajustarTimeoutPorConexion_S2, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, pedirCodigoDev } = await import('./js/utils.js');
         const { DATOS_PADRE } = await importarConReintentos('./js/aventuras-ID-padre.js');
 
         const loggerScript2 = (await import('./js/logger.js')).default;
@@ -8842,7 +8849,7 @@ await _comprobarReanudacionAventura(logPrefix);
                     // de esa parada. Un envío directo a hijo2 dejaba a hijo2 mostrando la
                     // parada recuperada mientras el padre se quedaba con su estado y sus
                     // precargas desincronizados de lo que el usuario veía.
-                    const _resultadoParadaSnapshot = await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: { paradaId: snap.idPunto } });
+                    const _resultadoParadaSnapshot = await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: { idPunto: snap.idPunto } });
                     if (_resultadoParadaSnapshot?.exito) {
                         logger.info(`[PADRE][SNAPSHOT] ✅ Parada restaurada para hijo2: ${snap.idPunto}`);
                     } else {
@@ -8886,9 +8893,6 @@ await _comprobarReanudacionAventura(logPrefix);
         // ============================================================
         // CONFIG_PADRE, estado, y registrarEvento están definidos en Script 1
         // Crear referencias con nombres diferentes para evitar conflicto del linter
-        // Make resolverIdsParada available under the simple name used in handlers
-        const resolverIdsParada = resolverIdsParada_S2;
-
         // Aliases adicionales para mantener compatibilidad con código que usa nombres cortos
         // CRITICAL FIX: Use getter to always reference current globalThis.estadoPadre with validation
         Object.defineProperty(globalThis, 'estado', {
@@ -8965,19 +8969,19 @@ await _comprobarReanudacionAventura(logPrefix);
 
                 // 3. Enviar paradas a hijo5 (botones de navegación CASA)
                 // Fire-and-forget: si hijo5 no está listo, solicitará paradas él mismo vía SOLICITAR_DATOS_PARADAS.
-                // Un solo camino (paso 8.2 de la lavadora): la misma normalizarParadas_S2(DATOS_PADRE...)
+                // Un solo camino (paso 8.2 de la lavadora): la misma listaDeParadasParaHijo5() (Script 1)
                 // que usa el camino de petición — no la construcción a mano desde `coords` (la tabla
                 // cruda de coordenadas, que incluye tipo:"referencia").
-                const pNormH5 = DATOS_PADRE[aventura]?.[idioma] ? normalizarParadas_S2(DATOS_PADRE[aventura][idioma].elementosIDpadre || []) : [];
-                if (pNormH5.length > 0 && hijosInicializados.has('hijo5')) {
+                const listaH5 = globalThis.listaDeParadasParaHijo5(aventura, idioma);
+                if (listaH5.length > 0 && hijosInicializados.has('hijo5')) {
                     await enviarMensaje_S2({
                         tipo: TIPOS_MENSAJE_S2.NAVEGACION.RESPUESTA_DATOS_PARADAS,
                         destino: 'hijo5',
-                        datos: { paradas: pNormH5, aventura, timestamp: Date.now() }
+                        datos: { paradas: listaH5, aventura, timestamp: Date.now() }
                     });
-                    resultados.hijo5 = { enviado: true, total: pNormH5.length };
-                    (globalThis.logger || console).info(`${logPrefix} ✅ ${pNormH5.length} paradas enviadas a hijo5`);
-                } else if (pNormH5.length > 0) {
+                    resultados.hijo5 = { enviado: true, total: listaH5.length };
+                    (globalThis.logger || console).info(`${logPrefix} ✅ ${listaH5.length} paradas enviadas a hijo5`);
+                } else if (listaH5.length > 0) {
                     (globalThis.logger || console).info(`${logPrefix} 🏠 hijo5 no listo aún — solicitará paradas vía SOLICITAR_DATOS_PARADAS`);
                     resultados.hijo5 = { enviado: false };
                 }
@@ -9204,16 +9208,15 @@ await _comprobarReanudacionAventura(logPrefix);
 
                 // Usar NAVEGACION.CAMBIO_PARADA para coordinar el cambio de manera consistente
                 // Esto asegura que todos los hijos reciban la información correcta en el orden adecuado
-                const paradaId = globalThis.idPuntoDe(siguienteElemento);
-                const padreId = globalThis.claveDe(siguienteElemento);
+                const idPunto = globalThis.idPuntoDe(siguienteElemento);
 
-                if (paradaId) {
+                if (idPunto) {
                     // CAMBIO_PARADA como fan-out: todos los hijos procesan de forma independiente.
                     // Por el bus, con despacharLocal: la misma fila que un cambio de parada que llegue de fuera.
-                    const datosCambio = { paradaId, parada_id: paradaId, padreId, padreid: padreId, contexto: 'progresion_aventura', timestamp: Date.now() };
+                    const datosCambio = { idPunto };
                     await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: datosCambio });
                 } else {
-                    (globalThis.logger || console).warn(`${logPrefix} No se pudo determinar paradaId para el elemento:`, siguienteElemento);
+                    (globalThis.logger || console).warn(`${logPrefix} No se pudo determinar el número de punto del elemento:`, siguienteElemento);
                 }
 
             } catch (error) {
@@ -10404,15 +10407,6 @@ await _comprobarReanudacionAventura(logPrefix);
             }
         }
 
-        function _buscarParadaEnDatos(paradaId, idSinPrefijo, elementosIDpadre) {
-            return elementosIDpadre.find(p =>
-                p.parada_id === paradaId ||
-                p.padreid === paradaId ||
-                p.parada_id === idSinPrefijo ||
-                p.tramo_id === idSinPrefijo
-            );
-        }
-
         // Resuelve el contenido real de un audio_id (url/title) para incluirlo en línea en
         // AUDIO.REPRODUCIR_REQUEST — protección pasiva por parada: hijo3 ya no necesita tener
         // precargada la aventura completa, solo lo que el padre le envía en este mensaje.
@@ -10810,20 +10804,16 @@ await _comprobarReanudacionAventura(logPrefix);
             try { persistProgressState(); } catch (e) { (globalThis.logger || console).warn('[CAMBIO_PARADA] persistProgressState failed', e); }
         }
 
-        async function _notificarCambioParadaHijos({ datosNotificacion, parada, paradaIdBase, padreIdNorm, mensaje, logPrefix }) {
+        // El cambio de parada a cada hijo que lo usa, con el número de punto del elemento (idPunto); a hijo2, también su tipo.
+        // hijo5 no lo recibe cuando el cambio es suyo: su botón ya quedó marcado al pulsarlo.
+        async function _notificarCambioParadaHijos({ idPunto, tipo, mensaje, logPrefix }) {
             const notificaciones = [];
             if (mensaje.origen !== 'hijo5') {
                 notificaciones.push(
                     Promise.resolve(enviarMensaje_S2({
                         tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA,
                         destino: 'hijo5',
-                        datos: {
-                            ...datosNotificacion,
-                            paradaId: datosNotificacion.paradaId,
-                            parada_id: datosNotificacion.parada_id,
-                            padreId: datosNotificacion.padreId,
-                            padreid: datosNotificacion.padreid
-                        }
+                        datos: { idPunto }
                     })).catch(error => {
                         (globalThis.logger || console).warn(`${logPrefix} Error notificando a hijo5:`, error);
                         return null;
@@ -10834,16 +10824,8 @@ await _comprobarReanudacionAventura(logPrefix);
                 Promise.resolve(enviarMensaje_S2({
                     tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA,
                     destino: 'hijo2',
-                    datos: {
-                        paradaId: datosNotificacion.paradaId,
-                        parada_id: paradaIdBase,
-                        padreId: padreIdNorm,
-                        padreid: padreIdNorm,
-                        // Solo el id y el tipo: lo que enseñan los botones de hijo2 lo resuelve el padre (K-130).
-                        tipo: parada.tipo,
-                        timestamp: Date.now(),
-                        origenCambio: mensaje.origen
-                    }
+                    // Solo el id y el tipo: lo que enseñan los botones de hijo2 lo resuelve el padre (K-130).
+                    datos: { idPunto, tipo }
                 })).catch(error => {
                     (globalThis.logger || console).warn(`${logPrefix} Error notificando a hijo2:`, error);
                     return null;
@@ -10853,14 +10835,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 Promise.resolve(enviarMensaje_S2({
                     tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA,
                     destino: 'hijo3',
-                    datos: {
-                        paradaId: datosNotificacion.paradaId,
-                        parada_id: paradaIdBase,
-                        padreId: padreIdNorm,
-                        padreid: padreIdNorm,
-                        timestamp: Date.now(),
-                        origenCambio: mensaje.origen
-                    }
+                    datos: { idPunto }
                 })).catch(error => {
                     (globalThis.logger || console).warn(`${logPrefix} Error notificando a hijo3:`, error);
                     return null;
@@ -10876,20 +10851,15 @@ await _comprobarReanudacionAventura(logPrefix);
 
             try {
                 const datos = mensaje.datos || {};
-                const resolved = resolverIdsParada(datos);
-                const paradaId = datos.paradaId || datos.parada_id || resolved.paradaId || null;
-                const { timestamp, origen: origenDatos } = datos;
+                // El elemento llega por su número de punto (idPunto), el id de su entrada en la tabla del mapa; el de una fila
+                // lo saca idPuntoDe (Script 1). La fila la busca solo el padre, por su tabla (filaPorPunto).
+                const { idPunto } = datos;
 
-                (globalThis.logger || console).info(`${logPrefix} Cambio de parada solicitado por ${mensaje.origen}`);
-                (globalThis.logger || console).debug(`${logPrefix} Datos recibidos:`, { paradaId, timestamp, origen: origenDatos });
+                (globalThis.logger || console).info(`${logPrefix} Cambio de parada solicitado por ${mensaje.origen}: ${idPunto}`);
 
-                // Validar que se recibió un paradaId
-                if (!paradaId) {
-                    (globalThis.logger || console).warn(`${logPrefix} paradaId no proporcionado, ignorando solicitud`);
-                    return {
-                        exito: false,
-                        error: 'paradaId es requerido'
-                    };
+                if (!idPunto) {
+                    (globalThis.logger || console).warn(`${logPrefix} idPunto no proporcionado, ignorando solicitud`);
+                    return { exito: false, error: 'idPunto es requerido' };
                 }
 
                 // La aventura es la que eligió el usuario, y solo esa: sin ella no hay a qué parada cambiar, y no
@@ -10897,7 +10867,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 // tocar el estado, para que un cambio que no se aplica no deje nada a medias.
                 const _av = globalThis.aventuraSeleccionada;
                 if (!_av) {
-                    (globalThis.logger || console).error(`${logPrefix} No hay aventura elegida: el cambio a ${paradaId} no se aplica`);
+                    (globalThis.logger || console).error(`${logPrefix} No hay aventura elegida: el cambio a ${idPunto} no se aplica`);
                     return { exito: false, error: 'sin_aventura_elegida' };
                 }
 
@@ -10905,29 +10875,19 @@ await _comprobarReanudacionAventura(logPrefix);
                 // de avance GPS (puede haber quedado activo si se cambió de parada manualmente)
                 estado.paradaListaParaAvanzar = false;
 
-                // Buscar la parada en DATOS_PADRE (padre coordina con IDs específicos)
-                // Soportar múltiples formatos de ID:
-                // - hijo5 envía "padre-P-5" (padre-{coord.id} donde coord.id="P-5")
-                // - DATOS_PADRE tiene padreid="padre-P5", parada_id="P-5", tramo_id="TR-5"
-                const idSinPrefijo = paradaId.startsWith('padre-') ? paradaId.substring(6) : paradaId;
                 const _idioma = globalThis.idiomaSeleccionado;
                 const _elementosIDpadre = DATOS_PADRE?.[_av]?.[_idioma]?.elementosIDpadre;
                 if (!_elementosIDpadre) {
                     (globalThis.logger || console).warn(`${logPrefix} DATOS_PADRE no disponible para aventura="${_av}" idioma="${_idioma}"`);
                     return { exito: false, error: 'datos_padre_no_disponible' };
                 }
-                const parada = _buscarParadaEnDatos(paradaId, idSinPrefijo, _elementosIDpadre);
+                const parada = globalThis.filaPorPunto(idPunto);
 
                 if (!parada) {
-                    (globalThis.logger || console).warn(`${logPrefix} Parada con ID ${paradaId} no encontrada en DATOS_PADRE`);
-                    return {
-                        exito: false,
-                        error: `Parada ${paradaId} no encontrada`,
-                        paradaId
-                    };
+                    (globalThis.logger || console).warn(`${logPrefix} El elemento ${idPunto} no está en DATOS_PADRE`);
+                    return { exito: false, error: `Elemento ${idPunto} no encontrado` };
                 }
 
-                const paradaIdBase = globalThis.idPuntoDe(parada);
                 const padreIdNorm = globalThis.claveDe(parada);
 
                 const idAnterior = _idDelElementoActual();
@@ -10938,7 +10898,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 // siguiente lectura decide para el elemento nuevo; _sincronizarRetoBtn, _sincronizarAvanzar y los controles
                 // del audio, más abajo, ya lo ven así. Reactivar el mismo elemento no lo toca (docs/estudio-caminos.md,
                 // K-74; spec 173).
-                if (idAnterior !== paradaIdBase) {
+                if (idAnterior !== idPunto) {
                     estado.usuarioFueraRango = { activo: false };
                     try { globalThis._ocultarPantallasDistanciaDelElemento(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
                 }
@@ -10978,7 +10938,7 @@ await _comprobarReanudacionAventura(logPrefix);
                         }
                     } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
                 }
-                (globalThis.logger || console).success(`${logPrefix} Estado actualizado: ${idAnterior} → ${paradaIdBase}`);
+                (globalThis.logger || console).success(`${logPrefix} Estado actualizado: ${idAnterior} → ${idPunto}`);
 
                 const solicitudes = {};
                 _solicitarAudioParaParada(parada, estado, solicitudes, logPrefix);
@@ -10986,25 +10946,9 @@ await _comprobarReanudacionAventura(logPrefix);
                 solicitudes.audio?.catch(e => (globalThis.logger || console).warn(`${logPrefix} Audio fire-and-forget error:`, e));
                 // Las imágenes del elemento salen de la tabla de la aventura que el padre ya tiene
                 // (_entradaDeCoordenadas, Script 1): no se le piden a hijo2, que no la guarda (K-130).
-                _precargarImagenParada(globalThis._entradaDeCoordenadas(paradaIdBase), logPrefix);
+                _precargarImagenParada(globalThis._entradaDeCoordenadas(idPunto), logPrefix);
 
-                const datosNotificacion = {
-                    paradaId,
-                    parada_id: paradaIdBase,
-                    padreid: padreIdNorm,
-                    padreId: padreIdNorm,
-                    paradaActual: paradaId,
-                    parada: parada.parada_id || parada.tramo_id,
-                    tipo: parada.tipo,
-                    audioId: parada.audio_id,
-                    retoId: parada.reto_id,
-                    retoIds: obtenerRetosIds(parada),
-                    exito: true,
-                    timestamp: Date.now(),
-                    origenCambio: mensaje.origen
-                };
-
-                await _notificarCambioParadaHijos({ datosNotificacion, parada, paradaIdBase, padreIdNorm, mensaje, logPrefix });
+                await _notificarCambioParadaHijos({ idPunto, tipo: parada.tipo, mensaje, logPrefix });
 
                 // El estado del reto pasa a ser el del elemento actual (si ya lo era, no se toca) y
                 // el botón de retos de hijo3 queda como le toca: lo decide un solo sitio.
@@ -11016,7 +10960,7 @@ await _comprobarReanudacionAventura(logPrefix);
                     await enviarMensaje_S2({
                         tipo: TIPOS_MENSAJE.RETO.HABILITAR,
                         destino: 'hijo4',
-                        datos: { paradaId: paradaIdBase, razon: 'sin_audio' }
+                        datos: { paradaId: idPunto, razon: 'sin_audio' }
                     });
                 }
 
@@ -11056,31 +11000,9 @@ await _comprobarReanudacionAventura(logPrefix);
                 // Disparar CustomEvent para que funciones-mapa.js dibuje marcadores/polylines/zoom
                 // (funciones-mapa escucha 'vv-parada-cambiada' en vez de registrar CAMBIO_PARADA)
                 try {
-                    // `paradaId` va con el id REAL del elemento (`Av1-P-2`), no con el que
-                    // llegó en el mensaje. Importa porque hijo5 pide los cambios de parada con
-                    // su propio formato (`padre-P2`) y `manejarCambiarParada()`
-                    // (js/funciones-mapa.js) resuelve el elemento buscándolo en
-                    // AVENTURA_PARADAS, cuyos elementos solo llevan `id` con el formato
-                    // `Av1-P-2`/`Av1-TR-1`. Su única normalización es quitar el prefijo
-                    // `padre-`, que deja `P2` — - tampoco existe. Resultado: lanzaba
-                    // "Parada padre-P2 no encontrada en datos base" y el mapa no dibujaba el
-                    // marcador ni centraba la vista.
-                    //
-                    // El padre ya tiene el id resuelto aquí (`paradaIdBase`, unas líneas más
-                    // arriba) y lo usa para la entrada de coordenadas del elemento — solo faltaba
-                    // pasárselo también al mapa en vez del id crudo.
-                    //
-                    // Para la progresión real de la aventura esto es un no-op:
-                    // progresarSiguienteElemento() ya envía `Av1-P-2` como paradaId, así que el
-                    // valor coincide. Solo cambia el caso que antes fallaba.
-                    const mensajeParaMapa = {
-                        ...mensaje,
-                        datos: {
-                            ...mensaje.datos,
-                            paradaId: paradaIdBase || mensaje.datos?.paradaId
-                        }
-                    };
-                    globalThis.dispatchEvent(new CustomEvent('vv-parada-cambiada', { detail: mensajeParaMapa }));
+                    // El mapa recibe el número de punto (idPunto), que es el id de su entrada en AVENTURA_PARADAS, y quién pidió el
+                    // cambio (origen): a ese le confirma que ha dibujado el elemento (completarCambioParada, js/funciones-mapa.js).
+                    globalThis.dispatchEvent(new CustomEvent('vv-parada-cambiada', { detail: { origen: mensaje.origen, datos: { idPunto } } }));
                     (globalThis.logger || console).debug(`${logPrefix} Evento vv-parada-cambiada disparado para funciones-mapa`);
                 } catch (evtErr) {
                     (globalThis.logger || console).warn(`${logPrefix} Error disparando evento vv-parada-cambiada:`, evtErr);
@@ -11181,8 +11103,7 @@ await _comprobarReanudacionAventura(logPrefix);
                     return;
                 }
 
-                const resolved = resolverIdsParada(mensaje.datos || {});
-                const paradaId = resolved.paradaId || mensaje.datos?.paradaId || mensaje.datos?.parada_id || null;
+                const paradaId = mensaje.datos?.paradaId || null;
                 const { coordenadas, distancia } = mensaje.datos || {};
 
                 (globalThis.logger || console).info(`${logPrefix} Llegada detectada por ${mensaje.origen}`, { paradaId, distancia, coordenadas });
@@ -12348,7 +12269,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                 if (c.tipo === 'referencia') referencias.set(String(c.mapa_numero), c.nombre);
             }
 
-            const secuencia = coords.filter(c => c.tipo === 'inicio' || c.tipo === 'parada' || c.tipo === 'tramo');
+            const secuencia = coords.filter(c => TIPOS_NAVEGABLES_S2.includes(c.tipo));
 
             const cubiertos = new Set();
             for (const el of secuencia) {

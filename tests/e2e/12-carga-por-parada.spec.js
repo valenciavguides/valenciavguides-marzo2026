@@ -70,7 +70,7 @@ async function activarParada(page, paradaId) {
   return page.evaluate(async (id) => {
     try {
       await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: {
-        paradaId: id, parada_id: id, padreId: `padre-${id}`, padreid: `padre-${id}`, timestamp: Date.now(),
+        idPunto: id,
       } });
       return { ok: true };
     } catch (e) {
@@ -162,7 +162,7 @@ test.describe('PP — Protección pasiva por parada (audio/reto en línea, sin b
         globalThis.aventuraSeleccionada = null;
         try { if (g) localStorage.setItem('vv_aventura', g); else localStorage.removeItem('vv_aventura'); } catch (_e) { /* sin almacenamiento */ }
         return globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: {
-          paradaId: id, parada_id: id, padreId: `padre-${id}`, padreid: `padre-${id}`, timestamp: Date.now(),
+          idPunto: id,
         } });
       }, { guardada, paradaId });
       expect(resultado, `${paradaId}: el padre contesta que no hay aventura elegida`).toEqual({ exito: false, error: 'sin_aventura_elegida' });

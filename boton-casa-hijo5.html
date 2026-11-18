@@ -304,7 +304,7 @@
     }
     </style>
     <script type="module">
-    import { resolverIdsParada, escaparHTML, ocultarInterfazHastaConfirmar } from './js/utils.js';
+    import { escaparHTML, ocultarInterfazHastaConfirmar } from './js/utils.js';
     import { TIPOS_MENSAJE, MODOS } from './js/constants.js';
     import logger from './js/logger.js';
     // Publica el logger en el globalThis de ESTE iframe. Cada iframe tiene el suyo, y el
@@ -361,18 +361,10 @@
         inicio: { clase: 'inicio-btn', emoji: '📌', tituloFn: () => 'Inicio'       },
     };
 
-    function _extraerNumeroPunto(punto) {
-        let num = punto.parada || punto.tramo || null;
-        if (num === null && punto.parada_id) {
-            const m = punto.parada_id.match(/(?:^|-)P-(\d+)$/);
-            if (m) num = Number.parseInt(m[1], 10);
-        }
-        if (num === null) {
-            const id = punto.tramo_id || punto.parada_id || '';
-            const m = id.match(/(?:^|-)TR-(\d+)$/);
-            if (m) num = Number.parseInt(m[1], 10);
-        }
-        return num;
+    // El número que enseña el botón (P1, T2…), sacado de su número de punto: `Av1-P-1` es la parada 1 y `Av1-TR-2`, el tramo 2.
+    function _extraerNumeroPunto(idPunto) {
+        const m = /(?:^|-)(?:P|TR)-(\d+)$/.exec(idPunto || '');
+        return m ? Number.parseInt(m[1], 10) : null;
     }
 
     function _activarMarquee(btn, nombre) {
@@ -386,24 +378,22 @@
         });
     }
 
-    function _crearOnclickHandler(punto, titulo, index, logPrefix) {
+    function _crearOnclickHandler(punto, titulo, logPrefix) {
         return async () => {
             const clickPrefix = `${logPrefix}[click-${titulo}]`;
-            const idPadre = punto.padreid || `padre-${punto.parada_id || punto.id}`;
+            const { idPunto } = punto;
             try {
                 logger.info(`${clickPrefix} Click en botón de parada/tramo`);
-                estado.paradaActualIndex = index;
-                _marcarBotonActual(index);
+                estado.idPuntoActual = idPunto;
+                _marcarBotonActual(idPunto);
                 logger.info(`${clickPrefix} Botón marcado como activo visualmente`);
-                const idSinPrefijo = typeof idPadre === 'string' && idPadre.startsWith('padre-')
-                    ? idPadre.substring(6)
-                    : (punto.parada_id || punto.id || null);
-                logger.info(`[hijo5] Click en ${titulo}: idPadre=${idPadre}`);
-                logger.debug(`${clickPrefix} Enviando cambio de parada al padre: ${idPadre}`);
+                logger.info(`[hijo5] Click en ${titulo}: idPunto=${idPunto}`);
+                logger.debug(`${clickPrefix} Enviando cambio de parada al padre: ${idPunto}`);
+                // El elemento se pide por su número de punto: su fila la busca el padre.
                 await enviarMensaje({
                     destino: 'padre',
                     tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA,
-                    datos: { paradaId: idPadre, parada_id: idSinPrefijo, padreId: idPadre, padreid: idPadre, timestamp: Date.now(), origen: 'hijo5' }
+                    datos: { idPunto }
                 });
                 logger.info(`${clickPrefix} Solicitud de cambio de parada enviada exitosamente`);
             } catch (clickError) {
@@ -412,7 +402,7 @@
                     await enviarMensaje({
                         destino: 'padre',
                         tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
-                        datos: { error: clickError.message, contexto: 'click-boton-parada', paradaId: idPadre, timestamp: Date.now() }
+                        datos: { error: clickError.message, contexto: 'click-boton-parada', idPunto, timestamp: Date.now() }
                     });
                 } catch (notifError) {
                     logger.error(`${clickPrefix} Error al notificar error:`, notifError);
@@ -421,22 +411,17 @@
         };
     }
 
-    function _crearBotonParada(punto, index, lista, logPrefix) {
+    function _crearBotonParada(punto, lista, logPrefix) {
         try {
-            if (!punto || typeof punto !== 'object') {
-                logger.warn(`${logPrefix} Punto ${index} inválido, omitiendo`);
+            // La lista es la del padre (listaDeParadasParaHijo5, codigo-padre.html): una fila { idPunto, tipo, nombre } por
+            // punto del recorrido. Una fila sin número de punto, o con un tipo que este frame no sabe pintar, es un fallo del
+            // padre: no se pinta, y se dice.
+            const cfg = _TIPO_BTN[punto?.tipo];
+            if (!cfg || !punto.idPunto) {
+                logger.error(`${logPrefix} Fila de la lista de paradas que hijo5 no puede pintar, omitida:`, punto);
                 return false;
             }
-            if (!punto.tipo) {
-                logger.warn(`${logPrefix} Punto ${index} sin tipo, omitiendo`);
-                return false;
-            }
-            if (!['inicio', 'parada', 'tramo'].includes(punto.tipo)) {
-                logger.debug(`${logPrefix} Punto ${index} tipo "${punto.tipo}" sin ubicación en mapa, omitiendo`);
-                return false;
-            }
-            const cfg = _TIPO_BTN[punto.tipo] || { clase: 'default-btn', emoji: '?', tituloFn: () => 'N/A' };
-            const num = _extraerNumeroPunto(punto);
+            const num = _extraerNumeroPunto(punto.idPunto);
             const titulo = cfg.tituloFn(num);
             const nombre = punto.nombre || '';
             const btn = document.createElement('button');
@@ -451,14 +436,12 @@
                         </div>
                     `;
             if (nombre) _activarMarquee(btn, nombre);
-            btn.dataset.puntoIndex = index;
-            btn.dataset.puntoTipo = punto.tipo;
-            btn.dataset.puntoId = num || 0;
-            btn.onclick = _crearOnclickHandler(punto, titulo, index, logPrefix);
+            btn.dataset.idPunto = punto.idPunto;
+            btn.onclick = _crearOnclickHandler(punto, titulo, logPrefix);
             lista.appendChild(btn);
             return true;
         } catch (e) {
-            logger.error(`${logPrefix} Error al generar botón para punto ${index}:`, e);
+            logger.error(`${logPrefix} Error al generar botón para el punto ${punto?.idPunto}:`, e);
             return false;
         }
     }
@@ -496,49 +479,6 @@
         }
     }
 
-    function _transformarParadaPadre(paradaPadre, logPrefix) {
-        try {
-            if (!paradaPadre || typeof paradaPadre !== 'object') {
-                logger.warn(`${logPrefix} Parada inválida encontrada, omitiendo`);
-                return null;
-            }
-            return {
-                id: paradaPadre.id || paradaPadre.padreid,
-                parada_id: paradaPadre.parada_id,
-                tramo_id: paradaPadre.tramo_id,
-                tipo: paradaPadre.tipo,
-                parada: paradaPadre.parada,
-                tramo: paradaPadre.tramo,
-                nombre: paradaPadre.nombre || `Parada ${paradaPadre.parada_id}`,
-                padreid: paradaPadre.padreid || `padre-${paradaPadre.parada_id}`,
-                ubicacion: paradaPadre.coordenadas
-                    ? { lat: paradaPadre.coordenadas.lat || 0, lng: paradaPadre.coordenadas.lng || 0 }
-                    : { lat: 0, lng: 0 }
-            };
-        } catch (error) {
-            logger.warn(`${logPrefix} Error transformando parada:`, error);
-            return null;
-        }
-    }
-
-    function _esParadaValida(p, _logPrefix) {
-        // Lo muerto (paso 9 de la lavadora): dos guardas inalcanzables, medidas y retiradas.
-        // _transformarParadaPadre() (arriba) construye `p` justo antes de esta llamada y
-        // rellena SIEMPRE dos campos con un valor por defecto cuando el original no los trae:
-        //   - `ubicacion`: `{lat:0, lng:0}` si no hay `paradaPadre.coordenadas` — el caso de
-        //     TODAS (DATOS_PADRE/elementosIDpadre nunca trae coordenadas). `typeof 0 ===
-        //     'number'`, así que la comprobación `typeof p.ubicacion.lat !== 'number'` nunca
-        //     era cierta.
-        //   - `nombre`: `` `Parada ${paradaPadre.parada_id}` `` si no hay `paradaPadre.nombre`
-        //     — siempre una cadena no vacía, así que `!p.nombre` tampoco lo era nunca.
-        // Solo queda una comprobación real: `id`/`padreid` y `parada_id` no tienen ningún
-        // valor por defecto en _transformarParadaPadre, así que una parada sin ninguno de los
-        // dos sí puede llegar aquí y sí debe rechazarse.
-        if (!p || typeof p !== 'object') return false;
-        if (!p.id && !p.parada_id) return false;
-        return true;
-    }
-
     async function _validarCambioModo(mensaje, logPrefix) {
         if (!mensaje.datos || typeof mensaje.datos !== 'object') {
             logger.error(`${logPrefix} Datos inválidos`, mensaje);
@@ -555,25 +495,22 @@
     }
 
     // La ÚNICA función que pone la clase `actual`: la llaman el click de un botón, la generación de la lista, el cambio de
-    // parada del padre y su confirmación. Marca el botón de ese índice de `estado.aventuraParadas` (el que lleva en
-    // `data-punto-index`, no su posición entre los botones: una parada omitida no los desplaza) y se lo quita a los demás.
-    function _marcarBotonActual(index) {
+    // parada del padre y su confirmación. Marca el botón de ese número de punto (el que lleva en `data-id-punto`) y se lo
+    // quita a los demás.
+    function _marcarBotonActual(idPunto) {
         document.querySelectorAll('.parada-tramo-btn').forEach(b => b.classList.remove('actual'));
-        const btn = document.querySelector(`.parada-tramo-btn[data-punto-index="${index}"]`);
+        const btn = document.querySelector(`.parada-tramo-btn[data-id-punto="${idPunto}"]`);
         if (!btn) return false;
         btn.classList.add('actual');
         return true;
     }
 
-    // Marca el botón de la parada que indica un mensaje del padre: resuelve su índice y lo guarda como parada actual, para que
-    // una lista que se vuelva a pintar conserve la marca.
-    function _resaltarBotonParada(paradaId, padreId, logPrefix) {
-        const idx = (estado.aventuraParadas || []).findIndex(p =>
-            p.padreid === padreId || p.parada_id === paradaId || p.id === padreId
-        );
-        if (idx < 0) return;
-        estado.paradaActualIndex = idx;
-        if (_marcarBotonActual(idx)) logger.debug(`${logPrefix} Botón de parada ${paradaId} resaltado (index: ${idx})`);
+    // Marca el botón de la parada que indica un mensaje del padre y la guarda como la actual, para que una lista que se vuelva
+    // a pintar conserve la marca. Un punto que no está en la lista no se guarda.
+    function _resaltarBotonParada(idPunto, logPrefix) {
+        if (!(estado.aventuraParadas || []).some(p => p.idPunto === idPunto)) return;
+        estado.idPuntoActual = idPunto;
+        if (_marcarBotonActual(idPunto)) logger.debug(`${logPrefix} Botón de parada ${idPunto} resaltado`);
     }
 
     function _validarMensajeParadas(mensaje, logPrefix) {
@@ -594,18 +531,17 @@
     // Estado del componente
     const estado = {
         modo: MODOS.CASA,
-        aventuraParadas: [], // Array de paradas recibidas del padre
-        paradasMapeadas: {}, // Mapeo de IDs locales a IDs del padre
+        aventuraParadas: [], // La lista del padre: { idPunto, tipo, nombre } por punto del recorrido
         datosRecibidos: false, // Flag para evitar procesamiento duplicado
         hijoListoEnviado: false,  // Flag para evitar envío duplicado de HIJO_LISTO
-        paradaActualIndex: null  // Índice del botón activo (para restaurar al regenerar)
+        idPuntoActual: null  // El número de punto del botón activo (para restaurar al regenerar)
     };
 
     // Controladores se registrarán después de la confirmación del padre
     // para evitar duplicados y asegurar inicialización completa
 
     // Array de paradas y tramos — ahora se recibe dinámicamente del padre
-    // (fuente: coordenadas-aventuras.js centralizado)
+    // (listaDeParadasParaHijo5, codigo-padre.html)
     // Ya NO se usa un array local estático
 
     function generarBotonesParadas() {
@@ -628,13 +564,13 @@
         logger.info(`${logPrefix} ✅ Usando ${estado.aventuraParadas.length} paradas dinámicas del padre`);
         let botonesGenerados = 0;
 
-        estado.aventuraParadas.forEach((punto, index) => {
-            if (_crearBotonParada(punto, index, lista, logPrefix)) botonesGenerados++;
+        estado.aventuraParadas.forEach((punto) => {
+            if (_crearBotonParada(punto, lista, logPrefix)) botonesGenerados++;
         });
 
         logger.info(`${logPrefix} ${botonesGenerados} botones generados exitosamente`);
 
-        if (estado.paradaActualIndex !== null) _marcarBotonActual(estado.paradaActualIndex);
+        if (estado.idPuntoActual) _marcarBotonActual(estado.idPuntoActual);
 
         // El padre estila la ventana de paradas cuando este aviso llega; por eso se manda
         // al terminar de generarlos, no antes.
@@ -903,8 +839,8 @@
         // CONTROLADOR: NAVEGACION.RESPUESTA_DATOS_PARADAS
         // ============================================
         // Propósito: Recibir respuesta con datos de paradas del padre
-        // Origen esperado: padre, funciones-mapa
-        // Datos requeridos: { paradas: Array, total: number }
+        // Origen esperado: padre
+        // Datos requeridos: { paradas: Array }
         // Respuesta: Ninguna (procesamiento de datos)
         registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.RESPUESTA_DATOS_PARADAS, async (mensaje) => {
             const logPrefix = `[hijo5][NAVEGACION.RESPUESTA_DATOS_PARADAS][${mensaje?.origen || 'desconocido'}]`;
@@ -913,18 +849,10 @@
                 if (validErr) return;
 
                 const { paradas, estadisticas } = mensaje.datos;
-                logger.info(`${logPrefix} Procesando ${paradas.length} paradas del padre`);
-
-                const transformadas = paradas.map(p => _transformarParadaPadre(p, logPrefix)).filter(Boolean);
-                const validas = transformadas.filter(p => _esParadaValida(p, logPrefix));
-
-                if (transformadas.length !== validas.length) {
-                    logger.warn(`${logPrefix} ${transformadas.length - validas.length} paradas inválidas después de transformación`);
-                }
-
-                estado.aventuraParadas = validas;
-                logger.info(`${logPrefix} ${validas.length} paradas válidas almacenadas`);
-                logger.info('[hijo5] Paradas del padre almacenadas:', validas.slice(0, 3), '...');
+                // La lista ya viene hecha del padre (listaDeParadasParaHijo5): se guarda tal cual.
+                estado.aventuraParadas = paradas;
+                logger.info(`${logPrefix} ${paradas.length} paradas del padre almacenadas`);
+                logger.info('[hijo5] Paradas del padre almacenadas:', paradas.slice(0, 3), '...');
 
                 // Solo actualizar la UI si estamos en modo casa (en aventura hijo5 está oculto)
                 if (estado.modo !== MODOS.AVENTURA) {
@@ -957,8 +885,8 @@
         // CONTROLADOR: NAVEGACION.CAMBIO_PARADA (Respuesta)
         // ============================================
         // Propósito: Recibir confirmación de cambio de parada desde el padre
-        // Origen esperado: padre, funciones-mapa
-        // Datos requeridos: { paradaId: string, exito: boolean }
+        // Origen esperado: padre
+        // Datos requeridos: { idPunto: string }
         // Respuesta: Ninguna (actualización de UI)
         registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, async (mensaje) => {
             const logPrefix = `[hijo5][NAVEGACION.CAMBIO_PARADA][${mensaje?.origen || 'desconocido'}]`;
@@ -966,15 +894,11 @@
                 // Los mensajes propios no llegan hasta aquí: el bus los descarta antes de los handlers (§26.8).
                 if (!mensaje.datos || typeof mensaje.datos !== 'object') { logger.warn(`${logPrefix} Mensaje sin datos`); return; }
 
-                const resolved = resolverIdsParada(mensaje.datos || {});
-                const paradaId = resolved.paradaId || mensaje.datos?.paradaId || mensaje.datos?.parada_id || null;
-                const padreId = resolved.padreId || mensaje.datos?.padreId || mensaje.datos?.padreid || null;
-                const { exito } = mensaje.datos;
-
-                if (paradaId) {
-                    logger.info(`${logPrefix} Cambio a parada: ${paradaId}${exito === false ? ' (FALLIDO)' : ''}`);
+                const { idPunto } = mensaje.datos;
+                if (idPunto) {
+                    logger.info(`${logPrefix} Cambio a parada: ${idPunto}`);
+                    _resaltarBotonParada(idPunto, logPrefix);
                 }
-                if (paradaId && exito !== false) _resaltarBotonParada(paradaId, padreId, logPrefix);
                 logger.debug(`${logPrefix} Cambio de parada procesado`);
             } catch (error) {
                 logger.error(`${logPrefix} Error al procesar cambio de parada:`, error);
@@ -1023,22 +947,11 @@
                     return;
                 }
 
-                const resolved = resolverIdsParada(mensaje.datos || {});
-                const paradaId = resolved.paradaId || mensaje.datos?.paradaId || mensaje.datos?.parada_id || mensaje.datos?.padreid || null;
-                const audio = mensaje.datos?.audio || null;
-                const reto = mensaje.datos?.reto || null;
-
-                logger.info(`${logPrefix} Cambio de parada confirmado: ${paradaId}`);
+                const { idPunto } = mensaje.datos;
+                logger.info(`${logPrefix} Cambio de parada confirmado: ${idPunto}`);
 
                 // El botón de la parada confirmada es el actual: la misma marca que pone el cambio de parada.
-                _resaltarBotonParada(paradaId, resolved.padreId || mensaje.datos?.padreId || mensaje.datos?.padreid || null, logPrefix);
-
-                if (audio) {
-                    logger.debug(`${logPrefix} Audio disponible para ${paradaId}`);
-                }
-                if (reto) {
-                    logger.debug(`${logPrefix} Reto disponible para ${paradaId}`);
-                }
+                _resaltarBotonParada(idPunto, logPrefix);
 
             } catch (error) {
                 logger.error(`${logPrefix} Error procesando confirmación:`, error);
@@ -1070,8 +983,7 @@
 
         logger.info('[hijo5] Inicialización completada exitosamente', {
             modo: estado.modo,
-            paradasCargadas: estado.aventuraParadas?.length || 0,
-            idsMapeados: Object.keys(estado.paradasMapeadas).length
+            paradasCargadas: estado.aventuraParadas?.length || 0
         });
 
     } catch (error) {

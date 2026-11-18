@@ -82,7 +82,7 @@ const hijosListos = (page) => page.waitForFunction(
   null, { timeout: 90_000 },
 );
 
-const activarLaParada = (page) => page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: id } }), PARADA.id);
+const activarLaParada = (page) => page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: id } }), PARADA.id);
 
 /** Deja el padre real, con sus hijos reales, en AVENTURA sobre la parada. */
 async function prepararParada(page) {

@@ -109,7 +109,7 @@ test.describe('CR — El círculo y las líneas del mapa existen aunque bajen te
       if (!globalThis.AVENTURA_PARADAS?.length) globalThis.AVENTURA_PARADAS = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.['coordenadas-hijo2.html']?.coordenadas;
       await globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } });
       // Como al activar la aventura: el padre manda la parada de inicio, y el mapa vuela a ella (zoom 17, teselas nuevas).
-      await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: 'Av1-P-0' } });
+      await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: 'Av1-P-0' } });
     });
     await page.waitForTimeout(300); // VENTANA-OBSERVACION: el vuelo a la parada ya en marcha cuando llega la lectura
     await page.evaluate((c) => globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { latitude: c.lat - 0.0003, longitude: c.lng, accuracy: 8 } }), INICIO);

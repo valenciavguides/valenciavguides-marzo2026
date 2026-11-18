@@ -28,7 +28,7 @@ const R = 6371000; // el radio de la Tierra de calcularDistancia (js/utils.js)
 const alNorte = (metros) => ({ lat: PARADA.lat + (metros / R) * (180 / Math.PI), lng: PARADA.lng });
 
 const lectura = (page, p) => page.evaluate((x) => globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { latitude: x.lat, longitude: x.lng, accuracy: 5 } }), p);
-const activar = (page, id) => page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: i } }), id);
+const activar = (page, id) => page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), id);
 const deHijo2 = (page, tipo) => page.evaluate((t) => globalThis.__deHijo2.filter((m) => m.tipo === t), tipo);
 
 test.describe('BF — Los números del GPS, en sus fronteras', () => {

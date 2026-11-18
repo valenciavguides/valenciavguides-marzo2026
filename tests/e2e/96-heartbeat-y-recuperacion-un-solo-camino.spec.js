@@ -78,7 +78,7 @@ test.describe('LH/RC2 — Latido sin auto-mensajes muertos; recuperación por el
     // La aventura elegida va primero, como en la app: sin ella el padre no cambia de parada (docs/estudio-caminos.md, K-52).
     await page.evaluate(() => { globalThis.aventuraSeleccionada = 'Aventura1'; globalThis.idiomaSeleccionado = 'es'; });
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
-    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: 'Av1-P-0' } }));
+    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: 'Av1-P-0' } }));
     const paradaActual = await page.evaluate(() => globalThis._idDelElementoActual?.() || null);
     expect(paradaActual, 'el padre está en la parada pedida: sin ella no hay snapshot que restaurar').toBe('Av1-P-0');
 

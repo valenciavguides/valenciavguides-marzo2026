@@ -23,7 +23,7 @@
  *         avanza indiceProgreso y estado.elementoActual ya apunta al siguiente — no hay solape
  *         con el pending del elemento anterior, que sigue limpio desde AP-2.
  *   AP-4  manejarCambiarParada() (funciones-mapa.js) encuentra el nuevo elemento en
- *         AVENTURA_PARADAS por paradaId, no por padreId — antes fallaba siempre en la
+ *         AVENTURA_PARADAS por el número de punto (idPunto) — antes fallaba siempre en la
  *         progresión y dejaba el marcador/diana del elemento anterior sin actualizar en
  *         el mapa.
  *   AP-5  Tras completar el tramo, se pide a hijo3 exactamente el audio del siguiente

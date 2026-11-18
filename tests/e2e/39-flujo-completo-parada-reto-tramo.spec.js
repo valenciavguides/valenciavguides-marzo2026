@@ -112,7 +112,7 @@ test.describe('FC — Flujo completo real (parada+reto -> tramo -> parada)', () 
     const prep = await prepararEscenario(page);
     test.skip(!prep.tieneFunciones || !prep.tieneDatos, `Precondición no disponible: ${JSON.stringify(prep)}`);
 
-    await page.evaluate(({ paradaId }) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId } }), { paradaId: P0.id });
+    await page.evaluate(({ idPunto }) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto } }), { idPunto: P0.id });
     await page.waitForTimeout(500);
 
     // 1. Llegada GPS real (mismo sensor y patrón que 21-llegada-ruido-gps.spec.js).
@@ -156,7 +156,7 @@ test.describe('FC — Flujo completo real (parada+reto -> tramo -> parada)', () 
     test.skip(!prep.tieneFunciones || !prep.tieneDatos, `Precondición no disponible: ${JSON.stringify(prep)}`);
 
     // Ir directo al tramo (no repetimos FC-1 completo) y confirmar el cambio real.
-    const cambioTramo = await page.evaluate(({ paradaId }) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId } }), { paradaId: TR1.id });
+    const cambioTramo = await page.evaluate(({ idPunto }) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto } }), { idPunto: TR1.id });
     test.skip(!cambioTramo?.exito, `Tramo ${TR1.id} no resuelto en este entorno: ${JSON.stringify(cambioTramo)}`);
     await page.waitForTimeout(500);
 

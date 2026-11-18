@@ -114,7 +114,7 @@ async function prepararParada(page) {
   );
 
   await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
-  const cambio = await page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: id } }), PARADA.id);
+  const cambio = await page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: id } }), PARADA.id);
   expect(cambio?.exito, `la parada ${PARADA.id} tiene que activarse: ${JSON.stringify(cambio)}`).toBe(true);
 
   // Punto de partida, comprobado: el padre ya ha hablado con hijo3, el botón está apagado y el audio sin terminar.
@@ -278,7 +278,7 @@ test.describe('BR — El botón de retos de hijo3 sale de un solo sitio', () => 
     await page.evaluate(() => { globalThis.__e2e_retoActual = globalThis.estado.retoActual; });
 
     const habia = (await recibidoEnHijo3(page)).length;
-    const cambio = await page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: id } }), PARADA.id);
+    const cambio = await page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: id } }), PARADA.id);
     expect(cambio?.exito).toBe(true);
     const aviso = await esperarAvisoNuevo(page, habia, 'la reactivación le dice a hijo3 cómo queda su botón');
 

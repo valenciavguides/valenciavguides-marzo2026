@@ -69,7 +69,7 @@ test.describe('OR — Orden modo/parada en la restauración de sesión', () => {
   test('OR-1. Con el modo todavía sin aplicar AVENTURA (aquí, en CASA) en el momento del CAMBIO_PARADA, el recordatorio de audio NO arranca solo', async ({ page }) => {
     const modoEnElMomento = await page.evaluate(async ({ p0 }) => {
       globalThis.estado.modo = { actual: 'casa', anterior: null };
-      await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: p0.id } });
+      await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: p0.id } });
       return globalThis.estado.modo.actual;
     }, { p0: P0 });
     expect(modoEnElMomento).toBe('casa');
@@ -106,7 +106,7 @@ test.describe('OR — Orden modo/parada en la restauración de sesión', () => {
 
     const modoEnElMomento = await page.evaluate(async ({ p0 }) => {
       globalThis.estado.modo = { actual: 'aventura', anterior: 'casa' };
-      await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: p0.id } });
+      await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: p0.id } });
       return globalThis.estado.modo.actual;
     }, { p0: P0 });
     expect(modoEnElMomento).toBe('aventura');

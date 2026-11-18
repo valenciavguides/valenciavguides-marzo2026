@@ -566,7 +566,7 @@ test.describe('BSA-H — _hdl_NAVEGACION_CAMBIO_PARADA: arranca el recordatorio 
 
   test('H-1. Elemento con fichero real: arranca "pulse play", nunca "pulse saltar"', async ({ page }) => {
     await page.evaluate(() => { globalThis.idiomaSeleccionado = 'es'; });
-    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: 'Av1-P-1' } }));
+    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: 'Av1-P-1' } }));
 
     const llamadas = await page.evaluate(() => globalThis.__vv_llamadasRecordatorio);
     expect(llamadas, 'con fichero real debe arrancar el recordatorio de play, nunca el de saltar').toEqual(['play']);
@@ -574,7 +574,7 @@ test.describe('BSA-H — _hdl_NAVEGACION_CAMBIO_PARADA: arranca el recordatorio 
 
   test('H-2. Elemento sin fichero (audio_id existe, file vacío): arranca "pulse saltar", nunca "pulse play"', async ({ page }) => {
     await page.evaluate(() => { globalThis.idiomaSeleccionado = 'en'; });
-    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: 'Av1-P-1' } }));
+    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: 'Av1-P-1' } }));
 
     const llamadas = await page.evaluate(() => globalThis.__vv_llamadasRecordatorio);
     expect(llamadas, 'sin fichero debe arrancar el recordatorio de saltar, nunca el de play').toEqual(['saltar']);

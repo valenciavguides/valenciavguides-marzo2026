@@ -106,7 +106,7 @@ async function prepararParada(page) {
 
 /** La activación de la parada, por la misma fila del bus por la que llega cualquier cambio de parada. */
 async function activarLaParada(page) {
-  const cambio = await page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: id } }), PARADA.id);
+  const cambio = await page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: id } }), PARADA.id);
   expect(cambio?.exito, `la parada ${PARADA.id} tiene que activarse: ${JSON.stringify(cambio)}`).toBe(true);
 }
 

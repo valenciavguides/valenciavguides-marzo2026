@@ -60,22 +60,15 @@ async function arrancarConHijo5(page, context) {
   );
 }
 
-/** Le da a hijo5 un juego de paradas minimo pero valido (id + nombre + ubicacion). */
+/** Le da a hijo5 un juego de paradas minimo, con la forma que le manda el padre: { idPunto, tipo, nombre }. */
 async function mandarParadas(page) {
   return page.evaluate(async (id) => {
-    const paradas = [1, 2, 3].map((n) => ({
-      id: `P-${n}`,
-      parada_id: `P-${n}`,
-      nombre: `Parada de prueba ${n}`,
-      tipo: 'parada',
-      parada: n,
-      ubicacion: { lat: 39.4753 + n / 1000, lng: -0.3763 },
-    }));
+    const paradas = [1, 2, 3].map((n) => ({ idPunto: `Av1-P-${n}`, tipo: 'parada', nombre: `Parada de prueba ${n}` }));
     await globalThis.mensajeria.enviarMensaje({
       destino: id,
       origen: 'padre',
       tipo: 'NAVEGACION.RESPUESTA_DATOS_PARADAS',
-      datos: { paradas, estadisticas: { paradas: paradas.length, tramos: 0 } },
+      datos: { paradas },
     });
   }, ID);
 }
@@ -91,7 +84,7 @@ function estiloEnHijo5(page) {
       existe: !!el,
       etiqueta: el ? el.tagName : null,
       contenido: el ? el.textContent : null,
-      botones: doc.querySelectorAll('#lista-paradas [data-punto-index]').length,
+      botones: doc.querySelectorAll('#lista-paradas [data-id-punto]').length,
     };
   }, { id: ID, estilo: ESTILO });
 }

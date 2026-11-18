@@ -52,7 +52,7 @@ test.describe('FJ — La franja la decide hijo2', () => {
     await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
     await expect.poll(() => page.evaluate(() => globalThis.estado.modo?.actual), { timeout: 15_000 }).toBe('aventura');
-    expect(await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: i } }), PARADA.id)).toMatchObject({ exito: true });
+    expect(await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), PARADA.id)).toMatchObject({ exito: true });
   });
 
   test('FR-1. Con 100 m y la franja «lejos», la pantalla de «lejos»', async ({ page }) => {

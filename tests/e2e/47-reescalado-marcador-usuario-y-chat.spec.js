@@ -326,7 +326,7 @@ test.describe('MU — El marcador de posición propia sigue al zoom', () => {
     test.skip(!paradas, 'los datos de Aventura1 no se cargaron en este entorno');
 
     await page.evaluate(async (parada) => {
-      await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: parada.id } });
+      await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: parada.id } });
     }, PARADA);
 
     const leerDiana = () => page.evaluate(() => {

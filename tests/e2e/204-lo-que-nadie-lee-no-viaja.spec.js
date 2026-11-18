@@ -18,10 +18,8 @@
  *   LN-4  El fuera de rango que apunta el padre no guarda de qué elemento es (solo se escribía): es siempre del actual,
  *         porque el de otro no se apunta y al cambiar de elemento se olvida. Control: se apunta.
  *   LN-5  El cambio de parada contesta `{ exito: true }`: de su respuesta solo se lee `exito` (o el error).
- *   LN-6  El padre no publica `resolverIdsParada` en globalThis: no la lee nadie. Control: la línea de al lado
- *         (`retryUntilAvailable`) sigue publicada.
  *
- * ROJO ANTES QUE VERDE: con el código anterior caen los seis; los controles pasan antes y después.
+ * ROJO ANTES QUE VERDE: con el código anterior caen los cinco; los controles pasan antes y después.
  */
 'use strict';
 
@@ -53,7 +51,7 @@ async function escuchar(marco, tipo) {
 const desdeHijo = (page, hijo, tipo, datos) => page.evaluate(({ hijo, tipo, datos }) =>
   document.getElementById(hijo).contentWindow.mensajeria.enviarMensajeConConfirmacion({ tipo, destino: 'padre', datos, timeout: 15_000 }), { hijo, tipo, datos });
 
-const activar = (page, id) => page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: i } }), id);
+const activar = (page, id) => page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), id);
 
 test.describe('LN — Lo que nadie lee no viaja ni se guarda', () => {
   test.beforeEach(async ({ page, context }) => {
@@ -133,10 +131,5 @@ test.describe('LN — Lo que nadie lee no viaja ni se guarda', () => {
 
   test('LN-5. El cambio de parada contesta { exito: true }', async ({ page }) => {
     expect(await activar(page, PARADA.id)).toEqual({ exito: true });
-  });
-
-  test('LN-6. El padre no publica resolverIdsParada', async ({ page }) => {
-    expect(await page.evaluate(() => typeof globalThis.retryUntilAvailable), 'control: la de al lado sigue publicada').toBe('function');
-    expect(await page.evaluate(() => typeof globalThis.resolverIdsParada)).toBe('undefined');
   });
 });

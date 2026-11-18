@@ -62,11 +62,11 @@ async function prepararAventura(page) {
 async function activar(page, id) {
   await page.evaluate((elementoId) => globalThis.mensajeria.despacharLocal({
     tipo: 'NAVEGACION.CAMBIO_PARADA',
-    datos: { paradaId: elementoId, parada_id: elementoId, timestamp: Date.now() },
+    datos: { idPunto: elementoId },
   }), id);
   await expect.poll(
     () => hijo2(page).evaluate((elementoId) => globalThis.__recibidosHijo2
-      .some((m) => m.tipo === 'NAVEGACION.CAMBIO_PARADA' && (m.datos?.parada_id === elementoId || m.datos?.paradaId === elementoId)), id),
+      .some((m) => m.tipo === 'NAVEGACION.CAMBIO_PARADA' && m.datos?.idPunto === elementoId), id),
     { timeout: 15_000, message: `el aviso de cambio de ${id} llega a hijo2` },
   ).toBe(true);
 }

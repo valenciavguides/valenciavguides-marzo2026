@@ -10,15 +10,15 @@
  *     reanudación): mapeaba a mano `__vv_DATOS_AVENTURAS[aventura]['coordenadas-hijo2.html']
  *     .coordenadas` — el fichero crudo de coordenadas, que incluye
  *     entradas `tipo: "referencia"` (Torres de Serranos, Palacio de los Borgia...).
- *   - Petición (`SOLICITAR_DATOS_PARADAS`, cuando hijo5 se autoconsulta): usa
- *     `normalizarParadas_S1(DATOS_PADRE[aventura][idioma].elementosIDpadre)` — la fuente que el
+ *   - Petición (`SOLICITAR_DATOS_PARADAS`, cuando hijo5 se autoconsulta): usaba
+ *     `DATOS_PADRE[aventura][idioma].elementosIDpadre` — la fuente que el
  *     propio comentario del handler llama "primaria" y que nunca mezcla entradas `referencia`
  *     (§9 de la guía: esa lista "está ya en secuencia real").
  *
- * hijo5 filtra `tipo` fuera de `['inicio','parada','tramo']` al generar botones, así que el
+ * hijo5 filtraba `tipo` fuera de `['inicio','parada','tramo']` al generar botones, así que el
  * síntoma no era visible — pero las dos fuentes pueden divergir (campos distintos, orden
- * distinto) sin que nada lo detecte. Un solo camino: los tres sitios usan ahora
- * `normalizarParadas_S1(DATOS_PADRE...)`.
+ * distinto) sin que nada lo detecte. Un solo camino: los tres sitios usan
+ * `listaDeParadasParaHijo5()` (codigo-padre.html, Script 1), que solo deja los puntos del recorrido.
  *
  * PD-1  Camino real: el empuje de `distribuirDatosAventura()` ya no manda entradas
  *       `tipo: "referencia"` a hijo5 — viene de la misma fuente que el camino de petición.

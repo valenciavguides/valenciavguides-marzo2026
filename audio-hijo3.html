@@ -407,7 +407,7 @@
     // Importado por su efecto: al cargarse instala la captura de `error` y `unhandledrejection`
     // de este frame. El bus ya lo arrastra, pero de ahí no se deduce leyendo este fichero.
     import './js/utils.js';
-    import { resolverIdsParada, ocultarInterfazHastaConfirmar, errorDeUnFichero, volverAPedir } from './js/utils.js';
+    import { ocultarInterfazHastaConfirmar, errorDeUnFichero, volverAPedir } from './js/utils.js';
     import { TIPOS_MENSAJE, MODOS } from './js/constants.js';
     import logger from './js/logger.js';
     // Publica el logger en el globalThis de ESTE iframe. Cada iframe tiene el suyo, y el
@@ -1424,10 +1424,8 @@
         registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, async (mensaje) => {
             const logPrefix = `[hijo3][NAVEGACION.CAMBIO_PARADA][${mensaje?.origen || 'desconocido'}]`;
             try {
-                    const resolved = resolverIdsParada(mensaje.datos || {});
-                    const padreId = resolved.padreId;
-                    const paradaId = resolved.paradaId;
-                    logger.info(`${logPrefix} Cambio de parada recibido: ${padreId || paradaId}`);
+                const { idPunto = null } = mensaje.datos || {};
+                logger.info(`${logPrefix} Cambio de parada recibido: ${idPunto}`);
                 // Resetear botón retos al cambiar de parada
                 if (retosBtn) retosBtn.classList.remove('activo');
                 _resetSpinRetosBtn();
@@ -1436,7 +1434,7 @@
                     await enviarMensaje({
                         tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA_CONFIRMADO,
                         destino: 'padre',
-                            datos: { paradaId: paradaId || null, parada_id: paradaId || null, padreId: padreId || null, padreid: padreId || null, timestamp: Date.now() }
+                        datos: { idPunto }
                     });
                     logger.info(`${logPrefix} Confirmación enviada`);
                 } catch (err) { logger.warn(`${logPrefix} No se pudo enviar confirmación:`, err); }

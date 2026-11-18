@@ -21,13 +21,13 @@ const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, cargarHijosDelPadr
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const EN_CURSO = 'Av1-P-1';
 
-/** Apunta cada CAMBIO_PARADA que el padre se despacha a sí mismo, con su elemento y su contexto. */
+/** Apunta cada CAMBIO_PARADA que el padre se despacha a sí mismo, con su elemento. */
 const espiar = (page) => page.evaluate(() => {
   const bus = globalThis.mensajeria;
   const original = bus.despacharLocal.bind(bus);
   globalThis.__cambios = [];
   bus.despacharLocal = (m) => {
-    if (m?.tipo === 'NAVEGACION.CAMBIO_PARADA') globalThis.__cambios.push({ id: m.datos?.paradaId ?? null, contexto: m.datos?.contexto ?? null });
+    if (m?.tipo === 'NAVEGACION.CAMBIO_PARADA') globalThis.__cambios.push({ id: m.datos?.idPunto ?? null });
     return original(m);
   };
 });
@@ -69,7 +69,7 @@ test.describe('PD — La parada por defecto, por un solo camino', () => {
     await modo(page, 'aventura');
     await enModo(page, 'aventura');
     await expect.poll(() => page.evaluate(() => globalThis._idDelElementoActual?.() ?? null), { timeout: 30_000 }).toBe('Av1-P-0');
-    const r = await page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: id } }), EN_CURSO);
+    const r = await page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: id } }), EN_CURSO);
     expect(r?.exito, `${EN_CURSO} tiene que activarse: ${JSON.stringify(r)}`).toBe(true);
     await modo(page, 'casa');
     await enModo(page, 'casa');

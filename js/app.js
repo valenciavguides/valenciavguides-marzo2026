@@ -674,7 +674,7 @@ if (globalThis.window !== undefined) {
 // NAVEGACION.RESPUESTA_DATOS_PARADAS no se maneja aqui: lo emite codigo-padre.html y lo
 // recibe hijo5 (boton-casa-hijo5.html), con su propio registrarControladorSeguro(). hijo2 no
 // recibe ninguna lista (docs/estudio-caminos.md, K-130). El payload real es { paradas, aventura?, timestamp },
-// y cada parada tiene la forma que le da normalizarParada() en js/utils.js.
+// y cada parada es una fila { idPunto, tipo, nombre } de listaDeParadasParaHijo5() (codigo-padre.html, Script 1).
 
 // Hacer funciones disponibles globalmente para compatibilidad con carga como script
 // Note: These are assignments to window properties, not parameter reassignments

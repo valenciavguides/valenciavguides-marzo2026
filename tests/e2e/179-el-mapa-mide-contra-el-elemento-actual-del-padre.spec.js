@@ -67,7 +67,7 @@ async function arrancar(page, context) {
   await cargarHijosDelPadre(page);
   await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4', 'hijo6-chat'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
   await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
-  const cambio = await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: i } }), ACTUAL);
+  const cambio = await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), ACTUAL);
   expect(cambio?.exito, `${ACTUAL} tiene que activarse: ${JSON.stringify(cambio)}`).toBe(true);
   await escucharLecturas(page);
   // El mapa al día: una lectura llega con el elemento actual (la copia del mapa cambia al acabar su cambio de parada).

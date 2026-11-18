@@ -44,7 +44,7 @@ const padre = (page) => page.evaluate(() => ({
   pantallaDesviado: !!document.getElementById('foto-desviado-overlay')?.classList.contains('show'),
 }));
 
-const activar = (page, id) => page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: i } }), id);
+const activar = (page, id) => page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), id);
 
 /** Una lectura por el mismo sitio por el que entra el GPS. */
 const lectura = (page, p) => page.evaluate((x) => globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { latitude: x.lat, longitude: x.lng, accuracy: 8 } }), p);

@@ -8,7 +8,7 @@
  *
  *   PA-1  click sobre un botón: queda marcado él solo
  *   PA-2  NAVEGACION.CAMBIO_PARADA del padre: queda marcado el botón de esa parada
- *   PA-3  NAVEGACION.CAMBIO_PARADA_CONFIRMADO: la marca no se pierde (con y sin el prefijo `padre-`)
+ *   PA-3  NAVEGACION.CAMBIO_PARADA_CONFIRMADO: la marca no se pierde
  *   PA-4  un cambio de parada que no empieza en hijo5 sustituye a la marca del click
  *
  * ROJO ANTES QUE VERDE: con el código anterior, PA-2 cae (el handler de `CAMBIO_PARADA` ponía una
@@ -22,9 +22,9 @@ const { test, expect } = require('@playwright/test');
 const { abrirHijoEnMarco, enviarAlHijo } = require('./helpers/boot');
 
 const PARADAS = [
-  { padreid: 'padre-Av1-P-1', parada_id: 'Av1-P-1', tipo: 'parada', nombre: 'Primera' },
-  { padreid: 'padre-Av1-P-2', parada_id: 'Av1-P-2', tipo: 'parada', nombre: 'Segunda' },
-  { padreid: 'padre-Av1-P-3', parada_id: 'Av1-P-3', tipo: 'parada', nombre: 'Tercera' },
+  { idPunto: 'Av1-P-1', tipo: 'parada', nombre: 'Primera' },
+  { idPunto: 'Av1-P-2', tipo: 'parada', nombre: 'Segunda' },
+  { idPunto: 'Av1-P-3', tipo: 'parada', nombre: 'Tercera' },
 ];
 
 /** hijo5 con la lista ya pintada: tres botones. */
@@ -46,18 +46,18 @@ async function abrirConParadas(page) {
 const marcados = (hijo) => hijo.evaluate(() =>
   [...document.querySelectorAll('.parada-tramo-btn')].flatMap((b, i) => (b.classList.contains('actual') ? [i] : [])));
 
-const cambioParada = (page, idPadre) => enviarAlHijo(page, {
+const cambioParada = (page, idPunto) => enviarAlHijo(page, {
   tipo: 'NAVEGACION.CAMBIO_PARADA',
   origen: 'padre',
   destino: 'hijo5',
-  datos: { paradaId: idPadre, parada_id: idPadre.replace('padre-', ''), padreId: idPadre, padreid: idPadre, timestamp: Date.now() },
+  datos: { idPunto },
 });
 
-const cambioConfirmado = (page, paradaId) => enviarAlHijo(page, {
+const cambioConfirmado = (page, idPunto) => enviarAlHijo(page, {
   tipo: 'NAVEGACION.CAMBIO_PARADA_CONFIRMADO',
   origen: 'padre',
   destino: 'hijo5',
-  datos: { paradaId, timestamp: Date.now() },
+  datos: { idPunto },
 });
 
 test.describe('PA — hijo5 marca la parada actual', () => {
@@ -70,7 +70,7 @@ test.describe('PA — hijo5 marca la parada actual', () => {
 
   test('PA-2. NAVEGACION.CAMBIO_PARADA del padre marca el botón de esa parada', async ({ page }) => {
     const hijo = await abrirConParadas(page);
-    await cambioParada(page, 'padre-Av1-P-2');
+    await cambioParada(page, 'Av1-P-2');
     await expect.poll(() => marcados(hijo), { timeout: 5_000, message: 'tiene que quedar marcado el botón de la segunda parada' }).toEqual([1]);
   });
 
@@ -81,8 +81,7 @@ test.describe('PA — hijo5 marca la parada actual', () => {
     await expect.poll(() => marcados(hijo), { timeout: 5_000 }).toEqual([1]);
 
     await cambioConfirmado(page, 'Av1-P-2');
-    await cambioConfirmado(page, 'padre-Av1-P-2');
-    // Los dos mensajes ya se han tratado cuando el bus contesta a uno posterior: se sondea la marca, no se espera a ciegas.
+    // Se sondea la marca, no se espera a ciegas.
     await expect.poll(() => marcados(hijo), { timeout: 5_000, message: 'la confirmación no puede dejar la lista sin marca' }).toEqual([1]);
   });
 
@@ -90,7 +89,7 @@ test.describe('PA — hijo5 marca la parada actual', () => {
     const hijo = await abrirConParadas(page);
     await hijo.evaluate(() => document.querySelectorAll('.parada-tramo-btn')[2].click());
     await expect.poll(() => marcados(hijo), { timeout: 5_000 }).toEqual([2]);
-    await cambioParada(page, 'padre-Av1-P-1');
+    await cambioParada(page, 'Av1-P-1');
     await expect.poll(() => marcados(hijo), { timeout: 5_000, message: 'solo puede haber una parada marcada' }).toEqual([0]);
   });
 });

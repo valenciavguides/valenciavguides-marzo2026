@@ -14,9 +14,9 @@ import {
     enviarMensaje
 } from './mensajeria.js';
 import { CONFIG } from './config.js';
-import { TIPOS_MENSAJE, MODOS } from './constants.js';
+import { TIPOS_MENSAJE, MODOS, TIPOS_NAVEGABLES } from './constants.js';
 import { validarCoordenadas } from './validacion.js';
-import { generarIdUnico, ajustarTimeoutPorConexion, calcularDistancia, resolverIdsParada, puntoMasCercanoEnLinea, sleep, pedirPosicionPuntual, consultarPermisoGeolocalizacion } from './utils.js';
+import { generarIdUnico, ajustarTimeoutPorConexion, calcularDistancia, puntoMasCercanoEnLinea, sleep, pedirPosicionPuntual, consultarPermisoGeolocalizacion } from './utils.js';
 import logger from './logger.js';
 
 /**
@@ -1695,9 +1695,7 @@ function _procesarSiguienteEnCola() {
  * @param {Object} mensaje - Mensaje con datos de la nueva parada
  * @param {string} mensaje.origen - Origen del mensaje
  * @param {Object} mensaje.datos - Datos de la parada
- * @param {number} mensaje.datos.paradaId - ID de la nueva parada
- * @param {Object} [mensaje.datos.coordenadas] - Coordenadas de la parada {lat, lng}
- * @param {boolean} [mensaje.datos.centrarMapa] - Si se debe centrar el mapa en la parada
+ * @param {string} mensaje.datos.idPunto - El número de punto del elemento: el id de su entrada en AVENTURA_PARADAS
  * @returns {Object} Resultado de la operación
  */
 async function manejarCambiarParada(mensaje) {
@@ -1705,28 +1703,12 @@ async function manejarCambiarParada(mensaje) {
     const mensajeId = mensaje?.mensajeId || generarIdUnico();
 
     try {
-        // Extraer IDs antes de loguear para evitar ReferenceError
-        const { padreId: padreFromDatos, paradaId: paradaFromDatos } = mensaje.datos || {};
-        const resolved = resolverIdsParada(mensaje.datos || {});
-        const padreId = padreFromDatos || resolved.padreId;
-        const paradaId = paradaFromDatos || resolved.paradaId;
+        const { idPunto } = mensaje.datos || {};
 
         logger.info(`${logPrefix} Procesando cambio de parada`, { mensajeId, datos: mensaje.datos });
-        logger.debug(`${logPrefix} resolved IDs:`, { padreId, paradaId });
 
-        if (!paradaId && !padreId) {
-            throw new Error('ID de parada no especificado (paradaId o padreId)');
-        }
-
-        // Guardia: elementos sin ubicación física (pre-intro, intro...) — parada_id es el string "null"
-        // o el tipo no corresponde a una parada/tramo con coordenadas reales.
-        // Salir limpio para no bloquear consultaParadaPendiente.
-        const TIPOS_CON_MAPA = ['inicio', 'parada', 'tramo'];
-        const tipoElemento = mensaje.datos?.tipo;
-        const paradaIdEsNull = paradaId === 'null' || paradaId === null;
-        if (paradaIdEsNull || (tipoElemento && !TIPOS_CON_MAPA.includes(tipoElemento))) {
-            logger.info(`${logPrefix} Elemento sin coordenadas de mapa (tipo="${tipoElemento}", paradaId="${paradaId}") — ignorando`);
-            return { exito: false, error: 'elemento_sin_coordenadas' };
+        if (!idPunto) {
+            throw new Error('Número de punto (idPunto) no especificado');
         }
 
         // Validar que el mapa esté inicializado
@@ -1745,15 +1727,6 @@ async function manejarCambiarParada(mensaje) {
             return { exito: false, error: 'Consulta pendiente, encolada' };
         }
 
-        // Validar que la parada existe en AVENTURA_PARADAS, por su única columna de id, `.id`.
-        // paradaId primero: AVENTURA_PARADAS (js/coordenadas-aventuras.js) solo tiene campo
-        // .id, con el formato "Av1-TR-1"/"Av1-P-1" — nunca padreid ("padre-TR1"). Priorizar
-        // padreId aquí hacía que la búsqueda fallara siempre que llegaba junto a paradaId (el
-        // caso normal desde progresarSiguienteElemento()), dejando el mapa sin actualizar
-        // marcador/polyline del elemento activo — la diana anterior se quedaba en pantalla.
-        const idToMatch = paradaId || padreId;
-        const idSinPrefijo = idToMatch?.startsWith('padre-') ? idToMatch.substring(6) : idToMatch;
-
         // Lazy-init: si AVENTURA_PARADAS está vacío pero los datos ya están cargados, poblarlo ahora
         if (!globalThis.AVENTURA_PARADAS?.length && globalThis.__vv_DATOS_AVENTURAS && globalThis.aventuraSeleccionada) {
             const _lazyCoords = globalThis.__vv_DATOS_AVENTURAS?.[globalThis.aventuraSeleccionada]?.['coordenadas-hijo2.html']?.coordenadas;
@@ -1763,21 +1736,10 @@ async function manejarCambiarParada(mensaje) {
             }
         }
 
-        // DEBUG: Verificar estructura del array
-        logger.debug(`${logPrefix} 🔍 Buscando parada con idToMatch=${idToMatch}, idSinPrefijo=${idSinPrefijo}`);
+        logger.debug(`${logPrefix} 🔍 Buscando parada ${idPunto}`);
         logger.debug(`${logPrefix} 🔍 AVENTURA_PARADAS tiene ${globalThis.AVENTURA_PARADAS?.length || 0} elementos`);
-        if (globalThis.AVENTURA_PARADAS?.length > 0) {
-            const firstElement = globalThis.AVENTURA_PARADAS[0];
-            logger.debug(`${logPrefix} 🔍 Primer elemento estructura:`, {
-                id: firstElement.id,
-                padreid: firstElement.padreid,
-                parada_id: firstElement.parada_id,
-                tramo_id: firstElement.tramo_id,
-                tipo: firstElement.tipo
-            });
-        }
-
-        const paradaBase = globalThis.AVENTURA_PARADAS?.find((p) => p.id === idToMatch || p.id === idSinPrefijo);
+        // La entrada del elemento en AVENTURA_PARADAS, por su única columna de id, `.id`, que es su número de punto.
+        const paradaBase = globalThis.AVENTURA_PARADAS?.find((p) => p.id === idPunto);
 
         logger.debug(`${logPrefix} 🔍 Resultado búsqueda: ${paradaBase ? 'ENCONTRADA' : 'NO ENCONTRADA'}`);
         if (paradaBase) {
@@ -1785,23 +1747,19 @@ async function manejarCambiarParada(mensaje) {
         }
 
         if (!paradaBase) {
-            throw new Error(`Parada ${paradaId} (idToMatch=${idToMatch}, idSinPrefijo=${idSinPrefijo}) no encontrada en datos base (AVENTURA_PARADAS tiene ${globalThis.AVENTURA_PARADAS?.length || 0} elementos)`);
+            throw new Error(`Parada ${idPunto} no encontrada en datos base (AVENTURA_PARADAS tiene ${globalThis.AVENTURA_PARADAS?.length || 0} elementos)`);
         }
 
-        // Registrar consulta pendiente (usar parsed id)
-        const resolvedParadaId = paradaBase.parada_id || paradaBase.tramo_id || paradaBase.id;
-        const resolvedPadreId = paradaBase.padreid || `padre-${resolvedParadaId}`;
+        // La consulta pendiente: el elemento, y a quién confirmarle el cambio (completarCambioParada).
         estadoMapa.consultaParadaPendiente = {
-            paradaId: resolvedParadaId,
-            padreId: resolvedPadreId,
+            idPunto,
             origen: mensaje.origen,
-            timestamp: Date.now(),
-            mensajeId
+            timestamp: Date.now()
         };
         estadoMapa.esperandoCoordenadas = true;
         estadoMapa.datosRecopilados = {};
 
-        logger.info(`${logPrefix} Iniciando consulta de coordenadas para parada ${paradaId}`);
+        logger.info(`${logPrefix} Iniciando consulta de coordenadas para parada ${idPunto}`);
 
         // Las coordenadas son las de la entrada que se acaba de encontrar, en la tabla de la aventura que
         // el padre ya tiene (AVENTURA_PARADAS): en este mismo window, sin pedírselas a ningún hijo
@@ -1809,10 +1767,10 @@ async function manejarCambiarParada(mensaje) {
         const _lat = paradaBase.lat ?? paradaBase.coordenadas?.lat ?? paradaBase.inicio?.lat;
         const _lng = paradaBase.lng ?? paradaBase.coordenadas?.lng ?? paradaBase.inicio?.lng;
         if (_lat == null || _lng == null) {
-            throw new Error(`El elemento ${resolvedParadaId} no tiene coordenadas en la tabla de la aventura`);
+            throw new Error(`El elemento ${idPunto} no tiene coordenadas en la tabla de la aventura`);
         }
         await procesarRespuestaConsulta('coordenadas', {
-            paradaId: resolvedParadaId,
+            idPunto,
             id: paradaBase.id,
             tipo: paradaBase.tipo,
             nombre: paradaBase.nombre,
@@ -1867,11 +1825,11 @@ async function procesarRespuestaConsulta(tipo, datos) {
             return;
         }
 
-        const { paradaId } = datos;
+        const { idPunto } = datos;
 
         // Verificar que hay consulta pendiente
-        if (!estadoMapa.consultaParadaPendiente || estadoMapa.consultaParadaPendiente.paradaId !== paradaId) {
-            logger.warn(`${logPrefix} Respuesta para parada no pendiente: ${paradaId}`);
+        if (!estadoMapa.consultaParadaPendiente || estadoMapa.consultaParadaPendiente.idPunto !== idPunto) {
+            logger.warn(`${logPrefix} Respuesta para parada no pendiente: ${idPunto}`);
             return;
         }
 
@@ -1881,7 +1839,7 @@ async function procesarRespuestaConsulta(tipo, datos) {
             estadoMapa.esperandoCoordenadas = false;
         }
 
-        logger.info(`${logPrefix} Datos recopilados para ${paradaId}`);
+        logger.info(`${logPrefix} Datos recopilados para ${idPunto}`);
 
         if (!estadoMapa.esperandoCoordenadas) {
             logger.info(`${logPrefix} ✅ Respuesta de coordenadas recibida - llamando a completarCambioParada`);
@@ -1901,8 +1859,8 @@ async function completarCambioParada() {
     const logPrefix = '[COMPLETAR_CAMBIO_PARADA]';
 
     try {
-        const { paradaId, padreId: resolvedPadreId, origen, mensajeId } = estadoMapa.consultaParadaPendiente;
-        const { coordenadas, audio, reto } = estadoMapa.datosRecopilados;
+        const { idPunto, origen } = estadoMapa.consultaParadaPendiente;
+        const { coordenadas } = estadoMapa.datosRecopilados;
 
         // Reconfirmación del mismo elemento ya activo — p.ej. el padre reenvía CAMBIO_PARADA
         // para restaurar el estado de hijo2 tras una recarga por heartbeat perdido
@@ -1911,12 +1869,12 @@ async function completarCambioParada() {
         // recargó, sigue teniendo todo correcto. Sin este guard, se re-ejecutaba todo el
         // reset de abajo (zoom, marcadores, limpieza de la polyline manual) para un elemento
         // que no cambió de verdad.
-        if (paradaId && estadoMapa.paradaActual === paradaId) {
-            logger.info(`${logPrefix} Reconfirmación de ${paradaId} (ya es el elemento activo) — sin resetear visual`);
+        if (idPunto && estadoMapa.paradaActual === idPunto) {
+            logger.info(`${logPrefix} Reconfirmación de ${idPunto} (ya es el elemento activo) — sin resetear visual`);
             return;
         }
 
-        logger.info(`${logPrefix} ⚡ Completando cambio de parada ${paradaId}`);
+        logger.info(`${logPrefix} ⚡ Completando cambio de parada ${idPunto}`);
         logger.debug(`${logPrefix} DEBUG coordenadas:`, coordenadas);
 
         // Actualizar marcador si hay coordenadas
@@ -1933,7 +1891,7 @@ async function completarCambioParada() {
                     waited += checkInterval;
                 }
                 if (!_mapaInstance) {
-                    logger.warn(`${logPrefix} Mapa no se inicializó, abortando para parada: ${paradaId}`);
+                    logger.warn(`${logPrefix} Mapa no se inicializó, abortando para parada: ${idPunto}`);
                     return;
                 }
             }
@@ -1997,7 +1955,7 @@ async function completarCambioParada() {
                 const polyline = dibujarTramo(tramoData);
                 if (polyline) {
                     rutasActivas.push(polyline);
-                    logger.info(`${logPrefix} Tramo dibujado para ${paradaId}`);
+                    logger.info(`${logPrefix} Tramo dibujado para ${idPunto}`);
                 }
 
                 // Emoji markers: 📌 inicio, 🎯 fin del tramo
@@ -2027,7 +1985,7 @@ async function completarCambioParada() {
                     .filter(p => p?.lat && p?.lng);
 
                 if (puntos.length > 1) {
-                    logger.info(`${logPrefix} 🎬 Iniciando zoom para TRAMO ${paradaId} (${puntos.length} puntos)`);
+                    logger.info(`${logPrefix} 🎬 Iniciando zoom para TRAMO ${idPunto} (${puntos.length} puntos)`);
                     estadoMapa.zoomEnCurso = true;
 
                     // Si hay parada anterior: zoom-out desde posición actual primero
@@ -2055,14 +2013,14 @@ async function completarCambioParada() {
             } else {
                 // PARADA: zoom-out→in si hay anterior, solo in si es la primera
                 const destino = [coordenadas.lat, coordenadas.lng];
-                logger.debug(`${logPrefix} Parada individual ${paradaId} — zoom ${tieneParadaAnterior ? 'out→in' : 'in'}`);
+                logger.debug(`${logPrefix} Parada individual ${idPunto} — zoom ${tieneParadaAnterior ? 'out→in' : 'in'}`);
 
                 // Emoji 🎯 en la parada actual
                 try {
                     const _ic = getIconoEscalado();
                     const mP = _crearMarcadorHTML(coordenadas,
                         _htmlEmojiRuta('🎯', _ic.parada),
-                        { className: 'custom-marker-emoji', title: paradaId, zIndex: 600 }
+                        { className: 'custom-marker-emoji', title: idPunto, zIndex: 600 }
                     );
                     marcadorParadaActual = mP;
                     // Registrar también en marcadoresParadas — es el Map que
@@ -2075,7 +2033,7 @@ async function completarCambioParada() {
                     marcadoresParadas.set('parada-actual', mP);
                 } catch(e) { logger.warn(`${logPrefix} Error añadiendo marcador parada:`, e); } // NOSONAR
 
-                logger.info(`${logPrefix} 🎬 Iniciando zoom para PARADA ${paradaId} a ${destino}`);
+                logger.info(`${logPrefix} 🎬 Iniciando zoom para PARADA ${idPunto} a ${destino}`);
                 estadoMapa.zoomEnCurso = true;
 
                 // Si hay parada anterior: zoom-out desde posición actual
@@ -2100,7 +2058,7 @@ async function completarCambioParada() {
                 logger.info(`${logPrefix} ✅ Zoom PARADA completado`);
             }
 
-            logger.info(`${logPrefix} 🎯 Zoom único aplicado para ${paradaId}`);
+            logger.info(`${logPrefix} 🎯 Zoom único aplicado para ${idPunto}`);
 
             // El trazado se revela siempre de inmediato al activar el elemento — en los dos
             // modos, sea parada o tramo, esté el usuario cerca o lejos de verdad (§4.5). Los
@@ -2111,7 +2069,7 @@ async function completarCambioParada() {
             // forma de ocultarlo es pulsar btn-ubicacion — no hay ocultado automático por
             // distancia ni fase alguna.
             revelarNavegacion();
-            logger.info(`${logPrefix} Trazado revelado de inmediato (paradaId=${paradaId}, tipo=${coordenadas?.tipo}, modo=${globalThis.estadoPadre?.modo?.actual})`);
+            logger.info(`${logPrefix} Trazado revelado de inmediato (idPunto=${idPunto}, tipo=${coordenadas?.tipo}, modo=${globalThis.estadoPadre?.modo?.actual})`);
 
             // El cartel de llegada al inicio de la aventura (única excepción sin un elemento
             // anterior cuya compleción dispare el cartel — marcarParadaCompletada() lo hace para
@@ -2126,18 +2084,11 @@ async function completarCambioParada() {
             });
         }
 
-        if (audio) {
-            logger.info(`${logPrefix} Audio disponible: ${audio.url || 'N/A'}`);
-        }
-        if (reto) {
-            logger.info(`${logPrefix} Reto disponible: ${reto.pregunta || 'N/A'}`);
-        }
-
         const esTramo = coordenadas?.tipo === 'tramo';
-        estadoMapa.tramoActual = esTramo ? paradaId : null;
+        estadoMapa.tramoActual = esTramo ? idPunto : null;
 
         // Actualizar estado
-        estadoMapa.paradaActual = paradaId;
+        estadoMapa.paradaActual = idPunto;
 
         // Confirmar a quien lo pidió (hijo5-casa).
         // Solo a otro frame: si el cambio lo despachó el propio padre ('padre'), el resultado ya
@@ -2146,16 +2097,7 @@ async function completarCambioParada() {
             enviarMensaje({
                 destino: origen,
                 tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA_CONFIRMADO,
-                datos: {
-                        paradaId,
-                        parada_id: paradaId,
-                        padreId: resolvedPadreId || null,
-                        padreid: resolvedPadreId || null,
-                        mensajeOriginalId: mensajeId,
-                        coordenadas,
-                        audio: !!audio,
-                        reto: !!reto
-                    }
+                datos: { idPunto }
             });
         }
 
@@ -2435,7 +2377,7 @@ export function registrarManejadoresMensajes() {
         // para las actualizaciones de mapa. No registrar aquí para evitar que funciones-mapa
         // gane la carrera de inserción en getMapaControladoresSync() (primer-wins).
         // CAMBIO_PARADA: el handler de mensajería lo gestiona padre (codigo-padre.html)
-        // que coordina hijo2/hijo3/hijo4/hijo5. Funciones-mapa escucha un CustomEvent
+        // que coordina hijo2/hijo3/hijo5. Funciones-mapa escucha un CustomEvent
         // disparado por padre DESPUÉS de procesar, para dibujar marcadores/polylines/zoom.
         globalThis.addEventListener('vv-parada-cambiada', async (e) => {
             try {
@@ -2536,20 +2478,18 @@ export async function diagnosticarMapa() {
     }
 }
 
-const _TIPOS_ELEMENTO_NAVEGABLE = ['inicio', 'parada', 'tramo'];
-
 /**
- * Determina el id (parada_id o tramo_id, formato "Av1-P-0"/"Av1-TR-1") del siguiente
+ * Determina el número de punto (formato "Av1-P-0"/"Av1-TR-1") del siguiente
  * elemento navegable de la aventura tras `paradaActualId`.
  *
- * Camina `DATOS_PADRE[aventura][idioma].elementosIDpadre` — la secuencia oficial,
+ * Camina los `elementosIDpadre` de la aventura y el idioma elegidos — la secuencia oficial,
  * ya ordenada y sin las entradas `tipo:"referencia"` que sí mezcla el array de
  * coordenadas (`AVENTURA_PARADAS`). Ahí es donde vive el orden real; las coordenadas
  * de destino se resuelven aparte, en `AVENTURA_PARADAS`, buscando por `.id`.
  *
- * `paradaActualId` llega en formato "Av1-P-0" (el mismo que usa `estadoMapa.paradaActual`),
- * así que compara contra `parada_id`/`tramo_id` — nunca contra `padreid`, que en
- * `elementosIDpadre` tiene otro formato ("padre-P0") y en `AVENTURA_PARADAS` no existe.
+ * `paradaActualId` es el número de punto del elemento actual del padre (el mismo que usa
+ * `estadoMapa.paradaActual`): su fila la busca el padre (`filaPorPunto`), y el número de cada
+ * fila sale de `idPuntoDe`, los dos de codigo-padre.html (Script 1).
  */
 // El nombre dice "siguiente", pero busca DESDE (incluyendo) paradaActualId, no
 // después de él. estadoMapa.paradaActual y el elemento actual del padre representan
@@ -2560,13 +2500,15 @@ const _TIPOS_ELEMENTO_NAVEGABLE = ['inicio', 'parada', 'tramo'];
 // siguiente índice saltaba ese elemento entero y apuntaba siempre al que venía
 // después (nunca se detectaba la llegada real a lo que estaba activo, incluida la
 // parada 0 al empezar la aventura).
-function _siguienteIdElementoNavegable(aventura, idioma, paradaActualId) {
+function _siguienteIdElementoNavegable(paradaActualId) {
     // Mismo motivo que en app.js: un solo punto de importacion, en codigo-padre.html.
     const datosPadre = globalThis.DATOS_PADRE;
     if (!datosPadre) {
         logger.error('[funciones-mapa] globalThis.DATOS_PADRE no disponible — no se puede resolver el siguiente elemento navegable');
         return null;
     }
+    const aventura = globalThis.aventuraSeleccionada;
+    const idioma = globalThis.idiomaSeleccionado;
     const elementos = datosPadre?.[aventura]?.[idioma]?.elementosIDpadre;
     // Antes esto devolvia null en silencio: si el dato faltaba, la navegacion dejaba de
     // avanzar sin dejar rastro. Ahora se queja (EJE 27: un fallo mudo es peor que uno ruidoso).
@@ -2575,13 +2517,12 @@ function _siguienteIdElementoNavegable(aventura, idioma, paradaActualId) {
         return null;
     }
 
-    const indiceActual = paradaActualId
-        ? elementos.findIndex(e => e.parada_id === paradaActualId || e.tramo_id === paradaActualId)
-        : -1;
+    const fila = paradaActualId ? globalThis.filaPorPunto(paradaActualId) : null;
+    const indiceActual = fila ? elementos.indexOf(fila) : -1;
 
     for (let i = Math.max(indiceActual, 0); i < elementos.length; i++) {
-        if (_TIPOS_ELEMENTO_NAVEGABLE.includes(elementos[i].tipo)) {
-            return elementos[i].parada_id || elementos[i].tramo_id || null;
+        if (TIPOS_NAVEGABLES.includes(elementos[i].tipo)) {
+            return globalThis.idPuntoDe(elementos[i]);
         }
     }
     return null;
@@ -2672,7 +2613,7 @@ async function procesarPosicionGPSParaAventura(posicion) {
         // Se mide contra el elemento actual del padre, su único dueño: el padre lo cambia al principio de su cambio de
         // parada, y la copia del mapa (estadoMapa.paradaActual) cambia después, cuando el mapa ha dibujado el nuevo.
         // Medir contra la copia mandaba a hijo2, en ese hueco, lecturas del elemento que se acababa de dejar (K-74).
-        const siguienteId = _siguienteIdElementoNavegable(globalThis.aventuraSeleccionada, globalThis.idiomaSeleccionado, _idDelElementoActualDelPadre(logPrefix));
+        const siguienteId = _siguienteIdElementoNavegable(_idDelElementoActualDelPadre(logPrefix));
         if (!siguienteId) {
             logger.info(`${logPrefix} Ruta completada o secuencia de la aventura no disponible`);
             return;

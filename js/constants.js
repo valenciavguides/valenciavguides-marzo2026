@@ -23,6 +23,14 @@ export const MODOS = {
 };
 
 /**
+ * Los tipos de elemento que son puntos del recorrido de una aventura: los que tienen su entrada en la tabla del mapa
+ * (js/coordenadas-aventuras.js). Las filas pre-intro1 e intro de js/aventuras-ID-padre.js no la tienen. Lo leen la lista
+ * de hijo5 y el listado de paradas (codigo-padre.html), el destino del GPS (js/funciones-mapa.js) y la comprobación de
+ * los datos (tools/verificar-datos-aventuras.js).
+ */
+export const TIPOS_NAVEGABLES = ['inicio', 'parada', 'tramo'];
+
+/**
  * TTL (Time To Live) de la limpieza automática de mensajería según el tipo de dispositivo: en móvil
  * se limpia con más frecuencia y se guarda menos historial (batería y CPU); en desktop, al revés.
  * Lo lee `js/mensajeria.js` con `esMovil()`.

@@ -66,7 +66,7 @@ test.describe('NO — Los hijos no reciben avisos de la ficha del padre', () => 
 
   test('NO-2. Al activar un elemento, ningún hijo recibe SISTEMA.NOTIFICACION', async ({ page }) => {
     const lectores = await Promise.all(HIJOS.map((h) => escuchar(page, h)));
-    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: 'Av1-P-1' } }));
+    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: 'Av1-P-1' } }));
     // VENTANA-OBSERVACION: igual que NO-1, comprobar una ausencia no admite poll.
     await page.waitForTimeout(500);
     const porHijo = await Promise.all(lectores.map((leer) => leer()));
@@ -77,7 +77,7 @@ test.describe('NO — Los hijos no reciben avisos de la ficha del padre', () => 
 
   test('NO-3. Control: el escuchador de hijo2 ve el CAMBIO_PARADA de esa activación', async ({ page }) => {
     const leerHijo2 = await escuchar(page, 'hijo2');
-    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: 'Av1-P-2' } }));
+    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: 'Av1-P-2' } }));
     await expect.poll(() => leerHijo2().then((r) => r.includes('NAVEGACION.CAMBIO_PARADA')), {
       message: 'el instrumento ve los mensajes que llegan a hijo2', timeout: 10_000,
     }).toBe(true);

@@ -1375,20 +1375,20 @@ try {
     registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, async (mensaje) => {
         try {
             const datos = mensaje?.datos || {};
-            const parada_id = datos.parada_id || datos.paradaId || null;
+            const idPunto = datos.idPunto || null;
             const tipoRecibido = datos.tipo ||
-                (esIdDeTramo(parada_id) ? 'tramo' : 'parada');
+                (esIdDeTramo(idPunto) ? 'tramo' : 'parada');
 
             // Otro elemento: el fuera de rango del anterior no es suyo. Reactivar el mismo elemento no lo toca.
-            if (parada_id && parada_id !== estadoComponente.idParadaActual) _olvidarFueraDeRango(`elemento nuevo, ${parada_id}`, '[hijo2][CAMBIO_PARADA]');
-            if (parada_id) estadoComponente.idParadaActual = parada_id;
+            if (idPunto && idPunto !== estadoComponente.idParadaActual) _olvidarFueraDeRango(`elemento nuevo, ${idPunto}`, '[hijo2][CAMBIO_PARADA]');
+            if (idPunto) estadoComponente.idParadaActual = idPunto;
             estadoComponente.tipoParadaActual = tipoRecibido;
             estadoComponente.distanciaAlDestino = null;
             estadoComponente._llegadaNotificada = null;
             // Elemento nuevo: «avanzar» apagado hasta que el padre diga cómo queda (se lo dice al activarlo).
             estadoComponente.avanzarHabilitadoPorPadre = false;
 
-            logger.debug(`[hijo2][CAMBIO_PARADA] parada=${parada_id} tipo=${tipoRecibido}`);
+            logger.debug(`[hijo2][CAMBIO_PARADA] parada=${idPunto} tipo=${tipoRecibido}`);
 
             // Resetear botón activo al cambiar de parada
             setBotonActivo(null);

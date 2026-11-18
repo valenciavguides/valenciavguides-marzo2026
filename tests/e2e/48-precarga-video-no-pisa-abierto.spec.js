@@ -93,11 +93,7 @@ async function prepararParadaConVideoDetras(page, urlVideo) {
 async function activarParada(page, objetivo) {
   await page.evaluate(async (o) => {
     await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: {
-      paradaId: o.paradaId,
-      parada_id: o.paradaId,
-      padreId: o.padreId,
-      padreid: o.padreId,
-      contexto: 'test_precarga_video'
+      idPunto: o.paradaId,
     } });
   }, objetivo);
 }

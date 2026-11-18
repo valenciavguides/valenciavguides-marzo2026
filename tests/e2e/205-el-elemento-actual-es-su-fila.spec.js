@@ -62,10 +62,9 @@ async function entrarEnCasa(page) {
   return hijo5;
 }
 
-/** El toque de hijo5 en el botón de la fila con ese número de punto (su data-punto-index es el índice de la fila). */
+/** El toque de hijo5 en el botón de ese número de punto (su data-id-punto). */
 async function tocarEnHijo5(page, hijo5, punto) {
-  const indice = await page.evaluate((p) => globalThis.DATOS_PADRE.Aventura1.es.elementosIDpadre.findIndex((e) => (e.parada_id || e.tramo_id) === p), punto);
-  await hijo5.locator(`.parada-tramo-btn[data-punto-index="${indice}"]`).click({ timeout: 15_000 });
+  await hijo5.locator(`.parada-tramo-btn[data-id-punto="${punto}"]`).click({ timeout: 15_000 });
   await expect.poll(() => page.evaluate(() => globalThis.estado.elementoActual?.parada_id ?? null), { timeout: 15_000, message: 'control: el toque cambia el elemento' }).toBe(punto);
 }
 
@@ -103,7 +102,7 @@ test.describe('EA — El elemento actual del padre es su fila', () => {
     await cargarAventura(page, { casa: false });
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
     await expect.poll(() => page.evaluate(() => globalThis.estado.elementoActual?.parada_id ?? null), { timeout: 15_000 }).toBe('Av1-P-0');
-    expect((await page.evaluate((p) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: p } }), P1.punto))?.exito).toBe(true);
+    expect((await page.evaluate((p) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: p } }), P1.punto))?.exito).toBe(true);
     const ficha = await page.evaluate((c) => {
       const f = globalThis.estado.pendingCompleciones?.[c];
       return f ? Object.keys(f).sort() : null;

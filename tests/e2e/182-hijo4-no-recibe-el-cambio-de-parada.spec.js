@@ -54,7 +54,7 @@ test.describe('CP — El cambio de parada va a quien lo usa: hijo4 no lo recibe'
   test('CP-1. Al activar un elemento, hijo4 no recibe NAVEGACION.CAMBIO_PARADA', async ({ page }) => {
     const leerHijo3 = await escuchar(page, 'hijo3');
     const leerHijo4 = await escuchar(page, 'hijo4');
-    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: 'Av1-P-1' } }));
+    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: 'Av1-P-1' } }));
     // Los hijos lo reciben a la vez (Promise.all): con el de hijo3 llegado, el de hijo4 habría llegado también.
     await expect.poll(async () => cuantos(await leerHijo3()), { message: 'hijo3 recibe el cambio de esa activación', timeout: 10_000 }).toBe(1);
     // VENTANA-OBSERVACION: comprobar que un mensaje NO llega no admite poll.
@@ -65,7 +65,7 @@ test.describe('CP — El cambio de parada va a quien lo usa: hijo4 no lo recibe'
   test('CP-2. Control: en la misma activación, hijo2 e hijo3 sí lo reciben', async ({ page }) => {
     const leerHijo2 = await escuchar(page, 'hijo2');
     const leerHijo3 = await escuchar(page, 'hijo3');
-    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { paradaId: 'Av1-P-2' } }));
+    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: 'Av1-P-2' } }));
     await expect.poll(async () => cuantos(await leerHijo2()), { message: 'hijo2 recibe el cambio', timeout: 10_000 }).toBe(1);
     await expect.poll(async () => cuantos(await leerHijo3()), { message: 'hijo3 recibe el cambio', timeout: 10_000 }).toBe(1);
   });

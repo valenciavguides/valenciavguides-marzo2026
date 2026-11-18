@@ -335,7 +335,8 @@ async function main() {
     // y los números en verde del mapa moderno).
     // Y el orden: el padre avanza en el de sus elementos, y el mapa completo dibuja la ruta en el de sus puntos.
     const { DATOS_PADRE } = await imp('js/aventuras-ID-padre.js');
-    const CRUZADOS = new Set(['inicio', 'parada', 'tramo']);
+    const { TIPOS_NAVEGABLES } = await imp('js/constants.js');
+    const CRUZADOS = new Set(TIPOS_NAVEGABLES);
     const cruceMal = []; let cruzados = 0;
     for (const aventuraId of new Set([...Object.keys(DATOS_PADRE || {}), ...Object.keys(DATOS_AVENTURAS)])) {
         const delMapa = (DATOS_AVENTURAS[aventuraId]?.['coordenadas-hijo2.html']?.coordenadas || []).filter((c) => CRUZADOS.has(c.tipo));
