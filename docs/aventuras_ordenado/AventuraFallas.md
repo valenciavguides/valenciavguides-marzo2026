@@ -98,7 +98,7 @@
 
 **Párrafos:** 81, 6-B
 
-- **81:** Con la entrada de Valencia enfrente suya, diríjase a su mano izquierda hasta el siguiente puente; el Puente de Madera. Mire en su mapa para más información. Cuando lo permitan las indicaciones viales, cruce de nuevo la carretera. Esta aventura le conducirá por una calle encantadora llena de vida: en la cual, helados, dulces, horchatas, agua de Valencia y una amplia oferta gastronómica le tentarán en su recorrido.
+- **81:** Con la entrada de Valencia frente a usted, diríjase a su mano izquierda hasta el siguiente puente: el Puente de Madera. Mire en su mapa para más información. Cuando lo permitan las indicaciones viales, cruce de nuevo la carretera. Esta aventura le conducirá por una calle encantadora llena de vida, en la cual helados, dulces, horchatas, agua de Valencia y una amplia oferta gastronómica le tentarán en su recorrido.
 - **6-B:** En su mapa corresponde al número 3.
 
 ---

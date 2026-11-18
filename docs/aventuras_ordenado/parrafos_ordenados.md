@@ -487,37 +487,37 @@ En su mapa corresponde al número 63.
 En su mapa corresponde al número 69.
 
 **80** (Av34km)
-Diríjase a su siguiente punto de interés, en su mapa corresponde al número 70.
+Diríjase a su siguiente punto de interés. En su mapa corresponde al número 70.
 
 **81** (Av1, AvFallas)
-Con la entrada de Valencia enfrente suya, diríjase a su mano izquierda hasta el siguiente puente; el Puente de Madera. Mire en su mapa para más información. Cuando lo permitan las indicaciones viales, cruce de nuevo la carretera. Esta aventura le conducirá por una calle encantadora llena de vida: en la cual, helados, dulces, horchatas, agua de Valencia y una amplia oferta gastronómica le tentarán en su recorrido.
+Con la entrada de Valencia frente a usted, diríjase a su mano izquierda hasta el siguiente puente: el Puente de Madera. Mire en su mapa para más información. Cuando lo permitan las indicaciones viales, cruce de nuevo la carretera. Esta aventura le conducirá por una calle encantadora llena de vida, en la cual helados, dulces, horchatas, agua de Valencia y una amplia oferta gastronómica le tentarán en su recorrido.
 
 **81-B** (Av34km x2)
 En su mapa corresponde al número 71.
 
 **82** (Av34km)
-Centre su atención al conjunto de Bioparc. Número 73 en su mapa.
+Dirija su atención al conjunto de Bioparc, número 73 en su mapa.
 
 **83** (Av1)
-Desde su perspectiva, con la Plaza de la virgen delante suya, tome el camino a mano izquierda y en una calle estrecha a su derecha, hallará un camino seguro que le da paso a la siguiente zona. Esta vía conduce hasta la Plaza de la Almoina indicado en su mapa con el número 4. La calle que mencionamos queda justo entre la Basílica de la Mare de Deu y "un Museo" en su mapa son los números 6 y 7 respectivamente. Situándose en el centro de la plaza puede observar cómo conviven tres épocas gloriosas de la ciudad de Valencia.
+Desde su perspectiva, con la Plaza de la Virgen delante de usted, tome el camino a mano izquierda y, en una calle estrecha a su derecha, hallará un camino seguro que le da paso a la siguiente zona. Esta vía conduce hasta la Plaza de la Almoina, indicada en su mapa con el número 4. La calle que mencionamos queda justo entre la Basílica de la Mare de Déu y «un Museo», que en su mapa son los números 6 y 7, respectivamente. Situándose en el centro de la plaza, puede observar cómo conviven tres épocas gloriosas de la ciudad de Valencia.
 
 **84** (Av3, Av5)
-Arriba de los vanos laterales encontramos cuatro relieves, obra dedicadas "Al Valor", "La Abnegación" y las que podemos ver ahora mismo, desde el parque en el que nos encontramos, a "La Paz" y "La Gloria".
+Arriba de los vanos laterales encontramos cuatro relieves, dedicados «Al Valor», «La Abnegación» y, los que podemos ver ahora mismo desde el parque en el que nos encontramos, a «La Paz» y «La Gloria».
 
 **85** (Av1)
-Siguiendo el mapa, hacia la cara este de la Catedral, diríjase al Palacio de estilo eclético realizado en ladrillo en rojo que queda al fondo de la plaza. Su objetivo es el Palacio Arzobispal o número 8 en su mapa.
+Siguiendo el mapa, hacia la cara este de la Catedral, diríjase al palacio de estilo ecléctico realizado en ladrillo rojo que queda al fondo de la plaza. Su objetivo es el Palacio Arzobispal o número 8 en su mapa.
 
 **86** (Av1)
-Diríjase hacia la puerta de estilo Románico de la Catedral y observe hacia arriba a la Izquierda. Una torre octogonal de finales del s. XV sobresale detrás de la catedral.
+Diríjase hacia la puerta de estilo románico de la Catedral y observe hacia arriba a la izquierda. Una torre octogonal de finales del s. XV sobresale detrás de la Catedral.
 
 **87** (Av1)
-¡En el siguiente tramo de obstáculos urbanos hay que tener cuidado! Respete la normativa vial, espere a que los semáforos se pongan en verde para cruzar las calles.
+¡En el siguiente tramo de obstáculos urbanos hay que tener cuidado! Respete la normativa vial: espere a que los semáforos se pongan en verde para cruzar las calles.
 
 **88** (Av1)
-Admirando estos edificios, la calle que deja a su izquierda traza hoy en día el lugar que ocupaba la muralla de la valencia del s. XIX. La calle Colón, es una de las calles comerciales por excelencia, en esta vía se encuentran numerosos negocios que ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. [img] le proporcionará información detallada sobre esta área en su Aventura número 5.
+Mientras admira estos edificios, la calle que deja a su izquierda traza hoy en día el lugar que ocupaba la muralla de la Valencia del s. XIX. La calle Colón es una de las calles comerciales por excelencia. En esta vía se encuentran numerosos negocios que ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. [img] le proporcionará información detallada sobre esta área en su Aventura número 5.
 
 **89** (Av1)
-Para continuar con esta caza del tesoro, cruce de nuevo la calle Colón. Siguiendo el itinerario que marca el mapa, una vía peatonal llena de ocio le llevará directamente al siguiente punto de interés en esta aventura.
+Para continuar con esta caza del tesoro, cruce de nuevo la calle Colón. Si sigue el itinerario que marca el mapa, una vía peatonal llena de ocio le llevará directamente al siguiente punto de interés en esta aventura.
 
 **90** (Av34km)
 En su mapa corresponde al número 74.
@@ -535,7 +535,7 @@ En su mapa queda indicado con el número 77.
 En su mapa corresponde al número 78.
 
 **95** (Av34km)
-En su mapa corresponde al número 80. Pulse Pausa y acérquese al Palacio de Justicia para contemplarlo en su totalidad.
+En su mapa corresponde al número 80. Pulse pausa y acérquese al Palacio de Justicia para contemplarlo en su totalidad.
 
 **96** (Av34km)
 Este espacio corresponde en su mapa al número 81.
@@ -550,19 +550,19 @@ En su mapa corresponde al número 84.
 ¿Sabría decirme qué comercio alberga dicho edificio?
 
 **100** (Av1)
-¡Felicidades acaba de llegar a la mitad de trayecto, tome un descanso o continúe a por la otra mitad!
+¡Felicidades, acaba de llegar a la mitad del trayecto! Tome un descanso o continúe a por la otra mitad.
 
 **100-B** (sin usar)
-¡Felicidades acaba de llegar a la mitad de trayecto, tome un descanso o continúe a por la otra mitad!
+¡Felicidades, acaba de llegar a la mitad del trayecto! Tome un descanso o continúe a por la otra mitad.
 
 **101** (Av1)
-A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes, se funden en la presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda. En su mapa corresponde al número 17.
+A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes se funden con el presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda. En su mapa corresponde al número 17.
 
 **102** (sin usar)
 Deje esta plaza a su derecha y siga su mapa.
 
 **103** (Av2)
-Sitúese con las torres a su espalda y continúe por la Calle de los Serranos. Unos metros más adelante, a su derecha, emerge un edificio destinado, desde su construcción, a salvar vidas. En su mapa corresponde al número 2. Preste atención ya que el edificio es muy discreto y podría pasar desapercibido.
+Sitúese con las torres a su espalda y continúe por la Calle de los Serranos. Unos metros más adelante, a su derecha, emerge un edificio destinado, desde su construcción, a salvar vidas. En su mapa corresponde al número 2. Preste atención, ya que el edificio es muy discreto y podría pasar desapercibido.
 
 **104** (Av2 x2)
 Su Aventura continúa apacible hasta el final de la Calle de los Serranos. Al final de la calle, a su mano izquierda, se encuentra el famoso Palacio de la Generalitat.
@@ -583,13 +583,13 @@ Pulse pausa, después vaya o visualice el punto indicado y pulse de nuevo el bot
 Pulse pausa, después vaya o visualice el punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido. Gracias.
 
 **109** (sin usar)
-Recuerde Pulsar pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido. Gracias.
+Recuerde pulsar pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido. Gracias.
 
 **110** (sin usar)
-Recuerde Pulsar pausa, después vaya o visualice el punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido. Gracias.
+Recuerde pulsar pausa, después vaya o visualice el punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido. Gracias.
 
 **111** (sin usar)
-Utilice el botón de pausa a su propio antojo, cuando sienta que es el momento, simplemente continúe y resuelva nuestros retos mientras descubre la ciudad.
+Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, simplemente continúe y resuelva nuestros retos mientras descubre la ciudad.
 
 **111-B** (sin usar)
 Ahora que se encuentra un poco más cerca, puede resolver su siguiente reto.
@@ -598,7 +598,7 @@ Ahora que se encuentra un poco más cerca, puede resolver su siguiente reto.
 Ahora que se encuentra un poco más cerca, puede resolver su siguiente reto.
 
 **111-D** (sin usar)
-Utilice el botón de pausa a su propio antojo, cuando sienta que es el momento, simplemente continúe y resuelva nuestros retos mientras descubre la ciudad.
+Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, simplemente continúe y resuelva nuestros retos mientras descubre la ciudad.
 
 **112** (sin usar)
 Continúe hasta el Puente de la Exposición, indicado en su mapa con el número 4. Gracias.

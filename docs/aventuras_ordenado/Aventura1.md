@@ -46,7 +46,7 @@
 
 **Párrafos:** 81
 
-- **81:** Con la entrada de Valencia enfrente suya, diríjase a su mano izquierda hasta el siguiente puente; el Puente de Madera. Mire en su mapa para más información. Cuando lo permitan las indicaciones viales, cruce de nuevo la carretera. Esta aventura le conducirá por una calle encantadora llena de vida: en la cual, helados, dulces, horchatas, agua de Valencia y una amplia oferta gastronómica le tentarán en su recorrido.
+- **81:** Con la entrada de Valencia frente a usted, diríjase a su mano izquierda hasta el siguiente puente: el Puente de Madera. Mire en su mapa para más información. Cuando lo permitan las indicaciones viales, cruce de nuevo la carretera. Esta aventura le conducirá por una calle encantadora llena de vida, en la cual helados, dulces, horchatas, agua de Valencia y una amplia oferta gastronómica le tentarán en su recorrido.
 
 ---
 
@@ -133,7 +133,7 @@
 
 **Párrafos:** 83
 
-- **83:** Desde su perspectiva, con la Plaza de la virgen delante suya, tome el camino a mano izquierda y en una calle estrecha a su derecha, hallará un camino seguro que le da paso a la siguiente zona. Esta vía conduce hasta la Plaza de la Almoina indicado en su mapa con el número 4. La calle que mencionamos queda justo entre la Basílica de la Mare de Deu y "un Museo" en su mapa son los números 6 y 7 respectivamente. Situándose en el centro de la plaza puede observar cómo conviven tres épocas gloriosas de la ciudad de Valencia.
+- **83:** Desde su perspectiva, con la Plaza de la Virgen delante de usted, tome el camino a mano izquierda y, en una calle estrecha a su derecha, hallará un camino seguro que le da paso a la siguiente zona. Esta vía conduce hasta la Plaza de la Almoina, indicada en su mapa con el número 4. La calle que mencionamos queda justo entre la Basílica de la Mare de Déu y «un Museo», que en su mapa son los números 6 y 7, respectivamente. Situándose en el centro de la plaza, puede observar cómo conviven tres épocas gloriosas de la ciudad de Valencia.
 
 ---
 
@@ -252,7 +252,7 @@
 
 **Párrafos:** 85
 
-- **85:** Siguiendo el mapa, hacia la cara este de la Catedral, diríjase al Palacio de estilo eclético realizado en ladrillo en rojo que queda al fondo de la plaza. Su objetivo es el Palacio Arzobispal o número 8 en su mapa.
+- **85:** Siguiendo el mapa, hacia la cara este de la Catedral, diríjase al palacio de estilo ecléctico realizado en ladrillo rojo que queda al fondo de la plaza. Su objetivo es el Palacio Arzobispal o número 8 en su mapa.
 
 ---
 
@@ -263,7 +263,7 @@
 **Párrafos:** 673, 86, 426-B, 141, 437, 438
 
 - **673:** El origen del Palacio se remonta al s. XIII. Este edificio sufrió continuas reformas, siendo la más importante la realizada en el s. XVIII; en la cual se modifica su interior y su fachada. En 1936, al inicio de la Guerra Civil Española, el edificio fue incendiado sucesivas veces por lo que quedó destruido a excepción de parte de la capilla que se mantuvo ardiendo tres días seguidos. En estos incendios se perdieron cerca de 13.000 volúmenes escritos y el Museo Diocesano con todas las obras de arte que se encontraban en su interior. El actual edificio, de estilo ecléctico, fue reconstruido entre 1941 y 1946.
-- **86:** Diríjase hacia la puerta de estilo Románico de la Catedral y observe hacia arriba a la Izquierda. Una torre octogonal de finales del s. XV sobresale detrás de la catedral.
+- **86:** Diríjase hacia la puerta de estilo románico de la Catedral y observe hacia arriba a la izquierda. Una torre octogonal de finales del s. XV sobresale detrás de la Catedral.
 - **426-B:** Nuestro famoso Miguelete, de estilo gótico valenciano, toma su nombre de su campana principal, la cual desde 1539 hasta hoy en día sigue tocando las horas. El icónico Miguelete cumple la función de campanario y mirador por ser el edificio más alto de la ciudad histórica. Tras subir sus 207 escalones, el Miguelete ofrece unas vistas aéreas de 360 grados de toda la ciudad. La panorámica que ofrece a 51 metros de altura permite ver toda la ciudad con su jardín hasta la playa, pasando por la ciudad de las artes y de las ciencias y la hermosa huerta valenciana.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
 - **437:** Acérquese un poco más a la puerta de la Catedral. La puerta de estilo románico de la catedral, también conocida como la puerta del Palau es una portada románica en un templo de características góticas. En su base se tallaron 12 representaciones en cada lado, con pasajes históricos de la Biblia, del Génesis y el Éxodo. Apodada la puerta seca, esta se compone de seis arcos de medio punto con motivos geométricos; en ella se pueden ver figuras de serafines, ángeles, arquillos y delicados follajes sumamente elaborados. Por encima de la arcada se encuentran las cabezas de siete parejas que según la tradición representan a siete matrimonios naturales de Lérida que llegaron trayendo con ellos a trescientas doncellas que debían casarse con los nuevos colonos y de esta manera repoblar Valencia después de la guerra.
@@ -346,7 +346,7 @@
 
 **Párrafos:** 87, 15-C
 
-- **87:** ¡En el siguiente tramo de obstáculos urbanos hay que tener cuidado! Respete la normativa vial, espere a que los semáforos se pongan en verde para cruzar las calles.
+- **87:** ¡En el siguiente tramo de obstáculos urbanos hay que tener cuidado! Respete la normativa vial: espere a que los semáforos se pongan en verde para cruzar las calles.
 - **15-C:** Con el ayuntamiento de frente, tome la senda que queda a su izquierda y siga el mapa, que le lleva hasta el final de la avenida, para luego incorporarse a la izquierda. Del otro lado de la avenida emerge la Estación del Norte, un edificio monumental de estilo modernista inaugurado en 1917, que en su mapa corresponde al número 11. Pulse pausa, después vaya al punto indicado y pulse de nuevo el botón continuar una vez en el lugar sugerido.
 
 ---
@@ -378,7 +378,7 @@
 **Párrafos:** 323-B, 88
 
 - **323-B:** Un Edificio del s. XIX de estilo neoclásico, realizado en ladrillo. Cabe destacar que en el s. XXI la actual Plaza de Toros es, también, un espacio multicultural que ofrece eventos de todo tipo.
-- **88:** Admirando estos edificios, la calle que deja a su izquierda traza hoy en día el lugar que ocupaba la muralla de la valencia del s. XIX. La calle Colón, es una de las calles comerciales por excelencia, en esta vía se encuentran numerosos negocios que ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. le proporcionará información detallada sobre esta área en su Aventura número 5.
+- **88:** Mientras admira estos edificios, la calle que deja a su izquierda traza hoy en día el lugar que ocupaba la muralla de la Valencia del s. XIX. La calle Colón es una de las calles comerciales por excelencia. En esta vía se encuentran numerosos negocios que ofrecen toda clase de servicios y amenizan la vida de sus viandantes con escaparates y terrazas. le proporcionará información detallada sobre esta área en su Aventura número 5.
 
 ---
 
@@ -388,7 +388,7 @@
 
 **Párrafos:** 89, 3-D
 
-- **89:** Para continuar con esta caza del tesoro, cruce de nuevo la calle Colón. Siguiendo el itinerario que marca el mapa, una vía peatonal llena de ocio le llevará directamente al siguiente punto de interés en esta aventura.
+- **89:** Para continuar con esta caza del tesoro, cruce de nuevo la calle Colón. Si sigue el itinerario que marca el mapa, una vía peatonal llena de ocio le llevará directamente al siguiente punto de interés en esta aventura.
 - **3-D:** Apenas a unos pasos, en este paseo peatonal, a su izquierda, destaca un edificio que recuerda a unos antiguos palacios musulmanes. En su mapa corresponde al número 13.
 
 ---
@@ -399,7 +399,7 @@
 
 **Párrafos:** 100, 99
 
-- **100:** ¡Felicidades acaba de llegar a la mitad de trayecto, tome un descanso o continúe a por la otra mitad!
+- **100:** ¡Felicidades, acaba de llegar a la mitad del trayecto! Tome un descanso o continúe a por la otra mitad.
 - **99:** ¿Sabría decirme qué comercio alberga dicho edificio?
 
 ---
@@ -493,7 +493,7 @@
 
 - **358:** Sitúese con la fachada principal del Palacio a su mano izquierda y continúe hasta el final de la calle. Llegará de nuevo a la famosa calle San Vicente Mártir. El trazado de esta vía se mantiene imperturbable desde el siglo cuatro después de cristo. La calle San Vicente Mártir es hoy en día una de las vías más largas de la ciudad. En Esta calle dedicada al Santo Patrón de Valencia gire a la izquierda y continúe su búsqueda del tesoro hasta el final de la calle.
 - **359-B:** Tome como referencia, de nuevo, la misma bifurcación de antes, pero esta vez gire a la derecha.
-- **101:** A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes, se funden en la presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda. En su mapa corresponde al número 17.
+- **101:** A apenas 150 metros, justo en la plaza siguiente, monumentos de épocas diferentes se funden con el presente formando parte de nuestras vidas. Su búsqueda del tesoro le lleva a empezar por el edificio monumental de la izquierda. En su mapa corresponde al número 17.
 
 ---
 

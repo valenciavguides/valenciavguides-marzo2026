@@ -477,7 +477,7 @@
 **Párrafos:** 300, 84, 301, 302
 
 - **300:** La Puerta de la Mar fue reconstruida en 1946. Esta, es una réplica de la antigua puerta de entrada a la ciudad que ocupaba este mismo lugar hasta 1868. El punto de acceso fue derribado en 1868 junto con las murallas, El monumento que puede ver hoy en día, es un homenaje a los Caídos durante la Guerra Civil Española entre los años 1936 al 39. El Monumento consta de tres vanos; uno central con arco de medio punto y dos laterales adintelados. En su arco central puede verse una gran cruz de mármol.
-- **84:** Arriba de los vanos laterales encontramos cuatro relieves, obra dedicadas "Al Valor", "La Abnegación" y las que podemos ver ahora mismo, desde el parque en el que nos encontramos, a "La Paz" y "La Gloria".
+- **84:** Arriba de los vanos laterales encontramos cuatro relieves, dedicados «Al Valor», «La Abnegación» y, los que podemos ver ahora mismo desde el parque en el que nos encontramos, a «La Paz» y «La Gloria».
 - **301:** En la parte más alta del cuerpo central que forma el conjunto encontramos un gran escudo de la ciudad de Valencia. Completa la decoración un conjunto de elementos de parafernalia militar en cada esquina.
 - **302:** ¿Recuerda qué animal corona el escudo de Valencia? ¿Es una cabra, un murciélago, un dragón o quizá un león?
 

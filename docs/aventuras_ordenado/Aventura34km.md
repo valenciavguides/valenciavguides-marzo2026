@@ -2050,7 +2050,7 @@
 
 **Párrafos:** 80
 
-- **80:** Diríjase a su siguiente punto de interés, en su mapa corresponde al número 70.
+- **80:** Diríjase a su siguiente punto de interés. En su mapa corresponde al número 70.
 
 ---
 
@@ -2108,7 +2108,7 @@
 
 **Párrafos:** 82, 628-B
 
-- **82:** Centre su atención al conjunto de Bioparc. Número 73 en su mapa.
+- **82:** Dirija su atención al conjunto de Bioparc, número 73 en su mapa.
 - **628-B:** Si se encuentra en horas de visita, le incita a pulsar pausa y entrar a descubrir la biodiversidad que ofrece este maravilloso espacio. Puede reanudar su aventura una vez lo crea conveniente. Utilice el botón de pausa a su propio antojo, cuando sienta que es el momento siga resolviendo nuestros retos mientras descubre la ciudad. Disfrute a su propio ritmo por este parque de inspiración milenaria.
 
 ---
@@ -2462,7 +2462,7 @@
 **Párrafos:** 658, 95
 
 - **658:** Actualmente esos enormes Ficus se encuentran al otro lado del parque. Acérquese a los árboles, si es tan amable, para contemplar su majestuosidad. Detrás de la arboleda se sitúa su próximo punto de interés en esta aventura.
-- **95:** En su mapa corresponde al número 80. Pulse Pausa y acérquese al Palacio de Justicia para contemplarlo en su totalidad.
+- **95:** En su mapa corresponde al número 80. Pulse pausa y acérquese al Palacio de Justicia para contemplarlo en su totalidad.
 
 ---
 

@@ -47,7 +47,7 @@
 
 **Párrafos:** 103
 
-- **103:** Sitúese con las torres a su espalda y continúe por la Calle de los Serranos. Unos metros más adelante, a su derecha, emerge un edificio destinado, desde su construcción, a salvar vidas. En su mapa corresponde al número 2. Preste atención ya que el edificio es muy discreto y podría pasar desapercibido.
+- **103:** Sitúese con las torres a su espalda y continúe por la Calle de los Serranos. Unos metros más adelante, a su derecha, emerge un edificio destinado, desde su construcción, a salvar vidas. En su mapa corresponde al número 2. Preste atención, ya que el edificio es muy discreto y podría pasar desapercibido.
 
 ---
 
