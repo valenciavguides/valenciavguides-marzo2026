@@ -736,10 +736,10 @@ Hoy en día, ese panel cerámico, a la altura del primer piso, ilustra el milagr
 El día 18 se celebra «La Nit del Foc» (noche del fuego): un espectáculo pirotécnico asombroso que da paso al último día en el cual los monumentos falleros estarán expuestos. El día 19, día de la «Cremà» (momento en el que arden los monumentos falleros), siempre coincide con la festividad de San José, patrón de los falleros.
 
 **154** (sin usar)
-La Lonja de la Seda es, por excelencia, el monumento del Siglo de Oro valenciano y se ubica a escasos metros de la Plaza Redonda. El monumento se construyó entre 1482 y 1497 para albergar el Wall Street de la Valencia del s. XV. Este centro financiero era necesario, ya que la famosa Ruta de la Seda atravesaba la ciudad enriqueciéndola a su paso. [img] le proporcionará información detallada sobre esa área en su Aventura número 1.
+La Lonja de la Seda es, por excelencia, el monumento del Siglo de Oro valenciano y se ubica a escasos metros de la Plaza Redonda. El monumento se construyó entre 1482 y 1533 para albergar el Wall Street de la Valencia del s. XV. Este centro financiero era necesario, ya que la famosa Ruta de la Seda atravesaba la ciudad enriqueciéndola a su paso. [img] le proporcionará información detallada sobre esa área en su Aventura número 1.
 
 **155** (Av5)
-Su próximo objetivo es el monumento del Siglo de Oro valenciano. Un Wall Street del s. XV. La Lonja se construyó entre 1482 y 1497 y fue declarada Patrimonio de la Humanidad en 1996. En su mapa corresponde con el número 16.
+Su próximo objetivo es el monumento del Siglo de Oro valenciano. Un Wall Street del s. XV. La Lonja se construyó entre 1482 y 1533 y fue declarada Patrimonio de la Humanidad en 1996. En su mapa corresponde con el número 16.
 
 **156** (AvFallas)
 Siga su mapa y continúe hasta el final de la calle, donde se abre una plaza conocida como Plaza de la Virgen, una de las más icónicas de la ciudad.
