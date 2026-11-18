@@ -961,28 +961,28 @@ Arriba de los vanos laterales encontramos dos relieves, dedicados «Al Valor» y
 ¿Sabría decirme cómo se llaman estas torres?
 
 **229** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-¿Lo ha adivinado? ¡Bravo acaba de adivinar su primer reto, a por el siguiente!
+¿Lo ha adivinado? ¡Bravo, acaba de adivinar su primer reto! ¡A por el siguiente!
 
 **230** (Av3, Av5, AvFallas, Av34km)
 Diríjase al centro del puente y observe a izquierda y derecha para entender un poco la historia de la ruta que vamos a explorar.
 
 **231** (Av3, Av4, Av5, AvFallas, Av34km x2)
-Es cierto que antiguamente las fuentes de agua potable de la ciudad, así como el origen de las acequias para los campos de regadío tenían su base en el Río Turia. Pero tras las catastróficas inundaciones que tuvieron lugar el 14 de octubre de 1957 y la posterior desviación del río a una zona más segura de la urbe junto con la pasión constante de los valencianos, dieron paso al ocio, la cultura y el deporte en este espacio de 9 kilómetros de largo y 200 metros de ancho.
+Es cierto que antiguamente las fuentes de agua potable de la ciudad, así como el origen de las acequias para los campos de regadío, tenían su base en el Río Turia. Pero las catastróficas inundaciones que tuvieron lugar el 14 de octubre de 1957 y la posterior desviación del río a una zona más segura de la urbe, junto con la pasión constante de los valencianos, dieron paso al ocio, la cultura y el deporte en este espacio de 9 kilómetros de largo y 200 metros de ancho.
 
 **232** (Av3, Av4, Av34km)
-En busca del tesoro recorreremos un jardín de inspiración árabe entre Pinos, Olmos, Palmeras, Cipreses, Moreras, Sauces y Naranjos. Un majestuoso espacio verde que, siendo sofisticado, ofrece la imagen de un terreno más bien rústico y natural con un toque actual.
+En busca del tesoro, recorreremos un jardín de inspiración árabe entre pinos, olmos, palmeras, cipreses, moreras, sauces y naranjos. Un majestuoso espacio verde que, siendo sofisticado, ofrece la imagen de un terreno más bien rústico y natural con un toque actual.
 
 **232-B** (Av5)
 Un majestuoso espacio verde que, siendo sofisticado, ofrece la imagen de un terreno más bien rústico y natural con un toque actual.
 
 **233** (Av1, Av2, Av3, Av4, Av5, AvFallas, Av34km)
-En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿Violeta, Verde o Azul?
+En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿violeta, verde o azul?
 
 **234** (Av3, Av4, Av5, AvFallas, Av34km)
-En uno de los lados del puente destaca un edificio con una hermosa cúpula azul flanqueado por dos robustas torres. ¿Puede verlo?
+En uno de los lados del puente destaca un edificio con una hermosa cúpula azul, flanqueado por dos robustas torres. ¿Puede verlo?
 
 **235** (Av3, Av4, Av5, AvFallas, Av34km)
-Desde 1946, este edificio da cobijo al Museo de Bellas Artes, uno de los primeros de España; atesorando durante su transición una gran riqueza artística en sus pinturas procedentes de antiguas iglesias y conventos.
+Desde 1946, este edificio da cobijo al Museo de Bellas Artes, uno de los primeros de España, que, durante su transición, fue atesorando una gran riqueza artística en sus pinturas procedentes de antiguas iglesias y conventos.
 
 **236** (Av3, Av5)
 [img] le sugiere seguir el mapa para no desviarse del rumbo y disfrutar del viaje en su plenitud.
@@ -994,31 +994,31 @@ Desde 1946, este edificio da cobijo al Museo de Bellas Artes, uno de los primero
 Continúe hasta el Puente de la Exposición, indicado en su mapa con el número 4. Gracias.
 
 **236-C** (sin usar)
-Su mapa del tesoro le indica terminar de cruzar el puente y bajar al cauce del río. Para ello siga el mapa hasta el punto de bajada. Este quedará a su mano izquierda, y está indicado en su mapa con el número 3. Una vez abajo, diríjase al centro del cauce de este antiguo rio y observe a su alrededor, podrá ver unas ruinas que destacan entre la ornamentación botánica del Jardín del Turia Entre cipreses y olivos se pueden contemplar restos del Palacio del Real. ¿Puede verlas? ¿Sí? Perfecto, porque la siguiente historia esperamos que le sorprenda.
+Su mapa del tesoro le indica terminar de cruzar el puente y bajar al cauce del río. Para ello, siga el mapa hasta el punto de bajada. Este quedará a su mano izquierda, y está indicado en su mapa con el número 3. Una vez abajo, diríjase al centro del cauce de este antiguo río y observe a su alrededor: podrá ver unas ruinas que destacan entre la ornamentación botánica del Jardín del Turia. Entre cipreses y olivos se pueden contemplar restos del Palacio del Real. ¿Puede verlas? ¿Sí? Perfecto, porque la siguiente historia esperamos que le sorprenda.
 
 **237** (Av3, Av5, Av34km)
-El Puente de la Exposición: comúnmente llamado "Puente de la Peineta", recuerda a un objeto en forma de peine convexo que se utiliza para adornar y sujetar el peinado de las falleras, las reinas de nuestras fiestas populares.
+El Puente de la Exposición, comúnmente llamado «Puente de la Peineta», recuerda a un objeto en forma de peine convexo que se utiliza para adornar y sujetar el peinado de las falleras, las reinas de nuestras fiestas populares.
 
 **238** (Av34km)
-El peinado tradicional de fallera es, sin duda, el más conocido de los peinados de España. El moño de fallera se remonta al s. XVIII, tiempo en el cual, las mujeres recogían su pelo en una coleta y lo separaban en ocho mechones que se "tejían" en forma de ocho, alrededor de una o dos agujas gruesas. Para finalizar, dos trenzas rodeaban el recogido central. El peinado típico de fallera se remata con una peineta trasera realizada a mano en latón plateado o dorado Para completar el peinado, se añadían dos rodetes a la altura de las orejas que se sujetan con dos horquillas y dos réplicas de la peineta principal.
+El peinado tradicional de fallera es, sin duda, el más conocido de los peinados de España. El moño de fallera se remonta al s. XVIII, tiempo en el cual las mujeres recogían su pelo en una coleta y lo separaban en ocho mechones que se «tejían» en forma de ocho, alrededor de una o dos agujas gruesas. Para finalizar, dos trenzas rodeaban el recogido central. El peinado típico de fallera se remata con una peineta trasera realizada a mano en latón plateado o dorado. Para completar el peinado, se añaden dos rodetes a la altura de las orejas que se sujetan con dos horquillas y dos réplicas de la peineta principal.
 
 **239** (Av3, Av5, Av34km)
-¿Sabría decirme cómo se llaman éstas fiestas populares de Valencia? ¿será La Tomatina, las hogueras de San Juan o tal vez las Fallas?
+¿Sabría decirme cómo se llaman estas fiestas populares de Valencia? ¿Será la Tomatina, las hogueras de San Juan o tal vez las Fallas?
 
 **240** (AvFallas, Av34km)
-La tradición de la pólvora nace en Valencia como consecuencia de la victoria Borbónica en la batalla de Almansa, concretamente el 25 de abril de 1707, cuando Valencia fue ocupada por las tropas de Felipe Quinto. Después, la fábrica de armas fue desmantelada y trasladada a Toledo. En ella se guardaban gran cantidad de armas de fuego de calibre mediano conocidas como "Traques" o Trabucos. Para evitar una revuelta, los trabucos más viejos fueron apilados en el patio de la fábrica y quemados. Tras arder la madera de las culatas, los cañones fueron vendidos como chatarra. Muchos herreros compraron estos restos, pero no los fundieron, sino que los conservaron y adoptaron la costumbre de clavar estos tubos en el suelo, cargarlos de pólvora y después dispararlos para celebrar las fiestas populares en las aldeas y alquerías.
+La tradición de la pólvora nace en Valencia como consecuencia de la victoria borbónica en la batalla de Almansa, concretamente el 25 de abril de 1707, cuando Valencia fue ocupada por las tropas de Felipe quinto. Después, la fábrica de armas fue desmantelada y trasladada a Toledo. En ella se guardaba gran cantidad de armas de fuego de calibre mediano, conocidas como trabucos. Para evitar una revuelta, los trabucos más viejos fueron apilados en el patio de la fábrica y quemados. Tras arder la madera de las culatas, los cañones fueron vendidos como chatarra. Muchos herreros compraron estos restos, pero no los fundieron, sino que los conservaron y adoptaron la costumbre de clavar estos tubos en el suelo, cargarlos de pólvora y después dispararlos para celebrar las fiestas populares en las aldeas y alquerías.
 
 **241** (Av3, Av5, Av34km)
-Debido al incremento de vehículos en la Valencia del s. XX, se necesitaban nuevos puentes que comunicasen la ciudad. El Puente de las Flores fue una excelente propuesta que no podía pasar desapercibida en la Tierra de las flores, de la luz y del color.
+Debido al incremento de vehículos en la Valencia del s. XX, se necesitaban nuevos puentes que comunicasen la ciudad. El Puente de las Flores fue una excelente propuesta que no podía pasar desapercibida en la tierra de las flores, de la luz y del color.
 
 **242** (Av3, Av34km)
-Centre su atención al transcurso del río. Durante esta aventura hará un breve salto en el tiempo, concretamente al s. XVI al pasar por debajo del antiguo Puente de la Mar.
+Dirija su atención al curso del río. Durante esta aventura hará un breve salto en el tiempo, concretamente al s. XVI, al pasar por debajo del antiguo Puente de la Mar.
 
 **243** (Av3, Av34km)
 De nuevo volverá al s. XXI dado que esta aventura le incita a buscar el acceso que le lleva arriba del Puente de Aragón.
 
 **244** (Av3, Av34km)
-¿Está en el centro de la longitud del puente? De estilo Racionalista, el Puente de Aragón recibe su nombre por la antigua estación de ferrocarril, hoy desaparecida, que cubría la línea Valencia-Aragón, siendo esta inaugurada en agosto de 1933.
+¿Está en el centro de la longitud del puente? De estilo racionalista, el Puente de Aragón recibe su nombre por la antigua estación de ferrocarril, hoy desaparecida, que cubría la línea Valencia-Aragón, siendo esta inaugurada en agosto de 1933.
 
 **245** (Av5, Av34km)
 [img] le recomienda seguir el carril acondicionado y buscar un lugar seguro donde podrá parar para completar el siguiente desafío.
@@ -1030,25 +1030,25 @@ De nuevo volverá al s. XXI dado que esta aventura le incita a buscar el acceso 
 [img] le recomienda seguir el carril acondicionado y buscar un lugar seguro donde podrá parar para completar el siguiente desafío.
 
 **246** (Av3, Av34km)
-Entre sus numerosas decoraciones destaca una en particular que puede verse desde la parte central de su cúspide mirando hacia abajo al cauce del Turia. "La naturaleza" ha esculpido el escudo de Valencia. ¿Qué puede verse arriba del escudo? ¿Un Murciélago o Un dragón?
+Entre sus numerosas decoraciones destaca una en particular que puede verse desde la parte central de su cúspide mirando hacia abajo al cauce del Turia. «La naturaleza» ha esculpido el escudo de Valencia. ¿Qué puede verse arriba del escudo? ¿Un murciélago o un dragón?
 
 **247** (Av3, Av34km)
-¡Desde este punto, el trazado de esta aventura continúa por circuito urbano! Siga su aventura por el carril adaptado para vehículos de movilidad personal. El mapa, indica volver hasta el puente del s. XVI que hemos dejado atrás. ¿Recuerda cómo se llama? es el Puente de la Mar.
+¡Desde este punto, el trazado de esta aventura continúa por circuito urbano! Siga su aventura por el carril adaptado para vehículos de movilidad personal. El mapa indica volver hasta el puente del s. XVI que hemos dejado atrás. ¿Recuerda cómo se llama? Es el Puente de la Mar.
 
 **248** (Av3, Av34km)
-Merece la pena admirar esta obra de Javier Goerlich, que en 1935 diseñó esta magnífica escalinata que da acceso al puente. En 1876 el tranvía de la línea que iba hacia el puerto cruzaba este puente hasta que en 1900 el tranvía se electrificó y la línea quedó en desuso. 26 años después, en 1926 en Valencia se construyó un nuevo puente que cruzaría el río aliviando, con ello, el tráfico del Puente de la Mar y pasando a ser desde ese momento un puente peatonal. Para salvar la pendiente se dispusieron dos escalinatas onduladas, cuatro bancos en chaflán, y los pináculos que componen la imagen actual del puente.
+Merece la pena admirar esta obra de Javier Goerlich, que en 1935 diseñó esta magnífica escalinata que da acceso al puente. En 1876, el tranvía de la línea que iba hacia el puerto cruzaba este puente hasta que en 1900 el tranvía se electrificó y la línea quedó en desuso. Veintiséis años después, en 1926, se construyó en Valencia un nuevo puente que cruzaría el río y aliviaría, con ello, el tráfico del Puente de la Mar, que pasó a ser desde ese momento un puente peatonal. Para salvar la pendiente, se dispusieron dos escalinatas onduladas, cuatro bancos en chaflán y los pináculos que componen la imagen actual del puente.
 
 **249** (Av3, Av34km)
 ¿Sabría adivinar cuántos peldaños tiene?
 
 **250** (Av3, Av34km)
-Tome el acceso más cercano de vuelta al cauce del río que debería estar justo detrás de usted en el muro del río. Una vez abajo, su próximo reto queda en el siguiente monumento.
+Tome el acceso más cercano de vuelta al cauce del río, que debería estar justo detrás de usted, en el muro del río. Una vez abajo, su próximo reto queda en el siguiente monumento.
 
 **251** (Av3, Av34km)
-En busca del tesoro se adentrará en los dominios de la vegetación, la luz, el agua y la música. Para apreciarlo bien, sitúese al otro lado de la fuente y con el edificio enfrente suyo.
+En busca del tesoro, se adentrará en los dominios de la vegetación, la luz, el agua y la música. Para apreciarlo bien, sitúese al otro lado de la fuente y con el edificio frente a usted.
 
 **252** (Av3, Av34km)
-Inaugurado en 1987 en estilo funcional - racionalista, el Palacio de la Música cumple la función de auditorio de Valencia. Sus cuatro salas y la bóveda de cristal albergan capacidad para aproximadamente 2.500 asistentes y ha sido elogiada por prestigiosos músicos y cantantes.
+Inaugurado en 1987, de estilo funcional-racionalista, el Palacio de la Música cumple la función de auditorio de Valencia. Sus cuatro salas y la bóveda de cristal tienen capacidad para aproximadamente 2.500 asistentes, y el edificio ha sido elogiado por prestigiosos músicos y cantantes.
 
 **253** (Av3, Av34km)
 ¿Qué tipo de árboles puede tocar ahora mismo? ¿Son palmeras, olivos o tal vez almendros? ¡Adivina adivinanza!
@@ -1060,25 +1060,25 @@ Continúe su aventura rodeando la fuente para tomar de nuevo la parte izquierda 
 Un puente realizado entre 1941 y 1948, de una longitud de 150 metros y 31 metros y medio de anchura.
 
 **256** (Av3, Av34km)
-Las pistas le conducen a un nuevo portal del tiempo, éste se abre más adelante, a mano derecha y le trasladará a una época fantástica de relatos antiguos.
+Las pistas le conducen a un nuevo portal del tiempo. Este se abre más adelante, a mano derecha, y le trasladará a una época fantástica de relatos antiguos.
 
 **257** (Av3, Av34km)
 Concretamente a los viajes de Gulliver.
 
 **258** (Av3, Av34km)
-Niños y mayores disfrutan de esta recreación del cuento de Jonathan Swift, en el cual pueden imaginarse que son Liliputienses corriendo por encima del propio Gulliver y deslizándose en sus enormes toboganes. Su sombrero recrea otro de los viajes de Gulliver cuando viajó a Brobdingnag, el País de los Gigantes. Diríjase a su puerta principal para resolver el siguiente reto.
+Niños y mayores disfrutan de esta recreación del cuento de Jonathan Swift, en el cual pueden imaginarse que son liliputienses corriendo por encima del propio Gulliver y deslizándose en sus enormes toboganes. Su sombrero recrea otro de los viajes de Gulliver cuando viajó a Brobdingnag, el País de los Gigantes. Diríjase a su puerta principal para resolver el siguiente reto.
 
 **259** (Av3, Av34km)
 ¿Sabría decirme el precio para acceder a esta atracción? Podría ser gratis...
 
 **260** (Av3, Av34km)
-Si se encuentra en horas de visita, [img] le aconseja pulsar pausa y ¡Disfrutar de sus enormes toboganes! Este es un punto perfecto, para tomar una foto magnífica de este tesoro que nos ofrece Valencia. Utilice el botón de pausa a su propio antojo, cuando sienta que es el momento, simplemente continúe y resuelva nuestros retos mientras descubre la ciudad.
+Si se encuentra en horas de visita, [img] le aconseja pulsar pausa y ¡disfrutar de sus enormes toboganes! Este es un punto perfecto para tomar una foto magnífica de este tesoro que nos ofrece Valencia. Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, simplemente continúe y resuelva nuestros retos mientras descubre la ciudad.
 
 **261** (Av3, Av34km)
 Su aventura continúa en una zona recreativa con pistas de patinaje y parques infantiles, que se ubica unos metros más adelante, siguiendo el antiguo cauce.
 
 **262** (Av3, Av34km)
-Le damos la bienvenida a la Ciudad de las Artes y de las Ciencias. Preste una atención especial a su mapa, este magnífico complejo está integrado por seis grandes elementos.
+Le damos la bienvenida a la Ciudad de las Artes y de las Ciencias. Preste una atención especial a su mapa: este magnífico complejo está integrado por seis grandes elementos.
 
 **263** (Av1, AvFallas, Av34km)
 Esta plaza, de planta triangular, recibe el nombre de Plaza del Ayuntamiento desde 1987. Un entorno urbano que ha sufrido diferentes reformas, entre ellas el derribo del Convento de San Francisco en 1891, que permitió un paso directo entre dos barrios comerciales de la ciudad. También en la propia plaza se instauró el mercado de las flores, que desde 1924 hasta nuestros días, ameniza y enriquece la ciudad. En Valencia hay una gran cantidad de fuentes que refrescan el entorno que las rodea. La fuente que podemos ver hoy en día fue construida por Carlos Buigues, e inaugurada en marzo de 1962.

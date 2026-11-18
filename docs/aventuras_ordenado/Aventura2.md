@@ -24,8 +24,8 @@
 
 **Párrafos:** 229, 233
 
-- **229:** ¿Lo ha adivinado? ¡Bravo acaba de adivinar su primer reto, a por el siguiente!
-- **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿Violeta, Verde o Azul?
+- **229:** ¿Lo ha adivinado? ¡Bravo, acaba de adivinar su primer reto! ¡A por el siguiente!
+- **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿violeta, verde o azul?
 
 ---
 

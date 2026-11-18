@@ -24,7 +24,7 @@
 
 **Párrafos:** 229, 525-B, 527, 528, 529
 
-- **229:** ¿Lo ha adivinado? ¡Bravo acaba de adivinar su primer reto, a por el siguiente!
+- **229:** ¿Lo ha adivinado? ¡Bravo, acaba de adivinar su primer reto! ¡A por el siguiente!
 - **525-B:** Desde su posición, gírese y deje las torres a su espalda. Con las torres a su espalda, observe su mapa, que le indica que tome la senda que sale a su derecha. Tan sólo unos metros en esa calle surge su próximo punto de interés en esta búsqueda del tesoro. En su mapa corresponde al número 2. le recomienda llegar al siguiente punto de interés a pie, recuerde que debe respetar la normativa vial que, en este caso, el peatón tiene preferencia ¡Ánimo son sólo unos cuantos metros! No pause esta audioguía y diríjase al punto indicado, gracias.
 - **527:** El Corpus Christi es la fiesta católica para celebrar la Eucaristía; en ella se celebra el sacramento del pan y el vino y se dedica un recuerdo especial a la muerte y la resurrección de Jesús. Su principal finalidad es proclamar y aumentar la fe de los creyentes. Más allá del puro sentido católico, para la sociedad valenciana el Corpus Christi es una muestra de la coexistencia del espíritu festivo y religioso. La ciudad rinde culto 60 días después del Domingo de Resurrección en la llamada Fiesta Grande.
 - **528:** Las calles se engalanan con pasillos florales y diversas comparsas realizan vistosos bailes tradicionales y alegóricos al son de la Dolçaina i el Tabalet, instrumentos tradicionales valencianos que forman parte de la banda sonora de nuestras audioguías. El baile más famoso es la lucha en la que la Moma, nuestra actriz principal, se bate en contra de los siete pecados capitales. Se la reconoce por su túnica blanca y un pañuelo blanco que le cubre totalmente la cara.
@@ -214,7 +214,7 @@
 **Párrafos:** 11-E, 232
 
 - **11-E:** Despliegue su mapa y observe con atención su recorrido. En esta Aventura le propone cruzar el puente que tiene ante usted y buscar el acceso que le permite acceder al famoso Jardín del Turia de Valencia. En su mapa corresponde al número 7. Dicho acceso se ubica en la parte opuesta y a la izquierda del puente, apenas a unos metros, siguiendo el muro del antiguo río. Una vez abajo, siga el curso de su mapa. Su próximo objetivo corresponde al número 9.
-- **232:** En busca del tesoro recorreremos un jardín de inspiración árabe entre Pinos, Olmos, Palmeras, Cipreses, Moreras, Sauces y Naranjos. Un majestuoso espacio verde que, siendo sofisticado, ofrece la imagen de un terreno más bien rústico y natural con un toque actual.
+- **232:** En busca del tesoro, recorreremos un jardín de inspiración árabe entre pinos, olmos, palmeras, cipreses, moreras, sauces y naranjos. Un majestuoso espacio verde que, siendo sofisticado, ofrece la imagen de un terreno más bien rústico y natural con un toque actual.
 
 ---
 
@@ -245,7 +245,7 @@
 **Párrafos:** 606, 231, 608, 609, 602, 610
 
 - **606:** le recomienda hacer una breve pausa y mirar a su alrededor. Como habrá podido comprobar, en varias ocasiones, nos hemos referido a este espacio como "el río" y es que, para los valencianos, este sigue siendo su nombre popular.
-- **231:** Es cierto que antiguamente las fuentes de agua potable de la ciudad, así como el origen de las acequias para los campos de regadío tenían su base en el Río Turia. Pero tras las catastróficas inundaciones que tuvieron lugar el 14 de octubre de 1957 y la posterior desviación del río a una zona más segura de la urbe junto con la pasión constante de los valencianos, dieron paso al ocio, la cultura y el deporte en este espacio de 9 kilómetros de largo y 200 metros de ancho.
+- **231:** Es cierto que antiguamente las fuentes de agua potable de la ciudad, así como el origen de las acequias para los campos de regadío, tenían su base en el Río Turia. Pero las catastróficas inundaciones que tuvieron lugar el 14 de octubre de 1957 y la posterior desviación del río a una zona más segura de la urbe, junto con la pasión constante de los valencianos, dieron paso al ocio, la cultura y el deporte en este espacio de 9 kilómetros de largo y 200 metros de ancho.
 - **608:** 30 años después del desafortunado incidente, el cauce de este río empezaría a tener un nuevo uso en el corazón de Valencia. En primera instancia y a petición gubernamental, el viejo cauce iba a ser destinado a albergar grandes autovías y edificios, además de sufragar la falta de aparcamiento público que sufre la ciudad.
 - **609:** Pero los valencianos, al grito de "el río es nuestro y lo queremos verde" lograron cambiar los planes iniciales, en uno de los mayores jardines urbanos de Europa. Un entorno de aire puro, rodeado de buenas vibraciones.
 - **602:** Uno de los elementos que enriquece el Jardín del Turia es el abanico de posibilidades para los amantes del deporte. Campos de fútbol, baloncesto, béisbol, atletismo o rugby invitan a mantenerse en activo. También sus pistas de patinaje y sus numerosas sendas ciclistas amenizan la vida de los valencianos y sus visitantes. Es como una gran concentración de eventos deportivos usando un espacio natural, en un entorno público. El viejo cauce del Río Turia oxigena la ciudad y la mantiene en movimiento.
@@ -491,7 +491,7 @@
 - **687:** Cada 1 de marzo la ciudad se tiñe con el color de las flores y de la pólvora para recibir la primavera y a más de un millón de visitantes. Desde 1954 y desde estas mismas torres, cada año se marca el pistoletazo de salida de las celebraciones falleras. La esperada "Cridà" es la llamada a la fiesta de las falleras mayores de Valencia para quien desee participar.
 - **145:** le proporcionará información detallada sobre esta área en su Aventura Especial Fallas.
 - **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
-- **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿Violeta, Verde o Azul?
+- **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿violeta, verde o azul?
 
 ---
 
@@ -511,9 +511,9 @@
 
 **Párrafos:** 234, 34-B, 235
 
-- **234:** En uno de los lados del puente destaca un edificio con una hermosa cúpula azul flanqueado por dos robustas torres. ¿Puede verlo?
+- **234:** En uno de los lados del puente destaca un edificio con una hermosa cúpula azul, flanqueado por dos robustas torres. ¿Puede verlo?
 - **34-B:** En su mapa corresponde al número 23.
-- **235:** Desde 1946, este edificio da cobijo al Museo de Bellas Artes, uno de los primeros de España; atesorando durante su transición una gran riqueza artística en sus pinturas procedentes de antiguas iglesias y conventos.
+- **235:** Desde 1946, este edificio da cobijo al Museo de Bellas Artes, uno de los primeros de España, que, durante su transición, fue atesorando una gran riqueza artística en sus pinturas procedentes de antiguas iglesias y conventos.
 
 ---
 

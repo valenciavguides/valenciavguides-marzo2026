@@ -24,7 +24,7 @@
 
 **Párrafos:** 229, 5
 
-- **229:** ¿Lo ha adivinado? ¡Bravo acaba de adivinar su primer reto, a por el siguiente!
+- **229:** ¿Lo ha adivinado? ¡Bravo, acaba de adivinar su primer reto! ¡A por el siguiente!
 - **5:** Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos, indicado en su mapa con el número 2.
 
 ---
@@ -36,7 +36,7 @@
 **Párrafos:** 126, 233, 641, 642, 643, 562, 689
 
 - **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
-- **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿Violeta, Verde o Azul?
+- **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿violeta, verde o azul?
 - **641:** ¿Sabía que la bandera de Valencia tiene nombre propio? Como puede apreciar, la Real Senyera de Valencia es un emblema tricolor formado por franjas rojas y amarillas horizontales con una franja azul en la zona del mástil. Centre su atención en esa área azul y podrá distinguir la corona que le otorga el grado de Realeza.
 - **642:** A lo largo de su historia, los valencianos han mediado en pactos y se han involucrado en batallas, levantamientos y tomas de control en tiempos críticos. De hecho, en tiempos de guerra, las ciudades colindantes debían seguir al emblema de Valencia que era del cual partían las ordenes. Popularmente se le llamaba "seguir a la Senyera". Por todas estas hazañas, la bandera de Valencia es la única de España que tiene grado de realeza, y por ello no se inclina ante nada ni ante nadie.
 - **643:** Un dato curioso es que, cuando es trasladada, la bandera debe ir con el mástil recto en todo momento. Recuerde que este es un punto perfecto, para hacer una magnífica foto de este monumento declarado de interés histórico artístico.
@@ -52,7 +52,7 @@
 **Párrafos:** 230, 231
 
 - **230:** Diríjase al centro del puente y observe a izquierda y derecha para entender un poco la historia de la ruta que vamos a explorar.
-- **231:** Es cierto que antiguamente las fuentes de agua potable de la ciudad, así como el origen de las acequias para los campos de regadío tenían su base en el Río Turia. Pero tras las catastróficas inundaciones que tuvieron lugar el 14 de octubre de 1957 y la posterior desviación del río a una zona más segura de la urbe junto con la pasión constante de los valencianos, dieron paso al ocio, la cultura y el deporte en este espacio de 9 kilómetros de largo y 200 metros de ancho.
+- **231:** Es cierto que antiguamente las fuentes de agua potable de la ciudad, así como el origen de las acequias para los campos de regadío, tenían su base en el Río Turia. Pero las catastróficas inundaciones que tuvieron lugar el 14 de octubre de 1957 y la posterior desviación del río a una zona más segura de la urbe, junto con la pasión constante de los valencianos, dieron paso al ocio, la cultura y el deporte en este espacio de 9 kilómetros de largo y 200 metros de ancho.
 
 ---
 
@@ -76,8 +76,8 @@
 
 - **602:** Uno de los elementos que enriquece el Jardín del Turia es el abanico de posibilidades para los amantes del deporte. Campos de fútbol, baloncesto, béisbol, atletismo o rugby invitan a mantenerse en activo. También sus pistas de patinaje y sus numerosas sendas ciclistas amenizan la vida de los valencianos y sus visitantes. Es como una gran concentración de eventos deportivos usando un espacio natural, en un entorno público. El viejo cauce del Río Turia oxigena la ciudad y la mantiene en movimiento.
 - **232-B:** Un majestuoso espacio verde que, siendo sofisticado, ofrece la imagen de un terreno más bien rústico y natural con un toque actual.
-- **234:** En uno de los lados del puente destaca un edificio con una hermosa cúpula azul flanqueado por dos robustas torres. ¿Puede verlo?
-- **235:** Desde 1946, este edificio da cobijo al Museo de Bellas Artes, uno de los primeros de España; atesorando durante su transición una gran riqueza artística en sus pinturas procedentes de antiguas iglesias y conventos.
+- **234:** En uno de los lados del puente destaca un edificio con una hermosa cúpula azul, flanqueado por dos robustas torres. ¿Puede verlo?
+- **235:** Desde 1946, este edificio da cobijo al Museo de Bellas Artes, uno de los primeros de España, que, durante su transición, fue atesorando una gran riqueza artística en sus pinturas procedentes de antiguas iglesias y conventos.
 - **224:** Por la importancia de sus colecciones es un claro referente de antiguos maestros valencianos. En 1683, el arquitecto Juan Bautista Pérez comenzó una construcción que tardaría 60 años en ser finalizada. Su uso original fue colegio de clérigos menores y residencia para misioneros. Durante su trayectoria, el edificio tuvo una historia muy variada, sufriendo varias restauraciones, modificaciones y usos: en 1819 fue una academia militar, en 1826 la Casa de la Beneficencia, en 1835 el edificio se usó como almacén de efectos militares y en 1843 se ubicó en él un hospital militar. Desde el 2017, cumpliendo la función de Museo de Bellas Artes, comenzó a ser también referencia de la dirección que deben tomar quienes buscan el tesoro en esta aventura.
 
 ---
@@ -145,10 +145,10 @@
 
 **Párrafos:** 237, 1, 145, 239
 
-- **237:** El Puente de la Exposición: comúnmente llamado "Puente de la Peineta", recuerda a un objeto en forma de peine convexo que se utiliza para adornar y sujetar el peinado de las falleras, las reinas de nuestras fiestas populares.
+- **237:** El Puente de la Exposición, comúnmente llamado «Puente de la Peineta», recuerda a un objeto en forma de peine convexo que se utiliza para adornar y sujetar el peinado de las falleras, las reinas de nuestras fiestas populares.
 - **1:** Las Fallas fueron declaradas Patrimonio Inmaterial de la Humanidad por la Unesco en 2016.
 - **145:** le proporcionará información detallada sobre esta área en su Aventura Especial Fallas.
-- **239:** ¿Sabría decirme cómo se llaman éstas fiestas populares de Valencia? ¿será La Tomatina, las hogueras de San Juan o tal vez las Fallas?
+- **239:** ¿Sabría decirme cómo se llaman estas fiestas populares de Valencia? ¿Será la Tomatina, las hogueras de San Juan o tal vez las Fallas?
 
 ---
 
@@ -170,7 +170,7 @@
 
 **Párrafos:** 241, 298
 
-- **241:** Debido al incremento de vehículos en la Valencia del s. XX, se necesitaban nuevos puentes que comunicasen la ciudad. El Puente de las Flores fue una excelente propuesta que no podía pasar desapercibida en la Tierra de las flores, de la luz y del color.
+- **241:** Debido al incremento de vehículos en la Valencia del s. XX, se necesitaban nuevos puentes que comunicasen la ciudad. El Puente de las Flores fue una excelente propuesta que no podía pasar desapercibida en la tierra de las flores, de la luz y del color.
 - **298:** El puente desemboca en una estructura cilíndrica realizada en ladrillo, mucho más antigua que el puente. Esta estructura era utilizada principalmente para llenar de agua las cisternas de los camiones que se encargaban de la limpieza de las calles.
 
 ---

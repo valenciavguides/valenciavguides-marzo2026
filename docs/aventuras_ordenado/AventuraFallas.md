@@ -24,7 +24,7 @@
 
 **Párrafos:** 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135
 
-- **229:** ¿Lo ha adivinado? ¡Bravo acaba de adivinar su primer reto, a por el siguiente!
+- **229:** ¿Lo ha adivinado? ¡Bravo, acaba de adivinar su primer reto! ¡A por el siguiente!
 - **129:** ¡Valencia en Fallas!
 - **593:** Esta Aventura mezcla la tradición Fallera y la historia de Valencia. El objetivo es conocer el origen, la tradición y la trayectoria de esta festividad que Valencia distingue el mes de marzo de todos los demás. Durante su recorrido descubrirá varios puntos icónicos que son imprescindibles para que las Fallas sean posibles tal y como las conocemos hoy en día.
 - **129-B:** ¡Valencia en Fallas!
@@ -61,7 +61,7 @@
 - **138:** Eso son muchos monumentos, ¿verdad? Las Fallas como monumento: ¿qué son?
 - **139:** El monumento fallero es una escultura artística con figuras generalmente de grandes dimensiones llamadas Ninots, las cuales rodean una o más figuras centrales. La falla está realizada en materiales combustibles (cartón, madera, papel, telas). Los monumentos se plantan en las calles para que, después de unos días de exposición en las calles, se puedan quemar completamente. El día 15 de marzo empieza la Plantà (ensamblaje del monumento), y algunos alcanzan los 25 metros de altura. Desde el 16, a las ocho de la mañana, las fallas quedan terminadas y expuestas para optar al primer premio.
 - **153:** El día 18 se celebra «La Nit del Foc» (noche del fuego): un espectáculo pirotécnico asombroso que da paso al último día en el cual los monumentos falleros estarán expuestos. El día 19, día de la «Cremà» (momento en el que arden los monumentos falleros), siempre coincide con la festividad de San José, patrón de los falleros.
-- **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿Violeta, Verde o Azul?
+- **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿violeta, verde o azul?
 
 ---
 
@@ -82,12 +82,12 @@
 
 **Párrafos:** 231, 234, 235, 148, 480, 240, 638
 
-- **231:** Es cierto que antiguamente las fuentes de agua potable de la ciudad, así como el origen de las acequias para los campos de regadío tenían su base en el Río Turia. Pero tras las catastróficas inundaciones que tuvieron lugar el 14 de octubre de 1957 y la posterior desviación del río a una zona más segura de la urbe junto con la pasión constante de los valencianos, dieron paso al ocio, la cultura y el deporte en este espacio de 9 kilómetros de largo y 200 metros de ancho.
-- **234:** En uno de los lados del puente destaca un edificio con una hermosa cúpula azul flanqueado por dos robustas torres. ¿Puede verlo?
-- **235:** Desde 1946, este edificio da cobijo al Museo de Bellas Artes, uno de los primeros de España; atesorando durante su transición una gran riqueza artística en sus pinturas procedentes de antiguas iglesias y conventos.
+- **231:** Es cierto que antiguamente las fuentes de agua potable de la ciudad, así como el origen de las acequias para los campos de regadío, tenían su base en el Río Turia. Pero las catastróficas inundaciones que tuvieron lugar el 14 de octubre de 1957 y la posterior desviación del río a una zona más segura de la urbe, junto con la pasión constante de los valencianos, dieron paso al ocio, la cultura y el deporte en este espacio de 9 kilómetros de largo y 200 metros de ancho.
+- **234:** En uno de los lados del puente destaca un edificio con una hermosa cúpula azul, flanqueado por dos robustas torres. ¿Puede verlo?
+- **235:** Desde 1946, este edificio da cobijo al Museo de Bellas Artes, uno de los primeros de España, que, durante su transición, fue atesorando una gran riqueza artística en sus pinturas procedentes de antiguas iglesias y conventos.
 - **148:** le proporcionará información detallada sobre esta área en su Aventura número 3.
 - **480:** Siguiendo el cauce del antiguo río, a unos tres kilómetros, se encuentra la explanada desde donde se disparan los castillos de fuegos artificiales. Como habrá podido comprobar, a los valencianos les gusta la pólvora.
-- **240:** La tradición de la pólvora nace en Valencia como consecuencia de la victoria Borbónica en la batalla de Almansa, concretamente el 25 de abril de 1707, cuando Valencia fue ocupada por las tropas de Felipe Quinto. Después, la fábrica de armas fue desmantelada y trasladada a Toledo. En ella se guardaban gran cantidad de armas de fuego de calibre mediano conocidas como "Traques" o Trabucos. Para evitar una revuelta, los trabucos más viejos fueron apilados en el patio de la fábrica y quemados. Tras arder la madera de las culatas, los cañones fueron vendidos como chatarra. Muchos herreros compraron estos restos, pero no los fundieron, sino que los conservaron y adoptaron la costumbre de clavar estos tubos en el suelo, cargarlos de pólvora y después dispararlos para celebrar las fiestas populares en las aldeas y alquerías.
+- **240:** La tradición de la pólvora nace en Valencia como consecuencia de la victoria borbónica en la batalla de Almansa, concretamente el 25 de abril de 1707, cuando Valencia fue ocupada por las tropas de Felipe quinto. Después, la fábrica de armas fue desmantelada y trasladada a Toledo. En ella se guardaba gran cantidad de armas de fuego de calibre mediano, conocidas como trabucos. Para evitar una revuelta, los trabucos más viejos fueron apilados en el patio de la fábrica y quemados. Tras arder la madera de las culatas, los cañones fueron vendidos como chatarra. Muchos herreros compraron estos restos, pero no los fundieron, sino que los conservaron y adoptaron la costumbre de clavar estos tubos en el suelo, cargarlos de pólvora y después dispararlos para celebrar las fiestas populares en las aldeas y alquerías.
 - **638:** El origen de esta festividad se remonta al s. XVIII. Una antigua tradición de los carpinteros de la ciudad que, en vísperas de la fiesta de su patrón, quemaban en las plazas públicas viejos e inservibles trastos junto con los artilugios de madera sobrantes de su trabajo. Inicialmente, la Falla se componía de piras de materiales combustibles que fueron evolucionando a los monumentos que se pueden ver hoy en día. Las Fallas se han convertido en un atractivo turístico muy importante, porque además de estar catalogadas como Fiesta de Interés Turístico Internacional, en noviembre de 2016 la UNESCO las inscribió en su Lista Representativa del Patrimonio Cultural Inmaterial de la Humanidad.
 
 ---

@@ -24,7 +24,7 @@
 
 **Párrafos:** 229, 5
 
-- **229:** ¿Lo ha adivinado? ¡Bravo acaba de adivinar su primer reto, a por el siguiente!
+- **229:** ¿Lo ha adivinado? ¡Bravo, acaba de adivinar su primer reto! ¡A por el siguiente!
 - **5:** Diríjase, siguiendo el mapa, a rodear el monumento. Desde su parte frontal, cruzando la carretera, se encuentra el Puente de Serranos, indicado en su mapa con el número 2.
 
 ---
@@ -36,7 +36,7 @@
 **Párrafos:** 126, 233
 
 - **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
-- **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿Violeta, Verde o Azul?
+- **233:** En la cumbre ondea la bandera de Valencia: sus colores se componen de rojo, amarillo y... ¿violeta, verde o azul?
 
 ---
 
@@ -47,7 +47,7 @@
 **Párrafos:** 230, 231
 
 - **230:** Diríjase al centro del puente y observe a izquierda y derecha para entender un poco la historia de la ruta que vamos a explorar.
-- **231:** Es cierto que antiguamente las fuentes de agua potable de la ciudad, así como el origen de las acequias para los campos de regadío tenían su base en el Río Turia. Pero tras las catastróficas inundaciones que tuvieron lugar el 14 de octubre de 1957 y la posterior desviación del río a una zona más segura de la urbe junto con la pasión constante de los valencianos, dieron paso al ocio, la cultura y el deporte en este espacio de 9 kilómetros de largo y 200 metros de ancho.
+- **231:** Es cierto que antiguamente las fuentes de agua potable de la ciudad, así como el origen de las acequias para los campos de regadío, tenían su base en el Río Turia. Pero las catastróficas inundaciones que tuvieron lugar el 14 de octubre de 1957 y la posterior desviación del río a una zona más segura de la urbe, junto con la pasión constante de los valencianos, dieron paso al ocio, la cultura y el deporte en este espacio de 9 kilómetros de largo y 200 metros de ancho.
 
 ---
 
@@ -70,10 +70,10 @@
 **Párrafos:** 602, 232, 234, 8, 235, 224
 
 - **602:** Uno de los elementos que enriquece el Jardín del Turia es el abanico de posibilidades para los amantes del deporte. Campos de fútbol, baloncesto, béisbol, atletismo o rugby invitan a mantenerse en activo. También sus pistas de patinaje y sus numerosas sendas ciclistas amenizan la vida de los valencianos y sus visitantes. Es como una gran concentración de eventos deportivos usando un espacio natural, en un entorno público. El viejo cauce del Río Turia oxigena la ciudad y la mantiene en movimiento.
-- **232:** En busca del tesoro recorreremos un jardín de inspiración árabe entre Pinos, Olmos, Palmeras, Cipreses, Moreras, Sauces y Naranjos. Un majestuoso espacio verde que, siendo sofisticado, ofrece la imagen de un terreno más bien rústico y natural con un toque actual.
-- **234:** En uno de los lados del puente destaca un edificio con una hermosa cúpula azul flanqueado por dos robustas torres. ¿Puede verlo?
+- **232:** En busca del tesoro, recorreremos un jardín de inspiración árabe entre pinos, olmos, palmeras, cipreses, moreras, sauces y naranjos. Un majestuoso espacio verde que, siendo sofisticado, ofrece la imagen de un terreno más bien rústico y natural con un toque actual.
+- **234:** En uno de los lados del puente destaca un edificio con una hermosa cúpula azul, flanqueado por dos robustas torres. ¿Puede verlo?
 - **8:** En su mapa corresponde al número 5.
-- **235:** Desde 1946, este edificio da cobijo al Museo de Bellas Artes, uno de los primeros de España; atesorando durante su transición una gran riqueza artística en sus pinturas procedentes de antiguas iglesias y conventos.
+- **235:** Desde 1946, este edificio da cobijo al Museo de Bellas Artes, uno de los primeros de España, que, durante su transición, fue atesorando una gran riqueza artística en sus pinturas procedentes de antiguas iglesias y conventos.
 - **224:** Por la importancia de sus colecciones es un claro referente de antiguos maestros valencianos. En 1683, el arquitecto Juan Bautista Pérez comenzó una construcción que tardaría 60 años en ser finalizada. Su uso original fue colegio de clérigos menores y residencia para misioneros. Durante su trayectoria, el edificio tuvo una historia muy variada, sufriendo varias restauraciones, modificaciones y usos: en 1819 fue una academia militar, en 1826 la Casa de la Beneficencia, en 1835 el edificio se usó como almacén de efectos militares y en 1843 se ubicó en él un hospital militar. Desde el 2017, cumpliendo la función de Museo de Bellas Artes, comenzó a ser también referencia de la dirección que deben tomar quienes buscan el tesoro en esta aventura.
 
 ---
@@ -141,10 +141,10 @@
 
 **Párrafos:** 237, 1, 145, 239
 
-- **237:** El Puente de la Exposición: comúnmente llamado "Puente de la Peineta", recuerda a un objeto en forma de peine convexo que se utiliza para adornar y sujetar el peinado de las falleras, las reinas de nuestras fiestas populares.
+- **237:** El Puente de la Exposición, comúnmente llamado «Puente de la Peineta», recuerda a un objeto en forma de peine convexo que se utiliza para adornar y sujetar el peinado de las falleras, las reinas de nuestras fiestas populares.
 - **1:** Las Fallas fueron declaradas Patrimonio Inmaterial de la Humanidad por la Unesco en 2016.
 - **145:** le proporcionará información detallada sobre esta área en su Aventura Especial Fallas.
-- **239:** ¿Sabría decirme cómo se llaman éstas fiestas populares de Valencia? ¿será La Tomatina, las hogueras de San Juan o tal vez las Fallas?
+- **239:** ¿Sabría decirme cómo se llaman estas fiestas populares de Valencia? ¿Será la Tomatina, las hogueras de San Juan o tal vez las Fallas?
 
 ---
 
@@ -165,7 +165,7 @@
 
 **Párrafos:** 241, 570
 
-- **241:** Debido al incremento de vehículos en la Valencia del s. XX, se necesitaban nuevos puentes que comunicasen la ciudad. El Puente de las Flores fue una excelente propuesta que no podía pasar desapercibida en la Tierra de las flores, de la luz y del color.
+- **241:** Debido al incremento de vehículos en la Valencia del s. XX, se necesitaban nuevos puentes que comunicasen la ciudad. El Puente de las Flores fue una excelente propuesta que no podía pasar desapercibida en la tierra de las flores, de la luz y del color.
 - **570:** En el transcurso de esta aventura, su mapa le llevará a subir y cruzar este puente, adaptado para su seguridad con carril bici y zonas peatonales, para descubrir algunos de los tesoros arquitectónicos que ofrece la ciudad histórica de Valencia. Pero todavía no de momento, su aventura transcurre en el cauce de este antiguo rio convertido en jardín.
 
 ---
@@ -176,7 +176,7 @@
 
 **Párrafos:** 242, 15, 243, 20-B
 
-- **242:** Centre su atención al transcurso del río. Durante esta aventura hará un breve salto en el tiempo, concretamente al s. XVI al pasar por debajo del antiguo Puente de la Mar.
+- **242:** Dirija su atención al curso del río. Durante esta aventura hará un breve salto en el tiempo, concretamente al s. XVI, al pasar por debajo del antiguo Puente de la Mar.
 - **15:** En su mapa corresponde al número 11.
 - **243:** De nuevo volverá al s. XXI dado que esta aventura le incita a buscar el acceso que le lleva arriba del Puente de Aragón.
 - **20-B:** Diríjase hasta el punto 12. Suba hasta el centro del puente siguiendo el carril bici.
@@ -189,8 +189,8 @@
 
 **Párrafos:** 244, 246
 
-- **244:** ¿Está en el centro de la longitud del puente? De estilo Racionalista, el Puente de Aragón recibe su nombre por la antigua estación de ferrocarril, hoy desaparecida, que cubría la línea Valencia-Aragón, siendo esta inaugurada en agosto de 1933.
-- **246:** Entre sus numerosas decoraciones destaca una en particular que puede verse desde la parte central de su cúspide mirando hacia abajo al cauce del Turia. "La naturaleza" ha esculpido el escudo de Valencia. ¿Qué puede verse arriba del escudo? ¿Un Murciélago o Un dragón?
+- **244:** ¿Está en el centro de la longitud del puente? De estilo racionalista, el Puente de Aragón recibe su nombre por la antigua estación de ferrocarril, hoy desaparecida, que cubría la línea Valencia-Aragón, siendo esta inaugurada en agosto de 1933.
+- **246:** Entre sus numerosas decoraciones destaca una en particular que puede verse desde la parte central de su cúspide mirando hacia abajo al cauce del Turia. «La naturaleza» ha esculpido el escudo de Valencia. ¿Qué puede verse arriba del escudo? ¿Un murciélago o un dragón?
 
 ---
 
@@ -210,7 +210,7 @@
 
 **Párrafos:** 247, 15
 
-- **247:** ¡Desde este punto, el trazado de esta aventura continúa por circuito urbano! Siga su aventura por el carril adaptado para vehículos de movilidad personal. El mapa, indica volver hasta el puente del s. XVI que hemos dejado atrás. ¿Recuerda cómo se llama? es el Puente de la Mar.
+- **247:** ¡Desde este punto, el trazado de esta aventura continúa por circuito urbano! Siga su aventura por el carril adaptado para vehículos de movilidad personal. El mapa indica volver hasta el puente del s. XVI que hemos dejado atrás. ¿Recuerda cómo se llama? Es el Puente de la Mar.
 - **15:** En su mapa corresponde al número 11.
 
 ---
@@ -221,7 +221,7 @@
 
 **Párrafos:** 248, 249
 
-- **248:** Merece la pena admirar esta obra de Javier Goerlich, que en 1935 diseñó esta magnífica escalinata que da acceso al puente. En 1876 el tranvía de la línea que iba hacia el puerto cruzaba este puente hasta que en 1900 el tranvía se electrificó y la línea quedó en desuso. 26 años después, en 1926 en Valencia se construyó un nuevo puente que cruzaría el río aliviando, con ello, el tráfico del Puente de la Mar y pasando a ser desde ese momento un puente peatonal. Para salvar la pendiente se dispusieron dos escalinatas onduladas, cuatro bancos en chaflán, y los pináculos que componen la imagen actual del puente.
+- **248:** Merece la pena admirar esta obra de Javier Goerlich, que en 1935 diseñó esta magnífica escalinata que da acceso al puente. En 1876, el tranvía de la línea que iba hacia el puerto cruzaba este puente hasta que en 1900 el tranvía se electrificó y la línea quedó en desuso. Veintiséis años después, en 1926, se construyó en Valencia un nuevo puente que cruzaría el río y aliviaría, con ello, el tráfico del Puente de la Mar, que pasó a ser desde ese momento un puente peatonal. Para salvar la pendiente, se dispusieron dos escalinatas onduladas, cuatro bancos en chaflán y los pináculos que componen la imagen actual del puente.
 - **249:** ¿Sabría adivinar cuántos peldaños tiene?
 
 ---
@@ -232,8 +232,8 @@
 
 **Párrafos:** 250, 251, 3-B
 
-- **250:** Tome el acceso más cercano de vuelta al cauce del río que debería estar justo detrás de usted en el muro del río. Una vez abajo, su próximo reto queda en el siguiente monumento.
-- **251:** En busca del tesoro se adentrará en los dominios de la vegetación, la luz, el agua y la música. Para apreciarlo bien, sitúese al otro lado de la fuente y con el edificio enfrente suyo.
+- **250:** Tome el acceso más cercano de vuelta al cauce del río, que debería estar justo detrás de usted, en el muro del río. Una vez abajo, su próximo reto queda en el siguiente monumento.
+- **251:** En busca del tesoro, se adentrará en los dominios de la vegetación, la luz, el agua y la música. Para apreciarlo bien, sitúese al otro lado de la fuente y con el edificio frente a usted.
 - **3-B:** En su mapa corresponde al número 13.
 
 ---
@@ -244,7 +244,7 @@
 
 **Párrafos:** 252, 253
 
-- **252:** Inaugurado en 1987 en estilo funcional - racionalista, el Palacio de la Música cumple la función de auditorio de Valencia. Sus cuatro salas y la bóveda de cristal albergan capacidad para aproximadamente 2.500 asistentes y ha sido elogiada por prestigiosos músicos y cantantes.
+- **252:** Inaugurado en 1987, de estilo funcional-racionalista, el Palacio de la Música cumple la función de auditorio de Valencia. Sus cuatro salas y la bóveda de cristal tienen capacidad para aproximadamente 2.500 asistentes, y el edificio ha sido elogiado por prestigiosos músicos y cantantes.
 - **253:** ¿Qué tipo de árboles puede tocar ahora mismo? ¿Son palmeras, olivos o tal vez almendros? ¡Adivina adivinanza!
 
 ---
@@ -258,7 +258,7 @@
 - **254:** Continúe su aventura rodeando la fuente para tomar de nuevo la parte izquierda del río y siga esa senda pasando por debajo del Puente del Ángel.
 - **255:** Un puente realizado entre 1941 y 1948, de una longitud de 150 metros y 31 metros y medio de anchura.
 - **21:** Corresponde al número 14 en su mapa.
-- **256:** Las pistas le conducen a un nuevo portal del tiempo, éste se abre más adelante, a mano derecha y le trasladará a una época fantástica de relatos antiguos.
+- **256:** Las pistas le conducen a un nuevo portal del tiempo. Este se abre más adelante, a mano derecha, y le trasladará a una época fantástica de relatos antiguos.
 - **257:** Concretamente a los viajes de Gulliver.
 - **22-E:** Diríjase al punto número 15 en su mapa.
 
@@ -270,8 +270,8 @@
 
 **Párrafos:** 258, 260, 259
 
-- **258:** Niños y mayores disfrutan de esta recreación del cuento de Jonathan Swift, en el cual pueden imaginarse que son Liliputienses corriendo por encima del propio Gulliver y deslizándose en sus enormes toboganes. Su sombrero recrea otro de los viajes de Gulliver cuando viajó a Brobdingnag, el País de los Gigantes. Diríjase a su puerta principal para resolver el siguiente reto.
-- **260:** Si se encuentra en horas de visita, le aconseja pulsar pausa y ¡Disfrutar de sus enormes toboganes! Este es un punto perfecto, para tomar una foto magnífica de este tesoro que nos ofrece Valencia. Utilice el botón de pausa a su propio antojo, cuando sienta que es el momento, simplemente continúe y resuelva nuestros retos mientras descubre la ciudad.
+- **258:** Niños y mayores disfrutan de esta recreación del cuento de Jonathan Swift, en el cual pueden imaginarse que son liliputienses corriendo por encima del propio Gulliver y deslizándose en sus enormes toboganes. Su sombrero recrea otro de los viajes de Gulliver cuando viajó a Brobdingnag, el País de los Gigantes. Diríjase a su puerta principal para resolver el siguiente reto.
+- **260:** Si se encuentra en horas de visita, le aconseja pulsar pausa y ¡disfrutar de sus enormes toboganes! Este es un punto perfecto para tomar una foto magnífica de este tesoro que nos ofrece Valencia. Utilice el botón de pausa a su propio antojo. Cuando sienta que es el momento, simplemente continúe y resuelva nuestros retos mientras descubre la ciudad.
 - **259:** ¿Sabría decirme el precio para acceder a esta atracción? Podría ser gratis...
 
 ---
@@ -294,7 +294,7 @@
 
 **Párrafos:** 262, 17-B, 264, 265, 266, 18-B, 267, 27-B
 
-- **262:** Le damos la bienvenida a la Ciudad de las Artes y de las Ciencias. Preste una atención especial a su mapa, este magnífico complejo está integrado por seis grandes elementos.
+- **262:** Le damos la bienvenida a la Ciudad de las Artes y de las Ciencias. Preste una atención especial a su mapa: este magnífico complejo está integrado por seis grandes elementos.
 - **17-B:** Los números del 18 al 25 son los monumentos que componen la Ciudad de las Artes y de las Ciencias, y los números 19 y 21 corresponden a los puentes que completan el área.
 - **264:** Diseñada por Santiago Calatrava y Félix Candela, La Ciudad de las Artes y de las Ciencias, es un conjunto único de vanguardia arquitectónica a nivel mundial dedicado a la divulgación científica y cultural. Los colores azules y blancos y sus audaces líneas identifican a la capital del Turia del s. XXI. La Ciudad de las Artes y de las Ciencias es la estampa futurista que simboliza a la nueva Valencia; una ciudad moderna dentro de la ciudad milenaria, donde millones de visitantes acuden cada año para disfrutar de su cultura, su naturaleza, su arte y su ciencia.
 - **265:** Para que su aventura resulte más sencilla y placentera, hemos organizado los elementos a visitar en dos fases. De esta forma, podrán explorarlos con calma, sin prisas, y disfrutar de cada momento al máximo. Cada fase ha sido pensada para ofrecerles una experiencia más completa y organizada, permitiéndoles aprovechar al máximo todo lo que tienen para ofrecer, mientras disfrutan de cada instante de su recorrido.
