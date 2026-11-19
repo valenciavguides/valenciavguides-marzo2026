@@ -22,12 +22,18 @@
  *   NO EXISTE   el identificador no aparece en el fichero
  *   SIN RESOLVER no se puede saber a qué fichero o a qué identificador se refiere
  *
+ * Y en la otra dirección, las citas «§N» del código a la guía (páginas, js/, sw.js, specs, tools/ y CLAUDE.md):
+ * cada una tiene que ser un encabezado numerado de la guía, uno de los de dentro de §36 con su prefijo (`§36.27.7`
+ * es el «27.7» de §36) o el identificador de una fila de tabla (`§31.7a`). Una cita de otro documento (la línea, o
+ * una de las dos de encima, nombra otro de docs/, el estudio o personas-dificultades, y no la guía) no se mira: se
+ * cuenta aparte. Esto comprueba que la sección exista, no que trate de lo que dice el comentario.
+ *
  * Lo que NO hace: adivinar. Una cita sin identificador al lado no se puede verificar por
  * medios mecánicos, y aquí se cuenta aparte en vez de darla por buena.
  *
  * Uso:
  *   node tools/verificar-citas-guia.js            informe completo
- *   node tools/verificar-citas-guia.js --comprobar  sale con código 1 si hay alguna MAL o FUERA
+ *   node tools/verificar-citas-guia.js --comprobar  sale con código 1 si hay alguna MAL o FUERA, o una «§N» del código que no existe
  *   node tools/verificar-citas-guia.js --lista    solo las que fallan, una por línea
  *   Un flag que no conoce lo para con error, sin hacer nada (tools/lib/argumentos.js).
  */
@@ -238,6 +244,58 @@ function analizar() {
     return resultados;
 }
 
+/**
+ * Las citas «§N» del código a la guía: cada una, contra los encabezados numerados de la guía, los de dentro de §36 con
+ * su prefijo y los identificadores de fila de tabla. Devuelve las que no existen y las que son de otro documento.
+ */
+function citasDeSeccion() {
+    const { execFileSync } = require('node:child_process');
+    const guia = fs.readFileSync(GUIA, 'utf8').split(/\r?\n/);
+    const existen = new Set();
+    let enBloque = false;
+    let seccion = null;
+    for (const l of guia) {
+        if (l.trim().startsWith('```')) { enBloque = !enBloque; continue; }
+        if (enBloque) continue;
+        const h = /^(#{2,6})\s+(\d+(?:\.\d+)*[a-z]?)[.\s)]/.exec(l);
+        if (h) {
+            if (h[1] === '##') seccion = h[2].split('.')[0];
+            existen.add(h[2]);
+            // dentro de §36 los subapartados se numeran sin el 36 («#### 27.7»): se citan como §36.27.7
+            if (seccion && !h[2].startsWith(`${seccion}.`) && h[2] !== seccion) existen.add(`${seccion}.${h[2]}`);
+            continue;
+        }
+        const fila = /^\|\s*(\d+(?:\.\d+)+[a-z]?)\s*\|/.exec(l);
+        if (fila) existen.add(fila[1]);
+    }
+    const ficheros = execFileSync('git', ['-c', 'core.quotePath=false', 'ls-files', '-z'], { cwd: RAIZ, encoding: 'utf8' })
+        .split('\0').filter(Boolean)
+        .filter((f) => /^[^/]+\.html$/.test(f) || /^js\/[^/]+\.js$/.test(f) || f === 'sw.js' || /^tests\/e2e\/.+\.js$/.test(f)
+            || /^tools\/.+\.(?:c?js|mjs)$/.test(f) || f === 'CLAUDE.md');
+    // Otro documento: el que se nombra justo antes de la cita (en la línea o en las dos de encima) sin la guía nombrada
+    // después, o «del estudio» justo detrás («§16.2 del estudio»).
+    const OTRO_DOC = /estudio-caminos|personas-dificultades|plan-produccion|fonetica|docs\/(?!GUIA-COMPLETA)[\w-]+\.md/gi;
+    const GUIA_NOMBRADA = /gu[ií]a|GUIA-COMPLETA/gi;
+    const ultima = (re, t) => { let p = -1; for (const m of t.matchAll(re)) p = m.index; return p; };
+    let total = 0;
+    const rotas = [];
+    const otroDoc = [];
+    for (const f of ficheros) {
+        const L = fs.readFileSync(path.join(RAIZ, f), 'utf8').split(/\r?\n/);
+        L.forEach((linea, i) => {
+            for (const m of linea.matchAll(/§\s?(\d+(?:\.\d+)*[a-z]?)/g)) {
+                total++;
+                const antes = `${L.slice(Math.max(0, i - 2), i).join(' ')} ${linea.slice(0, m.index)}`.slice(-90);
+                const despues = linea.slice(m.index + m[0].length, m.index + m[0].length + 20);
+                const doc = ultima(OTRO_DOC, antes);
+                if (/^\s*del\s+estudio\b/i.test(despues) || (doc >= 0 && doc > ultima(GUIA_NOMBRADA, antes))) { otroDoc.push(`${f}:${i + 1} §${m[1]}`); continue; }
+                if (!existen.has(m[1])) rotas.push(`${f}:${i + 1}  §${m[1]}  ${linea.trim().slice(0, 100)}`);
+            }
+        });
+    }
+    return { total, secciones: existen.size, rotas, otroDoc };
+}
+
 function main() {
     const r = analizar();
     const porEstado = {};
@@ -290,6 +348,16 @@ function main() {
         return;
     }
 
+    const s = citasDeSeccion();
+    if (!process.argv.includes('--lista')) {
+        console.log(`\nCITAS «§N» DEL CÓDIGO A LA GUÍA: ${s.total} (contra ${s.secciones} secciones y filas); que no existen: ${s.rotas.length}; de otro documento, sin mirar: ${s.otroDoc.length}`);
+        if (s.otroDoc.length) console.log(`  de otro documento: ${s.otroDoc.join(', ')}`);
+    }
+    s.rotas.forEach((x) => console.log(`  ${x}`));
+    if (process.argv.includes('--comprobar') && s.rotas.length) {
+        console.error(`\n[verificar-citas-guia] ${s.rotas.length} citas «§N» del código no existen en la guía.`);
+        process.exit(1);
+    }
     if (process.argv.includes('--comprobar') && fallan.length) {
         console.error(`\n[verificar-citas-guia] ${fallan.length} citas apuntan a otro sitio.`);
         process.exit(1);

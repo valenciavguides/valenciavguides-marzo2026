@@ -513,7 +513,7 @@ async function limpiarRecursosPorModo(estado, modo, opciones = {}, restaurado = 
 
         // Resetear estado GPS — NUNCA tocar aquí estado.gps.activo ni estado.gps.watchId.
         // watchPosition() se enciende una sola vez en P15 y no se apaga al cambiar de modo
-        // (ver docs/GUIA-COMPLETA.md §2.15/§2.6 y "Fuente única de verdad del estado GPS") —
+        // (ver docs/GUIA-COMPLETA.md §2.6 y §11, «Fuente única de verdad del estado GPS») —
         // el modo solo decide si las posiciones fuerzan avance automático (comprobación en
         // funciones-mapa.js:procesarPosicionGPSParaAventura), no si el sensor está encendido.
         // Poner watchId/activo a false aquí mentía sobre el estado real: el watch nativo

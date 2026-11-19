@@ -943,7 +943,7 @@
 
     // Reutilizado por el error nativo agotado y por el atasco de stalled/waiting sin
     // recuperar (más abajo): el padre no necesita distinguir el origen técnico, solo
-    // que este audio no se puede reproducir — ya rescata pending.audio (§30.7a).
+    // que este audio no se puede reproducir — ya rescata pending.audio (§31.7a).
     // Se llama fire-and-forget desde el detector de stalls, así que el rechazo hay que
     // recogerlo aquí dentro: enviarMensaje() rechaza por cuatro vías reales (timeout de
     // confirmación, envío fallido, mensajería limpiada, confirmación expirada). Sin este

@@ -4960,7 +4960,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-4567b9b4de4c'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-d8fab665b127'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8005,7 +8005,7 @@ test de navegador: es más rápido, no depende del reloj y se puede meter en cua
 | `node tools/imagenes-referencias.js [aventura]` | Qué referencias de `js/coordenadas-aventuras.js` se han quedado sin foto y qué ficheros de `imagenes/imagenes-aventuras/` podrían ser la suya: compara nombres por palabras, sin las que no distinguen (`de`, `la`, `plaza`, `calle`…), marca `PROBABLE` cuando una candidata gana claramente y `dudosa` cuando empata o no hay nada parecido, y avisa de los ficheros con mayúsculas. Propone, no decide; el informe sale por la consola y no se guarda |
 | `npm run verificar-totales` | Que los totales precalculados del índice cuadren con los datos |
 | `npm run verificar-mensajeria` | Cruza cada tipo de `TIPOS_MENSAJE` con quién lo emite y quién lo escucha, y comprueba que lo emitido llega a un frame que lo atiende |
-| `npm run verificar-citas` | Que las citas por número de línea de esta guía apunten a donde dicen |
+| `npm run verificar-citas` | Que las citas por número de línea de esta guía apunten a donde dicen; y, en la otra dirección, que cada cita «§N» del código (páginas, `js/`, `sw.js`, specs, `tools/` y `CLAUDE.md`) sea una sección de esta guía: un encabezado numerado, uno de los de dentro de §36 con su prefijo (`§36.27.7` es el «27.7» de §36) o el identificador de una fila de tabla (`§31.7a`). Una cita de otro documento («§16.2 del estudio», o la de un documento nombrado justo antes) se cuenta aparte, sin mirar. Comprueba que la sección exista, no que trate de lo que dice el comentario |
 | `npm run verificar-esperas` | Trinquete contra las esperas ciegas (`waitForTimeout`) nuevas en los specs |
 | `npm run verificar-media` | Tamaño, bitrate y perfil de imágenes, audio y vídeo |
 | `npm run verificar-docs` | Qué secciones de esta guía menciona cada fichero cambiado, para no dar por revisado lo que nadie miró |
@@ -9296,7 +9296,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-4567b9b4de4c';
+const CACHE_VERSION = 'v-d8fab665b127';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12719,7 +12719,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-4567b9b4de4c';
+const CACHE_VERSION = 'v-d8fab665b127';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

@@ -270,7 +270,7 @@ test.describe('BSA-D — _hdl_AUDIO_ERROR: fallo runtime confirmado también ofr
       mostrarSaltar: document.getElementById('audio-control-overlay').classList.contains('mostrar-saltar-audio'),
       mainDisabled: document.getElementById('audio-main-toggle-btn').disabled,
     }));
-    expect(resultado.pendingAudio, 'pending.audio debe rescatarse (comportamiento ya existente §30.7a)').toBe(true);
+    expect(resultado.pendingAudio, 'pending.audio debe rescatarse (comportamiento ya existente §31.7a)').toBe(true);
     expect(resultado.retoDisponible, 'retosBtn debe habilitarse — antes de este cambio quedaba bloqueado tras un rescate automático').toBe(true);
     expect(resultado.audioFalloId).toBe('audio-Av1-P-1-es');
     expect(resultado.mostrarSaltar, 'el botón de saltar debe aparecer tras el fallo confirmado').toBe(true);

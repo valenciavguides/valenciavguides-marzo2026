@@ -468,7 +468,7 @@
         /* Hijo4 styling - Ver CSS detallado más abajo */
         /* #hijo4 { CSS movido a sección detallada } */
 
-            /* Base compartida por las pantallas de aviso GPS por distancia/precisión (§30/§31.4
+            /* Base compartida por las pantallas de aviso GPS por distancia/precisión (§31.4
                de la guía): foto-perdido (>2000m del elemento actual), foto-lejos (150-2000m),
                foto-desviado (50-150m), foto-fuera-rango (15m(parada)/toleranciaGPS(tramo)-50m),
                gps-precision (accuracy insuficiente) y gps-out-of-range (anti-piratería, >5km
@@ -5767,7 +5767,7 @@
             // Retry strategy for TIMEOUT (code 3): try again with degraded options up to N attempts
             _gpsRetryOnTimeout(error, est, logPrefix);
 
-            // Mostrar overlay de GPS sin señal / sin permiso (solo en modo AVENTURA) (§30.2/§30.3)
+            // Mostrar overlay de GPS sin señal / sin permiso (solo en modo AVENTURA) (§31.2/§31.3)
             try { showGpsSignalOverlay(error.code, error.message); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
 
             // Notificar error de GPS a hijo2 (único hijo con controles de navegación GPS)
@@ -5981,7 +5981,7 @@
         }
 
         // ──────────────────────────────────────────────────────────────
-        // Pantallas de aviso GPS por distancia (§30/§31.4 de la guía): foto-perdido
+        // Pantallas de aviso GPS por distancia (§31.4 de la guía): foto-perdido
         // (>2000m del elemento actual), foto-lejos (150-2000m), foto-desviado (50-150m),
         // foto-fuera-rango (15m(parada)/toleranciaGPS(tramo)-50m). Solo una visible a la vez.
         // fotogpserror/gps-out-of-range-overlay NO es una franja más — es el aviso aparte
@@ -10165,7 +10165,7 @@ await _comprobarReanudacionAventura(logPrefix);
             }
         }
 
-        // Reparte la distancia real recibida de hijo2 entre las 4 pantallas de aviso (§30/§31.4):
+        // Reparte la distancia real recibida de hijo2 entre las 4 pantallas de aviso (§31.4):
         // >2000m → foto-perdido; 150-2000m → foto-lejos; 50-150m → foto-desviado; 15m(parada)/
         // toleranciaGPS(tramo)-50m → foto-fuera-rango. Estos cortes deben coincidir siempre con
         // los de verificarDistanciaYActualizarBotones() en coordenadas-hijo2.html — están
