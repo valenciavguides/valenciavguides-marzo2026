@@ -72,10 +72,10 @@ test.describe('LN — Lo que nadie lee no viaja ni se guarda', () => {
       }
     });
     await cargarHijosDelPadre(page);
-    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
     // AVENTURA: el elemento actual es el punto de inicio.
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
-    await expect.poll(() => page.evaluate(() => globalThis.estado.elementoActual?.parada_id), { timeout: 15_000 }).toBe(INICIO.id);
+    await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.elementoActual?.parada_id), { timeout: 15_000 }).toBe(INICIO.id);
   });
 
   test('LN-1. AUDIO.REPRODUCIR_REQUEST no lleva contexto, por los tres caminos que lo mandan', async ({ page }) => {
@@ -110,10 +110,10 @@ test.describe('LN — Lo que nadie lee no viaja ni se guarda', () => {
   test('LN-3. El registro de un elemento completado es { origen, causa, timestamp }, en memoria y en el dispositivo', async ({ page }) => {
     await page.evaluate((id) => globalThis.marcarParadaCompletada({ idPunto: id, origen: 'spec-204', causa: 'audio_reto' }), PARADA.id);
     const visto = await page.evaluate((id) => {
-      const enMemoria = globalThis.estado.paradasCompletadas?.get?.(id) ?? null;
+      const enMemoria = globalThis.estadoPadre.paradasCompletadas?.get?.(id) ?? null;
       const guardado = (globalThis.almacen.local.leerJSON('vv_paradas_completadas') || []).find(([k]) => k === id)?.[1] ?? null;
       return {
-        completada: globalThis.estado.paradasCompletadas?.has?.(id) === true,
+        completada: globalThis.estadoPadre.paradasCompletadas?.has?.(id) === true,
         enMemoria: enMemoria && Object.keys(enMemoria).sort(),
         guardado: guardado && Object.keys(guardado).sort(),
       };
@@ -125,8 +125,8 @@ test.describe('LN — Lo que nadie lee no viaja ni se guarda', () => {
 
   test('LN-4. El fuera de rango que apunta el padre no guarda de qué elemento es', async ({ page }) => {
     await desdeHijo(page, 'hijo2', 'NAVEGACION.USUARIO_FUERA_RANGO', { distancia: 300, franja: 'lejos', idPunto: INICIO.id, timestamp: Date.now() });
-    await expect.poll(() => page.evaluate(() => globalThis.estado.usuarioFueraRango?.activo), { timeout: 10_000, message: 'control: el padre lo apunta' }).toBe(true);
-    expect(await page.evaluate(() => Object.keys(globalThis.estado.usuarioFueraRango).sort())).toEqual(['activo', 'distancia', 'franja', 'timestamp']);
+    await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.usuarioFueraRango?.activo), { timeout: 10_000, message: 'control: el padre lo apunta' }).toBe(true);
+    expect(await page.evaluate(() => Object.keys(globalThis.estadoPadre.usuarioFueraRango).sort())).toEqual(['activo', 'distancia', 'franja', 'timestamp']);
   });
 
   test('LN-5. El cambio de parada contesta { exito: true }', async ({ page }) => {

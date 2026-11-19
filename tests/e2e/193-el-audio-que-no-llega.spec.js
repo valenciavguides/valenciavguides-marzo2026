@@ -41,7 +41,7 @@ const avisoVisible = (page) => aviso(page).then((a) => a.visible);
 const loQueFalta = (page) => page.evaluate(() => globalThis.mensajeria.loQueFalta().map((f) => f.id));
 const reproducirDelPadre = (page) => page.evaluate(() => ({
   apagado: document.getElementById('audio-main-toggle-btn')?.disabled === true,
-  falloDe: globalThis.estado._audioFalloId ?? null,
+  falloDe: globalThis.estadoPadre._audioFalloId ?? null,
 }));
 /** El audio al reproductor de hijo3, como lo manda el padre al activar un elemento: listo, sin sonar. */
 const enviarAudio = (page, audioId, file) => page.evaluate(([id, f]) => globalThis.mensajeria.enviarMensaje({
@@ -69,13 +69,13 @@ test.describe('AU — el audio que no llega', () => {
       return globalThis.__cargarDatosAventuraDiferidos();
     }), 'la fase 2 de la Aventura1 en español').toBe(true);
     await cargarHijosDelPadre(page);
-    await page.waitForFunction(() => globalThis.estado?.hijosInicializados?.has('hijo3'), null, { timeout: 60_000 });
+    await page.waitForFunction(() => globalThis.estadoPadre?.hijosInicializados?.has('hijo3'), null, { timeout: 60_000 });
     // El elemento activo es la parada con su audio, en AVENTURA: el ▶ del padre es el de ese audio.
     await page.evaluate((p) => {
       globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
       globalThis.estadoPadre.modo.actual = globalThis.MODOS.AVENTURA;
-      globalThis.estado.elementoActual = { padreid: p.padreid, tipo: 'parada', parada_id: p.parada_id, audio_id: p.audio };
-      globalThis.estado._audioFalloId = null;
+      globalThis.estadoPadre.elementoActual = { padreid: p.padreid, tipo: 'parada', parada_id: p.parada_id, audio_id: p.audio };
+      globalThis.estadoPadre._audioFalloId = null;
     }, PARADA);
   });
 

@@ -46,7 +46,7 @@ test.describe('PD — Paradas de hijo5, una sola fuente', () => {
     // distribuirDatosAventura solo empuja a hijo5 si esta en hijosInicializados (tras
     // HIJO_LISTO, no solo HIJO_PREPARADO) — hay que esperar a ese hito, no antes.
     await page.waitForFunction(
-      () => globalThis.estado?.hijosInicializados?.has('hijo5'),
+      () => globalThis.estadoPadre?.hijosInicializados?.has('hijo5'),
       null,
       { timeout: 60_000 },
     );

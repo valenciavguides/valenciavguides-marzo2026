@@ -38,7 +38,7 @@ const PARADA = { id: 'Av1-P-1', lat: 39.47959, lng: -0.37583 };
 const LEJOS_DE_LA_PARADA = { lat: 39.47869, lng: -0.37583 };
 
 const padre = (page) => page.evaluate(() => ({
-  fueraDeRango: globalThis.estado.usuarioFueraRango?.activo === true,
+  fueraDeRango: globalThis.estadoPadre.usuarioFueraRango?.activo === true,
   actual: globalThis._idDelElementoActual?.() ?? null,
   avanzar: globalThis._decidirAvanzar().razon,
   pantallaDesviado: !!document.getElementById('foto-desviado-overlay')?.classList.contains('show'),
@@ -72,10 +72,10 @@ test.describe('FR — El fuera de rango es de un elemento', () => {
       }
     });
     await cargarHijosDelPadre(page);
-    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
     // AVENTURA: el elemento actual es el punto de inicio.
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
-    await expect.poll(() => page.evaluate(() => globalThis.estado.elementoActual?.parada_id), { timeout: 15_000 }).toBe(INICIO.id);
+    await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.elementoActual?.parada_id), { timeout: 15_000 }).toBe(INICIO.id);
   });
 
   test('FR-1. Fuera de rango del inicio y la parada 1 pasa a ser la actual: el padre lo olvida y quita la pantalla', async ({ page }) => {

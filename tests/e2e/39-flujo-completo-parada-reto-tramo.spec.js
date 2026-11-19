@@ -65,8 +65,8 @@ async function prepararEscenario(page) {
     // pending/estado por una falsa alarma ajena al flujo que este test verifica.
     globalThis.enviarMensajeConConfirmacion = () => Promise.resolve({ exito: true });
     await globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } });
-    if (globalThis.estado) {
-      globalThis.estado.hijosInicializados = new Set(['hijo2', 'hijo3', 'hijo4']);
+    if (globalThis.estadoPadre) {
+      globalThis.estadoPadre.hijosInicializados = new Set(['hijo2', 'hijo3', 'hijo4']);
     }
     return {
       tieneFunciones: !!globalThis.funcionesMapa?.procesarPosicionGPSParaAventura,
@@ -91,7 +91,7 @@ async function autoPostMessagePadre(page, tipo, origen, datos) {
 
 async function leerEstado(page, expr) {
   return page.evaluate((expr) => {
-    return new Function('estado', `return ${expr}`)(globalThis.estado);
+    return new Function('estado', `return ${expr}`)(globalThis.estadoPadre);
   }, expr);
 }
 

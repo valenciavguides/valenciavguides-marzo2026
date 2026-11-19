@@ -47,8 +47,8 @@ async function prepararEscenario(page) {
   await page.waitForFunction(
     () => typeof globalThis.funcionesMapa?.limpiarPorEstado === 'function'
       && typeof globalThis.__cargarDatosAventuraDiferidos === 'function'
-      && typeof globalThis.estado === 'object'
-      && globalThis.estado !== null
+      && typeof globalThis.estadoPadre === 'object'
+      && globalThis.estadoPadre !== null
       && typeof globalThis.DATOS_PADRE === 'object',
     null,
     { timeout: 15_000 }
@@ -75,19 +75,19 @@ async function prepararEscenario(page) {
       // estado.modo.actual (padre) es, otra vez, una copia de estado independiente de
       // estadoMapa.modo (funciones-mapa.js) — marcarParadaCompletada() solo progresa
       // automáticamente un tramo en modo AVENTURA, así que hay que fijarlo aparte.
-      if (!globalThis.estado.modo) globalThis.estado.modo = {};
-      globalThis.estado.modo.actual = 'aventura';
-      globalThis.estado.elementoActual = tramo;
-      globalThis.estado.pendingCompleciones = {};
-      globalThis.estado.paradasCompletadas = new Map();
-      globalThis.estado.indiceProgreso = elementos.indexOf(tramo);
-      globalThis.estado.audioActual = { id: tramo.audio_id, estado: 'reproduciendo' };
+      if (!globalThis.estadoPadre.modo) globalThis.estadoPadre.modo = {};
+      globalThis.estadoPadre.modo.actual = 'aventura';
+      globalThis.estadoPadre.elementoActual = tramo;
+      globalThis.estadoPadre.pendingCompleciones = {};
+      globalThis.estadoPadre.paradasCompletadas = new Map();
+      globalThis.estadoPadre.indiceProgreso = elementos.indexOf(tramo);
+      globalThis.estadoPadre.audioActual = { id: tramo.audio_id, estado: 'reproduciendo' };
     }
 
     return {
-      tieneEstado: !!globalThis.estado,
+      tieneEstado: !!globalThis.estadoPadre,
       tramoEncontrado: !!tramo,
-      indiceProgreso: globalThis.estado?.indiceProgreso,
+      indiceProgreso: globalThis.estadoPadre?.indiceProgreso,
       totalElementos: elementos?.length || 0,
     };
   }, { tramoId: TRAMO_ID, tramoPadreid: TRAMO_PADREID });
@@ -117,7 +117,7 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
     await page.waitForTimeout(400);
 
     const pendingLlegada = await page.evaluate(({ tramoPadreid }) => {
-      return globalThis.estado?.pendingCompleciones?.[tramoPadreid]?.llegada;
+      return globalThis.estadoPadre?.pendingCompleciones?.[tramoPadreid]?.llegada;
     }, { tramoPadreid: TRAMO_PADREID });
 
     expect(pendingLlegada, 'pending.llegada debe ser true tras el mensaje sintético de llegada').toBe(true);
@@ -137,8 +137,8 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
     await page.waitForTimeout(300);
 
     const antesDeAudio = await page.evaluate(({ tramoPadreid }) => ({
-      indiceProgreso: globalThis.estado.indiceProgreso,
-      pendingLlegada: globalThis.estado?.pendingCompleciones?.[tramoPadreid]?.llegada,
+      indiceProgreso: globalThis.estadoPadre.indiceProgreso,
+      pendingLlegada: globalThis.estadoPadre?.pendingCompleciones?.[tramoPadreid]?.llegada,
     }), { tramoPadreid: TRAMO_PADREID });
     expect(antesDeAudio.pendingLlegada, 'Precondición: llegada debe estar confirmada antes de enviar el audio').toBe(true);
 
@@ -152,11 +152,11 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
     await page.waitForTimeout(500);
 
     const despues = await page.evaluate(({ tramoPadreid }) => ({
-      indiceProgreso: globalThis.estado.indiceProgreso,
-      paradaListaParaAvanzar: globalThis.estado.paradaListaParaAvanzar,
-      pendingAnteriorLimpio: !globalThis.estado.pendingCompleciones?.[tramoPadreid],
-      completada: [...(globalThis.estado.paradasCompletadas?.keys() || [])],
-      elementoActual: globalThis.estado.elementoActual?.padreid || null,
+      indiceProgreso: globalThis.estadoPadre.indiceProgreso,
+      paradaListaParaAvanzar: globalThis.estadoPadre.paradaListaParaAvanzar,
+      pendingAnteriorLimpio: !globalThis.estadoPadre.pendingCompleciones?.[tramoPadreid],
+      completada: [...(globalThis.estadoPadre.paradasCompletadas?.keys() || [])],
+      elementoActual: globalThis.estadoPadre.elementoActual?.padreid || null,
     }), { tramoPadreid: TRAMO_PADREID });
 
     expect(despues.indiceProgreso, 'indiceProgreso NO debe avanzar solo — el tramo completado espera btn-avanzar').toBe(antesDeAudio.indiceProgreso);
@@ -188,8 +188,8 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
     await page.waitForTimeout(500);
 
     const antesDePulsar = await page.evaluate(() => ({
-      indiceProgreso: globalThis.estado.indiceProgreso,
-      paradaListaParaAvanzar: globalThis.estado.paradaListaParaAvanzar,
+      indiceProgreso: globalThis.estadoPadre.indiceProgreso,
+      paradaListaParaAvanzar: globalThis.estadoPadre.paradaListaParaAvanzar,
     }));
     expect(!antesDePulsar.paradaListaParaAvanzar, `Precondición no disponible: el tramo no quedó listo para avanzar: ${JSON.stringify(antesDePulsar)}`).toBe(false);
 
@@ -198,9 +198,9 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
     await page.waitForTimeout(500);
 
     const despues = await page.evaluate(({ tramoPadreid }) => ({
-      indiceProgreso: globalThis.estado.indiceProgreso,
-      pendingAnteriorLimpio: !globalThis.estado.pendingCompleciones?.[tramoPadreid],
-      nuevoElementoActual: globalThis.estado.elementoActual?.padreid || null,
+      indiceProgreso: globalThis.estadoPadre.indiceProgreso,
+      pendingAnteriorLimpio: !globalThis.estadoPadre.pendingCompleciones?.[tramoPadreid],
+      nuevoElementoActual: globalThis.estadoPadre.elementoActual?.padreid || null,
     }), { tramoPadreid: TRAMO_PADREID });
 
     expect(despues.indiceProgreso, `indiceProgreso debe avanzar tras pulsar btn-avanzar (era ${antesDePulsar.indiceProgreso}, quedó ${despues.indiceProgreso})`).toBeGreaterThan(antesDePulsar.indiceProgreso);

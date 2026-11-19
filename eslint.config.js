@@ -129,7 +129,6 @@ module.exports = [
         INDICE_AVENTURAS_DATOS: "readonly",
 
         // ── Globals propios — estado global ──────────────────────────────
-        estado: "readonly",
         aventuraSeleccionada: "readonly",
         idiomaSeleccionado: "readonly",
 

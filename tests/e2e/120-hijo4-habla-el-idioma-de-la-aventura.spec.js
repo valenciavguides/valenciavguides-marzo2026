@@ -71,7 +71,7 @@ test.describe('ID — el padre manda el idioma en cada RETO.MOSTRAR', () => {
       if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
     });
     await cargarHijosDelPadre(page);
-    await page.waitForFunction(() => globalThis.estado?.hijosInicializados?.has('hijo4'), null, { timeout: 60_000 });
+    await page.waitForFunction(() => globalThis.estadoPadre?.hijosInicializados?.has('hijo4'), null, { timeout: 60_000 });
   });
 
   /** Apunta, dentro del iframe de hijo4, los `datos` de cada RETO.MOSTRAR que le llegan. */
@@ -88,7 +88,7 @@ test.describe('ID — el padre manda el idioma en cada RETO.MOSTRAR', () => {
     await page.evaluate(() => {
       globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
       globalThis.estadoPadre.modo.actual = globalThis.MODOS.AVENTURA;
-      globalThis.estado.retoActual = { id: 'reto-A', cola: ['reto-A', 'reto-B'], colaCompletados: new Set() };
+      globalThis.estadoPadre.retoActual = { id: 'reto-A', cola: ['reto-A', 'reto-B'], colaCompletados: new Set() };
     });
     const { leer } = await escuchar(page);
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({

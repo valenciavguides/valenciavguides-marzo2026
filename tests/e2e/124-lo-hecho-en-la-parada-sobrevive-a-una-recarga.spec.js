@@ -48,7 +48,7 @@ const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const PARADA = { id: 'Av1-P-1', clave: 'padre-P1', lat: 39.47959, lng: -0.37583, audio: 'audio-Av1-P-1-en', reto: 'R4-Av1-en' };
 
 const estadoDelPadre = (page) => page.evaluate((p) => {
-  const e = globalThis.estado;
+  const e = globalThis.estadoPadre;
   const f = e?.pendingCompleciones?.[p.clave];
   return {
     elemento: e?.elementoActual?.parada_id || e?.elementoActual?.tramo_id || null,
@@ -80,7 +80,7 @@ async function desdeHijo(page, hijo, tipo, datos) {
 }
 
 const hijosListos = (page) => page.waitForFunction(
-  () => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)),
+  () => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)),
   null, { timeout: 90_000 },
 );
 
@@ -136,7 +136,7 @@ async function llegarALaParada(page) {
  */
 async function esperarRecordatorioDeRetos(page, mensaje) {
   await expect.poll(() => page.evaluate(() => {
-    const e = globalThis.estado;
+    const e = globalThis.estadoPadre;
     e.gps = e.gps || {};
     e.gps.proximidadReal = true;
     return !!document.getElementById('cartel-recordatorio-reto');

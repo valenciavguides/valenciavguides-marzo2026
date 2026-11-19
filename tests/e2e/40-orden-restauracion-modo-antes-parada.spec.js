@@ -55,7 +55,7 @@ test.describe('OR — Orden modo/parada en la restauración de sesión', () => {
       globalThis.idiomaSeleccionado = 'es';
       if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
       globalThis._devModeActivo = true;
-      globalThis.estado.hijosInicializados = new Set(['hijo2', 'hijo3', 'hijo4']);
+      globalThis.estadoPadre.hijosInicializados = new Set(['hijo2', 'hijo3', 'hijo4']);
       // Despachar CAMBIO_PARADA no monta un hijo3 real que pueda confirmar la
       // recepción de AUDIO.REPRODUCIR_REQUEST (_enviarAudioRequestConReintento, §31.7) —
       // sin este stub, esos reintentos se agotarían de verdad (~2.4s) y, al no haber
@@ -68,9 +68,9 @@ test.describe('OR — Orden modo/parada en la restauración de sesión', () => {
 
   test('OR-1. Con el modo todavía sin aplicar AVENTURA (aquí, en CASA) en el momento del CAMBIO_PARADA, el recordatorio de audio NO arranca solo', async ({ page }) => {
     const modoEnElMomento = await page.evaluate(async ({ p0 }) => {
-      globalThis.estado.modo = { actual: 'casa', anterior: null };
+      globalThis.estadoPadre.modo = { actual: 'casa', anterior: null };
       await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: p0.id } });
-      return globalThis.estado.modo.actual;
+      return globalThis.estadoPadre.modo.actual;
     }, { p0: P0 });
     expect(modoEnElMomento).toBe('casa');
 
@@ -105,9 +105,9 @@ test.describe('OR — Orden modo/parada en la restauración de sesión', () => {
     });
 
     const modoEnElMomento = await page.evaluate(async ({ p0 }) => {
-      globalThis.estado.modo = { actual: 'aventura', anterior: 'casa' };
+      globalThis.estadoPadre.modo = { actual: 'aventura', anterior: 'casa' };
       await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: p0.id } });
-      return globalThis.estado.modo.actual;
+      return globalThis.estadoPadre.modo.actual;
     }, { p0: P0 });
     expect(modoEnElMomento).toBe('aventura');
 
@@ -132,9 +132,9 @@ test.describe('OR — Orden modo/parada en la restauración de sesión', () => {
     await page.evaluate(() => { clearInterval(globalThis.__e2e_sostenProximidad); });
 
     const estadoFinal = await page.evaluate(() => ({
-      modo: globalThis.estado?.modo?.actual,
+      modo: globalThis.estadoPadre?.modo?.actual,
       parada: globalThis._idDelElementoActual?.() ?? null,
-      elemento: globalThis.estado?.elementoActual?.parada_id ?? null,
+      elemento: globalThis.estadoPadre?.elementoActual?.parada_id ?? null,
       proximidad: globalThis.estadoPadre?.gps?.proximidadReal,
       hayTimer: typeof globalThis._detenerRecordatorioAudio === 'function',
     }));

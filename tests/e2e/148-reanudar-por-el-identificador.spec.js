@@ -27,7 +27,7 @@ const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 
 /** El elemento en curso del padre, con sus tres datos. */
 const enCurso = (page) => page.evaluate(() => {
-  const e = globalThis.estado;
+  const e = globalThis.estadoPadre;
   return {
     elemento: e?.elementoActual?.parada_id || e?.elementoActual?.tramo_id || null,
     indice: typeof e?.indiceProgreso === 'number' ? e.indiceProgreso : null,
@@ -96,7 +96,7 @@ test.describe('KR — al reanudar decide el identificador', () => {
     const mensajes = await reanudarCon(page, { elementoActualId: 'Av1-P-999', indiceProgreso: i.p5, paradaActual: 'Av1-P-5', tramoSkipsUsados: 2 });
     expect(mensajes.some((t) => t.startsWith('error') && t.includes('Av1-P-999') && t.includes('K-117')), 'lo dice con un error').toBe(true);
     await esperarEnCurso(page, { elemento: i.idInicio, indice: i.inicio, parada: i.idInicio }, 'sigue desde la parada por defecto');
-    expect(await page.evaluate(() => globalThis.estado?.tramoSkipsUsados), 'los rescates usados son de la aventura: se reponen').toBe(2);
+    expect(await page.evaluate(() => globalThis.estadoPadre?.tramoSkipsUsados), 'los rescates usados son de la aventura: se reponen').toBe(2);
   });
 
   test('KR-3. Control: con los tres datos de acuerdo, reanuda en ese elemento', async ({ page }) => {

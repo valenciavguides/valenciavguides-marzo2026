@@ -63,7 +63,7 @@ async function prepararParada(page) {
   // Los hijos se cargan con el ayudante común; la espera de abajo nombra los que este spec necesita.
   await cargarHijosDelPadre(page);
   await page.waitForFunction(
-    () => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)),
+    () => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)),
     null, { timeout: 60_000 },
   );
   await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));

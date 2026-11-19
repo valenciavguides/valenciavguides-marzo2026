@@ -65,7 +65,7 @@ test.describe('AE — Lo que el padre se dice a sí mismo pasa por el bus', () =
     // los hijos se retiró — ningún hijo tenía handler que reaccionara a él).
     for (const id of ['hijo2', 'hijo3', 'hijo4']) {
       await expect
-        .poll(() => page.evaluate((i) => globalThis.estado?.hijosInicializados?.has(i) === true, id), { timeout: 60_000 })
+        .poll(() => page.evaluate((i) => globalThis.estadoPadre?.hijosInicializados?.has(i) === true, id), { timeout: 60_000 })
         .toBe(true);
     }
     expect(await page.evaluate(() => globalThis.__autoenvios), 'ningún postMessage a la propia ventana').toEqual([]);

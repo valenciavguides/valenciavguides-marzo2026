@@ -638,36 +638,6 @@ async function restaurarEstadoModoAnterior(estado, modoAnterior, modoFallido, mo
 // Usar siempre 'pagehide' para limpieza de recursos y memoria.
 // Revisar cualquier librería externa antes de integrarla para evitar estos listeners.
 
-// Limpieza agresiva de globales al descargar la página
-if (globalThis.window !== undefined) {
-    globalThis.addEventListener('pagehide', (evento) => {
-        // `pagehide` cubre dos viajes distintos: la pagina se cierra de verdad, o el
-        // navegador la congela en su cache de atras (bfcache) y puede devolverla viva
-        // (`event.persisted`). Sin esta condicion, volver atras encontraba
-        // globalThis.estado borrado — mismo motivo que _limpiarPagehide en codigo-padre.html
-        // (F4 — ver GUIA-COMPLETA.md §28).
-        if (evento?.persisted === true) {
-            logger.info('[app.js] pagehide con persisted: la pagina se guarda en la cache de atras, NO se limpia nada');
-            return;
-        }
-        // En pagehide, evitar limpiar durante init
-        if (globalThis.estado?.sistema?.cambiandoModo) {
-            logger.info('Init en curso, omitiendo limpieza agresiva');
-            return;
-        }
-        try {
-            // Limpiar globales de la aplicación agresivamente
-            // registrarEvento no se borra aquí: es del padre, no de este módulo.
-            if (globalThis.estado) delete globalThis.estado;
-
-            logger.info('Limpieza agresiva de globales de la aplicación completada');
-        } catch (error) {
-            // Logging mínimo durante pagehide para evitar errores
-            logger.warn('Error en limpieza agresiva de la aplicación:', error.message);
-        }
-    });
-}
-
 // La coordinación entre hijos no vive en este módulo: la hacen los handlers registrados en el
 // script inline de codigo-padre.html (Script 1 — controladores del padre).
 

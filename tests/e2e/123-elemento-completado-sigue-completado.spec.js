@@ -47,7 +47,7 @@ const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const PARADA = { id: 'Av1-P-1', clave: 'padre-P1', lat: 39.47959, lng: -0.37583, audio: 'audio-Av1-P-1-en', reto: 'R4-Av1-en' };
 
 const estadoDelPadre = (page) => page.evaluate((p) => {
-  const e = globalThis.estado;
+  const e = globalThis.estadoPadre;
   const f = e?.pendingCompleciones?.[p.clave];
   return {
     elemento: e?.elementoActual?.parada_id || e?.elementoActual?.tramo_id || null,
@@ -78,7 +78,7 @@ async function desdeHijo(page, hijo, tipo, datos) {
 }
 
 const hijosListos = (page) => page.waitForFunction(
-  () => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)),
+  () => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)),
   null, { timeout: 90_000 },
 );
 
@@ -255,7 +255,7 @@ async function abrirAsistenteConBoton(page) {
   await cargarHijosDelPadre(page);
   await page.waitForFunction(
     () => [...(globalThis.mensajeria?.getIframesRegistrados?.() || new Map()).keys()].includes('hijo6-chat')
-      && ['hijo2', 'hijo6-chat'].every((h) => globalThis.estado?.hijosInicializados?.has(h)),
+      && ['hijo2', 'hijo6-chat'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)),
     null, { timeout: 90_000 },
   );
   await page.evaluate(() => { document.getElementById('btn-chat-soporte').click(); });
@@ -298,7 +298,7 @@ async function ponerParadaParaRescate(page, audioTerminado) {
     const parada = elementos?.find((e) => e.parada_id === 'Av1-P-1');
     if (!parada) return { listo: false };
     const retos = Array.isArray(parada.reto_id) ? parada.reto_id : [parada.reto_id];
-    const e = globalThis.estado;
+    const e = globalThis.estadoPadre;
     if (!e.modo) e.modo = {};
     e.modo.actual = 'aventura';
     e.elementoActual = parada;
@@ -327,8 +327,8 @@ test.describe('RS — El rescate deja avanzar', () => {
 
       await pedirRescateYDecirQueSiDosVeces(page);
 
-      await expect.poll(() => page.evaluate(() => !!globalThis.estado.paradasCompletadas?.has('Av1-P-1')), { timeout: 15_000, message: 'el rescate da el punto por visitado' }).toBe(true);
-      await expect.poll(() => page.evaluate(() => globalThis.estado.paradaListaParaAvanzar === true), { timeout: 10_000, message: 'tras el rescate se puede avanzar' }).toBe(true);
+      await expect.poll(() => page.evaluate(() => !!globalThis.estadoPadre.paradasCompletadas?.has('Av1-P-1')), { timeout: 15_000, message: 'el rescate da el punto por visitado' }).toBe(true);
+      await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.paradaListaParaAvanzar === true), { timeout: 10_000, message: 'tras el rescate se puede avanzar' }).toBe(true);
       // El aviso a hijo2 viaja aparte, por postMessage, y llega después de que el padre anote que se puede avanzar: se espera.
       await expect.poll(async () => (await recibidoEnHijo2(page)).at(-1), { timeout: 10_000, message: 'y el padre le enciende «avanzar» a hijo2' })
         .toEqual({ tipo: 'CONTROL.HABILITAR', razon: 'elemento_completado' });

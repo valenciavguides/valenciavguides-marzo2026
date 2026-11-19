@@ -139,7 +139,7 @@ test.describe('NM — Un número de mapa se lee igual en la galería y en el lis
         const puntos = globalThis.__vv_DATOS_AVENTURAS[aventura]['coordenadas-hijo2.html'].coordenadas
           .filter((e) => e.tipo === 'inicio' || e.tipo === 'parada').map((e) => e.id);
         const hechos = puntos.slice(0, puntos.indexOf(ultima) + 1);
-        globalThis.estado.paradasCompletadas = new Map(hechos.map((id) => [id, { completada: true }]));
+        globalThis.estadoPadre.paradasCompletadas = new Map(hechos.map((id) => [id, { completada: true }]));
         return globalThis._numerosDeMapaCompletados();
       }, { aventura, ultima: hastaMuseo });
       const conLaOpera = await verdes(opera);

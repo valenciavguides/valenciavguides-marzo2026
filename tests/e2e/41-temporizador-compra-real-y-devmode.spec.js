@@ -57,7 +57,7 @@ test.describe('TW — Temporizador de compra: reloj real al reanudar y bloqueo e
   test('TW-1. Reanudación: el tiempo enviado a hijo1 descuenta el tiempo real transcurrido desde la compra, no desde que se cerró la app', async ({ page }) => {
     const resultado = await page.evaluate(async () => {
       globalThis._devModeActivo = false;
-      globalThis.estado.modo = { actual: 'aventura', anterior: 'casa' };
+      globalThis.estadoPadre.modo = { actual: 'aventura', anterior: 'casa' };
       const capturados = [];
       const iframe = document.getElementById('hijo1-opciones');
       // En producción, hijo1-opciones siempre está registrado en el bus antes de que esta
@@ -72,7 +72,7 @@ test.describe('TW — Temporizador de compra: reloj real al reanudar y bloqueo e
       };
       const UNA_HORA_MS = 60 * 60 * 1000;
       const timestampInicio = Date.now() - UNA_HORA_MS;
-      await globalThis._iniciarTemporizadorAventura('Aventura1', globalThis.estado, '[TEST]', null, timestampInicio);
+      await globalThis._iniciarTemporizadorAventura('Aventura1', globalThis.estadoPadre, '[TEST]', null, timestampInicio);
       const msg = capturados.find((m) => m.tipo === globalThis.TIPOS_MENSAJE.AVENTURA.INICIADA);
       return { tiempoEstimado: msg?.datos?.tiempoEstimado };
     });
@@ -85,7 +85,7 @@ test.describe('TW — Temporizador de compra: reloj real al reanudar y bloqueo e
   test('TW-2. Modo dev: el temporizador de compra no arranca aunque el modo sea AVENTURA y haya reanudación', async ({ page }) => {
     const capturoMensaje = await page.evaluate(async () => {
       globalThis._devModeActivo = true;
-      globalThis.estado.modo = { actual: 'aventura', anterior: 'casa' };
+      globalThis.estadoPadre.modo = { actual: 'aventura', anterior: 'casa' };
       const capturados = [];
       const iframe = document.getElementById('hijo1-opciones');
       // En producción, hijo1-opciones siempre está registrado en el bus antes de que esta
@@ -98,7 +98,7 @@ test.describe('TW — Temporizador de compra: reloj real al reanudar y bloqueo e
         capturados.push(data);
         return originalPostMessage(data, origin);
       };
-      await globalThis._iniciarTemporizadorAventura('Aventura1', globalThis.estado, '[TEST]', null, Date.now() - 3600000);
+      await globalThis._iniciarTemporizadorAventura('Aventura1', globalThis.estadoPadre, '[TEST]', null, Date.now() - 3600000);
       return capturados.some((m) => m.tipo === globalThis.TIPOS_MENSAJE.AVENTURA.INICIADA);
     });
     expect(capturoMensaje, 'en modo dev no debe enviarse AVENTURA.INICIADA en absoluto').toBe(false);
@@ -107,8 +107,8 @@ test.describe('TW — Temporizador de compra: reloj real al reanudar y bloqueo e
   test('TW-3. Producción sin reanudación (arranque normal): se envía el tiempo máximo completo, sin descontar nada', async ({ page }) => {
     const resultado = await page.evaluate(async () => {
       globalThis._devModeActivo = false;
-      globalThis.estado.modo = { actual: 'aventura', anterior: 'casa' };
-      globalThis.estado.tiempoRestante = null;
+      globalThis.estadoPadre.modo = { actual: 'aventura', anterior: 'casa' };
+      globalThis.estadoPadre.tiempoRestante = null;
       const capturados = [];
       const iframe = document.getElementById('hijo1-opciones');
       // En producción, hijo1-opciones siempre está registrado en el bus antes de que esta
@@ -121,7 +121,7 @@ test.describe('TW — Temporizador de compra: reloj real al reanudar y bloqueo e
         capturados.push(data);
         return originalPostMessage(data, origin);
       };
-      await globalThis._iniciarTemporizadorAventura('Aventura1', globalThis.estado, '[TEST]');
+      await globalThis._iniciarTemporizadorAventura('Aventura1', globalThis.estadoPadre, '[TEST]');
       const msg = capturados.find((m) => m.tipo === globalThis.TIPOS_MENSAJE.AVENTURA.INICIADA);
       return { tiempoEstimado: msg?.datos?.tiempoEstimado };
     });

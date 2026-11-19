@@ -31,9 +31,9 @@ const PARADA = { id: 'Av1-P-1', clave: 'padre-P1', lat: 39.47959, lng: -0.37583,
 
 const avanzarApagado = (page) => page.evaluate(() => document.getElementById('hijo2')?.contentDocument?.getElementById('btn-avanzar')?.disabled ?? null);
 const leerEn = (page, p) => page.evaluate((q) => globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { latitude: q.lat, longitude: q.lng, accuracy: 8 } }), p);
-const elementoActual = (page) => page.evaluate(() => globalThis.estado.elementoActual?.parada_id || globalThis.estado.elementoActual?.tramo_id || null);
+const elementoActual = (page) => page.evaluate(() => globalThis.estadoPadre.elementoActual?.parada_id || globalThis.estadoPadre.elementoActual?.tramo_id || null);
 const fichaDe = (page, clave) => page.evaluate((c) => {
-  const f = globalThis.estado?.pendingCompleciones?.[c];
+  const f = globalThis.estadoPadre?.pendingCompleciones?.[c];
   return f ? { llegada: f.llegada, audio: f.audio, reto: f.reto } : null;
 }, clave);
 
@@ -61,7 +61,7 @@ async function arrancarEnLaParada(page, context) {
     }
   });
   await cargarHijosDelPadre(page);
-  await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+  await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
   await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
   const cambio = await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), PARADA.id);
   expect(cambio?.exito, `${PARADA.id} tiene que activarse`).toBe(true);
@@ -80,7 +80,7 @@ test.describe('KR — Sin reservas ni avances solos', () => {
     await arrancarEnLaParada(page, context);
     // El caso que la reserva cubría: una cola de retos de nadie y ningún elemento actual.
     await page.evaluate(() => {
-      const e = globalThis.estado;
+      const e = globalThis.estadoPadre;
       e.elementoActual = null;
       e.paradaListaParaAvanzar = false;
       e.retoActual = { id: 'R-DE-NADIE', cola: ['R-DE-NADIE'], colaCompletados: new Set() };
@@ -88,7 +88,7 @@ test.describe('KR — Sin reservas ni avances solos', () => {
     await desdeHijo(page, 'hijo4', 'RETO.COMPLETADO', { retoId: 'R-DE-NADIE', correcto: true });
     // VENTANA-OBSERVACION: comprobar que la cola resuelta NO da nada por listo para avanzar
     await page.waitForTimeout(1500);
-    expect(await page.evaluate(() => globalThis.estado.paradaListaParaAvanzar), 'sin elemento no hay nada que completar: nada queda listo para avanzar').toBe(false);
+    expect(await page.evaluate(() => globalThis.estadoPadre.paradaListaParaAvanzar), 'sin elemento no hay nada que completar: nada queda listo para avanzar').toBe(false);
     expect(await avanzarApagado(page), 'y «avanzar» sigue apagado').toBe(true);
   });
 
@@ -107,7 +107,7 @@ test.describe('KR — Sin reservas ni avances solos', () => {
     test.setTimeout(150_000);
     await arrancarEnLaParada(page, context);
     await desdeHijo(page, 'hijo4', 'RETO.COMPLETADO', { retoId: PARADA.reto, correcto: true });
-    await expect.poll(() => page.evaluate((id) => globalThis.estado.paradasCompletadas?.has(id) === true, PARADA.id),
+    await expect.poll(() => page.evaluate((id) => globalThis.estadoPadre.paradasCompletadas?.has(id) === true, PARADA.id),
       { timeout: 15_000, message: 'la parada queda completada' }).toBe(true);
     await expect.poll(() => avanzarApagado(page), { timeout: 15_000, message: 'completada, «avanzar» se enciende' }).toBe(false);
     expect(await elementoActual(page), 'y espera la pulsación: el elemento no cambia solo').toBe(PARADA.id);

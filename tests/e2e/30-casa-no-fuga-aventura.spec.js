@@ -295,17 +295,17 @@ test.describe('CM — padre: defensa en profundidad en los handlers de GPS', () 
 
   test('CM-4. _hdl_NAVEGACION_LLEGADA_DETECTADA en CASA no marca pending.llegada ni completa nada', async ({ page }) => {
     const disponible = await page.waitForFunction(
-      () => globalThis.mensajeria?.tieneControlador?.('NAVEGACION.LLEGADA_DETECTADA') === true && typeof globalThis.estado !== 'undefined',
+      () => globalThis.mensajeria?.tieneControlador?.('NAVEGACION.LLEGADA_DETECTADA') === true && typeof globalThis.estadoPadre !== 'undefined',
       null, { timeout: 15000 }
     ).then(() => true).catch(() => false);
     expect(!disponible, 'sin handler de NAVEGACION.LLEGADA_DETECTADA o sin estado').toBe(false);
 
     const resultado = await page.evaluate(async () => {
-      if (!globalThis.estado) return { ok: false };
-      globalThis.estado.modo = globalThis.estado.modo || {};
-      globalThis.estado.modo.actual = 'casa';
-      globalThis.estado.elementoActual = { parada_id: 'P-1', padreid: 'padre-P-1', tipo: 'parada' };
-      globalThis.estado.pendingCompleciones = {};
+      if (!globalThis.estadoPadre) return { ok: false };
+      globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
+      globalThis.estadoPadre.modo.actual = 'casa';
+      globalThis.estadoPadre.elementoActual = { parada_id: 'P-1', padreid: 'padre-P-1', tipo: 'parada' };
+      globalThis.estadoPadre.pendingCompleciones = {};
 
       await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.LLEGADA_DETECTADA', datos: {
         idPunto: 'P-1', tipoParada: 'parada',
@@ -315,8 +315,8 @@ test.describe('CM — padre: defensa en profundidad en los handlers de GPS', () 
 
       return {
         ok: true,
-        pendingLlegada: globalThis.estado.pendingCompleciones?.['padre-P-1']?.llegada,
-        paradaCompletada: globalThis.estado.paradasCompletadas?.has?.('P-1') || false,
+        pendingLlegada: globalThis.estadoPadre.pendingCompleciones?.['padre-P-1']?.llegada,
+        paradaCompletada: globalThis.estadoPadre.paradasCompletadas?.has?.('P-1') || false,
       };
     });
 
@@ -327,16 +327,16 @@ test.describe('CM — padre: defensa en profundidad en los handlers de GPS', () 
 
   test('CM-5. _hdl_NAVEGACION_USUARIO_FUERA_RANGO en CASA no activa estado.usuarioFueraRango', async ({ page }) => {
     const disponible = await page.waitForFunction(
-      () => typeof globalThis.estado !== 'undefined',
+      () => typeof globalThis.estadoPadre !== 'undefined',
       null, { timeout: 15000 }
     ).then(() => true).catch(() => false);
     expect(!disponible, 'estado global no disponible').toBe(false);
 
     const resultado = await page.evaluate(async () => {
-      if (!globalThis.estado) return { ok: false };
-      globalThis.estado.modo = globalThis.estado.modo || {};
-      globalThis.estado.modo.actual = 'casa';
-      globalThis.estado.usuarioFueraRango = { activo: false };
+      if (!globalThis.estadoPadre) return { ok: false };
+      globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
+      globalThis.estadoPadre.modo.actual = 'casa';
+      globalThis.estadoPadre.usuarioFueraRango = { activo: false };
 
       // Simular la llegada del mensaje real vía postMessage al propio padre (mismo canal
       // que usaría hijo2 si el guard de origen fallara).
@@ -348,7 +348,7 @@ test.describe('CM — padre: defensa en profundidad en los handlers de GPS', () 
       }, globalThis.location.origin);
       await new Promise(r => setTimeout(r, 300));
 
-      return { ok: true, activo: globalThis.estado.usuarioFueraRango?.activo };
+      return { ok: true, activo: globalThis.estadoPadre.usuarioFueraRango?.activo };
     });
 
     expect(!resultado.ok, 'estado global no disponible').toBe(false);

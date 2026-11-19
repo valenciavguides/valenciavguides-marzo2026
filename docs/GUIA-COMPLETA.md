@@ -4959,7 +4959,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-2797292f44da'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-2bb4700b3797'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8140,7 +8140,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `104-audio-respuesta-un-solo-camino.spec.js` | 2 | `AUDIO.REPRODUCIR_REQUEST` se contesta una sola vez, por el acuse (§10.5): hijo3 contesta con el valor de retorno de su handler —el acuse de `enviarMensajeConConfirmacion`, con el que `_enviarAudioRequestConReintento()` sabe que el mensaje llegó— y no manda ningún mensaje de respuesta aparte al padre, ni en la rama de éxito (RR-1) ni en el `catch` por `audioId` ausente (RR-2). |
 | `105-avisos-error-nack-escuchados.spec.js` | 4 | Los avisos de error y NACK que el padre manda al hijo que pidió algo tienen quién los escuche (§10.16): hijo4 registra un handler para `SISTEMA.NACK` (NE-1) y otro para `SISTEMA.ERROR` (NE-2), hijo2 para `SISTEMA.ERROR` (NE-3), y hijo4 no rompe al recibir un `SISTEMA.NACK` real y sigue respondiendo después (NE-4). El padre los manda cuando una petición no puede atenderse: un «pedir reto» sin datos que mostrar, el `catch` de `_hdl_RETO_COMPLETADO` o una activación de GPS rechazada. |
 | `107-diagnosticarhijo4-muerto.spec.js` | 2 | hijo4 solo se carga por el cargador único de hijos del padre (`cargarHijo()`), que registra el iframe en el bus: el padre no publica en `globalThis` ninguna herramienta de diagnóstico que lo cargue por otro camino y lo deje sin registrar (MH-1), y `mostrarHijo4()` solo muestra a hijo4: si no está cargado no le asigna el `src` ni lo registra (MH-2). |
-| `108-app-funciones-mapa-persisted.spec.js` | 3 | `js/app.js` y `js/funciones-mapa.js`, que registran su propio `pagehide` en la ventana del padre, respetan `event.persisted` (§28.3): tras `pagehide(persisted)` y `pageshow(persisted)` siguen existiendo `globalThis.estado` (AJ-1) y `globalThis.funcionesMapa` (AJ-2); un `pagehide` sin `persisted` (cierre real) sigue limpiando los dos (AJ-3, control). Los cuatro navegadores de Playwright no restauran nunca desde la caché de atrás, así que se disparan los dos eventos con `persisted: true`. |
+| `108-funciones-mapa-respeta-persisted.spec.js` | 2 | `js/funciones-mapa.js`, que registra su propio `pagehide` en la ventana del padre, respeta `event.persisted` (§28.3): tras `pagehide(persisted)` y `pageshow(persisted)`, `globalThis.funcionesMapa` sigue existiendo (AJ-1); un `pagehide` sin `persisted` (cierre real) lo sigue borrando (AJ-2, control) |
 | `110-cambio-modo-notificaciones-muertas.spec.js` | 1 | Un `CAMBIO_MODO` real no manda a ningún hijo avisos de inicio ni de fin del cambio por `SISTEMA.NOTIFICACION`: el cambio se anuncia con los mensajes del protocolo de modo (§26.6) (CI-1 y CI-2). |
 | `111-sistema-advertencia-muerto.spec.js` | 1 | `TIPOS_MENSAJE.SISTEMA` no define un tipo de advertencia aparte de `SISTEMA.ERROR` (SA-1): los fallos de un frame viajan por `SISTEMA.ERROR` (§10.16). |
 | `112-identidad-resto-en-los-hijos.spec.js` | 3 | La firma del `CAMBIO_MODO_ENTENDIDO` la pone el bus, no el hijo (§26.8, segunda capa): sin `CONFIG_HIJO.IFRAME_ID`, hijo3 sigue contestando el ENTENDIDO firmado como `hijo3` (RI-1) y hijo4 igual (RI-2); por la vía normal, sin tocar nada, hijo3 contesta el ENTENDIDO firmado como `hijo3` (RI-3, control). Solo hijo3 y hijo4 publican `globalThis.CONFIG_HIJO`, así que son los únicos a los que un test puede quitarle el campo desde fuera. |
@@ -9295,7 +9295,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-2797292f44da';
+const CACHE_VERSION = 'v-2bb4700b3797';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12542,7 +12542,7 @@ if (evento?.persisted === true) {
 ```
 
 - **`codigo-padre.html`** (`_limpiarPagehide`): en un cierre real, quita todos los `<iframe>` del DOM, para el barrido del recordatorio de rescate (`__VV_PENDING_CLEANUP`) y la cuenta atrás de los dos avisos con imagen (`avisoConImagen.pararCuentaAtras`, §31.0), y vacía `__CONTROLADOR_REGISTRADOS`. No detiene el latido: el navegador destruye la página con sus temporizadores.
-- **`js/app.js`** y **`js/funciones-mapa.js`**: cada uno registra su propio `pagehide` en la misma ventana del padre (no en un iframe), con la misma guarda `persisted`. En un cierre real, limpian sus propios globales (`globalThis.estado`, `globalThis.funcionesMapa`); la guarda evita que un viaje a la bfcache los borre igual que un cierre real y deje el mapa destruido al volver atrás.
+- **`js/funciones-mapa.js`**: registra su propio `pagehide` en la misma ventana del padre (no en un iframe), con la misma guarda `persisted`. En un cierre real, borra `globalThis.funcionesMapa` y destruye la instancia del mapa; la guarda evita que un viaje a la bfcache lo haga igual que un cierre real y deje el mapa destruido al volver atrás. `js/app.js` no tiene `pagehide` propio: no publica nada que limpiar.
 
 ### 28.4 Cleanup del padre: por qué no hace falta un barrido periódico
 
@@ -12553,11 +12553,10 @@ El padre no tiene un barrido periódico de controladores. No hace falta: cada do
 | Archivo | `pagehide` propio | Qué limpia |
 |---------|----------|-------------|
 | `codigo-padre.html` | ✓ (`_limpiarPagehide`) | Iframes, el barrido del recordatorio de rescate, la cuenta atrás de los avisos con imagen, `__CONTROLADOR_REGISTRADOS` — con guarda `persisted` |
-| `js/app.js` | ✓ | `globalThis.estado` — con guarda `persisted` |
 | `js/funciones-mapa.js` | ✓ | `globalThis.funcionesMapa` — con guarda `persisted` |
 | `audio-hijo3.html` | ✓ | Nada (solo log) |
 | `js/reciclaje-digital.js` | ✓, solo mientras la red de abandono está armada (§25.13) | No limpia: es uno de los tres disparadores de esa red, que ejecuta la limpieza total y se desarma |
-| `extrainfo-hijo1.html`, `coordenadas-hijo2.html`, `retos-hijo4.html`, `boton-casa-hijo5.html`, `chat-hijo6.html`, `En-busca-del-tesoro.html`, `mapa-completo.html`, `puzzle.html`, `video-intro.html` | — | Nada que limpiar: sin `pagehide` propio |
+| `extrainfo-hijo1.html`, `coordenadas-hijo2.html`, `retos-hijo4.html`, `boton-casa-hijo5.html`, `chat-hijo6.html`, `En-busca-del-tesoro.html`, `mapa-completo.html`, `puzzle.html`, `video-intro.html`, `js/app.js` | — | Nada que limpiar: sin `pagehide` propio |
 
 ---
 
@@ -12718,7 +12717,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-2797292f44da';
+const CACHE_VERSION = 'v-2bb4700b3797';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14655,26 +14654,26 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `toggleRotationMessage` | módulo 1 (L4109) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2956) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L3007) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L13072) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9533) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12090) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10696) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L13054) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12164) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11156) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11801) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12269) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9472) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10580) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10715) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10642) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10604) | módulo 1 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L13062) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9523) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12080) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10686) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L13044) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12154) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11146) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11791) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12259) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9462) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10570) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10705) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10632) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10594) | módulo 1 | función/objeto |
 | `_vv_afterHijoListo` | módulo 2 (L8762) | módulo 1 | función/objeto |
-| `AVENTURA_PARADAS` | módulo 2 (L8900) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8941) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L12015) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9343) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L13088) | módulo 2 | función/objeto |
+| `AVENTURA_PARADAS` | módulo 2 (L8890) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8931) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L12005) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9333) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L13078) | módulo 2 | función/objeto |
 
 </details>
 

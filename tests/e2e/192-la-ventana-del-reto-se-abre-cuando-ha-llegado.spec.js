@@ -57,7 +57,7 @@ test.describe('RT — la ventana del reto se abre cuando el reto ha llegado', ()
       return globalThis.__cargarDatosAventuraDiferidos();
     }), 'la fase 2 de la Aventura1 en español').toBe(true);
     await cargarHijosDelPadre(page);
-    await page.waitForFunction(() => globalThis.estado?.hijosInicializados?.has('hijo4') && globalThis.estado?.hijosInicializados?.has('hijo3'), null, { timeout: 60_000 });
+    await page.waitForFunction(() => globalThis.estadoPadre?.hijosInicializados?.has('hijo4') && globalThis.estadoPadre?.hijosInicializados?.has('hijo3'), null, { timeout: 60_000 });
     await marco(page, 'hijo4').evaluate(() => {
       globalThis.__retosMostrados = [];
       globalThis.addEventListener('message', (e) => { if (e.data?.tipo === 'RETO.MOSTRAR') globalThis.__retosMostrados.push(e.data.datos); });
@@ -66,9 +66,9 @@ test.describe('RT — la ventana del reto se abre cuando el reto ha llegado', ()
     await page.evaluate(({ id, clave, reto }) => {
       globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
       globalThis.estadoPadre.modo.actual = globalThis.MODOS.AVENTURA;
-      globalThis.estado.elementoActual = globalThis.filaPorPunto(id);
-      globalThis.estado.retoActual = { id: reto, cola: [reto], colaCompletados: new Set() };
-      globalThis.estado.pendingCompleciones = { ...(globalThis.estado.pendingCompleciones || {}), [clave]: { audio: true } };
+      globalThis.estadoPadre.elementoActual = globalThis.filaPorPunto(id);
+      globalThis.estadoPadre.retoActual = { id: reto, cola: [reto], colaCompletados: new Set() };
+      globalThis.estadoPadre.pendingCompleciones = { ...(globalThis.estadoPadre.pendingCompleciones || {}), [clave]: { audio: true } };
       return globalThis._sincronizarRetoBtn('[spec 192]');
     }, PARADA);
     await expect.poll(() => botonApagado(page), { timeout: 5_000, message: 'precondición: el botón de retos, encendido' }).toBe(false);

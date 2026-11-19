@@ -559,8 +559,8 @@ test.describe('BSA-H — _hdl_NAVEGACION_CAMBIO_PARADA: arranca el recordatorio 
       globalThis.__vv_llamadasRecordatorio = [];
       globalThis._iniciarRecordatorioAudio = () => globalThis.__vv_llamadasRecordatorio.push('play');
       globalThis._iniciarRecordatorioSaltarAudio = () => globalThis.__vv_llamadasRecordatorio.push('saltar');
-      globalThis.estado.modo = { actual: 'aventura', anterior: 'casa' };
-      globalThis.estado.hijosInicializados = new Set(['hijo2', 'hijo3', 'hijo4']);
+      globalThis.estadoPadre.modo = { actual: 'aventura', anterior: 'casa' };
+      globalThis.estadoPadre.hijosInicializados = new Set(['hijo2', 'hijo3', 'hijo4']);
     });
   });
 

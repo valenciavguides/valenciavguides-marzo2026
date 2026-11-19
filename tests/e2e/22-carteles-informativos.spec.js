@@ -87,10 +87,10 @@ test.describe('CI — Carteles informativos no bloqueantes', () => {
 
   /** Pone los botones como los necesita el caso: «avanzar» encendido por _decidirAvanzar, y el audio con play o con ⏩. */
   const ponerBotones = (page, { avanzar = false, audio = null } = {}) => page.evaluate(({ avanzar, audio }) => {
-    globalThis.estado.modo = globalThis.estado.modo || {};
-    globalThis.estado.modo.actual = 'aventura';
-    globalThis.estado.usuarioFueraRango = { activo: false };
-    globalThis.estado.paradaListaParaAvanzar = avanzar;
+    globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
+    globalThis.estadoPadre.modo.actual = 'aventura';
+    globalThis.estadoPadre.usuarioFueraRango = { activo: false };
+    globalThis.estadoPadre.paradaListaParaAvanzar = avanzar;
     document.getElementById('audio-main-toggle-btn').disabled = audio !== 'play';
     document.getElementById('audio-control-overlay').classList.toggle('mostrar-saltar-audio', audio === 'saltar');
   }, { avanzar, audio });
@@ -214,11 +214,11 @@ test.describe('CI — Carteles informativos no bloqueantes', () => {
       const idxParada = elementos.findIndex(e => e.tipo === 'parada' || e.tipo === 'inicio');
       const idxTramoDespues = elementos.findIndex((e, i) => i > idxParada && e.tipo === 'tramo');
       if (idxParada === -1 || idxTramoDespues === -1) return { ok: false, motivo: 'no hay pareja parada→tramo en los datos de Aventura1' };
-      if (!globalThis.estado) return { ok: false, motivo: 'globalThis.estado no existe' };
-      if (!globalThis.estado.modo) globalThis.estado.modo = {};
-      globalThis.estado.modo.actual = 'aventura'; // marcarParadaCompletada solo dispara carteles fuera de modo CASA
-      globalThis.estado.indiceProgreso = idxParada;
-      globalThis.estado.retoActual = { id: null, cola: [], colaCompletados: new Set() }; // sin retos pendientes
+      if (!globalThis.estadoPadre) return { ok: false, motivo: 'globalThis.estadoPadre no existe' };
+      if (!globalThis.estadoPadre.modo) globalThis.estadoPadre.modo = {};
+      globalThis.estadoPadre.modo.actual = 'aventura'; // marcarParadaCompletada solo dispara carteles fuera de modo CASA
+      globalThis.estadoPadre.indiceProgreso = idxParada;
+      globalThis.estadoPadre.retoActual = { id: null, cola: [], colaCompletados: new Set() }; // sin retos pendientes
       const elParada = elementos[idxParada];
       await globalThis.marcarParadaCompletada({ idPunto: elParada.parada_id || elParada.tramo_id, origen: 'test', causa: 'audio_reto' });
       return { ok: true };

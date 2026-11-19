@@ -48,7 +48,7 @@ test.describe('CI — Avisos cambio_modo_* muertos, retirados', () => {
     await stubCDNResources(page);
     await gotoAndWaitForFase1(page);
     await cargarHijosDelPadre(page);
-    await page.waitForFunction(() => globalThis.estado?.hijosInicializados?.has('hijo2'), null, { timeout: 60_000 });
+    await page.waitForFunction(() => globalThis.estadoPadre?.hijosInicializados?.has('hijo2'), null, { timeout: 60_000 });
   });
 
   async function escucharNotificacionesDeModo(page, nombreFrame) {

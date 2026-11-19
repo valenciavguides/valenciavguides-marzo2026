@@ -136,7 +136,7 @@ test.describe('RC — Un hijo caido se recupera', () => {
       }).catch(() => {});
     });
     await expect
-      .poll(() => page.evaluate(() => globalThis.estado?.tiempoRestante), { timeout: 5_000 })
+      .poll(() => page.evaluate(() => globalThis.estadoPadre?.tiempoRestante), { timeout: 5_000 })
       .toBe(1234);
 
     // Escuchar en hijo1 lo que el padre le manda al restaurar.

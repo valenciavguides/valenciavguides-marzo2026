@@ -59,10 +59,10 @@ async function prepararConPolylineManual(page, modo, id) {
     }
     const elementos = globalThis.DATOS_PADRE?.[globalThis.aventuraSeleccionada]?.[globalThis.idiomaSeleccionado]?.elementosIDpadre;
     const el = elementos?.find(e => e.parada_id === id || e.tramo_id === id || e.padreid === `padre-${id}`);
-    if (globalThis.estado) {
-      if (!globalThis.estado.modo) globalThis.estado.modo = {};
-      globalThis.estado.modo.actual = modo;
-      globalThis.estado.elementoActual = el || null;
+    if (globalThis.estadoPadre) {
+      if (!globalThis.estadoPadre.modo) globalThis.estadoPadre.modo = {};
+      globalThis.estadoPadre.modo.actual = modo;
+      globalThis.estadoPadre.elementoActual = el || null;
     }
     // El usuario ya estuvo en este punto (a 50 m o menos) antes de alejarse: sin eso, «Ha vuelto»
     // no tiene a qué volver y no sale (K-184; la primera llegada sin haber estado la mide el spec

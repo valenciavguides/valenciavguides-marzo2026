@@ -44,7 +44,7 @@ test.describe('CP — El cambio de parada va a quien lo usa: hijo4 no lo recibe'
     await gotoAndWaitForFase1(page);
     await cargarHijosDelPadre(page);
     // El padre solo le mandaba el cambio a hijo4 con hijo4 ya inicializado: sin esperarlo, CP-1 pasaría sin probar nada.
-    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 60_000 });
+    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 60_000 });
     await page.evaluate(() => {
       globalThis.aventuraSeleccionada = 'Aventura1';
       globalThis.idiomaSeleccionado = 'es';

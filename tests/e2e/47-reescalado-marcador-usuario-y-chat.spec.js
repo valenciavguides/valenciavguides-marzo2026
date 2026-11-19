@@ -114,11 +114,11 @@ async function prepararAventura(page) {
     fm.limpiarPorEstado({ modo: 'aventura', paradaActual: parada.id });
     const elementos = globalThis.DATOS_PADRE?.[globalThis.aventuraSeleccionada]?.[globalThis.idiomaSeleccionado]?.elementosIDpadre;
     const el = elementos?.find(e => e.parada_id === parada.id);
-    if (el && globalThis.estado) {
-      if (!globalThis.estado.modo) globalThis.estado.modo = {};
-      globalThis.estado.modo.actual = 'aventura';
-      globalThis.estado.elementoActual = el;
-      globalThis.estado.pendingCompleciones = {};
+    if (el && globalThis.estadoPadre) {
+      if (!globalThis.estadoPadre.modo) globalThis.estadoPadre.modo = {};
+      globalThis.estadoPadre.modo.actual = 'aventura';
+      globalThis.estadoPadre.elementoActual = el;
+      globalThis.estadoPadre.pendingCompleciones = {};
     }
     return !!globalThis.AVENTURA_PARADAS?.find(p => p.id === parada.id);
   }, PARADA);
@@ -317,7 +317,7 @@ test.describe('MU — El marcador de posición propia sigue al zoom', () => {
         if (c?.length) globalThis.AVENTURA_PARADAS = c;
       }
       globalThis.funcionesMapa.sincronizarModoMapa('aventura');
-      globalThis.estado.hijosInicializados = new Set(['hijo2', 'hijo3', 'hijo4']);
+      globalThis.estadoPadre.hijosInicializados = new Set(['hijo2', 'hijo3', 'hijo4']);
       // Sin un hijo3 real que confirme AUDIO.REPRODUCIR_REQUEST, sus reintentos se agotarian
       // de verdad y ensuciarian el test con una alarma ajena a lo que aqui se mide.
       globalThis.enviarMensajeConConfirmacion = () => Promise.resolve({ exito: true });

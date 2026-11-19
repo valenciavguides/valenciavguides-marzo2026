@@ -55,7 +55,7 @@ async function arrancar(page, context) {
   await gotoAndWaitForFase1(page);
 }
 
-const conectado = (page, id) => page.evaluate((i) => !!globalThis.estado?.hijosInicializados?.has?.(i), id);
+const conectado = (page, id) => page.evaluate((i) => !!globalThis.estadoPadre?.hijosInicializados?.has?.(i), id);
 
 test.describe('CM — El modo llega a cada frame por un solo camino', () => {
   for (const ID of FRAMES_CON_MODO) {
@@ -107,7 +107,7 @@ test.describe('CM — El modo llega a cada frame por un solo camino', () => {
     // real que ese aviso senalizaba era esta: los tres ya en hijosInicializados.
     for (const id of criticos) {
       await expect
-        .poll(() => page.evaluate((i) => globalThis.estado?.hijosInicializados?.has(i) === true, id), { timeout: 60_000 })
+        .poll(() => page.evaluate((i) => globalThis.estadoPadre?.hijosInicializados?.has(i) === true, id), { timeout: 60_000 })
         .toBe(true);
     }
 
@@ -117,7 +117,7 @@ test.describe('CM — El modo llega a cada frame por un solo camino', () => {
       expect(modos, `${id} no debe recibir CAMBIO_MODO al arrancar: el modo le llega en el handshake`).toEqual([]);
     }
 
-    const modoPadre = await page.evaluate(() => globalThis.estado?.modo?.actual || 'casa');
+    const modoPadre = await page.evaluate(() => globalThis.estadoPadre?.modo?.actual || 'casa');
     expect(modoPadre).toBe('casa');
     const clase = (id) => page.evaluate((i) => {
       const b = document.getElementById(i)?.contentDocument?.body;

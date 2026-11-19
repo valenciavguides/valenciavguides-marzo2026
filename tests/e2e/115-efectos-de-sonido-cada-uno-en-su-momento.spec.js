@@ -473,7 +473,7 @@ test.describe('TA — codigo-padre.html: el modal de tiempo agotado suena tiempo
   test('TA-2. AVENTURA.TIEMPO_AGOTADO (el temporizador de hijo1): suena tiempo_acabado', async ({ page, context }) => {
     await arrancar(page, context, null);
     await page.waitForFunction(
-      () => typeof globalThis.mostrarModalTiempoAgotado === 'function' && !!globalThis.estado,
+      () => typeof globalThis.mostrarModalTiempoAgotado === 'function' && !!globalThis.estadoPadre,
       null, { timeout: 30_000 },
     );
     expect(await reproducidos(page), 'antes del aviso no suena nada').toEqual([]);

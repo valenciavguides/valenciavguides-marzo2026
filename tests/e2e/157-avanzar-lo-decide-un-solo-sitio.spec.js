@@ -84,9 +84,9 @@ async function desdeHijo(page, hijo, tipo, datos) {
   expect(enviado, `${hijo} tiene que poder mandar ${tipo}`).toBe(true);
 }
 
-const elementoActual = (page) => page.evaluate(() => globalThis.estado.elementoActual?.parada_id || globalThis.estado.elementoActual?.tramo_id || null);
+const elementoActual = (page) => page.evaluate(() => globalThis.estadoPadre.elementoActual?.parada_id || globalThis.estadoPadre.elementoActual?.tramo_id || null);
 const fichaDe = (page, clave) => page.evaluate((c) => {
-  const f = globalThis.estado?.pendingCompleciones?.[c];
+  const f = globalThis.estadoPadre?.pendingCompleciones?.[c];
   return f ? { llegada: f.llegada, audio: f.audio, reto: f.reto } : null;
 }, clave);
 
@@ -113,7 +113,7 @@ async function arrancar(page, context, punto) {
   });
   // Los hijos se cargan con el ayudante común; la espera de abajo nombra los que este spec necesita.
   await cargarHijosDelPadre(page);
-  await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+  await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
   await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
   await vigilarHijo2(page);
 }
@@ -135,7 +135,7 @@ async function completarLaParada(page, parada) {
   await page.evaluate(() => document.getElementById('audio-action-skip').click());
   await expect.poll(async () => (await fichaDe(page, parada.clave))?.audio, { timeout: 10_000, message: `el audio saltado de ${parada.id} consta como terminado` }).toBe(true);
   await desdeHijo(page, 'hijo4', 'RETO.COMPLETADO', { retoId: parada.reto, correcto: true });
-  await expect.poll(() => page.evaluate(() => globalThis.estado.paradaListaParaAvanzar === true), { timeout: 15_000, message: `${parada.id} queda completada y lista para avanzar` }).toBe(true);
+  await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.paradaListaParaAvanzar === true), { timeout: 15_000, message: `${parada.id} queda completada y lista para avanzar` }).toBe(true);
   await esperarAvanzar(page, false, `completada ${parada.id}, «avanzar» está encendido`);
 }
 
@@ -146,7 +146,7 @@ async function salirDeRango(page, context) {
     await leerEn(page, LEJOS_DE_LA_PARADA);
     return avanzarApagado(page);
   }, { timeout: 15_000, intervals: [300], message: 'fuera de rango con la gracia agotada, «avanzar» se apaga' }).toBe(true);
-  await expect.poll(() => page.evaluate(() => globalThis.estado.usuarioFueraRango?.activo === true), { timeout: 10_000, message: 'el padre anota que el usuario está fuera de rango' }).toBe(true);
+  await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.usuarioFueraRango?.activo === true), { timeout: 10_000, message: 'el padre anota que el usuario está fuera de rango' }).toBe(true);
 }
 
 /** Vuelve a la parada y espera a que el botón se vuelva a encender. */
@@ -180,7 +180,7 @@ test.describe('AV — «Avanzar» lo decide un solo sitio del padre', () => {
     // VENTANA-OBSERVACION: con esas lecturas ya en hijo2, «avanzar» no se enciende; el tramo no está completado.
     await page.waitForTimeout(1000);
     expect(await encendidos(page), 'el tramo no está completado: «avanzar» no se enciende por cercanía').toBe(antes);
-    expect(await page.evaluate(() => globalThis.estado.paradaListaParaAvanzar === true), 'y el padre no lo tiene listo para avanzar').toBe(false);
+    expect(await page.evaluate(() => globalThis.estadoPadre.paradaListaParaAvanzar === true), 'y el padre no lo tiene listo para avanzar').toBe(false);
 
     // Control: completado el tramo (llegada y audio terminado), el mismo registro ve encenderse «avanzar».
     const audio = await page.evaluate((id) => globalThis.DATOS_PADRE?.Aventura1?.en?.elementosIDpadre?.find((e) => e.tramo_id === id)?.audio_id ?? null, TRAMO.id);
@@ -247,7 +247,7 @@ test.describe('AV — «Avanzar» lo decide un solo sitio del padre', () => {
       tipo: 'NAVEGACION.GPS.ACTIVAR', destino: 'padre', datos: {}, timeout: 15_000,
     }));
     expect(await elementoActual(page), 'con «avanzar» apagado, la pulsación no avanza').toBe(PARADA.id);
-    expect(await page.evaluate(() => globalThis.estado.paradaListaParaAvanzar === true), 'y la parada sigue lista para cuando se pueda').toBe(true);
+    expect(await page.evaluate(() => globalThis.estadoPadre.paradaListaParaAvanzar === true), 'y la parada sigue lista para cuando se pueda').toBe(true);
 
     // De vuelta en la parada el botón se enciende, y pulsarlo —el botón de verdad— avanza.
     await volverALaParada(page, context);

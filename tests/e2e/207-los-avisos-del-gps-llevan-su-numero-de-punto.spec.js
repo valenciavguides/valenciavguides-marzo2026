@@ -87,9 +87,9 @@ test.describe('GN — Los avisos del GPS y del botón de retos llevan `idPunto`'
       }
     });
     await cargarHijosDelPadre(page);
-    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
-    await expect.poll(() => page.evaluate(() => globalThis.estado.modo?.actual), { timeout: 15_000 }).toBe('aventura');
+    await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.modo?.actual), { timeout: 15_000 }).toBe('aventura');
     await ponerOidos(page);
     // hijo2 toma la parada de este cambio; las lecturas de cada caso se repiten hasta que la mide.
     expect((await activar(page, PARADA.id))?.exito).toBe(true);
@@ -113,7 +113,7 @@ test.describe('GN — Los avisos del GPS y del botón de retos llevan `idPunto`'
     expect(sinNombresViejos(fuera)).toEqual([]);
     expect(distancia?.idPunto).toBe(PARADA.id);
     expect(sinNombresViejos(distancia)).toEqual([]);
-    await expect.poll(() => page.evaluate(() => globalThis.estado.usuarioFueraRango?.activo === true), { timeout: 10_000, message: 'el padre lo apunta' }).toBe(true);
+    await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.usuarioFueraRango?.activo === true), { timeout: 10_000, message: 'el padre lo apunta' }).toBe(true);
   });
 
   test('GN-3. La llegada de los dos sensores lleva idPunto, y el padre la apunta en la ficha', async ({ page }) => {
@@ -125,7 +125,7 @@ test.describe('GN — Los avisos del GPS y del botón de retos llevan `idPunto`'
       expect(d.idPunto, `la llegada de ${quien}`).toBe(PARADA.id);
       expect(sinNombresViejos(d), `la llegada de ${quien}`).toEqual([]);
     }
-    await expect.poll(() => page.evaluate((c) => globalThis.estado.pendingCompleciones?.[c]?.llegada === true, PARADA.clave),
+    await expect.poll(() => page.evaluate((c) => globalThis.estadoPadre.pendingCompleciones?.[c]?.llegada === true, PARADA.clave),
       { timeout: 10_000, message: 'el padre apunta la llegada' }).toBe(true);
   });
 

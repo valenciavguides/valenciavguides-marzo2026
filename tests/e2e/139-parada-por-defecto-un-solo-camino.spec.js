@@ -34,7 +34,7 @@ const espiar = (page) => page.evaluate(() => {
 const cambios = (page) => page.evaluate(() => globalThis.__cambios.slice());
 const vaciar = (page) => page.evaluate(() => { globalThis.__cambios.length = 0; });
 const modo = (page, m) => page.evaluate((x) => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: x } }), m);
-const enModo = (page, m) => expect.poll(() => page.evaluate(() => globalThis.estado?.modo?.actual ?? null), { timeout: 30_000 }).toBe(m);
+const enModo = (page, m) => expect.poll(() => page.evaluate(() => globalThis.estadoPadre?.modo?.actual ?? null), { timeout: 30_000 }).toBe(m);
 
 async function prepararPadre(page) {
   // Antes del goto: el cambio de modo real a AVENTURA arranca el seguimiento GPS, y sin el permiso concedido Firefox no
@@ -51,7 +51,7 @@ async function prepararPadre(page) {
     if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
   });
   await cargarHijosDelPadre(page);
-  await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+  await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
   await espiar(page);
 }
 

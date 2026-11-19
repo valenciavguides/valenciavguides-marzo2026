@@ -27,7 +27,7 @@ async function conElTiempoAgotado(page) {
   await stubCDNResources(page);
   await gotoAndWaitForFase1(page);
   await page.waitForFunction(
-    () => typeof globalThis.mostrarModalTiempoAgotado === 'function' && !!globalThis.estado
+    () => typeof globalThis.mostrarModalTiempoAgotado === 'function' && !!globalThis.estadoPadre
       && !document.body.classList.contains('loading'),
     null, { timeout: 30_000 },
   );

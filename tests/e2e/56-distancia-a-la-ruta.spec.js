@@ -51,7 +51,7 @@ async function prepararAventura(page) {
   await page.evaluate(() => {
     globalThis.estadoPadre = globalThis.estadoPadre || {};
     globalThis.estadoPadre.modo = { actual: 'aventura', anterior: 'casa' };
-    if (typeof globalThis.estado !== 'undefined') globalThis.estado.modo = { actual: 'aventura', anterior: 'casa' };
+    if (typeof globalThis.estadoPadre !== 'undefined') globalThis.estadoPadre.modo = { actual: 'aventura', anterior: 'casa' };
     globalThis.__VV_5KM_BLOCKED = false;
     globalThis.__VV_5KM_SEGUIDAS = 0;
     globalThis.__VV_5KM_LAST_CHECK = null;

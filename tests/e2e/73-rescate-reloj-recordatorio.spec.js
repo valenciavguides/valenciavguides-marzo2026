@@ -47,11 +47,11 @@ async function prepararConFicha(page) {
     const tramo = elementos?.find((e) => e.tipo === 'tramo');
     if (!tramo) return { listo: false };
 
-    if (!globalThis.estado.modo) globalThis.estado.modo = {};
-    globalThis.estado.modo.actual = 'aventura';
-    globalThis.estado.elementoActual = tramo;
+    if (!globalThis.estadoPadre.modo) globalThis.estadoPadre.modo = {};
+    globalThis.estadoPadre.modo.actual = 'aventura';
+    globalThis.estadoPadre.elementoActual = tramo;
     const clave = tramo.padreid;
-    globalThis.estado.pendingCompleciones = {
+    globalThis.estadoPadre.pendingCompleciones = {
       [clave]: { tipo: 'tramo', llegada: false, audio: false, reto: false, timestamp: Date.now() },
     };
     return { listo: true, clave };
@@ -64,7 +64,7 @@ async function prepararConFicha(page) {
  * Devuelve cuántas veces ha salido el cartel en total.
  */
 const correrReloj = (page, clave, minutos) => page.evaluate(({ clave, minutos }) => {
-  const ficha = globalThis.estado.pendingCompleciones[clave];
+  const ficha = globalThis.estadoPadre.pendingCompleciones[clave];
   ficha.timestamp = Date.now() - minutos * 60_000;
   globalThis.__avisos = globalThis.__avisos || 0;
   if (!globalThis.__espiaPuesta) {
@@ -127,7 +127,7 @@ test.describe('RR — El reloj del recordatorio de rescate', () => {
     expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.evaluate((clave) => {
-      globalThis.estado.pendingCompleciones[clave].llegada = true;
+      globalThis.estadoPadre.pendingCompleciones[clave].llegada = true;
     }, prep.clave);
 
     expect(await correrReloj(page, prep.clave, 20), 'con la llegada confirmada, ni un aviso').toBe(0);
@@ -141,7 +141,7 @@ test.describe('RR — El reloj del recordatorio de rescate', () => {
     await page.evaluate(() => {
       const els = globalThis.DATOS_PADRE.Aventura1.es.elementosIDpadre;
       const otro = els.filter((e) => e.tipo === 'tramo')[1];
-      globalThis.estado.elementoActual = otro;
+      globalThis.estadoPadre.elementoActual = otro;
     });
 
     expect(await correrReloj(page, prep.clave, 20), 'la ficha vieja no dispara nada').toBe(0);
@@ -151,7 +151,7 @@ test.describe('RR — El reloj del recordatorio de rescate', () => {
     // Heredado de TTL-5, que sigue valiendo con el mecanismo nuevo.
     const prep = await prepararConFicha(page);
     expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
-    await page.evaluate(() => { globalThis.estado.modo.actual = 'casa'; });
+    await page.evaluate(() => { globalThis.estadoPadre.modo.actual = 'casa'; });
 
     expect(await correrReloj(page, prep.clave, 20), 'en CASA no hay recorrido que recordar').toBe(0);
   });
@@ -187,14 +187,14 @@ test.describe('RR — El reloj del recordatorio de rescate', () => {
       const tramo = els?.find((e) => e.tipo === 'tramo');
       if (!tramo) return { listo: false };
 
-      if (!globalThis.estado.modo) globalThis.estado.modo = {};
-      globalThis.estado.modo.actual = 'aventura';
-      globalThis.estado.pendingCompleciones = {};
+      if (!globalThis.estadoPadre.modo) globalThis.estadoPadre.modo = {};
+      globalThis.estadoPadre.modo.actual = 'aventura';
+      globalThis.estadoPadre.pendingCompleciones = {};
 
       // El camino real por el que un elemento pasa a ser el actual. Nada de eventos.
       await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: tramo.tramo_id } });
 
-      const ficha = globalThis.estado.pendingCompleciones[tramo.padreid];
+      const ficha = globalThis.estadoPadre.pendingCompleciones[tramo.padreid];
       return { listo: true, existe: !!ficha, conReloj: typeof ficha?.timestamp === 'number' };
     });
     expect(!r.listo, 'Precondición no disponible').toBe(false);

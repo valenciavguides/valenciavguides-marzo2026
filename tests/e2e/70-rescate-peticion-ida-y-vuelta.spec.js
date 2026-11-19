@@ -40,11 +40,11 @@ async function prepararAventura(page) {
     const inicio = elementos?.find((e) => e.tipo === 'inicio');
     if (!tramo || !inicio) return { listo: false };
 
-    if (!globalThis.estado.modo) globalThis.estado.modo = {};
-    globalThis.estado.modo.actual = 'aventura';
-    globalThis.estado.elementoActual = tramo;
-    globalThis.estado.pendingCompleciones = {};
-    globalThis.estado.tramoSkipsUsados = 0;
+    if (!globalThis.estadoPadre.modo) globalThis.estadoPadre.modo = {};
+    globalThis.estadoPadre.modo.actual = 'aventura';
+    globalThis.estadoPadre.elementoActual = tramo;
+    globalThis.estadoPadre.pendingCompleciones = {};
+    globalThis.estadoPadre.tramoSkipsUsados = 0;
     return { listo: true, tramo: tramo.nombre, claveTramo: tramo.padreid };
   });
 }
@@ -74,7 +74,7 @@ test.describe('RP — Petición de rescate: ida y vuelta', () => {
 
   test('RP-2. Fuera de AVENTURA no se puede, y lo dice con un motivo', async ({ page }) => {
     await prepararAventura(page);
-    await page.evaluate(() => { globalThis.estado.modo.actual = 'casa'; });
+    await page.evaluate(() => { globalThis.estadoPadre.modo.actual = 'casa'; });
 
     const r = await consultar(page);
     expect(r.puede, 'en CASA no hay rescate que valga').toBe(false);
@@ -87,7 +87,7 @@ test.describe('RP — Petición de rescate: ida y vuelta', () => {
     await prepararAventura(page);
     await page.evaluate(() => {
       const els = globalThis.DATOS_PADRE.Aventura1.es.elementosIDpadre;
-      globalThis.estado.elementoActual = els.find((e) => e.tipo === 'inicio');
+      globalThis.estadoPadre.elementoActual = els.find((e) => e.tipo === 'inicio');
     });
 
     const r = await consultar(page);
@@ -97,7 +97,7 @@ test.describe('RP — Petición de rescate: ida y vuelta', () => {
 
   test('RP-4. Con los rescates agotados dice que no, y por qué', async ({ page }) => {
     await prepararAventura(page);
-    await page.evaluate(() => { globalThis.estado.tramoSkipsUsados = 12; });
+    await page.evaluate(() => { globalThis.estadoPadre.tramoSkipsUsados = 12; });
 
     const r = await consultar(page);
     expect(r.puede).toBe(false);
@@ -109,7 +109,7 @@ test.describe('RP — Petición de rescate: ida y vuelta', () => {
     const prep = await prepararAventura(page);
     expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await page.evaluate((clave) => {
-      globalThis.estado.pendingCompleciones[clave] = { tipo: 'tramo', llegada: true, audio: false };
+      globalThis.estadoPadre.pendingCompleciones[clave] = { tipo: 'tramo', llegada: true, audio: false };
     }, prep.claveTramo);
 
     const r = await consultar(page);

@@ -42,16 +42,16 @@ const avanzarApagado = (page) => page.evaluate(() => document.getElementById('hi
 const esperarAvanzar = (page, apagado, mensaje) =>
   expect.poll(() => avanzarApagado(page), { timeout: 15_000, message: mensaje }).toBe(apagado);
 const leerEn = (page, p) => page.evaluate((q) => globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { latitude: q.lat, longitude: q.lng, accuracy: 8 } }), p);
-const elementoActual = (page) => page.evaluate(() => globalThis.estado.elementoActual?.parada_id || globalThis.estado.elementoActual?.tramo_id || null);
+const elementoActual = (page) => page.evaluate(() => globalThis.estadoPadre.elementoActual?.parada_id || globalThis.estadoPadre.elementoActual?.tramo_id || null);
 const fichaDe = (page, clave) => page.evaluate((c) => {
-  const f = globalThis.estado?.pendingCompleciones?.[c];
+  const f = globalThis.estadoPadre?.pendingCompleciones?.[c];
   return f ? { llegada: f.llegada, audio: f.audio, reto: f.reto } : null;
 }, clave);
 const cobroYRegistro = (page) => page.evaluate(() => {
   const guardado = JSON.parse(localStorage.getItem('vv_progreso') || 'null');
   return {
-    usadas: globalThis.estado.tramoSkipsUsados,
-    registro: globalThis.estado.rescateEnCurso?.elementoId ?? null,
+    usadas: globalThis.estadoPadre.tramoSkipsUsados,
+    registro: globalThis.estadoPadre.rescateEnCurso?.elementoId ?? null,
     usadasGuardadas: guardado?.tramoSkipsUsados ?? null,
     registroGuardado: guardado?.rescateEnCurso?.elementoId ?? null,
   };
@@ -81,7 +81,7 @@ async function arrancar(page, context, punto) {
     }
   });
   await cargarHijosDelPadre(page);
-  await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4', 'hijo6-chat'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+  await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4', 'hijo6-chat'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
   await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
 }
 
@@ -98,7 +98,7 @@ async function quedarseFueraDeRango(page, context) {
   await context.setGeolocation({ latitude: LEJOS.lat, longitude: LEJOS.lng });
   await expect.poll(async () => {
     await leerEn(page, LEJOS);
-    return page.evaluate(() => globalThis.estado.usuarioFueraRango?.activo === true);
+    return page.evaluate(() => globalThis.estadoPadre.usuarioFueraRango?.activo === true);
   }, { timeout: 15_000, intervals: [300], message: 'a 330 m (sin gracia), el padre anota que el usuario está fuera de rango' }).toBe(true);
 }
 
@@ -128,7 +128,7 @@ async function pedirElRescate(page) {
   await page.evaluate(() => document.querySelector('#decision-rescate button[data-clave="si"]').click());
   await page.waitForFunction(esSegundaPantalla, null, { timeout: 15_000 });
   await page.evaluate(() => document.querySelector('#decision-rescate button[data-clave="si"]').click());
-  await expect.poll(() => page.evaluate((id) => globalThis.estado.paradasCompletadas?.has(id) === true, PARADA.id),
+  await expect.poll(() => page.evaluate((id) => globalThis.estadoPadre.paradasCompletadas?.has(id) === true, PARADA.id),
     { timeout: 15_000, message: 'el rescate deja la parada completada' }).toBe(true);
 }
 
@@ -231,7 +231,7 @@ test.describe('RZ — El rescate deja seguir', () => {
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#btn-continuar-aventura', { timeout: 60_000 });
     await page.evaluate(() => document.getElementById('btn-continuar-aventura').click());
-    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
     await expect.poll(() => elementoActual(page), { timeout: 60_000, message: 'la reanudación restaura la parada rescatada' }).toBe(PARADA.id);
 
     // Sigue a 330 m (el GPS emulado no se ha movido): fuera de rango otra vez, y el registro restaurado deja seguir.

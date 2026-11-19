@@ -114,11 +114,11 @@ async function prepararEscenario(page) {
     }
     const elementos = globalThis.DATOS_PADRE?.[globalThis.aventuraSeleccionada]?.[globalThis.idiomaSeleccionado]?.elementosIDpadre;
     const el = elementos?.find(e => e.parada_id === parada.id);
-    if (el && globalThis.estado) {
-      if (!globalThis.estado.modo) globalThis.estado.modo = {};
-      globalThis.estado.modo.actual = 'aventura';
-      globalThis.estado.elementoActual = el;
-      globalThis.estado.pendingCompleciones = {};
+    if (el && globalThis.estadoPadre) {
+      if (!globalThis.estadoPadre.modo) globalThis.estadoPadre.modo = {};
+      globalThis.estadoPadre.modo.actual = 'aventura';
+      globalThis.estadoPadre.elementoActual = el;
+      globalThis.estadoPadre.pendingCompleciones = {};
     }
     return {
       tieneFunciones: !!fm?.procesarPosicionGPSParaAventura,
@@ -129,7 +129,7 @@ async function prepararEscenario(page) {
 }
 
 async function leerPendingLlegada(page, padreid) {
-  return page.evaluate((padreid) => globalThis.estado?.pendingCompleciones?.[padreid]?.llegada, padreid);
+  return page.evaluate((padreid) => globalThis.estadoPadre?.pendingCompleciones?.[padreid]?.llegada, padreid);
 }
 
 async function enviarLectura(page, coords) {

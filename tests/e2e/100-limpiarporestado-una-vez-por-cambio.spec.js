@@ -60,13 +60,13 @@ test.describe('LU — limpiarPorEstado una sola vez por cambio de modo real', ()
     await stubCDNResources(page);
     await gotoAndWaitForFase1(page);
     await page.waitForFunction(
-      () => typeof globalThis._activarModoRest === 'function' && !!globalThis.estado,
+      () => typeof globalThis._activarModoRest === 'function' && !!globalThis.estadoPadre,
       null, { timeout: 15000 },
     );
     await page.evaluate(() => {
       globalThis.aventuraSeleccionada = 'Aventura1';
       globalThis.idiomaSeleccionado = 'es';
-      globalThis.estado.hijosInicializados = new Set();
+      globalThis.estadoPadre.hijosInicializados = new Set();
       globalThis.enviarMensajeConConfirmacion = () => Promise.resolve({ exito: true });
     });
   });
@@ -85,7 +85,7 @@ test.describe('LU — limpiarPorEstado una sola vez por cambio de modo real', ()
 
   test('LU-3. Control: una resincronización (mismo modo) no dispara ningún reset completo', async ({ page }) => {
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
-    await expect.poll(() => page.evaluate(() => globalThis.estado?.modo?.actual), { timeout: 5_000 }).toBe('aventura');
+    await expect.poll(() => page.evaluate(() => globalThis.estadoPadre?.modo?.actual), { timeout: 5_000 }).toBe('aventura');
     const veces = await contarLimpiezas(page, () => page.evaluate(() =>
       globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } })));
     expect(veces, 'una resincronización (mismo modo) toma la rama resetCompleto:false, sin este log').toBe(0);

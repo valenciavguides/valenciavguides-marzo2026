@@ -31,9 +31,9 @@ test.describe('TR — estado.tiempoRestante no sobrevive a "elegir otra aventura
 
   test('TR-1. "Elegir otra aventura" desde mostrarDialogoVueltaRapida no deja el tiempo restante de la abandonada', async ({ page }) => {
     // gotoAndWaitForFase1 solo garantiza que Script 1 (mensajería) terminó — Script 2, donde
-    // vive el getter globalThis.estado, puede tardar un poco más en ejecutarse.
+    // vive el getter globalThis.estadoPadre, puede tardar un poco más en ejecutarse.
     const estadoListo = () => page.waitForFunction(
-      () => typeof globalThis._mostrarDialogoVueltaRapida === 'function' && typeof globalThis.estado === 'object' && globalThis.estado !== null,
+      () => typeof globalThis._mostrarDialogoVueltaRapida === 'function' && typeof globalThis.estadoPadre === 'object' && globalThis.estadoPadre !== null,
       null,
       { timeout: 15_000 }
     );
@@ -42,12 +42,12 @@ test.describe('TR — estado.tiempoRestante no sobrevive a "elegir otra aventura
     // Simula una aventura que llevaba un buen rato corriendo: le quedaban ~57h de una
     // estimada en 60h (igual que dejaría un tick real de AVENTURA.TIEMPO_ACTUALIZADO).
     await page.evaluate(() => {
-      globalThis.estado.tiempoRestante = 205200;
+      globalThis.estadoPadre.tiempoRestante = 205200;
       // No se espera esta promesa aquí — solo resuelve cuando se pulsa un botón del diálogo.
       globalThis.__testDialogoPromise = globalThis._mostrarDialogoVueltaRapida('es');
     });
     // Control: el valor está puesto de verdad antes de pulsar; si no, el `null` de después no diría nada.
-    expect(await page.evaluate(() => globalThis.estado.tiempoRestante)).toBe(205200);
+    expect(await page.evaluate(() => globalThis.estadoPadre.tiempoRestante)).toBe(205200);
 
     await page.waitForSelector('#btn-vuelta-elegir-otra', { state: 'attached', timeout: 5000 });
     const recarga = page.waitForEvent('load', { timeout: 30_000 });
@@ -58,7 +58,7 @@ test.describe('TR — estado.tiempoRestante no sobrevive a "elegir otra aventura
     await estadoListo();
 
     // En la página recién cargada el campo no tiene valor; lo que el temporizador mira es si es un número.
-    const tipo = await page.evaluate(() => typeof globalThis.estado.tiempoRestante);
+    const tipo = await page.evaluate(() => typeof globalThis.estadoPadre.tiempoRestante);
     expect(tipo, 'tras "elegir otra aventura" no puede quedar un tiempo restante — si no, la siguiente aventura heredaría el de esta').not.toBe('number');
   });
 });

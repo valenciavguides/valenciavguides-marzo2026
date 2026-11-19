@@ -64,14 +64,14 @@ test.describe('RM — RETO.MOSTRAR, un solo constructor', () => {
     test.setTimeout(90_000);
     await prepararPadreConAventura(page);
     await cargarHijosDelPadre(page);
-    await page.waitForFunction(() => globalThis.estado?.hijosInicializados?.has('hijo4'), null, { timeout: 60_000 });
+    await page.waitForFunction(() => globalThis.estadoPadre?.hijosInicializados?.has('hijo4'), null, { timeout: 60_000 });
     // Cola sintetica de dos retos: hoy ninguna parada real tiene mas de uno (ver
     // project_varios_retos_por_parada.md), asi que se fabrica el escenario a mano,
     // igual que otros specs de esta sesion sintetizan paradas de borde.
     await page.evaluate(() => {
       globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
       globalThis.estadoPadre.modo.actual = globalThis.MODOS.AVENTURA;
-      globalThis.estado.retoActual = {
+      globalThis.estadoPadre.retoActual = {
         id: 'reto-A',
         cola: ['reto-A', 'reto-B'], colaCompletados: new Set(),
       };

@@ -148,7 +148,7 @@ test.describe('FV — la foto, el vídeo y el texto que no llegan', () => {
     // El elemento activo es la parada con su foto y su texto; se pide la ventana de la imagen como la pide hijo2.
     await page.evaluate(() => {
       const fila = globalThis.DATOS_PADRE?.Aventura1?.es?.elementosIDpadre?.find((e) => e.parada_id === 'Av1-P-1');
-      globalThis.estado.elementoActual = fila;
+      globalThis.estadoPadre.elementoActual = fila;
     });
     const pedirLaVentana = () => page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'UI.ACCION_USUARIO', datos: { accion: 'mostrar-imagen' } }));
     const pedida = pedirLaVentana();

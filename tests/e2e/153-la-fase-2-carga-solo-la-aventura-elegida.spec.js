@@ -73,7 +73,7 @@ test.describe('F2 — la fase 2 carga solo la aventura elegida', () => {
       test.setTimeout(90_000);
       expect((await cargarFase2(page, 'Aventura1', 'es')).ok).toBe(true);
       await cargarHijosDelPadre(page);
-      await page.waitForFunction(() => globalThis.estado?.hijosInicializados?.has('hijo4'), null, { timeout: 60_000 });
+      await page.waitForFunction(() => globalThis.estadoPadre?.hijosInicializados?.has('hijo4'), null, { timeout: 60_000 });
       const hijo4 = page.frames().find((f) => f.name() === 'hijo4');
       await hijo4.evaluate(() => {
         globalThis.__retosMostrados = [];
@@ -82,8 +82,8 @@ test.describe('F2 — la fase 2 carga solo la aventura elegida', () => {
       await page.evaluate(() => {
         globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
         globalThis.estadoPadre.modo.actual = globalThis.MODOS.AVENTURA;
-        globalThis.estado.elementoActual = globalThis.filaPorPunto('Av1-P-6');
-        globalThis.estado.retoActual = { id: 'PZ-01', cola: ['PZ-01'], colaCompletados: new Set() };
+        globalThis.estadoPadre.elementoActual = globalThis.filaPorPunto('Av1-P-6');
+        globalThis.estadoPadre.retoActual = { id: 'PZ-01', cola: ['PZ-01'], colaCompletados: new Set() };
       });
       await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: globalThis.TIPOS_MENSAJE.RETO.SOLICITAR_RETO, datos: {} }));
       const imagen = () => hijo4.evaluate(() => globalThis.__retosMostrados.find((d) => d.retoId === 'PZ-01')?.retosArray?.[0]?.imagenPuzzle ?? null);

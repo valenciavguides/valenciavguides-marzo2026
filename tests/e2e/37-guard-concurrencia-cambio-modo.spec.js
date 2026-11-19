@@ -52,8 +52,8 @@ test.describe('GC — Cambios de modo solapados', () => {
       return {
         r1: { exito: r1?.exito, error: r1?.error },
         r2: { exito: r2?.exito, error: r2?.error },
-        modoFinal: globalThis.estado?.modo?.actual,
-        guardTrasAmbas: globalThis.estado?.sistema?.cambiandoModo,
+        modoFinal: globalThis.estadoPadre?.modo?.actual,
+        guardTrasAmbas: globalThis.estadoPadre?.sistema?.cambiandoModo,
       };
     });
 

@@ -59,13 +59,13 @@ async function prepararConElementoActual(page) {
     const viejo = conAudio[3];
     if (!actual || !viejo || actual.audio_id === viejo.audio_id) return { listo: false };
 
-    if (!globalThis.estado.modo) globalThis.estado.modo = {};
-    globalThis.estado.modo.actual = 'aventura';
-    globalThis.estado.elementoActual = actual;
-    globalThis.estado.indiceProgreso = elementos.indexOf(actual);
-    globalThis.estado.pendingCompleciones = {};
-    globalThis.estado.paradasCompletadas = new Map();
-    globalThis.estado.audioActual = { id: actual.audio_id, estado: 'reproduciendo' };
+    if (!globalThis.estadoPadre.modo) globalThis.estadoPadre.modo = {};
+    globalThis.estadoPadre.modo.actual = 'aventura';
+    globalThis.estadoPadre.elementoActual = actual;
+    globalThis.estadoPadre.indiceProgreso = elementos.indexOf(actual);
+    globalThis.estadoPadre.pendingCompleciones = {};
+    globalThis.estadoPadre.paradasCompletadas = new Map();
+    globalThis.estadoPadre.audioActual = { id: actual.audio_id, estado: 'reproduciendo' };
 
     return {
       listo: true,
@@ -88,7 +88,7 @@ async function enviarFinDeAudio(page, audioId) {
   await page.waitForTimeout(300);
 }
 
-const fichas = (page) => page.evaluate(() => Object.keys(globalThis.estado?.pendingCompleciones || {}));
+const fichas = (page) => page.evaluate(() => Object.keys(globalThis.estadoPadre?.pendingCompleciones || {}));
 
 test.describe('FA — El fin de audio solo toca la ficha de su propio elemento activo', () => {
   test.beforeEach(async ({ page }) => {
@@ -96,11 +96,11 @@ test.describe('FA — El fin de audio solo toca la ficha de su propio elemento a
     await injectInitSpy(page);
     await stubCDNResources(page);
     await gotoAndWaitForFase1(page);
-    // Esperar a que el padre publique su estado. Sin esto el test toca `globalThis.estado`
+    // Esperar a que el padre publique su estado. Sin esto el test toca `globalThis.estadoPadre`
     // antes de que exista y revienta con "Cannot read properties of undefined", de forma
     // intermitente: fallaba en chromium y pixel5 y pasaba en firefox y iphone12, que es la
     // firma de una carrera, no de un defecto del codigo.
-    await page.waitForFunction(() => !!globalThis.estado, null, { timeout: 15_000 });
+    await page.waitForFunction(() => !!globalThis.estadoPadre, null, { timeout: 15_000 });
   });
 
   test('FA-1. El fin del audio de un elemento que ya no es el actual NO crea su ficha', async ({ page }) => {
@@ -128,7 +128,7 @@ test.describe('FA — El fin de audio solo toca la ficha de su propio elemento a
     await enviarFinDeAudio(page, prep.audioActual);
 
     const marcado = await page.evaluate((clave) => {
-      const p = globalThis.estado?.pendingCompleciones?.[clave];
+      const p = globalThis.estadoPadre?.pendingCompleciones?.[clave];
       return { existe: !!p, audio: p?.audio === true };
     }, prep.claveActual);
 

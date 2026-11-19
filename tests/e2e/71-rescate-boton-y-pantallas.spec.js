@@ -48,11 +48,11 @@ async function prepararAventura(page, { tipo = 'tramo', gastados = 0 } = {}) {
     const elemento = elementos?.find((e) => e.tipo === tipo);
     if (!elemento) return { listo: false, tipo };
 
-    if (!globalThis.estado.modo) globalThis.estado.modo = {};
-    globalThis.estado.modo.actual = 'aventura';
-    globalThis.estado.elementoActual = elemento;
-    globalThis.estado.pendingCompleciones = {};
-    globalThis.estado.tramoSkipsUsados = gastados;
+    if (!globalThis.estadoPadre.modo) globalThis.estadoPadre.modo = {};
+    globalThis.estadoPadre.modo.actual = 'aventura';
+    globalThis.estadoPadre.elementoActual = elemento;
+    globalThis.estadoPadre.pendingCompleciones = {};
+    globalThis.estadoPadre.tramoSkipsUsados = gastados;
     return { listo: true, nombre: elemento.nombre };
   }, { tipo, gastados });
 }

@@ -44,14 +44,14 @@ async function prepararAventura(page) {
     const tramo = elementos?.find((e) => e.tipo === 'tramo');
     if (!tramo) return { listo: false };
 
-    if (!globalThis.estado.modo) globalThis.estado.modo = {};
-    globalThis.estado.modo.actual = 'aventura';
-    globalThis.estado.elementoActual = tramo;
-    globalThis.estado.indiceProgreso = elementos.indexOf(tramo);
-    globalThis.estado.pendingCompleciones = {};
-    globalThis.estado.paradasCompletadas = new Map();
-    globalThis.estado.tramoSkipsUsados = 0;
-    globalThis.estado.rescateEnCurso = null;
+    if (!globalThis.estadoPadre.modo) globalThis.estadoPadre.modo = {};
+    globalThis.estadoPadre.modo.actual = 'aventura';
+    globalThis.estadoPadre.elementoActual = tramo;
+    globalThis.estadoPadre.indiceProgreso = elementos.indexOf(tramo);
+    globalThis.estadoPadre.pendingCompleciones = {};
+    globalThis.estadoPadre.paradasCompletadas = new Map();
+    globalThis.estadoPadre.tramoSkipsUsados = 0;
+    globalThis.estadoPadre.rescateEnCurso = null;
     return {
       listo: true,
       nombre: tramo.nombre,
@@ -115,9 +115,9 @@ async function recorrerFlujo(page, { primera = 'si', segunda = 'si', entreConfir
 
 /** Lo que hay que mirar después: qué se completó, qué se cobró y qué registro del rescate quedó. */
 const leerEstado = (page, idLimpio) => page.evaluate((id) => ({
-  completado: !!globalThis.estado.paradasCompletadas?.has(id),
-  usadas: globalThis.estado.tramoSkipsUsados,
-  registro: globalThis.estado.rescateEnCurso?.elementoId ?? null,
+  completado: !!globalThis.estadoPadre.paradasCompletadas?.has(id),
+  usadas: globalThis.estadoPadre.tramoSkipsUsados,
+  registro: globalThis.estadoPadre.rescateEnCurso?.elementoId ?? null,
   pantalla: document.getElementById('decision-rescate')?.innerText ?? null,
 }), idLimpio);
 
@@ -188,7 +188,7 @@ test.describe('CR — La concesión del rescate', () => {
       entreConfirmaciones: () => {
         const els = globalThis.DATOS_PADRE.Aventura1.es.elementosIDpadre;
         const otro = els.filter((e) => e.tipo === 'tramo')[1];
-        globalThis.estado.elementoActual = otro;
+        globalThis.estadoPadre.elementoActual = otro;
       },
     });
     const r = await leerEstado(page, prep.idLimpio);

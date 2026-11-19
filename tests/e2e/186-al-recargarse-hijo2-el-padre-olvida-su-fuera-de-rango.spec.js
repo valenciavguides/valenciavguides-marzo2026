@@ -32,7 +32,7 @@ const FRANJAS = ['foto-perdido-overlay', 'foto-lejos-overlay', 'foto-desviado-ov
 /** Un punto a `metros` al norte de la parada: a lo largo de un meridiano, la distancia es exacta. */
 const alNorte = (metros) => ({ lat: PARADA.lat + (metros / R) * (180 / Math.PI), lng: PARADA.lng });
 const lectura = (page, p) => page.evaluate((x) => globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { latitude: x.lat, longitude: x.lng, accuracy: 5 } }), p);
-const fueraSegunElPadre = (page) => page.evaluate(() => globalThis.estado?.usuarioFueraRango?.activo === true);
+const fueraSegunElPadre = (page) => page.evaluate(() => globalThis.estadoPadre?.usuarioFueraRango?.activo === true);
 const pantallasDeFranja = (page) => page.evaluate((ids) => ids.filter((id) => document.getElementById(id)?.classList.contains('show')), FRANJAS);
 /** Lo que el hijo2 del documento actual ha recibido del padre (lo apunta el oído de `beforeEach`). */
 const recibidoPorHijo2 = (page) => page.evaluate(() => document.getElementById('hijo2')?.contentWindow?.__recibido || []);
@@ -81,9 +81,9 @@ test.describe('RH — Al recargarse hijo2, el padre olvida su fuera de rango', (
       if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
     });
     await cargarHijosDelPadre(page);
-    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
-    await expect.poll(() => page.evaluate(() => globalThis.estado.modo?.actual), { timeout: 15_000 }).toBe('aventura');
+    await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.modo?.actual), { timeout: 15_000 }).toBe('aventura');
     expect((await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), PARADA.id))?.exito).toBe(true);
     await page.evaluate(() => {
       globalThis.__avisosDeRango = [];

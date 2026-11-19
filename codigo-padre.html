@@ -8835,19 +8835,9 @@ await _comprobarReanudacionAventura(logPrefix);
         // ============================================================
         // CONFIG_PADRE, estado, y registrarEvento están definidos en Script 1
         // Crear referencias con nombres diferentes para evitar conflicto del linter
-        // Aliases adicionales para mantener compatibilidad con código que usa nombres cortos
-        // CRITICAL FIX: Use getter to always reference current globalThis.estadoPadre with validation
-        Object.defineProperty(globalThis, 'estado', {
-            get() {
-                if (!globalThis.estadoPadre) {
-                    // Script 2 se ejecuta antes que Script 1, retornar objeto vacío temporal
-                    return {};
-                }
-                return globalThis.estadoPadre;
-            },
-            configurable: true
-        });
-        const estado = globalThis.estado; // Alias local that uses the getter
+        // El estado del padre lo crea Script 1, como globalThis.estadoPadre (un solo nombre): la espera de arriba lo
+        // ha esperado, y si no ha llegado lo ha dicho con un error.
+        const estado = globalThis.estadoPadre;
         let logger = loggerScript2;
 
         // ============================================================

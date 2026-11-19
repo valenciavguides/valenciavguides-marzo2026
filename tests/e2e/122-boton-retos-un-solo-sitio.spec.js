@@ -95,7 +95,7 @@ const terminarDeEscucharElAudio = (page) =>
 const saltarElAudio = (page) => page.evaluate(() => document.getElementById('audio-action-skip').click());
 
 const fichaDeLaParada = (page) => page.evaluate((clave) => {
-  const f = globalThis.estado?.pendingCompleciones?.[clave];
+  const f = globalThis.estadoPadre?.pendingCompleciones?.[clave];
   return f ? { audio: f.audio, reto: f.reto } : null;
 }, PARADA.clave);
 
@@ -109,7 +109,7 @@ async function prepararParada(page) {
   // Los hijos se cargan con el ayudante común; la espera de abajo nombra los que este spec necesita.
   await cargarHijosDelPadre(page);
   await page.waitForFunction(
-    () => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estado?.hijosInicializados?.has(h)),
+    () => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)),
     null, { timeout: 60_000 },
   );
 
@@ -217,13 +217,13 @@ test.describe('BR — El botón de retos de hijo3 sale de un solo sitio', () => 
     await abrirElReto(page);
     await esperarBoton(page, true, 'con el reto abierto, el botón se apaga');
 
-    await page.evaluate(() => { globalThis.__e2e_retoActual = globalThis.estado.retoActual; });
+    await page.evaluate(() => { globalThis.__e2e_retoActual = globalThis.estadoPadre.retoActual; });
     const habia = (await recibidoEnHijo3(page)).length;
     await volverDentroDeRango(page);
     const aviso = await esperarAvisoNuevo(page, habia, 'el padre contesta a la vuelta dentro de rango');
 
     expect(aviso, 'el reto sigue abierto: apagado, y por eso').toMatchObject({ tipo: 'CONTROL.DESHABILITAR', razon: 'reto_solicitado' });
-    const elMismo = await page.evaluate(() => globalThis.estado.retoActual === globalThis.__e2e_retoActual);
+    const elMismo = await page.evaluate(() => globalThis.estadoPadre.retoActual === globalThis.__e2e_retoActual);
     expect(elMismo, 'el estado del reto es el mismo objeto: no se rehace con el elemento a medias').toBe(true);
 
     await cerrarElReto(page);
@@ -258,7 +258,7 @@ test.describe('BR — El botón de retos de hijo3 sale de un solo sitio', () => 
     // antes de contar, o al cerrar el reto se tomaría por el aviso del cierre.
     const antesDeSalir = (await recibidoEnHijo3(page)).length;
     await salirDeRangoConLaGraciaAgotada(page);
-    await expect.poll(() => page.evaluate(() => globalThis.estado.usuarioFueraRango?.activo), { timeout: 10_000, message: 'el padre anota que el usuario está fuera de rango' }).toBe(true);
+    await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.usuarioFueraRango?.activo), { timeout: 10_000, message: 'el padre anota que el usuario está fuera de rango' }).toBe(true);
     const alSalir = await esperarAvisoNuevo(page, antesDeSalir, 'al salir de rango el padre le dice a hijo3 cómo queda su botón');
     expect(alSalir, 'con el reto abierto, lo que manda es el reto').toMatchObject({ tipo: 'CONTROL.DESHABILITAR', razon: 'reto_solicitado' });
 
@@ -275,7 +275,7 @@ test.describe('BR — El botón de retos de hijo3 sale de un solo sitio', () => 
   test('BR-9. Reactivar el mismo elemento con el audio terminado no lo apaga ni rehace el estado del reto', async ({ page }) => {
     await saltarElAudio(page);
     await esperarBoton(page, false, 'precondición: el botón está encendido');
-    await page.evaluate(() => { globalThis.__e2e_retoActual = globalThis.estado.retoActual; });
+    await page.evaluate(() => { globalThis.__e2e_retoActual = globalThis.estadoPadre.retoActual; });
 
     const habia = (await recibidoEnHijo3(page)).length;
     const cambio = await page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: id } }), PARADA.id);
@@ -285,7 +285,7 @@ test.describe('BR — El botón de retos de hijo3 sale de un solo sitio', () => 
     expect(aviso, 'el elemento es el mismo y su audio ya terminó').toMatchObject({ tipo: 'CONTROL.HABILITAR', razon: 'audio_finalizado' });
     await esperarBoton(page, false, 'el botón de retos sigue encendido');
     expect(await fichaDeLaParada(page), 'la ficha sigue siendo la misma').toMatchObject({ audio: true });
-    const elMismo = await page.evaluate(() => globalThis.estado.retoActual === globalThis.__e2e_retoActual);
+    const elMismo = await page.evaluate(() => globalThis.estadoPadre.retoActual === globalThis.__e2e_retoActual);
     expect(elMismo, 'el estado del reto no se rehace al reactivar el mismo elemento').toBe(true);
   });
 });

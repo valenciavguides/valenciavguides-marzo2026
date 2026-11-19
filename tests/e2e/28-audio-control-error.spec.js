@@ -106,10 +106,10 @@ test.describe('SE — El padre reacciona a SISTEMA.ERROR de audio_control', () =
   // lo que luego enciende el botón ⏩ de saltar (§25.5f). No se stubea nada: un test que crea
   // el componente que va a comprobar pasa siempre, exista o no la funcionalidad.
   async function prepararAudioActivo(page, audioId) {
-    await page.waitForFunction(() => typeof globalThis.TIPOS_MENSAJE === 'object' && globalThis.estado != null, null, { timeout: 15000 });
+    await page.waitForFunction(() => typeof globalThis.TIPOS_MENSAJE === 'object' && globalThis.estadoPadre != null, null, { timeout: 15000 });
     await page.evaluate((id) => {
-      globalThis.estado.elementoActual = { padreid: 'padre-prueba', tipo: 'parada', parada_id: 'Av1-P-0', audio_id: id };
-      globalThis.estado._audioFalloId = null;
+      globalThis.estadoPadre.elementoActual = { padreid: 'padre-prueba', tipo: 'parada', parada_id: 'Av1-P-0', audio_id: id };
+      globalThis.estadoPadre._audioFalloId = null;
     }, audioId);
   }
 
@@ -143,7 +143,7 @@ test.describe('SE — El padre reacciona a SISTEMA.ERROR de audio_control', () =
     const antes = await page.evaluate(async () => ({
       audioActivo: typeof globalThis.obtenerAudioIdActivoPadre === 'function'
         ? globalThis.obtenerAudioIdActivoPadre() : '(no expuesta)',
-      elementoActual: globalThis.estado?.elementoActual?.audio_id ?? null,
+      elementoActual: globalThis.estadoPadre?.elementoActual?.audio_id ?? null,
       handlers: (await globalThis.__vv_stateManager?.getControladoresPorTipo?.('SISTEMA.ERROR'))?.length ?? '(sin API)',
       // `handlers: 0` con script2Listo cumplido es imposible por construccion del arnes: si sale,
       // estas tres dicen si fue una espera de gotoAndWaitForFase1 que expiro (no aborta).
@@ -155,11 +155,11 @@ test.describe('SE — El padre reacciona a SISTEMA.ERROR de audio_control', () =
     antes.navegacionesPrincipales = navegacionesPrincipales;
 
     await enviarSistemaError(page, 'AUDIO_CONTROL_FALLIDO');
-    await page.waitForFunction((id) => globalThis.estado?._audioFalloId === id, AUDIO, { timeout: 8000 }).catch(() => {});
+    await page.waitForFunction((id) => globalThis.estadoPadre?._audioFalloId === id, AUDIO, { timeout: 8000 }).catch(() => {});
 
     const despues = await page.evaluate(() => ({
-      falloId: globalThis.estado?._audioFalloId ?? null,
-      elementoActual: globalThis.estado?.elementoActual?.audio_id ?? null,
+      falloId: globalThis.estadoPadre?._audioFalloId ?? null,
+      elementoActual: globalThis.estadoPadre?.elementoActual?.audio_id ?? null,
       audioActivo: typeof globalThis.obtenerAudioIdActivoPadre === 'function'
         ? globalThis.obtenerAudioIdActivoPadre() : '(no expuesta)',
     }));
@@ -179,8 +179,8 @@ test.describe('SE — El padre reacciona a SISTEMA.ERROR de audio_control', () =
     await enviarSistemaError(page, 'ELEMENTO_NO_ENCONTRADO');
     // Se espera a que el handler haya corrido: se comprueba que el mensaje llegó a procesarse
     // dando tiempo al mismo número de reintentos que necesita SE-1 para su condición.
-    await page.waitForFunction(() => globalThis.estado?._audioFalloId === '__nunca__', null, { timeout: 2000 }).catch(() => {});
-    const falloId = await page.evaluate(() => globalThis.estado?._audioFalloId ?? null);
+    await page.waitForFunction(() => globalThis.estadoPadre?._audioFalloId === '__nunca__', null, { timeout: 2000 }).catch(() => {});
+    const falloId = await page.evaluate(() => globalThis.estadoPadre?._audioFalloId ?? null);
     expect(falloId, 'un código de error distinto no puede marcar el audio como no disponible').toBeNull();
   });
 });

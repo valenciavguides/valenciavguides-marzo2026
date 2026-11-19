@@ -58,11 +58,11 @@ async function prepararPadre(page, context) {
     }
   });
   await cargarHijosDelPadre(page, { casa: true });
-  await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4', 'hijo5'].every((h) => globalThis.estado?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+  await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4', 'hijo5'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
   // En CASA con el modo DEV, como lo deja la activación de desarrollo: hijo5 a la vista con sus botones (spec 205).
   await page.evaluate(() => { globalThis._devModeActivo = true; });
   await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'casa' } }));
-  await expect.poll(() => page.evaluate(() => globalThis.estado?.modo?.actual), { timeout: 30_000 }).toBe('casa');
+  await expect.poll(() => page.evaluate(() => globalThis.estadoPadre?.modo?.actual), { timeout: 30_000 }).toBe('casa');
   const hijo5 = marco(page, 'hijo5');
   await hijo5.waitForFunction(() => document.querySelectorAll('.parada-tramo-btn').length > 0, null, { timeout: 30_000 });
 }

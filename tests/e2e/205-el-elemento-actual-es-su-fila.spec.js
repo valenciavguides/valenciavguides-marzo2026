@@ -51,14 +51,14 @@ async function cargarAventura(page, { casa }) {
   });
   await cargarHijosDelPadre(page, { casa });
   const hijos = casa ? ['hijo2', 'hijo3', 'hijo4', 'hijo5'] : ['hijo2', 'hijo3', 'hijo4'];
-  await page.waitForFunction((hs) => hs.every((h) => globalThis.estado?.hijosInicializados?.has(h)), hijos, { timeout: 90_000 });
+  await page.waitForFunction((hs) => hs.every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), hijos, { timeout: 90_000 });
 }
 
 /** En CASA con el modo DEV, como lo deja la activación de desarrollo: hijo5 a la vista con sus botones. */
 async function entrarEnCasa(page) {
   await page.evaluate(() => { globalThis._devModeActivo = true; });
   await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'casa' } }));
-  await expect.poll(() => page.evaluate(() => globalThis.estado?.modo?.actual), { timeout: 30_000 }).toBe('casa');
+  await expect.poll(() => page.evaluate(() => globalThis.estadoPadre?.modo?.actual), { timeout: 30_000 }).toBe('casa');
   const hijo5 = page.frames().find((f) => f.name() === 'hijo5');
   await hijo5.waitForFunction(() => document.querySelectorAll('.parada-tramo-btn').length > 0, null, { timeout: 30_000 });
   return hijo5;
@@ -67,7 +67,7 @@ async function entrarEnCasa(page) {
 /** El toque de hijo5 en el botón de ese número de punto (su data-id-punto). */
 async function tocarEnHijo5(page, hijo5, punto) {
   await hijo5.locator(`.parada-tramo-btn[data-id-punto="${punto}"]`).click({ timeout: 15_000 });
-  await expect.poll(() => page.evaluate(() => globalThis.estado.elementoActual?.parada_id ?? null), { timeout: 15_000, message: 'control: el toque cambia el elemento' }).toBe(punto);
+  await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.elementoActual?.parada_id ?? null), { timeout: 15_000, message: 'control: el toque cambia el elemento' }).toBe(punto);
 }
 
 test.describe('EA — El elemento actual del padre es su fila', () => {
@@ -86,9 +86,9 @@ test.describe('EA — El elemento actual del padre es su fila', () => {
     const hijo5 = await entrarEnCasa(page);
     await tocarEnHijo5(page, hijo5, P1.punto);
     expect(await page.evaluate(() => ({
-      paradaActual: 'paradaActual' in globalThis.estado,
+      paradaActual: 'paradaActual' in globalThis.estadoPadre,
       punto: globalThis._idDelElementoActual(),
-      clave: globalThis.estado.elementoActual?.padreid ?? null,
+      clave: globalThis.estadoPadre.elementoActual?.padreid ?? null,
     }))).toEqual({ paradaActual: false, punto: P1.punto, clave: P1.clave });
   });
 
@@ -97,16 +97,16 @@ test.describe('EA — El elemento actual del padre es su fila', () => {
     const hijo5 = await entrarEnCasa(page);
     await tocarEnHijo5(page, hijo5, P1.punto);
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'casa' } }));
-    await expect.poll(() => page.evaluate(() => globalThis.estado.paradaRealCongelada ?? null), { timeout: 15_000 }).toBe(P1.punto);
+    await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.paradaRealCongelada ?? null), { timeout: 15_000 }).toBe(P1.punto);
   });
 
   test('EA-3. La ficha de un elemento no guarda su tipo', async ({ page }) => {
     await cargarAventura(page, { casa: false });
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
-    await expect.poll(() => page.evaluate(() => globalThis.estado.elementoActual?.parada_id ?? null), { timeout: 15_000 }).toBe('Av1-P-0');
+    await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.elementoActual?.parada_id ?? null), { timeout: 15_000 }).toBe('Av1-P-0');
     expect((await page.evaluate((p) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: p } }), P1.punto))?.exito).toBe(true);
     const ficha = await page.evaluate((c) => {
-      const f = globalThis.estado.pendingCompleciones?.[c];
+      const f = globalThis.estadoPadre.pendingCompleciones?.[c];
       return f ? Object.keys(f).sort() : null;
     }, P1.clave);
     expect(ficha, 'control: la ficha existe, con la clave de la fila').not.toBeNull();
@@ -144,9 +144,9 @@ test.describe('EA — El elemento actual del padre es su fila', () => {
       [registro('Av1-P-0', 'audio_reto'), registro('Av1-TR-1', 'audio_llegada_tramo')]);
     await expect.poll(() => page.evaluate(() => ({
       punto: globalThis._idDelElementoActual?.() ?? null,
-      listo: globalThis.estado?.paradaListaParaAvanzar === true,
-      rescate: globalThis.estado?.rescateEnCurso?.elementoId ?? null,
-      usados: globalThis.estado?.tramoSkipsUsados ?? null,
+      listo: globalThis.estadoPadre?.paradaListaParaAvanzar === true,
+      rescate: globalThis.estadoPadre?.rescateEnCurso?.elementoId ?? null,
+      usados: globalThis.estadoPadre?.tramoSkipsUsados ?? null,
     })), { timeout: 60_000 }).toEqual({ punto: 'Av1-TR-1', listo: true, rescate: 'Av1-TR-1', usados: 1 });
   });
 
@@ -156,7 +156,7 @@ test.describe('EA — El elemento actual del padre es su fila', () => {
         ficha: { clave: P1.clave, llegada: true, audio: true, reto: false, retosCompletadosCount: 0 } },
       [registro('Av1-P-0', 'audio_reto'), registro('Av1-TR-1', 'audio_llegada_tramo')]);
     await expect.poll(() => page.evaluate((c) => {
-      const f = globalThis.estado?.pendingCompleciones?.[c];
+      const f = globalThis.estadoPadre?.pendingCompleciones?.[c];
       return { punto: globalThis._idDelElementoActual?.() ?? null, llegada: f?.llegada ?? null, audio: f?.audio ?? null, reto: f?.reto ?? null };
     }, P1.clave), { timeout: 60_000 }).toEqual({ punto: P1.punto, llegada: true, audio: true, reto: false });
   });

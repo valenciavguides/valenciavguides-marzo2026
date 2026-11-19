@@ -39,10 +39,10 @@ test.describe('RU — La reanudación usa el mismo camino que cualquier cambio d
     await injectInitSpy(page);
     await stubCDNResources(page);
     await gotoAndWaitForFase1(page);
-    // _activarModoRest vive en Script 1, pero globalThis.estado (getter) lo define
+    // _activarModoRest vive en Script 1, pero globalThis.estadoPadre (getter) lo define
     // Script 2 — hay que esperar a los dos, o `estado` todavía es undefined aquí.
     await page.waitForFunction(
-      () => typeof globalThis._activarModoRest === 'function' && !!globalThis.estado,
+      () => typeof globalThis._activarModoRest === 'function' && !!globalThis.estadoPadre,
       null, { timeout: 15000 }
     );
     await page.evaluate(() => {
@@ -50,7 +50,7 @@ test.describe('RU — La reanudación usa el mismo camino que cualquier cambio d
       globalThis.idiomaSeleccionado = 'es';
       // Sin hijos registrados, actualizarInterfazModo() resuelve de inmediato: aquí se
       // verifica el enrutado del modo, no el protocolo bidireccional (cubierto por 09).
-      globalThis.estado.hijosInicializados = new Set();
+      globalThis.estadoPadre.hijosInicializados = new Set();
       globalThis.enviarMensajeConConfirmacion = () => Promise.resolve({ exito: true });
     });
   });
@@ -81,7 +81,7 @@ test.describe('RU — La reanudación usa el mismo camino que cualquier cambio d
       // El estado real del latido vive en el state-manager (activo / intervalo).
       await globalThis._activarModoRest('[TEST]', datos);
       const despues = await globalThis.__vv_stateManager.getHeartbeat();
-      return { modo: globalThis.estado.modo?.actual, vistos, heartbeat: despues?.activo === true };
+      return { modo: globalThis.estadoPadre.modo?.actual, vistos, heartbeat: despues?.activo === true };
     }, sesion({ modo: 'aventura', dev: false }));
 
     expect(r.modo, 'el modo restaurado debe quedar aplicado en el estado').toBe('aventura');
@@ -95,7 +95,7 @@ test.describe('RU — La reanudación usa el mismo camino que cualquier cambio d
       globalThis._devModeActivo = false;
       await globalThis._activarModoRest('[TEST]', datos);
       const hijo5 = document.getElementById('hijo5');
-      return { dev: globalThis._devModeActivo, modo: globalThis.estado.modo?.actual, display: hijo5 ? hijo5.style.display : null };
+      return { dev: globalThis._devModeActivo, modo: globalThis.estadoPadre.modo?.actual, display: hijo5 ? hijo5.style.display : null };
     }, sesion({ modo: 'aventura', dev: true }));
 
     expect(r.modo).toBe('aventura');
@@ -115,7 +115,7 @@ test.describe('RU — La reanudación usa el mismo camino que cualquier cambio d
       globalThis._devModeActivo = false;
       await globalThis._activarModoRest('[TEST]', datos);
       const hijo5 = document.getElementById('hijo5');
-      return { dev: globalThis._devModeActivo, modo: globalThis.estado.modo?.actual, display: hijo5 ? hijo5.style.display : null };
+      return { dev: globalThis._devModeActivo, modo: globalThis.estadoPadre.modo?.actual, display: hijo5 ? hijo5.style.display : null };
     }, sesion({ modo: 'casa', dev: true }));
 
     expect(r.modo).toBe('casa');
@@ -134,7 +134,7 @@ test.describe('RU — La reanudación usa el mismo camino que cualquier cambio d
         iniciada: localStorage.getItem('vv_aventura_iniciada'),
         progreso: localStorage.getItem('vv_progreso'),
         completadas: localStorage.getItem('vv_paradas_completadas'),
-        modo: globalThis.estado.modo?.actual
+        modo: globalThis.estadoPadre.modo?.actual
       };
     }, sesion({ modo: 'casa', dev: false }));
 
@@ -147,7 +147,7 @@ test.describe('RU — La reanudación usa el mismo camino que cualquier cambio d
   test('RU-4. Un cambio a CASA que NO es reanudación sí limpia el progreso (el guard no desactiva el abandono real)', async ({ page }) => {
     const r = await page.evaluate(async () => {
       globalThis._devModeActivo = false;
-      globalThis.estado.modo = { actual: 'aventura', anterior: null };
+      globalThis.estadoPadre.modo = { actual: 'aventura', anterior: null };
       localStorage.setItem('vv_aventura_iniciada', JSON.stringify({ aventura: 'Aventura1', idioma: 'es', modo: 'aventura', dev: false, timestamp: Date.now() }));
       localStorage.setItem('vv_progreso', JSON.stringify({ indiceProgreso: 7 }));
       await globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'casa' } });
@@ -160,10 +160,10 @@ test.describe('RU — La reanudación usa el mismo camino que cualquier cambio d
 
   test('RU-5. "Ya estoy en ese modo" resincroniza a los hijos en vez de devolver éxito sin hacer nada', async ({ page }) => {
     const r = await page.evaluate(async () => {
-      globalThis.estado.modo = { actual: 'aventura', anterior: null };
-      globalThis.estado.hijosInicializados = new Set();
+      globalThis.estadoPadre.modo = { actual: 'aventura', anterior: null };
+      globalThis.estadoPadre.hijosInicializados = new Set();
       const { manejarCambioModo } = await import('/js/app.js');
-      return manejarCambioModo(globalThis.estado, {
+      return manejarCambioModo(globalThis.estadoPadre, {
         origen: 'test', datos: { modo: 'aventura', motivo: 'redundante' }
       });
     });

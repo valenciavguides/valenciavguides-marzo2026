@@ -74,15 +74,15 @@ test.describe('PP — lo que decide cada sitio con el permiso (K-18)', () => {
     const r = await page.evaluate(async () => {
       let error = null;
       try { await globalThis.activarGPS(); } catch (e) { error = e.message; }
-      return { error, vigilancias: globalThis.__vigilancias.length, permisos: (globalThis.estadoPadre || globalThis.estado).gps.permisos };
+      return { error, vigilancias: globalThis.__vigilancias.length, permisos: (globalThis.estadoPadre || globalThis.estadoPadre).gps.permisos };
     });
     expect(r).toEqual({ error: 'Permisos de geolocalización denegados', vigilancias: 0, permisos: false });
   });
 
   /** El modo AVENTURA y la pantalla de sin señal con el código 1 (permiso denegado), como la deja `_watchPositionError`. */
   const pantallaDePermisoDenegado = (page) => page.evaluate(() => {
-    globalThis.estado.modo = globalThis.estado.modo || {};
-    globalThis.estado.modo.actual = 'aventura';
+    globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
+    globalThis.estadoPadre.modo.actual = 'aventura';
     if (globalThis.estadoPadre?.modo) globalThis.estadoPadre.modo.actual = 'aventura';
     globalThis.showGpsSignalOverlay(1, 'User denied Geolocation');
   });
@@ -126,8 +126,8 @@ test.describe('PP — los plazos de los reintentos', () => {
   const apuntarPeticiones = (page) => page.evaluate(() => {
     globalThis.__opcionesPedidas = [];
     navigator.geolocation.getCurrentPosition = (_ok, _error, opciones) => { globalThis.__opcionesPedidas.push(opciones); };
-    globalThis.estado.modo = globalThis.estado.modo || {};
-    globalThis.estado.modo.actual = 'aventura';
+    globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
+    globalThis.estadoPadre.modo.actual = 'aventura';
     if (globalThis.estadoPadre?.modo) globalThis.estadoPadre.modo.actual = 'aventura';
   });
 
@@ -163,8 +163,8 @@ test.describe('PP — lo que hace cada reintento con la respuesta', () => {
    * error del navegador.
    */
   const prepararRespuesta = (page, respuesta) => page.evaluate((r) => {
-    globalThis.estado.modo = globalThis.estado.modo || {};
-    globalThis.estado.modo.actual = 'aventura';
+    globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
+    globalThis.estadoPadre.modo.actual = 'aventura';
     if (globalThis.estadoPadre?.modo) globalThis.estadoPadre.modo.actual = 'aventura';
     globalThis.__procesadas = [];
     globalThis.funcionesMapa = Object.assign({}, globalThis.funcionesMapa, {
@@ -228,7 +228,7 @@ test.describe('PP — lo que hace cada reintento con la respuesta', () => {
   test('PP-9. La vigilancia continua, con permiso denegado: se cierra y queda sin referencia', async ({ page }) => {
     await vigilarActivacion(page);
     await page.evaluate(() => globalThis.__vigilancias[0].error({ code: 1, PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3, message: 'denegado (sonda)' }));
-    const r = await page.evaluate(() => ({ cerradas: globalThis.__cerradas, gps: (globalThis.estadoPadre || globalThis.estado).gps }));
+    const r = await page.evaluate(() => ({ cerradas: globalThis.__cerradas, gps: (globalThis.estadoPadre || globalThis.estadoPadre).gps }));
     expect(r.cerradas).toEqual([71]);
     expect(r.gps.watchId).toBeNull();
     expect(r.gps.activo).toBe(false);

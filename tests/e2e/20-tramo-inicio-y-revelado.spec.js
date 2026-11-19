@@ -182,10 +182,10 @@ test.describe('RV — El trazado se revela de inmediato y no se oculta nunca por
     });
 
     // waitForFunction (no una espera fija): sincronizarEstadoGPSConPadre() escribe en
-    // globalThis.estadoPadre.gps, y globalThis.estado.gps se actualiza a partir de ahí por
+    // globalThis.estadoPadre.gps, y globalThis.estadoPadre.gps se actualiza a partir de ahí por
     // su propio camino — sondear evita depender de un margen de tiempo arbitrario.
-    await page.waitForFunction(() => globalThis.estado?.gps?.visualActivo === true, null, { timeout: 5000 });
-    const visualActivo = await page.evaluate(() => globalThis.estado?.gps?.visualActivo);
+    await page.waitForFunction(() => globalThis.estadoPadre?.gps?.visualActivo === true, null, { timeout: 5000 });
+    const visualActivo = await page.evaluate(() => globalThis.estadoPadre?.gps?.visualActivo);
     expect(visualActivo, 'El trazado debe quedar visible de inmediato, sin ninguna lectura GPS').toBe(true);
   });
 
@@ -197,8 +197,8 @@ test.describe('RV — El trazado se revela de inmediato y no se oculta nunca por
       const { revelarNavegacion } = await import('/js/funciones-mapa.js');
       revelarNavegacion();
     });
-    await page.waitForFunction(() => globalThis.estado?.gps?.visualActivo === true, null, { timeout: 5000 });
-    let visualActivo = await page.evaluate(() => globalThis.estado?.gps?.visualActivo);
+    await page.waitForFunction(() => globalThis.estadoPadre?.gps?.visualActivo === true, null, { timeout: 5000 });
+    let visualActivo = await page.evaluate(() => globalThis.estadoPadre?.gps?.visualActivo);
     expect(visualActivo, 'Precondición: revelado').toBe(true);
 
     // Lejos de .inicio, de todo el camino (waypoints/fin) y del tramo entero — ya no existe
@@ -211,7 +211,7 @@ test.describe('RV — El trazado se revela de inmediato y no se oculta nunca por
         });
       }, PUNTO_LEJOS);
       await page.waitForTimeout(200);
-      visualActivo = await page.evaluate(() => globalThis.estado?.gps?.visualActivo);
+      visualActivo = await page.evaluate(() => globalThis.estadoPadre?.gps?.visualActivo);
       expect(visualActivo, `Tick ${i + 1}: el trazado no debe ocultarse nunca por distancia`).toBe(true);
     }
   });
@@ -236,8 +236,8 @@ test.describe('PL — La polyline manual oculta el trazado; solo volver a .inici
       const { revelarNavegacion } = await import('/js/funciones-mapa.js');
       revelarNavegacion();
     });
-    await page.waitForFunction(() => globalThis.estado?.gps?.visualActivo === true, null, { timeout: 5000 });
-    let visualActivo = await page.evaluate(() => globalThis.estado?.gps?.visualActivo);
+    await page.waitForFunction(() => globalThis.estadoPadre?.gps?.visualActivo === true, null, { timeout: 5000 });
+    let visualActivo = await page.evaluate(() => globalThis.estadoPadre?.gps?.visualActivo);
     expect(visualActivo, 'Precondición: el trazado debe estar revelado antes de pulsar el botón de ubicación').toBe(true);
 
     // No está expuesta en globalThis.funcionesMapa (esa es una lista manual que no la
@@ -251,7 +251,7 @@ test.describe('PL — La polyline manual oculta el trazado; solo volver a .inici
       });
     }, TRAMO);
 
-    visualActivo = await page.evaluate(() => globalThis.estado?.gps?.visualActivo);
+    visualActivo = await page.evaluate(() => globalThis.estadoPadre?.gps?.visualActivo);
     expect(visualActivo, 'Al dibujar la polyline manual, el trazado persistente debe ocultarse inmediatamente').not.toBe(true);
   });
 
@@ -274,7 +274,7 @@ test.describe('PL — La polyline manual oculta el trazado; solo volver a .inici
         opciones: { color: '#3eff3f' },
       });
     }, TRAMO);
-    let visualActivo = await page.evaluate(() => globalThis.estado?.gps?.visualActivo);
+    let visualActivo = await page.evaluate(() => globalThis.estadoPadre?.gps?.visualActivo);
     expect(visualActivo, 'Precondición: trazado oculto tras pulsar ubicación').not.toBe(true);
 
     // Un waypoint intermedio y el propio .fin — ninguno de los dos es .inicio, así que en
@@ -287,7 +287,7 @@ test.describe('PL — La polyline manual oculta el trazado; solo volver a .inici
         });
       }, punto);
       await page.waitForTimeout(200);
-      visualActivo = await page.evaluate(() => globalThis.estado?.gps?.visualActivo);
+      visualActivo = await page.evaluate(() => globalThis.estadoPadre?.gps?.visualActivo);
       expect(visualActivo, `Cerca de ${JSON.stringify(punto)} (no .inicio): el trazado no debe revelarse`).not.toBe(true);
     }
   });
@@ -308,7 +308,7 @@ test.describe('PL — La polyline manual oculta el trazado; solo volver a .inici
         opciones: { color: '#3eff3f' },
       });
     }, TRAMO);
-    let visualActivo = await page.evaluate(() => globalThis.estado?.gps?.visualActivo);
+    let visualActivo = await page.evaluate(() => globalThis.estadoPadre?.gps?.visualActivo);
     expect(visualActivo, 'Precondición: trazado oculto tras pulsar ubicación').not.toBe(true);
 
     // Usuario vuelve a estar cerca de .inicio — debe limpiar la línea manual y revelar el
@@ -320,7 +320,7 @@ test.describe('PL — La polyline manual oculta el trazado; solo volver a .inici
     }, TRAMO);
     await page.waitForTimeout(200);
 
-    visualActivo = await page.evaluate(() => globalThis.estado?.gps?.visualActivo);
+    visualActivo = await page.evaluate(() => globalThis.estadoPadre?.gps?.visualActivo);
     expect(visualActivo, 'De vuelta en .inicio, la línea manual debe limpiarse y el trazado revelarse').toBe(true);
   });
 });

@@ -248,7 +248,7 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
       const puntos = c.filter((e) => e.tipo === 'inicio' || e.tipo === 'parada');
       const hechos = puntos.slice(0, Math.ceil(puntos.length * 0.6)).map((e) => e.id);
       const delJardin = puntos.filter((e) => String(e.mapa_numero).startsWith('v')).map((e) => e.id);
-      globalThis.estado.paradasCompletadas = new Map([...hechos, ...delJardin].map((id) => [id, { completada: true }]));
+      globalThis.estadoPadre.paradasCompletadas = new Map([...hechos, ...delJardin].map((id) => [id, { completada: true }]));
       await globalThis.mensajeria.despacharLocal({ tipo: globalThis.TIPOS_MENSAJE.PARADAS.LISTADO_TOGGLE, datos: { timestamp: Date.now() } });
       // Los números que lleva alguna parada (o el punto de salida): un verde que no esté aquí es un puente.
       return [...new Set(puntos.flatMap((e) => String(e.mapa_numero ?? '').split(/[,/]|-(?=v)/)))];
