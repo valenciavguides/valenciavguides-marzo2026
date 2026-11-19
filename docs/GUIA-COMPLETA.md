@@ -3228,7 +3228,7 @@ El botón **siempre está habilitado**. Un click solicita el cambio de modo al p
 }
 ```
 
-**El botón nunca cambia de aspecto en el momento del click — solo cuando el padre confirma el cambio de verdad.** `manejarClickGPS()` calcula `modoNuevo` y envía la solicitud, pero no toca `estado.modo` ni `_actualizarUIParaModo()` en ese punto. El envío usa `enviarMensaje` del bus (sin confirmación de entrega ni de éxito — resuelve en cuanto se despacha la llamada, sin relación con si el padre realmente aplicó el cambio, p. ej. si su guard interno "ya hay un cambio de modo en curso" lo rechaza). El único sitio que actualiza `estado.modo`/el aspecto del botón es el controlador `SISTEMA.CAMBIO_MODO` (ver diagrama de secuencia más abajo, línea `H5->>H5: #gps-casa-btn → clase .on...`), que solo se dispara cuando el padre reenvía el `CAMBIO_MODO` ya confirmado a todos los hijos — la misma vía por la que se sincroniza al cargar (`_sincronizarBotonConModo`). Actualizarlo de forma optimista en el propio click, sin confirmación del padre, es justo lo que este diseño evita: si el cambio fallara en el padre (p. ej. por ese mismo guard de concurrencia), el botón se quedaría mostrando un modo que nunca llegó a aplicarse, sin ninguna forma de corregirse solo.
+**El botón nunca cambia de aspecto en el momento del click — solo cuando el padre confirma el cambio de verdad.** `manejarClickGPS()` calcula `modoNuevo` y envía la solicitud, pero no toca `estado.modo` ni `_actualizarUIParaModo()` en ese punto. El envío usa `enviarMensaje` del bus (sin confirmación de entrega ni de éxito — resuelve en cuanto se despacha la llamada, sin relación con si el padre realmente aplicó el cambio, p. ej. si su guard interno "ya hay un cambio de modo en curso" lo rechaza). Tras el click, `estado.modo` y el botón cambian con el controlador `SISTEMA.CAMBIO_MODO` (ver diagrama de secuencia más abajo, línea `H5->>H5: #gps-casa-btn → clase .on...`), que solo se dispara cuando el padre reenvía el `CAMBIO_MODO` ya confirmado a todos los hijos. Al cargar se ponen con el `modoInicial` de `PADRE_CONFIRMA_HIJO_LISTO` (`_sincronizarBotonConModo`), y la llegada de las paradas (`NAVEGACION.RESPUESTA_DATOS_PARADAS`) pone CASA si el modo no es AVENTURA (`activarModoInicial`). El aspecto del botón lo pinta una sola función, `_pintarBotonModo()`, desde esas tres vías. Actualizarlo de forma optimista en el propio click, sin confirmación del padre, es justo lo que este diseño evita: si el cambio fallara en el padre (p. ej. por ese mismo guard de concurrencia), el botón se quedaría mostrando un modo que nunca llegó a aplicarse, sin ninguna forma de corregirse solo.
 
 **`_hdl_SISTEMA_CAMBIO_MODO` (`codigo-padre.html`) no toca `globalThis._devModeActivo` en su rama AVENTURA** — solo oculta hijo5. Esto importa porque `_transicionarAModoCasa()` (misma función, rama CASA) decide si borrar `vv_aventura_iniciada`/`vv_progreso`/`vv_paradas_completadas` mirando ese mismo flag (`if (!globalThis._devModeActivo) { borrar todo }`), pensado para distinguir un abandono real de un simple bootstrap de dev: si la rama AVENTURA pusiera el flag a `false`, cada vuelta a CASA por este mismo botón (no solo por Factor 2) se trataría como un abandono real y borraría toda la sesión guardada en localStorage en mitad de una sesión de desarrollo normal. `_devModeActivo` sigue en `true` durante toda la sesión de desarrollo, exactamente como documenta la tabla de "Seguridad del sistema" en §24.0 (persistencia: ninguna, se reinicia solo al recargar la página), y solo se pierde con una recarga real de página. Comportamiento verificable: AVENTURA con progreso real en `Av1-P-1` → CASA (vía este botón) → `vv_aventura_iniciada`/`vv_progreso` siguen en localStorage → explorar `Av1-P-5` → volver a AVENTURA → el progreso real (`Av1-P-1`) se mantiene intacto.
 
@@ -4960,7 +4960,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-4e07c5cf4643'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-4567b9b4de4c'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8242,6 +8242,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `208-la-proteccion-del-navegador-es-la-sencilla.spec.js` | 3 | La protección del navegador es la sencilla (§26.8): `js/proteccion.js` escucha solo `contextmenu` y `dragstart`, sin `debugger`, sin tocar `console` y sin escuchar teclas ni el tamaño de la ventana (PR-1); ninguna página lleva `<meta http-equiv="Strict-Transport-Security">` (PR-2); y el almacén no registra la clave de una protección fuerte (PR-3). Lee el código: la protección no actúa en local. |
 | `209-cada-fichero-pedido-esta-en-git-con-su-grafia.spec.js` | 3 | Cada fichero que pide la aplicación está en git con su grafía exacta (§18.2, `npm run verificar-rutas`): ninguna ruta pedida tiene otra grafía en git ni falta (RU-1); cada sitio que monta una ruta con una variable tiene su tabla, cada tabla casa con su sitio y todo se ha leído (RU-2); y el instrumento ve lo que dice ver: contra el commit publicado `a4cf5a5` encuentra las 29 fotos con otra grafía en git, entre ellas la del Muro de Santa Ana (RU-3). Lee el repositorio, sin navegador: el disco de Windows y el servidor local no distinguen mayúsculas, así que ninguna prueba en el navegador lo puede ver |
 | `210-la-bandera-y-la-imagen-de-cada-idioma-de-un-solo-sitio.spec.js` | 4 | La bandera y la imagen «En busca del tesoro» de cada idioma salen de un solo sitio (§7.1, §7.2): P2 tiene un botón por idioma con su código en `data-idioma`, los doce del catálogo y de `LANG_ARCHIVO_PARRAFOS`, y ningún `onclick` escribe el código (IB-1); al elegir el español, P3 enseña la bandera del botón español de P2 y P5 `en-busca-espanol.png`, cargada (IB-2); lo mismo con el ucraniano (IB-3); y el listado de paradas del padre, en español, `en-busca-espanol.png` (IB-4) |
+| `211-el-boton-de-modo-de-hijo5-se-pinta-en-un-solo-sitio.spec.js` | 3 | El botón de modo de hijo5 se pinta en un solo sitio (§7.6): con hijo5 en el marco vacío y los mensajes como los manda el padre, el `modoInicial` de `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` lo pone en ON con AVENTURA y en OFF con CASA (BM-1), lo mismo `SISTEMA.CAMBIO_MODO` (BM-2), y en `boton-casa-hijo5.html` las clases `on`/`off` y la etiqueta del botón solo se tocan dentro de `_pintarBotonModo()` (BM-3) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8777,7 +8778,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 202 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 203 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9295,7 +9296,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-4e07c5cf4643';
+const CACHE_VERSION = 'v-4567b9b4de4c';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12718,7 +12719,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-4e07c5cf4643';
+const CACHE_VERSION = 'v-4567b9b4de4c';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

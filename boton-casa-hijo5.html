@@ -447,17 +447,22 @@
 
     // ── Helpers para handlers de mensajes ────────────────────────────────────────
 
-    function _sincronizarBotonConModo(modoInicial, logPrefix) {
-        if (!modoInicial) return;
-        estado.modo = modoInicial;
+    /** El aspecto del botón de modo (`gps-casa-btn`): ON en AVENTURA, OFF en lo demás. Es el único sitio que lo pinta. */
+    function _pintarBotonModo(modo, logPrefix) {
         const btn = document.getElementById('gps-casa-btn');
         if (!btn) return;
-        const isOn = modoInicial === MODOS.AVENTURA;
+        const isOn = modo === MODOS.AVENTURA;
         btn.classList.toggle('on', isOn);
         btn.classList.toggle('off', !isOn);
         const label = btn.querySelector('.gps-label');
         if (label) label.textContent = isOn ? 'ON' : 'OFF';
-        logger.debug(`${logPrefix} Botón sincronizado con modo inicial: ${isOn ? 'ON' : 'OFF'}`);
+        logger.debug(`${logPrefix} Botón de modo: ${isOn ? 'ON' : 'OFF'}`);
+    }
+
+    function _sincronizarBotonConModo(modoInicial, logPrefix) {
+        if (!modoInicial) return;
+        estado.modo = modoInicial;
+        _pintarBotonModo(modoInicial, logPrefix);
     }
 
     function _actualizarUIParaModo(modo, logPrefix) {
@@ -467,15 +472,7 @@
             logger.debug(`${logPrefix} Ventana de paradas ${modo === MODOS.CASA ? 'mostrada' : 'ocultada'}`);
             if (modo === MODOS.CASA) generarBotonesParadas();
         }
-        const btn = document.getElementById('gps-casa-btn');
-        if (btn) {
-            const isOn = modo === MODOS.AVENTURA;
-            btn.classList.toggle('on', isOn);
-            btn.classList.toggle('off', !isOn);
-            const label = btn.querySelector('.gps-label');
-            if (label) label.textContent = isOn ? 'ON' : 'OFF';
-            logger.debug(`${logPrefix} Botón actualizado: ${isOn ? 'ON' : 'OFF'}`);
-        }
+        _pintarBotonModo(modo, logPrefix);
     }
 
     async function _validarCambioModo(mensaje, logPrefix) {
