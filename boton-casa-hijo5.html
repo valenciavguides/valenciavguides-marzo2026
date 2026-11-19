@@ -396,8 +396,8 @@
         const { modo } = mensaje.datos;
         if (!modo || (modo !== MODOS.CASA && modo !== MODOS.AVENTURA)) {
             logger.error(`${logPrefix} Modo inválido: ${modo}`);
-            await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.NACK, datos: { error: `Modo inválido: ${modo}`, valoresValidos: [MODOS.CASA, MODOS.AVENTURA] } });
-            return 'nack';
+            await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { codigo: 'MODO_INVALIDO', mensaje: `Modo inválido: ${modo}` } });
+            return 'error';
         }
         return null;
     }

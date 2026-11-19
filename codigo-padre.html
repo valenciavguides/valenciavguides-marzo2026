@@ -9566,8 +9566,8 @@ await _comprobarReanudacionAventura(logPrefix);
                         tipo: TIPOS_MENSAJE.SISTEMA.NACK,
                         destino: mensaje.origen,
                         datos: {
-                            error: 'Datos de aventura no disponibles',
-                            mensaje: 'No se puede solicitar reto en este momento'
+                            codigo: 'RETO_SIN_DATOS_DE_AVENTURA',
+                            mensaje: 'Datos de aventura no disponibles: no se puede solicitar reto en este momento'
                         }
                     });
                     return { exito: false, error: 'Datos de aventura no disponibles' };
@@ -9593,8 +9593,8 @@ await _comprobarReanudacionAventura(logPrefix);
                         tipo: TIPOS_MENSAJE.SISTEMA.NACK,
                         destino: mensaje.origen,
                         datos: {
-                            error: 'No hay reto disponible',
-                            mensaje: 'No se puede solicitar reto en este momento'
+                            codigo: 'RETO_NO_DISPONIBLE',
+                            mensaje: 'No hay reto disponible: no se puede solicitar reto en este momento'
                         }
                     });
                     return { exito: false, error: 'No hay reto disponible' };

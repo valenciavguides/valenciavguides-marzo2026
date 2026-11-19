@@ -2963,7 +2963,7 @@
             const { modo } = mensaje.datos || {};
             if (!modo || ![MODOS.CASA, MODOS.AVENTURA].includes(modo)) {
                 logger.error(`${logPrefix} Modo inválido: ${modo}`);
-                await enviarMensaje({ tipo: TIPOS_MENSAJE.SISTEMA.NACK, destino: 'padre', datos: { error: 'Modo inválido', modoRecibido: modo } });
+                await enviarMensaje({ tipo: TIPOS_MENSAJE.SISTEMA.ERROR, destino: 'padre', datos: { codigo: 'MODO_INVALIDO', mensaje: `Modo inválido: ${modo}` } });
                 return { exito: false, error: 'Modo inválido' };
             }
             logger.info(`${logPrefix} Cambio de modo a "${modo}" entendido (componente de selección)`);

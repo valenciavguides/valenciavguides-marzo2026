@@ -1328,9 +1328,9 @@
                     if (!modo || ![MODOS.CASA, MODOS.AVENTURA].includes(modo)) {
                         logger.error(`${logPrefix} Modo inválido: ${modo}`);
                         await enviarMensaje({
-                            tipo: TIPOS_MENSAJE.SISTEMA.NACK,
+                            tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                             destino: 'padre',
-                            datos: { error: 'Modo inválido', modoRecibido: modo }
+                            datos: { codigo: 'MODO_INVALIDO', mensaje: `Modo inválido: ${modo}` }
                         });
                         return;
                     }
@@ -1405,11 +1405,6 @@
                     } catch (e) {
                         logger.error(`${logPrefix} Error notificando fallo:`, e);
                     }
-                    await enviarMensaje({
-                        tipo: TIPOS_MENSAJE.SISTEMA.NACK,
-                        destino: 'padre',
-                        datos: { error: error.message }
-                    });
                 }
             });
 
@@ -1528,8 +1523,8 @@
             registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.NACK, async (mensaje) => {
                 const logPrefix = `[hijo4][SISTEMA.NACK][${mensaje?.origen || 'desconocido'}]`;
                 try {
-                    const { error, mensaje: detalle } = mensaje.datos || {};
-                    logger.warn(`${logPrefix} Petición rechazada: ${error || 'sin detalle'}${detalle ? ` — ${detalle}` : ''}`);
+                    const { codigo, mensaje: texto } = mensaje.datos || {};
+                    logger.warn(`${logPrefix} Petición rechazada, ${codigo || 'sin código'}: ${texto || '(sin mensaje)'}`);
                 } catch (err) {
                     logger.error(`${logPrefix} Error procesando NACK:`, err);
                 }
