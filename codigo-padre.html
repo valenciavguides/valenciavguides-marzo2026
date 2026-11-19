@@ -13558,16 +13558,10 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
     })();
     </script>
 
-    <!-- Panel de logs en pantalla — depurar en móvil sin DevTools/cable USB. Útil en CASA
-         y en AVENTURA por igual (decisión 2026-08-10, tras el bug del botón de ubicación).
-         Se activa tocando 7 veces seguidas (en menos de 3s) en cualquier parte de la
-         pantalla, y SIEMPRE exige el mismo código dev que Factor 2/P1 antes de mostrar
-         nada — nunca depende de globalThis._devModeActivo (se resetea a false justo al
-         entrar en AVENTURA, ver _hdl_SISTEMA_CAMBIO_MODO, así que confiar en ese flag
-         dejaría el panel inutilizable justo cuando más hace falta) ni de ningún otro
-         flag que pueda quedar desincronizado — exige reintroducir el código cada vez,
-         igual que Factor 2, para no depender de un estado que puede llevar minutos u
-         horas sin refrescarse. -->
+    <!-- Panel de logs en pantalla — depurar en móvil sin DevTools/cable USB, con el modo desarrollo encendido, en CASA y
+         en AVENTURA por igual. Se abre tocando 7 veces seguidas (en menos de 3 s) en cualquier parte de la pantalla, y
+         cada apertura exige el código dev, el mismo de Factor 2 y de P1, antes de mostrar nada. Sin el modo desarrollo
+         (la aventura de un usuario) los toques no cuentan. -->
     <script type="module">
     import { sleep, pedirCodigoDev } from './js/utils.js';
     (async () => {
@@ -13670,12 +13664,13 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                 const intervalo = setInterval(refrescar, 1000);
             }
 
-            // Gesto: 7 toques en menos de 3s en cualquier parte de la pantalla — no colisiona
-            // con los gestos de 5 toques ya existentes (modo DEV en el logo, Factor 2 en el
-            // icono del temporizador), que están atados a un elemento concreto, no a toda la
-            // pantalla.
+            // Gesto: 7 toques en menos de 3 s en cualquier parte de la pantalla, solo con el modo desarrollo encendido
+            // (globalThis._devModeActivo, en CASA o en AVENTURA): en la aventura de un usuario los toques no cuentan. No
+            // colisiona con los gestos de 5 toques (modo DEV en el logo, Factor 2 en el icono del temporizador), que
+            // están atados a un elemento concreto, no a toda la pantalla.
             let _tapsPanelLogs = [];
             document.addEventListener('click', () => {
+                if (globalThis._devModeActivo !== true) return;
                 const ahora = Date.now();
                 _tapsPanelLogs = _tapsPanelLogs.filter(t => ahora - t < 3000);
                 _tapsPanelLogs.push(ahora);

@@ -22,9 +22,9 @@
  *   UC-10 Los fuegos artificiales en canvas (el puzzle al resolverse, la escena final del vídeo de introducción): un solo
  *         motor, `lanzarFuegosArtificiales` de `js/utils.js`, cada uno con sus números.
  *   UC-11 El código de desarrollador: una sola ventana y un solo hash, `pedirCodigoDev` y `esCodigoDev` de `js/utils.js`.
- *   UC-12 a UC-14 Las tres ventanas (el modo desarrollador del padre, el panel de registros y el modo desarrollador de la
- *         selección), abiertas por su camino real: su título, su capa y su fondo; un código malo dice «Código
- *         incorrecto» y vacía el campo; Escape la cierra.
+ *   UC-12 a UC-14 Las tres ventanas (el modo desarrollador del padre, el panel de registros —con el modo desarrollador
+ *         encendido, el único con el que se abre— y el modo desarrollador de la selección), abiertas por su camino real:
+ *         su título, su capa y su fondo; un código malo dice «Código incorrecto» y vacía el campo; Escape la cierra.
  *
  * ROJO ANTES QUE VERDE: con las copias del padre, UC-2 cae; con la galería escapando por `textContent`/`innerHTML`, que no
  * escapa las comillas, UC-3 cae (el `alt` se corta en la primera comilla). UC-4 pasa con las dos. Con el apilado del
@@ -193,8 +193,8 @@ test.describe('UC — las tres ventanas del código de desarrollador', () => {
       { titulo: '🔧 Modo desarrollador', capa: '9999999', fondo: 'rgba(0, 0, 0, 0.8)' });
   });
 
-  test('UC-13. La del panel de registros del padre (siete toques)', async ({ page }) => {
-    await probarVentana(page, () => page.evaluate(() => { for (let i = 0; i < 7; i++) document.dispatchEvent(new MouseEvent('click', { bubbles: true })); }),
+  test('UC-13. La del panel de registros del padre (siete toques, con el modo desarrollador encendido)', async ({ page }) => {
+    await probarVentana(page, () => page.evaluate(() => { globalThis._devModeActivo = true; for (let i = 0; i < 7; i++) document.dispatchEvent(new MouseEvent('click', { bubbles: true })); }),
       { titulo: '🔧 Panel de logs (código dev)', capa: '2000010', fondo: 'rgba(0, 0, 0, 0.8)' });
   });
 

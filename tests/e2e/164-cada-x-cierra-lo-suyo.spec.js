@@ -28,9 +28,6 @@
  * Con gesto real, en otros specs: el modal de tiempo agotado (130), las cuatro páginas de hijo1 (134) y el mapa antiguo
  * también en el 163.
  *
- * Antes de cada pulsación en el padre se dejan pasar 3 s desde la anterior: siete pulsaciones en menos de 3 s en
- * cualquier parte del padre abren el aviso del panel de registros (§24; estudio, K-149), que taparía la ✗ siguiente.
- *
  * En EQ-1 el cierre se mide con el reloj de la página (`apuntarCierre`): antes de pulsar se apunta en la página cuándo
  * llega el clic a la ✗ y cuándo deja de verse la capa, y después se lee ese apunte sin prisa. Lo que se mide es lo que
  * tarda la aplicación, no lo que tarda la página en contestar: en el iPhone simulado (el WebKit de Playwright en
@@ -122,11 +119,6 @@ const seleccion = (page) => page.frames().find((f) => f.name() === 'seleccion');
 async function prepararPagina(page, context, posicion = INICIO) {
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation(posicion);
-  // Cada pulsación en el documento del padre, para no caer en el gesto de siete toques en menos de 3 s (guía §24),
-  // que cuenta las del usuario en cualquier parte, también las de las ✗.
-  await page.addInitScript(() => {
-    if (globalThis.top === globalThis) document.addEventListener('click', () => { globalThis.__vvUltimoClic = performance.now(); }, true);
-  });
   await page.addInitScript({ path: MAPLIBRE_STUB });
   await injectInitSpy(page);
   await stubCDNResources(page);
@@ -178,14 +170,9 @@ for (const gesto of ['ratón', 'dedo']) {
   test.describe(`EQ — cada ✗ cierra lo suyo, con ${gesto}`, () => {
     test.use({ hasTouch: gesto === 'dedo' });
     /**
-     * La pulsación de verdad: ratón o dedo, según el bloque. Antes deja pasar los 3 s del gesto de siete toques desde la
-     * última pulsación en el padre: aquí el tiempo es la propia condición de la aplicación, no una espera a ciegas.
+     * La pulsación de verdad: ratón o dedo, según el bloque.
      */
-    const pulsar = async (locator) => {
-      const page = locator.page();
-      await page.waitForFunction(() => !globalThis.__vvUltimoClic || performance.now() - globalThis.__vvUltimoClic > 3100, null, { timeout: 10_000 });
-      await (gesto === 'dedo' ? locator.tap() : locator.click());
-    };
+    const pulsar = (locator) => (gesto === 'dedo' ? locator.tap() : locator.click());
 
     test.describe('sin aventura', () => {
       test.beforeEach(async ({ page, context }) => {
@@ -438,13 +425,9 @@ for (const gesto of ['ratón', 'dedo']) {
       // quita sola (§30.2). Con la posición emulada, que no cambia, el vigilante no da ninguna lectura hasta que vence su
       // plazo, a los ~34 s de empezar la aventura: ese «tiempo agotado» la enseña y la lectura de su reintento la quita
       // medio segundo después (medido en chromium y en iphone12; después, nada en 56 s). Se abre cuando el vigilante ya ha
-      // dado su primera lectura, con la ventana del gesto ya pasada, se pulsa enseguida y se comprueba que la pulsación
+      // dado su primera lectura, se pulsa enseguida y se comprueba que la pulsación
       // llega a la ✗: el cierre es suyo, no de una lectura.
-      await page.waitForFunction(
-        () => (globalThis._gpsHistorial?.length || 0) > 0
-          && (!globalThis.__vvUltimoClic || performance.now() - globalThis.__vvUltimoClic > 3100),
-        null, { timeout: 60_000 },
-      );
+      await page.waitForFunction(() => (globalThis._gpsHistorial?.length || 0) > 0, null, { timeout: 60_000 });
       await page.evaluate((x) => {
         globalThis.showGpsSignalOverlay(1);
         globalThis.__vvXSenalPulsada = false;
