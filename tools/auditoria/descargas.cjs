@@ -26,8 +26,8 @@
  * computada. Lee con acorn (tools/lib/analisis-js.js) las páginas de la raíz y los `js/*.js` (sin los módulos de datos, sin
  * `vendor/` y sin el servidor) e imprime su residuo: los bloques que no parsea.
  *
- *   node tools/estudio-caminos/descargas.cjs              el censo entero
- *   node tools/estudio-caminos/descargas.cjs --sin        solo los sitios sin clasificar
+ *   node tools/auditoria/descargas.cjs              el censo entero
+ *   node tools/auditoria/descargas.cjs --sin        solo los sitios sin clasificar
  */
 const L = require('../lib/analisis-js');
 

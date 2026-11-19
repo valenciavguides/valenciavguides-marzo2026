@@ -66,7 +66,7 @@ viven aquí.
    (U+FFFD) más `grep -c $'\x14' docs/GUIA-COMPLETA.md` (carácter de control invisible donde
    debería ir un guion largo) — los tres deben dar 0. Esto no lo atrapa ningún lint: si una frase
    no cuadra gramaticalmente sin motivo aparente, inspeccionar los códigos de carácter uno a uno,
-   no solo releer el texto por encima. Y contra la narración de cambios: `node tools/estudio-caminos/guia-narracion.cjs --desde=HEAD`, leyendo **cada línea** que marque (son candidatos, no un veredicto: lo que no marque tampoco está demostrado limpio; `--autoprueba` comprueba el instrumento).
+   no solo releer el texto por encima. Y contra la narración de cambios: `node tools/auditoria/guia-narracion.cjs --desde=HEAD`, leyendo **cada línea** que marque (son candidatos, no un veredicto: lo que no marque tampoco está demostrado limpio; `--autoprueba` comprueba el instrumento).
 3. **Un inventario que salga de un `grep` por nombre no es un inventario**: devuelve a quien tiene
    la cosa, nunca a quien le falta. Para "¿quién no lo tiene?" usar `npm run verificar-frames` o
    enumerar las ausencias a mano, fichero por fichero.

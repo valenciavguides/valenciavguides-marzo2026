@@ -25,8 +25,8 @@ for (const f of ['mensajes.json', 'payload.json']) if (!fs.existsSync(salida(f))
 const M = JSON.parse(fs.readFileSync(salida('mensajes.json'), 'utf8'));
 const P = JSON.parse(fs.readFileSync(salida('payload.json'), 'utf8')).emisores;
 const validos = new Set(M.validos);
-// ESTUDIO_GUIA apunta a otra copia de la guía (p. ej. la de un commit anterior, `git show <commit>:docs/GUIA-COMPLETA.md > copia.md`): sirve de control del instrumento.
-const GUIA = process.env.ESTUDIO_GUIA ? path.resolve(process.env.ESTUDIO_GUIA) : path.join(ROOT, 'docs/GUIA-COMPLETA.md');
+// AUDITORIA_GUIA apunta a otra copia de la guía (p. ej. la de un commit anterior, `git show <commit>:docs/GUIA-COMPLETA.md > copia.md`): sirve de control del instrumento.
+const GUIA = process.env.AUDITORIA_GUIA ? path.resolve(process.env.AUDITORIA_GUIA) : path.join(ROOT, 'docs/GUIA-COMPLETA.md');
 const g = fs.readFileSync(GUIA, 'utf8').split(/\r?\n/);
 
 const COMPARTIDOS = ['js/utils.js'];

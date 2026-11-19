@@ -18,7 +18,7 @@ const path = require('path');
 const { execSync } = require('child_process');
 const { ROOT } = require('./lib.cjs');
 
-const GUIA = process.env.ESTUDIO_GUIA ? path.resolve(process.env.ESTUDIO_GUIA) : path.join(ROOT, 'docs/GUIA-COMPLETA.md');
+const GUIA = process.env.AUDITORIA_GUIA ? path.resolve(process.env.AUDITORIA_GUIA) : path.join(ROOT, 'docs/GUIA-COMPLETA.md');
 const rastreados = execSync('git ls-files', { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split(/\r?\n/).filter(Boolean);
 const esCodigo = (f) => /\.(html|js|cjs|mjs|json|css)$/.test(f)
   && !/^(docs|tools|imagenes|node_modules)\//.test(f)

@@ -30,18 +30,18 @@
  * que cada regla dura casa con sus casos positivos y no con sus negativos.
  *
  * Uso:
- *   node tools/estudio-caminos/guia-narracion.cjs                  toda la guía, duras y blandas
- *   node tools/estudio-caminos/guia-narracion.cjs --solo-duras     toda la guía, solo la familia dura
- *   node tools/estudio-caminos/guia-narracion.cjs --desde=HEAD     solo las líneas añadidas o cambiadas desde ese commit (lo que se acaba de escribir)
- *   node tools/estudio-caminos/guia-narracion.cjs --autoprueba     comprueba las reglas contra casos positivos y negativos; sale con 1 si alguno falla
- * `ESTUDIO_GUIA` apunta a otra copia de la guía. Fuera de `--autoprueba` sale siempre con código 0: es una lista para leer, no un veredicto.
+ *   node tools/auditoria/guia-narracion.cjs                  toda la guía, duras y blandas
+ *   node tools/auditoria/guia-narracion.cjs --solo-duras     toda la guía, solo la familia dura
+ *   node tools/auditoria/guia-narracion.cjs --desde=HEAD     solo las líneas añadidas o cambiadas desde ese commit (lo que se acaba de escribir)
+ *   node tools/auditoria/guia-narracion.cjs --autoprueba     comprueba las reglas contra casos positivos y negativos; sale con 1 si alguno falla
+ * `AUDITORIA_GUIA` apunta a otra copia de la guía. Fuera de `--autoprueba` sale siempre con código 0: es una lista para leer, no un veredicto.
  */
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { ROOT } = require('./lib.cjs');
 
-const GUIA = process.env.ESTUDIO_GUIA ? path.resolve(process.env.ESTUDIO_GUIA) : path.join(ROOT, 'docs/GUIA-COMPLETA.md');
+const GUIA = process.env.AUDITORIA_GUIA ? path.resolve(process.env.AUDITORIA_GUIA) : path.join(ROOT, 'docs/GUIA-COMPLETA.md');
 const desde = (process.argv.find((a) => a.startsWith('--desde=')) || '').slice('--desde='.length);
 const soloDuras = process.argv.includes('--solo-duras');
 

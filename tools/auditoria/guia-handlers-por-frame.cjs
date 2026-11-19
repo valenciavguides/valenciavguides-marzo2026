@@ -25,8 +25,8 @@ const { ROOT, salida } = require('./lib.cjs');
 const rutaJson = salida('mensajes.json');
 if (!fs.existsSync(rutaJson)) throw new Error('falta mensajes.json: ejecuta antes extract-mensajes.cjs');
 const j = JSON.parse(fs.readFileSync(rutaJson, 'utf8'));
-// ESTUDIO_GUIA apunta a otra copia de la guía (p. ej. la de un commit anterior, `git show <commit>:docs/GUIA-COMPLETA.md > copia.md`): sirve de control del instrumento.
-const GUIA = process.env.ESTUDIO_GUIA ? path.resolve(process.env.ESTUDIO_GUIA) : path.join(ROOT, 'docs/GUIA-COMPLETA.md');
+// AUDITORIA_GUIA apunta a otra copia de la guía (p. ej. la de un commit anterior, `git show <commit>:docs/GUIA-COMPLETA.md > copia.md`): sirve de control del instrumento.
+const GUIA = process.env.AUDITORIA_GUIA ? path.resolve(process.env.AUDITORIA_GUIA) : path.join(ROOT, 'docs/GUIA-COMPLETA.md');
 const guia = fs.readFileSync(GUIA, 'utf8').split(/\r?\n/);
 
 // El bus (js/mensajeria.js) lo carga todo frame, pero no se cuenta entero en los hijos: el latido (SISTEMA.HEARTBEAT) solo lo manda

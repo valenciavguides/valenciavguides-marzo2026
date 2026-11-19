@@ -8027,12 +8027,10 @@ test de navegador: es más rápido, no depende del reloj y se puede meter en cua
 | `npm run verificar-docs` | Qué secciones de esta guía menciona cada fichero cambiado, para no dar por revisado lo que nadie miró |
 | `npm run sync:master-test` | Regenera el catálogo de `tests/master-test.html` leyéndolo del disco; con `-- --comprobar` no escribe y sale con código 1 si está desfasado |
 
-`tools/estudio-caminos/` guarda los extractores con los que se mide la aplicación para `docs/estudio-caminos.md`, el catálogo de
-los mecanismos que tienen más de un camino para la misma decisión. Parsean con `acorn`, imprimen su residuo (lo que dejaron sin casar)
-y escriben sus informes fuera del repo (`ESTUDIO_SALIDA`, por defecto la carpeta temporal del sistema). Se lanzan con
-`node tools/estudio-caminos/<script>.cjs`, no tienen comando de `npm`, y su `README.md` da el orden de ejecución y las cifras que
-deben dar sobre el commit base del estudio. `verifica-tablas.cjs` comprueba el propio documento —tablas bien formadas, entradas K,
-mediciones M, discrepancias G y erratas E consecutivas, referencias que existan— y sale con código 1 si algo falla.
+`tools/auditoria/` guarda los instrumentos de la auditoría (§36.35): parsean con `acorn`, imprimen su residuo (lo que dejaron sin
+casar) y escriben sus informes fuera del repo (`AUDITORIA_SALIDA`, por defecto la carpeta temporal del sistema). Se lanzan uno a uno
+con `node tools/auditoria/<script>.cjs`, o todos en orden con `node tools/auditoria/correr.cjs`; no tienen comando de `npm`, y su
+`README.md` da el orden de ejecución, lo que deja cada uno y lo que no ven.
 
 Ninguno está en el hook de pre-commit: el hook regenera la demo gratis y los guiones, y recalcula `CACHE_VERSION` (§21.1). Hay que
 lanzarlos a mano.
@@ -8785,7 +8783,7 @@ proyecto/
 │   ├── codigo-muerto.js              ← Cinco categorías: funciones sin llamador, campos solo-escritura, constantes sin uso, contenedores que solo se rellenan y exports sin uso fuera de su módulo
 │   ├── lib/analisis-js.js            ← Piezas comunes de las herramientas que leen el código con acorn: bloques de `<script>`, comentarios, identificadores, exports y cierre de imports de cada página
 │   ├── lib/argumentos.js             ← La línea de órdenes de las herramientas que escriben ficheros: un flag que no conocen las para con error, sin hacer nada; «solo comprobar» es `--comprobar` en todas
-│   ├── estudio-caminos/              ← Los extractores con los que se mide la aplicación para `docs/estudio-caminos.md`, con su README (§18.2)
+│   ├── auditoria/                    ← Los instrumentos de la auditoría, con su README y el lanzador correr.cjs (§36.35)
 │   ├── inventario-timers.js         ← Los setTimeout/setInterval/watchPosition de producción (`npm run inventory:timers`)
 │   ├── textos-azure/                 ← Los Word con el SSML de los audios narrados, uno por idioma, con sus datos (§12, «Cómo se producen los audios narrados»)
 │   └── ...                           (verificar-frames, verificar-media, verificar-docs, verificar-esperas y su base esperas-base.json, verificar-citas-guia, verificar-datos-aventuras, verificar-totales-indice, sync-master-test, tanda-vigilada y vigia-termico.ps1, imagenes-referencias, generar-guiones-aventuras y generar-tramos-para-videos —los dos generadores que lanza build-guiones—, watch-sw)
@@ -14300,7 +14298,7 @@ Cada herramienta que mide la aplicación lleva dentro un modelo de ella: quién 
 
 **Los casos que lo fijan.** Con el latido, el «preparado» y la lista de lo que falta en el bus, `verificar-mensajeria` da por «emisión al vacío» `SISTEMA.LO_QUE_FALTA` en todos los frames, y atribuye el apretón de manos a los nietos, que cargan el mismo bus y no lo hacen. `guia-handlers-por-frame`, que no atribuye a cada hijo lo que el bus envía por él, da por sin respaldo las filas que dicen bien que un hijo manda su «preparado»; y si lo que el bus atiende se cuenta como registrado, deja de ver una fila que da a un hijo un handler de latido que no tiene: «registra un handler» y «lo recibe, y lo atiende su bus» son dos afirmaciones distintas.
 
-**Cómo se aplica:** tras un cambio así se ejecutan las herramientas que lo modelan; cada hallazgo nuevo se lee primero como posible error del instrumento; la herramienta se corrige en el mismo trabajo (regla 6 de `CLAUDE.md`), con un control en los dos sentidos —limpia contra la guía actual, y marcando lo que debe marcar contra la copia de un commit anterior (`ESTUDIO_GUIA`)—; y cada lista fija que aparta algo (tipos, ficheros) se vuelve a justificar contra el código actual.
+**Cómo se aplica:** tras un cambio así se ejecutan las herramientas que lo modelan; cada hallazgo nuevo se lee primero como posible error del instrumento; la herramienta se corrige en el mismo trabajo (regla 6 de `CLAUDE.md`), con un control en los dos sentidos —limpia contra la guía actual, y marcando lo que debe marcar contra la copia de un commit anterior (`AUDITORIA_GUIA`)—; y cada lista fija que aparta algo (tipos, ficheros) se vuelve a justificar contra el código actual.
 
 ---
 
@@ -14371,7 +14369,7 @@ Los ejes 1-29 comprueban que el código hace lo que dice y que lo que pinta se v
 
 **La pregunta del eje:** cuando lo que el usuario ha pedido no llega —sin red, con la red colgada o con el servidor contestando un error—, ¿qué ve, puede seguir cuando llega, y lo vuelve a pedir el 🌐🔄? La regla es la de §31.1: con el primer intento fallido, el aviso con su clase y su número; mientras falta, la pantalla quieta, sin un mensaje que no es y sin dejar seguir; y lo que llega más tarde rellena la pantalla o enciende su botón, sin abrir nada solo. Lo que se pide de fondo no enseña nada.
 
-1. **El censo sale del código, no de la lista de lo conocido.** `node tools/estudio-caminos/descargas.cjs` enumera cada llamada que pide algo a la red —`fetch`, `import()`, `new Image()`, `.src =`, `setAttribute('src', …)`, `pedirConReintentos`, `pedirJson`, `importarConReintentos` y la API de `js/data-loader.js`— en las páginas y en los `js/`, con su cobertura: dentro de lo que se pasa a `conseguir` (con la cadena de funciones del mismo fichero por la que se llega), de fondo (`deFondo`), o sin clasificar. Lo que está dentro del bus, de las utilidades, de `data-loader` y de `api-client` no es un sitio: lo son sus llamadores. Cada sitio sin clasificar se lee y se clasifica a mano: lo apunta su propio `onerror` (`apuntarFalta`), es el arranque (el vigilante del padre, §2.7c), es un módulo que no hace falta para arrancar y tiene un respaldo ruidoso (§2.7c), es diagnóstico, o es un hueco. Un hueco es un hallazgo: lo que el usuario pide y, si no llega, no lo sabe.
+1. **El censo sale del código, no de la lista de lo conocido.** `node tools/auditoria/descargas.cjs` enumera cada llamada que pide algo a la red —`fetch`, `import()`, `new Image()`, `.src =`, `setAttribute('src', …)`, `pedirConReintentos`, `pedirJson`, `importarConReintentos` y la API de `js/data-loader.js`— en las páginas y en los `js/`, con su cobertura: dentro de lo que se pasa a `conseguir` (con la cadena de funciones del mismo fichero por la que se llega), de fondo (`deFondo`), o sin clasificar. Lo que está dentro del bus, de las utilidades, de `data-loader` y de `api-client` no es un sitio: lo son sus llamadores. Cada sitio sin clasificar se lee y se clasifica a mano: lo apunta su propio `onerror` (`apuntarFalta`), es el arranque (el vigilante del padre, §2.7c), es un módulo que no hace falta para arrancar y tiene un respaldo ruidoso (§2.7c), es diagnóstico, o es un hueco. Un hueco es un hallazgo: lo que el usuario pide y, si no llega, no lo sabe.
 2. **Cada sitio que pide el usuario, en sus cuatro momentos, medidos:** mientras llega (lo que se ve), con el primer intento fallido (el aviso, con la clase y el número), al rendirse (la pantalla se queda: sin dejar seguir, sin un error en español, sin un «no disponible» de algo que existe) y cuando llega tarde (la pantalla se rellena, o el botón se enciende). Con un 404, con la red colgada y sin red. La red la pone `tests/e2e/helpers/red-controlada.js` (un proxy que ningún motor se salta) o `page.route`; en WebKit, `page.route` no ve los medios, y ahí vale un 404 de verdad con un fichero temporal copiado del repositorio. La conexión cortada no distingue unas formas de otras: el navegador repite la petición él solo.
 3. **El 🌐🔄 vuelve a pedir cada uno, y de la misma forma en todos** (el `reintentar` de cada sitio, o `conseguir`), medida en los cuatro navegadores (EJE 27.1, «un paso común que cada sitio escribe a su manera»). Un spec que lo comprueba deja llegar el fichero cuando los reintentos propios del sitio se han rendido: si llega mientras siguen vivos, el clic compite con ellos y gana el que llega primero.
 4. **Lo que se ve mientras llega, en los doce idiomas** (EJE 9.7): ningún texto fijo en español.
@@ -14442,10 +14440,75 @@ La auditoría recorre la guía y comprueba cada afirmación contra el código (E
 1. **Se enumera el código, no la guía**, con extractores: las funciones (`npm run inventory`), lo que cruza scripts y frames por `globalThis` (`npm run inventory:conexiones`), los tipos de `TIPOS_MENSAJE` con sus emisores y receptores (`node tools/verificar-mensajeria.js --todos`), los ficheros que se cargan (`npm run inventory:assets`), los ids del DOM de los once frames, las claves de almacenamiento (`almacen.CLAVES`) y las constantes de `js/config.js` y `js/constants.js`.
 2. **Cada extractor imprime lo que deja sin casar** dentro de su propia entrada (§36.0, fila «Recuento»): sin ese residuo, la lista no se da por completa.
 3. **Por cada pieza, una de tres:** está descrita y lo que dice la guía es cierto; está y la guía no la cuenta, y se escribe; o no tiene uso real (búsqueda desnuda en todo el repositorio, EJE 13) y se quita del código. Un ayudante sencillo también entra: la pregunta no es si es importante, sino si alguien que reproduce la aplicación con la guía lo necesita.
-4. **El sentido contrario lo cubre otra herramienta:** `node tools/estudio-caminos/guia-nombres-citados.cjs` lista los nombres que la guía cita y el código no tiene.
+4. **El sentido contrario lo cubre otra herramienta:** `node tools/auditoria/guia-nombres-citados.cjs` lista los nombres que la guía cita y el código no tiene.
 5. **Las tablas de cada frame, del código a la guía:** cada handler y cada envío reales de cada frame tienen su fila en §7, §8 y §26.12 (`guia-handlers-por-frame`, parte 2), y lo que el bus hace por todos se cuenta una vez (§7, «Lo que atiende el bus»; §26.12).
 6. **El censo de descargas, del código a §31.1:** cada sitio que pide el usuario está en la tabla «Lo que hace cada pantalla mientras le falta lo que pide».
 7. **Las referencias §N de los comentarios del código** apuntan a la sección de su tema (EJE 20, punto 7).
+
+### 36.35 Los instrumentos de la auditoría (`tools/auditoria/`)
+
+Los pasos, los ejes y la pasada inversa están aquí, en §36, y solo aquí. Los instrumentos que miden la PWA para cada eje están en
+`tools/auditoria/`: `node tools/auditoria/correr.cjs` los lanza todos en orden (primero los extractores, después los que leen lo que
+ellos dejan) y deja la salida de cada uno y un resumen fuera del repositorio; su `README.md` dice cómo se ejecuta cada uno, qué fichero
+deja y qué no ven. Lo que listan son candidatos: cada uno se confirma con la comprobación de su clase (§36.0, regla 10 de `CLAUDE.md`).
+El lanzador pasa también los verificadores del repositorio que sirven de contraste o miden lo suyo: `verificar-mensajeria`,
+`verificar-frames`, `verificar-datos`, `verificar-totales`, `verificar-media`, `verificar-docs`, `verificar-citas`, `verificar-esperas`,
+`codigo-muerto` e `inventario-timers`.
+
+| Instrumento | Qué mide | Ejes |
+|---|---|---|
+| `ids-duplicados` | ids estáticos repetidos dentro de un mismo documento | 1 |
+| `barrido-css-dom` | variables CSS definidas frente a usadas por documento, ids pedidos que el documento no define, eventos propios | 1, 14 |
+| `extract-globals` | escrituras a `globalThis` por frame y el grafo de módulos de cada frame | 2 |
+| `globals-por-frame` | los `globalThis.X` de cada frame, con sus ámbitos | 2 |
+| `globals-fantasma`, `globals-fantasma-lecturas` | globals que el código llama o comprueba y que ningún fichero asigna | 2, 19 |
+| `globals-sin-lector` | globals que se publican y que ningún otro sitio lee | 2, 26 |
+| `api-keys` | objetos de `globalThis` y los miembros que el código les pide | 2, 19 |
+| `extract-storage` | claves de `localStorage`, `sessionStorage` y las cachés, con quién las escribe y quién las lee | 3 |
+| `config-lectores`, `config-lectores2` | hojas de `CONFIG` con lector y sin él | 3 |
+| `barrido-constants` | claves de `js/constants.js` sin lector, y sus valores escritos como literal fuera de ahí | 3, 14 |
+| `query-params` | parámetros de URL leídos frente a los que se escriben al montar una URL | 3 |
+| `cadenas-respaldo` | cadenas `a \|\| b \|\| c` con varias fuentes del mismo dato | 3, 12 |
+| `extract-mensajes` | emisores y receptores de cada tipo del bus | 4 |
+| `reporte-mensajes` | el informe por tipo: sin receptor y sin emisor | 4 |
+| `destinos` | emisiones con destino literal a un frame que no tiene handler de ese tipo | 4, 13 |
+| `tipos-citados` | tipos de mensaje que cita la guía, frente a `TIPOS_MENSAJE` | 4, 20 |
+| `extract-estado` | escritores de cada campo de estado compartido | 6, 26 |
+| `barrido-extra` | campos homónimos entre raíces de estado, mecanismos de visibilidad y avisos al usuario | 6, 7 |
+| `barrido-i18n` | literales en español asignados en ejecución a texto que ve el usuario | 9 |
+| `i18n-completitud` | que cada tabla de `js/traducciones-ui.js` tenga los doce idiomas con la forma de la española | 9 |
+| `extract-idiomas` | estructuras indexadas por idioma fuera de las tablas de traducciones | 9 |
+| `paginas-idiomas` | si las páginas de contenido llevan texto en otro idioma que el español | 9 |
+| `recursos-locales` | rutas a recursos locales que no existen | 10 |
+| `appshell-existe` | entradas de la precarga del service worker que no existen, y repetidas | 10 |
+| `sw-lista` | lo que entra en la huella del service worker frente a lo que precarga | 10 |
+| `extract-functions` | funciones con su fichero, su script y su cuerpo | 2, 12 |
+| `analiza-funciones` | homónimos y clones entre ficheros | 12 |
+| `clones-mismo-fichero` | funciones casi iguales dentro de un mismo fichero | 12 |
+| `extract-constantes` | declaraciones, comparaciones y plazos con valor numérico | 12, 16 |
+| `analiza-const` | el mismo nombre con valores distintos, o el mismo valor con nombres distintos | 12 |
+| `listeners-duplicados` | escuchas sobre `window` o `document` registradas en dos sitios de un frame | 12, 16 |
+| `handlers-duplicados` | tipos con más de un handler registrado en el mismo frame | 12, 13 |
+| `handlers-solo-log` | handlers cuyo cuerpo solo escribe en el log | 13 |
+| `destinos-inverso` | handlers a los que no llega ninguna emisión | 13, 26 |
+| `barrido-clases` | clases que pone el JavaScript sin regla ni lectura, y reglas cuya clase no aparece | 14 |
+| `sw-sueltos` | identificadores sin resolver en `sw.js` | 14 |
+| `extract-recursos`, `analiza-recursos` | recursos de larga duración (intervalos, escuchas, observadores) y su parada | 16 |
+| `extract-payload` | claves que los emisores ponen en `datos` frente a las que lee el handler | 17 |
+| `extract-discriminadores` | valores que un handler compara y que ningún emisor manda | 17 |
+| `guia-payloads` | claves de carga que la guía da por enviadas frente a los emisores | 17, 20 |
+| `exports-sin-uso` | exports de `js/` que nadie importa (solo `import` estático) | 19 |
+| `exports-tokens` | exports cuyo nombre no aparece en ningún otro fichero | 19 |
+| `guia-handlers-por-frame` | los handlers que la guía da a cada frame frente al código | 20 |
+| `guia-fichas-mensaje` | la tabla de cobertura y las fichas de cada mensaje de §10 frente al código | 20 |
+| `guia-nombres-citados` | identificadores que la guía cita entre comillas invertidas y no existen | 20, inversa |
+| `comentarios-nombres-citados` | identificadores que citan los comentarios del código y no existen | 20 |
+| `guia-narracion` | frases de la guía que cuentan un cambio en vez de describir lo que hay | 20 |
+| `extract-tests` | lo que cada spec lee y llama de producción | 22, 24 |
+| `specs-estado-fantasma` | claves de estado que leen los specs y que producción no escribe | 24 |
+| `specs-globals-fantasma` | globals que leen los specs y que nadie asigna | 24 |
+| `estado-solo-escritura` | campos de estado que se escriben y que nadie lee | 26 |
+| `descargas` | cada llamada que pide algo a la red, con su cobertura | 31 |
 
 ---
 

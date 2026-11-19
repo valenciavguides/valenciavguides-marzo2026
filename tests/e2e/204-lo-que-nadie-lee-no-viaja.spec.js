@@ -4,7 +4,7 @@
  * POR QUE EXISTE
  *
  * El número de un elemento viajaba con muchos nombres, y en varios mensajes iban campos que ningún receptor lee: medido por
- * el extractor de cargas (tools/estudio-caminos/extract-payload.cjs), leído entero cada receptor y apuntado en ejecución
+ * el extractor de cargas (tools/auditoria/extract-payload.cjs), leído entero cada receptor y apuntado en ejecución
  * por todos los caminos de la aventura. Antes de dejar una sola casilla para el número, sale lo que no lee nadie:
  *
  *   LN-1  AUDIO.REPRODUCIR_REQUEST no lleva `contexto` (hijo3 no lo lee; tenía tres formas: `{ parada, tipo }` al activar un

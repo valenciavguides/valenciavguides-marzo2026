@@ -93,7 +93,7 @@ del puzzle no tiene dimensiones válidas». En el mapa completo, el aviso que sa
 `gastronomia.html`, `consejos-valencia.html`, `videos-valencia-historica.html` y `paginas-oficiales-valencia.html` están
 en español (`lang="es"`, sin ningún `<script>` ni elección de idioma), y hijo1 las abre desde su menú en los 12 idiomas.
 
-Encontrados con el barrido de literales en español asignados en ejecución (`tools/estudio-caminos/barrido-i18n.cjs`),
+Encontrados con el barrido de literales en español asignados en ejecución (`tools/auditoria/barrido-i18n.cjs`),
 leyendo cada línea; las páginas, con su `lang` y la búsqueda de `idioma` y `hreflang` en ellas (0). Una búsqueda por
 patrón no demuestra que no haya más.
 
