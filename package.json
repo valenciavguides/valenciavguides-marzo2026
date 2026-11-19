@@ -21,6 +21,7 @@
     "verificar-esperas": "node tools/verificar-esperas.js",
     "verificar-totales": "node tools/verificar-totales-indice.js",
     "verificar-datos": "node tools/verificar-datos-aventuras.js",
+    "verificar-rutas": "node tools/verificar-rutas.js",
     "verificar-frames": "node tools/verificar-frames.js",
     "sync:master-test": "node tools/sync-master-test.js",
     "lint": "eslint \"js/**/*.js\" \"*.html\"",

@@ -31,17 +31,16 @@
  *  10. Cada aventura del índice dice si es corta o larga (su categoría de precio)
  *  11. El índice trae el nombre y el tiempo de cada aventura, y el nombre de cada idioma
  *  12. La carpeta pública de la demo gratis (publico/) está al día con los originales y no le falta ninguna pieza
- *  13. Cada imagen que depende del idioma (`imagenes_idioma`) está en las doce carpetas de idioma, en .jpg
- *  14. Cada foto que piden los datos (`imagen`, `imagen2`… de cada punto y de cada puzzle) existe con su grafía exacta
- *  15. El punto de salida, cada parada y cada tramo del padre son el mismo punto del mapa: mismo id, tipo, número de mapa y orden
- *  16. Cada audio con fichero está en la carpeta de su idioma (la de su fichero de párrafos: espanol, ingles…), con un nombre
- *      en minúsculas, sin espacios ni tildes, y existe con esa grafía
- *  17. Los guiones de docs/aventuras_ordenado/ están al día con los datos (los rehace el hook: tools/build-guiones.js)
+ *  13. Cada imagen que depende del idioma (`imagenes_idioma`) se nombra sin carpeta ni extensión
+ *  14. El punto de salida, cada parada y cada tramo del padre son el mismo punto del mapa: mismo id, tipo, número de mapa y orden
+ *  15. Cada audio con fichero está en la carpeta de su idioma (la de su fichero de párrafos: espanol, ingles…), con un nombre
+ *      en minúsculas, sin espacios ni tildes
+ *  16. Los guiones de docs/aventuras_ordenado/ están al día con los datos (los rehace el hook: tools/build-guiones.js)
  *
- * Lo que NO comprueba: que los ficheros de vídeo existan en disco; el tamaño y la codificación de los medios son
- * `npm run verificar-media`. Los audios sí (16), y las imágenes: las fotos de los datos (14), las que enseña la demo (12),
- * cuya copia de publico/ tiene que ser idéntica a su original, y las imágenes por idioma (13). Uno que falte es un audio
- * mudo o una imagen rota.
+ * Lo que NO comprueba: que cada fichero que piden los datos exista (las fotos, los audios, los vídeos y las imágenes por
+ * idioma): eso es de `npm run verificar-rutas`, que lo mira contra los nombres de git, los que se publican, para todo lo que
+ * pide la aplicación. El tamaño y la codificación de los medios son `npm run verificar-media`. La copia de publico/ de lo que
+ * enseña la demo sí (12): tiene que ser idéntica a su original.
  *
  * Uso:
  *   npm run verificar-datos            informe completo
@@ -276,11 +275,12 @@ async function main() {
     check('La carpeta pública de la demo gratis está al día con los originales y no le falta ninguna pieza', problemasDemo,
         `${publico.textos.size} textos y ${publico.copias.size} copias`);
 
-    // ── 13. Las imágenes que dependen del idioma están en las doce carpetas
+    // ── 13. Las imágenes que dependen del idioma se nombran sin carpeta ni extensión
     // La ventana de la imagen pide imagenes/imagenes-idiomas/<carpeta del idioma>/<nombre>.jpg, con la carpeta que
-    // LANG_ARCHIVO_PARRAFOS da a cada idioma. Un nombre que falte en una carpeta es una imagen rota en ese idioma.
+    // LANG_ARCHIVO_PARRAFOS da a cada idioma: la entrada nombra cada imagen sin carpeta ni extensión. Que cada una esté en las
+    // doce carpetas con esa grafía lo comprueba tools/verificar-rutas.js, el único sitio que mira si un fichero pedido existe
+    // (contra los nombres de git, que son los que se publican).
     const { LANG_ARCHIVO_PARRAFOS } = await imp('js/data-loader.js');
-    const fs = require('node:fs');
     const imgIdioma = []; let nombresIdioma = 0;
     for (const { aventuraId, punto } of puntos(DATOS_AVENTURAS)) {
         if (punto.imagenes_idioma === undefined) continue;
@@ -288,46 +288,11 @@ async function main() {
         for (const nombre of punto.imagenes_idioma) {
             if (typeof nombre !== 'string' || !/^[a-z0-9-]+$/.test(nombre)) { imgIdioma.push(`${aventuraId}/${punto.id}: «${nombre}» no es un nombre sin carpeta ni extensión`); continue; }
             nombresIdioma++;
-            for (const carpeta of Object.values(LANG_ARCHIVO_PARRAFOS)) {
-                const rel = `imagenes/imagenes-idiomas/${carpeta}/${nombre}.jpg`;
-                if (!fs.existsSync(path.join(RAIZ, rel))) imgIdioma.push(`${aventuraId}/${punto.id}: falta ${rel}`);
-            }
         }
     }
-    check('Cada imagen que depende del idioma está en las doce carpetas de idioma', imgIdioma,
-        `${nombresIdioma} nombres en ${Object.keys(LANG_ARCHIVO_PARRAFOS).length} idiomas`);
+    check('Cada imagen que depende del idioma se nombra sin carpeta ni extensión', imgIdioma, `${nombresIdioma} nombres`);
 
-    // ── 14. Cada foto que piden los datos existe, con su grafía exacta
-    // Las fotos de cada punto (`imagen`, `imagen2`… en cualquier nivel del punto) y las de los puzzles. Se compara con el
-    // listado de la carpeta, no con fs.existsSync: Windows no distingue mayúsculas y el servidor de producción sí, así que
-    // `Plaza_redonda.jpg` frente a `plaza_redonda.jpg` se ve en local y sale rota publicada.
-    const { PUZZLES_AVENTURAS } = await imp('js/puzzles-aventuras.js');
-    const listados = new Map();
-    const existeExacto = (rel) => {
-        const dir = path.posix.dirname(rel);
-        if (!listados.has(dir)) {
-            const abs = path.join(RAIZ, dir);
-            listados.set(dir, new Set(fs.existsSync(abs) ? fs.readdirSync(abs) : []));
-        }
-        return listados.get(dir).has(path.posix.basename(rel));
-    };
-    const fotoFalta = []; let fotosOk = 0;
-    const revisarFotos = (donde, obj) => {
-        if (!obj || typeof obj !== 'object') return;
-        for (const [k, v] of Object.entries(obj)) {
-            if (/^imagen\d*$/.test(k) && typeof v === 'string' && v.trim()) {
-                if (existeExacto(v.trim())) fotosOk++;
-                else fotoFalta.push(`${donde}: ${k}="${v}" no existe con esa grafía`);
-            } else if (v && typeof v === 'object') revisarFotos(donde, v);
-        }
-    };
-    for (const { aventuraId, punto } of puntos(DATOS_AVENTURAS)) revisarFotos(`${aventuraId}/${punto.id}`, punto);
-    for (const [aventuraId, lista] of Object.entries(PUZZLES_AVENTURAS || {})) {
-        for (const pz of Object.values(lista || {})) revisarFotos(`${aventuraId}/puzzle ${pz?.id ?? '?'}`, pz);
-    }
-    check('Cada foto que piden los datos existe, con su grafía exacta', fotoFalta, `${fotosOk} fotos`);
-
-    // ── 15. El punto de salida, las paradas y los tramos del padre son los puntos del mapa
+    // ── 14. El punto de salida, las paradas y los tramos del padre son los puntos del mapa
     // El padre nombra cada elemento por su parada_id (el punto de salida y las paradas) o su tramo_id (aventuras-ID-padre.js)
     // y el mapa cada punto por su id (coordenadas-aventuras.js): es el mismo dato en dos ficheros, y el número de mapa también,
     // en todos los idiomas del padre. Se cruzan: el padre guarda lo completado con sus ids (estado.paradasCompletadas) y
@@ -360,11 +325,11 @@ async function main() {
     }
     check('El punto de salida, las paradas y los tramos del padre son los puntos del mapa: id, tipo, número y orden', cruceMal, `${cruzados} elementos, todos los idiomas`);
 
-    // ── 16. Cada audio está en la carpeta de SU idioma, con un nombre sin tildes, espacios ni mayúsculas, y existe
+    // ── 15. Cada audio está en la carpeta de SU idioma, con un nombre sin tildes, espacios ni mayúsculas
     // La carpeta de cada idioma es la de su fichero de párrafos (LANG_ARCHIVO_PARRAFOS: espanol, ingles…), la misma que usan
     // las copias de publico/ y las imágenes por idioma: una sola forma de nombrar un idioma en una ruta. El nombre del fichero,
-    // en minúsculas y sin espacios ni tildes, como el de las fotos. Y con la grafía exacta, como las fotos (14): Windows no
-    // distingue mayúsculas y el servidor sí. Una entrada sin `file` es un audio todavía sin grabar: no se mira.
+    // en minúsculas y sin espacios ni tildes, como el de las fotos. Que exista con esa grafía lo comprueba tools/verificar-rutas.js.
+    // Una entrada sin `file` es un audio todavía sin grabar: no se mira.
     const audioRuta = []; let audiosEnSuSitio = 0;
     for (const [aventuraId, idiomas] of Object.entries(AUDIOS_AVENTURAS)) {
         for (const [idioma, lista] of Object.entries(idiomas)) {
@@ -377,15 +342,14 @@ async function main() {
                 if (!carpeta) { audioRuta.push(`${donde}: el idioma «${idioma}» no tiene carpeta en LANG_ARCHIVO_PARRAFOS`); continue; }
                 if (!new RegExp(`^audios-aventuras/${carpeta}/[a-z0-9][a-z0-9._-]*\\.mp3$`).test(file)) {
                     audioRuta.push(`${donde}: «${file}» tiene que ser audios-aventuras/${carpeta}/<nombre>.mp3, con el nombre en minúsculas, sin espacios ni tildes`);
-                } else if (!existeExacto(file)) audioRuta.push(`${donde}: «${file}» no existe con esa grafía`);
-                else audiosEnSuSitio++;
+                } else audiosEnSuSitio++;
             }
         }
     }
-    check('Cada audio está en la carpeta de su idioma, con un nombre sin tildes, espacios ni mayúsculas, y existe', audioRuta,
+    check('Cada audio está en la carpeta de su idioma, con un nombre sin tildes, espacios ni mayúsculas', audioRuta,
         `${audiosEnSuSitio} entradas con fichero`);
 
-    // ── 17. Los guiones de docs/aventuras_ordenado/ están al día con los datos
+    // ── 16. Los guiones de docs/aventuras_ordenado/ están al día con los datos
     // Son documentos de trabajo del autor (la aplicación no los carga) con los que se graba: el hook de pre-commit los rehace
     // con los datos del commit (tools/build-guiones.js); aquí se para si alguno va por detrás de los datos del disco, si un
     // generador falla o si sobra un fichero en esa carpeta.

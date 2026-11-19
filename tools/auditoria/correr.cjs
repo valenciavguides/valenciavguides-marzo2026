@@ -40,7 +40,7 @@ const pasos = [
     'api-keys', 'comentarios-nombres-citados', 'guia-nombres-citados', 'guia-narracion', 'descargas'].map((n) => [n, A(n)]),
   // los verificadores del repositorio: contraste y lo suyo
   ['verificar-mensajeria', ['tools/verificar-mensajeria.js']], ['verificar-frames', ['tools/verificar-frames.js']],
-  ['verificar-datos', ['tools/verificar-datos-aventuras.js']], ['verificar-totales', ['tools/verificar-totales-indice.js']],
+  ['verificar-datos', ['tools/verificar-datos-aventuras.js']], ['verificar-rutas', ['tools/verificar-rutas.js']], ['verificar-totales', ['tools/verificar-totales-indice.js']],
   ['verificar-media', ['tools/verificar-media.js']], ['verificar-docs', ['tools/verificar-docs.js']], ['verificar-citas', ['tools/verificar-citas-guia.js']],
   ['verificar-esperas', ['tools/verificar-esperas.js']], ['codigo-muerto', ['tools/codigo-muerto.js']], ['inventario-timers', ['tools/inventario-timers.js']],
 ];
