@@ -7,9 +7,9 @@
  * el extractor de cargas (tools/auditoria/extract-payload.cjs), leído entero cada receptor y apuntado en ejecución
  * por todos los caminos de la aventura. Antes de dejar una sola casilla para el número, sale lo que no lee nadie:
  *
- *   LN-1  AUDIO.REPRODUCIR_REQUEST no lleva `contexto` (hijo3 no lo lee; tenía tres formas: `{ parada, tipo }` al activar un
- *         elemento, `'progresion_aventura'` en la reanudación y `{ motivo: 'solicitud_hijo' }` al pedirlo hijo3), por los
- *         tres caminos que lo mandan. Control: los tres llegan, con el audio del elemento.
+ *   LN-1  AUDIO.REPRODUCIR_REQUEST no lleva `contexto` (hijo3 no lo lee), por los tres caminos que lo mandan: al activar un
+ *         elemento, al recuperar hijo3 tras recargarse (con el audio que guardó el cambio de parada) y al pedirlo hijo3.
+ *         Control: los tres llegan, con el audio del elemento.
  *   LN-2  NAVEGACION.GPS.ACTIVAR («avanzar», de hijo2) no lleva datos: el padre no lee `activar`, `idParada` ni
  *         `distancia`. Control: la pulsación llega al padre.
  *   LN-3  El registro de un elemento completado es `{ origen, causa, timestamp }`, en memoria y en el dispositivo: sin el
@@ -85,9 +85,9 @@ test.describe('LN — Lo que nadie lee no viaja ni se guarda', () => {
     // Al activar un elemento.
     expect((await activar(page, PARADA.id))?.exito, 'precondición: la parada 1 se activa').toBe(true);
     await expect.poll(async () => (await delAudio()).length, { timeout: 15_000, message: 'control: el audio de la parada llega a hijo3' }).toBe(1);
-    // La reanudación (solicitarAudioAHijo3, cuando el cambio de parada no está para pedirlo).
-    await page.evaluate((a) => globalThis.solicitarAudioAHijo3(a), PARADA.audio);
-    await expect.poll(async () => (await delAudio()).length, { timeout: 15_000, message: 'control: el de la reanudación también' }).toBe(2);
+    // La recuperación de hijo3 tras recargarse: reenvía el audio que guardó el cambio de parada.
+    await page.evaluate(async () => { globalThis._vv_beforeHijoReload('hijo3'); await globalThis._vv_afterHijoListo('hijo3'); });
+    await expect.poll(async () => (await delAudio()).length, { timeout: 15_000, message: 'control: el de la recuperación también' }).toBe(2);
     // hijo3 lo pide porque no lo tiene (DATOS.SOLICITAR_AUDIOS, js/controladores-padre.js).
     await desdeHijo(page, 'hijo3', 'DATOS.SOLICITAR_AUDIOS', { audioId: PARADA.audio });
     await expect.poll(async () => (await delAudio()).length, { timeout: 15_000, message: 'control: y el que pide hijo3' }).toBe(3);

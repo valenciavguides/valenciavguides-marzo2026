@@ -166,7 +166,6 @@ module.exports = [
         seleccionarAventura: "readonly",
 
         // ── Globals propios — funciones de audio/aventura ────────────────
-        solicitarAudioAHijo3: "readonly",
         obtenerAudioFiles: "readonly",
         obtenerAudioIdActivoPadre: "readonly",
         actualizarEstadoControlesAudioPadre: "readonly",

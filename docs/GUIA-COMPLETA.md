@@ -4774,7 +4774,6 @@ Si la sesión sigue viva y el usuario elige **continuar**, se ejecuta `ejecutarR
    El reloj de compra de hijo1 lo arranca `_activarAventura()` con el parámetro `timestampInicioRest` = `timestampCompra` (la fecha real de compra), de modo que el tiempo enviado es `tiempoEstimado − tiempo real transcurrido`, no el máximo de la aventura ni el último tick conocido antes de cerrar — ver "Temporizador" en §7.2 y `tests/e2e/41-temporizador-compra-real-y-devmode.spec.js`. Contrato completo del paso 8 en `tests/e2e/46-reanudacion-un-solo-camino.spec.js`.
 9. `_restaurarProgresoRest` — llama a `restoreProgressFromStorage()`, que antes de aplicar nada pasa por sus propios guards: `_restoreCheckTimeout()` (si `verificarTimeoutAventura()` indica que la aventura ya excedió su duración estimada, ejecuta `limpiarDatosAventura('timeout')` y aborta la restauración — el timeout de la aventura tiene prioridad sobre reanudarla), `_restoreLoadFromStorage()` (lee y parsea `vv_progreso`; si no se puede parsear, lo descarta con un `warn`), `_restoreCheckStale()` (mismo TTL de 7 días que `vv_aventura_iniciada`, pero aplicado al propio payload de progreso — puede haber sobrevivido uno y caducado el otro si se editan por separado) y `_restoreCheckMismatch()` (descarta `vv_progreso` si su `aventura` o `idioma` no coincide con los ya seleccionados — progreso de una sesión distinta no debe aplicarse a la actual). Si los cuatro pasan, `_restoreApplyState()` repone `estado.tiempoRestante` si el payload lo trae (§7.2) y `estado.tramoSkipsUsados`, y decide el elemento con un solo dato guardado, su identificador (`elementoActualId`): lo busca en `elementosIDpadre` de la aventura y el idioma elegidos, y de ese elemento salen `estado.elementoActual` y `estado.indiceProgreso`. Deja además en `estado._fichaGuardada` la ficha guardada del elemento, o `null` si el payload no la trae → `_restoreBroadcast()`, que dispara el `NAVEGACION.CAMBIO_PARADA` real del elemento restaurado (`{ idPunto }`) y, cuando esa activación termina, pone `estado._fichaGuardada` a `null`. Si el identificador no está en los datos (no se da mientras las paradas de una aventura publicada no cambien con sesiones vivas), lo dice con un `logger.error` y `restoreProgressFromStorage()` devuelve `null`: `_restaurarProgresoRest` sigue por `ensureDefaultParada()`, la misma rama que sin progreso guardado, con el tiempo restante y los rescates usados ya repuestos. Este paso va **después** del 8, no antes: la lógica de `_hdl_NAVEGACION_CAMBIO_PARADA` que depende de `estado.modo?.actual === MODOS.AVENTURA` (recordatorio de audio, el elemento ya completado y cómo queda «avanzar») necesita el modo ya fijado para activarse correctamente — con el orden invertido, se procesaría con el modo todavía en su valor de arranque (`null`). Verificado en `tests/e2e/40-orden-restauracion-modo-antes-parada.spec.js`.
 9b. **Inicialización de `estado.paradaRealCongelada` para restauraciones en CASA** — solo si `estado.modo.actual === MODOS.CASA` (y hay elemento tras el paso 9): se asigna `estado.paradaRealCongelada = idPuntoDe(estado.elementoActual)`. Hace falta aunque el paso 8 ya pase por `_hdl_SISTEMA_CAMBIO_MODO` (que es el otro sitio que lo asigna, al entrar en CASA, §2.5): en el paso 8 `estado.elementoActual` todavía es `null` — el progreso no se restaura hasta el paso 9 —, así que allí se congela `null`. Este paso lo rellena con el valor real ya restaurado. Sin él, el primer cambio CASA→AVENTURA de la sesión restaurada ejecutaría `limpiarRecursosPorModo()` (que borra `estado.elementoActual`) pero la condición `if (modo===AVENTURA && paradaRealCongelada)` sería falsa → no se despacharía `NAVEGACION.CAMBIO_PARADA` → mapa vacío y sin elemento actual para el resto de la sesión. CASA solo es alcanzable en dev mode, así que en una PWA real este escenario no puede ocurrirle a un usuario final.
-10. `_solicitarRecursosRest` — si el handler de `NAVEGACION.CAMBIO_PARADA` está registrado, no hace nada: el audio del elemento llega por el pipeline de `CAMBIO_PARADA` que despacha `_restoreBroadcast`. Si no lo está (Script 2 sin terminar), pide el audio a hijo3 directamente (`_solicitarAudioRest`).
 
 Verificado end-to-end con Playwright (GPS simulado, `vv_aventura_iniciada`/`vv_progreso` en `localStorage` antes de cargar la página): tras pulsar "continuar", el modo, `indiceProgreso` y el GPS (`watchId` real) quedan exactamente como estaban antes de cerrar la app. Esto incluye una sesión guardada en modo CASA: `#hijo5` vuelve a hacerse visible (`display:block`/`visibility:visible`) tras la reanudación, porque `datosGuardados.modo` (no `globalThis._devModeActivo`, perdido en la recarga) es la fuente de verdad para `_activarModoRest` — ver el punto 8 más arriba. Para una sesión guardada en modo AVENTURA, hijo5 permanece oculto durante todo el proceso, verificado con vigilancia continua por `requestAnimationFrame` (2779 muestras).
 
@@ -4806,7 +4805,7 @@ El círculo (`#loading-spinner-shell`) usa `min(85vmin,85vw,70vh)` con `margin-t
 
 #### `_restoreBroadcast` y el pipeline CAMBIO_PARADA en restauración
 
-`_restoreBroadcast` no puede usar `postMessage` auto-dirigido: el bus no envía nada cuando el destino es el propio frame — para eso está `despacharLocal`. En su lugar despacha `NAVEGACION.CAMBIO_PARADA` con `globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos })`, con `datos = { idPunto }` (el número de punto del elemento restaurado), que entrega al handler `_hdl_NAVEGACION_CAMBIO_PARADA` por la misma fila que un mensaje llegado de fuera, activando el pipeline completo: `_actualizarEstadoParada`, la ficha del elemento con lo guardado en `vv_progreso` (§25.10), audio (`_solicitarAudioParaParada`), notificación a hijos, evento `vv-parada-cambiada` para funciones-mapa, y el botón de retos de hijo3 (`_sincronizarRetoBtn`). Si el handler de `NAVEGACION.CAMBIO_PARADA` no estuviera registrado todavía en ese momento (timing muy temprano), `_solicitarRecursosRest` cae al fallback y solicita el audio directamente.
+`_restoreBroadcast` no puede usar `postMessage` auto-dirigido: el bus no envía nada cuando el destino es el propio frame — para eso está `despacharLocal`. En su lugar despacha `NAVEGACION.CAMBIO_PARADA` con `globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos })`, con `datos = { idPunto }` (el número de punto del elemento restaurado), que entrega al handler `_hdl_NAVEGACION_CAMBIO_PARADA` por la misma fila que un mensaje llegado de fuera, activando el pipeline completo: `_actualizarEstadoParada`, la ficha del elemento con lo guardado en `vv_progreso` (§25.10), audio (`_solicitarAudioParaParada`), notificación a hijos, evento `vv-parada-cambiada` para funciones-mapa, y el botón de retos de hijo3 (`_sincronizarRetoBtn`). El handler de `NAVEGACION.CAMBIO_PARADA` es de Script 2, y el arranque espera a que Script 2 esté listo (`script2Listo`) antes de ofrecer la reanudación; si no llega, el vigilante del arranque del padre saca el aviso de lo que no llega y recarga la página (§2.7c).
 
 Si el usuario elige **nueva aventura**, se limpia todo el localStorage, se resetean los globals, y se muestra el iframe de selección en P2.
 
@@ -4960,7 +4959,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-ee8c77b7384c'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-2797292f44da'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5160,7 +5159,7 @@ Con la aventura y el idioma elegidos, `distribuirDatosAventura()` deja la tabla 
 | Payload | `{ audioId, audioData:{id,title,file}, autoplay:false, contexto }` |
 | Handler en hijo3 | `registrarControladorSeguro(TIPOS_MENSAJE.AUDIO.REPRODUCIR_REQUEST, ...)` |
 | Acción | Guarda `audioData` en la caché local acotada (máx. 2 ids) y carga el audio de esa única parada; no lo reproduce: lo arranca el usuario con los controles del padre |
-| Cuándo se envía | Por cada parada activada, dentro de `_hdl_NAVEGACION_CAMBIO_PARADA` → `_solicitarAudioParaParada()` → `_resolverAudioData()` (resuelve vía `cargarAudios()`); además, al reanudar una sesión (`solicitarAudioAHijo3`), al recargarse hijo3 (el último enviado, del snapshot de recuperación) y cuando hijo3 pide un id que no tiene (`DATOS.SOLICITAR_AUDIOS`) — no hay un mensaje "cargar toda la aventura" |
+| Cuándo se envía | Por cada parada activada, dentro de `_hdl_NAVEGACION_CAMBIO_PARADA` → `_solicitarAudioParaParada()` → `_resolverAudioData()` (resuelve vía `cargarAudios()`) (también al reanudar una sesión, con el `CAMBIO_PARADA` que despacha `_restoreBroadcast`); además, al recargarse hijo3 (el último enviado, del snapshot de recuperación) y cuando hijo3 pide un id que no tiene (`DATOS.SOLICITAR_AUDIOS`) — no hay un mensaje "cargar toda la aventura" |
 
 **RETO.MOSTRAR** (padre → hijo4) — protección pasiva por parada, ver §16
 
@@ -5367,7 +5366,7 @@ Dirección: hijo → padre. `NAVEGACION.GPS.DESACTIVAR` no aparece aquí — no 
 
 | Campo | Valor |
 |-------|-------|
-| Emitido por | Padre vía `_solicitarAudioParaParada` (CAMBIO_PARADA pipeline, mismo camino en CASA y AVENTURA), vía `solicitarAudioAHijo3` al reanudar una sesión y desde el snapshot de recuperación al recargarse hijo3 —los tres con acuse, por `_enviarAudioRequestConReintento()`—; también `js/controladores-padre.js` como respuesta a un cache-miss (`DATOS.SOLICITAR_AUDIOS`), este sin acuse |
+| Emitido por | Padre vía `_solicitarAudioParaParada` (CAMBIO_PARADA pipeline, mismo camino en CASA y AVENTURA; también al reanudar una sesión, con el `CAMBIO_PARADA` que despacha `_restoreBroadcast`) y desde el snapshot de recuperación al recargarse hijo3 —los dos con acuse, por `_enviarAudioRequestConReintento()`—; también `js/controladores-padre.js` como respuesta a un cache-miss (`DATOS.SOLICITAR_AUDIOS`), este sin acuse |
 | Payload | `{ audioId, audioData:{id,title,file}, autoplay: false }` — `audioData` resuelto vía `cargarAudios()`, protección pasiva por parada (ver §16); la misma forma en el cambio de parada, en la reanudación y en el cache-miss |
 | Handler en hijo3 | sí |
 | Acción | Guarda `audioData` en su caché local acotada (máx. 2 ids); carga el audio, NO lo reproduce automáticamente. Muestra controles. |
@@ -8136,7 +8135,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `99-actualizar-estado-una-vez-por-lectura.spec.js` | 1 | Una lectura GPS a ≤ 50 m del destino activo produce un solo `NAVEGACION.ACTUALIZAR_ESTADO` en hijo2, con la distancia de la lectura (§11, AE-1). |
 | `100-limpiarporestado-una-vez-por-cambio.spec.js` | 3 | Un `CAMBIO_MODO` real limpia el mapa una sola vez (§2.5, §11): `funcionesMapa.limpiarPorEstado({ resetCompleto: true })` corre una vez por cambio real (LU-1); una reanudación (`restaurado: true`) sigue limpiando el mapa, por `limpiarRecursosPorModo` (LU-2, control); y una resincronización (mismo modo) no dispara ningún reset completo del mapa (LU-3, control). |
 | `101-notificacion-un-solo-evento-usado.spec.js` | 3 | Los hijos no reciben avisos de la ficha del padre (§10.15): ni al terminar el arranque (NO-1) ni al activarse un elemento por su camino real, `NAVEGACION.CAMBIO_PARADA` (NO-2), recibe hijo2, hijo3 o hijo4 un `SISTEMA.NOTIFICACION`; el mismo escuchador de hijo2 ve el `CAMBIO_PARADA` de esa activación (NO-3, control). |
-| `102-audio-hijo3-un-solo-camino-reforzado.spec.js` | 2 | El audio llega a hijo3 con confirmación por todos los caminos que lo entregan (§31.7): `solicitarAudioAHijo3()` (reanudación de sesión) y `_vv_afterHijoListo('hijo3')` (recuperación tras una recarga de hijo3) mandan `AUDIO.REPRODUCIR_REQUEST` con `enviarMensajeConConfirmacion`, como `_solicitarAudioParaParada()` (AR-1 y AR-2). |
+| `102-audio-hijo3-un-solo-camino-reforzado.spec.js` | 2 | El audio llega a hijo3 con confirmación por los dos caminos del padre que lo entregan (§31.7): el cambio de parada (`_solicitarAudioParaParada()`, AR-1) y la recuperación tras una recarga de hijo3 (`_vv_afterHijoListo('hijo3')`, con el audio que guardó el cambio de parada, AR-2) mandan `AUDIO.REPRODUCIR_REQUEST` con `enviarMensajeConConfirmacion`. |
 | `103-reto-mostrar-un-solo-constructor.spec.js` | 2 | El siguiente reto en cola llega a hijo4 y queda restaurable (§10.5, §26.14): tras completar un reto con otro en cola (paradas con más de un reto, que hoy no existen en los datos), hijo4 recibe `RETO.MOSTRAR` con el `retoId` del siguiente (RM-1) y el snapshot de recuperación queda con ese mismo `retoId`, de modo que una recarga de hijo4 justo después restaura el reto en curso (RM-2). |
 | `104-audio-respuesta-un-solo-camino.spec.js` | 2 | `AUDIO.REPRODUCIR_REQUEST` se contesta una sola vez, por el acuse (§10.5): hijo3 contesta con el valor de retorno de su handler —el acuse de `enviarMensajeConConfirmacion`, con el que `_enviarAudioRequestConReintento()` sabe que el mensaje llegó— y no manda ningún mensaje de respuesta aparte al padre, ni en la rama de éxito (RR-1) ni en el `catch` por `audioId` ausente (RR-2). |
 | `105-avisos-error-nack-escuchados.spec.js` | 4 | Los avisos de error y NACK que el padre manda al hijo que pidió algo tienen quién los escuche (§10.16): hijo4 registra un handler para `SISTEMA.NACK` (NE-1) y otro para `SISTEMA.ERROR` (NE-2), hijo2 para `SISTEMA.ERROR` (NE-3), y hijo4 no rompe al recibir un `SISTEMA.NACK` real y sigue respondiendo después (NE-4). El padre los manda cuando una petición no puede atenderse: un «pedir reto» sin datos que mostrar, el `catch` de `_hdl_RETO_COMPLETADO` o una activación de GPS rechazada. |
@@ -9296,7 +9295,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-ee8c77b7384c';
+const CACHE_VERSION = 'v-2797292f44da';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12231,7 +12230,7 @@ _hdl_SISTEMA_HIJO_LISTO(mensaje)     [codigo-padre.html Script 1]
 | Campo | Fuente | Se usa para restaurar |
 |---|---|---|
 | `estado.tiempoRestante` | `_hdl_AVENTURA_TIEMPO_ACTUALIZADO` (cada tick de hijo1) | `hijo1`: re-envía `AVENTURA.INICIADA` con tiempo restante |
-| `_snapshotRecuperacion.audioActual` | `_solicitarAudioParaParada()` (camino principal, cada cambio de parada) y `solicitarAudioAHijo3()` (fallback de reanudación) — ambos resuelven `audioData` vía `_resolverAudioData()` antes de guardar el snapshot | `hijo3`: re-envía `AUDIO.REPRODUCIR_REQUEST` con el audio ya resuelto, sin depender de un cache-miss posterior |
+| `_snapshotRecuperacion.audioActual` | `_solicitarAudioParaParada()`, en cada cambio de parada (también el de una reanudación): resuelve `audioData` vía `_resolverAudioData()` antes de guardar el snapshot | `hijo3`: re-envía `AUDIO.REPRODUCIR_REQUEST` con el audio ya resuelto, sin depender de un cache-miss posterior |
 | `_snapshotRecuperacion.retoActual` | `_enviarRetoMostrar()` antes del send — único constructor de `RETO.MOSTRAR`, llamado tanto desde `_hdl_RETO_SOLICITAR` como desde `_procesarResultadoReto()` cuando queda un siguiente reto en la cola de la misma parada; `_hdl_RETO_COMPLETADO` lo limpia a `null` nada más entrar, y esa misma llamada lo repuebla si la parada aún no ha cerrado; `_hdl_RETO_OCULTAR` lo limpia cuando el reto se cierra, resuelto o no: guarda solo un reto que está a la vista | `hijo4`: re-envía `RETO.MOSTRAR` |
 | `idPuntoDe(globalThis.estadoPadre.elementoActual)` | El punto del elemento actual del padre (lo fija `NAVEGACION.CAMBIO_PARADA`) | `hijo2`: el padre despacha en su propio bus `NAVEGACION.CAMBIO_PARADA` con esa parada, y su handler avisa a hijo2 como en cualquier cambio |
 
@@ -12258,7 +12257,7 @@ El despacho para hijo2 (`snap.idPunto`, fila de la tabla de arriba) apunta siemp
 
 - `js/mensajeria.js` — `recargarIframe()`: llama `globalThis._vv_beforeHijoReload(hijoId)` antes del reload
 - `codigo-padre.html` Script 1 — `_hdl_SISTEMA_HIJO_LISTO`: llama `globalThis._vv_afterHijoListo(hijoId)` tras `_hijoListo_confirmarAlHijo`
-- `codigo-padre.html` Script 2 — `_snapshotRecuperacion`, `_reloadsPendientes`, `_vv_beforeHijoReload`, `_vv_afterHijoListo` declarados tras imports (antes del wait de mensajería); tracking en `_solicitarAudioParaParada`, `solicitarAudioAHijo3`, `_enviarRetoMostrar`, `_hdl_RETO_COMPLETADO` y `_hdl_RETO_OCULTAR`; `_reenviarProgressBarAHijo3` junto a `actualizarEstadoControlesAudioPadre`
+- `codigo-padre.html` Script 2 — `_snapshotRecuperacion`, `_reloadsPendientes`, `_vv_beforeHijoReload`, `_vv_afterHijoListo` declarados tras imports (antes del wait de mensajería); tracking en `_solicitarAudioParaParada`, `_enviarRetoMostrar`, `_hdl_RETO_COMPLETADO` y `_hdl_RETO_OCULTAR`; `_reenviarProgressBarAHijo3` junto a `actualizarEstadoControlesAudioPadre`
 
 ---
 
@@ -12719,7 +12718,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-ee8c77b7384c';
+const CACHE_VERSION = 'v-2797292f44da';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14567,10 +14566,10 @@ Los 6 hijos y `En-busca-del-tesoro.html` nunca comparten `globalThis` con el pad
 
 ### 37.2 `globalThis` compartido entre bloques `<script>` inline (todos los archivos)
 
-Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **124 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
+Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **122 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
 
 <details>
-<summary><code>codigo-padre.html</code> — 104 identificadores cruzados, de 147 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
+<summary><code>codigo-padre.html</code> — 102 identificadores cruzados, de 146 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
@@ -14579,7 +14578,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `mostrarImagenOverlay` | clásico 10 (L1768) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2160) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1804) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L8709) | clásico 10 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L8677) | clásico 10 | función/objeto |
 | `avisoConImagen` | clásico 4 (L73) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L218) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L292) | módulo 1 | función/objeto |
@@ -14591,9 +14590,9 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `cerrarChatSoporte` | clásico 9 (L1676) | módulo 1, módulo 2 | función/objeto |
 | `construirEstadoChat` | clásico 9 (L1679) | módulo 1 | función/objeto |
 | `__cargarDatosAventuraDiferidos` | módulo 1 (L3859) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5214) | clásico 14 | estado |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5182) | clásico 14 | estado |
 | `__MENSAJERIA_INICIADA` | módulo 1 (L4032) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5698) | módulo 2 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5666) | módulo 2 | función/objeto |
 | `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3843) | módulo 2 | función/objeto |
 | `__vv_DATOS_AVENTURAS` | módulo 1 (L3842) | módulo 2 | función/objeto |
 | `__vv_INDICE_AVENTURAS` | módulo 1 (L3826) | módulo 2 | función/objeto |
@@ -14602,26 +14601,26 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `__vv_salidaEnlaceExterno` | módulo 1 (L4952) | módulo 2 | función/objeto |
 | `_apilarEntradaDeAventura` | módulo 1 (L4938) | módulo 2 | función/objeto |
 | `_cerrarDesplegablesDelPadre` | módulo 1 (L4909) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6927) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L8311) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8537) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8437) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6895) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L8279) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L8505) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8405) | módulo 2 | función/objeto |
 | `_devModeActivo` | módulo 1 (L4131) | módulo 2 | estado |
 | `_entradaDeCoordenadas` | módulo 1 (L3917) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8406) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8621) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8513) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8412) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8629) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8281) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7809) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L6030) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L6050) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6593) | clásico 4 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L8374) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L8589) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8481) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8380) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8597) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8249) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7777) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5998) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L6018) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6561) | clásico 4 | función/objeto |
 | `ajustarTimeoutPorConexion` | módulo 1 (L3975) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L5153) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7595) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7594) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L5122) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L7563) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7562) | módulo 2 | función/objeto |
 | `claveDe` | módulo 1 (L2994) | módulo 2 | función/objeto |
 | `CONFIG_PADRE` | módulo 1 (L4048) | módulo 2 | función/objeto |
 | `enviarMensaje` | módulo 1 (L3969) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
@@ -14631,53 +14630,51 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `filaPorPunto` | módulo 1 (L2995) | módulo 2 | función/objeto |
 | `getEstadoSafe` | módulo 1 (L4244) | módulo 2 | función/objeto |
 | `hideParentLoadingOverlay` | módulo 1 (L2940) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L5154) | clásico 7, clásico 9, módulo 2 | estado |
+| `idiomaSeleccionado` | módulo 1 (L5123) | clásico 7, clásico 9, módulo 2 | estado |
 | `idPuntoDe` | módulo 1 (L2993) | módulo 2 | función/objeto |
 | `limpiarDatosAventura` | módulo 1 (L3011) | módulo 2 | función/objeto |
 | `listaDeParadasParaHijo5` | módulo 1 (L3004) | módulo 2 | función/objeto |
 | `MODOS` | módulo 1 (L3968) | módulo 2 | función/objeto |
 | `mostrarAvisosDelDispositivo` | módulo 1 (L4775) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L8012) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7939) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7749) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7792) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7980) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7907) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7717) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7760) | módulo 2 | función/objeto |
 | `persistProgressState` | módulo 1 (L4340) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5242) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5269) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L5210) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L5237) | módulo 2 | función/objeto |
 | `reproducirVideoConBuffer` | módulo 1 (L3024) | clásico 10 | función/objeto |
 | `retryUntilAvailable` | módulo 1 (L2971) | módulo 2 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L6303) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L6231) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L6161) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6380) | módulo 2 | función/objeto |
-| `showGpsSignalOverlay` | módulo 1 (L6597) | módulo 2 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L6271) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L6199) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L6129) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L6348) | módulo 2 | función/objeto |
+| `showGpsSignalOverlay` | módulo 1 (L6565) | módulo 2 | función/objeto |
 | `showParentLoadingOverlay` | módulo 1 (L2928) | módulo 2 | función/objeto |
 | `TIPOS_MENSAJE` | módulo 1 (L3967) | clásico 9, clásico 10, módulo 2 | función/objeto |
 | `toggleRotationMessage` | módulo 1 (L4109) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2956) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L3007) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L13130) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9591) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12148) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10754) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L13112) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12222) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11214) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11859) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12327) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9530) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10638) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10773) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10700) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10662) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8794) | módulo 1 | función/objeto |
-| `actualizarEstadoControlesAudioPadre` | módulo 2 (L9525) | módulo 1 | función/objeto |
-| `AVENTURA_PARADAS` | módulo 2 (L8932) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8973) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L12073) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9401) | módulo 1 | función/objeto |
-| `solicitarAudioAHijo3` | módulo 2 (L9393) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L13146) | módulo 2 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L13072) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9533) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12090) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10696) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L13054) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12164) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11156) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11801) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12269) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9472) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10580) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10715) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10642) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10604) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8762) | módulo 1 | función/objeto |
+| `AVENTURA_PARADAS` | módulo 2 (L8900) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8941) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L12015) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9343) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L13088) | módulo 2 | función/objeto |
 
 </details>
 

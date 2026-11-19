@@ -5116,37 +5116,6 @@
         // persistido, no borrar jamás la sesión que está restaurando) necesita verificarse
         // de forma directa — ver tests/e2e/46-reanudacion-un-solo-camino.spec.js.
         globalThis._activarModoRest = _activarModoRest;
-        function _normalizarIdRest(value) {
-            if (value === null || value === undefined) return null;
-            const limpio = String(value).trim();
-            if (!limpio) return null;
-            const canon = limpio.toLowerCase();
-            return (canon === 'null' || canon === 'undefined') ? null : limpio;
-        }
-        async function _solicitarAudioRest(audioId, logPrefix) {
-            try {
-                const fnAudio = globalThis.solicitarAudioAHijo3 || (typeof solicitarAudioAHijo3 === 'function' ? solicitarAudioAHijo3 : null);
-                if (fnAudio) { await fnAudio(audioId); }
-                else { await enviarMensaje_S1({ tipo: TIPOS_MENSAJE_S1.AUDIO.REPRODUCIR_REQUEST, destino: 'hijo3', datos: { audioId, autoplay: false } }); }
-                const fnControles = globalThis.actualizarEstadoControlesAudioPadre || (typeof actualizarEstadoControlesAudioPadre === 'function' ? actualizarEstadoControlesAudioPadre : null);
-                if (fnControles) { fnControles(); } else { (globalThis.logger || console).debug(`${logPrefix} actualizarEstadoControlesAudioPadre aún no disponible en esta fase`); }
-                (globalThis.logger || console).info(`${logPrefix} ✅ Audio solicitado a hijo3: ${audioId}`);
-            } catch (audioErr) { (globalThis.logger || console).warn(`${logPrefix} Error solicitando audio tras reanudación:`, audioErr); }
-        }
-
-        async function _solicitarRecursosRest(logPrefix) {
-            if (!estado.elementoActual) return;
-            // El elemento y su audio los pide el pipeline de CAMBIO_PARADA que despacha
-            // _restoreBroadcast, y hijo2 recibe su elemento en ese mismo aviso. Si ese handler aún no
-            // estuviera registrado, el audio se pide aquí directamente.
-            if (!globalThis.mensajeria?.tieneControlador?.(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA)) {
-                const audioId = _normalizarIdRest(estado.elementoActual.audio_id);
-                if (audioId) {
-                    await _solicitarAudioRest(audioId, logPrefix);
-                }
-            }
-        }
-
         async function ejecutarRestauracionAventura(datosGuardados) {
             const logPrefix = '[PADRE][RESTAURACION]';
             try {
@@ -5204,7 +5173,6 @@
                     estado.paradaRealCongelada = idPuntoDe(estado.elementoActual);
                     (globalThis.logger || console).debug(`${logPrefix} paradaRealCongelada inicializada desde restauración CASA: ${estado.paradaRealCongelada}`);
                 }
-                await _solicitarRecursosRest(logPrefix);
             } catch (err) {
                 (globalThis.logger || console).error(`${logPrefix} Error restaurando aventura:`, err);
             }
@@ -8831,8 +8799,8 @@ await _comprobarReanudacionAventura(logPrefix);
                     }
                 }
                 if (hijoId === 'hijo3' && snap.audioActual) {
-                    // Un solo camino (paso 8.7 de la lavadora): mismo camino reforzado que
-                    // solicitarAudioAHijo3 y la progresión normal — confirmación real de hijo3.
+                    // El mismo camino reforzado que el cambio de parada (_enviarAudioRequestConReintento): confirmación real
+                    // de hijo3.
                     await _enviarAudioRequestConReintento({ ...snap.audioActual, timestamp: Date.now() }, '[PADRE][SNAPSHOT]');
                     logger.info(`[PADRE][SNAPSHOT] ✅ Audio restaurado para hijo3`);
                 }
@@ -9365,32 +9333,6 @@ await _comprobarReanudacionAventura(logPrefix);
             // (mostrarCartelTransicion, etc.): otros módulos/tests pueden necesitar
             // invocarla fuera de este scope de script.
             globalThis.marcarParadaCompletada = marcarParadaCompletada;
-
-        /**
-         * Solicita reproducción de audio a hijo3
-         */
-        async function solicitarAudioAHijo3(audioId) {
-            const logPrefix = '[PADRE][AUDIO]';
-
-            try {
-                (globalThis.logger || console).info(`${logPrefix} Solicitando reproducción de audio ${audioId}`);
-                const audioData = await _resolverAudioData(audioId, logPrefix);
-                // Tracking para snapshot de reload
-                _snapshotRecuperacion.audioActual = { audioId, audioData, autoplay: false };
-                // Un solo camino (paso 8.7 de la lavadora): mismo camino reforzado que usa
-                // la progresión normal (_solicitarAudioParaParada) — confirmación real de
-                // hijo3 y reintento si el mensaje se pierde, en vez de un envío liso.
-                await _enviarAudioRequestConReintento({
-                    audioId: audioId,
-                    audioData,
-                    autoplay: false
-                }, logPrefix);
-
-            } catch (error) {
-                (globalThis.logger || console).error(`${logPrefix} Error solicitando audio:`, error);
-            }
-        }
-        globalThis.solicitarAudioAHijo3 = solicitarAudioAHijo3;
 
         function obtenerAudioIdActivoPadre() {
             if (estado?.elementoActual?.audio_id) return estado.elementoActual.audio_id;
