@@ -67,9 +67,6 @@
     // y se saltaban el nivel de log (ver GUIA-COMPLETA.md §26.3).
     globalThis.logger = logger;
 
-    // NOTA: Bloque IIFE "RESPALDO" para PADRE_PIDE_MANEJADORES eliminado (obsoleto).
-    // El sistema actual usa state-manager centralizado sin necesidad de migración manual.
-
     // ============================================================
     // CONFIGURACIÓN DEL COMPONENTE
     // ============================================================
@@ -167,7 +164,6 @@
             // ============================================================
             // CONTROLADOR: SISTEMA.PADRE_DATOS
             // Este es el controlador principal para la comunicación padre->hijo
-            // NOTA: PADRE_LISTO fue eliminado (obsoleto) - usar solo PADRE_DATOS
             // ============================================================
             registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, async (mensaje) => {
                 const controladorPrefix = `${CONFIG_HIJO.LOG_PREFIX}[PADRE_DATOS]`;

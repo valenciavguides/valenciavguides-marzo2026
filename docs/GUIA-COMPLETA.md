@@ -4960,7 +4960,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-d8fab665b127'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-a7eb4db90803'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8097,7 +8097,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `58-reporte-errores-no-controlados.spec.js` | 3 | `instalarReporteErroresAlPadre()` (`js/utils.js`, §10.16): los errores no capturados y las promesas rechazadas de un hijo viajan al padre como `SISTEMA.ERROR` con código `ERROR_NO_CONTROLADO`. Cubre la instalación solo en iframe, la deduplicación por firma, el tope de 20 con su aviso, y la cola de los errores anteriores a que exista la mensajería. |
 | `59-nivel-de-log.spec.js` | 5 | El nivel de log es configurable de verdad (§22.3): `setNivel(NONE)` se aplica en vez de rechazarse (NL-1); un nivel inválido no cambia nada (NL-2); con `ERROR` solo pasan los errores (NL-3); con `NONE` no pasa nada, ni los errores (NL-4); y cambiar `CONFIG.DEBUG.NIVEL_LOG` en caliente cambia lo que sale por consola y se revierte al restaurarlo — medido por efecto observable, no comparando `getNivel()` contra el valor configurado, que, con los dos en `DEBUG`, daría igual aunque no hubiera ningún cableado entre ellos (NL-5) |
 | `60-nivel-de-log-alcanza-hijos.spec.js` | 4 | El nivel alcanza también a los iframes: cada hijo publica el logger real en su propio `globalThis` — comprobado por la presencia de `setNivel`/`getNivel`, que `console` no tiene, no por que el objeto exista (NH-1); y bajar `NIVEL_LOG` a `NONE` cambia el nivel que devuelve el logger **de dentro del iframe**, no solo el del padre (NH-2). `puzzle.html`, `video-intro.html` y `mapa-completo.html` —que el arnés de este spec no carga junto con los hijos— se abren en una ventana suelta y se comprueba lo mismo (NH-3): eslint no puede vigilarlos, porque el patrón `(globalThis.logger \|\| console)` no es literalmente `console`, así que este test es lo único que avisaría si volvieran a quedarse sin logger. El nivel del padre alcanza a selección, hijo1, hijo2, hijo3, hijo4 e hijo5, que no publican `__vv_config` en su ventana (`config.js` solo la publica en la ventana de arriba, también cuando lo importa hijo2): con el padre en `NONE`, el logger de cada uno devuelve `NONE` (NH-4) |
-| `61-puzzle-p10-tipos-desde-constants.spec.js` | 4 | El puzzle de P6 (`En-busca-del-tesoro.html`) reconoce los mensajes por `TIPOS_MENSAJE.PUZZLE`, no por cadenas escritas a mano: el bloque module publica el puente `globalThis.TIPOS_MENSAJE` y el `<script>` clásico lo lee (PZ-1); un `PUZZLE.COMPLETADO`/`TIMEOUT` tipado saca el botón de continuar (PZ-2) y el formato legacy también (PZ-3); y un mensaje ajeno **sin** campo `tipo` no lo saca (PZ-4) — sin el puente, comparar contra los campos de un objeto inexistente sería comparar `undefined` con `undefined` |
+| `61-puzzle-p6-tipos-desde-constants.spec.js` | 4 | El puzzle de P6 (`En-busca-del-tesoro.html`) reconoce los mensajes por `TIPOS_MENSAJE.PUZZLE`, no por cadenas escritas a mano: el bloque module publica el puente `globalThis.TIPOS_MENSAJE` y el `<script>` clásico lo lee (PZ-1); un `PUZZLE.COMPLETADO`/`TIMEOUT` tipado saca el botón de continuar (PZ-2) y el formato legacy también (PZ-3); y un mensaje ajeno **sin** campo `tipo` no lo saca (PZ-4) — sin el puente, comparar contra los campos de un objeto inexistente sería comparar `undefined` con `undefined` |
 | `62-log-seleccion-no-es-mudo.spec.js` | 3 | El envoltorio `_log` de `En-busca-del-tesoro.html` escribe de verdad —se mide **salida en consola**, no que el objeto exista, porque un envoltorio no-op también existe y también tiene los cuatro métodos (LS-1)—, obedece a `CONFIG.DEBUG.NIVEL_LOG` en las dos direcciones (LS-2), y su `.log` va a `.info` porque `console` tiene `.log` y el logger no (LS-3) |
 | `63-es-id-de-tramo.spec.js` | 3 | `esIdDeTramo()` (`js/utils.js`) es la única autoridad sobre "¿este id es de un tramo?". Reconoce las formas reales y rechaza paradas, referencias y lo que no sea cadena (TR-1); recorre todas las entradas de `coordenadas-aventuras.js` y comprueba que el helper coincide con su campo `.tipo` en **todas**, y que **ninguna** empieza por `TR`, así que `startsWith('TR-')` no reconoce ningún tramo real (TR-2); y un tramo cuyo filtro no encuentra entrada se clasifica igualmente como tramo, por su id (TR-3) |
 | `64-radio-llegada-tramo.spec.js` | 3 | Los dos números se separan: un tramo conserva su tolerancia dinámica grande (ruido GPS, revelado de trazado, aviso de fuera de rango) pero declara la llegada con `radioLlegada()` = 15 m, el radio del círculo naranja que ve el usuario (RL-1); a 30 m del fin de un tramo NO se ha llegado y a 10 m sí (RL-2); y el padre manda los DOS números a hijo2 en `ACTUALIZAR_ESTADO`, distintos entre sí en un tramo, para que los dos sensores de llegada midan lo mismo (RL-3) |
@@ -9296,7 +9296,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-d8fab665b127';
+const CACHE_VERSION = 'v-a7eb4db90803';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12719,7 +12719,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-d8fab665b127';
+const CACHE_VERSION = 'v-a7eb4db90803';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14567,19 +14567,19 @@ Los 6 hijos y `En-busca-del-tesoro.html` nunca comparten `globalThis` con el pad
 
 ### 37.2 `globalThis` compartido entre bloques `<script>` inline (todos los archivos)
 
-Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **121 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
+Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **124 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
 
 <details>
 <summary><code>codigo-padre.html</code> — 104 identificadores cruzados, de 147 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
-| `__vv_scriptsQueNoLlegaron` | clásico 1 (L22) | clásico 4 | estado |
+| `__vv_scriptsQueNoLlegaron` | clásico 1 (L21) | clásico 4 | estado |
 | `mostrarIframeOverlay` | clásico 10 (L2278) | módulo 2 | función/objeto |
 | `mostrarImagenOverlay` | clásico 10 (L1770) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2176) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1806) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L8735) | clásico 10 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L8727) | clásico 10 | función/objeto |
 | `avisoConImagen` | clásico 4 (L73) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L218) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L292) | módulo 1 | función/objeto |
@@ -14602,26 +14602,26 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `__vv_salidaEnlaceExterno` | módulo 1 (L4970) | módulo 2 | función/objeto |
 | `_apilarEntradaDeAventura` | módulo 1 (L4956) | módulo 2 | función/objeto |
 | `_cerrarDesplegablesDelPadre` | módulo 1 (L4927) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6953) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L8337) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8563) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8463) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6945) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L8329) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L8555) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8455) | módulo 2 | función/objeto |
 | `_devModeActivo` | módulo 1 (L4149) | módulo 2 | estado |
 | `_entradaDeCoordenadas` | módulo 1 (L3935) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8432) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8647) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8539) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8438) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8655) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8307) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7835) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L8424) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L8639) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8531) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8430) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8647) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8299) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7827) | módulo 2 | función/objeto |
 | `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L6048) | módulo 2 | función/objeto |
 | `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L6068) | módulo 2 | función/objeto |
 | `actualizarAvisoDeLoQueFalta` | módulo 1 (L6611) | clásico 4 | función/objeto |
 | `ajustarTimeoutPorConexion` | módulo 1 (L3993) | módulo 2 | función/objeto |
 | `aventuraSeleccionada` | módulo 1 (L5171) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7621) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7620) | módulo 2 | función/objeto |
+| `cargarHijoCasa` | módulo 1 (L7613) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7612) | módulo 2 | función/objeto |
 | `claveDe` | módulo 1 (L3012) | módulo 2 | función/objeto |
 | `CONFIG_PADRE` | módulo 1 (L4066) | módulo 2 | función/objeto |
 | `enviarMensaje` | módulo 1 (L3987) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
@@ -14637,10 +14637,10 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `listaDeParadasParaHijo5` | módulo 1 (L3022) | módulo 2 | función/objeto |
 | `MODOS` | módulo 1 (L3986) | módulo 2 | función/objeto |
 | `mostrarAvisosDelDispositivo` | módulo 1 (L4793) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L8038) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7965) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7775) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7818) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L8030) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7957) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7767) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7810) | módulo 2 | función/objeto |
 | `persistProgressState` | módulo 1 (L4358) | módulo 2 | función/objeto |
 | `registrarControladorSeguro` | módulo 1 (L5260) | módulo 2, módulo 4 | función/objeto |
 | `registrarEvento` | módulo 1 (L5287) | módulo 2 | función/objeto |
@@ -14656,28 +14656,28 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `toggleRotationMessage` | módulo 1 (L4127) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2974) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L3025) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L13161) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9617) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12174) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10780) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L13143) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12257) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11240) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11885) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12362) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9556) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10664) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10799) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10726) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10688) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8820) | módulo 1 | función/objeto |
-| `actualizarEstadoControlesAudioPadre` | módulo 2 (L9551) | módulo 1 | función/objeto |
-| `AVENTURA_PARADAS` | módulo 2 (L8958) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8999) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L12099) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9427) | módulo 1 | función/objeto |
-| `solicitarAudioAHijo3` | módulo 2 (L9419) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L13177) | módulo 2 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L13148) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9609) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12166) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10772) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L13130) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12240) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11232) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11877) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12345) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9548) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10656) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10791) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10718) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10680) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8812) | módulo 1 | función/objeto |
+| `actualizarEstadoControlesAudioPadre` | módulo 2 (L9543) | módulo 1 | función/objeto |
+| `AVENTURA_PARADAS` | módulo 2 (L8950) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8991) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L12091) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9419) | módulo 1 | función/objeto |
+| `solicitarAudioAHijo3` | módulo 2 (L9411) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L13164) | módulo 2 | función/objeto |
 
 </details>
 
@@ -14688,16 +14688,16 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 |---|---|---|---|
 | `_adelantarTextosDeLaDemo` | clásico 3 (L1211) | módulo 1 | función/objeto |
 | `_devCasaMode` | clásico 3 (L1132) | módulo 1 | estado |
-| `_resetearFlagsContenido` | clásico 3 (L2702) | módulo 1 | función/objeto |
-| `continuarTrasElegirAventura` | clásico 3 (L2723) | módulo 1 | función/objeto |
-| `_pintarTarjetasDeAventura` | módulo 1 (L3067) | clásico 3 | función/objeto |
-| `enviarValoracion` | módulo 1 (L2748) | clásico 3 | estado |
-| `seleccionarAventura` | módulo 1 (L3093) | clásico 3 | función/objeto |
-| `TEXTOS_VALORACION` | módulo 1 (L2752) | clásico 3 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L2792) | clásico 3 | función/objeto |
-| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2751) | clásico 3 | función/objeto |
-| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2750) | clásico 3 | función/objeto |
-| `TRADUCCIONES_REANUDACION` | módulo 1 (L2753) | clásico 3 | función/objeto |
+| `_resetearFlagsContenido` | clásico 3 (L2708) | módulo 1 | función/objeto |
+| `continuarTrasElegirAventura` | clásico 3 (L2729) | módulo 1 | función/objeto |
+| `_pintarTarjetasDeAventura` | módulo 1 (L3072) | clásico 3 | función/objeto |
+| `enviarValoracion` | módulo 1 (L2754) | clásico 3 | estado |
+| `seleccionarAventura` | módulo 1 (L3098) | clásico 3 | función/objeto |
+| `TEXTOS_VALORACION` | módulo 1 (L2758) | clásico 3 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L2798) | clásico 3 | función/objeto |
+| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2757) | clásico 3 | función/objeto |
+| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2756) | clásico 3 | función/objeto |
+| `TRADUCCIONES_REANUDACION` | módulo 1 (L2759) | clásico 3 | función/objeto |
 
 **El estado que el módulo escribe y el clásico lee.** Un `let` de nivel superior del `<script>` clásico es visible y asignable desde los módulos del mismo documento: el módulo de la selección escribe `idiomaSeleccionado`, `aventuraSeleccionada`, `aventuraIniciando`, `timerProgresoCarga` o `modoDespedida` por su nombre, y el clásico lee el valor nuevo. `globalThis.x = v` no sirve: crea una propiedad aparte que el clásico, que lee el `let`, no ve. Si la elección no llegara a su variable, nada la sustituye: la selección no encuentra datos de ninguna aventura, y la activación lleva la aventura vacía, que el padre rechaza en voz alta. Lo cubren `tests/e2e/82-seleccion-usa-la-aventura-elegida.spec.js` y `tests/e2e/135-la-eleccion-se-sabe-siempre.spec.js`.
 
@@ -14714,10 +14714,10 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `video-intro.html` | `lanzarFuegosArtificiales` | módulo 1 (L558) | clásico 1 | función/objeto |
 | `video-intro.html` | `reproducirVideoConBuffer` | módulo 1 (L551) | clásico 1 | función/objeto |
 | `video-intro.html` | `TIPOS_MENSAJE` | módulo 1 (L573) | clásico 1 | función/objeto |
-| `audio-hijo3.html` | `_guardarAudioEnCache` | módulo 1 (L360) | módulo 2 | función/objeto |
-| `audio-hijo3.html` | `obtenerAudioFiles` | módulo 1 (L368) | módulo 2 | función/objeto |
-| `retos-hijo4.html` | `ejecutarValidacion` | clásico 2 (L27) | módulo 1 | función/objeto |
-| `chat-hijo6.html` | `cerrarChatVentana` | módulo 1 (L339) | módulo 2 | función/objeto |
+| `audio-hijo3.html` | `_guardarAudioEnCache` | módulo 1 (L359) | módulo 2 | función/objeto |
+| `audio-hijo3.html` | `obtenerAudioFiles` | módulo 1 (L367) | módulo 2 | función/objeto |
+| `retos-hijo4.html` | `ejecutarValidacion` | clásico 2 (L26) | módulo 1 | función/objeto |
+| `chat-hijo6.html` | `cerrarChatVentana` | módulo 1 (L338) | módulo 2 | función/objeto |
 
 </details>
 

@@ -7,7 +7,7 @@
  * distintos: `startsWith('TR-')` (cinco veces), `startsWith('TR')` (una) e
  * `includes('-TR-')` (dos). Solo el tercero acierta: los ids reales llevan la aventura
  * delante — `Av1-TR-1`, `Av34km-TR-12` —, asi que ninguno empieza por TR. Medido sobre
- * `js/coordenadas-aventuras.js`: 0 de 846 ids empiezan por TR, 240 contienen `-TR-`.
+ * `js/coordenadas-aventuras.js`: ningún id empieza por TR, y los de tramo contienen `-TR-` (TR-2 lo cuenta en ejecución).
  *
  * Un test que nunca acierta no da error: devuelve `false`, el `||` que lo rodea sigue con
  * el otro operando, y la red de seguridad parece puesta sin estarlo.

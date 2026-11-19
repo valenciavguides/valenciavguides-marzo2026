@@ -326,7 +326,7 @@
             opacity: 1;
         }
 
-        /* Estilos de modo casa eliminados - los botones siguen el estado habilitado/deshabilitado estándar */
+        /* En modo casa los botones no llevan estilo propio: siguen el habilitado/deshabilitado estándar */
 
         /* Estilos para el modo aventura (controles normales) */
         body.modo-aventura .audio-player-controls {
@@ -414,9 +414,6 @@
     // linea, los `(globalThis.logger || console).x` de este fichero caian al console crudo
     // y se saltaban el nivel de log (ver GUIA-COMPLETA.md §26.3).
     globalThis.logger = logger;
-
-    // NOTA: Bloque IIFE "RESPALDO" para PADRE_PIDE_MANEJADORES eliminado (obsoleto).
-    // El sistema actual usa state-manager centralizado sin necesidad de migración manual.
 
     // ==================== MENSAJERÍA ====================
     // Este frame habla por el mismo bus que el padre y que todos los demás: un solo camino, con

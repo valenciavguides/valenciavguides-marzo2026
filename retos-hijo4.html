@@ -479,9 +479,6 @@
     // y se saltaban el nivel de log (ver GUIA-COMPLETA.md §26.3).
     globalThis.logger = logger;
 
-    // NOTA: Bloque IIFE "RESPALDO" para PADRE_PIDE_MANEJADORES eliminado (obsoleto).
-    // El sistema actual usa state-manager centralizado sin necesidad de migración manual.
-
     const CONFIG_HIJO = {
         id: 'hijo4',
         IFRAME_ID: 'hijo4',  // Alias para compatibilidad con enviarMensaje (origen)
@@ -522,18 +519,10 @@
     }
     globalThis._guardarRetoEnCache = _guardarRetoEnCache;
 
-    // Función getter: array derivado de la caché acotada (mismo contrato que antes,
-    // .find(r => r.id === retoId), para no tocar los call-sites existentes)
+    // Los retos de la caché acotada, como lista: sus llamadores buscan con .find(r => r.id === retoId).
     function obtenerRetos() {
         return Array.from(globalThis.__vv_retoCache.values());
     }
-
-    /* ═══════════════════════════════════════════════════════════════════════════════
-     * ██ BACKUP: Array de retos original - COMENTADO PARA USAR DATOS CENTRALIZADOS
-     * ██ Descomentar solo si falla el flujo centralizado y necesitamos fallback
-     * ═══════════════════════════════════════════════════════════════════════════════ */
-
-    /* ═══════════════════════════════════════════════════════════════════════════════ */
 
     // Este frame no guarda estadísticas de los retos (tiempos, intentos, aciertos): decisión del usuario, «no necesito
     // estadísticas de ningún tipo en esta PWA».

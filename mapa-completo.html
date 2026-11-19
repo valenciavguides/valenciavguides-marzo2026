@@ -200,7 +200,7 @@
     }
     btnCerrar.addEventListener('click', cerrarOverlay);
     overlay.addEventListener('click', e => { if (e.target === overlay) cerrarOverlay(); });
-    // El botón atrás del dispositivo cierra la ficha con cerrarOverlay(), lo mismo que su ✕ (js/capa-con-atras.js).
+    // El botón atrás del dispositivo cierra la ficha con cerrarOverlay(), lo mismo que su ✗ (js/capa-con-atras.js).
     // Sin padre no hay a quién avisar ni quién lo pida: la ficha se abre desde un marcador, y los marcadores salen de
     // los datos que manda el padre.
     const avisarFicha = tienePadre ? capaQueSeCierraConAtras(cerrarOverlay) : null;

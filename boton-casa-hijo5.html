@@ -349,8 +349,6 @@
     // El bus rechaza por sí mismo, y en voz alta, un segundo handler para el mismo tipo, así que
     // sobra la capa de deduplicación que había aquí.
     const registrarControladorSeguro = bus.registrarControlador;
-    // NOTA: Bloque IIFE "RESPALDO" para PADRE_PIDE_MANEJADORES eliminado (obsoleto).
-    // El sistema actual usa state-manager centralizado sin necesidad de migración manual.
 
     // ── Helpers para generarBotonesParadas ───────────────────────────────────────
 

@@ -1,5 +1,5 @@
 /**
- * PZ — el puzzle de P10 reconoce los mensajes por `constants.js`, y solo esos
+ * PZ — el puzzle de P6 reconoce los mensajes por `constants.js`, y solo esos
  *
  *   PZ-1  el puente `globalThis.TIPOS_MENSAJE.PUZZLE` publica los dos tipos que existen
  *   PZ-2  un PUZZLE.COMPLETADO o un PUZZLE.TIMEOUT sacan el botón de continuar
@@ -8,11 +8,11 @@
  *
  * POR QUE EXISTE
  *
- * El código de P10 vive en el `<script>` CLÁSICO de `En-busca-del-tesoro.html`, y un script
+ * El código de P6 vive en el `<script>` CLÁSICO de `En-busca-del-tesoro.html`, y un script
  * clásico no puede hacer `import`: no ve el `TIPOS_MENSAJE` que importa el
  * `<script type="module">` del mismo fichero. La salida fácil es comparar contra cadenas
  * escritas a mano, y entonces cambiar un valor en `js/constants.js` rompe esta pantalla sin
- * que nada avise — el botón de continuar no aparece y P10 se queda sin salida. Por eso el
+ * que nada avise — el botón de continuar no aparece y P6 se queda sin salida. Por eso el
  * puente `globalThis.TIPOS_MENSAJE`, y por eso el código grita si falta.
  *
  * LO QUE ESTE FICHERO YA NO PRUEBA, Y POR QUÉ
@@ -34,13 +34,13 @@ const { abrirHijoEnMarco, enviarAlHijo } = require('./helpers/boot');
 const SELECCION = 'En-busca-del-tesoro.html';
 
 /**
- * Deja la pantalla en el estado de P10: con el puzzle cargado y sus handlers puestos.
+ * Deja la pantalla en el estado de P6: con el puzzle cargado y sus handlers puestos.
  *
  * Se llama a `cargarPuzzle()` en vez de recorrer las nueve pantallas anteriores. Es el
  * MONTAJE, no lo que se comprueba: lo que se comprueba llega después, como mensaje de
  * verdad por el bus.
  */
-async function enP10(page) {
+async function enP6(page) {
   const seleccion = await abrirHijoEnMarco(page, SELECCION);
   await seleccion.waitForFunction(() => typeof globalThis.cargarPuzzle === 'function'
     || typeof cargarPuzzle === 'function', null, { timeout: 15_000 });
@@ -62,7 +62,7 @@ async function trasMensaje(page, seleccion, mensaje) {
   return seleccion.evaluate(() => document.getElementById('btn-continuar-puzzle').style.display);
 }
 
-test.describe('PZ — P10 lee los tipos de puzzle de constants.js', () => {
+test.describe('PZ — P6 lee los tipos de puzzle de constants.js', () => {
   test('PZ-1. El bloque module publica TIPOS_MENSAJE.PUZZLE en el globalThis del iframe', async ({ page }) => {
     const seleccion = await abrirHijoEnMarco(page, SELECCION);
     const r = await seleccion.waitForFunction(
@@ -81,7 +81,7 @@ test.describe('PZ — P10 lee los tipos de puzzle de constants.js', () => {
   });
 
   test('PZ-2. PUZZLE.COMPLETADO y PUZZLE.TIMEOUT sacan el botón de continuar', async ({ page }) => {
-    const seleccion = await enP10(page);
+    const seleccion = await enP6(page);
 
     expect(await trasMensaje(page, seleccion, { tipo: 'PUZZLE.COMPLETADO', origen: 'puzzle', datos: {} }))
       .toBe('flex');
@@ -90,7 +90,7 @@ test.describe('PZ — P10 lee los tipos de puzzle de constants.js', () => {
   });
 
   test('PZ-3. La cadena pelada del formato antiguo ya no hace nada', async ({ page }) => {
-    const seleccion = await enP10(page);
+    const seleccion = await enP6(page);
 
     // El bus descarta lo que no sea un objeto con `tipo`, así que ni llega a un handler.
     expect(await trasMensaje(page, seleccion, 'puzzle-state-completed')).toBe('none');
@@ -98,7 +98,7 @@ test.describe('PZ — P10 lee los tipos de puzzle de constants.js', () => {
   });
 
   test('PZ-4. Un mensaje sin `origen` no saca el botón', async ({ page }) => {
-    const seleccion = await enP10(page);
+    const seleccion = await enP6(page);
 
     // Es una garantía del bus, no de esta pantalla: sin `origen` se descarta y se avisa.
     expect(await trasMensaje(page, seleccion, { tipo: 'PUZZLE.COMPLETADO', datos: {} })).toBe('none');

@@ -365,7 +365,7 @@ const estadoMapa = {
     posicionUsuario: null,
     gpsPrecision: null, // Precisión actual del GPS en metros
     ultimaUbicacion: null, // { lat, lng } - última ubicación GPS recibida
-    gpsVisualActivo: false, // Controla si polyline y emojis se muestran en modo AVENTURA
+    gpsVisualActivo: false, // Si la línea de la ruta y los marcadores del tramo están a la vista (lo ponen _ocultarNavegacion y revelarNavegacion); en producción no lo lee nadie: lo mira el spec 20, en estado.gps.visualActivo
     proximidadReal: false, // Distancia real ≤50m al destino activo, independiente de gpsVisualActivo (ver sincronizarEstadoGPSConPadre)
     _cartelLlegadaInicioMostradoEn: null, // id del punto de inicio cuyo «Ha llegado» ya salió: una vez por parada, y un cambio de modo no lo borra (K-183)
     _elementoVisitadoDeCerca: null, // id del elemento en el que el usuario ya estuvo a 50 m o menos en AVENTURA: sin eso, «Ha vuelto» no tiene a qué volver (K-184)
@@ -1041,8 +1041,6 @@ export function desactivarSeguimientoRumbo() {
     logger.debug('[MAPA] Seguimiento de rumbo desactivado — norte fijo');
 }
 
-// NOTA: Implementación de precalentamiento GPS eliminada — el GPS principal se iniciará bajo demanda
-
 /**
  * Copia a globalThis.estadoPadre.gps lo que escribe el mapa: posición, precisión, última ubicación, visualActivo y
  * proximidadReal. El estado del sensor (activo, watchId, permisos y error) es del padre y aquí no se toca.
@@ -1677,8 +1675,8 @@ export function brujulaEstaActiva() {
 /**
  * Si quedó una petición de cambio de parada encolada mientras la anterior estaba en
  * curso (ver el guard de consultaParadaPendiente en manejarCambiarParada), la procesa
- * ahora. Se llama desde los tres sitios donde consultaParadaPendiente se libera: el
- * timeout de seguridad de 8s, el catch de error, y el finally de completarCambioParada.
+ * ahora. Se llama desde los dos sitios donde consultaParadaPendiente se libera: el catch de
+ * error de manejarCambiarParada y el finally de completarCambioParada.
  */
 function _procesarSiguienteEnCola() {
     const siguiente = estadoMapa._cambioParadaEncolado;

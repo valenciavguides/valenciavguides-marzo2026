@@ -6696,15 +6696,7 @@
             estado.todosHijosListos = true;
             (globalThis.logger || console).success(`${logPrefix} ✅ ¡Todos los hijos críticos están listos!`);
             registrarEvento('TODOS_HIJOS_LISTOS', { timestamp, hijosInicializados: Array.from(estado.hijosInicializados), tiempoTotal: Date.now() - (estado.tiempoInicio || timestamp) });
-            try {
-                const modoA = estado.modo.actual;
-                (globalThis.logger || console).info(`${logPrefix} Modo inicial: ${modoA}`);
-                if (modoA === MODOS.AVENTURA) {
-                    (globalThis.logger || console).info(`${logPrefix} Iniciando GPS para modo aventura secuencial`);
-                } else {
-                    (globalThis.logger || console).info(`${logPrefix} Modo casa: no se dibujan coordenadas iniciales`);
-                }
-            } catch (error) { (globalThis.logger || console).error(`${logPrefix} Error solicitando coordenadas iniciales:`, error); }
+            (globalThis.logger || console).info(`${logPrefix} Modo inicial: ${estado.modo?.actual}`);
             // APLICACION_INICIALIZADA, ahora que los hijos críticos están listos. Por el bus, con
             // despacharLocal; no se espera: el arranque de este hijo no depende del aviso. Si el
             // handler se rompe, el bus ya lo dice en el log.
@@ -11715,7 +11707,7 @@ await _comprobarReanudacionAventura(logPrefix);
             _aventuraEnProceso = true;
             try {
                 const { aventura, idioma } = mensaje.datos || {};
-                (globalThis.logger || console).info(`${logPrefix} ✅ Aventura activada: ${aventura} (idioma: ${idioma}) — modo CASA mantenido`);
+                (globalThis.logger || console).info(`${logPrefix} ✅ Aventura activada: ${aventura} (idioma: ${idioma})`);
 
                 if (!aventura) { (globalThis.logger || console).error(`${logPrefix} No se especificó aventura`); _aventuraEnProceso = false; return; }
 

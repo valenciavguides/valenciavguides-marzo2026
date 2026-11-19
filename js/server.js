@@ -38,7 +38,7 @@ const PROTECTED_FILES = [
     '/imagenes/imagenes-aventuras/',   // Fotos de contenido de pago — acceso solo vía API autenticada
     '/imagenes/imagenes-idiomas/',     // Imágenes con texto de las paradas, una por idioma: contenido de pago, como las fotos
     '/imagenes/mapas-vintage/',        // Los mapas antiguos de la aventura; la demo enseña su copia de publico/
-    '/videos-aventuras/',              // Vídeos de contenido de pago (dron por parada) — igual que audio
+    '/videos-aventuras/',              // Vídeos de contenido de pago (dron por tramo) — igual que audio
     '/backend/'
 ];
 
@@ -60,7 +60,7 @@ const mimeTypes = {
   '.css': 'text/css',
   '.json': 'application/json',
   '.png': 'image/png',
-  // Las cuatro extensiones habituales de JPEG. `image/jpeg` es el tipo MIME real
+  // Las tres extensiones de JPEG de la tabla. `image/jpeg` es el tipo MIME real
   // registrado; `image/jpg` no existe como tipo. Y una extensión ausente de esta tabla
   // cae en 'application/octet-stream', con lo que el navegador puede negarse a
   // renderizarla en un <img>: `.jfif` es la que pone Windows a veces al guardar un

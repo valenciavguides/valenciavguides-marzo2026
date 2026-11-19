@@ -32,7 +32,7 @@ const { test, expect } = require('@playwright/test');
 /**
  * En-busca-del-tesoro.html se redirige a codigo-padre.html si se navega a el como pagina de
  * nivel superior (guardia deliberada), asi que se inserta como <iframe> real — mismo arnes
- * que `45-texto-intro-fallback-idioma` y `61-puzzle-p10-tipos-desde-constants`.
+ * que `45-texto-intro-fallback-idioma` y `61-puzzle-p6-tipos-desde-constants`.
  */
 async function cargarComoIframe(page) {
   await page.goto('/audio-hijo3.html');

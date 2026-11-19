@@ -297,9 +297,6 @@ const { enviarMensaje, enviarMensajeConConfirmacion } = bus;
 // mismo, definido en seis hijos y usado solo aquí, en dos sitios: se queda uno.
 const registrarControladorSeguro = bus.registrarControlador;
 
-// NOTA: Bloque IIFE "RESPALDO" para PADRE_PIDE_MANEJADORES eliminado (obsoleto).
-// El sistema actual usa state-manager centralizado sin necesidad de migración manual.
-
 import { TIPOS_MENSAJE, MODOS } from './js/constants.js';
 import logger from './js/logger.js';
 // Publica el logger en el globalThis de ESTE iframe. Cada iframe tiene el suyo, y el
@@ -876,8 +873,7 @@ elementosDOM.btnMapaJpg?.addEventListener('click', async () => {
 
 // ==================== CONTROLADORES DE MENSAJES ====================
 
-// ACTUALIZAR_POSICION eliminado - tipo de mensaje obsoleto (legacy code)
-// Ahora se usa ACTUALIZAR_ESTADO que incluye distancia y otros datos
+// El estado que manda el padre en NAVEGACION.ACTUALIZAR_ESTADO (la distancia y lo demás) lo aplica _aplicarDatosEstado.
 
 function _aplicarDatosEstado(datos, logPrefix) {
     // El elemento (idPunto, tipoParada) no se toma de aquí: lo pone CAMBIO_PARADA, y una lectura de otro elemento ni llega.
@@ -1322,7 +1318,8 @@ try {
             const datos = mensaje?.datos || {};
             logger.debug(`${logPrefix} Estado GPS recibido:`, datos);
 
-            // BUG CORREGIDO: localStorage.getItem('modoActual') nunca se escribía → siempre 'casa'
+            // El modo, el del componente: lo trae el padre (PADRE_DATOS, el modoInicial de PADRE_CONFIRMA_HIJO_LISTO y
+            // CAMBIO_MODO); sin él, CASA.
             const modoActual = (estadoComponente && estadoComponente.modo) || MODOS.CASA;
             const btn = elementosDOM.btnUbicacion;
 
