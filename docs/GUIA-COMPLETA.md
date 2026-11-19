@@ -453,7 +453,7 @@ flowchart TD
     N --> CASA[MODO CASA\nwatchPosition activo, sin validaciones]
 ```
 
-Los dos caminos de `LLEGADA_DETECTADA` (funciones-mapa y hijo2) avisan del mismo hecho — ninguno de los dos envía `CAMBIO_PARADA`; el padre atiende los dos con `_marcarPendingPorLlegada()`, que marca `pending.llegada` (§2.2). El de funciones-mapa se despacha primero, dentro del propio padre; el de hijo2 decide con la distancia y el id que funciones-mapa le manda en `ACTUALIZAR_ESTADO` y llega unos milisegundos después. No existe ninguna función que desactive el GPS, y nada en la app lo dispararía vía postMessage — `NAVEGACION.GPS.DESACTIVAR` no tiene handler (la constante existe, sin uso, por si algún día un hijo necesita pedirlo de verdad). En la práctica, el GPS no se detiene nunca tras arrancar en P15.
+Los dos caminos de `LLEGADA_DETECTADA` (funciones-mapa y hijo2) avisan del mismo hecho — ninguno de los dos envía `CAMBIO_PARADA`; el padre atiende los dos con `_marcarPendingPorLlegada()`, que marca `pending.llegada` (§2.2). El de funciones-mapa se despacha primero, dentro del propio padre; el de hijo2 decide con la distancia y el id que funciones-mapa le manda en `ACTUALIZAR_ESTADO` y llega unos milisegundos después. No existe ninguna función que desactive el GPS, ni ningún mensaje para pedirlo: el GPS no se detiene nunca tras arrancar en P15.
 
 **En CASA no se confirma ninguna llegada:** `procesarPosicionGPSParaAventura()` se ejecuta en cada lectura GPS sea cual sea el modo (no hay guard de modo a la entrada de la función). Dentro de ella están condicionados a `estadoMapa.modo === MODOS.AVENTURA` la visibilidad del trazado, el sensor de llegada de funciones-mapa (`if (estadoMapa.modo !== MODOS.AVENTURA)` corta ahí sin notificar) y el envío de `ACTUALIZAR_ESTADO` a hijo2. hijo2, por su parte, solo llama a `_detectarLlegadaTramo`/`_detectarLlegadaParada` con `estadoComponente.modo === 'aventura'`. Por eso la tabla de arriba dice «Validación de distancia a paradas: No» en CASA.
 
@@ -3875,7 +3875,6 @@ Todos los tipos están definidos en `js/constants.js` como `TIPOS_MENSAJE.*`:
 | | `NAVEGACION.CAMBIO_PARADA_CONFIRMADO` | Hijo3 → Padre | Confirmación de haber procesado el cambio de parada |
 | | `NAVEGACION.LISTA_PARADAS` | Padre → Hijo5 | Su lista de paradas, con la actual, al conectarse (§10.12) |
 | | `NAVEGACION.GPS.ACTIVAR` | Hijo2 → Padre | `#btnAvanzar` en hijo2 — solicita progresión al siguiente elemento + asegura GPS activo. hijo5 **no** envía este mensaje |
-| | `NAVEGACION.GPS.DESACTIVAR` | Sin emisor ni receptor | Constante de `js/constants.js` sin uso: el GPS no se desactiva en ningún momento de la vida de la página (ver §11) |
 | | `NAVEGACION.GPS.ESTADO_ACTUALIZADO` | Padre → hijo2 (directo vía `enviarMensaje_S1`) | Estado del GPS (activo/error/permisos); hijo1/hijo3/hijo4 no tienen handler |
 | | `NAVEGACION.GPS.ERROR` | Padre → hijo2 (directo vía `enviarMensaje_S1`) | Error de GPS; hijo1/hijo3/hijo4 no tienen handler |
 | | `NAVEGACION.GPS.RESTRINGIDO` | Hijo2 → Padre | Aviso de distancia fuera de rango, en cada posición (`{ idPunto, distancia, franja, rangoMaximo, timestampSalioDeRango }`); el padre enseña la pantalla de la franja que decide hijo2 (perdido, lejos, desviado o fuera de rango) |
@@ -4945,7 +4944,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-07ae0e7b41b9'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-3c55a349da57'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5286,7 +5285,7 @@ padre emite { idPunto } → _hdl_NAVEGACION_CAMBIO_PARADA (padre) → la fila de
 |------|-----------------|------|
 | `GPS.RESTRINGIDO` | `_hdl_NAVEGACION_GPS_RESTRINGIDO` | Hijo2 → padre cuando usuario está fuera de rango del elemento actual (la distancia de otro elemento no se enseña) |
 
-Dirección: hijo → padre. `NAVEGACION.GPS.DESACTIVAR` no aparece aquí — no tiene handler, ni emisor, ni ninguna función que desactive el GPS (ver §11). Sobre `manejarGPSActivar` de `funciones-mapa.js`, que no se registra en el bus, ver §10.14.
+Dirección: hijo → padre. No hay ningún mensaje para desactivar el GPS, ni función que lo desactive (ver §11). Sobre `manejarGPSActivar` de `funciones-mapa.js`, que no se registra en el bus, ver §10.14.
 
 **NAVEGACION.LLEGADA_DETECTADA** (hijo2 → padre, y funciones-mapa → padre)
 
@@ -5683,7 +5682,7 @@ hijo6 envía: `SISTEMA.HIJO_LISTO`, `SISTEMA.HEARTBEAT_RESPONSE` (la contesta su
 
 #### `GPS.ACTIVAR` — handler en Script 2
 
-`NAVEGACION.GPS.ACTIVAR` está gestionado por Script 2 de `codigo-padre.html` (`_hdl_NAVEGACION_GPS_ACTIVAR`). `NAVEGACION.GPS.DESACTIVAR` no tiene handler. El flujo completo, en §10.14.
+`NAVEGACION.GPS.ACTIVAR` está gestionado por Script 2 de `codigo-padre.html` (`_hdl_NAVEGACION_GPS_ACTIVAR`). El flujo completo, en §10.14.
 
 #### `UI.CLOSE_MENUS` hijo1 → padre
 
@@ -5891,7 +5890,7 @@ El estado del latido no guarda ninguna pausa: `state.heartbeat` solo tiene `acti
 
 #### `GPS.ACTIVAR` — registro exclusivo en Script 2
 
-`NAVEGACION.GPS.ACTIVAR` lo registra Script 2 de `codigo-padre.html` mediante `registrarControladorSeguro`. El handler (`_hdl_NAVEGACION_GPS_ACTIVAR`) verifica que el modo activo sea AVENTURA, pregunta a `_decidirAvanzar()` (§29.4) si progresar al siguiente elemento —que se revela al activarse (§4.7d)— y en cualquier caso llama a `activarGPS()`. `NAVEGACION.GPS.DESACTIVAR` no tiene handler simétrico — nada en la app lo emite, y tampoco existe función que desactive el GPS (ver §11, «Fuente única de verdad del estado GPS»).
+`NAVEGACION.GPS.ACTIVAR` lo registra Script 2 de `codigo-padre.html` mediante `registrarControladorSeguro`. El handler (`_hdl_NAVEGACION_GPS_ACTIVAR`) verifica que el modo activo sea AVENTURA, pregunta a `_decidirAvanzar()` (§29.4) si progresar al siguiente elemento —que se revela al activarse (§4.7d)— y en cualquier caso llama a `activarGPS()`. No tiene simétrico: no hay mensaje ni función que desactive el GPS (ver §11, «Fuente única de verdad del estado GPS»).
 
 `funciones-mapa.js` contiene `manejarGPSActivar` (el adaptador — ver «Fuente única de verdad del estado GPS», §11) para llamadas internas directas dentro del módulo — la usa `manejarCambioModoMapa()` al entrar en AVENTURA — pero no se registra en el bus de mensajes. Un tipo tiene un solo handler por frame: `registrarControlador` (`js/mensajeria.js`) se queda con el primero, devuelve `false` al segundo y lo dice con un `logger.error`; en el padre, `registrarControladorSeguro` lo para antes, con un `warn` («Controlador ya registrado»).
 
@@ -6413,7 +6412,7 @@ actualizar el estado para calcular el flag correctamente. **No confundirla con
 **estilo** del mapa (satélite / callejero / nocturno), sin relación con CASA/AVENTURA.
 
 > **Nota de diseño — hub + adaptador, no duplicación.**
-> `activarGPS()` en `codigo-padre.html` es el **hub**: la única implementación real que abre un `navigator.geolocation.watchPosition` (él mismo, y su reintento por timeout, que reemplaza al anterior). `manejarGPSActivar()` en `funciones-mapa.js` (que solo carga el padre) es el **adaptador**: delega en el hub y sincroniza el espejo del mapa, sin marcar ningún estado. Los hijos piden el GPS con `NAVEGACION.GPS.ACTIVAR`, cuyo handler llama al hub. `manejarCambioModoMapa()` lo llama al entrar en AVENTURA — como red de seguridad, ya que el GPS normalmente ya está activo desde P15 (ver «Cuándo se activa el GPS por primera vez», arriba). No hay lógica duplicada: hay un único punto de ejecución real. No existe adaptador de desactivación porque no existe desactivación: el sensor vive lo que vive el documento (nunca vía mensaje — no hay handler para `NAVEGACION.GPS.DESACTIVAR`) — no hay ningún caso de uso hoy en que un iframe necesite pedir la desactivación, y el GPS está diseñado para no apagarse nunca al cambiar de modo (ver tabla de comportamiento por modo, §2.6).
+> `activarGPS()` en `codigo-padre.html` es el **hub**: la única implementación real que abre un `navigator.geolocation.watchPosition` (él mismo, y su reintento por timeout, que reemplaza al anterior). `manejarGPSActivar()` en `funciones-mapa.js` (que solo carga el padre) es el **adaptador**: delega en el hub y sincroniza el espejo del mapa, sin marcar ningún estado. Los hijos piden el GPS con `NAVEGACION.GPS.ACTIVAR`, cuyo handler llama al hub. `manejarCambioModoMapa()` lo llama al entrar en AVENTURA — como red de seguridad, ya que el GPS normalmente ya está activo desde P15 (ver «Cuándo se activa el GPS por primera vez», arriba). No hay lógica duplicada: hay un único punto de ejecución real. No existe adaptador de desactivación porque no existe desactivación: el sensor vive lo que vive el documento (ningún mensaje lo desactiva): ningún iframe necesita pedir la desactivación, y el GPS está diseñado para no apagarse nunca al cambiar de modo (ver tabla de comportamiento por modo, §2.6).
 
 ### Envío del estado GPS a hijo2
 
@@ -9277,7 +9276,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-07ae0e7b41b9';
+const CACHE_VERSION = 'v-3c55a349da57';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12691,7 +12690,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-07ae0e7b41b9';
+const CACHE_VERSION = 'v-3c55a349da57';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14692,10 +14691,10 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 
 ### 37.3 Mensajes (`TIPOS_MENSAJE`) — emisor(es) → receptor(es)
 
-Generado con `node tools/verificar-mensajeria.js --todos`. 83 tipos de mensaje. La herramienta lee el código con un parser (acorn) y resuelve cada tipo por su valor —alias de import (`TIPOS_MENSAJE_S1`), `globalThis.TIPOS_MENSAJE?.X?.Y`, constantes locales con ámbito de bloque, literales—; cuenta como emisor un objeto con `tipo` que se pasa a un envío o que lleva `destino`/`datos`, y como receptor una llamada a `registrarControlador`, `registrarControladorSeguro`, `registrarSiNoExiste` o al `registrar` local de `js/app.js`. `*(ninguno detectado)*` significa que ningún fichero cumple esa condición. El único caso de esta tabla es `NAVEGACION.GPS.DESACTIVAR`: nada en el proyecto lo emite ni lo escucha — el propio código (`codigo-padre.html`, junto a `_regCtrl_GPS`) lo deja dicho y conserva la constante a propósito, por si algún día un hijo necesita pedir la desactivación de verdad. `js/mensajeria.js` aparece como emisor o receptor de los tipos que el propio bus construye o atiende sin handler registrado: el acuse `SISTEMA.CONFIRMACION`, el «preparado» del apretón de manos (`SISTEMA.HIJO_PREPARADO`, que cada hijo dice con `anunciarPreparado`), el latido y su respuesta (`contestarLatido`), la lista de lo que falta (`SISTEMA.LO_QUE_FALTA` y `SISTEMA.VOLVER_A_PEDIR`) y el reenvío de `SISTEMA.ERROR`. Sin `--todos`, la herramienta imprime además los envíos con destino literal que caen en un frame sin handler de ese tipo, los handlers que ninguna emisión alcanza y el residuo (lo que parece emisor o receptor y no resuelve a un tipo).
+Generado con `node tools/verificar-mensajeria.js --todos`. 82 tipos de mensaje. La herramienta lee el código con un parser (acorn) y resuelve cada tipo por su valor —alias de import (`TIPOS_MENSAJE_S1`), `globalThis.TIPOS_MENSAJE?.X?.Y`, constantes locales con ámbito de bloque, literales—; cuenta como emisor un objeto con `tipo` que se pasa a un envío o que lleva `destino`/`datos`, y como receptor una llamada a `registrarControlador`, `registrarControladorSeguro`, `registrarSiNoExiste` o al `registrar` local de `js/app.js`. `*(ninguno detectado)*` significa que ningún fichero cumple esa condición. Ninguna fila lo lleva: cada tipo tiene quien lo emite y quien lo escucha. `js/mensajeria.js` aparece como emisor o receptor de los tipos que el propio bus construye o atiende sin handler registrado: el acuse `SISTEMA.CONFIRMACION`, el «preparado» del apretón de manos (`SISTEMA.HIJO_PREPARADO`, que cada hijo dice con `anunciarPreparado`), el latido y su respuesta (`contestarLatido`), la lista de lo que falta (`SISTEMA.LO_QUE_FALTA` y `SISTEMA.VOLVER_A_PEDIR`) y el reenvío de `SISTEMA.ERROR`. Sin `--todos`, la herramienta imprime además los envíos con destino literal que caen en un frame sin handler de ese tipo, los handlers que ninguna emisión alcanza y el residuo (lo que parece emisor o receptor y no resuelve a un tipo).
 
 <details>
-<summary>Tabla completa (83 filas) — clic para desplegar</summary>
+<summary>Tabla completa (82 filas) — clic para desplegar</summary>
 
 | Tipo | Emisor(es) | Receptor(es) |
 |---|---|---|
@@ -14725,7 +14724,6 @@ Generado con `node tools/verificar-mensajeria.js --todos`. 83 tipos de mensaje. 
 | `NAVEGACION.CAMBIO_PARADA_CONFIRMADO` | audio-hijo3.html | codigo-padre.html |
 | `NAVEGACION.GPS.ACTIVAR` | coordenadas-hijo2.html | codigo-padre.html |
 | `NAVEGACION.GPS.DENTRO_DE_RANGO` | coordenadas-hijo2.html | codigo-padre.html |
-| `NAVEGACION.GPS.DESACTIVAR` | *(ninguno detectado)* | *(ninguno detectado)* |
 | `NAVEGACION.GPS.ERROR` | codigo-padre.html | coordenadas-hijo2.html |
 | `NAVEGACION.GPS.ESTADO_ACTUALIZADO` | codigo-padre.html | coordenadas-hijo2.html |
 | `NAVEGACION.GPS.RESTRINGIDO` | coordenadas-hijo2.html | codigo-padre.html |

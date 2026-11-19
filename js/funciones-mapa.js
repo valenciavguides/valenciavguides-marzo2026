@@ -2382,7 +2382,7 @@ export function registrarManejadoresMensajes() {
         });
         // GPS handlers NO se registran aquí — los registra Script 2 de codigo-padre.html
         // con _hdl_NAVEGACION_GPS_ACTIVAR (verifica modo AVENTURA y avanza si lo permite
-        // _decidirAvanzar; GPS.DESACTIVAR no tiene handler).
+        // _decidirAvanzar).
         // Si se registrasen aquí primero, state-manager bloquearía el registro de Script 2
         // por "Controlador duplicado" y el handler incompleto de funciones-mapa ganaría.
 

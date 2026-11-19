@@ -8,7 +8,7 @@
  *           (eran handlers huérfanos — ningún hijo emitía esos mensajes;
  *           la visibilidad de polylines la gestiona funciones-mapa.js internamente)
  *
- *   CI-3    GPS funcionales conservados (ACTIVAR, DESACTIVAR, RESTRINGIDO)
+ *   CI-3    GPS funcionales conservados (ACTIVAR, RESTRINGIDO); CI-3b: ninguno para desactivarlo (el GPS no se detiene nunca)
  *
  *   CI-4    TIPOS_MENSAJE.CHAT.ESTADO_PADRE existe (usado por construirEstadoChat)
  *
@@ -61,10 +61,13 @@ test.describe('CI — Integridad de constantes y funciones globales', () => {
     expect(val).toBe('NAVEGACION.GPS.ACTIVAR');
   });
 
-  test('CI-3b. GPS.DESACTIVAR existe en TIPOS_MENSAJE', async ({ page }) => {
-    const val = await page.evaluate(() => globalThis.TIPOS_MENSAJE?.NAVEGACION?.GPS?.DESACTIVAR);
-    expect(typeof val).toBe('string');
-    expect(val).toBe('NAVEGACION.GPS.DESACTIVAR');
+  test('CI-3b. No hay mensaje para desactivar el GPS: no se detiene nunca', async ({ page }) => {
+    const r = await page.evaluate(() => ({
+      hayGps: typeof globalThis.TIPOS_MENSAJE?.NAVEGACION?.GPS?.ACTIVAR === 'string',
+      desactivar: 'DESACTIVAR' in (globalThis.TIPOS_MENSAJE?.NAVEGACION?.GPS ?? {}),
+    }));
+    expect(r.hayGps, 'control: los tipos del GPS están publicados').toBe(true);
+    expect(r.desactivar).toBe(false);
   });
 
   test('CI-3c. GPS.RESTRINGIDO existe en TIPOS_MENSAJE', async ({ page }) => {

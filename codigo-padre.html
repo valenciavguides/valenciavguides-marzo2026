@@ -10034,13 +10034,8 @@ await _comprobarReanudacionAventura(logPrefix);
         function _regCtrl_GPS(TIPOS_MENSAJE) {
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.GPS.ACTIVAR, _hdl_NAVEGACION_GPS_ACTIVAR, { permanente: true });
 
-        // NAVEGACION.GPS.DESACTIVAR no tiene handler propio: nada en el proyecto lo emite
-        // (el GPS no se desactiva nunca en vida de la página: la navegación de fin de
-        // aventura destruye el documento y el navegador cancela el watch; nunca por
-        // postMessage — confirmado por auditoría, ver docs/GUIA-COMPLETA.md §36) — el
-        // handler que existía era inalcanzable, se retiró. La constante se conserva
-        // (§11-constants-integrity.spec.js la comprueba) por si en el futuro un hijo
-        // necesita pedir la desactivación de verdad.
+        // No hay mensaje para desactivar el GPS: no se desactiva nunca en vida de la página (al acabar la aventura, la
+        // navegación destruye el documento y el navegador cancela el watch).
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.GPS.RESTRINGIDO, _hdl_NAVEGACION_GPS_RESTRINGIDO, { permanente: true });
 
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.GPS.DENTRO_DE_RANGO, _hdl_NAVEGACION_GPS_DENTRO_DE_RANGO, { permanente: true });

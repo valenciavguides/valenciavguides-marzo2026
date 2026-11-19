@@ -14,8 +14,7 @@
  * el registro, y comentarios sin relación (la palabra española "advertencia" en avisos de
  * `js/app.js`/`js/server.js`, nada que ver con este tipo de mensaje). Parece haber sido pensado
  * como el hermano "no fatal" de `SISTEMA.ERROR` (que sí usan los 6 hijos), pero ningún hijo llegó
- * a adoptarlo — a diferencia de `NAVEGACION.GPS.DESACTIVAR` (paso 9), no hay ningún comentario que
- * documente una intención de futuro para conservarlo, así que se retira entero: handler, registro
+ * a adoptarlo, así que se retira entero: handler, registro
  * y constante.
  *
  * De paso, GUIA-COMPLETA.md §37.3 (tabla generada por `tools/verificar-mensajeria.js --todos`)
