@@ -16,12 +16,12 @@
 // Esperar a que mensajeria esté lista antes de ejecutar lógica crítica
 let mensajeriaReady = false;
 
-// Maps compartidos a nivel de módulo para el protocolo de cambio de modo.
-// Los handlers de CAMBIO_MODO_ENTENDIDO/EFECTUADO se registran una sola vez
-// y siempre escriben aquí. Se limpian al inicio de cada actualizarInterfazModo().
+// Las respuestas de los hijos al cambio de modo en curso: los handlers de CAMBIO_MODO_ENTENDIDO/EFECTUADO, registrados una
+// sola vez, apuntan aquí la de cada hijo si lleva el mensajeId de ese cambio (_mensajeIdModoEnCurso); una que llega tarde
+// de un cambio anterior no cuenta para este. Se limpian al empezar y al acabar cada actualizarInterfazModo().
 const _respuestasEntendidoActual = new Map();
 const _respuestasEfectuadoActual = new Map();
-let _modoHandlersRegistrados = false;
+let _mensajeIdModoEnCurso = null;
 
 const mensajeriaReadyPromise = new Promise(resolve => {
     if (globalThis.mensajeria) {
@@ -35,12 +35,10 @@ const mensajeriaReadyPromise = new Promise(resolve => {
     }
 });
 
-// Registrar handlers ENTENDIDO/EFECTUADO lo antes posible (tras mensajería lista)
-// para que estén disponibles antes del primer cambio de modo.
-mensajeriaReadyPromise.then(() => {
-    if (_modoHandlersRegistrados) return;
-    _registrarHandlersModo();
-});
+// Los handlers de ENTENDIDO/EFECTUADO, una vez, en cuanto la mensajería está lista: el primer cambio de modo llega mucho
+// después (tras la activación).
+mensajeriaReadyPromise.then(_registrarHandlersModo)
+    .catch((e) => logger.error('[APP] No se han podido registrar los handlers de ENTENDIDO/EFECTUADO:', e?.message || e));
 
 import { TIPOS_MENSAJE, MODOS } from './constants.js';
 import logger from './logger.js';
@@ -58,36 +56,18 @@ const enviarMensaje = (...args) => {
 };
 // registrarControladorSeguro is globally defined in codigo-padre.html or utils.js
 
-/**
- * Registra los handlers para CAMBIO_MODO_ENTENDIDO y CAMBIO_MODO_EFECTUADO
- * una sola vez. Se invoca tanto desde el init temprano (mensajeriaReady)
- * como desde actualizarInterfazModo por si el init temprano aún no disparó.
- */
-function _registrarHandlersModo() {
-    if (_modoHandlersRegistrados) return;
-    // registrarControladorSeguro se define en Script 1 de codigo-padre.html DESPUÉS de
-    // que mensajeria.js se evalúa. Si aún no está listo, usamos registrarControlador
-    // de mensajeria directamente (disponible desde que mensajeriaReady disparó).
-    const registrar = globalThis.registrarControladorSeguro
-        || (globalThis.mensajeria?.registrarControlador?.bind(globalThis.mensajeria));
-    if (!registrar) return; // demasiado pronto: ni mensajería ni S1 listos aún
-    _modoHandlersRegistrados = true;
-    try {
-        registrar(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO, async (msg) => {
-            _respuestasEntendidoActual.set(msg.origen, { timestamp: Date.now(), datos: msg.datos });
-            logger.debug(`[actualizarInterfazModo] ENTENDIDO recibido de ${msg.origen}`);
-        }, { permanente: true });
-        registrar(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO, async (msg) => {
-            _respuestasEfectuadoActual.set(msg.origen, { timestamp: Date.now(), datos: msg.datos });
-            logger.debug(`[actualizarInterfazModo] EFECTUADO recibido de ${msg.origen}`);
-        }, { permanente: true });
-        logger.debug('[APP] Handlers ENTENDIDO/EFECTUADO registrados correctamente');
-    } catch (e) {
-        logger.warn('[APP] Error registrando handlers de modo:', e?.message);
-        // No resetear _modoHandlersRegistrados: si el primer handler ya fue registrado,
-        // un reintento causaría doble registro. El guard de registrarControladorSeguro
-        // evita duplicados, pero es más seguro no reintentar si algo falló a medio camino.
-    }
+async function _registrarHandlersModo() {
+    const apuntar = (respuestas, tipo) => async (msg) => {
+        if (msg.datos?.mensajeId !== _mensajeIdModoEnCurso) {
+            logger.debug(`[actualizarInterfazModo] ${tipo} de ${msg.origen} para otro cambio de modo (${msg.datos?.mensajeId}): no cuenta`);
+            return;
+        }
+        respuestas.set(msg.origen, { timestamp: Date.now(), datos: msg.datos });
+        logger.debug(`[actualizarInterfazModo] ${tipo} recibido de ${msg.origen}`);
+    };
+    await globalThis.mensajeria.registrarControlador(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO, apuntar(_respuestasEntendidoActual, 'ENTENDIDO'), { permanente: true });
+    await globalThis.mensajeria.registrarControlador(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO, apuntar(_respuestasEfectuadoActual, 'EFECTUADO'), { permanente: true });
+    logger.debug('[APP] Handlers ENTENDIDO/EFECTUADO registrados');
 }
 
 /**
@@ -176,11 +156,8 @@ export async function actualizarInterfazModo(estado, modo) {
     // siempre escriban en los Maps correctos.
     _respuestasEntendidoActual.clear();
     _respuestasEfectuadoActual.clear();
-    const mensajeId = `modo_${Date.now()}`;
-
-    // Asegurar que los handlers estén registrados (normalmente ya se hicieron
-    // en el init temprano vía mensajeriaReadyPromise, pero por si acaso).
-    _registrarHandlersModo();
+    const mensajeId = generarIdUnico('modo');
+    _mensajeIdModoEnCurso = mensajeId;
 
     try {
         // 1. Enviar CAMBIO_MODO a todos los hijos
@@ -207,8 +184,8 @@ export async function actualizarInterfazModo(estado, modo) {
         logger.success(`[actualizarInterfazModo] ✅ Protocolo bidireccional completado para modo '${modo}'`);
 
     } finally {
-        // No hay cleanup de handlers - permanecen registrados y reutilizan
-        // los Maps de módulo que se limpian al inicio de cada llamada.
+        // Los handlers se quedan registrados: sin cambio en curso, ninguna respuesta cuenta.
+        if (_mensajeIdModoEnCurso === mensajeId) _mensajeIdModoEnCurso = null;
         _respuestasEntendidoActual.clear();
         _respuestasEfectuadoActual.clear();
     }

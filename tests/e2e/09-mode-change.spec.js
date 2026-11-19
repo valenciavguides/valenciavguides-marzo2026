@@ -19,9 +19,8 @@
  *   MC-4  El controlador CAMBIO_MODO está registrado en __CONTROLADOR_REGISTRADOS
  *   MC-5  Inyectando CAMBIO_MODO sintético vía postMessage, el estado local
  *         (estado.modo.actual) se actualiza a través de manejarCambioModo
- *   MC-6  El guard _modoHandlersRegistrados impide doble registro (Race #3):
- *         tras el boot, los handlers CAMBIO_MODO_ENTENDIDO y CAMBIO_MODO_EFECTUADO
- *         solo aparecen UNA vez en __CONTROLADOR_REGISTRADOS
+ *   MC-6  Tras el arranque, el bus del padre tiene los handlers de CAMBIO_MODO_ENTENDIDO y CAMBIO_MODO_EFECTUADO
+ *         (js/app.js los registra una vez, al estar lista la mensajería; un segundo registro lo rechaza el bus, BC-6)
  *   MC-7  El latido está encendido desde el arranque, sin esperar a ningún modo; el padre atiende HEARTBEAT_RESPONSE
  *   (MC-8 probaba la cola de reenvíos `pendingModeChanges`, que ya no existe: el modo llega por
  *   un solo camino y lo cubre 84-el-modo-llega-por-un-camino.spec.js.)
@@ -176,43 +175,14 @@ test.describe('Protocolo de cambio de modo — escenario 1e', () => {
     expect(modoInfo.fnExists).toBe(true);
   });
 
-  // ── MC-6: Guard _modoHandlersRegistrados — Race #3 ───────────────────
-  //
-  // Los handlers CAMBIO_MODO_ENTENDIDO y CAMBIO_MODO_EFECTUADO se registran
-  // en app.js a través de _registrarHandlersModo(). El guard _modoHandlersRegistrados
-  // impide que se registren dos veces si _registrarHandlersModo() se llama en retry.
-  //
-  // Verificación: los tipos ENTENDIDO y EFECTUADO solo aparecen UNA vez en
-  // __CONTROLADOR_REGISTRADOS (el Set garantiza unicidad de strings).
+  // ── MC-6: los handlers de ENTENDIDO y EFECTUADO, en el bus del padre ───
 
-  test('MC-6a. CAMBIO_MODO_ENTENDIDO aparece solo una vez en __CONTROLADOR_REGISTRADOS (Race #3)', async ({ page }) => {
-    const count = await page.evaluate(() => {
-      const registrados = globalThis.__CONTROLADOR_REGISTRADOS;
-      if (!(registrados instanceof Set)) return -1;
-      // Set.has garantiza que los strings son únicos — si hay duplicados
-      // el Set los deduplicará, lo que es exactamente el comportamiento esperado
-      const matches = [...registrados].filter(t => String(t).includes('CAMBIO_MODO_ENTENDIDO'));
-      return matches.length;
-    });
-    // 0 = no registrado aquí (se registra en app.js via mensajería)
-    // 1 = registrado una sola vez (correcto)
-    // >1 = imposible con Set (la deduplicación ya los colapsó)
-    expect(count).toBeLessThanOrEqual(1);
-  });
-
-  test('MC-6b. CAMBIO_MODO_EFECTUADO aparece solo una vez en __CONTROLADOR_REGISTRADOS (Race #3)', async ({ page }) => {
-    const count = await page.evaluate(() => {
-      const registrados = globalThis.__CONTROLADOR_REGISTRADOS;
-      if (!(registrados instanceof Set)) return -1;
-      const matches = [...registrados].filter(t => String(t).includes('CAMBIO_MODO_EFECTUADO'));
-      return matches.length;
-    });
-    expect(count).toBeLessThanOrEqual(1);
-  });
-
-  test('MC-6c. __CONTROLADOR_REGISTRADOS es un Set (garantía de unicidad)', async ({ page }) => {
-    const ok = await page.evaluate(() => globalThis.__CONTROLADOR_REGISTRADOS instanceof Set);
-    expect(ok).toBe(true);
+  test('MC-6. Tras el arranque, el bus del padre tiene los handlers de CAMBIO_MODO_ENTENDIDO y CAMBIO_MODO_EFECTUADO', async ({ page }) => {
+    const tiene = await page.evaluate(() => ({
+      entendido: globalThis.mensajeria.tieneControlador('SISTEMA.CAMBIO_MODO_ENTENDIDO'),
+      efectuado: globalThis.mensajeria.tieneControlador('SISTEMA.CAMBIO_MODO_EFECTUADO'),
+    }));
+    expect(tiene).toEqual({ entendido: true, efectuado: true });
   });
 
   // ── MC-7: HEARTBEAT — encendido desde el arranque ─────────────────────

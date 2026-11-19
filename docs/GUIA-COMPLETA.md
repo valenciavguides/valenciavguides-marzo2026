@@ -4552,7 +4552,7 @@ Para cambios de modo iniciados desde el padre (no desde hijo5), `js/app.js` impl
 | 2 | ← `SISTEMA.CAMBIO_MODO_ENTENDIDO` de cada hijo | 5 s | Confirmación de recepción |
 | 3 | ← `SISTEMA.CAMBIO_MODO_EFECTUADO` de cada hijo | 10 s | Confirmación de aplicación |
 
-Los handlers de ENTENDIDO/EFECTUADO se registran una sola vez y escriben en `_respuestasEntendidoActual` / `_respuestasEfectuadoActual` (Maps compartidos, limpiados al inicio de cada llamada).
+Los handlers de ENTENDIDO/EFECTUADO se registran una sola vez y apuntan en `_respuestasEntendidoActual` / `_respuestasEfectuadoActual` (Maps compartidos, limpiados al empezar y al acabar cada llamada) las respuestas que llevan el `mensajeId` del cambio en curso (§26.6).
 
 En el flujo de hijo5 (botón GPS), `manejarCambioModo` usa `actualizarInterfazModo` con el protocolo bidireccional completo (ENTENDIDO+EFECTUADO), igual que cualquier otro cambio de modo.
 
@@ -4932,7 +4932,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-b832a2e2e179'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-9552e6ef6c9f'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5181,7 +5181,7 @@ Hijo3 e hijo4 piden un `audioId`/`retoId` concreto cuando su caché local no lo 
 |-------|-------|
 | Emitido por | La pantalla de selección y los seis hijos, nada más recibir el aviso `SISTEMA.CAMBIO_MODO` |
 | Handler en padre | `js/app.js` `_registrarHandlersModo()` |
-| Acción | Registra la respuesta en `_respuestasEntendidoActual` y escribe una línea en el log; no contesta al hijo |
+| Acción | Si lleva el `mensajeId` del cambio en curso, registra la respuesta en `_respuestasEntendidoActual` y escribe una línea en el log; si no, no cuenta (§26.6). No contesta al hijo |
 
 **SISTEMA.CAMBIO_MODO_EFECTUADO** (hijo → padre)
 
@@ -5189,7 +5189,7 @@ Hijo3 e hijo4 piden un `audioId`/`retoId` concreto cuando su caché local no lo 
 |-------|-------|
 | Emitido por | La pantalla de selección y los seis hijos (hijo1 a hijo6), después de su `CAMBIO_MODO_ENTENDIDO` |
 | Handler en padre | `js/app.js`, registrado en `_registrarHandlersModo()` |
-| Acción | Registra la respuesta en `_respuestasEfectuadoActual` y escribe una línea en el log; no contesta al hijo |
+| Acción | Si lleva el `mensajeId` del cambio en curso, registra la respuesta en `_respuestasEfectuadoActual` y escribe una línea en el log; si no, no cuenta (§26.6). No contesta al hijo |
 | Nota | hijo6 también lo envía: sin su respuesta el padre esperaría los 15 s de las dos fases en cada cambio de modo (§26.12.9) |
 
 
@@ -8008,7 +8008,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `06-race-conditions.spec.js` | 10 | 5 condiciones de carrera: doble registro, inicialización concurrente, stub de mapa, estado idempotente |
 | `07-performance-baseline.spec.js` | 4 | Baseline de tiempo de arranque (< umbrales definidos) y conteo de handlers |
 | `08-children-handshake.spec.js` | 11 | Infraestructura del handshake: HIJO_PREPARADO/HIJO_LISTO en registro, estadoPadre, mensajes sintéticos |
-| `09-mode-change.spec.js` | 16 | Protocolo CAMBIO_MODO↔ENTENDIDO↔EFECTUADO; unicidad de handlers; el latido está encendido desde el arranque, sin modo decidido (MC-7a), y el padre atiende `HEARTBEAT_RESPONSE` sin registrar `HEARTBEAT` (MC-7b) |
+| `09-mode-change.spec.js` | 14 | Protocolo CAMBIO_MODO↔ENTENDIDO↔EFECTUADO, sin un cuarto paso (MC-10); los handlers de ENTENDIDO y EFECTUADO, en el bus del padre (MC-6); el latido está encendido desde el arranque, sin modo decidido (MC-7a), y el padre atiende `HEARTBEAT_RESPONSE` sin registrar `HEARTBEAT` (MC-7b) |
 | `10-controladores-padre.spec.js` | 5 | Handlers extraídos a `js/controladores-padre.js`; smoke tests de SOLICITAR_AUDIOS y SOLICITAR_RETOS |
 | `11-constants-integrity.spec.js` | 9 | Integridad de `TIPOS_MENSAJE` y de los alias globales: las constantes GPS funcionales existen y `GPS.VISUAL_*` no, `CHAT.ESTADO_PADRE` existe, `limpiarDatosAventura` y `verificarTimeoutAventura` están expuestas, y cada alias global (`TIPOS_MENSAJE`, `MODOS`, `enviarMensaje`, `enviarMensajeConConfirmacion`, `ajustarTimeoutPorConexion`) se publica como mucho en un sitio de cada fichero de producción, leído en el fuente (CI-6) |
 | `12-carga-por-parada.spec.js` | 4 | Protección pasiva por parada: audio/reto se resuelven en línea por elemento activado, sin broadcast masivo; y sin aventura elegida un cambio de parada no se resuelve contra ninguna otra, ni una guardada en el navegador ni `Aventura1`: la parada no cambia, el padre contesta `sin_aventura_elegida` y lo dice en la consola (PP-4) |
@@ -8207,6 +8207,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `215-el-aspecto-de-hijo5-es-suyo.spec.js` | 2 | El aspecto de hijo5 es suyo (§7.6, §10.22): con sus botones pintados, cada `<style>` y `<script>` de su documento es uno de su fichero, y solo llevan atributo `style` los elementos a los que se lo pone su propio código, `<html>`, `<body>` y `#paradas-window` (AH-1); la ventana de las paradas (crema translúcida, borde, sombra y desenfoque), la sombra del botón del modo y el documento sin fondo salen de su hoja (AH-2). |
 | `216-el-aviso-de-error-tiene-una-sola-forma.spec.js` | 4 | El aviso de error tiene una sola forma (§10.16): cada envío de `SISTEMA.ERROR` del proyecto lleva `codigo` y `mensaje` y ninguno `error`, contado con el extractor de cargas (`tools/auditoria/extract-payload.cjs`; el único que no se lee es el reenvío del bus) (ER-1); hijo2, hijo4 e hijo5 escriben el aviso recibido como `codigo: mensaje` (ER-2). |
 | `217-el-rechazo-llega-a-quien-lo-pidio.spec.js` | 9 | El rechazo es del padre y llega a quien lo pidió (§10.11): solo el padre envía `SISTEMA.NACK`, con `codigo` y `mensaje` (NK-1, extractor de cargas); hijo3 e hijo4 lo escuchan y lo escriben como `codigo: mensaje` (NK-2); la selección e hijo1 a hijo5, ante un modo que no es CASA ni AVENTURA, avisan con `SISTEMA.ERROR` `MODO_INVALIDO` y ningún NACK (NK-3). |
+| `218-el-cambio-de-modo-cuenta-sus-respuestas.spec.js` | 2 | El cambio de modo cuenta solo las respuestas a ese cambio (§26.6): con un marco registrado en el bus del padre y un cambio de modo solo para él, la respuesta con el `mensajeId` recibido lo acaba enseguida, sin avisos (MR-1, control); con el de otro cambio no cuenta: sigue esperando y, al agotarse el plazo, el padre avisa de que ese hijo no contestó (MR-2). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8742,7 +8743,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 207 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 208 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9260,7 +9261,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-b832a2e2e179';
+const CACHE_VERSION = 'v-9552e6ef6c9f';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11397,13 +11398,13 @@ El padre enciende el reloj del supervisor una vez, al cargar, y cada 5 segundos 
                 │
 2. Esperar CAMBIO_MODO_ENTENDIDO de cada hijo           (timeout 5 s)
    Cada hijo confirma que recibió la orden.
-   El padre anota cada ENTENDIDO (`_respuestasEntendidoActual`); no lo contesta.
+   El padre anota cada ENTENDIDO de este cambio (`_respuestasEntendidoActual`); no lo contesta.
                 │
 3. Esperar CAMBIO_MODO_EFECTUADO de cada hijo           (timeout 10 s)
    Cada hijo confirma que ya aplicó el cambio visualmente.
 ```
 
-**Detalle de implementación**: los handlers de ENTENDIDO y EFECTUADO se registran **una sola vez** al inicio (en `_registrarHandlersModo()`, disparado por `mensajeriaReadyPromise`). Escriben en dos Maps de módulo (`_respuestasEntendidoActual`, `_respuestasEfectuadoActual`) que se limpian al inicio de cada llamada a `actualizarInterfazModo()`. Esto evita la race condition clásica de registrar y desregistrar handlers dentro del mismo ciclo de vida del modo.
+**Detalle de implementación**: los handlers de ENTENDIDO y EFECTUADO se registran **una sola vez**, en el bus, en cuanto la mensajería está lista (`_registrarHandlersModo()`, disparado por `mensajeriaReadyPromise`); un segundo registro lo rechazaría el bus (BC-6). Cada cambio de modo lleva su `mensajeId` (`generarIdUnico('modo')`), y cada hijo lo devuelve en sus dos respuestas: los handlers apuntan la de cada hijo en dos Maps de módulo (`_respuestasEntendidoActual`, `_respuestasEfectuadoActual`) solo si lleva el `mensajeId` del cambio en curso (`_mensajeIdModoEnCurso`). Una respuesta tardía de un cambio anterior no cuenta para este: el padre sigue esperando al hijo y, si no contesta, lo avisa al acabar el plazo (spec 218). Los Maps se limpian al empezar y al acabar cada `actualizarInterfazModo()`.
 
 ---
 
@@ -11672,8 +11673,8 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 |---|---|---|---|---|---|
 | `SISTEMA.HIJO_PREPARADO` | Cualquier hijo al cargarse | Registra al hijo en `hijosPreparados`; envía PADRE_DATOS inmediatamente (no espera a los demás hijos) | `SISTEMA.PADRE_DATOS { modo, timestamp }` | El hijo que envió la señal | Arrancar el handshake de inicialización |
 | `SISTEMA.HIJO_LISTO` | Cualquier hijo tras procesar `PADRE_DATOS` | `_hdl_SISTEMA_HIJO_LISTO`: añade al hijo a `hijosInicializados`, avisa al state-manager (`marcarHijoListo`); le contesta `PADRE_CONFIRMA_HIJO_LISTO`; si el hijo viene de una recarga del supervisor del latido, `_vv_afterHijoListo` le devuelve su estado (§2.7a); a hijo3 le manda el estado de `retosBtn` (`_sincronizarRetoBtn`) y el de `progressBar` (`_reenviarProgressBarAHijo3`); cuando hijo2, hijo3 e hijo4 están listos llama `_hijoListo_onTodosListos()`, que marca `estado.todosHijosListos`, registra `TODOS_HIJOS_LISTOS` y se despacha `SISTEMA.APLICACION_INICIALIZADA` | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` (`{ timestamp, mensaje, modoInicial }`) | El hijo que envió la señal | Completar la fase de handshake; saber cuándo la app está 100% operativa |
-| `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Cualquier hijo tras recibir `SISTEMA.CAMBIO_MODO` | Anota en un `Map` interno (`_respuestasEntendidoActual`, `js/app.js`) que ese hijo recibió el cambio de modo; `actualizarInterfazModo` espera hasta 5 s a los de todos los hijos y sigue aunque falte alguno (lo avisa en el log) | (ninguna) | — | 2.ª fase del protocolo de cambio de modo; confirmar que el mensaje llegó |
-| `SISTEMA.CAMBIO_MODO_EFECTUADO` | Cualquier hijo tras aplicar el modo visualmente | Anota en un `Map` interno (`_respuestasEfectuadoActual`, `js/app.js`) que el hijo aplicó el modo; no envía nada: `actualizarInterfazModo` espera hasta 10 s a los de todos los hijos y, aunque falte alguno (lo avisa en el log), termina el cambio de modo | (ninguna) | — | 3.ª y última fase del protocolo: confirmar que cada hijo aplicó el modo |
+| `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Cualquier hijo tras recibir `SISTEMA.CAMBIO_MODO` | Si lleva el `mensajeId` del cambio en curso, anota en un `Map` interno (`_respuestasEntendidoActual`, `js/app.js`) que ese hijo recibió el cambio de modo; `actualizarInterfazModo` espera hasta 5 s a los de todos los hijos y sigue aunque falte alguno (lo avisa en el log) | (ninguna) | — | 2.ª fase del protocolo de cambio de modo; confirmar que el mensaje llegó |
+| `SISTEMA.CAMBIO_MODO_EFECTUADO` | Cualquier hijo tras aplicar el modo visualmente | Si lleva el `mensajeId` del cambio en curso, anota en un `Map` interno (`_respuestasEfectuadoActual`, `js/app.js`) que el hijo aplicó el modo; no envía nada: `actualizarInterfazModo` espera hasta 10 s a los de todos los hijos y, aunque falte alguno (lo avisa en el log), termina el cambio de modo | (ninguna) | — | 3.ª y última fase del protocolo: confirmar que cada hijo aplicó el modo |
 | `SISTEMA.HEARTBEAT_RESPONSE` | El bus de cualquier hijo, en respuesta al latido (`contestarLatido`) | Llama a `mensajeria.procesarHeartbeatResponse()`: la que contesta a un latido de antes de la última recarga del iframe no cuenta; la sana pone a 0 sus `latidosSinRespuesta` y sus `recargas` seguidas; la que no está sana cuenta como no contestar, y la consola dice qué le falta | (ninguna) | — | Confirmar que el hijo está vivo y entero; si suma `MAX_LATIDOS_SIN_RESPUESTA=3` (`js/mensajeria.js`) sin una respuesta sana, el bus recarga el iframe |
 | `NAVEGACION.CAMBIO_PARADA` | Hijo 5 (lista de paradas) — o internamente despachado con `despacharLocal` (progresión automática / restauración) | Sin aventura elegida (`globalThis.aventuraSeleccionada`) no hace nada: contesta `{ exito: false, error: 'sin_aventura_elegida' }` y lo dice con `logger.error`. Con ella, busca la fila del número de punto que llega (`datos.idPunto`, `filaPorPunto`) y actualiza el estado del propio padre (`_actualizarEstadoParada`: `elementoActual` e `indiceProgreso`); si el elemento es otro, olvida el fuera de rango del anterior (`estado.usuarioFueraRango = { activo: false }`) y quita sus cuatro pantallas de distancia (`_ocultarPantallasDistanciaDelElemento`; el cartel de los 5 km y el aviso de precisión no son de un elemento y se quedan); calcula el índice; resuelve el `audio_id` de la parada vía `cargarAudios()` (`_solicitarAudioParaParada` → `_resolverAudioData`, protección pasiva por parada, ver §16); precarga las imágenes del elemento y el vídeo del tramo siguiente, de la tabla de coordenadas del padre (`_entradaDeCoordenadas`); fan-out `CAMBIO_PARADA` `{ idPunto }` a hijo5 (si el cambio no lo originó él) e hijo3, y `{ idPunto, tipo }` a hijo2 | `NAVEGACION.CAMBIO_PARADA` → Hijo 5 (si origen ≠ 'hijo5'), Hijo 2, Hijo 3; `AUDIO.REPRODUCIR_REQUEST { audioId, audioData }` → Hijo 3 (mismo camino en CASA y AVENTURA); `CONTROL.HABILITAR`/`DESHABILITAR` `retosBtn` → Hijo 3 | Hijo 2, Hijo 3, Hijo 4, Hijo 5 (condicional) | Orquestar la transición completa a una nueva parada, incluida la entrega del audio de esa parada — no de la aventura completa |
 | `AUDIO.FIN_REPRODUCCION` | Hijo 3 al terminar el audio | Actualiza los controles de audio del padre y delega en `_procesarFinAudioElemento`, que es quien resuelve `pending.audio` del elemento y decide si habilitar el reto | `RETO.HABILITAR` → Hijo 4 (solo en AVENTURA y solo si la parada tiene retos, vía `_procesarFinAudioElemento`) | Hijo 4 (condicional) | El reto solo se puede intentar después de escuchar el audio de la parada y únicamente si esa parada tiene reto |
@@ -12665,7 +12666,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-b832a2e2e179';
+const CACHE_VERSION = 'v-9552e6ef6c9f';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

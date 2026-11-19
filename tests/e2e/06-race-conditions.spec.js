@@ -12,8 +12,8 @@
  *
  *   Race #3 — Doble registro de handlers de modo: `registrarControladorSeguro`
  *             con el Set `__CONTROLADOR_REGISTRADOS` impide que el mismo tipo
- *             de mensaje se registre dos veces aunque _registrarHandlersModo()
- *             se llame en retry.
+ *             de mensaje se registre dos veces (Race #3a/b); los handlers de modo de
+ *             js/app.js los registra el bus una sola vez, al arrancar (Race #3c).
  *
  *   Race #4 — `globalThis.mensajeria` antes de Script 2: Script 2 accede a
  *             globalThis.mensajeria para destructurar registrarControlador/enviarMensaje.
@@ -172,33 +172,13 @@ test.describe('Race conditions documentadas — DT-1 Opción B', () => {
     expect(result.secondCallIgnored).toBe(true);
   });
 
-  test('Race #3c. los handlers de modo CAMBIO_MODO_ENTENDIDO/EFECTUADO están en el Set (no hubo doble registro)', async ({ page }) => {
-    // Si _registrarHandlersModo() se hubiera llamado dos veces, ambos tipos
-    // aparecerían solo UNA vez en el Set (el guard lo garantiza).
-    // Lo que podemos verificar: si el Set tiene esos tipos, fue porque el primer
-    // registro tuvo éxito; no hay posibilidad de que estén dos veces.
-    // (Un Set no puede tener duplicados por definición.)
-    const info = await page.evaluate(() => {
-      const s = globalThis.__CONTROLADOR_REGISTRADOS;
-      if (!(s instanceof Set)) return { ok: false };
-      const entries = [...s];
-      // Buscar tipos relacionados con cambio de modo
-      const modoEntries = entries.filter(t =>
-        typeof t === 'string' && (
-          t.includes('MODO') || t.includes('modo') || t.includes('ENTENDIDO') || t.includes('EFECTUADO')
-        )
-      );
-      return {
-        ok: true,
-        totalRegistrados: entries.length,
-        modoEntries,
-        // Por definición de Set no puede haber duplicados — el tamaño == entradas únicas
-        noDuplicados: new Set(entries).size === entries.length,
-      };
-    });
-
-    expect(info.ok).toBe(true);
-    expect(info.noDuplicados).toBe(true); // invariante de Set — documenta que no hay duplicados
+  test('Race #3c. los handlers de modo CAMBIO_MODO_ENTENDIDO/EFECTUADO están en el bus del padre', async ({ page }) => {
+    // js/app.js los registra una vez, al estar lista la mensajería; un segundo registro lo rechazaría el bus (BC-6).
+    const info = await page.evaluate(() => ({
+      entendido: globalThis.mensajeria.tieneControlador('SISTEMA.CAMBIO_MODO_ENTENDIDO'),
+      efectuado: globalThis.mensajeria.tieneControlador('SISTEMA.CAMBIO_MODO_EFECTUADO'),
+    }));
+    expect(info).toEqual({ entendido: true, efectuado: true });
   });
 
   // ── Race #4: `globalThis.mensajeria` disponible antes de Script 2 ─────────
