@@ -331,82 +331,10 @@
             }
         };
 
-        // El aviso de hijo5 "ya tengo mis botones" (PARADAS.READY) NO se escucha aquí: lo
-        // atiende _hdl_PARADAS_READY, en Script 2, como un handler más del bus. Aquí hubo un
-        // listener suelto pre-módulos por miedo a llegar tarde, pero hijo5 no puede avisar
-        // antes de que el bus exista: su iframe no recibe `src` hasta cargarHijoCasa(), dentro de
-        // un módulo, que lo registra en la mensajería ANTES de asignárselo.
-
-        function _handleHijo5IframeLoad(doc) {
-            try {
-                const style = doc.createElement('style');
-                style.type = 'text/css';
-                style.appendChild(doc.createTextNode('\nhtml, body { background: transparent !important; }\n* { -webkit-tap-highlight-color: rgba(0,0,0,0); }\n'));
-                doc.head && doc.head.appendChild(style);
-            } catch (e) { (globalThis.logger || console).debug('[PADRE] No se pudo inyectar estilo base en hijo5', e && e.message); }
-
-            try {
-                const script = doc.createElement('script');
-                script.type = 'text/javascript';
-                script.appendChild(doc.createTextNode(`(function(){
-                                let attempts = 0;
-                                let maxAttempts = 3;
-                                function applyStylingOnce() {
-                                    try {
-                                        let els = Array.prototype.slice.call(document.querySelectorAll('*'));
-                                        let candidates = els.filter(function(el){
-                                            let st;
-                                            try { st = getComputedStyle(el); } catch(e) { return false; }
-                                            return (st.overflowX === 'auto' || st.overflowX === 'scroll') && el.clientWidth > 40 && el.clientHeight > 20;
-                                        });
-                                        if (!candidates || candidates.length === 0) {
-                                            let alt = document.querySelector('[id*="parad"],[class*="parad"],[id*="lista"],[class*="lista"],[id*="stop"],[class*="stop"],[id*="btn"],[class*="btn"]');
-                                            if (alt) candidates = [alt];
-                                        }
-                                        if (!candidates || candidates.length === 0) {
-                                            attempts++;
-                                            if (attempts < maxAttempts) {
-                                                setTimeout(applyStylingOnce, 250);
-                                                return false;
-                                            }
-                                            return false;
-                                        }
-                                        candidates.forEach(function(el){
-                                            try{
-                                                el.style.background = el.style.background || 'white';
-                                                el.style.zIndex = '10000';
-                                                el.style.position = el.style.position || 'relative';
-                                                el.style.pointerEvents = 'auto';
-                                                el.style.boxShadow = el.style.boxShadow || '0 2px 10px rgba(0,0,0,0.12)';
-                                            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-                                        });
-                                        Array.prototype.slice.call(document.querySelectorAll('button,a,[role="button"]')).forEach(function(b){ try{ b.style.pointerEvents = 'auto'; }catch(e){ (globalThis.logger || console).debug('[VV]:', e?.message); } }); // NOSONAR
-                                    } catch (e) {
-                                        (globalThis.logger || console).warn('[PADRE] applyStylingOnce fallo:', e && e.message);
-                                    }
-                                }
-                                try { applyStylingOnce(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-                            })()`));
-                doc.head && doc.head.appendChild(script);
-            } catch (e) { (globalThis.logger || console).warn('[PADRE] Error injecting hijo5 script', e); }
-        }
-
+        // La carga de la página de cada iframe del padre (las escuchas de `load`, tras los iframes): se apunta en el registro.
         globalThis.handleIframeLoad = function(iframeId) {
-            const msg = `${iframeId} loaded successfully`;
-            (globalThis.logger || console).debug(msg);
-            try {
-                if (iframeId === 'hijo5') {
-                    const iframe = document.getElementById('hijo5');
-                    if (iframe && iframe.contentDocument) {
-                        _handleHijo5IframeLoad(iframe.contentDocument);
-                    }
-                    // hijo5 se muestra en AVENTURA_SELECCIONADA, igual que sus hermanos
-                }
-                // Script inyectado correctamente; no se envían confirmaciones automáticas desde este hook.
-            } catch (e) {
-                (globalThis.logger || console).warn('[PADRE] handleIframeLoad error:', e && e.message);
-            }
-        } // cierra globalThis.handleIframeLoad = function(iframeId)
+            (globalThis.logger || console).debug(`${iframeId} loaded successfully`);
+        };
         </script>
 
     <style>
@@ -12218,35 +12146,6 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             `;
         }
 
-        function _injectParadasStyle(iframe) {
-            try {
-                const doc = iframe.contentDocument;
-                if (!doc) return;
-                const styleId = 'vv-hijo5-paradas-fix-style';
-                if (!doc.getElementById(styleId)) {
-                    const s = doc.createElement('style');
-                    s.id = styleId;
-                    s.textContent = '\nhtml, body { background: transparent !important; }\n#paradas-window { background: rgba(255,255,255,0.92) !important; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); pointer-events: auto !important; border: 2px solid rgba(0,123,255,0.6) !important; box-shadow: 0 4px 12px rgba(0,0,0,0.18) !important; }\n#lista-paradas { background: transparent !important; pointer-events: auto !important; }\n.parada-tramo-btn { pointer-events: auto !important; }\n';
-                    doc.head && doc.head.appendChild(s);
-                }
-            } catch (e) { (globalThis.logger || console).warn('[PADRE] Error applying hijo5 paradas fallback styles', e); }
-        }
-
-        /**
-         * hijo5 avisa de que ya ha pintado sus botones de parada. El padre le inyecta
-         * entonces el estilo que hace transparente su ventana; antes de que existan los
-         * botones no habria nada que estilar.
-         *
-         * Llega por el bus, que ya ha comprobado que viene del iframe hijo5 registrado y del
-         * mismo origen — el mismo `contentWindow` que comprobaba la escucha suelta que esto
-         * sustituye, y ademas con el origen exigido, no tolerado.
-         */
-        async function _hdl_PARADAS_READY(_mensaje) {
-            const iframe = document.getElementById('hijo5');
-            if (!iframe) return;
-            _injectParadasStyle(iframe);
-        }
-
         async function _hdl_PARADAS_LISTADO_TOGGLE(_mensaje) {
             const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[PARADAS.LISTADO_TOGGLE]`;
             try {
@@ -12291,8 +12190,6 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.AVENTURA.TIEMPO_ACTUALIZADO, _hdl_AVENTURA_TIEMPO_ACTUALIZADO, { permanente: true });
 
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.TEMPORIZADOR.TOGGLE, _hdl_TEMPORIZADOR_TOGGLE, { permanente: true });
-
-        globalThis.registrarControladorSeguro(TIPOS_MENSAJE.PARADAS.READY, _hdl_PARADAS_READY, { permanente: true });
 
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.PARADAS.LISTADO_TOGGLE, _hdl_PARADAS_LISTADO_TOGGLE, { permanente: true });
         }

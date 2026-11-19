@@ -26,281 +26,204 @@
         /* Escalado proporcional puro: 2.5% del menor lado del viewport */
         html { font-size: clamp(16px, 5vmin, 18px); }
 
-        * { font-family: Verdana, sans-serif !important; }
-        /* Estilos existentes */
+        * {
+            font-family: Verdana, sans-serif !important;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+        }
+
+        /* El documento no tiene fondo: debajo se ve el mapa del padre */
+        html, body { background: transparent; }
+
+        /* La franja de arriba: el botón del modo y, a su derecha, la ventana de las paradas */
         #zona-boton-casa {
             box-sizing: border-box;
-            position: relative;
-            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0.5%;
+            z-index: 1000;
+            width: 99%;
             min-height: 4.375rem;
             height: auto;
             display: flex;
             flex-direction: row;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
+            gap: 0.625rem;
             padding: 0.625rem;
-            background-color: #f5f5f5;
             border-radius: 0.625rem;
             box-shadow: 0 0.125rem 0.3125rem rgba(0,0,0,0.1);
         }
 
-        .tramo-btn {
-            background-color: #7B1FA2;
-            background-image: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
-            color: rgb(252, 251, 251);
-            border: none !important;
+        /* El botón del modo: OFF en CASA y ON en AVENTURA (la clase la pone _pintarBotonModo) */
+        #gps-casa-btn {
+            width: 2.65rem;   /* estrecho, para dejar sitio a la ventana de las paradas */
+            height: 5.3125rem;
+            min-width: 2.25rem;
+            min-height: 4.75rem;
+            padding: 0;
+            border-radius: 10%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            color: white;
+            box-shadow: 0 0.125rem 0.625rem rgba(0,0,0,0.12);
         }
 
-        /* Agrega aquí el resto de tus estilos */
-    </style>
-            <!-- Make the iframe page background transparent so the parent map shows through,
-                 while keeping the paradas window translucent and fully interactive. -->
-            <style>
-            /* Ensure the child document itself is transparent */
-            html, body {
-                background: transparent !important;
-                background-color: transparent !important;
-            }
+        #gps-casa-btn.on {
+            background: linear-gradient(to right, #27ae60, #2ecc71);
+        }
 
-            /* Do not let the main zona-boton-casa add a solid background */
-            #zona-boton-casa {
-                background: transparent !important;
-            }
+        #gps-casa-btn.off {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            opacity: 0.95;
+        }
 
-            /* Make the paradas window translucent and readable; ensure it accepts pointer events */
-            #paradas-window {
-                background: #fff8e7 !important;
-                backdrop-filter: blur(0.25rem);
-                -webkit-backdrop-filter: blur(0.25rem);
-                pointer-events: auto !important; /* ensure buttons inside can be clicked */
-                border: 0.125rem solid rgba(0,123,255,0.6) !important;
-                box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.18) !important;
-                z-index: 1000001 !important;
-            }
-            /* Ensure the horizontal list is transparent and interactive */
-            #lista-paradas {
-                background: transparent !important;
-                pointer-events: auto !important;
-            }
-            </style>
-    <style>
-    /* Contenedor principal */
-    #zona-boton-casa {
-        position: fixed;
-        top: 0;
-        left: 0.5%;
-        z-index: 1000;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: flex-start !important;
-        gap: 0.625rem;
-        width: 99% !important;
-    }
+        #gps-casa-btn:hover {
+            transform: scale(1.1);
+        }
 
-    /* Botón GPS: estilo actualizado with emoji de satélite y etiqueta ON/OFF */
-    .parada-tramo-btn {
-        width: 3.75rem;
-        height: 3.75rem;
-        border-radius: 50%;
-        border: none;
-        background-color: #0056b3;
-        background-image: linear-gradient(135deg, #007bff, #0056b3);
-        color: white;
-        font-size: 1.2em;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.2);
-        position: relative;
-    }
+        #gps-casa-btn:active {
+            transform: scale(0.95);
+        }
 
-    #gps-casa-btn.on {
-        /* Ensure ON state uses explicit green gradient even if other styles try to override */
-        background: linear-gradient(to right, #27ae60, #2ecc71) !important; /* Green gradient */
-        box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.3);
-    }
+        /* Contenido del botón del modo: el satélite encima de ON/OFF */
+        .button-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.125rem;
+        }
 
-    #gps-casa-btn.off {
-        /* Ensure OFF state uses explicit red gradient; use slightly reduced opacity but not fully transparent */
-        background: linear-gradient(to right, #e74c3c, #c0392b) !important; /* Red gradient */
-        opacity: 0.95 !important;
-    }
+        .satellite-emoji {
+            font-size: 1.5em;
+        }
 
-    #gps-casa-btn:hover {
-        transform: scale(1.1);
-        box-shadow: 0 0.375rem 0.75rem rgba(0,0,0,0.3);
-    }
+        .gps-label {
+            font-size: 0.7em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
 
-    #gps-casa-btn:hover .satellite-emoji {
-        animation: pulse 1s infinite;
-    }
+        /* Ventana de las paradas, compacta y horizontal: se ve en CASA (la enseña _actualizarUIParaModo) */
+        #paradas-window {
+            background: rgba(255,248,231,0.92);   /* crema (#fff8e7), translúcida */
+            backdrop-filter: blur(0.25rem);
+            -webkit-backdrop-filter: blur(0.25rem);
+            border: 0.125rem solid rgba(0,123,255,0.6);
+            border-radius: 0.625rem;
+            padding: 0.625rem;
+            box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.18);
+            flex: 1;
+            min-width: 0;
+            max-width: none;
+            display: none;
+            position: relative;
+            top: 0;
+            left: 0;
+            z-index: 1000001;
+        }
 
-    #gps-casa-btn:active {
-        transform: scale(0.95);
-    }
+        /* Scroll horizontal dedicado a los botones */
+        #lista-paradas {
+            display: flex;
+            gap: 0.625rem;
+            overflow-x: auto;
+            padding: 0.3125rem;
+            scrollbar-width: thin;
+            scrollbar-color: #007bff #f0f0f0;
+        }
+        #lista-paradas::-webkit-scrollbar {
+            height: 0.375rem;
+        }
+        #lista-paradas::-webkit-scrollbar-thumb {
+            background: #007bff;
+            border-radius: 0.1875rem;
+        }
+        #lista-paradas::-webkit-scrollbar-track {
+            background: #f0f0f0;
+        }
 
-    /* Updated GPS casa button dimensions and alignment per design request */
-    #gps-casa-btn {
-        width: 2.65rem !important;   /* mitad del ancho anterior para dar más espacio a paradas */
-        height: 5.3125rem !important;
-        min-width: 2.25rem !important;
-        min-height: 4.75rem !important;
-        padding: 0 !important;
-        border-radius: 10% !important; /* not a perfect circle */
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important; /* centrado al ser más estrecho */
-        box-sizing: border-box !important;
-        /* Force a default background in case other rules remove it */
-        background-color: #0056b3 !important;
-        background-image: linear-gradient(135deg, #007bff, #0056b3) !important;
-        color: white !important;
-    }
+        /* Botones de parada y tramo */
+        .parada-tramo-btn {
+            position: relative;
+            width: 3.75rem;
+            min-width: 5rem;
+            max-width: 10rem;        /* límite para que no ocupen demasiado */
+            height: 2.5rem;
+            border-radius: 1.25rem;
+            border: none;
+            background-color: #1e7e34;
+            background-image: linear-gradient(135deg, #28a745, #1e7e34);
+            color: white;
+            font-size: 0.9em;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.1);
+            padding: 0 0.5rem;
+            overflow: hidden;         /* corta el nombre si desborda */
+        }
 
-    /* Contenido del botón GPS centrado (botón más estrecho) */
-    #gps-casa-btn .button-content {
-        margin-left: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 0.125rem;
-    }
+        .parada-btn {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+        }
 
-    .button-content {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.125rem;
-    }
+        .tramo-btn {
+            background-color: #e0a800;
+            background-image: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #333;
+        }
 
-    .satellite-emoji {
-        font-size: 1.5em;
-    }
+        .inicio-btn {
+            background: linear-gradient(135deg, #dc3545, #bd2130);
+        }
 
-    .gps-label {
-        font-size: 0.7em;
-        font-weight: bold;
-        text-transform: uppercase;
-    }
+        .parada-tramo-btn.actual {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            transform: scale(1.05);
+            box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.2);
+        }
 
-    /* Ventana de paradas compacta y horizontal */
-    #paradas-window {
-        background: #fff8e7;
-        border: 0.125rem solid #007bff;
-        border-radius: 0.625rem;
-        padding: 0.625rem;
-        box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.2);
-        flex: 1;
-        min-width: 0;
-        max-width: none;
-        display: none;
-        position: relative;
-        top: 0;
-        left: 0;
-        z-index: 1000001;
-    }
+        .btn-row {
+            display: flex;
+            align-items: center;
+            gap: 0.3125rem;
+            width: 100%;
+        }
+        .btn-icon {
+            font-size: 0.8em;
+            flex-shrink: 0;
+        }
+        .btn-title {
+            font-size: 0.8em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
 
-    /* Scroll horizontal dedicado a los botones */
-    #lista-paradas {
-        display: flex;
-        gap: 0.625rem;
-        overflow-x: auto;
-        padding: 0.3125rem;
-        scrollbar-width: thin;
-        scrollbar-color: #007bff #f0f0f0;
-    }
-    #lista-paradas::-webkit-scrollbar {
-        height: 0.375rem;
-    }
-    #lista-paradas::-webkit-scrollbar-thumb {
-        background: #007bff;
-        border-radius: 0.1875rem;
-    }
-    #lista-paradas::-webkit-scrollbar-track {
-        background: #f0f0f0;
-    }
-
-    /* Botones de parada y tramo */
-    .parada-tramo-btn {
-        min-width: 5rem;
-        max-width: 10rem;        /* límite para que no ocupen demasiado */
-        height: 2.5rem;
-        border-radius: 1.25rem;
-        border: none;
-        background-color: #1e7e34;
-        background-image: linear-gradient(135deg, #28a745, #1e7e34);
-        color: white;
-        font-size: 0.9em;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.1);
-        padding: 0 0.5rem;
-        overflow: hidden;         /* corta el nombre si desborda */
-    }
-
-    .parada-btn {
-        background: linear-gradient(135deg, #28a745, #1e7e34);
-    }
-
-    .tramo-btn {
-        background-color: #e0a800;
-        background-image: linear-gradient(135deg, #ffc107, #e0a800);
-        color: #333;
-    }
-
-    .inicio-btn {
-        background: linear-gradient(135deg, #dc3545, #bd2130);
-    }
-
-    .parada-tramo-btn.actual {
-        background: linear-gradient(135deg, #007bff, #0056b3);
-        transform: scale(1.05);
-        box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.2);
-    }
-
-    .btn-row {
-        display: flex;
-        align-items: center;
-        gap: 0.3125rem;
-        width: 100%;
-    }
-    .btn-icon {
-        font-size: 0.8em;
-        flex-shrink: 0;
-    }
-    .btn-title {
-        font-size: 0.8em;
-        font-weight: bold;
-        flex-shrink: 0;
-    }
-
-    /* Nombre de la parada/tramo con scroll automático si no cabe */
-    .btn-nombre-wrap {
-        width: 100%;
-        overflow: hidden;
-        white-space: nowrap;
-    }
-    .btn-nombre {
-        display: inline-block;
-        font-size: 0.65em;
-        opacity: 0.92;
-        white-space: nowrap;
-    }
-    .btn-nombre-wrap.marquee .btn-nombre {
-        animation: btn-marquee 8s linear infinite;
-    }
-    @keyframes btn-marquee {
-        0%   { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
-    }
+        /* Nombre de la parada/tramo con scroll automático si no cabe */
+        .btn-nombre-wrap {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .btn-nombre {
+            display: inline-block;
+            font-size: 0.65em;
+            opacity: 0.92;
+            white-space: nowrap;
+        }
+        .btn-nombre-wrap.marquee .btn-nombre {
+            animation: btn-marquee 8s linear infinite;
+        }
+        @keyframes btn-marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
     </style>
     <script type="module">
     import { escaparHTML, ocultarInterfazHastaConfirmar } from './js/utils.js';
@@ -507,8 +430,7 @@
 
     const CONFIG_HIJO = {
         IFRAME_ID: 'hijo5',
-        COMPONENTE_ID: 'BOTON_CASA',
-        DEBUG: true
+        COMPONENTE_ID: 'BOTON_CASA'
     };
 
     // Estado del componente
@@ -546,14 +468,6 @@
         logger.info(`${logPrefix} ${botonesGenerados} botones generados exitosamente`);
 
         if (estado.idPuntoActual) _marcarBotonActual(estado.idPuntoActual);
-
-        // El padre estila la ventana de paradas cuando este aviso llega; por eso se manda
-        // al terminar de generarlos, no antes.
-        enviarMensaje({
-            destino: 'padre',
-            tipo: TIPOS_MENSAJE.PARADAS.READY,
-            datos: { count: botonesGenerados },
-        }).catch((e) => logger.debug('[hijo5] PARADAS.READY no enviado:', e && e.message));
     }
 
     async function manejarClickGPS() {
@@ -866,12 +780,11 @@
                 <span class="gps-label">OFF</span>
             </div>
         </button>
-        <div id="paradas-window" class="visible">
+        <div id="paradas-window">
             <div id="lista-paradas">
                 <!-- Los botones de paradas se generan dinámicamente -->
             </div>
         </div>
     </div>
-    <div id="estado-carga"></div>
 </body>
 </html>

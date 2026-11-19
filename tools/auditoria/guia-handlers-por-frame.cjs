@@ -56,12 +56,6 @@ const FRAMES = [
 const validos = new Set(Array.isArray(j.validos) ? j.validos : Object.keys(j.validos || {}));
 const reTipoConCategoria = /^[A-Z][A-Z0-9_]*([.:][A-Z0-9_]+)+$/;
 const reTipo = { test: (t) => reTipoConCategoria.test(t) || validos.has(t) };
-// El código escribe `TIPOS_MENSAJE.PARADAS.READY` y el valor que viaja es `VV:PARADAS:READY`: la guía usa los dos nombres.
-const alias = new Map();
-for (const r of [...j.recv, ...j.emit]) {
-  const m = /^TIPOS_MENSAJE\w*\.(.+)$/.exec(r.raw || '');
-  if (m && r.canon && m[1] !== r.canon) alias.set(m[1], r.canon);
-}
 // `RETO.MOSTRAR/OCULTAR` y `SISTEMA.CAMBIO_MODO_ENTENDIDO/EFECTUADO` son dos tipos cada uno: el segundo sustituye lo último del primero
 // (el nombre entero si no lleva `_`, el último trozo si lo lleva); vale el candidato que el código declara válido.
 const expandir = (primero, resto) => {
@@ -74,7 +68,7 @@ const expandir = (primero, resto) => {
 const tiposDeCelda = (celda) => [...celda.matchAll(/`([^`]+)`/g)].flatMap((m) => {
   const partes = m[1].split('/').map((p) => p.trim());
   return partes.map((p, k) => (k > 0 && !p.includes('.') ? expandir(partes[0], p) : p));
-}).map((t) => alias.get(t) || t).filter((t) => reTipo.test(t));
+}).filter((t) => reTipo.test(t));
 const idx = (re) => guia.findIndex((l) => re.test(l));
 const fin = (i) => { // siguiente encabezado del mismo nivel o superior
   const nivel = guia[i].match(/^#+/)[0].length;

@@ -73,12 +73,6 @@ for (const [, , , ficheros] of FRAMES) {
   if (anuncia) (P['SISTEMA.HEARTBEAT_RESPONSE'] ||= []).push({ rel: pagina, keys: ['latido', 'timestamp', 'sano', 'problemas'] });
 }
 
-// El código escribe `TIPOS_MENSAJE.PARADAS.READY` y el valor que viaja es `VV:PARADAS:READY`: la guía usa los dos nombres.
-const alias = new Map();
-for (const r of [...M.recv, ...M.emit]) {
-  const m = /^TIPOS_MENSAJE\w*\.(.+)$/.exec(r.raw || '');
-  if (m && r.canon && m[1] !== r.canon) alias.set(m[1], r.canon);
-}
 const idx = (re) => g.findIndex((l) => re.test(l));
 const fin = (i) => { const n = g[i].match(/^#+/)[0].length; for (let k = i + 1; k < g.length; k++) { const m = g[k].match(/^(#+) /); if (m && m[1].length <= n) return k; } return g.length; };
 const celdas = (l) => l.split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim());
@@ -112,7 +106,7 @@ const expandir = (primero, resto) => {
 const tiposDe = (celda) => [...celda.matchAll(/`([^`]+)`/g)].flatMap((m) => {
   const p = m[1].split('/').map((x) => x.trim());
   return p.map((x, k) => (k > 0 && !x.includes('.') ? expandir(p[0], x) : x));
-}).map((t) => alias.get(t) || t).filter((t) => validos.has(t));
+}).filter((t) => validos.has(t));
 // claves de primer nivel del primer `{ … }` de una celda (`{ a, b: x, c? }`); null si la celda no lleva ninguno
 function clavesDe(celda) {
   const a = celda.indexOf('{');
@@ -206,7 +200,7 @@ let tiposFicha = [];
 for (let i = i10; i < f10; i++) {
   const l = g[i];
   if ((/^#{4,6} /.test(l) && !/^#{4,6} FASE/.test(l) && !/^#{4,6} \d/.test(l)) || /^\*\*[A-Z]/.test(l)) {
-    tiposFicha = [...l.matchAll(/\b[A-Z][A-Z0-9_]+(?:\.[A-Z][A-Z0-9_]+)+\b/g)].map((m) => alias.get(m[0]) || m[0]).filter((t) => validos.has(t));
+    tiposFicha = [...l.matchAll(/\b[A-Z][A-Z0-9_]+(?:\.[A-Z][A-Z0-9_]+)+\b/g)].map((m) => m[0]).filter((t) => validos.has(t));
     continue;
   }
   const m = l.match(/^\| (Payload(?: [^|]*)?) \| (.*) \|$/);

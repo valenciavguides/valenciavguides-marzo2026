@@ -152,7 +152,6 @@ export const TIPOS_MENSAJE = {
         TOGGLE: 'TEMPORIZADOR.TOGGLE'
     },
     PARADAS: {
-        READY: 'VV:PARADAS:READY',
         LISTADO_TOGGLE: 'PARADAS.LISTADO_TOGGLE'
     },
     PUZZLE: {

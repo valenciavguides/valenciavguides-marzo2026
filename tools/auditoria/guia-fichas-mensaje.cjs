@@ -28,14 +28,8 @@ const guia = fs.readFileSync(GUIA, 'utf8').split(/\r?\n/);
 
 const canon = (x) => x.canon || x.raw;
 const validos = new Set(j.validos);
-// El código escribe `TIPOS_MENSAJE.PARADAS.READY` y el valor que viaja es `VV:PARADAS:READY`: la guía usa los dos nombres.
-const alias = new Map();
-for (const r of [...j.recv, ...j.emit]) {
-  const m = /^TIPOS_MENSAJE\w*\.(.+)$/.exec(r.raw || '');
-  if (m && r.canon && m[1] !== r.canon) alias.set(m[1], r.canon);
-}
 const tiposTodos = [...new Set([...j.recv.map(canon), ...j.emit.map(canon)])];
-const resolver = (tok) => tiposTodos.filter((t) => t === (alias.get(tok) || tok) || t.endsWith('.' + tok));
+const resolver = (tok) => tiposTodos.filter((t) => t === tok || t.endsWith('.' + tok));
 // Los ficheros de cada frame no se escriben a mano: son la página y lo que carga, import a import (`ficherosDelFrame`, lib.cjs).
 // Lo que registra o envía un módulo importado (js/capa-con-atras.js en hijo1 y hijo6) cuenta así para el frame que lo carga.
 const residuoImports = [];

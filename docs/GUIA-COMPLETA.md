@@ -3191,9 +3191,11 @@ sequenceDiagram
 
 **Propósito**: interruptor de modo (CASA ↔ AVENTURA) y navegador de paradas en modo CASA. Es el interruptor de modo del modo DEV (ver §24); en producción el modo lo ponen la activación (P17) y la reanudación. En modo CASA muestra la lista completa de paradas/tramos con scroll horizontal para que el desarrollador navegue libremente.
 
-**Inicialización**: lo carga `cargarHijoCasa()`, oculto, y solo con el modo DEV encendido (§24): en la aventura de un usuario no se carga. Al conectarse —su `HIJO_LISTO`, también cuando lo recarga el supervisor del bus— el padre le manda en un solo mensaje la lista de sus botones y la parada actual (`NAVEGACION.LISTA_PARADAS`, `_enviarEstadoAHijo5`, §10.12); con ella pinta los botones en CASA y, al terminar, envía `PARADAS.READY { count }` (el tipo en el cable es `VV:PARADAS:READY`).
+**Inicialización**: lo carga `cargarHijoCasa()`, oculto, y solo con el modo DEV encendido (§24): en la aventura de un usuario no se carga. Al conectarse —su `HIJO_LISTO`, también cuando lo recarga el supervisor del bus— el padre le manda en un solo mensaje la lista de sus botones y la parada actual (`NAVEGACION.LISTA_PARADAS`, `_enviarEstadoAHijo5`, §10.12); con ella pinta los botones en CASA.
 
 **Posición**: `position:fixed; top:3px; left:50%; transform:translateX(-50%); width:99vw; height:22vh` (style inline, precedencia sobre CSS).
+
+**Aspecto**: todo sale de su propia hoja de estilo, una sola; el padre no entra en su documento (§10.22), y desde fuera solo decide sobre el elemento iframe (si se ve: `_aplicarVisibilidadHijo5`). El documento no tiene fondo (`html, body { background: transparent }`): debajo se ve el mapa del padre. La ventana de las paradas (`#paradas-window`) es crema y translúcida, `rgba(255,248,231,0.92)` (el `#fff8e7` de los carteles, al 92 %), con borde `0.125rem solid rgba(0,123,255,0.6)`, sombra `0 0.25rem 0.75rem rgba(0,0,0,0.18)` y `backdrop-filter: blur(0.25rem)`, que desenfoca el mapa que se ve detrás. El botón del modo lleva sombra `0 0.125rem 0.625rem rgba(0,0,0,0.12)`, crece a `scale(1.1)` con el ratón encima y se encoge a `scale(0.95)` al pulsarlo. `* { -webkit-tap-highlight-color: rgba(0,0,0,0) }` quita el destello del toque en el móvil. Lo vigila el spec 215.
 
 #### Layout interno
 
@@ -3295,7 +3297,6 @@ wrap.classList.add('marquee');
 |------|--------|-------------------|
 | `SISTEMA.CAMBIO_MODO` | Click en `#gps-casa-btn` | `{ modo: 'casa'/'aventura', origen: 'boton-gps' }` |
 | `NAVEGACION.CAMBIO_PARADA` | Click en botón de parada/tramo | `{ idPunto }` |
-| `PARADAS.READY` | Tras generar todos los botones | `{ count: N }` |
 
 ```mermaid
 sequenceDiagram
@@ -3312,7 +3313,6 @@ sequenceDiagram
     Note over H5: Su estado, al conectarse (el HIJO_LISTO, en el padre)
     P->>H5: NAVEGACION.LISTA_PARADAS { paradas: [{ idPunto, tipo, etiqueta, nombre }, …], idPuntoActual }
     H5->>H5: generarBotonesParadas() → botones en DOM
-    H5-->>P: PARADAS.READY { count: 23 }
 
     Note over H5: Usuario pulsa botón GPS (CASA→AVENTURA)
     H5-->>P: SISTEMA.CAMBIO_MODO { modo: 'aventura', origen: 'boton-gps' }
@@ -3325,7 +3325,7 @@ sequenceDiagram
     P->>H5: NAVEGACION.CAMBIO_PARADA { idPunto: 'Av1-P-0' } (_notificarCambioParadaHijos) → marca su botón
 ```
 
-**Modo AVENTURA**: `#paradas-window` oculto (`display:none`); solo `#gps-casa-btn` (verde/ON) visible.  
+**Modo AVENTURA**: el padre esconde hijo5 entero (`_aplicarVisibilidadHijo5`: solo se ve con el modo DEV y en CASA); dentro, `#paradas-window` queda oculto (`display:none`) y `#gps-casa-btn` pasa a verde/ON.  
 **Modo CASA**: `#paradas-window` visible con lista de paradas y tramos; `#gps-casa-btn` rojo/OFF.
 
 ---
@@ -3915,8 +3915,7 @@ Todos los tipos están definidos en `js/constants.js` como `TIPOS_MENSAJE.*`:
 | **CHAT** | `CHAT.CERRAR` | Hijo6 → Padre | Usuario cierra el chat |
 | | `CHAT.ESTADO_PADRE` | Padre → Hijo6 | Idioma, estado del rescate y contexto para el buzón de sugerencias; reconstruye el acordeón en cada apertura |
 | | `CHAT.RESCATE_SOLICITADO` | Hijo6 → Padre | El usuario pide un rescate desde el asistente; se envía con acuse y el padre devuelve en él el estado del rescate (ver §25.19) |
-| **PARADAS** | `VV:PARADAS:READY` | Hijo5 → Padre | UI de paradas lista — la atiende `_hdl_PARADAS_READY` (Script 2) |
-| | `PARADAS.LISTADO_TOGGLE` | Hijo1 → Padre | Usuario abre/cierra la ventana de listado de paradas |
+| **PARADAS** | `PARADAS.LISTADO_TOGGLE` | Hijo1 → Padre | Usuario abre/cierra la ventana de listado de paradas |
 | **MAPA_COMPLETO** | `MAPA_COMPLETO.SOLICITAR_DATOS` | mapa-completo → Padre | El mapa pide las coordenadas nada más cargarse (`{}`: la aventura la decide el padre) |
 | | `MAPA_COMPLETO.DATOS` | Padre → mapa-completo | Las coordenadas de la aventura y sus números de mapa completados (`{ coordenadas, numerosCompletados }`); el mapa pinta la ruta y pone en verde los números de mapa ya hechos |
 | | `MAPA_COMPLETO.VISIBLE` | Padre → mapa-completo | El overlay del mapa ya es visible, con los números de mapa completados al día (`{ numerosCompletados }`): el mapa repinta los números en verde y recalcula su vista, al momento y a los 300 ms |
@@ -4166,7 +4165,6 @@ Renderiza y evalúa los retos (opción múltiple, texto libre, puzzles). Se mues
 | `SISTEMA.CAMBIO_MODO` | `{ modo, timestamp, origen:'boton-gps' }` | Usuario pulsa botón GPS 🛰️ |
 | `NAVEGACION.CAMBIO_PARADA` | `{ idPunto }` | Usuario pulsa un botón de parada |
 | `SISTEMA.ERROR` | `{ error, contexto, timestamp }` | Notificación de error interno |
-| `PARADAS.READY` | `{ count:botonesGenerados }` | UI de paradas lista |
 
 #### Mensajes que hijo5 recibe del padre
 
@@ -4231,7 +4229,7 @@ flowchart LR
     H4 -->|"HIJO_PREPARADO/LISTO\nRETO.COMPLETADO/OCULTAR\nRETO.SOLICITAR_RETO\nRETO.MOSTRADO\nDAT.SOLICITAR_RETOS (cache-miss)"| P
     P -->|"PADRE_DATOS/CONFIRMA/CAMBIO_MODO\nHEARTBEAT\nRETO.MOSTRAR (con retosArray de 1 ítem)/OCULTAR/CONFIRMADO\nRETO.HABILITAR\nRETO.ESTADO_CASA"| H4
 
-    H5 -->|"HIJO_PREPARADO/LISTO\nSISTEMA.CAMBIO_MODO\nNAVEG.CAMBIO_PARADA\nPARADAS.READY"| P
+    H5 -->|"HIJO_PREPARADO/LISTO\nSISTEMA.CAMBIO_MODO\nNAVEG.CAMBIO_PARADA"| P
     P -->|"PADRE_DATOS/CONFIRMA/CAMBIO_MODO\nHEARTBEAT\nLISTA_PARADAS\nCAMBIO_PARADA"| H5
 
     H6 -->|"HIJO_PREPARADO/LISTO\nCHAT.CERRAR"| P
@@ -4944,7 +4942,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-c8ad07c1e490'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-6451bae78913'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5850,7 +5848,6 @@ padre → hijo5   NAVEGACION.LISTA_PARADAS { paradas: [{ idPunto, tipo, etiqueta
   ↓
 hijo5 guarda la lista y la actual; en CASA pinta sus botones con la marca de la actual (_actualizarUIParaModo),
   y en AVENTURA, oculto, los pinta al volver a CASA
-hijo5 → padre   PARADAS.READY { count }   (al terminar de pintarlos)
 ```
 
 Es el único envío de la lista, y solo hijo5 la recibe; hijo5 no la pide. Después, cada cambio de parada que aplica el padre le llega por `NAVEGACION.CAMBIO_PARADA` (`_notificarCambioParadaHijos`, si está conectado), también los que pide él con sus botones, y con él se mueve la marca: el toque no marca nada, y si el padre no aplica el cambio la marca no se mueve. Un cambio de modo de verdad deja al padre sin elemento actual (`limpiarRecursosPorModo`, `js/app.js`) y a hijo5 sin marca; el reenvío del modo en el que ya está (la rama «ya estamos» de `manejarCambioModo`) conserva los dos. hijo2 no recibe ninguna lista: solo su elemento, por `CAMBIO_PARADA`.
@@ -6145,7 +6142,7 @@ Hay dos puntos donde un frame lee algo de la ventana de arriba sin pasar por el 
 
 **`globalThis.cerrarChatSoporte` no es uno de estos accesos**: el padre se lo publica a sí mismo. `cerrarChat()` vive en el IIFE del botón del chat y `_hdl_CHAT_CERRAR` está en Script 2, otro scope — el global es el puente entre los dos (§6, aislamiento de scope entre scripts). Ningún hijo lo llama: hijo6 avisa con `CHAT.CERRAR` y quien cierra es el padre.
 
-**Acceso inverso (padre → hijo, contentDocument):** el padre escribe directamente en el documento de hijo5 (`iframe.contentDocument`) desde dos funciones: `_handleHijo5IframeLoad`, al cargar el iframe (un `<style>` base y un `<script>`), y `_injectParadasStyle`, tras `VV:PARADAS:READY` (el `<style id='vv-hijo5-paradas-fix-style'>`). Son los dos únicos sitios de manipulación DOM directa entre ventanas en la app.
+**Acceso inverso (padre → hijo):** ninguno. El padre no entra en el documento de ningún hijo (`contentDocument`): les habla por el bus, que escribe a la ventana de cada iframe (`contentWindow.postMessage`, §10.24), y desde fuera solo toca el elemento iframe, su `src` y su estilo (si se ve, si recibe toques). De la ventana de un hijo solo lee su dirección (`contentWindow.location.href`), en la guardia `about:blank` de las escuchas de `load` (§6, «Fases de inicialización», FASE 3). El aspecto de cada hijo está entero en su propia hoja de estilo (spec 215, para hijo5).
 
 ---
 
@@ -8101,7 +8098,6 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `84-el-modo-llega-por-un-camino.spec.js` | 7 | El modo llega a cada frame por un solo camino (§26.6): un `CAMBIO_MODO` que el padre manda por el bus se aplica exactamente una vez —un ENTENDIDO, un EFECTUADO y ningún NACK— en los seis frames que tienen modo: la selección, hijo1-opciones, hijo2, hijo3, hijo4 y hijo5 (CM-seleccion, CM-hijo1-opciones, CM-hijo2, CM-hijo3, CM-hijo4, CM-hijo5). Y al quedar listos hijo2, hijo3 y hijo4 el padre no les reenvía el modo: cada uno queda en el modo del padre solo con el `modoInicial` del handshake (CM-arranque; el estado se mide por lo que ve el usuario: la clase del modo en hijo3 y hijo4 y el botón de ubicación de hijo2, que en CASA está siempre apagado). |
 | `85-seleccion-habla-por-el-bus.spec.js` | 4 | La pantalla de selección habla por el bus (§10.16). SB-1, control: un `SISTEMA.ERROR` enviado a mano desde la selección llega a la ventana del padre; SB-2, la selección tiene el bus montado y se identifica con el id con el que está registrada; SB-3, contesta al latido y la respuesta llega al padre; SB-4, el `<script>` clásico alcanza el bus (`globalThis.mensajeria` existe en ese frame cuando el usuario puede actuar), que es lo que permite que sus envíos pasen por el bus y no por `postMessage` crudo. El spec 75 cubre que sus errores llegan al padre. |
 | `86-hijos-no-se-muestran-antes-de-tiempo.spec.js` | 15 | Ningún hijo enseña su interfaz hasta que el padre lo confirma (§26.13). Por cada uno de los cinco hijos con interfaz —`extrainfo-hijo1.html`, `coordenadas-hijo2.html`, `audio-hijo3.html`, `retos-hijo4.html` y `boton-casa-hijo5.html`—, abierto de verdad dentro de un marco que hace de padre y no manda nada (`helpers/marco-vacio.html`): al cargar, su interfaz está oculta (UV-1); `PADRE_CONFIRMA_HIJO_LISTO` con `origen` la muestra (UV-2); el mismo mensaje sin `origen` no la muestra (UV-3). El marco manda la confirmación cuando el hijo avisa con `SISTEMA.HIJO_PREPARADO`, que sale después de registrar su handler, y no al `load` del iframe, que salta antes de que los handlers existan. |
-| `87-paradas-ready-estila-hijo5.spec.js` | 2 | El aviso de hijo5 «ya tengo mis botones» llega al padre y este le estila la ventana (§10.12, §10.22): darle paradas a hijo5 con `NAVEGACION.LISTA_PARADAS` acaba con el padre inyectando su estilo dentro del iframe de hijo5 (PR-1: paradas → botones → `PARADAS.READY` → estilo, mirado en el `contentDocument` del iframe); el estilo inyectado es el `<style id="vv-hijo5-paradas-fix-style">` (fondo transparente de `#paradas-window`) y no un `<style>` cualquiera (PR-2). El test empuja por la única puerta real, un mensaje, y comprueba antes que el estilo todavía no está (sin aventura elegida, hijo5 se conecta sin lista). |
 | `88-avisos-entre-nietos-y-seleccion.spec.js` | 4 | El aviso `SELECCION.VIDEO_INTRO_TERMINADO` —de `video-intro.html` a la pantalla de selección, y el mismo tipo que escucha hijo6 para cerrar su modal— llega y solo se atiende desde el mismo origen (§7.7, §35.3): hace avanzar la selección a P5 (VI-1) y no la mueve desde otro origen (VI-2); cierra el modal de hijo6 (VI-3) y no lo cierra desde otro origen (VI-4). La selección suelta redirige al padre, así que se abre dentro de `helpers/marco-vacio.html`; se mira lo que ve el usuario: `#pantalla5` con la clase `visible` y `#chat-modal-overlay` sin ella. |
 | `89-script2-listo-dice-la-verdad.spec.js` | 5 | Cuando `script2Listo` pasa a `true`, los controladores de Script 1 y de Script 2 están registrados (§6): en el instante del marcado no falta ninguno de los del arranque del padre (S2-1), `SISTEMA.ERROR` tiene handler (S2-2), se marca una sola vez (S2-3) y el marcado espera a Script 1 aunque su último import tarde: con `controladores-padre.js` retrasado 2 s, al marcarse ya están los `DATOS.SOLICITAR_*` (S2-4). Y el arranque espera a Script 2: con `js/efectos-sonido.js` (que solo importa Script 2) retrasado 6 s, al darse el arranque por terminado Script 2 ya está listo, y una sesión caducada enseña el modal de tiempo agotado (S2-5). Se espía `setScript2Listo` en el objeto API del state-manager en cuanto se publica y se lee el mapa de controladores en el mismo instante en que la señal pasa a `true`. |
 | `90-escuchas-sueltas-del-padre.spec.js` | 4 | Los tres avisos que la selección y el asistente mandan al padre pasan por el bus y solo se atienden con `origen` (§26.12.1): la selección suprime el aviso de girar el dispositivo (`NAVEGACION.SUPRIMIR_ROTACION { value: true }`, que pone `rotationSuppressed`) y al cerrar el mapa lo devuelve (ES-1); la selección enciende el modo de desarrollo con `SELECCION.CODIGO_DEV_VALIDADO` (ver §24) (ES-2); el asistente pide con `CHAT.CERRAR` que se le cierre y el padre oculta su iframe (ES-3); sin `origen` no se atiende ninguno de los tres (ES-4). Se mira el efecto en el padre —`rotationSuppressed`, `_devModeActivo`, el iframe del chat oculto— y no que se haya llamado a nada. |
@@ -8224,6 +8220,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `212-los-siete-toques-solo-en-modo-desarrollo.spec.js` | 3 | Los siete toques del panel de logs (§24) solo cuentan con el modo DEV encendido: con él, siete toques en el documento del padre abren la ventana del código del panel (ST-1, el control de que el gesto está vivo); en la misma página, con el modo DEV apagado, siete toques no abren nada (ST-2); con él encendido, seis no bastan (ST-3) |
 | `213-hijo5-recibe-su-estado-al-conectarse.spec.js` | 6 | hijo5 recibe su estado al conectarse, como cada hijo (§10.12): recargado por el supervisor en AVENTURA, tiene sus botones al volver a CASA (HC-1); al conectarse marca la parada en la que está el padre (HC-2); un toque que el padre no aplica no mueve la marca, con el control del toque que sí (HC-3); un cambio de modo de verdad lo deja sin marca, como al padre sin elemento (HC-4), y el reenvío del mismo modo no (HC-5, control); la lista sale de un solo sitio del padre, y hijo5 ni la pide ni tiene su propio «al volver a la pestaña» (HC-6). |
 | `214-hijo5-solo-en-modo-desarrollo.spec.js` | 6 | hijo5 solo en modo desarrollo (§24): en la aventura de un usuario no se carga —sin página, sin registrar en el bus, sin apretón y sin que nadie le mande nada— (SD-1); por el logo de P1 el padre enciende el modo y la selección apunta su marca cuando el padre lo confirma, y hijo5 se carga y se ve en CASA (SD-2); por el temporizador de hijo1, en mitad de una aventura de usuario, se carga entonces y se ve en CASA, sin marca (SD-3); al reanudar una sesión de desarrollo en CASA se carga y se ve (SD-4), y la de un usuario no lo carga (SD-5); al reanudar una sesión de desarrollo en AVENTURA, hijo5 no llega a verse ni un momento (SD-6). Por las puertas reales, con `js/utils.js` servido con un código de prueba. |
+| `215-el-aspecto-de-hijo5-es-suyo.spec.js` | 2 | El aspecto de hijo5 es suyo (§7.6, §10.22): con sus botones pintados, cada `<style>` y `<script>` de su documento es uno de su fichero, y solo llevan atributo `style` los elementos a los que se lo pone su propio código, `<html>`, `<body>` y `#paradas-window` (AH-1); la ventana de las paradas (crema translúcida, borde, sombra y desenfoque), la sombra del botón del modo y el documento sin fondo salen de su hoja (AH-2). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -9277,7 +9274,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-c8ad07c1e490';
+const CACHE_VERSION = 'v-6451bae78913';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -10074,9 +10071,9 @@ La pantalla de aventura se compone de varios elementos superpuestos:
 
 **Hijo 5 — Botón Casa** (franja superior, `top: 3px`): El iframe más estrecho, fijo en la parte superior de la pantalla: este hijo es temporal, cuando se lance la aplicación en pwa real este hijo no estará en pantalla, sirve solamente para trabajar en local desde casa
 
-- En modo AVENTURA muestra solo el botón GPS 🛰️ con texto **"ON"** y fondo verde. La lista de paradas (`#paradas-window`) está **oculta** en modo AVENTURA.
-- Al pulsarlo envía `SISTEMA.CAMBIO_MODO{modo:'casa'}` al padre, volviendo a la pantalla de selección.
-- La lista de paradas (botones verdes/amarillos) solo es visible en **modo CASA**, donde permite consultar el recorrido.
+- Solo se ve con el modo DEV encendido y en **modo CASA** (§24): en AVENTURA el padre lo esconde entero.
+- En CASA muestra el botón GPS 🛰️ con texto **"OFF"** sobre fondo rojo y, a su derecha, la lista de paradas y tramos (botones verdes, amarillos y, el de la salida, rojo), con la que se salta a cualquier punto del recorrido.
+- Al pulsar el botón GPS envía `SISTEMA.CAMBIO_MODO { modo: 'aventura' }` al padre, que pasa a AVENTURA y lo esconde.
 
 **Hijo 1 — Opciones** (columna izquierda, borde inferior): Temporizador e información extra de valencia.
 
@@ -11629,8 +11626,6 @@ Iframe transparente anclado a la franja superior (`top:3px; height:22vh; width:9
 | Padre → Hijo | `NAVEGACION.LISTA_PARADAS` | Al conectarse: la lista de paradas, con la actual |
 | Hijo → Padre | `NAVEGACION.CAMBIO_PARADA` | Al pulsar una parada en la lista |
 | Hijo → Padre | `SISTEMA.CAMBIO_MODO` | Al pulsar el botón 🛰️ (`#gps-casa-btn`): pide el modo contrario al que tiene, CASA ↔ AVENTURA |
-| Hijo → Padre | `VV:PARADAS:READY` | Al terminar de pintar los botones de las paradas, con `{ count }` |
-| Padre → Hijo | (inyección CSS/JS) | El padre escribe en el documento de hijo5 al cargarlo y otra vez tras `PARADAS:READY`, para mantener la transparencia del iframe (§10.22) |
 
 ---
 
@@ -11741,7 +11736,6 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `NAVEGACION.SUPRIMIR_ROTACION` | Pantalla de selección (al abrir el mapa vintage de la aventura, `{ value: true }`; al cerrarlo, `{ value: false }`) | `_hdl_NAVEGACION_SUPRIMIR_ROTACION`: pone `globalThis.rotationSuppressed` a `!!value`; con `true` oculta `#rotation-message` y con `false` vuelve a decidir con `toggleRotationMessage()`; devuelve `{ suprimido }` | `{ suprimido }`, en el acuse del bus | La pantalla de selección | Que el aviso de girar el dispositivo no estorbe mientras se ve el mapa vintage, que en algunas aventuras es horizontal |
 | `SELECCION.P15_MOSTRADA` | Pantalla de selección (P15, la normativa; `{ timestamp }`) | `_hdl_SELECCION_P15_MOSTRADA`: si `_iframesPreCargadosP15` ya es `true`, ignora el duplicado; si no, carga datos e iframes en paralelo (`_fase2CargarDatos`, `cargarRestoDeiframes`, `cargarHijoCasa`), marca `_iframesPreCargadosP15` y `_codigoValidadoP14` y después activa el GPS (`activarGPS()`; si se deniega, muestra `showGpsSignalOverlay`) | (ninguna) | — | La carga de iframes, datos y GPS espera a que el usuario llegue a P15 (§2.3) |
 | `SELECCION.REINICIAR` | Pantalla de selección (`_avisarReinicioAlPadre()`: el «no» del reto R-2, P16; el ✗ de P3 y el «No» del aviso sin audio) | `_hdl_SELECCION_REINICIAR`: pone `_codigoValidadoP14` e `_iframesPreCargadosP15` a `false` y borra `vv_idioma` | (ninguna) | — | Que la siguiente activación vuelva a cargar iframes y datos (§2.3), y que el idioma guardado lo escriba la siguiente bandera |
-| `VV:PARADAS:READY` | Hijo 5 (al terminar de pintar los botones de las paradas; `{ count }`) | `_hdl_PARADAS_READY`: inyecta en el documento de hijo5 el estilo de su ventana de paradas (`_injectParadasStyle`: fondo transparente y eventos de puntero activos en `#paradas-window`, `#lista-paradas` y los botones) | (ninguna) | — | Dar a la ventana de paradas de hijo5 su aspecto cuando ya existen los botones |
 | `CHAT.RESCATE_SOLICITADO` | Hijo 6 (el usuario pulsa el botón de rescate del asistente; se envía con acuse, `datos: {}`) | `_hdl_CHAT_RESCATE_SOLICITADO`: devuelve en el acto el estado del rescate (`{ puede, motivo, usadas, total, restantes, elemento, nombre, atendida, motivoNoAtendida? }`) y lanza, sin esperarla, la pantalla que corresponde: «agotados» si `motivo` es `'agotados'`, el flujo de rescate (confirmación, concesión y pantalla de resultado) si `puede`; con una pantalla de rescate ya abierta la ignora (`atendida: false`, `motivoNoAtendida: 'ya-abierta'`) y, si no hay pantalla para el motivo, deja un `warn` (`atendida: false`, `motivoNoAtendida: 'sin-pantalla'`) | El estado, en el acuse del bus | Hijo 6 | El padre decide y enseña las pantallas porque sus carteles van por encima del iframe del asistente (§25.19) |
 | `MAPA_COMPLETO.SOLICITAR_DATOS` | mapa-completo (nada más cargarse; `{}`) | `_hdl_MAPA_COMPLETO_SOLICITAR_DATOS`: busca las coordenadas de la aventura elegida (`aventuraSeleccionada`) en `__vv_DATOS_AVENTURAS`, las mismas que recibe hijo2 (`['coordenadas-hijo2.html'].coordenadas`); sin ellas deja un `error` en el log y devuelve `{ enviadas: 0 }`; si el mapa no está registrado en el bus (overlay cerrado), `{ enviadas: 0 }` con un `warn`; si no, devuelve `{ enviadas: n }` | `MAPA_COMPLETO.DATOS` (`{ coordenadas, numerosCompletados }`; los números, de `_numerosDeMapaCompletados()`) | mapa-completo | El mapa pinta la ruta y los números completados con lo que reciba; mapa-completo no tiene datos propios |
 
@@ -11996,7 +11990,6 @@ Herramienta de desarrollo. El iframe arranca oculto (`display:none; visibility:h
 | `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Al recibir el latido; la contesta el bus (`contestarLatido`), con `{ latido, timestamp, sano, problemas }` | Que el padre sepa que sigue vivo y entero (§2.7) |
 | `NAVEGACION.CAMBIO_PARADA` | Padre | Al pulsar un botón de parada o tramo | Ordenar al padre que cambie la parada activa |
 | `SISTEMA.CAMBIO_MODO` | Padre | Al pulsar el botón GPS (`{ modo, timestamp, origen: 'boton-gps' }`): pide el modo contrario al actual, `aventura` si está en `casa` y `casa` si está en `aventura`; no cambia su propio estado hasta que el padre confirma el cambio | Solicitar el cambio de modo al padre |
-| `VV:PARADAS:READY` | Padre | Al terminar de generar los botones de parada (`generarBotonesParadas`; `{ count }`) | El padre inyecta estilos directamente para mantener la transparencia del iframe |
 | `SISTEMA.ERROR` | Padre | Errores propios, con `contexto`: `inicializacion-hijo5` (crítico), `click-boton-parada`, `manejarClickGPS` y `NAVEGACION.LISTA_PARADAS`; también por datos de mensaje inválidos y por el fallo de `CAMBIO_MODO` (`tipo: 'CAMBIO_MODO_FALLIDO'`) | Avisar al padre de un error propio (§10.16) |
 | `SISTEMA.NACK` | Padre | Cuando `SISTEMA.CAMBIO_MODO` trae un modo inválido (`{ error, valoresValidos }`) | Rechazar el mensaje (§10.11) |
 
@@ -12382,16 +12375,15 @@ El iframe `#hijo6-chat` existe en el DOM del padre con `src=""` y `display:none`
 **Elemento iframe en `codigo-padre.html`:**
 
 ```html
-<iframe id="hijo6-chat" src=""
+<iframe id="hijo6-chat" name="hijo6-chat" src=""
     title="Asistente de soporte"
     aria-label="Chat de soporte operativo"
     style="position:fixed; top:0; left:0; width:100%; height:100%;
            z-index:1000020; border:none; display:none; visibility:hidden;
-           background:rgba(0,0,0,0.45);"
-    onload="handleIframeLoad('hijo6-chat')"
-    onerror="handleIframeError('hijo6-chat', event)">
-</iframe>
+           background:rgba(0,0,0,0.45);"></iframe>
 ```
+
+Su `load` y su `error` los escucha el padre, como los de todos sus iframes (el `<script>` que sigue a los iframes): `handleIframeLoad('hijo6-chat')` y `handleIframeError('hijo6-chat', event)` los apuntan en el registro, con la guardia `about:blank` (§6, «Fases de inicialización», FASE 3).
 
 **Funciones de apertura y cierre en `codigo-padre.html`:**
 
@@ -12696,7 +12688,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-c8ad07c1e490';
+const CACHE_VERSION = 'v-6451bae78913';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14552,106 +14544,106 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
 | `__vv_scriptsQueNoLlegaron` | clásico 1 (L21) | clásico 4 | estado |
-| `mostrarIframeOverlay` | clásico 10 (L2262) | módulo 2 | función/objeto |
-| `mostrarImagenOverlay` | clásico 10 (L1768) | módulo 1, módulo 2 | función/objeto |
-| `mostrarVideoOverlay` | clásico 10 (L2160) | módulo 1 | función/objeto |
-| `rotationSuppressed` | clásico 10 (L1804) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L8625) | clásico 10 | función/objeto |
+| `mostrarIframeOverlay` | clásico 10 (L2190) | módulo 2 | función/objeto |
+| `mostrarImagenOverlay` | clásico 10 (L1696) | módulo 1, módulo 2 | función/objeto |
+| `mostrarVideoOverlay` | clásico 10 (L2088) | módulo 1 | función/objeto |
+| `rotationSuppressed` | clásico 10 (L1732) | módulo 1, módulo 2 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L8553) | clásico 10 | función/objeto |
 | `avisoConImagen` | clásico 4 (L73) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L218) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L292) | módulo 1 | función/objeto |
 | `activarGPS` | clásico 5 (L282) | módulo 1, módulo 2 | función/objeto |
 | `idiomaDeLaInterfaz` | clásico 7 (L317) | módulo 1, clásico 15 | función/objeto |
 | `handleIframeError` | clásico 8 (L325) | clásico 11 | función/objeto |
-| `handleIframeLoad` | clásico 8 (L394) | clásico 11 | función/objeto |
-| `actualizarVisibilidadSelectorMapa` | clásico 9 (L1561) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
-| `cerrarChatSoporte` | clásico 9 (L1676) | módulo 1, módulo 2 | función/objeto |
-| `construirEstadoChat` | clásico 9 (L1679) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3867) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5149) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L4040) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5633) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3851) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3850) | módulo 2 | función/objeto |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3834) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3852) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3732) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4959) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4945) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4916) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6858) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L8227) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8453) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8353) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L4138) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3925) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8322) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8537) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8429) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8328) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8545) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8197) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7725) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5965) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5985) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6528) | clásico 4 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L3983) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L5086) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7511) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7510) | módulo 2 | función/objeto |
-| `claveDe` | módulo 1 (L2994) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L4056) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L3977) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L3978) | módulo 2 | función/objeto |
-| `escaparHTML` | módulo 1 (L3014) | clásico 10, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L4143) | clásico 9, módulo 2 | función/objeto |
-| `filaPorPunto` | módulo 1 (L2995) | módulo 2 | función/objeto |
-| `getEstadoSafe` | módulo 1 (L4251) | módulo 2 | función/objeto |
-| `hideParentLoadingOverlay` | módulo 1 (L2940) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L5087) | clásico 7, clásico 9, módulo 2 | estado |
-| `idPuntoDe` | módulo 1 (L2993) | módulo 2 | función/objeto |
-| `limpiarDatosAventura` | módulo 1 (L3019) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L3976) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4782) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7928) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7855) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7665) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7708) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4347) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5177) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5204) | módulo 2 | función/objeto |
-| `reproducirVideoConBuffer` | módulo 1 (L3032) | clásico 10 | función/objeto |
-| `retryUntilAvailable` | módulo 1 (L2971) | módulo 2 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L6238) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L6166) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L6096) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6315) | módulo 2 | función/objeto |
-| `showGpsSignalOverlay` | módulo 1 (L6532) | módulo 2 | función/objeto |
-| `showParentLoadingOverlay` | módulo 1 (L2928) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L3975) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L4117) | clásico 10, módulo 2 | función/objeto |
-| `updateLoadingStatus` | módulo 1 (L2956) | módulo 2 | función/objeto |
-| `volverAPedir` | módulo 1 (L3015) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12987) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9446) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12007) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10609) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12969) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12081) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11070) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11715) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12186) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9385) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10493) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10628) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10555) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10517) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8710) | módulo 1 | función/objeto |
-| `AVENTURA_PARADAS` | módulo 2 (L8832) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8854) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11932) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9256) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L13003) | módulo 2 | función/objeto |
+| `handleIframeLoad` | clásico 8 (L335) | clásico 11 | función/objeto |
+| `actualizarVisibilidadSelectorMapa` | clásico 9 (L1489) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
+| `cerrarChatSoporte` | clásico 9 (L1604) | módulo 1, módulo 2 | función/objeto |
+| `construirEstadoChat` | clásico 9 (L1607) | módulo 1 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3795) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5077) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L3968) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5561) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3779) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3778) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3762) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3780) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3660) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4887) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4873) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4844) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6786) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L8155) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L8381) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8281) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L4066) | módulo 2, módulo 5 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3853) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L8250) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L8465) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8357) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8256) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8473) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8125) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7653) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5893) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5913) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6456) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L3911) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L5014) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L7439) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7438) | módulo 2 | función/objeto |
+| `claveDe` | módulo 1 (L2922) | módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L3984) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L3905) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L3906) | módulo 2 | función/objeto |
+| `escaparHTML` | módulo 1 (L2942) | clásico 10, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L4071) | clásico 9, módulo 2 | función/objeto |
+| `filaPorPunto` | módulo 1 (L2923) | módulo 2 | función/objeto |
+| `getEstadoSafe` | módulo 1 (L4179) | módulo 2 | función/objeto |
+| `hideParentLoadingOverlay` | módulo 1 (L2868) | módulo 2 | función/objeto |
+| `idiomaSeleccionado` | módulo 1 (L5015) | clásico 7, clásico 9, módulo 2 | estado |
+| `idPuntoDe` | módulo 1 (L2921) | módulo 2 | función/objeto |
+| `limpiarDatosAventura` | módulo 1 (L2947) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L3904) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4710) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7856) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7783) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7593) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7636) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4275) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L5105) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L5132) | módulo 2 | función/objeto |
+| `reproducirVideoConBuffer` | módulo 1 (L2960) | clásico 10 | función/objeto |
+| `retryUntilAvailable` | módulo 1 (L2899) | módulo 2 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L6166) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L6094) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L6024) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L6243) | módulo 2 | función/objeto |
+| `showGpsSignalOverlay` | módulo 1 (L6460) | módulo 2 | función/objeto |
+| `showParentLoadingOverlay` | módulo 1 (L2856) | módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L3903) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L4045) | clásico 10, módulo 2 | función/objeto |
+| `updateLoadingStatus` | módulo 1 (L2884) | módulo 2 | función/objeto |
+| `volverAPedir` | módulo 1 (L2943) | clásico 10 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12884) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9374) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11935) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10537) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12866) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12009) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10998) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11643) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12114) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9313) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10421) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10556) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10483) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10445) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8638) | módulo 1 | función/objeto |
+| `AVENTURA_PARADAS` | módulo 2 (L8760) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8782) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11860) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9184) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12900) | módulo 2 | función/objeto |
 
 </details>
 
@@ -14697,10 +14689,10 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 
 ### 37.3 Mensajes (`TIPOS_MENSAJE`) — emisor(es) → receptor(es)
 
-Generado con `node tools/verificar-mensajeria.js --todos`. 84 tipos de mensaje. La herramienta lee el código con un parser (acorn) y resuelve cada tipo por su valor —alias de import (`TIPOS_MENSAJE_S1`), `globalThis.TIPOS_MENSAJE?.X?.Y`, constantes locales con ámbito de bloque, literales—; cuenta como emisor un objeto con `tipo` que se pasa a un envío o que lleva `destino`/`datos`, y como receptor una llamada a `registrarControlador`, `registrarControladorSeguro`, `registrarSiNoExiste` o al `registrar` local de `js/app.js`. `*(ninguno detectado)*` significa que ningún fichero cumple esa condición. El único caso de esta tabla es `NAVEGACION.GPS.DESACTIVAR`: nada en el proyecto lo emite ni lo escucha — el propio código (`codigo-padre.html`, junto a `_regCtrl_GPS`) lo deja dicho y conserva la constante a propósito, por si algún día un hijo necesita pedir la desactivación de verdad. `js/mensajeria.js` aparece como emisor o receptor de los tipos que el propio bus construye o atiende sin handler registrado: el acuse `SISTEMA.CONFIRMACION`, el «preparado» del apretón de manos (`SISTEMA.HIJO_PREPARADO`, que cada hijo dice con `anunciarPreparado`), el latido y su respuesta (`contestarLatido`), la lista de lo que falta (`SISTEMA.LO_QUE_FALTA` y `SISTEMA.VOLVER_A_PEDIR`) y el reenvío de `SISTEMA.ERROR`. Sin `--todos`, la herramienta imprime además los envíos con destino literal que caen en un frame sin handler de ese tipo, los handlers que ninguna emisión alcanza y el residuo (lo que parece emisor o receptor y no resuelve a un tipo).
+Generado con `node tools/verificar-mensajeria.js --todos`. 83 tipos de mensaje. La herramienta lee el código con un parser (acorn) y resuelve cada tipo por su valor —alias de import (`TIPOS_MENSAJE_S1`), `globalThis.TIPOS_MENSAJE?.X?.Y`, constantes locales con ámbito de bloque, literales—; cuenta como emisor un objeto con `tipo` que se pasa a un envío o que lleva `destino`/`datos`, y como receptor una llamada a `registrarControlador`, `registrarControladorSeguro`, `registrarSiNoExiste` o al `registrar` local de `js/app.js`. `*(ninguno detectado)*` significa que ningún fichero cumple esa condición. El único caso de esta tabla es `NAVEGACION.GPS.DESACTIVAR`: nada en el proyecto lo emite ni lo escucha — el propio código (`codigo-padre.html`, junto a `_regCtrl_GPS`) lo deja dicho y conserva la constante a propósito, por si algún día un hijo necesita pedir la desactivación de verdad. `js/mensajeria.js` aparece como emisor o receptor de los tipos que el propio bus construye o atiende sin handler registrado: el acuse `SISTEMA.CONFIRMACION`, el «preparado» del apretón de manos (`SISTEMA.HIJO_PREPARADO`, que cada hijo dice con `anunciarPreparado`), el latido y su respuesta (`contestarLatido`), la lista de lo que falta (`SISTEMA.LO_QUE_FALTA` y `SISTEMA.VOLVER_A_PEDIR`) y el reenvío de `SISTEMA.ERROR`. Sin `--todos`, la herramienta imprime además los envíos con destino literal que caen en un frame sin handler de ese tipo, los handlers que ninguna emisión alcanza y el residuo (lo que parece emisor o receptor y no resuelve a un tipo).
 
 <details>
-<summary>Tabla completa (84 filas) — clic para desplegar</summary>
+<summary>Tabla completa (83 filas) — clic para desplegar</summary>
 
 | Tipo | Emisor(es) | Receptor(es) |
 |---|---|---|
@@ -14787,7 +14779,6 @@ Generado con `node tools/verificar-mensajeria.js --todos`. 84 tipos de mensaje. 
 | `UI.CERRAR_CAPA` | codigo-padre.html | js/capa-con-atras.js |
 | `UI.CLOSE_MENUS` | extrainfo-hijo1.html | codigo-padre.html |
 | `UI.NAVEGACION_EXTERNA` | extrainfo-hijo1.html | codigo-padre.html |
-| `VV:PARADAS:READY` | boton-casa-hijo5.html | codigo-padre.html |
 
 </details>
 

@@ -34,7 +34,7 @@
 
 const { test, expect } = require('@playwright/test');
 const path = require('path');
-const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, cargarHijosDelPadre, abrirHijoEnMarco, recibidosPorElMarco, enviarAlHijo } = require('./helpers/boot');
+const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, cargarHijosDelPadre, abrirHijoEnMarco, enviarAlHijo } = require('./helpers/boot');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 
@@ -178,9 +178,8 @@ test.describe('CC — El cambio de parada lleva su número de punto en idPunto',
       },
     });
     await expect
-      .poll(() => recibidosPorElMarco(page).then((r) => r.find((m) => m.tipo === 'VV:PARADAS:READY')?.datos?.count), { timeout: 10_000 })
-      .toBe(2);
-    expect(await hijo.evaluate(() => [...document.querySelectorAll('.parada-tramo-btn')].map((b) => b.dataset.idPunto))).toEqual(['Av1-P-1', 'Av1-P-2']);
-    expect(errores.some((t) => t.includes('no puede pintar')), `lo dice en la consola: ${errores.join(' | ').slice(0, 300)}`).toBe(true);
+      .poll(() => hijo.evaluate(() => [...document.querySelectorAll('.parada-tramo-btn')].map((b) => b.dataset.idPunto)), { timeout: 10_000, message: 'las dos filas que se pueden pintar, y solo ellas' })
+      .toEqual(['Av1-P-1', 'Av1-P-2']);
+    await expect.poll(() => errores.some((t) => t.includes('no puede pintar')), { timeout: 5_000, message: 'lo dice en la consola' }).toBe(true);
   });
 });
