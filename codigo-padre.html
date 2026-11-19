@@ -1728,7 +1728,6 @@
                 `;
             document.body.appendChild(overlay);
             overlay.querySelector('.btn-cerrar-overlay')?.addEventListener('click', cerrarImagenOverlay);
-            _galeriaProtegerBoton(overlay);
             overlay.classList.add('visible');
             globalThis.actualizarVisibilidadSelectorMapa();
         }
@@ -1760,7 +1759,6 @@
             `;
             document.body.appendChild(overlay);
             overlay.querySelector('.btn-cerrar-overlay')?.addEventListener('click', cerrarImagenOverlay);
-            _galeriaProtegerBoton(overlay);
             overlay.classList.add('visible');
             globalThis.actualizarVisibilidadSelectorMapa();
             _galeriaRenderizar();
@@ -1855,14 +1853,6 @@
                 el.remove();
             });
             return div.innerHTML;
-        }
-
-        function _galeriaProtegerBoton(overlay) {
-            const btn = overlay.querySelector('.btn-cerrar-overlay');
-            if (btn) {
-                btn.addEventListener('touchstart', (e) => { e.stopPropagation(); }, { passive: true });
-                btn.addEventListener('pointerdown', (e) => { e.stopPropagation(); });
-            }
         }
 
         function _galeriaNavegar(delta) {
@@ -2086,8 +2076,6 @@
         // ============================================================
         // SISTEMA DE OVERLAY PARA VIDEOS (90% + CONTROLES + BOTÓN X)
         // ============================================================
-        function _stopPropEvent(e) { e.stopPropagation(); }
-
         function _mostrarVideoSinUrl(mensajeError) {
             let overlay = document.getElementById('video-overlay');
             if (overlay) { overlay.remove(); overlay = null; }
@@ -2105,8 +2093,6 @@
             const btn = overlay.querySelector('.btn-cerrar-overlay');
             if (btn) {
                 btn.addEventListener('click', cerrarVideoOverlay);
-                btn.addEventListener('touchstart', _stopPropEvent, { passive: true });
-                btn.addEventListener('pointerdown', _stopPropEvent);
             }
             overlay.classList.add('visible');
             globalThis.actualizarVisibilidadSelectorMapa();
@@ -2128,8 +2114,6 @@
             const vbtn = overlay.querySelector('.btn-cerrar-overlay');
             if (vbtn) {
                 vbtn.addEventListener('click', cerrarVideoOverlay);
-                vbtn.addEventListener('touchstart', _stopPropEvent, { passive: true });
-                vbtn.addEventListener('pointerdown', _stopPropEvent);
             }
             return overlay;
         }
@@ -2311,8 +2295,6 @@
                 const ibtn = overlay.querySelector('.btn-cerrar-overlay');
                 if (ibtn) {
                     ibtn.addEventListener('click', cerrarIframeOverlay);
-                    ibtn.addEventListener('touchstart', (e) => { e.stopPropagation(); }, { passive: true });
-                    ibtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); });
                 }
             }
 
