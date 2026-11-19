@@ -333,10 +333,11 @@ test.describe('RC-7 — Un hijo se muestra al estar listo, también si lo recupe
     // Como en la app, los hijos se cargan con el idioma ya elegido (P2 va antes que P15).
     await elegirIdioma(page);
     await page.evaluate(() => localStorage.setItem('vvtest:sin-apreton', '1'));
-    // hijo5 ya a la vista, como lo deja la interfaz de la reanudación en desarrollo: el cargador ni lo oculta al cargarlo ni lo
+    // hijo5 ya a la vista y con el modo desarrollo encendido (hijo5 solo se carga con él), como en la reanudación de desarrollo: el cargador ni lo oculta al cargarlo ni lo
     // muestra al darlo por listo.
     await page.evaluate(() => {
       const h5 = document.getElementById('hijo5');
+      globalThis._devModeActivo = true;
       h5.style.display = 'block';
       h5.style.visibility = 'visible';
       globalThis.__carga = { terminada: false };

@@ -1128,8 +1128,10 @@
     let INDICE_AVENTURAS_DATOS = null;
     let aventuraIniciando = false; // eslint-disable-line no-unused-vars -- lo usa el <script type="module" de abajo, que lo declara en su /* global */
     let timerMensajeCarga = null;
-    // _devCasaMode se comparte entre script clásico y módulo via globalThis
-    globalThis._devCasaMode = globalThis._devCasaMode || false;
+    // La marca del modo desarrollo en la selección, copia de la del padre (§24): se salta P12-P14 y tolera el permiso del GPS
+    // denegado. Lo apunta la puerta del logo de P1 cuando el padre confirma que lo ha encendido; lo comparten el script
+    // clásico y el módulo por globalThis.
+    globalThis._devModeActivo = globalThis._devModeActivo || false;
     let timerProgresoCarga = null;
     // La foto de fondo de cada tarjeta de aventura (P7, P9 y P13). La enseña la demo, antes del código: por eso pide su
     // copia de la carpeta pública (el original, en imagenes/imagenes-aventuras/, es del backend; guía, §22.0 n.º 29).
@@ -1454,7 +1456,7 @@
 
     async function mostrar(id) {
       // Dev mode: saltar P12, P13 y P14, ir directamente a P15
-      if (globalThis._devCasaMode && (id === 12 || id === 13 || id === 14)) {
+      if (globalThis._devModeActivo && (id === 12 || id === 13 || id === 14)) {
         id = 15;
       }
       // La confirmación tras el pago (P13) solo se enseña con el pago hecho para la categoría de la aventura
@@ -1928,7 +1930,7 @@
         if (perm) permState = perm.state;
       } catch (_) { /* la consulta no contestó — watchPosition manejará el prompt */ }
 
-      if (permState === 'denied' && !globalThis._devCasaMode) {
+      if (permState === 'denied' && !globalThis._devModeActivo) {
         if (errorDiv) errorDiv.style.display = 'block';
         return;
       }
@@ -3243,17 +3245,23 @@
         _setupLogoDevGesture();
     }
 
-    // La ventana del código es la común (pedirCodigoDev, js/utils.js; §24), la misma del padre.
+    // La ventana del código es la común (pedirCodigoDev, js/utils.js; §24), la misma del padre. Con el código bueno, la
+    // selección se lo dice al padre, que enciende el modo desarrollo, y apunta el suyo cuando el padre lo confirma: el modo
+    // es del padre, como el modo de la aventura, y la selección lo copia para saltarse P12-P14.
     function _mostrarModalDevP1() {
         pedirCodigoDev({
             titulo: '🔧 Modo desarrollador', prefijoId: '_devp1', zIndex: 9999999, fondo: 0.85, registro: '[DEV]',
-            alAcertar: () => {
-                globalThis._devCasaMode = true;
+            alAcertar: async () => {
+                try {
+                    const encendido = await enviarMensajeConConfirmacion({ tipo: TIPOS_MENSAJE.SELECCION.CODIGO_DEV_VALIDADO, destino: 'padre' });
+                    if (encendido !== true) throw new Error(`el padre contesta ${JSON.stringify(encendido)}`);
+                } catch (e) {
+                    (globalThis.logger || console).error('[DEV] El padre no ha encendido el modo desarrollo; la selección sigue sin él:', e?.message || e);
+                    return;
+                }
+                globalThis._devModeActivo = true;
                 const badge = document.getElementById('_dev-badge');
                 if (badge) badge.style.display = 'block';
-                // Por el bus, como todo: el padre lo atiende con su handler registrado, que solo acepta lo que llega de
-                // un frame registrado (con una escucha suelta bastaría mandarlo desde cualquier frame del dominio).
-                void enviarMensaje({ tipo: TIPOS_MENSAJE.SELECCION.DEV_MODE_TOGGLE, destino: 'padre' });
                 (globalThis.logger || console).warn('[DEV] Modo dev activado en P1 — se saltarán P12, P13 y P14');
             },
         });

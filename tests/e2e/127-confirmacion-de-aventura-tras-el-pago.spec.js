@@ -307,7 +307,7 @@ test.describe('CP — la normativa y lo que carga', () => {
   test('CP-10. En modo DEV la P12, la P13 y la P14 llevan a la normativa', async ({ page }) => {
     test.setTimeout(90_000);
     const f = seleccion(page);
-    await f.evaluate(() => { globalThis._devCasaMode = true; });
+    await f.evaluate(() => { globalThis._devModeActivo = true; });
     for (const pedida of [12, 13, 14]) {
       await f.evaluate((id) => mostrar(id), pedida);
       expect(await aLaVista(f), `pedir la P${pedida} en modo DEV enseña la normativa`).toEqual(['pantalla15']);

@@ -374,7 +374,8 @@ let _cargasDeHijos = 0;
 
 /**
  * Carga los hijos del padre y espera a que TODOS hayan completado el apretón de manos (`HIJO_LISTO`): los de `cargarRestoDeiframes()` (hijo1-opciones,
- * hijo2, hijo3, hijo4 y el asistente) y, con `{ casa: true }`, también hijo5 por `cargarHijoCasa()`; con `{ resto: false, casa: true }`, solo hijo5.
+ * hijo2, hijo3, hijo4 y el asistente) y, con `{ casa: true }`, también hijo5 por `cargarHijoCasa()`, con el modo desarrollo encendido (hijo5 solo se
+ * carga con él, §24); con `{ resto: false, casa: true }`, solo hijo5.
  *
  * Es la única forma de cargarlos en un spec. No es un `page.evaluate` que espere la carga: ese `evaluate` es una petición de protocolo
  * (`awaitPromise`) pendiente todo el rato en que los iframes navegan, y si Playwright invalida en ese rato su contexto principal de la página
@@ -409,7 +410,10 @@ async function cargarHijosDelPadre(page, { resto = true, casa = false, timeout =
           eleccion.then(() => {
             const promesas = [];
             if (conResto) promesas.push(globalThis.cargarRestoDeiframes());
-            if (conCasa) promesas.push(globalThis.cargarHijoCasa());
+            if (conCasa) {
+              globalThis._devModeActivo = true;
+              promesas.push(globalThis.cargarHijoCasa());
+            }
             return Promise.all(promesas);
           }).then(
             () => { estado.terminada = true; },

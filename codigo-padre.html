@@ -753,7 +753,7 @@
             height: 22vh;
             width: 99vw;
             z-index: 1000000 !important;
-            /* display y visibility se controlan via JS en _mostrarUIActivada() */
+            /* display y visibility los decide JS, en un solo sitio: _aplicarVisibilidadHijo5() */
             pointer-events: auto;
             background: transparent;
             border: none;
@@ -4130,12 +4130,11 @@
         // asi que su guarda `typeof ... === 'function'` era siempre falsa desde alli, y el
         // `if` convertia el fallo en silencio. Se elimino.
 
-        // DEV MODE TOGGLE — Ctrl+Alt+clic o 5 toques en logo P1 del selector.
-        // Activa/desactiva globalThis._devModeActivo. La visibilidad de hijo5
-        // la gestiona exclusivamente display:none/block (z-index CSS !important no se puede
-        // sobreescribir desde JS sin !important en el atributo style).
-        // El modo dev arranca apagado. Lo enciende `_hdl_SELECCION_DEV_MODE_TOGGLE`, en
-        // Script 2 (ver §24 de la guia).
+        // El modo desarrollo (§24) arranca apagado. Lo encienden sus tres puertas: el código acertado en el logo de P1
+        // (_hdl_SELECCION_CODIGO_DEV_VALIDADO, Script 2), el del temporizador de hijo1 (Factor 2, _hdl_CONTROL_DEV_CINCO_TOQUES,
+        // Script 2) y la reanudación de una sesión de desarrollo (_activarModoRest, del campo `dev`). Nada lo apaga mientras
+        // dura la página. De él dependen que se cargue hijo5 (cargarHijoCasa) y que se vea (_aplicarVisibilidadHijo5), los
+        // siete toques del panel de registros y que el reloj de compra no corra.
         globalThis._devModeActivo = globalThis._devModeActivo || false;
 
         // ============================================================
@@ -4970,8 +4969,8 @@
         function _mostrarInterfazReanudacion() {
             const iframeSeleccion = document.getElementById('seleccion');
             if (iframeSeleccion) iframeSeleccion.style.display = 'none';
-            for (const id of ['hijo2', 'hijo3', 'hijo1-opciones', 'hijo5', 'btn-chat-soporte']) {
-                if (id === 'hijo5' && !globalThis._devModeActivo) continue;
+            // hijo5 no va aquí: lo enseña el cambio de modo de la reanudación (_aplicarVisibilidadHijo5).
+            for (const id of ['hijo2', 'hijo3', 'hijo1-opciones', 'btn-chat-soporte']) {
                 const el = document.getElementById(id);
                 if (el) { el.style.display = 'block'; el.style.visibility = 'visible'; }
             }
@@ -5027,43 +5026,18 @@
         }
         async function _activarModoRest(logPrefix, datosGuardados) {
             try {
-                // El modo persistido (datosGuardados.modo) es la fuente de verdad — no
-                // globalThis._devModeActivo, que es una variable solo en memoria y se pierde
-                // en cualquier recarga de página. Sin esto, reanudar una aventura guardada en
-                // CASA volvía siempre a AVENTURA (y hijo5 se quedaba oculto) porque el flag ya
-                // estaba perdido para cuando se llega aquí. modo:'casa' solo puede haberse
-                // persistido con dev mode activo (única vía de entrada a CASA, ver el
-                // _modoInicio del flujo de activación normal) — así que restaurarlo aquí
-                // también reactiva _devModeActivo, del que depende la visibilidad de hijo5
-                // más abajo. Con un valor ausente o corrupto, se cae de vuelta al flag actual.
+                // El modo de la sesión sale de lo guardado (datosGuardados.modo, en vv_aventura_iniciada), que es la fuente de
+                // verdad: globalThis._devModeActivo vive en memoria y arranca apagado con cada página. Con un valor ausente o
+                // que no es CASA ni AVENTURA, se cae al del flag.
                 const _modoRest = (datosGuardados?.modo === MODOS.CASA || datosGuardados?.modo === MODOS.AVENTURA)
                     ? datosGuardados.modo
                     : (globalThis._devModeActivo ? MODOS.CASA : MODOS.AVENTURA);
 
-                // El modo dev se persiste APARTE del modo (campo `dev` de vv_aventura_iniciada)
-                // y se restaura antes de disparar nada: de él dependen la visibilidad de hijo5,
-                // que _transicionarAModoCasa() no confunda una vuelta a CASA con un abandono
-                // real, y que el reloj de compra no corra en desarrollo. Antes se deducía de
-                // `modo === CASA`, lo que hacía imposible representar una sesión dev guardada
-                // en AVENTURA: al reabrirla se restauraba como sesión de producción, con hijo5
-                // oculto y el temporizador de compra corriendo. El `else if` cubre los payloads
-                // guardados antes de que este campo existiera.
-                if (typeof datosGuardados?.dev === 'boolean') {
-                    globalThis._devModeActivo = datosGuardados.dev;
-                } else if (_modoRest === MODOS.CASA) {
-                    globalThis._devModeActivo = true;
-                }
-
-                // hijo5 se resuelve aquí, no en el handler: su visibilidad depende del modo
-                // DEV, no del modo de la app. Herramienta de desarrollo, nunca en la PWA real.
-                const hijo5El = document.getElementById('hijo5');
-                if (hijo5El) {
-                    if (globalThis._devModeActivo) {
-                        hijo5El.style.display = 'block'; hijo5El.style.visibility = 'visible';
-                    } else {
-                        hijo5El.style.display = 'none';
-                    }
-                }
+                // El modo dev se guarda aparte del modo (el campo `dev` de vv_aventura_iniciada: existen dev/CASA, dev/AVENTURA y
+                // prod/AVENTURA) y se repone antes de disparar nada: de él dependen que se vea hijo5 (_aplicarVisibilidadHijo5, en
+                // el cambio de modo), que se cargue al final de la reanudación (cargarHijoCasa), que _transicionarAModoCasa() no
+                // confunda una vuelta a CASA con un abandono real y que el reloj de compra no corra en desarrollo.
+                if (typeof datosGuardados?.dev === 'boolean') globalThis._devModeActivo = datosGuardados.dev;
 
                 // UN SOLO CAMINO. La reanudación pasa por el mismo _hdl_SISTEMA_CAMBIO_MODO que
                 // cualquier otro cambio de modo, en vez de reimplementar la mitad de sus efectos.
@@ -5131,10 +5105,10 @@
                 // La restauración de sesión nunca pasa por P15. Los otros dos sitios que cargan los hijos son
                 // _hdl_SELECCION_P15_MOSTRADA y la ruta de respaldo de _hdl_SELECCION_AVENTURA_ACTIVADA (los iframes
                 // hijo contienen lógica de pago y no se cargan antes). Sin esto, ningún iframe tiene src asignado
-                // aquí y nadie les diría que carguen. Los cargadores no terminan hasta que cada
+                // aquí y nadie les diría que carguen. El cargador no termina hasta que cada
                 // hijo completa el apretón de manos (sin plazo: lo recupera el supervisor del
-                // bus), así que al seguir los seis están listos.
-                await Promise.all([cargarRestoDeiframes(), cargarHijoCasa()]);
+                // bus), así que al seguir los cinco están listos. hijo5 se carga al final.
+                await cargarRestoDeiframes();
                 await _distribuirDatosRest(logPrefix, datosGuardados);
                 // _activarModoRest() antes que _restaurarProgresoRest(): esta última dispara
                 // el NAVEGACION.CAMBIO_PARADA real del elemento restaurado (_restoreBroadcast
@@ -5162,6 +5136,10 @@
                     estado.paradaRealCongelada = idPuntoDe(estado.elementoActual);
                     (globalThis.logger || console).debug(`${logPrefix} paradaRealCongelada inicializada desde restauración CASA: ${estado.paradaRealCongelada}`);
                 }
+                // hijo5, al final: _activarModoRest ha repuesto el modo dev de la sesión, con el que cargarHijoCasa decide si
+                // cargarlo, y al conectarse recibe el modo, su lista y la parada restaurada. No se espera: no es un hijo
+                // crítico, y la reanudación no depende de él.
+                cargarHijoCasa().catch((e) => (globalThis.logger || console).error(`${logPrefix} hijo5 no se ha podido cargar:`, e?.message || e));
             } catch (err) {
                 (globalThis.logger || console).error(`${logPrefix} Error restaurando aventura:`, err);
             }
@@ -6790,6 +6768,17 @@
             }
         }
 
+        // Si se ve hijo5 lo decide este sitio, y solo este: con el modo desarrollo encendido y en CASA (§24). Lo llama el
+        // cambio de modo, por el que pasan la activación, la reanudación, el temporizador de hijo1 y el botón 🛰️ de hijo5: al
+        // empezar, con el modo pedido, y al terminar, con el que queda.
+        function _aplicarVisibilidadHijo5(modo) {
+            const el = document.getElementById('hijo5');
+            if (!el) return;
+            const ver = globalThis._devModeActivo === true && modo === MODOS.CASA;
+            el.style.display = ver ? 'block' : 'none';
+            el.style.visibility = ver ? 'visible' : 'hidden';
+        }
+
         async function _hdl_SISTEMA_CAMBIO_MODO(mensaje) {
             const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[CAMBIO_MODO]`;
             // Guard de secuencia completa — único guard de cambio de modo de toda la app
@@ -6874,31 +6863,11 @@
                     globalThis._vaciarRetoActual();
                 }
 
-                // Ocultar hijo5 inmediatamente al cambiar a AVENTURA, sin esperar el await
-                // de manejarCambioModo (puede tardar hasta 15s si algún hijo no responde).
-                // No tocar globalThis._devModeActivo aquí: por diseño (§24.0 GUIA-COMPLETA)
-                // solo se reinicia al recargar la página, nunca por un cambio de modo en
-                // curso -- poner aquí _devModeActivo=false rompía justo eso cada vez que el
-                // desarrollador entraba en AVENTURA desde CASA (el camino normal, vía el
-                // botón 🛰️ de hijo5), porque _transicionarAModoCasa() (más abajo, rama CASA
-                // de esta misma función) usa ese flag para decidir si la vuelta a CASA es un
-                // bootstrap de desarrollo (no borrar nada) o un abandono real (borrar
-                // vv_aventura_iniciada/vv_progreso/vv_paradas_completadas) -- con el flag ya
-                // en false por este reset, CADA vuelta a CASA vía el botón (no solo Factor 2)
-                // se trataba como abandono real y borraba la sesión guardada en localStorage
-                // en mitad de una sesión de desarrollo normal.
-                if (modo === MODOS.AVENTURA) {
-                    const hijo5El = document.getElementById('hijo5');
-                    if (hijo5El) hijo5El.style.display = 'none';
-                } else if (modo === MODOS.CASA && globalThis._devModeActivo) {
-                    // Simétrico al ocultado de arriba — sin esto, volver a CASA en caliente
-                    // con el propio botón 🛰️ de hijo5 (el camino normal) dejaba hijo5 oculto
-                    // para siempre, aunque el modo sí cambiara correctamente por dentro. Solo
-                    // si _devModeActivo: hijo5 es herramienta de desarrollo, nunca aparece en
-                    // la PWA real (ver CLAUDE.md / project_hijo5_devonly).
-                    const hijo5El = document.getElementById('hijo5');
-                    if (hijo5El) { hijo5El.style.display = 'block'; hijo5El.style.visibility = 'visible'; }
-                }
+                // hijo5, con el modo pedido: en AVENTURA se oculta sin esperar a manejarCambioModo (puede tardar hasta 15 s si
+                // algún hijo no responde); al terminar se ajusta al modo que queda. Este manejador no toca
+                // globalThis._devModeActivo: la vuelta a CASA de un desarrollador no es un abandono (_transicionarAModoCasa mira
+                // ese flag antes de borrar la sesión guardada).
+                _aplicarVisibilidadHijo5(modo);
 
                 // Actualizar estado del mapa (estadoMapa.modo, limpiarPorEstado, reset vista).
                 // manejarCambioModoMapa no se registra como handler CAMBIO_MODO (ganaría la
@@ -6921,6 +6890,7 @@
                 }
 
                 const resultado = await manejarCambioModo(estado, mensaje);
+                _aplicarVisibilidadHijo5(estado.modo?.actual);
                 if (resultado.exito) {
                     (globalThis.logger || console).success(`${logPrefix} Cambio de modo exitoso: ${resultado.modoActual}`);
                     // El aviso de lo que no llega no sale en CASA: con el modo nuevo se vuelve a mirar.
@@ -7499,12 +7469,17 @@ await _comprobarReanudacionAventura(logPrefix);
             }
         })();
 
-        /**
-         * Carga el iframe hijo5 después de seleccionar aventura
-         * Se ejecuta solo cuando el usuario ha completado la selección
-         */
+        // hijo5, la herramienta del modo desarrollo (§24): se carga solo con el modo desarrollo encendido, y lo decide este
+        // sitio. Lo llaman P15 (con los demás hijos: el logo de P1 ya ha encendido el modo), la ruta de respaldo de la
+        // activación, el final de la reanudación (con el modo dev de la sesión) y el temporizador de hijo1 (Factor 2), que
+        // lo enciende en mitad de una aventura. En la aventura de un usuario hijo5 no se carga: el bus no lo registra, no lo
+        // supervisa y nadie le manda nada.
         async function cargarHijoCasa() {
-            (globalThis.logger || console).info(`${CONFIG_PADRE.LOG_PREFIX}[CARGAR_HIJO_CASA] 🚀 Cargando hijo5 después de selección de aventura...`);
+            if (globalThis._devModeActivo !== true) {
+                (globalThis.logger || console).debug(`${CONFIG_PADRE.LOG_PREFIX}[CARGAR_HIJO_CASA] Sin el modo desarrollo, hijo5 no se carga`);
+                return;
+            }
+            (globalThis.logger || console).info(`${CONFIG_PADRE.LOG_PREFIX}[CARGAR_HIJO_CASA] 🚀 Cargando hijo5 (modo desarrollo)...`);
             await cargarHijo({ id: 'hijo5', src: 'boton-casa-hijo5.html' }, { visibilidad: 'no-tocar' });
         }
 
@@ -11525,9 +11500,9 @@ await _comprobarReanudacionAventura(logPrefix);
         function _mostrarUIActivada(logPrefix) {
             const iframeSeleccion = document.getElementById('seleccion');
             if (iframeSeleccion) iframeSeleccion.style.display = 'none';
-            const iframesToShow = ['hijo2', 'hijo3', 'hijo1-opciones', 'hijo5', 'btn-chat-soporte'];
+            // hijo5 no va aquí: lo enseña el cambio de modo de la activación (_aplicarVisibilidadHijo5).
+            const iframesToShow = ['hijo2', 'hijo3', 'hijo1-opciones', 'btn-chat-soporte'];
             for (const iframeId of iframesToShow) {
-                if (iframeId === 'hijo5' && !globalThis._devModeActivo) continue;
                 const iframe = document.getElementById(iframeId);
                 if (iframe) { iframe.style.display = 'block'; iframe.style.visibility = 'visible'; }
             }
@@ -11763,9 +11738,12 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                 titulo: '🔧 Modo desarrollador', prefijoId: '_dev-code', zIndex: 9999999, registro: '[DEV_MODE]',
                 alAcertar: async () => {
                     globalThis._devModeActivo = true;
+                    // hijo5, si aún no tiene su página (la aventura empezó en modo usuario): al conectarse recibe el modo, su
+                    // lista y la parada actual, como cualquier hijo. No se espera: el paso a CASA no depende de él.
+                    if (!document.getElementById('hijo5')?.getAttribute('src')) {
+                        globalThis.cargarHijoCasa().catch((e) => (globalThis.logger || console).error('[DEV_MODE] hijo5 no se ha podido cargar:', e?.message || e));
+                    }
                     await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO, datos: { modo: MODOS_S2.CASA } });
-                    const hijo5El = document.getElementById('hijo5');
-                    if (hijo5El) { hijo5El.style.display = 'block'; hijo5El.style.visibility = 'visible'; }
                     (globalThis.logger || console).warn('[DEV_MODE] 🟢 CASA activado desde Factor 2 (timer hijo1)');
                 },
             });
@@ -12390,13 +12368,11 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         }
 
         /**
-         * Enciende el modo de desarrollo (ver §24 de la guía).
-         *
-         * Solo enciende: no hay ningún mensaje que lo apague, y `_hdl_SISTEMA_CAMBIO_MODO` no lo
-         * toca a propósito. Antes lo atendía una escucha suelta que aceptaba el aviso de
-         * CUALQUIER frame del dominio; ahora solo de un iframe que el padre haya registrado.
+         * El código de desarrollador acertado en el logo de P1 (la selección, §24): enciende el modo desarrollo y contesta
+         * `true`, y con esa respuesta la selección apunta el suyo. Solo enciende: nada lo apaga mientras dura la página, y
+         * `_hdl_SISTEMA_CAMBIO_MODO` no lo toca. Lo atiende el bus, que solo lo acepta de un iframe que el padre ha registrado.
          */
-        async function _hdl_SELECCION_DEV_MODE_TOGGLE(_mensaje) {
+        async function _hdl_SELECCION_CODIGO_DEV_VALIDADO(_mensaje) {
             globalThis._devModeActivo = true;
             (globalThis.logger || console).warn('[DEV_MODE] 🟢 ACTIVADO');
             return true;
@@ -12406,7 +12382,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             globalThis.registrarControladorSeguro(TIPOS_MENSAJE.MAPA_COMPLETO.SOLICITAR_DATOS, _hdl_MAPA_COMPLETO_SOLICITAR_DATOS, { permanente: true });
             globalThis.registrarControladorSeguro(TIPOS_MENSAJE.CHAT.CERRAR, _hdl_CHAT_CERRAR, { permanente: true });
             globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.SUPRIMIR_ROTACION, _hdl_NAVEGACION_SUPRIMIR_ROTACION, { permanente: true });
-            globalThis.registrarControladorSeguro(TIPOS_MENSAJE.SELECCION.DEV_MODE_TOGGLE, _hdl_SELECCION_DEV_MODE_TOGGLE, { permanente: true });
+            globalThis.registrarControladorSeguro(TIPOS_MENSAJE.SELECCION.CODIGO_DEV_VALIDADO, _hdl_SELECCION_CODIGO_DEV_VALIDADO, { permanente: true });
         }
 
         // Se guarda la promesa: el bloque que marca script2Listo, mas abajo, tiene que esperarla.

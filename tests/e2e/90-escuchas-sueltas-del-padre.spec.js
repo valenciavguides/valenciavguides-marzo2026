@@ -53,7 +53,7 @@ async function arrancarPadre(page) {
   // Los handlers de estos tres viven en Script 2: esperar a que estén puestos, o el mensaje
   // llegaría a un padre que todavía no escucha y el test mediría el arranque, no el código.
   await expect
-    .poll(() => page.evaluate(() => globalThis.mensajeria.tieneControlador('SELECCION.DEV_MODE_TOGGLE')), { timeout: 25_000 })
+    .poll(() => page.evaluate(() => globalThis.mensajeria.tieneControlador('SELECCION.CODIGO_DEV_VALIDADO')), { timeout: 25_000 })
     .toBe(true);
 }
 
@@ -104,7 +104,7 @@ test.describe('ES — los avisos que el padre atendía con una escucha suelta', 
 
     await page.evaluate(() => { globalThis._devModeActivo = false; });
 
-    await avisarDesdeSeleccion(seleccion, { tipo: 'SELECCION.DEV_MODE_TOGGLE', destino: 'padre' });
+    await avisarDesdeSeleccion(seleccion, { tipo: 'SELECCION.CODIGO_DEV_VALIDADO', destino: 'padre' });
     await expect.poll(() => page.evaluate(() => globalThis._devModeActivo === true), { timeout: 8_000 })
       .toBe(true);
   });
@@ -136,7 +136,7 @@ test.describe('ES — los avisos que el padre atendía con una escucha suelta', 
 
     // A pelo y sin remite, que es como llegaban antes: la escucha suelta los aceptaba.
     await page.evaluate(() => {
-      for (const tipo of ['SELECCION.DEV_MODE_TOGGLE', 'NAVEGACION.SUPRIMIR_ROTACION', 'CHAT.CERRAR']) {
+      for (const tipo of ['SELECCION.CODIGO_DEV_VALIDADO', 'NAVEGACION.SUPRIMIR_ROTACION', 'CHAT.CERRAR']) {
         globalThis.postMessage({ tipo, datos: { value: true } }, globalThis.location.origin);
       }
     });
