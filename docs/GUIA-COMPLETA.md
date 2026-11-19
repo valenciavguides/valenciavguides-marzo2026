@@ -14453,7 +14453,10 @@ ellos dejan) y deja la salida de cada uno y un resumen fuera del repositorio; su
 deja y qué no ven. Lo que listan son candidatos: cada uno se confirma con la comprobación de su clase (§36.0, regla 10 de `CLAUDE.md`).
 El lanzador pasa también los verificadores del repositorio que sirven de contraste o miden lo suyo: `verificar-mensajeria`,
 `verificar-frames`, `verificar-datos`, `verificar-totales`, `verificar-media`, `verificar-docs`, `verificar-citas`, `verificar-esperas`,
-`codigo-muerto` e `inventario-timers`.
+`codigo-muerto` e `inventario-timers`. Los tres que comparan con la guía lo de cada frame (`guia-handlers-por-frame`,
+`guia-fichas-mensaje`, `guia-payloads`) cuentan para un frame su página y lo que carga, de import en import (`cierreDeFrame`,
+`tools/lib/analisis-js.js`), sin el bus en los hijos, cuyo trabajo por cada uno se les cuenta aparte: lo que registra un módulo
+importado, como `js/capa-con-atras.js` en hijo1, hijo6 y el mapa completo, cuenta para el frame que lo carga.
 
 | Instrumento | Qué mide | Ejes |
 |---|---|---|

@@ -19,7 +19,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { ROOT, salida } = require('./lib.cjs');
+const { ROOT, salida, ficherosDelFrame } = require('./lib.cjs');
 
 for (const f of ['mensajes.json', 'payload.json']) if (!fs.existsSync(salida(f))) throw new Error(`falta ${f}: ejecuta antes extract-mensajes.cjs y extract-payload.cjs`);
 const M = JSON.parse(fs.readFileSync(salida('mensajes.json'), 'utf8'));
@@ -29,17 +29,20 @@ const validos = new Set(M.validos);
 const GUIA = process.env.AUDITORIA_GUIA ? path.resolve(process.env.AUDITORIA_GUIA) : path.join(ROOT, 'docs/GUIA-COMPLETA.md');
 const g = fs.readFileSync(GUIA, 'utf8').split(/\r?\n/);
 
-const COMPARTIDOS = ['js/utils.js'];
+// Los ficheros de cada frame no se escriben a mano: son la página y lo que carga, import a import (`ficherosDelFrame`, lib.cjs).
+// Lo que registra o envía un módulo importado (js/capa-con-atras.js en hijo1 y hijo6) cuenta así para el frame que lo carga.
+const residuoImports = [];
+const deFrame = (pagina, opciones) => { const r = ficherosDelFrame(pagina, opciones); residuoImports.push(...r.residuo); return r.ficheros; };
 const FRAMES = [
-  ['selección', /^### 7\.1 /, /^### 8\.4 /, ['En-busca-del-tesoro.html', ...COMPARTIDOS]],
-  ['hijo1', /^### 7\.2 /, /^### 8\.5 /, ['extrainfo-hijo1.html', 'js/capa-con-atras.js', ...COMPARTIDOS]],
-  ['hijo2', /^### 7\.3 /, /^### 8\.6 /, ['coordenadas-hijo2.html', ...COMPARTIDOS]],
-  ['hijo3', /^### 7\.4 /, /^### 8\.7 /, ['audio-hijo3.html', ...COMPARTIDOS]],
-  ['hijo4', /^### 7\.5 /, /^### 8\.8 /, ['retos-hijo4.html', ...COMPARTIDOS]],
-  ['hijo5', /^### 7\.6 /, /^### 8\.9 /, ['boton-casa-hijo5.html', ...COMPARTIDOS]],
-  ['hijo6', /^### 7\.7 /, /^### 8\.10 /, ['chat-hijo6.html', 'js/capa-con-atras.js', ...COMPARTIDOS]],
+  ['selección', /^### 7\.1 /, /^### 8\.4 /, deFrame('En-busca-del-tesoro.html')],
+  ['hijo1', /^### 7\.2 /, /^### 8\.5 /, deFrame('extrainfo-hijo1.html')],
+  ['hijo2', /^### 7\.3 /, /^### 8\.6 /, deFrame('coordenadas-hijo2.html')],
+  ['hijo3', /^### 7\.4 /, /^### 8\.7 /, deFrame('audio-hijo3.html')],
+  ['hijo4', /^### 7\.5 /, /^### 8\.8 /, deFrame('retos-hijo4.html')],
+  ['hijo5', /^### 7\.6 /, /^### 8\.9 /, deFrame('boton-casa-hijo5.html')],
+  ['hijo6', /^### 7\.7 /, /^### 8\.10 /, deFrame('chat-hijo6.html')],
 ];
-const FICHEROS_PADRE = ['codigo-padre.html', 'js/app.js', 'js/funciones-mapa.js', 'js/controladores-padre.js', 'js/mensajeria.js', 'js/state-manager.js', 'js/utils.js'];
+const FICHEROS_PADRE = deFrame('codigo-padre.html', { conBus: true });
 
 // Lo que el bus envía en nombre de cada frame: el «preparado» (lo que la página pasa a `anunciarPreparado`), el «listo» (el `datos`
 // de `enviarHijoListoConReintento`), los dos con el `timestamp` que pone el bus, y la respuesta al latido con su forma única
@@ -209,4 +212,5 @@ for (let i = i10; i < f10; i++) {
   const m = l.match(/^\| (Payload(?: [^|]*)?) \| (.*) \|$/);
   if (m) comprobar('[§10 ficha]', i + 1, tiposFicha, clavesDe(m[2]), (t) => P[t] || []);
 }
-console.log(`\nfilas comprobadas: ${filasMiradas}; con claves de la guía que ningún emisor manda: ${avisos}`);
+if (residuoImports.length) console.log(`\nimports que no se siguen (residuo): ${[...new Set(residuoImports)].join('; ')}`);
+console.log(`\nfilas comprobadas: ${filasMiradas}; con claves de la guía que ningún emisor manda: ${avisos}; imports que no se siguen: ${new Set(residuoImports).size}`);

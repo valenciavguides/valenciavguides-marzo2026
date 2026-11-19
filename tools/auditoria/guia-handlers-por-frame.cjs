@@ -20,7 +20,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { ROOT, salida } = require('./lib.cjs');
+const { ROOT, salida, ficherosDelFrame } = require('./lib.cjs');
 
 const rutaJson = salida('mensajes.json');
 if (!fs.existsSync(rutaJson)) throw new Error('falta mensajes.json: ejecuta antes extract-mensajes.cjs');
@@ -33,19 +33,22 @@ const guia = fs.readFileSync(GUIA, 'utf8').split(/\r?\n/);
 // el padre. Lo que el bus hace POR cada hijo que dice «preparado» (anunciarPreparado) se le atribuye a él: lo que envía (BUS_ENVIA_POR_EL_HIJO)
 // y lo que atiende sin handler (BUS_ATIENDE_POR_EL_HIJO). Sin esto, las filas que dicen bien que un hijo manda su «preparado» o
 // recibe el latido salían como sin respaldo (guía §36.27.8).
-const COMPARTIDOS_HIJOS = ['js/utils.js'];
+// Los ficheros de cada frame no se escriben a mano: son la página y lo que carga, import a import (`ficherosDelFrame`, lib.cjs).
+// Lo que registra o envía un módulo importado (js/capa-con-atras.js en hijo1 y hijo6) cuenta así para el frame que lo carga.
+const residuoImports = [];
+const deFrame = (pagina, opciones) => { const r = ficherosDelFrame(pagina, opciones); residuoImports.push(...r.residuo); return r.ficheros; };
 const BUS_ENVIA_POR_EL_HIJO = ['SISTEMA.HIJO_PREPARADO', 'SISTEMA.HIJO_LISTO', 'SISTEMA.HEARTBEAT_RESPONSE', 'SISTEMA.LO_QUE_FALTA'];
 const BUS_ATIENDE_POR_EL_HIJO = ['SISTEMA.HEARTBEAT', 'SISTEMA.VOLVER_A_PEDIR'];
 const TRANSVERSALES = new Set(['SISTEMA.ERROR', 'SISTEMA.NACK', 'SISTEMA.HEARTBEAT', 'SISTEMA.HEARTBEAT_RESPONSE', 'SISTEMA.CAMBIO_MODO_APLICADO', 'SISTEMA.CONFIRMACION', 'SISTEMA.LO_QUE_FALTA', 'SISTEMA.VOLVER_A_PEDIR']);
 const FRAMES = [
-  { clave: 'padre', s26: /^#### 26\.12\.1 /, salientes: /^#### 26\.12\.2 /, ficheros: ['codigo-padre.html', 'js/app.js', 'js/funciones-mapa.js', 'js/controladores-padre.js', 'js/mensajeria.js', 'js/state-manager.js', 'js/utils.js'] },
-  { clave: 'selección', s7: /^### 7\.1 /, s8: /^### 8\.4 /, s26: /^#### 26\.12\.3 /, ficheros: ['En-busca-del-tesoro.html', ...COMPARTIDOS_HIJOS] },
-  { clave: 'hijo1', s7: /^### 7\.2 /, s8: /^### 8\.5 /, s26: /^#### 26\.12\.4 /, ficheros: ['extrainfo-hijo1.html', 'js/capa-con-atras.js', ...COMPARTIDOS_HIJOS] },
-  { clave: 'hijo2', s7: /^### 7\.3 /, s8: /^### 8\.6 /, s26: /^#### 26\.12\.5 /, ficheros: ['coordenadas-hijo2.html', ...COMPARTIDOS_HIJOS] },
-  { clave: 'hijo3', s7: /^### 7\.4 /, s8: /^### 8\.7 /, s26: /^#### 26\.12\.6 /, ficheros: ['audio-hijo3.html', ...COMPARTIDOS_HIJOS] },
-  { clave: 'hijo4', s7: /^### 7\.5 /, s8: /^### 8\.8 /, s26: /^#### 26\.12\.7 /, ficheros: ['retos-hijo4.html', ...COMPARTIDOS_HIJOS] },
-  { clave: 'hijo5', s7: /^### 7\.6 /, s8: /^### 8\.9 /, s26: /^#### 26\.12\.8 /, ficheros: ['boton-casa-hijo5.html', ...COMPARTIDOS_HIJOS] },
-  { clave: 'hijo6', s7: /^### 7\.7 /, s8: /^### 8\.10 /, s26: /^#### 26\.12\.9 /, ficheros: ['chat-hijo6.html', 'js/capa-con-atras.js', ...COMPARTIDOS_HIJOS] },
+  { clave: 'padre', s26: /^#### 26\.12\.1 /, salientes: /^#### 26\.12\.2 /, ficheros: deFrame('codigo-padre.html', { conBus: true }) },
+  { clave: 'selección', s7: /^### 7\.1 /, s8: /^### 8\.4 /, s26: /^#### 26\.12\.3 /, ficheros: deFrame('En-busca-del-tesoro.html') },
+  { clave: 'hijo1', s7: /^### 7\.2 /, s8: /^### 8\.5 /, s26: /^#### 26\.12\.4 /, ficheros: deFrame('extrainfo-hijo1.html') },
+  { clave: 'hijo2', s7: /^### 7\.3 /, s8: /^### 8\.6 /, s26: /^#### 26\.12\.5 /, ficheros: deFrame('coordenadas-hijo2.html') },
+  { clave: 'hijo3', s7: /^### 7\.4 /, s8: /^### 8\.7 /, s26: /^#### 26\.12\.6 /, ficheros: deFrame('audio-hijo3.html') },
+  { clave: 'hijo4', s7: /^### 7\.5 /, s8: /^### 8\.8 /, s26: /^#### 26\.12\.7 /, ficheros: deFrame('retos-hijo4.html') },
+  { clave: 'hijo5', s7: /^### 7\.6 /, s8: /^### 8\.9 /, s26: /^#### 26\.12\.8 /, ficheros: deFrame('boton-casa-hijo5.html') },
+  { clave: 'hijo6', s7: /^### 7\.7 /, s8: /^### 8\.10 /, s26: /^#### 26\.12\.9 /, ficheros: deFrame('chat-hijo6.html') },
 ];
 
 // Un tipo es `CATEGORIA.NOMBRE` (o con `:`), salvo los que no llevan categoría: esos solo cuentan si el
@@ -169,4 +172,5 @@ for (const f of FRAMES) {
   if (propios.length) { console.log(`  (2) en el código y en ninguna de las secciones del frame (${propios.length}): ${propios.join(', ')}`); candidatos2 += propios.length; }
   if (transversales.length) console.log(`      transversales (documentados aparte): ${transversales.join(', ')}`);
 }
-console.log(`\n(1) filas de §26.12 sin respaldo en el código: ${candidatos1}; (1b) filas de §7/§8 sin respaldo: ${candidatos1b}; (2) tipos del código que la guía no cuenta en el frame: ${candidatos2}; secciones sin resolver (residuo): ${residuo}`);
+if (residuoImports.length) console.log(`\nimports que no se siguen (residuo): ${[...new Set(residuoImports)].join('; ')}`);
+console.log(`\n(1) filas de §26.12 sin respaldo en el código: ${candidatos1}; (1b) filas de §7/§8 sin respaldo: ${candidatos1b}; (2) tipos del código que la guía no cuenta en el frame: ${candidatos2}; secciones sin resolver (residuo): ${residuo}; imports que no se siguen: ${new Set(residuoImports).size}`);

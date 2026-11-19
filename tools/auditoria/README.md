@@ -24,6 +24,11 @@ node tools/auditoria/correr.cjs          # todos, en orden, con un resumen
   o la copia que diga la variable `AUDITORIA_GUIA` (`git show <commit>:docs/GUIA-COMPLETA.md > copia.md`): ejecutados contra la guía de un
   commit anterior son el control de que detectan lo que dicen detectar.
 
+- Los tres que comparan con la guía lo de cada frame (`guia-handlers-por-frame`, `guia-fichas-mensaje`, `guia-payloads`) cuentan
+  para un frame su página y lo que carga, de import en import (`ficherosDelFrame` de `lib.cjs`, sobre `cierreDeFrame` de
+  `tools/lib/analisis-js.js`): lo que registra un módulo importado cuenta para el frame que lo carga. En los hijos queda fuera el
+  bus, cuyo trabajo por cada hijo se les atribuye aparte. Imprimen los `import()` que no pudieron seguir.
+
 ## Orden y dependencias
 
 Un script de la primera columna deja un fichero que leen los de la segunda; el resto son independientes. `correr.cjs` los lanza en

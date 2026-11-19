@@ -17,7 +17,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { ROOT, salida } = require('./lib.cjs');
+const { ROOT, salida, ficherosDelFrame } = require('./lib.cjs');
 
 const rutaJson = salida('mensajes.json');
 if (!fs.existsSync(rutaJson)) throw new Error('falta mensajes.json: ejecuta antes extract-mensajes.cjs');
@@ -36,15 +36,31 @@ for (const r of [...j.recv, ...j.emit]) {
 }
 const tiposTodos = [...new Set([...j.recv.map(canon), ...j.emit.map(canon)])];
 const resolver = (tok) => tiposTodos.filter((t) => t === (alias.get(tok) || tok) || t.endsWith('.' + tok));
-const corto = (rel) => ({
+// Los ficheros de cada frame no se escriben a mano: son la página y lo que carga, import a import (`ficherosDelFrame`, lib.cjs).
+// Lo que registra o envía un módulo importado (js/capa-con-atras.js en hijo1 y hijo6) cuenta así para el frame que lo carga.
+const residuoImports = [];
+const deFrame = (pagina, opciones) => { const r = ficherosDelFrame(pagina, opciones); residuoImports.push(...r.residuo); return r.ficheros; };
+const PAGINAS_DE_FRAME = ['codigo-padre.html', 'En-busca-del-tesoro.html', 'extrainfo-hijo1.html', 'coordenadas-hijo2.html', 'audio-hijo3.html',
+  'retos-hijo4.html', 'boton-casa-hijo5.html', 'chat-hijo6.html', 'mapa-completo.html', 'puzzle.html', 'video-intro.html'];
+const cargadoPor = new Map();
+for (const p of PAGINAS_DE_FRAME) for (const f of deFrame(p, { conBus: true }).slice(1)) cargadoPor.set(f, [...(cargadoPor.get(f) || []), p]);
+const nombreDe = (rel) => ({
   'codigo-padre.html': 'padre', 'En-busca-del-tesoro.html': 'seleccion', 'extrainfo-hijo1.html': 'hijo1', 'coordenadas-hijo2.html': 'hijo2',
   'audio-hijo3.html': 'hijo3', 'retos-hijo4.html': 'hijo4', 'boton-casa-hijo5.html': 'hijo5', 'chat-hijo6.html': 'hijo6',
   'mapa-completo.html': 'mapa-completo', 'puzzle.html': 'puzzle', 'video-intro.html': 'video-intro',
 }[rel] || rel);
+// Un módulo de js/ sale con los frames que lo cargan: «js/capa-con-atras.js (hijo1, hijo6, mapa-completo)».
+const corto = (rel) => {
+  const quien = cargadoPor.get(rel);
+  if (!quien) return nombreDe(rel);
+  return `${rel} (${quien.length === PAGINAS_DE_FRAME.length ? 'los once frames' : quien.map(nombreDe).join(', ')})`;
+};
 
 // ───────────────────────── (1) §10.7
-// Los ficheros de cada columna de la tabla, por el nombre de su cabecera (la página y los módulos que registran handlers por ella).
-const FICHEROS_DE_COLUMNA = { 'selección': ['En-busca-del-tesoro.html'], hijo1: ['extrainfo-hijo1.html', 'js/capa-con-atras.js'], hijo2: ['coordenadas-hijo2.html'], hijo3: ['audio-hijo3.html'], hijo4: ['retos-hijo4.html'], hijo5: ['boton-casa-hijo5.html'], hijo6: ['chat-hijo6.html', 'js/capa-con-atras.js'] };
+// Los ficheros de cada columna de la tabla, por el nombre de su cabecera: la página y lo que carga, sin el bus (lo que el bus atiende
+// por un hijo es la celda «bus», no un handler suyo).
+const FICHEROS_DE_COLUMNA = { 'selección': deFrame('En-busca-del-tesoro.html'), hijo1: deFrame('extrainfo-hijo1.html'), hijo2: deFrame('coordenadas-hijo2.html'),
+  hijo3: deFrame('audio-hijo3.html'), hijo4: deFrame('retos-hijo4.html'), hijo5: deFrame('boton-casa-hijo5.html'), hijo6: deFrame('chat-hijo6.html') };
 let columnas = null; // los nombres de la cabecera, sin «Mensaje»
 const ini107 = guia.findIndex((l) => l.startsWith('### 10.7 '));
 if (ini107 < 0) throw new Error('no encuentro la sección 10.7');
@@ -111,5 +127,6 @@ for (let i = ini10; i < fin10; i++) {
   console.log(`    código → tipos: ${canones.join(', ') || '(ninguno resuelto)'}`);
   console.log(`             handlers en: ${rec.join(', ') || '-'}   |   emisores: ${emi.join(', ') || '-'}`);
 }
-console.log(`\n${nFilas} filas de fichas mostradas; §10.7: ${difs} discrepancias`);
+if (residuoImports.length) console.log(`\nimports que no se siguen (residuo): ${[...new Set(residuoImports)].join('; ')}`);
+console.log(`\n${nFilas} filas de fichas mostradas; §10.7: ${difs} discrepancias; imports que no se siguen: ${new Set(residuoImports).size}`);
 process.exit(difs ? 1 : 0);
