@@ -1338,7 +1338,7 @@
                     await enviarMensaje({
                         tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                         destino: 'padre',
-                        datos: { error: error.message, tipo: 'CAMBIO_MODO_FALLIDO' }
+                        datos: { codigo: 'CAMBIO_MODO_FALLIDO', mensaje: error.message }
                     });
                 } catch (e) {
                     logger.error(`${logPrefix} Error notificando fallo:`, e);

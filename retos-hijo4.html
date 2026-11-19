@@ -1400,7 +1400,7 @@
                         await enviarMensaje({
                             tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                             destino: 'padre',
-                            datos: { error: error.message, tipo: 'CAMBIO_MODO_FALLIDO' }
+                            datos: { codigo: 'CAMBIO_MODO_FALLIDO', mensaje: error.message }
                         });
                     } catch (e) {
                         logger.error(`${logPrefix} Error notificando fallo:`, e);
@@ -1538,8 +1538,8 @@
             registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.ERROR, async (mensaje) => {
                 const logPrefix = `[hijo4][SISTEMA.ERROR][${mensaje?.origen || 'desconocido'}]`;
                 try {
-                    const { error, mensaje: detalle } = mensaje.datos || {};
-                    logger.error(`${logPrefix} Error recibido: ${error || 'sin detalle'}${detalle ? ` — ${detalle}` : ''}`);
+                    const { codigo, mensaje: texto } = mensaje.datos || {};
+                    logger.error(`${logPrefix} ${codigo || 'sin código'}: ${texto || '(sin mensaje)'}`);
                 } catch (err) {
                     logger.error(`${logPrefix} Error procesando SISTEMA.ERROR:`, err);
                 }

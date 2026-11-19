@@ -1796,11 +1796,10 @@ async function manejarCambiarParada(mensaje) {
             enviarMensaje({
                 destino: mensaje.origen,
                 tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
-                mensajeId: generarIdUnico(),
                 datos: {
-                    error: error.message,
-                    mensajeOriginalId: mensajeId,
-                    tipo: 'ERROR_CAMBIO_PARADA'
+                    codigo: 'ERROR_CAMBIO_PARADA',
+                    mensaje: error.message,
+                    mensajeOriginalId: mensajeId
                 }
             });
         }
@@ -2316,11 +2315,10 @@ async function manejarCambioModoMapa(mensaje) {
                 enviarMensaje({
                     tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                     destino: mensaje.origen,
-                    mensajeId: generarIdUnico(),
                     datos: {
-                        error: error.message,
-                        mensajeOriginalId: mensajeId,
-                        tipo: 'ERROR_CAMBIO_MODO_MAPA'
+                        codigo: 'ERROR_CAMBIO_MODO_MAPA',
+                        mensaje: error.message,
+                        mensajeOriginalId: mensajeId
                     }
                 });
             } catch (sendError) {

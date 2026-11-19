@@ -230,9 +230,9 @@
                             destino: 'padre',
                             tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                             datos: {
-                                error: error.message,
-                                controlador: 'PADRE_CONFIRMA_HIJO_LISTO',
-                                timestamp: Date.now()
+                                codigo: 'CONTROLADOR_FALLIDO',
+                                mensaje: error.message,
+                                controlador: 'PADRE_CONFIRMA_HIJO_LISTO'
                             }
                         });
                     } catch (notifyError) {
@@ -299,7 +299,7 @@
                         await enviarMensaje({
                             tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                             destino: 'padre',
-                            datos: { error: error.message, tipo: 'CAMBIO_MODO_FALLIDO' }
+                            datos: { codigo: 'CAMBIO_MODO_FALLIDO', mensaje: error.message }
                         });
                     } catch (e) {
                         logger.error(`${logPrefix} Error notificando fallo:`, e);
@@ -600,9 +600,8 @@
                             destino: 'padre',
                             tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                             datos: {
-                                error: error.message,
-                                contexto: 'click-mas-opciones',
-                                timestamp: Date.now()
+                                codigo: 'CLICK_MAS_OPCIONES_FALLIDO',
+                                mensaje: error.message
                             }
                         });
                     } catch (notifyError) {
@@ -670,9 +669,9 @@
                                         destino: 'padre',
                                         tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                                         datos: {
-                                            error: openError.message,
-                                            url: icono.url,
-                                            timestamp: Date.now()
+                                            codigo: 'ENLACE_EXTERNO_FALLIDO',
+                                            mensaje: openError.message,
+                                            url: icono.url
                                         }
                                     });
                                 }

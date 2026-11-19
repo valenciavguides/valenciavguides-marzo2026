@@ -314,7 +314,7 @@
                     await enviarMensaje({
                         destino: 'padre',
                         tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
-                        datos: { error: clickError.message, contexto: 'click-boton-parada', idPunto, timestamp: Date.now() }
+                        datos: { codigo: 'CLICK_PARADA_FALLIDO', mensaje: clickError.message, idPunto }
                     });
                 } catch (notifError) {
                     logger.error(`${clickPrefix} Error al notificar error:`, notifError);
@@ -390,7 +390,7 @@
     async function _validarCambioModo(mensaje, logPrefix) {
         if (!mensaje.datos || typeof mensaje.datos !== 'object') {
             logger.error(`${logPrefix} Datos inválidos`, mensaje);
-            await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { error: 'Datos de mensaje inválidos' } });
+            await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { codigo: 'CAMBIO_MODO_INVALIDO', mensaje: 'Datos de mensaje inválidos' } });
             return 'error';
         }
         const { modo } = mensaje.datos;
@@ -499,7 +499,7 @@
             logger.info(`${logPrefix} Solicitud de cambio de modo enviada`);
         } catch (error) {
             logger.error(`${logPrefix} Error al manejar click en GPS:`, { message: error.message, stack: error.stack });
-            enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { error: error.message, contexto: 'manejarClickGPS', timestamp: Date.now() } })
+            enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { codigo: 'CLICK_MODO_FALLIDO', mensaje: error.message } })
                 .catch(e => logger.debug(`${logPrefix} Error notificando al padre:`, e));
         }
     }
@@ -618,7 +618,7 @@
             } catch (error) {
                 logger.error(`${logPrefix} Error:`, error);
                 try {
-                    await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { error: error.message, tipo: 'CAMBIO_MODO_FALLIDO' } });
+                    await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { codigo: 'CAMBIO_MODO_FALLIDO', mensaje: error.message } });
                 } catch (e) {
                     logger.error(`${logPrefix} Error notificando fallo:`, e);
                 }
@@ -659,7 +659,7 @@
             } catch (error) {
                 logger.error(`${logPrefix} Error al procesar la lista de paradas:`, error);
                 try {
-                    await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { error: error.message, stack: error.stack, contexto: 'NAVEGACION.LISTA_PARADAS', mensajeOriginal: mensaje.tipo } });
+                    await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { codigo: 'LISTA_PARADAS_FALLIDA', mensaje: error.message, stack: error.stack } });
                 } catch (notifError) {
                     logger.error(`${logPrefix} Error al notificar error al origen:`, notifError);
                 }
@@ -693,29 +693,15 @@
         // ============================================
         // Propósito: Recibir notificaciones de errores de otros componentes
         // Origen esperado: padre, cualquier hijo
-        // Datos requeridos: { error: string, contexto: string }
+        // Datos: { codigo, mensaje } (más los detalles de cada caso)
         // Respuesta: Ninguna (log del error)
         registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.ERROR, async (mensaje) => {
             const logPrefix = `[hijo5][SISTEMA.ERROR][${mensaje?.origen || 'desconocido'}]`;
-
             try {
-                // Validación de datos
-                if (!mensaje.datos || typeof mensaje.datos !== 'object') {
-                    logger.warn(`${logPrefix} Notificación de error sin datos`);
-                    return;
-                }
-
-                const { error, contexto, mensajeOriginal } = mensaje.datos;
-
-                logger.error(`${logPrefix} Error recibido del origen:`, {
-                    error,
-                    contexto: contexto || 'desconocido',
-                    mensajeOriginal: mensajeOriginal || 'N/A'
-                });
-
-
-            } catch (error) {
-                logger.error(`${logPrefix} Error al procesar notificación de error:`, error);
+                const { codigo, mensaje: texto } = mensaje.datos || {};
+                logger.error(`${logPrefix} ${codigo || 'sin código'}: ${texto || '(sin mensaje)'}`);
+            } catch (err) {
+                logger.error(`${logPrefix} Error procesando SISTEMA.ERROR:`, err);
             }
         });
 
@@ -758,10 +744,9 @@
                 destino: 'padre',
                 tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                 datos: {
-                    error: error.message,
-                    contexto: 'inicializacion-hijo5',
-                    critico: true,
-                    timestamp: Date.now()
+                    codigo: 'ARRANQUE_FALLIDO',
+                    mensaje: error.message,
+                    critico: true
                 }
             });
         } catch (notifError) {

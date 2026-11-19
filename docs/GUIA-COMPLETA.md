@@ -3292,7 +3292,7 @@ wrap.classList.add('marquee');
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Solo escribe en el log que el modo se aplicó (4.ª fase del protocolo de modo, §26.6) |
 | `NAVEGACION.LISTA_PARADAS` | Guarda la lista del padre tal cual llega (`estado.aventuraParadas`) y la parada actual (`estado.idPuntoActual`), y vuelve a pintar la interfaz con su modo (`_actualizarUIParaModo`): en CASA, los botones con la marca de la actual |
 | `NAVEGACION.CAMBIO_PARADA` | Marca como actual (clase `actual`) el botón de ese número de punto y se la quita a los demás: `_resaltarBotonParada` comprueba que el punto está en la lista (`estado.aventuraParadas`), lo guarda (`estado.idPuntoActual`) y llama a `_marcarBotonActual`, la única función que pone la clase —busca el botón por su `data-id-punto`—, que llama también la generación de los botones (si hay `idPuntoActual`). Llega en cada cambio que aplica el padre, también los que pide hijo5: el toque no marca nada, y si el padre no aplica el cambio la marca no se mueve |
-| `SISTEMA.ERROR` | Recibe errores del sistema del padre |
+| `SISTEMA.ERROR` | Escribe en el log el aviso de error del padre, `codigo: mensaje` |
 
 #### Mensajes que envía al padre
 
@@ -4166,7 +4166,7 @@ Renderiza y evalúa los retos (opción múltiple, texto libre, puzzles). Se mues
 | `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
 | `SISTEMA.CAMBIO_MODO` | `{ modo, timestamp, origen:'boton-gps' }` | Usuario pulsa botón GPS 🛰️ |
 | `NAVEGACION.CAMBIO_PARADA` | `{ idPunto }` | Usuario pulsa un botón de parada |
-| `SISTEMA.ERROR` | `{ error, contexto, timestamp }` | Notificación de error interno |
+| `SISTEMA.ERROR` | `{ codigo, mensaje }`, más el detalle de cada caso (§10.16) | Error propio |
 
 #### Mensajes que hijo5 recibe del padre
 
@@ -4178,7 +4178,7 @@ Renderiza y evalúa los retos (opción múltiple, texto libre, puzzles). Se mues
 | `SISTEMA.HEARTBEAT` | `{ timestamp }` | Sin handler: lo contesta el bus con `HEARTBEAT_RESPONSE` (§2.7) | ✓ | ✓ |
 | `NAVEGACION.LISTA_PARADAS` | `{ paradas[], idPuntoActual }` — una fila `{ idPunto, tipo, etiqueta, nombre }` por punto del recorrido, y la parada en la que está el padre | Guarda la lista y la actual tal cual llegan; en CASA pinta los botones con la marca de la actual | ✓ | ✓ |
 | `NAVEGACION.CAMBIO_PARADA` | `{ idPunto }` | Marca como actual el botón de ese número de punto y se lo quita a los demás; llega en cada cambio que aplica el padre, también los que pide hijo5 | ✓ | ✓ |
-| `SISTEMA.ERROR` | `{ error, contexto, mensajeOriginal }` | Solo escribe en el log el `error`, el `contexto` y el `mensajeOriginal` | ✓ | ✓ |
+| `SISTEMA.ERROR` | `{ codigo, mensaje }` | Solo escribe en el log `codigo: mensaje` | ✓ | ✓ |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | `{ modo }` | Solo escribe en el log que el modo se aplicó | ✓ | ✓ |
 
 ---
@@ -4944,7 +4944,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-3c55a349da57'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-0047c763f79e'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5277,7 +5277,7 @@ padre emite { idPunto } → _hdl_NAVEGACION_CAMBIO_PARADA (padre) → la fila de
 | Emitido por | hijo2 (`#btnAvanzar` click) — hijo5 **no** envía este mensaje |
 | Destino | `padre` |
 | Handler en padre | `_hdl_NAVEGACION_GPS_ACTIVAR` |
-| Acción | Solo en modo AVENTURA (en otro modo contesta con `SISTEMA.ERROR`, `contexto: 'gps_activar_restringido'`); si `_decidirAvanzar()` enciende «avanzar» (§29.4), pone `estado.paradaListaParaAvanzar` a `false`, se lo dice a hijo2 (`_sincronizarAvanzar()`) y llama a `progresarSiguienteElemento()`; en todos los casos termina con `activarGPS()` |
+| Acción | Solo en modo AVENTURA (en otro modo contesta con `SISTEMA.ERROR`, `codigo: 'GPS_SOLO_EN_AVENTURA'`); si `_decidirAvanzar()` enciende «avanzar» (§29.4), pone `estado.paradaListaParaAvanzar` a `false`, se lo dice a hijo2 (`_sincronizarAvanzar()`) y llama a `progresarSiguienteElemento()`; en todos los casos termina con `activarGPS()` |
 
 ##### NAVEGACION.GPS.RESTRINGIDO
 
@@ -5935,18 +5935,18 @@ no llega a viajar: esa función arma el mensaje con seis campos —`tipo`, `dato
 resuelve ninguna promesa: o se usa `enviarMensajeConConfirmacion` y el acuse lo genera el bus, o
 no hay acuse.
 
-**SISTEMA.ERROR** — emisores y contextos:
+**SISTEMA.ERROR** — una sola forma, `{ codigo, mensaje }`, más el detalle de cada caso. El padre escribe en su registro `codigo: mensaje` y actúa según el `codigo` (con `AUDIO_CONTROL_FALLIDO` da el audio por no disponible); hijo2, hijo4 e hijo5 escriben igual los avisos que reciben. Lo vigila el spec 216. Emisores y códigos:
 
-| Emisor | Contexto | Receptor |
+| Emisor | `codigo` (y su detalle) | Receptor |
 |--------|----------|----------|
-| selección | Fallo de un controlador (`_notificarErrorPadre`) o de su `CAMBIO_MODO` (`tipo: 'CAMBIO_MODO_FALLIDO'`) | padre |
-| hijo1 | Fallo al confirmar su arranque, de su `CAMBIO_MODO` (`CAMBIO_MODO_FALLIDO`), del botón «más opciones» (`contexto: 'click-mas-opciones'`) y al abrir un enlace externo (`url`) | padre |
-| hijo2 | Fallo de su `CAMBIO_MODO` (`CAMBIO_MODO_FALLIDO`) | padre |
-| hijo3 | Fallo de su `CAMBIO_MODO` (`CAMBIO_MODO_FALLIDO`) o de un control de audio (`codigo: 'AUDIO_CONTROL_FALLIDO'`) | padre |
-| hijo4 | Fallo de su `CAMBIO_MODO` (`CAMBIO_MODO_FALLIDO`, seguido de un `SISTEMA.NACK`) | padre |
-| hijo5 | Error GPS, cambio modo, datos | padre |
-| padre | Error interno (datos, GPS, selección) | destino específico |
-| `js/utils.js`, en los diez frames que van dentro de un iframe (los carga todos `js/mensajeria.js`, que lo importa) | Error no capturado o promesa rechazada sin capturar — captura automática, ver abajo | padre |
+| selección | `CONTROLADOR_FALLIDO` (falla un controlador, `_notificarErrorPadre`; con `controlador`) y `CAMBIO_MODO_FALLIDO` | padre |
+| hijo1 | `CONTROLADOR_FALLIDO` (al confirmar su arranque; con `controlador`), `CAMBIO_MODO_FALLIDO`, `CLICK_MAS_OPCIONES_FALLIDO` (el botón «más opciones») y `ENLACE_EXTERNO_FALLIDO` (al abrir un enlace externo; con `url`) | padre |
+| hijo2 | `CAMBIO_MODO_FALLIDO` | padre |
+| hijo3 | `CAMBIO_MODO_FALLIDO` y `AUDIO_CONTROL_FALLIDO` (un control de audio; con `comando`) | padre |
+| hijo4 | `CAMBIO_MODO_FALLIDO` (seguido de un `SISTEMA.NACK`) | padre |
+| hijo5 | `CLICK_PARADA_FALLIDO` (con `idPunto`), `CLICK_MODO_FALLIDO`, `LISTA_PARADAS_FALLIDA` (con `stack`), `ARRANQUE_FALLIDO` (con `critico: true`), `CAMBIO_MODO_INVALIDO` (un `CAMBIO_MODO` sin datos) y `CAMBIO_MODO_FALLIDO` | padre |
+| padre | `RETO_COMPLETADO_FALLIDO` (con `retoId`), `GPS_SOLO_EN_AVENTURA` y `GPS_ACTIVAR_FALLIDO` (con `mensajeOriginalId`), `ERROR_CAMBIO_MODO` (`js/app.js`) y, desde el mapa (`js/funciones-mapa.js`), `ERROR_CAMBIO_PARADA` y `ERROR_CAMBIO_MODO_MAPA` (con `mensajeOriginalId`) | el frame que pidió lo que falló |
+| `js/utils.js`, en los diez frames que van dentro de un iframe (los carga todos `js/mensajeria.js`, que lo importa) | `ERROR_NO_CONTROLADO`: un error no capturado o una promesa rechazada sin capturar — captura automática, ver abajo | padre |
 
 hijo6 no envía ningún `SISTEMA.ERROR` propio; sus errores no capturados los lleva la captura automática, como los de cualquier frame dentro de un iframe.
 
@@ -5983,7 +5983,7 @@ Cubierto por `tests/e2e/58-reporte-errores-no-controlados.spec.js` (RE-1: no se 
 | Tipo | Uso | Campo clave | Handler activo |
 |------|-----|-------------|----------------|
 | `SISTEMA.NACK` | Rechazo de una petición puntual: padre → emisor de `RETO.SOLICITAR_RETO` (§10.5); hijo → padre al rechazar un `CAMBIO_MODO` (§10.11) | `error`, `mensaje` | Logging en hijo4; el padre no lo escucha |
-| `SISTEMA.ERROR` | Error definitivo en operación | `error.message`, `codigo` | Logging + registro en estado |
+| `SISTEMA.ERROR` | Error definitivo en operación | `codigo`, `mensaje` | El padre lo escribe en su registro y actúa según el `codigo`; hijo2, hijo4 e hijo5 lo escriben en el suyo |
 | `SISTEMA.CONFIRMACION` negativa | No existe — se usa NACK o ERROR | — | — |
 
 ### 10.17 Direccionamiento de mensajes: destino fijo, sin capa de capacidades
@@ -8223,6 +8223,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `213-hijo5-recibe-su-estado-al-conectarse.spec.js` | 6 | hijo5 recibe su estado al conectarse, como cada hijo (§10.12): recargado por el supervisor en AVENTURA, tiene sus botones al volver a CASA (HC-1); al conectarse marca la parada en la que está el padre (HC-2); un toque que el padre no aplica no mueve la marca, con el control del toque que sí (HC-3); un cambio de modo de verdad lo deja sin marca, como al padre sin elemento (HC-4), y el reenvío del mismo modo no (HC-5, control); la lista sale de un solo sitio del padre, y hijo5 ni la pide ni tiene su propio «al volver a la pestaña» (HC-6). |
 | `214-hijo5-solo-en-modo-desarrollo.spec.js` | 6 | hijo5 solo en modo desarrollo (§24): en la aventura de un usuario no se carga —sin página, sin registrar en el bus, sin apretón y sin que nadie le mande nada— (SD-1); por el logo de P1 el padre enciende el modo y la selección apunta su marca cuando el padre lo confirma, y hijo5 se carga y se ve en CASA (SD-2); por el temporizador de hijo1, en mitad de una aventura de usuario, se carga entonces y se ve en CASA, sin marca (SD-3); al reanudar una sesión de desarrollo en CASA se carga y se ve (SD-4), y la de un usuario no lo carga (SD-5); al reanudar una sesión de desarrollo en AVENTURA, hijo5 no llega a verse ni un momento (SD-6). Por las puertas reales, con `js/utils.js` servido con un código de prueba. |
 | `215-el-aspecto-de-hijo5-es-suyo.spec.js` | 2 | El aspecto de hijo5 es suyo (§7.6, §10.22): con sus botones pintados, cada `<style>` y `<script>` de su documento es uno de su fichero, y solo llevan atributo `style` los elementos a los que se lo pone su propio código, `<html>`, `<body>` y `#paradas-window` (AH-1); la ventana de las paradas (crema translúcida, borde, sombra y desenfoque), la sombra del botón del modo y el documento sin fondo salen de su hoja (AH-2). |
+| `216-el-aviso-de-error-tiene-una-sola-forma.spec.js` | 4 | El aviso de error tiene una sola forma (§10.16): cada envío de `SISTEMA.ERROR` del proyecto lleva `codigo` y `mensaje` y ninguno `error`, contado con el extractor de cargas (`tools/auditoria/extract-payload.cjs`; el único que no se lee es el reenvío del bus) (ER-1); hijo2, hijo4 e hijo5 escriben el aviso recibido como `codigo: mensaje` (ER-2). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8758,7 +8759,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 205 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 206 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9276,7 +9277,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-3c55a349da57';
+const CACHE_VERSION = 'v-0047c763f79e';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11698,7 +11699,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `AUDIO.FIN_REPRODUCCION` | Hijo 3 al terminar el audio | Actualiza los controles de audio del padre y delega en `_procesarFinAudioElemento`, que es quien resuelve `pending.audio` del elemento y decide si habilitar el reto | `RETO.HABILITAR` → Hijo 4 (solo en AVENTURA y solo si la parada tiene retos, vía `_procesarFinAudioElemento`) | Hijo 4 (condicional) | El reto solo se puede intentar después de escuchar el audio de la parada y únicamente si esa parada tiene reto |
 | `RETO.COMPLETADO` | Hijo 4, con acuse, al pulsar el botón verde tras acertar | Avisa a hijo2 (`ACTUALIZAR_ESTADO { retoActivo: false }`); si queda otro reto en la cola, lo muestra; si no, anota `pending.reto=true` en la ficha y llama a `intentarCompletarElemento`: si llegada + audio (+ reto) ya están a `true`, `marcarParadaCompletada()` habilita `btnAvanzar` (nunca envía `CAMBIO_PARADA` directamente, ver §2.2). El fin de aventura no sale de aquí: lo dispara `progresarSiguienteElemento()` cuando no hay siguiente | (múltiples acciones internas; no hay un único mensaje de respuesta) | — | Avanzar el estado del recorrido tras superar el reto |
 | `NAVEGACION.LLEGADA_DETECTADA` | Hijo 2 y, dentro del propio padre, `js/funciones-mapa.js` (con `despacharLocal`), al entrar en radio de parada o tramo | Se dispara para **ambos tipos**: paradas (15 m, `CONFIG.GPS.RADIO_LLEGADA_M`, en `_detectarLlegadaParada()`) y tramos (`radioLlegada` = 15 m, el mismo que la parada, **y** `recorridoSuficiente` — distancia real recorrida ≥40% de la longitud del camino, ver §"Distancia recorrida"). El mensaje incluye `tipoParada` ('parada'/'tramo'). El padre distingue por `estado.elementoActual.tipo`: para tramos → solicita audio (`AUDIO.REPRODUCIR_REQUEST`) + llama `_marcarPendingPorLlegada()`; para paradas → solo llama `_marcarPendingPorLlegada()` (audio ya cargado en `CAMBIO_PARADA`). Ambos caminos marcan `pending.llegada=true`, condición necesaria junto con `pending.audio` y `retosOk` para completar la parada/tramo. | — | — | Condición GPS de llegada — aplica a paradas Y tramos; sin ella la parada nunca se completa aunque el usuario escuche el audio y resuelva el reto |
-| `NAVEGACION.GPS.ACTIVAR` | Hijo 2 (al pulsar botón GPS) | `_hdl_NAVEGACION_GPS_ACTIVAR`: solo se procesa en modo AVENTURA (en otro modo contesta con un `SISTEMA.ERROR`); si `_decidirAvanzar()` enciende «avanzar» (§29.4) → pone `estado.paradaListaParaAvanzar` a `false`, se lo dice a hijo2 (`_sincronizarAvanzar()`) y llama `progresarSiguienteElemento()`, que ya revela el siguiente elemento; con «avanzar» apagado no avanza; en todos los casos llama después `activarGPS()` (inicia `watchPosition`) | `SISTEMA.ERROR` (`contexto: 'gps_activar_restringido'` si el modo no es AVENTURA, `'gps_activar'` si algo falla); si sale bien, ninguna | Quien lo pidió | El padre gestiona GPS y progresión; hijo2 envía la señal desde el botón `#btnAvanzar` |
+| `NAVEGACION.GPS.ACTIVAR` | Hijo 2 (al pulsar botón GPS) | `_hdl_NAVEGACION_GPS_ACTIVAR`: solo se procesa en modo AVENTURA (en otro modo contesta con un `SISTEMA.ERROR`); si `_decidirAvanzar()` enciende «avanzar» (§29.4) → pone `estado.paradaListaParaAvanzar` a `false`, se lo dice a hijo2 (`_sincronizarAvanzar()`) y llama `progresarSiguienteElemento()`, que ya revela el siguiente elemento; con «avanzar» apagado no avanza; en todos los casos llama después `activarGPS()` (inicia `watchPosition`) | `SISTEMA.ERROR` (`codigo: 'GPS_SOLO_EN_AVENTURA'` si el modo no es AVENTURA, `'GPS_ACTIVAR_FALLIDO'` si algo falla); si sale bien, ninguna | Quien lo pidió | El padre gestiona GPS y progresión; hijo2 envía la señal desde el botón `#btnAvanzar` |
 | `NAVEGACION.GPS.RESTRINGIDO` | Hijo 2 (en cada posición en que el usuario está fuera del rango real del elemento activo; `{ idPunto, distancia, franja, rangoMaximo, timestampSalioDeRango }`) | `_hdl_NAVEGACION_GPS_RESTRINGIDO`: si `idPunto` no es el elemento actual, no enseña nada (hijo2 la midió justo antes de recibir el cambio de elemento); si lo es, enseña la pantalla de la `franja` que manda hijo2 —«perdido», «lejos», «desviado» o «fuera de rango», esta con `rangoMaximo`—, con la `distancia` escrita; sin una franja conocida no enseña ninguna y lo deja como error en el log; se repite en cada posición mientras el usuario sigue fuera de rango | (ninguna) | — | Que la pantalla de aviso del padre muestre la distancia real |
 | `DATOS.SOLICITAR_AUDIOS` | Hijo 3, cuando `cargarYReproducirAudio()` no encuentra un `audioId` en su caché local acotada (miss — parada visitada hace más de 1 salto, o el `AUDIO.REPRODUCIR_REQUEST` original no incluyó `audioData`) | `js/controladores-padre.js`: resuelve ese `audioId` concreto vía `cargarAudios(aventura, idioma)` — no reenvía la aventura completa | `AUDIO.REPRODUCIR_REQUEST { audioId, audioData: { id, title, file }, autoplay: false }` — el mismo mensaje que usa el flujo normal, no un tipo aparte | Hijo 3 | Recuperación puntual de un audio fuera de la caché de 2 entradas, sin reexponer el resto de la aventura |
 | `DATOS.SOLICITAR_RETOS` | Hijo 4, cuando `mostrarReto()` no encuentra un `retoId` en su caché local acotada | `js/controladores-padre.js`: resuelve ese `retoId` concreto vía `cargarRetos(aventura, idioma)` | `RETO.MOSTRAR { retoId, retosArray: [reto], idioma }` — el mismo mensaje que usa el flujo normal | Hijo 4 | Ídem para retos |
@@ -11733,7 +11734,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `AUDIO.ESTADO_ACTUALIZADO` | Hijo 3 (cambio de estado play/pause/stop) | `_hdl_AUDIO_ESTADO_ACTUALIZADO`: guarda `{ id, estado }` en `estado.audioActual`, refresca los controles de audio del padre (`actualizarEstadoControlesAudioPadre`) y registra el evento `AUDIO_ESTADO_CAMBIADO`; sin reenvío | (ninguna) | — | Tracking del estado de reproducción para lógica de pending |
 | `AUDIO.ERROR` | Hijo 3 (error durante reproducción) | `_hdl_AUDIO_ERROR`: registra en log y en el evento `AUDIO_ERROR`, marca el audio activo como `'error'` y llama a `_marcarAudioNoDisponible()`: `pending.audio = true`, el reto habilitado si procede y el botón de saltar (§25.5f); sin conexión, el aviso de internet | `RETO.HABILITAR` condicional | Hijo 4 | El error de audio no debe impedir al usuario completar el reto |
 | `SISTEMA.CAMBIO_MODO` | Hijo 5 (botón de cambio de modo), o el propio padre con `despacharLocal` (activación de la aventura, reanudación de sesión con `restaurado: true`, vuelta a CASA) | `_hdl_SISTEMA_CAMBIO_MODO`: único guard de cambio de modo de la app (`estado.sistema.cambiandoModo`: un segundo cambio mientras otro sigue en curso se rechaza con `{ exito: false }`). Al entrar en CASA congela el progreso real (`estado.paradaRealCongelada`), apaga los recordatorios de audio, de saltar el audio y de reto, oculta los carteles de distancia, limpia la polyline de navegación y reinicia `estado.retoActual`. Actualiza el mapa (`manejarCambioModoMapa`; en una reanudación, solo `sincronizarModoMapa`), delega el protocolo con los hijos en `manejarCambioModo` (`js/app.js`, §26.6) y, si sale bien, sincroniza el modo en `vv_aventura_iniciada`, restaura el progreso real congelado al volver a AVENTURA y comprueba el GPS, que no se detiene en ningún modo (§2.4, §2.5) | `SISTEMA.CAMBIO_MODO` a los hijos, que manda `manejarCambioModo`; el handler devuelve `{ exito, modoActual }` o `{ exito: false, error }` | Todos los hijos inicializados | Un solo camino para cambiar de modo (§26.6) |
-| `SISTEMA.ERROR` | Cualquier frame: códigos propios (`AUDIO_CONTROL_FALLIDO`, de hijo3) y `ERROR_NO_CONTROLADO`, que manda la captura automática de errores de `js/utils.js` | `_hdl_SISTEMA_ERROR`: escribe en el log (`warn`) el `codigo`, el `mensaje` y, si viene, el `comando`; con `AUDIO_CONTROL_FALLIDO` llama además a `_marcarAudioNoDisponible()` para activar el botón de saltar (§25.5f) | (ninguna) | — | Recoger los errores que un frame no puede resolver solo (§10.16) |
+| `SISTEMA.ERROR` | Cualquier frame, con la forma `{ codigo, mensaje }` y su `codigo` (§10.16); `ERROR_NO_CONTROLADO` lo manda la captura automática de errores de `js/utils.js` | `_hdl_SISTEMA_ERROR`: escribe en el log (`warn`) el `codigo`, el `mensaje` y, si viene, el `comando`; con `AUDIO_CONTROL_FALLIDO` llama además a `_marcarAudioNoDisponible()` para activar el botón de saltar (§25.5f) | (ninguna) | — | Recoger los errores que un frame no puede resolver solo (§10.16) |
 | `NAVEGACION.GPS.DENTRO_DE_RANGO` | Hijo 2 (el usuario vuelve a estar dentro de rango tras haber salido; `{ timestamp }`) | `_hdl_NAVEGACION_GPS_DENTRO_DE_RANGO`: oculta las pantallas de distancia, pone `estado.usuarioFueraRango` a `{ activo: false }` y deja el audio, `retosBtn` y «avanzar» como les toca (`actualizarEstadoControlesAudioPadre`, `_sincronizarRetoBtn`, `_sincronizarAvanzar`) | (ninguna) | — | Contrapartida de `NAVEGACION.USUARIO_FUERA_RANGO` |
 | `NAVEGACION.SUPRIMIR_ROTACION` | Pantalla de selección (al abrir el mapa vintage de la aventura, `{ value: true }`; al cerrarlo, `{ value: false }`) | `_hdl_NAVEGACION_SUPRIMIR_ROTACION`: pone `globalThis.rotationSuppressed` a `!!value`; con `true` oculta `#rotation-message` y con `false` vuelve a decidir con `toggleRotationMessage()`; devuelve `{ suprimido }` | `{ suprimido }`, en el acuse del bus | La pantalla de selección | Que el aviso de girar el dispositivo no estorbe mientras se ve el mapa vintage, que en algunas aventuras es horizontal |
 | `SELECCION.P15_MOSTRADA` | Pantalla de selección (P15, la normativa; `{ timestamp }`) | `_hdl_SELECCION_P15_MOSTRADA`: si `_iframesPreCargadosP15` ya es `true`, ignora el duplicado; si no, carga datos e iframes en paralelo (`_fase2CargarDatos`, `cargarRestoDeiframes`, `cargarHijoCasa`), marca `_iframesPreCargadosP15` y `_codigoValidadoP14` y después activa el GPS (`activarGPS()`; si se deniega, muestra `showGpsSignalOverlay`) | (ninguna) | — | La carga de iframes, datos y GPS espera a que el usuario llegue a P15 (§2.3) |
@@ -11782,7 +11783,7 @@ Primera pantalla visible para el usuario. Cubre toda la ventana (`z-index:2000`)
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
 | `SISTEMA.PADRE_DATOS` | Padre (handshake) | Recibe `{ modo, timestamp }`; escribe el modo en el log y arranca el saludo del bus, `enviarHijoListoConReintento` (§26.13): `HIJO_LISTO` cada segundo hasta la confirmación, 30 como mucho, sin último recurso (un `PADRE_DATOS` repetido se omite) | `SISTEMA.HIJO_LISTO` | Padre | Handshake — el idioma y la aventura los elige la propia pantalla |
-| `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | `_onPadreConfirmaHijoListo`: para la serie de `HIJO_LISTO` (`parar()`), anota `modoInicial` en el log y llama a `_activarUI`, que ejecuta `inicializarLogicaSeleccion()` (solo escribe una línea de depuración); devuelve `{ exito: true, estado: 'confirmado', timestamp }`; si falla, manda `SISTEMA.ERROR { error, controlador, timestamp }` al padre y devuelve `{ exito: false, error }` | (ninguna; `SISTEMA.ERROR` si falla) | — | Handshake |
+| `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | `_onPadreConfirmaHijoListo`: para la serie de `HIJO_LISTO` (`parar()`), anota `modoInicial` en el log y llama a `_activarUI`, que ejecuta `inicializarLogicaSeleccion()` (solo escribe una línea de depuración); devuelve `{ exito: true, estado: 'confirmado', timestamp }`; si falla, manda `SISTEMA.ERROR { codigo: 'CONTROLADOR_FALLIDO', mensaje, controlador }` al padre y devuelve `{ exito: false, error }` | (ninguna; `SISTEMA.ERROR` si falla) | — | Handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | `_onCambioModo`: si `modo` no es `casa` ni `aventura`, manda `SISTEMA.NACK { error: 'Modo inválido', modoRecibido }` y devuelve `{ exito: false }`; si lo es, manda `CAMBIO_MODO_ENTENDIDO` y enseguida `CAMBIO_MODO_EFECTUADO` y devuelve `{ exito: true }`. Sin efecto visual: esta pantalla gestiona su propia visibilidad. Si algo falla, manda `SISTEMA.ERROR { error, tipo: 'CAMBIO_MODO_FALLIDO' }` | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` (`SISTEMA.NACK` si el modo es inválido) | Padre | Participar en el ciclo de vida del modo aunque no cambie de pantalla internamente |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Padre | `_onCambioModoAplicado`: solo escribe en el log que el modo se aplicó | (ninguna) | — | 4.ª fase del protocolo de modo (§26.6) |
 | `SELECCION.VIDEO_INTRO_TERMINADO` | video-intro (el iframe de P4, que esta pantalla registra al crearlo) | Pasa a P5 (`mostrar(5)`) y devuelve `true` | (ninguna) | — | Seguir con la incorporación cuando termina el vídeo de introducción |
@@ -11809,7 +11810,7 @@ Primera pantalla visible para el usuario. Cubre toda la ventana (`z-index:2000`)
 | `SELECCION.P15_MOSTRADA` | Padre | Al mostrarse P15, la normativa (`_accionNormativa`: `{ timestamp }`) | Que el padre cargue iframes, datos y GPS mientras el usuario lee (§2.3) |
 | `SELECCION.REINICIAR` | Padre | Desde `_avisarReinicioAlPadre()`: cuando el usuario responde NO en el reto R-2 (P16; `verificarRetoR2`), justo antes de reiniciar la selección y volver a P1, y al volver a las banderas (`volverAElegirIdioma()`: el ✗ de P3 y el «No» del aviso sin audio) | Que el padre vuelva a poner a `false` `_codigoValidadoP14` e `_iframesPreCargadosP15` y borre el idioma guardado (`vv_idioma`) |
 | `NAVEGACION.SUPRIMIR_ROTACION` | Padre | Al abrir el mapa vintage de la aventura (`{ value: true }`) y al cerrarlo (`{ value: false }`) | Que el aviso de girar el dispositivo no estorbe mientras se ve el mapa vintage, que en algunas aventuras es horizontal |
-| `SISTEMA.ERROR` | Padre | Si falla el handler de `PADRE_CONFIRMA_HIJO_LISTO` (`{ error, controlador, timestamp }`) o el de `CAMBIO_MODO` (`{ error, tipo: 'CAMBIO_MODO_FALLIDO' }`) | Avisar al padre de un error propio (§10.16) |
+| `SISTEMA.ERROR` | Padre | Si falla el handler de `PADRE_CONFIRMA_HIJO_LISTO` (`CONTROLADOR_FALLIDO`, con `controlador`) o el de `CAMBIO_MODO` (`CAMBIO_MODO_FALLIDO`) | Avisar al padre de un error propio (§10.16) |
 | `SISTEMA.NACK` | Padre | Cuando `SISTEMA.CAMBIO_MODO` trae un modo inválido (`{ error: 'Modo inválido', modoRecibido }`) | Rechazar el mensaje (§10.11) |
 
 ---
@@ -11821,7 +11822,7 @@ Panel lateral izquierdo con un botón "Más opciones" que despliega iconos flota
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
 | `SISTEMA.PADRE_DATOS` | Padre (handshake) | Recibe `{ modo, timestamp }`; escribe el modo en el log y arranca la secuencia de `HIJO_LISTO` (una vez: cada segundo, hasta 30 veces, mientras no llegue `PADRE_CONFIRMA_HIJO_LISTO`; si se agotan, muestra la UI de todos modos) | `SISTEMA.HIJO_LISTO` | Padre | Handshake |
-| `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, anota `modoInicial` en el log, muestra la UI (`mostrarUI`) —los botones del menú están conectados desde el arranque (`inicializarLogicaMenu`, en `init()`, §26.13)—; devuelve `{ exito: true, estado: 'confirmado', timestamp }`; si falla, manda `SISTEMA.ERROR { error, controlador, timestamp }` | (ninguna; `SISTEMA.ERROR` si falla) | — | Handshake |
+| `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, anota `modoInicial` en el log, muestra la UI (`mostrarUI`) —los botones del menú están conectados desde el arranque (`inicializarLogicaMenu`, en `init()`, §26.13)—; devuelve `{ exito: true, estado: 'confirmado', timestamp }`; si falla, manda `SISTEMA.ERROR { codigo: 'CONTROLADOR_FALLIDO', mensaje, controlador }` | (ninguna; `SISTEMA.ERROR` si falla) | — | Handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Comprueba que `modo` sea `casa` o `aventura` (si no, manda `SISTEMA.NACK { error, modoRecibido }`); en `casa` resetea el temporizador a 000:00:00 (`resetearTemporizador`); manda `CAMBIO_MODO_ENTENDIDO` y enseguida `CAMBIO_MODO_EFECTUADO` y devuelve `{ exito: true }`. No muestra ni oculta el panel | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Participar en el protocolo de modo; en CASA el temporizador vuelve a cero |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Padre | Solo escribe en el log que el modo se aplicó | (ninguna) | — | 4.ª fase del protocolo de modo (§26.6) |
 | `AVENTURA.INICIADA` | Padre (`{ tiempoEstimado, timestamp }`; al restaurar el temporizador, `{ tiempoEstimado, pausado, timestamp }`) | Si trae `tiempoEstimado`, arranca la cuenta atrás (`iniciarTemporizador`: un tick por segundo) y devuelve `{ exito: true }`; si no, devuelve `{ exito: false, error: 'Sin tiempoEstimado' }` | `AVENTURA.TIEMPO_ACTUALIZADO`, cada segundo | Padre | Arrancar el temporizador de la aventura |
@@ -11848,7 +11849,7 @@ Panel lateral izquierdo con un botón "Más opciones" que despliega iconos flota
 | `AVENTURA.TIEMPO_AGOTADO` | Padre | Cuando la cuenta atrás llega a 0 (`{ mensaje, redirigir, timestamp }`) | Que el padre lance el fin de la aventura por tiempo |
 | `AVENTURA.ESTADISTICAS_TIEMPO` | Padre | Al atender `AVENTURA.FINALIZADA` (`{ tiempoTotal, tiempoRestante, tiempoUsado, completado }`) | Que el padre registre los tiempos y muestre el modal de finalización |
 | `CONTROL.DEV_CINCO_TOQUES` | Padre | Gesto del modo desarrollador (ver §24) | Modo desarrollador (ver §24) |
-| `SISTEMA.ERROR` | Padre | Errores propios: el handler de `PADRE_CONFIRMA_HIJO_LISTO` (`{ error, controlador, timestamp }`), el de `CAMBIO_MODO` (`{ error, tipo: 'CAMBIO_MODO_FALLIDO' }`), el click en «más opciones» (`contexto: 'click-mas-opciones'`) y la apertura de un enlace (`{ error, url, timestamp }`) | Avisar al padre de un error propio (§10.16) |
+| `SISTEMA.ERROR` | Padre | Errores propios (`{ codigo, mensaje }`): el handler de `PADRE_CONFIRMA_HIJO_LISTO` (`CONTROLADOR_FALLIDO`, con `controlador`), el de `CAMBIO_MODO` (`CAMBIO_MODO_FALLIDO`), el click en «más opciones» (`CLICK_MAS_OPCIONES_FALLIDO`) y la apertura de un enlace (`ENLACE_EXTERNO_FALLIDO`, con `url`) | Avisar al padre de un error propio (§10.16) |
 | `SISTEMA.NACK` | Padre | Cuando `SISTEMA.CAMBIO_MODO` trae un modo inválido (`{ error: 'Modo inválido', modoRecibido }`) | Rechazar el mensaje (§10.11) |
 
 ---
@@ -11869,7 +11870,7 @@ Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y 
 | `NAVEGACION.GPS.ESTADO_ACTUALIZADO` | Padre (`{ activo, permisos, precision, error }`) | En CASA deja el botón de ubicación rojo y deshabilitado («Ubicación no disponible en modo casa»); en AVENTURA no hace nada: el botón lo decide la distancia | (ninguna) | — | Mantener el botón de ubicación coherente con el modo |
 | `NAVEGACION.GPS.ERROR` | Padre (`{ codigo, mensaje, contexto }`) | Deja el error en el log con el código descrito (`PERMISSION_DENIED`, `POSITION_UNAVAILABLE` o `TIMEOUT`) | (ninguna) | — | Dejar constancia del error de GPS en el log |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Padre | Solo escribe en el log que el modo se aplicó | (ninguna) | — | 4.ª fase del protocolo de modo (§26.6) |
-| `SISTEMA.ERROR` | Padre | Solo escribe en el log el `error` y el `contexto` | (ninguna) | — | Dejar rastro de los errores que el padre le comunica (§10.16) |
+| `SISTEMA.ERROR` | Padre | Solo escribe en el log `codigo: mensaje` | (ninguna) | — | Dejar rastro de los errores que el padre le comunica (§10.16) |
 
 **Mensajes salientes de Hijo 2:**
 
@@ -11890,7 +11891,7 @@ Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y 
 | `NAVEGACION.MOSTRAR_MAPA_VINTAGE` | Padre | Al pulsar el botón de mapa vintage (`{}`) | Que el padre resuelva y muestre el mapa vintage de la aventura elegida |
 | `UI.ACCION_USUARIO` | Padre | Al pulsar el botón de imagen (`{ accion: 'mostrar-imagen' }`) o el de vídeo en un tramo (`{ accion: 'reproducir-video' }`), sin más datos | Que el padre abra el overlay correspondiente con lo del elemento actual |
 | `SISTEMA.NACK` | Padre | Cuando `SISTEMA.CAMBIO_MODO` trae un modo inválido (`{ error: 'Modo inválido', modoRecibido }`) | Rechazar el mensaje (§10.11) |
-| `SISTEMA.ERROR` | Padre | Si falla el handler de `CAMBIO_MODO` (`{ error, tipo: 'CAMBIO_MODO_FALLIDO' }`) | Avisar al padre de un error propio (§10.16) |
+| `SISTEMA.ERROR` | Padre | Si falla el handler de `CAMBIO_MODO` (`{ codigo: 'CAMBIO_MODO_FALLIDO', mensaje }`) | Avisar al padre de un error propio (§10.16) |
 
 ---
 
@@ -11924,7 +11925,7 @@ Gestiona la reproducción del audio de guía de cada parada. Su interfaz son el 
 | `AUDIO.ERROR` | Padre | Cuando el audio no se puede reproducir: error nativo del `<audio>` tras agotar los reintentos, o reproducción atascada (`{ audioId, error }`) | Que el padre dé el audio por no disponible y ofrezca saltarlo (§25.5f) |
 | `RETO.SOLICITAR_RETO` | Padre | Al pulsar `#retosBtn` (`{ contexto: 'manual', audioId }`) | Pedir al padre que muestre el reto de la parada actual |
 | `NAVEGACION.CAMBIO_PARADA_CONFIRMADO` | Padre | Tras procesar `NAVEGACION.CAMBIO_PARADA` (`{ idPunto }`) | Confirmar que conoce la parada activa |
-| `SISTEMA.ERROR` | Padre | Si falla un comando de audio del desplegable (`{ codigo: 'AUDIO_CONTROL_FALLIDO', mensaje, comando, timestamp }`) o el handler de `CAMBIO_MODO` (`{ error, tipo: 'CAMBIO_MODO_FALLIDO' }`) | Avisar al padre de un error propio (§7.4, §10.16) |
+| `SISTEMA.ERROR` | Padre | Si falla un comando de audio del desplegable (`{ codigo: 'AUDIO_CONTROL_FALLIDO', mensaje, comando, timestamp }`) o el handler de `CAMBIO_MODO` (`{ codigo: 'CAMBIO_MODO_FALLIDO', mensaje }`) | Avisar al padre de un error propio (§7.4, §10.16) |
 | `SISTEMA.NACK` | Padre | Cuando `SISTEMA.CAMBIO_MODO` trae un modo inválido (`{ error: 'Modo inválido', modoRecibido }`) | Rechazar el mensaje (§10.11) |
 
 ---
@@ -11946,7 +11947,7 @@ Muestra el reto interactivo de cada parada. Permanece bloqueado (no interactuabl
 | `RETO.CONFIRMADO` | Padre (`{ retoId }`, respuesta a `RETO.MOSTRADO`) | Solo escribe en el log que el padre recibió el reto mostrado | (ninguna) | — | Fase 3 del protocolo RETO (§26.12.1) |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Padre | Solo escribe en el log que el modo se aplicó | (ninguna) | — | 4.ª fase del protocolo de modo (§26.6) |
 | `SISTEMA.NACK` | Padre | Escribe en el log (`warn`) el `error` y el detalle de la petición rechazada | (ninguna) | — | Dejar rastro de un rechazo (§10.11) |
-| `SISTEMA.ERROR` | Padre | Escribe en el log (`error`) el `error` y el detalle | (ninguna) | — | Dejar rastro de los errores que le comunica el padre (§10.16) |
+| `SISTEMA.ERROR` | Padre | Solo escribe en el log `codigo: mensaje` | (ninguna) | — | Dejar rastro de los errores que le comunica el padre (§10.16) |
 
 **Mensajes salientes de Hijo 4:**
 
@@ -11962,7 +11963,7 @@ Muestra el reto interactivo de cada parada. Permanece bloqueado (no interactuabl
 | `RETO.OCULTAR` | Padre | Cuando el usuario cierra la ventana del reto (botón siguiente/continuar) | Pedir al padre que oculte el iframe hijo4 y el backdrop, y que rehabilite navegación/audio (`CONTROL.HABILITAR` a hijo2/hijo3); el padre responde con `RETO.LIMPIAR_ESTADO` para que este hijo limpie su propio estado |
 | `RETO.MOSTRADO` | Padre | Tras renderizar un reto recibido en `RETO.MOSTRAR` (`{ retoId }`) | Fase 2 del protocolo RETO: avisar al padre de que el reto ya está en pantalla |
 | `RETO.SOLICITAR_RETO` | Padre | Al pulsar `#botonRetos` (`{ contexto: 'hijo4-botonRetos' }`) | Pedir al padre que muestre el reto de la parada actual |
-| `SISTEMA.ERROR` | Padre | Si falla el handler de `CAMBIO_MODO` (`{ error, tipo: 'CAMBIO_MODO_FALLIDO' }`) | Avisar al padre de un error propio (§10.16) |
+| `SISTEMA.ERROR` | Padre | Si falla el handler de `CAMBIO_MODO` (`{ codigo: 'CAMBIO_MODO_FALLIDO', mensaje }`) | Avisar al padre de un error propio (§10.16) |
 | `SISTEMA.NACK` | Padre | Cuando `SISTEMA.CAMBIO_MODO` trae un modo inválido (`{ error: 'Modo inválido', modoRecibido }`) o falla (`{ error }`) | Rechazar el mensaje (§10.11) |
 
 ---
@@ -11979,7 +11980,7 @@ Herramienta de desarrollo. El iframe arranca oculto (`display:none; visibility:h
 | `NAVEGACION.LISTA_PARADAS` | Padre (al conectarse hijo5) | Guarda la lista y la parada actual tal cual llegan (`estado.aventuraParadas`, `estado.idPuntoActual`) y vuelve a pintar la interfaz con su modo: en CASA, los botones de parada/tramo con emoji, etiqueta y nombre completo (efecto marquee si el nombre no cabe; una fila que no puede pintar se omite con un `logger.error`) y la marca de la actual; si algo falla, manda `SISTEMA.ERROR` | (ninguna) | — | Poblar la barra con los botones navegables de la aventura |
 | `NAVEGACION.CAMBIO_PARADA` | Padre (`{ idPunto }`, en cada cambio que aplica, también los que pide hijo5) | Marca como actual el botón de ese número de punto (`_resaltarBotonParada`) | (ninguna) | — | Reflejar en la barra la parada activa |
 | `SISTEMA.CAMBIO_MODO_APLICADO` | Padre | Solo escribe en el log que el modo se aplicó | (ninguna) | — | 4.ª fase del protocolo de modo (§26.6) |
-| `SISTEMA.ERROR` | Padre | Escribe en el log (`error`) el `error`, el `contexto` y el `mensajeOriginal` | (ninguna) | — | Dejar rastro de los errores que le comunica el padre (§10.16) |
+| `SISTEMA.ERROR` | Padre | Solo escribe en el log `codigo: mensaje` | (ninguna) | — | Dejar rastro de los errores que le comunica el padre (§10.16) |
 
 **Mensajes salientes de Hijo 5:**
 
@@ -11992,7 +11993,7 @@ Herramienta de desarrollo. El iframe arranca oculto (`display:none; visibility:h
 | `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Al recibir el latido; la contesta el bus (`contestarLatido`), con `{ latido, timestamp, sano, problemas }` | Que el padre sepa que sigue vivo y entero (§2.7) |
 | `NAVEGACION.CAMBIO_PARADA` | Padre | Al pulsar un botón de parada o tramo | Ordenar al padre que cambie la parada activa |
 | `SISTEMA.CAMBIO_MODO` | Padre | Al pulsar el botón GPS (`{ modo, timestamp, origen: 'boton-gps' }`): pide el modo contrario al actual, `aventura` si está en `casa` y `casa` si está en `aventura`; no cambia su propio estado hasta que el padre confirma el cambio | Solicitar el cambio de modo al padre |
-| `SISTEMA.ERROR` | Padre | Errores propios, con `contexto`: `inicializacion-hijo5` (crítico), `click-boton-parada`, `manejarClickGPS` y `NAVEGACION.LISTA_PARADAS`; también por datos de mensaje inválidos y por el fallo de `CAMBIO_MODO` (`tipo: 'CAMBIO_MODO_FALLIDO'`) | Avisar al padre de un error propio (§10.16) |
+| `SISTEMA.ERROR` | Padre | Errores propios, con su `codigo`: `ARRANQUE_FALLIDO` (crítico), `CLICK_PARADA_FALLIDO`, `CLICK_MODO_FALLIDO` y `LISTA_PARADAS_FALLIDA`; `CAMBIO_MODO_INVALIDO` (un `CAMBIO_MODO` sin datos) y `CAMBIO_MODO_FALLIDO` | Avisar al padre de un error propio (§10.16) |
 | `SISTEMA.NACK` | Padre | Cuando `SISTEMA.CAMBIO_MODO` trae un modo inválido (`{ error, valoresValidos }`) | Rechazar el mensaje (§10.11) |
 
 ---
@@ -12690,7 +12691,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-3c55a349da57';
+const CACHE_VERSION = 'v-0047c763f79e';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

@@ -2931,7 +2931,7 @@
             await enviarMensaje({
                 destino: 'padre',
                 tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
-                datos: { error: error.message, controlador, timestamp: Date.now() }
+                datos: { codigo: 'CONTROLADOR_FALLIDO', mensaje: error.message, controlador }
             });
         } catch (notifyError) {
             logger.error(`${logPrefix} Error notificando al padre:`, notifyError);
@@ -2974,7 +2974,7 @@
         } catch (error) {
             logger.error(`${logPrefix} Error:`, error);
             try {
-                await enviarMensaje({ tipo: TIPOS_MENSAJE.SISTEMA.ERROR, destino: 'padre', datos: { error: error.message, tipo: 'CAMBIO_MODO_FALLIDO' } });
+                await enviarMensaje({ tipo: TIPOS_MENSAJE.SISTEMA.ERROR, destino: 'padre', datos: { codigo: 'CAMBIO_MODO_FALLIDO', mensaje: error.message } });
             } catch (e) {
                 logger.error(`${logPrefix} Error notificando fallo:`, e);
             }

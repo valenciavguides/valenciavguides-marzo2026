@@ -9853,8 +9853,8 @@ await _comprobarReanudacionAventura(logPrefix);
                         tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                         destino: mensaje.origen,
                         datos: {
-                            error: error.message,
-                            mensaje: 'Error procesando reto completado',
+                            codigo: 'RETO_COMPLETADO_FALLIDO',
+                            mensaje: error.message,
                             retoId: mensaje.datos?.retoId
                         }
                     });
@@ -9904,7 +9904,7 @@ await _comprobarReanudacionAventura(logPrefix);
                             await enviarMensaje_S2({
                                 tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                                 destino: mensaje.origen,
-                                datos: { error: 'GPS solo disponible en modo AVENTURA', contexto: 'gps_activar_restringido' }
+                                datos: { codigo: 'GPS_SOLO_EN_AVENTURA', mensaje: 'GPS solo disponible en modo AVENTURA' }
                             });
                             return;
                         }
@@ -9948,9 +9948,9 @@ await _comprobarReanudacionAventura(logPrefix);
                         tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                         destino: mensaje.origen,
                         datos: {
-                            error: error.message,
-                            contexto: 'gps_activar',
-                            mensajeOriginal: mensaje.id
+                            codigo: 'GPS_ACTIVAR_FALLIDO',
+                            mensaje: error.message,
+                            mensajeOriginalId: mensaje.id
                         }
                     });
                 } catch (notifError) {
