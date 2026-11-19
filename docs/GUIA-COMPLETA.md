@@ -4977,7 +4977,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-0444c3fa253e'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-644e6d25d1e0'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -9311,7 +9311,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-0444c3fa253e';
+const CACHE_VERSION = 'v-644e6d25d1e0';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -9366,7 +9366,7 @@ Cada fichero de datos de `PROTECTED_FILES` se carga por su función de `js/data-
 
 `puzzle.html` no importa `puzzles-aventuras.js`: recibe la imagen por URL de quien lo invoca.
 
-`js/data-loader.js` también exporta `limpiarCacheDatos()`, `getDataMode()`, `asegurarModo()` y `hayBackendDisponible()`, que son independientes de PROTECT_DATA, y `ensamblarTexto()`, con la que la demo gratis monta el texto de introducción con la copia pública de sus párrafos, `LANG_ARCHIVO_PARRAFOS`, que da también el nombre de la carpeta de cada idioma en `publico/` (§7.1, §21.1), y `cargarRetoParaMostrar()`, que prepara un reto para enseñarlo con `cargarRetos()` y `cargarPuzzle()` (§13).
+`js/data-loader.js` también exporta `getDataMode()`, `asegurarModo()` y `hayBackendDisponible()`, que son independientes de PROTECT_DATA, y `ensamblarTexto()`, con la que la demo gratis monta el texto de introducción con la copia pública de sus párrafos, `LANG_ARCHIVO_PARRAFOS`, que da también el nombre de la carpeta de cada idioma en `publico/` (§7.1, §21.1), y `cargarRetoParaMostrar()`, que prepara un reto para enseñarlo con `cargarRetos()` y `cargarPuzzle()` (§13).
 
 **Lo decidido:**
 
@@ -12734,7 +12734,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-0444c3fa253e';
+const CACHE_VERSION = 'v-644e6d25d1e0';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

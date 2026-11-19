@@ -329,13 +329,6 @@ export async function cargarIndice() {
 }
 
 /**
- * Limpia la caché de datos (útil al cambiar de aventura/idioma)
- */
-export function limpiarCacheDatos() {
-    dataCache.clear();
-}
-
-/**
  * Devuelve el modo actual de datos
  */
 export function getDataMode() {

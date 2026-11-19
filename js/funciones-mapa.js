@@ -1113,7 +1113,7 @@ export function estaInicializado() {
  * @param {Function} operacion - Operación a ejecutar
  * @returns {Promise<any>} Resultado de la operación
  */
-export async function ejecutarOperacionMapa(operacion) {
+async function ejecutarOperacionMapa(operacion) {
     return new Promise((resolve, reject) => {
         if (!_mapaInstance) {
             reject(new Error('Mapa no inicializado'));
@@ -1235,7 +1235,7 @@ export async function setMapView(center, zoom, opciones = {}) {
  * Obtiene el centro actual del mapa
  * @returns {Promise<{lat: number, lng: number, zoom: number}>} Coordenadas del centro
  */
-export async function getMapCenter() {
+async function getMapCenter() {
     if (!_mapaInstance) {
         throw new Error('Servicio de mapa no inicializado');
     }

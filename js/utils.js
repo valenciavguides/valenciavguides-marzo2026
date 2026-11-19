@@ -617,7 +617,7 @@ let _direccionesNuevas = 0;
  * @param {string|URL} url - Una dirección relativa se resuelve contra la página
  * @returns {string} La dirección absoluta, con su `_v`
  */
-export function direccionNueva(url) {
+function direccionNueva(url) {
     const otra = new URL(url, globalThis.location?.href);
     _direccionesNuevas += 1;
     otra.searchParams.set('_v', `${Date.now().toString(36)}${_direccionesNuevas}`);
