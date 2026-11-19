@@ -2,15 +2,14 @@
  * 09-mode-change.spec.js
  *
  * Prerequisito DT-1 Opción B — escenario 1e:
- *   "El test debe disparar un cambio de modo y confirmar que los 4 mensajes
+ *   "El test debe disparar un cambio de modo y confirmar que los 3 mensajes
  *   se producen con el hijo correcto, que globalThis.estadoPadre.modo.actual cambia,
  *   y que el Map _respuestasEntendidoActual se limpia al inicio de cada ciclo."
  *
- * Protocolo de cambio de modo (4 fases):
+ * Protocolo de cambio de modo (3 pasos; no hay un cuarto, MC-10):
  *   1. CAMBIO_MODO      padre → hijo    (padre ordena el cambio)
  *   2. ENTENDIDO        hijo → padre    (hijo confirma haber recibido)
  *   3. EFECTUADO        hijo → padre    (hijo ha aplicado el cambio)
- *   4. APLICADO (ACK)   padre → hijo    (padre confirma que todos efectuaron)
  *
  * Escenarios verificables sin iframes reales:
  *   MC-1  manejarCambioModo existe en app.js y está expuesta en window
@@ -266,7 +265,7 @@ test.describe('Protocolo de cambio de modo — escenario 1e', () => {
 
   // ── MC-10: Tipos de control del protocolo completo ────────────────────
 
-  test('MC-10. Los 4 tipos del protocolo completo existen: CAMBIO_MODO + ENTENDIDO + EFECTUADO + RESPONSE', async ({ page }) => {
+  test('MC-10. El protocolo son 3 tipos: CAMBIO_MODO + ENTENDIDO + EFECTUADO, sin un cuarto paso (APLICADO)', async ({ page }) => {
     const tipos = await page.evaluate(() => {
       const tm = globalThis.TIPOS_MENSAJE;
       if (!tm?.SISTEMA) return null;
@@ -274,13 +273,13 @@ test.describe('Protocolo de cambio de modo — escenario 1e', () => {
         cambioModo: !!tm.SISTEMA.CAMBIO_MODO,
         entendido: !!tm.SISTEMA.CAMBIO_MODO_ENTENDIDO,
         efectuado: !!tm.SISTEMA.CAMBIO_MODO_EFECTUADO,
-        response: !!tm.SISTEMA.CAMBIO_MODO_APLICADO,
+        aplicado: 'CAMBIO_MODO_APLICADO' in tm.SISTEMA,
       };
     });
     expect(tipos).not.toBeNull();
     expect(tipos.cambioModo).toBe(true);
     expect(tipos.entendido).toBe(true);
     expect(tipos.efectuado).toBe(true);
-    expect(tipos.response).toBe(true);
+    expect(tipos.aplicado).toBe(false);
   });
 });

@@ -1358,17 +1358,6 @@
             }
         });
 
-        // Controlador: SISTEMA.CAMBIO_MODO_APLICADO
-        registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_APLICADO, async (mensaje) => {
-            const logPrefix = `[hijo3][CAMBIO_MODO_APLICADO]`;
-            try {
-                const { modo } = mensaje.datos || {};
-                logger.success(`${logPrefix} ✅ Cambio de modo a "${modo}" aplicado globalmente`);
-            } catch (error) {
-                logger.error(`${logPrefix} Error:`, error);
-            }
-        });
-
         /**
          * Controlador: CONTROL.HABILITAR
          * Descripción: Habilita controles específicos según el mensaje del padre

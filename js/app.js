@@ -204,19 +204,6 @@ export async function actualizarInterfazModo(estado, modo) {
         logger.info(`[actualizarInterfazModo] Esperando EFECTUADO de ${hijosList.length} hijos...`);
         await esperarRespuestas(_respuestasEfectuadoActual, hijosList, 10000, 'EFECTUADO');
 
-        // 4. Enviar APLICADO a todos
-        logger.info(`[actualizarInterfazModo] Enviando APLICADO a todos los hijos...`);
-        const promesasAplicado = hijosList.map(hijoId =>
-            Promise.resolve(enviarMensaje({
-                destino: hijoId,
-                tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_APLICADO,
-                datos: { modo, timestamp: Date.now(), mensajeId }
-            })).catch(err => {
-                logger.error(`[actualizarInterfazModo] Error enviando APLICADO a ${hijoId}:`, err);
-            })
-        );
-        await Promise.all(promesasAplicado);
-
         logger.success(`[actualizarInterfazModo] ✅ Protocolo bidireccional completado para modo '${modo}'`);
 
     } finally {

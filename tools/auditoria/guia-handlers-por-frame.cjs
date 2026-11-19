@@ -39,7 +39,7 @@ const residuoImports = [];
 const deFrame = (pagina, opciones) => { const r = ficherosDelFrame(pagina, opciones); residuoImports.push(...r.residuo); return r.ficheros; };
 const BUS_ENVIA_POR_EL_HIJO = ['SISTEMA.HIJO_PREPARADO', 'SISTEMA.HIJO_LISTO', 'SISTEMA.HEARTBEAT_RESPONSE', 'SISTEMA.LO_QUE_FALTA'];
 const BUS_ATIENDE_POR_EL_HIJO = ['SISTEMA.HEARTBEAT', 'SISTEMA.VOLVER_A_PEDIR'];
-const TRANSVERSALES = new Set(['SISTEMA.ERROR', 'SISTEMA.NACK', 'SISTEMA.HEARTBEAT', 'SISTEMA.HEARTBEAT_RESPONSE', 'SISTEMA.CAMBIO_MODO_APLICADO', 'SISTEMA.CONFIRMACION', 'SISTEMA.LO_QUE_FALTA', 'SISTEMA.VOLVER_A_PEDIR']);
+const TRANSVERSALES = new Set(['SISTEMA.ERROR', 'SISTEMA.NACK', 'SISTEMA.HEARTBEAT', 'SISTEMA.HEARTBEAT_RESPONSE', 'SISTEMA.CONFIRMACION', 'SISTEMA.LO_QUE_FALTA', 'SISTEMA.VOLVER_A_PEDIR']);
 const FRAMES = [
   { clave: 'padre', s26: /^#### 26\.12\.1 /, salientes: /^#### 26\.12\.2 /, ficheros: deFrame('codigo-padre.html', { conBus: true }) },
   { clave: 'selección', s7: /^### 7\.1 /, s8: /^### 8\.4 /, s26: /^#### 26\.12\.3 /, ficheros: deFrame('En-busca-del-tesoro.html') },
