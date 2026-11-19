@@ -641,11 +641,6 @@ async function restaurarEstadoModoAnterior(estado, modoAnterior, modoFallido, mo
 // La coordinación entre hijos no vive en este módulo: la hacen los handlers registrados en el
 // script inline de codigo-padre.html (Script 1 — controladores del padre).
 
-// NAVEGACION.RESPUESTA_DATOS_PARADAS no se maneja aqui: lo emite codigo-padre.html y lo
-// recibe hijo5 (boton-casa-hijo5.html), con su propio registrarControladorSeguro(). hijo2 no
-// recibe ninguna lista (docs/estudio-caminos.md, K-130). El payload real es { paradas, aventura?, timestamp },
-// y cada parada es una fila { idPunto, tipo, nombre } de listaDeParadasParaHijo5() (codigo-padre.html, Script 1).
-
 // Hacer funciones disponibles globalmente para compatibilidad con carga como script
 // Note: These are assignments to window properties, not parameter reassignments
 globalThis.manejarCambioModo = globalThis.manejarCambioModo || manejarCambioModo;

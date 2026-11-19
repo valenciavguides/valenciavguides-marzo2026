@@ -6,18 +6,19 @@
  * El número de un elemento viajaba en el cambio de parada con cuatro nombres (`paradaId`, `parada_id`, `padreId`, `padreid`)
  * y dos formatos: el número de punto (`Av1-P-1`) por los caminos del padre y la clave con su prefijo (`padre-P1`) en el toque
  * de hijo5, y cada receptor lo traducía a su manera. Medido en ejecución: con un tramo, la confirmación del mapa a hijo5
- * llevaba una clave fabricada (`padre-Av1-TR-1`) con la que hijo5 no encontraba su botón. El cambio de parada, su
- * confirmación, el evento del mapa y la lista de hijo5 llevan el número de punto, el id de la entrada del elemento en la
+ * llevaba una clave fabricada (`padre-Av1-TR-1`) con la que hijo5 no encontraba su botón. El cambio de parada, la
+ * confirmación de hijo3, el evento del mapa y la lista de hijo5 llevan el número de punto, el id de la entrada del elemento en la
  * tabla del mapa, en `idPunto`; la fila la busca solo el padre, por su tabla.
  *
  *   CC-1  El cambio de parada que reparte el padre lleva `{ idPunto }` a hijo3 y a hijo5 y `{ idPunto, tipo }` a hijo2; el
  *         evento del mapa, `{ origen, datos: { idPunto } }`; y la confirmación de hijo3, `{ idPunto }`. Control: los tres
  *         hijos, el mapa y el padre los reciben.
- *   CC-2  La lista de hijo5 es una fila `{ idPunto, tipo, nombre }` por punto del recorrido, en su orden: los puntos de la
- *         tabla del mapa, sin las filas pre-intro ni la intro.
- *   CC-3  El toque de un tramo en hijo5 manda `{ idPunto }` y deja el padre en ese tramo, y la confirmación del mapa
- *         (`{ idPunto }`) marca el botón del tramo ella sola.
- *   CC-4  Una fila de la lista sin número de punto no se pinta, y se dice; una sin nombre sí se pinta.
+ *   CC-2  La lista de hijo5, la que le llega al conectarse, es una fila `{ idPunto, tipo, etiqueta, nombre }` por punto del
+ *         recorrido, en su orden: los puntos de la tabla del mapa, sin las filas pre-intro ni la intro; la etiqueta, la de
+ *         su número de punto («P1», «T2», «Inicio»).
+ *   CC-3  El toque de un tramo en hijo5 manda `{ idPunto }` y deja el padre en ese tramo, y el cambio de parada que el
+ *         padre reparte (`{ idPunto }`), que le llega también a hijo5, marca el botón del tramo él solo.
+ *   CC-4  Una fila de la lista sin número de punto o sin etiqueta no se pinta, y se dice; una sin nombre sí se pinta.
  *
  * Por los caminos reales: el padre con sus hijos, en CASA con el modo DEV (hijo5 a la vista); el toque, con el botón de
  * hijo5. CC-4 abre hijo5 solo en un marco, como el spec 119.
@@ -26,6 +27,8 @@
  * entero), CC-2 (todas las filas, con `id` fabricado en los tramos y las columnas de la fila), CC-3 (el toque manda los
  * cuatro nombres con la clave, y la confirmación del mapa no marca el tramo) y CC-4 (sin `id` ni `parada_id`, hijo5 no
  * pinta ninguna de las tres).
+ * Con la lista en `NAVEGACION.RESPUESTA_DATOS_PARADAS`, sin etiqueta, y la marca del toque puesta por la confirmación del
+ * mapa, caen CC-2, CC-3 y CC-4.
  */
 'use strict';
 
@@ -38,7 +41,7 @@ const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 // Aventura1 (js/aventuras-ID-padre.js y js/coordenadas-aventuras.js).
 const INICIO = { lat: 39.47876, lng: -0.37626 };
 const TRAMO = 'Av1-TR-1';
-const MARCAS = ['NAVEGACION.CAMBIO_PARADA', 'NAVEGACION.CAMBIO_PARADA_CONFIRMADO', 'NAVEGACION.RESPUESTA_DATOS_PARADAS'];
+const MARCAS = ['NAVEGACION.CAMBIO_PARADA', 'NAVEGACION.CAMBIO_PARADA_CONFIRMADO'];
 
 async function prepararPadre(page, context) {
   // Antes del goto, para que el watchPosition real no se quede colgado en Firefox (spec 123).
@@ -114,50 +117,63 @@ test.describe('CC — El cambio de parada lleva su número de punto en idPunto',
       .toEqual([{ idPunto: TRAMO }]);
   });
 
-  test('CC-2. La lista de hijo5 es una fila { idPunto, tipo, nombre } por punto del recorrido, en su orden', async ({ page, context }) => {
+  test('CC-2. La lista de hijo5 es una fila { idPunto, tipo, etiqueta, nombre } por punto del recorrido, en su orden', async ({ page, context }) => {
+    // La lista le llega a hijo5 al conectarse (su HIJO_LISTO): se apunta desde que arranca su documento. El nombre del
+    // iframe se mira al recibir: el mismo `window` puede venir del documento vacío del iframe (Firefox).
+    await page.addInitScript(() => {
+      if (globalThis.top === globalThis) return;
+      globalThis.__listas = [];
+      globalThis.addEventListener('message', (e) => {
+        if (globalThis.name === 'hijo5' && e.data?.tipo === 'NAVEGACION.LISTA_PARADAS') globalThis.__listas.push(e.data.datos);
+      });
+    });
     await prepararPadre(page, context);
-    await espiar(page);
-    // El reparto de la aventura (distribuirDatosAventura) se la manda a hijo5; aquí se le vuelve a mandar para leerla.
-    await page.evaluate(() => globalThis.distribuirDatosAventura('Aventura1', 'es'));
-    await expect.poll(() => vistosEn(page, 'hijo5', 'NAVEGACION.RESPUESTA_DATOS_PARADAS').then((l) => l.length), { timeout: 15_000, message: 'control: la lista llega' }).toBeGreaterThan(0);
-    const { paradas } = (await vistosEn(page, 'hijo5', 'NAVEGACION.RESPUESTA_DATOS_PARADAS')).at(-1);
+    const hijo5 = marco(page, 'hijo5');
+    await expect.poll(() => hijo5.evaluate(() => globalThis.__listas?.length ?? 0), { timeout: 15_000, message: 'control: la lista llega' }).toBeGreaterThan(0);
+    const { paradas } = (await hijo5.evaluate(() => globalThis.__listas)).at(-1);
     // Los puntos del recorrido, de la otra tabla: las entradas del mapa que no son de referencia, en su orden.
     const puntos = await page.evaluate(() => globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas
       .filter((c) => c.tipo !== 'referencia').map((c) => ({ id: c.id, tipo: c.tipo })));
-    expect(paradas.map((p) => Object.keys(p).sort().join(',')).filter((k) => k !== 'idPunto,nombre,tipo'), 'cada fila lleva idPunto, tipo y nombre, y nada más').toEqual([]);
+    expect(paradas.map((p) => Object.keys(p).sort().join(',')).filter((k) => k !== 'etiqueta,idPunto,nombre,tipo'), 'cada fila lleva idPunto, tipo, etiqueta y nombre, y nada más').toEqual([]);
     expect(paradas.map((p) => ({ id: p.idPunto, tipo: p.tipo })), 'los puntos del recorrido, en su orden').toEqual(puntos);
     expect(paradas.filter((p) => typeof p.nombre !== 'string' || p.nombre === ''), 'todas con nombre').toEqual([]);
+    // La etiqueta, del número de punto: «Inicio», «P<n>» para una parada y «T<n>» para un tramo.
+    const etiquetaDe = (p) => (p.tipo === 'inicio' ? 'Inicio' : `${p.tipo === 'tramo' ? 'T' : 'P'}${Number.parseInt(/-(\d+)$/.exec(p.idPunto)[1], 10)}`);
+    expect(paradas.filter((p) => p.etiqueta !== etiquetaDe(p)).map((p) => `${p.idPunto}: ${p.etiqueta}`), 'la etiqueta de cada botón, la de su número de punto').toEqual([]);
   });
 
-  test('CC-3. El toque de un tramo manda idPunto y deja el padre en él; la confirmación del mapa marca su botón ella sola', async ({ page, context }) => {
+  test('CC-3. El toque de un tramo manda idPunto y deja el padre en él; el cambio de parada del padre marca su botón él solo', async ({ page, context }) => {
     await prepararPadre(page, context);
     await espiar(page);
     const hijo5 = marco(page, 'hijo5');
     await hijo5.locator(`.parada-tramo-btn[data-id-punto="${TRAMO}"]`).click({ timeout: 15_000 });
     await expect.poll(() => deHijo(page, 'hijo5', 'NAVEGACION.CAMBIO_PARADA').then(delTramo), { timeout: 15_000, message: 'el toque manda el número de punto' }).toEqual([{ idPunto: TRAMO }]);
     await expect.poll(() => page.evaluate(() => globalThis._idDelElementoActual?.() ?? null), { timeout: 15_000, message: 'el padre queda en el tramo' }).toBe(TRAMO);
-    await expect.poll(() => vistosEn(page, 'hijo5', 'NAVEGACION.CAMBIO_PARADA_CONFIRMADO').then(delTramo), { timeout: 15_000, message: 'la confirmación del mapa' }).toEqual([{ idPunto: TRAMO }]);
+    await expect.poll(() => vistosEn(page, 'hijo5', 'NAVEGACION.CAMBIO_PARADA').then(delTramo), { timeout: 15_000, message: 'el cambio que reparte el padre le llega también a hijo5, que lo pidió' }).toEqual([{ idPunto: TRAMO }]);
+    await expect.poll(() => hijo5.evaluate(() => [...document.querySelectorAll('.parada-tramo-btn.actual')].map((b) => b.dataset.idPunto)), { timeout: 10_000, message: 'su botón marcado, y solo él' })
+      .toEqual([TRAMO]);
 
-    // Sin la marca del toque, la confirmación sola tiene que marcar el botón del tramo.
+    // Sin marca, el cambio de parada del padre solo tiene que marcar el botón del tramo.
     await hijo5.evaluate(() => document.querySelectorAll('.parada-tramo-btn').forEach((b) => b.classList.remove('actual')));
-    await page.evaluate((t) => globalThis.mensajeria.enviarMensaje({ destino: 'hijo5', tipo: 'NAVEGACION.CAMBIO_PARADA_CONFIRMADO', datos: { idPunto: t } }), TRAMO);
+    await page.evaluate((t) => globalThis.mensajeria.enviarMensaje({ destino: 'hijo5', tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: t } }), TRAMO);
     await expect.poll(() => hijo5.evaluate(() => [...document.querySelectorAll('.parada-tramo-btn.actual')].map((b) => b.dataset.idPunto)), { timeout: 10_000, message: 'marcado, y solo él' })
       .toEqual([TRAMO]);
   });
 
-  test('CC-4. Una fila sin número de punto no se pinta, y se dice; una sin nombre sí', async ({ page }) => {
+  test('CC-4. Una fila sin número de punto o sin etiqueta no se pinta, y se dice; una sin nombre sí', async ({ page }) => {
     const errores = [];
     page.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
     const hijo = await abrirHijoEnMarco(page, 'boton-casa-hijo5.html');
     await enviarAlHijo(page, {
-      tipo: 'NAVEGACION.RESPUESTA_DATOS_PARADAS',
+      tipo: 'NAVEGACION.LISTA_PARADAS',
       origen: 'padre',
       destino: 'hijo5',
       datos: {
         paradas: [
-          { idPunto: 'Av1-P-1', tipo: 'parada', nombre: 'Parada 1' },
-          { idPunto: 'Av1-P-2', tipo: 'parada' },
-          { tipo: 'parada', nombre: 'Sin número de punto' },
+          { idPunto: 'Av1-P-1', tipo: 'parada', etiqueta: 'P1', nombre: 'Parada 1' },
+          { idPunto: 'Av1-P-2', tipo: 'parada', etiqueta: 'P2' },
+          { tipo: 'parada', etiqueta: 'P3', nombre: 'Sin número de punto' },
+          { idPunto: 'Av1-P-4', tipo: 'parada', nombre: 'Sin etiqueta' },
         ],
       },
     });

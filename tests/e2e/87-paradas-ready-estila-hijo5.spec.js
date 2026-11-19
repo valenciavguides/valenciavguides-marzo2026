@@ -19,11 +19,10 @@ const ESTILO = 'vv-hijo5-paradas-fix-style';
  * No se simula ningun tramo. El test empuja por la unica puerta real —un mensaje— y deja
  * que la aplicacion haga el resto:
  *
- *   el padre manda NAVEGACION.RESPUESTA_DATOS_PARADAS a hijo5
- *     -> hijo5 valida y guarda las paradas (~L1074)
- *     -> al no estar en modo aventura llama a activarModoInicial('casa') (~L1081)
- *     -> que en modo casa llama a generarBotonesParadas() (~L480)
- *     -> que al terminar avisa al padre con PARADAS.READY (~L645)
+ *   el padre manda NAVEGACION.LISTA_PARADAS a hijo5
+ *     -> hijo5 valida y guarda las paradas
+ *     -> en CASA pinta sus botones (generarBotonesParadas, por _actualizarUIParaModo)
+ *     -> que al terminar avisa al padre con PARADAS.READY
  *     -> el padre inyecta <style id="vv-hijo5-paradas-fix-style"> DENTRO del documento
  *        de hijo5 (fondo transparente de #paradas-window)
  *
@@ -38,9 +37,9 @@ const ESTILO = 'vv-hijo5-paradas-fix-style';
  * Y para que no sea decorativo, se ha medido que se pone ROJO al vaciar la inyeccion de
  * estilo. Un test de refactorizacion que pasa con el motor quitado no protege nada.
  *
- * OJO al orden: hijo5 ignora unas paradas si ya recibio otras (`estado.datosRecibidos`,
- * ~L1060). Por eso PR-1 comprueba antes que todavia no las tiene; si la aplicacion se las
- * hubiera dado por su cuenta, el mensaje del test no haria nada y el verde seria falso.
+ * OJO al orden: sin aventura elegida (como aqui), hijo5 se conecta sin lista: el padre no tiene
+ * que mandarle, y lo dice. Por eso PR-1 comprueba antes que el estilo todavia no esta; si la
+ * aplicacion le hubiera dado paradas por su cuenta, el mensaje del test no demostraria nada.
  */
 
 async function arrancarConHijo5(page, context) {
@@ -60,14 +59,14 @@ async function arrancarConHijo5(page, context) {
   );
 }
 
-/** Le da a hijo5 un juego de paradas minimo, con la forma que le manda el padre: { idPunto, tipo, nombre }. */
+/** Le da a hijo5 un juego de paradas minimo, con la forma que le manda el padre: { idPunto, tipo, etiqueta, nombre }. */
 async function mandarParadas(page) {
   return page.evaluate(async (id) => {
-    const paradas = [1, 2, 3].map((n) => ({ idPunto: `Av1-P-${n}`, tipo: 'parada', nombre: `Parada de prueba ${n}` }));
+    const paradas = [1, 2, 3].map((n) => ({ idPunto: `Av1-P-${n}`, tipo: 'parada', etiqueta: `P${n}`, nombre: `Parada de prueba ${n}` }));
     await globalThis.mensajeria.enviarMensaje({
       destino: id,
       origen: 'padre',
-      tipo: 'NAVEGACION.RESPUESTA_DATOS_PARADAS',
+      tipo: 'NAVEGACION.LISTA_PARADAS',
       datos: { paradas },
     });
   }, ID);

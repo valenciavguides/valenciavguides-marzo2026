@@ -1748,10 +1748,9 @@ async function manejarCambiarParada(mensaje) {
             throw new Error(`Parada ${idPunto} no encontrada en datos base (AVENTURA_PARADAS tiene ${globalThis.AVENTURA_PARADAS?.length || 0} elementos)`);
         }
 
-        // La consulta pendiente: el elemento, y a quién confirmarle el cambio (completarCambioParada).
+        // La consulta pendiente: el elemento que se está cambiando (completarCambioParada).
         estadoMapa.consultaParadaPendiente = {
             idPunto,
-            origen: mensaje.origen,
             timestamp: Date.now()
         };
         estadoMapa.esperandoCoordenadas = true;
@@ -1857,7 +1856,7 @@ async function completarCambioParada() {
     const logPrefix = '[COMPLETAR_CAMBIO_PARADA]';
 
     try {
-        const { idPunto, origen } = estadoMapa.consultaParadaPendiente;
+        const { idPunto } = estadoMapa.consultaParadaPendiente;
         const { coordenadas } = estadoMapa.datosRecopilados;
 
         // Reconfirmación del mismo elemento ya activo — p.ej. el padre reenvía CAMBIO_PARADA
@@ -2087,17 +2086,6 @@ async function completarCambioParada() {
 
         // Actualizar estado
         estadoMapa.paradaActual = idPunto;
-
-        // Confirmar a quien lo pidió (hijo5-casa).
-        // Solo a otro frame: si el cambio lo despachó el propio padre ('padre'), el resultado ya
-        // le vuelve por despacharLocal, y enviárselo por el bus no saldría.
-        if (origen && origen !== 'padre') {
-            enviarMensaje({
-                destino: origen,
-                tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA_CONFIRMADO,
-                datos: { idPunto }
-            });
-        }
 
         logger.info(`${logPrefix} Cambio de parada completado exitosamente`);
 

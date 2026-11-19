@@ -352,17 +352,13 @@
 
     // ── Helpers para generarBotonesParadas ───────────────────────────────────────
 
+    // El aspecto de cada tipo de botón: su clase y su emoji. Lo que dice —la etiqueta («P1», «T2», «Inicio») y el nombre—
+    // viene en la lista del padre.
     const _TIPO_BTN = {
-        parada: { clase: 'parada-btn', emoji: '🎯', tituloFn: n => `P${n ?? '?'}` },
-        tramo:  { clase: 'tramo-btn',  emoji: '🛣️', tituloFn: n => `T${n ?? '?'}` },
-        inicio: { clase: 'inicio-btn', emoji: '📌', tituloFn: () => 'Inicio'       },
+        parada: { clase: 'parada-btn', emoji: '🎯' },
+        tramo:  { clase: 'tramo-btn',  emoji: '🛣️' },
+        inicio: { clase: 'inicio-btn', emoji: '📌' },
     };
-
-    // El número que enseña el botón (P1, T2…), sacado de su número de punto: `Av1-P-1` es la parada 1 y `Av1-TR-2`, el tramo 2.
-    function _extraerNumeroPunto(idPunto) {
-        const m = /(?:^|-)(?:P|TR)-(\d+)$/.exec(idPunto || '');
-        return m ? Number.parseInt(m[1], 10) : null;
-    }
 
     function _activarMarquee(btn, nombre) {
         requestAnimationFrame(() => {
@@ -380,19 +376,15 @@
             const clickPrefix = `${logPrefix}[click-${titulo}]`;
             const { idPunto } = punto;
             try {
-                logger.info(`${clickPrefix} Click en botón de parada/tramo`);
-                estado.idPuntoActual = idPunto;
-                _marcarBotonActual(idPunto);
-                logger.info(`${clickPrefix} Botón marcado como activo visualmente`);
-                logger.info(`[hijo5] Click en ${titulo}: idPunto=${idPunto}`);
-                logger.debug(`${clickPrefix} Enviando cambio de parada al padre: ${idPunto}`);
-                // El elemento se pide por su número de punto: su fila la busca el padre.
+                // El elemento se pide por su número de punto: su fila la busca el padre. El botón no se marca aquí: lo marca el
+                // NAVEGACION.CAMBIO_PARADA con el que el padre reparte el cambio a los hijos cuando lo aplica, también el que
+                // pide este frame; si no lo aplica, la marca se queda donde estaba.
+                logger.info(`${clickPrefix} Cambio de parada pedido al padre: ${idPunto}`);
                 await enviarMensaje({
                     destino: 'padre',
                     tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA,
                     datos: { idPunto }
                 });
-                logger.info(`${clickPrefix} Solicitud de cambio de parada enviada exitosamente`);
             } catch (clickError) {
                 logger.error(`${clickPrefix} Error al manejar click:`, clickError);
                 try {
@@ -410,16 +402,15 @@
 
     function _crearBotonParada(punto, lista, logPrefix) {
         try {
-            // La lista es la del padre (listaDeParadasParaHijo5, codigo-padre.html): una fila { idPunto, tipo, nombre } por
-            // punto del recorrido. Una fila sin número de punto, o con un tipo que este frame no sabe pintar, es un fallo del
-            // padre: no se pinta, y se dice.
+            // La lista es la del padre (listaDeParadasParaHijo5, codigo-padre.html): una fila { idPunto, tipo, etiqueta, nombre }
+            // por punto del recorrido. Una fila sin número de punto o sin etiqueta, o con un tipo que este frame no sabe pintar,
+            // es un fallo del padre: no se pinta, y se dice.
             const cfg = _TIPO_BTN[punto?.tipo];
-            if (!cfg || !punto.idPunto) {
+            if (!cfg || !punto.idPunto || !punto.etiqueta) {
                 logger.error(`${logPrefix} Fila de la lista de paradas que hijo5 no puede pintar, omitida:`, punto);
                 return false;
             }
-            const num = _extraerNumeroPunto(punto.idPunto);
-            const titulo = cfg.tituloFn(num);
+            const titulo = punto.etiqueta;
             const nombre = punto.nombre || '';
             const btn = document.createElement('button');
             btn.className = `parada-tramo-btn ${cfg.clase}`;
@@ -488,9 +479,8 @@
         return null;
     }
 
-    // La ÚNICA función que pone la clase `actual`: la llaman el click de un botón, la generación de la lista, el cambio de
-    // parada del padre y su confirmación. Marca el botón de ese número de punto (el que lleva en `data-id-punto`) y se lo
-    // quita a los demás.
+    // La ÚNICA función que pone la clase `actual`: la llaman la generación de la lista y el cambio de parada del padre. Marca
+    // el botón de ese número de punto (el que lleva en `data-id-punto`) y se lo quita a los demás.
     function _marcarBotonActual(idPunto) {
         document.querySelectorAll('.parada-tramo-btn').forEach(b => b.classList.remove('actual'));
         const btn = document.querySelector(`.parada-tramo-btn[data-id-punto="${idPunto}"]`);
@@ -508,11 +498,10 @@
     }
 
     function _validarMensajeParadas(mensaje, logPrefix) {
-        if (estado.datosRecibidos) { logger.debug(`${logPrefix} Datos ya recibidos anteriormente, ignorando mensaje duplicado`); return 'dup'; }
         if (!mensaje.datos || typeof mensaje.datos !== 'object') { logger.error(`${logPrefix} Mensaje sin datos o datos inválidos`, mensaje); return 'error'; }
         const { paradas } = mensaje.datos;
         if (!paradas || !Array.isArray(paradas)) { logger.error(`${logPrefix} Paradas no es un array válido`, typeof paradas); return 'error'; }
-        if (paradas.length === 0) { logger.warn(`${logPrefix} Array de paradas vacío`); return 'empty'; }
+        if (paradas.length === 0) { logger.error(`${logPrefix} La lista de paradas llega vacía`); return 'empty'; }
         return null;
     }
 
@@ -525,18 +514,10 @@
     // Estado del componente
     const estado = {
         modo: MODOS.CASA,
-        aventuraParadas: [], // La lista del padre: { idPunto, tipo, nombre } por punto del recorrido
-        datosRecibidos: false, // Flag para evitar procesamiento duplicado
+        aventuraParadas: [], // La lista del padre: { idPunto, tipo, etiqueta, nombre } por punto del recorrido
         hijoListoEnviado: false,  // Flag para evitar envío duplicado de HIJO_LISTO
-        idPuntoActual: null  // El número de punto del botón activo (para restaurar al regenerar)
+        idPuntoActual: null  // El número de punto del elemento actual del padre (se marca al volver a pintar la lista)
     };
-
-    // Controladores se registrarán después de la confirmación del padre
-    // para evitar duplicados y asegurar inicialización completa
-
-    // Array de paradas y tramos — ahora se recibe dinámicamente del padre
-    // (listaDeParadasParaHijo5, codigo-padre.html)
-    // Ya NO se usa un array local estático
 
     function generarBotonesParadas() {
         const logPrefix = '[hijo5][generarBotonesParadas]';
@@ -609,77 +590,6 @@
         }
     }
 
-    /**
-     * Función para solicitar paradas del padre
-     * Envía solicitud REQUEST-RESPONSE al padre para obtener lista completa de paradas
-     * Valida exhaustivamente la respuesta y actualiza el estado local
-     * @returns {Promise<void>}
-     */
-    async function solicitarParadasDelPadre(forzar = false) {
-        const logPrefix = '[hijo5][solicitarParadasDelPadre]';
-
-        try {
-            logger.info(`${logPrefix} Solicitando paradas del padre...`);
-
-            // En AVENTURA solo pide la solicitud forzada, la que sigue a CAMBIO_MODO; las otras dos (al confirmar el padre que
-            // hijo5 está listo y al reconectarse) piden solo en CASA.
-            if (!forzar && estado.modo === MODOS.AVENTURA) {
-                logger.debug(`${logPrefix} En AVENTURA las paradas se piden tras CAMBIO_MODO: esta solicitud se omite`);
-                return;
-            }
-
-            // Enviar solicitud al padre. Sin parámetros: el padre contesta con la lista de la aventura elegida.
-            await enviarMensaje({
-                destino: 'padre',
-                tipo: TIPOS_MENSAJE.NAVEGACION.SOLICITAR_DATOS_PARADAS,
-                datos: {}
-            });
-
-            logger.debug(`${logPrefix} Solicitud enviada al padre - esperando respuesta asíncrona`);
-
-            // La respuesta será procesada por el controlador NAVEGACION.RESPUESTA_DATOS_PARADAS
-            // No esperamos respuesta aquí porque el procesamiento es asíncrono
-
-        } catch (error) {
-            logger.error(`${logPrefix} Error al solicitar paradas del padre:`, {
-                message: error.message,
-                stack: error.stack
-            });
-
-            // Intentar notificar al padre del error
-            try {
-                await enviarMensaje({
-                    destino: 'padre',
-                    tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
-                    datos: {
-                        mensaje: error.message,
-                        contexto: 'solicitarParadasDelPadre',
-                        timestamp: Date.now()
-                    }
-                });
-            } catch (notifError) {
-                logger.error(`${logPrefix} Error al notificar error al padre:`, notifError);
-            }
-        }
-    }
-
-    /**
-     * Función auxiliar para activar la UI según el modo inicial
-     * Esta función replica la lógica del controlador CAMBIO_MODO pero de manera síncrona
-     * @param {string} modo - El modo a activar ('casa' o 'aventura')
-     */
-    function activarModoInicial(modo) {
-        const logPrefix = '[hijo5][activarModoInicial]';
-        try {
-            logger.info(`${logPrefix} Activando modo inicial: ${modo}`);
-            estado.modo = modo;
-            _actualizarUIParaModo(modo, logPrefix);
-            logger.info(`${logPrefix} Modo inicial activado exitosamente: ${modo}`);
-        } catch (error) {
-            logger.error(`${logPrefix} Error al activar modo inicial:`, error);
-        }
-    }
-
     try {
         let _uiMostrada = false;
         // Ya oculto al principio del modulo, antes de los awaits: ver alli el porque. La enseñan solo la confirmación del
@@ -698,9 +608,9 @@
         // Esto garantiza que el padre no envíe PADRE_DATOS antes de que los controladores estén listos.
         // Ver: «El montaje, entero, y el "preparado"», al final del arranque.
 
-        // INICIALIZACIÓN ASÍNCRONA: Esperar datos del padre antes de activar UI
         logger.info(`🏠 [hijo5] REGISTRANDO CONTROLADORES ANTES DE ENVIAR HIJO_PREPARADO`);
-        // No activar modo ni generar botones hasta recibir RESPUESTA_DATOS_PARADAS
+        // Los botones de las paradas se pintan al llegar la lista del padre (NAVEGACION.LISTA_PARADAS), que la manda al
+        // conectarse este frame.
 
         // ============================================
         // CONTROLADOR 1: SISTEMA.PADRE_DATOS
@@ -742,7 +652,7 @@
         // ============================================================
         // Propósito: Recibir confirmación del padre de que los controladores están listos
         // Origen esperado: padre
-        // Respuesta: Solicitar datos iniciales
+        // Respuesta: ninguna; detrás, el padre manda la lista de las paradas (NAVEGACION.LISTA_PARADAS)
         registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, async (mensaje) => {
             const logPrefix = `[hijo5][PADRE_CONFIRMA_HIJO_LISTO][${mensaje?.origen || 'desconocido'}]`;
             try {
@@ -759,12 +669,6 @@
             }
             // Una sola vez y fuera del try de lo demás: la interfaz se enseña aunque falle algo de arriba (K-191).
             mostrarUI();
-            try {
-                await solicitarParadasDelPadre();
-                logger.info(`${logPrefix} Solicitud de datos iniciales enviada tras confirmación`);
-            } catch (error) {
-                logger.error(`${logPrefix} Error pidiendo las paradas tras la confirmación:`, error);
-            }
             // El modo llega por `modoInicial` al conectarse y por CAMBIO_MODO después; aquí no se aparca nada (un solo camino, decisión 11 — ver GUIA-COMPLETA.md §10.11).
         });
 
@@ -782,29 +686,18 @@
                 if (validErr) return;
 
                 const { modo } = mensaje.datos;
-                const tipoEntendido = TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO;
                 // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajeria (GUIA-COMPLETA.md §26.8).
-
-                // El destino ya no entra en el guard: es el literal 'padre'. Estaba ahí porque
-                // salía de `mensaje.origen`, que podía venir vacío.
-                if (!tipoEntendido) {
-                    const debugInfo = { tipo: tipoEntendido, TIPOS_MENSAJE_exists: TIPOS_MENSAJE !== undefined, CONFIG_HIJO_exists: CONFIG_HIJO !== undefined };
-                    logger.error('[hijo5][CAMBIO_MODO] 🔴 DEBUG CAMPOS UNDEFINED:', JSON.stringify(debugInfo, null, 2));
-                    logger.error(`${logPrefix} ❌ Campos undefined antes de enviar ENTENDIDO:`, debugInfo);
-                    throw new Error('Campos undefined en CAMBIO_MODO_ENTENDIDO');
-                }
-
-                await enviarMensaje({ destino: 'padre', tipo: tipoEntendido, datos: { modo, timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id } });
+                await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO, datos: { modo, timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id } });
 
                 logger.info(`${logPrefix} Cambiando modo a: ${modo}`);
                 const modoAnterior = estado.modo;
                 estado.modo = modo;
+                // Un cambio de modo de verdad deja al padre sin elemento actual (limpiarRecursosPorModo, js/app.js), y a este
+                // frame sin marca: el elemento que toque después llega con NAVEGACION.CAMBIO_PARADA. Al reenviar el modo que ya
+                // tenía (manejarCambioModo, la rama «ya estamos»), el padre conserva su elemento, y aquí la marca se queda.
+                if (modo !== modoAnterior) estado.idPuntoActual = null;
                 _actualizarUIParaModo(modo, logPrefix);
                 logger.info(`${logPrefix} Modo cambiado exitosamente: ${modoAnterior} → ${modo}`);
-
-                if (modo === MODOS.AVENTURA) {
-                    solicitarParadasDelPadre(true).catch(e => logger.warn(`${logPrefix} Error solicitando paradas tras CAMBIO_MODO:`, e));
-                }
 
                 await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO, datos: { modo, exito: true, timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id } });
 
@@ -830,45 +723,29 @@
         });
 
         // ============================================
-        // CONTROLADOR: NAVEGACION.RESPUESTA_DATOS_PARADAS
+        // CONTROLADOR: NAVEGACION.LISTA_PARADAS
         // ============================================
-        // Propósito: Recibir respuesta con datos de paradas del padre
-        // Origen esperado: padre
-        // Datos requeridos: { paradas: Array }
-        // Respuesta: Ninguna (procesamiento de datos)
-        registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.RESPUESTA_DATOS_PARADAS, async (mensaje) => {
-            const logPrefix = `[hijo5][NAVEGACION.RESPUESTA_DATOS_PARADAS][${mensaje?.origen || 'desconocido'}]`;
+        // La lista de los botones y la parada actual, que el padre manda al conectarse este frame (_enviarEstadoAHijo5,
+        // codigo-padre.html): al cargarse y cada vez que el supervisor lo recarga.
+        registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.LISTA_PARADAS, async (mensaje) => {
+            const logPrefix = `[hijo5][NAVEGACION.LISTA_PARADAS][${mensaje?.origen || 'desconocido'}]`;
             try {
                 const validErr = _validarMensajeParadas(mensaje, logPrefix);
                 if (validErr) return;
 
-                const { paradas, estadisticas } = mensaje.datos;
-                // La lista ya viene hecha del padre (listaDeParadasParaHijo5): se guarda tal cual.
+                const { paradas, idPuntoActual = null } = mensaje.datos;
+                // La lista ya viene hecha del padre (listaDeParadasParaHijo5): se guarda tal cual, con la parada actual.
                 estado.aventuraParadas = paradas;
-                logger.info(`${logPrefix} ${paradas.length} paradas del padre almacenadas`);
-                logger.info('[hijo5] Paradas del padre almacenadas:', paradas.slice(0, 3), '...');
+                estado.idPuntoActual = idPuntoActual;
+                logger.info(`${logPrefix} ${paradas.length} paradas del padre; la actual, ${idPuntoActual ?? 'ninguna'}`);
 
-                // Solo actualizar la UI si estamos en modo casa (en aventura hijo5 está oculto)
-                if (estado.modo !== MODOS.AVENTURA) {
-                    activarModoInicial(MODOS.CASA);
-                }
-
-                if (estadisticas) {
-                    logger.debug(`${logPrefix} Estadísticas: paradas=${estadisticas.paradas || 0}, tramos=${estadisticas.tramos || 0}`);
-                }
-
-                logger.info(`${logPrefix} Paradas procesadas y UI actualizada exitosamente`);
-                estado.datosRecibidos = true;
-                // El padre no registra ningún handler de SISTEMA.CONFIRMACION para este
-                // aviso, y el campo idOriginal que llevaba se descartaba en el envío —
-                // enviarMensaje() solo construye tipo/datos/id/timestamp/origen/destino.
-                // No tenía ningún efecto: retirado (verificado en vivo — el
-                // mecanismo completo del acuse está en GUIA-COMPLETA.md §10.16).
-
+                // En CASA se pintan los botones, con la marca de la actual; en AVENTURA hijo5 está oculto, y se pintan al
+                // volver a CASA.
+                _actualizarUIParaModo(estado.modo, logPrefix);
             } catch (error) {
-                logger.error(`${logPrefix} Error al procesar respuesta de paradas:`, error);
+                logger.error(`${logPrefix} Error al procesar la lista de paradas:`, error);
                 try {
-                    await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { error: error.message, stack: error.stack, contexto: 'NAVEGACION.RESPUESTA_DATOS_PARADAS', mensajeOriginal: mensaje.tipo } });
+                    await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { error: error.message, stack: error.stack, contexto: 'NAVEGACION.LISTA_PARADAS', mensajeOriginal: mensaje.tipo } });
                 } catch (notifError) {
                     logger.error(`${logPrefix} Error al notificar error al origen:`, notifError);
                 }
@@ -876,12 +753,10 @@
         });
 
         // ============================================
-        // CONTROLADOR: NAVEGACION.CAMBIO_PARADA (Respuesta)
+        // CONTROLADOR: NAVEGACION.CAMBIO_PARADA
         // ============================================
-        // Propósito: Recibir confirmación de cambio de parada desde el padre
-        // Origen esperado: padre
-        // Datos requeridos: { idPunto: string }
-        // Respuesta: Ninguna (actualización de UI)
+        // El elemento actual del padre: lo manda en cada cambio de parada que aplica, también en los que pide este frame
+        // (_notificarCambioParadaHijos, codigo-padre.html). Datos: { idPunto }. Marca su botón.
         registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, async (mensaje) => {
             const logPrefix = `[hijo5][NAVEGACION.CAMBIO_PARADA][${mensaje?.origen || 'desconocido'}]`;
             try {
@@ -930,31 +805,8 @@
             }
         });
 
-        // Controlador para confirmación de cambio de parada
-        registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA_CONFIRMADO, async (mensaje) => {
-            const logPrefix = `[hijo5][CAMBIO_PARADA_CONFIRMADO][${mensaje?.origen || 'desconocido'}]`;
 
-            try {
-                // Validación de datos
-                if (!mensaje.datos || typeof mensaje.datos !== 'object') {
-                    logger.warn(`${logPrefix} Mensaje sin datos válidos`);
-                    return;
-                }
-
-                const { idPunto } = mensaje.datos;
-                logger.info(`${logPrefix} Cambio de parada confirmado: ${idPunto}`);
-
-                // El botón de la parada confirmada es el actual: la misma marca que pone el cambio de parada.
-                _resaltarBotonParada(idPunto, logPrefix);
-
-            } catch (error) {
-                logger.error(`${logPrefix} Error procesando confirmación:`, error);
-            }
-        });
-
-
-        // Instrumentación: confirmar que los controladores GPS fueron registrados
-        logger.debug('[hijo5] Controladores GPS registrados y listos para recibir mensajes');
+        logger.debug('[hijo5] Controladores registrados y listos para recibir mensajes');
 
         // Los botones de hijo5, conectados antes del HIJO_PREPARADO de abajo, que así dice que funcionan (el arranque de
         // los seis hijos, guía §26.13; spec 187).
@@ -1003,40 +855,6 @@
         }
     }
 
-    // ============================================
-    // HANDLER: visibilitychange — reconectar tras cambio de pestaña
-    // ============================================
-    // Cuando el usuario abre otra pestaña y vuelve, la mensajería puede
-    // haberse interrumpido (timeouts expirados, correlaciones perdidas).
-    // Al volver, si teníamos botones, nos aseguramos de que sigan
-    // funcionales; si no, se vuelven a pedir las paradas. Que hijo5 sigue
-    // vivo y entero lo dice su respuesta al latido, que contesta el bus.
-    document.addEventListener('visibilitychange', async () => {
-        if (document.hidden) return; // Solo actuar al VOLVER a ser visible
-
-        const logPrefix = '[hijo5][visibilitychange]';
-        logger.info(`${logPrefix} Pestaña visible de nuevo: se revisan los botones de las paradas`);
-
-        try {
-            // 1. Resetear flag de datos para permitir recepción fresca si es necesario
-            //    (no borramos aventuraParadas para no perder la UI)
-            estado.datosRecibidos = false;
-
-            // 2. Si los botones ya estaban generados, se regeneran; si no, se piden las paradas
-            if (estado.aventuraParadas && estado.aventuraParadas.length > 0) {
-                logger.debug(`${logPrefix} Botones existentes (${estado.aventuraParadas.length}), regenerando UI`);
-                generarBotonesParadas();
-            } else {
-                // Sin datos previos — pedir paradas al padre nuevamente
-                logger.info(`${logPrefix} Sin datos previos, solicitando paradas al padre`);
-                await solicitarParadasDelPadre();
-            }
-
-            logger.info(`${logPrefix} Reconexión tras cambio de pestaña completada`);
-        } catch (err) {
-            logger.warn(`${logPrefix} Error durante reconexión:`, err);
-        }
-    });
     </script>
 
 </head>
