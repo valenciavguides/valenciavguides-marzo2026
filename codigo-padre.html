@@ -12215,15 +12215,6 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         // ========================================================================
         // LISTADO DE PARADAS (ventana flotante en el padre, botón nuevo en hijo1)
         // ========================================================================
-        // Mapa de imagen "En busca del tesoro" localizada por idioma — mismo mapa
-        // que usa En-busca-del-tesoro.html en P5, con el mismo fallback a español.
-        const _EN_BUSCA_IMG_POR_IDIOMA = {
-            es: 'en-busca-español.png', en: 'en-busca-ingles.png', fr: 'en-busca-frances.png',
-            it: 'en-busca-italiano.png', nl: 'en-busca-neerlandes.png', ja: 'en-busca-japones.png',
-            de: 'en-busca-aleman.png', zh: 'en-busca-chino-simplificado.png', pl: 'en-busca-polaco.png',
-            pt: 'en-busca-portugues.png', ru: 'en-busca-ruso.png', uk: 'en-busca-ucraniano.png'
-        };
-
         function _expandeHopMapaNumero(hop) {
             if (hop == null) return [];
             const trimmed = String(hop).trim();
@@ -12382,10 +12373,14 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             const scroll = ventana.querySelector('.listado-paradas-scroll');
             if (!scroll) return;
             const filas = await _construirFilasListadoParadas(aventura, idioma);
-            const enBuscaImg = _EN_BUSCA_IMG_POR_IDIOMA[idioma];
+            // La imagen «En busca del tesoro» del idioma, con la regla de P5 de la selección: se llama como la carpeta del idioma
+            // (LANG_ARCHIVO_PARRAFOS). Un idioma sin carpeta deja el listado sin ella, y lo dice el registro.
+            const { LANG_ARCHIVO_PARRAFOS } = await import('./js/data-loader.js');
+            const carpeta = LANG_ARCHIVO_PARRAFOS[idioma];
+            if (!carpeta) (globalThis.logger || console).error(`[PADRE][LISTADO] Sin carpeta para el idioma ${idioma}: el listado sale sin la imagen «En busca del tesoro»`);
             scroll.innerHTML = `
                 <img class="listado-paradas-logo" src="imagenes/imagenes-aplicación/logo-alargado.png" alt="Valencia VGuides">
-                <img class="listado-paradas-en-busca" src="imagenes/imagenes-aplicación/${enBuscaImg}" alt="En busca del tesoro">
+                ${carpeta ? `<img class="listado-paradas-en-busca" src="imagenes/imagenes-aplicación/en-busca-${carpeta}.png" alt="En busca del tesoro">` : ''}
                 <div class="listado-paradas-filas">${filas.map(_renderizarFilaListadoParadas).join('')}</div>
             `;
         }

@@ -10,19 +10,21 @@
 // depende a qué aventuras puede cambiar quien ya ha hecho la pantalla de pago (solo a las de la categoría que
 // pagó) y para qué aventuras vale un código de compra (docs/GUIA-COMPLETA.md §16.2).
 
+// El nombre de cada idioma (lo enseñan los carteles y el modal de fin). Las banderas son las de los botones de P2 de la
+// selección, la única tabla de banderas.
 export const MAPEO_IDIOMAS = {
-    es: { nombre: 'Español',    bandera: 'bandera_españa.png' },
-    en: { nombre: 'English',    bandera: 'bandera_inglesa.png' },
-    fr: { nombre: 'Français',   bandera: 'bandera_francia.png' },
-    it: { nombre: 'Italiano',   bandera: 'bandera_italia.png' },
-    nl: { nombre: 'Nederlands', bandera: 'bandera_paises_bajos.png' },
-    ja: { nombre: '日本語',      bandera: 'bandera_japon.png' },
-    de: { nombre: 'Deutsch',    bandera: 'bandera_alemania.png' },
-    zh: { nombre: '中文',        bandera: 'bandera_china.png' },
-    pl: { nombre: 'Polski',     bandera: 'bandera_polonia.png' },
-    pt: { nombre: 'Português',  bandera: 'bandera_portugal.png' },
-    ru: { nombre: 'Русский',    bandera: 'bandera_rusia.png' },
-    uk: { nombre: 'Українська', bandera: 'bandera_ucrania.png' }
+    es: { nombre: 'Español' },
+    en: { nombre: 'English' },
+    fr: { nombre: 'Français' },
+    it: { nombre: 'Italiano' },
+    nl: { nombre: 'Nederlands' },
+    ja: { nombre: '日本語' },
+    de: { nombre: 'Deutsch' },
+    zh: { nombre: '中文' },
+    pl: { nombre: 'Polski' },
+    pt: { nombre: 'Português' },
+    ru: { nombre: 'Русский' },
+    uk: { nombre: 'Українська' }
 };
 
 export const INDICE_AVENTURAS = {

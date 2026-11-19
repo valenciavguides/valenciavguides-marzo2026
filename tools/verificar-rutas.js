@@ -234,17 +234,16 @@ const MONTADAS = [
     { fichero: 'En-busca-del-tesoro.html', plantilla: 'publico/retos/${…}/retos.json', rutas: ({ carpetas }) => carpetas.map((c) => `publico/retos/${c}/retos.json`) },
     { fichero: 'En-busca-del-tesoro.html', plantilla: 'publico/audios/${…}/audios.json', rutas: ({ carpetas }) => carpetas.map((c) => `publico/audios/${c}/audios.json`) },
     { fichero: 'En-busca-del-tesoro.html', plantilla: 'publico/textos/${…}/parrafos.json', rutas: ({ carpetas }) => carpetas.map((c) => `publico/textos/${c}/parrafos.json`) },
-    { fichero: 'En-busca-del-tesoro.html', plantilla: 'imagenes/imagenes-aplicación/${…}',
-        // la imagen «En busca del tesoro» de P5 (EN_BUSCA_IMAGENES) y la bandera de la confirmación de P3 (banderasIdiomas)
-        rutas: ({ t }) => [...valoresDeObjeto(t('En-busca-del-tesoro.html'), 'EN_BUSCA_IMAGENES'), ...valoresDeObjeto(t('En-busca-del-tesoro.html'), 'banderasIdiomas')]
-            .map((n) => `imagenes/imagenes-aplicación/${n}`) },
+    { fichero: 'En-busca-del-tesoro.html', plantilla: 'imagenes/imagenes-aplicación/en-busca-${…}.png',
+        rutas: ({ carpetas }) => carpetas.map((c) => `imagenes/imagenes-aplicación/en-busca-${c}.png`) },
     { fichero: 'En-busca-del-tesoro.html', plantilla: 'publico/imagenes/mapas-vintage/${…}',
         rutas: ({ t }) => valoresDeObjeto(t('js/mapa-vintage-aventuras.js'), 'MAPAS_VINTAGE').map((r) => `publico/imagenes/mapas-vintage/${r.split('/').pop()}`) },
     { fichero: 'codigo-padre.html', plantilla: 'imagenes/imagenes-aplicación/${…}',
-        // los modos de la brújula (_MODOS_BRUJULA), los iconos del cartel (_ICONOS_DE_ACCION) y la imagen «En busca del
-        // tesoro» del listado de paradas (_EN_BUSCA_IMG_POR_IDIOMA)
-        rutas: ({ t }) => [...propiedadDeLista(t('codigo-padre.html'), '_MODOS_BRUJULA', 'imagen'), ...valoresDeObjeto(t('codigo-padre.html'), '_ICONOS_DE_ACCION'),
-            ...valoresDeObjeto(t('codigo-padre.html'), '_EN_BUSCA_IMG_POR_IDIOMA')].map((n) => `imagenes/imagenes-aplicación/${n}`) },
+        // los modos de la brújula (_MODOS_BRUJULA) y los iconos del cartel (_ICONOS_DE_ACCION)
+        rutas: ({ t }) => [...propiedadDeLista(t('codigo-padre.html'), '_MODOS_BRUJULA', 'imagen'), ...valoresDeObjeto(t('codigo-padre.html'), '_ICONOS_DE_ACCION')]
+            .map((n) => `imagenes/imagenes-aplicación/${n}`) },
+    { fichero: 'codigo-padre.html', plantilla: 'imagenes/imagenes-aplicación/en-busca-${…}.png',
+        rutas: ({ carpetas }) => carpetas.map((c) => `imagenes/imagenes-aplicación/en-busca-${c}.png`) },
     { fichero: 'codigo-padre.html', plantilla: 'imagenes/imagenes-idiomas/${…}/${…}.jpg',
         rutas: ({ t, carpetas }) => carpetas.flatMap((c) => imagenesIdioma(t('js/coordenadas-aventuras.js')).map((n) => `imagenes/imagenes-idiomas/${c}/${n}.jpg`)) },
     { fichero: 'video-intro.html', plantilla: 'publico/textos/${…}/jaime.json', rutas: ({ carpetas }) => carpetas.map((c) => `publico/textos/${c}/jaime.json`) },

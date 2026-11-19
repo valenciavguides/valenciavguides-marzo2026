@@ -1911,7 +1911,7 @@ indice-aventuras.js         →  globalThis.__vv_INDICE_AVENTURAS
                             →  globalThis.__vv_MAPEO_IDIOMAS
 ```
 
-Es el catálogo (nombre, plazo, categoría, disponibilidad y totales de cada aventura; nombre y bandera de cada idioma), no contenido de pago, y la FASE 1 es el único sitio del padre que lo carga. Lo leen la comprobación de la aventura guardada y la reanudación (`verificarTimeoutAventura()`, la ventana de compra), el diálogo de reanudación, los carteles y el modal de fin (`_nombreDeAventura()` y `_nombreDeIdioma()`) y el reloj de la aventura (`tiempoEstimado`, en `_hdl_SELECCION_AVENTURA_ACTIVADA`). Todos corren después de la FASE 1, así que el dato no puede faltar; si el módulo no llega, la FASE 1 falla entera, como con cualquier otro de la lista. Que cada aventura traiga su `nombre` y su `tiempoEstimado`, y cada idioma su `nombre`, lo comprueba `npm run verificar-datos`.
+Es el catálogo (nombre, plazo, categoría, disponibilidad y totales de cada aventura; nombre de cada idioma), no contenido de pago, y la FASE 1 es el único sitio del padre que lo carga. Lo leen la comprobación de la aventura guardada y la reanudación (`verificarTimeoutAventura()`, la ventana de compra), el diálogo de reanudación, los carteles y el modal de fin (`_nombreDeAventura()` y `_nombreDeIdioma()`) y el reloj de la aventura (`tiempoEstimado`, en `_hdl_SELECCION_AVENTURA_ACTIVADA`). Todos corren después de la FASE 1, así que el dato no puede faltar; si el módulo no llega, la FASE 1 falla entera, como con cualquier otro de la lista. Que cada aventura traiga su `nombre` y su `tiempoEstimado`, y cada idioma su `nombre`, lo comprueba `npm run verificar-datos`.
 
 #### FASE 2 — Datos de aventura
 
@@ -2263,7 +2263,7 @@ graph TD
 | Pant. | ID | Botones principales (IDs / clases) | Condición para avanzar | Mensaje al padre |
 |-------|----|------------------------------------|------------------------|-----------------|
 | **P1** | `#pantalla1` | `.btn-mundo-verde` (→) | **Pantalla inicial** (tiene clase `visible`). Botón → P2 | — |
-| P2 | `#pantalla2` | `.bandera-btn` × 12 (idiomas) | Click en bandera → `seleccionarIdioma(codigo)`, que avisa al padre y, con su acuse, avanza a P3 (sin el acuse se queda en P2) | `SELECCION.IDIOMA_SELECCIONADO { idioma }` |
+| P2 | `#pantalla2` | `.bandera-btn` × 12 (idiomas) | Click en bandera → `seleccionarIdioma(codigo)` (el código va en el `data-idioma` del botón), que avisa al padre y, con su acuse, avanza a P3 (sin el acuse se queda en P2); P3 enseña la bandera de ese botón | `SELECCION.IDIOMA_SELECCIONADO { idioma }` |
 | P3 | `#pantalla3` | `.btn-mundo-verde` (Sí) / `.btn-mundo-rojo` (No) | Click Sí → `confirmarIdioma()`: esconde los dos botones y avisa al padre, que enseña las pantallas del dispositivo (§4.7n); al cerrarlas, P4. No → `volverAElegirIdioma()` → P2 | Sí: `SELECCION.IDIOMA_CONFIRMADO { timestamp }`, con acuse; No: `SELECCION.REINICIAR {}` |
 | P4 | `#pantalla4` | Ninguno propio — `video-intro.html` en iframe con sus propios botones internos (`#btn-skip`, `#end-btns`, ver §35) | `cargarVideoIntroIframe()` crea el iframe la primera vez; la animación de 20 escenas corre sola y avanza a P5 al terminar o al saltarla | `SELECCION.VIDEO_INTRO_TERMINADO` (de video-intro.html a la pantalla, no al padre) → `mostrar(5)` |
 | P5 | `#pantalla5` | `.btn-mundo-verde` (→) | Imagen localizada según idioma (ver mapa de imágenes abajo) | — |
@@ -2345,24 +2345,7 @@ El `file` de `audios.json` nombra ya la copia (`publico/audios/espanol/01-intro-
 
 Cubierto por `tests/e2e/45-texto-intro-fallback-idioma.spec.js` (grupo AI: sin fichero real, el botón se habilita directamente y el reproductor se oculta entero — AI-1; con fichero real (español), el botón sigue exigiendo el evento `play` real y el reproductor se muestra — AI-2; pulsar el botón propio reproduce el `<audio>` real, cambia el icono a pausa, y habilita "siguiente" — AI-3; `_posicionarGuanteSobreBoton()` calcula `left`/`top` correctamente a partir de rects sintéticos conocidos — AI-4, con `getBoundingClientRect()` sustituido en el test porque `#pantalla11` usa `height:100dvh`, que en el arnés de iframe anidado de este archivo resuelve a 0, sin layout real que medir).
 
-**Mapa de imágenes P5** (`imagenes/imagenes-aplicación/`):
-
-| Código idioma | Archivo |
-| -------------- | ------- |
-| `es` | `en-busca-español.png` |
-| `en` | `en-busca-ingles.png` |
-| `fr` | `en-busca-frances.png` |
-| `it` | `en-busca-italiano.png` |
-| `nl` | `en-busca-neerlandes.png` |
-| `ja` | `en-busca-japones.png` |
-| `de` | `en-busca-aleman.png` |
-| `zh` | `en-busca-chino-simplificado.png` |
-| `pl` | `en-busca-polaco.png` |
-| `pt` | `en-busca-portugues.png` |
-| `ru` | `en-busca-ruso.png` |
-| `uk` | `en-busca-ucraniano.png` |
-
-Fallback si el código no existe: `en-busca-español.png`. La imagen se precarga en `confirmarIdioma()` (antes de mostrar P4) vía `document.getElementById('en-busca-imagen').src`.
+**La imagen de P5** (`imagenes/imagenes-aplicación/en-busca-<carpeta>.png`) se llama como la carpeta del idioma en `LANG_ARCHIVO_PARRAFOS` (`js/data-loader.js`): `en-busca-espanol.png`, `en-busca-ingles.png` … `en-busca-ucraniano.png`. Es la misma forma de nombrar un idioma en una ruta que la de los audios, la carpeta pública y las imágenes por idioma, y el listado de paradas del padre la enseña con la misma regla. `confirmarIdioma()` la pone en `#en-busca-imagen` (antes de mostrar P4), con la carpeta que da `_carpetaIdioma()`; un idioma sin carpeta se queda sin imagen, con un `error` en el registro. Que las doce existan con esa grafía lo comprueba `npm run verificar-rutas`.
 
 **Botones con scroll-gate**: `#btn-siguiente-agradecimientos` (P18), `#btn-aceptar-terminos` (P10), `#btn-siguiente-normativa` (P15) nacen con `disabled = true`. Se habilitan cuando el evento `scroll` del contenedor detecta `scrollTop + clientHeight ≥ scrollHeight - 5px`. No hay timeout: el usuario debe leer o hacer scroll manual.
 
@@ -2642,7 +2625,7 @@ Ventana flotante gestionada íntegramente por el padre (mismo patrón que la ven
 
 **Disparo**: click en `#icono-listado-paradas` → hijo1 envía `PARADAS.LISTADO_TOGGLE { timestamp }` al padre → `_hdl_PARADAS_LISTADO_TOGGLE` (`codigo-padre.html`, mismo bloque que `_hdl_TEMPORIZADOR_TOGGLE`) crea (la primera vez) o alterna la visibilidad de `#ventana-listado-paradas-padre`.
 
-**Ventana** (`.ventana-listado-paradas-padre`): `position:fixed`, centrada (`top:50%;left:50%;transform:translate(-50%,-50%)`), `width:85vw;height:85vh`, fondo `#fff8e7` (el mismo crema que usa `.texto-parada-overlay` — el texto de la ventana de la imagen de hijo2, ver §14, «Estilo visual del cuadro de texto»), borde `0.3rem solid #F28500` (el mismo naranja de `.btn-cerrar-overlay`), botón de cierre reutilizando literalmente la clase `.btn-cerrar-overlay` ya existente en el padre. Contenido, de arriba a abajo, dentro de un único contenedor con scroll vertical (`overflow-y:auto; overflow-x:hidden` — nunca scroll horizontal): `logo-alargado.png` centrado, la imagen `en-busca-<idioma>.png` correspondiente al idioma activo (misma tabla de 12 archivos que P5 de `En-busca-del-tesoro.html`, mismo fallback a español), y la lista de filas.
+**Ventana** (`.ventana-listado-paradas-padre`): `position:fixed`, centrada (`top:50%;left:50%;transform:translate(-50%,-50%)`), `width:85vw;height:85vh`, fondo `#fff8e7` (el mismo crema que usa `.texto-parada-overlay` — el texto de la ventana de la imagen de hijo2, ver §14, «Estilo visual del cuadro de texto»), borde `0.3rem solid #F28500` (el mismo naranja de `.btn-cerrar-overlay`), botón de cierre reutilizando literalmente la clase `.btn-cerrar-overlay` ya existente en el padre. Contenido, de arriba a abajo, dentro de un único contenedor con scroll vertical (`overflow-y:auto; overflow-x:hidden` — nunca scroll horizontal): `logo-alargado.png` centrado, la imagen `en-busca-<idioma>.png` correspondiente al idioma activo (con la regla de P5 de la selección: se llama como la carpeta del idioma en `LANG_ARCHIVO_PARRAFOS`; un idioma sin carpeta deja el listado sin ella, con un `error` en el registro), y la lista de filas.
 
 **Cada fila** (`.listado-parada-fila`): un círculo (`clamp(20px,4.5vmin,26px)` — deliberadamente más grande que el texto de la fila, `clamp(14px,3.2vmin,18px)`) que se rellena de verde (`#1e7e34`) cuando la parada está completada y queda hueco en caso contrario; el número de orden + nombre de la parada (una sola línea, `white-space:nowrap` + `text-overflow:ellipsis` — nunca fuerza scroll horizontal); y, a la derecha, `📍` + el/los número(s) de mapa asociados, escritos con `/` entre ellos por `_textoNumerosDeMapa()`, la misma forma que las etiquetas de la galería (§4.7f): `📍22/23`. Una fila sin número de mapa (una parada con `"-"`) no lleva pin.
 
@@ -4355,7 +4338,7 @@ DATOS_PADRE[aventura][idioma].elementosIDpadre = [
 
 Definido en `js/indice-aventuras.js`. Incluye: `id`, `nombre`, `disponible`, `tiempoEstimado` (seg), `distanciaKm`, `vehiculo` (emoji), `categoria` (`'corta'` o `'larga'`: la categoría de precio, §16.2), `idiomas` (mapa de disponibilidad por código).
 
-El objeto `MAPEO_IDIOMAS` del mismo archivo mapea los 12 códigos de idioma (`es`, `en`, `fr`, `it`, `nl`, `ja`, `de`, `zh`, `pl`, `pt`, `ru`, `uk`) a nombre y ruta de bandera.
+El objeto `MAPEO_IDIOMAS` del mismo archivo mapea los 12 códigos de idioma (`es`, `en`, `fr`, `it`, `nl`, `ja`, `de`, `zh`, `pl`, `pt`, `ru`, `uk`) a su nombre. Las banderas son las de los doce botones de P2 de la selección, la única tabla de banderas: P3 enseña la del botón del idioma elegido (§7.1).
 
 #### 9.2.3 pendingCompleciones — estado de completado por elemento
 
@@ -4977,7 +4960,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-644e6d25d1e0'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-4e07c5cf4643'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -6218,18 +6201,18 @@ Hay dos puntos donde un frame lee algo de la ventana de arriba sin pasar por el 
 ```javascript
 // js/indice-aventuras.js
 export const MAPEO_IDIOMAS = {
-    es: { nombre: 'Español',            bandera: 'bandera_españa.png' },
-    en: { nombre: 'English',            bandera: 'bandera_inglesa.png' },
-    fr: { nombre: 'Français',           bandera: 'bandera_francia.png' },
-    it: { nombre: 'Italiano',           bandera: 'bandera_italia.png' },
-    nl: { nombre: 'Nederlands',         bandera: 'bandera_paises_bajos.png' },
-    ja: { nombre: '日本語',              bandera: 'bandera_japon.png' },
-    de: { nombre: 'Deutsch',            bandera: 'bandera_alemania.png' },
-    zh: { nombre: '中文',               bandera: 'bandera_china.png' },
-    pl: { nombre: 'Polski',             bandera: 'bandera_polonia.png' },
-    pt: { nombre: 'Português',          bandera: 'bandera_portugal.png' },
-    ru: { nombre: 'Русский',            bandera: 'bandera_rusia.png' },
-    uk: { nombre: 'Українська',         bandera: 'bandera_ucrania.png' }
+    es: { nombre: 'Español' },
+    en: { nombre: 'English' },
+    fr: { nombre: 'Français' },
+    it: { nombre: 'Italiano' },
+    nl: { nombre: 'Nederlands' },
+    ja: { nombre: '日本語' },
+    de: { nombre: 'Deutsch' },
+    zh: { nombre: '中文' },
+    pl: { nombre: 'Polski' },
+    pt: { nombre: 'Português' },
+    ru: { nombre: 'Русский' },
+    uk: { nombre: 'Українська' }
 }
 ```
 
@@ -8258,6 +8241,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `207-los-avisos-del-gps-llevan-su-numero-de-punto.spec.js` | 5 | Los avisos del GPS y el del botón de retos llevan el número de punto del elemento en una sola casilla, `idPunto` (§10.5): la lectura del mapa a hijo2 (GN-1); la distancia y el fuera de rango de hijo2 al padre, que el padre apunta (GN-2); la llegada de hijo2 y la del mapa, que el padre apunta en la ficha del elemento (GN-3); y el aviso del botón de retos a hijo4 con el audio escuchado, `{ idPunto, razon }` (GN-4); y ningún envío de las páginas ni de `js/` lleva el número de un elemento con otro nombre, leído con el parser (`helpers/claves-de-los-envios.js`), con la lista de los envíos cuyo `datos` no se puede resolver (GN-5). |
 | `208-la-proteccion-del-navegador-es-la-sencilla.spec.js` | 3 | La protección del navegador es la sencilla (§26.8): `js/proteccion.js` escucha solo `contextmenu` y `dragstart`, sin `debugger`, sin tocar `console` y sin escuchar teclas ni el tamaño de la ventana (PR-1); ninguna página lleva `<meta http-equiv="Strict-Transport-Security">` (PR-2); y el almacén no registra la clave de una protección fuerte (PR-3). Lee el código: la protección no actúa en local. |
 | `209-cada-fichero-pedido-esta-en-git-con-su-grafia.spec.js` | 3 | Cada fichero que pide la aplicación está en git con su grafía exacta (§18.2, `npm run verificar-rutas`): ninguna ruta pedida tiene otra grafía en git ni falta (RU-1); cada sitio que monta una ruta con una variable tiene su tabla, cada tabla casa con su sitio y todo se ha leído (RU-2); y el instrumento ve lo que dice ver: contra el commit publicado `a4cf5a5` encuentra las 29 fotos con otra grafía en git, entre ellas la del Muro de Santa Ana (RU-3). Lee el repositorio, sin navegador: el disco de Windows y el servidor local no distinguen mayúsculas, así que ninguna prueba en el navegador lo puede ver |
+| `210-la-bandera-y-la-imagen-de-cada-idioma-de-un-solo-sitio.spec.js` | 4 | La bandera y la imagen «En busca del tesoro» de cada idioma salen de un solo sitio (§7.1, §7.2): P2 tiene un botón por idioma con su código en `data-idioma`, los doce del catálogo y de `LANG_ARCHIVO_PARRAFOS`, y ningún `onclick` escribe el código (IB-1); al elegir el español, P3 enseña la bandera del botón español de P2 y P5 `en-busca-espanol.png`, cargada (IB-2); lo mismo con el ucraniano (IB-3); y el listado de paradas del padre, en español, `en-busca-espanol.png` (IB-4) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8793,7 +8777,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 201 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 202 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9311,7 +9295,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-644e6d25d1e0';
+const CACHE_VERSION = 'v-4e07c5cf4643';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12734,7 +12718,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-644e6d25d1e0';
+const CACHE_VERSION = 'v-4e07c5cf4643';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

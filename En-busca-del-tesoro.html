@@ -751,18 +751,18 @@
   <!-- P2: Selección de idioma -->
   <div class="pantalla" id="pantalla2">
     <div class="banderas">
-      <div class="bandera-container"><button type="button" class="bandera-btn" onclick="void seleccionarIdioma('es')" aria-label="Español"><img src="imagenes/imagenes-aplicación/bandera_españa.png"       class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" onclick="void seleccionarIdioma('en')" aria-label="English"><img src="imagenes/imagenes-aplicación/bandera_inglesa.png"      class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" onclick="void seleccionarIdioma('fr')" aria-label="Français"><img src="imagenes/imagenes-aplicación/bandera_francia.png"      class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" onclick="void seleccionarIdioma('it')" aria-label="Italiano"><img src="imagenes/imagenes-aplicación/bandera_italia.png"       class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" onclick="void seleccionarIdioma('nl')" aria-label="Nederlands"><img src="imagenes/imagenes-aplicación/bandera_paises_bajos.png" class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" onclick="void seleccionarIdioma('ja')" aria-label="日本語"><img src="imagenes/imagenes-aplicación/bandera_japon.png"        class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" onclick="void seleccionarIdioma('de')" aria-label="Deutsch"><img src="imagenes/imagenes-aplicación/bandera_alemania.png"     class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" onclick="void seleccionarIdioma('zh')" aria-label="中文"><img src="imagenes/imagenes-aplicación/bandera_china.png"        class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" onclick="void seleccionarIdioma('pl')" aria-label="Polski"><img src="imagenes/imagenes-aplicación/bandera_polonia.png"      class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" onclick="void seleccionarIdioma('pt')" aria-label="Português"><img src="imagenes/imagenes-aplicación/bandera_portugal.png"     class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" onclick="void seleccionarIdioma('ru')" aria-label="Русский"><img src="imagenes/imagenes-aplicación/bandera_rusia.png"        class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" onclick="void seleccionarIdioma('uk')" aria-label="Українська"><img src="imagenes/imagenes-aplicación/bandera_ucrania.png"      class="bandera" alt=""></button></div>
+      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="es" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Español"><img src="imagenes/imagenes-aplicación/bandera_españa.png"       class="bandera" alt=""></button></div>
+      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="en" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="English"><img src="imagenes/imagenes-aplicación/bandera_inglesa.png"      class="bandera" alt=""></button></div>
+      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="fr" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Français"><img src="imagenes/imagenes-aplicación/bandera_francia.png"      class="bandera" alt=""></button></div>
+      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="it" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Italiano"><img src="imagenes/imagenes-aplicación/bandera_italia.png"       class="bandera" alt=""></button></div>
+      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="nl" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Nederlands"><img src="imagenes/imagenes-aplicación/bandera_paises_bajos.png" class="bandera" alt=""></button></div>
+      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="ja" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="日本語"><img src="imagenes/imagenes-aplicación/bandera_japon.png"        class="bandera" alt=""></button></div>
+      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="de" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Deutsch"><img src="imagenes/imagenes-aplicación/bandera_alemania.png"     class="bandera" alt=""></button></div>
+      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="zh" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="中文"><img src="imagenes/imagenes-aplicación/bandera_china.png"        class="bandera" alt=""></button></div>
+      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="pl" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Polski"><img src="imagenes/imagenes-aplicación/bandera_polonia.png"      class="bandera" alt=""></button></div>
+      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="pt" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Português"><img src="imagenes/imagenes-aplicación/bandera_portugal.png"     class="bandera" alt=""></button></div>
+      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="ru" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Русский"><img src="imagenes/imagenes-aplicación/bandera_rusia.png"        class="bandera" alt=""></button></div>
+      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="uk" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Українська"><img src="imagenes/imagenes-aplicación/bandera_ucrania.png"      class="bandera" alt=""></button></div>
     </div>
   </div>
 
@@ -1955,9 +1955,15 @@
       terminosCargados = false;
       agradecimientosCargados = false;
       normativaCargada = false;
-      const EN_BUSCA_IMAGENES = { es: 'en-busca-español.png', en: 'en-busca-ingles.png', fr: 'en-busca-frances.png', it: 'en-busca-italiano.png', nl: 'en-busca-neerlandes.png', ja: 'en-busca-japones.png', de: 'en-busca-aleman.png', zh: 'en-busca-chino-simplificado.png', pl: 'en-busca-polaco.png', pt: 'en-busca-portugues.png', ru: 'en-busca-ruso.png', uk: 'en-busca-ucraniano.png' };
+      // La imagen «En busca del tesoro» de P5 se llama como la carpeta del idioma (LANG_ARCHIVO_PARRAFOS de js/data-loader.js),
+      // la misma forma de nombrar un idioma en una ruta que los audios, la carpeta pública y las imágenes por idioma; el listado
+      // de paradas del padre la enseña con la misma regla. Un idioma sin carpeta se queda sin imagen, y lo dice el registro.
       const imgEl = document.getElementById('en-busca-imagen');
-      if (imgEl) imgEl.src = 'imagenes/imagenes-aplicación/' + (EN_BUSCA_IMAGENES[idiomaSeleccionado] || 'en-busca-español.png');
+      if (imgEl) {
+        _carpetaIdioma(idiomaSeleccionado)
+          .then((carpeta) => { imgEl.src = `imagenes/imagenes-aplicación/en-busca-${carpeta}.png`; })
+          .catch((error) => _log.error('[SELECCION] P5 se queda sin la imagen «En busca del tesoro»:', error?.message || error));
+      }
       // El «Sí»: antes del vídeo de introducción, el padre enseña las dos pantallas del dispositivo (guía §4.7n), y al
       // cerrarlas avisa (SELECCION.AVISOS_DISPOSITIVO_CERRADOS), que es lo que lleva al vídeo. Mientras, los dos botones de P3
       // se esconden. Va con acuse: sin el del padre no se sigue, los botones vuelven y al pulsar otra vez se repite.
@@ -3033,12 +3039,11 @@
 
             logger.debug(`[SELECCION] Mensaje IDIOMA_SELECCIONADO enviado al padre`);
 
-            // Actualizar bandera de confirmación en P3
+            // La bandera de P3 es la del botón de ese idioma en P2: los doce botones son la única tabla de banderas.
             const banderaIdioma = document.getElementById('idioma-bandera-confirmacion');
-            if (banderaIdioma) {
-                const banderasIdiomas = { 'es': 'bandera_españa.png', 'en': 'bandera_inglesa.png', 'fr': 'bandera_francia.png', 'it': 'bandera_italia.png', 'nl': 'bandera_paises_bajos.png', 'ja': 'bandera_japon.png', 'de': 'bandera_alemania.png', 'zh': 'bandera_china.png', 'pl': 'bandera_polonia.png', 'pt': 'bandera_portugal.png', 'ru': 'bandera_rusia.png', 'uk': 'bandera_ucrania.png' };
-                banderaIdioma.src = `imagenes/imagenes-aplicación/${banderasIdiomas[idioma]}`;
-            }
+            const banderaDeP2 = document.querySelector(`#pantalla2 .bandera-btn[data-idioma="${idioma}"] img`);
+            if (banderaIdioma && banderaDeP2) banderaIdioma.src = banderaDeP2.getAttribute('src');
+            else logger.error(`[SELECCION] P2 no tiene la bandera del idioma ${idioma}: P3 sale sin ella`);
 
             // Navegar a confirmación de idioma
             void mostrar(3);
