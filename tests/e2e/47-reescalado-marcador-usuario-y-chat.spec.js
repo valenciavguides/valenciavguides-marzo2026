@@ -438,8 +438,8 @@ test.describe('CH — El chat es alcanzable desde el padre', () => {
     const mensajes = await recibido();
     expect(
       mensajes.find(m => m.tipo === 'SISTEMA.PADRE_DATOS')?.claves,
-      'el apretón de manos lleva el modo y la hora, como a todos los hijos, y solo lo que el asistente lee'
-    ).toEqual([...lee, 'modo', 'timestamp'].sort());
+      'el apretón de manos lleva la hora, como a todos los hijos (sin modo: llega en modoInicial, spec 219), y solo lo que el asistente lee'
+    ).toEqual([...lee, 'timestamp'].sort());
     expect(mensajes.find(m => m.tipo === 'CHAT.ESTADO_PADRE')?.claves, 'al abrirlo, solo lo que el asistente lee').toEqual(lee);
   });
 

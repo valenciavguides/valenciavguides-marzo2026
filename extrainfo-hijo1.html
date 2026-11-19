@@ -171,15 +171,6 @@
                 try {
                     logger.info(`${controladorPrefix} Datos del padre recibidos desde ${mensaje.origen}`);
 
-                    // ✅ PROCESAR DATOS INICIALES DEL PADRE
-                    if (mensaje.datos) {
-                        const { modo } = mensaje.datos;
-
-                        if (modo) {
-                            logger.debug(`${controladorPrefix} Modo inicial: ${modo}`);
-                        }
-                    }
-
                 } catch (error) {
                     logger.error(`${controladorPrefix} Error procesando PADRE_DATOS:`, error);
                 }

@@ -2900,8 +2900,6 @@
         const controladorPrefix = `${CONFIG_HIJO.LOG_PREFIX}[PADRE_DATOS]`;
         try {
             logger.info(`${controladorPrefix} Datos del padre recibidos desde ${mensaje.origen}`);
-            const modo = mensaje.datos?.modo;
-            if (modo) { logger.debug(`${controladorPrefix} Modo inicial: ${modo}`); }
             if (estadoComponente.hijoListoEnviado) {
                 logger.debug(`${controladorPrefix} HIJO_LISTO ya enviado previamente, omitiendo duplicado`);
                 return;

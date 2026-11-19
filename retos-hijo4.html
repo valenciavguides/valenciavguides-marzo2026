@@ -1230,17 +1230,6 @@
                 logger.info(`[hijo4] PADRE_DATOS recibido desde ${mensaje.origen}`);
                 logger.info(`Hijo ${CONFIG_HIJO.IFRAME_ID} recibió PADRE_DATOS`);
 
-                // ✅ PROCESAR DATOS INICIALES DEL PADRE
-                if (mensaje.datos) {
-                    // PADRE_DATOS trae como mucho { modo, timestamp }: el padre no manda más claves en este mensaje.
-                    const { modo } = mensaje.datos;
-
-                    if (modo) {
-                        logger.info(`[hijo4] Procesando modo inicial del padre: ${modo}`);
-                        sincronizarEstadoModo(modo);
-                    }
-                }
-
                 // Enviar HIJO_LISTO para completar handshake con sistema de reintentos
                 if (!estado.hijoListoEnviado) {
                     estado.hijoListoEnviado = true;

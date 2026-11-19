@@ -1114,23 +1114,11 @@ try {
     // CONTROLADOR 1: SISTEMA.PADRE_DATOS
     // ============================================================
 
-    function _procesarDatosPadre(datos, logPrefix) {
-        // PADRE_DATOS trae como mucho { modo, timestamp }: el padre no manda más claves en este mensaje.
-        const { modo } = datos;
-        if (modo) {
-            const modoSeguro = (modo === MODOS.CASA || modo === MODOS.AVENTURA) ? modo : '';
-            logger.info(`${logPrefix} Procesando modo inicial del padre:`, { original: modo, normalizado: modoSeguro });
-            estadoComponente.modo = modoSeguro || modo;
-            actualizarEstadoBotones();
-        }
-    }
-
     registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, async (mensaje) => {
         const logPrefix = `[hijo2][PADRE_DATOS]`;
         try {
             logger.info(`${logPrefix} Datos del padre recibidos desde ${mensaje.origen}`);
             logger.info(`Hijo ${CONFIG_HIJO.IFRAME_ID} recibió PADRE_DATOS`);
-            if (mensaje.datos) _procesarDatosPadre(mensaje.datos, logPrefix);
         } catch (error) {
             logger.error(`${logPrefix} Error procesando PADRE_DATOS:`, error);
         }
@@ -1303,7 +1291,7 @@ try {
             const datos = mensaje?.datos || {};
             logger.debug(`${logPrefix} Estado GPS recibido:`, datos);
 
-            // El modo, el del componente: lo trae el padre (PADRE_DATOS, el modoInicial de PADRE_CONFIRMA_HIJO_LISTO y
+            // El modo, el del componente: lo trae el padre (el modoInicial de PADRE_CONFIRMA_HIJO_LISTO y
             // CAMBIO_MODO); sin él, CASA.
             const modoActual = (estadoComponente && estadoComponente.modo) || MODOS.CASA;
             const btn = elementosDOM.btnUbicacion;

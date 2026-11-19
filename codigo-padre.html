@@ -6536,10 +6536,8 @@
 
                 // Enviar PADRE_DATOS para completar el handshake (sigue siendo necesario)
                 try {
-                    const datosPadreDatos = {
-                        modo: estado.modo?.actual || globalThis.estadoPadre?.modo?.actual || MODOS.CASA,
-                        timestamp: Date.now()
-                    };
+                    // Sin modo: el de cada hijo le llega en el modoInicial de PADRE_CONFIRMA_HIJO_LISTO (decisión 11).
+                    const datosPadreDatos = { timestamp: Date.now() };
                     // hijo6-chat construye su FAQ con el idioma de este mismo mensaje — sin esto
                     // renderiza siempre en español en su primera apertura (construirEstadoChat()
                     // solo se usaba antes al reabrir el chat, vía CHAT.ESTADO_PADRE).
