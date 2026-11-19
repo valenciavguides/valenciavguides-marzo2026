@@ -228,14 +228,7 @@ const server = http.createServer((req, res) => {
             const limpio = tag.replace(/\s*;?\s*upgrade-insecure-requests\s*;?/gi, '');
             // Si la directiva era lo unico que habia, la meta entera sobra.
             return /content=["']\s*["']/i.test(limpio) ? '' : limpio;
-          })
-          // La meta de HSTS es el segundo motivo del mismo salto a https. Segun la
-          // especificacion, Strict-Transport-Security SOLO es valida como cabecera HTTP y
-          // un <meta http-equiv> deberia ignorarse — WebKit no lo ignora. En produccion
-          // esta meta no aporta nada por ese mismo motivo (quien aplica HSTS de verdad es
-          // la cabecera que envia GitHub Pages), asi que retirarla aqui tampoco cambia el
-          // comportamiento real.
-          .replace(/\s*<meta[^>]*http-equiv=["']Strict-Transport-Security["'][^>]*>/gi, '');
+          });
         if (ajustado !== original) {
           cuerpo = Buffer.from(ajustado, 'utf-8');
           if (!avisadoUpgrade) {

@@ -4977,7 +4977,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-4ec63780d0b8'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-0444c3fa253e'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -6064,7 +6064,6 @@ El padre usa `localStorage` para restaurar el estado de la aventura entre recarg
 | `vv_idioma` | padre (`_hdl_SELECCION_IDIOMA_SELECCIONADO`, su único escritor) | `En-busca-del-tesoro.html` `_checkUrlParams()` (el idioma de la despedida, tras la recarga) y `globalThis.idiomaDeLaInterfaz()` del padre (el idioma de la interfaz antes de elegir) | Código de idioma: `'es'`, `'en'`, etc. | `limpiarDatosAventura()`, «elegir otra» (`_elegirOtraAventura()` → `_borrarAventuraGuardada({ conIdioma: true })`, en sus dos diálogos) y `_hdl_SELECCION_REINICIAR` (la vuelta a la elección de idioma sin recargar: el «no» del reto R-2, el ✗ de P3 y el «No» del aviso sin audio) |
 | `vv_paradas_completadas` | padre | padre al restaurar | Array de pares `[[id, registro], ...]` — formato nativo de `Map.entries()`. Se restaura con `new Map(paradasObj)`, **no** con `Object.entries()` (este último produce claves numéricas y rompe el dedup). | `limpiarDatosAventura()` y `_borrarAventuraGuardada()` |
 | `vv_debug` | Manual (DevTools) | `js/proteccion.js` | `'1'` = modo debug activo: `proteccion.js` no instala ninguna capa (§26.8) | Manual, **y también `limpiarDatosAventura()`**, que vacía el almacenamiento entero |
-| `vv_hard_protect` | Manual (DevTools) | `js/proteccion.js` | `'1'` = protección fuerte activa (teclas, detectores y borrado, §26.8); en los entornos de pruebas, `localhost` incluido, no tiene efecto | Manual, **y también `limpiarDatosAventura()`** |
 | `vv_debug_verbose` | `js/suppress-warnings.js` | `js/suppress-warnings.js` | `'1'` o `'true'` = conservar trazas completas de `console.debug` | `limpiarDatosAventura()` |
 | `vv_sw_update_pendiente` | el bloque del service worker del padre (`_mostrarBannerSW`), al saber que hay una versión nueva sin aplicar | el mismo bloque, al arrancar y al volver la página a primer plano (`visibilitychange`) | la versión nueva, o `'desconocida'` | cuando la página ya es la versión desplegada (`_limpiarActualizacionPendiente`) y `limpiarDatosAventura()` |
 
@@ -6081,7 +6080,7 @@ codigo-padre.html arranca
   → si no existe: arranque normal, en P1
 ```
 
-**Flujo de limpieza:** `limpiarDatosAventura(motivo)` (`js/reciclaje-digital.js`) no borra una lista de claves: vacía `localStorage` y `sessionStorage` **enteros** (`almacen.local.vaciar()` y `almacen.sesion.vaciar()`), «sin excepciones», y después vacía las cachés del Service Worker y lo desregistra. Eso alcanza también a las claves manuales de depuración (`vv_debug`, `vv_hard_protect`, `vv_debug_verbose`): quien esté depurando las pierde al terminar una aventura, no solo al borrarlas a mano.
+**Flujo de limpieza:** `limpiarDatosAventura(motivo)` (`js/reciclaje-digital.js`) no borra una lista de claves: vacía `localStorage` y `sessionStorage` **enteros** (`almacen.local.vaciar()` y `almacen.sesion.vaciar()`), «sin excepciones», y después vacía las cachés del Service Worker y lo desregistra. Eso alcanza también a las claves manuales de depuración (`vv_debug`, `vv_debug_verbose`): quien esté depurando las pierde al terminar una aventura, no solo al borrarlas a mano.
 
 **Si no se puede guardar `vv_progreso`:** `almacen.local.escribirJSON()` devuelve `false` (y el almacén lo dice con un `error`, una vez), y `persistProgressState()` lo trata como cualquier otro fallo suyo, dentro de su try/catch: el fallo no se propaga, se registra con `logger.warn`, y la primera vez que falla en la sesión (`estado._avisoPersistenciaMostrado`, para no repetir el aviso en cada parada si el problema persiste toda la sesión — lo habitual, dado que suele ser una restricción del navegador/dispositivo, no un fallo puntual) muestra el cartel `_mostrarCartelAvisoProgresoConReintento()` con `MSG_PROGRESO_NO_GUARDADO` (`js/traducciones-ui.js`, 12 idiomas) — ver §25.5h para el detalle del cartel en sí. La función en sí no es `async` (se llama sin `await` en varios sitios) — la resolución de la traducción y el aviso ocurren dentro del propio cartel, sin bloquear ni cambiar la firma de `persistProgressState()`. Causas reales más probables: modo privado de Safari/iOS, almacenamiento del dispositivo lleno, o política de navegador/empresa que bloquea `localStorage` — nunca un problema del propio tamaño de los datos (el payload son unos pocos KB).
 
@@ -6162,7 +6161,6 @@ Los parámetros URL son un canal de comunicación de un solo sentido: el compone
 | `?imagen=` | `puzzle.html` | 188 | La imagen ya resuelta por quien lo invoca — `puzzle.html` no la busca (§16). |
 | `?despedida=1` | `En-busca-del-tesoro.html` | — | Activa `modoDespedida`, salta a P18 (agradecimientos), ejecuta `limpiarDatosAventura` + pausa 2 s + `location.replace('codigo-padre.html')` (P1) al pulsar botón verde. No recarga: la misma dirección con `?despedida=1` volvería a mostrar P18 |
 | `?vv_debug=1` | `js/proteccion.js` | 24 | Flag booleano — `proteccion.js` no instala ninguna capa (§26.8) |
-| `?vv_hard_protect=1` | `js/proteccion.js` | 26 | Flag booleano — protección fuerte (teclas, detectores y borrado); fuera de los entornos de pruebas: en `localhost` no tiene efecto |
 | `?debug=1` | `js/suppress-warnings.js` | 82 | Flag booleano — activa logging verboso en consola; lo mismo que `vv_debug_verbose` a `'1'` (§10.18), que escribe `globalThis.__vv_debugVerbose(true)` desde la consola |
 | `?lang=` | `video-intro.html` | 535 | Obligatorio: el idioma lo dice siempre quien abre el vídeo (la selección y el asistente); sin él, un `error` en consola y el vídeo sin bocadillos |
 | `?replay=1` | `video-intro.html` | 589 | Lo pone el asistente al volver a ver el vídeo: el botón de saltar está activo desde el arranque, en vez de esperar al final de la escena 4 |
@@ -8259,6 +8257,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `205-el-elemento-actual-es-su-fila.spec.js` | 7 | El elemento actual del padre es su fila (§9.2.3, §9.10): tras un toque de hijo5, su elemento es la fila de la parada, con su número de punto y su `padreid`, y es lo único que el padre lleva del elemento (EA-1); al entrar en CASA otra vez, lo congelado (`estado.paradaRealCongelada`) es el número de punto (EA-2); la ficha de un elemento no guarda su tipo (EA-3); el padre publica `idPuntoDe`, `claveDe` y `filaPorPunto`: el texto `"null"` de una pre-intro no es un punto, y un punto que no está no tiene fila (EA-4); lo guardado en el dispositivo se reanuda igual: un tramo rescatado y completado vuelve listo para avanzar, con su rescate (EA-5), y una parada a medias, con su ficha (EA-6); y en el padre, el número de punto de una fila solo lo calcula `idPuntoDe` (EA-7). |
 | `206-el-cambio-de-parada-lleva-su-numero-de-punto.spec.js` | 4 | El cambio de parada lleva el número de punto del elemento en una sola casilla, `idPunto` (§10.5, §7.6): el padre reparte `{ idPunto }` a hijo3 y a hijo5 y `{ idPunto, tipo }` a hijo2, el evento del mapa es `{ origen, datos: { idPunto } }` y hijo3 confirma `{ idPunto }` (CC-1); la lista de hijo5 es una fila `{ idPunto, tipo, nombre }` por punto del recorrido, en el orden de la tabla del mapa, sin las pre-intro ni la intro (CC-2); el toque de un tramo en hijo5 manda `{ idPunto }` y deja el padre en ese tramo, y la confirmación del mapa marca su botón ella sola (CC-3); una fila de la lista sin número de punto no se pinta y se dice, y una sin nombre sí se pinta (CC-4). |
 | `207-los-avisos-del-gps-llevan-su-numero-de-punto.spec.js` | 5 | Los avisos del GPS y el del botón de retos llevan el número de punto del elemento en una sola casilla, `idPunto` (§10.5): la lectura del mapa a hijo2 (GN-1); la distancia y el fuera de rango de hijo2 al padre, que el padre apunta (GN-2); la llegada de hijo2 y la del mapa, que el padre apunta en la ficha del elemento (GN-3); y el aviso del botón de retos a hijo4 con el audio escuchado, `{ idPunto, razon }` (GN-4); y ningún envío de las páginas ni de `js/` lleva el número de un elemento con otro nombre, leído con el parser (`helpers/claves-de-los-envios.js`), con la lista de los envíos cuyo `datos` no se puede resolver (GN-5). |
+| `208-la-proteccion-del-navegador-es-la-sencilla.spec.js` | 3 | La protección del navegador es la sencilla (§26.8): `js/proteccion.js` escucha solo `contextmenu` y `dragstart`, sin `debugger`, sin tocar `console` y sin escuchar teclas ni el tamaño de la ventana (PR-1); ninguna página lleva `<meta http-equiv="Strict-Transport-Security">` (PR-2); y el almacén no registra la clave de una protección fuerte (PR-3). Lee el código: la protección no actúa en local. |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8794,7 +8793,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 199 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 200 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -8940,7 +8939,7 @@ Los estados son tres: **⏳ pendiente** (por hacer, sin bloqueo conocido), **❌
 | 3 | Consola de producción: el nivel de log sale del entorno, y ningún `console.*` suelto se ve en producción | fuera de `localhost`, `CONFIG.DEBUG.NIVEL_LOG` vale `LOG_LEVELS.ERROR` sin editar ningún fichero al desplegar, y los tres `console.*` sueltos de §22.3 no se ven en producción | §22.3 | ⏳ pendiente — no necesita servidor |
 | 4 | `PROTECT_DATA=true`, backend autenticado y CORS restringido | pedir directamente un fichero de `PROTECTED_FILES` da 403, la app carga esos datos por la API con token, y CORS solo admite `https://valenciavguides.es` | §22.4 | ⏳ pendiente — necesita el backend |
 | 5 | Aislamiento de iframes (`sandbox`): decidir, iframe por iframe, si se aísla y con qué permisos | la decisión de cada iframe está escrita en §22.5, y los que llevan `sandbox` pasan los specs con él | §22.5 | ⏳ pendiente — decisión |
-| 6 | HSTS como cabecera del proxy de producción, sin la etiqueta `<meta http-equiv="Strict-Transport-Security">` de las quince páginas | la respuesta de `https://valenciavguides.es` lleva la cabecera, y ninguna página lleva la etiqueta | §22.6 | ⏳ pendiente — las etiquetas se pueden quitar sin servidor; la cabecera necesita el n.º 1 |
+| 6 | HSTS como cabecera del proxy de producción | la respuesta de `https://valenciavguides.es` lleva la cabecera | §22.6 | ⏳ pendiente — necesita el n.º 1 |
 | 7 | Legal y privacidad (RGPD) | los términos (12 idiomas) llevan las correcciones de §22.7.1, P12 lleva el aviso de §22.7.2 y `privacidad.html` tiene URL fija y enlace desde la app (§22.7.3) | §22.7 | ⏳ pendiente — parte del texto depende de la pasarela (n.º 24) |
 | 8 | Protección del código JavaScript: minificación, y ofuscación opcional | lo que se publica sale de un paso de compilación que minifica los módulos | §22.8 | ⏳ pendiente — va con el despliegue (n.º 1) |
 | 9 | Sacar del `APP_SHELL` del service worker los ficheros de `PROTECTED_FILES` | `APP_SHELL` no lleva ningún fichero protegido, y esos datos llegan solo por la API | §22.9 | ⏳ a medias — `APP_SHELL` no lleva ningún fichero protegido (spec 151, SW-3); que esos datos lleguen solo por la API necesita los n.º 4 y 11 |
@@ -9223,7 +9222,7 @@ header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
 - `includeSubDomains` — cubre también `www.valenciavguides.es` y cualquier subdominio.
 - `preload` — permite solicitar inclusión en la lista HSTS preload de Chrome, Firefox y Safari.
 
-**La etiqueta `<meta http-equiv="Strict-Transport-Security">`:** quince páginas la llevan. Por especificación, HSTS solo vale como cabecera HTTP, así que la etiqueta no protege nada; `js/server.js` la retira al servir por HTTP, porque WebKit sí la aplica (§22.4). Hay que quitarla de las páginas (§22.0, n.º 6).
+**HSTS, solo como cabecera:** ninguna página lleva la etiqueta `<meta http-equiv="Strict-Transport-Security">`. Por especificación, HSTS solo vale como cabecera HTTP, y esa la manda el hosting (§22.0, n.º 6); el spec 208 vigila que ninguna página la declare.
 
 **⚠️ Importante:** Una vez activado `preload` y aceptado en la lista, deshacerlo tarda meses. No activar hasta que el dominio sea definitivo y estable.
 
@@ -9312,7 +9311,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-4ec63780d0b8';
+const CACHE_VERSION = 'v-0444c3fa253e';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11287,7 +11286,7 @@ Después  Padre recibe HIJO_PREPARADO de cada hijo (independiente, por hijo):
 |--------|-----|--------|
 | `app.js` | Exporta funciones que `codigo-padre.html` importa. Gestiona el protocolo bidireccional de cambio de modo. La lógica de inicialización principal vive en los Scripts inline del HTML, no aquí. | `registrarControladoresApp()`, `actualizarInterfazModo()`, `manejarCambioModo()` |
 | `funciones-mapa.js` | El módulo más grande. Recibe la instancia MapLibre ya creada en `codigo-padre.html` (con las capas base de los tres modos ya definidas) y la registra mediante `inicializarServicioMapa(mapInstance)`. Gestiona: (1) **marcador GPS del usuario** (`actualizarMarcadorUsuario()`): triángulo azul `#4285F4` estilo Google Maps (sin punto central — el triángulo solo ya representa posición y rumbo) que rota con la brújula en tiempo real vía `DeviceOrientationEvent`; en modo CASA aparece como 🛸. Los 3 triángulos que forman la flecha (sombra, borde blanco, relleno azul) llevan cada uno `transform: translate(-50%,0%)`: con la técnica CSS de bordes (`width:0;height:0;border-*`) el vértice de un triángulo se renderiza en el borde superior de su caja, así que centrar solo el eje horizontal lo deja exactamente sobre el punto GPS real, el pivote sobre el que gira `.gps-arrow-heading`, y la punta no se mueve al rotar (§4.5). El HTML de este marcador lo construye una única función, `_htmlMarcadorUsuario(modo)`, compartida por la creación y por `reescalarMarcadorUsuario()` (el reescalado por zoom, §4.6) para que ambos momentos no puedan divergir. `actualizarMarcadorUsuario()` destruye y recrea el marcador entero en cada posición GPS (hace falta para reposicionarlo — no hay un `setLatLng` barato para un marcador HTML completo), y el ángulo inicial del elemento nuevo sale **siempre** del ángulo acumulado de la brújula (`_flechaGpsAnguloAcumulado`): es la única fuente del rumbo de la flecha (§4.5). La firma `actualizarMarcadorUsuario(lat, lng, accuracy, modo)` no incluye ningún rumbo, precisamente para que no pueda entrar otro por ahí. (2) **Cámara siguiendo al usuario** (§4.6b): `actualizarMarcadorUsuario()` centra la cámara en cada posición GPS real (`_camaraSiguiendoUsuario`), salvo mientras un `flyTo` de cambio de parada/tramo está en curso o tras un arrastre manual del mapa (`_registrarSeguimientoCamara()`, escucha `'dragstart'`) — retomado por `reactivarSeguimientoCamara()`, el botón de recentrar. (3) Brújula en tiempo real (`activarBrujula()`/`desactivarBrujula()`). (4) Polylines de ruta, con auto-reparación si el estilo del mapa aún no cargó (§4.6a). Calcula `calcularToleranciaGPS()`: el radio de llegada (15 m) para paradas e inicios, dinámica con suelo de 35 m para tramos; y `radioLlegada()`, el radio con el que se declara una llegada, que es el del círculo naranja que ve el usuario (§4.5). | `invalidarTamañoMapa()`, `diagnosticarMapa()`, `isMapInitialized()` |
-| `proteccion.js` | IIFE de protección anti-inspección. Se ejecuta antes que cualquier módulo. Cuatro capas: teclas DevTools, clic derecho, arrastre de media, detector por timing/resize. Solo con la protección fuerte encendida (`vv_hard_protect`, §10.18), y tras más de 2 detecciones seguidas por tiempo o más de 3 por redimensionado, vacía `globalThis.RETOS_AVENTURAS` (lo publica `retos-aventuras.js`), `globalThis.TEXTOS_AVENTURAS` y `globalThis.AVENTURA_PARADAS`; `TEXTOS_AVENTURAS` no lo publica nadie, así que esa línea no borra nada. | — |
+| `proteccion.js` | IIFE que frena la copia casual en la web publicada: sin el menú del clic derecho y sin arrastrar imágenes, audios, vídeos ni enlaces. En local, en las vistas previas y con `vv_debug` no hace nada (§26.8). | — |
 | `efectos-sonido.js` | Los cuatro efectos de sonido de `audios-efectos/`: un reproductor por efecto y por frame, siempre a volumen 1, que el primer gesto del usuario desbloquea para iOS (§12, «Efectos de sonido»). Lo cargan, con un `import()` que captura el fallo, `puzzle.html`, `retos-hijo4.html` y el Script 2 de `codigo-padre.html`. | `EFECTOS`, `precargarEfectos`, `reproducirEfecto`, `detenerEfectos` |
 
 #### Ficheros de datos (sin lógica)
@@ -11524,18 +11523,12 @@ La sección 17 cubre la seguridad del backend. Esta sección cubre las capas en 
 
 #### Primera capa: proteccion.js
 
-IIFE que se ejecuta antes que cualquier módulo. **En los entornos de pruebas no hace nada:** si el host es `localhost`, `127.0.0.1`, `*.github.io`, `*.vercel.app` o `*.netlify.app`, o lleva `?vv_debug=1` o `vv_debug` a `'1'` (§10.18), vuelve sin instalar ninguna capa. En el resto (el dominio propio, `valenciavguides.es`), unas capas actúan siempre y otras solo con la protección fuerte (`?vv_hard_protect=1` o `vv_hard_protect` a `'1'`):
+IIFE que se ejecuta antes que cualquier módulo. **En los entornos de pruebas no hace nada:** si el host es `localhost`, `127.0.0.1`, `*.github.io`, `*.vercel.app` o `*.netlify.app`, o lleva `?vv_debug=1` o `vv_debug` a `'1'` (§10.18), vuelve sin instalar nada. En el resto (el dominio propio, `valenciavguides.es`) frena la copia casual con dos escuchas, y nada más: una protección en el navegador solo frena al curioso, y la de verdad es la del servidor (§17). El spec 208 vigila que no lleve más.
 
-| Protección | Cuándo | Mecanismo | Efecto |
-|-----------|--------|-----------|--------|
-| Clic derecho | siempre | `contextmenu` con `preventDefault()` en todo el documento | Menú contextual deshabilitado |
-| Arrastre de media | siempre | `dragstart` en img, audio, video, source, a | Contenido no arrastrable |
-| Filtro de consola | siempre | `console.table` y `console.dir` no pintan `RETOS_AVENTURAS`, `TEXTOS_AVENTURAS` ni `DATOS_AVENTURAS` | Solo cubre `RETOS_AVENTURAS`: los otros dos no los publica nadie |
-| Sin selección de texto | siempre | CSS `user-select: none` en `.protegido`, `.reto-contenido`, `.audio-container` y `.texto-aventura` | Ninguna página usa esas clases, así que no protege nada |
-| Teclas DevTools | protección fuerte | `keydown` con `preventDefault()` | F12, Ctrl+Shift+I/J/C, Ctrl+U no abren nada |
-| Detector por timing | protección fuerte | trampa `debugger` periódica + `performance.now()` | Con un depurador adjunto, el tiempo se dispara y se cuenta |
-| Detector por resize | protección fuerte, no en móvil | Compara `outerWidth/Height` con `innerWidth/Height` | Las DevTools acopladas reducen la ventana interior |
-| Borrado de datos | protección fuerte | Tras más de 2 detecciones seguidas por tiempo o más de 3 por redimensionado | Vacía `RETOS_AVENTURAS`, `TEXTOS_AVENTURAS` (que no existe) y `AVENTURA_PARADAS` |
+| Protección | Mecanismo | Efecto |
+|-----------|-----------|--------|
+| Clic derecho | `contextmenu` con `preventDefault()` en todo el documento | Sin menú contextual, tampoco el de dejar el dedo pulsado sobre una imagen |
+| Arrastre de medios | `dragstart` en img, audio, video, source y a | Sin arrastrar imágenes, audios, vídeos ni enlaces |
 #### Segunda capa: validación de origen en mensajería
 
 ```javascript
@@ -12741,7 +12734,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-4ec63780d0b8';
+const CACHE_VERSION = 'v-0444c3fa253e';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

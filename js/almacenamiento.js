@@ -29,7 +29,6 @@
         PARADAS_COMPLETADAS: 'vv_paradas_completadas',          // las paradas completadas de la aventura
         SW_ACTUALIZACION_PENDIENTE: 'vv_sw_update_pendiente',   // hay una versión nueva por aplicar (bloque del service worker del padre)
         DEBUG: 'vv_debug',                                      // depuración: sin la protección de la consola (js/proteccion.js)
-        PROTECCION_DURA: 'vv_hard_protect',                     // depuración: la protección dura (js/proteccion.js)
         DEBUG_VERBOSE: 'vv_debug_verbose',                      // depuración: la consola sin filtrar (js/suppress-warnings.js)
         // ── sessionStorage ──
         TOKEN_SESION: 'vbg_session_token',                      // el token de sesión del backend (js/api-client.js)
