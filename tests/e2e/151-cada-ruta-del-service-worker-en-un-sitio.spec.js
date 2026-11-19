@@ -20,10 +20,12 @@
  *   SW-4  Lo que cargan las páginas de la precarga también está en ella: sus `<script src>`, sus hojas de estilo y los
  *         imports estáticos de sus páginas y de sus módulos. Lo que falte no llega al arrancar sin red. Cada etiqueta se
  *         tiene que haber leído; los imports dinámicos (los datos de pago, entre ellos) no cuentan.
+ *   SW-6  Y al revés: cada módulo `.js` de la precarga lo nombra alguna página de la raíz o algún módulo de `js/`. Lo que
+ *         no pide nadie de la app no se precarga (lo que solo lee una herramienta, como la normativa que lee build-demo).
  *
  * ROJO ANTES QUE VERDE: con `/audios-aventuras/` y `/videos-aventuras/` en `esMedia()`, SW-1 cae nombrando las dos; sin la
  * imagen en `APP_SHELL`, SW-2 cae nombrándola (y SW-5, con las del GPS); con los ficheros de datos de pago en `APP_SHELL`, SW-3 cae nombrándolos; sin
- * el zoom de los mapas antiguos en `APP_SHELL` (los cargan el padre y la selección), SW-4 cae nombrando sus dos ficheros.
+ * el zoom de los mapas antiguos en `APP_SHELL` (los cargan el padre y la selección), SW-4 cae nombrando sus dos ficheros. Con `js/normativa-cumplimiento.js` en `APP_SHELL`, SW-6 cae nombrándolo.
  */
 'use strict';
 
@@ -113,5 +115,19 @@ test.describe('SW — cada ruta de media en un solo sitio del service worker', (
       }
     }
     expect([...faltan], 'lo carga una página de la precarga y no está en ella: al arrancar sin red no llega').toEqual([]);
+  });
+
+  test('SW-6. Cada módulo de la precarga lo pide alguien de la app: lo que no pide nadie no se precarga', () => {
+    const precarga = precargaDelServiceWorker();
+    const paginas = fs.readdirSync(RAIZ).filter((f) => f.endsWith('.html'));
+    const modulos = fs.readdirSync(path.join(RAIZ, 'js'), { recursive: true }).map(String).filter((f) => f.endsWith('.js')).map((f) => `js/${f.replace(/\\/g, '/')}`);
+    const textos = [...paginas, ...modulos].map((f) => [f, fs.readFileSync(path.join(RAIZ, f), 'utf8')]);
+    expect(modulos.length, 'los módulos de js/ se han leído').toBeGreaterThan(10);
+    const sinQuienLoPida = precarga.filter((u) => u.endsWith('.js')).filter((u) => {
+      const rel = u.replace(/^\//, '');
+      const nombre = path.posix.basename(rel);
+      return !textos.some(([f, t]) => f !== rel && t.includes(nombre));
+    });
+    expect(sinQuienLoPida, 'en la precarga y no lo pide nadie de la app').toEqual([]);
   });
 });
