@@ -631,6 +631,43 @@
             overflow: hidden !important;
         }
 
+        /* La geometría de cada iframe del padre va en su regla, aquí; en el HTML, como mucho, su estado inicial oculto
+           (display y visibility), que después decide JS. */
+        #seleccion {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            border: none;
+            background: #fff;
+        }
+
+        #hijo1-opciones {
+            position: fixed;
+            left: 1.5px;
+            right: auto;
+            top: auto;
+            bottom: var(--gap-inferior);
+            width: var(--franja-lateral);
+            height: calc(7 * var(--franja-lateral) + 26px);
+            z-index: 1502;
+            pointer-events: auto;
+            background: transparent;
+        }
+
+        #hijo6-chat {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000020;
+            border: none;
+            background: rgba(0,0,0,0.45);
+        }
+
         /* Layout: marco alrededor del mapa */
         #hijo3 {
             position: fixed;
@@ -2678,12 +2715,12 @@
     <iframe id="seleccion" name="seleccion" src=""
         title="Selección de idioma y aventura"
         aria-label="Página de selección de idioma y aventura"
-        style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:2000; border:none; display:none; visibility:hidden; background:#fff;"></iframe>
+        style="display:none; visibility:hidden;"></iframe>
 
     <iframe id="hijo1-opciones" name="hijo1-opciones"
         title="Opciones de usuario"
         aria-label="Opciones y configuración"
-        style="position:fixed; left:1.5px; right:auto; top:auto; bottom:var(--gap-inferior); width:var(--franja-lateral); height:calc(7 * var(--franja-lateral) + 26px); z-index:1502; pointer-events:auto; display:none; visibility:hidden; background: transparent;"></iframe>
+        style="display:none; visibility:hidden;"></iframe>
 
     <!-- Botón de acceso al chat de soporte — encima de hijo2, misma vertical -->
     <button type="button" id="btn-chat-soporte"
@@ -2701,12 +2738,12 @@
     <iframe id="hijo6-chat" name="hijo6-chat" src=""
         title="Asistente de soporte"
         aria-label="Chat de soporte operativo"
-        style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:1000020; border:none; display:none; visibility:hidden; background:rgba(0,0,0,0.45);"></iframe>
+        style="display:none; visibility:hidden;"></iframe>
 
     <iframe id="hijo5" name="hijo5"
         title="Botón Casa"
         aria-label="Botón para cambiar entre modo Casa y Aventura"
-        style="position:fixed; left:50%; transform:translateX(-50%); top:3px; height:22vh; width:99vw; z-index:1000000; pointer-events:auto; transition:width 0.3s; display:none; visibility:hidden; background: transparent;"></iframe>
+        style="display:none; visibility:hidden;"></iframe>
 
     <!-- Audio component con bordes redondeados -->
     <iframe id="hijo3" name="hijo3"
