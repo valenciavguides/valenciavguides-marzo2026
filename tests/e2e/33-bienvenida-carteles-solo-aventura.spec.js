@@ -116,7 +116,7 @@ test.describe('BV — Carteles de bienvenida de vuelta (solo AVENTURA)', () => {
 
   test('BV-1. TRAMO, AVENTURA, vuelve a <=50m de .inicio con polyline manual -> sale bienvenida-tramo', async ({ page }) => {
     const prep = await prepararConPolylineManual(page, 'aventura', TRAMO.id);
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await enviarLectura(page, TRAMO.inicio);
     await page.waitForTimeout(400);
@@ -128,7 +128,7 @@ test.describe('BV — Carteles de bienvenida de vuelta (solo AVENTURA)', () => {
 
   test('BV-2. TRAMO, modo CASA, mismo escenario -> NO debe salir ningún cartel de bienvenida', async ({ page }) => {
     const prep = await prepararConPolylineManual(page, 'casa', TRAMO.id);
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await enviarLectura(page, TRAMO.inicio);
     await page.waitForTimeout(400);
@@ -140,7 +140,7 @@ test.describe('BV — Carteles de bienvenida de vuelta (solo AVENTURA)', () => {
 
   test('BV-3. PARADA, AVENTURA, vuelve cerca con polyline manual -> sale bienvenida-parada', async ({ page }) => {
     const prep = await prepararConPolylineManual(page, 'aventura', PARADA.id);
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await enviarLectura(page, PARADA);
     await page.waitForTimeout(400);

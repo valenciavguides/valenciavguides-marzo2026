@@ -105,7 +105,7 @@ test.describe('FA — El fin de audio solo toca la ficha de su propio elemento a
 
   test('FA-1. El fin del audio de un elemento que ya no es el actual NO crea su ficha', async ({ page }) => {
     const prep = await prepararConElementoActual(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     expect(await fichas(page), 'se arranca sin ninguna ficha').toEqual([]);
 
@@ -123,7 +123,7 @@ test.describe('FA — El fin de audio solo toca la ficha de su propio elemento a
     // Sin este control, un guard demasiado estricto —o un `return` de mas— romperia el
     // camino normal de todas las paradas y tramos sin que nada lo delatara.
     const prep = await prepararConElementoActual(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await enviarFinDeAudio(page, prep.audioActual);
 

@@ -82,7 +82,7 @@ test.describe('RA — Recordatorio periódico de pulsar play', () => {
       detener: typeof globalThis._detenerRecordatorioAudio === 'function',
       estadoPadre: typeof globalThis.estadoPadre === 'object' && globalThis.estadoPadre !== null,
     }));
-    test.skip(!disponible.iniciar || !disponible.marcar || !disponible.detener || !disponible.estadoPadre, `Precondición no disponible: ${JSON.stringify(disponible)}`);
+    expect(!disponible.iniciar || !disponible.marcar || !disponible.detener || !disponible.estadoPadre, `Precondición no disponible: ${JSON.stringify(disponible)}`).toBe(false);
 
     await page.evaluate(() => globalThis._iniciarRecordatorioAudio());
 
@@ -126,7 +126,7 @@ test.describe('RA — Recordatorio periódico de pulsar play', () => {
       iniciar: typeof globalThis._iniciarRecordatorioAudio === 'function',
       estadoPadre: typeof globalThis.estadoPadre === 'object' && globalThis.estadoPadre !== null,
     }));
-    test.skip(!disponible.iniciar || !disponible.estadoPadre, `Precondición no disponible: ${JSON.stringify(disponible)}`);
+    expect(!disponible.iniciar || !disponible.estadoPadre, `Precondición no disponible: ${JSON.stringify(disponible)}`).toBe(false);
 
     // Proximidad GPS real ya confirmada desde el principio — este test se centra en el
     // reinicio del timer de tiempo, no en la condición de proximidad (ver RA-1/RA-3).
@@ -150,7 +150,7 @@ test.describe('RA — Recordatorio periódico de pulsar play', () => {
       iniciar: typeof globalThis._iniciarRecordatorioAudio === 'function',
       estadoPadre: typeof globalThis.estadoPadre === 'object' && globalThis.estadoPadre !== null,
     }));
-    test.skip(!disponible.iniciar || !disponible.estadoPadre, `Precondición no disponible: ${JSON.stringify(disponible)}`);
+    expect(!disponible.iniciar || !disponible.estadoPadre, `Precondición no disponible: ${JSON.stringify(disponible)}`).toBe(false);
 
     // Proximidad real confirmada DESDE el inicio (antes incluso de activar el elemento)
     // — si el criterio de tiempo no se aplicara de verdad, el cartel aparecería en el

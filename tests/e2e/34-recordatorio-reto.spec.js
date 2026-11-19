@@ -71,7 +71,7 @@ test.describe('RR — Recordatorio periódico de resolver el reto', () => {
       iniciar: typeof globalThis._iniciarRecordatorioReto === 'function',
       estadoPadre: typeof globalThis.estadoPadre === 'object' && globalThis.estadoPadre !== null,
     }));
-    test.skip(!disponible.iniciar || !disponible.estadoPadre, `Precondición no disponible: ${JSON.stringify(disponible)}`);
+    expect(!disponible.iniciar || !disponible.estadoPadre, `Precondición no disponible: ${JSON.stringify(disponible)}`).toBe(false);
 
     await page.evaluate(() => globalThis._iniciarRecordatorioReto());
     await page.clock.runFor(10000);

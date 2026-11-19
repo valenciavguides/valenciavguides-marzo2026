@@ -62,7 +62,7 @@ test.describe('RP — Petición de rescate: ida y vuelta', () => {
 
   test('RP-1. En un tramo, con rescates libres, la respuesta es que sí y trae la cuenta', async ({ page }) => {
     const prep = await prepararAventura(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     const r = await consultar(page);
     expect(r, 'la consulta debe devolver SIEMPRE un objeto, nunca undefined').toBeTruthy();
@@ -107,7 +107,7 @@ test.describe('RP — Petición de rescate: ida y vuelta', () => {
 
   test('RP-5. Si el elemento ya tiene la llegada confirmada, no hay nada que rescatar', async ({ page }) => {
     const prep = await prepararAventura(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await page.evaluate((clave) => {
       globalThis.estado.pendingCompleciones[clave] = { tipo: 'tramo', llegada: true, audio: false };
     }, prep.claveTramo);

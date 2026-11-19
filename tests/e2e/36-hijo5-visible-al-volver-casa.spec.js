@@ -32,7 +32,7 @@ test.describe('HV — hijo5 visible al volver a CASA', () => {
 
   test('HV-1. devModeActivo=true, AVENTURA->CASA en caliente -> hijo5 vuelve a mostrarse', async ({ page }) => {
     const disponible = await page.evaluate(() => globalThis.mensajeria?.tieneControlador?.('SISTEMA.CAMBIO_MODO') === true);
-    test.skip(!disponible, 'sin handler de SISTEMA.CAMBIO_MODO en este entorno');
+    expect(!disponible, 'sin handler de SISTEMA.CAMBIO_MODO en este entorno').toBe(false);
 
     await page.evaluate(() => { globalThis._devModeActivo = true; });
 

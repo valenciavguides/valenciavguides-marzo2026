@@ -132,7 +132,7 @@ test.describe('CR — La concesión del rescate', () => {
 
   test('CR-1. Dos síes dejan el punto atrás, y el rescate se cobra en ese momento', async ({ page }) => {
     const prep = await prepararAventura(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await abrirAsistenteConBoton(page);
 
     await recorrerFlujo(page);
@@ -148,7 +148,7 @@ test.describe('CR — La concesión del rescate', () => {
   test('CR-2. Al avanzar no se cobra otra vez, y el registro del rescate se gasta', async ({ page }) => {
     // El cobro ya se hizo al concederlo: avanzar solo gasta el registro.
     const prep = await prepararAventura(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await abrirAsistenteConBoton(page);
 
     await recorrerFlujo(page);
@@ -163,7 +163,7 @@ test.describe('CR — La concesión del rescate', () => {
 
   test('CR-3. Volver al recorrido en la primera pantalla no gasta ni completa nada', async ({ page }) => {
     const prep = await prepararAventura(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await abrirAsistenteConBoton(page);
 
     await recorrerFlujo(page, { primera: 'no' });
@@ -181,7 +181,7 @@ test.describe('CR — La concesión del rescate', () => {
     // el cartel y el Sí. Conceder sobre el nuevo sería rescatar un punto que el usuario no
     // ha pedido — y cobrárselo.
     const prep = await prepararAventura(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await abrirAsistenteConBoton(page);
 
     await recorrerFlujo(page, {
@@ -202,7 +202,7 @@ test.describe('CR — La concesión del rescate', () => {
     // Hueco 20: hijo1 lleva su propia cuenta atrás en vivo y al llegar a cero el padre monta
     // su modal a pantalla completa. Si la aventura ha terminado, no hay nada que rescatar.
     const prep = await prepararAventura(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await abrirAsistenteConBoton(page);
 
     await recorrerFlujo(page, {
@@ -222,7 +222,7 @@ test.describe('CR — La concesión del rescate', () => {
   test('CR-6. Si la aventura se completa mientras decide, tampoco hay rescate', async ({ page }) => {
     // El otro final de la aventura: el modal de fin (`#modal-finalizacion-aventura`) a pantalla completa.
     const prep = await prepararAventura(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await abrirAsistenteConBoton(page);
 
     await recorrerFlujo(page, {

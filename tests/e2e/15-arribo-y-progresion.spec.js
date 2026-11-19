@@ -109,7 +109,7 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
 
   test('AP-1. NAVEGACION.LLEGADA_DETECTADA sintético marca pending.llegada=true', async ({ page }) => {
     const prep = await prepararEscenario(page);
-    test.skip(!prep.tieneEstado || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneEstado || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await enviarMensajeSintetico(page, 'NAVEGACION.LLEGADA_DETECTADA', {
       idPunto: TRAMO_ID, tipoParada: 'tramo', distancia: 3, timestamp: Date.now(),
@@ -128,7 +128,7 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenario(page);
-    test.skip(!prep.tieneEstado || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneEstado || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // 1) Llegada confirmada (mismo mensaje real que envía hijo2 o funciones-mapa.js).
     await enviarMensajeSintetico(page, 'NAVEGACION.LLEGADA_DETECTADA', {
@@ -174,7 +174,7 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenario(page);
-    test.skip(!prep.tieneEstado || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneEstado || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // Mismo camino que AP-2 (llegada + fin de audio) para dejar el tramo completado y
     // esperando confirmación, sin repetir aquí sus aserciones.
@@ -191,7 +191,7 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
       indiceProgreso: globalThis.estado.indiceProgreso,
       paradaListaParaAvanzar: globalThis.estado.paradaListaParaAvanzar,
     }));
-    test.skip(!antesDePulsar.paradaListaParaAvanzar, `Precondición no disponible: el tramo no quedó listo para avanzar: ${JSON.stringify(antesDePulsar)}`);
+    expect(!antesDePulsar.paradaListaParaAvanzar, `Precondición no disponible: el tramo no quedó listo para avanzar: ${JSON.stringify(antesDePulsar)}`).toBe(false);
 
     // Pulsar btn-avanzar: mismo mensaje real que hijo2 envía al pulsar el botón.
     await enviarMensajeSintetico(page, 'NAVEGACION.GPS.ACTIVAR', {});

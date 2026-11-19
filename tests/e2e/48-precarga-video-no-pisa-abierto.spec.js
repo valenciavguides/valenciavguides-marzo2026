@@ -105,7 +105,7 @@ test.describe('PV — _precargarVideoParada() no pisa un vídeo que el usuario e
     await prepararPadre(page);
 
     const objetivo = await prepararParadaConVideoDetras(page, VIDEO_SIGUIENTE_TRAMO);
-    test.skip(!objetivo, 'La aventura no tiene ninguna parada seguida de un tramo');
+    expect(!objetivo, 'La aventura no tiene ninguna parada seguida de un tramo').toBe(false);
 
     await activarParada(page, objetivo);
     await page.waitForTimeout(400);
@@ -126,7 +126,7 @@ test.describe('PV — _precargarVideoParada() no pisa un vídeo que el usuario e
     await prepararPadre(page);
 
     const objetivo = await prepararParadaConVideoDetras(page, VIDEO_SIGUIENTE_TRAMO);
-    test.skip(!objetivo, 'La aventura no tiene ninguna parada seguida de un tramo');
+    expect(!objetivo, 'La aventura no tiene ninguna parada seguida de un tramo').toBe(false);
 
     // El usuario está viendo el vídeo de un tramo: overlay creado y visible.
     await page.evaluate((src) => {
@@ -154,7 +154,7 @@ test.describe('PV — _precargarVideoParada() no pisa un vídeo que el usuario e
     await prepararPadre(page);
 
     const objetivo = await prepararParadaConVideoDetras(page, VIDEO_SIGUIENTE_TRAMO);
-    test.skip(!objetivo, 'La aventura no tiene ninguna parada seguida de un tramo');
+    expect(!objetivo, 'La aventura no tiene ninguna parada seguida de un tramo').toBe(false);
 
     await page.evaluate((src) => { globalThis.mostrarVideoOverlay(src); }, VIDEO_ABIERTO);
     await page.waitForFunction(

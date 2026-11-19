@@ -90,7 +90,7 @@ test.describe('CM — Nada de AVENTURA se ejecuta de verdad estando en modo CASA
 
   test('CM-1. El marcador de usuario en CASA usa el 🛸 (ovni), no la flecha de AVENTURA', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // estadoMapa.modo ya quedó en 'casa' tras limpiarPorEstado en prepararEscenarioTramo.
     await page.evaluate(async (tramo) => {
@@ -114,7 +114,7 @@ test.describe('CM — Nada de AVENTURA se ejecuta de verdad estando en modo CASA
 
   test('CM-2. En CASA, procesarPosicionGPSParaAventura no envía ACTUALIZAR_ESTADO a hijo2', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     const resultado = await page.evaluate(async (tramo) => {
       const enviados = [];
@@ -179,7 +179,7 @@ test.describe('CM — Nada de AVENTURA se ejecuta de verdad estando en modo CASA
       // el GPS allí, para que el test no dependa de que entrar en AVENTURA los deje en paz.
 
       const disponible = await page.evaluate(() => globalThis.mensajeria?.tieneControlador?.('SISTEMA.CAMBIO_MODO') === true);
-      test.skip(!disponible, 'sin handler de SISTEMA.CAMBIO_MODO');
+      expect(!disponible, 'sin handler de SISTEMA.CAMBIO_MODO').toBe(false);
 
       // Entrar en AVENTURA de verdad: si ya estábamos en 'casa' (arranque por defecto del harness),
       // el segundo trigger sería un no-op y no ejercitaría la rama CASA.
@@ -239,7 +239,7 @@ test.describe('CM — hijo2: detección de llegada no se dispara mirando una par
 
   test('CM-3. Con estadoComponente.modo=casa en hijo2, ACTUALIZAR_ESTADO dentro de radio NO envía LLEGADA_DETECTADA', async ({ page }) => {
     const cargado = await cargarHijo2Real(page);
-    test.skip(!cargado, 'hijo2 no se pudo cargar como iframe real en este entorno');
+    expect(!cargado, 'hijo2 no se pudo cargar como iframe real en este entorno').toBe(false);
     await page.waitForTimeout(1200);
 
     const logs = [];
@@ -279,7 +279,7 @@ test.describe('CM — hijo2: detección de llegada no se dispara mirando una par
       return { ok: true };
     });
 
-    test.skip(!resultado.ok, `No se pudo ejercitar el escenario: ${resultado.motivo}`);
+    expect(!resultado.ok, `No se pudo ejercitar el escenario: ${resultado.motivo}`).toBe(false);
 
     const huboLlegada = logs.some(l => /LLEGADA_DETECTADA|Llegada detectada a parada/i.test(l));
     expect(huboLlegada, 'No debe haber ningún indicio de LLEGADA_DETECTADA con el componente en modo casa').toBe(false);
@@ -298,7 +298,7 @@ test.describe('CM — padre: defensa en profundidad en los handlers de GPS', () 
       () => globalThis.mensajeria?.tieneControlador?.('NAVEGACION.LLEGADA_DETECTADA') === true && typeof globalThis.estado !== 'undefined',
       null, { timeout: 15000 }
     ).then(() => true).catch(() => false);
-    test.skip(!disponible, 'sin handler de NAVEGACION.LLEGADA_DETECTADA o sin estado');
+    expect(!disponible, 'sin handler de NAVEGACION.LLEGADA_DETECTADA o sin estado').toBe(false);
 
     const resultado = await page.evaluate(async () => {
       if (!globalThis.estado) return { ok: false };
@@ -320,7 +320,7 @@ test.describe('CM — padre: defensa en profundidad en los handlers de GPS', () 
       };
     });
 
-    test.skip(!resultado.ok, 'estado global no disponible');
+    expect(!resultado.ok, 'estado global no disponible').toBe(false);
     expect(resultado.pendingLlegada, 'pending.llegada NO debe marcarse a true en modo CASA').not.toBe(true);
     expect(resultado.paradaCompletada, 'La parada NO debe registrarse como completada en modo CASA').toBe(false);
   });
@@ -330,7 +330,7 @@ test.describe('CM — padre: defensa en profundidad en los handlers de GPS', () 
       () => typeof globalThis.estado !== 'undefined',
       null, { timeout: 15000 }
     ).then(() => true).catch(() => false);
-    test.skip(!disponible, 'estado global no disponible');
+    expect(!disponible, 'estado global no disponible').toBe(false);
 
     const resultado = await page.evaluate(async () => {
       if (!globalThis.estado) return { ok: false };
@@ -351,7 +351,7 @@ test.describe('CM — padre: defensa en profundidad en los handlers de GPS', () 
       return { ok: true, activo: globalThis.estado.usuarioFueraRango?.activo };
     });
 
-    test.skip(!resultado.ok, 'estado global no disponible');
+    expect(!resultado.ok, 'estado global no disponible').toBe(false);
     expect(resultado.activo, 'estado.usuarioFueraRango.activo NO debe activarse en modo CASA').not.toBe(true);
   });
 });

@@ -106,7 +106,7 @@ test.describe('PC — Polyline manual a .inicio en tramos (no P-0)', () => {
 
   test('PC-1. MOSTRAR_UBICACION_POLYLINE con un tramo activo dibuja hasta .inicio, no hasta P-0', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     const resultado = await page.evaluate(async () => {
       // Un tramo real de Aventura1 cuyo .inicio no coincide ni con el punto de inicio de la aventura
@@ -170,7 +170,7 @@ test.describe('RV — El trazado se revela de inmediato y no se oculta nunca por
 
   test('RV-1. revelarNavegacion() deja el trazado visible sin depender de ninguna lectura GPS', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // completarCambioParada() llama a esto sin condición al activar el elemento, antes de
     // cualquier lectura GPS. Se invoca aquí directamente porque el arnés de test fija el
@@ -191,7 +191,7 @@ test.describe('RV — El trazado se revela de inmediato y no se oculta nunca por
 
   test('RV-2. Una vez revelado, el trazado permanece visible aunque el usuario esté lejos de .inicio y de todo el camino', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.evaluate(async () => {
       const { revelarNavegacion } = await import('/js/funciones-mapa.js');
@@ -230,7 +230,7 @@ test.describe('PL — La polyline manual oculta el trazado; solo volver a .inici
   // persistente es pulsar btn-ubicacion.
   test('PL-1. dibujarPolylineNavegacion oculta el trazado ya revelado de inmediato', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.evaluate(async () => {
       const { revelarNavegacion } = await import('/js/funciones-mapa.js');
@@ -260,7 +260,7 @@ test.describe('PL — La polyline manual oculta el trazado; solo volver a .inici
   // revelar el trazado, aunque ese punto esté sobre la ruta prediseñada.
   test('PL-2. Con la línea manual activa, estar cerca de un punto del camino que no es .inicio no la limpia ni revela el trazado', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.evaluate(async () => {
       const { revelarNavegacion } = await import('/js/funciones-mapa.js');
@@ -294,7 +294,7 @@ test.describe('PL — La polyline manual oculta el trazado; solo volver a .inici
 
   test('PL-3. Volver al radio de .inicio con la línea manual activa la limpia y revela el trazado', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.evaluate(async () => {
       const { revelarNavegacion } = await import('/js/funciones-mapa.js');

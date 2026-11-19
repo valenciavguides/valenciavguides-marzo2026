@@ -41,7 +41,7 @@ test.describe('GC — Cambios de modo solapados', () => {
   test('GC-1. Dos cambios de modo solapados se aplican en orden y gana el último', async ({ page }) => {
     test.setTimeout(120_000);
     const disponible = await page.evaluate(() => globalThis.mensajeria?.tieneControlador?.('SISTEMA.CAMBIO_MODO') === true);
-    test.skip(!disponible, 'sin handler de SISTEMA.CAMBIO_MODO en este entorno');
+    expect(!disponible, 'sin handler de SISTEMA.CAMBIO_MODO en este entorno').toBe(false);
 
     const resultado = await page.evaluate(async () => {
       globalThis._devModeActivo = true;
@@ -72,7 +72,7 @@ test.describe('GC — Cambios de modo solapados', () => {
     // superar el timeout por defecto de 60s en este motor.
     test.setTimeout(180_000);
     const disponible = await page.evaluate(() => globalThis.mensajeria?.tieneControlador?.('SISTEMA.CAMBIO_MODO') === true);
-    test.skip(!disponible, 'sin handler de SISTEMA.CAMBIO_MODO en este entorno');
+    expect(!disponible, 'sin handler de SISTEMA.CAMBIO_MODO en este entorno').toBe(false);
 
     await page.evaluate(async () => {
       globalThis._devModeActivo = true;

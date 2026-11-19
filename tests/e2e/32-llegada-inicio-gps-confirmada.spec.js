@@ -111,7 +111,7 @@ test.describe('LI — Cartel de llegada al inicio (confirmado por GPS)', () => {
 
   test('LI-1. Lejos del inicio en AVENTURA -> NO debe salir el cartel', async ({ page }) => {
     const prep = await prepararEscenario(page, 'aventura');
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     const lejos = puntoADistancia(INICIO.lat, INICIO.lng, 500, 45);
     await enviarLectura(page, lejos);
@@ -123,7 +123,7 @@ test.describe('LI — Cartel de llegada al inicio (confirmado por GPS)', () => {
 
   test('LI-2. Cerca del inicio en AVENTURA (2 lecturas, ventana deslizante) -> SI debe salir el cartel', async ({ page }) => {
     const prep = await prepararEscenario(page, 'aventura');
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await enviarLectura(page, INICIO);
     await page.waitForTimeout(200);
@@ -137,7 +137,7 @@ test.describe('LI — Cartel de llegada al inicio (confirmado por GPS)', () => {
 
   test('LI-3. Repetir lecturas cerca -> el cartel no se re-dispara (guard de una sola vez)', async ({ page }) => {
     const prep = await prepararEscenario(page, 'aventura');
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await enviarLectura(page, INICIO);
     await page.waitForTimeout(200);
@@ -159,7 +159,7 @@ test.describe('LI — Cartel de llegada al inicio (confirmado por GPS)', () => {
 
   test('LI-4. Cerca del inicio en modo CASA -> NO debe salir el cartel nunca', async ({ page }) => {
     const prep = await prepararEscenario(page, 'casa');
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await enviarLectura(page, INICIO);
     await page.waitForTimeout(200);
@@ -172,7 +172,7 @@ test.describe('LI — Cartel de llegada al inicio (confirmado por GPS)', () => {
 
   test('LI-5. Lecturas con precisión peor que 50 m no cuentan para la llegada; con buena precisión, sí', async ({ page }) => {
     const prep = await prepararEscenario(page, 'aventura');
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // En el punto exacto, pero con un círculo de error de ±80 m: la posición real puede estar en cualquier punto de él.
     await enviarLectura(page, INICIO, 80);

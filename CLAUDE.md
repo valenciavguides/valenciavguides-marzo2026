@@ -126,6 +126,7 @@ Cada decisión de código tiene una sola forma. Esta lista recoge las ya decidid
 
 - **Specs, `goto`:** en `tests/`, todo `goto` recibe una ruta que empieza por `/` (se resuelve contra el `baseURL` de `playwright.config.js`): ni el origen escrito a mano ni una ruta sin barra.
 - **Specs, `src` de un iframe:** el `src` de un iframe que inyecta un spec empieza por `/` (se resuelve contra el documento anfitrión, no contra `baseURL`).
+- **Specs, precondiciones:** lo que un test necesita para poder correr se exige con `expect(<lo que falta>, <qué falta>).toBe(false)`, nunca con `test.skip(<lo que falta>)`: una precondición rota hace caer el test con su mensaje, no lo salta en silencio.
 - **Almacenamiento del dispositivo:** todo acceso a `localStorage` y `sessionStorage` pasa por `globalThis.almacen` (`js/almacenamiento.js`), y cada clave está registrada en `almacen.CLAVES`; ESLint lo exige.
 - **Volver a pedir un fichero:** un `<img>`, un `<audio>` o un `<video>` que vuelve a pedir su fichero lo hace con `volverAPedir` (`js/utils.js`), con una dirección nueva (`_v`), la forma que vale en los cuatro navegadores; ESLint no deja `.load()` fuera de `js/utils.js`.
 - **El modo:** siempre `MODOS.CASA` / `MODOS.AVENTURA` (`js/constants.js`), nunca el literal `'casa'` / `'aventura'`; solo `constants.js` escribe los dos valores.

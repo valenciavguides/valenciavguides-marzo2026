@@ -198,7 +198,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
 
   test('GT-1. verificarLlegadaADestino con datos reales: false en .inicio, true en .fin', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     const resultado = await page.evaluate((tramo) => {
       const fm = globalThis.funcionesMapa;
@@ -221,7 +221,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     // entre el último waypoint y .fin es deliberadamente mayor que cualquier tolerancia
     // razonable (200m).
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     const resultado = await page.evaluate(() => {
       const fm = globalThis.funcionesMapa;
@@ -256,7 +256,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await simularRodeoPorObras(page, TRAMO);
 
     // Primera lectura: solo arma la candidata, todavía no notifica (confirmación por
@@ -293,7 +293,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await simularRodeoPorObras(page, TRAMO);
 
     await page.evaluate(async (tramo) => {
@@ -317,7 +317,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.evaluate(async (tramo) => {
       await globalThis.funcionesMapa.procesarPosicionGPSParaAventura({
@@ -335,7 +335,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await simularRodeoPorObras(page, TRAMO);
 
     // Dos lecturas en el fin del tramo con un círculo de error de ±90 m: la posición real puede estar en cualquier punto
@@ -373,7 +373,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await simularRodeoPorObras(page, TRAMO);
 
     await page.evaluate(async (tramo) => {
@@ -402,7 +402,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // Sin simularCaminataOficial/simularRodeoPorObras: dos lecturas directas en .fin,
     // exactamente el patrón que antes del requisito de distancia recorrida sí confirmaba.
@@ -418,7 +418,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await simularCaminataOficial(page, TRAMO);
 
     await enviarLecturaGPS(page, TRAMO.fin);
@@ -433,7 +433,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await simularRodeoPorObras(page, TRAMO);
 
     await enviarLecturaGPS(page, TRAMO.fin);
@@ -445,7 +445,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
 
   test('GT-5. verificarLlegadaADestino reconoce tipo:"inicio" (parada 0) igual que "parada"', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     const resultado = await page.evaluate(() => {
       const fm = globalThis.funcionesMapa;
@@ -458,7 +458,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
       };
     });
 
-    test.skip(!resultado.p0Encontrado, 'No se encontró ningún elemento tipo:"inicio" en AVENTURA_PARADAS');
+    expect(!resultado.p0Encontrado, 'No se encontró ningún elemento tipo:"inicio" en AVENTURA_PARADAS').toBe(false);
     expect(resultado.enSuPropioSitio, 'Debe detectar llegada a la parada 0 estando en su propia ubicación').toBe(true);
     expect(resultado.lejos, 'No debe detectar llegada a la parada 0 estando lejos').toBe(false);
   });
@@ -492,7 +492,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
       }
       return { tieneFunciones: !!(fm?.procesarPosicionGPSParaAventura), totalParadas: globalThis.AVENTURA_PARADAS?.length || 0 };
     });
-    test.skip(!prep.tieneFunciones || !prep.totalParadas, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.totalParadas, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // Posición lejana (no importa la exacta, solo que dispare el log de distancia)
     await page.evaluate(async () => {
@@ -517,7 +517,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.evaluate(async (tramo) => {
       const { dibujarPolylineNavegacion } = await import('/js/funciones-mapa.js');
@@ -545,7 +545,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.evaluate(async (tramo) => {
       const { dibujarPolylineNavegacion } = await import('/js/funciones-mapa.js');
@@ -583,7 +583,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.evaluate(async (tramo) => {
       await globalThis.funcionesMapa.procesarPosicionGPSParaAventura({
@@ -607,7 +607,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenarioTramo(page);
-    test.skip(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // Segundo waypoint de Av1-TR-1 — a medio camino, lejos tanto de .inicio como de .fin.
     const wp = TRAMO.waypoints[1];
@@ -659,7 +659,7 @@ test.describe('GT — Distancia y llegada a tramos por GPS (fix .inicio/.fin)', 
         av1P1Encontrada: !!globalThis.AVENTURA_PARADAS?.find(p => p.id === 'Av1-P-1'),
       };
     });
-    test.skip(!prep.tieneFunciones || !prep.av1P1Encontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.av1P1Encontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // Posición lejana arbitraria (el propio inicio de Av1-TR-1) — lo único que importa
     // es que NO coincida con Av1-P-1, para que distanciaAlDestino sea > 0 y discrimine.

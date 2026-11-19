@@ -110,7 +110,7 @@ test.describe('FC — Flujo completo real (parada+reto -> tramo -> parada)', () 
 
   test('FC-1. Av1-P-0: llegada + audio + reto completan la parada y muestran el cartel correcto', async ({ page }) => {
     const prep = await prepararEscenario(page);
-    test.skip(!prep.tieneFunciones || !prep.tieneDatos, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tieneDatos, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.evaluate(({ idPunto }) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto } }), { idPunto: P0.id });
     await page.waitForTimeout(500);
@@ -153,11 +153,11 @@ test.describe('FC — Flujo completo real (parada+reto -> tramo -> parada)', () 
 
   test('FC-2. Tras avanzar al tramo Av1-TR-1 y caminar hasta Av1-P-1, la llegada a la siguiente parada se detecta', async ({ page }) => {
     const prep = await prepararEscenario(page);
-    test.skip(!prep.tieneFunciones || !prep.tieneDatos, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.tieneDatos, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // Ir directo al tramo (no repetimos FC-1 completo) y confirmar el cambio real.
     const cambioTramo = await page.evaluate(({ idPunto }) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto } }), { idPunto: TR1.id });
-    test.skip(!cambioTramo?.exito, `Tramo ${TR1.id} no resuelto en este entorno: ${JSON.stringify(cambioTramo)}`);
+    expect(!cambioTramo?.exito, `Tramo ${TR1.id} no resuelto en este entorno: ${JSON.stringify(cambioTramo)}`).toBe(false);
     await page.waitForTimeout(500);
 
     // La llegada al FINAL de un tramo se registra bajo el padreid del propio tramo (no
@@ -165,7 +165,7 @@ test.describe('FC — Flujo completo real (parada+reto -> tramo -> parada)', () 
     // pending.audio && pending.llegada de ESA clave (codigo-padre.html, handler
     // NAVEGACION.CAMBIO_PARADA / intentarCompletarElemento).
     const padreidTramo = await leerEstado(page, 'estado.elementoActual?.padreid');
-    test.skip(!padreidTramo, 'No se pudo resolver el padreid del tramo en este entorno');
+    expect(!padreidTramo, 'No se pudo resolver el padreid del tramo en este entorno').toBe(false);
 
     // Caminar el tramo: lecturas GPS aproximándose a Av1-P-1 (destino del tramo) desde
     // 120m hasta la diana.

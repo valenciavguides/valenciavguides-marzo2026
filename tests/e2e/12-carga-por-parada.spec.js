@@ -92,7 +92,7 @@ test.describe('PP — Protección pasiva por parada (audio/reto en línea, sin b
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararAventura1(page);
-    test.skip(!prep.tieneHandlerCambioParada || !prep.audiosDisponibles, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneHandlerCambioParada || !prep.audiosDisponibles, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     const res = await activarParada(page, 'intro');
     expect(res.ok, `Error activando "intro": ${res.error}`).toBe(true);
@@ -112,7 +112,7 @@ test.describe('PP — Protección pasiva por parada (audio/reto en línea, sin b
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararAventura1(page);
-    test.skip(!prep.tieneHandlerCambioParada || !prep.audiosDisponibles, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneHandlerCambioParada || !prep.audiosDisponibles, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     for (const { paradaId } of PARADAS_AV1) {
       const res = await activarParada(page, paradaId);
@@ -136,7 +136,7 @@ test.describe('PP — Protección pasiva por parada (audio/reto en línea, sin b
       }
       return { tieneDistribuir: typeof globalThis.distribuirDatosAventura === 'function' };
     });
-    test.skip(!prep.tieneDistribuir, 'distribuirDatosAventura no expuesta');
+    expect(!prep.tieneDistribuir, 'distribuirDatosAventura no expuesta').toBe(false);
 
     const resultado = await page.evaluate(async () => {
       const r = await globalThis.distribuirDatosAventura(globalThis.aventuraSeleccionada, globalThis.idiomaSeleccionado);

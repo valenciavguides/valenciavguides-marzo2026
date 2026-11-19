@@ -93,7 +93,7 @@ test.describe('RR — El reloj del recordatorio de rescate', () => {
 
   test('RR-1. Antes de los 8 minutos no dice nada', async ({ page }) => {
     const prep = await prepararConFicha(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     expect(await correrReloj(page, prep.clave, 0), 'recién llegado, ningún aviso').toBe(0);
     expect(await correrReloj(page, prep.clave, 7.9), 'a falta de seis segundos, tampoco').toBe(0);
@@ -101,7 +101,7 @@ test.describe('RR — El reloj del recordatorio de rescate', () => {
 
   test('RR-2. A los 8 minutos avisa una vez, y no repite hasta el minuto 10', async ({ page }) => {
     const prep = await prepararConFicha(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     expect(await correrReloj(page, prep.clave, 8), 'el primer aviso').toBe(1);
     // El barrido corre cada 60 s: entre el 8 y el 10 pasa varias veces y no debe insistir.
@@ -113,7 +113,7 @@ test.describe('RR — El reloj del recordatorio de rescate', () => {
   test('RR-3. Cuatro avisos y después silencio', async ({ page }) => {
     // Un aviso que se repite para siempre deja de ser ayuda. El asistente sigue disponible.
     const prep = await prepararConFicha(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     for (const m of [8, 10, 12, 14]) await correrReloj(page, prep.clave, m);
     expect(await correrReloj(page, prep.clave, 14), 'los cuatro avisos acordados').toBe(4);
@@ -124,7 +124,7 @@ test.describe('RR — El reloj del recordatorio de rescate', () => {
   test('RR-4. A un punto ya resuelto no se le ofrece ayuda para salir de él', async ({ page }) => {
     // Hueco 8: el barrido no miraba si el elemento estaba completo.
     const prep = await prepararConFicha(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.evaluate((clave) => {
       globalThis.estado.pendingCompleciones[clave].llegada = true;
@@ -136,7 +136,7 @@ test.describe('RR — El reloj del recordatorio de rescate', () => {
   test('RR-5. Solo mira el elemento ACTUAL, no todas las fichas', async ({ page }) => {
     // Un punto que el usuario dejó atrás hace rato no puede seguir pidiendo auxilio.
     const prep = await prepararConFicha(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.evaluate(() => {
       const els = globalThis.DATOS_PADRE.Aventura1.es.elementosIDpadre;
@@ -150,7 +150,7 @@ test.describe('RR — El reloj del recordatorio de rescate', () => {
   test('RR-6. Fuera de modo AVENTURA el barrido no hace nada', async ({ page }) => {
     // Heredado de TTL-5, que sigue valiendo con el mecanismo nuevo.
     const prep = await prepararConFicha(page);
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
     await page.evaluate(() => { globalThis.estado.modo.actual = 'casa'; });
 
     expect(await correrReloj(page, prep.clave, 20), 'en CASA no hay recorrido que recordar').toBe(0);
@@ -197,7 +197,7 @@ test.describe('RR — El reloj del recordatorio de rescate', () => {
       const ficha = globalThis.estado.pendingCompleciones[tramo.padreid];
       return { listo: true, existe: !!ficha, conReloj: typeof ficha?.timestamp === 'number' };
     });
-    test.skip(!r.listo, 'Precondición no disponible');
+    expect(!r.listo, 'Precondición no disponible').toBe(false);
 
     expect(r.existe, 'activar el elemento tiene que crear su ficha').toBe(true);
     expect(r.conReloj, 'y con su sello de tiempo, que es el reloj').toBe(true);

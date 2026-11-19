@@ -321,7 +321,7 @@ test.describe('RS — El rescate deja avanzar', () => {
       test.setTimeout(120_000);
       await page.waitForFunction(() => typeof globalThis._estadoRescate === 'function', null, { timeout: 15_000 });
       const prep = await ponerParadaParaRescate(page, audioTerminado);
-      test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+      expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
       await abrirAsistenteConBoton(page);
       await escucharEnHijo2(page);
 

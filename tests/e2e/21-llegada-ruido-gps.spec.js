@@ -152,7 +152,7 @@ test.describe('RG — Llegada por ventana deslizante, tolerante a ruido GPS real
 
   test('RG-1. Caso limpio: 2 lecturas exactas en la diana confirman la llegada', async ({ page }) => {
     const prep = await prepararEscenario(page);
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await enviarLectura(page, PARADA);
     await page.waitForTimeout(300);
@@ -165,7 +165,7 @@ test.describe('RG — Llegada por ventana deslizante, tolerante a ruido GPS real
 
   test('RG-2. Una única lectura ruidosa aislada (1 de 4) NO confirma la llegada', async ({ page }) => {
     const prep = await prepararEscenario(page);
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // 1 lectura dentro del radio real de 50m (a 10m) rodeada de lecturas lejos (80m,
     // fuera de los 50m) — nunca debe acumular 2 de 4 dentro del radio.
@@ -182,7 +182,7 @@ test.describe('RG — Llegada por ventana deslizante, tolerante a ruido GPS real
 
   test('RG-3. Ruido 12m/18m alrededor del radio real de 15m SÍ confirma llegada (reporte de campo)', async ({ page }) => {
     const prep = await prepararEscenario(page);
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // 12m/18m straddlean el radio real de 15m de calcularToleranciaGPS() para paradas
     // (funciones-mapa.js) — nunca 2 lecturas SEGUIDAS dentro por construcción. Antes del
@@ -206,7 +206,7 @@ test.describe('RG — Llegada por ventana deslizante, tolerante a ruido GPS real
     page.on('console', msg => logs.push(msg.text()));
 
     const prep = await prepararEscenario(page);
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await enviarLectura(page, PARADA);
     await page.waitForTimeout(200);
@@ -221,7 +221,7 @@ test.describe('RG — Llegada por ventana deslizante, tolerante a ruido GPS real
   // que se vio mal en campo (una parada dada por alcanzada a 50m de distancia).
   test('RG-5. El radio de llegada a una parada es 15 m, el mismo que RADIO_PARADA de hijo2', async ({ page }) => {
     const prep = await prepararEscenario(page);
-    test.skip(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     // Primero lejos y luego cerca, en la misma página: así no hace falta una segunda (que no
     // pasaría por el arranque del beforeEach y dejaría el test saltado, sin probar nada) y

@@ -161,7 +161,7 @@ test.describe('FB — Continuidad de la flecha GPS entre recreaciones del marcad
       };
     });
 
-    test.skip(!resultado.ok, `No se pudo medir: ${resultado.motivo}`);
+    expect(!resultado.ok, `No se pudo medir: ${resultado.motivo}`).toBe(false);
 
     const distApice0 = Math.hypot(resultado.apice0.x - resultado.pivotReal.x, resultado.apice0.y - resultado.pivotReal.y);
     const distApice180 = Math.hypot(resultado.apice180.x - resultado.pivotReal.x, resultado.apice180.y - resultado.pivotReal.y);
@@ -220,7 +220,7 @@ test.describe('FB — Continuidad de la flecha GPS entre recreaciones del marcad
       return { ok: true, transformVertical, transformPlano };
     });
 
-    test.skip(!resultado.ok, `No se pudo medir: ${resultado.motivo}`);
+    expect(!resultado.ok, `No se pudo medir: ${resultado.motivo}`).toBe(false);
     expect(resultado.transformVertical, `alpha=90,beta=90,gamma=0 (vertical) debe dar rumbo 270: ${resultado.transformVertical}`).toContain('270');
     expect(resultado.transformVertical, 'El rumbo convertido no debe contener el alpha crudo sin invertir').not.toContain('rotate(90deg)');
     expect(resultado.transformPlano, `alpha=90,beta=0,gamma=0 (plano) también debe dar rumbo 270 — misma alpha, sin discontinuidad entre las dos ramas del cálculo: ${resultado.transformPlano}`).toContain('270');

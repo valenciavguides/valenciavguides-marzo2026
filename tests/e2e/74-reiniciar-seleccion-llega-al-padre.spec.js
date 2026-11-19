@@ -86,7 +86,7 @@ test.describe('RE — "no" en R2 llega al padre', () => {
       if (typeof mostrar === 'function') { await mostrar(16); return 'mostrar'; }
       return null;
     });
-    test.skip(!abierta, 'No se pudo abrir P16 desde el iframe de seleccion');
+    expect(!abierta, 'No se pudo abrir P16 desde el iframe de seleccion').toBe(false);
 
     await sel.waitForFunction(() => document.querySelectorAll('input[name="reto-r2"]').length >= 2, null, { timeout: 15_000 });
 

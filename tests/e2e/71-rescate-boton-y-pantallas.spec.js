@@ -126,7 +126,7 @@ test.describe('OB — El botón del asistente y las pantallas de decisión', () 
     // Llegar al punto de partida ES empezar la aventura: rescatarlo permitiría saltárselo
     // sin salir de casa. Como no hay texto aprobado para decirlo, el botón no se pinta.
     const prep = await prepararAventura(page, { tipo: 'inicio' });
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await abrirAsistente(page);
     const faq = await desplegarFAQ(page);
@@ -139,7 +139,7 @@ test.describe('OB — El botón del asistente y las pantallas de decisión', () 
     // La excepción deliberada: si el botón se escondiera también aquí, el cartel de
     // "se le han acabado" no lo vería nadie nunca y el texto sería letra muerta.
     const prep = await prepararAventura(page, { tipo: 'tramo', gastados: 12 });
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await abrirAsistente(page);
     const faq = await desplegarFAQ(page);
@@ -161,7 +161,7 @@ test.describe('OB — El botón del asistente y las pantallas de decisión', () 
 
   test('OB-3. El número de rescates llega al texto del asistente', async ({ page }) => {
     const prep = await prepararAventura(page, { tipo: 'tramo' });
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await abrirAsistente(page);
     const faq = await desplegarFAQ(page);
@@ -175,7 +175,7 @@ test.describe('OB — El botón del asistente y las pantallas de decisión', () 
     // _ocultarCualquierCartel(), que borra los diez carteles sin preguntar; si esta pantalla
     // estuviera en esa lista, una llegada en mitad de la lectura se llevaría la decisión.
     const prep = await prepararAventura(page, { tipo: 'tramo', gastados: 12 });
-    test.skip(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.listo, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await abrirAsistente(page);
     await desplegarFAQ(page);

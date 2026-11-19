@@ -114,7 +114,7 @@ test.describe('RC — Un hijo caido se recupera', () => {
       ['_vv_beforeHijoReload', typeof globalThis._vv_beforeHijoReload === 'function'],
       ['_vv_afterHijoListo', typeof globalThis._vv_afterHijoListo === 'function'],
     ].filter(([, hay]) => !hay).map(([n]) => n));
-    test.skip(falta.length > 0, `ganchos de recuperacion no disponibles: ${falta.join(', ')}`);
+    expect(falta.length > 0, `ganchos de recuperacion no disponibles: ${falta.join(', ')}`).toBe(false);
 
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
     // Se espera a que el modo quede APLICADO, que es la condicion real; el padre lo apunta en
@@ -141,7 +141,7 @@ test.describe('RC — Un hijo caido se recupera', () => {
 
     // Escuchar en hijo1 lo que el padre le manda al restaurar.
     const hijo1 = frame(page, 'hijo1-opciones');
-    test.skip(!hijo1, 'hijo1 no esta cargado');
+    expect(!hijo1, 'hijo1 no esta cargado').toBe(false);
     await hijo1.evaluate(() => {
       globalThis.__restauraciones = [];
       globalThis.addEventListener('message', (e) => {

@@ -157,7 +157,7 @@ test.describe('MU — El marcador de posición propia sigue al zoom', () => {
     );
 
     const listo = await prepararAventura(page);
-    test.skip(!listo, 'los datos de Aventura1 no se cargaron en este entorno');
+    expect(!listo, 'los datos de Aventura1 no se cargaron en este entorno').toBe(false);
     await page.evaluate(() => globalThis.funcionesMapa.sincronizarModoMapa('aventura'));
     // Única lectura de GPS de todo el test: a partir de aquí, el marcador solo puede
     // cambiar de tamaño si algo lo reescala al cambiar el zoom.
@@ -198,7 +198,7 @@ test.describe('MU — El marcador de posición propia sigue al zoom', () => {
       null, { timeout: 25000 }
     );
     const listo2 = await prepararAventura(page);
-    test.skip(!listo2, 'los datos de Aventura1 no se cargaron en este entorno');
+    expect(!listo2, 'los datos de Aventura1 no se cargaron en este entorno').toBe(false);
     await page.evaluate(() => globalThis.funcionesMapa.sincronizarModoMapa('aventura'));
     await unaLecturaGPSLejos(page);
     await page.evaluate(() => {
@@ -323,7 +323,7 @@ test.describe('MU — El marcador de posición propia sigue al zoom', () => {
       globalThis.enviarMensajeConConfirmacion = () => Promise.resolve({ exito: true });
       return globalThis.AVENTURA_PARADAS?.length || 0;
     });
-    test.skip(!paradas, 'los datos de Aventura1 no se cargaron en este entorno');
+    expect(!paradas, 'los datos de Aventura1 no se cargaron en este entorno').toBe(false);
 
     await page.evaluate(async (parada) => {
       await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: parada.id } });

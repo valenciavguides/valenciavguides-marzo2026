@@ -203,11 +203,11 @@ test.describe('CI — Carteles informativos no bloqueantes', () => {
     await cargarHijo2Real(page);
     await page.waitForTimeout(1200);
     const prep = await prepararComun(page);
-    test.skip(!prep.tieneFunciones, `Precondición no disponible: ${JSON.stringify(prep)}`);
+    expect(!prep.tieneFunciones, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     await page.waitForFunction(() => typeof globalThis.marcarParadaCompletada === 'function', null, { timeout: 15000 }).catch(() => {});
     const disponible = await page.evaluate(() => typeof globalThis.marcarParadaCompletada === 'function');
-    test.skip(!disponible, 'marcarParadaCompletada no expuesta en globalThis en este entorno de test');
+    expect(!disponible, 'marcarParadaCompletada no expuesta en globalThis en este entorno de test').toBe(false);
 
     const disparado = await page.evaluate(async () => {
       const elementos = globalThis.DATOS_PADRE?.[globalThis.aventuraSeleccionada]?.[globalThis.idiomaSeleccionado]?.elementosIDpadre || [];
@@ -223,7 +223,7 @@ test.describe('CI — Carteles informativos no bloqueantes', () => {
       await globalThis.marcarParadaCompletada({ idPunto: elParada.parada_id || elParada.tramo_id, origen: 'test', causa: 'audio_reto' });
       return { ok: true };
     });
-    test.skip(!disparado.ok, `Precondición de datos no disponible: ${disparado.motivo}`);
+    expect(!disparado.ok, `Precondición de datos no disponible: ${disparado.motivo}`).toBe(false);
     await expect(page.locator('#cartel-inicio-tramo'), 'Debe disparar el cartel de inicio de tramo').toHaveCount(1, { timeout: 5_000 });
 
     const info = await page.evaluate(() => ({
