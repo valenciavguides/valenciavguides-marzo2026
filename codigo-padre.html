@@ -875,6 +875,7 @@
         /* Gallery wrapper: altura fija para que portrait y landscape ocupen siempre lo mismo */
         .galeria-imagen-wrapper {
             position: relative;
+            container-type: size;  /* la marca de agua se mide en cqmin: el lado corto de la foto que se ve */
             width: 100%;
             flex: 0 0 65%;
             height: 65%;
@@ -915,6 +916,21 @@
             user-select: none;
             -webkit-user-select: none;
             transition: opacity 0.3s ease;
+        }
+
+        /* La marca de agua de las fotos de las aventuras (_mostrarMarcaDeAgua): el logo redondo encima de la foto, abajo a la
+           izquierda (el pulgar derecho no la tapa), medido sobre el lado corto de la foto que se ve (cqmin: la caja
+           .galeria-imagen-wrapper, que la foto llena): 20 % de lado, a un 5 % de los bordes, a medio transparentar. */
+        .galeria-marca-agua {
+            position: absolute;
+            left: 5cqmin;
+            bottom: 5cqmin;
+            width: 20cqmin;
+            height: 20cqmin;
+            background: url('imagenes/imagenes-aplicación/logo-redondo.png') center / contain no-repeat;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 2;
         }
 
         /* Flechas — ancladas al fondo de cada columna lateral */
@@ -1718,6 +1734,7 @@
                     <button type="button" class="btn-cerrar-overlay" title="Cerrar imagen"><span class="icono-x-cerrar">✗</span></button>
                     <div class="galeria-imagen-wrapper" id="galeria-wrapper">
                         <img id="galeria-img" alt="${globalThis.escaparHTML(titulo || 'Imagen de la parada')}">
+                        <div class="galeria-marca-agua" aria-hidden="true" hidden></div>
                     </div>
                     ${textoHTML}
                 </div>
@@ -1912,6 +1929,13 @@
             _fotoQueFalta = null;
         }
 
+        // La marca de agua (spec 221), cuando la foto ya se ve: solo en las fotos de las aventuras (imagenes/imagenes-aventuras/);
+        // el mapa antiguo y las imágenes de cada idioma no la llevan. Mientras carga una imagen, o si no llega, no se ve.
+        function _mostrarMarcaDeAgua(wrapper, url) {
+            const marca = wrapper?.querySelector('.galeria-marca-agua');
+            if (marca) marca.hidden = !/(^|\/)imagenes\/imagenes-aventuras\//.test(url || '');
+        }
+
         function _cancelarEscaleraImagen(wrapper) {
             if (_escaleraImagenTimer) { clearTimeout(_escaleraImagenTimer); _escaleraImagenTimer = null; }
             if (wrapper) wrapper.classList.remove('cargando');
@@ -1960,6 +1984,7 @@
                 } else {
                     llego = true;
                     if (_fotoQueFalta === idEnLoQueFalta) _olvidarFotoQueFalta();
+                    _mostrarMarcaDeAgua(wrapper, url);
                 }
                 img.style.opacity = '1';
             };
@@ -2025,6 +2050,7 @@
             if (zoomable) globalThis.configurarZoomMapaVintage?.(wrapper, img);
 
             img.style.opacity = '0';
+            _mostrarMarcaDeAgua(wrapper, null);
             _escaleraCargaImagen(wrapper, img, imagenes[indice]);
 
             const total = imagenes.length;
