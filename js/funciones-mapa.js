@@ -14,7 +14,7 @@ import {
     enviarMensaje
 } from './mensajeria.js';
 import { CONFIG } from './config.js';
-import { TIPOS_MENSAJE, MODOS, TIPOS_NAVEGABLES } from './constants.js';
+import { TIPOS_MENSAJE, MODOS, TIPOS_NAVEGABLES, esModoValido } from './constants.js';
 import { validarCoordenadas } from './validacion.js';
 import { generarIdUnico, ajustarTimeoutPorConexion, calcularDistancia, puntoMasCercanoEnLinea, sleep, pedirPosicionPuntual, consultarPermisoGeolocalizacion } from './utils.js';
 import logger from './logger.js';
@@ -2241,7 +2241,7 @@ async function manejarCambioModoMapa(mensaje) {
         const { modo } = mensaje.datos;
 
         // Validar modo
-        if (modo !== MODOS.CASA && modo !== MODOS.AVENTURA) {
+        if (!esModoValido(modo)) {
             throw new Error(`Modo inválido: ${modo}. Debe ser '${MODOS.CASA}' o '${MODOS.AVENTURA}'`);
         }
 
@@ -2332,7 +2332,7 @@ async function manejarCambioModoMapa(mensaje) {
 // estadoMapa.modo === 'aventura' y nunca se cumple, aunque el resto de la app sí esté en
 // modo aventura de verdad (estadoPadre.modo.actual, una variable distinta y ya sincronizada).
 export function sincronizarModoMapa(modo) {
-    if (modo !== MODOS.CASA && modo !== MODOS.AVENTURA) return false;
+    if (!esModoValido(modo)) return false;
     estadoMapa.modo = modo;
     return true;
 }

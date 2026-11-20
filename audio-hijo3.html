@@ -320,22 +320,9 @@
             background: #ED2100;
         }
 
-        /* Estilos para el modo casa (controles completamente visibles y habilitados) */
-        body.modo-casa .audio-player-controls {
-            display: flex;
-            opacity: 1;
-        }
-
-        /* En modo casa los botones no llevan estilo propio: siguen el habilitado/deshabilitado estándar */
-
-        /* Estilos para el modo aventura (controles normales) */
-        body.modo-aventura .audio-player-controls {
-            display: flex;
-            opacity: 1;
-        }
     </style>
 </head>
-<body class="modo-aventura hijo3-container">
+<body class="hijo3-container">
     <!-- CACHÉ DE AUDIOS - NO ELIMINAR NI MODIFICAR SIN REVISIÓN: __vv_audioCache mapea audioId a los datos del audio (file, title). Cualquier cambio debe coordinarse con el padre. -->
     <script type="module">
         // Protección pasiva por parada: no se precarga la aventura completa. El padre
@@ -407,7 +394,7 @@
     // de este frame. El bus ya lo arrastra, pero de ahí no se deduce leyendo este fichero.
     import './js/utils.js';
     import { ocultarInterfazHastaConfirmar, errorDeUnFichero, volverAPedir } from './js/utils.js';
-    import { TIPOS_MENSAJE, MODOS } from './js/constants.js';
+    import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
     import logger from './js/logger.js';
     // Publica el logger en el globalThis de ESTE iframe. Cada iframe tiene el suyo, y el
     // `globalThis.logger = ...` de codigo-padre.html solo alcanza al del padre: sin esta
@@ -505,6 +492,7 @@
 
     // Estado del componente (homologado con otros hijos)
     const estado = {
+        modo: MODOS.AVENTURA,  // El modo, como texto: lo ponen el modoInicial de la confirmación y cada CAMBIO_MODO
         hijoListoEnviado: false  // Flag para evitar envío duplicado de HIJO_LISTO
     };
 
@@ -1050,45 +1038,12 @@
         await _avisarFalloAudioAlPadre(audioPlayer.error?.message || 'Error desconocido');
     });
 
-    // Normaliza un valor de modo (acepta string u objeto) y devuelve
-    // una cadena segura para usar en clases CSS y dataset.
-    function normalizarModo(modo) {
-        try {
-            if (typeof modo === 'string') {
-                modo = modo.trim();
-            } else if (modo && typeof modo === 'object') {
-                modo = modo.actual || modo.modo || modo.nombre || Object.values(modo).find(v => typeof v === 'string') || '';
-            } else if (modo == null) {
-                modo = '';
-            } else {
-                modo = String(modo);
-            }
-            modo = String(modo || '').trim().toLowerCase();
-            // Dejar sólo caracteres seguros para clases: a-z0-9_- (reemplazar otros con guión)
-            modo = modo.replace(/[^a-z0-9_-]/g, '-').replace(/^-+|-+$/g, '');
-            return modo;
-        } catch (error_) {
-            logger.debug('[hijo3] normalizarModo devolvio fallback vacio', error_ && error_.message);
-            return '';
-        }
-    }
-
-    // Reacción local a un modo recibido del padre (nunca difunde nada). El efecto que
-    // realmente importa no es la clase CSS del body (.audio-player-controls la consume
-    // con reglas idénticas en ambos modos, sin diferencia visual) sino la llamada a
-    // _actualizarSeekHabilitado(): decide si se puede arrastrar la barra de progreso
-    // del audio (habilitado = _seekHabilitadoPorPadre || enCasa), aplicado por CSS
-    // (pointer-events) y reforzado aparte en el handler de teclado.
+    // Reacción local a un modo recibido del padre (nunca difunde nada): lo guarda (estado.modo, como texto) y recalcula si
+    // se puede arrastrar la barra de progreso del audio (_actualizarSeekHabilitado: habilitado = _seekHabilitadoPorPadre ||
+    // en CASA), aplicado por CSS (pointer-events) y reforzado aparte en el handler de teclado.
     function sincronizarSeekPorModo(modo) {
-        const modoSeguro = normalizarModo(modo);
-        logger.info(`[AUDIO] Actualizando interfaz para modo:`, { original: modo, normalizado: modoSeguro });
-        const body = document.body;
-
-        // Actualizar clases CSS (sólo si hay un modo válido)
-        body.classList.remove('modo-casa', 'modo-aventura');
-        if (modoSeguro) body.classList.add(`modo-${modoSeguro}`);
-
-        logger.info(`[hijo3] Interfaz actualizada para modo: ${modoSeguro}`);
+        estado.modo = modo;
+        logger.info(`[hijo3] Modo: ${modo}`);
         _actualizarSeekHabilitado();
     }
 
@@ -1100,7 +1055,7 @@
     function _actualizarSeekHabilitado() {
         const progressContainer = document.getElementById('progressContainer');
         if (!progressContainer) return;
-        const enCasa = document.body.classList.contains('modo-casa');
+        const enCasa = estado.modo === MODOS.CASA;
         const habilitado = _seekHabilitadoPorPadre || enCasa;
         progressContainer.classList.toggle('deshabilitado', !habilitado);
     }
@@ -1257,7 +1212,7 @@
             try {
                 // Extraer y validar datos
                 const { modo } = mensaje.datos || {};
-                if (!modo || ![MODOS.CASA, MODOS.AVENTURA].includes(modo)) {
+                if (!esModoValido(modo)) {
                     logger.error(`${logPrefix} Modo inválido: ${modo}`);
                     await enviarMensaje({
                         tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
@@ -1346,9 +1301,8 @@
                     _seekHabilitadoPorPadre = true;
                     _actualizarSeekHabilitado();
                     logger.debug(`[hijo3] Barra de progreso: habilitación del padre recibida`);
-                } else if (document.body.classList.contains('modo-aventura')) {
-                    // Otros controles solo en modo aventura
-                    logger.debug(`[hijo3] CONTROL.HABILITAR aplicado en modo aventura para: ${control}`);
+                } else {
+                    logger.warn(`[hijo3] CONTROL.HABILITAR para un control que hijo3 no tiene: ${control}`);
                 }
             } catch (error) {
                 logger.error(`[hijo3] Error en CONTROL.HABILITAR:`, error);
@@ -1374,9 +1328,8 @@
                     _seekHabilitadoPorPadre = false;
                     _actualizarSeekHabilitado();
                     logger.debug(`[hijo3] Barra de progreso: deshabilitación del padre recibida`);
-                } else if (document.body.classList.contains('modo-aventura')) {
-                    // Otros controles solo en modo aventura
-                    logger.debug(`[hijo3] CONTROL.DESHABILITAR aplicado en modo aventura para: ${control}`);
+                } else {
+                    logger.warn(`[hijo3] CONTROL.DESHABILITAR para un control que hijo3 no tiene: ${control}`);
                 }
             } catch (error) {
                 logger.error(`[hijo3] Error en CONTROL.DESHABILITAR:`, error);

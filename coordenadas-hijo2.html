@@ -297,7 +297,7 @@ const { enviarMensaje, enviarMensajeConConfirmacion } = bus;
 // mismo, definido en seis hijos y usado solo aquí, en dos sitios: se queda uno.
 const registrarControladorSeguro = bus.registrarControlador;
 
-import { TIPOS_MENSAJE, MODOS } from './js/constants.js';
+import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
 import logger from './js/logger.js';
 // Publica el logger en el globalThis de ESTE iframe. Cada iframe tiene el suyo, y el
 // `globalThis.logger = ...` de codigo-padre.html solo alcanza al del padre: sin esta
@@ -1215,7 +1215,7 @@ try {
         try {
             // Paso 1: Extraer y validar datos
             const { modo } = mensaje.datos || {};
-            if (!modo || ![MODOS.CASA, MODOS.AVENTURA].includes(modo)) {
+            if (!esModoValido(modo)) {
                 logger.error(`${logPrefix} Modo inválido: ${modo}`);
                 await enviarMensaje({
                     tipo: TIPOS_MENSAJE.SISTEMA.ERROR,

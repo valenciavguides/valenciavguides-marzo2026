@@ -454,7 +454,7 @@
     // sobra la capa de deduplicación que había aquí.
     const registrarControladorSeguro = bus.registrarControlador;
 
-    import { TIPOS_MENSAJE, MODOS } from './js/constants.js';
+    import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
     import logger from './js/logger.js';
     // Los efectos de sonido no son esenciales: si el módulo no carga, este frame sigue sin ellos y lo dice en el log.
     // Un `import` estático impediría ejecutar el módulo entero (sin handshake ni handlers). Y la carga no se espera con
@@ -1160,49 +1160,13 @@
         registrarControladorSeguro(TIPOS_MENSAJE.PUZZLE.COMPLETADO, async () => _cerrarPuzzleConResultado(true));
         registrarControladorSeguro(TIPOS_MENSAJE.PUZZLE.TIMEOUT, async () => _cerrarPuzzleConResultado(false));
 
-        /* Función: normalizarModo(modo)
-           Acepta string u objeto y devuelve una cadena segura para usos en clases/dataset
-        */
-        function normalizarModo(modo) {
-            try {
-                if (typeof modo === 'string') {
-                    modo = modo.trim();
-                } else if (modo && typeof modo === 'object') {
-                    modo = modo.actual || modo.modo || modo.nombre || Object.values(modo).find(v => typeof v === 'string') || '';
-                } else if (modo === null || modo === undefined) {
-                    modo = '';
-                } else {
-                    modo = String(modo);
-                }
-                modo = String(modo || '').trim().toLowerCase();
-                modo = modo.replace(/[^a-z0-9_-]/g, '-').replace(/^-+|-+$/g, '');
-                return modo;
-            } catch (_e) { // NOSONAR
-                return '';
-            }
-        }
-
         /* Función: sincronizarEstadoModo(modo)
-           Reacción local a un modo recibido del padre (nunca difunde nada) — sincroniza
-           estado.modo (consumido por RETO.LIMPIAR_ESTADO para decidir si reaparece
-           botonRetos-wrapper) y la clase CSS del body (sin consumidor real hoy).
+           Reacción local a un modo recibido del padre (nunca difunde nada): lo guarda en estado.modo, como texto, que
+           consume RETO.LIMPIAR_ESTADO para decidir si reaparece botonRetos-wrapper (solo en CASA).
         */
         function sincronizarEstadoModo(modo) {
-            const modoSeguro = normalizarModo(modo);
-            logger.info(`[RETOS] Actualizando interfaz para modo:`, { original: modo, normalizado: modoSeguro });
-            const body = document.body;
-
-            // Actualizar estado local
-            estado.modo = modoSeguro || modo;
-
-            // Actualizar clases CSS
-            body.classList.remove('modo-casa', 'modo-aventura');
-            if (modoSeguro) body.classList.add(`modo-${modoSeguro}`);
-
-            // Si hay un reto abierto, actualizar su visualización
-            if (estado.retoActualId) {
-                logger.info(`[RETOS] Se está mostrando el reto ${estado.retoActualId} en modo ${modoSeguro || modo}`);
-            }
+            estado.modo = modo;
+            logger.info(`[RETOS] Modo: ${modo}${estado.retoActualId ? ` (con el reto ${estado.retoActualId} abierto)` : ''}`);
         }
 
         // Inicializar mensajería y controladores
@@ -1312,7 +1276,7 @@
                 try {
                     // Extraer y validar datos
                     const { modo } = mensaje.datos || {};
-                    if (!modo || ![MODOS.CASA, MODOS.AVENTURA].includes(modo)) {
+                    if (!esModoValido(modo)) {
                         logger.error(`${logPrefix} Modo inválido: ${modo}`);
                         await enviarMensaje({
                             tipo: TIPOS_MENSAJE.SISTEMA.ERROR,

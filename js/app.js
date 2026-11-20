@@ -40,9 +40,9 @@ const mensajeriaReadyPromise = new Promise(resolve => {
 mensajeriaReadyPromise.then(_registrarHandlersModo)
     .catch((e) => logger.error('[APP] No se han podido registrar los handlers de ENTENDIDO/EFECTUADO:', e?.message || e));
 
-import { TIPOS_MENSAJE, MODOS } from './constants.js';
+import { TIPOS_MENSAJE, MODOS, esModoValido } from './constants.js';
 import logger from './logger.js';
-import { generarIdUnico, canonicalizarModo, retryUntilAvailable, sleep } from './utils.js';
+import { generarIdUnico, retryUntilAvailable, sleep } from './utils.js';
 
 
 // Access global mensajeria functions - ahora esperan a que esté lista
@@ -296,14 +296,12 @@ export async function manejarCambioModo(estado, mensaje) {
 
     const { modo, opciones = {}, motivo = 'no especificado', restaurado = false } = mensaje.datos;
 
-    // Normalizar modo usando helper centralizado
-    const modoNormalized = canonicalizarModo(modo); // 'casa'|'aventura' or null
-    const modosKeys = Object.keys(MODOS); // ['CASA','AVENTURA']
+    const modoPedido = esModoValido(modo) ? modo : null;
 
     try {
-        // 2. Validar modo solicitado (ahora normalizado)
-        if (!modoNormalized) {
-            const errorMsg = `Modo inválido: '${modo}'. Válidos: ${modosKeys.join(', ')}`;
+        // 2. Validar el modo pedido
+        if (!modoPedido) {
+            const errorMsg = `Modo inválido: '${modo}'. Válidos: ${MODOS.CASA}, ${MODOS.AVENTURA}`;
             logger.warn(`${logPrefix} ${errorMsg}`, { modo, mensajeId });
             return { exito: false, error: errorMsg };
         }
@@ -312,7 +310,7 @@ export async function manejarCambioModo(estado, mensaje) {
         // Sin fallback a CASA: el modo arranca en null (sin decidir), y con el fallback
         // antiguo la primera transición real hacia CASA se confundía con "ya estamos ahí".
         const modoActual = estado.modo?.actual ?? null;
-        if (modoNormalized === modoActual) {
+        if (modoPedido === modoActual) {
             // "El padre ya cree estar en ese modo" NO significa "todos los hijos lo saben".
             // Antes se devolvía aquí sin más y el caller (_hdl_SISTEMA_CAMBIO_MODO) leía ese
             // exito:true como "todo aplicado", siguiendo con heartbeat/GPS/restauración
@@ -321,10 +319,10 @@ export async function manejarCambioModo(estado, mensaje) {
             // (actualizarInterfazModo es la única fuente de verdad de la UI de los hijos) y
             // se omiten solo los efectos que sí sería incorrecto repetir: limpieza de
             // recursos, pre-warm y el registro de un cambio de modo que no ha ocurrido.
-            logger.info(`${logPrefix} Modo ya establecido a '${modoNormalized}' — resincronizando hijos sin repetir efectos`, { mensajeId });
+            logger.info(`${logPrefix} Modo ya establecido a '${modoPedido}' — resincronizando hijos sin repetir efectos`, { mensajeId });
             let resincronizado = false;
             try {
-                await withTimeout(actualizarInterfazModo(estado, modoNormalized), 15000, 'actualizarInterfazModo(resync)');
+                await withTimeout(actualizarInterfazModo(estado, modoPedido), 15000, 'actualizarInterfazModo(resync)');
                 resincronizado = true;
             } catch (errResync) { // NOSONAR
                 logger.warn(`${logPrefix} Resincronización de hijos falló: ${errResync?.message}`, { mensajeId });
@@ -335,7 +333,7 @@ export async function manejarCambioModo(estado, mensaje) {
         // 4. Registrar evento de cambio de modo
         const eventoCambioModo = {
             modoAnterior: modoActual,
-            modoNuevo: modoNormalized,
+            modoNuevo: modoPedido,
             timestamp,
             origen: mensaje.origen,
             motivo,
@@ -346,7 +344,7 @@ export async function manejarCambioModo(estado, mensaje) {
         globalThis.registrarEvento('CAMBIO_MODO', eventoCambioModo);
 
         // 5. Notificar inicio del cambio de modo
-        logger.info(`${logPrefix} Iniciando cambio de modo '${modoActual}' a '${modoNormalized}'`, {
+        logger.info(`${logPrefix} Iniciando cambio de modo '${modoActual}' a '${modoPedido}'`, {
             motivo,
             origen: mensaje.origen,
             timestamp: new Date(timestamp).toISOString()
@@ -362,14 +360,14 @@ export async function manejarCambioModo(estado, mensaje) {
         // OPTIMISTIC UPDATE: actualizar estado de modo inmediatamente (normalizado)
         try {
             estado.modo = estado.modo || {};
-            estado.modo.actual = modoNormalized;
+            estado.modo.actual = modoPedido;
         } catch (e) {
             logger.warn(`${logPrefix} No se pudo aplicar optimistic update:`, e?.message);
         }
 
         // **NUEVO: Limpiar recursos inmediatamente después del cambio de modo**
         try {
-            await limpiarRecursosPorModo(estado, modoNormalized, opciones, restaurado);
+            await limpiarRecursosPorModo(estado, modoPedido, opciones, restaurado);
             logger.info(`${logPrefix} Recursos limpiados inmediatamente después del cambio de modo`);
         } catch (errorLimpieza) { // NOSONAR
             logger.warn(`${logPrefix} Error limpiando recursos:`, errorLimpieza);
@@ -381,12 +379,12 @@ export async function manejarCambioModo(estado, mensaje) {
             // SISTEMA.CAMBIO_MODO (paso 9 de la lavadora).
 
             // 6. Al entrar en AVENTURA, esperar a los hijos antes de actualizar la interfaz
-            if (modoNormalized === MODOS.AVENTURA) await _esperarHijosAlEntrarEnAventura();
+            if (modoPedido === MODOS.AVENTURA) await _esperarHijosAlEntrarEnAventura();
 
             // 7. Actualizar interfaz según el modo (no bloquear>5s por interfaz)
             const hijosInicializados = estado.hijosInicializados ? Array.from(estado.hijosInicializados) : [];
             logger.info(`${logPrefix} Iniciando actualización de interfaz para ${hijosInicializados.length} hijos: ${hijosInicializados.join(', ')}`);
-            await withTimeout(actualizarInterfazModo(estado, modoNormalized), 15000, 'actualizarInterfazModo');
+            await withTimeout(actualizarInterfazModo(estado, modoPedido), 15000, 'actualizarInterfazModo');
 
             // La limpieza de capas del mapa y la restauración de vista por defecto ya
             // ocurrió antes de llamar a esta función — ver _hdl_SISTEMA_CAMBIO_MODO en
@@ -400,7 +398,7 @@ export async function manejarCambioModo(estado, mensaje) {
             // 8. Registrar éxito
             logger.info(`${logPrefix} Cambio de modo completado exitosamente`, {
                 modoAnterior: modoActual,
-                modoNuevo: modoNormalized,
+                modoNuevo: modoPedido,
                 duracion: `${Date.now() - timestamp}ms`
             });
 
@@ -408,7 +406,7 @@ export async function manejarCambioModo(estado, mensaje) {
                 exito: true,
                 cambiado: true,
                 modoAnterior: modoActual,
-                modoActual: modoNormalized,
+                modoActual: modoPedido,
                 timestamp
             };
 
@@ -418,7 +416,7 @@ export async function manejarCambioModo(estado, mensaje) {
                 error: errorCambio,
                 stack: errorCambio.stack,
                 modoActual,
-                modoSolicitado: modoNormalized
+                modoSolicitado: modoPedido
             });
 
             // Intentar restaurar el estado anterior

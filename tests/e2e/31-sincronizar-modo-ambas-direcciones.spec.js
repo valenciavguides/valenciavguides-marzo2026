@@ -1,17 +1,22 @@
 /**
- * MD — el cambio de modo se aplica igual en las dos direcciones
+ * MD — el cambio de modo se aplica igual en las dos direcciones, y cada hijo guarda el modo en su estado
  *
  * `sincronizarEstadoModo` (hijo4) y `sincronizarSeekPorModo` (hijo3) tienen que funcionar
  * tanto en CASA→AVENTURA como en AVENTURA→CASA, no solo en la dirección que se probó a mano.
- * Incluye el guard `retoSigueActivo` de `RETO.LIMPIAR_ESTADO`, que es específico de CASA.
+ * Cada uno guarda el modo como texto en su estado (`estado.modo`), no en el DOM, y lo usa donde importa: hijo4, para
+ * decidir si `RETO.LIMPIAR_ESTADO` hace reaparecer su botón de retos (solo en CASA, con el guard `retoSigueActivo`);
+ * hijo3, para decidir si se puede arrastrar la barra de progreso (en CASA, siempre).
  *
- *   MD-1  hijo4: CAMBIO_MODO→casa aplica clase modo-casa al body
- *   MD-2  hijo4: CAMBIO_MODO→aventura aplica clase modo-aventura al body
+ *   MD-1  hijo4: tras CAMBIO_MODO→casa, RETO.LIMPIAR_ESTADO con el reto activo hace reaparecer el wrapper
+ *   MD-2  hijo4: tras CAMBIO_MODO→aventura (desde CASA), ya no lo hace reaparecer
  *   MD-3  hijo4: RETO.LIMPIAR_ESTADO con retoSigueActivo:false NO reaparece el wrapper
  *   MD-4  hijo4: RETO.LIMPIAR_ESTADO con retoSigueActivo:true SÍ lo reaparece
  *   MD-5  hijo4: sin el campo (compatibilidad) también lo reaparece
  *   MD-6  hijo3: CAMBIO_MODO→casa deja la barra de progreso arrastrable
  *   MD-7  hijo3: CAMBIO_MODO→aventura la deja no-arrastrable si el padre no la habilitó
+ *   MD-8  El modo no se guarda en el DOM: tras un CAMBIO_MODO, el body de hijo3 y el de hijo4 no llevan clase de modo
+ *
+ * ROJO ANTES QUE VERDE: con el modo de hijo3 y de hijo4 en una clase del body (`modo-casa`/`modo-aventura`), cae MD-8.
  *
  * LOS DOS HIJOS VIVEN EN UN MARCO, COMO EN LA APP
  *
@@ -26,16 +31,17 @@
  * `expect.poll`: empate resuelto por el planificador, y de ahí que MD-2/MD-3 pasaran sueltos
  * y cayeran en tandas completas. Dentro del marco esa rama no existe.
  *
- * LA ESPERA AL HANDLER SE LE PREGUNTA AL BUS
+ * LA ESPERA AL HANDLER SE LE PREGUNTA AL BUS, Y LA ESPERA AL CAMBIO, AL HIJO
  *
  * `mensajeria.tieneControlador(tipo)`, que es API pública. Antes se miraba
  * `messagingAdapter._listenerRegistry`, la estructura privada del envoltorio de cada hijo: al
  * desaparecer el envoltorio, el test se caía sin que la aplicación tuviera nada roto.
+ * Y el cambio de modo está hecho cuando el hijo contesta su `CAMBIO_MODO_EFECTUADO`, que recibe el marco que le hace de padre.
  */
 'use strict';
 
 const { test, expect } = require('@playwright/test');
-const { abrirHijoEnMarco, enviarAlHijo } = require('./helpers/boot');
+const { abrirHijoEnMarco, enviarAlHijo, recibidosPorElMarco } = require('./helpers/boot');
 
 /** Abre el hijo en el marco y espera a que su handler de cambio de modo exista. */
 async function abrirConHandlerDeModo(page, fichero) {
@@ -46,14 +52,17 @@ async function abrirConHandlerDeModo(page, fichero) {
   return hijo;
 }
 
-const enviarCambioModo = (page, destino, modo) => enviarAlHijo(page, {
-  tipo: 'SISTEMA.CAMBIO_MODO',
-  origen: 'padre',
-  destino,
-  datos: { modo, timestamp: Date.now() },
-});
+const efectuados = (page, origen, modo) => recibidosPorElMarco(page)
+  .then((r) => r.filter((m) => m.tipo === 'SISTEMA.CAMBIO_MODO_EFECTUADO' && m.origen === origen && m.datos?.modo === modo).length);
 
-const claseDelBody = (hijo, clase) => hijo.evaluate((c) => document.body.classList.contains(c), clase);
+/** Manda el cambio de modo y espera a que el hijo diga que lo ha aplicado (su EFECTUADO). */
+async function cambiarModo(page, destino, modo) {
+  const antes = await efectuados(page, destino, modo);
+  await enviarAlHijo(page, { tipo: 'SISTEMA.CAMBIO_MODO', origen: 'padre', destino, datos: { modo, timestamp: Date.now(), mensajeId: `md-${modo}-${Date.now()}` } });
+  await expect.poll(() => efectuados(page, destino, modo), { timeout: 5000, message: `${destino} aplica ${modo}` }).toBeGreaterThan(antes);
+}
+
+const clasesDeModo = (hijo) => hijo.evaluate(() => [...document.body.classList].filter((c) => c.startsWith('modo-')));
 
 test.describe('MD — sincronizarEstadoModo (hijo4) en ambas direcciones', () => {
   const abrirHijo4 = (page) => abrirConHandlerDeModo(page, 'retos-hijo4.html');
@@ -67,27 +76,27 @@ test.describe('MD — sincronizarEstadoModo (hijo4) en ambas direcciones', () =>
 
   const displayDelWrapper = (hijo) => hijo.evaluate(() => document.getElementById('botonRetos-wrapper').style.display);
 
-  async function ponerEnCasa(page, hijo) {
-    await enviarCambioModo(page, 'hijo4', 'casa');
-    await expect.poll(() => claseDelBody(hijo, 'modo-casa'), { timeout: 5000 }).toBe(true);
-  }
-
-  test('MD-1. CAMBIO_MODO→casa aplica clase modo-casa al body', async ({ page }) => {
+  test('MD-1. Tras CAMBIO_MODO→casa, RETO.LIMPIAR_ESTADO con el reto activo hace reaparecer botonRetos-wrapper', async ({ page }) => {
     const hijo = await abrirHijo4(page);
-    await ponerEnCasa(page, hijo);
-    expect(await claseDelBody(hijo, 'modo-aventura')).toBe(false);
+    await cambiarModo(page, 'hijo4', 'casa');
+    await enviarLimpiarEstado(page, { retoId: 'reto-actual', retoSigueActivo: true });
+    await expect.poll(() => displayDelWrapper(hijo), { timeout: 5000, message: 'en CASA, el wrapper vuelve' }).toBe('');
   });
 
-  test('MD-2. CAMBIO_MODO→aventura aplica clase modo-aventura al body', async ({ page }) => {
+  test('MD-2. Tras CAMBIO_MODO→aventura (desde CASA), RETO.LIMPIAR_ESTADO ya no lo hace reaparecer', async ({ page }) => {
     const hijo = await abrirHijo4(page);
-    await enviarCambioModo(page, 'hijo4', 'aventura');
-    await expect.poll(() => claseDelBody(hijo, 'modo-aventura'), { timeout: 5000 }).toBe(true);
-    expect(await claseDelBody(hijo, 'modo-casa')).toBe(false);
+    await cambiarModo(page, 'hijo4', 'casa');
+    await cambiarModo(page, 'hijo4', 'aventura');
+    expect(await displayDelWrapper(hijo), 'control: el wrapper arranca oculto').toBe('none');
+    await enviarLimpiarEstado(page, { retoId: 'reto-actual', retoSigueActivo: true });
+    // VENTANA-OBSERVACION: MD-2 demuestra que el wrapper NO reaparece; no hay condición que esperar
+    await page.waitForTimeout(300);
+    expect(await displayDelWrapper(hijo), 'en AVENTURA, el wrapper sigue oculto').toBe('none');
   });
 
   test('MD-3. RETO.LIMPIAR_ESTADO con retoSigueActivo:false NO reaparece botonRetos-wrapper en CASA', async ({ page }) => {
     const hijo = await abrirHijo4(page);
-    await ponerEnCasa(page, hijo);
+    await cambiarModo(page, 'hijo4', 'casa');
 
     // Punto de partida conocido: oculto (el HTML estático ya arranca así).
     expect(await displayDelWrapper(hijo)).toBe('none');
@@ -100,7 +109,7 @@ test.describe('MD — sincronizarEstadoModo (hijo4) en ambas direcciones', () =>
 
   test('MD-4. RETO.LIMPIAR_ESTADO con retoSigueActivo:true SÍ reaparece botonRetos-wrapper en CASA', async ({ page }) => {
     const hijo = await abrirHijo4(page);
-    await ponerEnCasa(page, hijo);
+    await cambiarModo(page, 'hijo4', 'casa');
 
     await enviarLimpiarEstado(page, { retoId: 'reto-actual', retoSigueActivo: true });
     await expect.poll(() => displayDelWrapper(hijo), {
@@ -111,7 +120,7 @@ test.describe('MD — sincronizarEstadoModo (hijo4) en ambas direcciones', () =>
 
   test('MD-5. RETO.LIMPIAR_ESTADO sin campo retoSigueActivo (compatibilidad) también reaparece el wrapper en CASA', async ({ page }) => {
     const hijo = await abrirHijo4(page);
-    await ponerEnCasa(page, hijo);
+    await cambiarModo(page, 'hijo4', 'casa');
 
     await enviarLimpiarEstado(page, { retoId: 'reto-sin-campo' });
     await expect.poll(() => displayDelWrapper(hijo), {
@@ -126,23 +135,32 @@ test.describe('MD — sincronizarSeekPorModo (hijo3) en ambas direcciones', () =
   const barraDeshabilitada = (hijo) =>
     hijo.evaluate(() => document.getElementById('progressContainer').classList.contains('deshabilitado'));
 
-  test('MD-6. CAMBIO_MODO→casa aplica modo-casa y deja la barra de progreso arrastrable', async ({ page }) => {
+  test('MD-6. CAMBIO_MODO→casa deja la barra de progreso arrastrable', async ({ page }) => {
     const hijo = await abrirHijo3(page);
-    await enviarCambioModo(page, 'hijo3', 'casa');
-    await expect.poll(() => claseDelBody(hijo, 'modo-casa'), { timeout: 5000 }).toBe(true);
+    await cambiarModo(page, 'hijo3', 'casa');
     expect(
       await barraDeshabilitada(hijo),
       'En CASA la barra debe quedar arrastrable aunque el padre no la haya habilitado explícitamente',
     ).toBe(false);
   });
 
-  test('MD-7. CAMBIO_MODO→aventura aplica modo-aventura y deja la barra deshabilitada si el padre no la habilitó', async ({ page }) => {
+  test('MD-7. CAMBIO_MODO→aventura deja la barra deshabilitada si el padre no la habilitó', async ({ page }) => {
     const hijo = await abrirHijo3(page);
-    await enviarCambioModo(page, 'hijo3', 'aventura');
-    await expect.poll(() => claseDelBody(hijo, 'modo-aventura'), { timeout: 5000 }).toBe(true);
+    await cambiarModo(page, 'hijo3', 'casa');
+    await cambiarModo(page, 'hijo3', 'aventura');
     expect(
       await barraDeshabilitada(hijo),
       'En AVENTURA sin CONTROL.HABILITAR{control:progressBar} del padre, la barra debe seguir no-arrastrable',
     ).toBe(true);
   });
+});
+
+test.describe('MD — el modo se guarda en el estado del hijo, no en el DOM', () => {
+  for (const [fichero, id] of [['audio-hijo3.html', 'hijo3'], ['retos-hijo4.html', 'hijo4']]) {
+    test(`MD-8. ${id}: tras un CAMBIO_MODO, su body no lleva clase de modo`, async ({ page }) => {
+      const hijo = await abrirConHandlerDeModo(page, fichero);
+      await cambiarModo(page, id, 'casa');
+      expect(await clasesDeModo(hijo)).toEqual([]);
+    });
+  }
 });

@@ -23,6 +23,14 @@ export const MODOS = {
 };
 
 /**
+ * ¿Es uno de los dos modos de la aplicación? La única comprobación de un modo: viaja y se guarda siempre como uno de los
+ * dos valores de MODOS, sin otras formas que tolerar (mayúsculas, espacios, objetos).
+ */
+export function esModoValido(modo) {
+    return modo === MODOS.CASA || modo === MODOS.AVENTURA;
+}
+
+/**
  * Los tipos de elemento que son puntos del recorrido de una aventura: los que tienen su entrada en la tabla del mapa
  * (js/coordenadas-aventuras.js). Las filas pre-intro1 e intro de js/aventuras-ID-padre.js no la tienen. Lo leen la lista
  * de hijo5 y el listado de paradas (codigo-padre.html), el destino del GPS (js/funciones-mapa.js) y la comprobación de

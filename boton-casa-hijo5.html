@@ -227,7 +227,7 @@
     </style>
     <script type="module">
     import { escaparHTML, ocultarInterfazHastaConfirmar } from './js/utils.js';
-    import { TIPOS_MENSAJE, MODOS } from './js/constants.js';
+    import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
     import logger from './js/logger.js';
     // Publica el logger en el globalThis de ESTE iframe. Cada iframe tiene el suyo, y el
     // `globalThis.logger = ...` de codigo-padre.html solo alcanza al del padre: sin esta
@@ -394,7 +394,7 @@
             return 'error';
         }
         const { modo } = mensaje.datos;
-        if (!modo || (modo !== MODOS.CASA && modo !== MODOS.AVENTURA)) {
+        if (!esModoValido(modo)) {
             logger.error(`${logPrefix} Modo inválido: ${modo}`);
             await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { codigo: 'MODO_INVALIDO', mensaje: `Modo inválido: ${modo}` } });
             return 'error';

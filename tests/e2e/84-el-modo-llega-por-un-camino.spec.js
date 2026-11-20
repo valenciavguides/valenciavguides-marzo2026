@@ -48,6 +48,7 @@ async function arrancar(page, context) {
       if (m?.tipo === 'SISTEMA.CAMBIO_MODO') {
         globalThis.__recibidosModo.push({ tipo: m.tipo, modo: m.datos?.modo, razon: m.datos?.razon });
       }
+      if (m?.tipo === 'SISTEMA.PADRE_CONFIRMA_HIJO_LISTO') globalThis.__modoInicial = m.datos?.modoInicial;
     }, true);
   });
   await injectInitSpy(page);
@@ -119,12 +120,10 @@ test.describe('CM — El modo llega a cada frame por un solo camino', () => {
 
     const modoPadre = await page.evaluate(() => globalThis.estadoPadre?.modo?.actual || 'casa');
     expect(modoPadre).toBe('casa');
-    const clase = (id) => page.evaluate((i) => {
-      const b = document.getElementById(i)?.contentDocument?.body;
-      return b ? ['modo-casa', 'modo-aventura'].filter((c) => b.classList.contains(c)) : null;
-    }, id);
-    expect(await clase('hijo3'), 'hijo3 en el modo del padre').toEqual(['modo-casa']);
-    expect(await clase('hijo4'), 'hijo4 en el modo del padre').toEqual(['modo-casa']);
+    // El modo de cada hijo llega en su confirmación (modoInicial) y lo guarda en su estado, no en el DOM.
+    const modoInicial = (id) => page.evaluate((i) => document.getElementById(i)?.contentWindow?.__modoInicial ?? null, id);
+    expect(await modoInicial('hijo3'), 'hijo3 recibe el modo del padre en su confirmación').toBe('casa');
+    expect(await modoInicial('hijo4'), 'hijo4 recibe el modo del padre en su confirmación').toBe('casa');
     const ubicacionApagada = await page.evaluate(() => {
       const b = document.getElementById('hijo2')?.contentDocument?.getElementById('btn-ubicacion');
       return b ? b.disabled === true : null;
