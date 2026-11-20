@@ -308,8 +308,7 @@ import { CONFIG } from './js/config.js';
 
 const CONFIG_HIJO = {
     IFRAME_ID: 'hijo2',
-    COMPONENTE_ID: 'COORDENADAS',
-    DEBUG: true
+    COMPONENTE_ID: 'COORDENADAS'
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1163,22 +1162,30 @@ try {
     });
 
     function _resetarEstadoParaModo(modo, logPrefix) {
+        // Un cambio de modo de verdad deja al padre sin elemento actual (limpiarRecursosPorModo, js/app.js), y a hijo2 sin
+        // el suyo; el reenvío del modo que ya tiene (manejarCambioModo, la rama «ya estamos») no: el padre conserva su
+        // elemento, y hijo2 el suyo (spec 220). El modo y los botones se ponen siempre.
+        const cambia = estadoComponente.modo !== modo;
         estadoComponente.modo = modo;
-        estadoComponente.tipoParadaActual = null;
-        // Sin esto, la parada/tramo de la sesión anterior seguía "seleccionada" al cambiar
-        // de modo — actualizarEstadoBotones() se ejecuta al final de esta función y
-        // habilitaba botones (avanzar incluido) como si el usuario ya hubiera elegido algo
-        // en el modo nuevo, sin haber tocado nada todavía (reporte de uso real 2026-08-17).
-        estadoComponente.idPuntoActual = null;
-        estadoComponente.distanciaAlDestino = null;
-        estadoComponente.posicionActualUsuario = null;
-        estadoComponente.avanzarHabilitadoPorPadre = false;
-        estadoComponente.retoActivo = false;
-        estadoComponente.gpsActivo = false;
-        // Un fuera de rango (ayuda o restricción) de antes del cambio de modo no vale en el modo nuevo: sin esto, la
-        // restricción de vídeo y avanzar podía reaplicarse al volver a AVENTURA, sin ninguna franja real detrás.
-        _olvidarFueraDeRango('cambio de modo', logPrefix);
-        estadoComponente.lecturaFiable = null;
+        if (cambia) {
+            estadoComponente.tipoParadaActual = null;
+            // Sin esto, la parada/tramo de la sesión anterior seguía "seleccionada" al cambiar
+            // de modo — actualizarEstadoBotones() se ejecuta al final de esta función y
+            // habilitaba botones (avanzar incluido) como si el usuario ya hubiera elegido algo
+            // en el modo nuevo, sin haber tocado nada todavía (reporte de uso real 2026-08-17).
+            estadoComponente.idPuntoActual = null;
+            estadoComponente.distanciaAlDestino = null;
+            estadoComponente.posicionActualUsuario = null;
+            estadoComponente.avanzarHabilitadoPorPadre = false;
+            estadoComponente.retoActivo = false;
+            estadoComponente.gpsActivo = false;
+            // Un fuera de rango (ayuda o restricción) de antes del cambio de modo no vale en el modo nuevo: sin esto, la
+            // restricción de vídeo y avanzar podía reaplicarse al volver a AVENTURA, sin ninguna franja real detrás.
+            _olvidarFueraDeRango('cambio de modo', logPrefix);
+            estadoComponente.lecturaFiable = null;
+        } else {
+            logger.info(`${logPrefix} Ya estaba en ${modo}: conserva su elemento (${estadoComponente.idPuntoActual ?? 'ninguno'})`);
+        }
         const btn = elementosDOM.btnUbicacion;
         if (btn) {
             if (modo === MODOS.CASA) {
@@ -1221,29 +1228,10 @@ try {
             // Paso 2: Enviar ENTENDIDO
             logger.info(`${logPrefix} Cambio de modo a "${modo}" entendido`);
 
-            // Validación explícita antes de enviar
-            const destinoEntendido = 'padre';
-            const tipoEntendido = TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO;
             // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajeria (GUIA-COMPLETA.md §26.8).
-
-            // DEBUG: Console.log directo para diagnóstico (bypass suppress-warnings)
-            if (!tipoEntendido) {
-                const debugInfo = {
-                    destino: destinoEntendido,
-                    tipo: tipoEntendido,
-                    TIPOS_MENSAJE_exists: TIPOS_MENSAJE !== undefined,
-                    TIPOS_MENSAJE_SISTEMA_exists: TIPOS_MENSAJE?.SISTEMA !== undefined,
-                    CONFIG_HIJO_exists: CONFIG_HIJO !== undefined,
-                    mensaje_origen: mensaje?.origen
-                };
-                logger.error('[hijo2][CAMBIO_MODO] 🔴 DEBUG CAMPOS UNDEFINED:', JSON.stringify(debugInfo, null, 2));
-                logger.error(`${logPrefix} ❌ Campos undefined antes de enviar ENTENDIDO:`, debugInfo);
-                throw new Error('Campos undefined en CAMBIO_MODO_ENTENDIDO');
-            }
-
             await enviarMensaje({
-                destino: destinoEntendido,
-                tipo: tipoEntendido,
+                destino: 'padre',
+                tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
                 datos: {
                     modo,
                     timestamp: Date.now(),

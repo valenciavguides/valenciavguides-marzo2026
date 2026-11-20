@@ -445,8 +445,7 @@
 
     const CONFIG_HIJO = {
         IFRAME_ID: 'hijo3',
-        COMPONENTE_ID: 'AUDIO',
-        DEBUG: true
+        COMPONENTE_ID: 'AUDIO'
     };
 
     // Exportar CONFIG_HIJO para compatibilidad con mensajeria.js y para que el padre lo consulte
@@ -506,7 +505,6 @@
 
     // Estado del componente (homologado con otros hijos)
     const estado = {
-        modo: { actual: MODOS.AVENTURA },
         hijoListoEnviado: false  // Flag para evitar envío duplicado de HIJO_LISTO
     };
 
@@ -1272,29 +1270,10 @@
                 // Enviar ENTENDIDO
                 logger.info(`${logPrefix} Cambio de modo a "${modo}" entendido`);
 
-                // Validación explícita antes de enviar
-                const destinoEntendido = 'padre';
-                const tipoEntendido = TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO;
                 // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajeria (GUIA-COMPLETA.md §26.8).
-
-                // DEBUG: Console.log directo para diagnóstico (bypass suppress-warnings)
-                if (!tipoEntendido) {
-                    const debugInfo = {
-                        destino: destinoEntendido,
-                        tipo: tipoEntendido,
-                        TIPOS_MENSAJE_exists: globalThis.TIPOS_MENSAJE !== undefined,
-                        TIPOS_MENSAJE_SISTEMA_exists: globalThis.TIPOS_MENSAJE?.SISTEMA !== undefined,
-                        CONFIG_HIJO_exists: globalThis.CONFIG_HIJO !== undefined,
-                        mensaje_origen: mensaje?.origen
-                    };
-                    logger.error('[hijo3][CAMBIO_MODO] 🔴 DEBUG CAMPOS UNDEFINED:', JSON.stringify(debugInfo, null, 2));
-                    logger.error(`${logPrefix} ❌ Campos undefined antes de enviar ENTENDIDO:`, debugInfo);
-                    throw new Error('Campos undefined en CAMBIO_MODO_ENTENDIDO');
-                }
-
                 await enviarMensaje({
-                    destino: destinoEntendido,
-                    tipo: tipoEntendido,
+                    destino: 'padre',
+                    tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
                     datos: {
                         modo,
                         timestamp: Date.now(),
@@ -1316,8 +1295,6 @@
                 if (progressBar) progressBar.style.width = '0%';
                 if (progressContainer) { progressContainer.setAttribute('aria-valuenow', 0); progressContainer.style.setProperty('--bar-w', 0); }
                 logger.debug(`${logPrefix} Estado de audio reseteado`);
-                estado.modo = estado.modo || {};
-                estado.modo.actual = modo;
                 sincronizarSeekPorModo(modo);
 
                 // Enviar EFECTUADO

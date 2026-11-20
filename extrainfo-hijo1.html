@@ -74,7 +74,6 @@
         IFRAME_ID: 'hijo1-opciones',
         COMPONENTE_ID: 'MAS_OPCIONES',
         VERSION: '1.0.0',
-        DEBUG: true,
         LOG_PREFIX: '[HIJO1-OPCIONES]'
     };
 
@@ -253,7 +252,7 @@
                     }
 
                     // Enviar ENTENDIDO
-                    logger.info(`${logPrefix} Cambio de modo a "${modo}" entendido (no-op)`);
+                    logger.info(`${logPrefix} Cambio de modo a "${modo}" entendido`);
 
                     // Resetear temporizador si volvemos a modo casa
                     if (modo === MODOS.CASA) {
@@ -270,8 +269,8 @@
                         }
                     });
 
-                    // Componente no cambia con el modo - enviar EFECTUADO inmediatamente
-                    logger.info(`${logPrefix} Cambio de modo a "${modo}" efectuado (no-op)`);
+                    // Lo que hace con el modo (en CASA, el temporizador a cero, arriba) ya está hecho: EFECTUADO enseguida
+                    logger.info(`${logPrefix} Cambio de modo a "${modo}" efectuado`);
                     await enviarMensaje({
                         destino: 'padre',
                         tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO,

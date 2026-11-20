@@ -483,8 +483,7 @@
         id: 'hijo4',
         IFRAME_ID: 'hijo4',  // Alias para compatibilidad con enviarMensaje (origen)
         nombre: 'Retos',
-        COMPONENTE_ID: 'RETOS',
-        DEBUG: true
+        COMPONENTE_ID: 'RETOS'
     };
 
     // Exportar CONFIG_HIJO para compatibilidad con mensajeria.js
@@ -496,7 +495,7 @@
 
     const estado = {
         retoActualId: null,
-        modo: { actual: MODOS.AVENTURA }
+        modo: MODOS.AVENTURA
         ,hijoListoEnviado: false  // Flag para evitar envío duplicado de HIJO_LISTO
     };
 
@@ -1185,7 +1184,7 @@
 
         /* Función: sincronizarEstadoModo(modo)
            Reacción local a un modo recibido del padre (nunca difunde nada) — sincroniza
-           estado.modo.actual (consumido por RETO.LIMPIAR_ESTADO para decidir si reaparece
+           estado.modo (consumido por RETO.LIMPIAR_ESTADO para decidir si reaparece
            botonRetos-wrapper) y la clase CSS del body (sin consumidor real hoy).
         */
         function sincronizarEstadoModo(modo) {
@@ -1194,8 +1193,7 @@
             const body = document.body;
 
             // Actualizar estado local
-            estado.modo = estado.modo || {};
-            estado.modo.actual = modoSeguro || modo;
+            estado.modo = modoSeguro || modo;
 
             // Actualizar clases CSS
             body.classList.remove('modo-casa', 'modo-aventura');
@@ -1327,29 +1325,10 @@
                     // Enviar ENTENDIDO
                     logger.info(`${logPrefix} Cambio de modo a "${modo}" entendido`);
 
-                    // Validación explícita antes de enviar
-                    const destinoEntendido = 'padre';
-                    const tipoEntendido = TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO;
                     // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajeria (GUIA-COMPLETA.md §26.8).
-
-                    // DEBUG: Console.log directo para diagnóstico (bypass suppress-warnings)
-                    if (!tipoEntendido) {
-                        const debugInfo = {
-                            destino: destinoEntendido,
-                            tipo: tipoEntendido,
-                            TIPOS_MENSAJE_exists: globalThis.TIPOS_MENSAJE !== undefined,
-                            TIPOS_MENSAJE_SISTEMA_exists: globalThis.TIPOS_MENSAJE?.SISTEMA !== undefined,
-                            CONFIG_HIJO_exists: globalThis.CONFIG_HIJO !== undefined,
-                            mensaje_origen: mensaje?.origen
-                        };
-                        logger.error('[hijo4][CAMBIO_MODO] 🔴 DEBUG CAMPOS UNDEFINED:', JSON.stringify(debugInfo, null, 2));
-                        logger.error(`${logPrefix} ❌ Campos undefined antes de enviar ENTENDIDO:`, debugInfo);
-                        throw new Error('Campos undefined en CAMBIO_MODO_ENTENDIDO');
-                    }
-
                     await enviarMensaje({
-                        destino: destinoEntendido,
-                        tipo: tipoEntendido,
+                        destino: 'padre',
+                        tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
                         datos: {
                             modo,
                             timestamp: Date.now(),
@@ -1432,7 +1411,7 @@
                 // de que este mensaje aterrizara — vuelva a mostrar botonRetos-wrapper como
                 // si la parada actual tuviera reto. Por defecto true (!== false) para no
                 // romper el caso normal si el campo faltara.
-                if (estado.modo?.actual === MODOS.CASA && mensaje?.datos?.retoSigueActivo !== false) {
+                if (estado.modo === MODOS.CASA && mensaje?.datos?.retoSigueActivo !== false) {
                     const wrapper = document.getElementById('botonRetos-wrapper');
                     if (wrapper) wrapper.style.display = '';
                 }

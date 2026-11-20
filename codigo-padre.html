@@ -6576,7 +6576,7 @@
             estado.todosHijosListos = true;
             (globalThis.logger || console).success(`${logPrefix} ✅ ¡Todos los hijos críticos están listos!`);
             registrarEvento('TODOS_HIJOS_LISTOS', { timestamp, hijosInicializados: Array.from(estado.hijosInicializados), tiempoTotal: Date.now() - (estado.tiempoInicio || timestamp) });
-            (globalThis.logger || console).info(`${logPrefix} Modo inicial: ${estado.modo?.actual}`);
+            (globalThis.logger || console).info(`${logPrefix} Modo del padre: ${estado.modo?.actual ?? 'sin decidir'} (en su confirmación, cada hijo recibe ${estado.modo?.actual || MODOS.CASA})`);
             // APLICACION_INICIALIZADA, ahora que los hijos críticos están listos. Por el bus, con
             // despacharLocal; no se espera: el arranque de este hijo no depende del aviso. Si el
             // handler se rompe, el bus ya lo dice en el log.
@@ -11394,7 +11394,6 @@ await _comprobarReanudacionAventura(logPrefix);
 
             } catch (error) {
                 (globalThis.logger || console).error(`${logPrefix} Error procesando pre-selección:`, error, error?.stack);
-                (globalThis.logger || console).error(`${logPrefix} DEBUG en catch - estado:`, typeof estado, !!estado);
             }
         }
 
@@ -11563,8 +11562,6 @@ await _comprobarReanudacionAventura(logPrefix);
 
             } catch (error) {
                 (globalThis.logger || console).error(`${logPrefix} Error registrando aventura:`, error, error?.stack);
-                (globalThis.logger || console).error(`${logPrefix} DEBUG en catch - estado:`, typeof estado, !!estado);
-                (globalThis.logger || console).error(`${logPrefix} DEBUG en catch - globalThis.estadoPadre:`, typeof globalThis.estadoPadre, !!globalThis.estadoPadre);
                 globalThis.hideParentLoadingOverlay();
             } finally {
                 _aventuraEnProceso = false;
@@ -11680,12 +11677,8 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
 
                 (globalThis.logger || console).info(`${logPrefix} Términos aceptados: ${aceptados}`);
 
-                // DEBUG: Verificar estado
-                (globalThis.logger || console).debug(`${logPrefix} DEBUG estado disponible:`, !!estado, typeof estado);
-
             } catch (error) {
                 (globalThis.logger || console).error(`${logPrefix} Error procesando aceptación de términos:`, error, error?.stack);
-                (globalThis.logger || console).error(`${logPrefix} DEBUG en catch - tipo de error:`, typeof error, Object.prototype.toString.call(error));
             }
         }
 

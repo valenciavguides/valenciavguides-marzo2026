@@ -1346,18 +1346,6 @@ export function limpiarRecursos() {
  */
 function dibujarTramo(tramo) {
     try {
-        // TEMP DEBUG: imprimir objeto `tramo` en consola cuando se active la bandera global
-        try {
-            if (globalThis.window !== undefined && globalThis.__vv_debug_tramo) {
-                // Clonar para evitar referencias circulares al mostrar
-                let copia = null;
-                try { copia = structuredClone(tramo); } catch (_e) { copia = tramo; } // NOSONAR
-                logger.info('[DEBUG-TRAMO] dibujarTramo llamado con:', copia);
-            }
-        } catch (dbgErr) {
-            logger.debug('[DEBUG-TRAMO] Error al imprimir tramo debug:', dbgErr);
-        }
-
         if (!tramo?.inicio || !tramo?.fin) {
             throw new Error('Datos del tramo incompletos.');
         }
@@ -2261,7 +2249,7 @@ async function manejarCambioModoMapa(mensaje) {
         const modoAnterior = estadoMapa.modo;
         estadoMapa.modo = modo;
 
-        logger.info(`${logPrefix} Cambiando modo: ${modoAnterior} → ${modo}`);
+        logger.info(modoAnterior === modo ? `${logPrefix} Modo ${modo}: el mismo que ya tenía el mapa` : `${logPrefix} Cambiando modo: ${modoAnterior} → ${modo}`);
 
         // Si cambia a AVENTURA, asegurar que el GPS esté activo (normalmente ya lo
         // está desde P15 — ver codigo-padre.html:_hdl_SELECCION_P15_MOSTRADA — esto
@@ -2278,7 +2266,7 @@ async function manejarCambioModoMapa(mensaje) {
         // fue actualizado arriba y la comparación interna de limpiarPorEstado no lo detectaría
         const limpiado = limpiarPorEstado({ modo, resetCompleto: modoAnterior !== modo });
 
-        logger.info(`${logPrefix} DEBUG: Cambio de modo ${modoAnterior} -> ${modo}, limpiado=${limpiado}`);
+        logger.info(`${logPrefix} Mapa limpiado para ${modo} (venía de ${modoAnterior}): ${limpiado}`);
 
         // Restaurar la vista del mapa al centro/zoom por defecto (CONFIG.MAPA)
         try {
