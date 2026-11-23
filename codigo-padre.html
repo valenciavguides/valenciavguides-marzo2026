@@ -10008,8 +10008,7 @@ await _comprobarReanudacionAventura(logPrefix);
                         destino: mensaje.origen,
                         datos: {
                             codigo: 'GPS_ACTIVAR_FALLIDO',
-                            mensaje: error.message,
-                            mensajeOriginalId: mensaje.id
+                            mensaje: error.message
                         }
                     });
                 } catch (notifError) {

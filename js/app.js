@@ -247,14 +247,12 @@ async function _notificarErrorCambioModo(mensaje, errorMsg, error, modo, logPref
         await enviarMensaje({
             destino: mensaje.origen,
             tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
-            mensajeId: generarIdUnico(),
             timestamp: Date.now(),
             datos: {
                 codigo: 'ERROR_CAMBIO_MODO',
                 mensaje: errorMsg,
                 detalles: error.message,
-                modoSolicitado: modo,
-                mensajeOriginal: mensaje
+                modoSolicitado: modo
             }
         });
     } catch (errorNotificacion) { // NOSONAR

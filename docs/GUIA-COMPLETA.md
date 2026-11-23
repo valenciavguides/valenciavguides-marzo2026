@@ -4929,7 +4929,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-c9ff3a66a1d0'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-3ba30954cae3'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5921,7 +5921,7 @@ no hay acuse.
 | hijo3 | `CAMBIO_MODO_FALLIDO` y `AUDIO_CONTROL_FALLIDO` (un control de audio; con `comando`) | padre |
 | hijo4 | `CAMBIO_MODO_FALLIDO` | padre |
 | hijo5 | `CLICK_PARADA_FALLIDO` (con `idPunto`), `CLICK_MODO_FALLIDO`, `LISTA_PARADAS_FALLIDA` (con `stack`), `ARRANQUE_FALLIDO` (con `critico: true`), `CAMBIO_MODO_INVALIDO` (un `CAMBIO_MODO` sin datos) y `CAMBIO_MODO_FALLIDO` | padre |
-| padre | `RETO_COMPLETADO_FALLIDO` (con `retoId`), `GPS_SOLO_EN_AVENTURA` y `GPS_ACTIVAR_FALLIDO` (con `mensajeOriginalId`), `ERROR_CAMBIO_MODO` (`js/app.js`) y, desde el mapa (`js/funciones-mapa.js`), `ERROR_CAMBIO_PARADA` y `ERROR_CAMBIO_MODO_MAPA` | el frame que pidió lo que falló |
+| padre | `RETO_COMPLETADO_FALLIDO` (con `retoId`), `GPS_SOLO_EN_AVENTURA` y `GPS_ACTIVAR_FALLIDO`, `ERROR_CAMBIO_MODO` (`js/app.js`) y, desde el mapa (`js/funciones-mapa.js`), `ERROR_CAMBIO_PARADA` y `ERROR_CAMBIO_MODO_MAPA` | el frame que pidió lo que falló |
 | `js/utils.js`, en los diez frames que van dentro de un iframe (los carga todos `js/mensajeria.js`, que lo importa) | `ERROR_NO_CONTROLADO`: un error no capturado o una promesa rechazada sin capturar — captura automática, ver abajo | padre |
 
 La selección e hijo1 a hijo5 avisan además `MODO_INVALIDO` cuando les llega un `CAMBIO_MODO` con un modo que no es CASA ni AVENTURA (§10.11).
@@ -9282,7 +9282,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-c9ff3a66a1d0';
+const CACHE_VERSION = 'v-3ba30954cae3';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12678,7 +12678,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-c9ff3a66a1d0';
+const CACHE_VERSION = 'v-3ba30954cae3';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14632,26 +14632,26 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `toggleRotationMessage` | módulo 1 (L4131) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2947) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L3007) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12952) | clásico 14 | estado |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12951) | clásico 14 | estado |
 | `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9470) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12001) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10637) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12934) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12077) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11094) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11740) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12182) | clásico 10 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12000) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10636) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12933) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12076) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11093) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11739) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12181) | clásico 10 | función/objeto |
 | `_reenviarProgressBarAHijo3` | módulo 2 (L9409) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10512) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10656) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10583) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10545) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10511) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10655) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10582) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10544) | módulo 1 | función/objeto |
 | `_vv_afterHijoListo` | módulo 2 (L8718) | módulo 1 | función/objeto |
 | `AVENTURA_PARADAS` | módulo 2 (L8840) | módulo 1 | función/objeto |
 | `distribuirDatosAventura` | módulo 2 (L8862) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11953) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11952) | módulo 1 | función/objeto |
 | `obtenerAudioIdActivoPadre` | módulo 2 (L9280) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12968) | módulo 2 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12967) | módulo 2 | función/objeto |
 
 </details>
 
