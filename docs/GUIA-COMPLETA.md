@@ -2518,7 +2518,7 @@ i = 0..5 (listado, gastronomia, informacion, historia, páginas, temporizador)
 
 `listado` es el primero del array `iconosArriba` (índice `i=0`) — por eso queda pegado al botón principal, el más fácil de alcanzar con el pulgar.
 
-El menú lo despliega `mostrarIconos()` y lo recoge `ocultarTodos()`, las dos únicas funciones que cambian `estadoMenu.abierto`. `ocultarTodos()` es el cierre de todos: el botón principal (`toggleMenu`), cada icono antes de hacer lo suyo y el botón atrás del dispositivo, para el que el menú es una capa de hijo1 (`js/capa-con-atras.js`, §34.3). Las dos avisan al padre con `UI.CAPA_ABIERTA { abierta }` cuando el estado cambia.
+El menú lo despliega `mostrarIconos()` y lo recoge `ocultarTodos()`, las dos únicas funciones que cambian `estadoMenu.abierto`. `ocultarTodos()` es el cierre de todos: el botón principal (`toggleMenu`), cada icono antes de hacer lo suyo —salvo el del reloj, que deja el menú abierto: cada toque abre o cierra su ventana (§24)— y el botón atrás del dispositivo, para el que el menú es una capa de hijo1 (`js/capa-con-atras.js`, §34.3). Las dos avisan al padre con `UI.CAPA_ABIERTA { abierta }` cuando el estado cambia.
 
 Al pulsar cualquier icono con URL, hijo1 pide al padre pausar el audio (`UI.ACCION_USUARIO` con `accion:'audio_control'`, `comando:'pause'`, `contexto:'enlace_externo'`), abre la URL en una pestaña nueva (`globalThis.open(url, '_blank')`) y envía `UI.NAVEGACION_EXTERNA` al padre. El padre no abre nada: registra la URL en el log y marca `__vv_salidaEnlaceExterno`, la bandera con la que decide mostrar el diálogo de vuelta rápida cuando el usuario regresa a la pestaña. No manda ningún `UI.CLOSE_MENUS`.
 
@@ -2586,7 +2586,7 @@ Mensajes del temporizador:
 | `UI.CAPA_ABIERTA` | Al arrancar (`{ abierta: false }`) y cada vez que el menú se abre o se cierra | `{ abierta }` |
 | `UI.ACCION_USUARIO` | Click en cualquier icono con URL, antes de abrirla | `{ accion: 'audio_control', comando: 'pause', contexto: 'enlace_externo' }` |
 | `UI.NAVEGACION_EXTERNA` | Click en cualquier icono con URL | `{ url, icono, timestamp }` |
-| `TEMPORIZADOR.TOGGLE` | Click en `#icono-temporizador` (sin gesto multi-tap) | `{ tiempoRestante, estado, timestamp }` |
+| `TEMPORIZADOR.TOGGLE` | Cada toque en `#icono-temporizador`, también los del gesto del código (§24) | `{ tiempoRestante, estado, timestamp }` |
 | `PARADAS.LISTADO_TOGGLE` | Click en `#icono-listado-paradas` | `{ timestamp }` |
 | `CONTROL.DEV_CINCO_TOQUES` | Gesto oculto de activación del modo DEV (Factor 2 — detalle en §24) | `{ timestamp }` — el padre abre modal de código DEV |
 | `AVENTURA.TIEMPO_ACTUALIZADO` | Cada 1 s mientras corre el temporizador | `{ tiempoRestante, estado, timestamp }` |
@@ -4929,7 +4929,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-74dcf8ddffa5'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-c9ff3a66a1d0'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8226,6 +8226,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `224-la-llegada-la-decide-hijo2-y-la-ficha-manda.spec.js` | 5 | La llegada la decide hijo2, y la que vale es la de la ficha (§9.2.3, §25.5, §31.4): sin hijo2, las lecturas en la parada no dan la llegada (LH-1); con hijo2, el cambio de parada le dice que la ficha aún no la tiene y, al llegar, el padre se lo dice (LH-2); tras recargar con la llegada en la ficha, una lectura a 30 m no da el fuera de rango ni apaga el audio, porque corre la gracia de «fuera» (LH-3), y sin la llegada, sí (LH-4, control); «Ha llegado» del inicio sale con la primera llegada y, tras recargar con ella en la ficha, no vuelve a salir aunque hijo2 la vuelva a dar (LH-5). |
 | `225-el-reloj-cuenta-hasta-cero-y-se-cierra-solo.spec.js` | 4 | El reloj de la aventura (§7.2, §10.5), con el padre y sus hijos en AVENTURA y sin el modo desarrollador: con 3 s, hijo1 cuenta 2, 1 y 0, uno por segundo, y en cero el padre enseña `#modal-tiempo-agotado` y deja los hijos sin pulsar (RC-1); la ventana del reloj, abierta con el menú y el icono de hijo1, enseña el tiempo que queda en `HHH:MM:SS` y sigue la cuenta (RC-2); `TEMPORIZADOR.TOGGLE` y `AVENTURA.TIEMPO_ACTUALIZADO` llevan `{ tiempoRestante, estado, timestamp }`, y el formato lo pone el padre (`_pintarReloj`, RC-3); la ventana se cierra sola a los 4 s de abrirse (RC-4). |
 | `226-solo-el-mapa-se-acerca.spec.js` | 2 | En la pantalla principal solo se acerca el mapa (§34.4): en el padre y en hijo1 a hijo5, un movimiento de dos dedos, un gesto de Safari y un Ctrl+rueda quedan sin su acción por defecto, y uno de un dedo y una rueda sin Ctrl la conservan (ZP-1); en la selección y en el asistente, los tres la conservan (ZP-2). El efecto en la página se comprueba en el dispositivo. |
+| `227-cada-toque-del-reloj-abre-o-cierra.spec.js` | 3 | El reloj de hijo1 con toques de verdad (§24, §7.2): cinco toques seguidos en el icono del reloj dan cinco avisos de abrir o cerrar su ventana, el menú sigue abierto y el gesto del código sale una vez (GR-1); cinco toques espaciados, más de 2 s entre el primero y el quinto, dan los cinco avisos y ningún gesto (GR-2); otro icono del menú, el del listado, lo sigue cerrando (GR-3, control). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8763,7 +8764,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 216 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 217 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9281,7 +9282,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-74dcf8ddffa5';
+const CACHE_VERSION = 'v-c9ff3a66a1d0';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -9605,7 +9606,7 @@ En dev mode, `mostrar(12)`, `mostrar(13)` y `mostrar(14)` redirigen directamente
 
 **Gestos de activación** (en `#icono-temporizador` de hijo1):
 
-- 5 taps en 5 segundos (touch)
+- 5 toques en menos de 2 s entre el primero y el quinto (táctil)
 - `Ctrl+Alt+clic` con el ratón (escritorio)
 
 **Flujo técnico:**
@@ -9693,33 +9694,25 @@ if (document.getElementById(`${prefijoId}-input`)) return;
 
 Sin este guard, un doble-tap o clic muy rápido abriría dos overlays solapados.
 
-#### Protección de colateral clicks en Factor 2
+#### Los toques del gesto también abren y cierran el reloj
 
-El botón `#icono-temporizador` tiene funcionalidad propia (toggle del temporizador). Sin protección, los 5 touchstarts del gesto generarían 5 clicks colaterales alternando el temporizador. El mecanismo de protección usa un listener en fase capture:
+El icono `#icono-temporizador` tiene su función propia: abrir o cerrar la ventana del reloj (§7.2), que se cierra sola a los 4 s. Cada toque del gesto llega también como clic y la abre o la cierra: el gesto no se traga ninguno. Y el icono del reloj, a diferencia de los demás del menú, no lo cierra (`if (icono.accion !== 'toggleTemporizador') ocultarTodos()`), así que los cinco toques caen sobre el icono a la vista:
 
 ```javascript
-let _devTapCount = 0, _gestureInProgress = false;
-
-// Capture-phase: intercepta clicks antes del handler propio del temporizador
-btnTimer.addEventListener('click', e => {
-    if (_gestureInProgress) { e.stopPropagation(); return; }
-}, true);
-
-btnTimer.addEventListener('touchstart', e => {
-    _devTapCount++;
-    if (_devTapCount >= 2) _gestureInProgress = true; // ya es gesto multi-tap
-    clearTimeout(_devTapTimer);
-    _devTapTimer = setTimeout(() => { _devTapCount = 0; _gestureInProgress = false; }, 5000);
-    if (_devTapCount >= 5) {
-        e.preventDefault();
-        _devTapCount = 0; _gestureInProgress = false;
-        clearTimeout(_devTapTimer);
+const GESTO_TOQUES = 5;
+const GESTO_VENTANA_MS = 2000;
+let _toquesDelGesto = [];
+btnTimer.addEventListener('touchstart', () => {
+    const ahora = Date.now();
+    _toquesDelGesto = [..._toquesDelGesto.filter((t) => ahora - t < GESTO_VENTANA_MS), ahora];
+    if (_toquesDelGesto.length >= GESTO_TOQUES) {
+        _toquesDelGesto = [];
         _enviarDevGesto(); // → CONTROL.DEV_CINCO_TOQUES → padre
     }
-}, { passive: false }); // passive:false necesario para e.preventDefault()
+}, { passive: true });
 ```
 
-A partir del segundo tap, `_gestureInProgress = true` hace que el listener capture intercepte todos los clicks colaterales antes de que lleguen al handler del temporizador.
+Cinco toques en menos de 2 s entre el primero y el quinto son difíciles de hacer sin querer: quien abre y cierra el reloj a su ritmo no llega. Cubierto por `tests/e2e/227-cada-toque-del-reloj-abre-o-cierra.spec.js`.
 
 #### Seguridad del sistema
 
@@ -11720,7 +11713,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `AVENTURA.TIEMPO_ACTUALIZADO` | Hijo 1 (cada segundo mientras el temporizador corre) | `_hdl_AVENTURA_TIEMPO_ACTUALIZADO`: guarda el valor en `estado.tiempoRestante` (siempre, esté o no visible la ventana) y, si `#ventana-temporizador-padre` está desplegada, escribe el display `#tiempo-display-padre` y le pone la clase de color que corresponda | (ninguna) | — | Mantener el contador visible en el padre sincronizado con hijo1 |
 | `AVENTURA.TIEMPO_AGOTADO` | Hijo 1 (contador a 0) | `_hdl_AVENTURA_TIEMPO_AGOTADO`: lanza el flujo de fin de aventura por tiempo (modal + despedida) | (ninguna directa) | — | Gestionar el caso de límite de tiempo alcanzado |
 | `AVENTURA.ESTADISTICAS_TIEMPO` | Hijo 1 (al finalizar) | `_hdl_AVENTURA_ESTADISTICAS_TIEMPO`: registra los tiempos en el log y, solo en modo AVENTURA, llama a `mostrarModalFinalizacion()`. No persiste ninguna estadística | (ninguna) | — | Abrir el modal de fin de aventura una vez parado el temporizador |
-| `TEMPORIZADOR.TOGGLE` | Hijo 1 (click en `#icono-temporizador` sin gesto multi-tap) | `_hdl_TEMPORIZADOR_TOGGLE`: crea (si no existe) y alterna la ventana `#ventana-temporizador-padre`; al mostrarla la pinta con `_pintarReloj` (el `tiempoRestante` en `HHH:MM:SS` y el color que traiga el mensaje; en CASA, `000:00:00` en verde) y la cierra sola a los 4 s; la oculta con `_cerrarVentanaTemporizador()`, el mismo cierre que usa el botón atrás (la ventana no lleva ✕) | (ninguna) | — | El padre dibuja la ventana del temporizador; hijo1 solo avisa del click |
+| `TEMPORIZADOR.TOGGLE` | Hijo 1 (cada toque en `#icono-temporizador`) | `_hdl_TEMPORIZADOR_TOGGLE`: crea (si no existe) y alterna la ventana `#ventana-temporizador-padre`; al mostrarla la pinta con `_pintarReloj` (el `tiempoRestante` en `HHH:MM:SS` y el color que traiga el mensaje; en CASA, `000:00:00` en verde) y la cierra sola a los 4 s; la oculta con `_cerrarVentanaTemporizador()`, el mismo cierre que usa el botón atrás (la ventana no lleva ✕) | (ninguna) | — | El padre dibuja la ventana del temporizador; hijo1 solo avisa del click |
 | `PARADAS.LISTADO_TOGGLE` | Hijo 1 (click en `#icono-listado-paradas`) | `_hdl_PARADAS_LISTADO_TOGGLE`: crea/alterna `#ventana-listado-paradas-padre`; al mostrarla, construye las filas (paradas + puentes) cruzando `coordenadas-aventuras.js` con `estado.paradasCompletadas` | (ninguna) | — | El progreso de la aventura solo vive en el padre (`estado.paradasCompletadas`); hijo1 no necesita conocer el contenido, solo dispara el toggle |
 | `UI.ACCION_USUARIO` | Hijo 2 (botones de imagen y de vídeo, solo con `{ accion }`) o Hijo 1 (pausa del audio antes de abrir un enlace externo) | `_hdl_UI_ACCION_USUARIO`, según `datos.accion`: `'mostrar-imagen'` → abre el overlay de imagen con las imágenes, el nombre y el texto del elemento actual (`estado.elementoActual`: imágenes y nombre de su entrada de coordenadas, `_entradaDeCoordenadas`; el texto, por su `texto_id`); `'reproducir-video'` → abre el reproductor con el vídeo de ese elemento; `'audio_control'` → reenvía a hijo3 el mismo `UI.ACCION_USUARIO` (`comando`, `contexto`, `reenviadoDe`), porque un hijo no escribe a otro hijo; cualquier otra → `debug` | `UI.ACCION_USUARIO` → Hijo 3 (solo `audio_control`) | Hijo 3 (condicional) | El padre gestiona todos los overlays y es quien reenvía entre hijos |
 | `UI.CLOSE_MENUS` | Hijo 1 → Padre | `_hdl_UI_CLOSE_MENUS_PADRE`: cierra los tres desplegables del padre (`_cerrarDesplegablesDelPadre()`) | (ninguna) | — | Evitar solapamiento visual cuando hijo1 abre su panel de opciones |
@@ -12685,7 +12678,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-74dcf8ddffa5';
+const CACHE_VERSION = 'v-c9ff3a66a1d0';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

@@ -613,7 +613,9 @@
                                 event.stopPropagation();
                             }
 
-                            ocultarTodos();
+                            // El reloj no cierra el menú: cada toque abre o cierra su ventana, y cinco seguidos son el gesto de
+                            // más abajo. Los demás iconos lo cierran.
+                            if (icono.accion !== 'toggleTemporizador') ocultarTodos();
 
                             if (icono.url) {
                                 logger.info(`${clickPrefix} Abriendo URL: ${icono.url}`);
@@ -681,7 +683,8 @@
 
             logger.info(`${logPrefix} Lógica del menú inicializada correctamente`);
 
-            // Gesto dev en botón timer: 5 toques (móvil) o Ctrl+Alt+clic (desktop)
+            // Gesto dev en botón timer: 5 toques en menos de 2 s en total (móvil) o Ctrl+Alt+clic (desktop). Cada toque
+            // llega también como clic y abre o cierra la ventana del reloj: el gesto no se traga ninguno.
             const btnTimer = document.getElementById('icono-temporizador');
             if (btnTimer) {
                 const _enviarDevGesto = () => {
@@ -691,24 +694,17 @@
                         datos: { timestamp: Date.now() }
                     }).catch(e => logger.debug('[DEV] Error enviando DEV_CINCO_TOQUES:', e?.message));
                 };
-                let _devTapCount = 0;
-                let _devTapTimer = null;
-                let _gestureInProgress = false;
-                btnTimer.addEventListener('click', e => {
-                    if (_gestureInProgress) { e.stopPropagation(); return; }
-                }, true);
-                btnTimer.addEventListener('touchstart', e => {
-                    _devTapCount++;
-                    if (_devTapCount >= 2) _gestureInProgress = true;
-                    clearTimeout(_devTapTimer);
-                    _devTapTimer = setTimeout(() => { _devTapCount = 0; _gestureInProgress = false; }, 5000);
-                    if (_devTapCount >= 5) {
-                        e.preventDefault();
-                        _devTapCount = 0; _gestureInProgress = false;
-                        clearTimeout(_devTapTimer);
+                const GESTO_TOQUES = 5;
+                const GESTO_VENTANA_MS = 2000;
+                let _toquesDelGesto = [];
+                btnTimer.addEventListener('touchstart', () => {
+                    const ahora = Date.now();
+                    _toquesDelGesto = [..._toquesDelGesto.filter((t) => ahora - t < GESTO_VENTANA_MS), ahora];
+                    if (_toquesDelGesto.length >= GESTO_TOQUES) {
+                        _toquesDelGesto = [];
                         _enviarDevGesto();
                     }
-                }, { passive: false });
+                }, { passive: true });
                 btnTimer.addEventListener('mousedown', e => {
                     if (e.ctrlKey && e.altKey && e.button === 0) { e.preventDefault(); _enviarDevGesto(); }
                 });
