@@ -83,21 +83,22 @@ test.describe('CT — Cartel al completar un tramo seguido de parada', () => {
   });
 
   test('CT-3. mostrarCartelLlegadaParada sigue viva para la llegada al inicio', async ({ page }) => {
-    // Su unico llamador legitimo esta en funciones-mapa.js, para el punto de inicio de la
-    // aventura: ahi "ha llegado" SI es literal. Borrarla habria dejado ese aviso mudo. La llama
-    // _mostrarCartelLlegadaInicioUnaVez(), solo para el inicio, y a esta la llegada confirmada.
+    // Su unico llamador legitimo es el aviso de llegada del padre (_hdl_NAVEGACION_LLEGADA_DETECTADA), para el punto de
+    // inicio de la aventura: ahi "ha llegado" SI es literal. Borrarla habria dejado ese aviso mudo. Sale cuando la llegada
+    // del inicio entra en su ficha; por el camino real lo miden los specs 32 y 224.
     const r = await page.evaluate(async () => {
-      const txt = await (await fetch('./js/funciones-mapa.js')).text();
+      const txt = await (await fetch('./codigo-padre.html')).text();
+      const desde = txt.indexOf('async function _hdl_NAVEGACION_LLEGADA_DETECTADA(');
+      const hasta = txt.indexOf('function _regCtrl_NavegacionMovimiento', desde);
+      const cuerpo = desde >= 0 && hasta > desde ? txt.slice(desde, hasta) : '';
       return {
-        tieneLlamador: /function _mostrarCartelLlegadaInicioUnaVez\([\s\S]{0,600}globalThis\.mostrarCartelLlegadaParada\(punto\.nombre\)/.test(txt),
-        soloParaInicio: /function _mostrarCartelLlegadaInicioUnaVez\([^)]*\) \{\s*if \(punto\.tipo !== 'inicio'/.test(txt),
-        conLaLlegadaConfirmada: /if \(llegadaDetectada && _confirmadaPorVentana\) \{\s*if \(estadoMapa\.modo === MODOS\.AVENTURA\) _mostrarCartelLlegadaInicioUnaVez\(/.test(txt),
+        tieneLlamador: /globalThis\.mostrarCartelLlegadaParada\(nombre\)/.test(cuerpo),
+        soloParaInicio: /fila\?\.tipo === 'inicio' && !_llegadaEn\(fila\)/.test(cuerpo),
         expuesta: typeof globalThis.mostrarCartelLlegadaParada === 'function',
       };
     });
-    expect(r.tieneLlamador, 'sigue teniendo su llamador real').toBe(true);
-    expect(r.soloParaInicio, 'y ese llamador es el del punto de inicio').toBe(true);
-    expect(r.conLaLlegadaConfirmada, 'y lo llama la llegada confirmada').toBe(true);
+    expect(r.tieneLlamador, 'sigue teniendo su llamador real: el aviso de llegada del padre').toBe(true);
+    expect(r.soloParaInicio, 'y solo para el inicio, con la primera llegada que entra en su ficha').toBe(true);
     expect(r.expuesta, 'la funcion sigue publicada en globalThis').toBe(true);
   });
 });

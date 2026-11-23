@@ -2,8 +2,8 @@
  * 15-arribo-y-progresion.spec.js
  *
  * Prueba de humo end-to-end para el pipeline llegada→pending→progresión descrito en
- * docs/GUIA-COMPLETA.md: NAVEGACION.LLEGADA_DETECTADA (de hijo2 o de funciones-mapa.js,
- * confirmada por 2 lecturas GPS seguidas dentro de radio — ver 13-gps-tramo-fix.spec.js)
+ * docs/GUIA-COMPLETA.md: NAVEGACION.LLEGADA_DETECTADA (de hijo2, confirmada por 2 de las 4
+ * últimas lecturas GPS dentro del radio — ver 21-llegada-ruido-gps.spec.js)
  * marca `pending.llegada = true` en el padre; AUDIO.FIN_REPRODUCCION marca `pending.audio
  * = true`. Con ambos resueltos, intentarCompletarElemento() llama a
  * marcarParadaCompletada(), que deja el elemento listo para avanzar y espera la confirmación explícita
@@ -130,7 +130,7 @@ test.describe('AP — Llegada confirmada → pending → progresión (CAMBIO_PAR
     const prep = await prepararEscenario(page);
     expect(!prep.tieneEstado || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
-    // 1) Llegada confirmada (mismo mensaje real que envía hijo2 o funciones-mapa.js).
+    // 1) Llegada confirmada (mismo mensaje real que envía hijo2).
     await enviarMensajeSintetico(page, 'NAVEGACION.LLEGADA_DETECTADA', {
       idPunto: TRAMO_ID, tipoParada: 'tramo', distancia: 3, timestamp: Date.now(),
     });

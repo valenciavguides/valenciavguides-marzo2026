@@ -341,7 +341,7 @@ const estadoComponente = {
     lecturaFiable: null, // Si la última lectura del mapa es fiable (`fiable` de ACTUALIZAR_ESTADO); null hasta la primera
     _ventanaLlegada: { id: null, lecturas: [] }, // Las últimas lecturas dentro o fuera del radio de llegada, del elemento `id` (ver _confirmarPorVentana)
     _ventanaRango: { id: null, lecturas: [] }, // Lo mismo para volver dentro de rango: pide la misma confirmación que la llegada (K-185)
-    _llegadaConfirmadaEn: null, // id de la parada cuya llegada ya se confirmó: solo desde ahí alejarse tiene la gracia de su franja (K-185)
+    _llegadaDeLaFicha: false, // si la ficha del elemento actual (la del padre) tiene la llegada: solo entonces alejarse de una parada tiene la gracia de su franja. La traen el cambio de parada y, cuando entra en la ficha, ACTUALIZAR_ESTADO
     hijoListoEnviado: false  // Flag para evitar envío duplicado de HIJO_LISTO
 };
 
@@ -673,10 +673,11 @@ function verificarDistanciaYActualizarBotones() {
     // La restricción (vídeo/avanzar/audio/reto) espera la gracia de la franja —
     // 0 en lejos/perdido, así que ahí sigue siendo instantánea como antes. En una parada
     // (y en el inicio), la gracia es para quien ya llegó y se aleja un rato, p. ej. a una
-    // tienda a 20 m: antes de la llegada confirmada no hay gracia, y el audio no se
-    // enciende hasta llegar (K-185). En un tramo se va andando hacia la llegada, y la
+    // tienda a 20 m: antes de la llegada no hay gracia, y el audio no se enciende hasta
+    // llegar. La llegada que cuenta es la de la ficha del padre, que se guarda y vuelve con
+    // una recarga (_llegadaDeLaFicha). En un tramo se va andando hacia la llegada, y la
     // gracia, que es para desvíos como unas obras, corre durante el camino.
-    const esperaLaLlegada = !esTramo && estadoComponente._llegadaConfirmadaEn !== idPuntoActual;
+    const esperaLaLlegada = !esTramo && !estadoComponente._llegadaDeLaFicha;
     const gracia = esperaLaLlegada ? 0 : CONFIG.GPS.GRACIA_MS[franja];
     const tiempoFuera = ahora - estadoComponente.timestampSalioDeRango;
     if (tiempoFuera >= gracia) {
@@ -956,7 +957,6 @@ async function _detectarLlegadaParada(distanciaAlDestino, idPunto, logPrefix) {
     const dentroDeRadio = distanciaAlDestino <= CONFIG.GPS.RADIO_LLEGADA_M;
     const confirmada = _confirmarPorVentana(estadoComponente._ventanaLlegada, dentroDeRadio, idPunto);
     if (dentroDeRadio && confirmada) {
-        estadoComponente._llegadaConfirmadaEn = idPunto;
         if (!estadoComponente._llegadaNotificada || estadoComponente._llegadaNotificada !== idPunto) {
             estadoComponente._llegadaNotificada = idPunto;
             logger.info(`${logPrefix} 🎯 Llegada detectada a parada ${idPunto} (${distanciaAlDestino.toFixed(1)}m ≤ ${CONFIG.GPS.RADIO_LLEGADA_M}m)`);
@@ -971,8 +971,8 @@ async function _detectarLlegadaParada(distanciaAlDestino, idPunto, logPrefix) {
     }
 }
 
-// 📡 NAVEGACION.ACTUALIZAR_ESTADO: cada lectura del mapa (js/funciones-mapa.js), con su distancia y si es fiable, y,
-// sin lectura, el reto abierto o resuelto (del padre).
+// 📡 NAVEGACION.ACTUALIZAR_ESTADO: cada lectura del mapa (js/funciones-mapa.js), con su distancia y si es fiable, y, sin
+// lectura, del padre: el reto abierto o resuelto, y la llegada cuando entra en la ficha del elemento.
 registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.ACTUALIZAR_ESTADO, async (mensaje) => {
     const logPrefix = '[hijo2][ACTUALIZAR_ESTADO]';
     try {
@@ -984,6 +984,12 @@ registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.ACTUALIZAR_ESTADO, async (me
         if (idPunto !== undefined && idPunto !== estadoComponente.idPuntoActual) {
             if (datos.lat !== undefined && datos.lng !== undefined) estadoComponente.posicionActualUsuario = { lat: datos.lat, lng: datos.lng };
             logger.debug(`${logPrefix} Lectura de ${idPunto} descartada: el elemento actual es ${estadoComponente.idPuntoActual || 'ninguno'}`);
+            return;
+        }
+        // La llegada de la ficha (del padre) no es una lectura: la mira la gracia de la lectura siguiente.
+        if (typeof datos.llegada === 'boolean') {
+            estadoComponente._llegadaDeLaFicha = datos.llegada;
+            logger.info(`${logPrefix} La ficha de ${idPunto} ${datos.llegada ? 'tiene' : 'no tiene'} la llegada`);
             return;
         }
         _aplicarDatosEstado(datos, logPrefix);
@@ -1342,6 +1348,8 @@ try {
             estadoComponente.tipoParadaActual = tipoRecibido;
             estadoComponente.distanciaAlDestino = null;
             estadoComponente._llegadaNotificada = null;
+            // La llegada de la ficha del elemento, la que mira la gracia: la trae el cambio de parada.
+            estadoComponente._llegadaDeLaFicha = datos.llegada === true;
             // Elemento nuevo: «avanzar» apagado hasta que el padre diga cómo queda (se lo dice al activarlo).
             estadoComponente.avanzarHabilitadoPorPadre = false;
 

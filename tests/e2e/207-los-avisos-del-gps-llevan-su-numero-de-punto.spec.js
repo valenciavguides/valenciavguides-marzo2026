@@ -11,7 +11,7 @@
  *   GN-1  La lectura que el mapa le manda a hijo2 lleva `idPunto` (el elemento contra el que mide), sin `idParada`.
  *   GN-2  Fuera de rango, hijo2 le cuenta al padre la distancia y el fuera de rango con `idPunto`, sin `idParada` ni
  *         `elementoMasCercano`; el padre apunta el fuera de rango (control de que lo lee).
- *   GN-3  La llegada, de los dos sensores (hijo2 y el mapa), lleva `idPunto`, sin `paradaId` ni `parada_id`; el padre la
+ *   GN-3  La llegada, que da hijo2, lleva `idPunto`, sin `paradaId` ni `parada_id`; el padre la
  *         apunta en la ficha del elemento (control de que la lee).
  *   GN-4  Con el audio escuchado, el aviso del botón de retos a hijo4 lleva `{ idPunto, razon }`, sin `paradaId`.
  *   GN-5  Ningún envío de la aplicación (las páginas y js/) lleva el número de un elemento con otro nombre: lo lee con el
@@ -41,7 +41,7 @@ const lectura = (page, p) => page.evaluate((x) => globalThis.funcionesMapa.proce
 const activar = (page, id) => page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), id);
 const sinNombresViejos = (datos) => NOMBRES_VIEJOS.filter((k) => datos && k in datos);
 
-/** Lo que oye cada uno: hijo2 del padre, el padre de hijo2, hijo4 del padre, y la llegada que el mapa despacha en el padre. */
+/** Lo que oye cada uno: hijo2 del padre, el padre de hijo2 e hijo4 del padre. */
 async function ponerOidos(page) {
   await page.evaluate(() => {
     const apuntar = (w, nombre, filtro) => {
@@ -53,19 +53,12 @@ async function ponerOidos(page) {
     apuntar(h2, '__delPadre', (e) => e.source === h2.parent && e.data?.tipo === 'NAVEGACION.ACTUALIZAR_ESTADO');
     apuntar(h4, '__delPadre', (e) => e.source === h4.parent && e.data?.tipo === 'RETO.HABILITAR');
     apuntar(globalThis, '__deHijo2', (e) => e.data?.origen === 'hijo2' && /^NAVEGACION\.(USUARIO_FUERA_RANGO|GPS\.RESTRINGIDO|LLEGADA_DETECTADA)$/.test(e.data?.tipo));
-    const bus = globalThis.mensajeria;
-    const orig = bus.despacharLocal;
-    globalThis.__delMapa = [];
-    bus.despacharLocal = function (m) {
-      if (m?.tipo === 'NAVEGACION.LLEGADA_DETECTADA') globalThis.__delMapa.push({ tipo: m.tipo, datos: m.datos ?? null });
-      return orig.apply(this, arguments);
-    };
   });
 }
 const oido = (page, quien, tipo) => page.evaluate(({ q, t }) => {
   const w = q === 'hijo2' ? document.getElementById('hijo2').contentWindow.__delPadre
     : q === 'hijo4' ? document.getElementById('hijo4').contentWindow.__delPadre
-      : q === 'padre' ? globalThis.__deHijo2 : globalThis.__delMapa;
+      : globalThis.__deHijo2;
   return (w || []).filter((m) => m.tipo === t).map((m) => m.datos);
 }, { q: quien, t: tipo });
 
@@ -116,15 +109,14 @@ test.describe('GN — Los avisos del GPS y del botón de retos llevan `idPunto`'
     await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.usuarioFueraRango?.activo === true), { timeout: 10_000, message: 'el padre lo apunta' }).toBe(true);
   });
 
-  test('GN-3. La llegada de los dos sensores lleva idPunto, y el padre la apunta en la ficha', async ({ page }) => {
+  test('GN-3. La llegada que da hijo2 lleva idPunto, y el padre la apunta en la ficha', async ({ page }) => {
     await expect.poll(async () => {
       await lectura(page, alNorte(5));
-      return (await oido(page, 'padre', 'NAVEGACION.LLEGADA_DETECTADA')).length > 0 && (await oido(page, 'mapa', 'NAVEGACION.LLEGADA_DETECTADA')).length > 0;
-    }, { timeout: 15_000, intervals: [300], message: 'llegan las dos llegadas' }).toBe(true);
-    for (const [quien, d] of [['hijo2', (await oido(page, 'padre', 'NAVEGACION.LLEGADA_DETECTADA')).at(-1)], ['el mapa', (await oido(page, 'mapa', 'NAVEGACION.LLEGADA_DETECTADA')).at(-1)]]) {
-      expect(d.idPunto, `la llegada de ${quien}`).toBe(PARADA.id);
-      expect(sinNombresViejos(d), `la llegada de ${quien}`).toEqual([]);
-    }
+      return (await oido(page, 'padre', 'NAVEGACION.LLEGADA_DETECTADA')).length;
+    }, { timeout: 15_000, intervals: [300], message: 'hijo2 da la llegada' }).toBeGreaterThan(0);
+    const d = (await oido(page, 'padre', 'NAVEGACION.LLEGADA_DETECTADA')).at(-1);
+    expect(d.idPunto, 'la llegada de hijo2').toBe(PARADA.id);
+    expect(sinNombresViejos(d), 'la llegada de hijo2').toEqual([]);
     await expect.poll(() => page.evaluate((c) => globalThis.estadoPadre.pendingCompleciones?.[c]?.llegada === true, PARADA.clave),
       { timeout: 10_000, message: 'el padre apunta la llegada' }).toBe(true);
   });

@@ -7942,8 +7942,8 @@ await _comprobarReanudacionAventura(logPrefix);
         // nunca con el nombre del tramo que acaba de terminar. Reutilizada también para
         // el primer elemento de la aventura (tipo 'inicio', p.ej. Torres de Serranos):
         // ahí no hay ningún elemento anterior cuya compleción dispare un cartel, así que
-        // se llama directamente desde procesarPosicionGPSParaAventura() (funciones-mapa.js)
-        // al confirmarse la primera llegada.
+        // lo saca el aviso de llegada (_hdl_NAVEGACION_LLEGADA_DETECTADA) cuando la llegada
+        // entra en su ficha: una vez por punto.
         async function mostrarCartelLlegadaParada(nombreParada) {
             try {
                 if (!nombreParada) return;
@@ -8920,15 +8920,15 @@ await _comprobarReanudacionAventura(logPrefix);
                 const { ttlMs } = _buildPendingConfig(fila);
                 // Un elemento ya completado no tiene nada pendiente: no se le crea ficha. La
                 // activación ya no se la crea (K-85); se la volvían a crear, mientras esperaba la
-                // pulsación de «avanzar», la llegada del segundo sensor, el audio escuchado otra
+                // pulsación de «avanzar», otra llegada de hijo2, el audio escuchado otra
                 // vez, el reto resuelto otra vez y el botón de saltar (docs/estudio-caminos.md,
                 // K-73; lo fija el spec 123). Solo en AVENTURA, como la activación: en CASA los
                 // elementos se visitan libremente.
                 if (estado.modo?.actual === MODOS.AVENTURA && _elementoCompletado(fila)) return null;
                 const retosIds = obtenerRetosIds(fila);
                 estado.pendingCompleciones[key] = { llegada: false, audio: false, reto: false, retosTotal: retosIds.length, retosCompletadosCount: 0, timestamp: Date.now(), ttlMs };
-                // La ficha es del padre y no se anuncia a los hijos: ninguno la necesita, cada uno recibe lo que le toca por
-                // su propio mensaje. El aviso que se les mandaba no tenía efecto en ninguno (guía §10.15).
+                // La ficha es del padre y no se anuncia entera a los hijos: cada uno recibe lo que le toca por su propio
+                // mensaje (hijo2, la llegada: _decirLlegadaAHijo2 y _notificarCambioParadaHijos; guía §10.15).
             }
             return estado.pendingCompleciones[key];
         }
@@ -8947,6 +8947,7 @@ await _comprobarReanudacionAventura(logPrefix);
         function _anotarEnFicha(fila, hecho) {
             const ficha = ensurePending(fila);
             if (!ficha) return null;
+            const yaHabiaLlegado = ficha.llegada === true;
             if (hecho.llegada === true) ficha.llegada = true;
             if (hecho.audio === true) ficha.audio = true;
             if (hecho.reto === true) {
@@ -8955,7 +8956,22 @@ await _comprobarReanudacionAventura(logPrefix);
             }
             ficha.timestamp = Date.now();
             try { persistProgressState(); } catch (e) { (globalThis.logger || console).warn('[PADRE][PENDING] No se pudo guardar la ficha', e); }
+            if (!yaHabiaLlegado && ficha.llegada) _decirLlegadaAHijo2(fila);
             return ficha;
+        }
+
+        // La llegada la decide hijo2, pero la que vale es la de la ficha: la que se guarda, la que trae una reanudación y la
+        // que da un rescate. Cuando entra en la ficha, el padre se la dice a hijo2 en un ACTUALIZAR_ESTADO sin lectura; al
+        // activar el elemento, va en su cambio de parada (_notificarCambioParadaHijos). La gracia de hijo2, al alejarse de
+        // una parada, mira esta. A hijo2 sin conectar no se le manda: al volver a conectarse en AVENTURA recibe el cambio de
+        // parada de su elemento, con la llegada (_vv_afterHijoListo).
+        function _decirLlegadaAHijo2(fila) {
+            if (!estado.hijosInicializados?.has('hijo2')) return;
+            Promise.resolve(enviarMensaje_S2({
+                tipo: TIPOS_MENSAJE.NAVEGACION.ACTUALIZAR_ESTADO,
+                destino: 'hijo2',
+                datos: { idPunto: globalThis.idPuntoDe(fila), llegada: true, timestamp: Date.now() }
+            })).catch((error) => (globalThis.logger || console).warn('[PADRE][PENDING] La llegada de la ficha no llegó a hijo2:', error));
         }
 
         function _paradaConditionsMet(pending, elemento) {
@@ -10504,6 +10520,15 @@ await _comprobarReanudacionAventura(logPrefix);
             return _elementoCompletado(elemento);
         }
 
+        // «Ha llegado» es, como el audio terminado y los retos hechos, un dato del elemento que vive en su ficha. Un elemento
+        // ya completado no tiene ficha: llegó, o se dio por hecho sin llegar (un rescate).
+        function _llegadaEn(elemento) {
+            if (!elemento) return false;
+            const clave = globalThis.claveDe(elemento);
+            if (estado.pendingCompleciones?.[clave]?.llegada === true) return true;
+            return _elementoCompletado(elemento);
+        }
+
         // ¿La cola de retos es la de este elemento? La cola identifica al elemento: ningún reto está en dos.
         function _colaEsDe(elemento) {
             const retos = obtenerRetosIds(elemento);
@@ -10635,10 +10660,10 @@ await _comprobarReanudacionAventura(logPrefix);
             try { persistProgressState(); } catch (e) { (globalThis.logger || console).warn('[CAMBIO_PARADA] persistProgressState failed', e); }
         }
 
-        // El cambio de parada a cada hijo que lo usa, con el número de punto del elemento (idPunto); a hijo2, también su tipo.
+        // El cambio de parada a cada hijo que lo usa, con el número de punto del elemento (idPunto); a hijo2, también su tipo y si su ficha tiene la llegada.
         // A hijo5, siempre que esté conectado, también cuando el cambio lo pidió él: su marca sigue a lo que aplica el padre,
         // no al toque. Sin conectar no se le manda: al conectarse recibe la parada actual con su lista (_enviarEstadoAHijo5).
-        async function _notificarCambioParadaHijos({ idPunto, tipo, logPrefix }) {
+        async function _notificarCambioParadaHijos({ idPunto, tipo, llegada, logPrefix }) {
             const notificaciones = [];
             if (estado.hijosInicializados?.has('hijo5')) {
                 notificaciones.push(
@@ -10656,8 +10681,8 @@ await _comprobarReanudacionAventura(logPrefix);
                 Promise.resolve(enviarMensaje_S2({
                     tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA,
                     destino: 'hijo2',
-                    // Solo el id y el tipo: lo que enseñan los botones de hijo2 lo resuelve el padre (K-130).
-                    datos: { idPunto, tipo }
+                    // El id, el tipo y la llegada de la ficha, la que mira su gracia; lo que enseñan sus botones lo resuelve el padre.
+                    datos: { idPunto, tipo, llegada }
                 })).catch(error => {
                     (globalThis.logger || console).warn(`${logPrefix} Error notificando a hijo2:`, error);
                     return null;
@@ -10780,7 +10805,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 // (_entradaDeCoordenadas, Script 1): no se le piden a hijo2, que no la guarda (K-130).
                 _precargarImagenParada(globalThis._entradaDeCoordenadas(idPunto), logPrefix);
 
-                await _notificarCambioParadaHijos({ idPunto, tipo: parada.tipo, logPrefix });
+                await _notificarCambioParadaHijos({ idPunto, tipo: parada.tipo, llegada: _llegadaEn(parada), logPrefix });
 
                 // El estado del reto pasa a ser el del elemento actual (si ya lo era, no se toca) y
                 // el botón de retos de hijo3 queda como le toca: lo decide un solo sitio.
@@ -10902,19 +10927,12 @@ await _comprobarReanudacionAventura(logPrefix);
             }
         }
 
-        function _centrarMapaEnLlegada(coordenadas, logPrefix) {
-            (globalThis.logger || console).info(`${logPrefix} Centrando mapa en llegada: [${coordenadas.lat}, ${coordenadas.lng}]`);
-            globalThis.funcionesMapa.setMapView([coordenadas.lat, coordenadas.lng], 17, { animate: true, duration: 0.8 })
-                .then(() => { (globalThis.logger || console).success(`${logPrefix} Mapa centrado en llegada detectada`); })
-                .catch(err => { (globalThis.logger || console).warn(`${logPrefix} Error centrando mapa en llegada:`, err); });
-        }
-
         function _marcarPendingPorLlegada(fila, logPrefix) {
             try {
                 _anotarEnFicha(fila, { llegada: true });
-                // El cartel de "ha llegado" (mostrarCartelLlegadaParada) ya no dispara aquí:
-                // ahora se decide en marcarParadaCompletada(), con el elemento SIGUIENTE ya
-                // resuelto — necesario para saber su nombre y tipo, que este punto no tiene.
+                // El cartel «Ha llegado» no sale aquí: el de cada punto sale en marcarParadaCompletada(), al completarse el
+                // anterior, con el elemento SIGUIENTE ya resuelto (su nombre y su tipo); el del inicio, que no tiene
+                // anterior, en _hdl_NAVEGACION_LLEGADA_DETECTADA.
                 intentarCompletarElemento(fila);
             } catch (err) {
                 (globalThis.logger || console).warn(`${logPrefix} Error marcando pending por llegada:`, err);
@@ -10926,37 +10944,40 @@ await _comprobarReanudacionAventura(logPrefix);
 
             try {
                 // Defensa en profundidad — mismo motivo que en _hdl_NAVEGACION_USUARIO_FUERA_RANGO:
-                // los dos emisores reales (hijo2 y el sensor redundante de funciones-mapa.js) ya
-                // deberían filtrar por modo en origen, pero marcar pending.llegada=true por error
-                // en CASA corrompe progreso real (persiste en localStorage) — vale la pena que el
-                // propio padre, que conoce su modo con certeza, nunca dependa solo de eso.
+                // hijo2, que es quien decide la llegada, ya filtra por modo en origen, pero marcar
+                // pending.llegada=true por error en CASA corrompe progreso real (persiste en
+                // localStorage) — vale la pena que el propio padre, que conoce su modo con certeza,
+                // nunca dependa solo de eso.
                 if (estado.modo?.actual !== MODOS.AVENTURA) {
                     (globalThis.logger || console).debug(`${logPrefix} Ignorado — modo actual es ${estado.modo?.actual}, no AVENTURA`);
                     return;
                 }
 
                 const idPunto = mensaje.datos?.idPunto || null;
-                const { coordenadas, distancia } = mensaje.datos || {};
+                const { distancia } = mensaje.datos || {};
 
-                (globalThis.logger || console).info(`${logPrefix} Llegada detectada por ${mensaje.origen}`, { idPunto, distancia, coordenadas });
+                (globalThis.logger || console).info(`${logPrefix} Llegada detectada por ${mensaje.origen}`, { idPunto, distancia });
 
                 if (!idPunto || _idDelElementoActual() !== idPunto) {
                     (globalThis.logger || console).warn(`${logPrefix} Llegada detectada para ${idPunto} pero elemento actual es ${_idDelElementoActual() || 'ninguno'}`);
                     return;
                 }
 
-                if (coordenadas?.lat && coordenadas?.lng) {
-                    try {
-                        _centrarMapaEnLlegada(coordenadas, logPrefix);
-                    } catch (mapError) {
-                        (globalThis.logger || console).warn(`${logPrefix} Error centrando mapa en llegada:`, mapError);
-                    }
+                // El cartel «Ha llegado» del inicio sale cuando su llegada entra en la ficha: una vez por punto. No lo
+                // vuelven a sacar otra llegada de hijo2 (la da otra vez si el usuario se aleja y vuelve), ir a CASA y
+                // volver, ni una recarga que trae la ficha. Los demás puntos lo tienen al completarse el anterior
+                // (marcarParadaCompletada).
+                const fila = estado.elementoActual;
+                if (fila?.tipo === 'inicio' && !_llegadaEn(fila)) {
+                    const nombre = globalThis._entradaDeCoordenadas(idPunto)?.nombre;
+                    if (nombre) void globalThis.mostrarCartelLlegadaParada(nombre);
+                    else (globalThis.logger || console).warn(`${logPrefix} El inicio ${idPunto} no tiene nombre en la tabla de coordenadas: sin cartel «Ha llegado»`);
                 }
 
                 // Audio ya cargado en CAMBIO_PARADA para paradas y tramos (ambos modos, autoplay: false)
                 // Aquí solo se marca la llegada GPS para la lógica de pending
-                (globalThis.logger || console).info(`${logPrefix} Llegada GPS a ${estado.elementoActual?.tipo} ${idPunto} — marcando pending.llegada`);
-                _marcarPendingPorLlegada(estado.elementoActual, logPrefix);
+                (globalThis.logger || console).info(`${logPrefix} Llegada GPS a ${fila?.tipo} ${idPunto} — marcando pending.llegada`);
+                _marcarPendingPorLlegada(fila, logPrefix);
 
             } catch (error) {
                 (globalThis.logger || console).error(`${logPrefix} Error procesando llegada detectada:`, error);

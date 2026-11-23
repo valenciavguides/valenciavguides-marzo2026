@@ -12,8 +12,10 @@
  * Andando, dos lecturas consecutivas distan 1-2 m: no sumaba nunca. Ningún tramo llegaba a
  * completarse por GPS — reportado en uso real ("nunca he acabado un tramo").
  *
- * Los dos sensores quedaban bloqueados a la vez porque comparten el cálculo: el padre lo
- * aplica con `&& recorridoSuficiente` y hijo2 recibe ese mismo valor en el mensaje.
+ * La llegada la decide hijo2 con ese cálculo: el mapa lo mide y se lo manda en NAVEGACION.ACTUALIZAR_ESTADO
+ * (`recorridoSuficiente`), y hijo2 no da la llegada a un tramo sin él. Por el camino real: el padre con sus hijos en
+ * AVENTURA, el elemento activado por su cambio de parada, y las llegadas contadas en los NAVEGACION.LLEGADA_DETECTADA que
+ * hijo2 le manda al padre.
  *
  * POR QUÉ NO BASTABA CON LOS TESTS QUE YA HABÍA
  *
@@ -31,63 +33,67 @@
 
 const { test, expect } = require('@playwright/test');
 const path = require('path');
-const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./helpers/boot');
+const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, cargarHijosDelPadre } = require('./helpers/boot');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 
 /**
- * Deja la app en AVENTURA con `elementoId` como elemento activo y devuelve un array vivo
- * con los ids que `procesarPosicionGPSParaAventura()` va resolviendo lectura a lectura.
+ * Deja la app en AVENTURA, con sus hijos, y con `elementoId` activado por su cambio de parada; devuelve un array vivo con
+ * los ids que `procesarPosicionGPSParaAventura()` va resolviendo lectura a lectura desde ahí.
  *
- * Ese array es la precondición del test, no un adorno: `estadoMapa.paradaActual` no se puede
- * leer desde fuera (el módulo no lo exporta) y la vía de producción para fijarlo
- * —CAMBIO_PARADA → respuesta de coordenadas de hijo2 → `completarCambioParada()`— no se
- * completa en el arnés, donde hijo2 no está cargado. Si el elemento activo no se fija,
- * `_siguienteIdElementoNavegable()` devuelve el PRIMER elemento navegable de la aventura
- * (Av1-P-0) y el test mide una parada creyendo medir un tramo: las paradas no exigen
- * recorrido, así que pasaría con el bug delante. Es exactamente lo que hacía la primera
- * versión de este fichero.
+ * Ese array es la precondición del test, no un adorno: si el elemento activo no fuera el pedido,
+ * `_siguienteIdElementoNavegable()` mediría otro (Av1-P-0, el primero de la aventura) y el test mediría una parada creyendo
+ * medir un tramo: las paradas no exigen recorrido, así que pasaría con el bug delante.
  */
-async function prepararAventura(page, elementoId, aventura = 'Aventura1') {
+async function prepararAventura(page, context, elementoId, aventura = 'Aventura1') {
+  // Antes del goto: el GPS real se enciende al entrar en AVENTURA. El sensor emulado está en el centro de Valencia: su
+  // lectura llega antes de activar el elemento, y lo que se mide empieza después.
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 39.4699, longitude: -0.3763 });
+  await page.addInitScript({ path: MAPLIBRE_STUB });
+  await injectInitSpy(page);
+  await stubCDNResources(page);
+  await gotoAndWaitForFase1(page);
+  const logs = [];
+  page.on('console', (m) => logs.push(m.text()));
+
+  await page.evaluate(async (av) => {
+    globalThis.aventuraSeleccionada = av;
+    globalThis.idiomaSeleccionado = 'es';
+    if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
+    globalThis.AVENTURA_PARADAS = globalThis.__vv_DATOS_AVENTURAS?.[av]?.['coordenadas-hijo2.html']?.coordenadas || [];
+  }, aventura);
+  await cargarHijosDelPadre(page);
+  await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+  await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
+  await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.modo?.actual), { timeout: 15_000 }).toBe('aventura');
+  // Las llegadas que hijo2 le manda al padre.
+  await page.evaluate(() => {
+    globalThis.__llegadasDeHijo2 = [];
+    globalThis.addEventListener('message', (e) => {
+      if (e.data?.origen === 'hijo2' && e.data?.tipo === 'NAVEGACION.LLEGADA_DETECTADA') globalThis.__llegadasDeHijo2.push(e.data.datos?.idPunto ?? '(sin id)');
+    });
+  });
+  const cambio = await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), elementoId);
+  expect(cambio?.exito, `${elementoId} tiene que activarse: ${JSON.stringify(cambio)}`).toBe(true);
+  // hijo2 dice en su log que ha tomado el elemento, después de tomarlo: desde ahí mide las lecturas contra él.
+  await expect.poll(() => logs.some((l) => l.includes(`[hijo2][CAMBIO_PARADA] parada=${elementoId} `)),
+    { timeout: 10_000, message: `hijo2 toma ${elementoId}` }).toBe(true);
+
   const resueltos = [];
   page.on('console', (m) => {
     const g = m.text().match(/Distancia a ([^:]+):/);
     if (g && !resueltos.includes(g[1])) resueltos.push(g[1]);
   });
-
-  await page.addInitScript({ path: MAPLIBRE_STUB });
-  await injectInitSpy(page);
-  await stubCDNResources(page);
-  await gotoAndWaitForFase1(page);
-
-  await page.evaluate((av) => {
-    globalThis.aventuraSeleccionada = av;
-    globalThis.idiomaSeleccionado = 'es';
-  }, aventura);
-  await page.evaluate(async () => { await globalThis.__cargarDatosAventuraDiferidos(); });
-  await page.waitForFunction(() => globalThis.__vv_DATOS_AVENTURAS != null, null, { timeout: 20000 });
-
-  await page.evaluate(async ({ id, av }) => {
-    const fm = globalThis.funcionesMapa;
-    globalThis.AVENTURA_PARADAS = globalThis.__vv_DATOS_AVENTURAS[av]['coordenadas-hijo2.html'].coordenadas;
-    // estadoMapa.modo es una variable PROPIA del módulo del mapa, distinta de
-    // estadoPadre.modo.actual. La vigilancia de llegada por GPS exige que valga 'aventura';
-    // sin esto el módulo se queda en su valor de arranque ('casa') y descarta la
-    // notificación con "Llegada detectada en modo casa" — el test mediría siempre 0.
-    fm.sincronizarModoMapa('aventura');
-    fm.limpiarPorEstado({ modo: 'aventura', resetCompleto: true });
-    fm.limpiarPorEstado({ modo: 'aventura', paradaActual: id });
-    // El elemento activo es el del padre, su dueño, que el mapa usa para medir (K-74): se le pone también ahí, como tras
-    // un CAMBIO_PARADA real (el mismo atajo del arnés que los specs 13 y 20).
-    const { DATOS_PADRE } = await import('/js/aventuras-ID-padre.js');
-    globalThis.estadoPadre.elementoActual = DATOS_PADRE[av].es.elementosIDpadre.find((e) => (e.parada_id || e.tramo_id) === id) || null;
-  }, { id: elementoId, av: aventura });
-
   return resueltos;
 }
 
+/** Las llegadas a `id` que hijo2 le ha mandado al padre. */
+const llegadas = (page, id) => page.evaluate((i) => (globalThis.__llegadasDeHijo2 || []).filter((x) => x === i).length, id);
+const conLlegada = (page, id, motivo) => expect.poll(() => llegadas(page, id), { timeout: 15_000, message: motivo }).toBeGreaterThan(0);
+
 /**
- * Le da lecturas GPS al elemento activo y devuelve las llegadas notificadas.
+ * Le da lecturas GPS al elemento activo y devuelve cuántas.
  * `modo` decide el recorrido: 'andando' recorre el camino real a 1,4 m/s con lecturas a
  * 1 Hz (pasos de 1-2 m); 'quieto' se planta en el destino sin haberlo recorrido.
  */
@@ -139,17 +145,6 @@ async function recorrer(page, { id, modo, precision, corteMetros = 0 }) {
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
 
-    const notificadas = [];
-    // funciones-mapa despacha la llegada al padre por el bus: se apunta al pasar por despacharLocal.
-    const bus = globalThis.mensajeria;
-    const orig = bus.despacharLocal;
-    bus.despacharLocal = function (m) {
-      if (m?.tipo === 'NAVEGACION.LLEGADA_DETECTADA') {
-        const d = m.datos;
-        notificadas.push(d?.idPunto ?? '(sin id)');
-      }
-      return orig.call(this, m);
-    };
     for (const p0 of posiciones) {
       // Ruido gaussiano (suma de 3 uniformes) dentro del círculo de precisión, como en la calle.
       const rl = (aleatorio() + aleatorio() + aleatorio() - 1.5) * prec / 1.5;
@@ -159,44 +154,43 @@ async function recorrer(page, { id, modo, precision, corteMetros = 0 }) {
         timestamp: Date.now(),
       });
     }
-    bus.despacharLocal = orig;
-    return { notificadas, lecturas: posiciones.length };
+    return { lecturas: posiciones.length };
   }, { id, modo, precision, corteMetros });
 }
 
 test.describe('TA — llegada a un tramo: exige recorrido real, y el recorrido debe contarse', () => {
 
-  test('TA-1. Recorriendo el tramo entero a paso humano, la llegada se notifica', async ({ page }) => {
-    const resueltos = await prepararAventura(page, 'Av1-TR-1');
+  test('TA-1. Recorriendo el tramo entero a paso humano, la llegada se notifica', async ({ page, context }) => {
+    const resueltos = await prepararAventura(page, context, 'Av1-TR-1');
     const r = await recorrer(page, { id: 'Av1-TR-1', modo: 'andando', precision: 5 });
     expect(resueltos, 'precondición: el elemento medido debe ser el tramo, no otro').toEqual(['Av1-TR-1']);
-    expect(
-      r.notificadas.length,
-      `tras recorrer los 142 m del tramo en ${r.lecturas} lecturas de 1-2 m, la llegada debe notificarse`
-    ).toBeGreaterThan(0);
+    await conLlegada(page, 'Av1-TR-1', `tras recorrer los 142 m del tramo en ${r.lecturas} lecturas de 1-2 m, la llegada debe notificarse`);
   });
 
   // Una prueba por precisión, cada una en su propia página: el contador solo se reinicia
   // cuando `procesarPosicionGPSParaAventura()` ve un tramo distinto del anotado, así que
   // repetir el mismo tramo en la misma página encadenaría las tres tandas de lecturas.
   for (const precision of [10, 20, 30]) {
-    test(`TA-2.${precision}. Quieto en el destino con ±${precision} m, NO se notifica`, async ({ page }) => {
-      const resueltos = await prepararAventura(page, 'Av1-TR-1');
+    test(`TA-2.${precision}. Quieto en el destino con ±${precision} m, NO se notifica`, async ({ page, context }) => {
+      const resueltos = await prepararAventura(page, context, 'Av1-TR-1');
       const r = await recorrer(page, { id: 'Av1-TR-1', modo: 'quieto', precision });
       expect(resueltos, 'precondición: el elemento medido debe ser el tramo, no otro').toEqual(['Av1-TR-1']);
+      // VENTANA-OBSERVACION: que una llegada NO llega no admite poll; hijo2 juzga cada lectura al recibirla, y un segundo
+      // cubre las últimas que le quedan por juzgar
+      await page.waitForTimeout(1_000);
       expect(
-        r.notificadas,
+        await llegadas(page, 'Av1-TR-1'),
         `con ±${precision} m y ${r.lecturas} lecturas quieto, un tramo NO puede completarse sin haberlo andado`
-      ).toEqual([]);
+      ).toBe(0);
     });
   }
 
-  test('TA-3. Control: una parada sí se detecta al llegar a ella', async ({ page }) => {
+  test('TA-3. Control: una parada sí se detecta al llegar a ella', async ({ page, context }) => {
     // Las paradas no exigen recorrido: `recorridoSuficiente` es `!esTramoActivo || …`.
-    const resueltos = await prepararAventura(page, 'Av1-P-1');
-    const r = await recorrer(page, { id: 'Av1-P-1', modo: 'andando', precision: 5 });
+    const resueltos = await prepararAventura(page, context, 'Av1-P-1');
+    await recorrer(page, { id: 'Av1-P-1', modo: 'andando', precision: 5 });
     expect(resueltos, 'precondición: el elemento medido debe ser la parada, no otro').toEqual(['Av1-P-1']);
-    expect(r.notificadas.length, 'una parada debe detectarse al llegar a ella').toBeGreaterThan(0);
+    await conLlegada(page, 'Av1-P-1', 'una parada debe detectarse al llegar a ella');
   });
 
   // Un corte de GPS más largo que SALTO_MAXIMO_PLAUSIBLE (150 m) no puede inutilizar el
@@ -205,14 +199,11 @@ test.describe('TA — llegada a un tramo: exige recorrido real, y el recorrido d
   // del proyecto (1917 m, exige 767 m); los 70 tramos de más de 375 m admiten un corte así
   // dentro del 40 % exigido.
   for (const corteMetros of [200, 400]) {
-    test(`TA-4.${corteMetros}. Un corte de GPS de ${corteMetros} m no deja el contador clavado`, async ({ page }) => {
-      const resueltos = await prepararAventura(page, 'Av4-TR-15', 'Aventura4');
-      const r = await recorrer(page, { id: 'Av4-TR-15', modo: 'andando', precision: 5, corteMetros });
+    test(`TA-4.${corteMetros}. Un corte de GPS de ${corteMetros} m no deja el contador clavado`, async ({ page, context }) => {
+      const resueltos = await prepararAventura(page, context, 'Av4-TR-15', 'Aventura4');
+      await recorrer(page, { id: 'Av4-TR-15', modo: 'andando', precision: 5, corteMetros });
       expect(resueltos, 'precondición: el elemento medido debe ser el tramo largo').toEqual(['Av4-TR-15']);
-      expect(
-        r.notificadas.length,
-        `con un hueco de ${corteMetros} m sin señal a mitad del tramo, el resto del recorrido debe seguir contando`
-      ).toBeGreaterThan(0);
+      await conLlegada(page, 'Av4-TR-15', `con un hueco de ${corteMetros} m sin señal a mitad del tramo, el resto del recorrido debe seguir contando`);
     });
   }
 
@@ -223,14 +214,11 @@ test.describe('TA — llegada a un tramo: exige recorrido real, y el recorrido d
   // bloqueados con ±15 m y 24 (el 10 %) con ±30 m. Por eso el umbral se acota por la distancia
   // que el propio tramo exige.
   for (const precision of [15, 30]) {
-    test(`TA-5.${precision}. Un tramo de 12 m (Av1-TR-18) se completa andándolo con ±${precision} m`, async ({ page }) => {
-      const resueltos = await prepararAventura(page, 'Av1-TR-18');
-      const r = await recorrer(page, { id: 'Av1-TR-18', modo: 'andando', precision });
+    test(`TA-5.${precision}. Un tramo de 12 m (Av1-TR-18) se completa andándolo con ±${precision} m`, async ({ page, context }) => {
+      const resueltos = await prepararAventura(page, context, 'Av1-TR-18');
+      await recorrer(page, { id: 'Av1-TR-18', modo: 'andando', precision });
       expect(resueltos, 'precondición: el elemento medido debe ser el tramo corto').toEqual(['Av1-TR-18']);
-      expect(
-        r.notificadas.length,
-        `un tramo de 12 m no puede exigir un paso de ${Math.max(10, precision * 1.5)} m para contar: seria imposible de acabar`
-      ).toBeGreaterThan(0);
+      await conLlegada(page, 'Av1-TR-18', `un tramo de 12 m no puede exigir un paso de ${Math.max(10, precision * 1.5)} m para contar: seria imposible de acabar`);
     });
   }
 });

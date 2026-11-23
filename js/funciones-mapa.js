@@ -82,12 +82,8 @@ function radioLlegada() {
  * que hay elemento.
  */
 function calcularToleranciaGPS(elemento) {
-    // Paradas e inicios: el MISMO radio que usa _detectarLlegadaParada() en hijo2
-    // (CONFIG.GPS.RADIO_LLEGADA_M). Los dos sensores de llegada tienen que medir lo mismo.
-    //
-    // Con dos sensores de llegada y dos radios, manda siempre el más permisivo, y el radio de una parada deja de ser el
-    // decidido sin que nadie toque ningún umbral (medido en uso real: una parada dada por alcanzada a 50 m). Por eso los dos
-    // leen el mismo número.
+    // Paradas e inicios: el radio de llegada (CONFIG.GPS.RADIO_LLEGADA_M), el mismo número con el que hijo2 decide la
+    // llegada a una parada y mide su rango.
     if (elemento.tipo !== 'tramo') {
         logger.debug(`📏 Tolerancia GPS para parada "${elemento.id}": ${radioLlegada()}m`);
         return CONFIG.GPS.RADIO_LLEGADA_M;
@@ -120,68 +116,12 @@ function calcularToleranciaGPS(elemento) {
     // en la franja de 25-30m que en su momento se demostró insuficiente frente al ruido de
     // GPS urbano, y la ventana deslizante de confirmación — añadida después de fijar el
     // suelo original — ya absorbe ese mismo ruido por otra vía). Sin suelo, un tramo con
-    // waypoints muy juntos podía bajar de 25-30m directamente. Este valor lo usan a la vez
-    // la visibilidad del trazado, la detección de llegada y el aviso de "fuera de rango".
+    // waypoints muy juntos podía bajar de 25-30m directamente. Este valor es el rango de un
+    // tramo para hijo2: sus botones y su aviso de "fuera de rango".
     const tolerancia = Math.max(CONFIG.GPS.TOLERANCIA_TRAMO_MINIMA_M, Math.ceil(distanciaMaxima + CONFIG.GPS.TOLERANCIA_TRAMO_MARGEN_M));
     logger.debug(`📏 Tolerancia GPS para tramo "${elemento.id}": ${tolerancia}m (max waypoint: ${Math.ceil(distanciaMaxima)}m + 20m buffer, suelo 35m)`);
 
     return tolerancia;
-}
-
-/**
- * Verifica si el usuario ha llegado al destino (parada o tramo)
- * Usa tolerancia dinámica según el tipo de elemento
- * @param {Object} posicionUsuario - Posición del usuario {lat, lng}
- * @param {Object} elementoActual - Elemento de destino (parada o tramo)
- * @returns {boolean} true si el usuario está dentro de la tolerancia
- */
-function verificarLlegadaADestino(posicionUsuario, elementoActual) {
-    if (!posicionUsuario || !elementoActual) {
-        logger.warn('⚠️ verificarLlegadaADestino: posicionUsuario o elementoActual no proporcionados');
-        return false;
-    }
-
-    // Llegada = el destino cae dentro del círculo de 15 m, en paradas Y en tramos.
-    // NO se usa calcularToleranciaGPS() aquí: su valor dinámico (≥35 m en tramos) está
-    // dimensionado contra el ruido del GPS para los botones y el aviso de fuera de rango,
-    // no para declarar una llegada. Ver radioLlegada().
-    const tolerancia = radioLlegada();
-
-    // Determinar coordenadas del destino.
-    // 'parada' e 'inicio' (la parada 0 de cada aventura, ver coordenadas-aventuras.js)
-    // comparten forma de datos: coordenadas directas en .coordenadas/.lat/.lng.
-    // Tratarlos igual aquí — antes solo se reconocía 'parada', así que la parada 0
-    // de las 7 aventuras nunca podía detectar su propia llegada por este camino.
-    let coordenadasDestino;
-    if (elementoActual.tipo === 'parada' || elementoActual.tipo === 'inicio') {
-        const c = _getLatLng(elementoActual.ubicacion || elementoActual);
-        coordenadasDestino = c || { lat: elementoActual.lat, lng: elementoActual.lng };
-    } else if (elementoActual.fin) {
-        // Para tramos, el destino real es .fin — nunca el último waypoint, que puede
-        // quedarse corto o largo del punto de llegada real definido en los datos.
-        const c = _getLatLng(elementoActual.fin);
-        coordenadasDestino = c || { lat: elementoActual.fin.lat, lng: elementoActual.fin.lng };
-    } else {
-        logger.error('❌ verificarLlegadaADestino: elemento sin coordenadas válidas', elementoActual);
-        return false;
-    }
-
-    const distancia = calcularDistancia(
-        posicionUsuario.lat,
-        posicionUsuario.lng,
-        coordenadasDestino.lat,
-        coordenadasDestino.lng
-    );
-
-    const llegada = distancia <= tolerancia;
-
-    if (llegada) {
-        logger.info(`🎯 Llegada detectada a "${elementoActual.id}" (${elementoActual.tipo}): ${Math.ceil(distancia)}m ≤ ${tolerancia}m`);
-    } else {
-        logger.debug(`🚶 Usuario a ${Math.ceil(distancia)}m de "${elementoActual.id}" (tolerancia: ${tolerancia}m)`);
-    }
-
-    return llegada;
 }
 
 /**
@@ -234,9 +174,8 @@ function _resetDistanciaRecorridaSiNuevoTramo(tramoId) {
  * GPS y llegaba a dar el tramo por recorrido sin moverse. El test TA-2 falla contra la
  * versión anterior por ese segundo motivo.
  *
- * Los dos sensores quedaban bloqueados a la vez, porque comparten este cálculo: el del
- * padre lo aplica con `&& recorridoSuficiente`, y hijo2 recibe ese mismo valor en
- * NAVEGACION.ACTUALIZAR_ESTADO y lo vuelve a aplicar. La redundancia era aparente.
+ * La llegada a un tramo la decide hijo2 con este cálculo: lo recibe en
+ * NAVEGACION.ACTUALIZAR_ESTADO (`recorridoSuficiente`), y sin él no hay llegada.
  *
  * QUÉ CAMBIA
  *
@@ -367,7 +306,6 @@ const estadoMapa = {
     ultimaUbicacion: null, // { lat, lng } - última ubicación GPS recibida
     gpsVisualActivo: false, // Si la línea de la ruta y los marcadores del tramo están a la vista (lo ponen _ocultarNavegacion y revelarNavegacion); en producción no lo lee nadie: lo mira el spec 20, en estado.gps.visualActivo
     proximidadReal: false, // Distancia real ≤50m al destino activo, independiente de gpsVisualActivo (ver sincronizarEstadoGPSConPadre)
-    _cartelLlegadaInicioMostradoEn: null, // id del punto de inicio cuyo «Ha llegado» ya salió: una vez por parada, y un cambio de modo no lo borra (K-183)
     _elementoVisitadoDeCerca: null, // id del elemento en el que el usuario ya estuvo a 50 m o menos en AVENTURA: sin eso, «Ha vuelto» no tiene a qué volver (K-184)
     paradaActual: null,
     tramoActual: null,
@@ -396,17 +334,7 @@ const estadoMapa = {
     // cambio de parada que la ve cambiar a medias se para.
     zoomEnCurso: false,
     animacionCamara: null,
-    generacionCamara: 0,
-    // id del elemento para el que ya se envió LLEGADA_DETECTADA — evita reenviar el
-    // mismo aviso en cada lectura GPS mientras el usuario permanece parado en el sitio
-    // (misma idea que estadoComponente._llegadaNotificada en coordenadas-hijo2.html)
-    _llegadaNotificada: null,
-    // Ventana deslizante de lecturas GPS dentro/fuera de radio para el mismo elemento —
-    // la llegada solo se notifica con 2 de las últimas 4 dentro de radio, para tolerar
-    // el ruido real de GPS urbano sin confirmar con una única lectura suelta (ver
-    // procesarPosicionGPSParaAventura)
-    _llegadaCandidataId: null,
-    _llegadaVentana: []
+    generacionCamara: 0
 };
 
 // =====================================================
@@ -2121,9 +2049,8 @@ async function completarCambioParada() {
 
             // El cartel de llegada al inicio de la aventura (única excepción sin un elemento
             // anterior cuya compleción dispare el cartel — marcarParadaCompletada() lo hace para
-            // todos los demás) ya NO dispara aquí de forma instantánea — se movió a
-            // procesarPosicionGPSParaAventura(), gateado por llegadaDetectada real (GPS
-            // confirmado), igual que el resto de "ha llegado" de la app. Ver ronda 2026-08-17.
+            // todos los demás) no sale aquí, al activarse el elemento: sale con la llegada, cuando
+            // entra en su ficha (_hdl_NAVEGACION_LLEGADA_DETECTADA, en el padre).
         } else {
             logger.warn(`${logPrefix} ⚠️ NO SE HIZO ZOOM - coordenadas inválidas:`, {
                 lat: coordenadas?.lat,
@@ -2565,30 +2492,6 @@ function _siguienteIdElementoNavegable(paradaActualId) {
 }
 
 /**
- * El cartel «Ha llegado» del punto de inicio de la aventura, una sola vez por parada.
- *
- * El inicio es el único punto sin un elemento anterior cuya compleción dispare un cartel
- * (marcarParadaCompletada() lo hace para todos los demás). Lo llama
- * procesarPosicionGPSParaAventura() en AVENTURA y solo con la llegada confirmada (dos de las
- * cuatro últimas lecturas dentro del radio), el mismo criterio que el aviso de llegada: con una
- * sola lectura, el ruido del GPS lo sacaba a 30 m (docs/estudio-caminos.md, K-182). Se apunta
- * el id del punto, no un sí o un no: ni otra lectura dentro del radio ni un ir a CASA y volver
- * lo vuelven a sacar (K-183). En CASA no se llama: ahí el usuario puede estar "viendo"
- * cualquier parada con hijo5 sin haber llegado a ella.
- * @param {Object} punto - El elemento activo (siguienteParada)
- * @param {string} logPrefix
- */
-function _mostrarCartelLlegadaInicioUnaVez(punto, logPrefix) {
-    if (punto.tipo !== 'inicio' || !punto.nombre || estadoMapa._cartelLlegadaInicioMostradoEn === punto.id) return;
-    estadoMapa._cartelLlegadaInicioMostradoEn = punto.id;
-    if (typeof globalThis.mostrarCartelLlegadaParada === 'function') {
-        globalThis.mostrarCartelLlegadaParada(punto.nombre);
-    } else {
-        logger.warn(`${logPrefix} mostrarCartelLlegadaParada no disponible — aviso de llegada al inicio perdido`);
-    }
-}
-
-/**
  * El id del elemento actual, el del padre (`_idDelElementoActual`, Script 2), que es su único dueño. Sin él (el padre no
  * ha publicado su Script 2), se mide contra la copia del mapa, y se dice: ese camino solo existe para no medir contra
  * el primer elemento de la ruta.
@@ -2636,8 +2539,7 @@ async function procesarPosicionGPSParaAventura(posicion) {
         // descarta (en calles estrechas del centro histórico la precisión se degrada
         // constantemente, y descartarla congelaría el aviso a hijo2 y la flecha). Lo que no
         // hace una lectura de precisión peor que CONFIG.GPS.PRECISION_MINIMA es sacar
-        // conclusiones de distancia (`lecturaFiable`, más abajo), y la llegada pide además dos
-        // de las cuatro últimas lecturas dentro del radio, no una sola.
+        // conclusiones de distancia (`lecturaFiable`, más abajo).
 
         // Obtener paradas del array global (asumiendo que está disponible)
         if (globalThis.AVENTURA_PARADAS === undefined) {
@@ -2668,9 +2570,8 @@ async function procesarPosicionGPSParaAventura(posicion) {
         }
 
         // Calcular distancia a siguiente parada — SIEMPRE contra el destino real (.fin en
-        // tramos), nunca contra el camino: es la que decide llegada (aquí más abajo y en
-        // hijo2), que exige estar cerca del final de verdad, no solo en algún punto del
-        // trayecto.
+        // tramos), nunca contra el camino: con ella decide hijo2 la llegada, que exige estar
+        // cerca del final de verdad, no solo en algún punto del trayecto.
         const distancia = calcularDistancia(latitude, longitude,
             coordsSiguiente.lat, coordsSiguiente.lng);
 
@@ -2702,9 +2603,7 @@ async function procesarPosicionGPSParaAventura(posicion) {
 
         logger.debug(`${logPrefix} Distancia a ${siguienteParada.id}: ${Math.ceil(distancia)}m (camino: ${Math.ceil(distanciaAlCamino)}m, tolerancia: ${toleranciaGPS}m)`);
 
-        // Id del elemento activo — se calcula aquí (antes solo se calculaba más abajo, junto a
-        // la detección de llegada) porque el bloque de visibilidad del trazado, justo debajo,
-        // también lo necesita para indexar su propio contador de confirmación por 2 lecturas.
+        // Id del elemento activo: lo usan el recorrido del tramo y el «Ha vuelto» de más abajo.
         const derivedParadaId = siguienteParada.id; // la tabla del mapa solo tiene `id`
 
         // ✅ CRÍTICO: Actualizar marcador visual del usuario en el mapa (flecha azul en
@@ -2739,7 +2638,7 @@ async function procesarPosicionGPSParaAventura(posicion) {
         // limpieza de la propia polyline manual más abajo.
 
         // Distancia recorrida real del tramo activo — segundo requisito para confirmar
-        // llegada (además de distancia al destino, ver más abajo). Se calcula en cada
+        // llegada, que decide hijo2 (además de la distancia al destino). Se calcula en cada
         // lectura GPS, sea cual sea el modo (igual que el resto de esta función) — se
         // reinicia solo cuando el tramo activo cambia de verdad, nunca por
         // limpiarPorEstado(), que pone tramoActual a null en cada cambio de modo sin que eso
@@ -2768,7 +2667,7 @@ async function procesarPosicionGPSParaAventura(posicion) {
         // Una lectura con el círculo de error mayor que CONFIG.GPS.PRECISION_MINIMA (50 m) no
         // sirve para ninguna conclusión de distancia: la posición real puede estar en cualquier
         // punto de ese círculo. Si una lectura es fiable lo decide este sitio, y ningún otro: con una que no
-        // lo es no se confirma una llegada, no se apunta una visita ni se quita la línea verde, y no cambia la
+        // lo es no se apunta una visita ni se quita la línea verde, y no cambia la
         // proximidad. Sí mueve la flecha (arriba); viaja a hijo2 con `fiable: false`, y hijo2 no saca de ella
         // ninguna conclusión de distancia; y el aviso de señal no fiable lo enseña el padre (precisionDeLaLectura,
         // guía §31.4).
@@ -2803,8 +2702,8 @@ async function procesarPosicionGPSParaAventura(posicion) {
                         //     fuera de rango. Grande a propósito, para absorber el ruido.
                         //   radioLlegada  — 15 m siempre. SOLO para declarar la llegada.
                         //     Es el círculo naranja que el usuario ve. Ver radioLlegada().
-                        // Mandarlos juntos es lo que permite que hijo2 —el otro sensor de
-                        // llegada— mida lo mismo que este sin heredar el radio del ruido.
+                        // Con los dos, hijo2 decide la llegada a un tramo con el radio del
+                        // círculo, no con el del ruido.
                         toleranciaGPS: toleranciaGPS,
                         radioLlegada: radioLlegada(),
                         lat: latitude,
@@ -2820,13 +2719,6 @@ async function procesarPosicionGPSParaAventura(posicion) {
                 logger.warn(`${logPrefix} Error al enviar actualización de distancia a hijo2:`, error_);
             }
         }
-
-        // Verificar llegada usando tolerancia dinámica — en tramos, exige además haber
-        // recorrido terreno real (recorridoSuficiente), no solo estar cerca del destino.
-        const llegadaDetectada = verificarLlegadaADestino(
-            { lat: latitude, lng: longitude },
-            siguienteParada
-        ) && recorridoSuficiente;
 
         // 🗺️ Limpieza de la polyline manual de navegación (verde, botón de ubicación) al
         // llegar de verdad o al volver al camino — NO se dibuja nunca sola aquí: la única
@@ -2895,79 +2787,6 @@ async function procesarPosicionGPSParaAventura(posicion) {
             }
         }
 
-        // Si está dentro de tolerancia, notificar la llegada — SOLO en modo AVENTURA.
-        // En CASA el usuario elige libremente tramo/parada; el GPS nunca fuerza el avance.
-        //
-        // IMPORTANTE: esto ya NO envía CAMBIO_PARADA directamente. Antes lo hacía, y eso
-        // saltaba por completo el sistema de "pending" (audio + llegada [+ retos]) que
-        // hijo2 alimenta con su propia detección (_detectarLlegadaTramo/_detectarLlegadaParada
-        // → LLEGADA_DETECTADA → _marcarPendingPorLlegada → intentarCompletarElemento). Dos
-        // caminos de avance independientes, sin coordinación entre ellos, permitían avanzar
-        // de parada sin haber completado audio/retos. Ahora este camino manda la misma señal
-        // que hijo2 (LLEGADA_DETECTADA) y deja que sea el único sistema de finalización el
-        // que decida cuándo avanzar de verdad — es redundante con la detección de hijo2 (dos
-        // sensores para el mismo hecho), pero nunca la sustituye ni la salta.
-        // (derivedParadaId ya se calculó más arriba, antes del bloque de visibilidad del trazado)
-
-        // Confirmación por ventana deslizante (2 de las últimas 4 lecturas dentro de
-        // radio, no necesariamente seguidas): aun con buena precisión declarada, una
-        // única lectura ruidosa podría caer dentro del radio por casualidad aunque el
-        // usuario siga lejos de verdad — de ahí que una sola lectura nunca baste. Pero
-        // exigir estrictamente 2 SEGUIDAS (el diseño anterior) fallaba en la calle real:
-        // el ruido de GPS urbano (calles estrechas, edificios altos — ver §11 de la guía)
-        // hace que la distancia oscile alrededor de un umbral fijo, y basta con que UNA
-        // lectura de cada dos caiga fuera del radio para que el contador de "seguidas"
-        // nunca llegue a 2, por mucho rato que el usuario lleve parado en el sitio real
-        // (reproducido con datos reales de Av1-P-1: 20 lecturas alternando 15m/25m nunca
-        // confirmaban la llegada). La ventana de 4 conserva la misma protección contra
-        // una lectura suelta (1 de 4 no es 2 de 4) sin depender de que el azar alinee dos
-        // lecturas buenas consecutivas.
-        //
-        // La lectura de precisión peor que 50 m no entra en la ventana (como en hijo2, que la
-        // descarta antes de su _confirmarPorVentana): ni confirma una llegada ni desplaza a una
-        // lectura buena de las cuatro.
-        if (!lecturaFiable) {
-            logger.debug(`${logPrefix} Precisión ±${Math.round(accuracy)} m peor que ${CONFIG.GPS.PRECISION_MINIMA} m: la lectura no cuenta para la llegada`);
-            return;
-        }
-        if (estadoMapa._llegadaCandidataId !== derivedParadaId) {
-            estadoMapa._llegadaCandidataId = derivedParadaId;
-            estadoMapa._llegadaVentana = [];
-        }
-        if (!Array.isArray(estadoMapa._llegadaVentana)) estadoMapa._llegadaVentana = [];
-        estadoMapa._llegadaVentana.push(llegadaDetectada);
-        if (estadoMapa._llegadaVentana.length > CONFIG.GPS.VENTANA_LLEGADA) estadoMapa._llegadaVentana.shift();
-        const _confirmadaPorVentana = estadoMapa._llegadaVentana.filter(Boolean).length >= CONFIG.GPS.CONFIRMACION_LLEGADA;
-
-        if (llegadaDetectada && _confirmadaPorVentana) {
-            if (estadoMapa.modo === MODOS.AVENTURA) _mostrarCartelLlegadaInicioUnaVez(siguienteParada, logPrefix);
-            if (estadoMapa.modo !== MODOS.AVENTURA) {
-                logger.debug(`${logPrefix} Llegada detectada en modo ${estadoMapa.modo} — sin notificación automática por GPS`);
-            } else if (estadoMapa._llegadaNotificada === derivedParadaId) {
-                logger.debug(`${logPrefix} Llegada a ${derivedParadaId} ya notificada — sin reenviar`);
-            } else {
-                estadoMapa._llegadaNotificada = derivedParadaId;
-                logger.info(`${logPrefix} 🎯 Llegada GPS a ${siguienteParada.id} — notificando (pending decide si avanza)`);
-                const _datosLlegada = {
-                    idPunto: derivedParadaId,
-                    tipoParada: siguienteParada.tipo,
-                    coordenadas: coordsSiguiente,
-                    distancia: distancia,
-                    timestamp: Date.now()
-                };
-                // funciones-mapa.js vive en el padre, y el handler de LLEGADA_DETECTADA también:
-                // se le despacha por el bus, con la misma fila que un mensaje que llegue de fuera.
-                // No se espera; si el handler se rompe, el bus ya lo dice en el log.
-                globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.LLEGADA_DETECTADA, datos: _datosLlegada })
-                    .catch(() => { /* el bus ya avisa: "El handler de ... se rompió" */ });
-            }
-        } else if (!llegadaDetectada && estadoMapa._llegadaNotificada === derivedParadaId && distancia > toleranciaGPS * CONFIG.GPS.MARGEN_SALIDA) {
-            // Usuario se alejó de nuevo del destino ya notificado — permitir renotificar
-            // si vuelve a entrar en rango (mismo criterio de histéresis que hijo2).
-            logger.debug(`${logPrefix} Usuario salió del rango de ${derivedParadaId}, reseteando flag de llegada`);
-            estadoMapa._llegadaNotificada = null;
-        }
-
     } catch (error) {
         logger.error(`${logPrefix} Error procesando posición GPS:`, error);
     }
@@ -2986,7 +2805,6 @@ globalThis.funcionesMapa = {
     limpiarPorEstado,
     calcularToleranciaGPS,
     radioLlegada,
-    verificarLlegadaADestino,
     procesarPosicionGPSParaAventura,
     manejarCambioModoMapa,
     sincronizarModoMapa,

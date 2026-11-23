@@ -15,54 +15,32 @@
  * necesariamente seguidas), tolerando ese patrón sin perder la protección original
  * contra una única lectura ruidosa aislada.
  *
- * Dos implementaciones independientes de esta misma ventana deslizante, con radios
- * DISTINTOS — no confundir uno con otro al leer los umbrales de este archivo:
- *   - coordenadas-hijo2.html — `_detectarLlegadaParada()`, radio real = `RADIO_PARADA`
- *     (15m hoy; era 10m, y 20m antes de eso — dos correcciones posteriores a este mismo arreglo).
- *   - js/funciones-mapa.js — `verificarLlegadaADestino()` → `calcularToleranciaGPS()`,
- *     que para paradas devuelve HOY los mismos 15m (`RADIO_LLEGADA_PARADA_M`). Tuvo un
- *     radio fijo de 50m que nunca tuvo relación con `RADIO_PARADA`: mientras este sensor
- *     estuvo muerto daba igual, pero al revivirlo pasó a ganar siempre (50 > 15) y el radio
- *     efectivo de una parada cambió de 15 a 50m sin que nadie tocara ningún umbral —
- *     reportado en campo, una parada dada por alcanzada a 50m. Los dos miden ya lo mismo.
- * Este archivo carga hijo2 como iframe real (`cargarHijo2Real`, necesario para que RG-4
- * pueda comprobar el enrutamiento del mensaje), pero `enviarLectura()` llama siempre a
- * `funcionesMapa.procesarPosicionGPSParaAventura()` directamente — es decir, RG-1/2/3
- * ejercitan el sensor de **funciones-mapa.js con su radio fijo de 50m**, no el detector
- * real de hijo2. Los estímulos de RG-3 están elegidos para acercarse a esos 50m, no a
- * los 15m de `RADIO_PARADA`.
- *
- * De camino se encontró y arregló un segundo bug, independiente: el sensor "redundante"
- * de funciones-mapa.js (pensado como respaldo del de hijo2) se autoenviaba
- * NAVEGACION.LLEGADA_DETECTADA con destino: resolverIdPadre() — el ID del propio padre.
- * enviarMensaje() (mensajeria.js) busca ese destino en iframesRegistrados, que nunca
- * contiene al padre mismo, así que el mensaje se descartaba en silencio en TODAS las
- * llamadas (código muerto desde que se escribió). Ahora usa
- * globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.LLEGADA_DETECTADA', ... }): el
- * handler del padre lo recibe por la misma fila que un mensaje que llegue de fuera.
+ * La llegada la decide hijo2, y solo él (`_detectarLlegadaParada()` en coordenadas-hijo2.html, con el radio de llegada,
+ * CONFIG.GPS.RADIO_LLEGADA_M, 15 m): el mapa mide la distancia y se la manda en NAVEGACION.ACTUALIZAR_ESTADO, y el padre
+ * apunta la llegada que hijo2 le da en la ficha del elemento. Por el camino real: el padre con sus hijos en AVENTURA, la
+ * parada activada por su cambio de parada y cada lectura por `funcionesMapa.procesarPosicionGPSParaAventura()`; lo que
+ * se mira es la ficha (`pendingCompleciones[padreid].llegada`).
  *
  *   RG-1  Caso limpio (sin ruido): 2 lecturas exactas en la diana SÍ confirman la
  *         llegada — control de que el arreglo no rompió el caso normal.
  *   RG-2  Una única lectura ruidosa aislada (1 de 4) NO confirma la llegada — la
  *         ventana deslizante conserva la protección original contra falsos positivos.
- *   RG-3  Ruido oscilando 45m/55m alrededor del radio real de 50m (nunca 2 lecturas
- *         SEGUIDAS dentro), reproduciendo el patrón de campo original (entonces medido
- *         contra otro radio, ver nota de las dos implementaciones arriba) con datos
- *         reales de Av1-P-1: SÍ confirma la llegada tras el arreglo — antes del arreglo,
- *         este patrón nunca confirmaba.
- *   RG-4  El sensor redundante de funciones-mapa.js ya no genera el warning "Iframe no
- *         encontrado o sin contentWindow" con el ID del propio padre como destino.
+ *   RG-3  Ruido oscilando 12 m/18 m alrededor del radio de 15 m (nunca 2 lecturas
+ *         SEGUIDAS dentro), reproduciendo el patrón de campo original con datos reales
+ *         de Av1-P-1: SÍ confirma la llegada — con "2 seguidas", este patrón nunca la
+ *         confirmaba.
+ *   RG-5  El radio de llegada a una parada es 15 m: a 25 m no se llega; a 14 m, sí.
  */
 'use strict';
 
 const { test, expect } = require('@playwright/test');
 const path = require('path');
-const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./helpers/boot');
+const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, cargarHijosDelPadre } = require('./helpers/boot');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 
-// Av1-P-1 real (js/coordenadas-aventuras.js).
-const PARADA = { id: 'Av1-P-1', lat: 39.47959, lng: -0.37583 };
+// Av1-P-1 real (js/coordenadas-aventuras.js y js/aventuras-ID-padre.js).
+const PARADA = { id: 'Av1-P-1', clave: 'padre-P1', lat: 39.47959, lng: -0.37583 };
 
 function puntoADistancia(lat, lng, metros, rumboDeg) {
   const R = 6371000;
@@ -73,64 +51,7 @@ function puntoADistancia(lat, lng, metros, rumboDeg) {
   return { lat: lat2 * 180 / Math.PI, lng: lng2 * 180 / Math.PI };
 }
 
-async function cargarHijo2Real(page) {
-  return page.evaluate(async () => {
-    return new Promise((resolve) => {
-      const iframe = document.createElement('iframe');
-      iframe.id = 'hijo2';
-      iframe.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:10px;height:10px;';
-      iframe.addEventListener('load', () => {
-        try { globalThis.mensajeria.registrarIframe('hijo2', iframe); } catch (_e) { /* reportado abajo */ }
-        resolve(true);
-      }, { once: true });
-      iframe.addEventListener('error', () => resolve(false), { once: true });
-      iframe.src = '/coordenadas-hijo2.html';
-      document.body.appendChild(iframe);
-    });
-  });
-}
-
-async function prepararEscenario(page) {
-  await page.waitForFunction(
-    () => typeof globalThis.funcionesMapa?.procesarPosicionGPSParaAventura === 'function'
-      && typeof globalThis.__cargarDatosAventuraDiferidos === 'function',
-    null, { timeout: 15_000 }
-  ).catch(() => {});
-
-  return page.evaluate(async (parada) => {
-    globalThis.aventuraSeleccionada = 'Aventura1';
-    globalThis.idiomaSeleccionado = 'es';
-    if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') {
-      await globalThis.__cargarDatosAventuraDiferidos();
-    }
-    if (!globalThis.AVENTURA_PARADAS?.length && globalThis.__vv_DATOS_AVENTURAS?.Aventura1) {
-      const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html']?.coordenadas;
-      if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
-    }
-    const fm = globalThis.funcionesMapa;
-    if (typeof fm?.limpiarPorEstado === 'function') {
-      fm.limpiarPorEstado({ modo: 'aventura', resetCompleto: true });
-      fm.limpiarPorEstado({ modo: 'aventura', paradaActual: parada.id });
-    }
-    const elementos = globalThis.DATOS_PADRE?.[globalThis.aventuraSeleccionada]?.[globalThis.idiomaSeleccionado]?.elementosIDpadre;
-    const el = elementos?.find(e => e.parada_id === parada.id);
-    if (el && globalThis.estadoPadre) {
-      if (!globalThis.estadoPadre.modo) globalThis.estadoPadre.modo = {};
-      globalThis.estadoPadre.modo.actual = 'aventura';
-      globalThis.estadoPadre.elementoActual = el;
-      globalThis.estadoPadre.pendingCompleciones = {};
-    }
-    return {
-      tieneFunciones: !!fm?.procesarPosicionGPSParaAventura,
-      paradaEncontrada: !!globalThis.AVENTURA_PARADAS?.find(p => p.id === parada.id),
-      padreid: el?.padreid || null,
-    };
-  }, PARADA);
-}
-
-async function leerPendingLlegada(page, padreid) {
-  return page.evaluate((padreid) => globalThis.estadoPadre?.pendingCompleciones?.[padreid]?.llegada, padreid);
-}
+const llegadaEnLaFicha = (page) => page.evaluate((c) => globalThis.estadoPadre?.pendingCompleciones?.[c]?.llegada === true, PARADA.clave);
 
 async function enviarLectura(page, coords) {
   await page.evaluate(async (c) => {
@@ -141,101 +62,81 @@ async function enviarLectura(page, coords) {
 }
 
 test.describe('RG — Llegada por ventana deslizante, tolerante a ruido GPS real', () => {
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async ({ page, context }) => {
+    // Antes del goto: el GPS real se enciende al entrar en AVENTURA. El sensor emulado está a 80 m de la parada: lo que
+    // mande no da ninguna llegada.
+    await context.grantPermissions(['geolocation']);
+    const lejos = puntoADistancia(PARADA.lat, PARADA.lng, 80, 180);
+    await context.setGeolocation({ latitude: lejos.lat, longitude: lejos.lng });
     await page.addInitScript({ path: MAPLIBRE_STUB });
     await injectInitSpy(page);
     await stubCDNResources(page);
     await gotoAndWaitForFase1(page);
-    await cargarHijo2Real(page);
-    await page.waitForTimeout(1200);
+    const logs = [];
+    page.on('console', (msg) => logs.push(msg.text()));
+
+    await page.evaluate(async () => {
+      globalThis.aventuraSeleccionada = 'Aventura1';
+      globalThis.idiomaSeleccionado = 'es';
+      if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
+      if (!globalThis.AVENTURA_PARADAS?.length) {
+        const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.['coordenadas-hijo2.html']?.coordenadas;
+        if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
+      }
+    });
+    await cargarHijosDelPadre(page);
+    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
+    await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.modo?.actual), { timeout: 15_000 }).toBe('aventura');
+    const cambio = await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), PARADA.id);
+    expect(cambio?.exito, `la parada tiene que activarse: ${JSON.stringify(cambio)}`).toBe(true);
+    // hijo2 dice en su log que ha tomado el elemento, después de tomarlo: desde ahí mide las lecturas contra la parada.
+    await expect.poll(() => logs.some((l) => l.includes(`[hijo2][CAMBIO_PARADA] parada=${PARADA.id} tipo=parada`)),
+      { timeout: 10_000, message: 'hijo2 toma la parada' }).toBe(true);
   });
 
+  /** Que una llegada NO llega no admite poll: se le da a hijo2 el tiempo de juzgar las lecturas ya dadas. */
+  const sinLlegada = async (page, motivo) => {
+    // VENTANA-OBSERVACION: hijo2 juzga cada lectura al recibirla; medio segundo cubre la ida y la vuelta del bus
+    await page.waitForTimeout(500);
+    expect(await llegadaEnLaFicha(page), motivo).toBe(false);
+  };
+  const conLlegada = (page, motivo) => expect.poll(() => llegadaEnLaFicha(page), { timeout: 10_000, message: motivo }).toBe(true);
+
   test('RG-1. Caso limpio: 2 lecturas exactas en la diana confirman la llegada', async ({ page }) => {
-    const prep = await prepararEscenario(page);
-    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
-
     await enviarLectura(page, PARADA);
-    await page.waitForTimeout(300);
     await enviarLectura(page, PARADA);
-    await page.waitForTimeout(300);
-
-    const pending = await leerPendingLlegada(page, prep.padreid);
-    expect(pending, 'Caso limpio debe confirmar llegada').toBe(true);
+    await conLlegada(page, 'Caso limpio debe confirmar llegada');
   });
 
   test('RG-2. Una única lectura ruidosa aislada (1 de 4) NO confirma la llegada', async ({ page }) => {
-    const prep = await prepararEscenario(page);
-    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
-
-    // 1 lectura dentro del radio real de 50m (a 10m) rodeada de lecturas lejos (80m,
-    // fuera de los 50m) — nunca debe acumular 2 de 4 dentro del radio.
+    // 1 lectura dentro del radio de 15 m (a 10 m) rodeada de lecturas lejos (80 m) — nunca debe acumular 2 de 4 dentro.
     const lejos = puntoADistancia(PARADA.lat, PARADA.lng, 80, 0);
     const cerca = puntoADistancia(PARADA.lat, PARADA.lng, 10, 0);
-    for (const pt of [lejos, cerca, lejos, lejos]) {
-      await enviarLectura(page, pt);
-      await page.waitForTimeout(150);
-    }
-
-    const pending = await leerPendingLlegada(page, prep.padreid);
-    expect(pending, 'Una única lectura dentro de radio (aislada) no debe confirmar llegada').not.toBe(true);
+    for (const pt of [lejos, cerca, lejos, lejos]) await enviarLectura(page, pt);
+    await sinLlegada(page, 'Una única lectura dentro de radio (aislada) no debe confirmar llegada');
   });
 
   test('RG-3. Ruido 12m/18m alrededor del radio real de 15m SÍ confirma llegada (reporte de campo)', async ({ page }) => {
-    const prep = await prepararEscenario(page);
-    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
-
-    // 12m/18m straddlean el radio real de 15m de calcularToleranciaGPS() para paradas
-    // (funciones-mapa.js) — nunca 2 lecturas SEGUIDAS dentro por construcción. Antes del
-    // arreglo esto no confirmaba llegada nunca, por muchas lecturas que pasaran. Los valores
-    // se movieron de 45/55 a 12/18 cuando el radio de parada bajó de 50m a 15m: lo que este
-    // test comprueba es la ventana deslizante, no el radio, así que tienen que seguir
-    // cayendo uno a cada lado de ese radio, sea el que sea.
+    // 12 m/18 m caen uno a cada lado del radio de llegada de 15 m — nunca 2 lecturas SEGUIDAS dentro, por construcción.
+    // Con "2 seguidas" esto no confirmaba la llegada nunca, por muchas lecturas que pasaran. Lo que este test comprueba
+    // es la ventana deslizante, no el radio (eso es RG-5): los valores tienen que caer uno a cada lado de ese radio.
     for (let i = 0; i < 12; i++) {
       const metros = i % 2 === 0 ? 12 : 18;
-      const pt = puntoADistancia(PARADA.lat, PARADA.lng, metros, 90);
-      await enviarLectura(page, pt);
-      await page.waitForTimeout(180);
+      await enviarLectura(page, puntoADistancia(PARADA.lat, PARADA.lng, metros, 90));
     }
-
-    const pending = await leerPendingLlegada(page, prep.padreid);
-    expect(pending, 'Ruido oscilando alrededor del radio real debe confirmar llegada con la ventana deslizante').toBe(true);
+    await conLlegada(page, 'Ruido oscilando alrededor del radio real debe confirmar llegada con la ventana deslizante');
   });
 
-  test('RG-4. El sensor redundante de funciones-mapa.js ya no descarta su propio envío', async ({ page }) => {
-    const logs = [];
-    page.on('console', msg => logs.push(msg.text()));
-
-    const prep = await prepararEscenario(page);
-    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
-
-    await enviarLectura(page, PARADA);
-    await page.waitForTimeout(200);
-    await enviarLectura(page, PARADA);
-    await page.waitForTimeout(300);
-
-    const huboDescartePorAutoenvio = logs.some(l => /Iframe no encontrado o sin contentWindow: padre/i.test(l));
-    expect(huboDescartePorAutoenvio, 'El autoenvío de funciones-mapa.js no debe volver a descartarse por falta de destino').toBe(false);
-  });
   // RG-3 comprueba la ventana deslizante, no el radio: 12m y 18m caerían los dos dentro de
-  // un radio de 50m y pasaría igual. Este fija el radio en sí — que es lo que cambió, y lo
-  // que se vio mal en campo (una parada dada por alcanzada a 50m de distancia).
-  test('RG-5. El radio de llegada a una parada es 15 m, el mismo que RADIO_PARADA de hijo2', async ({ page }) => {
-    const prep = await prepararEscenario(page);
-    expect(!prep.tieneFunciones || !prep.paradaEncontrada, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
-
-    // Primero lejos y luego cerca, en la misma página: así no hace falta una segunda (que no
-    // pasaría por el arranque del beforeEach y dejaría el test saltado, sin probar nada) y
-    // además se ve la transición, no solo los dos extremos por separado.
+  // un radio de 50m y pasaría igual. Este fija el radio en sí — lo que se vio mal en campo
+  // (una parada dada por alcanzada a 50m de distancia).
+  test('RG-5. El radio de llegada a una parada es 15 m', async ({ page }) => {
+    // Primero lejos y luego cerca, en la misma página: se ve la transición, no solo los dos extremos por separado.
     for (let i = 0; i < 6; i++) await enviarLectura(page, puntoADistancia(PARADA.lat, PARADA.lng, 25, 30));
-    expect(
-      await leerPendingLlegada(page, prep.padreid),
-      'a 25 m NO se puede dar la parada por alcanzada: ese era el fallo, marcarla desde 50 m'
-    ).not.toBe(true);
+    await sinLlegada(page, 'a 25 m NO se puede dar la parada por alcanzada: ese era el fallo, marcarla desde 50 m');
 
     for (let i = 0; i < 6; i++) await enviarLectura(page, puntoADistancia(PARADA.lat, PARADA.lng, 14, 30));
-    expect(
-      await leerPendingLlegada(page, prep.padreid),
-      'a 14 m de la parada la llegada sí debe confirmarse'
-    ).toBe(true);
+    await conLlegada(page, 'a 14 m de la parada la llegada sí debe confirmarse');
   });
 });
