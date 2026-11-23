@@ -3976,7 +3976,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-39",
         mapa_numero: "v13",
         coordenadas: { lat: Number('39.482985'), lng: Number('-0.366368') },
-        nombre: "👣​",
+        nombre: "",
         imagen: "imagenes/imagenes-aventuras/viveros_libre_4.jpg"
     },
     {
@@ -3984,7 +3984,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-40",
         mapa_numero: "v13",
         coordenadas: { lat: Number('39.481577'), lng: Number('-0.366261') },
-        nombre: "👣​",
+        nombre: "",
         imagen: "imagenes/imagenes-aventuras/viveros_libre_6.jpg"
     },
     {
@@ -3992,14 +3992,14 @@ export const DATOS_AVENTURAS = {
         id: "REF-41",
         mapa_numero: "v13",
         coordenadas: { lat: Number('39.478844'), lng: Number('-0.370196') },
-        nombre: "👣​",
+        nombre: "",
         imagen: "imagenes/imagenes-aventuras/viveros_libre_7.jpg"
     },{
         tipo: "referencia",
         id: "REF-42",
         mapa_numero: "v13",
         coordenadas: { lat: Number('39.478119'), lng: Number('-0.368530') },
-        nombre: "👣​",
+        nombre: "",
         imagen: "imagenes/imagenes-aventuras/viveros_paseo_poetas.jpg"
     },
     // FIN Numeración individual de los Jardines del Real (viveros)//
