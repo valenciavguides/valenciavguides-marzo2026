@@ -8945,6 +8945,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // Ahora todas anotan aquí. `hecho` dice qué se da por hecho ({ llegada, audio, reto });
         // lo que no se nombra no se toca, y nada vuelve de «hecho» a «sin hacer». Se guarda al
         // momento: persistProgressState() lleva la ficha del elemento actual en vv_progreso.
+        // La ficha entera vuelve a cero solo cuando el elemento vuelve a empezar (_empezarDeNuevo).
         function _anotarEnFicha(fila, hecho) {
             const ficha = ensurePending(fila);
             if (!ficha) return null;
@@ -9805,6 +9806,15 @@ await _comprobarReanudacionAventura(logPrefix);
             }
         }
 
+        // Cierra la ventana del reto, si está abierta, por el cierre normal de un reto (RETO.OCULTAR, arriba): el que oculta
+        // hijo4, avisa a hijo2 y limpia el estado de hijo4. Lo usan el rescate, antes de concederlo, y el elemento que vuelve
+        // a empezar (_empezarDeNuevo).
+        async function _cerrarRetoAbierto(logPrefix) {
+            if (!document.getElementById('hijo4')?.classList.contains('visible')) return;
+            (globalThis.logger || console).info(`${logPrefix} Había un reto abierto: se cierra`);
+            await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.RETO.OCULTAR, datos: { retoId: estado.retoActual?.id || null } });
+        }
+
         async function _retoColaCompletada(retoId, completados, estado, logPrefix) {
             (globalThis.logger || console).info(`${logPrefix} Todos los retos de la cola completados (${completados.size}/${(estado.retoActual.cola || []).length}) -> marcando pending.reto`);
             try {
@@ -10537,7 +10547,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         // Ningún reto en curso: lo que queda al dejar un elemento sin pasar al siguiente (en CASA). Un solo sitio, publicado
-        // para Script 1, que lo usa al entrar en CASA (docs/estudio-caminos.md, K-120).
+        // para Script 1, que lo usa al entrar en CASA (docs/estudio-caminos.md, K-120). Así queda también un elemento que vuelve a empezar.
         function _vaciarRetoActual() {
             estado.retoActual = { id: null, cola: [], colaCompletados: new Set() };
         }
@@ -10777,7 +10787,8 @@ await _comprobarReanudacionAventura(logPrefix);
                 // actual, así que es el sitio donde el reloj tiene que arrancar. Un elemento ya
                 // completado no tiene nada pendiente: no se le crea ficha.
                 // Lo que la reanudación trae guardado de ESTE elemento vuelve a su ficha
-                // (docs/estudio-caminos.md, K-89). Solo en AVENTURA, que es donde se guarda:
+                // (docs/estudio-caminos.md, K-89), y lo que conserva un tramo que vuelve a empezar: su audio
+                // escuchado (_empezarDeNuevo). Solo en AVENTURA, que es donde se guarda:
                 // persistProgressState() no escribe en otro modo.
                 const fichaGuardada = (estado.modo?.actual === MODOS.AVENTURA && estado._fichaGuardada?.clave === padreIdNorm) ? estado._fichaGuardada : null;
                 if (fichaGuardada) estado._fichaGuardada = null;
@@ -11000,6 +11011,36 @@ await _comprobarReanudacionAventura(logPrefix);
 
         }
 
+        // ¿El elemento ha empezado? Un tramo, al activarse: se va andando. Una parada (y el inicio), al llegar a ella: antes
+        // no tiene nada hecho que repetir (su audio y su reto esperan a la llegada), y su fuera de rango, sin gracia, llega
+        // nada más activarla.
+        function _elementoEmpezado(elemento) {
+            return elemento?.tipo === 'tramo' || _llegadaEn(elemento);
+        }
+
+        // Fuera de rango con la gracia agotada, el elemento empezado y sin completar vuelve a empezar (decisión del usuario):
+        // se repite como si el usuario acabara de llegar a él, una vez de vuelta en sus coordenadas. Una parada (y el inicio),
+        // entera: su llegada, su audio desde el principio —aunque ya estuviera escuchado: la barra de progreso deja
+        // adelantarlo— y su reto. Un tramo conserva el camino andado —el mapa lo cuenta por tramo, y es el mismo
+        // (_resetDistanciaRecorridaSiNuevoTramo, js/funciones-mapa.js)— y su audio, si ya estaba escuchado; su llegada se
+        // pierde. Lo completado que espera «avanzar» no se toca: eso ya es el paso siguiente.
+        // Va por el camino de activar un elemento (NAVEGACION.CAMBIO_PARADA), con la ficha a cero —la de un tramo con el audio
+        // escuchado nace con él, por el mismo sitio que la de una reanudación, estado._fichaGuardada— y sin reto en curso: pide
+        // el audio otra vez, le dice a hijo2 que la ficha no tiene la llegada (hijo2 la vuelve a dar al volver) y deja el
+        // audio, el botón de retos, «avanzar» y los recordatorios como le tocan al elemento, que sigue fuera de rango: es el
+        // mismo, y su fuera de rango no se olvida.
+        async function _empezarDeNuevo(elemento, logPrefix) {
+            const idPunto = globalThis.idPuntoDe(elemento);
+            const clave = globalThis.claveDe(elemento);
+            const conservaElAudio = elemento.tipo === 'tramo' && _audioTerminadoEn(elemento);
+            await _cerrarRetoAbierto(logPrefix);
+            _vaciarRetoActual();
+            if (estado.pendingCompleciones) delete estado.pendingCompleciones[clave];
+            estado._fichaGuardada = conservaElAudio ? { clave, audio: true } : null;
+            (globalThis.logger || console).info(`${logPrefix} ${idPunto} vuelve a empezar${conservaElAudio ? ', con su audio escuchado' : ''}`);
+            await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: { idPunto } });
+        }
+
         async function _hdl_NAVEGACION_USUARIO_FUERA_RANGO(mensaje) {
             const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[USUARIO_FUERA_RANGO][${mensaje?.origen || 'desconocido'}]`;
 
@@ -11054,6 +11095,14 @@ await _comprobarReanudacionAventura(logPrefix);
                 try {
                     await _sincronizarAvanzar(logPrefix);
                 } catch (e) { (globalThis.logger || console).warn(`${logPrefix} Error sincronizando btnAvanzar:`, e); }
+
+                // El elemento empezado y sin completar vuelve a empezar; su activación deja los tres botones igual de apagados.
+                const elemento = estado.elementoActual;
+                if (elemento && !_elementoCompletado(elemento) && _elementoEmpezado(elemento)) {
+                    try {
+                        await _empezarDeNuevo(elemento, logPrefix);
+                    } catch (e) { (globalThis.logger || console).warn(`${logPrefix} Error haciendo empezar de nuevo ${idPunto || 'el elemento'}:`, e); }
+                }
 
                 (globalThis.logger || console).info(`${logPrefix} Estado actualizado: usuario fuera de rango (franja: ${franja || 'desconocida'})`);
 
@@ -12767,13 +12816,8 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             // Cerrar el reto, si había uno abierto. Sin esto el usuario paga y se queda con
             // MENOS que antes: con un reto a la vista «avanzar» queda apagado (_decidirAvanzar), y
             // la ayuda de ubicación de hijo2 también exige `!retoActivo`. Resultado: los dos
-            // botones apagados después de pagar. Se reutiliza el cierre normal de un reto —no un
-            // camino nuevo—, que es quien ya sabe ocultar hijo4, avisar a hijo2 y limpiar el
-            // estado de hijo4.
-            if (document.getElementById('hijo4')?.classList.contains('visible')) {
-                (globalThis.logger || console).info(`${logPrefix} Había un reto abierto: se cierra antes de conceder`);
-                await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.RETO.OCULTAR, datos: { retoId: estado.retoActual?.id || null } });
-            }
+            // botones apagados después de pagar.
+            await _cerrarRetoAbierto(logPrefix);
 
             // La ficha, completa. La señal de retos y la cuenta van las dos porque
             // _paradaConditionsMet mira las dos y grita si discrepan.

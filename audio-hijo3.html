@@ -537,6 +537,11 @@
             return { exito: false, error: 'audio_file_not_configured' };
         }
 
+        // Cambiar `src` a un audio que suena lo para sin el evento `pause`: el algoritmo de carga del <audio> quita los
+        // eventos que tuviera pendientes, también el de un pause() justo antes (medido, spec 228 RE-7). Se le dice al padre
+        // aquí, con el id del que sonaba; sin esto lo daría por sonando y su recordatorio «pulse play» callaría. Pasa al
+        // volver a pedir el audio del elemento que vuelve a empezar (codigo-padre.html, _empezarDeNuevo), que es el mismo.
+        if (!audioPlayer.paused) _decirEstadoDelAudio('pausado');
         // Preparar la fuente siempre (permite que el usuario pulse Play más tarde)
         audioPlayer.src = audioData.file;
         currentAudioId = audioId;
@@ -876,37 +881,25 @@
         }
     });
 
+    // El estado del audio actual, al padre (AUDIO.ESTADO_ACTUALIZADO): 'reproduciendo', 'pausado' o 'listo'. Un solo sitio
+    // lo manda: los eventos del reproductor y el cambio de fichero de un audio que suena (cargarYReproducirAudio). Con
+    // `destino`: sin él no llegaría a nadie (hijo3 no tiene iframes propios), y el recordatorio «pulse play» del padre
+    // (codigo-padre.html) creería que el audio sigue sonando.
+    function _decirEstadoDelAudio(estado) {
+        if (!currentAudioId) return;
+        Promise.resolve(enviarMensaje({ tipo: TIPOS_MENSAJE.AUDIO.ESTADO_ACTUALIZADO, destino: 'padre', datos: { audioId: currentAudioId, estado } }))
+            .catch((e) => logger.warn(`[hijo3] El estado del audio (${estado}) no llegó al padre: ${e?.message}`));
+    }
+
     audioPlayer.addEventListener('loadedmetadata', () => {
         durationElement.textContent = formatTime(audioPlayer.duration);
         // El audio que no llegaba ha llegado: sale de lo que falta, y el padre vuelve a encender su ▶.
-        if (_olvidarAudioQueFalta() && currentAudioId) {
-            void enviarMensaje({ tipo: TIPOS_MENSAJE.AUDIO.ESTADO_ACTUALIZADO, destino: 'padre', datos: { audioId: currentAudioId, estado: 'listo' } });
-        }
+        if (_olvidarAudioQueFalta()) _decirEstadoDelAudio('listo');
     });
 
-    audioPlayer.addEventListener('play', async () => {
-        if (currentAudioId) {
-            await enviarMensaje({
-                tipo: TIPOS_MENSAJE.AUDIO.ESTADO_ACTUALIZADO,
-                destino: 'padre',
-                datos: { audioId: currentAudioId, estado: 'reproduciendo' }
-            });
-        }
-    });
+    audioPlayer.addEventListener('play', () => _decirEstadoDelAudio('reproduciendo'));
 
-    audioPlayer.addEventListener('pause', async () => {
-        if (currentAudioId) {
-            // Sin `destino`, se perdía en silencio (hijo3 no tiene iframes propios, así que "a
-            // todos" no llegaba a nadie): el padre nunca se enteraba de la pausa y su recordatorio
-            // de audio (codigo-padre.html) seguía creyendo que sonaba, sin volver a avisar nunca
-            // aunque el usuario llevara rato sin escuchar.
-            await enviarMensaje({
-                tipo: TIPOS_MENSAJE.AUDIO.ESTADO_ACTUALIZADO,
-                destino: 'padre',
-                datos: { audioId: currentAudioId, estado: 'pausado' }
-            });
-        }
-    });
+    audioPlayer.addEventListener('pause', () => _decirEstadoDelAudio('pausado'));
 
     audioPlayer.addEventListener('ended', async () => {
         // La parada/tramo activo no cambia solo porque termine el audio — eso lo decide
