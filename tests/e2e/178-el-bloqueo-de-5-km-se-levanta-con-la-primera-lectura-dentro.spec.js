@@ -91,6 +91,8 @@ async function arrancar(page, context) {
   await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
   const cambio = await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), PARADA);
   expect(cambio?.exito, `${PARADA} tiene que activarse: ${JSON.stringify(cambio)}`).toBe(true);
+  // hijo2 ya tiene una lectura lejos: la salida de rango se confirma con dos (spec 229), y la de cada prueba es la segunda.
+  await llevarAHijo2(page, MADRID);
   await vigilarMuyLejos(page);
   // Tres comprobaciones seguidas a 300 km declaran el bloqueo; la última deja corriendo la espera de 3 minutos.
   for (let i = 0; i < 3; i++) await comprobar5km(page, MADRID, { medir: true });

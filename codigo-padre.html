@@ -4176,6 +4176,11 @@
             // progresarSiguienteElemento y se guarda en vv_progreso. Lo leen _decidirAvanzar (un punto rescatado
             // no mira la zona) y la compleción (sin cartel de transición encima de la pantalla del rescate).
             rescateEnCurso: null,
+            // La salida de rango del elemento actual, la que confirma hijo2 con su primer GPS.RESTRINGIDO: `{ idPunto, desde }`,
+            // con la hora en que salió, o null. La deshacen la vuelta (GPS.DENTRO_DE_RANGO), otro elemento y la entrada en CASA.
+            // Con ella «avanzar» se apaga (_decidirAvanzar); se guarda con el progreso y vuelve a hijo2 con el cambio de parada
+            // (`fueraDesde`): la gracia se cuenta una vez por salida, también tras recargarse la app o hijo2 (spec 229).
+            salidaDeRango: null,
             paradas: [],
             todosHijosListos: false,
 
@@ -4327,6 +4332,8 @@
                     // El rescate concedido sobre el elemento actual: sin guardarlo, tras una recarga el punto rescatado
                     // volvería a mirar la zona y el usuario que no puede llegar se quedaría sin avanzar.
                     rescateEnCurso: estado.rescateEnCurso ? { elementoId: estado.rescateEnCurso.elementoId } : null,
+                    // La salida de rango del elemento actual: tras recargar, su gracia sigue contando desde ella (spec 229).
+                    salidaDeRango: estado.salidaDeRango ? { idPunto: estado.salidaDeRango.idPunto, desde: estado.salidaDeRango.desde } : null,
                     // Lo hecho dentro del elemento actual. Sin esto, al recargarse la app la parada
                     // empezaba de cero: el audio ya escuchado o saltado y el reto ya resuelto había
                     // que repetirlos (docs/estudio-caminos.md, K-89).
@@ -4445,6 +4452,9 @@
             }
             if (typeof obj.tramoSkipsUsados === 'number') estado.tramoSkipsUsados = obj.tramoSkipsUsados;
             estado.rescateEnCurso = typeof obj.rescateEnCurso?.elementoId === 'string' ? { elementoId: obj.rescateEnCurso.elementoId } : null;
+            // La salida de rango vale para el elemento que se reanuda, y para ninguno más.
+            estado.salidaDeRango = (typeof obj.salidaDeRango?.desde === 'number' && obj.salidaDeRango.idPunto === obj.elementoActualId)
+                ? { idPunto: obj.salidaDeRango.idPunto, desde: obj.salidaDeRango.desde } : null;
             // El elemento en curso lo decide un solo dato guardado, su identificador (elementoActualId), y el índice y la
             // parada salen de él. Aquí se reponían también el índice y la parada guardados, y _restaurarProgresoRest volvía
             // a fijar el elemento por el índice: tres respuestas a la misma pregunta, que solo coinciden mientras los datos
@@ -6852,6 +6862,7 @@
                     // fiable vuelve a pedir el aviso (precisionDeLaLectura).
                     _episodioSenalNoFiable = false;
                     estado.usuarioFueraRango = { activo: false, distancia: null, franja: null, timestamp: null };
+                    estado.salidaDeRango = null;
                     // La polyline manual de navegación (verde, botón ubicación) es exclusiva de
                     // AVENTURA — nada la limpiaba al cambiar de modo, así que se quedaba pegada
                     // en pantalla en CASA junto al 🛸 simulado (reporte de uso real 2026-08-17).
@@ -8734,6 +8745,8 @@ await _comprobarReanudacionAventura(logPrefix);
                     // El hijo2 recargado empieza de cero: lo que le contó del rango al padre el anterior ya no vale. Se olvida
                     // antes de devolverle su elemento, y la lectura siguiente decide (spec 186). Son suyas las cuatro pantallas
                     // de franja; la del bloqueo de los 5 km y la de precisión no, y se quedan como están.
+                    // La salida de rango (estado.salidaDeRango) no se olvida: el hijo2 nuevo la recibe con el cambio de parada de
+                    // su elemento, y su gracia sigue contando desde ella (spec 229).
                     if (typeof globalThis._ocultarPantallasDistanciaDelElemento === 'function') globalThis._ocultarPantallasDistanciaDelElemento();
                     else logger.error('[PADRE][SNAPSHOT] _ocultarPantallasDistanciaDelElemento (Script 1) no está: las pantallas de franja de hijo2 se quedan');
                     await _olvidarFueraDeRangoDeHijo2('[PADRE][SNAPSHOT]');
@@ -8958,7 +8971,11 @@ await _comprobarReanudacionAventura(logPrefix);
             }
             ficha.timestamp = Date.now();
             try { persistProgressState(); } catch (e) { (globalThis.logger || console).warn('[PADRE][PENDING] No se pudo guardar la ficha', e); }
-            if (!yaHabiaLlegado && ficha.llegada) _decirLlegadaAHijo2(fila);
+            // La llegada que entra en la ficha: se la dice a hijo2 y enciende el audio de la parada, que la esperaba.
+            if (!yaHabiaLlegado && ficha.llegada) {
+                _decirLlegadaAHijo2(fila);
+                actualizarEstadoControlesAudioPadre();
+            }
             return ficha;
         }
 
@@ -9342,8 +9359,14 @@ await _comprobarReanudacionAventura(logPrefix);
             // botones de hijo2 (_desactivarBotonesRangoExcedido), aplicado aquí porque
             // el control de audio vive en el padre, no en hijo2.
             const fueraDeRango = estado.modo?.actual === MODOS.AVENTURA && estado.usuarioFueraRango?.activo === true;
+            // En AVENTURA, el audio de una parada (y del inicio) espera a la llegada: hasta que está en su ficha no se
+            // enciende (docs/estudio-caminos.md, K-185). Se decide aquí, con la ficha, y no con la salida de rango, que pide
+            // dos lecturas (spec 229): con la primera lectura ya dentro, o antes de ninguna, se encendía sin haber llegado.
+            // Un tramo no espera: su audio se escucha andando.
+            const elementoDelAudio = estado.elementoActual;
+            const esperaLaLlegada = estado.modo?.actual === MODOS.AVENTURA && !!elementoDelAudio && elementoDelAudio.tipo !== 'tramo' && !_llegadaEn(elementoDelAudio);
             const audioId = obtenerAudioIdActivoPadre();
-            const hayAudio = !fueraDeRango && !!audioId;
+            const hayAudio = !fueraDeRango && !esperaLaLlegada && !!audioId;
 
             // Un fallo confirmado deja de ser relevante en cuanto el audio activo cambia
             // (comparación exacta de audioId — un cambio de parada/tramo ya lo neutraliza
@@ -10027,15 +10050,10 @@ await _comprobarReanudacionAventura(logPrefix);
             }
         }
 
-        // Reparte la distancia real recibida de hijo2 entre las 4 pantallas de aviso (§31.4):
-        // >2000m → foto-perdido; 150-2000m → foto-lejos; 50-150m → foto-desviado; 15m(parada)/
-        // toleranciaGPS(tramo)-50m → foto-fuera-rango. Estos cortes deben coincidir siempre con
-        // los de verificarDistanciaYActualizarBotones() en coordenadas-hijo2.html — están
-        // duplicados a propósito (el padre no confía ciegamente en la franja que le manda
-        // hijo2, recalcula la suya propia a partir de la distancia cruda), así que cualquier
-        // cambio de umbral hay que aplicarlo en los dos sitios a la vez. hijo2 solo envía este
-        // mensaje cuando ya sabe que está por encima de su propio rango real (15m parada /
-        // toleranciaGPS tramo), así que aquí no hace falta volver a comprobarlo.
+        // Enseña la pantalla de la franja que decide hijo2 (§31.4; spec 184), sin recalcularla: «perdido» (más de 2.000 m),
+        // «lejos» (150 a 2.000), «desviado» (50 a 150) y «fuera» (del radio real a 50), con los umbrales de CONFIG.GPS. hijo2
+        // solo lo manda con la salida de rango confirmada (dos de cuatro lecturas, spec 229), así que aquí no hace falta
+        // volver a comprobarla; el primero de cada salida la apunta (estado.salidaDeRango).
         // fotogpserror.jpg / gps-out-of-range-overlay quedan exclusivos del bloqueo
         // anti-piratería de >5km de TODA la ruta (§31.5, _check5kmFromRoute) — no se
         // muestran nunca desde aquí; y mientras dura ese bloqueo, la pantalla que se pide
@@ -10044,13 +10062,22 @@ await _comprobarReanudacionAventura(logPrefix);
             const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[GPS.RESTRINGIDO][${mensaje?.origen || 'desconocido'}]`;
 
             try {
-                const { distancia, franja, rangoMaximo, idPunto } = mensaje.datos || {};
+                const { distancia, franja, rangoMaximo, idPunto, timestampSalioDeRango } = mensaje.datos || {};
                 if (typeof distancia !== 'number') return;
                 // La distancia es a un elemento: la de uno que ya no es el actual no se enseña (hijo2 la mide justo antes
                 // de recibir el cambio de elemento y llega después; docs/estudio-caminos.md, K-74).
                 if (idPunto && idPunto !== _idDelElementoActual()) {
                     (globalThis.logger || console).debug(`${logPrefix} Distancia de ${idPunto}, que ya no es el elemento actual (${_idDelElementoActual() || 'ninguno'}): no se enseña`);
                     return;
+                }
+
+                // La salida la confirma hijo2 (dos de cuatro lecturas). Con su primer aviso, el padre la apunta con su hora, la
+                // guarda con el progreso y apaga «avanzar», que no espera a la gracia (spec 229). Solo en AVENTURA.
+                if (estado.modo?.actual === MODOS.AVENTURA && idPunto && estado.salidaDeRango?.idPunto !== idPunto) {
+                    estado.salidaDeRango = { idPunto, desde: typeof timestampSalioDeRango === 'number' ? timestampSalioDeRango : Date.now() };
+                    try { persistProgressState(); } catch (e) { (globalThis.logger || console).warn(`${logPrefix} No se pudo guardar la salida de rango`, e); }
+                    (globalThis.logger || console).info(`${logPrefix} ${idPunto}: salida de rango confirmada; «avanzar» se apaga hasta la vuelta`);
+                    _sincronizarAvanzar(logPrefix).catch((e) => (globalThis.logger || console).warn(`${logPrefix} Error sincronizando btnAvanzar:`, e));
                 }
 
                 // La franja la decide hijo2, el único que mide el rango; aquí solo se elige su pantalla, y la distancia se
@@ -10095,7 +10122,10 @@ await _comprobarReanudacionAventura(logPrefix);
             }
 
             // Contrapartida de USUARIO_FUERA_RANGO: hijo2 manda este aviso en cada vuelta dentro de rango, también cuando la
-            // gracia no llegó a agotarse y aquí no se había apagado nada.
+            // gracia no llegó a agotarse y aquí no se había apagado nada. La vuelta corta la gracia: una salida después empieza
+            // otra (spec 229).
+            estado.salidaDeRango = null;
+            try { persistProgressState(); } catch (e) { (globalThis.logger || console).warn(`${logPrefix} No se pudo guardar la vuelta a rango`, e); }
             await _olvidarFueraDeRangoDeHijo2(logPrefix);
         }
 
@@ -10606,9 +10636,10 @@ await _comprobarReanudacionAventura(logPrefix);
         //   · el modo es AVENTURA;
         //   · no hay un reto abierto (hijo4 a la vista);
         //   · el usuario no está a más de 5 km de la ruta (__VV_5KM_BLOCKED, Script 1);
-        //   · no está fuera de rango con la gracia agotada (estado.usuarioFueraRango: lo levanta
-        //     USUARIO_FUERA_RANGO y lo baja GPS.DENTRO_DE_RANGO, los dos de hijo2), salvo que el elemento
-        //     sea el rescatado: el rescate existe para quien no puede llegar (estado.rescateEnCurso);
+        //   · el usuario no está fuera de rango: desde que hijo2 confirma la salida (estado.salidaDeRango, su primer
+        //     GPS.RESTRINGIDO) hasta que vuelve (GPS.DENTRO_DE_RANGO), sin esperar a la gracia, y con la gracia agotada
+        //     (estado.usuarioFueraRango, de USUARIO_FUERA_RANGO); salvo que el elemento sea el rescatado: el rescate existe
+        //     para quien no puede llegar (estado.rescateEnCurso);
         //   · el elemento está completado y espera la pulsación (estado.paradaListaParaAvanzar).
         // Quien cambia una de ellas llama a _sincronizarAvanzar() y no decide nada por su cuenta;
         // hijo2 solo obedece. La pulsación también pregunta aquí (_hdl_NAVEGACION_GPS_ACTIVAR): se
@@ -10636,7 +10667,8 @@ await _comprobarReanudacionAventura(logPrefix);
             if (estado.modo?.actual !== MODOS.AVENTURA) return { habilitar: false, razon: 'no_aventura' };
             if (document.getElementById('hijo4')?.classList.contains('visible')) return { habilitar: false, razon: 'reto_abierto' };
             if (globalThis.__VV_5KM_BLOCKED === true) return { habilitar: false, razon: 'fuera_de_zona_5km' };
-            const fueraDeRango = estado.usuarioFueraRango?.activo === true;
+            // «Avanzar» no tiene gracia: fuera de las coordenadas no se avanza (spec 229).
+            const fueraDeRango = estado.usuarioFueraRango?.activo === true || estado.salidaDeRango?.idPunto === _idDelElementoActual();
             if (fueraDeRango && !_elementoActualRescatado()) return { habilitar: false, razon: 'fuera_de_rango' };
             if (estado.paradaListaParaAvanzar === true) return { habilitar: true, razon: fueraDeRango ? 'elemento_rescatado' : 'elemento_completado' };
             return { habilitar: false, razon: 'elemento_sin_completar' };
@@ -10691,8 +10723,10 @@ await _comprobarReanudacionAventura(logPrefix);
                 Promise.resolve(enviarMensaje_S2({
                     tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA,
                     destino: 'hijo2',
-                    // El id, el tipo y la llegada de la ficha, la que mira su gracia; lo que enseñan sus botones lo resuelve el padre.
-                    datos: { idPunto, tipo, llegada }
+                    // El id, el tipo, la llegada de la ficha (la que mira su gracia) y, si el usuario está fuera de rango, la hora
+                    // en que salió (`fueraDesde`, o null): un hijo2 que no estaba midiendo el elemento sigue su gracia desde ella.
+                    // Lo que enseñan sus botones lo resuelve el padre.
+                    datos: { idPunto, tipo, llegada, fueraDesde: estado.salidaDeRango?.idPunto === idPunto ? estado.salidaDeRango.desde : null }
                 })).catch(error => {
                     (globalThis.logger || console).warn(`${logPrefix} Error notificando a hijo2:`, error);
                     return null;
@@ -10767,6 +10801,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 // K-74; spec 173).
                 if (idAnterior !== idPunto) {
                     estado.usuarioFueraRango = { activo: false };
+                    estado.salidaDeRango = null;
                     try { globalThis._ocultarPantallasDistanciaDelElemento(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
                 }
 

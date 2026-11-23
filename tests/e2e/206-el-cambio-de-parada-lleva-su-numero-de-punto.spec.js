@@ -108,7 +108,7 @@ test.describe('CC — El cambio de parada lleva su número de punto en idPunto',
     expect(r?.exito, `control: el tramo se activa (${JSON.stringify(r)})`).toBe(true);
 
     const cambio = 'NAVEGACION.CAMBIO_PARADA';
-    await expect.poll(() => vistosEn(page, 'hijo2', cambio).then(delTramo), { timeout: 15_000, message: 'hijo2: el número de punto, el tipo y la llegada de su ficha' }).toEqual([{ idPunto: TRAMO, tipo: 'tramo', llegada: false }]);
+    await expect.poll(() => vistosEn(page, 'hijo2', cambio).then(delTramo), { timeout: 15_000, message: 'hijo2: el número de punto, el tipo, la llegada de su ficha y la hora de su salida de rango (ninguna)' }).toEqual([{ idPunto: TRAMO, tipo: 'tramo', llegada: false, fueraDesde: null }]);
     await expect.poll(() => vistosEn(page, 'hijo3', cambio).then(delTramo), { timeout: 15_000, message: 'hijo3: el número de punto' }).toEqual([{ idPunto: TRAMO }]);
     await expect.poll(() => vistosEn(page, 'hijo5', cambio).then(delTramo), { timeout: 15_000, message: 'hijo5: el número de punto' }).toEqual([{ idPunto: TRAMO }]);
     await expect.poll(() => page.evaluate(() => globalThis.__eventosMapa).then((l) => l.filter((ev) => delTramo([ev.datos]).length)), { timeout: 15_000, message: 'el mapa: quién lo pidió y el número de punto' })

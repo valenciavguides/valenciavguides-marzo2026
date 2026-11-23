@@ -21,7 +21,7 @@
  *
  *   AV-1  Un tramo sin completar no enciende «avanzar» al acercarse a su final; completado, sí.
  *   AV-2  Una parada a medias no enciende «avanzar» al volver de los 5 km; completada, sí.
- *   AV-3  Control: con la parada completada, salir de rango sin gracia lo apaga y volver lo enciende.
+ *   AV-3  Control: con la parada completada, salir de rango lo apaga, sin esperar a la gracia, y volver lo enciende.
  *   AV-4  Una pulsación con el botón apagado (fuera de rango) no avanza; con el botón encendido, sí.
  *
  * ROJO ANTES QUE VERDE: con el código anterior caen AV-1, AV-2 y AV-4; AV-3 pasa, que es lo que
@@ -139,14 +139,14 @@ async function completarLaParada(page, parada) {
   await esperarAvanzar(page, false, `completada ${parada.id}, «avanzar» está encendido`);
 }
 
-/** Sale de rango sin gracia (a unos 330 m) y espera a que hijo2 lo diga y el botón se apague. El GPS emulado se mueve con las lecturas. */
+/** Sale de rango (a unos 330 m) y espera a que hijo2 confirme la salida y el botón se apague: «avanzar» no espera a la gracia (spec 229). El GPS emulado se mueve con las lecturas. */
 async function salirDeRango(page, context) {
   await context.setGeolocation({ latitude: LEJOS_DE_LA_PARADA.lat, longitude: LEJOS_DE_LA_PARADA.lng });
   await expect.poll(async () => {
     await leerEn(page, LEJOS_DE_LA_PARADA);
     return avanzarApagado(page);
-  }, { timeout: 15_000, intervals: [300], message: 'fuera de rango con la gracia agotada, «avanzar» se apaga' }).toBe(true);
-  await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.usuarioFueraRango?.activo === true), { timeout: 10_000, message: 'el padre anota que el usuario está fuera de rango' }).toBe(true);
+  }, { timeout: 15_000, intervals: [300], message: 'fuera de rango, «avanzar» se apaga sin esperar a la gracia' }).toBe(true);
+  await expect.poll(() => page.evaluate((i) => globalThis.estadoPadre.salidaDeRango?.idPunto === i, PARADA.id), { timeout: 10_000, message: 'el padre apunta la salida de rango' }).toBe(true);
 }
 
 /** Vuelve a la parada y espera a que el botón se vuelva a encender. */
@@ -224,7 +224,7 @@ test.describe('AV — «Avanzar» lo decide un solo sitio del padre', () => {
     await esperarAvanzar(page, false, 'y queda encendido');
   });
 
-  test('AV-3. Control: con la parada completada, salir de rango sin gracia apaga «avanzar» y volver lo enciende', async ({ page, context }) => {
+  test('AV-3. Control: con la parada completada, salir de rango apaga «avanzar», sin esperar a la gracia, y volver lo enciende', async ({ page, context }) => {
     test.setTimeout(120_000);
     await arrancar(page, context, PARADA);
     await activar(page, PARADA.id);

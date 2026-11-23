@@ -342,6 +342,7 @@ const estadoComponente = {
     lecturaFiable: null, // Si la última lectura del mapa es fiable (`fiable` de ACTUALIZAR_ESTADO); null hasta la primera
     _ventanaLlegada: { id: null, lecturas: [] }, // Las últimas lecturas dentro o fuera del radio de llegada, del elemento `id` (ver _confirmarPorVentana)
     _ventanaRango: { id: null, lecturas: [] }, // Lo mismo para volver dentro de rango: pide la misma confirmación que la llegada (K-185)
+    _ventanaSalida: { id: null, lecturas: [] }, // Y lo mismo para salir de rango: una lectura suelta fuera del radio no saca a nadie (spec 229)
     _llegadaDeLaFicha: false, // si la ficha del elemento actual (la del padre) tiene la llegada: solo entonces alejarse de una parada tiene la gracia de su franja. La traen el cambio de parada y, cuando entra en la ficha, ACTUALIZAR_ESTADO
     hijoListoEnviado: false  // Flag para evitar envío duplicado de HIJO_LISTO
 };
@@ -537,6 +538,8 @@ function _procesarDentroDeRango(btn, logPrefix) {
         logger.info(`${logPrefix} ✅ Usuario volvió DENTRO de rango`);
         estadoComponente.timestampSalioDeRango = null;
         estadoComponente._notificacionFueraRangoEnviada = false;
+        // Vuelta confirmada: la salida siguiente empieza a contar de cero, sin las lecturas de antes.
+        estadoComponente._ventanaSalida.lecturas = [];
         enviarMensaje({
             tipo: TIPOS_MENSAJE.NAVEGACION.GPS.DENTRO_DE_RANGO,
             destino: 'padre',
@@ -568,8 +571,9 @@ function _olvidarFueraDeRango(motivo, logPrefix) {
     estadoComponente.timestampSalioDeRango = null;
     estadoComponente.ayudaFueraDeRangoActiva = false;
     estadoComponente.fueraDeRangoActivo = false;
-    // Sin salida de rango pendiente, tampoco hay lecturas que confirmar para volver a él.
+    // Sin salida de rango pendiente, tampoco hay lecturas que confirmar para volver a él ni para salir.
     estadoComponente._ventanaRango = { id: null, lecturas: [] };
+    estadoComponente._ventanaSalida = { id: null, lecturas: [] };
     estadoComponente._notificacionFueraRangoEnviada = false;
 }
 
@@ -637,17 +641,28 @@ function verificarDistanciaYActualizarBotones() {
         return;
     }
 
-    // Volver dentro de rango pide la misma confirmación que la llegada: dos de las cuatro
-    // últimas lecturas. Con una sola, una lectura ruidosa estando a 30 m encendía el audio
-    // (docs/estudio-caminos.md, K-185). Quien no ha salido no necesita confirmar nada.
+    // Volver dentro de rango y salir de él piden la misma confirmación que la llegada: dos de las cuatro últimas lecturas,
+    // cada uno en su ventana. Con una sola, una lectura ruidosa estando a 30 m encendía el audio (docs/estudio-caminos.md,
+    // K-185), y una que caía a 200 m de la parada daba el fuera de rango y hacía volver a empezar el elemento (spec 229).
+    // Quien no ha salido no necesita confirmar que está dentro. Cada cambio empieza a contar de cero: al confirmarse una
+    // salida se vacía la ventana de la vuelta (aquí abajo), y al confirmarse una vuelta, la de la salida
+    // (_procesarDentroDeRango): una lectura de antes del cambio no ayuda a confirmar el siguiente.
     const confirmaDentro = _confirmarPorVentana(estadoComponente._ventanaRango, dentroDeRango, idPuntoActual);
+    const confirmaFuera = _confirmarPorVentana(estadoComponente._ventanaSalida, !dentroDeRango, idPuntoActual);
     if (dentroDeRango) {
         if (estadoComponente.timestampSalioDeRango === null || confirmaDentro) _procesarDentroDeRango(btn, logPrefix);
         return;
     }
 
     if (estadoComponente.timestampSalioDeRango === null) {
+        // Una lectura suelta fuera del radio no saca a nadie: hasta que se confirme la salida, nada cambia. Confirmada, la
+        // vuelta empieza a contar de cero, y la llegada también si el usuario ya había llegado: con las lecturas de antes
+        // de irse, volver a llegar se confirmaba con una sola lectura nueva. Antes de llegar no se toca: la aproximación
+        // conserva la ventana deslizante que tolera la oscilación alrededor del radio (_confirmarPorVentana).
+        if (!confirmaFuera) return;
         estadoComponente.timestampSalioDeRango = ahora;
+        estadoComponente._ventanaRango.lecturas = [];
+        if (estadoComponente._llegadaDeLaFicha || estadoComponente._llegadaNotificada === idPuntoActual) estadoComponente._ventanaLlegada.lecturas = [];
         logger.info(`${logPrefix} ⚠️ Usuario SALIÓ de rango real (${rangoMaximo}m) de ${idPuntoActual}`);
     }
 
@@ -1343,8 +1358,16 @@ try {
             const tipoRecibido = datos.tipo ||
                 (esIdDeTramo(idPunto) ? 'tramo' : 'parada');
 
-            // Otro elemento: el fuera de rango del anterior no es suyo. Reactivar el mismo elemento no lo toca.
-            if (idPunto && idPunto !== estadoComponente.idPuntoActual) _olvidarFueraDeRango(`elemento nuevo, ${idPunto}`, '[hijo2][CAMBIO_PARADA]');
+            // Otro elemento: el fuera de rango del anterior no es suyo. Reactivar el mismo elemento no lo toca. Un elemento que
+            // este frame no estaba midiendo (tras recargarse la app o este frame) puede traer del padre la hora en que el
+            // usuario salió de su rango (`fueraDesde`): la gracia sigue contando desde ella, no empieza otra (spec 229).
+            if (idPunto && idPunto !== estadoComponente.idPuntoActual) {
+                _olvidarFueraDeRango(`elemento nuevo, ${idPunto}`, '[hijo2][CAMBIO_PARADA]');
+                if (typeof datos.fueraDesde === 'number') {
+                    estadoComponente.timestampSalioDeRango = datos.fueraDesde;
+                    logger.info(`[hijo2][CAMBIO_PARADA] ${idPunto}: el usuario está fuera de su rango desde ${new Date(datos.fueraDesde).toLocaleTimeString()}; su gracia sigue desde ahí`);
+                }
+            }
             if (idPunto) estadoComponente.idPuntoActual = idPunto;
             estadoComponente.tipoParadaActual = tipoRecibido;
             estadoComponente.distanciaAlDestino = null;

@@ -27,8 +27,10 @@
  *
  * Por los caminos reales: el padre con sus hijos en AVENTURA, las lecturas por el mapa (como los specs 57 y 224), el botón de
  * saltar el audio (en inglés los audios no tienen fichero, como en el spec 124), el reto resuelto desde hijo4 y la ventana del
- * reto abierta con el botón de retos de hijo3 (como el spec 192). Para salir de rango sin esperar la gracia, una lectura a
- * 300 m: la franja «lejos», que no tiene gracia (CONFIG.GPS.GRACIA_MS). RE-7, en hijo3 dentro del marco, con un audio real.
+ * reto abierta con el botón de retos de hijo3 (como el spec 192). La salida de rango, de verdad: lecturas a 300 m hasta que
+ * hijo2 la confirma. El fin de la gracia, el aviso que hijo2 manda entonces (USUARIO_FUERA_RANGO), por su propio bus: los 15
+ * minutos de «lejos» no caben en un test, y que hijo2 lo mande a su hora lo fija el spec 229. RE-7, en hijo3 dentro del
+ * marco, con un audio real.
  *
  * ROJO ANTES QUE VERDE: sin el reinicio caen RE-1 (la ficha conserva la llegada y el reto), RE-2 (la ventana sigue abierta),
  * RE-4 en su control (el tramo no vuelve a empezar) y RE-5 (la ficha conserva la llegada); RE-3 y RE-6 pasan antes y después,
@@ -48,7 +50,7 @@ const PARADA = { id: 'Av1-P-1', clave: 'padre-P1', lat: 39.47959, lng: -0.37583,
 const TRAMO = { id: 'Av1-TR-1', clave: 'padre-TR1', audio: 'audio-Av1-TR-1-en' };
 const R = 6371000; // el radio de la Tierra de calcularDistancia (js/utils.js)
 const alNorte = (p, metros) => ({ lat: p.lat + (metros / R) * (180 / Math.PI), lng: p.lng });
-// A 300 m de la parada y del final del tramo (son el mismo sitio): la franja «lejos», sin gracia.
+// A 300 m de la parada y del final del tramo (son el mismo sitio): la franja «lejos».
 const LEJOS = alNorte(PARADA, 300);
 
 /** Una lectura del GPS por el mismo sitio por el que entra la del sensor. */
@@ -128,10 +130,25 @@ async function llegar(page, donde, p) {
     { timeout: 15_000, intervals: [300], message: `la llegada a ${p.id} consta en su ficha` }).toBe(true);
 }
 
-/** Una lectura a 300 m por vuelta, hasta que el padre apunta el fuera de rango. */
+/** Lecturas a 300 m, hasta que hijo2 confirma la salida y el padre la apunta (o, sin gracia, el fuera de rango). */
+async function salirDeRango(page, p) {
+  await expect.poll(async () => {
+    await lectura(page, LEJOS);
+    return page.evaluate((i) => globalThis.estadoPadre.salidaDeRango?.idPunto === i || globalThis.estadoPadre.usuarioFueraRango?.activo === true, p.id);
+  }, { timeout: 15_000, intervals: [300], message: `a 300 m de ${p.id}, hijo2 confirma la salida y el padre la apunta` }).toBe(true);
+}
+
+/**
+ * Sale de rango y se le agota la gracia: la salida, de verdad (salirDeRango); el fin de la gracia, el aviso que hijo2 manda
+ * entonces, por su propio bus (ver la cabecera).
+ */
 async function alejarse(page, p) {
-  await expect.poll(async () => { await lectura(page, LEJOS); return (await padre(page, p)).fueraDeRango; },
-    { timeout: 15_000, intervals: [300], message: `a 300 m de ${p.id}, el padre apunta el fuera de rango` }).toBe(true);
+  await salirDeRango(page, p);
+  const enviado = await page.evaluate((i) => document.getElementById('hijo2').contentWindow.mensajeria.enviarMensaje({
+    tipo: 'NAVEGACION.USUARIO_FUERA_RANGO', destino: 'padre', datos: { distancia: 300, franja: 'lejos', idPunto: i, timestamp: Date.now() },
+  }), p.id);
+  expect(enviado, 'hijo2 tiene que poder mandar USUARIO_FUERA_RANGO').toBe(true);
+  await expect.poll(async () => (await padre(page, p)).fueraDeRango, { timeout: 10_000, message: `agotada la gracia, el padre apunta el fuera de rango de ${p.id}` }).toBe(true);
 }
 
 async function saltarElAudio(page, p) {
@@ -282,8 +299,9 @@ test.describe('RE — Fuera de rango con la gracia agotada, el elemento a medias
     const audios = await audiosPedidos(page, PARADA.audio);
     const cambios = (await cambiosAHijo2(page, PARADA.id)).length;
 
-    await alejarse(page, PARADA);
-    expect(await fuerasDeRango(page, PARADA.id), 'control: hijo2 avisa del fuera de rango, sin gracia antes de la llegada').toBeGreaterThan(0);
+    await salirDeRango(page, PARADA);
+    await expect.poll(() => fuerasDeRango(page, PARADA.id), { timeout: 10_000, message: 'control: hijo2 avisa del fuera de rango, sin gracia antes de la llegada' }).toBeGreaterThan(0);
+    await expect.poll(async () => (await padre(page, PARADA)).fueraDeRango, { timeout: 10_000, message: 'y el padre lo apunta' }).toBe(true);
     // VENTANA-OBSERVACION: que el padre NO vuelve a activar la parada no admite poll; el fuera de rango ya está apuntado
     await page.waitForTimeout(1_500);
     expect(await audiosPedidos(page, PARADA.audio), 'sin volver a pedir el audio').toBe(audios);

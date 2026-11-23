@@ -67,7 +67,8 @@ async function prepararPadreConAventura(page) {
 // Activa la parada real Av1-P-1 como elemento actual, en AVENTURA y dentro de rango,
 // con el audio_id/reto_id del idioma pedido — mismo patrón que RA-5/RA-6 de
 // 29-recordatorio-audio.spec.js (mutar estadoPadre directamente en vez de un
-// walkthrough completo de GPS/mapa).
+// walkthrough completo de GPS/mapa). Con la llegada en su ficha: el audio de una parada
+// espera a la llegada (K-185).
 async function activarAv1P1(page, idioma) {
   await page.evaluate((idioma) => {
     globalThis.idiomaSeleccionado = idioma;
@@ -80,6 +81,7 @@ async function activarAv1P1(page, idioma) {
       padreid: 'padre-P1', tipo: 'parada', parada_id: 'Av1-P-1',
       audio_id: `audio-Av1-P-1-${idioma}`, reto_id: `R4-Av1-${idioma}`
     };
+    globalThis.estadoPadre.pendingCompleciones = { ...(globalThis.estadoPadre.pendingCompleciones || {}), 'padre-P1': { llegada: true, audio: false, reto: false, retosTotal: 1, retosCompletadosCount: 0, timestamp: Date.now(), ttlMs: 600000 } };
     globalThis.estadoPadre._audioFalloId = null;
     globalThis.actualizarEstadoControlesAudioPadre();
   }, idioma);

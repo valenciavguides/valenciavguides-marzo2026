@@ -93,13 +93,13 @@ async function activarLaParada(page) {
   await esperarAvanzar(page, true, 'recién activada y sin completar, «avanzar» está apagado');
 }
 
-/** Va a un sitio (GPS emulado y lecturas) y espera a que el padre anote que está fuera de rango con la gracia agotada. */
+/** Va a un sitio (GPS emulado y lecturas) y espera a que el padre apunte que está fuera de rango: la salida confirmada (spec 229), o la gracia agotada (antes de llegar a la parada no hay gracia). */
 async function quedarseFueraDeRango(page, context) {
   await context.setGeolocation({ latitude: LEJOS.lat, longitude: LEJOS.lng });
   await expect.poll(async () => {
     await leerEn(page, LEJOS);
-    return page.evaluate(() => globalThis.estadoPadre.usuarioFueraRango?.activo === true);
-  }, { timeout: 15_000, intervals: [300], message: 'a 330 m (sin gracia), el padre anota que el usuario está fuera de rango' }).toBe(true);
+    return page.evaluate((i) => globalThis.estadoPadre.usuarioFueraRango?.activo === true || globalThis.estadoPadre.salidaDeRango?.idPunto === i, PARADA.id);
+  }, { timeout: 15_000, intervals: [300], message: 'a 330 m, el padre apunta que el usuario está fuera de rango' }).toBe(true);
 }
 
 /** Abre el asistente con su botón y despliega sus respuestas hasta que aparece el botón del rescate. */
@@ -167,7 +167,7 @@ test.describe('RZ — El rescate deja seguir', () => {
     await esperarAvanzar(page, false, 'completada la parada, «avanzar» está encendido');
 
     await quedarseFueraDeRango(page, context);
-    await esperarAvanzar(page, true, 'completada sin rescate y fuera de rango con la gracia agotada, «avanzar» se apaga (regla 4)');
+    await esperarAvanzar(page, true, 'completada sin rescate y fuera de rango, «avanzar» se apaga sin esperar a la gracia (regla 4)');
   });
 
   test('RZ-3. El rescate se cobra al concederlo, y el cobro y el registro quedan guardados', async ({ page, context }) => {

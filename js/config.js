@@ -54,13 +54,15 @@ export const CONFIG = {
          *  más allá, «perdido». */
         LEJOS_M: 150,
         PERDIDO_M: 2000,
-        /** La gracia de cada franja antes de restringir el vídeo, «avanzar», el audio y el reto (milisegundos). «fuera» y
-         *  «desviado» dan margen a un desvío de verdad (un recado, un rodeo por obras); «lejos» y «perdido» no tienen: a esa
-         *  distancia ya no es un desvío sino un abandono o un error. La ayuda (ubicación y mapas) no espera la gracia: se
-         *  habilita al instante, en cualquier franja (guía §31.4). */
-        GRACIA_MS: { fuera: 7 * 60 * 1000, desviado: 15 * 60 * 1000, lejos: 0, perdido: 0 },
-        /** Una llegada, o una vuelta a rango, se confirma con CONFIRMACION_LLEGADA lecturas dentro entre las últimas
-         *  VENTANA_LLEGADA. */
+        /** La gracia de cada franja (milisegundos): lo que el usuario puede estar fuera del radio, desde que sale, antes de
+         *  que se le apaguen el vídeo, el audio y el reto y el elemento a medias vuelva a empezar (guía §25.7). «fuera» da
+         *  margen a un recado junto a la parada; las demás, 15 minutos: un rodeo por obras, o la bici o el patinete, que a
+         *  25 km/h se alejan casi 3 km en 7 minutos. Se cuenta una vez por salida, también tras recargarse la app o hijo2, y
+         *  la corta volver dentro de rango. «Avanzar» no tiene gracia: se apaga en cuanto se confirma la salida. La ayuda
+         *  (ubicación y mapas) tampoco la espera: se habilita al instante, en cualquier franja (guía §31.4). */
+        GRACIA_MS: { fuera: 7 * 60 * 1000, desviado: 15 * 60 * 1000, lejos: 15 * 60 * 1000, perdido: 15 * 60 * 1000 },
+        /** Una llegada, una salida de rango y una vuelta a él se confirman con CONFIRMACION_LLEGADA de las últimas
+         *  VENTANA_LLEGADA lecturas. */
         VENTANA_LLEGADA: 4,
         CONFIRMACION_LLEGADA: 2,
         /** Quien ya llegó se da por salido cuando se aleja más que el radio por este factor. */

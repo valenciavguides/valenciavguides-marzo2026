@@ -70,11 +70,13 @@ test.describe('AU — el audio que no llega', () => {
     }), 'la fase 2 de la Aventura1 en español').toBe(true);
     await cargarHijosDelPadre(page);
     await page.waitForFunction(() => globalThis.estadoPadre?.hijosInicializados?.has('hijo3'), null, { timeout: 60_000 });
-    // El elemento activo es la parada con su audio, en AVENTURA: el ▶ del padre es el de ese audio.
+    // El elemento activo es la parada con su audio, en AVENTURA, con la llegada en su ficha (el audio de una parada espera a
+    // la llegada, K-185): el ▶ del padre es el de ese audio.
     await page.evaluate((p) => {
       globalThis.estadoPadre.modo = globalThis.estadoPadre.modo || {};
       globalThis.estadoPadre.modo.actual = globalThis.MODOS.AVENTURA;
       globalThis.estadoPadre.elementoActual = { padreid: p.padreid, tipo: 'parada', parada_id: p.parada_id, audio_id: p.audio };
+      globalThis.estadoPadre.pendingCompleciones = { ...(globalThis.estadoPadre.pendingCompleciones || {}), [p.padreid]: { llegada: true, audio: false, reto: false, retosTotal: 0, retosCompletadosCount: 0, timestamp: Date.now(), ttlMs: 600000 } };
       globalThis.estadoPadre._audioFalloId = null;
     }, PARADA);
   });

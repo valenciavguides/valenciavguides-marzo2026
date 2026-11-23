@@ -101,6 +101,8 @@ async function arrancar(page, context) {
   await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
   const cambio = await page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), PARADA);
   expect(cambio?.exito, `${PARADA} tiene que activarse: ${JSON.stringify(cambio)}`).toBe(true);
+  // hijo2 ya tiene una lectura lejos: la salida de rango se confirma con dos (spec 229), y la de cada prueba es la segunda.
+  await llevarAHijo2(page, MADRID);
   await vigilarPeticiones(page);
 }
 
