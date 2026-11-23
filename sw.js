@@ -66,6 +66,7 @@ const APP_SHELL = [
   '/js/controladores-padre.js',
   '/js/reciclaje-digital.js',
   '/js/traducciones-ui.js',
+  '/js/nombres-en-pantalla.js',
   '/js/feedback-forms.js',
   '/js/data-loader.js',
   '/js/video-playback-utils.js',
@@ -92,6 +93,7 @@ const APP_SHELL = [
   '/js/indice-aventuras.js',
   '/js/terminos-aventuras.js',
   '/js/aventuras-ID-padre.js',
+  '/js/traducciones-nombres.js',
   '/js/agradecimientos-aventuras.js',
   '/js/mapa-vintage-aventuras.js',
   // Iconos
@@ -134,7 +136,7 @@ const APP_SHELL = [
 // Así, cualquier cambio real de shell actualiza la versión de caché
 // automáticamente en pre-commit y en dev:watch.
 // El navegador detecta el cambio byte-a-byte y re-registra el SW automáticamente.
-const CACHE_VERSION = 'v-34b9fb42d971';
+const CACHE_VERSION = 'v-21f90a4984ff';
 const IS_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = 'vvguides-media-v1';

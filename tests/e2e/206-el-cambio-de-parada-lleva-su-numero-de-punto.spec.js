@@ -10,7 +10,7 @@
  * confirmación de hijo3, el evento del mapa y la lista de hijo5 llevan el número de punto, el id de la entrada del elemento en la
  * tabla del mapa, en `idPunto`; la fila la busca solo el padre, por su tabla.
  *
- *   CC-1  El cambio de parada que reparte el padre lleva `{ idPunto }` a hijo3 y a hijo5 y `{ idPunto, tipo, llegada }` a hijo2 (la llegada, la de su ficha); el
+ *   CC-1  El cambio de parada que reparte el padre lleva `{ idPunto, titulo }` a hijo3 (el rótulo de su banner), `{ idPunto }` a hijo5 y `{ idPunto, tipo, llegada }` a hijo2 (la llegada, la de su ficha); el
  *         evento del mapa, `{ origen, datos: { idPunto } }`; y la confirmación de hijo3, `{ idPunto }`. Control: los tres
  *         hijos, el mapa y el padre los reciben.
  *   CC-2  La lista de hijo5, la que le llega al conectarse, es una fila `{ idPunto, tipo, etiqueta, nombre }` por punto del
@@ -109,7 +109,7 @@ test.describe('CC — El cambio de parada lleva su número de punto en idPunto',
 
     const cambio = 'NAVEGACION.CAMBIO_PARADA';
     await expect.poll(() => vistosEn(page, 'hijo2', cambio).then(delTramo), { timeout: 15_000, message: 'hijo2: el número de punto, el tipo, la llegada de su ficha y la hora de su salida de rango (ninguna)' }).toEqual([{ idPunto: TRAMO, tipo: 'tramo', llegada: false, fueraDesde: null }]);
-    await expect.poll(() => vistosEn(page, 'hijo3', cambio).then(delTramo), { timeout: 15_000, message: 'hijo3: el número de punto' }).toEqual([{ idPunto: TRAMO }]);
+    await expect.poll(() => vistosEn(page, 'hijo3', cambio).then(delTramo), { timeout: 15_000, message: 'hijo3: el número de punto y el rótulo de su banner' }).toEqual([{ idPunto: TRAMO, titulo: '📌1: Torres de Serranos → 🎯: Plaza de la Crida (Puente de Serranos) 🧭' }]);
     await expect.poll(() => vistosEn(page, 'hijo5', cambio).then(delTramo), { timeout: 15_000, message: 'hijo5: el número de punto' }).toEqual([{ idPunto: TRAMO }]);
     await expect.poll(() => page.evaluate(() => globalThis.__eventosMapa).then((l) => l.filter((ev) => delTramo([ev.datos]).length)), { timeout: 15_000, message: 'el mapa: quién lo pidió y el número de punto' })
       .toEqual([{ origen: 'padre', datos: { idPunto: TRAMO } }]);

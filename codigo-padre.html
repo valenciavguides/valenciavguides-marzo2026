@@ -6671,6 +6671,13 @@
                 // su botón de retos (abajo): la lista de sus botones y la parada actual (_enviarEstadoAHijo5).
                 if (hijoId === 'hijo5') await _enviarEstadoAHijo5(logPrefix);
                 if (hijoId === 'hijo3') {
+                    // Su banner, que nace vacío: el rótulo del elemento actual, con su cambio de parada (Script 2). Antes que el
+                    // botón de retos: ese cambio de parada lo apaga, y la sincronización de abajo lo deja como toca.
+                    if (typeof globalThis._reenviarTituloAHijo3 === 'function') {
+                        await globalThis._reenviarTituloAHijo3().catch(e => (globalThis.logger || console).warn(`${logPrefix} Error reenviando el rótulo a hijo3:`, e && e.message));
+                    } else {
+                        (globalThis.logger || console).warn(`${logPrefix} _reenviarTituloAHijo3 (Script 2) aún no disponible: el banner de hijo3 recibirá su rótulo con el siguiente cambio de parada`);
+                    }
                     // hijo3 llega con su botón de retos apagado de fábrica: se le manda el estado que
                     // le toca AHORA. Lo decide un solo sitio, _sincronizarRetoBtn, que vive en Script 2
                     // (scope de módulo separado) — se llama vía globalThis con guard, con el mismo
@@ -10287,7 +10294,7 @@ await _comprobarReanudacionAventura(logPrefix);
             }
         }
 
-        // Resuelve el contenido real de un audio_id (url/title) para incluirlo en línea en
+        // Resuelve el contenido real de un audio_id (su fichero) para incluirlo en línea en
         // AUDIO.REPRODUCIR_REQUEST — protección pasiva por parada: hijo3 ya no necesita tener
         // precargada la aventura completa, solo lo que el padre le envía en este mensaje.
         // En modo 'local' es un import ya en caché; en 'api' será la petición real al backend.
@@ -10304,9 +10311,9 @@ await _comprobarReanudacionAventura(logPrefix);
                     (globalThis.logger || console).warn(`${logPrefix} Audio ${audioId} no encontrado en ${aventura}/${idioma}`);
                     return null;
                 }
-                // Misma forma que las entradas de AUDIOS_AVENTURAS ({id, title, file}) —
-                // hijo3 (cargarYReproducirAudio) espera audioData.file, no .url.
-                return { id: encontrado.id, title: encontrado.title || null, file: encontrado.file || null };
+                // hijo3 (cargarYReproducirAudio) espera audioData.file, no .url. El título no viaja: el banner de hijo3 enseña
+                // el rótulo del elemento, que le llega con su cambio de parada (_notificarCambioParadaHijos).
+                return { id: encontrado.id, file: encontrado.file || null };
             } catch (error) {
                 (globalThis.logger || console).warn(`${logPrefix} Error resolviendo audioData para ${audioId}:`, error?.message);
                 return null;
@@ -10695,11 +10702,38 @@ await _comprobarReanudacionAventura(logPrefix);
             try { persistProgressState(); } catch (e) { (globalThis.logger || console).warn('[CAMBIO_PARADA] persistProgressState failed', e); }
         }
 
+        // El rótulo de un elemento en el idioma elegido, del único compositor de los nombres en pantalla (js/nombres-en-pantalla.js),
+        // que se carga la primera vez que hace falta: con su tabla pesa unos 56 KB, y sin él la app sigue, sin el rótulo, y se dice.
+        let _compositorDeNombres = null;
+        async function _rotuloDe(idPunto, opciones) {
+            try {
+                _compositorDeNombres ??= importarConReintentos('./js/nombres-en-pantalla.js');
+                const { rotuloDelElemento } = await _compositorDeNombres;
+                return rotuloDelElemento(globalThis.aventuraSeleccionada, globalThis.idiomaSeleccionado, idPunto, opciones);
+            } catch (error) {
+                _compositorDeNombres = null;
+                loggerScript2.error(`[PADRE][NOMBRES] El compositor de los nombres en pantalla no ha llegado: ${idPunto} sin rótulo`, error);
+                return null;
+            }
+        }
+
+        // El banner de un hijo3 recién listo —al arrancar o recargado por su supervisor— nace vacío: se le manda el rótulo del
+        // elemento actual con su cambio de parada, como al activarse el elemento. Lo llama su HIJO_LISTO (Script 1), antes que
+        // el botón de retos, que ese cambio de parada apaga.
+        async function _reenviarTituloAHijo3() {
+            const idPunto = _idDelElementoActual();
+            if (!idPunto) return;
+            await enviarMensaje_S2({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, destino: 'hijo3', datos: { idPunto, titulo: await _rotuloDe(idPunto, { banner: true }) } });
+        }
+        globalThis._reenviarTituloAHijo3 = _reenviarTituloAHijo3;
+
         // El cambio de parada a cada hijo que lo usa, con el número de punto del elemento (idPunto); a hijo2, también su tipo y si su ficha tiene la llegada.
         // A hijo5, siempre que esté conectado, también cuando el cambio lo pidió él: su marca sigue a lo que aplica el padre,
         // no al toque. Sin conectar no se le manda: al conectarse recibe la parada actual con su lista (_enviarEstadoAHijo5).
         async function _notificarCambioParadaHijos({ idPunto, tipo, llegada, logPrefix }) {
             const notificaciones = [];
+            // A hijo3, el rótulo del elemento para su banner (titulo).
+            const titulo = await _rotuloDe(idPunto, { banner: true });
             if (estado.hijosInicializados?.has('hijo5')) {
                 notificaciones.push(
                     Promise.resolve(enviarMensaje_S2({
@@ -10729,7 +10763,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 Promise.resolve(enviarMensaje_S2({
                     tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA,
                     destino: 'hijo3',
-                    datos: { idPunto }
+                    datos: { idPunto, titulo }
                 })).catch(error => {
                     (globalThis.logger || console).warn(`${logPrefix} Error notificando a hijo3:`, error);
                     return null;

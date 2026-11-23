@@ -75,7 +75,7 @@ export function registrarControladoresDatos({
             await enviarMensaje({
                 tipo: TIPOS_MENSAJE.AUDIO.REPRODUCIR_REQUEST,
                 destino: mensaje.origen,
-                datos: { audioId, audioData: { id: encontrado.id, title: encontrado.title || null, file: encontrado.file || null }, autoplay: false }
+                datos: { audioId, audioData: { id: encontrado.id, file: encontrado.file || null }, autoplay: false }
             });
             logger.info(`${logPrefix} ✅ Audio ${audioId} reenviado a ${mensaje.origen}`);
         } catch (error) {

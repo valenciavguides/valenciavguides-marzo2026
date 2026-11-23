@@ -564,22 +564,6 @@
         // reproduce solo.
         _resetearProgresoVisual();
 
-        // Actualizar título de la parada con efecto marquee si no cabe
-        const tituloEl = document.getElementById('titulo-parada');
-        const tituloSpan = document.getElementById('titulo-parada-text');
-        if (tituloEl && tituloSpan && audioData.title) {
-            tituloSpan.textContent = audioData.title;
-            tituloEl.classList.remove('marquee');
-            // Activar marquee si el texto es más ancho que el contenedor
-            requestAnimationFrame(() => {
-                if (tituloSpan.scrollWidth > tituloEl.clientWidth) {
-                    // Duplicar texto para efecto continuo
-                    tituloSpan.textContent = audioData.title + '\u00A0\u00A0\u00A0\u00A0\u00A0' + audioData.title;
-                    tituloEl.classList.add('marquee');
-                }
-            });
-        }
-
         if (autoplay) {
             try {
                 await audioPlayer.play();
@@ -1337,12 +1321,31 @@
             }
         });
 
-        // Controlador: NAVEGACION.CAMBIO_PARADA (acepta cambio y confirma)
+        // El banner con el rótulo del elemento (lo compone el padre: js/nombres-en-pantalla.js), con efecto marquee si no cabe.
+        function _ponerTituloParada(titulo) {
+            const tituloEl = document.getElementById('titulo-parada');
+            const tituloSpan = document.getElementById('titulo-parada-text');
+            if (!tituloEl || !tituloSpan) return;
+            tituloSpan.textContent = titulo || '';
+            tituloEl.classList.remove('marquee');
+            if (!titulo) return;
+            // Activar marquee si el texto es más ancho que el contenedor
+            requestAnimationFrame(() => {
+                if (tituloSpan.scrollWidth > tituloEl.clientWidth) {
+                    // Duplicar texto para efecto continuo
+                    tituloSpan.textContent = titulo + '\u00A0\u00A0\u00A0\u00A0\u00A0' + titulo;
+                    tituloEl.classList.add('marquee');
+                }
+            });
+        }
+
+        // Controlador: NAVEGACION.CAMBIO_PARADA (acepta cambio, pone el rótulo del elemento en el banner y confirma)
         registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, async (mensaje) => {
             const logPrefix = `[hijo3][NAVEGACION.CAMBIO_PARADA][${mensaje?.origen || 'desconocido'}]`;
             try {
-                const { idPunto = null } = mensaje.datos || {};
+                const { idPunto = null, titulo = null } = mensaje.datos || {};
                 logger.info(`${logPrefix} Cambio de parada recibido: ${idPunto}`);
+                _ponerTituloParada(titulo);
                 // Resetear botón retos al cambiar de parada
                 if (retosBtn) retosBtn.classList.remove('activo');
                 _resetSpinRetosBtn();
