@@ -4929,7 +4929,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-552c45d9c133'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-34b9fb42d971'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5999,7 +5999,7 @@ El padre usa `localStorage` para restaurar el estado de la aventura entre recarg
 | Clave | Escritor | Lector adicional | Contenido | Cuándo se borra |
 |-------|---------|-----------------|-----------|-----------------|
 | `vv_aventura_iniciada` | padre (activación inicial) + padre (`_hdl_SISTEMA_CAMBIO_MODO`, en cada cambio de modo real de la sesión — incluida la activación de dev mode) | `reciclaje-digital.js` (lee para log antes de borrar; `verificarTimeoutAventura()` lee `aventura`+`timestamp` para la ventana de compra) | `{ aventura, idioma, modo, dev, timestamp }` — punto de entrada de `ejecutarRestauracionAventura()`. `modo` (`'casa'`\|`'aventura'`) y `dev` (booleano) son **dimensiones independientes**, no derivables una de otra: existen dev/CASA, dev/AVENTURA y prod/AVENTURA. Ambos reflejan el estado real de la sesión en cada momento — se escriben en la activación y se resincronizan en cada cambio de modo. | `limpiarDatosAventura()` (fin/reset) y `_borrarAventuraGuardada()` («elegir otra» y la vuelta a CASA); si no es JSON válido, `leerJSON` la borra al leerla |
-| `vv_progreso` | padre (`persistProgressState()`, solo en AVENTURA: en cada `CAMBIO_PARADA`, al fijar la parada por defecto, al completarse un elemento, al cobrarse un rescate y en cada anotación de la ficha del elemento, `_anotarEnFicha()`) | padre al restaurar (el elemento sale de `elementoActualId`, §9.10) y el diálogo de reanudación (enseña «parada N de M» con `indiceProgreso` y `totalParadas`) | `{ indiceProgreso, elementoActualId, totalParadas, tiempoRestante, tramoSkipsUsados, rescateEnCurso, ficha, aventura, idioma, timestamp }`; `ficha` es `{ clave, llegada, audio, reto, retosCompletadosCount }` del elemento actual, o `null` si todavía no tiene ficha; `rescateEnCurso` es `{ elementoId }` del elemento rescatado hasta que se avanza, o `null` (§25.19) | `limpiarDatosAventura()`, `_borrarAventuraGuardada()`, y el progreso caducado, de otra aventura o de otro idioma (`_restoreCheckStale`, `_restoreCheckMismatch`) o roto (`leerJSON`) |
+| `vv_progreso` | padre (`persistProgressState()`, solo en AVENTURA: en cada `CAMBIO_PARADA`, al fijar la parada por defecto, al completarse un elemento, al cobrarse un rescate, en cada anotación de la ficha del elemento (`_anotarEnFicha()`), al apuntarse una salida de rango y al deshacerla la vuelta (`GPS.RESTRINGIDO`, `GPS.DENTRO_DE_RANGO`), y cada vez que el mapa suma camino en un tramo (`procesarPosicionGPSParaAventura()`)) | padre al restaurar (el elemento sale de `elementoActualId`, §9.10) y el diálogo de reanudación (enseña «parada N de M» con `indiceProgreso` y `totalParadas`) | `{ indiceProgreso, elementoActualId, totalParadas, tiempoRestante, tramoSkipsUsados, rescateEnCurso, salidaDeRango, recorrido, ficha, aventura, idioma, timestamp }`; `ficha` es `{ clave, llegada, audio, reto, retosCompletadosCount }` del elemento actual, o `null` si todavía no tiene ficha; `rescateEnCurso` es `{ elementoId }` del elemento rescatado hasta que se avanza, o `null` (§25.19); `salidaDeRango` es `{ idPunto, desde }`, la salida de rango del elemento actual, o `null` (§25.7); `recorrido` es `{ idPunto, metros }`, lo andado del tramo (`funcionesMapa.recorridoDelTramo()`), o `null` sin tramo («Distancia recorrida») | `limpiarDatosAventura()`, `_borrarAventuraGuardada()`, y el progreso caducado, de otra aventura o de otro idioma (`_restoreCheckStale`, `_restoreCheckMismatch`) o roto (`leerJSON`) |
 | `vv_idioma` | padre (`_hdl_SELECCION_IDIOMA_SELECCIONADO`, su único escritor) | `En-busca-del-tesoro.html` `_checkUrlParams()` (el idioma de la despedida, tras la recarga) y `globalThis.idiomaDeLaInterfaz()` del padre (el idioma de la interfaz antes de elegir) | Código de idioma: `'es'`, `'en'`, etc. | `limpiarDatosAventura()`, «elegir otra» (`_elegirOtraAventura()` → `_borrarAventuraGuardada({ conIdioma: true })`, en sus dos diálogos) y `_hdl_SELECCION_REINICIAR` (la vuelta a la elección de idioma sin recargar: el «no» del reto R-2, el ✗ de P3 y el «No» del aviso sin audio) |
 | `vv_paradas_completadas` | padre | padre al restaurar | Array de pares `[[id, registro], ...]` — formato nativo de `Map.entries()`. Se restaura con `new Map(paradasObj)`, **no** con `Object.entries()` (este último produce claves numéricas y rompe el dedup). | `limpiarDatosAventura()` y `_borrarAventuraGuardada()` |
 | `vv_debug` | Manual (DevTools) | `js/proteccion.js` | `'1'` = modo debug activo: `proteccion.js` no instala ninguna capa (§26.8) | Manual, **y también `limpiarDatosAventura()`**, que vacía el almacenamiento entero |
@@ -6560,7 +6560,7 @@ Solo puede afectar a tramos cortos, y es demostrable: lo exigido es el 40 % de l
 
 **Reinicio del contador.** Reinicia las tres variables a la vez (`_distanciaRecorridaTramo` a 0, `_ultimaPosParaRecorrido` y `_saltoPendienteRecorrido` a `null`) y solo cuando el tramo activo cambia de verdad — comparando contra `estadoMapa._tramoDeRecorrido` (id propio del contador), nunca contra `estadoMapa.tramoActual`. Esa distinción importa: `limpiarPorEstado()` pone `tramoActual` a `null` en cada cambio de modo sin que eso signifique que el usuario abandona el tramo — resetear ahí borraría progreso de caminata real. Como `procesarPosicionGPSParaAventura()` resuelve el elemento activo fresco en cada lectura GPS (vía `_siguienteIdElementoNavegable()`, basado en el elemento actual del padre, `_idDelElementoActual()`), el reinicio ocurre solo, sin necesitar enganches explícitos en `completarCambioParada()` ni en `limpiarPorEstado()` — la siguiente lectura GPS tras cualquier cambio real de elemento ya lo detecta.
 
-**La distancia recorrida no persiste al cerrar y reabrir la PWA, y es deliberado.** El payload de `vv_progreso` (`persistProgressState()`) guarda `indiceProgreso`, `elementoActualId`, `totalParadas`, `tiempoRestante`, `tramoSkipsUsados`, la ficha del elemento actual (`ficha`: llegada, audio y reto, §25.10), aventura e idioma — **y no la distancia recorrida**. `estadoMapa` es estado de módulo, así que muere con la página. Al reabrir en mitad de un tramo se restauran el elemento activo, los saltos de seguridad ya gastados y lo hecho en el tramo (su audio terminado sigue terminado), pero los metros andados vuelven a 0: hay que volver a cubrir el 40 %.
+**La distancia recorrida se guarda con el progreso.** `vv_progreso` lleva `recorrido`: el tramo y sus metros (`funcionesMapa.recorridoDelTramo()`, `{ idPunto, metros }`, o `null` sin tramo), que `persistProgressState()` le pide al mapa, su único dueño. La lectura en la que `_acumularDistanciaRecorrida()` cuenta un paso (devuelve `true`) llama a `persistProgressState()`: lo guardado va al día con lo andado. Al reanudar, `_restoreApplyState()` lo repone en el mapa (`funcionesMapa.restaurarRecorrido()`) si es del tramo que se reanuda, y de ningún otro; la referencia y el paso pendiente empiezan de cero, así que la primera lectura es la referencia nueva y desde ella se sigue sumando. Un recorrido ilegible no se repone, y el mapa lo dice. Sin esto, una recarga a mitad de un tramo pediría volver a andar el 40 % desde donde se está, y con menos del 40 % por delante la llegada sería imposible. Lo fija `tests/e2e/231-lo-andado-de-un-tramo-sobrevive-a-una-recarga.spec.js` (RT-1 a RT-3).
 
 Lo que se conserva es el límite antiabuso (`tramoSkipsUsados`) y lo ya hecho dentro del elemento; la distancia a medio andar, no. El rescate descuenta al avanzar de verdad, no al confirmar (§25.19). **La consecuencia, que hay que conocer:** si se cierra la PWA justo al final de un tramo, sin que el GPS haya confirmado todavía la llegada, y se reabre allí mismo, ese tramo no se puede completar por GPS sin volver a acumular la distancia —dando vueltas, si hace falta— o pedir un rescate desde el asistente (§25.19). Está medido: el test TA-2 de `57-llegada-tramo-recorrido.spec.js` arranca una página limpia, que es exactamente el estado de después de reabrir, planta al usuario en el destino y da 150 lecturas con ±10/±20/±30 m — cero llegadas en las tres.
 
@@ -8229,6 +8229,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `228-el-elemento-a-medias-vuelve-a-empezar.spec.js` | 8 | Fuera de rango con la gracia agotada, el elemento a medias vuelve a empezar (§25.7), con el padre y sus hijos en AVENTURA, con una salida de rango de verdad (lecturas a 300 m, que hijo2 confirma) y el aviso de la gracia agotada que manda hijo2, por su bus: una parada con la llegada y el reto hechos vuelve con la ficha a cero, la cola de retos sin hechos, el audio al principio (⏹) y, a hijo2, el cambio de parada sin la llegada, sigue fuera de rango, y de vuelta la llegada cuenta (RE-1); con la ventana del reto abierta, la ventana se cierra (RE-2); una parada completada no se toca (RE-3, control); un tramo con el audio escuchado lo conserva, y el camino andado: de vuelta en su final, se completa (RE-4); un tramo con su llegada y el audio sin escuchar conserva la llegada, y su audio vuelve al principio (RE-5); una parada a la que aún no se ha llegado no vuelve a empezar (RE-6, control); hijo3, con su audio sonando, al pedírselo otra vez lo deja sonar donde va (RE-7), y al pedirle otro para el que suena y le dice al padre que está en pausa (RE-8). |
 | `229-la-salida-de-rango-se-confirma-y-su-gracia-se-cuenta-una-vez.spec.js` | 7 | La salida de rango se confirma, y su gracia se cuenta una vez (§25.7, §29.4), con el padre y sus hijos en AVENTURA, lecturas por el mapa y la recarga real: una lectura suelta fuera del radio no cambia nada y la segunda confirma la salida (SR-1); en «lejos» corre la gracia, sin fuera de rango (SR-2); volver dentro de rango corta la gracia y una salida nueva empieza a contar de cero (SR-3, control); «avanzar» se apaga en cuanto se confirma la salida, sin esperar a la gracia, y vuelve con la vuelta (SR-4); la hora de la salida se guarda con el progreso, y tras recargar con la gracia ya agotada no hay otra (SR-5); tras recargar con la gracia corriendo, no hay fuera de rango (SR-6, control); volver a activar el elemento le devuelve a hijo2 la hora de la salida (SR-7). |
 | `230-cerca-es-el-circulo-naranja.spec.js` | 7 | «Cerca» es el círculo naranja (`CONFIG.GPS.RADIO_LLEGADA_M`, 15 m), hasta el punto de una parada o hasta el camino de un tramo (§4.7d, §25.5c), con el padre y sus hijos en AVENTURA, lecturas por el mapa y la línea pedida con el mismo mensaje que manda el botón de ubicación: en un tramo, la línea va al punto de su camino más cercano al usuario, a mitad de un segmento, y no a su inicio (CN-1); en una parada, a su punto (CN-2, control); en una parada se quita a 5 m y no a 30 (CN-3); en un tramo se quita al volver a su camino, a mitad de él, y no a 40 m (CN-4); `proximidadReal` en un tramo es su camino —a mitad, sí; a 40 m, no— (CN-5) y en una parada su círculo —a 30 m, no; a 5 m, sí— (CN-6); quien estuvo en el camino de un tramo, se fue, pidió la línea y vuelve a él a mitad, ve «Ha vuelto al camino» (CN-7). |
+| `231-lo-andado-de-un-tramo-sobrevive-a-una-recarga.spec.js` | 3 | Lo andado de un tramo sobrevive a una recarga («Distancia recorrida», §25.10), con el padre y sus hijos en AVENTURA, lecturas por el mapa y la recarga real con su diálogo de reanudación: lo andado se guarda con el progreso, el tramo y sus metros, los mismos que lleva el mapa (RT-1); tras recargar a mitad del tramo, lo andado vuelve y las lecturas en el final dan la llegada (RT-2); lo andado de otro tramo no vale para este (RT-3, control). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8766,7 +8767,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 220 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 221 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9284,7 +9285,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-552c45d9c133';
+const CACHE_VERSION = 'v-34b9fb42d971';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -10442,7 +10443,7 @@ Si el usuario **cierra el navegador** o **recarga la página** (por accidente, p
 |-------|-----------|------------------|
 | `vv_idioma` | Idioma seleccionado (ej: `es`) | Al seleccionar idioma en P2 |
 | `vv_aventura_iniciada` | JSON con aventura, idioma, modo, `dev` y timestamp (§10.18) | Al pulsar el botón de los logos (P17), tras el «sí» del Reto R-2 — el padre lo guarda al recibir `SELECCION.AVENTURA_ACTIVADA`, y lo resincroniza en cada cambio de modo real |
-| `vv_progreso` | JSON con el identificador del elemento actual, el índice, el total de paradas, la ficha del elemento actual (llegada, audio y reto), los rescates usados y el rescate en curso (§25.19) | En cada cambio de parada y cada vez que se hace algo en el elemento actual |
+| `vv_progreso` | JSON con el identificador del elemento actual, el índice, el total de paradas, la ficha del elemento actual (llegada, audio y reto), los rescates usados y el rescate en curso (§25.19), la salida de rango (§25.7) y lo andado del tramo («Distancia recorrida») | En cada cambio de parada, cada vez que se hace algo en el elemento actual y cada vez que el mapa suma camino en un tramo |
 | `vv_paradas_completadas` | Mapa serializado de paradas completadas | Al completar cada parada |
 
 Cuando el usuario vuelve a abrir la aplicación y el sistema detecta que hay una aventura activa (`vv_aventura_iniciada` existe), en lugar de empezar desde cero, aparece un **diálogo de reanudación** en el idioma guardado. Los textos de los 12 idiomas (`TRADUCCIONES_REANUDACION`) están centralizados en `js/traducciones-ui.js` e importados en `codigo-padre.html` Script 1 — ver §10 (tabla "Datos en el frontend").
@@ -10474,7 +10475,7 @@ Si el usuario no toca nada, a los **30 segundos** se reanuda automáticamente (p
 5. Se cargan los datos de la aventura.
 6. Se activa el modo AVENTURA, el GPS y el reloj de compra de hijo1 — incluida la sincronización de `estadoMapa.modo` en `funciones-mapa.js` (ver "Sincronización de `estadoMapa.modo` al reanudar sesión", §11). `_activarModoRest()` pasa por el mismo `_hdl_SISTEMA_CAMBIO_MODO` que cualquier cambio de modo, con `restaurado: true`; una de sus tres diferencias es que el mapa se sincroniza con `sincronizarModoMapa()` en vez de `manejarCambioModoMapa()`.
 7. Se restaura el progreso: el elemento en curso, por su identificador guardado (si no está en los datos, se dice con un error y se sigue desde la parada por defecto) — dispara el `NAVEGACION.CAMBIO_PARADA` real del elemento restaurado.
-8. El usuario continúa en el elemento en que lo deja, con lo que lleva hecho en él. `vv_progreso` guarda la ficha del elemento actual (`ficha`: `clave`, `llegada`, `audio`, `reto` y `retosCompletadosCount`) cada vez que se anota algo en ella (`_anotarEnFicha()`, §9.2.3). Al reanudar, `_restoreApplyState()` la deja en `estado._fichaGuardada` y la activación del elemento restaurado, si la `clave` es la suya y el modo es AVENTURA, la vuelca en la ficha recién creada. El audio terminado sigue terminado: el botón de retos de hijo3 se enciende sin volver a escucharlo ni a saltarlo (§7.4). El reto resuelto sigue resuelto, y la cola de retos nace con él hecho. La llegada confirmada sigue confirmada. Si con lo guardado la ficha está completa y el elemento no figura como completado, se completa en esa misma activación. El recordatorio «pulse retos» corre de nuevo si el audio está terminado y queda reto (§25.5d). El reloj de la ficha (`timestamp`, el que mide el recordatorio de rescate, §25.19) empieza de nuevo. No se guardan la distancia andada dentro de un tramo (ver §"Distancia recorrida") ni, en un elemento con varios retos, los retos sueltos de una cola a medias. Un `vv_progreso` sin `ficha`, o con la ficha de otro elemento, deja la del elemento a cero. Un rescate concedido y a falta de pulsar «avanzar» sigue registrado (`estado.rescateEnCurso`, §25.19): «avanzar» se enciende aunque el usuario siga fuera de la zona, y el rescate no se cobra otra vez. Un elemento completado y a falta de pulsar «avanzar» se activa listo para avanzar: `_elementoCompletado()` lo encuentra en `paradasCompletadas`, no se le crea ficha, `estado.paradaListaParaAvanzar` queda a `true` y `_sincronizarAvanzar()` enciende «avanzar» en hijo2 si nada más lo impide (§29.4). Cubierto por `tests/e2e/124-lo-hecho-en-la-parada-sobrevive-a-una-recarga.spec.js` (FG-1 a FG-9) y `tests/e2e/123-elemento-completado-sigue-completado.spec.js` (EC-1 a EC-3).
+8. El usuario continúa en el elemento en que lo deja, con lo que lleva hecho en él. `vv_progreso` guarda la ficha del elemento actual (`ficha`: `clave`, `llegada`, `audio`, `reto` y `retosCompletadosCount`) cada vez que se anota algo en ella (`_anotarEnFicha()`, §9.2.3). Al reanudar, `_restoreApplyState()` la deja en `estado._fichaGuardada` y la activación del elemento restaurado, si la `clave` es la suya y el modo es AVENTURA, la vuelca en la ficha recién creada. El audio terminado sigue terminado: el botón de retos de hijo3 se enciende sin volver a escucharlo ni a saltarlo (§7.4). El reto resuelto sigue resuelto, y la cola de retos nace con él hecho. La llegada confirmada sigue confirmada. Si con lo guardado la ficha está completa y el elemento no figura como completado, se completa en esa misma activación. El recordatorio «pulse retos» corre de nuevo si el audio está terminado y queda reto (§25.5d). El reloj de la ficha (`timestamp`, el que mide el recordatorio de rescate, §25.19) empieza de nuevo. Lo andado de un tramo vuelve también, aparte de la ficha (`recorrido`, ver «Distancia recorrida»). No se guardan, en un elemento con varios retos, los retos sueltos de una cola a medias. Un `vv_progreso` sin `ficha`, o con la ficha de otro elemento, deja la del elemento a cero. Un rescate concedido y a falta de pulsar «avanzar» sigue registrado (`estado.rescateEnCurso`, §25.19): «avanzar» se enciende aunque el usuario siga fuera de la zona, y el rescate no se cobra otra vez. Un elemento completado y a falta de pulsar «avanzar» se activa listo para avanzar: `_elementoCompletado()` lo encuentra en `paradasCompletadas`, no se le crea ficha, `estado.paradaListaParaAvanzar` queda a `true` y `_sincronizarAvanzar()` enciende «avanzar» en hijo2 si nada más lo impide (§29.4). Cubierto por `tests/e2e/124-lo-hecho-en-la-parada-sobrevive-a-una-recarga.spec.js` (FG-1 a FG-9) y `tests/e2e/123-elemento-completado-sigue-completado.spec.js` (EC-1 a EC-3).
 
 **Por qué el modo se activa antes de restaurar el progreso, no después:** `_restaurarProgresoRest()` (paso 7) dispara el `CAMBIO_PARADA` real del elemento restaurado (`_restoreBroadcast()` → `despacharLocal()` → `_hdl_NAVEGACION_CAMBIO_PARADA`), y ese handler decide varias cosas según `estado.modo?.actual === MODOS.AVENTURA` — si arranca el recordatorio de audio (§25.5c), si el elemento ya completado queda listo para avanzar y cómo queda «avanzar». `estado.modo.actual` **no lo escribe `codigo-padre.html` en ningún sitio**: sus tres únicas asignaciones están en `manejarCambioModo()` de `js/app.js` (el *optimistic update* del principio, la reafirmación de campos mínimos después de esperar a los hijos, y `restaurarEstadoModoAnterior()` si el cambio falla). En una reanudación, `_activarModoRest()` (paso 6) llega ahí por la vía normal — invoca `_hdl_SISTEMA_CAMBIO_MODO` con `modo: _modoRest` en vez de reimplementar la mitad de sus efectos —, así que es el único punto de la reanudación que provoca ese cambio. Con el modo ya aplicado antes de que se procese la parada restaurada, esas ramas reciben el valor real (`aventura`), no el valor de arranque (`null`) con el que empieza `estado.modo.actual` antes de cualquier restauración. El mismo orden evita un segundo problema: el `CAMBIO_MODO` que `_activarModoRest()` difunde a los hijos llega a hijo2 antes que el `CAMBIO_PARADA` — así `_resetarEstadoParaModo()` (§24) limpia el estado antes de que lleguen los datos reales de la parada, en vez de después, donde los borraría justo tras fijarlos. Cubierto por `tests/e2e/40-orden-restauracion-modo-antes-parada.spec.js`.
 
@@ -12702,7 +12703,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-552c45d9c133';
+const CACHE_VERSION = 'v-34b9fb42d971';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14579,7 +14580,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `mostrarImagenOverlay` | clásico 10 (L1750) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2151) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1786) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L8636) | clásico 10 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L8652) | clásico 10 | función/objeto |
 | `avisoConImagen` | clásico 4 (L73) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L218) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L292) | módulo 1 | función/objeto |
@@ -14591,38 +14592,38 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `cerrarChatSoporte` | clásico 9 (L1657) | módulo 1, módulo 2 | función/objeto |
 | `construirEstadoChat` | clásico 9 (L1660) | módulo 1 | función/objeto |
 | `__cargarDatosAventuraDiferidos` | módulo 1 (L3904) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5182) | clásico 14 | estado |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5198) | clásico 14 | estado |
 | `__MENSAJERIA_INICIADA` | módulo 1 (L4067) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5645) | módulo 2 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5661) | módulo 2 | función/objeto |
 | `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3839) | módulo 2 | función/objeto |
 | `__vv_DATOS_AVENTURAS` | módulo 1 (L3838) | módulo 2 | función/objeto |
 | `__vv_INDICE_AVENTURAS` | módulo 1 (L3822) | módulo 2 | función/objeto |
 | `__vv_MAPAS_VINTAGE` | módulo 1 (L3840) | módulo 2 | función/objeto |
 | `__vv_registroScript1` | módulo 1 (L3720) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4996) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4982) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4953) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6869) | módulo 2 | función/objeto |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L5012) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4998) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4969) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6885) | módulo 2 | función/objeto |
 | `_coordenadasDelInicio` | módulo 1 (L3952) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L8238) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8464) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8364) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L8254) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L8480) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8380) | módulo 2 | función/objeto |
 | `_devModeActivo` | módulo 1 (L4165) | módulo 2, módulo 5 | estado |
 | `_entradaDeCoordenadas` | módulo 1 (L3939) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8333) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8548) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8440) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8339) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8556) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8208) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7736) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5977) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5997) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6540) | clásico 4 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L8349) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L8564) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8456) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8355) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8572) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8224) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7752) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5993) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L6013) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6556) | clásico 4 | función/objeto |
 | `ajustarTimeoutPorConexion` | módulo 1 (L4010) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L5118) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7522) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7521) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L5134) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L7538) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7537) | módulo 2 | función/objeto |
 | `claveDe` | módulo 1 (L2986) | módulo 2 | función/objeto |
 | `CONFIG_PADRE` | módulo 1 (L4083) | módulo 2 | función/objeto |
 | `enviarMensaje` | módulo 1 (L4004) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
@@ -14632,50 +14633,50 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `filaPorPunto` | módulo 1 (L2987) | módulo 2 | función/objeto |
 | `getEstadoSafe` | módulo 1 (L4283) | módulo 2 | función/objeto |
 | `hideParentLoadingOverlay` | módulo 1 (L2931) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L5119) | clásico 7, clásico 9, módulo 2 | estado |
+| `idiomaSeleccionado` | módulo 1 (L5135) | clásico 7, clásico 9, módulo 2 | estado |
 | `idPuntoDe` | módulo 1 (L2985) | módulo 2 | función/objeto |
 | `limpiarDatosAventura` | módulo 1 (L3011) | módulo 2 | función/objeto |
 | `MODOS` | módulo 1 (L4003) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4819) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7939) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L8008) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7866) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7676) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7719) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4381) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5210) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5237) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4835) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7955) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L8024) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7882) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7692) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7735) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4392) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L5226) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L5253) | módulo 2 | función/objeto |
 | `reproducirVideoConBuffer` | módulo 1 (L3024) | clásico 10 | función/objeto |
 | `retryUntilAvailable` | módulo 1 (L2963) | módulo 2 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L6250) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L6178) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L6108) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6327) | módulo 2 | función/objeto |
-| `showGpsSignalOverlay` | módulo 1 (L6544) | módulo 2 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L6266) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L6194) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L6124) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L6343) | módulo 2 | función/objeto |
+| `showGpsSignalOverlay` | módulo 1 (L6560) | módulo 2 | función/objeto |
 | `showParentLoadingOverlay` | módulo 1 (L2919) | módulo 2 | función/objeto |
 | `TIPOS_MENSAJE` | módulo 1 (L4002) | clásico 9, clásico 10, módulo 2 | función/objeto |
 | `toggleRotationMessage` | módulo 1 (L4144) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2947) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L3007) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L13011) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9486) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12065) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10655) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12993) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12141) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11158) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11804) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12246) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9425) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10528) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10674) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10599) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10561) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8721) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8867) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L12017) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9290) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L13027) | módulo 2 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L13027) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9502) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12081) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10671) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L13009) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12157) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11174) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11820) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12262) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9441) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10544) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10690) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10615) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10577) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8737) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8883) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L12033) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9306) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L13043) | módulo 2 | función/objeto |
 
 </details>
 

@@ -156,6 +156,37 @@ function _resetDistanciaRecorridaSiNuevoTramo(tramoId) {
 }
 
 /**
+ * Lo andado del tramo activo, para guardarlo con el progreso (persistProgressState del padre, vv_progreso): el id del
+ * tramo y sus metros, o null sin tramo.
+ * @returns {{idPunto: string, metros: number}|null}
+ */
+export function recorridoDelTramo() {
+    if (!estadoMapa._tramoDeRecorrido) return null;
+    return { idPunto: estadoMapa._tramoDeRecorrido, metros: estadoMapa._distanciaRecorridaTramo || 0 };
+}
+
+/**
+ * Repone lo andado de un tramo al reanudar la aventura (lo trae el padre de vv_progreso, solo si es el del tramo que se
+ * reanuda). La referencia y el paso pendiente empiezan de cero: la primera lectura después es la referencia nueva, como
+ * al empezar un tramo, y desde ella se sigue sumando. Un recorrido ilegible no se repone, y se dice.
+ * @param {{idPunto: string, metros: number}} recorrido
+ * @returns {boolean} si se ha repuesto
+ */
+export function restaurarRecorrido(recorrido) {
+    const { idPunto, metros } = recorrido || {};
+    if (typeof idPunto !== 'string' || !Number.isFinite(metros) || metros < 0) {
+        logger.error(`[funciones-mapa] Recorrido guardado ilegible: ${JSON.stringify(recorrido)}; el tramo cuenta desde cero`);
+        return false;
+    }
+    estadoMapa._tramoDeRecorrido = idPunto;
+    estadoMapa._distanciaRecorridaTramo = metros;
+    estadoMapa._ultimaPosParaRecorrido = null;
+    estadoMapa._saltoPendienteRecorrido = null;
+    logger.info(`[funciones-mapa] Lo andado de ${idPunto} repuesto: ${Math.round(metros)} m`);
+    return true;
+}
+
+/**
  * Acumula distancia REAL recorrida durante el tramo activo, filtrando ruido de GPS.
  *
  * EL FALLO QUE ESTO CORRIGE (2026-09-08)
@@ -206,6 +237,7 @@ function _resetDistanciaRecorridaSiNuevoTramo(tramoId) {
  * @param {number} lat
  * @param {number} lng
  * @param {number} [accuracy] Radio de precisión de la lectura, en metros
+ * @returns {boolean} si esta lectura ha sumado camino
  */
 function _acumularDistanciaRecorrida(lat, lng, accuracy, distanciaExigida) {
 
@@ -276,6 +308,7 @@ function _acumularDistanciaRecorrida(lat, lng, accuracy, distanciaExigida) {
     estadoMapa._distanciaRecorridaTramo = (estadoMapa._distanciaRecorridaTramo || 0) + salto;
     estadoMapa._ultimaPosParaRecorrido = { lat, lng };
     estadoMapa._saltoPendienteRecorrido = null;
+    return true;
 }
 
 
@@ -2640,8 +2673,11 @@ async function procesarPosicionGPSParaAventura(posicion) {
         // La longitud se calcula ANTES de acumular: el acumulador necesita saber cuánta
         // distancia exige este tramo para no pedir nunca un paso mayor que ella.
         const longitudRealTramo = esTramoActivo ? _calcularLongitudRealTramo(siguienteParada) : 0;
-        if (esTramoActivo) {
-            _acumularDistanciaRecorrida(latitude, longitude, accuracy, longitudRealTramo * CONFIG.GPS.RECORRIDO_MINIMO_TRAMO);
+        // Lo andado se guarda con el progreso en cuanto crece (persistProgressState del padre, vv_progreso): una recarga a
+        // mitad del tramo lo repone (restaurarRecorrido) y no hay que volver a andarlo (spec 231).
+        if (esTramoActivo && _acumularDistanciaRecorrida(latitude, longitude, accuracy, longitudRealTramo * CONFIG.GPS.RECORRIDO_MINIMO_TRAMO)) {
+            if (typeof globalThis.persistProgressState === 'function') globalThis.persistProgressState();
+            else logger.error(`${logPrefix} persistProgressState no está: lo andado del tramo no se guarda`);
         }
         // Umbral del 40% — no exige seguir el trazado exacto (un rodeo real por obras cuenta
         // igual, ver GUIA-COMPLETA), solo haber cubierto terreno real comparable, no un atajo
@@ -2787,6 +2823,8 @@ globalThis.funcionesMapa = {
     calcularToleranciaGPS,
     radioLlegada,
     procesarPosicionGPSParaAventura,
+    recorridoDelTramo,
+    restaurarRecorrido,
     manejarCambioModoMapa,
     sincronizarModoMapa,
     reactivarSeguimientoCamara,

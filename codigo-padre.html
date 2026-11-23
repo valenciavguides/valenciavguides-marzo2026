@@ -4302,6 +4302,18 @@
             };
         }
 
+        // Lo andado del tramo actual, de su único dueño, el mapa (js/funciones-mapa.js, recorridoDelTramo): su id y sus
+        // metros, o null. Sin el mapa no hay nada que guardar, y se dice una vez.
+        let _avisadoSinRecorrido = false;
+        function _recorridoParaGuardar() {
+            if (typeof globalThis.funcionesMapa?.recorridoDelTramo === 'function') return globalThis.funcionesMapa.recorridoDelTramo();
+            if (!_avisadoSinRecorrido) {
+                _avisadoSinRecorrido = true;
+                (globalThis.logger || console).error('[PADRE][PROGRESO] Sin funcionesMapa.recorridoDelTramo: lo andado del tramo no se guarda');
+            }
+            return null;
+        }
+
         // Persistencia del progreso de la aventura
         function persistProgressState() {
             try {
@@ -4336,17 +4348,16 @@
                     elementoActualId: idPuntoDe(estado.elementoActual),
                     totalParadas: totalParadas,
                     tiempoRestante: typeof estado.tiempoRestante === 'number' ? estado.tiempoRestante : null,
-                    // Rescates a petición ya gastados (§25.19) — a diferencia de la
-                    // distancia recorrida (js/funciones-mapa.js, que se reinicia adrede al
-                    // cerrar la app), esto SÍ debe persistir: es un límite antiabuso, no
-                    // contabilidad de progreso — sin persistirlo, cerrar y reabrir la PWA
-                    // antes de cada rescate los daría ilimitados, sin el tope de la aventura.
+                    // Rescates a petición ya gastados (§25.19): un límite antiabuso — sin persistirlo, cerrar y
+                    // reabrir la PWA antes de cada rescate los daría ilimitados, sin el tope de la aventura.
                     tramoSkipsUsados: typeof estado.tramoSkipsUsados === 'number' ? estado.tramoSkipsUsados : 0,
                     // El rescate concedido sobre el elemento actual: sin guardarlo, tras una recarga el punto rescatado
                     // volvería a mirar la zona y el usuario que no puede llegar se quedaría sin avanzar.
                     rescateEnCurso: estado.rescateEnCurso ? { elementoId: estado.rescateEnCurso.elementoId } : null,
                     // La salida de rango del elemento actual: tras recargar, su gracia sigue contando desde ella (spec 229).
                     salidaDeRango: estado.salidaDeRango ? { idPunto: estado.salidaDeRango.idPunto, desde: estado.salidaDeRango.desde } : null,
+                    // Lo andado del tramo actual: tras recargar a mitad del tramo, no hay que volver a andarlo (spec 231).
+                    recorrido: _recorridoParaGuardar(),
                     // Lo hecho dentro del elemento actual. Sin esto, al recargarse la app la parada
                     // empezaba de cero: el audio ya escuchado o saltado y el reto ya resuelto había
                     // que repetirlos (docs/estudio-caminos.md, K-89).
@@ -4492,6 +4503,11 @@
             // cuando esa activación termina. Un progreso guardado sin este campo es anterior a
             // él: la ficha nace a cero, como entonces.
             estado._fichaGuardada = (obj.ficha && typeof obj.ficha === 'object' && typeof obj.ficha.clave === 'string') ? obj.ficha : null;
+            // Lo andado vale para el tramo que se reanuda, y para ninguno más (spec 231). Lo repone su dueño, el mapa.
+            if (obj.recorrido?.idPunto === id) {
+                if (typeof globalThis.funcionesMapa?.restaurarRecorrido === 'function') globalThis.funcionesMapa.restaurarRecorrido(obj.recorrido);
+                else (globalThis.logger || console).error(`${logPrefix} Sin funcionesMapa.restaurarRecorrido: lo andado de ${id} no se repone`);
+            }
             return true;
         }
 
