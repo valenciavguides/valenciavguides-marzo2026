@@ -10,12 +10,12 @@
  *         lo vuelve a sacar.
  *   BV-1  «Ha vuelto a su aventura» no sale la primera vez que se llega a un punto, aunque la línea verde de ubicación esté
  *         puesta: no hay a qué volver.
- *   BV-2  Control: quien ya estuvo a 50 m o menos, se alejó, pidió la línea y vuelve, sí lo ve.
+ *   BV-2  Control: quien ya estuvo dentro del círculo naranja (15 m), se alejó, pidió la línea y vuelve a él, sí lo ve.
  *   AU-1  Si la primera lectura en AVENTURA cae a 40 m, el audio queda apagado: en una parada la gracia de la franja «fuera»
  *         corre solo después de la llegada.
  *   AU-2  Una lectura suelta dentro de 15 m no lo enciende: volver dentro de rango pide lo mismo que la llegada (dos de
  *         cuatro). Con la llegada confirmada, sí; y alejarse a 30 m ya no lo apaga, porque ahí empieza la gracia.
- *   AU-3  Con el audio apagado no sale «Recuerde pulsar play», aunque haya pasado el tiempo y esté a 50 m o menos.
+ *   AU-3  Con el audio apagado no sale «Recuerde pulsar play», aunque haya pasado el tiempo y esté dentro del círculo naranja.
  *   AC-1..AC-5  Cada cartel pide solo lo que el usuario puede pulsar en ese momento, con sus iconos (K-188): «Ha llegado»
  *         pide play y no «avanzar» (AC-1), y en un idioma sin audio grabado pide ⏩ (AC-2); «Ha vuelto a su aventura», con
  *         todo apagado, no pide nada (AC-3); el de inicio de tramo, al completar la parada, pide «avanzar», play y la línea
@@ -136,17 +136,18 @@ test.describe('LL/BV/AU — En el punto de inicio: «Ha llegado», «Ha vuelto a
     await lectura(page, context, 120);
     await pulsarUbicacion(page);
     await lectura(page, context, 60);
-    await lectura(page, context, 45);
-    await lectura(page, context, 40);
+    await lectura(page, context, 10);
+    await lectura(page, context, 8);
     expect(await carteles(page)).not.toContain('cartel-bienvenida-parada');
   });
 
   test('BV-2. Control: quien ya estuvo cerca, se alejó y vuelve con la línea verde, sí ve «Ha vuelto a su aventura»', async ({ page, context }) => {
-    await lectura(page, context, 40);
+    await lectura(page, context, 10);
     await lectura(page, context, 120);
+    await lectura(page, context, 125);
     await pulsarUbicacion(page);
     await lectura(page, context, 60);
-    await lectura(page, context, 45);
+    await lectura(page, context, 10);
     expect(await carteles(page)).toContain('cartel-bienvenida-parada');
   });
 
@@ -171,7 +172,8 @@ test.describe('LL/BV/AU — En el punto de inicio: «Ha llegado», «Ha vuelto a
     await lectura(page, context, 25);
     expect(await audioApagado(page), 'a 25 m, sin haber llegado').toBe(true);
     await page.waitForTimeout(13_000); // VENTANA-OBSERVACION: el recordatorio pide 10 s desde la activación y mira cada 2 s
-    await lectura(page, context, 24);
+    await lectura(page, context, 10);
+    expect(await audioApagado(page), 'a 10 m con una sola lectura dentro del radio: sin la llegada, el audio sigue apagado').toBe(true);
     expect(await carteles(page)).not.toContain('cartel-recordatorio-audio');
   });
 });
@@ -222,11 +224,12 @@ test.describe('AC — Cada cartel pide solo lo que se puede pulsar en ese moment
 
   test('AC-3. «Ha vuelto a su aventura», con «avanzar» y el audio apagados, no pide nada', async ({ page, context }) => {
     await arrancar(page, context);
-    await lectura(page, context, 40);
+    await lectura(page, context, 10);
     await lectura(page, context, 120);
+    await lectura(page, context, 125);
     await pulsarUbicacion(page);
     await lectura(page, context, 60);
-    await lectura(page, context, 45);
+    await lectura(page, context, 10);
     const { texto, iconos } = await leerCartel(page, 'cartel-bienvenida-parada');
     expect(texto).toBe('Ha vuelto a su aventura.');
     expect(iconos).toEqual([]);
@@ -259,7 +262,7 @@ test.describe('AC — Cada cartel pide solo lo que se puede pulsar en ese moment
     await lectura(page, context, 125);
     await pulsarUbicacion(page);
     await lectura(page, context, 60);
-    await lectura(page, context, 40);
+    await lectura(page, context, 10);
     const { texto, iconos } = await leerCartel(page, 'cartel-bienvenida-tramo');
     for (const pide of ['play', 'línea azul']) expect(texto, `pide ${pide}`).toContain(pide);
     expect(texto, 'no pide «avanzar», que está apagado').not.toContain('avanzar');

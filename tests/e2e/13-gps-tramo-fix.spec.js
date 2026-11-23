@@ -20,7 +20,7 @@
  *         físicamente, el GPS ya apuntaba al que venía después (nunca se detectaba la llegada real, incluida la parada 0
  *         al empezar).
  *   PD-1  Una precisión mala (>50 m) no descarta la lectura: la distancia se calcula igual.
- *   PM-1  Volver a .inicio (≤50 m) limpia la polyline manual; PM-2, lejos de .inicio no se toca.
+ *   PM-1  Volver al camino (a su .inicio) limpia la polyline manual; PM-2, a 40 m del camino (junto a su .fin) no se toca.
  *   DC-1  En el punto de INICIO de un tramo, distanciaAlCamino ≈0 m mientras distanciaAlDestino se mantiene grande (bug 3
  *         del reporte de campo: el aviso de "fuera de rango" saltaba nada más empezar a caminar).
  *   DC-2  Sobre un waypoint intermedio (lejos de .inicio y .fin), distanciaAlCamino también da ~0 m.
@@ -276,12 +276,11 @@ test.describe('GT — Lo que el mapa mide de un tramo (sin hijo2)', () => {
     expect(logDistancia, `El GPS debía apuntar a Av1-P-0 (el elemento activo), no al siguiente en el array: "${logDistancia}"`).toContain('Distancia a Av1-P-0');
   });
 
-  // PM — Limpieza de la polyline manual (botón ubicación, siempre verde) al volver de
-  // verdad a .inicio — destino real de la línea mientras el tramo no esté completo (nunca
-  // .fin, ver PC-1 en 20-tramo-inicio-y-revelado.spec.js). El origen/destino que se le pasa
-  // aquí a dibujarPolylineNavegacion() es el mismo que resolvería _resolverCoordenadasElemento()
-  // en la app real para este tramo.
-  test('PM-1. Volver a .inicio (≤50m) limpia la polyline manual', async ({ page }) => {
+  // PM — La polyline manual (botón ubicación, siempre verde) se quita al volver al camino del tramo, dentro del
+  // círculo naranja (CONFIG.GPS.RADIO_LLEGADA_M, 15 m), y a más distancia no se toca. A mitad del camino, con el padre
+  // y sus hijos, lo mide el spec 230 (CN-4). La línea se dibuja aquí con dibujarPolylineNavegacion(): para quitarla no
+  // cuenta su destino, sino la distancia al camino.
+  test('PM-1. Volver al camino (a su .inicio) limpia la polyline manual', async ({ page }) => {
     const logs = [];
     page.on('console', msg => logs.push(msg.text()));
 
@@ -297,7 +296,7 @@ test.describe('GT — Lo que el mapa mide de un tramo (sin hijo2)', () => {
       });
     }, TRAMO);
 
-    // Lectura en .inicio: dentro de radio (≤50m) — debe limpiar la polyline manual.
+    // Lectura en .inicio: en el camino, dentro del círculo naranja — debe limpiar la polyline manual.
     await page.evaluate(async (tramo) => {
       await globalThis.funcionesMapa.procesarPosicionGPSParaAventura({
         coords: { latitude: tramo.inicio.lat, longitude: tramo.inicio.lng, accuracy: 5 },
@@ -305,11 +304,11 @@ test.describe('GT — Lo que el mapa mide de un tramo (sin hijo2)', () => {
     }, TRAMO);
     await page.waitForTimeout(300);
 
-    const huboLimpieza = logs.some(l => l.includes('A ≤50m de .inicio, removiendo polyline manual de navegación'));
-    expect(huboLimpieza, 'Volver de verdad a .inicio (≤50m) debe limpiar la polyline manual').toBe(true);
+    const huboLimpieza = logs.some(l => l.includes('dentro del círculo naranja: removiendo polyline manual de navegación'));
+    expect(huboLimpieza, 'Volver de verdad al camino (a su .inicio) debe limpiar la polyline manual').toBe(true);
   });
 
-  test('PM-2. Lejos de .inicio (en .fin, ~120m) la polyline manual no se toca', async ({ page }) => {
+  test('PM-2. A 40 m del camino (al este de su .fin) la polyline manual no se toca', async ({ page }) => {
     const logs = [];
     page.on('console', msg => logs.push(msg.text()));
 
@@ -325,17 +324,19 @@ test.describe('GT — Lo que el mapa mide de un tramo (sin hijo2)', () => {
       });
     }, TRAMO);
 
-    // Lectura en .fin (~120m de .inicio, el destino real de la línea) — no debe limpiar
-    // la manual que el usuario acaba de pedir, aunque .fin sea el punto final del tramo.
-    await page.evaluate(async (tramo) => {
-      await globalThis.funcionesMapa.procesarPosicionGPSParaAventura({
-        coords: { latitude: tramo.fin.lat, longitude: tramo.fin.lng, accuracy: 5 },
-      });
-    }, TRAMO);
+    // A 40 m al este de .fin, a más de 15 m de todo el camino: no debe quitar la línea que el usuario acaba de pedir.
+    const fuera = puntoADistancia(TRAMO.fin.lat, TRAMO.fin.lng, 40, 90);
+    const alCamino = await page.evaluate(async ({ p, tramo }) => {
+      const { puntoMasCercanoEnLinea, puntosDelCamino, calcularDistancia } = await import('/js/utils.js');
+      const c = puntoMasCercanoEnLinea(p, puntosDelCamino(tramo));
+      return calcularDistancia(p.lat, p.lng, c.lat, c.lng);
+    }, { p: fuera, tramo: TRAMO });
+    expect(alCamino, 'precondición: el punto está a más de 15 m del camino').toBeGreaterThan(15);
+    await enviarLecturaGPS(page, fuera);
     await page.waitForTimeout(300);
 
     const huboLimpieza = logs.some(l => l.includes('removiendo polyline manual de navegación'));
-    expect(huboLimpieza, 'Lejos de .inicio, la polyline manual debe permanecer aunque esté en .fin').toBe(false);
+    expect(huboLimpieza, 'A 40 m del camino, la polyline manual debe permanecer').toBe(false);
   });
 
   // DC — distanciaAlCamino: la distancia al camino real (inicio→waypoints→fin), separada

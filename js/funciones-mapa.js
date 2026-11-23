@@ -16,7 +16,7 @@ import {
 import { CONFIG } from './config.js';
 import { TIPOS_MENSAJE, MODOS, TIPOS_NAVEGABLES, esModoValido } from './constants.js';
 import { validarCoordenadas } from './validacion.js';
-import { ajustarTimeoutPorConexion, calcularDistancia, puntoMasCercanoEnLinea, sleep, pedirPosicionPuntual, consultarPermisoGeolocalizacion } from './utils.js';
+import { ajustarTimeoutPorConexion, calcularDistancia, puntoMasCercanoEnLinea, puntosDelCamino, sleep, pedirPosicionPuntual, consultarPermisoGeolocalizacion } from './utils.js';
 import logger from './logger.js';
 
 /**
@@ -131,7 +131,7 @@ function calcularToleranciaGPS(elemento) {
  * @returns {number} Longitud en metros
  */
 function _calcularLongitudRealTramo(elemento) {
-    const puntos = [elemento?.inicio, ...(elemento?.waypoints || []), elemento?.fin].filter(p => p?.lat && p?.lng);
+    const puntos = puntosDelCamino(elemento);
     let total = 0;
     for (let i = 0; i < puntos.length - 1; i++) {
         total += calcularDistancia(puntos[i].lat, puntos[i].lng, puntos[i + 1].lat, puntos[i + 1].lng);
@@ -305,8 +305,8 @@ const estadoMapa = {
     gpsPrecision: null, // Precisión actual del GPS en metros
     ultimaUbicacion: null, // { lat, lng } - última ubicación GPS recibida
     gpsVisualActivo: false, // Si la línea de la ruta y los marcadores del tramo están a la vista (lo ponen _ocultarNavegacion y revelarNavegacion); en producción no lo lee nadie: lo mira el spec 20, en estado.gps.visualActivo
-    proximidadReal: false, // Distancia real ≤50m al destino activo, independiente de gpsVisualActivo (ver sincronizarEstadoGPSConPadre)
-    _elementoVisitadoDeCerca: null, // id del elemento en el que el usuario ya estuvo a 50 m o menos en AVENTURA: sin eso, «Ha vuelto» no tiene a qué volver (K-184)
+    proximidadReal: false, // Si la última lectura fiable está dentro del círculo naranja del punto o del camino del elemento activo; la leen los recordatorios del padre (ver sincronizarEstadoGPSConPadre)
+    _elementoVisitadoDeCerca: null, // id del elemento en cuyo círculo naranja (el de su punto o el de su camino) ya estuvo el usuario en AVENTURA: sin eso, «Ha vuelto» no tiene a qué volver (K-184)
     paradaActual: null,
     tramoActual: null,
     // Distancia real recorrida durante el tramo activo — segundo requisito para confirmar
@@ -1373,7 +1373,7 @@ function dibujarTramo(tramo) {
         validarCoordenadas(tramo.inicio);
         validarCoordenadas(tramo.fin);
 
-        const puntos = [tramo.inicio, ...(tramo.waypoints || []), tramo.fin];
+        const puntos = puntosDelCamino(tramo);
 
         if (!_mapaInstance) {
             throw new Error('Mapa no inicializado');
@@ -1920,7 +1920,7 @@ async function completarCambioParada() {
             });
 
             // Limpiar polyline/marcador manual del botón ubicación del elemento anterior —
-            // limpiarPolylineNavegacion() solo se dispara por cercanía real a .inicio/al punto
+            // limpiarPolylineNavegacion() solo se dispara por cercanía real al camino o al punto
             // (procesarPosicionGPSParaAventura), así que si el usuario pidió ubicación para un
             // elemento y avanza al siguiente sin llegar nunca a estar cerca, esa línea y el 🎯
             // quedaban huérfanos en el mapa indefinidamente.
@@ -1990,8 +1990,7 @@ async function completarCambioParada() {
                     }
                 } catch(e) { logger.warn(`${logPrefix} Error añadiendo marcadores tramo:`, e); } // NOSONAR
 
-                const puntos = [tramoData.inicio, ...tramoData.waypoints, tramoData.fin]
-                    .filter(p => p?.lat && p?.lng);
+                const puntos = puntosDelCamino(tramoData);
 
                 if (puntos.length > 1) {
                     logger.info(`${logPrefix} 🎬 Zoom del TRAMO ${idPunto} hacia su inicio (${tieneParadaAnterior ? 'alejar y acercar' : 'acercar'})`);
@@ -2573,9 +2572,9 @@ async function procesarPosicionGPSParaAventura(posicion) {
         // Calcular tolerancia GPS dinámica para el elemento actual
         const toleranciaGPS = calcularToleranciaGPS(siguienteParada);
 
-        // Distancia al CAMINO (no al destino) — solo difiere de `distancia` en tramos, y
-        // solo se usa para decidir si el usuario se ha desviado de la ruta (aviso de fuera
-        // de rango en hijo2/padre). Medir esa desviación contra la distancia al punto de
+        // Distancia al CAMINO (no al destino) — solo difiere de `distancia` en tramos. Con
+        // ella decide hijo2 si el usuario se ha desviado de la ruta (su fuera de rango), y
+        // aquí, si está cerca (más abajo). Medir esa desviación contra la distancia al punto de
         // FIN es lo que hacía saltar el aviso nada más empezar a caminar un tramo largo:
         // en Av1-TR-1, por ejemplo, el propio punto de inicio ya está a ~99m en línea recta
         // del punto de fin, muy por encima de los ~61m de tolerancia calculados para ese
@@ -2585,16 +2584,14 @@ async function procesarPosicionGPSParaAventura(posicion) {
         // tolerancia (que ya tiene en cuenta lo separados que están los waypoints entre sí,
         // ver calcularToleranciaGPS) sigue aplicando, pero contra la baseline correcta.
         let distanciaAlCamino = distancia;
-        if (siguienteParada.tipo === 'tramo' && Array.isArray(siguienteParada.waypoints)) {
-            const puntosCamino = [siguienteParada.inicio, ...siguienteParada.waypoints, siguienteParada.fin]
-                .filter(p => p?.lat && p?.lng);
-            if (puntosCamino.length >= 2) {
-                const puntoCercano = puntoMasCercanoEnLinea({ lat: latitude, lng: longitude }, puntosCamino);
-                if (puntoCercano) {
-                    distanciaAlCamino = calcularDistancia(latitude, longitude, puntoCercano.lat, puntoCercano.lng);
-                }
-            }
+        if (siguienteParada.tipo === 'tramo') {
+            const puntoCercano = puntoMasCercanoEnLinea({ lat: latitude, lng: longitude }, puntosDelCamino(siguienteParada));
+            if (puntoCercano) distanciaAlCamino = calcularDistancia(latitude, longitude, puntoCercano.lat, puntoCercano.lng);
         }
+        // «Cerca» es el círculo naranja (radioLlegada(), CONFIG.GPS.RADIO_LLEGADA_M), medido al camino: al punto de una
+        // parada, y en un tramo a cualquier punto de su camino. Decide tres cosas: la proximidad de los recordatorios, que
+        // se quite la línea de ubicación y la visita de «Ha vuelto» (más abajo; spec 230).
+        const cerca = distanciaAlCamino <= radioLlegada();
 
         logger.debug(`${logPrefix} Distancia a ${siguienteParada.id}: ${Math.ceil(distancia)}m (camino: ${Math.ceil(distanciaAlCamino)}m, tolerancia: ${toleranciaGPS}m)`);
 
@@ -2668,12 +2665,11 @@ async function procesarPosicionGPSParaAventura(posicion) {
         // guía §31.4).
         const lecturaFiable = !(typeof accuracy === 'number' && accuracy > CONFIG.GPS.PRECISION_MINIMA);
         if (estadoMapa.modo === MODOS.AVENTURA) {
-            // Proximidad real al elemento activo — a diferencia de gpsVisualActivo (que se
-            // activa al instante al revelarse el trazado, sin relación con la distancia real
-            // desde 7dda4d6), esto SÍ mide la distancia de esta misma lectura GPS. Único consumo
-            // hoy: el gate de proximidad del recordatorio "pulse play" en codigo-padre.html — no
-            // reutilizar gpsVisualActivo para eso otra vez (ver GUIA-COMPLETA §25.5c).
-            if (lecturaFiable) estadoMapa.proximidadReal = distancia <= CONFIG.GPS.CERCA_M;
+            // Proximidad real al elemento activo: el círculo naranja de su punto o de su camino (`cerca`, más arriba), con
+            // esta misma lectura. A diferencia de gpsVisualActivo, que dice si el trazado está a la vista y no mide nada.
+            // La leen los recordatorios «pulse play», «pulse saltar» y «pulse retos» del padre (guía §25.5c): en un tramo
+            // salen mientras se anda su camino.
+            if (lecturaFiable) estadoMapa.proximidadReal = cerca;
             sincronizarEstadoGPSConPadre();
             // El aviso de señal no fiable lo decide y lo enseña el padre: aquí solo se le dice cómo es esta lectura.
             if (typeof globalThis.precisionDeLaLectura === 'function') globalThis.precisionDeLaLectura(lecturaFiable);
@@ -2727,28 +2723,18 @@ async function procesarPosicionGPSParaAventura(posicion) {
         // No tocar rutasActivas aquí — ahí vive la polyline sólida y persistente del propio
         // tramo (dibujada por dibujarTramo() en completarCambioParada).
         //
-        // El destino real de la línea manual, mientras el tramo no esté completo, es .inicio
-        // (dibujarPolylineNavegacion()/_resolverCoordenadasElemento() siempre apuntan ahí, nunca
-        // a .fin) — medir aquí contra `distancia` (que para un tramo es contra .fin, ver más
-        // arriba) dejaba la línea sin limpiarse nunca solo por volver a estar cerca de .inicio.
-        // En una parada, `distancia` ya es la correcta sin cálculo aparte (su .coordenadas ES
-        // el destino). La llegada real al .fin del tramo (que sí completa el tramo, vía
-        // pendingCompleciones en el padre) limpia esta misma línea por otra vía: cambia el
-        // elemento activo, y completarCambioParada() ya limpia la polyline manual sin condición
-        // en cada cambio de elemento.
-        let _distanciaParaLimpiarManual = distancia;
-        if (siguienteParada.tipo === 'tramo' && siguienteParada.inicio?.lat && siguienteParada.inicio?.lng) {
-            _distanciaParaLimpiarManual = calcularDistancia(latitude, longitude, siguienteParada.inicio.lat, siguienteParada.inicio.lng);
-        }
-        const _polylineManualCerca = lecturaFiable && _distanciaParaLimpiarManual <= CONFIG.GPS.CERCA_M;
-        // «Ha vuelto» solo tiene sentido si el usuario ya estuvo en este elemento: a 50 m o
-        // menos, la misma distancia que quita la línea verde, y en AVENTURA. La primera vez que
-        // llega con la línea puesta no hay a qué volver, y no sale nada (docs/estudio-caminos.md,
-        // K-184). Se mira antes de apuntar esta lectura.
+        // La línea va al punto del camino más cercano a quien la pidió (en una parada, a su punto: lo decide el padre,
+        // _resolverCoordenadasElemento), y se quita al volver a estar cerca (`cerca`, el círculo naranja): en un tramo, en
+        // cualquier punto de su camino. La llegada al .fin del tramo, que lo completa, la quita por otra vía: cambia el
+        // elemento activo, y completarCambioParada() quita la línea en cada cambio de elemento.
+        const _polylineManualCerca = lecturaFiable && cerca;
+        // «Ha vuelto» solo tiene sentido si el usuario ya estuvo en este elemento: dentro de su círculo naranja, lo mismo
+        // que quita la línea verde, y en AVENTURA. La primera vez que llega con la línea puesta no hay a qué volver, y no
+        // sale nada (K-184). Se mira antes de apuntar esta lectura.
         const _yaEstuvoCerca = estadoMapa._elementoVisitadoDeCerca === derivedParadaId;
         if (_polylineManualCerca && estadoMapa.modo === MODOS.AVENTURA) estadoMapa._elementoVisitadoDeCerca = derivedParadaId;
         if (_polylineManualCerca && polylineNavegacion) {
-            logger.info(`${logPrefix} 🗺️ A ≤50m de .inicio, removiendo polyline manual de navegación`);
+            logger.info(`${logPrefix} 🗺️ A ${Math.ceil(distanciaAlCamino)} m de ${derivedParadaId}, dentro del círculo naranja: removiendo polyline manual de navegación`);
             try {
                 // limpiarPolylineNavegacion() borra la polyline Y su marcador 🎯
                 // (marcadorDestinoNavegacion) juntos — quitar solo la polyline aquí dejaba el

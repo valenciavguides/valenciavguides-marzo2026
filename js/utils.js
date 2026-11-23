@@ -715,6 +715,17 @@ export function calcularDistancia(lat1, lon1, lat2, lon2) {
 }
 
 /**
+ * Los vértices del camino de un tramo, en orden: su inicio, sus waypoints y su fin, los que traen latitud y longitud. Es la
+ * única definición del camino: la usan su longitud, su trazado, su encuadre, la distancia del usuario a él y el destino de
+ * la línea de ubicación. Un tramo sin waypoints es la recta de su inicio a su fin.
+ * @param {{inicio?:{lat:number,lng:number}, waypoints?:Array<{lat:number,lng:number}>, fin?:{lat:number,lng:number}}} tramo
+ * @returns {Array<{lat:number,lng:number}>}
+ */
+export function puntosDelCamino(tramo) {
+    return [tramo?.inicio, ...(tramo?.waypoints || []), tramo?.fin].filter((p) => p?.lat && p?.lng);
+}
+
+/**
  * Punto más cercano sobre una polilínea a un punto dado (sustituye a L.GeometryUtil.closest).
  * Proyección plana local (aplanando la longitud por cos(latitud)) — precisión suficiente
  * para las distancias de un tramo de aventura (decenas/cientos de metros); no válida para

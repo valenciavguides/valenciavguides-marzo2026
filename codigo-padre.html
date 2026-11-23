@@ -3938,6 +3938,19 @@
         }
         globalThis._entradaDeCoordenadas = _entradaDeCoordenadas;
 
+        // Las coordenadas del punto de inicio de la aventura elegida (su entrada `tipo: 'inicio'`), de la misma tabla que
+        // _entradaDeCoordenadas: la posición de reserva cuando el GPS no da ninguna al activarse
+        // (_aplicarFallbackCoordenadasGPS) y el destino de la línea de ubicación sin elemento actual (Script 2, por
+        // globalThis). Sin entrada de inicio no se inventa ningún punto: se dice en el registro y se devuelve null.
+        function _coordenadasDelInicio(logPrefix) {
+            const entradas = globalThis.__vv_DATOS_AVENTURAS?.[globalThis.aventuraSeleccionada]?.['coordenadas-hijo2.html']?.coordenadas || [];
+            const inicio = entradas.find((e) => e.tipo === 'inicio')?.coordenadas;
+            if (inicio?.lat && inicio?.lng) return { lat: inicio.lat, lng: inicio.lng };
+            (globalThis.logger || console).error(`${logPrefix} ${globalThis.aventuraSeleccionada || 'Sin aventura elegida'}: no hay punto de inicio en su tabla de coordenadas`);
+            return null;
+        }
+        globalThis._coordenadasDelInicio = _coordenadasDelInicio;
+
         // 🔥 AUTO-DISTRIBUCIÓN: Si ya hay una aventura seleccionada, marcar como pendiente hasta que el sistema esté listo
         if (globalThis.aventuraSeleccionada && globalThis.idiomaSeleccionado) {
             (globalThis.logger || console).info('[PADRE] 🔄 Detectada aventura ya seleccionada, marcando distribución como pendiente hasta inicialización completa...');
@@ -4195,7 +4208,7 @@
                 error: null,
                 ultimaUbicacion: null,
                 visualActivo: false, // Controla si polyline y emojis se muestran en modo AVENTURA
-                proximidadReal: false, // Distancia real ≤50m al destino activo (funciones-mapa.js) — a diferencia de visualActivo, nunca se activa solo por revelarse el trazado
+                proximidadReal: false, // Si la última lectura fiable está dentro del círculo naranja del punto o del camino del elemento activo (funciones-mapa.js); la leen los recordatorios — a diferencia de visualActivo, nunca se activa solo por revelarse el trazado
             },
 
             // Estado de progreso de aventura
@@ -5286,27 +5299,6 @@
 
         globalThis.calcularDistancia = calcularDistancia;
 
-        /**
-         * Helper: obtener coordenadas del punto de inicio de la aventura actual
-         * (evita hardcodear lat/lng). Accesible desde activarGPS. Devuelve siempre
-         * algo válido: el punto de inicio real o, si no está disponible, una
-         * coordenada fija de Valencia como último recurso.
-         * No confundir con _obtenerCoordenadasFallbackP0() (Script 2) — mismo
-         * propósito, implementación independiente para _hdl_NAVEGACION_MOSTRAR_UBICACION_POLYLINE.
-         */
-        function _obtenerCoordenadasP0Fallback() {
-            try {
-                const coords = globalThis.AVENTURA_PARADAS;
-                if (Array.isArray(coords)) {
-                    const inicio = coords.find(e => e.tipo === 'inicio' && e.coordenadas);
-                    if (inicio && inicio.coordenadas) {
-                        return { lat: inicio.coordenadas.lat, lng: inicio.coordenadas.lng };
-                    }
-                }
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-            return { lat: 39.47876, lng: -0.37626 };
-        }
-
         async function _gpsEsperarHijosListos(logPrefix) {
             try {
                 const sm = globalThis.__stateManager || globalThis.__vv_stateManager;
@@ -5337,12 +5329,12 @@
         }
 
         function _aplicarFallbackCoordenadasGPS(est, logPrefix, maxAttempts) {
-            // Las coordenadas del punto de inicio salen de los datos del propio padre: hijo2 no guarda
-            // ninguna (docs/estudio-caminos.md, K-130). Qué se devuelve cuando no hay entrada de inicio, y
-            // si esta función y _obtenerCoordenadasFallbackP0() de Script 2 quedan en una, está por decidir
-            // (K-83).
-            const fallbackCoords = _obtenerCoordenadasP0Fallback();
-            est.gps.posicionUsuario = { ...fallbackCoords, accuracy: 1000, timestamp: Date.now() };
+            // La posición de reserva es el punto de inicio de la aventura elegida, de los datos del propio padre
+            // (_coordenadasDelInicio, la misma función que da el destino de la línea de ubicación sin elemento actual). Sin
+            // punto de inicio no se pone ninguna: _coordenadasDelInicio lo dice en el registro.
+            const inicio = _coordenadasDelInicio(logPrefix);
+            if (!inicio) return;
+            est.gps.posicionUsuario = { ...inicio, accuracy: 1000, timestamp: Date.now() };
             est.gps.ultimaUbicacion = est.gps.posicionUsuario;
             est.gps.precision = 1000;
             (globalThis.logger || console).warn(`${logPrefix} No se obtuvo posición inicial aceptable tras ${maxAttempts} intentos; fallback a inicio aplicado: [${est.gps.posicionUsuario.lat}, ${est.gps.posicionUsuario.lng}]`);
@@ -8017,8 +8009,8 @@ await _comprobarReanudacionAventura(logPrefix);
 
         // Cartel breve y no bloqueante al confirmarse por GPS que el usuario vuelve al
         // camino de un TRAMO en el que ya estuvo: procesarPosicionGPSParaAventura()
-        // (funciones-mapa.js) lo saca al quitar la línea verde de ubicación a 50 m o menos,
-        // solo si antes ya estuvo a esa distancia de ese mismo elemento
+        // (funciones-mapa.js) lo saca al quitar la línea verde de ubicación, de vuelta en el círculo
+        // naranja de su camino, solo si antes ya estuvo dentro de él en ese mismo elemento
         // (estadoMapa._elementoVisitadoDeCerca). La primera vez que llega no sale nada: no hay
         // a qué volver (docs/estudio-caminos.md, K-184).
         async function mostrarCartelBienvenidaTramo() {
@@ -8218,8 +8210,8 @@ await _comprobarReanudacionAventura(logPrefix);
         // ── Recordatorio periódico de "pulse play" — parada y tramo, mismo criterio ──
         // Se muestra solo cuando se cumplen DOS condiciones a la vez: han pasado
         // RECORDATORIO_AUDIO_PRIMER_AVISO_MS desde que se activó el elemento actual, Y
-        // el GPS ya confirmó proximidad real a sus coordenadas (estado.gps.proximidadReal,
-        // distancia real ≤50m calculada en cada lectura GPS, sincronizada desde funciones-mapa
+        // el GPS ya confirmó proximidad real (estado.gps.proximidadReal: dentro del círculo naranja
+        // del punto de la parada o del camino del tramo, en cada lectura GPS, sincronizada desde funciones-mapa
         // vía sincronizarEstadoGPSConPadre). No usa estado.gps.visualActivo: esa señal se activa
         // al instante al revelarse el trazado desde el commit 7dda4d6 (2026-08-13), sin relación
         // con la distancia real, y usarla aquí reintroducía el bug de campo que este gate se
@@ -8675,7 +8667,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // ============================================================
         // Importación de módulos
         const { TIPOS_MENSAJE: TIPOS_MENSAJE_S2, MODOS: MODOS_S2, TIPOS_NAVEGABLES: TIPOS_NAVEGABLES_S2 } = await import('./js/constants.js');
-        const { ajustarTimeoutPorConexion: ajustarTimeoutPorConexion_S2, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, pedirCodigoDev, textoDeUnAviso } = await import('./js/utils.js');
+        const { ajustarTimeoutPorConexion: ajustarTimeoutPorConexion_S2, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, pedirCodigoDev, textoDeUnAviso, puntoMasCercanoEnLinea, puntosDelCamino } = await import('./js/utils.js');
         const { DATOS_PADRE } = await importarConReintentos('./js/aventuras-ID-padre.js');
 
         const loggerScript2 = (await import('./js/logger.js')).default;
@@ -8843,7 +8835,7 @@ await _comprobarReanudacionAventura(logPrefix);
 
 
                 // 1. La tabla de coordenadas de la aventura, para el padre: AVENTURA_PARADAS es la lista que
-                // leen funciones-mapa.js y _obtenerCoordenadasP0Fallback(). No sale de aquí hacia ningún hijo:
+                // lee funciones-mapa.js. No sale de aquí hacia ningún hijo:
                 // hijo2 recibe solo el elemento en el que está, en CAMBIO_PARADA, y lo que enseñan sus botones
                 // lo resuelve el padre (docs/estudio-caminos.md, K-130).
                 const coords = globalThis.__vv_DATOS_AVENTURAS?.[aventura]?.['coordenadas-hijo2.html']?.coordenadas || [];
@@ -10167,31 +10159,15 @@ await _comprobarReanudacionAventura(logPrefix);
             }
         }
 
-        // Las coordenadas de un elemento, de la tabla de la aventura elegida que el padre ya tiene
-        // (_entradaDeCoordenadas, Script 1; docs/estudio-caminos.md, K-130). Una parada trae .coordenadas;
-        // un tramo no tiene ese campo (trae .inicio/.fin/.waypoints), y de un tramo vale su .inicio: sin
-        // él, la línea verde de "ir a ubicación" de cualquier tramo acababa en el punto de inicio de
-        // _obtenerCoordenadasFallbackP0(), Torres de Serranos, en vez de en el inicio real del tramo.
-        function _resolverCoordenadasElemento(elementoId) {
+        // El destino de la línea de ubicación en el elemento actual, de la tabla de la aventura elegida que el padre ya
+        // tiene (_entradaDeCoordenadas, Script 1): en una parada, su punto; en un tramo, el punto de su camino más cercano
+        // a quien la pide (puntosDelCamino y puntoMasCercanoEnLinea, js/utils.js), con el mismo camino con el que el mapa
+        // mide si está en él: volver a él quita la línea (spec 230).
+        function _resolverCoordenadasElemento(elementoId, desde) {
             const entrada = globalThis._entradaDeCoordenadas(elementoId);
-            return entrada?.coordenadas || entrada?.inicio || null;
-        }
-
-        // No confundir con _obtenerCoordenadasP0Fallback() (Script 1, mismo propósito
-        // pero implementación independiente: lee __vv_DATOS_AVENTURAS directamente en vez
-        // de AVENTURA_PARADAS, puede devolver null, y no tiene coordenada fija de última
-        // instancia). Esta versión es la que usa _hdl_NAVEGACION_MOSTRAR_UBICACION_POLYLINE.
-        function _obtenerCoordenadasFallbackP0(logPrefix) {
-            // DATOS_PADRE (aventuras-ID-padre.js) nunca tiene lat/lng — son solo IDs de
-            // secuencia. Las coordenadas reales viven en __vv_DATOS_AVENTURAS (mismo
-            // patrón que el resto de este fichero).
-            const coords = globalThis.__vv_DATOS_AVENTURAS?.[globalThis.aventuraSeleccionada]?.['coordenadas-hijo2.html']?.coordenadas || [];
-            const paradaInicio = coords.find(p => p.tipo === 'inicio');
-            if (paradaInicio?.coordenadas?.lat && paradaInicio?.coordenadas?.lng) {
-                (globalThis.logger || console).info(`${logPrefix} Usando parada de inicio (${paradaInicio.id}) como destino por defecto`);
-                return { lat: paradaInicio.coordenadas.lat, lng: paradaInicio.coordenadas.lng };
-            }
-            return null;
+            if (!entrada) return null;
+            if (entrada.tipo === 'tramo') return puntoMasCercanoEnLinea(desde, puntosDelCamino(entrada));
+            return entrada.coordenadas || null;
         }
 
         async function _hdl_NAVEGACION_MOSTRAR_UBICACION_POLYLINE(mensaje) {
@@ -10210,10 +10186,11 @@ await _comprobarReanudacionAventura(logPrefix);
                 // El destino lo decide el padre, que sabe en qué elemento está el usuario: el actual o, sin
                 // ninguno, el punto de inicio (más abajo). hijo2 solo manda su posición (K-130).
                 const elementoId = _idDelElementoActual();
-                let coordenadasDestino = _resolverCoordenadasElemento(elementoId);
+                let coordenadasDestino = _resolverCoordenadasElemento(elementoId, coordenadasUsuario);
 
                 if (!coordenadasDestino) {
-                    coordenadasDestino = _obtenerCoordenadasFallbackP0(logPrefix);
+                    (globalThis.logger || console).info(`${logPrefix} Sin coordenadas del elemento actual (${elementoId || 'ninguno'}): la línea va al punto de inicio`);
+                    coordenadasDestino = globalThis._coordenadasDelInicio(logPrefix);
                     if (!coordenadasDestino) {
                         (globalThis.logger || console).error(`${logPrefix} No se pudieron obtener coordenadas ni del destino ni del inicio`);
                         return { exito: false, error: 'No se pudieron obtener coordenadas del destino' };
@@ -11109,11 +11086,9 @@ await _comprobarReanudacionAventura(logPrefix);
 
                 (globalThis.logger || console).warn(`${logPrefix} Usuario fuera de rango: ${Math.ceil(distancia)}m (franja: ${franja || 'desconocida'}, elemento: ${idPunto || 'desconocido'})`);
 
-                // No se limpia la polyline de navegación aquí: procesarPosicionGPSParaAventura()
-                // (js/funciones-mapa.js) la redibuja automáticamente en cada posición GPS mientras
-                // distancia > 50m, con su propio umbral independiente del de "fuera de rango" (~15m/
-                // toleranciaGPS) que dispara este mensaje — limpiarla aquí competía con ese redibujado
-                // y la hacía parpadear/desaparecer.
+                // La línea de ubicación no se quita aquí: quien está fuera de rango es quien la necesita. La
+                // quitan volver al círculo naranja del punto o del camino (procesarPosicionGPSParaAventura,
+                // js/funciones-mapa.js), el cambio de elemento y la entrada en CASA.
 
                 // Actualizar estado para indicar que usuario está fuera de rango
                 estado.usuarioFueraRango = {

@@ -4,18 +4,18 @@
  * Cobertura del diseño de visibilidad del trazado persistente en AVENTURA
  * (docs/GUIA-COMPLETA.md §4.5): se revela siempre de inmediato al activarse el elemento
  * (parada o tramo, cerca o lejos de verdad), nunca se oculta por distancia, y la única
- * forma de ocultarlo es pulsar btn-ubicacion — que dibuja una línea manual hacia .inicio
- * mientras el tramo no esté completo. Volver al radio de .inicio limpia esa línea y
- * revela el trazado persistente de nuevo.
+ * forma de ocultarlo es pulsar btn-ubicacion — que dibuja una línea manual hasta el punto
+ * del camino más cercano. Volver al camino, dentro del círculo naranja, limpia esa línea
+ * y revela el trazado persistente de nuevo.
  *
  *   PC-1  Con un TRAMO activo, la polyline verde manual (botón ubicación,
- *         NAVEGACION.MOSTRAR_UBICACION_POLYLINE) va hasta su punto real de inicio: ni hasta el
- *         punto de inicio de la aventura (Torres de Serranos, P-0) ni hasta su .fin. El destino lo
- *         decide el padre, con el elemento en el que está el usuario y su propia tabla de
- *         coordenadas (docs/estudio-caminos.md, K-130): _resolverCoordenadasElemento() lee
- *         `entrada.coordenadas || entrada.inicio`, porque un tramo no tiene `.coordenadas`
- *         (solo `.inicio`/`.fin`/`.waypoints`); sin el `.inicio`, todo tramo caía al punto de
- *         inicio fijo de `_obtenerCoordenadasFallbackP0()`.
+ *         NAVEGACION.MOSTRAR_UBICACION_POLYLINE) va hasta el punto de su camino más cercano al
+ *         usuario, no hasta el punto de inicio de la aventura (Torres de Serranos, P-0). El destino
+ *         lo decide el padre, con el elemento en el que está el usuario y su propia tabla de
+ *         coordenadas: _resolverCoordenadasElemento() proyecta al usuario sobre el camino del
+ *         tramo (puntosDelCamino y puntoMasCercanoEnLinea, js/utils.js), porque un tramo no tiene
+ *         `.coordenadas` (solo `.inicio`/`.fin`/`.waypoints`); sin eso, todo tramo caería al punto
+ *         de inicio de la aventura (`_coordenadasDelInicio()`).
  *   RV-1  El trazado se revela sin depender de ninguna lectura GPS — completarCambioParada()
  *         llama a revelarNavegacion() sin condición al activar el elemento.
  *   RV-2  Una vez revelado, el trazado permanece visible aunque el usuario esté lejos de
@@ -24,11 +24,10 @@
  *   PL-1  Pulsar el botón de ubicación (dibujarPolylineNavegacion) oculta el trazado
  *         persistente de inmediato — la única señal visible mientras se muestra la línea
  *         manual debe ser ella misma y su propia diana de destino.
- *   PL-2  Mientras la línea manual está activa, estar cerca de un punto del camino que NO
- *         es .inicio (un waypoint, o el propio .fin) no limpia la línea ni revela el
- *         trazado — solo .inicio cuenta, mientras el tramo no esté completo.
- *   PL-3  Volver al radio de .inicio con la línea manual activa SÍ la limpia y revela el
- *         trazado persistente de nuevo.
+ *   PL-2  Mientras la línea manual está activa, a más de 15 m del camino (junto a un
+ *         waypoint o junto a .fin) no se limpia la línea ni se revela el trazado.
+ *   PL-3  Volver al camino (a su .inicio) con la línea manual activa SÍ la limpia y revela el
+ *         trazado persistente de nuevo; a mitad del camino lo mide el spec 230.
  */
 'use strict';
 
@@ -51,6 +50,12 @@ const TRAMO = {
   ],
   fin: { lat: 39.47959, lng: -0.37583 },
 };
+const R_TIERRA = 6371000; // el radio de la Tierra de calcularDistancia (js/utils.js)
+/** Un punto a `norte` metros al norte y `este` metros al este de `p`. */
+const desplazar = (p, norte, este) => ({
+  lat: p.lat + (norte / R_TIERRA) * (180 / Math.PI),
+  lng: p.lng + (este / (R_TIERRA * Math.cos((p.lat * Math.PI) / 180))) * (180 / Math.PI),
+});
 
 async function esperarPipelineListo(page) {
   await page.waitForFunction(
@@ -85,7 +90,7 @@ async function prepararEscenarioTramo(page) {
   }, TRAMO);
 }
 
-test.describe('PC — Polyline manual a .inicio en tramos (no P-0)', () => {
+test.describe('PC — Polyline manual al camino del tramo (no a P-0)', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript({ path: MAPLIBRE_STUB });
     // Envuelve el constructor Map del stub para poder leer, desde el test, las fuentes
@@ -104,26 +109,29 @@ test.describe('PC — Polyline manual a .inicio en tramos (no P-0)', () => {
     await gotoAndWaitForFase1(page);
   });
 
-  test('PC-1. MOSTRAR_UBICACION_POLYLINE con un tramo activo dibuja hasta .inicio, no hasta P-0', async ({ page }) => {
+  test('PC-1. MOSTRAR_UBICACION_POLYLINE con un tramo activo dibuja hasta el punto de su camino más cercano, no hasta P-0', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
     expect(!prep.tieneFunciones, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
     const resultado = await page.evaluate(async () => {
-      // Un tramo real de Aventura1 cuyo .inicio no coincide ni con el punto de inicio de la aventura
-      // ni con su .fin, así que el destino dibujado dice cuál de los tres eligió el padre. Se le pone
-      // como elemento actual del padre (atajo del arnés, como limpiarPorEstado() más arriba): hijo2
-      // solo manda su posición, y el destino sale de ahí.
+      // Un tramo real de Aventura1 cuyo camino no pasa por el punto de inicio de la aventura, así que el destino dibujado
+      // dice si el padre resolvió el tramo o cayó al punto de inicio. Se le pone como elemento actual del padre (atajo del
+      // arnés, como limpiarPorEstado() más arriba): hijo2 solo manda su posición, y el destino sale de ahí. Lo esperado se
+      // calcula con las funciones de la app (js/utils.js); que vaya a mitad de un segmento lo mide el spec 230 (CN-1).
       const { DATOS_PADRE } = await import('/js/aventuras-ID-padre.js');
+      const { puntoMasCercanoEnLinea, puntosDelCamino } = await import('/js/utils.js');
       const fila = DATOS_PADRE.Aventura1.es.elementosIDpadre.find((f) => f.tramo_id === 'Av1-TR-4');
       const entradas = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas;
       const tramo = entradas.find((e) => e.id === 'Av1-TR-4');
       const inicioAventura = entradas.find((e) => e.tipo === 'inicio').coordenadas;
+      const usuario = { lat: 39.46000, lng: -0.39000 };
+      const esperado = puntoMasCercanoEnLinea(usuario, puntosDelCamino(tramo));
       globalThis.estadoPadre.elementoActual = fila;
       globalThis.postMessage({
         tipo: 'NAVEGACION.MOSTRAR_UBICACION_POLYLINE',
         origen: 'hijo2',
         destino: 'padre',
-        datos: { ubicacionUsuario: { lat: 39.46000, lng: -0.39000 }, centrar: false },
+        datos: { ubicacionUsuario: usuario, centrar: false },
       }, globalThis.location.origin);
 
       // Sondeo en vez de espera fija: el roundtrip async (postMessage → handler del padre →
@@ -144,19 +152,18 @@ test.describe('PC — Polyline manual a .inicio en tramos (no P-0)', () => {
       // El último punto de la polyline (usuario→destino) es el destino resuelto, en
       // formato MapLibre [lng, lat].
       const destinoDibujado = coords ? coords[coords.length - 1] : null;
-      return { hayFila: !!fila, destinoDibujado, totalFuentes: fuentes.length, inicio: tramo.inicio, fin: tramo.fin, inicioAventura };
+      return { hayFila: !!fila, destinoDibujado, totalFuentes: fuentes.length, esperado, inicioAventura };
     });
 
     expect(resultado.hayFila, 'Av1-TR-4 tiene fila en el itinerario de Aventura1').toBe(true);
-    // Control: los tres destinos posibles están separados (si coincidieran, acertar no probaría nada).
+    // Control: el punto esperado no es el punto de inicio de la aventura (si coincidieran, acertar no probaría nada).
     const separacion = (a, b) => Math.abs(a.lat - b.lat) + Math.abs(a.lng - b.lng);
-    expect(separacion(resultado.inicio, resultado.inicioAventura), 'el .inicio del tramo no es el punto de inicio de la aventura').toBeGreaterThan(0.0005);
-    expect(separacion(resultado.inicio, resultado.fin), 'el .inicio del tramo no es su .fin').toBeGreaterThan(0.0005);
+    expect(separacion(resultado.esperado, resultado.inicioAventura), 'el punto del camino no es el punto de inicio de la aventura').toBeGreaterThan(0.0005);
     expect(resultado.totalFuentes, `se dibuja la polyline: ${JSON.stringify(resultado)}`).toBeGreaterThan(0);
 
     const [lngDibujado, latDibujado] = resultado.destinoDibujado;
-    expect(latDibujado, `La polyline debe apuntar a .inicio del tramo, no a P-0 ni a .fin. Destino dibujado: ${JSON.stringify(resultado.destinoDibujado)}`).toBeCloseTo(resultado.inicio.lat, 5);
-    expect(lngDibujado, `La polyline debe apuntar a .inicio del tramo, no a P-0 ni a .fin. Destino dibujado: ${JSON.stringify(resultado.destinoDibujado)}`).toBeCloseTo(resultado.inicio.lng, 5);
+    expect(latDibujado, `La polyline debe apuntar al punto del camino más cercano, no a P-0. Destino dibujado: ${JSON.stringify(resultado.destinoDibujado)}`).toBeCloseTo(resultado.esperado.lat, 5);
+    expect(lngDibujado, `La polyline debe apuntar al punto del camino más cercano, no a P-0. Destino dibujado: ${JSON.stringify(resultado.destinoDibujado)}`).toBeCloseTo(resultado.esperado.lng, 5);
   });
 });
 
@@ -217,7 +224,7 @@ test.describe('RV — El trazado se revela de inmediato y no se oculta nunca por
   });
 });
 
-test.describe('PL — La polyline manual oculta el trazado; solo volver a .inicio la limpia y lo revela', () => {
+test.describe('PL — La polyline manual oculta el trazado; volver al camino la limpia y lo revela', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript({ path: MAPLIBRE_STUB });
     await injectInitSpy(page);
@@ -255,10 +262,9 @@ test.describe('PL — La polyline manual oculta el trazado; solo volver a .inici
     expect(visualActivo, 'Al dibujar la polyline manual, el trazado persistente debe ocultarse inmediatamente').not.toBe(true);
   });
 
-  // Mientras el tramo no esté completo, el destino real de la línea manual es siempre
-  // .inicio (PC-1) — estar cerca de cualquier OTRO punto del camino no debe limpiarla ni
-  // revelar el trazado, aunque ese punto esté sobre la ruta prediseñada.
-  test('PL-2. Con la línea manual activa, estar cerca de un punto del camino que no es .inicio no la limpia ni revela el trazado', async ({ page }) => {
+  // La línea se quita al volver al camino, dentro del círculo naranja (CONFIG.GPS.RADIO_LLEGADA_M, 15 m), en cualquier
+  // punto de él (PL-3 en su .inicio; el spec 230 a mitad, con el padre y sus hijos); a más distancia del camino, no.
+  test('PL-2. Con la línea manual activa, a más de 15 m del camino no se limpia ni se revela el trazado', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
     expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 
@@ -277,22 +283,26 @@ test.describe('PL — La polyline manual oculta el trazado; solo volver a .inici
     let visualActivo = await page.evaluate(() => globalThis.estadoPadre?.gps?.visualActivo);
     expect(visualActivo, 'Precondición: trazado oculto tras pulsar ubicación').not.toBe(true);
 
-    // Un waypoint intermedio y el propio .fin — ninguno de los dos es .inicio, así que en
-    // ningún caso debe limpiarse la línea ni revelarse el trazado.
-    const puntosNoInicio = [TRAMO.waypoints[2], TRAMO.fin];
-    for (const punto of puntosNoInicio) {
+    // A 40 m al norte de un waypoint intermedio y a 40 m al este de .fin: los dos, a más de 15 m de todo el camino.
+    const puntosFuera = [desplazar(TRAMO.waypoints[2], 40, 0), desplazar(TRAMO.fin, 0, 40)];
+    for (const punto of puntosFuera) {
+      const metros = await page.evaluate(async ({ p, tramo }) => {
+        const { puntoMasCercanoEnLinea, puntosDelCamino, calcularDistancia } = await import('/js/utils.js');
+        const c = puntoMasCercanoEnLinea(p, puntosDelCamino(tramo));
+        return calcularDistancia(p.lat, p.lng, c.lat, c.lng);
+      }, { p: punto, tramo: TRAMO });
+      expect(metros, `precondición: ${JSON.stringify(punto)} está a más de 15 m del camino`).toBeGreaterThan(15);
       await page.evaluate(async (p) => {
         await globalThis.funcionesMapa.procesarPosicionGPSParaAventura({
           coords: { latitude: p.lat, longitude: p.lng, accuracy: 5 },
         });
       }, punto);
-      await page.waitForTimeout(200);
       visualActivo = await page.evaluate(() => globalThis.estadoPadre?.gps?.visualActivo);
-      expect(visualActivo, `Cerca de ${JSON.stringify(punto)} (no .inicio): el trazado no debe revelarse`).not.toBe(true);
+      expect(visualActivo, `A ${Math.round(metros)} m del camino: el trazado no debe revelarse`).not.toBe(true);
     }
   });
 
-  test('PL-3. Volver al radio de .inicio con la línea manual activa la limpia y revela el trazado', async ({ page }) => {
+  test('PL-3. Volver al camino, en su .inicio, con la línea manual activa la limpia y revela el trazado', async ({ page }) => {
     const prep = await prepararEscenarioTramo(page);
     expect(!prep.tieneFunciones || !prep.tramoEncontrado, `Precondición no disponible: ${JSON.stringify(prep)}`).toBe(false);
 

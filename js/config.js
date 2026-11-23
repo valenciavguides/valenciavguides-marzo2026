@@ -41,14 +41,15 @@ export const CONFIG = {
         // (guía, «Configuración del GPS»; spec 183).
         /** Precisión mínima aceptable (metros): con un círculo de error mayor, ninguna conclusión de distancia es fiable. */
         PRECISION_MINIMA: 50,
-        /** Radio de llegada (metros) a una parada, al punto de salida y al final de un tramo: el del círculo naranja. */
+        /** Radio de llegada (metros) a una parada, al punto de salida y al final de un tramo: el del círculo naranja. Es
+         *  también «cerca»: a esa distancia del punto de una parada, o de cualquier punto del camino de un tramo, salen los
+         *  recordatorios, se quita la línea verde de ubicación y se apunta la visita de «Ha vuelto». */
         RADIO_LLEGADA_M: 15,
         /** Tolerancia de un tramo para sus botones y su fuera de rango: la mayor distancia entre dos waypoints seguidos más
          *  TOLERANCIA_TRAMO_MARGEN_M, y nunca menos de TOLERANCIA_TRAMO_MINIMA_M (metros). */
         TOLERANCIA_TRAMO_MINIMA_M: 35,
         TOLERANCIA_TRAMO_MARGEN_M: 20,
-        /** «Cerca» (metros): la proximidad real de los recordatorios, la distancia que quita la línea verde de ubicación y
-         *  marca la visita de «Ha vuelto»; y, fuera del radio, el final de la franja «fuera». */
+        /** Fuera del radio, el final de la franja «fuera» (metros). */
         CERCA_M: 50,
         /** Fuera del radio, las franjas (metros): hasta CERCA_M, «fuera»; hasta LEJOS_M, «desviado»; hasta PERDIDO_M, «lejos»;
          *  más allá, «perdido». */
