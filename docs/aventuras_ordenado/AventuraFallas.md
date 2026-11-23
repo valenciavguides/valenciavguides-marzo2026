@@ -53,7 +53,7 @@
 
 **Párrafos:** 137, 126, 141, 470, 404, 138, 139, 153, 233
 
-- **137:** Observe las torres y centre su atención en la gran balconada almenada. Desde 1954, en este mismo punto, cada año se marca el pistoletazo de salida de las celebraciones falleras. «La Cridà» es la llamada a la fiesta que hacen las falleras mayores de Valencia a quien quiera participar.
+- **137:** Observe las torres y centre su atención en la gran balconada almenada. Desde 1954, en este mismo punto, cada año se marca el pistoletazo de salida de las celebraciones falleras. «La Crida» es la llamada a la fiesta que hacen las falleras mayores de Valencia a quien quiera participar.
 - **126:** Este es un punto perfecto para tomar una foto magnífica de este monumento declarado de interés histórico-artístico.
 - **141:** le proporcionará información detallada sobre esta área en su Aventura número 2.
 - **470:** Cada 1 de marzo la ciudad se tiñe del color de las flores y de la pólvora para recibir a la primavera y a más de un millón de visitantes.

@@ -23,8 +23,8 @@ Glosario de palabras y nombres propios extraídos de `docs/aventuras_ordenado/pa
 | Ninots | VAL | /ni.ˈnɔts/ | Plural de «Ninot»; la «o» es abierta |
 | La Joia | VAL | /la ˈd͡ʒɔ.ja/ | «La joya»: el remate central del corpiño de la fallera; «j» como en «Generalitat», «o» abierta |
 | Plantà | VAL | /plan.ˈta/ | |
-| Cridà | VAL | /kɾi.ˈða/ | Verificado en Wiktionary ("cridar"): la "d" entre vocales se suaviza a /ð/ |
-| La Cridà | VAL | /la kɾi.ˈða/ | |
+| Crida | VAL | /ˈkɾi.ða/ | De "cridar" (Wiktionary): la "d" entre vocales se suaviza a /ð/; llana, sin tilde |
+| La Crida | VAL | /la ˈkɾi.ða/ | |
 | Mascletà | VAL | /mas.kle.ˈta/ | |
 | Masclet | VAL | /mas.ˈklet/ | |
 | Masclets | VAL | /mas.ˈklets/ | |
@@ -42,8 +42,8 @@ Glosario de palabras y nombres propios extraídos de `docs/aventuras_ordenado/pa
 | Tabalet | VAL | /ta.ba.ˈlet/ | Tambor tradicional que acompaña a la dolçaina |
 | Dolçaina i Tabalet | VAL | /dol.ˈsai̯.na i ta.ba.ˈlet/ | |
 | Saragüell | VAL | /sa.ɾa.ˈɣweʎ/ | Traje tradicional masculino |
-| Mocador | VAL | /mo.ka.ˈðoɾ/ | Pañuelo — parte del traje regional (misma regla de suavizado que "Cridà") |
-| Mocaoret | VAL | /mo.kao.ˈɾet/ | "pañuelito" — nombre del milagro de San Vicente Ferrer |
+| Mocador | VAL | /mo.ka.ˈðoɾ/ | Pañuelo — parte del traje regional (misma regla de suavizado que "Crida") |
+| Mocadoret | VAL | /mo.ka.ðo.ˈɾet/ | "pañuelito" — nombre del milagro de San Vicente Ferrer (Plaça del Miracle del Mocadoret) |
 | Jupetí | VAL | /ʒu.pe.ˈti/ | Chaleco del traje de saragüell |
 | Faixi | VAL | /ˈfai̯.ʃi/ | Fajín del traje regional |
 | Espardenyes | VAL | /es.paɾ.ˈde.ɲes/ | Alpargatas — la "d" va tras "r" (consonante), no se suaviza |

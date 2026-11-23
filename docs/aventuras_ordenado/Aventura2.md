@@ -542,7 +542,7 @@
 - **152:** Hoy en día, ese panel cerámico, a la altura del primer piso, ilustra el milagro.
 - **400:** En 1413, según cuenta la tradición, San Vicente Ferrer estaba predicando en la Plaza del Mercado de Valencia, junto a la antigua parroquia de los Santos Juanes. El sermón que ofrecía aquel día recordaba a las buenas gentes la necesidad de ayudar a quienes sufrían y morían a causa de la pobreza y el hambre, apelando a su caridad y solidaridad. El entonces célebre predicador dominico, para demostrar que aquellas personas necesitadas se encontraban mucho más cerca de lo que imaginaban, sacó un pañuelo y lo lanzó al aire mientras pedía a la multitud que lo siguiera. Según cuenta la leyenda, allí donde se detuviese el pañuelo encontrarían a una familia que necesitaba urgentemente de su ayuda. El pañuelo terminó entrando por la ventana de una casa cercana, donde encontraron a una familia que estaba muriendo de hambre. Los vecinos acudieron a socorrerla, dando origen al conocido «Milacre del Mocadoret», uno de los milagros más populares atribuidos a San Vicente Ferrer.
 - **401-B:** El pañuelo voló hasta este punto, y la multitud pudo comprobar cómo en esa casa se encontraba una familia a punto de fallecer en la miseria más absoluta y la gente, compasiva, socorrió a la familia.
-- **402:** De esta manera se interpretó el conocido milagro del Mocaoret, que en valenciano significa pañuelito, que realizaría el futuro santo de la Comunidad Valenciana.
+- **402:** De esta manera se interpretó el conocido milagro del Mocadoret, que en valenciano significa pañuelito, que realizaría el futuro santo de la Comunidad Valenciana.
 
 ---
 

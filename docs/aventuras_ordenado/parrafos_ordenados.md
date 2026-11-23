@@ -685,7 +685,7 @@ Si es tan amable, sitúese en un punto en el que pueda ver las torres, en su tot
 ¿Ya ha llegado al punto sugerido? Pause esta audioguía si lo considera necesario. ¡Ánimo, le quedan solo unos metros!
 
 **137** (AvFallas)
-Observe las torres y centre su atención en la gran balconada almenada. Desde 1954, en este mismo punto, cada año se marca el pistoletazo de salida de las celebraciones falleras. «La Cridà» es la llamada a la fiesta que hacen las falleras mayores de Valencia a quien quiera participar.
+Observe las torres y centre su atención en la gran balconada almenada. Desde 1954, en este mismo punto, cada año se marca el pistoletazo de salida de las celebraciones falleras. «La Crida» es la llamada a la fiesta que hacen las falleras mayores de Valencia a quien quiera participar.
 
 **138** (AvFallas)
 Eso son muchos monumentos, ¿verdad? Las Fallas como monumento: ¿qué son?
@@ -1522,7 +1522,7 @@ El pañuelo voló hasta un punto en concreto y la multitud pudo comprobar cómo 
 El pañuelo voló hasta este punto, y la multitud pudo comprobar cómo en esa casa se encontraba una familia a punto de fallecer en la miseria más absoluta y la gente, compasiva, socorrió a la familia.
 
 **402** (Av2, Av34km)
-De esta manera se interpretó el conocido milagro del Mocaoret, que en valenciano significa pañuelito, que realizaría el futuro santo de la Comunidad Valenciana.
+De esta manera se interpretó el conocido milagro del Mocadoret, que en valenciano significa pañuelito, que realizaría el futuro santo de la Comunidad Valenciana.
 
 **403** (Av34km)
 En esta aventura recorrerá parte del vuelo de ese pañuelo que le conducirá a la famosa Plaza Redonda. Despliegue y observe su mapa, que le indica que deje esta plaza a su izquierda y entre en la calle situada frente a usted. Preste atención al mapa: su próximo objetivo es la famosa Plaza Redonda, que se ubica en la cuarta calle a la izquierda y luego la primera a la derecha. ¿Se lo repito? ¡Claro, con mucho gusto! Cuarta calle a la izquierda y luego la primera a la derecha.
@@ -2482,7 +2482,7 @@ Unos pasos más adelante, a la derecha de la calle, se alza un edificio construi
 El palacio se construyó en el s. XV; su característica principal es su amplia fachada. En la Baja Edad Media el renombre de un apellido o familia también se medía por la envergadura de su palacio. Esta fachada tan extensa hacía presumir un poder y una nobleza superior. A pesar del lujo del palacio, no era la vivienda habitual de sus propietarios, que tenían su residencia permanente en Gandía, una localidad cercana a Valencia.
 
 **687** (Av4)
-Cada 1 de marzo la ciudad se tiñe con el color de las flores y de la pólvora para recibir la primavera y a más de un millón de visitantes. Desde 1954 y desde estas mismas torres, cada año se marca el pistoletazo de salida de las celebraciones falleras. La esperada «Cridà» es la llamada a la fiesta que hacen las falleras mayores de Valencia a quien desee participar.
+Cada 1 de marzo la ciudad se tiñe con el color de las flores y de la pólvora para recibir la primavera y a más de un millón de visitantes. Desde 1954 y desde estas mismas torres, cada año se marca el pistoletazo de salida de las celebraciones falleras. La esperada «Crida» es la llamada a la fiesta que hacen las falleras mayores de Valencia a quien desee participar.
 
 **688** (Av4)
 Diríjase al centro del puente y observe a izquierda y derecha. A su izquierda está el camino por donde vino, y a su derecha más de tres kilómetros de jardín que desemboca en la famosa Ciudad de las Artes y de las Ciencias. La estampa futurista que simboliza a la nueva Valencia: un conjunto único de vanguardia arquitectónica a nivel mundial, al que millones de visitantes acuden cada año para disfrutar de su cultura, su naturaleza, su arte y su ciencia. [img] le proporcionará información detallada sobre esa área en su Aventura número 3.
