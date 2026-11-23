@@ -149,7 +149,8 @@ test.describe('H2 — hijo2 pide, y el padre resuelve con sus datos', () => {
     const imagenes = [entrada.imagen, entrada.imagen2, entrada.imagen3, entrada.imagen4].filter((u) => typeof u === 'string' && u.trim() !== '');
     expect(pedida.url, 'la imagen del elemento, de los datos del padre').toBe(imagenes[0]);
     expect(pedida.imagenes, 'todas sus imágenes').toEqual(imagenes);
-    expect(pedida.nombre, 'su nombre').toBe(entrada.nombre);
+    const nombreEsperado = await page.evaluate(async (id) => (await import('/js/nombres-en-pantalla.js')).nombreDelPunto('Aventura1', 'es', id), entrada.id);
+    expect(pedida.nombre, 'su nombre en pantalla, el del compositor (js/nombres-en-pantalla.js)').toBe(nombreEsperado);
     expect(pedida.texto, `el texto de su texto_id (${fila.texto_id})`).toBe(textoEsperado);
 
     const mensajes = await mensajesDeHijo2(page, 'UI.ACCION_USUARIO', 'mostrar-imagen');

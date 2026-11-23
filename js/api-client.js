@@ -408,7 +408,7 @@ const ApiClient = {
 
     /**
      * Obtiene los textos de una aventura en un idioma, ya ensamblados por el servidor: `{ exito, textos }`, con
-     * `textos` de la misma forma que monta cargarTextos() en modo 'local' (js/data-loader.js): `[{ id, title, content }]`.
+     * `textos` de la misma forma que monta cargarTextos() en modo 'local' (js/data-loader.js): `[{ id, content }]`.
      */
     async getTextos(aventuraId, idioma) {
         const url = `${API_CONFIG.baseUrl}/textos/${encodeURIComponent(aventuraId)}/${idioma}`;

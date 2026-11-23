@@ -166,28 +166,25 @@ async function cargarMapaParrafos(idioma) {
 }
 
 /**
- * Un texto de aventura listo para enseñar: su id con el idioma, el título de su audio y el HTML de sus párrafos (o su
- * `content` fijo). Es la única forma de montarlo: la usan cargarTextos() y la demo gratis (En-busca-del-tesoro.html), que
- * monta así el texto de introducción con la copia pública de sus párrafos.
+ * Un texto de aventura listo para enseñar: su id con el idioma y el HTML de sus párrafos (o su `content` fijo). Es la única
+ * forma de montarlo: la usan cargarTextos() y la demo gratis (En-busca-del-tesoro.html), que monta así el texto de
+ * introducción con la copia pública de sus párrafos. Un texto no lleva título: el nombre de su elemento, tal como se enseña,
+ * lo compone js/nombres-en-pantalla.js.
  */
-export function ensamblarTexto(entrada, idioma, audioMap, mapa) {
+export function ensamblarTexto(entrada, idioma, mapa) {
     const idLang = entrada.id + '-' + idioma;
-    const audioId = idLang
-        .replace('txt-', 'audio-')
-        .replace(/-(P|TR)(\d+)-/, '-$1-$2-');
-    const title = audioMap.get(audioId)?.title ?? '';
     // Entrada con content fijo (ej. puzzle)
-    if (typeof entrada.content === 'string') return { ...entrada, id: idLang, title };
+    if (typeof entrada.content === 'string') return { ...entrada, id: idLang };
     // Ensamblar HTML desde los números de párrafo
     const content = (entrada.parrafos ?? [])
         .map(n => mapa[String(n)] ?? '')
         .join('');
-    return { id: idLang, title, content };
+    return { id: idLang, content };
 }
 
 /**
  * Carga los textos de una aventura en un idioma.
- * Devuelve array [{id, title, content}] con el HTML ensamblado desde
+ * Devuelve array [{ id, content }] con el HTML ensamblado desde
  * el mapa de párrafos del idioma (modo local) o desde la API (producción).
  * Si algo no llega (también los párrafos), lanza, y no se guarda nada: la siguiente vez se vuelve a pedir.
  */
@@ -200,15 +197,12 @@ export async function cargarTextos(aventuraId, idioma) {
     let result;
     if (await asegurarModo() === 'local') {
         const { TEXTOS_AVENTURAS } = await importarDatos('textos-aventuras.js');
-        const { AUDIOS_AVENTURAS } = await importarDatos('audios-aventuras.js');
         const entradas = TEXTOS_AVENTURAS[aventuraId] ?? [];
-        const audios = AUDIOS_AVENTURAS[aventuraId]?.[idioma] ?? [];
-        const audioMap = new Map(audios.map(a => [a.id, a]));
         const mapa = await cargarMapaParrafos(idioma);
-        result = entradas.map(entrada => ensamblarTexto(entrada, idioma, audioMap, mapa));
+        result = entradas.map(entrada => ensamblarTexto(entrada, idioma, mapa));
     } else {
         // PRODUCCIÓN: el endpoint debe devolver los textos YA ensamblados por
-        // aventura+idioma ({ textos: [{id,title,content}] }, mismo contrato que
+        // aventura+idioma ({ textos: [{ id, content }] }, mismo contrato que
         // /audios/:aventuraId/:idioma → data.audios y /retos/:aventuraId/:idioma →
         // data.retos) — el servidor es quien debe conocer textos-aventuras.js y
         // el mapa de párrafos para ensamblarlos, no el cliente (evita reexponer

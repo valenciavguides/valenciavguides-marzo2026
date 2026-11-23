@@ -1239,7 +1239,7 @@
       ]);
       const audio = audios[aventura];
       if (!retos[aventura] || !audio || !intro[aventura]) return null;
-      const textoIntro = ensamblarTexto(intro[aventura], idioma, new Map(audio.intro ? [[audio.intro.id, audio.intro]] : []), parrafos);
+      const textoIntro = ensamblarTexto(intro[aventura], idioma, parrafos);
       return {
         retoR1: retos[aventura].r1, retoR2: retos[aventura].r2, audioIntro: audio.intro?.file ? audio.intro : null,
         tieneAudio: audio.tieneAudio === true, textoIntro,

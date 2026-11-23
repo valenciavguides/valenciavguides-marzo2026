@@ -7085,7 +7085,17 @@
                     textoFinal = { title: '', content: `<p style="color:#666;font-size:0.9em;text-align:center;margin:0;">📖 ${mensaje}</p>` };
                 } catch (e) { (globalThis.logger || console).debug(`${logPrefix} Error cargando aviso de texto no disponible:`, e?.message); }
             }
-            globalThis.mostrarImagenOverlay(imagenes[0] || null, entrada?.nombre || '', mensajeError, textoFinal, {
+            // El encabezado del texto, el rótulo del elemento; el alt de la foto, su nombre: los dos del compositor de los nombres
+            // en pantalla (Script 2). Sin él, la ventana sale sin ellos, y se dice.
+            let rotulo = null;
+            let nombre = null;
+            if (id && typeof globalThis._rotuloDe === 'function' && typeof globalThis._nombreDe === 'function') {
+                [rotulo, nombre] = await Promise.all([globalThis._rotuloDe(id), globalThis._nombreDe(id)]);
+            } else if (id) {
+                (globalThis.logger || console).error(`${logPrefix} Sin _rotuloDe/_nombreDe (Script 2): la ventana de ${id} sale sin su nombre`);
+            }
+            if (textoFinal) textoFinal = { ...textoFinal, title: rotulo || '' };
+            globalThis.mostrarImagenOverlay(imagenes[0] || null, nombre || '', mensajeError, textoFinal, {
                 imagenes,
                 tipo: entrada?.tipo === 'tramo' ? 'tramo' : 'parada',
                 mapa_numero: entrada?.mapa_numero ?? null
@@ -10702,20 +10712,30 @@ await _comprobarReanudacionAventura(logPrefix);
             try { persistProgressState(); } catch (e) { (globalThis.logger || console).warn('[CAMBIO_PARADA] persistProgressState failed', e); }
         }
 
-        // El rótulo de un elemento en el idioma elegido, del único compositor de los nombres en pantalla (js/nombres-en-pantalla.js),
-        // que se carga la primera vez que hace falta: con su tabla pesa unos 56 KB, y sin él la app sigue, sin el rótulo, y se dice.
+        // Los nombres en pantalla, del único compositor (js/nombres-en-pantalla.js), en la aventura y el idioma elegidos. Se carga la
+        // primera vez que hace falta: con su tabla pesa unos 56 KB, y sin él la app sigue, sin el nombre, y se dice.
         let _compositorDeNombres = null;
-        async function _rotuloDe(idPunto, opciones) {
+        async function _compositor(idPunto) {
             try {
                 _compositorDeNombres ??= importarConReintentos('./js/nombres-en-pantalla.js');
-                const { rotuloDelElemento } = await _compositorDeNombres;
-                return rotuloDelElemento(globalThis.aventuraSeleccionada, globalThis.idiomaSeleccionado, idPunto, opciones);
+                return await _compositorDeNombres;
             } catch (error) {
                 _compositorDeNombres = null;
-                loggerScript2.error(`[PADRE][NOMBRES] El compositor de los nombres en pantalla no ha llegado: ${idPunto} sin rótulo`, error);
+                loggerScript2.error(`[PADRE][NOMBRES] El compositor de los nombres en pantalla no ha llegado: ${idPunto} sin nombre`, error);
                 return null;
             }
         }
+        // El rótulo de un elemento («📌N: nombre» / «📌N: inicio → 🎯: fin»; con banner, « 🧭» al final).
+        async function _rotuloDe(idPunto, opciones) {
+            return (await _compositor(idPunto))?.rotuloDelElemento(globalThis.aventuraSeleccionada, globalThis.idiomaSeleccionado, idPunto, opciones) ?? null;
+        }
+        // El nombre de un punto tal cual (un tramo, «inicio → fin»; una referencia, el suyo).
+        async function _nombreDe(idPunto) {
+            return (await _compositor(idPunto))?.nombreDelPunto(globalThis.aventuraSeleccionada, globalThis.idiomaSeleccionado, idPunto) ?? null;
+        }
+        // Publicados para Script 1 (la ventana de la imagen).
+        globalThis._rotuloDe = _rotuloDe;
+        globalThis._nombreDe = _nombreDe;
 
         // El banner de un hijo3 recién listo —al arrancar o recargado por su supervisor— nace vacío: se le manda el rótulo del
         // elemento actual con su cambio de parada, como al activarse el elemento. Lo llama su HIJO_LISTO (Script 1), antes que
@@ -12200,7 +12220,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             const coords = globalThis.__vv_DATOS_AVENTURAS?.[aventura]?.['coordenadas-hijo2.html']?.coordenadas || [];
             const referencias = new Map();
             for (const c of coords) {
-                if (c.tipo === 'referencia') referencias.set(String(c.mapa_numero), c.nombre);
+                if (c.tipo === 'referencia') referencias.set(String(c.mapa_numero), { id: c.id, nombre: c.nombre });
             }
 
             const secuencia = coords.filter(c => TIPOS_NAVEGABLES_S2.includes(c.tipo));
@@ -12217,7 +12237,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                 const unicos = [...new Set(pendientes)];
                 for (const n of unicos) {
                     if (cubiertos.has(n)) continue;
-                    filas.push({ tipo: 'puente', numero: n, nombre: referencias.get(n) || null });
+                    filas.push({ tipo: 'puente', numero: n, nombre: referencias.get(n)?.nombre || null, referencia: referencias.get(n)?.id || null });
                 }
                 pendientes = [];
             }
@@ -12253,28 +12273,15 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             return filas;
         }
 
-        // Las filas del recorrido con el título localizado de cada parada: lo que enseña el listado de paradas.
-        async function _construirFilasListadoParadas(aventura, idioma) {
-            let textos = [];
-            try {
-                const { cargarTextos: _cargarTx } = await import('./js/data-loader.js');
-                textos = await _cargarTx(aventura, idioma) || [];
-            } catch (e) { (globalThis.logger || console).warn('[PARADAS.LISTADO] cargarTextos falló:', e?.message); } // NOSONAR
-
-            // El título localizado de una parada: el del texto de su fila de DATOS_PADRE, por su
-            // `texto_id`, la misma regla que la ventana de la imagen (_buscarTextoDelElemento,
-            // Script 1). Qué texto es el de un elemento lo dicen los datos, no el formato de los ids
-            // (docs/estudio-caminos.md, K-133; spec 154).
-            // La fila, por su número de punto, con filaPorPunto (Script 1), la única búsqueda: mira la aventura y el idioma
-            // elegidos, que son los que recibe esta función (su único llamador es _renderizarListadoParadas).
-            const textoPorId = new Map(textos.map((t) => [t?.id, t]));
-            function tituloLocalizado(idPunto) {
-                const textoId = globalThis.filaPorPunto(idPunto)?.texto_id;
-                return (textoId && textoPorId.get(textoId)?.title) || null;
-            }
-
+        // Las filas del recorrido con sus nombres en pantalla, del compositor: el rótulo de cada parada («📌N: nombre») y el nombre de
+        // la referencia de cada puente. Lo que enseña el listado de paradas; su único llamador es _renderizarListadoParadas, con la
+        // aventura y el idioma elegidos, los del compositor. Sin compositor, la fila se queda con el nombre de los datos (y se dice).
+        async function _construirFilasListadoParadas(aventura) {
             const filas = _filasDelRecorrido(aventura);
-            for (const f of filas) if (f.tipo === 'parada') f.nombre = tituloLocalizado(f.id) || f.nombre;
+            for (const f of filas) {
+                if (f.tipo === 'parada') f.nombre = (await _rotuloDe(f.id)) || f.nombre;
+                else if (f.referencia) f.nombre = (await _nombreDe(f.referencia)) ?? f.nombre;
+            }
             return filas;
         }
 
@@ -12315,7 +12322,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             if (!aventura) return;
             const scroll = ventana.querySelector('.listado-paradas-scroll');
             if (!scroll) return;
-            const filas = await _construirFilasListadoParadas(aventura, idioma);
+            const filas = await _construirFilasListadoParadas(aventura);
             // La imagen «En busca del tesoro» del idioma, con la regla de P5 de la selección: se llama como la carpeta del idioma
             // (LANG_ARCHIVO_PARRAFOS). Un idioma sin carpeta deja el listado sin ella, y lo dice el registro.
             const { LANG_ARCHIVO_PARRAFOS } = await import('./js/data-loader.js');

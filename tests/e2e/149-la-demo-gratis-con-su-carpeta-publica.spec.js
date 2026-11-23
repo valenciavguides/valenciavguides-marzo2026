@@ -88,7 +88,7 @@ const esperadoPublico = (f, idioma, aventura) => f.evaluate(async ({ idioma, ave
     leer(`textos/${carpeta}/agradecimientos.json`),
   ]);
   const audio = audios[aventura];
-  const texto = ensamblarTexto(intro[aventura], idioma, new Map([[audio.intro.id, audio.intro]]), parrafos);
+  const texto = ensamblarTexto(intro[aventura], idioma, parrafos);
   return {
     carpeta, r1: retos[aventura].r1, r2: retos[aventura].r2, audio: audio.intro.file, texto: texto.content,
     terminos: terminos.html, normativa: normativa.html, agradecimientos: agradecimientos.html,
@@ -223,7 +223,7 @@ test.describe('DM — la demo gratis con su carpeta pública', () => {
           const copia = original ? `publico/audios/${c}/${original.split('/').pop()}` : '';
           if (!igual(audios[a].intro, { id: e.id, title: e.title, file: copia })) fallos.push(`${a}/${i}: el audio de introducción`);
           if (audios[a].tieneAudio !== lista.some((x) => x.file && x.file.trim() !== '')) fallos.push(`${a}/${i}: si tiene audio`);
-          const publico = ensamblarTexto(intro[a], i, new Map([[audios[a].intro.id, audios[a].intro]]), parrafos);
+          const publico = ensamblarTexto(intro[a], i, parrafos);
           const delOriginal = (await cargarTextos(a, i)).find((t) => t.id === `txt-intro-${i}`);
           if (!igual(publico, delOriginal)) fallos.push(`${a}/${i}: el texto de introducción`);
           vistas++;

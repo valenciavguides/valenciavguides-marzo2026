@@ -100,11 +100,12 @@ test.describe('PD — una sola forma de pedir un dato', () => {
       'codigo-padre.html': 1, 'js/api-client.js': 1, 'js/data-loader.js': 1, 'js/feedback-forms.js': 1, 'js/utils.js': 3,
     });
     expect(importsDirectos, 'import() de un módulo de datos que no pasa por importarConReintentos').toEqual([]);
-    // data-loader.js la llama desde un solo sitio, su importarDatos(), por el que pasan sus siete módulos de datos.
+    // data-loader.js la llama desde un solo sitio, su importarDatos(), por el que pasan sus seis módulos de datos. El padre,
+    // en cuatro: el índice y los mapas antiguos (Script 1), DATOS_PADRE y el compositor de los nombres en pantalla (Script 2).
     expect(conReintentos, 'importarConReintentos( por fichero').toEqual({
-      'En-busca-del-tesoro.html': 2, 'chat-hijo6.html': 3, 'codigo-padre.html': 3, 'js/data-loader.js': 1, 'js/utils.js': 1,
+      'En-busca-del-tesoro.html': 2, 'chat-hijo6.html': 3, 'codigo-padre.html': 4, 'js/data-loader.js': 1, 'js/utils.js': 1,
     });
-    expect((dataLoaderTexto().match(/\bimportarDatos\('[a-z-]+-aventuras\.js'\)/g) || []).length, 'los siete módulos de datos de data-loader.js, por importarDatos()').toBe(7);
+    expect((dataLoaderTexto().match(/\bimportarDatos\('[a-z-]+-aventuras\.js'\)/g) || []).length, 'los seis módulos de datos de data-loader.js, por importarDatos()').toBe(6);
     expect(L.leer('codigo-padre.html').split("import { DATOS_PADRE } from './js/aventuras-ID-padre.js';").length - 1,
       'el import estático de Script 1 sigue siendo el único estático de un módulo de datos').toBe(1);
 
@@ -270,7 +271,7 @@ test.describe('PD — una sola forma de pedir un dato', () => {
     });
     await page.route('**/api/health', (route) => route.fulfill(json({ ok: true })));
     const pRetos = await apuntar(page, '**/api/retos/Aventura1/es', (route, n) => route.fulfill(n === 1 ? json({ error: true, codigo: 'SERVIDOR_NO_DISPONIBLE' }, 503) : json({ retos: [{ id: 'R-API' }] })));
-    const pTextos = await apuntar(page, '**/api/textos/Aventura1/es', (route) => route.fulfill(json({ textos: [{ id: 'txt-API-es', title: 'Desde la API', content: '<p>API</p>' }] })));
+    const pTextos = await apuntar(page, '**/api/textos/Aventura1/es', (route) => route.fulfill(json({ textos: [{ id: 'txt-API-es', content: '<p>API</p>' }] })));
     await paginaEnBlanco(page);
     const r = await page.evaluate(async () => {
       const { cargarRetos, cargarTextos, getDataMode } = await import('/js/data-loader.js');

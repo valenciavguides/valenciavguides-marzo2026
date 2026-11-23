@@ -20,6 +20,7 @@
  *   CO-5  Una referencia del mapa: su nombre tal cual; una sin nombre, vacío y sin aviso.
  *   BN-1  El banner de hijo3 enseña el rótulo del elemento al activarse, una parada y un tramo, con su 🧭.
  *   BN-2  Recargado hijo3, el banner vuelve con el rótulo del elemento.
+ *   IM-1  La ventana de la imagen lleva el rótulo del elemento en el encabezado de su texto y su nombre en el alt de la foto.
  *
  * Por los caminos reales: el módulo importado en la página; y el padre con sus hijos en AVENTURA, el elemento activado por
  * su cambio de parada y hijo3 recargado por su supervisor (como el spec 125).
@@ -137,6 +138,18 @@ test.describe('BN — El banner de hijo3 enseña el rótulo del elemento', () =>
     await expect.poll(() => banner(page), { timeout: 10_000, message: 'la parada' }).toContain(`${PARADA.rotulo} 🧭`);
     await activar(page, TRAMO.id);
     await expect.poll(() => banner(page), { timeout: 10_000, message: 'el tramo' }).toContain(`${TRAMO.rotulo} 🧭`);
+  });
+
+  test('IM-1. La ventana de la imagen: el rótulo en el encabezado del texto y el nombre en el alt de la foto', async ({ page }) => {
+    await activar(page, PARADA.id);
+    // Como la pide el botón de la imagen de hijo2 (UI.ACCION_USUARIO, spec 152): el padre resuelve lo del elemento actual.
+    await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'UI.ACCION_USUARIO', datos: { accion: 'mostrar-imagen' } }));
+    const ventana = () => page.evaluate(() => ({
+      encabezado: document.querySelector('#imagen-overlay .texto-parada-titulo')?.textContent ?? null,
+      alt: document.getElementById('galeria-img')?.getAttribute('alt') ?? null,
+    }));
+    await expect.poll(() => ventana(), { timeout: 15_000, message: 'la ventana de la imagen de la parada' })
+      .toEqual({ encabezado: PARADA.rotulo, alt: 'Plaza de la Crida (Puente de Serranos)' });
   });
 
   test('BN-2. Recargado hijo3, el banner vuelve con el rótulo del elemento', async ({ page }) => {
