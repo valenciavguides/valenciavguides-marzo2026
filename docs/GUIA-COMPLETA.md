@@ -225,7 +225,7 @@ Al arrancar `codigo-padre.html`:
    - Si no existe → la app queda sin modo decidido (`null`), en P1, hasta que el usuario complete el flujo de incorporación.
 3. En el flujo de incorporación, el padre no carga iframes ni activa GPS hasta P15 (`SELECCION.P15_MOSTRADA`). Los HTML de los iframes hijo contienen lógica de pago y no se sirven antes de que el usuario valide su código en P14. Antes de P15, el padre solo anota idioma y aventura en el estado interno. **Excepción modo DEV (Factor 1, ver §24):** con el modo DEV activo, `mostrar()` de la selección intercepta P12, P13 y P14 y redirige directamente a P15 sin validar código. El GPS **sí** se activa en P15 en modo DEV, igual que en producción — `_hdl_SELECCION_P15_MOSTRADA` llama a `activarGPS()` incondicionalmente. Encenderlo ya en P15 evita el coste de reingresar GPS más tarde (`watchPosition` nunca se detiene al cambiar de modo — ver §2.6); el filtro CASA/AVENTURA no está en si el GPS está encendido, sino en si sus posiciones fuerzan avance automático (`estadoMapa.modo !== MODOS.AVENTURA` en `funciones-mapa.js:procesarPosicionGPSParaAventura`).
 4. Cuando `SELECCION.CODIGO_VALIDADO` llega (P14, solo prod): el handler está vacío — solo registra que el código fue validado con un log. GPS, iframes y datos de aventura se activan en P15.
-5. Cuando `SELECCION.P15_MOSTRADA` llega: carga hijo1-4 y hijo6 (`cargarRestoDeiframes`), hijo5 solo con el modo DEV (`cargarHijoCasa`, §24), y datos (`_fase2CargarDatos`) en paralelo, marca `_iframesPreCargadosP15 = true` en cuanto eso termina, y **después** activa GPS, en prod y en dev por igual. En prod, el orden garantiza que hijo2 ya está en modo CASA cuando llegan las primeras posiciones GPS — la proximidad no avanza la aventura hasta que el modo cambia a AVENTURA. Cuando `SELECCION.AVENTURA_ACTIVADA` llega (P17): fast-path si `_iframesPreCargadosP15 === true` (salta recarga); si no, carga iframes como fallback.
+5. Cuando `SELECCION.P15_MOSTRADA` llega: carga hijo1-4 y hijo6 (`cargarRestoDeiframes`) e hijo5 solo con el modo DEV (`cargarHijoCasa`, §24), y a la vez pide los datos (`_fase2CargarDatos`) sin esperarlos —si no llegan, los vuelve a pedir el bus y la activación espera a que lleguen, §31.1—; marca `_iframesPreCargadosP15 = true` en cuanto terminan los hijos, y **después** activa GPS, en prod y en dev por igual. En prod, el orden garantiza que hijo2 ya está en modo CASA cuando llegan las primeras posiciones GPS — la proximidad no avanza la aventura hasta que el modo cambia a AVENTURA. Cuando `SELECCION.AVENTURA_ACTIVADA` llega (P17): fast-path si `_iframesPreCargadosP15 === true` (salta recarga); si no, carga iframes como fallback.
 
 > **Antes de P15 no se descarga ningún dato de aventura.** En el flujo de incorporación la carga la dispara únicamente `SELECCION.P15_MOSTRADA` (la otra llamada es la reanudación de una aventura ya empezada, que no pasa por P15): ni la secuencia de arranque ni `SELECCION.CODIGO_VALIDADO` la provocan. Con `aventuraSeleccionada` vacía no hay en memoria ni coordenadas, ni audios, ni mapas vintage, ni puzzles — y tampoco GPS ni iframes hijo. El índice de aventuras (`js/indice-aventuras.js`) sí está desde el arranque, porque lo carga la FASE 1: es el catálogo (nombre, plazo, categoría y disponibilidad de cada aventura, y el nombre de cada idioma), no contenido de pago.
 >
@@ -1745,7 +1745,7 @@ sequenceDiagram
     Note over SEL: Usuario llega a P15 (normativa)
 
     SEL->>S1: SELECCION.P15_MOSTRADA (P15)
-    Note over S1: FASE 2 (_fase2CargarDatos()) + cargarRestoDeiframes() + cargarHijoCasa()<br/>— en paralelo, cada hijo oculto (display:none) hasta que está listo —<br/>después, activarGPS()
+    Note over S1: FASE 2 (_fase2CargarDatos(), sin esperarla) + cargarRestoDeiframes() + cargarHijoCasa()<br/>— en paralelo, cada hijo oculto (display:none) hasta que está listo —<br/>después, activarGPS()
 
     S1->>H1: asigna src (display:none)
     H1-->>S1: handshake completo
@@ -1763,12 +1763,12 @@ sequenceDiagram
     Note over SEL: Usuario lee la normativa, responde «sí» en P16 (reto R-2) y pulsa el botón de P17 (logos)
 
     SEL->>S1: SELECCION.AVENTURA_ACTIVADA (P17)
-    Note over S1: Los iframes están cargados desde P15 (si no lo estuvieran, los carga aquí como reserva)<br/>distribuirDatosAventura() + mostrarUIActivada()
+    Note over S1: Los iframes están cargados desde P15 (si no lo estuvieran, los carga aquí como reserva)<br/>espera a los datos (§31.1) + distribuirDatosAventura() + mostrarUIActivada()
 
     Note over H6: hijo6-chat: src="" en HTML<br/>Lo carga cargarRestoDeiframes con los demás hijos<br/>(su botón btn-chat-soporte lo enseña, ya listo)
 ```
 
-> **Carga en paralelo:** `cargarRestoDeiframes()` usa `Promise.all` sobre hijo1-opciones/hijo2/hijo3/hijo4/hijo6-chat y `cargarHijoCasa()` carga hijo5, solo con el modo DEV (§24). P15 y la ruta fallback de `_hdl_SELECCION_AVENTURA_ACTIVADA` las lanzan juntas con `await Promise.all([cargarRestoDeiframes(), cargarHijoCasa()])`; la reanudación de sesión carga primero los cinco y hijo5 al final, con el modo dev de la sesión ya repuesto (§9.10). Cada hijo se carga con `cargarHijo`, que espera su `HIJO_LISTO` sin plazo (si no llega, lo recarga el supervisor del bus, §2.7) y lo muestra en cuanto está listo, sin esperar a los demás. La pantalla de selección se carga antes y por separado en `cargarIframeSoloSeleccion()`, también con `cargarHijo` (a la vista desde el principio): mientras no esté lista, la aplicación se queda en su pantalla de carga. `_fase2CargarDatos()` precarga módulos JS cuando P15 se muestra (`SELECCION.P15_MOSTRADA`), de modo que AVENTURA_ACTIVADA puede distribuir datos sin esperar imports adicionales.
+> **Carga en paralelo:** `cargarRestoDeiframes()` usa `Promise.all` sobre hijo1-opciones/hijo2/hijo3/hijo4/hijo6-chat y `cargarHijoCasa()` carga hijo5, solo con el modo DEV (§24). P15 y la ruta fallback de `_hdl_SELECCION_AVENTURA_ACTIVADA` las lanzan juntas con `await Promise.all([cargarRestoDeiframes(), cargarHijoCasa()])`; la reanudación de sesión carga primero los cinco y hijo5 al final, con el modo dev de la sesión ya repuesto (§9.10). Cada hijo se carga con `cargarHijo`, que espera su `HIJO_LISTO` sin plazo (si no llega, lo recarga el supervisor del bus, §2.7) y lo muestra en cuanto está listo, sin esperar a los demás. La pantalla de selección se carga antes y por separado en `cargarIframeSoloSeleccion()`, también con `cargarHijo` (a la vista desde el principio): mientras no esté lista, la aplicación se queda en su pantalla de carga. `_fase2CargarDatos()` pide los datos de la aventura cuando P15 se muestra (`SELECCION.P15_MOSTRADA`), sin que P15 los espere, de modo que AVENTURA_ACTIVADA los encuentra normalmente ya cargados; si no han llegado, la activación los espera (§31.1).
 
 ### Diagrama de arquitectura global
 
@@ -1915,7 +1915,7 @@ Es el catálogo (nombre, plazo, categoría, disponibilidad y totales de cada ave
 
 #### FASE 2 — Datos de aventura
 
-`__cargarDatosAventuraDiferidos()` no corre en el arranque. La llaman dos sitios: `_hdl_SELECCION_P15_MOSTRADA`, vía `_fase2CargarDatos()`, en el mismo `Promise.all` que `cargarRestoDeiframes()` y `cargarHijoCasa()`; y `ejecutarRestauracionAventura()`, la reanudación, que nunca pasa por P15, escribe la aventura y el idioma guardados y la llama antes de cargar los hijos.
+`__cargarDatosAventuraDiferidos({ esperar })` no corre en el arranque. La llaman tres sitios: `_hdl_SELECCION_P15_MOSTRADA`, vía `_fase2CargarDatos()`, a la vez que `cargarRestoDeiframes()` y `cargarHijoCasa()` y sin esperarla; `_hdl_SELECCION_AVENTURA_ACTIVADA`, con `esperar`, antes de repartir los datos; y `ejecutarRestauracionAventura()`, la reanudación, que nunca pasa por P15, escribe la aventura y el idioma guardados y la llama con `esperar` antes de cargar los hijos. Los datos se piden como lo que pide el usuario (`conseguir('datos-de-la-aventura', …)`, §31.1): cada intento pide la aventura y el idioma elegidos en ese momento, y lo que llega de otra elección no se guarda. Con `esperar`, si se rinden, la llamada espera a que el bus los traiga y devuelve `true` al llegar; sin él, devuelve `false`.
 
 Carga **la aventura y el idioma elegidos** (`globalThis.aventuraSeleccionada` y `globalThis.idiomaSeleccionado`) y nada más; sin alguno de los dos no carga nada y lo dice con un error. Si ya tiene esa aventura y ese idioma, no recarga; si cambian —la selección puede volver atrás sin recargar la página (`SELECCION.REINICIAR`)—, vuelve a cargar. Pide los datos de pago a `js/data-loader.js` —en modo `'local'` importan su fichero de `js/`; en modo `'api'`, la API, sin pedir ningún fichero protegido (§16, §22.12)— y la tabla pública de los mapas antiguos con un `import()`, los tres en un solo `Promise.all`, y publica **3 variables globales**, que valen `null` hasta entonces y se asignan las tres en el mismo tick:
 
@@ -1949,7 +1949,7 @@ Las señales `SELECCION.*` llegan **más tarde**, cuando el usuario completa el 
 - `SELECCION.AVENTURA_SELECCIONADA` (P7) → solo guarda la aventura en `globalThis.aventuraSeleccionada` (el idioma lo guarda `SELECCION.IDIOMA_SELECCIONADO`); resetea flags `_codigoValidadoP14` y `_iframesPreCargadosP15`; **no carga iframes ni activa GPS**
 - `SELECCION.PREPARAR_HIJOS` (P9) → solo escribe la aventura y el idioma en el log; **no carga iframes**
 - `SELECCION.CODIGO_VALIDADO` (P14, solo prod) → handler vacío — registra con un log que el código fue validado; nada más
-- `SELECCION.P15_MOSTRADA` (P15) → en paralelo: `_fase2CargarDatos()` + `cargarRestoDeiframes()` + `cargarHijoCasa()`; en cuanto eso termina marca `_iframesPreCargadosP15 = true`; **después**: `activarGPS()` siempre, en prod y en dev; si GPS deniega → overlay + abort, pero el flag ya está puesto y el abort no lo deshace
+- `SELECCION.P15_MOSTRADA` (P15) → `_fase2CargarDatos()` sin esperarla y, a la vez, `cargarRestoDeiframes()` + `cargarHijoCasa()`; en cuanto terminan los hijos marca `_iframesPreCargadosP15 = true`; **después**: `activarGPS()` siempre, en prod y en dev; si GPS deniega → overlay + abort, pero el flag ya está puesto y el abort no lo deshace
 - `SELECCION.AVENTURA_ACTIVADA` (botón de P17, tras el «sí» de P16) → fast-path si `_iframesPreCargadosP15` (salta recarga); si no, carga los hijos como fallback (hijo5, solo en DEV); siempre distribuye datos; el modo final depende de `_devModeActivo` — CASA solo en modo DEV, AVENTURA directo en cualquier otro caso (el real en producción, ver §9.5)
 
 ```mermaid
@@ -1961,8 +1961,8 @@ flowchart TD
     SEL_A["AVENTURA_SELECCIONADA (P7)\nguarda la aventura elegida\nreset _codigoValidadoP14 y _iframesPreCargadosP15"]
     SEL_P["PREPARAR_HIJOS (P9)\nsolo lo escribe en el log\nno carga iframes"]
     SEL_CV["CODIGO_VALIDADO (P14 — solo prod)\nhandler vacío — registra con log"]
-    SEL_P15["P15_MOSTRADA (P15)\ncargarRestoDeiframes + cargarHijoCasa + _fase2CargarDatos en paralelo\n→ activarGPS siempre (prod y dev)"]
-    SEL_C["AVENTURA_ACTIVADA (botón de P17)\nfast-path si _iframesPreCargadosP15\nsi no: carga los hijos (hijo5, solo en DEV) + distribuirDatosAventura()"]
+    SEL_P15["P15_MOSTRADA (P15)\ncargarRestoDeiframes + cargarHijoCasa, y _fase2CargarDatos sin esperarla\n→ activarGPS siempre (prod y dev)"]
+    SEL_C["AVENTURA_ACTIVADA (botón de P17)\nfast-path si _iframesPreCargadosP15\nsi no: carga los hijos (hijo5, solo en DEV)\nespera a los datos + distribuirDatosAventura()"]
     RES["Reanudación\nejecutarRestauracionAventura()"]
     F1 --> F3A --> FIN
     FIN -.->|"más tarde:\nusuario completa\nonboarding"| SEL_A
@@ -3950,7 +3950,7 @@ sequenceDiagram
 
     Note over T,P: P15 — normativa mostrada
     T->>P: SELECCION.P15_MOSTRADA { timestamp }
-    Note over P: _hdl_SELECCION_P15_MOSTRADA — cargarRestoDeiframes + cargarHijoCasa + _fase2CargarDatos → activarGPS siempre (prod y dev)
+    Note over P: _hdl_SELECCION_P15_MOSTRADA — cargarRestoDeiframes + cargarHijoCasa (y _fase2CargarDatos, sin esperarla) → activarGPS siempre (prod y dev)
 
     Note over T,P: P16/P17 — usuario confirma inicio (tras reto R-2)
     T->>P: SELECCION.AVENTURA_ACTIVADA { aventura, idioma, terminosAceptados, timestamp }
@@ -3966,7 +3966,7 @@ sequenceDiagram
 | `SELECCION.AVENTURA_SELECCIONADA` | P7 | `{ aventura }` | Guarda la aventura en `globalThis.aventuraSeleccionada`; resetea `_codigoValidadoP14` e `_iframesPreCargadosP15`; no carga iframes |
 | `SELECCION.PREPARAR_HIJOS` | P9 | `{ idioma, aventura, timestamp }` | Lo escribe en el log; no carga iframes |
 | `SELECCION.CODIGO_VALIDADO` | P14 (prod) | `{ aventura, idioma, email, timestamp }` | Handler vacío — registra con log que el código fue validado; GPS, iframes y datos se activan en P15. Dev mode: no se envía. |
-| `SELECCION.P15_MOSTRADA` | P15 | `{ timestamp }` | `cargarRestoDeiframes()` + `cargarHijoCasa()` + `_fase2CargarDatos()` en paralelo → `_iframesPreCargadosP15 = true` → `activarGPS()` siempre, en prod y en dev |
+| `SELECCION.P15_MOSTRADA` | P15 | `{ timestamp }` | `_fase2CargarDatos()` sin esperarla, y `cargarRestoDeiframes()` + `cargarHijoCasa()` → `_iframesPreCargadosP15 = true` → `activarGPS()` siempre, en prod y en dev |
 | `SELECCION.AVENTURA_ACTIVADA` | P17 | `{ aventura, idioma, terminosAceptados, timestamp }` | Fast-path si `_iframesPreCargadosP15` (salta recarga); si no: recarga los hijos (hijo1/hijo2/hijo3/hijo4/hijo5/hijo6) en paralelo con `cargarHijo`, espera `HIJO_LISTO`; distribuye datos y muestra UI |
 | `SISTEMA.HIJO_PREPARADO` | Arranque | `{ version, tipo:'SELECCION', capacidades:['seleccion','idioma','aventura'], timestamp }` | Handshake estándar (la pantalla también hace handshake) |
 | `SISTEMA.HIJO_LISTO` | Tras PADRE_DATOS | `{ componenteId, capacidades:['seleccion','idioma','aventura'], timestamp }` | Handshake estándar |
@@ -4427,7 +4427,7 @@ sequenceDiagram
 
     U->>S: P15 mostrada (prod y dev)
     S->>P: SELECCION.P15_MOSTRADA { timestamp }
-    Note over P: _fase2CargarDatos() + cargarRestoDeiframes() + cargarHijoCasa() en paralelo, y después activarGPS()
+    Note over P: _fase2CargarDatos() (sin esperarla) + cargarRestoDeiframes() + cargarHijoCasa() en paralelo, y después activarGPS()
 
     U->>S: Reto R-2 afirmativo (P16) y botón de los logos (P17)
     S->>P: SELECCION.AVENTURA_ACTIVADA { aventura, idioma, terminosAceptados }
@@ -4480,7 +4480,7 @@ sequenceDiagram
     H->>P: SISTEMA.HIJO_LISTO (x5, via handshake)
     P-->>P: las cargas terminan (cada hijo, ya listo, queda visible)
     P-->>P: almacen.local.escribirJSON('vv_aventura_iniciada', { aventura, idioma, modo: _modoInicio, dev, timestamp })
-    P->>H: distribuirDatosAventura(aventura, idioma)
+    P->>P: __cargarDatosAventuraDiferidos({ esperar: true }) — la aventura espera a sus datos (§31.1)<br/>distribuirDatosAventura(aventura, idioma)
     P->>P: _mostrarUIActivada() — oculta iframe seleccion, muestra hijo2/3/1-opciones/5
     P-->>P: hideParentLoadingOverlay()
     P-->>P: _aventuraEnProceso = false
@@ -4498,7 +4498,7 @@ sequenceDiagram
 | Helper | Responsabilidad |
 |--------|-----------------|
 | `_mostrarUIActivada(logPrefix)` | Oculta la selección y enseña la interfaz de la aventura: hijo2, hijo3, hijo1, el botón del asistente, el selector de mapa, `#brujula-modo`, el logo y los fondos; hijo5 no, que lo enseña el cambio de modo (`_aplicarVisibilidadHijo5`, §24) |
-| `_distribuirDatosActivacion(aventura, idioma, logPrefix)` | Llama `distribuirDatosAventura` y gestiona su resultado (`pospuesto` vs completado) con try/catch propio |
+| `_distribuirDatosActivacion(aventura, idioma, logPrefix)` | Llama `distribuirDatosAventura`, con try/catch propio. Los datos ya están (la activación los espera antes de llamarla); si aun así no lo están (`pospuesto`), lo dice como error |
 
 ---
 
@@ -4724,10 +4724,10 @@ Si la sesión sigue viva y el usuario elige **continuar**, se ejecuta `ejecutarR
 
 1. Restaura `globalThis.aventuraSeleccionada` e `idiomaSeleccionado`, y enseña la interfaz de la aventura (`_mostrarInterfazReanudacion`): oculta la selección y muestra los hijos de la aventura, el botón del asistente, los dos desplegables del mapa y las bandas del logo
 2. Restaura `estado.paradasCompletadas` desde `localStorage['vv_paradas_completadas']`
-3. Llama `globalThis.__cargarDatosAventuraDiferidos()`
+3. Espera a los datos de la aventura: `globalThis.__cargarDatosAventuraDiferidos({ esperar: true })`. Si no llegan, la reanudación se queda en su pantalla de carga, con el aviso de lo que no llega y su 🌐🔄, hasta que el bus los trae, y entonces sigue (§31.1)
 4. `await cargarRestoDeiframes()` — carga hijo1-4 y hijo6 de verdad (asigna `src`, espera `HIJO_LISTO` de cada uno). **Imprescindible**: la reanudación de sesión nunca pasa por P15 (`_hdl_SELECCION_P15_MOSTRADA` y la ruta fallback de `_hdl_SELECCION_AVENTURA_ACTIVADA` son los otros sitios que cargan estos iframes — contienen lógica de pago y no se sirven antes), así que sin este paso ningún iframe tendría `src` asignado al llegar al paso siguiente. Carga con `cargarHijo`, que recarga el iframe aunque ya tenga ese `src` y no termina hasta que el hijo completa el apretón de manos, así que al llegar al paso 6 los cinco están listos. hijo5 se carga al final (paso 10).
 5. Sin llamada propia: el `await` del paso 4 no termina hasta que los cinco hijos han completado su `HIJO_LISTO`, sin plazo (si alguno no llega, lo recupera el supervisor del bus, §2.7).
-6. `_distribuirDatosRest` — espera a que Script 2 publique `distribuirDatosAventura()` (120 × 250 ms; si no llega, el aviso de fallo de carga, §11) y la llama: pone `globalThis.AVENTURA_PARADAS` (la tabla de coordenadas de la aventura, para el padre). Audios, retos, textos, imágenes y vídeos no se reparten aquí: van elemento a elemento (§16)
+6. `_distribuirDatosRest` — espera a que Script 2 publique `distribuirDatosAventura()` (120 × 250 ms; si no llega, el aviso de fallo de carga, §11) y la llama una vez —los datos ya están, del paso 3; si aun así no lo están (`pospuesto`), lo dice como error y no reparte—: pone `globalThis.AVENTURA_PARADAS` (la tabla de coordenadas de la aventura, para el padre). Audios, retos, textos, imágenes y vídeos no se reparten aquí: van elemento a elemento (§16)
 7. Sin llamada propia: hijo5 recibe su lista, con la parada actual, al conectarse (paso 10). hijo2 no recibe ninguna lista: solo su elemento, por `CAMBIO_PARADA`
 8. `_activarModoRest` — resuelve **qué modo y qué modo dev** restaurar, y delega el resto en el handler único de cambio de modo. Tres pasos, en este orden:
 
@@ -4932,7 +4932,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-fdb9c1dc14f1'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-955e1bea91e3'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5107,7 +5107,7 @@ El iframe `En-busca-del-tesoro.html` es el punto de entrada del usuario.
 |-------|-------|
 | Payload | `{ timestamp }` |
 | Handler en padre | `_hdl_SELECCION_P15_MOSTRADA` |
-| Acción | En paralelo: `_fase2CargarDatos()` (precarga módulos JS) + `cargarRestoDeiframes()` (hijo1-4 y hijo6) + `cargarHijoCasa()` (hijo5). En cuanto ese `Promise.all` termina se marca `_iframesPreCargadosP15 = true`. Después: `activarGPS()` siempre, en prod y en dev por igual; si GPS deniega, `showGpsSignalOverlay(1)` y aborta — **el flag ya está puesto y así se queda**. Guard `_iframesPreCargadosP15` evita doble carga. |
+| Acción | `_fase2CargarDatos()` (los datos de la aventura, sin esperarlos) y, a la vez, `cargarRestoDeiframes()` (hijo1-4 y hijo6) + `cargarHijoCasa()` (hijo5). En cuanto terminan los hijos se marca `_iframesPreCargadosP15 = true`. Después: `activarGPS()` siempre, en prod y en dev por igual; si GPS deniega, `showGpsSignalOverlay(1)` y aborta — **el flag ya está puesto y así se queda**. Guard `_iframesPreCargadosP15` evita doble carga. |
 
 > **El flag se marca con los iframes, no con el GPS.** `_iframesPreCargadosP15` afirma exactamente lo que dice su nombre, y sus dos únicos lectores (el `return` temprano de `_hdl_SELECCION_P15_MOSTRADA` y el `if` de `_hdl_SELECCION_AVENTURA_ACTIVADA`) solo preguntan por los iframes. Marcarlo después del bloque del GPS lo convertiría en una afirmación falsa por dos vías, ambas con los iframes ya cargados: si el GPS tarda —su bucle de reintentos alcanza 48 s con el backoff exponencial— y el usuario acepta la normativa antes, o si el GPS se deniega, en cuyo caso el `return` saldría sin marcarlo **nunca**. Esta segunda vía no sería una carrera sino un determinismo: cualquier usuario que deniegue la ubicación entraría siempre por la rama fallback de `AVENTURA_ACTIVADA`, que reasigna el `src` de los cinco iframes ya cargados.
 
@@ -8227,6 +8227,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `220-hijo2-conserva-su-elemento-al-reenviarle-el-modo.spec.js` | 2 | hijo2 conserva su elemento cuando el padre le reenvía el modo en el que ya está (§26.6): en CASA, con un tramo elegido (su botón de vídeo encendido), el reenvío de CASA lo deja encendido, y el padre conserva el suyo (RS-1); control: un cambio de modo de verdad (a AVENTURA y vuelta) lo apaga (RS-2). |
 | `221-la-marca-de-agua-de-las-fotos.spec.js` | 2 | La marca de agua de las fotos de las aventuras (§ «Galería de imágenes»): con una foto de `imagenes/imagenes-aventuras/`, cuando se ve, el logo redondo está encima, abajo a la izquierda, con el 20 % del lado corto de lado, a un 5 % de los bordes y opacidad 0,5 (MA-1); con el mapa antiguo no hay logo (MA-2). |
 | `222-la-camara-de-cada-cambio-dura-dos-segundos-y-medio.spec.js` | 1 | La cámara de cada cambio (§11, «La cámara al cambiar de parada o de modo»), con el MapLibre de verdad: el mapa nace en el centro y el zoom por defecto (CZ-1); el primer elemento, un solo acercamiento de 1,5 s al 18 (CZ-2); uno que sale del mismo sitio, alejar 1 s hasta el 15 y acercar 1,5 s (CZ-3); uno a 3,6 km, alejar más allá del 15 con el punto de donde se viene y el de destino en el hueco libre de la «U», y acercar 1,5 s al 18 sobre el destino (CZ-4); con «Seguir mi rumbo» y la brújula leyendo, el cambio llega al 18 sin giros a medias (CZ-5); «Norte fijo» en mitad de un cambio, con el mapa girado, acaba al norte y en el 18 (CZ-6); el cambio de modo, a CASA en 2,5 s y a AVENTURA en 1 s con el acercamiento al primer elemento detrás (CZ-7). |
+| `223-la-aventura-espera-a-sus-datos.spec.js` | 2 | Los datos de la aventura que no llegan siguen la regla de lo que pide el usuario (§31.1), cortados en `js/coordenadas-aventuras.js`: la normativa carga los hijos sin esperarlos y sale el aviso; al aceptar, la aventura no se abre (la selección sigue, sin paradas, sin modo y sin la ruta de emergencia), tampoco rendidos los datos, y con la red de vuelta y el 🌐🔄 se abre sola, con sus paradas y en AVENTURA (KD-1); la reanudación se queda en su pantalla de carga, sin elemento ni paradas, también rendidos los datos, y con el 🌐🔄 sigue sola hasta el elemento (KD-2). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8763,7 +8764,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 212 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 213 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9281,7 +9282,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-fdb9c1dc14f1';
+const CACHE_VERSION = 'v-955e1bea91e3';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -9589,7 +9590,7 @@ flowchart TD
     NORMAL --> P12_13{mostrar(12), mostrar(13)\no mostrar(14)}
     P12_13 -- "_devModeActivo === true (la selección)" --> BYPASS["id = 15 directamente (sin CODIGO_VALIDADO)\nsin pago, sin segunda confirmación y sin código de compra · GPS SÍ se activa en P15, igual que en prod"]
     P12_13 -- "_devModeActivo === false (la selección)" --> NORMAL2["Flujo normal:\nP12 pago → P13 confirmación → P14 código de compra → GPS"]
-    BYPASS --> HDLP15["P15 visible → _accionNormativa()\nSELECCION.P15_MOSTRADA → padre\n_hdl_SELECCION_P15_MOSTRADA\ncargarRestoDeiframes + cargarHijoCasa + _fase2CargarDatos\n_iframesPreCargadosP15 = true\nactivarGPS() siempre, prod y dev"]
+    BYPASS --> HDLP15["P15 visible → _accionNormativa()\nSELECCION.P15_MOSTRADA → padre\n_hdl_SELECCION_P15_MOSTRADA\ncargarRestoDeiframes + cargarHijoCasa\n(_fase2CargarDatos, sin esperarla)\n_iframesPreCargadosP15 = true\nactivarGPS() siempre, prod y dev"]
     HDLP15 --> P15[P15 — Normativa]
     NORMAL2 --> P15
     P15 --> P16[P16 — Reto R-2 SÍ\nP17 — logos ➣: seleccion envía AVENTURA_ACTIVADA]
@@ -9773,7 +9774,7 @@ El desarrollador ve la pantalla de normativa. Es obligatoria incluso en modo DEV
 
 El padre ejecuta `_hdl_SELECCION_P15_MOSTRADA` en este orden:
 
-1. En paralelo: carga iframes hijo1–4 y hijo6 (`cargarRestoDeiframes()`), hijo5 (`cargarHijoCasa()`, que lo carga porque el modo DEV está encendido), y datos de aventura (`_fase2CargarDatos()`)
+1. En paralelo: carga iframes hijo1–4 y hijo6 (`cargarRestoDeiframes()`), hijo5 (`cargarHijoCasa()`, que lo carga porque el modo DEV está encendido), y pide los datos de aventura (`_fase2CargarDatos()`), sin esperarlos
 2. Setea `globalThis._iframesPreCargadosP15 = true` — en cuanto el paso 1 termina, porque es justo lo que el flag afirma. No espera al GPS (ver §10.5, `SELECCION.P15_MOSTRADA`)
 3. Setea `globalThis._codigoValidadoP14 = true`
 4. Llama a `activarGPS()` — igual que en producción, `_devModeActivo` no cambia este paso. Encenderlo ya aquí evita el coste de reingresar GPS más tarde: una vez arrancado, `watchPosition` no se detiene al cambiar de modo (ver §2.6). Si GPS deniega, el overlay de señal perdida aparece igual que en producción — el desarrollador puede seguir en modo CASA (que no requiere GPS para nada) hasta resolverlo.
@@ -9794,7 +9795,7 @@ El desarrollador ve la pregunta de confirmación SÍ/NO (Reto R-2). Responde SÍ
 Aparece el overlay de carga (`#overlay-carga-aventura`) con el logo giratorio naranja. El desarrollador ve el spinner mientras el padre trabaja:
 
 1. Detecta `_iframesPreCargadosP15 = true` → fast-path: no recarga iframes
-2. Distribuye datos de aventura a los hijos (`distribuirDatosAventura()`)
+2. Espera a los datos de la aventura, si no han llegado (§31.1), y deja su tabla de coordenadas en `AVENTURA_PARADAS` (`distribuirDatosAventura()`, §9.6)
 3. Enseña la interfaz de la aventura (`_mostrarUIActivada`); hijo5 no va en ella
 4. Despacha `SISTEMA.CAMBIO_MODO(MODOS.CASA)` con `await globalThis.mensajeria.despacharLocal(...)` — todos los hijos reciben `CAMBIO_MODO(CASA)` y responden con `ENTENDIDO` + `EFECTUADO`, y el cambio de modo enseña hijo5 (`_aplicarVisibilidadHijo5`: modo DEV y CASA)
 5. `_hdl_SISTEMA_CAMBIO_MODO` resetea `globalThis._codigoValidadoP14 = false` al confirmar CASA — a partir de aquí el overlay de GPS solo se muestra en modo AVENTURA (ver estado GPS más abajo)
@@ -10024,7 +10025,7 @@ Cuando el padre recibe `SELECCION.AVENTURA_ACTIVADA`:
 
 2. Espera a que cada hijo confirmado complete el handshake `HIJO_LISTO`.
 3. Guarda en `localStorage` la clave `vv_aventura_iniciada`.
-4. Distribuye los datos de la aventura a todos los hijos (`distribuirDatosAventura()`).
+4. Espera a los datos de la aventura, si no han llegado (§31.1), y deja su tabla de coordenadas en `AVENTURA_PARADAS` (`distribuirDatosAventura()`, §9.6).
 5. Muestra la UI de aventura (`_mostrarUIActivada()`).
 6. **El modo final depende de `_devModeActivo` (ver §9.5/§24): en producción, el caso real de cualquier turista, el sistema pasa directo a modo AVENTURA, sin ningún botón que pulsar.** Solo en modo DEV el sistema queda en CASA a la espera de que el desarrollador pulse el botón GPS de hijo5.
 
@@ -11738,7 +11739,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `SISTEMA.ERROR` | Cualquier frame, con la forma `{ codigo, mensaje }` y su `codigo` (§10.16); `ERROR_NO_CONTROLADO` lo manda la captura automática de errores de `js/utils.js` | `_hdl_SISTEMA_ERROR`: escribe en el log (`warn`) el `codigo`, el `mensaje` y, si viene, el `comando`; con `AUDIO_CONTROL_FALLIDO` llama además a `_marcarAudioNoDisponible()` para activar el botón de saltar (§25.5f) | (ninguna) | — | Recoger los errores que un frame no puede resolver solo (§10.16) |
 | `NAVEGACION.GPS.DENTRO_DE_RANGO` | Hijo 2 (el usuario vuelve a estar dentro de rango tras haber salido; `{ timestamp }`) | `_hdl_NAVEGACION_GPS_DENTRO_DE_RANGO`: oculta las pantallas de distancia, pone `estado.usuarioFueraRango` a `{ activo: false }` y deja el audio, `retosBtn` y «avanzar» como les toca (`actualizarEstadoControlesAudioPadre`, `_sincronizarRetoBtn`, `_sincronizarAvanzar`) | (ninguna) | — | Contrapartida de `NAVEGACION.USUARIO_FUERA_RANGO` |
 | `NAVEGACION.SUPRIMIR_ROTACION` | Pantalla de selección (al abrir el mapa vintage de la aventura, `{ value: true }`; al cerrarlo, `{ value: false }`) | `_hdl_NAVEGACION_SUPRIMIR_ROTACION`: pone `globalThis.rotationSuppressed` a `!!value`; con `true` oculta `#rotation-message` y con `false` vuelve a decidir con `toggleRotationMessage()`; devuelve `{ suprimido }` | `{ suprimido }`, en el acuse del bus | La pantalla de selección | Que el aviso de girar el dispositivo no estorbe mientras se ve el mapa vintage, que en algunas aventuras es horizontal |
-| `SELECCION.P15_MOSTRADA` | Pantalla de selección (P15, la normativa; `{ timestamp }`) | `_hdl_SELECCION_P15_MOSTRADA`: si `_iframesPreCargadosP15` ya es `true`, ignora el duplicado; si no, carga datos e iframes en paralelo (`_fase2CargarDatos`, `cargarRestoDeiframes`, `cargarHijoCasa`), marca `_iframesPreCargadosP15` y `_codigoValidadoP14` y después activa el GPS (`activarGPS()`; si se deniega, muestra `showGpsSignalOverlay`) | (ninguna) | — | La carga de iframes, datos y GPS espera a que el usuario llegue a P15 (§2.3) |
+| `SELECCION.P15_MOSTRADA` | Pantalla de selección (P15, la normativa; `{ timestamp }`) | `_hdl_SELECCION_P15_MOSTRADA`: si `_iframesPreCargadosP15` ya es `true`, ignora el duplicado; si no, pide los datos sin esperarlos (`_fase2CargarDatos`) y carga los iframes (`cargarRestoDeiframes`, `cargarHijoCasa`), marca `_iframesPreCargadosP15` al terminar estos y `_codigoValidadoP14` y después activa el GPS (`activarGPS()`; si se deniega, muestra `showGpsSignalOverlay`) | (ninguna) | — | La carga de iframes, datos y GPS espera a que el usuario llegue a P15 (§2.3) |
 | `SELECCION.REINICIAR` | Pantalla de selección (`_avisarReinicioAlPadre()`: el «no» del reto R-2, P16; el ✗ de P3 y el «No» del aviso sin audio) | `_hdl_SELECCION_REINICIAR`: pone `_codigoValidadoP14` e `_iframesPreCargadosP15` a `false` y borra `vv_idioma` | (ninguna) | — | Que la siguiente activación vuelva a cargar iframes y datos (§2.3), y que el idioma guardado lo escriba la siguiente bandera |
 | `CHAT.RESCATE_SOLICITADO` | Hijo 6 (el usuario pulsa el botón de rescate del asistente; se envía con acuse, `datos: {}`) | `_hdl_CHAT_RESCATE_SOLICITADO`: devuelve en el acto el estado del rescate (`{ puede, motivo, usadas, total, restantes, elemento, nombre, atendida, motivoNoAtendida? }`) y lanza, sin esperarla, la pantalla que corresponde: «agotados» si `motivo` es `'agotados'`, el flujo de rescate (confirmación, concesión y pantalla de resultado) si `puede`; con una pantalla de rescate ya abierta la ignora (`atendida: false`, `motivoNoAtendida: 'ya-abierta'`) y, si no hay pantalla para el motivo, deja un `warn` (`atendida: false`, `motivoNoAtendida: 'sin-pantalla'`) | El estado, en el acuse del bus | Hijo 6 | El padre decide y enseña las pantallas porque sus carteles van por encima del iframe del asistente (§25.19) |
 | `MAPA_COMPLETO.SOLICITAR_DATOS` | mapa-completo (nada más cargarse; `{}`) | `_hdl_MAPA_COMPLETO_SOLICITAR_DATOS`: busca las coordenadas de la aventura elegida (`aventuraSeleccionada`) en `__vv_DATOS_AVENTURAS`, las mismas que recibe hijo2 (`['coordenadas-hijo2.html'].coordenadas`); sin ellas deja un `error` en el log y devuelve `{ enviadas: 0 }`; si el mapa no está registrado en el bus (overlay cerrado), `{ enviadas: 0 }` con un `warn`; si no, devuelve `{ enviadas: n }` | `MAPA_COMPLETO.DATOS` (`{ coordenadas, numerosCompletados }`; los números, de `_numerosDeMapaCompletados()`) | mapa-completo | El mapa pinta la ruta y los números completados con lo que reciba; mapa-completo no tiene datos propios |
@@ -12686,7 +12687,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-fdb9c1dc14f1';
+const CACHE_VERSION = 'v-955e1bea91e3';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -12741,7 +12742,7 @@ Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación
 
 ### 31.1 Lo que no llega: sin red o el servidor
 
-**Qué ocurre:** algo que el usuario ha pedido —un reto, un texto, una foto, un audio, un vídeo, lo de una pantalla de la selección— no llega, o lo que envía —la sugerencia del buzón— no sale: no hay red, o el servidor contesta con un error. Vale en AVENTURA y en la selección, antes de que haya modo; en CASA, el aviso no sale.
+**Qué ocurre:** algo que el usuario ha pedido —un reto, un texto, una foto, un audio, un vídeo, lo de una pantalla de la selección, los datos de la aventura— no llega, o lo que envía —la sugerencia del buzón— no sale: no hay red, o el servidor contesta con un error. Vale en AVENTURA y en la selección, antes de que haya modo; en CASA, el aviso no sale.
 
 **La lista de lo que falta, en el bus de cada frame** (`js/mensajeria.js`, «LO QUE FALTA»):
 
@@ -12756,6 +12757,8 @@ Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación
 **Se vuelve a pedir** lo que se rindió: con el 🌐🔄, en todos los frames; al volver la red (`online`), cada frame lo suyo; y mientras falte algo, cada frame lo suyo con el ritmo de la gracia de arranque (`_rondaDeReintentos`, con `graciaDeArranque`: 30 s, 60 s, 120 s, 120 s…). Lo que ya se está pidiendo no se pide otra vez. Una foto, un audio o un vídeo se vuelve a pedir con una dirección nueva (`volverAPedir()`, §16.1b).
 
 **Lo de fondo no entra.** Lo que se adelanta antes de que el usuario lo pida (`pedirConReintentos(…, { deFondo: true })`: los textos de la demo al elegir idioma; y la precarga de la foto y del vídeo del elemento, que no pasan por la lista) no marca nada ni enseña el aviso. Si el usuario pide lo que no llegó, se pide con la regla de siempre.
+
+**Los datos de la aventura** (la fase 2: sus coordenadas, sus audios y la tabla de los mapas antiguos, `__cargarDatosAventuraDiferidos()`, §6, «Fases de inicialización») se piden con `conseguir('datos-de-la-aventura', …)`: cada intento pide la aventura y el idioma elegidos en ese momento, y lo que llega de otra elección no se guarda. La normativa (P15) los pide sin esperarlos, mientras carga los hijos. La activación y la reanudación los esperan: si no han llegado, la aventura no se abre —la activación se queda en su pantalla de carga, con la selección detrás; la reanudación, en la suya, sin elemento—, con el aviso a la vista desde el primer intento fallido, y cuando el bus los trae (el 🌐🔄, la vuelta de la red o el ritmo lento) siguen solas. Lo vigila el spec 223.
 
 **Qué ve el usuario:** el aviso con imagen `'descarga'` (§31.0), encima de todo, con la clase del fallo más reciente: sin red, `imagen-no-internet.png`; el servidor, `foto-no-servidor.png`, con el número de su respuesta en la línea de arriba. Abajo, el botón 🌐🔄; arriba a la derecha, la ✗. Sale con el primer intento fallido de lo que el usuario ha pedido, y se quita cuando llega todo. Lo enseña `actualizarAvisoDeLoQueFalta(faltan)` (Script 1 de `codigo-padre.html`), que el bus llama con la lista entera cada vez que cambia (`alCambiarLoQueFalta`). La consola dice cuándo sale: `[PADRE][LO_QUE_FALTA] Aviso de lo que no llega (<clase> <número>): <ids>`.
 
@@ -14546,7 +14549,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `mostrarImagenOverlay` | clásico 10 (L1750) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2151) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1786) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L8614) | clásico 10 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L8632) | clásico 10 | función/objeto |
 | `avisoConImagen` | clásico 4 (L73) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L218) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L292) | módulo 1 | función/objeto |
@@ -14557,91 +14560,91 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `actualizarVisibilidadSelectorMapa` | clásico 9 (L1542) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
 | `cerrarChatSoporte` | clásico 9 (L1657) | módulo 1, módulo 2 | función/objeto |
 | `construirEstadoChat` | clásico 9 (L1660) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3858) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5140) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L4031) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5624) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3842) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3841) | módulo 2 | función/objeto |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3825) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3843) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3723) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4950) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4936) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4907) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6847) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L8216) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8442) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8342) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L4129) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3916) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8311) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8526) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8418) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8317) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8534) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8186) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7714) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5956) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5976) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6519) | clásico 4 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L3974) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L5077) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7500) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7499) | módulo 2 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3903) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5158) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L4053) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5642) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3838) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3837) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3821) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3839) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3719) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4972) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4958) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4929) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6865) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L8234) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L8460) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8360) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L4151) | módulo 2, módulo 5 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3938) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L8329) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L8544) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8436) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8335) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8552) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8204) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7732) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5974) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5994) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6537) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L3996) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L5094) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L7518) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7517) | módulo 2 | función/objeto |
 | `claveDe` | módulo 1 (L2985) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L4047) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L3968) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L3969) | módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L4069) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L3990) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L3991) | módulo 2 | función/objeto |
 | `escaparHTML` | módulo 1 (L3005) | clásico 10, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L4134) | clásico 9, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L4156) | clásico 9, módulo 2 | función/objeto |
 | `filaPorPunto` | módulo 1 (L2986) | módulo 2 | función/objeto |
-| `getEstadoSafe` | módulo 1 (L4242) | módulo 2 | función/objeto |
+| `getEstadoSafe` | módulo 1 (L4264) | módulo 2 | función/objeto |
 | `hideParentLoadingOverlay` | módulo 1 (L2931) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L5078) | clásico 7, clásico 9, módulo 2 | estado |
+| `idiomaSeleccionado` | módulo 1 (L5095) | clásico 7, clásico 9, módulo 2 | estado |
 | `idPuntoDe` | módulo 1 (L2984) | módulo 2 | función/objeto |
 | `limpiarDatosAventura` | módulo 1 (L3010) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L3967) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4773) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7917) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7844) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7654) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7697) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4338) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5168) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5195) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L3989) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4795) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7935) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7862) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7672) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7715) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4360) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L5186) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L5213) | módulo 2 | función/objeto |
 | `reproducirVideoConBuffer` | módulo 1 (L3023) | clásico 10 | función/objeto |
 | `retryUntilAvailable` | módulo 1 (L2962) | módulo 2 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L6229) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L6157) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L6087) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6306) | módulo 2 | función/objeto |
-| `showGpsSignalOverlay` | módulo 1 (L6523) | módulo 2 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L6247) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L6175) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L6105) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L6324) | módulo 2 | función/objeto |
+| `showGpsSignalOverlay` | módulo 1 (L6541) | módulo 2 | función/objeto |
 | `showParentLoadingOverlay` | módulo 1 (L2919) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L3966) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L4108) | clásico 10, módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L3988) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L4130) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2947) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L3006) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12933) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9435) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11984) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10593) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12915) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12058) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11054) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11696) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12163) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9374) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10477) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10612) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10539) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10501) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8699) | módulo 1 | función/objeto |
-| `AVENTURA_PARADAS` | módulo 2 (L8821) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8843) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11909) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9245) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12949) | módulo 2 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12955) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9453) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12006) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10611) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12937) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12080) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11072) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11718) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12185) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9392) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10495) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10630) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10557) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10519) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8717) | módulo 1 | función/objeto |
+| `AVENTURA_PARADAS` | módulo 2 (L8839) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8861) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11931) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9263) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12971) | módulo 2 | función/objeto |
 
 </details>
 

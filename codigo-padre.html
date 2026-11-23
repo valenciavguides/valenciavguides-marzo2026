@@ -3840,6 +3840,52 @@
 
         // La aventura y el idioma que llevan los globales de la fase 2 (`aventura|idioma`); null antes de cargar.
         let _fase2Cargada = null;
+        // La fase 2 se pide como lo que pide el usuario (mensajeria.conseguir; guía §31.1), con un solo id: con el primer
+        // intento fallido sale el aviso de lo que no llega con su 🌐🔄, y lo que se rinde lo vuelve a pedir el bus (el 🌐🔄, la
+        // vuelta de la red, el ritmo lento). Cada intento pide la aventura y el idioma elegidos en ese momento: si la selección
+        // vuelve atrás y elige otra, lo que queda pendiente es lo de la elección de ahora (estudio, K-207).
+        const ID_FASE2 = 'datos-de-la-aventura';
+        // Las esperas de la activación y de la reanudación a una fase 2 que no ha llegado: las cumple su llegada.
+        let _esperasFase2 = [];
+
+        // Pide la fase 2 de la aventura y el idioma elegidos ahora y deja sus globales; lanza si no llega o llega rota.
+        async function _pedirFase2() {
+            const logPrefix = '[PADRE][CARGA_DIFERIDA]';
+            const aventura = globalThis.aventuraSeleccionada;
+            const idioma = globalThis.idiomaSeleccionado;
+            if (_fase2Cargada === `${aventura}|${idioma}`) return;
+            (globalThis.logger || console).info(`%c${logPrefix} 🚀 Iniciando FASE 2: datos de ${aventura} (${idioma})...`, 'color: #ffff00; font-weight: bold');
+            const fase2Inicio = performance.now();
+            const { cargarCoordenadas, cargarAudios } = await import('./js/data-loader.js');
+            const [coordenadas, audios, mapasVintageModule] = await Promise.all([
+                cargarCoordenadas(aventura),
+                cargarAudios(aventura, idioma),
+                // La tabla de los mapas antiguos es pública (la lee también la demo gratis): se importa sin data-loader
+                // (§22.12), con el plazo y los reintentos de todo lo que la app descarga.
+                importarConReintentos('./js/mapa-vintage-aventuras.js')
+            ]);
+            const entradas = coordenadas?.['coordenadas-hijo2.html']?.coordenadas;
+            if (!Array.isArray(entradas) || !entradas.length) throw new Error(`${aventura} no tiene coordenadas`);
+            if (!Array.isArray(audios)) {
+                (globalThis.logger || console).error(`${logPrefix} ❌ ${aventura} no tiene lista de audios en ${idioma}: ningún elemento tendrá audio`);
+            }
+            // La elección puede cambiar mientras llegan: lo que llega de otra elección no se guarda.
+            if (globalThis.aventuraSeleccionada !== aventura || globalThis.idiomaSeleccionado !== idioma) {
+                (globalThis.logger || console).warn(`${logPrefix} Llegan los datos de ${aventura} (${idioma}) y la elección ya es otra: no se guardan`);
+                return;
+            }
+
+            // Los tres a la vez, en el mismo tick, tras un único Promise.all: no hay ventana en la que unos estén y otros no.
+            globalThis.__vv_DATOS_AVENTURAS = { [aventura]: coordenadas };
+            globalThis.__vv_AUDIOS_AVENTURAS = { [aventura]: { [idioma]: audios } };
+            globalThis.__vv_MAPAS_VINTAGE = mapasVintageModule.MAPAS_VINTAGE;
+            _fase2Cargada = `${aventura}|${idioma}`;
+            (globalThis.logger || console).info(`%c${logPrefix} ✅ FASE 2 COMPLETADA - ${aventura} (${idioma}): ${entradas.length} entradas, ${Array.isArray(audios) ? audios.length : 0} audios (${Math.round(performance.now() - fase2Inicio)}ms)`, 'color: #00ff00; font-weight: bold');
+            // Las esperas se cumplen con cualquier llegada: la primera, la del bus al volver a pedirla o la de otra petición.
+            const esperas = _esperasFase2;
+            _esperasFase2 = [];
+            for (const cumplir of esperas) cumplir();
+        }
 
         /**
          * Carga diferida de los datos de la aventura elegida (Fase 2): sus coordenadas y sus audios en el idioma elegido, por
@@ -3849,51 +3895,31 @@
          * esa aventura y ese idioma y nada más, con la forma que leen sus lectores (`[aventura]`, `[aventura][idioma]`). Si
          * cambian, se vuelven a cargar: la selección puede volver atrás sin recargar la página (SELECCION.REINICIAR). Los
          * puzzles no van aquí: el reto que es un puzzle trae su imagen con cargarPuzzle(), al pedirse (spec 153).
-         * @returns {Promise<boolean>} true si se cargaron
+         * Se piden como lo que pide el usuario (ID_FASE2). Si se rinden, con `esperar` se espera a que lleguen (la activación y
+         * la reanudación: la aventura no se abre sin sus datos); sin él, devuelve false y el bus los sigue pidiendo.
+         * @param {{esperar?: boolean}} [opciones]
+         * @returns {Promise<boolean>} true si están cargados los de la elección de ahora
          */
-        globalThis.__cargarDatosAventuraDiferidos = async function() {
+        globalThis.__cargarDatosAventuraDiferidos = async function({ esperar = false } = {}) {
             const logPrefix = '[PADRE][CARGA_DIFERIDA]';
-            const aventura = globalThis.aventuraSeleccionada;
-            const idioma = globalThis.idiomaSeleccionado;
-            if (!aventura || !idioma) {
-                (globalThis.logger || console).error(`${logPrefix} ❌ Sin aventura o sin idioma elegidos (${aventura || '—'} / ${idioma || '—'}): no se carga nada`);
-                return false;
-            }
-            const clave = `${aventura}|${idioma}`;
-            if (_fase2Cargada === clave) {
-                (globalThis.logger || console).info(`${logPrefix} Datos de ${aventura} (${idioma}) ya cargados, omitiendo recarga`);
-                return true;
-            }
-
-            (globalThis.logger || console).info(`%c${logPrefix} 🚀 Iniciando FASE 2: datos de ${aventura} (${idioma})...`, 'color: #ffff00; font-weight: bold');
-            const fase2Inicio = performance.now();
-
-            try {
-                const { cargarCoordenadas, cargarAudios } = await import('./js/data-loader.js');
-                const [coordenadas, audios, mapasVintageModule] = await Promise.all([
-                    cargarCoordenadas(aventura),
-                    cargarAudios(aventura, idioma),
-                    // La tabla de los mapas antiguos es pública (la lee también la demo gratis): se importa sin data-loader
-                    // (§22.12), con el plazo y los reintentos de todo lo que la app descarga.
-                    importarConReintentos('./js/mapa-vintage-aventuras.js')
-                ]);
-                const entradas = coordenadas?.['coordenadas-hijo2.html']?.coordenadas;
-                if (!Array.isArray(entradas) || !entradas.length) throw new Error(`${aventura} no tiene coordenadas`);
-                if (!Array.isArray(audios)) {
-                    (globalThis.logger || console).error(`${logPrefix} ❌ ${aventura} no tiene lista de audios en ${idioma}: ningún elemento tendrá audio`);
+            for (;;) {
+                const aventura = globalThis.aventuraSeleccionada;
+                const idioma = globalThis.idiomaSeleccionado;
+                if (!aventura || !idioma) {
+                    (globalThis.logger || console).error(`${logPrefix} ❌ Sin aventura o sin idioma elegidos (${aventura || '—'} / ${idioma || '—'}): no se carga nada`);
+                    return false;
                 }
-
-                // Los tres a la vez, en el mismo tick, tras un único Promise.all: no hay ventana en la que unos estén y otros no.
-                globalThis.__vv_DATOS_AVENTURAS = { [aventura]: coordenadas };
-                globalThis.__vv_AUDIOS_AVENTURAS = { [aventura]: { [idioma]: audios } };
-                globalThis.__vv_MAPAS_VINTAGE = mapasVintageModule.MAPAS_VINTAGE;
-                _fase2Cargada = clave;
-
-                (globalThis.logger || console).info(`%c${logPrefix} ✅ FASE 2 COMPLETADA - ${aventura} (${idioma}): ${entradas.length} entradas, ${Array.isArray(audios) ? audios.length : 0} audios (${Math.round(performance.now() - fase2Inicio)}ms)`, 'color: #00ff00; font-weight: bold');
-                return true;
-            } catch (datosError) {
-                (globalThis.logger || console).error(`${logPrefix} ❌ Error cargando los datos de ${aventura} (${idioma}):`, datosError);
-                return false;
+                if (_fase2Cargada === `${aventura}|${idioma}`) return true;
+                try {
+                    await globalThis.mensajeria.conseguir(ID_FASE2, _pedirFase2);
+                } catch (datosError) {
+                    if (!esperar) {
+                        (globalThis.logger || console).error(`${logPrefix} ❌ Los datos de ${aventura} (${idioma}) no han llegado; se volverán a pedir:`, datosError);
+                        return false;
+                    }
+                    (globalThis.logger || console).warn(`${logPrefix} Los datos de ${aventura} (${idioma}) no han llegado: la aventura espera a que lleguen`);
+                    await new Promise((cumplir) => _esperasFase2.push(cumplir));
+                }
             }
         };
 
@@ -4986,16 +5012,11 @@
                     (globalThis.logger || console).error(`${logPrefix} ❌ distribuirDatosAventura no disponible tras 30s — la reanudación sigue sin repartir los datos`);
                     return;
                 }
-                let res = await globalThis.distribuirDatosAventura(datosGuardados.aventura, datosGuardados.idioma);
+                // Los datos ya están: la reanudación espera a la fase 2 antes de llegar aquí (__cargarDatosAventuraDiferidos).
+                const res = await globalThis.distribuirDatosAventura(datosGuardados.aventura, datosGuardados.idioma);
                 if (res?.pospuesto) {
-                    let delay = 200;
-                    for (let attempt = 0; attempt < 3 && res?.pospuesto; attempt++) {
-                        const t0 = Date.now();
-                        while (!globalThis.sistemaInicializado && (Date.now() - t0 < delay * 5)) { await sleep(delay); }
-                        delay = Math.min(delay * 2, 2000);
-                        res = await globalThis.distribuirDatosAventura(datosGuardados.aventura, datosGuardados.idioma);
-                    }
-                    if (res?.pospuesto) { (globalThis.logger || console).warn(`${logPrefix} distribuirDatosAventura aún pospuesto tras reintentos`); }
+                    (globalThis.logger || console).error(`${logPrefix} ❌ Los datos de ${datosGuardados.aventura} no están cargados al repartirlos: ${res.mensaje}`);
+                    return;
                 }
                 (globalThis.logger || console).success(`${logPrefix} ✅ Datos distribuidos a hijos tras reanudación`);
             } catch (distErr) {
@@ -5087,7 +5108,8 @@
                     }
                 } catch (pErr) { (globalThis.logger || console).warn(`${logPrefix} Error restaurando paradas completadas`, pErr); }
 
-                await globalThis.__cargarDatosAventuraDiferidos();
+                // La aventura no se abre sin sus datos: si no llegan, la reanudación espera a que los traiga el bus.
+                await globalThis.__cargarDatosAventuraDiferidos({ esperar: true });
 
                 // La restauración de sesión nunca pasa por P15. Los otros dos sitios que cargan los hijos son
                 // _hdl_SELECCION_P15_MOSTRADA y la ruta de respaldo de _hdl_SELECCION_AVENTURA_ACTIVADA (los iframes
@@ -11432,10 +11454,11 @@ await _comprobarReanudacionAventura(logPrefix);
                 return;
             }
             try {
-                // Cargar iframes + datos en paralelo mientras usuario lee la normativa
+                // Los hijos y los datos a la vez, mientras el usuario lee la normativa. Los datos no se esperan aquí: si no
+                // llegan, los vuelve a pedir el bus y la activación espera a que lleguen (__cargarDatosAventuraDiferidos).
                 (globalThis.logger || console).info(`${logPrefix} 📦 Cargando iframes + datos en paralelo`);
+                void _fase2CargarDatos(logPrefix);
                 await Promise.all([
-                    _fase2CargarDatos(logPrefix),
                     cargarRestoDeiframes(),
                     cargarHijoCasa()
                 ]);
@@ -11460,7 +11483,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 // flag (el return temprano de esta misma función y el `if` de
                 // AVENTURA_ACTIVADA) solo necesitan saber lo de los iframes.
                 globalThis._iframesPreCargadosP15 = true;
-                (globalThis.logger || console).info(`${logPrefix} ✅ Iframes + datos listos para AVENTURA_ACTIVADA`);
+                (globalThis.logger || console).info(`${logPrefix} ✅ Iframes listos para AVENTURA_ACTIVADA`);
 
                 globalThis._codigoValidadoP14 = true; // guard para showGpsSignalOverlay
                 try {
@@ -11505,7 +11528,7 @@ await _comprobarReanudacionAventura(logPrefix);
             try {
                 const resultadosDistribucion = await distribuirDatosAventura(aventura, idioma);
                 if (resultadosDistribucion.pospuesto) {
-                    (globalThis.logger || console).warn(`${logPrefix} ⚠️ Distribución pospuesta: ${resultadosDistribucion.mensaje}`);
+                    (globalThis.logger || console).error(`${logPrefix} ❌ Los datos de ${aventura} no están cargados al repartirlos: ${resultadosDistribucion.mensaje}`);
                 } else {
                     (globalThis.logger || console).success(`${logPrefix} ✅ Distribución completada:`, resultadosDistribucion);
                 }
@@ -11556,6 +11579,9 @@ await _comprobarReanudacionAventura(logPrefix);
                     (globalThis.logger || console).debug(`${logPrefix} Aventura persistida en el dispositivo (modo ${_modoInicio}, dev ${!!globalThis._devModeActivo})`);
                 }
 
+                // La aventura no se abre sin sus datos: si no han llegado, la activación espera a que los traiga el bus (el aviso
+                // de lo que no llega, con su 🌐🔄, está a la vista desde su primer intento fallido).
+                await globalThis.__cargarDatosAventuraDiferidos({ esperar: true });
                 await _distribuirDatosActivacion(aventura, idioma, logPrefix);
                 updateLoadingStatus('Datos distribuidos', 'Aplicando interfaz final', 82);
 
