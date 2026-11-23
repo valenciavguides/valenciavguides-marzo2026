@@ -507,6 +507,14 @@
     // Prepara el audio en el reproductor y opcionalmente lo reproduce.
     // autoplay: boolean (por defecto false) — si es true intentará iniciar reproducción inmediatamente.
     async function cargarYReproducirAudio(audioId, autoplay = false) {
+        // El audio que ya está cargado, otra vez: no se toca, y sigue sonando, o en pausa, donde va. Lo vuelve a pedir el
+        // cambio de parada del mismo elemento (la recuperación de hijo2, el elemento que vuelve a empezar), y volver a
+        // cargarlo lo cortaba y lo ponía al principio. Ponerlo al principio, cuando toca, es la orden ⏹ (stop). Un audio que
+        // no llegó (el que falta, o con error) sí se vuelve a cargar.
+        if (!autoplay && audioId === currentAudioId && audioPlayer.src && !audioPlayer.error && _audioQueFalta !== audioId) {
+            logger.debug(`[hijo3] ${audioId} ya está cargado: no se vuelve a cargar`);
+            return { exito: true, reproducido: !audioPlayer.paused };
+        }
         // Un audio nuevo: el anterior ya no hace falta, y deja de pedirse.
         _olvidarAudioQueFalta();
         // ✅ Usar función centralizada que prioriza datos del padre
@@ -538,9 +546,9 @@
         }
 
         // Cambiar `src` a un audio que suena lo para sin el evento `pause`: el algoritmo de carga del <audio> quita los
-        // eventos que tuviera pendientes, también el de un pause() justo antes (medido, spec 228 RE-7). Se le dice al padre
+        // eventos que tuviera pendientes, también el de un pause() justo antes (medido, spec 228 RE-8). Se le dice al padre
         // aquí, con el id del que sonaba; sin esto lo daría por sonando y su recordatorio «pulse play» callaría. Pasa al
-        // volver a pedir el audio del elemento que vuelve a empezar (codigo-padre.html, _empezarDeNuevo), que es el mismo.
+        // cambiar de elemento con el audio sonando.
         if (!audioPlayer.paused) _decirEstadoDelAudio('pausado');
         // Preparar la fuente siempre (permite que el usuario pulse Play más tarde)
         audioPlayer.src = audioData.file;

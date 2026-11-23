@@ -10822,8 +10822,8 @@ await _comprobarReanudacionAventura(logPrefix);
                 // actual, así que es el sitio donde el reloj tiene que arrancar. Un elemento ya
                 // completado no tiene nada pendiente: no se le crea ficha.
                 // Lo que la reanudación trae guardado de ESTE elemento vuelve a su ficha
-                // (docs/estudio-caminos.md, K-89), y lo que conserva un tramo que vuelve a empezar: su audio
-                // escuchado (_empezarDeNuevo). Solo en AVENTURA, que es donde se guarda:
+                // (docs/estudio-caminos.md, K-89), y lo que conserva un tramo que vuelve a empezar: su llegada y su
+                // audio escuchado (_empezarDeNuevo). Solo en AVENTURA, que es donde se guarda:
                 // persistProgressState() no escribe en otro modo.
                 const fichaGuardada = (estado.modo?.actual === MODOS.AVENTURA && estado._fichaGuardada?.clave === padreIdNorm) ? estado._fichaGuardada : null;
                 if (fichaGuardada) estado._fichaGuardada = null;
@@ -11057,23 +11057,29 @@ await _comprobarReanudacionAventura(logPrefix);
         // se repite como si el usuario acabara de llegar a él, una vez de vuelta en sus coordenadas. Una parada (y el inicio),
         // entera: su llegada, su audio desde el principio —aunque ya estuviera escuchado: la barra de progreso deja
         // adelantarlo— y su reto. Un tramo conserva el camino andado —el mapa lo cuenta por tramo, y es el mismo
-        // (_resetDistanciaRecorridaSiNuevoTramo, js/funciones-mapa.js)— y su audio, si ya estaba escuchado; su llegada se
-        // pierde. Lo completado que espera «avanzar» no se toca: eso ya es el paso siguiente.
-        // Va por el camino de activar un elemento (NAVEGACION.CAMBIO_PARADA), con la ficha a cero —la de un tramo con el audio
-        // escuchado nace con él, por el mismo sitio que la de una reanudación, estado._fichaGuardada— y sin reto en curso: pide
-        // el audio otra vez, le dice a hijo2 que la ficha no tiene la llegada (hijo2 la vuelve a dar al volver) y deja el
-        // audio, el botón de retos, «avanzar» y los recordatorios como le tocan al elemento, que sigue fuera de rango: es el
-        // mismo, y su fuera de rango no se olvida.
+        // (_resetDistanciaRecorridaSiNuevoTramo, js/funciones-mapa.js)—, su llegada (para seguir, el usuario tiene que llegar
+        // igual a la parada siguiente, en su final) y su audio, si ya estaba escuchado. Lo completado que espera «avanzar» no
+        // se toca: eso ya es el paso siguiente.
+        // Va por el camino de activar un elemento (NAVEGACION.CAMBIO_PARADA), con la ficha a cero —la de un tramo nace con su
+        // llegada y su audio escuchado, si los tiene, por el mismo sitio que la de una reanudación, estado._fichaGuardada— y
+        // sin reto en curso: le dice a hijo2 qué llegada tiene la ficha (hijo2 la vuelve a dar al volver) y deja el audio, el
+        // botón de retos, «avanzar» y los recordatorios como le tocan al elemento, que sigue fuera de rango: es el mismo, y su
+        // fuera de rango no se olvida. El audio vuelve al principio con la orden ⏹, la del botón del audio: volver a pedirlo
+        // no lo toca (hijo3 no vuelve a cargar el audio que ya tiene).
         async function _empezarDeNuevo(elemento, logPrefix) {
             const idPunto = globalThis.idPuntoDe(elemento);
             const clave = globalThis.claveDe(elemento);
-            const conservaElAudio = elemento.tipo === 'tramo' && _audioTerminadoEn(elemento);
+            const esTramo = elemento.tipo === 'tramo';
+            const conservaLaLlegada = esTramo && _llegadaEn(elemento);
+            const conservaElAudio = esTramo && _audioTerminadoEn(elemento);
             await _cerrarRetoAbierto(logPrefix);
             _vaciarRetoActual();
             if (estado.pendingCompleciones) delete estado.pendingCompleciones[clave];
-            estado._fichaGuardada = conservaElAudio ? { clave, audio: true } : null;
-            (globalThis.logger || console).info(`${logPrefix} ${idPunto} vuelve a empezar${conservaElAudio ? ', con su audio escuchado' : ''}`);
+            estado._fichaGuardada = (conservaLaLlegada || conservaElAudio) ? { clave, llegada: conservaLaLlegada, audio: conservaElAudio } : null;
+            const conserva = [conservaLaLlegada && 'su llegada', conservaElAudio && 'su audio escuchado'].filter(Boolean).join(' y ');
+            (globalThis.logger || console).info(`${logPrefix} ${idPunto} vuelve a empezar${conserva ? `, con ${conserva}` : ''}`);
             await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: { idPunto } });
+            if (elemento.audio_id && !conservaElAudio) await enviarAccionAudioAHijo3('stop');
         }
 
         async function _hdl_NAVEGACION_USUARIO_FUERA_RANGO(mensaje) {
