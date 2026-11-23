@@ -106,6 +106,9 @@ test.describe('OR — Orden modo/parada en la restauración de sesión', () => {
 
     const modoEnElMomento = await page.evaluate(async ({ p0 }) => {
       globalThis.estadoPadre.modo = { actual: 'aventura', anterior: 'casa' };
+      // El inicio se reanuda con su llegada en la ficha, como una sesión guardada con ella: el audio de una parada (y del
+      // inicio) espera a la llegada (K-185), y sin él no hay play que recordar.
+      globalThis.estadoPadre.pendingCompleciones = { ...(globalThis.estadoPadre.pendingCompleciones || {}), 'padre-P0': { llegada: true, audio: false, reto: false, retosTotal: 0, retosCompletadosCount: 0, timestamp: Date.now(), ttlMs: 600000 } };
       await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: p0.id } });
       return globalThis.estadoPadre.modo.actual;
     }, { p0: P0 });
