@@ -389,8 +389,14 @@ const estadoMapa = {
     // intermedia ya está obsoleta en cuanto llega otra más nueva). Se procesa en cuanto
     // el que está en curso libera consultaParadaPendiente.
     _cambioParadaEncolado: null,
-    // Control de zoom: evitar múltiples operaciones y respetar interacción del usuario
-    zoomEnCurso: false,       // true mientras una animación de zoom está en progreso
+    // Las animaciones de cámara de la app (_animarCamara: el cambio de parada o tramo, la vuelta a la vista por defecto de un
+    // cambio de modo). zoomEnCurso, mientras dura una: la cámara que sigue al usuario y el giro de la brújula esperan, porque
+    // cualquier movimiento de cámara de MapLibre corta la animación que esté en marcha. animacionCamara, su promesa: el cambio
+    // de parada espera a la vuelta del cambio de modo antes de acercar. generacionCamara sube con cada cambio de modo: un
+    // cambio de parada que la ve cambiar a medias se para.
+    zoomEnCurso: false,
+    animacionCamara: null,
+    generacionCamara: 0,
     // id del elemento para el que ya se envió LLEGADA_DETECTADA — evita reenviar el
     // mismo aviso en cada lectura GPS mientras el usuario permanece parado en el sitio
     // (misma idea que estadoComponente._llegadaNotificada en coordenadas-hijo2.html)
@@ -417,6 +423,99 @@ const estadoMapa = {
 function aLngLat(coord) {
     if (Array.isArray(coord)) return [coord[1], coord[0]];
     return [coord.lng, coord.lat];
+}
+
+/**
+ * Mueve la cámara con una animación de la app y devuelve una promesa que se cumple al acabar: con el `moveend` del mapa o,
+ * si no llega, pasada su duración y un margen. Si la cámara ya está donde se le pide, o el sistema pide reducir el movimiento
+ * (MapLibre salta sin animar), se cumple en el acto. Mientras dura, estadoMapa.zoomEnCurso está encendido (ver estadoMapa).
+ * @param {{center:[number,number], zoom:number}} camara  centro en [lng, lat]
+ * @param {number} duracionMs
+ * @returns {Promise<void>}
+ */
+function _animarCamara(camara, duracionMs) {
+    const mapa = _mapaInstance;
+    if (!mapa) return Promise.resolve();
+    const centro = mapa.getCenter();
+    if (Math.abs(mapa.getZoom() - camara.zoom) < 0.01 && Math.abs(centro.lng - camara.center[0]) < 1e-7 && Math.abs(centro.lat - camara.center[1]) < 1e-7) {
+        return Promise.resolve();
+    }
+    const promesa = new Promise((resolve) => {
+        mapa.flyTo({ ...camara, duration: duracionMs });
+        if (!mapa.isMoving()) { resolve(); return; }
+        const plazo = setTimeout(resolve, duracionMs + 600);
+        mapa.once('moveend', () => { clearTimeout(plazo); resolve(); });
+    });
+    estadoMapa.zoomEnCurso = true;
+    estadoMapa.animacionCamara = promesa;
+    promesa.then(() => {
+        if (estadoMapa.animacionCamara !== promesa) return;
+        estadoMapa.animacionCamara = null;
+        estadoMapa.zoomEnCurso = false;
+    });
+    return promesa;
+}
+
+/**
+ * Ejecuta `fn` cuando no haya ninguna animación de cámara de la app en marcha (estadoMapa.animacionCamara): en el acto si no
+ * hay ninguna, y si no, al acabar la última de la secuencia (un cambio de parada encadena dos fases). Lo usan las opciones
+ * del menú de cámara: su easeTo cortaría la animación a medias, y la fase siguiente cortaría a su vez su giro.
+ * @param {() => void} fn
+ */
+function _trasLaAnimacionDeCamara(fn) {
+    const enMarcha = estadoMapa.animacionCamara;
+    if (!enMarcha) { fn(); return; }
+    enMarcha.then(() => _trasLaAnimacionDeCamara(fn));
+}
+
+// El margen que se deja, además de lo que tapan los botones y el logo, al encuadrar dos puntos (_margenesDelHuecoLibre).
+const MARGEN_ENCUADRE_PX = 24;
+
+/**
+ * Lo que tapan alrededor del mapa el logo (#fondo-blanco, arriba), las dos columnas de botones (#hijo1-opciones a la
+ * izquierda, #hijo2 a la derecha) y la fila de abajo (#hijo3), más MARGEN_ENCUADRE_PX: el padding con el que el alejamiento
+ * de un cambio de parada deja los dos puntos en el hueco libre de la «U». Lo que no se ve no tapa. El mapa ocupa la pantalla
+ * entera (#mapa), así que las cajas de la pantalla son las del mapa.
+ * @returns {{top:number, bottom:number, left:number, right:number}}
+ */
+function _margenesDelHuecoLibre() {
+    const caja = (id) => {
+        const r = document.getElementById(id)?.getBoundingClientRect();
+        return r && r.width > 0 && r.height > 0 ? r : null;
+    };
+    const logo = caja('fondo-blanco');
+    const izquierda = caja('hijo1-opciones');
+    const derecha = caja('hijo2');
+    const abajo = caja('hijo3');
+    return {
+        top: (logo ? logo.bottom : 0) + MARGEN_ENCUADRE_PX,
+        left: (izquierda ? izquierda.right : 0) + MARGEN_ENCUADRE_PX,
+        right: (derecha ? globalThis.innerWidth - derecha.left : 0) + MARGEN_ENCUADRE_PX,
+        bottom: (abajo ? globalThis.innerHeight - abajo.top : 0) + MARGEN_ENCUADRE_PX,
+    };
+}
+
+/**
+ * La cámara del alejamiento de un cambio de parada o tramo: encuadra a la vez el punto de donde se viene y el de destino en el
+ * hueco libre del mapa, sin acercar nunca más que `zoomTope` ni más que el zoom que ya tiene la vista (alejar no acerca).
+ * Si los dos puntos no caben con esos márgenes, MapLibre no da cámara: se queda en el punto medio con `zoomTope`, y lo dice.
+ * @param {{lat:number,lng:number}} origen
+ * @param {{lat:number,lng:number}} destino
+ * @param {number} zoomTope
+ * @returns {{center:[number,number], zoom:number}}
+ */
+function _encuadreAlejado(origen, destino, zoomTope) {
+    const mapa = _mapaInstance;
+    const limites = [
+        [Math.min(origen.lng, destino.lng), Math.min(origen.lat, destino.lat)],
+        [Math.max(origen.lng, destino.lng), Math.max(origen.lat, destino.lat)],
+    ];
+    const camara = mapa.cameraForBounds(limites, { padding: _margenesDelHuecoLibre(), bearing: mapa.getBearing() });
+    if (!camara) {
+        logger.warn('[MAPA] Los dos puntos del cambio de parada no caben en el hueco libre del mapa: se aleja al punto medio', { origen, destino });
+        return { center: [(origen.lng + destino.lng) / 2, (origen.lat + destino.lat) / 2], zoom: Math.min(zoomTope, mapa.getZoom()) };
+    }
+    return { center: [camara.center.lng, camara.center.lat], zoom: Math.min(camara.zoom, zoomTope, mapa.getZoom()) };
 }
 
 /**
@@ -976,67 +1075,60 @@ function _registrarSeguimientoRumbo() {
 }
 
 /**
- * Reactiva el seguimiento automático de cámara y recentra de inmediato sobre la
- * última posición GPS conocida — llamado por la opción "Centrar mapa en mi
- * ubicación" del menú de `#brujula-modo`. No toca el seguimiento de rumbo (ni el
- * bearing actual) para nada — solo posición, tal como dice su nombre.
+ * Reactiva el seguimiento automático de cámara y recentra sobre la última posición GPS conocida: en el acto o, si hay una
+ * animación de cámara de la app en marcha, al acabar ella — llamado por la opción "Centrar mapa en mi ubicación" del menú
+ * de `#brujula-modo`. No toca el seguimiento de rumbo (ni el bearing actual) para nada — solo posición, tal como dice su
+ * nombre.
  */
 export function reactivarSeguimientoCamara() {
     _camaraSiguiendoUsuario = true;
-    const pos = estadoMapa.posicionUsuario;
-    // No competir por 'center' con un flyTo de cambio de parada/tramo en curso (mismo
-    // guard que ya usa el seguimiento por-tick, más abajo) — si se omite aquí, se
-    // autocorrige solo en la siguiente lectura GPS real, ya que _camaraSiguiendoUsuario
-    // queda en true.
-    if (_mapaInstance && !estadoMapa.zoomEnCurso && pos?.lat && pos?.lng) {
-        _mapaInstance.easeTo({ center: aLngLat(pos), duration: 500 });
+    if (_mapaInstance) {
+        _trasLaAnimacionDeCamara(() => {
+            const pos = estadoMapa.posicionUsuario;
+            if (pos?.lat && pos?.lng) _mapaInstance.easeTo({ center: aLngLat(pos), duration: 500 });
+        });
     }
     logger.debug('[MAPA] Seguimiento de cámara reactivado');
 }
 
 /**
- * Activa el seguimiento de rumbo (el mapa rota para mantener el rumbo del usuario
- * siempre "hacia arriba" en pantalla, como la navegación de coche) y sincroniza el
- * bearing de inmediato con el último rumbo conocido de la brújula — no espera a la
- * siguiente lectura. También reactiva el seguimiento de posición: elegir un modo
- * del menú es, en sí mismo, un "vuelve a seguirme" explícito, igual que pulsar
- * "centrar" — llamado por la opción "Seguir mi rumbo" del menú de `#brujula-modo`.
+ * Activa el seguimiento de rumbo (el mapa rota para mantener el rumbo del usuario siempre "hacia arriba" en pantalla, como
+ * la navegación de coche) y pone el bearing en el último rumbo conocido de la brújula sin esperar a la siguiente lectura:
+ * en el acto o, si hay una animación de cámara de la app en marcha, al acabar ella. También reactiva el seguimiento de
+ * posición: elegir un modo del menú es, en sí mismo, un "vuelve a seguirme" explícito, igual que pulsar "centrar" —
+ * llamado por la opción "Seguir mi rumbo" del menú de `#brujula-modo`.
  */
 export function activarSeguimientoRumbo() {
     _camaraSiguiendoRumbo = true;
     _camaraSiguiendoUsuario = true;
-    const pos = estadoMapa.posicionUsuario;
-    const rumbo = (compassActiva && _flechaGpsAnguloAcumulado !== null) ? _flechaGpsAnguloAcumulado : 0;
     if (_mapaInstance) {
-        // 'bearing' nunca compite con un flyTo de cambio de parada/tramo (ninguno lo
-        // toca, solo center/zoom) — se aplica siempre. 'center' sí competiría, así que
-        // se omite mientras haya un flyTo en curso; se autocorrige en la siguiente
-        // lectura GPS real (_camaraSiguiendoUsuario queda en true).
-        const opciones = { bearing: rumbo, duration: 500 };
-        if (!estadoMapa.zoomEnCurso && pos?.lat && pos?.lng) opciones.center = aLngLat(pos);
-        _mapaInstance.easeTo(opciones);
+        _trasLaAnimacionDeCamara(() => {
+            const pos = estadoMapa.posicionUsuario;
+            const rumbo = (compassActiva && _flechaGpsAnguloAcumulado !== null) ? _flechaGpsAnguloAcumulado : 0;
+            const opciones = { bearing: rumbo, duration: 500 };
+            if (pos?.lat && pos?.lng) opciones.center = aLngLat(pos);
+            _mapaInstance.easeTo(opciones);
+        });
     }
     logger.debug('[MAPA] Seguimiento de rumbo activado');
 }
 
 /**
- * Desactiva el seguimiento de rumbo y fija el mapa a norte arriba (bearing 0) de
- * inmediato. También reactiva el seguimiento de posición, mismo motivo que
- * `activarSeguimientoRumbo()` — llamado por la opción "Norte fijo" del menú de
- * `#brujula-modo`.
+ * Desactiva el seguimiento de rumbo y fija el mapa a norte arriba (bearing 0): en el acto o, si hay una animación de cámara
+ * de la app en marcha, al acabar ella; con _camaraSiguiendoRumbo ya en false, ningún otro sitio (ni el bucle de la
+ * brújula) corregiría después un giro cortado a medias. También reactiva el seguimiento de posición, mismo motivo que
+ * `activarSeguimientoRumbo()` — llamado por la opción "Norte fijo" del menú de `#brujula-modo`.
  */
 export function desactivarSeguimientoRumbo() {
     _camaraSiguiendoRumbo = false;
     _camaraSiguiendoUsuario = true;
-    const pos = estadoMapa.posicionUsuario;
     if (_mapaInstance) {
-        // 'bearing' se aplica siempre, incluso con un flyTo en curso (ver nota en
-        // activarSeguimientoRumbo) — crítico aquí en particular: _camaraSiguiendoRumbo
-        // ya queda en false, así que si se omitiera el bearing aquí no quedaría ningún
-        // otro sitio (ni el bucle de la brújula) que lo corrigiera después.
-        const opciones = { bearing: 0, duration: 500 };
-        if (!estadoMapa.zoomEnCurso && pos?.lat && pos?.lng) opciones.center = aLngLat(pos);
-        _mapaInstance.easeTo(opciones);
+        _trasLaAnimacionDeCamara(() => {
+            const pos = estadoMapa.posicionUsuario;
+            const opciones = { bearing: 0, duration: 500 };
+            if (pos?.lat && pos?.lng) opciones.center = aLngLat(pos);
+            _mapaInstance.easeTo(opciones);
+        });
     }
     logger.debug('[MAPA] Seguimiento de rumbo desactivado — norte fijo');
 }
@@ -1603,7 +1695,9 @@ function actualizarRotacionFlechaGPS(heading) {
     // suavizado) siempre hacia arriba en pantalla. setBearing() sin animación, no
     // easeTo() — el suavizado exponencial de arriba ya da fluidez a ~10Hz; añadir
     // una segunda capa de easing encima produciría retraso/rebote, no más suavidad.
-    if (_camaraSiguiendoRumbo && _mapaInstance) {
+    // Mientras dura una animación de cámara de la app (estadoMapa.zoomEnCurso) no gira: setBearing() de MapLibre corta
+    // cualquier animación en marcha, y el cambio de parada se quedaría a medio camino. Al acabar, la lectura siguiente gira.
+    if (_camaraSiguiendoRumbo && _mapaInstance && !estadoMapa.zoomEnCurso) {
         _mapaInstance.setBearing(_flechaGpsAnguloAcumulado);
     }
 }
@@ -1911,23 +2005,28 @@ async function completarCambioParada() {
             // Los emojis se añaden a continuación en cada rama (tramo/parada).
 
             // ============================================================
-            // ZOOM: out→in si hay parada previa, solo in si es la primera
+            // ZOOM: sin elemento anterior, acercar; con él, alejar y acercar (2,5 s, CONFIG.MAPA)
             // ============================================================
 
-            const zoomMax = (CONFIG?.MAPA?.ZOOM_MAX ?? 19) - 1;
-            const zoomOut = CONFIG?.MAPA?.ZOOM_INICIAL || 14;
-            const durFase = 0.35; // segundos por fase (reducido para respuesta más ágil)
+            const { ZOOM_INICIAL, ZOOM_ACERCADO, ANIMACION_ALEJAR_MS, ANIMACION_ACERCAR_MS } = CONFIG.MAPA;
             const tieneParadaAnterior = !!estadoMapa.paradaActual;
+            const generacion = estadoMapa.generacionCamara;
 
-            // Helper compartido: espera moveend del mapa con timeout de seguridad
-            const esperarMoveEnd = (extraMs = 0) => new Promise(r => {
-                let resuelto = false;
-                const resolver = () => { if (!resuelto) { resuelto = true; r(); } };
-                const fallback = setTimeout(resolver, durFase * 1000 + 600 + extraMs);
-                if (_mapaInstance) {
-                    _mapaInstance.once('moveend', () => { clearTimeout(fallback); resolver(); });
+            // Sin elemento anterior, un acercamiento (ANIMACION_ACERCAR_MS) al destino hasta ZOOM_ACERCADO. Con él, antes, el
+            // alejamiento (ANIMACION_ALEJAR_MS) que encuadra a la vez el centro de la vista que había y el destino (_encuadreAlejado).
+            // Primero espera a la vuelta a la vista por defecto de un cambio de modo; si llega otro cambio de modo a medias,
+            // devuelve false y el cambio de parada se para ahí.
+            const alejarYAcercar = async (destino) => {
+                await estadoMapa.animacionCamara;
+                if (generacion !== estadoMapa.generacionCamara) return false;
+                if (tieneParadaAnterior) {
+                    const centro = _mapaInstance.getCenter();
+                    await _animarCamara(_encuadreAlejado({ lat: centro.lat, lng: centro.lng }, destino, ZOOM_INICIAL), ANIMACION_ALEJAR_MS);
+                    if (generacion !== estadoMapa.generacionCamara) return false;
                 }
-            });
+                await _animarCamara({ center: aLngLat(destino), zoom: ZOOM_ACERCADO }, ANIMACION_ACERCAR_MS);
+                return generacion === estadoMapa.generacionCamara;
+            };
 
             if (esTramo && coordenadas.coordenadasFin) {
                 // TRAMO: dibujar polyline azul
@@ -1969,34 +2068,16 @@ async function completarCambioParada() {
                     .filter(p => p?.lat && p?.lng);
 
                 if (puntos.length > 1) {
-                    logger.info(`${logPrefix} 🎬 Iniciando zoom para TRAMO ${idPunto} (${puntos.length} puntos)`);
-                    estadoMapa.zoomEnCurso = true;
-
-                    // Si hay parada anterior: zoom-out desde posición actual primero
-                    if (tieneParadaAnterior) {
-                        logger.debug(`${logPrefix} 📤 Zoom-out a nivel ${zoomOut} desde parada anterior`);
-                        await ejecutarOperacionMapa(mapa => {
-                            mapa.flyTo({ center: mapa.getCenter(), zoom: zoomOut, duration: durFase * 1000 });
-                            return true;
-                        }).catch(err => logger.error(`${logPrefix} ❌ Error en zoom-out tramo:`, err));
-                        await esperarMoveEnd();
+                    logger.info(`${logPrefix} 🎬 Zoom del TRAMO ${idPunto} hacia su inicio (${tieneParadaAnterior ? 'alejar y acercar' : 'acercar'})`);
+                    if (!(await alejarYAcercar(tramoData.inicio))) {
+                        logger.info(`${logPrefix} Un cambio de modo a medias: el cambio al tramo ${idPunto} se para`);
+                        return;
                     }
-
-                    // Zoom-in final: centrar en el inicio del tramo (donde está 📌)
-                    const centroInicio = [tramoData.inicio.lat, tramoData.inicio.lng];
-                    logger.debug(`${logPrefix} 📥 Zoom-in a ${centroInicio} nivel ${zoomMax}`);
-                    await ejecutarOperacionMapa(mapa => {
-                        mapa.flyTo({ center: aLngLat(centroInicio), zoom: zoomMax, duration: durFase * 1.5 * 1000 });
-                        return true;
-                    }).catch(err => logger.error(`${logPrefix} ❌ Error en flyTo inicio tramo:`, err));
-
-                    await esperarMoveEnd(200);
-                    estadoMapa.zoomEnCurso = false;
                     logger.info(`${logPrefix} ✅ Zoom TRAMO completado`);
                 }
             } else {
                 // PARADA: zoom-out→in si hay anterior, solo in si es la primera
-                const destino = [coordenadas.lat, coordenadas.lng];
+                const destino = { lat: coordenadas.lat, lng: coordenadas.lng };
                 logger.debug(`${logPrefix} Parada individual ${idPunto} — zoom ${tieneParadaAnterior ? 'out→in' : 'in'}`);
 
                 // Emoji 🎯 en la parada actual
@@ -2017,28 +2098,11 @@ async function completarCambioParada() {
                     marcadoresParadas.set('parada-actual', mP);
                 } catch(e) { logger.warn(`${logPrefix} Error añadiendo marcador parada:`, e); } // NOSONAR
 
-                logger.info(`${logPrefix} 🎬 Iniciando zoom para PARADA ${idPunto} a ${destino}`);
-                estadoMapa.zoomEnCurso = true;
-
-                // Si hay parada anterior: zoom-out desde posición actual
-                if (tieneParadaAnterior) {
-                    logger.debug(`${logPrefix} 📤 Zoom-out a nivel ${zoomOut} desde parada anterior`);
-                    await ejecutarOperacionMapa(mapa => {
-                        mapa.flyTo({ center: mapa.getCenter(), zoom: zoomOut, duration: durFase * 1000 });
-                        return true;
-                    }).catch(err => logger.error(`${logPrefix} ❌ Error en zoom-out parada:`, err));
-                    await esperarMoveEnd();
+                logger.info(`${logPrefix} 🎬 Zoom de la PARADA ${idPunto} (${tieneParadaAnterior ? 'alejar y acercar' : 'acercar'})`);
+                if (!(await alejarYAcercar(destino))) {
+                    logger.info(`${logPrefix} Un cambio de modo a medias: el cambio a la parada ${idPunto} se para`);
+                    return;
                 }
-
-                // Zoom-in al destino
-                logger.debug(`${logPrefix} 📥 Zoom-in a ${destino} nivel ${zoomMax}`);
-                await ejecutarOperacionMapa(mapa => {
-                    mapa.flyTo({ center: aLngLat(destino), zoom: zoomMax, duration: durFase * 1.5 * 1000 });
-                    return true;
-                }).catch(err => logger.error(`${logPrefix} ❌ Error en flyTo parada:`, err));
-
-                await esperarMoveEnd(200);
-                estadoMapa.zoomEnCurso = false;
                 logger.info(`${logPrefix} ✅ Zoom PARADA completado`);
             }
 
@@ -2268,16 +2332,16 @@ async function manejarCambioModoMapa(mensaje) {
 
         logger.info(`${logPrefix} Mapa limpiado para ${modo} (venía de ${modoAnterior}): ${limpiado}`);
 
-        // Restaurar la vista del mapa al centro/zoom por defecto (CONFIG.MAPA)
-        try {
-            const defaultCenter = CONFIG?.MAPA?.CENTRO_DEFECTO ?? [39.4699, -0.3763];
-            const defaultZoom = (typeof CONFIG?.MAPA?.ZOOM_INICIAL === 'number') ? CONFIG.MAPA.ZOOM_INICIAL : 13;
-            logger.debug(`${logPrefix} Restaurando vista por defecto: center=${JSON.stringify(defaultCenter)}, zoom=${defaultZoom}`);
-            // Usar setMapView para garantizar normalización/validación
-            await setMapView(defaultCenter, defaultZoom, { animate: true, duration: 0.6 });
-            logger.info(`${logPrefix} Vista del mapa restaurada al zoom por defecto: ${defaultZoom}`);
-        } catch (e) { // NOSONAR
-            logger.warn(`${logPrefix} No se pudo restaurar la vista del mapa al valor por defecto:`, e);
+        // La vista vuelve al centro y al zoom por defecto: en CASA en ANIMACION_ALEJAR_MS + ANIMACION_ACERCAR_MS (2,5 s); en
+        // AVENTURA en ANIMACION_ALEJAR_MS, porque detrás llega el acercamiento al primer elemento, que la espera
+        // (completarCambioParada) y suma los 2,5 s. Sin esperar aquí: el cambio de modo sigue mientras la cámara se mueve.
+        // Un cambio de parada que estuviera a medias se para (generacionCamara).
+        estadoMapa.generacionCamara++;
+        if (_mapaInstance) {
+            const { CENTRO_DEFECTO, ZOOM_INICIAL, ANIMACION_ALEJAR_MS, ANIMACION_ACERCAR_MS } = CONFIG.MAPA;
+            const duracion = modo === MODOS.AVENTURA ? ANIMACION_ALEJAR_MS : ANIMACION_ALEJAR_MS + ANIMACION_ACERCAR_MS;
+            void _animarCamara({ center: aLngLat(CENTRO_DEFECTO), zoom: ZOOM_INICIAL }, duracion);
+            logger.info(`${logPrefix} La vista vuelve al centro y al zoom por defecto (${ZOOM_INICIAL}) en ${duracion} ms`);
         }
 
         // Aquí se podrían agregar cambios específicos de estilos/interacción del mapa

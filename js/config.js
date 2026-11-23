@@ -85,11 +85,23 @@ export const CONFIG = {
      * Configuración de mapa
      */
     MAPA: {
-        /** Zoom inicial */
+        /** El zoom con el que nace el mapa y al que vuelve la vista en un cambio de modo; también el más cercano al que se
+         *  aleja la cámara en un cambio de parada o tramo (_encuadreAlejado, js/funciones-mapa.js). */
         ZOOM_INICIAL: 15,
 
-        /** Zoom máximo permitido */
+        /** El zoom al que la cámara acerca cada parada o tramo. */
+        ZOOM_ACERCADO: 18,
+
+        /** El tope del mapa: el modo Callejero (OSM estándar) no tiene teselas más allá del 19, y pasado ese nivel su capa
+         *  deja de dibujarse y el mapa se queda en blanco. El Satélite llega más lejos y el Nocturno es vectorial, pero el
+         *  tope lo marca el más corto de los tres. */
         ZOOM_MAX: 19,
+
+        /** La animación de la cámara en cada cambio de parada o tramo: alejar y acercar, 2,5 s en total; sin elemento
+         *  anterior, solo acercar. En un cambio de modo, la vuelta a la vista por defecto dura los 2,5 s en CASA, y en
+         *  AVENTURA lo que dura alejar, porque detrás llega el acercamiento al primer elemento. */
+        ANIMACION_ALEJAR_MS: 1000,
+        ANIMACION_ACERCAR_MS: 1500,
 
         /** Centro por defecto (Valencia) */
         CENTRO_DEFECTO: {

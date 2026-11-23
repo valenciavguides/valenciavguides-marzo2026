@@ -3080,12 +3080,6 @@
                     // muestra exactamente lo que el usuario va a ver al elegirlo.
                     const _THUMB_NOCTURNO = 'imagenes/imagenes-aplicación/mapa-thumb-nocturno.png';
 
-                    // 19 porque el modo Callejero (OSM estándar) no tiene tiles más allá de ese
-                    // nivel — pasado ese punto esa capa deja de dibujar y el mapa se queda en
-                    // blanco. Satélite llega más lejos y el Nocturno es vectorial (no tiene tope
-                    // real), pero el tope lo marca el más corto de los tres.
-                    const _MAPA_MAX_ZOOM = 19;
-
                     // ── Nombres de calle (texto vectorial, OpenFreeMap) ────────
                     // Solo Satélite y Nocturno los necesitan — Callejero ya trae los nombres
                     // integrados en su propio tile OSM estándar (duplicarlos ahí sería ruido).
@@ -3095,7 +3089,7 @@
                     // (ver getEscalaTerreno()/getEscalaIcono() en funciones-mapa.js — PANTALLA_REF=400
                     // igual que aquí). El texto de calles pertenece al mapa, como las polylines:
                     // crece al acercar, no encoge como los iconos.
-                    // 19 es el zoom máximo del mapa (_MAPA_MAX_ZOOM): al no haber parada de zoom
+                    // 19 es el zoom máximo del mapa (CONFIG.MAPA.ZOOM_MAX): al no haber parada de zoom
                     // más allá, el texto deja de crecer ahí — ese es el tope de crecimiento.
                     // 18px de techo porque en pruebas anteriores con symbol-placement:'line' el
                     // texto dejaba de dibujarse bien (colisionaba consigo mismo) pasado ese tamaño.
@@ -3367,10 +3361,12 @@
                     const map = new maplibregl.Map({
                         container: 'mapa',
                         style: _ESTILO_MAPA,
-                        center: [-0.3763, 39.4699], // Valencia — MapLibre espera [lng, lat], no [lat, lng]
-                        zoom: 13,
+                        // Nace en el centro y el zoom por defecto (CONFIG.MAPA), los mismos a los que vuelve la vista en un cambio
+                        // de modo. MapLibre espera [lng, lat], no [lat, lng].
+                        center: [CONFIG.MAPA.CENTRO_DEFECTO.lng, CONFIG.MAPA.CENTRO_DEFECTO.lat],
+                        zoom: CONFIG.MAPA.ZOOM_INICIAL,
                         minZoom: 12,
-                        maxZoom: _MAPA_MAX_ZOOM,
+                        maxZoom: CONFIG.MAPA.ZOOM_MAX,
                         bearing: 0,
                         // Solo rotación plana (bearing) — MapLibre por defecto inclina el mapa en 3D
                         // (pitch) con el mismo gesto de arrastre. pitchWithRotate:false evita que el

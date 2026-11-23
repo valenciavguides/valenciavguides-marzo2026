@@ -150,9 +150,13 @@
       setPitch: function () { return m; },
 
       jumpTo: function () { return m; },
-      easeTo: function () { setTimeout(function () { m.fire('moveend'); }, 0); return m; },
-      flyTo: function () { setTimeout(function () { m.fire('moveend'); }, 0); return m; },
+      // Una animación de cámara dura un tic: isMoving() dice que sí hasta su moveend, como en MapLibre.
+      easeTo: function () { m._moving = true; setTimeout(function () { m._moving = false; m.fire('moveend'); }, 0); return m; },
+      flyTo: function () { m._moving = true; setTimeout(function () { m._moving = false; m.fire('moveend'); }, 0); return m; },
+      isMoving: function () { return !!m._moving; },
       fitBounds: function () { return m; },
+      // La cámara que encuadra unos límites [[oeste, sur], [este, norte]]: su punto medio, con el zoom de getZoom().
+      cameraForBounds: function (b) { return { center: { lng: (b[0][0] + b[1][0]) / 2, lat: (b[0][1] + b[1][1]) / 2 }, zoom: 15, bearing: m._bearing || 0 }; },
       panTo: function () { return m; },
 
       resize: function () { return m; },
