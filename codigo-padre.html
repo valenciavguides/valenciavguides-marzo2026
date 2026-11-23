@@ -11960,67 +11960,40 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                 if (typeof tr === 'number') estado.tiempoRestante = tr;
             } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
 
-            // Actualizar el display del temporizador si está visible
-            try {
-                const ventana = document.getElementById('ventana-temporizador-padre');
-                if (ventana && ventana.style.display !== 'none') {
-                    const display = document.getElementById('tiempo-display-padre');
-
-                    // Verificar modo actual - en modo casa siempre mostrar 000:00:00
-                    const modoActual = globalThis.estadoPadre?.modo?.actual || MODOS.CASA;
-                    const esModoAventura = modoActual === MODOS.AVENTURA;
-
-                    if (!esModoAventura) {
-                        // Modo casa: mostrar 000:00:00 en verde
-                        if (display) {
-                            display.textContent = '000:00:00';
-                        }
-                        ventana.classList.remove('tiempo-verde', 'tiempo-amarillo', 'tiempo-rojo');
-                        ventana.classList.add('tiempo-verde');
-                        return;
-                    }
-
-                    // Modo aventura: actualizar con datos reales
-                    const { tiempoRestante, estado: estadoColor } = mensaje.datos || {};
-
-                    // Actualizar tiempo formateado
-                    if (display && tiempoRestante !== undefined) {
-                        const horas = Math.floor(tiempoRestante / 3600);
-                        const minutos = Math.floor((tiempoRestante % 3600) / 60);
-                        const segs = tiempoRestante % 60;
-                        display.textContent = `${String(horas).padStart(3, '0')}:${String(minutos).padStart(2, '0')}:${String(segs).padStart(2, '0')}`;
-                    }
-
-                    // Actualizar color del borde
-                    ventana.classList.remove('tiempo-verde', 'tiempo-amarillo', 'tiempo-rojo');
-                    if (estadoColor) {
-                        ventana.classList.add(`tiempo-${estadoColor}`);
-                    }
-                }
-            } catch (e) { // NOSONAR
-                (globalThis.logger || console).debug('[VV]:', e?.message);
-            }
+            // Con la ventana del reloj abierta, cada segundo de la cuenta la vuelve a pintar.
+            const ventana = document.getElementById('ventana-temporizador-padre');
+            if (ventana && ventana.style.display !== 'none') _pintarReloj(ventana, mensaje.datos);
         }
 
-        function _actualizarDisplayTemporizador(ventana, mensaje) {
-            const modoActual = globalThis.estadoPadre?.modo?.actual || MODOS.CASA;
-            if (modoActual !== MODOS.AVENTURA) {
-                const display = document.getElementById('tiempo-display-padre');
-                if (display) display.textContent = '000:00:00';
-                ventana.classList.remove('tiempo-verde', 'tiempo-amarillo', 'tiempo-rojo');
-                ventana.classList.add('tiempo-verde');
-            } else if (mensaje.datos) {
-                const { tiempoFormateado, estado: estadoColor } = mensaje.datos;
-                const display = document.getElementById('tiempo-display-padre');
-                if (display && tiempoFormateado) display.textContent = tiempoFormateado;
-                ventana.classList.remove('tiempo-verde', 'tiempo-amarillo', 'tiempo-rojo');
-                if (estadoColor) ventana.classList.add(`tiempo-${estadoColor}`);
+        // El reloj de la aventura (#tiempo-display-padre), con un solo pintor y un solo formato: HHH:MM:SS (las horas, con
+        // tres cifras como mínimo) desde el tiempo restante en segundos, y el color de su borde, el que decide hijo1
+        // (`estado`: verde, amarillo o rojo). Fuera de AVENTURA, 000:00:00 en verde. Lo pintan la ventana al abrirse
+        // (TEMPORIZADOR.TOGGLE) y cada segundo de la cuenta (AVENTURA.TIEMPO_ACTUALIZADO).
+        function _pintarReloj(ventana, datos) {
+            const display = document.getElementById('tiempo-display-padre');
+            const enAventura = (globalThis.estadoPadre?.modo?.actual || MODOS.CASA) === MODOS.AVENTURA;
+            const segundos = enAventura ? datos?.tiempoRestante : 0;
+            if (display && typeof segundos === 'number') {
+                const horas = Math.floor(segundos / 3600);
+                const minutos = Math.floor((segundos % 3600) / 60);
+                display.textContent = `${String(horas).padStart(3, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos % 60).padStart(2, '0')}`;
             }
+            ventana.classList.remove('tiempo-verde', 'tiempo-amarillo', 'tiempo-rojo');
+            const color = enAventura ? datos?.estado : 'verde';
+            if (color) ventana.classList.add(`tiempo-${color}`);
         }
 
-        /** Oculta la ventana del temporizador. Es el cierre de su conmutador (otra pulsación del icono de hijo1) y el
-         *  del botón atrás del dispositivo (`_capaDeArriba`, Script 1): la ventana no lleva ✕. */
+        // La ventana del reloj es un vistazo: se cierra sola a los 4 s de abrirse (decisión del usuario), y otro toque en el
+        // icono de hijo1 la cierra antes.
+        const RELOJ_VISIBLE_MS = 4000;
+        let _cierreDeLaVentanaDelReloj = null;
+
+        /** Oculta la ventana del temporizador. Es el cierre de su conmutador (otra pulsación del icono de hijo1), el del
+         *  botón atrás del dispositivo (`_capaDeArriba`, Script 1) y el suyo, a los RELOJ_VISIBLE_MS de abrirse: la ventana
+         *  no lleva ✕. */
         function _cerrarVentanaTemporizador() {
+            clearTimeout(_cierreDeLaVentanaDelReloj);
+            _cierreDeLaVentanaDelReloj = null;
             const ventana = document.getElementById('ventana-temporizador-padre');
             if (ventana) ventana.style.display = 'none';
         }
@@ -12055,7 +12028,9 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                     _cerrarVentanaTemporizador();
                 } else {
                     ventana.style.display = 'flex';
-                    _actualizarDisplayTemporizador(ventana, mensaje);
+                    _pintarReloj(ventana, mensaje.datos);
+                    clearTimeout(_cierreDeLaVentanaDelReloj);
+                    _cierreDeLaVentanaDelReloj = setTimeout(_cerrarVentanaTemporizador, RELOJ_VISIBLE_MS);
                 }
 
                 (globalThis.logger || console).info(`${logPrefix} Temporizador ${estaVisible ? 'oculto' : 'mostrado'}`);

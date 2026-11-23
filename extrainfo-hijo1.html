@@ -735,24 +735,6 @@
     };
 
     /**
-     * Formatea el tiempo en HHH:MM:SS
-     * @param {number} segundos - Tiempo en segundos
-     * @returns {string} Tiempo formateado
-     */
-    function formatearReloj(segundos) {
-        const horas = Math.floor(segundos / 3600);
-        const minutos = Math.floor((segundos % 3600) / 60);
-        const segs = segundos % 60;
-
-        // Formato HHH:MM:SS (mínimo 3 dígitos para horas)
-        const horasStr = String(horas).padStart(3, '0');
-        const minutosStr = String(minutos).padStart(2, '0');
-        const segsStr = String(segs).padStart(2, '0');
-
-        return `${horasStr}:${minutosStr}:${segsStr}`;
-    }
-
-    /**
      * Toggle de visibilidad de la ventana del temporizador
      */
     /**
@@ -767,12 +749,10 @@
             await enviarMensaje({
                 destino: 'padre',
                 tipo: TIPOS_MENSAJE.TEMPORIZADOR.TOGGLE,
+                // Lo que el padre pinta: el tiempo que queda y su color. El formato lo pone el padre (_pintarReloj).
                 datos: {
                     tiempoRestante: estadoTemporizador.tiempoRestante,
-                    tiempoTotal: estadoTemporizador.tiempoTotal,
                     estado: obtenerEstadoColor(),
-                    modoAventura: estadoTemporizador.modoAventura,
-                    tiempoFormateado: formatearReloj(estadoTemporizador.tiempoRestante),
                     timestamp: Date.now()
                 }
             });
@@ -836,12 +816,10 @@
                 await enviarMensaje({
                     destino: 'padre',
                     tipo: TIPOS_MENSAJE.AVENTURA.TIEMPO_ACTUALIZADO,
+                    // Lo que el padre guarda y pinta; el formato lo pone el padre (_pintarReloj).
                     datos: {
                         tiempoRestante: estadoTemporizador.tiempoRestante,
-                        tiempoTotal: estadoTemporizador.tiempoTotal,
-                        porcentajeRestante: (estadoTemporizador.tiempoRestante / estadoTemporizador.tiempoTotal) * 100,
                         estado: obtenerEstadoColor(),
-                        tiempoFormateado: formatearReloj(estadoTemporizador.tiempoRestante),
                         timestamp: Date.now()
                     }
                 });
@@ -887,7 +865,7 @@
 
         const tiempoUsado = estadoTemporizador.tiempoTotal - estadoTemporizador.tiempoRestante;
 
-        logger.info(`${logPrefix} Temporizador detenido. Tiempo usado: ${formatearReloj(tiempoUsado)}`);
+        logger.info(`${logPrefix} Temporizador detenido. Tiempo usado: ${tiempoUsado} s`);
 
         return {
             tiempoTotal: estadoTemporizador.tiempoTotal,

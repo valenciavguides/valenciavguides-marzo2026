@@ -2506,7 +2506,7 @@ flowchart TD
 | Información | `#icono-informacion` | Abre `consejos-valencia.html`, igual | Siempre | — |
 | Historia | `#icono-historia` | Abre `videos-valencia-historica.html`, igual | Siempre | — |
 | Páginas oficiales | `#icono-paginas-oficiales` | Abre `paginas-oficiales-valencia.html`, igual | Siempre | — |
-| Temporizador | `#icono-temporizador` | Activa/desactiva ventana del temporizador (en CASA el reloj del padre marca `000:00:00`) | Siempre | — |
+| Temporizador | `#icono-temporizador` | Activa/desactiva ventana del temporizador, que se cierra sola a los 4 s (en CASA el reloj del padre marca `000:00:00`) | Siempre | — |
 
 Los 6 iconos son `display:none` por defecto y se despliegan con JS al pulsar `#mas-opciones`. Se posicionan verticalmente hacia arriba desde el botón principal con la fórmula:
 
@@ -2539,7 +2539,7 @@ Si ninguno de los dos parámetros aplica (arranque nuevo de una aventura), se en
 
 Verificado en `tests/e2e/41-temporizador-compra-real-y-devmode.spec.js`: TW-1 comprueba que con 1h real transcurrida desde `timestampInicioRest`, el `tiempoEstimado` enviado desciende esa hora exacta (no los 216000s completos de Aventura1); TW-2 comprueba que en modo dev no se envía `AVENTURA.INICIADA` en absoluto, aunque el modo sea AVENTURA y haya reanudación; TW-3 comprueba que sin reanudación ni tiempo restante previo se envía el máximo completo.
 
-El color lo decide hijo1 y lo pinta el padre: `obtenerEstadoColor()` (`extrainfo-hijo1.html`) devuelve `'verde'`, `'amarillo'` o `'rojo'` según el porcentaje restante, viaja en `AVENTURA.TIEMPO_ACTUALIZADO` y `_hdl_AVENTURA_TIEMPO_ACTUALIZADO` lo aplica como `tiempo-${estadoColor}` sobre `#ventana-temporizador-padre`. Las tres reglas CSS viven en `codigo-padre.html`, no en hijo1.
+El color lo decide hijo1 y lo pinta el padre: `obtenerEstadoColor()` (`extrainfo-hijo1.html`) devuelve `'verde'`, `'amarillo'` o `'rojo'` según el porcentaje restante, viaja en `AVENTURA.TIEMPO_ACTUALIZADO` y en `TEMPORIZADOR.TOGGLE`, y `_pintarReloj` (Script 2), el único pintor del reloj, lo aplica como `tiempo-<estado>` sobre `#ventana-temporizador-padre`. Las tres reglas CSS viven en `codigo-padre.html`, no en hijo1.
 
 | Porcentaje restante | Clase CSS | Color |
 |--------------------|-----------|-------|
@@ -2550,14 +2550,11 @@ El color lo decide hijo1 y lo pinta el padre: `obtenerEstadoColor()` (`extrainfo
 Con `tiempoTotal === 0` devuelve `'verde'` sin dividir, para no calcular un porcentaje sobre cero.
 
 ```javascript
-// Formato de display: HHH:MM:SS — las horas se rellenan a 3 dígitos, no a 2:
-// una aventura dura hasta 150 h y "150:00:00" no cabe en dos.
-function formatearReloj(segundos) {
-  const horas = Math.floor(segundos / 3600);
-  const minutos = Math.floor((segundos % 3600) / 60);
-  const segs = segundos % 60;
-  return `${String(horas).padStart(3,'0')}:${String(minutos).padStart(2,'0')}:${String(segs).padStart(2,'0')}`;
-}
+// _pintarReloj (codigo-padre.html, Script 2), el único que formatea el reloj: HHH:MM:SS — las horas se
+// rellenan a 3 dígitos, no a 2: una aventura dura hasta 150 h y "150:00:00" no cabe en dos.
+const horas = Math.floor(segundos / 3600);
+const minutos = Math.floor((segundos % 3600) / 60);
+display.textContent = `${String(horas).padStart(3, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos % 60).padStart(2, '0')}`;
 ```
 
 Mensajes del temporizador:
@@ -2565,7 +2562,7 @@ Mensajes del temporizador:
 | Tipo | Dirección | Payload |
 |------|-----------|---------|
 | `AVENTURA.INICIADA` | padre → hijo1 | `{ tiempoEstimado, timestamp }` |
-| `AVENTURA.TIEMPO_ACTUALIZADO` | hijo1 → padre | `{ tiempoRestante, tiempoTotal, porcentajeRestante, estado, tiempoFormateado, timestamp }` (`estado`: el color, `'verde'`, `'amarillo'` o `'rojo'`) |
+| `AVENTURA.TIEMPO_ACTUALIZADO` | hijo1 → padre | `{ tiempoRestante, estado, timestamp }` (`estado`: el color, `'verde'`, `'amarillo'` o `'rojo'`) |
 | `AVENTURA.TIEMPO_AGOTADO` | hijo1 → padre | `{ mensaje: '¡Se acabó el tiempo!', redirigir: 'En-busca-del-tesoro.html' }` |
 | `AVENTURA.FINALIZADA` | padre → hijo1 | — (detiene el temporizador) |
 
@@ -2589,10 +2586,10 @@ Mensajes del temporizador:
 | `UI.CAPA_ABIERTA` | Al arrancar (`{ abierta: false }`) y cada vez que el menú se abre o se cierra | `{ abierta }` |
 | `UI.ACCION_USUARIO` | Click en cualquier icono con URL, antes de abrirla | `{ accion: 'audio_control', comando: 'pause', contexto: 'enlace_externo' }` |
 | `UI.NAVEGACION_EXTERNA` | Click en cualquier icono con URL | `{ url, icono, timestamp }` |
-| `TEMPORIZADOR.TOGGLE` | Click en `#icono-temporizador` (sin gesto multi-tap) | `{ tiempoRestante, tiempoTotal, estado, modoAventura, tiempoFormateado, timestamp }` |
+| `TEMPORIZADOR.TOGGLE` | Click en `#icono-temporizador` (sin gesto multi-tap) | `{ tiempoRestante, estado, timestamp }` |
 | `PARADAS.LISTADO_TOGGLE` | Click en `#icono-listado-paradas` | `{ timestamp }` |
 | `CONTROL.DEV_CINCO_TOQUES` | Gesto oculto de activación del modo DEV (Factor 2 — detalle en §24) | `{ timestamp }` — el padre abre modal de código DEV |
-| `AVENTURA.TIEMPO_ACTUALIZADO` | Cada 1 s mientras corre el temporizador | `{ tiempoRestante, tiempoTotal, porcentajeRestante, estado, tiempoFormateado, timestamp }` |
+| `AVENTURA.TIEMPO_ACTUALIZADO` | Cada 1 s mientras corre el temporizador | `{ tiempoRestante, estado, timestamp }` |
 | `AVENTURA.TIEMPO_AGOTADO` | Cuando el contador llega a 0 | `{ mensaje, redirigir }` |
 | `SISTEMA.HEARTBEAT_RESPONSE` | Respuesta al latido; la contesta el bus (`contestarLatido`, §2.7) | `{ latido, timestamp, sano, problemas }` |
 | `CAMBIO_MODO_ENTENDIDO` / `CAMBIO_MODO_EFECTUADO` | Estándar | — |
@@ -2604,7 +2601,7 @@ sequenceDiagram
 
     P->>H1: AVENTURA.INICIADA { tiempoEstimado: 90, timestamp }
     loop cada 1 segundo
-        H1-->>P: AVENTURA.TIEMPO_ACTUALIZADO { tiempoRestante, porcentajeRestante, estado, … }
+        H1-->>P: AVENTURA.TIEMPO_ACTUALIZADO { tiempoRestante, estado, timestamp }
     end
     Note over H1: Usuario abre menú → click gastronomía
     H1->>H1: globalThis.open(url, '_blank') — pestaña nueva
@@ -3995,9 +3992,9 @@ Panel lateral izquierdo con opciones extra (gastronomía, información, historia
 | **→ padre** | `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
 | **→ padre** | `UI.CLOSE_MENUS` | `{ timestamp }` | Usuario pulsa botón "más opciones" |
 | **→ padre** | `UI.NAVEGACION_EXTERNA` | `{ url, icono }` | Usuario pulsa enlace externo |
-| **→ padre** | `TEMPORIZADOR.TOGGLE` | `{ tiempoRestante, tiempoTotal, estado, modoAventura, tiempoFormateado }` | Usuario activa/pausa el temporizador |
+| **→ padre** | `TEMPORIZADOR.TOGGLE` | `{ tiempoRestante, estado, timestamp }` | Usuario activa/pausa el temporizador |
 | **→ padre** | `PARADAS.LISTADO_TOGGLE` | `{ timestamp }` | Usuario abre/cierra la ventana de listado de paradas (ver §7.2) |
-| **→ padre** | `AVENTURA.TIEMPO_ACTUALIZADO` | `{ tiempoRestante, tiempoTotal, porcentajeRestante, estado, tiempoFormateado, timestamp }` | Cada segundo mientras el temporizador corre |
+| **→ padre** | `AVENTURA.TIEMPO_ACTUALIZADO` | `{ tiempoRestante, estado, timestamp }` | Cada segundo mientras el temporizador corre |
 | **→ padre** | `AVENTURA.TIEMPO_AGOTADO` | `{ mensaje, redirigir:'En-busca-del-tesoro.html' }` | Cuando el contador llega a 0 |
 | **→ padre** | `AVENTURA.ESTADISTICAS_TIEMPO` | `{ tiempoTotal, tiempoRestante, tiempoUsado, completado }` | Cuando padre envía `AVENTURA.FINALIZADA` — detiene el temporizador y reporta; `completado:true` si quedaba tiempo |
 | **padre →** | `SISTEMA.PADRE_DATOS` | `{ timestamp }` | Handshake init |
@@ -4932,7 +4929,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-275fbb972950'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-44e66e53b4d9'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5541,9 +5538,9 @@ Dirección: hijo → padre. No hay ningún mensaje para desactivar el GPS, ni fu
 
 | Campo | Valor |
 |-------|-------|
-| Emitido en hijo1 | Cada segundo, desde el `setInterval` que abre `iniciarTemporizador()`, con `{ tiempoRestante, tiempoTotal, porcentajeRestante, estado, tiempoFormateado, timestamp }` (§7.2) |
+| Emitido en hijo1 | Cada segundo, desde el `setInterval` que abre `iniciarTemporizador()`, con `{ tiempoRestante, estado, timestamp }` (§7.2) |
 | Handler en padre | `_hdl_AVENTURA_TIEMPO_ACTUALIZADO` |
-| Acción | Guarda `estado.tiempoRestante` (lo que reenvía el snapshot si hijo1 se recarga) y, si `#ventana-temporizador-padre` está visible, pinta en `#tiempo-display-padre` el `tiempoRestante` en `HHH:MM:SS` (lo formatea el propio handler; `tiempoFormateado` no se usa aquí) con la clase `tiempo-<estado>`; fuera de AVENTURA pinta `000:00:00` en verde. Al abrirse la ventana, la pinta `_actualizarDisplayTemporizador` con el `tiempoFormateado` de `TEMPORIZADOR.TOGGLE` |
+| Acción | Guarda `estado.tiempoRestante` (lo que reenvía el snapshot si hijo1 se recarga) y, si `#ventana-temporizador-padre` está visible, la vuelve a pintar con `_pintarReloj` (Script 2), el único pintor del reloj: el `tiempoRestante` en `HHH:MM:SS` y la clase `tiempo-<estado>`; fuera de AVENTURA, `000:00:00` en verde. Al abrirse la ventana la pinta el mismo `_pintarReloj`, con lo que trae `TEMPORIZADOR.TOGGLE` |
 
 **AVENTURA.TIEMPO_AGOTADO** (hijo1 → padre)
 
@@ -5568,7 +5565,7 @@ Dirección: hijo → padre. No hay ningún mensaje para desactivar el GPS, ni fu
 | Campo | Valor |
 |-------|-------|
 | Handler en padre | `_hdl_TEMPORIZADOR_TOGGLE` |
-| Acción | Crea (si no existe) y alterna la ventana `#ventana-temporizador-padre`; al mostrarla la rellena con el `tiempoFormateado` y el color que trae el mensaje. No pausa ni reanuda el temporizador de hijo1 |
+| Acción | Crea (si no existe) y alterna la ventana `#ventana-temporizador-padre`; al mostrarla la pinta con `_pintarReloj` (el `tiempoRestante` que trae el mensaje, en `HHH:MM:SS`, y su color) y la cierra sola a los 4 s (`RELOJ_VISIBLE_MS`, con `_cerrarVentanaTemporizador`). No pausa ni reanuda el temporizador de hijo1 |
 
 **PARADAS.LISTADO_TOGGLE** (hijo1 → padre)
 
@@ -8227,6 +8224,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `222-la-camara-de-cada-cambio-dura-dos-segundos-y-medio.spec.js` | 1 | La cámara de cada cambio (§11, «La cámara al cambiar de parada o de modo»), con el MapLibre de verdad: el mapa nace en el centro y el zoom por defecto (CZ-1); el primer elemento, un solo acercamiento de 1,5 s al 18 (CZ-2); uno que sale del mismo sitio, alejar 1 s hasta el 15 y acercar 1,5 s (CZ-3); uno a 3,6 km, alejar más allá del 15 con el punto de donde se viene y el de destino en el hueco libre de la «U», y acercar 1,5 s al 18 sobre el destino (CZ-4); con «Seguir mi rumbo» y la brújula leyendo, el cambio llega al 18 sin giros a medias (CZ-5); «Norte fijo» en mitad de un cambio, con el mapa girado, acaba al norte y en el 18 (CZ-6); el cambio de modo, a CASA en 2,5 s y a AVENTURA en 1 s con el acercamiento al primer elemento detrás (CZ-7). |
 | `223-la-aventura-espera-a-sus-datos.spec.js` | 2 | Los datos de la aventura que no llegan siguen la regla de lo que pide el usuario (§31.1), cortados en `js/coordenadas-aventuras.js`: la normativa carga los hijos sin esperarlos y sale el aviso; al aceptar, la aventura no se abre (la selección sigue, sin paradas, sin modo y sin la ruta de emergencia), tampoco rendidos los datos, y con la red de vuelta y el 🌐🔄 se abre sola, con sus paradas y en AVENTURA (KD-1); la reanudación se queda en su pantalla de carga, sin elemento ni paradas, también rendidos los datos, y con el 🌐🔄 sigue sola hasta el elemento (KD-2). |
 | `224-la-llegada-la-decide-hijo2-y-la-ficha-manda.spec.js` | 5 | La llegada la decide hijo2, y la que vale es la de la ficha (§9.2.3, §25.5, §31.4): sin hijo2, las lecturas en la parada no dan la llegada (LH-1); con hijo2, el cambio de parada le dice que la ficha aún no la tiene y, al llegar, el padre se lo dice (LH-2); tras recargar con la llegada en la ficha, una lectura a 30 m no da el fuera de rango ni apaga el audio, porque corre la gracia de «fuera» (LH-3), y sin la llegada, sí (LH-4, control); «Ha llegado» del inicio sale con la primera llegada y, tras recargar con ella en la ficha, no vuelve a salir aunque hijo2 la vuelva a dar (LH-5). |
+| `225-el-reloj-cuenta-hasta-cero-y-se-cierra-solo.spec.js` | 4 | El reloj de la aventura (§7.2, §10.5), con el padre y sus hijos en AVENTURA y sin el modo desarrollador: con 3 s, hijo1 cuenta 2, 1 y 0, uno por segundo, y en cero el padre enseña `#modal-tiempo-agotado` y deja los hijos sin pulsar (RC-1); la ventana del reloj, abierta con el menú y el icono de hijo1, enseña el tiempo que queda en `HHH:MM:SS` y sigue la cuenta (RC-2); `TEMPORIZADOR.TOGGLE` y `AVENTURA.TIEMPO_ACTUALIZADO` llevan `{ tiempoRestante, estado, timestamp }`, y el formato lo pone el padre (`_pintarReloj`, RC-3); la ventana se cierra sola a los 4 s de abrirse (RC-4). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8763,7 +8761,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 214 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 215 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9281,7 +9279,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-275fbb972950';
+const CACHE_VERSION = 'v-44e66e53b4d9';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11719,7 +11717,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `AVENTURA.TIEMPO_ACTUALIZADO` | Hijo 1 (cada segundo mientras el temporizador corre) | `_hdl_AVENTURA_TIEMPO_ACTUALIZADO`: guarda el valor en `estado.tiempoRestante` (siempre, esté o no visible la ventana) y, si `#ventana-temporizador-padre` está desplegada, escribe el display `#tiempo-display-padre` y le pone la clase de color que corresponda | (ninguna) | — | Mantener el contador visible en el padre sincronizado con hijo1 |
 | `AVENTURA.TIEMPO_AGOTADO` | Hijo 1 (contador a 0) | `_hdl_AVENTURA_TIEMPO_AGOTADO`: lanza el flujo de fin de aventura por tiempo (modal + despedida) | (ninguna directa) | — | Gestionar el caso de límite de tiempo alcanzado |
 | `AVENTURA.ESTADISTICAS_TIEMPO` | Hijo 1 (al finalizar) | `_hdl_AVENTURA_ESTADISTICAS_TIEMPO`: registra los tiempos en el log y, solo en modo AVENTURA, llama a `mostrarModalFinalizacion()`. No persiste ninguna estadística | (ninguna) | — | Abrir el modal de fin de aventura una vez parado el temporizador |
-| `TEMPORIZADOR.TOGGLE` | Hijo 1 (click en `#icono-temporizador` sin gesto multi-tap) | `_hdl_TEMPORIZADOR_TOGGLE`: crea (si no existe) y alterna la ventana `#ventana-temporizador-padre`; al mostrarla la rellena con el `tiempoFormateado` y el color que traiga el mensaje (en CASA, `000:00:00` en verde), y la oculta con `_cerrarVentanaTemporizador()`, el mismo cierre que usa el botón atrás (la ventana no lleva ✕) | (ninguna) | — | El padre dibuja la ventana del temporizador; hijo1 solo avisa del click |
+| `TEMPORIZADOR.TOGGLE` | Hijo 1 (click en `#icono-temporizador` sin gesto multi-tap) | `_hdl_TEMPORIZADOR_TOGGLE`: crea (si no existe) y alterna la ventana `#ventana-temporizador-padre`; al mostrarla la pinta con `_pintarReloj` (el `tiempoRestante` en `HHH:MM:SS` y el color que traiga el mensaje; en CASA, `000:00:00` en verde) y la cierra sola a los 4 s; la oculta con `_cerrarVentanaTemporizador()`, el mismo cierre que usa el botón atrás (la ventana no lleva ✕) | (ninguna) | — | El padre dibuja la ventana del temporizador; hijo1 solo avisa del click |
 | `PARADAS.LISTADO_TOGGLE` | Hijo 1 (click en `#icono-listado-paradas`) | `_hdl_PARADAS_LISTADO_TOGGLE`: crea/alterna `#ventana-listado-paradas-padre`; al mostrarla, construye las filas (paradas + puentes) cruzando `coordenadas-aventuras.js` con `estado.paradasCompletadas` | (ninguna) | — | El progreso de la aventura solo vive en el padre (`estado.paradasCompletadas`); hijo1 no necesita conocer el contenido, solo dispara el toggle |
 | `UI.ACCION_USUARIO` | Hijo 2 (botones de imagen y de vídeo, solo con `{ accion }`) o Hijo 1 (pausa del audio antes de abrir un enlace externo) | `_hdl_UI_ACCION_USUARIO`, según `datos.accion`: `'mostrar-imagen'` → abre el overlay de imagen con las imágenes, el nombre y el texto del elemento actual (`estado.elementoActual`: imágenes y nombre de su entrada de coordenadas, `_entradaDeCoordenadas`; el texto, por su `texto_id`); `'reproducir-video'` → abre el reproductor con el vídeo de ese elemento; `'audio_control'` → reenvía a hijo3 el mismo `UI.ACCION_USUARIO` (`comando`, `contexto`, `reenviadoDe`), porque un hijo no escribe a otro hijo; cualquier otra → `debug` | `UI.ACCION_USUARIO` → Hijo 3 (solo `audio_control`) | Hijo 3 (condicional) | El padre gestiona todos los overlays y es quien reenvía entre hijos |
 | `UI.CLOSE_MENUS` | Hijo 1 → Padre | `_hdl_UI_CLOSE_MENUS_PADRE`: cierra los tres desplegables del padre (`_cerrarDesplegablesDelPadre()`) | (ninguna) | — | Evitar solapamiento visual cuando hijo1 abre su panel de opciones |
@@ -11835,13 +11833,13 @@ Panel lateral izquierdo con un botón "Más opciones" que despliega iconos flota
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Padre | Fase 2 protocolo modo | Sincronización |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Fase 3 protocolo modo | Sincronización |
 | `SISTEMA.HEARTBEAT_RESPONSE` | Padre | Al recibir el latido; la contesta el bus (`contestarLatido`), con `{ latido, timestamp, sano, problemas }` | Que el padre sepa que sigue vivo y entero (§2.7) |
-| `TEMPORIZADOR.TOGGLE` | Padre | Al pulsar `#icono-temporizador` (`{ tiempoRestante, tiempoTotal, estado, modoAventura, tiempoFormateado, timestamp }`) | El padre muestra/oculta la ventana del temporizador |
+| `TEMPORIZADOR.TOGGLE` | Padre | Al pulsar `#icono-temporizador` (`{ tiempoRestante, estado, timestamp }`) | El padre muestra/oculta la ventana del temporizador |
 | `PARADAS.LISTADO_TOGGLE` | Padre | Al pulsar `#icono-listado-paradas` | El padre muestra/oculta la ventana de listado de paradas (ver §7.2) |
 | `UI.CLOSE_MENUS` | Padre | Cada vez que el usuario pulsa «más opciones» (`toggleMenu`: `{ timestamp }`) | Que el padre cierre sus desplegables para que no se solapen |
 | `UI.CAPA_ABIERTA` | Padre | Al arrancar (`{ abierta: false }`) y cada vez que el menú se abre o se cierra (`{ abierta }`, desde `mostrarIconos()` y `ocultarTodos()`) | Que el padre sepa si el botón atrás tiene que cerrar el menú |
 | `UI.ACCION_USUARIO` | Padre | Al pulsar un icono con enlace externo, antes de abrirlo (`{ accion: 'audio_control', comando: 'pause', contexto: 'enlace_externo' }`) | Pausar el audio; el padre se lo reenvía a hijo3 (un hijo no escribe a otro) |
 | `UI.NAVEGACION_EXTERNA` | Padre | Al abrir el enlace en otra pestaña (`{ url, icono, timestamp }`) | Que el padre sepa que el usuario sale de la app |
-| `AVENTURA.TIEMPO_ACTUALIZADO` | Padre | Cada segundo mientras corre el temporizador (`{ tiempoRestante, tiempoTotal, porcentajeRestante, estado, tiempoFormateado, timestamp }`) | Mantener al día el contador del padre |
+| `AVENTURA.TIEMPO_ACTUALIZADO` | Padre | Cada segundo mientras corre el temporizador (`{ tiempoRestante, estado, timestamp }`) | Mantener al día el contador del padre |
 | `AVENTURA.TIEMPO_AGOTADO` | Padre | Cuando la cuenta atrás llega a 0 (`{ mensaje, redirigir, timestamp }`) | Que el padre lance el fin de la aventura por tiempo |
 | `AVENTURA.ESTADISTICAS_TIEMPO` | Padre | Al atender `AVENTURA.FINALIZADA` (`{ tiempoTotal, tiempoRestante, tiempoUsado, completado }`) | Que el padre registre los tiempos y muestre el modal de finalización |
 | `CONTROL.DEV_CINCO_TOQUES` | Padre | Gesto del modo desarrollador (ver §24) | Modo desarrollador (ver §24) |
@@ -12684,7 +12682,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-275fbb972950';
+const CACHE_VERSION = 'v-44e66e53b4d9';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -13404,7 +13402,7 @@ Con una aventura en marcha, el escucha de `popstate` vuelve a apilarla en cada �
 3. Busca la capa de más arriba con `_capaDeArriba()`: la de mayor `z-index` (el mayor de la cadena de sus antepasados) y, a igual altura, la que va después en el documento, que es la que se pinta encima. Si tiene cierre, la cierra y termina. Entran en la cuenta:
    - las capas del padre con la ✕ común (`.btn-cerrar-overlay`), que pulsa como lo haría el usuario —imagen, vídeo, mapa completo, avisos de error, carteles, avisos de distancia GPS, listado de paradas y modal de tiempo agotado—. Las ventanas de medios (`.media-overlay`: imagen, vídeo, error y mapa completo) cuentan si llevan la clase `visible`, la de su apertura y su cierre: la del vídeo se queda presente e imperceptible mientras precarga el del tramo siguiente (§15), y no es una capa abierta. Las demás cuentan si se ven;
    - el asistente (hijo6), con `cerrarChatSoporte()`;
-   - la ventana del temporizador (`#ventana-temporizador-padre`), que no lleva ✕ porque la abre y la cierra el icono de hijo1, con su mismo cierre, `_cerrarVentanaTemporizador()` (Script 2);
+   - la ventana del temporizador (`#ventana-temporizador-padre`), que no lleva ✕ porque la abre y la cierra el icono de hijo1 (y se cierra sola a los 4 s), con su mismo cierre, `_cerrarVentanaTemporizador()` (Script 2);
    - las capas de dentro de un hijo: el menú de «más opciones» de hijo1, el modal interno del asistente y la ficha de un monumento del mapa completo. El padre no ve dentro de un hijo, así que el hijo le avisa al abrir y al cerrar su capa (`UI.CAPA_ABIERTA { abierta }`, desde `js/capa-con-atras.js`), el padre apunta su iframe (`_hdl_UI_CAPA_ABIERTA`, Script 2) y, cuando le toca, le pide que la cierre (`UI.CERRAR_CAPA`); el hijo la cierra con la misma función que su ✕ o su botón. Cuentan medio escalón por encima de su iframe, porque se dibujan encima de él: el modal del asistente se cierra antes que el asistente, y la ficha antes que el mapa completo;
    - la ventana del reto (`#hijo4` con la clase `visible`), que entra sin cierre: se cierra respondiendo o saltando, nunca con «atrás». Si es la de arriba, se pasa al paso 5 y lo que tapa no se toca.
 4. Si no hay ninguna capa abierta y hay un desplegable abierto —control de audio, tipo de mapa o modo de brújula—, lo cierra: cada uno publica una función (`globalThis._cerrarDesplegableAudioSiAbierto`, `_cerrarDesplegableTipoMapaSiAbierto` y `_cerrarDesplegableBrujulaSiAbierto`) que lo cierra si está abierto y dice si lo estaba.
@@ -14623,15 +14621,15 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `toggleRotationMessage` | módulo 1 (L4130) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2947) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L3006) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12976) | clásico 14 | estado |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12951) | clásico 14 | estado |
 | `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9469) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12027) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12000) | módulo 1 | función/objeto |
 | `_decidirAvanzar` | módulo 2 (L10636) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12958) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12101) | clásico 10 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12933) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12076) | clásico 10 | función/objeto |
 | `_hijosConCapaAbierta` | módulo 2 (L11093) | módulo 1 | función/objeto |
 | `_iniciarTemporizadorAventura` | módulo 2 (L11739) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12206) | clásico 10 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12181) | clásico 10 | función/objeto |
 | `_reenviarProgressBarAHijo3` | módulo 2 (L9408) | módulo 1 | función/objeto |
 | `_retoBtnEncendido` | módulo 2 (L10511) | módulo 1 | función/objeto |
 | `_sincronizarAvanzar` | módulo 2 (L10655) | módulo 1 | función/objeto |
@@ -14642,7 +14640,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `distribuirDatosAventura` | módulo 2 (L8861) | módulo 1 | función/objeto |
 | `mostrarModalTiempoAgotado` | módulo 2 (L11952) | módulo 1 | función/objeto |
 | `obtenerAudioIdActivoPadre` | módulo 2 (L9279) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12992) | módulo 2 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12967) | módulo 2 | función/objeto |
 
 </details>
 
