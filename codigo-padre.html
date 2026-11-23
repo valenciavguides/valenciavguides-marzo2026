@@ -2959,6 +2959,7 @@
 
         import { calcularDistancia, debounce, retryUntilAvailable, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir } from './js/utils.js';
         import { TIPOS_NAVEGABLES } from './js/constants.js';
+        import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
         globalThis.retryUntilAvailable = retryUntilAvailable;
         // El número de punto de una fila de la aventura (DATOS_PADRE): su parada_id o su tramo_id, el id de su entrada en la
         // tabla del mapa y el que llevan los mensajes. Las filas pre-intro llevan el texto "null" en parada_id: no son un

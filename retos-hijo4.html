@@ -455,6 +455,7 @@
     const registrarControladorSeguro = bus.registrarControlador;
 
     import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
+    import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
     import logger from './js/logger.js';
     // Los efectos de sonido no son esenciales: si el módulo no carga, este frame sigue sin ellos y lo dice en el log.
     // Un `import` estático impediría ejecutar el módulo entero (sin handshake ni handlers). Y la carga no se espera con

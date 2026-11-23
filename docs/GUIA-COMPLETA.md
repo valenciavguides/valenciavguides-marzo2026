@@ -4929,7 +4929,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-44e66e53b4d9'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-d6900cbb1a82'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8225,6 +8225,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `223-la-aventura-espera-a-sus-datos.spec.js` | 2 | Los datos de la aventura que no llegan siguen la regla de lo que pide el usuario (§31.1), cortados en `js/coordenadas-aventuras.js`: la normativa carga los hijos sin esperarlos y sale el aviso; al aceptar, la aventura no se abre (la selección sigue, sin paradas, sin modo y sin la ruta de emergencia), tampoco rendidos los datos, y con la red de vuelta y el 🌐🔄 se abre sola, con sus paradas y en AVENTURA (KD-1); la reanudación se queda en su pantalla de carga, sin elemento ni paradas, también rendidos los datos, y con el 🌐🔄 sigue sola hasta el elemento (KD-2). |
 | `224-la-llegada-la-decide-hijo2-y-la-ficha-manda.spec.js` | 5 | La llegada la decide hijo2, y la que vale es la de la ficha (§9.2.3, §25.5, §31.4): sin hijo2, las lecturas en la parada no dan la llegada (LH-1); con hijo2, el cambio de parada le dice que la ficha aún no la tiene y, al llegar, el padre se lo dice (LH-2); tras recargar con la llegada en la ficha, una lectura a 30 m no da el fuera de rango ni apaga el audio, porque corre la gracia de «fuera» (LH-3), y sin la llegada, sí (LH-4, control); «Ha llegado» del inicio sale con la primera llegada y, tras recargar con ella en la ficha, no vuelve a salir aunque hijo2 la vuelva a dar (LH-5). |
 | `225-el-reloj-cuenta-hasta-cero-y-se-cierra-solo.spec.js` | 4 | El reloj de la aventura (§7.2, §10.5), con el padre y sus hijos en AVENTURA y sin el modo desarrollador: con 3 s, hijo1 cuenta 2, 1 y 0, uno por segundo, y en cero el padre enseña `#modal-tiempo-agotado` y deja los hijos sin pulsar (RC-1); la ventana del reloj, abierta con el menú y el icono de hijo1, enseña el tiempo que queda en `HHH:MM:SS` y sigue la cuenta (RC-2); `TEMPORIZADOR.TOGGLE` y `AVENTURA.TIEMPO_ACTUALIZADO` llevan `{ tiempoRestante, estado, timestamp }`, y el formato lo pone el padre (`_pintarReloj`, RC-3); la ventana se cierra sola a los 4 s de abrirse (RC-4). |
+| `226-solo-el-mapa-se-acerca.spec.js` | 2 | En la pantalla principal solo se acerca el mapa (§34.4): en el padre y en hijo1 a hijo5, un movimiento de dos dedos, un gesto de Safari y un Ctrl+rueda quedan sin su acción por defecto, y uno de un dedo y una rueda sin Ctrl la conservan (ZP-1); en la selección y en el asistente, los tres la conservan (ZP-2). El efecto en la página se comprueba en el dispositivo. |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8679,6 +8680,7 @@ proyecto/
 │   ├── video-playback-utils.js       ← reproducirVideoConBuffer() — espera buffer suficiente antes de reproducir cualquier <video>, sirve para clips de segundos o minutos (ver §15)
 │   ├── efectos-sonido.js             ← Los cuatro efectos de sonido (`audios-efectos/`): un reproductor por efecto y por frame, siempre a volumen 1 (ver §12)
 │   ├── capa-con-atras.js             ← Una capa de dentro de un hijo que el botón atrás cierra antes que nada: el hijo avisa al padre al abrirla y al cerrarla, y la cierra cuando el padre se lo pide (ver §34.3)
+│   ├── sin-zoom-de-pagina.js         ← Que en la pantalla principal solo se acerque el mapa: deja sin su acción el pellizco, los gestos de Safari y el Ctrl+rueda del documento que lo importa (ver §34.4)
 │   │
 │   ├── ── DATOS ──
 │   ├── data-loader.js                ← Cargador de datos (modo 'local' actual / 'api' futuro)
@@ -8761,7 +8763,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 215 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 216 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9279,7 +9281,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-44e66e53b4d9';
+const CACHE_VERSION = 'v-d6900cbb1a82';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11247,6 +11249,7 @@ Después  Padre recibe HIJO_PREPARADO de cada hijo (independiente, por hijo):
 | `api-client.js` | Cliente HTTP para el backend. Usa la ruta **relativa** `/api`, igual en local (proxy de `js/server.js`) que en el VPS (proxy inverso): un solo origen, sin CORS y cubierto por el `connect-src 'self'` del CSP (§22.4). Implementa `TokenManager` (JWT en memoria + `sessionStorage`). Cada método pide por `fetchWithRetry()`, sobre `pedirConReintentos()` (§16.1b). | `globalThis.TokenManager`, `globalThis.ApiClient`, `globalThis.API_CONFIG` |
 | `data-loader.js` | Carga datos con doble modo: `'local'` (`importarConReintentos()`, §16.1b) o `'api'` (`ApiClient`, con token) — el modo lo resuelve `asegurarModo()` preguntando a `/api/health`, y se queda en `'local'` mientras `BACKEND_READY=false` (ver §17). Cache interna (`Map`) para evitar peticiones repetidas. | `cargarCoordenadas()`, `cargarTextos()`, `cargarAudios()`, `cargarRetos()`, `cargarPuzzle()`, `cargarIndice()`, `ensamblarTexto()`, `LANG_ARCHIVO_PARRAFOS`, `asegurarModo()`, `getDataMode()`, `hayBackendDisponible()` y `limpiarCacheDatos()` |
 | `capa-con-atras.js` | Una capa de dentro de un hijo que el botón atrás del dispositivo cierra antes que nada (§34.3). `capaQueSeCierraConAtras(cerrar)` registra el handler de `UI.CERRAR_CAPA` —llama a `cerrar`, la misma función que la ✕ o el botón de la capa—, avisa al padre de que la capa está cerrada (`UI.CAPA_ABIERTA { abierta: false }`) y devuelve `avisar(abierta)`, que el frame llama desde las dos funciones que abren y cierran la capa; solo sale el cambio. Una capa por frame, creada con el bus del frame ya inicializado. Lo cargan `extrainfo-hijo1.html` (el menú de «más opciones»), `chat-hijo6.html` (el modal interno) y `mapa-completo.html` (la ficha de un monumento, solo con frame contenedor). | `capaQueSeCierraConAtras(cerrar)` |
+| `sin-zoom-de-pagina.js` | Que en la pantalla principal solo se acerque el mapa (§34.4). No exporta nada: en el documento que lo importa deja sin su acción por defecto el movimiento de dos dedos, los gestos de Safari (`gesturestart`, `gesturechange`) y el Ctrl+rueda, y pone `touch-action: manipulation` en su raíz. Lo importan el padre y sus hijos 1 a 5 |
 
 #### Módulos de aplicación
 
@@ -12682,7 +12685,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-44e66e53b4d9';
+const CACHE_VERSION = 'v-d6900cbb1a82';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -13433,6 +13436,21 @@ La función NO llama a `ejecutarRestauracionAventura` (no recarga la aventura, n
 
 - `_popstateActivo`: con el diálogo ya pedido por un «atrás», otro «atrás» no pide un segundo
 - `_dialogoVueltaActivo`: ídem para `visibilitychange`
+
+### 34.4 El zoom de la pantalla principal: solo el mapa
+
+En la pantalla principal —el mapa, los botones de los hijos, el logo y las barras— solo se acerca el mapa: un pellizco o un Ctrl+rueda sobre cualquier otra cosa no acerca la página entera. Cada documento de la pantalla principal importa `js/sin-zoom-de-pagina.js`: el padre (Script 1) y sus hijos 1 a 5. El módulo no exporta nada; en su documento deja sin su acción por defecto:
+
+- el movimiento táctil con dos dedos o más (`touchmove` con `touches.length > 1`, con una escucha no pasiva);
+- los gestos propios de Safari (`gesturestart`, `gesturechange`);
+- la rueda con Ctrl (`wheel` con `ctrlKey`, escucha no pasiva), que es también como llega el pellizco del panel táctil del ordenador;
+- el doble toque, con `touch-action: manipulation` en la raíz del documento.
+
+El mapa se sigue acercando con esos mismos gestos: MapLibre los lee en su lienzo y hace su propio zoom, y el mapa antiguo de la ventana de la imagen, también (`configurarZoomMapaVintage`, `js/mapa-vintage-zoom.js`). La franja blanca del logo (`#fondo-blanco`) es un iframe vacío con `pointer-events: none`: sus toques le llegan al padre.
+
+La selección, el asistente (hijo6), el mapa completo, el puzzle y el vídeo de introducción son páginas aparte y no lo importan: en ellas la página se puede acercar. El módulo está en el esqueleto del service worker (`APP_SHELL`): sin red, su importación no falla.
+
+Cubierto por `tests/e2e/226-solo-el-mapa-se-acerca.spec.js`, que mide el gesto sin su acción por defecto documento por documento (ZP-1) y la selección y el asistente con la suya (ZP-2). El efecto, la página sin acercarse, no lo produce un pellizco sintético en un navegador sin pantalla: se comprueba en el dispositivo.
 
 ---
 
@@ -14544,7 +14562,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `mostrarImagenOverlay` | clásico 10 (L1750) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2151) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1786) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L8632) | clásico 10 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L8633) | clásico 10 | función/objeto |
 | `avisoConImagen` | clásico 4 (L73) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L218) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L292) | módulo 1 | función/objeto |
@@ -14555,92 +14573,92 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `actualizarVisibilidadSelectorMapa` | clásico 9 (L1542) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
 | `cerrarChatSoporte` | clásico 9 (L1657) | módulo 1, módulo 2 | función/objeto |
 | `construirEstadoChat` | clásico 9 (L1660) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3903) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5158) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L4053) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5642) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3838) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3837) | módulo 2 | función/objeto |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3821) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3839) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3719) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4972) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4958) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4929) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6865) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L8234) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8460) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8360) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L4151) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3938) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8329) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8544) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8436) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8335) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8552) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8204) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7732) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5974) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5994) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6537) | clásico 4 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L3996) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L5094) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7518) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7517) | módulo 2 | función/objeto |
-| `claveDe` | módulo 1 (L2985) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L4069) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L3990) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L3991) | módulo 2 | función/objeto |
-| `escaparHTML` | módulo 1 (L3005) | clásico 10, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L4156) | clásico 9, módulo 2 | función/objeto |
-| `filaPorPunto` | módulo 1 (L2986) | módulo 2 | función/objeto |
-| `getEstadoSafe` | módulo 1 (L4264) | módulo 2 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3904) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5159) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L4054) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5643) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3839) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3838) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3822) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3840) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3720) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4973) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4959) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4930) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6866) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L8235) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L8461) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8361) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L4152) | módulo 2, módulo 5 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3939) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L8330) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L8545) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8437) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8336) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8553) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8205) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7733) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5975) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5995) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6538) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L3997) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L5095) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L7519) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7518) | módulo 2 | función/objeto |
+| `claveDe` | módulo 1 (L2986) | módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L4070) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L3991) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L3992) | módulo 2 | función/objeto |
+| `escaparHTML` | módulo 1 (L3006) | clásico 10, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L4157) | clásico 9, módulo 2 | función/objeto |
+| `filaPorPunto` | módulo 1 (L2987) | módulo 2 | función/objeto |
+| `getEstadoSafe` | módulo 1 (L4265) | módulo 2 | función/objeto |
 | `hideParentLoadingOverlay` | módulo 1 (L2931) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L5095) | clásico 7, clásico 9, módulo 2 | estado |
-| `idPuntoDe` | módulo 1 (L2984) | módulo 2 | función/objeto |
-| `limpiarDatosAventura` | módulo 1 (L3010) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L3989) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4795) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7935) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L8004) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7862) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7672) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7715) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4360) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5186) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5213) | módulo 2 | función/objeto |
-| `reproducirVideoConBuffer` | módulo 1 (L3023) | clásico 10 | función/objeto |
-| `retryUntilAvailable` | módulo 1 (L2962) | módulo 2 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L6247) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L6175) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L6105) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6324) | módulo 2 | función/objeto |
-| `showGpsSignalOverlay` | módulo 1 (L6541) | módulo 2 | función/objeto |
+| `idiomaSeleccionado` | módulo 1 (L5096) | clásico 7, clásico 9, módulo 2 | estado |
+| `idPuntoDe` | módulo 1 (L2985) | módulo 2 | función/objeto |
+| `limpiarDatosAventura` | módulo 1 (L3011) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L3990) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4796) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7936) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L8005) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7863) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7673) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7716) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4361) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L5187) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L5214) | módulo 2 | función/objeto |
+| `reproducirVideoConBuffer` | módulo 1 (L3024) | clásico 10 | función/objeto |
+| `retryUntilAvailable` | módulo 1 (L2963) | módulo 2 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L6248) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L6176) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L6106) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L6325) | módulo 2 | función/objeto |
+| `showGpsSignalOverlay` | módulo 1 (L6542) | módulo 2 | función/objeto |
 | `showParentLoadingOverlay` | módulo 1 (L2919) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L3988) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L4130) | clásico 10, módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L3989) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L4131) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2947) | módulo 2 | función/objeto |
-| `volverAPedir` | módulo 1 (L3006) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12951) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9469) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12000) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10636) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12933) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12076) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11093) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11739) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12181) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9408) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10511) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10655) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10582) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10544) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8717) | módulo 1 | función/objeto |
-| `AVENTURA_PARADAS` | módulo 2 (L8839) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8861) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11952) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9279) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12967) | módulo 2 | función/objeto |
+| `volverAPedir` | módulo 1 (L3007) | clásico 10 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12952) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9470) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12001) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10637) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12934) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12077) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11094) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11740) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12182) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9409) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10512) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10656) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10583) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10545) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8718) | módulo 1 | función/objeto |
+| `AVENTURA_PARADAS` | módulo 2 (L8840) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8862) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11953) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9280) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12968) | módulo 2 | función/objeto |
 
 </details>
 

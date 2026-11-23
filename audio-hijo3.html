@@ -395,6 +395,7 @@
     import './js/utils.js';
     import { ocultarInterfazHastaConfirmar, errorDeUnFichero, volverAPedir } from './js/utils.js';
     import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
+    import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
     import logger from './js/logger.js';
     // Publica el logger en el globalThis de ESTE iframe. Cada iframe tiene el suyo, y el
     // `globalThis.logger = ...` de codigo-padre.html solo alcanza al del padre: sin esta
