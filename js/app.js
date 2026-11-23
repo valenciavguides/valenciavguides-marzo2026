@@ -275,7 +275,6 @@ async function _notificarErrorCambioModo(mensaje, errorMsg, error, modo, logPref
  * @param {Object} mensaje - El mensaje de cambio de modo
  * @param {string} mensaje.origen - Origen del mensaje
  * @param {Object} estado - Estado global de la aplicación
- * @param {string} mensaje.mensajeId - ID único del mensaje
  * @param {Object} mensaje.datos - Datos del cambio de modo
  * @param {string} mensaje.datos.modo - Nuevo modo a establecer
  * @param {Object} [mensaje.datos.opciones] - Opciones adicionales para el cambio de modo
@@ -285,12 +284,11 @@ async function _notificarErrorCambioModo(mensaje, errorMsg, error, modo, logPref
 export async function manejarCambioModo(estado, mensaje) {
     const logPrefix = `[SISTEMA.CAMBIO_MODO][${mensaje?.origen || 'desconocido'}]`;
     const timestamp = Date.now();
-    const mensajeId = mensaje?.mensajeId || generarIdUnico();
 
     // 1. Validación inicial del mensaje
     if (!mensaje?.datos) {
         const errorMsg = 'Mensaje de cambio de modo inválido: datos faltantes';
-        logger.error(`${logPrefix} ${errorMsg}`, { mensajeId });
+        logger.error(`${logPrefix} ${errorMsg}`);
         return { exito: false, error: errorMsg };
     }
 
@@ -302,7 +300,7 @@ export async function manejarCambioModo(estado, mensaje) {
         // 2. Validar el modo pedido
         if (!modoPedido) {
             const errorMsg = `Modo inválido: '${modo}'. Válidos: ${MODOS.CASA}, ${MODOS.AVENTURA}`;
-            logger.warn(`${logPrefix} ${errorMsg}`, { modo, mensajeId });
+            logger.warn(`${logPrefix} ${errorMsg}`, { modo });
             return { exito: false, error: errorMsg };
         }
 
@@ -319,13 +317,13 @@ export async function manejarCambioModo(estado, mensaje) {
             // (actualizarInterfazModo es la única fuente de verdad de la UI de los hijos) y
             // se omiten solo los efectos que sí sería incorrecto repetir: limpieza de
             // recursos, pre-warm y el registro de un cambio de modo que no ha ocurrido.
-            logger.info(`${logPrefix} Modo ya establecido a '${modoPedido}' — resincronizando hijos sin repetir efectos`, { mensajeId });
+            logger.info(`${logPrefix} Modo ya establecido a '${modoPedido}' — resincronizando hijos sin repetir efectos`);
             let resincronizado = false;
             try {
                 await withTimeout(actualizarInterfazModo(estado, modoPedido), 15000, 'actualizarInterfazModo(resync)');
                 resincronizado = true;
             } catch (errResync) { // NOSONAR
-                logger.warn(`${logPrefix} Resincronización de hijos falló: ${errResync?.message}`, { mensajeId });
+                logger.warn(`${logPrefix} Resincronización de hijos falló: ${errResync?.message}`);
             }
             return { exito: true, cambiado: false, resincronizado, modoActual };
         }

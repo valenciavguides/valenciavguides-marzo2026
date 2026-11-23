@@ -4929,7 +4929,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-d6900cbb1a82'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-74dcf8ddffa5'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5921,7 +5921,7 @@ no hay acuse.
 | hijo3 | `CAMBIO_MODO_FALLIDO` y `AUDIO_CONTROL_FALLIDO` (un control de audio; con `comando`) | padre |
 | hijo4 | `CAMBIO_MODO_FALLIDO` | padre |
 | hijo5 | `CLICK_PARADA_FALLIDO` (con `idPunto`), `CLICK_MODO_FALLIDO`, `LISTA_PARADAS_FALLIDA` (con `stack`), `ARRANQUE_FALLIDO` (con `critico: true`), `CAMBIO_MODO_INVALIDO` (un `CAMBIO_MODO` sin datos) y `CAMBIO_MODO_FALLIDO` | padre |
-| padre | `RETO_COMPLETADO_FALLIDO` (con `retoId`), `GPS_SOLO_EN_AVENTURA` y `GPS_ACTIVAR_FALLIDO` (con `mensajeOriginalId`), `ERROR_CAMBIO_MODO` (`js/app.js`) y, desde el mapa (`js/funciones-mapa.js`), `ERROR_CAMBIO_PARADA` y `ERROR_CAMBIO_MODO_MAPA` (con `mensajeOriginalId`) | el frame que pidió lo que falló |
+| padre | `RETO_COMPLETADO_FALLIDO` (con `retoId`), `GPS_SOLO_EN_AVENTURA` y `GPS_ACTIVAR_FALLIDO` (con `mensajeOriginalId`), `ERROR_CAMBIO_MODO` (`js/app.js`) y, desde el mapa (`js/funciones-mapa.js`), `ERROR_CAMBIO_PARADA` y `ERROR_CAMBIO_MODO_MAPA` | el frame que pidió lo que falló |
 | `js/utils.js`, en los diez frames que van dentro de un iframe (los carga todos `js/mensajeria.js`, que lo importa) | `ERROR_NO_CONTROLADO`: un error no capturado o una promesa rechazada sin capturar — captura automática, ver abajo | padre |
 
 La selección e hijo1 a hijo5 avisan además `MODO_INVALIDO` cuando les llega un `CAMBIO_MODO` con un modo que no es CASA ni AVENTURA (§10.11).
@@ -9281,7 +9281,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-d6900cbb1a82';
+const CACHE_VERSION = 'v-74dcf8ddffa5';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12685,7 +12685,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-d6900cbb1a82';
+const CACHE_VERSION = 'v-74dcf8ddffa5';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

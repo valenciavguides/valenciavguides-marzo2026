@@ -16,7 +16,7 @@ import {
 import { CONFIG } from './config.js';
 import { TIPOS_MENSAJE, MODOS, TIPOS_NAVEGABLES, esModoValido } from './constants.js';
 import { validarCoordenadas } from './validacion.js';
-import { generarIdUnico, ajustarTimeoutPorConexion, calcularDistancia, puntoMasCercanoEnLinea, sleep, pedirPosicionPuntual, consultarPermisoGeolocalizacion } from './utils.js';
+import { ajustarTimeoutPorConexion, calcularDistancia, puntoMasCercanoEnLinea, sleep, pedirPosicionPuntual, consultarPermisoGeolocalizacion } from './utils.js';
 import logger from './logger.js';
 
 /**
@@ -1708,12 +1708,11 @@ function _procesarSiguienteEnCola() {
  */
 async function manejarCambiarParada(mensaje) {
     const logPrefix = `[NAVEGACION.CAMBIAR_PARADA][${mensaje?.origen || 'desconocido'}]`;
-    const mensajeId = mensaje?.mensajeId || generarIdUnico();
 
     try {
         const { idPunto } = mensaje.datos || {};
 
-        logger.info(`${logPrefix} Procesando cambio de parada`, { mensajeId, datos: mensaje.datos });
+        logger.info(`${logPrefix} Procesando cambio de parada`, { datos: mensaje.datos });
 
         if (!idPunto) {
             throw new Error('Número de punto (idPunto) no especificado');
@@ -1808,8 +1807,7 @@ async function manejarCambiarParada(mensaje) {
                 tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
                 datos: {
                     codigo: 'ERROR_CAMBIO_PARADA',
-                    mensaje: error.message,
-                    mensajeOriginalId: mensajeId
+                    mensaje: error.message
                 }
             });
         }
@@ -2220,10 +2218,9 @@ export async function manejarGPSActivar(mensaje) {
  */
 async function manejarCambioModoMapa(mensaje) {
     const logPrefix = `[SISTEMA.CAMBIO_MODO][${mensaje?.origen || 'desconocido'}]`;
-    const mensajeId = mensaje?.mensajeId || generarIdUnico();
 
     try {
-        logger.info(`${logPrefix} Procesando cambio de modo`, { mensajeId, datos: mensaje.datos });
+        logger.info(`${logPrefix} Procesando cambio de modo`, { datos: mensaje.datos });
 
         if (!mensaje?.datos?.modo) {
             throw new Error('Modo no especificado en el mensaje');
@@ -2280,8 +2277,7 @@ async function manejarCambioModoMapa(mensaje) {
             exito: true,
             modo: modo,
             modoAnterior: modoAnterior,
-            limpiado: limpiado,
-            mensajeId: mensajeId
+            limpiado: limpiado
         };
 
     } catch (error) {
@@ -2296,8 +2292,7 @@ async function manejarCambioModoMapa(mensaje) {
                     destino: mensaje.origen,
                     datos: {
                         codigo: 'ERROR_CAMBIO_MODO_MAPA',
-                        mensaje: error.message,
-                        mensajeOriginalId: mensajeId
+                        mensaje: error.message
                     }
                 });
             } catch (sendError) {
