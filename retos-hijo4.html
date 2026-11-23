@@ -430,7 +430,7 @@
     import * as bus from './js/mensajeria.js';
     // Importado por su efecto —al cargarse instala la captura de `error` y `unhandledrejection`
     // de este frame; el bus ya lo arrastra, pero de ahí no se deduce leyendo este fichero— y por vibrar, la de toda la app.
-    import { vibrar, ocultarInterfazHastaConfirmar } from './js/utils.js';
+    import { vibrar, ocultarInterfazHastaConfirmar, textoDeUnAviso } from './js/utils.js';
     import { PLACEHOLDER_RESPUESTA_TEXTO, MSG_RETO_NO_DISPONIBLE } from './js/traducciones-ui.js';
 
     // Ocultar la interfaz AQUI, antes del primer `await` de este modulo, y no mas abajo.
@@ -1445,8 +1445,7 @@
             registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.NACK, async (mensaje) => {
                 const logPrefix = `[hijo4][SISTEMA.NACK][${mensaje?.origen || 'desconocido'}]`;
                 try {
-                    const { codigo, mensaje: texto } = mensaje.datos || {};
-                    logger.warn(`${logPrefix} Petición rechazada, ${codigo || 'sin código'}: ${texto || '(sin mensaje)'}`);
+                    logger.warn(`${logPrefix} Petición rechazada, ${textoDeUnAviso(mensaje.datos)}`);
                 } catch (err) {
                     logger.error(`${logPrefix} Error procesando NACK:`, err);
                 }
@@ -1455,8 +1454,7 @@
             registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.ERROR, async (mensaje) => {
                 const logPrefix = `[hijo4][SISTEMA.ERROR][${mensaje?.origen || 'desconocido'}]`;
                 try {
-                    const { codigo, mensaje: texto } = mensaje.datos || {};
-                    logger.error(`${logPrefix} ${codigo || 'sin código'}: ${texto || '(sin mensaje)'}`);
+                    logger.error(`${logPrefix} ${textoDeUnAviso(mensaje.datos)}`);
                 } catch (err) {
                     logger.error(`${logPrefix} Error procesando SISTEMA.ERROR:`, err);
                 }

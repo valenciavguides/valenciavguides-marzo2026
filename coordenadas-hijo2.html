@@ -268,7 +268,7 @@
 
 // ==================== INICIALIZACIÓN DE MENSAJERÍA ====================
 
-import { ajustarTimeoutPorConexion, ocultarInterfazHastaConfirmar } from './js/utils.js';
+import { ajustarTimeoutPorConexion, ocultarInterfazHastaConfirmar, textoDeUnAviso } from './js/utils.js';
 
 // ==================== MENSAJERÍA ====================
 // Este frame habla por el mismo bus que el padre y que todos los demás: un solo camino, con
@@ -1393,8 +1393,7 @@ try {
     registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.ERROR, async (mensaje) => {
         const logPrefix = `[hijo2][SISTEMA.ERROR][${mensaje?.origen || 'desconocido'}]`;
         try {
-            const { codigo, mensaje: texto } = mensaje.datos || {};
-            logger.error(`${logPrefix} ${codigo || 'sin código'}: ${texto || '(sin mensaje)'}`);
+            logger.error(`${logPrefix} ${textoDeUnAviso(mensaje.datos)}`);
         } catch (err) {
             logger.error(`${logPrefix} Error procesando SISTEMA.ERROR:`, err);
         }

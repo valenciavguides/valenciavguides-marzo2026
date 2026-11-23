@@ -226,7 +226,7 @@
         }
     </style>
     <script type="module">
-    import { escaparHTML, ocultarInterfazHastaConfirmar } from './js/utils.js';
+    import { escaparHTML, ocultarInterfazHastaConfirmar, textoDeUnAviso } from './js/utils.js';
     import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
     import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
     import logger from './js/logger.js';
@@ -677,8 +677,7 @@
         registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.ERROR, async (mensaje) => {
             const logPrefix = `[hijo5][SISTEMA.ERROR][${mensaje?.origen || 'desconocido'}]`;
             try {
-                const { codigo, mensaje: texto } = mensaje.datos || {};
-                logger.error(`${logPrefix} ${codigo || 'sin código'}: ${texto || '(sin mensaje)'}`);
+                logger.error(`${logPrefix} ${textoDeUnAviso(mensaje.datos)}`);
             } catch (err) {
                 logger.error(`${logPrefix} Error procesando SISTEMA.ERROR:`, err);
             }

@@ -855,6 +855,23 @@ function _reportarErrorNoControlado(clase, texto, fichero, linea) {
 }
 
 /**
+ * El texto de un aviso para la consola, el de error (SISTEMA.ERROR) y el de rechazo (SISTEMA.NACK), el mismo en todos los
+ * frames que los reciben (el padre, hijo2, hijo3, hijo4 e hijo5): `codigo: mensaje` y, detrás, el resto de sus datos, los
+ * detalles de cada caso (el reto, la dirección del enlace, el controlador que falló, la pila…). Nadie los usa para decidir
+ * nada; escritos aquí sirven para investigar el fallo, sin código aparte que los lea.
+ * @param {Object} datos - los datos del aviso
+ * @returns {string}
+ */
+export function textoDeUnAviso(datos) {
+    const { codigo, mensaje, ...detalles } = datos || {};
+    let resto = '';
+    if (Object.keys(detalles).length) {
+        try { resto = ` ${JSON.stringify(detalles)}`; } catch { resto = ' (detalles que no se pueden escribir)'; }
+    }
+    return `${codigo || 'sin código'}: ${mensaje || '(sin mensaje)'}${resto}`;
+}
+
+/**
  * Instala la captura. Solo dentro de un iframe: en el padre, un `enviarMensaje` con
  * destino a sí mismo no encuentra su id en `iframesRegistrados` y se descarta en
  * silencio — y sus errores ya están en su propia consola.

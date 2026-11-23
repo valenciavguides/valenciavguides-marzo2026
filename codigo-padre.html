@@ -8664,7 +8664,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // ============================================================
         // Importación de módulos
         const { TIPOS_MENSAJE: TIPOS_MENSAJE_S2, MODOS: MODOS_S2, TIPOS_NAVEGABLES: TIPOS_NAVEGABLES_S2 } = await import('./js/constants.js');
-        const { ajustarTimeoutPorConexion: ajustarTimeoutPorConexion_S2, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, pedirCodigoDev } = await import('./js/utils.js');
+        const { ajustarTimeoutPorConexion: ajustarTimeoutPorConexion_S2, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, pedirCodigoDev, textoDeUnAviso } = await import('./js/utils.js');
         const { DATOS_PADRE } = await importarConReintentos('./js/aventuras-ID-padre.js');
 
         const loggerScript2 = (await import('./js/logger.js')).default;
@@ -11348,8 +11348,8 @@ await _comprobarReanudacionAventura(logPrefix);
         async function _hdl_SISTEMA_ERROR(mensaje) {
             const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[SISTEMA.ERROR][${mensaje?.origen || 'desconocido'}]`;
             try {
-                const { codigo, mensaje: mensajeError, comando } = mensaje?.datos || {};
-                (globalThis.logger || console).warn(`${logPrefix} ${codigo || 'sin código'}: ${mensajeError || '(sin mensaje)'}${comando ? ` (comando: ${comando})` : ''}`);
+                const { codigo } = mensaje?.datos || {};
+                (globalThis.logger || console).warn(`${logPrefix} ${textoDeUnAviso(mensaje?.datos)}`);
 
                 if (codigo === 'AUDIO_CONTROL_FALLIDO') {
                     // No basta con avisar — sin esto, un fallo persistente (no solo el intento

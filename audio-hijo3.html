@@ -393,7 +393,7 @@
     // Importado por su efecto: al cargarse instala la captura de `error` y `unhandledrejection`
     // de este frame. El bus ya lo arrastra, pero de ahí no se deduce leyendo este fichero.
     import './js/utils.js';
-    import { ocultarInterfazHastaConfirmar, errorDeUnFichero, volverAPedir } from './js/utils.js';
+    import { ocultarInterfazHastaConfirmar, errorDeUnFichero, volverAPedir, textoDeUnAviso } from './js/utils.js';
     import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
     import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
     import logger from './js/logger.js';
@@ -1200,8 +1200,7 @@
         registrarControladorSeguro(TIPOS_MENSAJE.SISTEMA.NACK, async (mensaje) => {
             const logPrefix = `[hijo3][SISTEMA.NACK][${mensaje?.origen || 'desconocido'}]`;
             try {
-                const { codigo, mensaje: texto } = mensaje.datos || {};
-                logger.warn(`${logPrefix} Petición rechazada, ${codigo || 'sin código'}: ${texto || '(sin mensaje)'}`);
+                logger.warn(`${logPrefix} Petición rechazada, ${textoDeUnAviso(mensaje.datos)}`);
             } catch (err) {
                 logger.error(`${logPrefix} Error procesando NACK:`, err);
             }
