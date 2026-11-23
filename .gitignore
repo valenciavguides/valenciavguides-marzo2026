@@ -70,6 +70,9 @@ docs/plan-produccion-infraestructura.md
 # Textos de pago para los audios de Azure (un Word por idioma) — solo local, NUNCA a GitHub (el repositorio es público)
 docs/textos-azure/
 
+# Los Word de los nombres en pantalla (uno por idioma, en su carpeta) para revisarlos — solo local, como los de textos-azure
+docs/nombres-en-pantalla/
+
 # Imágenes de contenido por idioma (01 a 07) — AHORA SÍ van a git, decisión del 2026-09-14.
 # GitHub Pages es el único sitio donde se puede ver cómo se comporta esto como PWA de verdad:
 # HTTPS real, Service Worker real y tipos MIME reales. El servidor local da una imagen falsa
