@@ -19,6 +19,7 @@
  *   CO-4  Un idioma sin tabla (la del francés, quitada en la página): el español, y se dice una vez; un punto que no existe:
  *         null, y se dice.
  *   CO-5  Una referencia del mapa: su nombre tal cual; una sin nombre, vacío y sin aviso.
+ *   CO-6  Cada idioma de la app tiene su tabla, con todos los puntos del español en cada aventura.
  *   BN-1  El banner de hijo3 enseña el rótulo del elemento al activarse, una parada y un tramo, con su 🧭.
  *   BN-2  Recargado hijo3, el banner vuelve con el rótulo del elemento.
  *   IM-1  La ventana de la imagen lleva el rótulo del elemento en el encabezado de su texto y su nombre en el alt de la foto.
@@ -107,6 +108,24 @@ test.describe('CO — El compositor de los nombres en pantalla', () => {
     expect(v.dichos, 'y no es un fallo').toEqual([]);
     expect((await componer(page, 'nombreDelPunto', ['Aventura1', 'es', TRAMO.id])).r, 'un tramo, «inicio → fin»')
       .toBe('Torres de Serranos → Plaza de la Crida (Puente de Serranos)');
+  });
+
+  test('CO-6. Cada idioma de la app tiene su tabla, con todos los puntos del español en cada aventura', async ({ page }) => {
+    const r = await page.evaluate(async () => {
+      const { NOMBRES } = await import('/js/traducciones-nombres.js');
+      // Los idiomas de la app: los que tienen carpeta en LANG_ARCHIVO_PARRAFOS (js/data-loader.js).
+      const idiomas = Object.keys((await import('/js/data-loader.js')).LANG_ARCHIVO_PARRAFOS);
+      const faltan = [];
+      for (const i of idiomas) {
+        if (!NOMBRES[i]) { faltan.push(`${i}: sin tabla`); continue; }
+        for (const [av, puntos] of Object.entries(NOMBRES.es)) {
+          for (const id of Object.keys(puntos)) if (NOMBRES[i][av]?.[id] === undefined) faltan.push(`${i} ${av} ${id}`);
+        }
+      }
+      return { idiomas: idiomas.length, faltan };
+    });
+    expect(r.idiomas, 'precondición: los doce idiomas de la app').toBe(12);
+    expect(r.faltan, 'cada idioma, con todos los puntos').toEqual([]);
   });
 });
 
