@@ -3729,11 +3729,7 @@
         // Esto es crítico para que mensajeria.js pueda conectarse
         // =====================================================
         (globalThis.logger || console).info('[PADRE][FASE1] 📦 Cargando state-manager...');
-        const {
-            inicializarStateManager: inicializarStateManager_S1,
-            setEstadoPadre: setEstadoPadre_S1,
-            createEstadoPadreProxy: createEstadoPadreProxy_S1
-        } = await import('./js/state-manager.js');
+        const { inicializarStateManager: inicializarStateManager_S1 } = await import('./js/state-manager.js');
 
         // Inicializar state-manager y exponer globalmente ANTES de mensajeria
         await inicializarStateManager_S1();
@@ -4118,6 +4114,8 @@
         // ESTADO GLOBAL DE LA APLICACIÓN (compartido con Script 2)
         // ============================================================
         globalThis.estadoPadre = {
+            // La lista de los hijos que han hecho el apretón de manos (HIJO_LISTO) desde su última carga: la única. La cambia el
+            // state-manager (marcarHijoListo, olvidarHijoListo: el cargador y el supervisor del bus) y la leen el padre y el bus.
             hijosInicializados: new Set(),
             // Arranca SIN modo decidido (null), no en CASA. Arrancar en CASA hacía que la
             // primerísima transición real de la sesión pudiera coincidir con el modo ya
@@ -4188,18 +4186,6 @@
             // que el usuario pulse el botón GPS verde para avanzar al siguiente elemento.
             paradaListaParaAvanzar: false
         };
-
-        // Sincronizar estadoPadre con state-manager (ya inicializado en Script 1)
-        (async () => {
-            try {
-                // Usar las funciones ya importadas para sincronizar el estadoPadre
-                await setEstadoPadre_S1(globalThis.estadoPadre);
-                createEstadoPadreProxy_S1();
-                (globalThis.logger || console).info('Estado padre sincronizado con state-manager para prevenir race conditions');
-            } catch (error) {
-                (globalThis.logger || console).error('Error sincronizando estadoPadre con state-manager:', error);
-            }
-        })();
 
         // El Script 1 lee el estado del padre por este nombre local, como el Script 2 por su `const estado`. `var`, y no
         // `const`, para no cambiar desde cuándo existe el nombre (una lectura anterior a esta línea da undefined, no un error).
@@ -6577,8 +6563,7 @@
             (globalThis.logger || console).info(`Padre recibió HIJO_LISTO de ${mensaje?.origen}`);
             try {
                 const hijoId = mensaje.origen;
-                estado.hijosInicializados.add(hijoId);
-                // Marcar hijo como listo en sistema de eventos
+                // A la lista de hijos listos (la del estado del padre); quien lo espera sigue (crearPromiseHijoListo).
                 await globalThis.__stateManager.marcarHijoListo(hijoId);
                 const { version = '1.0.0', capacidades = [], tiempoInicializacion = 0 } = mensaje.datos || {};
                 (globalThis.logger || console).info(`${logPrefix} Hijo listo: ${hijoId}`, { version, capacidades: capacidades.length, tiempoInicializacion });
@@ -7119,12 +7104,12 @@
         // sesión y la ruta fallback de SELECCION.AVENTURA_ACTIVADA.
         // ============================================================
 
-        // Un iframe que empieza a cargar no está listo, ni para el padre ni para el state-manager. Si alguno de los dos conservara la
-        // constancia de la carga anterior, `crearPromiseHijoListo` resolvería al instante en vez de esperar al HIJO_LISTO nuevo, y el
-        // supervisor del bus le exigiría latidos a un iframe que aún está arrancando en vez de darle la gracia de arranque.
+        // Un iframe que empieza a cargar no está listo: sale de la lista de hijos listos, como cuando lo recarga el supervisor del bus.
+        // Si la lista conservara la constancia de la carga anterior, `crearPromiseHijoListo` resolvería al instante en vez de esperar
+        // al HIJO_LISTO nuevo, y el supervisor le exigiría latidos a un iframe que aún está arrancando en vez de darle la gracia de
+        // arranque.
         // (Por `globalThis.estadoPadre` y no por `estado`: este cargador corre en el arranque, antes de que el Script 1 llegue a su `var estado`.)
         function _olvidarHijoListo(iframeId) {
-            globalThis.estadoPadre.hijosInicializados.delete(iframeId);
             globalThis.__stateManager.olvidarHijoListo(iframeId);
             globalThis.estadoPadre.todosHijosListos = false;
         }
@@ -7243,7 +7228,6 @@
             }
 
             // Asegurar propiedades mínimas sin destruir el objeto existente
-            if (!globalThis.estadoPadre.hijosInicializados) globalThis.estadoPadre.hijosInicializados = new Set();
             if (!globalThis.estadoPadre.hijosPreparados) globalThis.estadoPadre.hijosPreparados = new Set();
 
             (globalThis.logger || console).success(`${logPrefix} ✅ Mensajería validada correctamente`);

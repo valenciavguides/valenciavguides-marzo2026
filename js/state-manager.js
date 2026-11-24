@@ -21,7 +21,6 @@ class SimpleMutex {
 // crearPromiseHijoListo).
 const mutexes = {
   script2Listo: new SimpleMutex(),
-  estadoPadre: new SimpleMutex(),
   controladores: new SimpleMutex(),
   heartbeat: new SimpleMutex(),
 };
@@ -29,31 +28,6 @@ const mutexes = {
 // Centralized state
 const state = {
   script2Listo: false,
-  estadoPadre: {
-    hijosInicializados: new Set(),
-    // null = todavía sin decidir. Ver el comentario extenso junto a la misma
-    // inicialización en codigo-padre.html (globalThis.estadoPadre): arrancar en 'casa'
-    // hacía que la primera transición real pudiera confundirse con "ya estamos ahí".
-    modo: { actual: null },
-    paradas: [],
-    todosHijosListos: false,
-    gps: {
-      activo: false,
-      watchId: null,
-      posicionUsuario: null,
-      permisos: null,
-      precision: null,
-      error: null,
-      ultimaUbicacion: null
-    },
-    sistema: {
-      cambiandoModo: false
-    },
-    retoActivo: false,
-    audioActivo: false,
-    elementoActual: null,
-    hijosQueRecibieronPadreListo: new Set()
-  },
   controladores: new Map(),
   heartbeat: {
     activo: false,
@@ -112,12 +86,20 @@ export async function updateHeartbeat(updates) {
 }
 
 // Sistema de eventos para HIJO_LISTO
+//
+// La lista de los hijos que han hecho el apretón de manos (HIJO_LISTO) desde su última carga es una sola: la del estado del
+// padre, `globalThis.estadoPadre.hijosInicializados`. Este módulo la cambia —marcarHijoListo al llegar el HIJO_LISTO,
+// olvidarHijoListo al cargar o recargar el iframe— y la consulta para el bus (hijoEstaListo, crearPromiseHijoListo); los demás
+// lectores del padre la leen ahí mismo. Así, cuando el supervisor del bus recarga a un hijo, deja de estar listo para todos a la
+// vez: el padre no le manda nada mientras vuelve, y lo que le toca se lo devuelve el padre con su HIJO_LISTO nuevo.
+const _hijosListos = () => globalThis.estadoPadre.hijosInicializados;
+
 // Sin mutex: el browser es single-threaded; Map/Set ops son atómicas en este contexto.
 // La espera NO tiene plazo: dura lo que tarde el hijo en completar el apretón de manos. Si no llega, lo recupera el supervisor del
 // bus (js/mensajeria.js recarga su iframe), y un plazo aquí solo dejaría sin su hijo a quien espera mientras el supervisor aún lo
 // está recuperando. Quien necesite acotar la espera la acota por fuera, con Promise.race (esperarHijosListos).
 export function crearPromiseHijoListo(hijoId) {
-  if (state.estadoPadre.hijosInicializados && state.estadoPadre.hijosInicializados.has(hijoId)) {
+  if (_hijosListos().has(hijoId)) {
     return Promise.resolve();
   }
   if (state.hijosListosPromises.has(hijoId)) {
@@ -132,10 +114,7 @@ export function crearPromiseHijoListo(hijoId) {
 }
 
 export function marcarHijoListo(hijoId) {
-  if (!state.estadoPadre.hijosInicializados) {
-    state.estadoPadre.hijosInicializados = new Set();
-  }
-  state.estadoPadre.hijosInicializados.add(hijoId);
+  _hijosListos().add(hijoId);
   const entry = state.hijosListosPromises.get(hijoId);
   if (entry) {
     state.hijosListosPromises.delete(hijoId);
@@ -143,18 +122,18 @@ export function marcarHijoListo(hijoId) {
   }
 }
 
-// Inverso de marcarHijoListo. Quien recarga un iframe vacía su constancia de que estaba listo: el padre su propio conjunto
-// (`_olvidarHijoListo`, en `cargarHijo`) y el supervisor del bus la de este (recargarIframe). Si este conjunto conserva el id,
-// crearPromiseHijoListo resuelve al instante y la espera de un HIJO_LISTO nuevo no espera, y el supervisor seguiría dando
-// por hecho el apretón de manos de un iframe que acaba de empezar a cargar.
+// Inverso de marcarHijoListo: quien carga o recarga un iframe (el cargador del padre, `cargarHijo`, y el supervisor del bus,
+// `recargarIframe`) olvida que estaba listo. Si la lista conservara el id, crearPromiseHijoListo resolvería al instante y la
+// espera de un HIJO_LISTO nuevo no esperaría, el supervisor le exigiría latidos a un iframe que acaba de empezar a cargar y el
+// padre le mandaría lo suyo a un documento que se está yendo.
 export function olvidarHijoListo(hijoId) {
-  state.estadoPadre.hijosInicializados?.delete(hijoId);
+  _hijosListos().delete(hijoId);
 }
 
 // ¿Ha hecho este hijo el apretón de manos (HIJO_LISTO) desde que se cargó por última vez? Es la pregunta con que el
 // bus decide qué se le exige a cada iframe supervisado: latido si lo hizo, gracia de arranque si no.
 export function hijoEstaListo(hijoId) {
-  return state.estadoPadre.hijosInicializados?.has(hijoId) === true;
+  return _hijosListos().has(hijoId);
 }
 
 function _deepCopy(obj) {
@@ -168,15 +147,6 @@ function _deepCopy(obj) {
   }
   return copy;
 }
-
-export async function getEstadoPadre() {
-  return await mutexes.estadoPadre.runExclusive(() => _deepCopy(state.estadoPadre));
-}
-
-export async function setEstadoPadre(value) {
-  await mutexes.estadoPadre.runExclusive(() => { state.estadoPadre = _deepCopy(value); });
-}
-
 
 // ==================== CENTRALIZED CONTROLLER AND MESSAGE MANAGEMENT ====================
 
@@ -284,17 +254,6 @@ export function getMapaControladoresSync() {
   return mapa;
 }
 
-// Proxy for globalThis.estadoPadre to synchronize access
-export function createEstadoPadreProxy() {
-  if (globalThis.window === undefined || !globalThis.estadoPadre) {
-    (globalThis.logger || console).warn('globalThis.estadoPadre not available for proxy');
-    return;
-  }
-
-  setEstadoPadre(globalThis.estadoPadre).catch(err => (globalThis.logger || console).error('Error setting initial estadoPadre:', err));
-  (globalThis.logger || console).info('estadoPadre proxy setup completed (minimal intervention)');
-}
-
 // Initialize the state manager
 export async function inicializarStateManager() {
   (globalThis.logger || console).info('✅ [STATE-MANAGER] Inicializado correctamente');
@@ -313,8 +272,6 @@ export async function inicializarStateManager() {
       // Funciones de mensajes
 
       // Funciones de estado
-      getEstadoPadre,
-      setEstadoPadre,
       getScript2Listo,
       setScript2Listo,
       esperarRegistrosPendientes,
@@ -334,7 +291,6 @@ export async function inicializarStateManager() {
       // Utilidad
       getEstado: () => ({
         controladores: state.controladores.size,
-        estadoPadre: state.estadoPadre,
         flags: {
           script2Listo: state.script2Listo
         }
@@ -376,12 +332,9 @@ export async function diagnosticarStateManager() {
     flags: {
       script2Listo: state.script2Listo
     },
-    estadoPadre: {
-      modo: state.estadoPadre.modo,
-      hijosInicializados: Array.from(state.estadoPadre.hijosInicializados || []),
-      todosHijosListos: state.estadoPadre.todosHijosListos,
-      gps: (globalThis.window !== undefined && globalThis.estadoPadre?.gps) || state.estadoPadre.gps
-    }
+    // La lista de hijos listos que este módulo lleva (la del estado del padre). El resto del estado del padre se mira en él,
+    // `globalThis.estadoPadre`.
+    hijosListos: Array.from(_hijosListos())
   };
 
   (globalThis.logger || console).info('[STATE-MANAGER] Diagnóstico:', diagnostico);

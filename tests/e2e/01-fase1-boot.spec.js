@@ -61,8 +61,6 @@ test.describe('FASE 1 — Secuencia de arranque del padre', () => {
       return {
         hasRegistrarManejador: typeof sm.registrarManejador === 'function',
         hasGetManejadores: typeof sm.getManejadores === 'function',
-        hasSetEstadoPadre: typeof sm.setEstadoPadre === 'function',
-        hasGetEstadoPadre: typeof sm.getEstadoPadre === 'function',
       };
     });
     expect(api).not.toBeNull();

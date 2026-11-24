@@ -478,7 +478,7 @@ El latido es el **supervisor de los hijos** y está siempre encendido, en cualqu
 
 1. `recargas` (las recargas seguidas del iframe) sube en 1.
 2. `logger.error` lo dice en consola, con quién y por qué: `[mensajeria] <id>: <motivo>. Se recarga su iframe (recarga seguida n.º N).`, con motivo `dejó de contestar al latido (3 seguidos sin respuesta)`, `contesta al latido pero no está entero (<lo que falta>), 3 latidos seguidos` o `no completó el apretón de manos (HIJO_LISTO) en N s desde que empezó a cargar`. La recarga de un hijo no enseña ningún aviso al usuario: el aviso de lo que no llega (§31.1) sale con lo que el usuario ha pedido y no llega.
-3. `olvidarHijoListo(id)` en el state-manager: el iframe deja de estar listo y su apretón empieza de nuevo bajo la regla 2. `cargaDesde` pasa a ser el instante de la recarga y `latidosSinRespuesta` vuelve a 0.
+3. `olvidarHijoListo(id)` del state-manager: el iframe sale de la lista de hijos listos, la única (§5, «Espera de HIJO_LISTO»), así que deja de estar listo para el padre y para el bus a la vez, y su apretón empieza de nuevo bajo la regla 2. `cargaDesde` pasa a ser el instante de la recarga y `latidosSinRespuesta` vuelve a 0.
 4. `globalThis._vv_beforeHijoReload(id)`: el padre toma la foto del estado (§2.7a, §26.14). Si falla, la recarga sigue igualmente.
 5. `elemento.src = elemento.src` fuerza la recarga.
 
@@ -1617,9 +1617,9 @@ Un iframe es una "ventana dentro de otra ventana" en una página web. La aplicac
 
 ### Espera de HIJO_LISTO: sistema de eventos centralizado
 
-El padre nunca usa polling para esperar que un hijo esté listo. Usa **Promises** resueltas por eventos: `crearPromiseHijoListo(hijoId)` crea la Promise; `marcarHijoListo(hijoId)` la resuelve al recibir `HIJO_LISTO` y `olvidarHijoListo(hijoId)` quita al hijo del conjunto de listos cuando el padre lo recarga, para que la siguiente `crearPromiseHijoListo` espere el `HIJO_LISTO` nuevo en vez de resolver al instante. Las tres funciones viven en `js/state-manager.js`. La espera **no tiene plazo**: dura lo que tarde el hijo en completar el apretón de manos, porque si no llega lo recupera el supervisor del bus (§2.7) y un plazo solo dejaría sin su hijo a quien espera mientras el supervisor aún lo recupera. Quien necesite acotarla la acota por fuera con `Promise.race` (`esperarHijosListos(timeout)`, de `js/mensajeria.js`).
+El padre nunca usa polling para esperar que un hijo esté listo. **Una sola lista** dice qué hijos han completado el apretón de manos desde su última carga: `estadoPadre.hijosInicializados`, en el estado del padre. La cambian y la consultan cuatro funciones de `js/state-manager.js`: `marcarHijoListo(hijoId)` apunta al hijo al recibir su `HIJO_LISTO` y resuelve la Promise de quien lo espera; `olvidarHijoListo(hijoId)` lo quita cuando se carga o se recarga su iframe —lo hacen el cargador del padre (`cargarHijo`) y el supervisor del bus (§2.7)—, para que la siguiente espera aguarde el `HIJO_LISTO` nuevo en vez de resolver al instante; `crearPromiseHijoListo(hijoId)` devuelve la Promise, ya resuelta si el hijo está en la lista; y `hijoEstaListo(hijoId)` dice si está. Los sitios del padre que deciden si a un hijo se le manda algo leen esa misma lista, así que un hijo que se recarga deja de estar listo para el padre y para el bus a la vez: el padre no le manda nada mientras vuelve, y lo que le toca se lo devuelve al recibir su `HIJO_LISTO` nuevo (§2.7a). La espera **no tiene plazo**: dura lo que tarde el hijo en completar el apretón de manos, porque si no llega lo recupera el supervisor del bus (§2.7) y un plazo solo dejaría sin su hijo a quien espera mientras el supervisor aún lo recupera. Quien necesite acotarla la acota por fuera con `Promise.race` (`esperarHijosListos(timeout)`, de `js/mensajeria.js`).
 
-> **Invariante crítico — el cargador olvida al hijo antes de asignar `src`:** `cargarHijo` llama a `_olvidarHijoListo(id)` (borra al hijo de `estado.hijosInicializados` y del conjunto del state-manager, y pone `estado.todosHijosListos` a `false`) **antes** de asignarle el `src`. Si lo hiciera después, existiría una ventana en la que el hijo recargado envía `HIJO_LISTO`, entra en `hijosInicializados` y lo borra el olvido: la espera de `cargarHijo` se quedaría pendiente de un segundo `HIJO_LISTO` que el hijo no vuelve a enviar y la activación de la aventura quedaría bloqueada. El orden es: olvidar → registrar en el bus → asignar `src` → esperar `HIJO_LISTO`.
+> **Invariante crítico — el cargador olvida al hijo antes de asignar `src`:** `cargarHijo` llama a `_olvidarHijoListo(id)` (lo quita de la lista de hijos listos con `olvidarHijoListo` y pone `estado.todosHijosListos` a `false`) **antes** de asignarle el `src`. Si lo hiciera después, existiría una ventana en la que el hijo recargado envía `HIJO_LISTO`, entra en `hijosInicializados` y lo borra el olvido: la espera de `cargarHijo` se quedaría pendiente de un segundo `HIJO_LISTO` que el hijo no vuelve a enviar y la activación de la aventura quedaría bloqueada. El orden es: olvidar → registrar en el bus → asignar `src` → esperar `HIJO_LISTO`.
 >
 > Para el detalle técnico completo de la implementación (código de `crearPromiseHijoListo`, `marcarHijoListo`, `olvidarHijoListo`) ver **§30.3** y **§30.5**.
 
@@ -2122,14 +2122,13 @@ Un hijo que no completa su apretón de manos durante la carga (no llega a enviar
 
 ### El state-manager (gestor de estado)
 
-El estado compartido del padre se guarda en un único lugar: `js/state-manager.js`. Solo lo carga el padre: los hijos y las demás páginas no lo importan, y registran sus handlers en un mapa local (`globalThis.__vv_manejadoresLocales`, que crea `obtenerMapaManejadores()` de `js/mensajeria.js` cuando no hay state-manager; ese camino no escribe ningún aviso, y solo el padre escribe «state-manager no disponible en init», a nivel `warn`, porque ahí que falte es una avería). Cada campo al que se llega desde fuera del módulo tiene su propio `SimpleMutex`, que serializa lecturas y escrituras concurrentes. `SimpleMutex` es una implementación nativa de Promise-chain (sin dependencias externas) definida al principio del archivo; es FIFO: `runExclusive(fn)` fija el nuevo candado de forma síncrona antes de su primer `await`, así que cada operación espera a todas las anteriores.
+El state-manager (`js/state-manager.js`) guarda lo que comparten los scripts del padre y su bus: el registro de handlers, el estado del reloj del supervisor, la bandera `script2Listo` y las esperas de `HIJO_LISTO`; y cambia y consulta la lista de hijos listos, que vive en el estado del padre (`globalThis.estadoPadre`, «Espera de HIJO_LISTO»). Solo lo carga el padre: los hijos y las demás páginas no lo importan, y registran sus handlers en un mapa local (`globalThis.__vv_manejadoresLocales`, que crea `obtenerMapaManejadores()` de `js/mensajeria.js` cuando no hay state-manager; ese camino no escribe ningún aviso, y solo el padre escribe «state-manager no disponible en init», a nivel `warn`, porque ahí que falte es una avería). Cada campo al que se llega desde fuera del módulo tiene su propio `SimpleMutex`, que serializa lecturas y escrituras concurrentes. `SimpleMutex` es una implementación nativa de Promise-chain (sin dependencias externas) definida al principio del archivo; es FIFO: `runExclusive(fn)` fija el nuevo candado de forma síncrona antes de su primer `await`, así que cada operación espera a todas las anteriores.
 
-**4 mutexes definidos**, uno por campo protegido — conteo verificable con `grep -c 'new SimpleMutex()' js/state-manager.js`. Un campo sin consumidores fuera de `state-manager.js` no lo necesita, y no lo lleva:
+**3 mutexes definidos**, uno por campo protegido — conteo verificable con `grep -c 'new SimpleMutex()' js/state-manager.js`. Un campo sin consumidores fuera de `state-manager.js` no lo necesita, y no lo lleva:
 
 | Campo | Tipo | Mutex | Contenido |
 | --- | --- | --- | --- |
 | `script2Listo` | `boolean` | `script2Listo` | Flag de sincronización entre Script 1 y Script 2 del padre. Lo escribe `marcarScript2Listo()` de `js/mensajeria.js` (con `setScript2Listo`). Lo lee Script 1 antes de dar el arranque por terminado (`globalThis.__vv_stateManager.getEstado().flags.script2Listo`, con `retryUntilAvailable`, hasta 30 s): así, cuando la pantalla de carga se va, existen los handlers de la elección, los de la aventura y el modal de tiempo agotado que usa la comprobación de la sesión guardada; si no llega en ese plazo, lo dice con un `error` y el arranque sigue. Lo leen también los tests con `getScript2Listo()` |
-| `estadoPadre` | `object` | `estadoPadre` | Copia profunda de `globalThis.estadoPadre`, tomada al arrancar con `setEstadoPadre`; de ella solo `hijosInicializados` se mantiene al día (`marcarHijoListo` y `olvidarHijoListo`). El estado vivo es `globalThis.estadoPadre` |
 | `controladores` | `Map` | `controladores` | Handlers registrados con `registrarControladorCentral`: id → `{ handler, opciones, registradoEn, activo, fingerprint }`; rechaza un id repetido y un handler lógicamente duplicado (mismo tipo y mismo código) |
 | `heartbeat` | `object` | `heartbeat` | Estado del reloj del supervisor: `activo` e `intervalo` (el id del `setInterval`). Los contadores de cada iframe (`latidosSinRespuesta`, `recargas`, `cargaDesde`) viven en su registro dentro de `js/mensajeria.js`, no aquí |
 | `hijosListosPromises` | `Map` | ninguno | Promesas de carga de cada hijo (resueltas por `marcarHijoListo`) |
@@ -2138,33 +2137,20 @@ El estado compartido del padre se guarda en un único lugar: `js/state-manager.j
 
 > **Nota:** `hijosListosPromises` no tiene mutex; el comentario del código, junto a `crearPromiseHijoListo`, lo aclara: *"Sin mutex: el browser es single-threaded; Map/Set ops son atómicas en este contexto"*.
 
-**Accesores.** Cada lectura o escritura de un campo con mutex tiene la forma mecánica `mutexes.campo.runExclusive(() => …)`: `getScript2Listo()`/`setScript2Listo(valor)`, `getEstadoPadre()`/`setEstadoPadre(valor)` (copia profunda al leer y al escribir), `getHeartbeat()` (copia profunda) y `updateHeartbeat(parcial)` (mezcla en profundidad, §33.3). Para los controladores: `registrarControladorCentral(id, handler, opciones)` (con su alias `registrarManejador`), `getControladoresRegistrados()`, `getControladoresPorTipo(tipo)` y `getMapaControladoresSync()` — el mapa tipo → handler que lee `js/mensajeria.js` con su alias `getManejadores()`, sin mutex. `crearPromiseHijoListo(id)`, `marcarHijoListo(id)`, `olvidarHijoListo(id)` y `hijoEstaListo(id)` (§30.3) trabajan sobre `hijosListosPromises` y sobre `hijosInicializados` de la copia de `estadoPadre`.
+**Accesores.** Cada lectura o escritura de un campo con mutex tiene la forma mecánica `mutexes.campo.runExclusive(() => …)`: `getScript2Listo()`/`setScript2Listo(valor)`, `getHeartbeat()` (copia profunda) y `updateHeartbeat(parcial)` (mezcla en profundidad, §33.3). Para los controladores: `registrarControladorCentral(id, handler, opciones)` (con su alias `registrarManejador`), `getControladoresRegistrados()`, `getControladoresPorTipo(tipo)` y `getMapaControladoresSync()` — el mapa tipo → handler que lee `js/mensajeria.js` con su alias `getManejadores()`, sin mutex. `crearPromiseHijoListo(id)`, `marcarHijoListo(id)`, `olvidarHijoListo(id)` y `hijoEstaListo(id)` (§30.3) trabajan sobre `hijosListosPromises` y sobre la lista de hijos listos del estado del padre (`globalThis.estadoPadre.hijosInicializados`).
 
 `esperarRegistrosPendientes()` resuelve cuando han terminado todos los registros de controladores lanzados hasta ese momento. Registrar un controlador no es inmediato —cada `registrarControladorCentral` escribe en el mapa dentro del mutex `controladores`, esperando al anterior— y el Script 2 del padre lanza decenas de registros sin `await`. Como `SimpleMutex` es FIFO, esta espera se encola detrás de todos ellos y no espera a los que se lancen después de llamarla.
 
 `marcarScript2Listo()` de `js/mensajeria.js` guarda el dato solo en el state-manager (`setScript2Listo(true)`) y devuelve esa escritura, que Script 2 espera: el bus no lleva copia propia. Lo lee la espera del final del arranque de Script 1, con `getEstado().flags.script2Listo`; los tests lo esperan con `getScript2Listo()` (el helper de arranque de `tests/e2e/helpers/boot.js` lo sondea con `page.evaluate`, porque es una función asíncrona).
 
-El objeto API del state-manager (`globalThis.__vv_stateManager`, también publicado como `globalThis.__stateManager`) lleva dos instrumentos de consola: `getEstado()` devuelve `{ controladores: nº, estadoPadre, flags: { script2Listo } }` (y es, además, lo que lee la espera del final del arranque), y `diagnosticar()` (alias de `diagnosticarStateManager()`) registra y devuelve `{ timestamp, totalControladores, controladoresRegistrados, controladoresPorTipo, flags, estadoPadre: { modo, hijosInicializados, todosHijosListos, gps } }`; `gps` sale de `globalThis.estadoPadre` cuando existe, y el resto de `estadoPadre`, de la copia del arranque.
+El objeto API del state-manager (`globalThis.__vv_stateManager`, también publicado como `globalThis.__stateManager`) lleva dos instrumentos de consola: `getEstado()` devuelve `{ controladores: nº, flags: { script2Listo } }` (y es, además, lo que lee la espera del final del arranque), y `diagnosticar()` (alias de `diagnosticarStateManager()`) registra y devuelve `{ timestamp, totalControladores, controladoresRegistrados, controladoresPorTipo, flags, hijosListos }`, con `hijosListos` la lista de hijos listos de ese momento.
 
-La estructura del estado (`state`) tiene dos niveles diferenciados:
+La estructura del estado (`state`):
 
 ```javascript
 // Campos raíz
 {
     script2Listo: false,                  // mutex script2Listo
-
-    // Copia del estado del padre (mutex estadoPadre)
-    estadoPadre: {
-        hijosInicializados: Set([...]),
-        modo: { actual: null },   // null hasta que se decide el modo
-        paradas: [],
-        todosHijosListos,
-        gps: { activo, watchId, posicionUsuario, permisos, precision, error, ultimaUbicacion },
-        sistema: { cambiandoModo },
-        retoActivo, audioActivo,
-        elementoActual,
-        hijosQueRecibieronPadreListo: Set([...])
-    },
 
     controladores: Map,                   // mutex controladores: handlers de mensajes
 
@@ -4486,7 +4472,7 @@ sequenceDiagram
 
 **`_modoInicio` decide directamente el modo final, sin pasar por hijo5:** `const _modoInicio = globalThis._devModeActivo ? MODOS.CASA : MODOS.AVENTURA`. En producción (`_devModeActivo` falso, el caso normal para cualquier usuario real) `_modoInicio` es `AVENTURA` — el padre despacha `SISTEMA.CAMBIO_MODO(MODOS.AVENTURA)` con `despacharLocal` de forma fire-and-forget inmediatamente después de `_mostrarUIActivada()`, sin esperar ninguna pulsación de botón: el usuario entra directo en modo AVENTURA (GPS con validaciones, hijo5 oculto). El botón GPS de hijo5 (§9.7) nunca interviene en este camino — es exclusivamente la vía manual del modo DEV (ver §24), donde `_modoInicio` es `CASA` y el padre sí espera (`await`) a que ese `despacharLocal(SISTEMA.CAMBIO_MODO(MODOS.CASA))` complete antes de ocultar el overlay de carga.
 
-**`cargarHijo`** es el único cargador de hijos (§5, «Espera de HIJO_LISTO»): olvida al hijo (`_olvidarHijoListo`: lo borra de `estado.hijosInicializados` y, con `olvidarHijoListo`, del conjunto del state-manager), lo registra en el bus, le asigna el `src` y espera su `HIJO_LISTO` nuevo con `crearPromiseHijoListo(id)` (event-driven y sin plazo: si no llega, lo recarga el supervisor del bus). La ruta fallback de `SELECCION.AVENTURA_ACTIVADA` lo usa para los hijos de la aventura con `await Promise.all([cargarRestoDeiframes(), cargarHijoCasa()])` —hijo5, solo con el modo DEV— y no sigue hasta que todos están listos.
+**`cargarHijo`** es el único cargador de hijos (§5, «Espera de HIJO_LISTO»): olvida al hijo (`_olvidarHijoListo`: lo quita de la lista de hijos listos con `olvidarHijoListo`), lo registra en el bus, le asigna el `src` y espera su `HIJO_LISTO` nuevo con `crearPromiseHijoListo(id)` (event-driven y sin plazo: si no llega, lo recarga el supervisor del bus). La ruta fallback de `SELECCION.AVENTURA_ACTIVADA` lo usa para los hijos de la aventura con `await Promise.all([cargarRestoDeiframes(), cargarHijoCasa()])` —hijo5, solo con el modo DEV— y no sigue hasta que todos están listos.
 
 **Guard `_aventuraEnProceso`**: variable de módulo booleana que `_hdl_SELECCION_AVENTURA_ACTIVADA` pone mientras activa y quita en su `finally`. Un segundo `AVENTURA_ACTIVADA` en ese rato se ignora; un `AVENTURA_SELECCIONADA` en ese rato hace lanzar a su handler, y el bus se lo contesta a la selección: la aventura elegida no cambia a mitad de una activación.
 
@@ -4931,7 +4917,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-6892519b22c9'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-a1a04d5c897d'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5012,7 +4998,7 @@ padre → hijo   SISTEMA.PADRE_CONFIRMA_HIJO_LISTO
 | Destino | `padre` |
 | Payload | Lo que cada frame pasa a `enviarHijoListoConReintento` en `datos` —`{ componenteId, iframeId }` los seis hijos; `{ componenteId, capacidades }` la selección—, más el `timestamp` que pone el bus en cada intento |
 | Handler en padre | `_hdl_SISTEMA_HIJO_LISTO` (codigo-padre.html) |
-| Acción | Añade al hijo a `estado.hijosInicializados` y lo marca listo; le envía `PADRE_CONFIRMA_HIJO_LISTO` (con `modoInicial`); tras una recarga del supervisor del latido, le devuelve su estado (`_vv_afterHijoListo`, solo en modo AVENTURA); a hijo3 le manda el estado de `retosBtn` (`_sincronizarRetoBtn`) y el de `progressBar` (`_reenviarProgressBarAHijo3`); con hijo2, hijo3 e hijo4 listos, marca `estado.todosHijosListos` (§26.12.1) |
+| Acción | Lo apunta en la lista de hijos listos (`marcarHijoListo`, que resuelve a quien lo espera); le envía `PADRE_CONFIRMA_HIJO_LISTO` (con `modoInicial`); tras una recarga del supervisor del latido, le devuelve su estado (`_vv_afterHijoListo`, solo en modo AVENTURA); a hijo3 le manda el estado de `retosBtn` (`_sincronizarRetoBtn`) y el de `progressBar` (`_reenviarProgressBarAHijo3`); con hijo2, hijo3 e hijo4 listos, marca `estado.todosHijosListos` (§26.12.1) |
 
 ##### SISTEMA.PADRE_CONFIRMA_HIJO_LISTO
 
@@ -8239,6 +8225,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `231-lo-andado-de-un-tramo-sobrevive-a-una-recarga.spec.js` | 3 | Lo andado de un tramo sobrevive a una recarga («Distancia recorrida», §25.10), con el padre y sus hijos en AVENTURA, lecturas por el mapa y la recarga real con su diálogo de reanudación: lo andado se guarda con el progreso, el tramo y sus metros, los mismos que lleva el mapa (RT-1); tras recargar a mitad del tramo, lo andado vuelve y las lecturas en el final dan la llegada (RT-2); lo andado de otro tramo no vale para este (RT-3, control). |
 | `232-los-saltos-se-juzgan-por-su-velocidad.spec.js` | 5 | Los saltos del recorrido de un tramo se juzgan por su velocidad («Distancia recorrida»), con el padre y sus hijos en AVENTURA y las lecturas por el mapa con su hora: con el móvil en el bolsillo, el salto del inicio al final a paso humano cuenta (VS-1); el mismo salto en dos segundos es un fallo del GPS y no cuenta (VS-2, control); en bici, a 25 km/h con una lectura cada 30 s, cuenta (VS-3); en coche, a 50 km/h con una lectura cada 5 s, no (VS-4); y andando con el GPS temblando, una lectura por segundo a 25 m a un lado y a otro de la calle con ±30 m de precisión, cuenta: el salto se mide con el error de las dos lecturas (VS-5). |
 | `233-el-nombre-en-pantalla-lo-compone-un-solo-sitio.spec.js` | 16 | El nombre en pantalla lo compone un solo sitio, `js/nombres-en-pantalla.js` (§10.1, «Nombres en pantalla»): una parada, «📌N: nombre», con el nombre de la tabla, que no es el de los datos (CO-1); un tramo, «📌N: inicio → 🎯: fin», y con el banner « 🧭» al final (CO-2); el inicio lleva el 0 y un tramo sin flecha tiene el mismo inicio y fin (CO-3); un idioma sin tabla (la del francés, quitada en la página) enseña el español y lo dice una vez, y un punto que no existe da `null` y lo dice (CO-4); una referencia del mapa da su nombre tal cual, y una sin nombre, vacío y sin aviso (CO-5); cada idioma de la app tiene su tabla, con todos los puntos del español (CO-6). Con el padre y sus hijos en AVENTURA: el banner de hijo3 enseña el rótulo con su 🧭 al activarse una parada y un tramo (BN-1), y vuelve con él cuando el supervisor recarga hijo3 (BN-2); la ventana de la imagen de una parada lleva su rótulo de encabezado del texto y su nombre de `alt` de la foto (IM-1). Con nombres centinela puestos en la tabla: el cartel de paso a un tramo nombra lo terminado y el tramo con ellos (CA-1), y el de paso entre dos paradas también (CA-2); dos paradas seguidas con el mismo nombre en la tabla y distinto en sus filas, dos de la Lonja, dicen «la siguiente, en el mismo lugar» (CA-3); el «Ha llegado» del inicio (CA-4) y las dos pantallas del rescate (CA-5) llevan el de la tabla; el padre manda al mapa completo cada referencia con el suyo, y el resto como está (CA-6); y cada botón de hijo5, el de su punto (CA-7). |
+| `234-la-lista-de-hijos-listos-es-una-sola.spec.js` | 3 | Una sola lista dice qué hijos han completado el apretón de manos desde su última carga, la del estado del padre (§5, «Espera de HIJO_LISTO»), contra la aplicación real: cuando el supervisor del bus recarga a hijo4 (su documento pasa a `about:blank`), en ese instante no está listo ni para el padre ni para el bus, y con su `HIJO_LISTO` nuevo vuelve a estarlo para los dos, en su documento (LU-1); `olvidarHijoListo` y `marcarHijoListo` del state-manager cambian la lista del padre, y `hijoEstaListo` la lee (LU-2); el state-manager no guarda una copia del estado del padre: ni `getEstadoPadre` ni `setEstadoPadre`, y `getEstado()` sin `estadoPadre` (LU-3) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8777,7 +8764,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 223 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 224 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9295,7 +9282,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-6892519b22c9';
+const CACHE_VERSION = 'v-a1a04d5c897d';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11231,16 +11218,16 @@ Al cargar  Cada iframe (la selección en el arranque; los hijos en P15):
          4. Envía SISTEMA.HIJO_PREPARADO al padre
 
 Después  Padre recibe HIJO_PREPARADO de cada hijo (independiente, por hijo):
-         → Añade hijoId a state.estadoPadre.hijosPreparados (Set)
+         → Añade hijoId a estadoPadre.hijosPreparados (Set)
          → Envía inmediatamente SISTEMA.PADRE_DATOS al mismo hijo
               (no espera a que todos estén listos — handshake por hijo)
 
          Cada hijo recibe PADRE_DATOS:
-         → Procesa el modo (`{ modo, timestamp }`)
+         → Procesa los datos del padre (`{ timestamp }`; hijo6, también su idioma, su aventura, la parada y el rescate)
          → Envía SISTEMA.HIJO_LISTO al padre
 
          Padre recibe HIJO_LISTO de cada hijo:
-         → Añade hijoId a state.estadoPadre.hijosInicializados (Set)
+         → Lo apunta en la lista de hijos listos, estadoPadre.hijosInicializados (marcarHijoListo)
          → Responde con SISTEMA.PADRE_CONFIRMA_HIJO_LISTO
          → El hijo muestra su UI al recibir la confirmación
 
@@ -11720,7 +11707,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta el padre | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
 | `SISTEMA.HIJO_PREPARADO` | Cualquier hijo al cargarse | Registra al hijo en `hijosPreparados`; envía PADRE_DATOS inmediatamente (no espera a los demás hijos) | `SISTEMA.PADRE_DATOS { timestamp }` | El hijo que envió la señal | Arrancar el handshake de inicialización |
-| `SISTEMA.HIJO_LISTO` | Cualquier hijo tras procesar `PADRE_DATOS` | `_hdl_SISTEMA_HIJO_LISTO`: añade al hijo a `hijosInicializados`, avisa al state-manager (`marcarHijoListo`); le contesta `PADRE_CONFIRMA_HIJO_LISTO`; si el hijo viene de una recarga del supervisor del latido, `_vv_afterHijoListo` le devuelve su estado (§2.7a); a hijo3 le manda el estado de `retosBtn` (`_sincronizarRetoBtn`) y el de `progressBar` (`_reenviarProgressBarAHijo3`); cuando hijo2, hijo3 e hijo4 están listos llama `_hijoListo_onTodosListos()`, que marca `estado.todosHijosListos`, registra `TODOS_HIJOS_LISTOS` y se despacha `SISTEMA.APLICACION_INICIALIZADA` | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` (`{ timestamp, mensaje, modoInicial }`) | El hijo que envió la señal | Completar la fase de handshake; saber cuándo la app está 100% operativa |
+| `SISTEMA.HIJO_LISTO` | Cualquier hijo tras procesar `PADRE_DATOS` | `_hdl_SISTEMA_HIJO_LISTO`: lo apunta en la lista de hijos listos (`marcarHijoListo`, del state-manager); le contesta `PADRE_CONFIRMA_HIJO_LISTO`; si el hijo viene de una recarga del supervisor del latido, `_vv_afterHijoListo` le devuelve su estado (§2.7a); a hijo3 le manda el estado de `retosBtn` (`_sincronizarRetoBtn`) y el de `progressBar` (`_reenviarProgressBarAHijo3`); cuando hijo2, hijo3 e hijo4 están listos llama `_hijoListo_onTodosListos()`, que marca `estado.todosHijosListos`, registra `TODOS_HIJOS_LISTOS` y se despacha `SISTEMA.APLICACION_INICIALIZADA` | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` (`{ timestamp, mensaje, modoInicial }`) | El hijo que envió la señal | Completar la fase de handshake; saber cuándo la app está 100% operativa |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Cualquier hijo tras recibir `SISTEMA.CAMBIO_MODO` | Si lleva el `mensajeId` del cambio en curso, anota en un `Map` interno (`_respuestasEntendidoActual`, `js/app.js`) que ese hijo recibió el cambio de modo; `actualizarInterfazModo` espera hasta 5 s a los de todos los hijos y sigue aunque falte alguno (lo avisa en el log) | (ninguna) | — | 2.ª fase del protocolo de cambio de modo; confirmar que el mensaje llegó |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Cualquier hijo tras aplicar el modo visualmente | Si lleva el `mensajeId` del cambio en curso, anota en un `Map` interno (`_respuestasEfectuadoActual`, `js/app.js`) que el hijo aplicó el modo; no envía nada: `actualizarInterfazModo` espera hasta 10 s a los de todos los hijos y, aunque falte alguno (lo avisa en el log), termina el cambio de modo | (ninguna) | — | 3.ª y última fase del protocolo: confirmar que cada hijo aplicó el modo |
 | `SISTEMA.HEARTBEAT_RESPONSE` | El bus de cualquier hijo, en respuesta al latido (`contestarLatido`) | Llama a `mensajeria.procesarHeartbeatResponse()`: la que contesta a un latido de antes de la última recarga del iframe no cuenta; la sana pone a 0 sus `latidosSinRespuesta` y sus `recargas` seguidas; la que no está sana cuenta como no contestar, y la consola dice qué le falta | (ninguna) | — | Confirmar que el hijo está vivo y entero; si suma `MAX_LATIDOS_SIN_RESPUESTA=3` (`js/mensajeria.js`) sin una respuesta sana, el bus recarga el iframe |
@@ -12207,7 +12194,7 @@ El sistema usa dos hooks globales + un objeto de estado en Script 2:
 
 ```text
 recargarIframe(registro)             [js/mensajeria.js]
-  ↓ olvidarHijoListo(id) en el state-manager
+  ↓ olvidarHijoListo(id): sale de la lista de hijos listos, para el padre y para el bus
   ↓ llama globalThis._vv_beforeHijoReload(id)
       → toma snapshot de _snapshotRecuperacion + el punto del elemento actual (idPunto)
       → guarda en _reloadsPendientes[id]
@@ -12714,7 +12701,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-6892519b22c9';
+const CACHE_VERSION = 'v-a1a04d5c897d';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -12723,7 +12710,7 @@ El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js`
 
 **Archivo:** `codigo-padre.html` (`_hdl_SISTEMA_HIJO_LISTO` y `cargarHijo`)
 
-El handler `_hdl_SISTEMA_HIJO_LISTO` añade el hijo a `estado.hijosInicializados` y llama a `globalThis.__stateManager.marcarHijoListo(hijoId)`; `_olvidarHijoListo(iframeId)`, de `cargarHijo`, hace lo inverso al cargar el iframe de un hijo: lo borra de `estado.hijosInicializados`, llama a `globalThis.__stateManager.olvidarHijoListo(hijoId)`, que lo quita del conjunto del state-manager (con el id dentro, `crearPromiseHijoListo` resolvería al instante para un hijo que ya avisó una vez), y pone `estado.todosHijosListos` a `false`. El supervisor del bus llama también a `olvidarHijoListo` al recargar un hijo caído (§2.7), y `hijoEstaListo(id)` dice si el hijo ha completado el apretón de manos desde su última carga. `cargarHijo` espera con el sistema de eventos de `state-manager.js`, sin plazo:
+El handler `_hdl_SISTEMA_HIJO_LISTO` apunta al hijo en la lista de hijos listos con `globalThis.__stateManager.marcarHijoListo(hijoId)`; `_olvidarHijoListo(iframeId)`, de `cargarHijo`, hace lo inverso al cargar el iframe de un hijo: lo quita de la lista con `globalThis.__stateManager.olvidarHijoListo(hijoId)` (con el id dentro, `crearPromiseHijoListo` resolvería al instante para un hijo que ya avisó una vez) y pone `estado.todosHijosListos` a `false`. El supervisor del bus llama también a `olvidarHijoListo` al recargar un hijo caído (§2.7): es la misma lista, así que el hijo deja de estar listo para el padre y para el bus a la vez. `hijoEstaListo(id)` dice si el hijo ha completado el apretón de manos desde su última carga. `cargarHijo` espera con el sistema de eventos de `state-manager.js`, sin plazo:
 
 ```javascript
 await globalThis.__stateManager.crearPromiseHijoListo(iframe.id);
@@ -13354,7 +13341,7 @@ export async function updateHeartbeat(updates) {
 
 `iniciarHeartbeat()` (`js/mensajeria.js`) los usa: lee `activo` para ser idempotente y escribe `{ activo: true }` y después `{ intervalo: <id del setInterval> }`; `supervisarHijos()` lee `activo` en cada vuelta.
 
-Los contadores de cada iframe (`latidosSinRespuesta`, `recargas`, `cargaDesde`) no pasan por el state-manager: viven en el registro del iframe dentro de `js/mensajeria.js`, que el bus actualiza de forma síncrona (`vigilarLatido`, `vigilarArranque`, `procesarHeartbeatResponse`, `recargarIframe`), sin ningún `await` entre leer y escribir, así que no necesitan mutex. Lo único del supervisor que el state-manager responde es si un hijo ha completado el apretón de manos (`hijoEstaListo(id)`, sobre `hijosInicializados` de la copia de `estadoPadre`).
+Los contadores de cada iframe (`latidosSinRespuesta`, `recargas`, `cargaDesde`) no pasan por el state-manager: viven en el registro del iframe dentro de `js/mensajeria.js`, que el bus actualiza de forma síncrona (`vigilarLatido`, `vigilarArranque`, `procesarHeartbeatResponse`, `recargarIframe`), sin ningún `await` entre leer y escribir, así que no necesitan mutex. Lo único del supervisor que el state-manager responde es si un hijo ha completado el apretón de manos (`hijoEstaListo(id)`, sobre la lista de hijos listos del estado del padre, `globalThis.estadoPadre.hijosInicializados`).
 
 ---
 

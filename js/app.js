@@ -142,11 +142,6 @@ function withTimeout(promise, ms = 5000, desc = 'operation') {
  */
 export async function actualizarInterfazModo(estado, modo) {
     if (!estado) return;
-    if (!estado.hijosInicializados) estado.hijosInicializados = new Set();
-    if (typeof estado.hijosInicializados[Symbol.iterator] !== 'function') {
-        logger.warn('[actualizarInterfazModo] estado.hijosInicializados no es iterable');
-        return;
-    }
 
     const hijosList = Array.from(estado.hijosInicializados);
     logger.info(`[actualizarInterfazModo] Protocolo bidireccional: cambio de modo '${modo}' a ${hijosList.length} hijos`);
@@ -378,7 +373,7 @@ export async function manejarCambioModo(estado, mensaje) {
             if (modoPedido === MODOS.AVENTURA) await _esperarHijosAlEntrarEnAventura();
 
             // 7. Actualizar interfaz según el modo (no bloquear>5s por interfaz)
-            const hijosInicializados = estado.hijosInicializados ? Array.from(estado.hijosInicializados) : [];
+            const hijosInicializados = Array.from(estado.hijosInicializados);
             logger.info(`${logPrefix} Iniciando actualización de interfaz para ${hijosInicializados.length} hijos: ${hijosInicializados.join(', ')}`);
             await withTimeout(actualizarInterfazModo(estado, modoPedido), 15000, 'actualizarInterfazModo');
 

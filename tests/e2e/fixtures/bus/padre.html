@@ -12,6 +12,9 @@
     import { inicializarStateManager, marcarHijoListo } from '/js/state-manager.js';
     import * as bus from '/js/mensajeria.js';
 
+    // Como el padre real: la lista de los hijos que han hecho el apretón de manos es la de su estado, y el state-manager la
+    // cambia y la consulta ahí.
+    globalThis.estadoPadre = { hijosInicializados: new Set() };
     await inicializarStateManager();
     await bus.inicializarMensajeria({ id: 'padre' });
 
