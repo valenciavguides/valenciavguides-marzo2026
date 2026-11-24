@@ -1258,13 +1258,6 @@
                     // viendo en pantalla).
                     estado.retoActualId = retoId;
                     await mostrarReto(retoId);
-                    // Fase 2: confirmar al padre que el reto ha sido mostrado
-                    try {
-                        await enviarMensaje({ tipo: TIPOS_MENSAJE.RETO.MOSTRADO, destino: 'padre', datos: { retoId } });
-                        logger.info(`[hijo4] RETO.MOSTRADO enviado al padre para reto: ${retoId}`);
-                    } catch (sendErr) {
-                        logger.warn(`[hijo4] Error enviando RETO.MOSTRADO:`, sendErr?.message || sendErr);
-                    }
                 } catch (e) {
                     logger.error(`[hijo4] Error procesando RETO.MOSTRAR:`, e?.message || e);
                 }
@@ -1458,12 +1451,6 @@
                 } catch (err) {
                     logger.error(`${logPrefix} Error procesando SISTEMA.ERROR:`, err);
                 }
-            });
-
-            // Fase 3 del patrón bidireccional: padre confirma recepción de RETO.MOSTRADO
-            registrarControladorSeguro(TIPOS_MENSAJE.RETO.CONFIRMADO, async (mensaje) => {
-                const { retoId } = mensaje.datos || {};
-                logger.info(`[hijo4][RETO.CONFIRMADO] Padre confirmó recepción del reto mostrado: ${retoId}`);
             });
 
             // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): la ventana del reto, su botón y los

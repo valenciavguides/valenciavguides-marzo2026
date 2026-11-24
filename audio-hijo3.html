@@ -1349,15 +1349,6 @@
                 // Resetear botón retos al cambiar de parada
                 if (retosBtn) retosBtn.classList.remove('activo');
                 _resetSpinRetosBtn();
-                // Enviar confirmación al padre
-                try {
-                    await enviarMensaje({
-                        tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA_CONFIRMADO,
-                        destino: 'padre',
-                        datos: { idPunto }
-                    });
-                    logger.info(`${logPrefix} Confirmación enviada`);
-                } catch (err) { logger.warn(`${logPrefix} No se pudo enviar confirmación:`, err); }
             } catch (error) {
                 logger.warn(`${logPrefix} Error procesando CAMBIO_PARADA:`, error);
             }

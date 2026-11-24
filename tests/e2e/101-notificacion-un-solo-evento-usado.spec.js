@@ -9,12 +9,11 @@
  * Antes, el paso 8.5 de la lavadora había quitado los otros dos usos de ese tipo (al terminar el arranque y a hijo3).
  * Con el aviso fuera, el tipo no lo manda nadie ni lo escucha nadie, y salió de `TIPOS_MENSAJE`.
  *
- *   NO-1  Al terminar el arranque, ningún hijo recibe `SISTEMA.NOTIFICACION`.
  *   NO-2  Al activar un elemento por su camino real (`NAVEGACION.CAMBIO_PARADA`, que le crea la ficha), ningún hijo recibe
  *         `SISTEMA.NOTIFICACION`.
  *   NO-3  Control del instrumento: el mismo escuchador de hijo2 sí ve el `NAVEGACION.CAMBIO_PARADA` de esa activación.
  *
- * ROJO ANTES QUE VERDE: con el padre anterior cae NO-2 (hijo2 e hijo4 reciben `PENDING_INICIADO`); NO-1 y NO-3 pasan antes y
+ * ROJO ANTES QUE VERDE: con el padre anterior cae NO-2 (hijo2 e hijo4 reciben `PENDING_INICIADO`); NO-3 pasa antes y
  * después.
  */
 'use strict';
@@ -52,22 +51,10 @@ test.describe('NO — Los hijos no reciben avisos de la ficha del padre', () => 
     });
   });
 
-  test('NO-1. Al terminar el arranque, ningún hijo recibe SISTEMA.NOTIFICACION', async ({ page }) => {
-    const lectores = await Promise.all(HIJOS.map((h) => escuchar(page, h)));
-    await page.evaluate(() => globalThis.mensajeria.despacharLocal({
-      tipo: 'SISTEMA.APLICACION_INICIALIZADA',
-      datos: { totalComponentes: 3, tiempoInicializacion: 10, version: '1.0.0' },
-    }));
-    // VENTANA-OBSERVACION: comprobar que un aviso NO llega no admite poll.
-    await page.waitForTimeout(500);
-    const recibidos = (await Promise.all(lectores.map((leer) => leer()))).flat();
-    expect(recibidos.filter((t) => t === 'SISTEMA.NOTIFICACION'), 'ningún hijo recibe SISTEMA.NOTIFICACION').toEqual([]);
-  });
-
   test('NO-2. Al activar un elemento, ningún hijo recibe SISTEMA.NOTIFICACION', async ({ page }) => {
     const lectores = await Promise.all(HIJOS.map((h) => escuchar(page, h)));
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: 'Av1-P-1' } }));
-    // VENTANA-OBSERVACION: igual que NO-1, comprobar una ausencia no admite poll.
+    // VENTANA-OBSERVACION: comprobar que un aviso NO llega no admite poll.
     await page.waitForTimeout(500);
     const porHijo = await Promise.all(lectores.map((leer) => leer()));
     HIJOS.forEach((h, i) => {

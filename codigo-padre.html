@@ -5621,21 +5621,6 @@
 
             // Mostrar overlay de GPS sin señal / sin permiso (solo en modo AVENTURA) (§31.2/§31.3)
             try { showGpsSignalOverlay(error.code, error.message); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
-
-            // Notificar error de GPS a hijo2 (único hijo con controles de navegación GPS)
-            try {
-                const payload = {
-                    tipo: TIPOS_MENSAJE_S1.NAVEGACION.GPS.ERROR,
-                    datos: {
-                        codigo: error.code,
-                        mensaje: errorMsg,
-                        contexto: 'watchPosition'
-                    }
-                };
-                enviarMensaje_S1({ ...payload, destino: 'hijo2' });
-            } catch (error) {
-                (globalThis.logger || console).error(`${logPrefix} Error notificando error GPS:`, error);
-            }
         }
 
         /**
@@ -6542,18 +6527,11 @@
             } catch (error) { (globalThis.logger || console).error(`${logPrefix} Error enviando PADRE_CONFIRMA_HIJO_LISTO a ${hijoId}:`, error); }
         }
 
-        async function _hijoListo_onTodosListos(logPrefix, hijosCriticos, timestamp) {
+        async function _hijoListo_onTodosListos(logPrefix, timestamp) {
             estado.todosHijosListos = true;
             (globalThis.logger || console).success(`${logPrefix} ✅ ¡Todos los hijos críticos están listos!`);
             registrarEvento('TODOS_HIJOS_LISTOS', { timestamp, hijosInicializados: Array.from(estado.hijosInicializados), tiempoTotal: Date.now() - (estado.tiempoInicio || timestamp) });
             (globalThis.logger || console).info(`${logPrefix} Modo del padre: ${estado.modo?.actual ?? 'sin decidir'} (en su confirmación, cada hijo recibe ${estado.modo?.actual || MODOS.CASA})`);
-            // APLICACION_INICIALIZADA, ahora que los hijos críticos están listos. Por el bus, con
-            // despacharLocal; no se espera: el arranque de este hijo no depende del aviso. Si el
-            // handler se rompe, el bus ya lo dice en el log.
-            globalThis.mensajeria.despacharLocal({
-                tipo: TIPOS_MENSAJE_S1.SISTEMA.APLICACION_INICIALIZADA,
-                datos: { totalComponentes: hijosCriticos.length, tiempoInicializacion: Date.now() - (estado.tiempoInicio || timestamp), version: '1.0.0' }
-            }).catch(() => { /* el bus ya avisa: "El handler de ... se rompió" */ });
         }
 
         async function _hdl_SISTEMA_HIJO_LISTO(mensaje) {
@@ -6605,7 +6583,7 @@
                 }
                 const hijosCriticos = ['hijo2', 'hijo3', 'hijo4'];
                 const todosListos = hijosCriticos.every(id => estado.hijosInicializados && estado.hijosInicializados.has(id));
-                if (todosListos && !estado.todosHijosListos) { await _hijoListo_onTodosListos(logPrefix, hijosCriticos, timestamp); }
+                if (todosListos && !estado.todosHijosListos) { await _hijoListo_onTodosListos(logPrefix, timestamp); }
             } catch (error) { (globalThis.logger || console).error(`${logPrefix} Error procesando hijo listo:`, error); }
         }
 
@@ -7049,49 +7027,6 @@
         }
 
         registrarControladorSeguro(TIPOS_MENSAJE_S1.UI.ACCION_USUARIO, _hdl_UI_ACCION_USUARIO, { permanente: true });
-
-        // CONTROLADOR: SISTEMA.APLICACION_INICIALIZADA
-        async function _hdl_APLICACION_INICIALIZADA(mensaje) {
-            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[APLICACION_INICIALIZADA]`;
-            const timestamp = Date.now();
-
-            try {
-                (globalThis.logger || console).info(`${logPrefix} Aplicación completamente inicializada`);
-
-                const {
-                    totalComponentes = 0,
-                    tiempoInicializacion = 0,
-                    version = '1.0.0'
-                } = mensaje.datos || {};
-
-
-                registrarEvento('APLICACION_INICIALIZADA', {
-                    timestamp,
-                    totalComponentes,
-                    tiempoInicializacion,
-                    version,
-                    componentesListos: Array.from(estado.hijosInicializados)
-                });
-
-                // Al terminar el arranque no se avisa a los hijos con un mensaje propio: ninguno lo necesita, cada uno sabe
-                // que está listo por su apretón de manos (paso 8.5 de la lavadora).
-
-                (globalThis.logger || console).success(`${logPrefix} ✅ Sistema completamente operativo`);
-
-                // La activación de una aventura (nueva vía SELECCION.AVENTURA_ACTIVADA, o
-                // reanudada vía el modal de "continuar aventura" → ejecutarRestauracionAventura)
-                // es siempre una acción explícita del usuario, gestionada por esos flujos.
-                // Este handler no inicializa ninguna aventura por su cuenta.
-                if (!estado.seleccion?.activada) {
-                    (globalThis.logger || console).info(`${logPrefix} Sin aventura activa todavía`);
-                }
-
-            } catch (error) {
-                (globalThis.logger || console).error(`${logPrefix} Error procesando aplicación inicializada:`, error);
-            }
-        }
-
-        registrarControladorSeguro(TIPOS_MENSAJE_S1.SISTEMA.APLICACION_INICIALIZADA, _hdl_APLICACION_INICIALIZADA, { permanente: true });
 
         // Controladores principales en Script 2: RETO.SOLICITAR_RETO, NAVEGACION.CAMBIO_PARADA
 
@@ -9467,7 +9402,7 @@ await _comprobarReanudacionAventura(logPrefix);
         (globalThis.logger || console).info(`${CONFIG_PADRE.LOG_PREFIX} Inicializando controladores del padre...`);
         inicializarControlesAudioPadre();
 
-        // Controladores SISTEMA registrados en Script 1: HIJO_PREPARADO, HIJO_LISTO, CAMBIO_MODO, HEARTBEAT_RESPONSE, APLICACION_INICIALIZADA
+        // Controladores SISTEMA registrados en Script 1: HIJO_PREPARADO, HIJO_LISTO, CAMBIO_MODO, HEARTBEAT_RESPONSE
 
         function _buscarSiguienteRetoEnCola(retoActual) {
             if (!retoActual.cola || retoActual.cola.length === 0) return null;
@@ -9852,19 +9787,6 @@ await _comprobarReanudacionAventura(logPrefix);
             }
         }
 
-
-        async function _hdl_RETO_MOSTRADO(mensaje) {
-            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[RETO.MOSTRADO]`;
-            try {
-                const { retoId } = mensaje.datos || {};
-                (globalThis.logger || console).info(`${logPrefix} hijo4 confirmó que mostró el reto: ${retoId}`);
-                // Fase 3: confirmar recepción a hijo4
-                await enviarMensaje_S2({ tipo: TIPOS_MENSAJE.RETO.CONFIRMADO, destino: mensaje.origen, datos: { retoId } });
-            } catch (error) {
-                (globalThis.logger || console).error(`${logPrefix} Error procesando RETO.MOSTRADO:`, error);
-            }
-        }
-
         function _regCtrl_Reto(TIPOS_MENSAJE) {
         // SOLICITAR_RETO se registraba aparte, a nivel de modulo y con un envoltorio propio
         // que tenia su propia cola de espera — para este unico tipo. Aqui va con sus
@@ -9874,8 +9796,6 @@ await _comprobarReanudacionAventura(logPrefix);
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.RETO.OCULTAR, _hdl_RETO_OCULTAR, { permanente: true });
 
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.RETO.COMPLETADO, _hdl_RETO_COMPLETADO, { permanente: true });
-
-        globalThis.registrarControladorSeguro(TIPOS_MENSAJE.RETO.MOSTRADO, _hdl_RETO_MOSTRADO, { permanente: true });
 
         }
 
@@ -10883,15 +10803,6 @@ await _comprobarReanudacionAventura(logPrefix);
             }
         }
 
-        async function _hdl_NAVEGACION_CAMBIO_PARADA_CONFIRMADO(mensaje) {
-            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[NAVEGACION.CAMBIO_PARADA_CONFIRMADO]`;
-            try {
-                (globalThis.logger || console).info(`${logPrefix} Confirmación recibida de ${mensaje.origen}`, { datos: mensaje.datos || {} });
-            } catch (err) {
-                (globalThis.logger || console).warn(`${logPrefix} Error en handler:`, err);
-            }
-        }
-
         function _marcarPendingPorLlegada(fila, logPrefix) {
             try {
                 _anotarEnFicha(fila, { llegada: true });
@@ -10962,9 +10873,6 @@ await _comprobarReanudacionAventura(logPrefix);
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.MOSTRAR_MAPA_VINTAGE, _hdl_NAVEGACION_MOSTRAR_MAPA_VINTAGE, { permanente: true });
 
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, _hdl_NAVEGACION_CAMBIO_PARADA, { permanente: true });
-
-
-        globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA_CONFIRMADO, _hdl_NAVEGACION_CAMBIO_PARADA_CONFIRMADO, { permanente: true });
 
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.LLEGADA_DETECTADA, _hdl_NAVEGACION_LLEGADA_DETECTADA, { permanente: true });
 
@@ -11462,18 +11370,6 @@ await _comprobarReanudacionAventura(logPrefix);
             globalThis._iframesPreCargadosP15 = false;
         }
 
-        async function _hdl_SELECCION_PREPARAR_HIJOS(mensaje) {
-            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[PREPARAR_HIJOS]`;
-
-            try {
-                const { idioma, aventura } = mensaje.datos || {};
-                (globalThis.logger || console).info(`${logPrefix} Pre-selección recibida: ${aventura} (${idioma})`);
-
-            } catch (error) {
-                (globalThis.logger || console).error(`${logPrefix} Error procesando pre-selección:`, error, error?.stack);
-            }
-        }
-
         async function _hdl_SELECCION_CODIGO_VALIDADO(_mensaje) {
             const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[CODIGO_VALIDADO]`;
             // P14 validó el código — GPS, iframes y datos se activan en P15_MOSTRADA
@@ -11786,8 +11682,6 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.SELECCION.IDIOMA_CONFIRMADO, _hdl_SELECCION_IDIOMA_CONFIRMADO, { permanente: true });
 
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.SELECCION.AVENTURA_SELECCIONADA, _hdl_SELECCION_AVENTURA_SELECCIONADA, { permanente: true });
-
-        globalThis.registrarControladorSeguro(TIPOS_MENSAJE.SELECCION.PREPARAR_HIJOS, _hdl_SELECCION_PREPARAR_HIJOS, { permanente: true });
 
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.SELECCION.CODIGO_VALIDADO, _hdl_SELECCION_CODIGO_VALIDADO, { permanente: true });
 

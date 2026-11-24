@@ -25,15 +25,13 @@ const seVe = (hijo) => hijo.evaluate(() => document.body.style.display !== 'none
 /** La pregunta que hijo4 tiene pintada en su panel del reto. */
 const pregunta = (hijo) => hijo.evaluate(() => document.querySelector('#reto h3')?.textContent || '');
 
-/** Le manda el reto como el padre y espera a que hijo4 diga que lo ha pintado (`RETO.MOSTRADO`). */
-async function mandarReto(page) {
+/** Le manda el reto como el padre y espera a que hijo4 lo pinte. */
+async function mandarReto(page, hijo) {
   await enviarAlHijo(page, {
     tipo: 'RETO.MOSTRAR', origen: 'padre', destino: 'hijo4',
     datos: { retoId: RETO.id, retosArray: [RETO], contexto: 'manual', idioma: 'es', timestamp: Date.now() },
   });
-  await expect.poll(() => recibidosPorElMarco(page).then((r) => r.some((m) => m.tipo === 'RETO.MOSTRADO')), {
-    message: 'hijo4 avisa con RETO.MOSTRADO de que ha pintado el reto', timeout: 10_000,
-  }).toBe(true);
+  await expect.poll(() => pregunta(hijo), { message: 'hijo4 pinta el reto', timeout: 10_000 }).toBe(RETO.pregunta);
 }
 
 test.describe('RU — hijo4 se enseña solo por el apretón de manos', () => {
@@ -41,7 +39,7 @@ test.describe('RU — hijo4 se enseña solo por el apretón de manos', () => {
     const hijo = await abrirHijoEnMarco(page, 'retos-hijo4.html');
     expect(await seVe(hijo), 'al cargar, la interfaz está oculta').toBe(false);
 
-    await mandarReto(page);
+    await mandarReto(page, hijo);
     expect(await pregunta(hijo), 'el reto se ha pintado').toBe(RETO.pregunta);
     expect(await seVe(hijo), 'y la interfaz sigue oculta: solo la enseña la confirmación del padre').toBe(false);
   });
@@ -51,7 +49,7 @@ test.describe('RU — hijo4 se enseña solo por el apretón de manos', () => {
     await enviarAlHijo(page, { tipo: 'SISTEMA.PADRE_CONFIRMA_HIJO_LISTO', origen: 'padre', destino: 'hijo4', datos: { timestamp: Date.now() } });
     await expect.poll(() => seVe(hijo), { message: 'la confirmación enseña la interfaz', timeout: 10_000 }).toBe(true);
 
-    await mandarReto(page);
+    await mandarReto(page, hijo);
     expect(await pregunta(hijo), 'el reto se ha pintado').toBe(RETO.pregunta);
     expect(await seVe(hijo), 'y se ve').toBe(true);
   });

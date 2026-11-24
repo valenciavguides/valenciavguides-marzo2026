@@ -1330,24 +1330,6 @@ try {
         }
     });
 
-    registrarControladorSeguro(TIPOS_MENSAJE.NAVEGACION.GPS.ERROR, async (mensaje) => {
-        try {
-            const datos = mensaje?.datos || {};
-            const { codigo } = datos;
-            const errorMensaje = datos.mensaje || datos.message || null;
-            const contexto = datos.contexto || datos.context || 'desconocido';
-            const codeMap = { 1: 'PERMISSION_DENIED', 2: 'POSITION_UNAVAILABLE', 3: 'TIMEOUT' };
-            const codeDesc = codeMap[codigo] || 'UNKNOWN_CODE';
-            let details;
-            try { details = JSON.stringify({ codigo, codeDesc, mensaje: errorMensaje, contexto }, null, 2); } catch (error_) { details = `codigo=${codigo} mensaje=${String(errorMensaje)} contexto=${String(contexto)}`; logger.debug('[hijo2][GPS.ERROR] Error serializando detalles:', error_?.message); }
-            logger.error(`[hijo2][GPS.ERROR] Error GPS recibido: ${details}`);
-            return { exito: true };
-        } catch (e) {
-            logger.error('[hijo2][GPS.ERROR] Error en handler no-op:', e);
-            return { exito: false, error: e.message };
-        }
-    });
-
     // ============================================================
     // CONTROLADOR CAMBIO_PARADA: actualizar estado local y botones
     // ============================================================

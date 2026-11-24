@@ -6,13 +6,12 @@
  * El número de un elemento viajaba en el cambio de parada con cuatro nombres (`paradaId`, `parada_id`, `padreId`, `padreid`)
  * y dos formatos: el número de punto (`Av1-P-1`) por los caminos del padre y la clave con su prefijo (`padre-P1`) en el toque
  * de hijo5, y cada receptor lo traducía a su manera. Medido en ejecución: con un tramo, la confirmación del mapa a hijo5
- * llevaba una clave fabricada (`padre-Av1-TR-1`) con la que hijo5 no encontraba su botón. El cambio de parada, la
- * confirmación de hijo3, el evento del mapa y la lista de hijo5 llevan el número de punto, el id de la entrada del elemento en la
+ * llevaba una clave fabricada (`padre-Av1-TR-1`) con la que hijo5 no encontraba su botón. El cambio de parada,
+ * el evento del mapa y la lista de hijo5 llevan el número de punto, el id de la entrada del elemento en la
  * tabla del mapa, en `idPunto`; la fila la busca solo el padre, por su tabla.
  *
  *   CC-1  El cambio de parada que reparte el padre lleva `{ idPunto, titulo }` a hijo3 (el rótulo de su banner), `{ idPunto }` a hijo5 y `{ idPunto, tipo, llegada }` a hijo2 (la llegada, la de su ficha); el
- *         evento del mapa, `{ origen, datos: { idPunto } }`; y la confirmación de hijo3, `{ idPunto }`. Control: los tres
- *         hijos, el mapa y el padre los reciben.
+ *         evento del mapa, `{ origen, datos: { idPunto } }`. Control: los tres hijos y el mapa los reciben.
  *   CC-2  La lista de hijo5, la que le llega al conectarse, es una fila `{ idPunto, tipo, etiqueta, nombre }` por punto del
  *         recorrido, en su orden: los puntos de la tabla del mapa, sin las filas pre-intro ni la intro; la etiqueta, la de
  *         su número de punto («P1», «T2», «Inicio»).
@@ -41,7 +40,7 @@ const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 // Aventura1 (js/aventuras-ID-padre.js y js/coordenadas-aventuras.js).
 const INICIO = { lat: 39.47876, lng: -0.37626 };
 const TRAMO = 'Av1-TR-1';
-const MARCAS = ['NAVEGACION.CAMBIO_PARADA', 'NAVEGACION.CAMBIO_PARADA_CONFIRMADO'];
+const MARCAS = ['NAVEGACION.CAMBIO_PARADA'];
 
 async function prepararPadre(page, context) {
   // Antes del goto, para que el watchPosition real no se quede colgado en Firefox (spec 123).
@@ -101,7 +100,7 @@ const deHijo = (page, origen, tipo) => page.evaluate(({ o, t }) => globalThis.__
 const delTramo = (lista) => lista.filter((d) => [d?.idPunto, d?.paradaId, d?.parada_id, d?.padreId, d?.padreid].includes(TRAMO) || d?.padreId === 'padre-TR1' || d?.paradaId === 'padre-TR1');
 
 test.describe('CC — El cambio de parada lleva su número de punto en idPunto', () => {
-  test('CC-1. El reparto, el evento del mapa y la confirmación de hijo3 llevan idPunto, y solo eso', async ({ page, context }) => {
+  test('CC-1. El reparto y el evento del mapa llevan idPunto, y solo eso', async ({ page, context }) => {
     await prepararPadre(page, context);
     await espiar(page);
     const r = await page.evaluate((p) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: p } }), TRAMO);
@@ -113,8 +112,6 @@ test.describe('CC — El cambio de parada lleva su número de punto en idPunto',
     await expect.poll(() => vistosEn(page, 'hijo5', cambio).then(delTramo), { timeout: 15_000, message: 'hijo5: el número de punto' }).toEqual([{ idPunto: TRAMO }]);
     await expect.poll(() => page.evaluate(() => globalThis.__eventosMapa).then((l) => l.filter((ev) => delTramo([ev.datos]).length)), { timeout: 15_000, message: 'el mapa: quién lo pidió y el número de punto' })
       .toEqual([{ origen: 'padre', datos: { idPunto: TRAMO } }]);
-    await expect.poll(() => deHijo(page, 'hijo3', 'NAVEGACION.CAMBIO_PARADA_CONFIRMADO').then(delTramo), { timeout: 15_000, message: 'la confirmación de hijo3' })
-      .toEqual([{ idPunto: TRAMO }]);
   });
 
   test('CC-2. La lista de hijo5 es una fila { idPunto, tipo, etiqueta, nombre } por punto del recorrido, en su orden', async ({ page, context }) => {

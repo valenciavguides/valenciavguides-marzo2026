@@ -60,9 +60,7 @@ test.describe('AE — Lo que el padre se dice a sí mismo pasa por el bus', () =
     await gotoAndWaitForFase1(page);
     await cargarHijosDelPadre(page);
 
-    // Fin del arranque = la condición real que dispara despacharLocal(APLICACION_INICIALIZADA)
-    // (paso 8.5 de la lavadora: el aviso 'aplicacion_lista' que antes marcaba este instante para
-    // los hijos se retiró — ningún hijo tenía handler que reaccionara a él).
+    // Fin del arranque: hijo2, hijo3 e hijo4 listos (_hijoListo_onTodosListos en el padre).
     for (const id of ['hijo2', 'hijo3', 'hijo4']) {
       await expect
         .poll(() => page.evaluate((i) => globalThis.estadoPadre?.hijosInicializados?.has(i) === true, id), { timeout: 60_000 })

@@ -1781,26 +1781,6 @@
     }
 
     // ============================================================
-    // NOTIFICAR AL PADRE PARA PREPARAR LOS HIJOS
-    // Durante el puzzle, el padre tiene tiempo para comunicar
-    // idioma y aventura a los hijos 1,2,3,4,5
-    // ============================================================
-    function notificarPadrePreparacion() {
-      if (globalThis.parent && globalThis.parent !== globalThis) {
-        _log.info('[SELECCION] Notificando al padre para preparar hijos...');
-        globalThis.mensajeria.enviarMensaje({
-          tipo: globalThis.TIPOS_MENSAJE.SELECCION.PREPARAR_HIJOS,
-          destino: 'padre',
-          datos: {
-            idioma: idiomaSeleccionado,
-            aventura: aventuraSeleccionada,
-            timestamp: Date.now()
-          }
-        });
-      }
-    }
-
-    // ============================================================
     // P14: VALIDAR CÓDIGO DE ACTIVACIÓN
     // ============================================================
     // IMPORTANTE: esta función solo valida FORMATO (código y email con
@@ -2305,7 +2285,6 @@
         _log.error('[SELECCION] No ha llegado si la aventura tiene audio: P9 se queda', error);
         return;
       }
-      notificarPadrePreparacion();
       if (hayAudios) {
         void mostrar(10);
       } else {
