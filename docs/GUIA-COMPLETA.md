@@ -479,7 +479,7 @@ El latido es el **supervisor de los hijos** y está siempre encendido, en cualqu
 1. `recargas` (las recargas seguidas del iframe) sube en 1.
 2. `logger.error` lo dice en consola, con quién y por qué: `[mensajeria] <id>: <motivo>. Se recarga su iframe (recarga seguida n.º N).`, con motivo `dejó de contestar al latido (3 seguidos sin respuesta)`, `contesta al latido pero no está entero (<lo que falta>), 3 latidos seguidos` o `no completó el apretón de manos (HIJO_LISTO) en N s desde que empezó a cargar`. La recarga de un hijo no enseña ningún aviso al usuario: el aviso de lo que no llega (§31.1) sale con lo que el usuario ha pedido y no llega.
 3. `olvidarHijoListo(id)` del state-manager: el iframe sale de la lista de hijos listos, la única (§5, «Espera de HIJO_LISTO»), así que deja de estar listo para el padre y para el bus a la vez, y su apretón empieza de nuevo bajo la regla 2. `cargaDesde` pasa a ser el instante de la recarga y `latidosSinRespuesta` vuelve a 0.
-4. `globalThis._vv_beforeHijoReload(id)`: el padre toma la foto del estado (§2.7a, §26.14). Si falla, la recarga sigue igualmente.
+4. `globalThis._vv_beforeHijoReload(id)`: el padre apunta que ese hijo se recarga, y la consola lo dice con el estado de ese momento (§2.7a, §26.14). Si falla, la recarga sigue igualmente.
 5. `elemento.src = elemento.src` fuerza la recarga.
 
 No hay tope de recargas: un hijo que no llega a arrancar se reintenta indefinidamente, con la gracia creciente de arriba. `recargas` vuelve a 0 cuando el iframe, estando listo, contesta un latido; una respuesta rezagada de la carga anterior, con el iframe todavía sin estar listo, no lo hace.
@@ -529,19 +529,19 @@ sequenceDiagram
 
 ### 2.7a. Qué se supervisa y qué se devuelve tras recargar
 
-El bus supervisa y recarga a **todos los hijos por igual**: ninguno está exento ni lleva marca propia. Lo único que cambia de uno a otro es lo que el padre le devuelve tras la recarga, en `_vv_afterHijoListo()` (`codigo-padre.html`), y solo si el modo es AVENTURA:
+El bus supervisa y recarga a **todos los hijos por igual**: ninguno está exento ni lleva marca propia. Lo único que cambia de uno a otro es lo que el padre le devuelve cuando vuelve a completar el apretón de manos, en `_vv_afterHijoListo()` (`codigo-padre.html`): se lo devuelve con el estado del momento en que vuelve, que puede no ser el del momento de la recarga, y solo si el modo de ese momento es AVENTURA:
 
 | Iframe | Qué se le devuelve tras recargar |
 |--------|----------------------------------|
 | `hijo1-opciones` | `AVENTURA.INICIADA` con el tiempo restante (`estado.tiempoRestante`) |
 | `hijo2` | Primero, el padre olvida el fuera de rango que le contó el hijo2 anterior (`estado.usuarioFueraRango` y las cuatro pantallas de franja, `_olvidarFueraDeRangoDeHijo2`); luego, `NAVEGACION.CAMBIO_PARADA` (por `despacharLocal`) con `idPunto` = el número de punto del elemento actual |
-| `hijo3` | `AUDIO.REPRODUCIR_REQUEST` con el audio en curso. Aparte, en cualquier modo y también en su primera carga, el estado de sus dos controles: el botón de retos (`_sincronizarRetoBtn`, §7.4) y la barra de progreso (`_reenviarProgressBarAHijo3`) |
+| `hijo3` | `AUDIO.REPRODUCIR_REQUEST` con el último audio que el padre le pidió reproducir, el del elemento actual (lo pide cada cambio de parada). Aparte, en cualquier modo y también en su primera carga, el estado de sus dos controles: el botón de retos (`_sincronizarRetoBtn`, §7.4) y la barra de progreso (`_reenviarProgressBarAHijo3`) |
 | `hijo4` | `RETO.MOSTRAR` con el reto que está a la vista; si no hay ninguno abierto, nada |
 | `seleccion`, `hijo5`, `hijo6-chat` | Nada: vuelven a su primera pantalla (la selección a P1) |
 
 **Un solo punto de registro.** El cargador de iframes del padre, `cargarHijo` (el único), llama a `globalThis.registrarIframeHijo(id, elemento)` (Script 1 de `codigo-padre.html`), que registra con `{ supervisado: true }`. Ningún cargador decide por su cuenta.
 
-**Antes de recargar**, `recargarIframe()` llama a `globalThis._vv_beforeHijoReload(hijoId)`, que toma la foto del estado (modo, parada, tiempo restante, audio y reto actuales) y la apunta en consola (`[PADRE][SNAPSHOT] Snapshot tomado para <id> antes de reload (modo: …, parada: …, tiempoRestante: …)`). La restauración ocurre después, cuando el hijo recargado vuelve a mandar su `HIJO_LISTO`.
+**Antes de recargar**, `recargarIframe()` llama a `globalThis._vv_beforeHijoReload(hijoId)`, que apunta que ese hijo se recarga y lo dice en consola con el estado de ese momento (`[PADRE][SNAPSHOT] <id> se recarga (modo: …, parada: …, tiempoRestante: …); al volver recibe lo suyo como esté entonces`). Lo suyo se lo devuelve el padre cuando el hijo recargado vuelve a mandar su `HIJO_LISTO`, con lo que hay entonces: si, mientras vuelve, la aplicación entra en AVENTURA o cambia el elemento, recibe lo de ese momento (spec 236).
 
 ---
 
@@ -4918,7 +4918,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-f84a89e807f8'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-4f4b22fa6df6'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5644,7 +5644,7 @@ hijo6 envía: `SISTEMA.HIJO_LISTO`, `SISTEMA.HEARTBEAT_RESPONSE` (la contesta su
 | `progresarSiguienteElemento` | `codigo-padre.html` | `despacharLocal({ tipo: CAMBIO_PARADA, datos: datosCambio })`, con `datosCambio = { idPunto }` |
 | `_restoreBroadcast` | `codigo-padre.html` | `despacharLocal({ tipo: CAMBIO_PARADA, datos })`, con `datos = { idPunto }` |
 | `_hdl_SISTEMA_CAMBIO_MODO` (vuelta de CASA a AVENTURA) | `codigo-padre.html` | `despacharLocal({ tipo: CAMBIO_PARADA, datos: { idPunto: estado.paradaRealCongelada } })` |
-| snapshot de recuperación de hijo2 | `codigo-padre.html` | `despacharLocal({ tipo: CAMBIO_PARADA, datos: { idPunto: snap.idPunto } })` |
+| recuperación de hijo2 | `codigo-padre.html` | `despacharLocal({ tipo: CAMBIO_PARADA, datos: { idPunto } })`, con el elemento actual |
 
 #### `GPS.ACTIVAR` — handler en Script 2
 
@@ -8228,6 +8228,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `233-el-nombre-en-pantalla-lo-compone-un-solo-sitio.spec.js` | 16 | El nombre en pantalla lo compone un solo sitio, `js/nombres-en-pantalla.js` (§10.1, «Nombres en pantalla»): una parada, «📌N: nombre», con el nombre de la tabla, que no es el de los datos (CO-1); un tramo, «📌N: inicio → 🎯: fin», y con el banner « 🧭» al final (CO-2); el inicio lleva el 0 y un tramo sin flecha tiene el mismo inicio y fin (CO-3); un idioma sin tabla (la del francés, quitada en la página) enseña el español y lo dice una vez, y un punto que no existe da `null` y lo dice (CO-4); una referencia del mapa da su nombre tal cual, y una sin nombre, vacío y sin aviso (CO-5); cada idioma de la app tiene su tabla, con todos los puntos del español (CO-6). Con el padre y sus hijos en AVENTURA: el banner de hijo3 enseña el rótulo con su 🧭 al activarse una parada y un tramo (BN-1), y vuelve con él cuando el supervisor recarga hijo3 (BN-2); la ventana de la imagen de una parada lleva su rótulo de encabezado del texto y su nombre de `alt` de la foto (IM-1). Con nombres centinela puestos en la tabla: el cartel de paso a un tramo nombra lo terminado y el tramo con ellos (CA-1), y el de paso entre dos paradas también (CA-2); dos paradas seguidas con el mismo nombre en la tabla y distinto en sus filas, dos de la Lonja, dicen «la siguiente, en el mismo lugar» (CA-3); el «Ha llegado» del inicio (CA-4) y las dos pantallas del rescate (CA-5) llevan el de la tabla; el padre manda al mapa completo cada referencia con el suyo, y el resto como está (CA-6); y cada botón de hijo5, el de su punto (CA-7). |
 | `234-la-lista-de-hijos-listos-es-una-sola.spec.js` | 3 | Una sola lista dice qué hijos han completado el apretón de manos desde su última carga, la del estado del padre (§5, «Espera de HIJO_LISTO»), contra la aplicación real: cuando el supervisor del bus recarga a hijo4 (su documento pasa a `about:blank`), en ese instante no está listo ni para el padre ni para el bus, y con su `HIJO_LISTO` nuevo vuelve a estarlo para los dos, en su documento (LU-1); `olvidarHijoListo` y `marcarHijoListo` del state-manager cambian la lista del padre, y `hijoEstaListo` la lee (LU-2); el state-manager no guarda una copia del estado del padre: ni `getEstadoPadre` ni `setEstadoPadre`, y `getEstado()` sin `estadoPadre` (LU-3) |
 | `235-al-entrar-en-aventura-la-espera-a-los-hijos-no-se-cuelga.spec.js` | 4 | La espera a los hijos al entrar en AVENTURA (`esperarHijosListos`, §2.5): con todos listos contesta enseguida `{ listos: true, faltan: [] }` (EA-1); con un marco supervisado sin el apretón de manos dura su plazo y contesta que falta él, con desde cuándo carga y cuántas recargas seguidas lleva (EA-2); un marco registrado sin supervisar no cuenta (EA-3); y contra la aplicación real, con el service worker bloqueado, hijo2 recargado por el supervisor con su página retrasada: la entrada sigue a los 10 s, la consola dice que falta hijo2, y hijo2, al conectarse después, recibe el modo AVENTURA (EA-4) |
+| `236-un-hijo-que-vuelve-de-una-recarga-recibe-lo-de-ahora.spec.js` | 2 | Un hijo que vuelve de una recarga del supervisor recibe lo suyo como está al volver (`_vv_afterHijoListo`, §2.7a), contra la aplicación real con la página del hijo retrasada 25 s y el service worker bloqueado: hijo2, recargado antes de entrar en AVENTURA y de vuelta después, recibe su elemento, el actual (RS-1); si el usuario pasa del elemento A al B mientras hijo3 se recarga, hijo3 vuelve con el audio de B y no con el de A (RS-2) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8766,7 +8767,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 225 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 226 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9284,7 +9285,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-f84a89e807f8';
+const CACHE_VERSION = 'v-4f4b22fa6df6';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12184,22 +12185,22 @@ Los pasos 3 y 4 son el cuerpo del handler de `PADRE_DATOS`. Sin el paso 2 no ocu
 
 ---
 
-### 26.14 Snapshot de recuperación tras un reload por heartbeat
+### 26.14 La recuperación de un hijo tras un reload por heartbeat
 
 #### Qué problema resuelve
 
 El supervisor del latido (`js/mensajeria.js`) fuerza el reload de un iframe si lleva `MAX_LATIDOS_SIN_RESPUESTA` (3) latidos sin contestar o si no completa su apretón de manos dentro de su gracia de arranque (`recargarIframe`: self-assign de `iframe.src`). Tras el reload, el iframe pasa por el handshake normal (HIJO_PREPARADO → PADRE_DATOS → HIJO_LISTO → PADRE_CONFIRMA_HIJO_LISTO). El problema es que el estado dinámico de la aventura en ese iframe se pierde: el temporizador de hijo1 se reinicia, el audio de hijo3 se corta, el reto visible en hijo4 desaparece.
 
-#### Arquitectura del snapshot
+#### Cómo funciona
 
-El sistema usa dos hooks globales + un objeto de estado en Script 2:
+El sistema usa dos hooks globales, un objeto con lo que está a la vista (`_snapshotRecuperacion`) y el conjunto de los hijos que se están recargando (`_reloadsPendientes`), en Script 2:
 
 ```text
 recargarIframe(registro)             [js/mensajeria.js]
   ↓ olvidarHijoListo(id): sale de la lista de hijos listos, para el padre y para el bus
   ↓ llama globalThis._vv_beforeHijoReload(id)
-      → toma snapshot de _snapshotRecuperacion + el punto del elemento actual (idPunto)
-      → guarda en _reloadsPendientes[id]
+      → apunta el id en _reloadsPendientes
+      → lo dice en consola, con el modo, la parada y el tiempo de ese momento
   ↓ registro.elemento.src = registro.elemento.src (reload)
 
 ... el iframe se recarga y hace handshake normal ...
@@ -12207,9 +12208,9 @@ recargarIframe(registro)             [js/mensajeria.js]
 _hdl_SISTEMA_HIJO_LISTO(mensaje)     [codigo-padre.html Script 1]
   ↓ await _hijoListo_confirmarAlHijo(hijoId)
   ↓ llama globalThis._vv_afterHijoListo(hijoId)
-      → lee _reloadsPendientes[hijoId]
-      → si modo === 'aventura': envía mensajes de restauración
-      → limpia el snapshot
+      → si el id está en _reloadsPendientes, lo quita
+      → si el modo de ESE momento es 'aventura': le devuelve lo suyo como está entonces
+      → (el hijo que no se recargó no está en el conjunto: no recibe nada de aquí)
 ```
 
 #### Estado rastreado continuamente (Script 2)
@@ -12217,7 +12218,7 @@ _hdl_SISTEMA_HIJO_LISTO(mensaje)     [codigo-padre.html Script 1]
 | Campo | Fuente | Se usa para restaurar |
 |---|---|---|
 | `estado.tiempoRestante` | `_hdl_AVENTURA_TIEMPO_ACTUALIZADO` (cada tick de hijo1) | `hijo1`: re-envía `AVENTURA.INICIADA` con tiempo restante |
-| `_snapshotRecuperacion.audioActual` | `_solicitarAudioParaParada()`, en cada cambio de parada (también el de una reanudación): resuelve `audioData` vía `_resolverAudioData()` antes de guardar el snapshot | `hijo3`: re-envía `AUDIO.REPRODUCIR_REQUEST` con el audio ya resuelto, sin depender de un cache-miss posterior |
+| `_snapshotRecuperacion.audioActual` | `_solicitarAudioParaParada()`, en cada cambio de parada (también el de una reanudación): resuelve `audioData` vía `_resolverAudioData()` antes de guardarlo | `hijo3`: re-envía `AUDIO.REPRODUCIR_REQUEST` con el audio ya resuelto, sin depender de un cache-miss posterior |
 | `_snapshotRecuperacion.retoActual` | `_enviarRetoMostrar()` antes del send — único constructor de `RETO.MOSTRAR`, llamado tanto desde `_hdl_RETO_SOLICITAR` como desde `_procesarResultadoReto()` cuando queda un siguiente reto en la cola de la misma parada; `_hdl_RETO_COMPLETADO` lo limpia a `null` nada más entrar, y esa misma llamada lo repuebla si la parada aún no ha cerrado; `_hdl_RETO_OCULTAR` lo limpia cuando el reto se cierra, resuelto o no: guarda solo un reto que está a la vista | `hijo4`: re-envía `RETO.MOSTRAR` |
 | `idPuntoDe(globalThis.estadoPadre.elementoActual)` | El punto del elemento actual del padre (lo fija `NAVEGACION.CAMBIO_PARADA`) | `hijo2`: el padre despacha en su propio bus `NAVEGACION.CAMBIO_PARADA` con esa parada, y su handler avisa a hijo2 como en cualquier cambio |
 
@@ -12225,20 +12226,20 @@ _hdl_SISTEMA_HIJO_LISTO(mensaje)     [codigo-padre.html Script 1]
 
 | Hijo | Mensaje enviado | Condición |
 |---|---|---|
-| `hijo1` | `AVENTURA.INICIADA { tiempoEstimado: tiempoRestante, pausado: false }` | `tiempoRestante !== undefined` y modo aventura |
-| `hijo2` | Primero olvida el fuera de rango que le contó el hijo2 anterior —`_olvidarFueraDeRangoDeHijo2`: `estado.usuarioFueraRango` a `{ activo: false }`, y el audio, el botón de retos y «avanzar» resincronizados— y quita las cuatro pantallas de franja (`_ocultarPantallasDistanciaDelElemento`); luego `despacharLocal(NAVEGACION.CAMBIO_PARADA { idPunto: snap.idPunto })` en el padre, no un envío a hijo2: pasa por `_hdl_NAVEGACION_CAMBIO_PARADA`, que avisa a hijo2 | modo aventura (el `CAMBIO_PARADA`, con un elemento actual) |
-| `hijo3` | `AUDIO.REPRODUCIR_REQUEST { audioId, audioData, autoplay }` | `audioActual !== null` y modo aventura |
-| `hijo4` | `RETO.MOSTRAR { retoId, contexto, retosArray, idioma }` | `retoActual !== null` y modo aventura |
+| `hijo1` | `AVENTURA.INICIADA { tiempoEstimado: tiempoRestante, pausado: false }` | `tiempoRestante !== undefined` y modo aventura al volver |
+| `hijo2` | Primero olvida el fuera de rango que le contó el hijo2 anterior —`_olvidarFueraDeRangoDeHijo2`: `estado.usuarioFueraRango` a `{ activo: false }`, y el audio, el botón de retos y «avanzar» resincronizados— y quita las cuatro pantallas de franja (`_ocultarPantallasDistanciaDelElemento`); luego `despacharLocal(NAVEGACION.CAMBIO_PARADA { idPunto })`, con el elemento actual, en el padre, no un envío a hijo2: pasa por `_hdl_NAVEGACION_CAMBIO_PARADA`, que avisa a hijo2 | modo aventura al volver (el `CAMBIO_PARADA`, con un elemento actual) |
+| `hijo3` | `AUDIO.REPRODUCIR_REQUEST { audioId, audioData, autoplay }` | `audioActual !== null` y modo aventura al volver |
+| `hijo4` | `RETO.MOSTRAR { retoId, contexto, retosArray, idioma }` | `retoActual !== null` y modo aventura al volver |
 
-Si el modo no es aventura al momento del reload, el snapshot se descarta sin enviar nada (en modo CASA no hay estado que restaurar).
+Se decide con el modo del momento en que el hijo vuelve, y se le devuelve lo de ese momento: si al volver el modo no es aventura, no se le envía nada (en modo CASA no hay estado que devolver); si, mientras vuelve, la aplicación entra en AVENTURA o cambia el elemento, recibe el elemento y el audio de ese momento (spec 236).
 
-**Los dos controles de hijo3 no salen del snapshot.** hijo3 nace con el botón de retos y la barra de progreso apagados, así que en cada `HIJO_LISTO` suyo —el primero y los de cada recarga, en cualquier modo— el padre le manda el estado que les toca en ese momento, preguntando al sitio que decide cada uno: `_sincronizarRetoBtn()` (§7.4) y `_reenviarProgressBarAHijo3()`. La barra la decide `actualizarEstadoControlesAudioPadre()`, que avisa a hijo3 solo cuando el estado cambia respecto al último mandado y solo si hijo3 figura en `estado.hijosInicializados`; `_reenviarProgressBarAHijo3()` olvida lo último mandado y la llama. Cubierto por `tests/e2e/125-un-hijo-recargado-queda-como-estaba.spec.js` (HR-1 a HR-4).
+**Los dos controles de hijo3 no salen de esta devolución.** hijo3 nace con el botón de retos y la barra de progreso apagados, así que en cada `HIJO_LISTO` suyo —el primero y los de cada recarga, en cualquier modo— el padre le manda el estado que les toca en ese momento, preguntando al sitio que decide cada uno: `_sincronizarRetoBtn()` (§7.4) y `_reenviarProgressBarAHijo3()`. La barra la decide `actualizarEstadoControlesAudioPadre()`, que avisa a hijo3 solo cuando el estado cambia respecto al último mandado y solo si hijo3 figura en `estado.hijosInicializados`; `_reenviarProgressBarAHijo3()` olvida lo último mandado y la llama. Cubierto por `tests/e2e/125-un-hijo-recargado-queda-como-estaba.spec.js` (HR-1 a HR-4).
 
 **El fuera de rango de hijo2 no sobrevive a su recarga.** Lo decide hijo2 y se lo cuenta al padre (§31.4); el hijo2 recargado empieza de cero, y solo avisa de volver dentro de rango (`GPS.DENTRO_DE_RANGO`) si él mismo vio la salida. Por eso el padre lo olvida al recibirlo, antes de devolverle su elemento, con la misma función que atiende `GPS.DENTRO_DE_RANGO` (`_olvidarFueraDeRangoDeHijo2`), y la lectura siguiente decide: si el usuario sigue fuera, el hijo2 nuevo se lo vuelve a contar y su pantalla vuelve. La pantalla del bloqueo de los 5 km y la de precisión no son de hijo2, y se quedan como están. Cubierto por `tests/e2e/186-al-recargarse-hijo2-el-padre-olvida-su-fuera-de-rango.spec.js` (RH-1 y RH-2).
 
 #### `NAVEGACION.CAMBIO_PARADA` de restauración es una reconfirmación, no un cambio real
 
-El despacho para hijo2 (`snap.idPunto`, fila de la tabla de arriba) apunta siempre al elemento que YA estaba activo antes del reload — nunca a uno distinto. `completarCambioParada()` (`js/funciones-mapa.js`) reconoce este caso al principio de la función: si el `idPunto` recibido coincide con `estadoMapa.paradaActual` (el elemento ya activo), retorna de inmediato sin ejecutar el resto de la función — sin limpiar capas, sin volver a revelar el trazado, sin volver a dibujar marcadores. Sin este guard, la reconfirmación se procesaría como si fuera un cambio de elemento real: limpiaría la polyline manual de navegación aunque el usuario la hubiera pedido a propósito para ese mismo elemento segundos antes, y repetiría el zoom/reset visual completo por un heartbeat reload de hijo2, no por un avance real de la aventura.
+El despacho para hijo2 (fila de la tabla de arriba) apunta al elemento actual del padre cuando hijo2 vuelve, el que el padre y el mapa ya tienen activo — nunca a uno distinto. `completarCambioParada()` (`js/funciones-mapa.js`) reconoce este caso al principio de la función: si el `idPunto` recibido coincide con `estadoMapa.paradaActual` (el elemento ya activo), retorna de inmediato sin ejecutar el resto de la función — sin limpiar capas, sin volver a revelar el trazado, sin volver a dibujar marcadores. Sin este guard, la reconfirmación se procesaría como si fuera un cambio de elemento real: limpiaría la polyline manual de navegación aunque el usuario la hubiera pedido a propósito para ese mismo elemento segundos antes, y repetiría el zoom/reset visual completo por un heartbeat reload de hijo2, no por un avance real de la aventura.
 
 #### Dónde vive cada pieza
 
@@ -12703,7 +12704,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-f84a89e807f8';
+const CACHE_VERSION = 'v-4f4b22fa6df6';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

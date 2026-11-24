@@ -8595,11 +8595,13 @@ await _comprobarReanudacionAventura(logPrefix);
         precargarEfectos_S2([EFECTOS_S2.TIEMPO_ACABADO]);
 
         // ============================================================
-        // SISTEMA DE SNAPSHOT — recuperación de estado tras heartbeat reload
-        // Cuando mensajeria.js fuerza el reload de un iframe por heartbeat perdido,
-        // el padre toma un snapshot del estado activo y lo restaura tras el re-handshake.
-        // Flujo: recargarIframe (bus) → _vv_beforeHijoReload (snapshot) → reload →
-        //        HIJO_PREPARADO → PADRE_DATOS → HIJO_LISTO → _vv_afterHijoListo (restaurar)
+        // LA RECUPERACIÓN DE UN HIJO QUE RECARGA EL SUPERVISOR DEL BUS
+        // Al recargarlo, el padre apunta quién se recarga (_vv_beforeHijoReload); cuando vuelve a completar el apretón de manos, le
+        // devuelve lo suyo COMO ESTÁ AHORA (_vv_afterHijoListo), si el modo de ahora es AVENTURA: el modo, el elemento, el audio,
+        // el reto y el reloj pueden haber cambiado mientras volvía (la entrada en AVENTURA, un avance con hijo3 recargándose…), y
+        // una foto tomada al recargarlo le devolvería lo de entonces.
+        // Flujo: recargarIframe (bus) → _vv_beforeHijoReload (lo apunta) → reload →
+        //        HIJO_PREPARADO → PADRE_DATOS → HIJO_LISTO → _vv_afterHijoListo (le devuelve lo suyo)
         // ============================================================
         // El tiempo restante NO se guarda aquí: vive en `estado.tiempoRestante`, que
         // `_hdl_AVENTURA_TIEMPO_ACTUALIZADO` actualiza siempre. Tenerlo también aquí obligaba a
@@ -8608,36 +8610,31 @@ await _comprobarReanudacionAventura(logPrefix);
         // hijo1 sin temporizador que restaurar en cuanto no la hubiera tocado.
         const _snapshotRecuperacion = {
             audioActual: null,         // { audioId, audioData, autoplay } del último REPRODUCIR_REQUEST
-            retoActual: null           // { retoId, contexto, retosArray, idioma } del último RETO.MOSTRAR
+            retoActual: null           // { retoId, contexto, retosArray, idioma } del reto a la vista (RETO.MOSTRAR; se borra al cerrarse)
         };
-        const _reloadsPendientes = {}; // { [hijoId]: snapshot } — limpiado tras restaurar
+        const _reloadsPendientes = new Set(); // los hijos que el supervisor está recargando, hasta que vuelven
 
         globalThis._vv_beforeHijoReload = function(hijoId) {
-            const modoActual = globalThis.estadoPadre?.modo?.actual;
-            _reloadsPendientes[hijoId] = {
-                modo: modoActual,
-                tiempoRestante: estado?.tiempoRestante,
-                audioActual: _snapshotRecuperacion.audioActual,
-                retoActual: _snapshotRecuperacion.retoActual,
-                idPunto: globalThis.idPuntoDe(globalThis.estadoPadre?.elementoActual)
-            };
-            logger.warn(`[PADRE][SNAPSHOT] Snapshot tomado para ${hijoId} antes de reload (modo: ${modoActual}, parada: ${globalThis.idPuntoDe(globalThis.estadoPadre?.elementoActual)}, tiempoRestante: ${estado?.tiempoRestante})`);
+            _reloadsPendientes.add(hijoId);
+            // Por `globalThis.estadoPadre` y no por `estado`: esta función existe antes de la `const estado` de este script.
+            const ep = globalThis.estadoPadre;
+            logger.warn(`[PADRE][SNAPSHOT] ${hijoId} se recarga (modo: ${ep?.modo?.actual ?? 'sin decidir'}, parada: ${globalThis.idPuntoDe(ep?.elementoActual) ?? 'ninguna'}, tiempoRestante: ${ep?.tiempoRestante}); al volver recibe lo suyo como esté entonces`);
         };
 
         globalThis._vv_afterHijoListo = async function(hijoId) {
-            const snap = _reloadsPendientes[hijoId];
-            if (!snap) return;
-            delete _reloadsPendientes[hijoId];
-            if (snap.modo !== MODOS.AVENTURA) return; // Solo restaurar en modo aventura
-            logger.info(`[PADRE][SNAPSHOT] Restaurando estado para ${hijoId} tras reload...`);
+            if (!_reloadsPendientes.delete(hijoId)) return;
+            // El modo de ahora, no el de cuando se recargó: si vuelve ya en AVENTURA, lo suyo le toca.
+            if (estado.modo?.actual !== MODOS.AVENTURA) return;
+            const idPunto = globalThis.idPuntoDe(estado.elementoActual);
+            logger.info(`[PADRE][SNAPSHOT] ${hijoId} ha vuelto: recibe lo suyo como está ahora (parada: ${idPunto ?? 'ninguna'})`);
             try {
                 // 'hijo1-opciones', no 'hijo1': es el id con el que el iframe está registrado en la
                 // mensajería y el que llega en el `origen` de su HIJO_LISTO. Con el nombre corto
                 // esta rama no se cumplía nunca y, aunque se hubiera cumplido, el destino no
                 // existía: la restauración del temporizador no llegaba a ninguna parte.
-                if (hijoId === 'hijo1-opciones' && snap.tiempoRestante !== undefined && snap.tiempoRestante !== null) {
-                    await enviarMensaje_S2({ tipo: TIPOS_MENSAJE.AVENTURA.INICIADA, destino: 'hijo1-opciones', datos: { tiempoEstimado: snap.tiempoRestante, pausado: false, timestamp: Date.now() } });
-                    logger.info(`[PADRE][SNAPSHOT] ✅ Temporizador restaurado para hijo1: ${snap.tiempoRestante}s`);
+                if (hijoId === 'hijo1-opciones' && estado.tiempoRestante !== undefined && estado.tiempoRestante !== null) {
+                    await enviarMensaje_S2({ tipo: TIPOS_MENSAJE.AVENTURA.INICIADA, destino: 'hijo1-opciones', datos: { tiempoEstimado: estado.tiempoRestante, pausado: false, timestamp: Date.now() } });
+                    logger.info(`[PADRE][SNAPSHOT] ✅ Temporizador restaurado para hijo1: ${estado.tiempoRestante}s`);
                 }
                 if (hijoId === 'hijo2') {
                     // El hijo2 recargado empieza de cero: lo que le contó del rango al padre el anterior ya no vale. Se olvida
@@ -8650,7 +8647,7 @@ await _comprobarReanudacionAventura(logPrefix);
                     await _olvidarFueraDeRangoDeHijo2('[PADRE][SNAPSHOT]');
                     logger.info('[PADRE][SNAPSHOT] ✅ Fuera de rango de hijo2 olvidado: el hijo2 recargado empieza de cero');
                 }
-                if (hijoId === 'hijo2' && snap.idPunto) {
+                if (hijoId === 'hijo2' && idPunto) {
                     // Un solo camino (paso 7 de la lavadora): pasa por despacharLocal,
                     // igual que cualquier otro cambio de parada real, para heredar lo que
                     // solo dispara _hdl_NAVEGACION_CAMBIO_PARADA — el elemento actual del
@@ -8658,21 +8655,21 @@ await _comprobarReanudacionAventura(logPrefix);
                     // de esa parada. Un envío directo a hijo2 dejaba a hijo2 mostrando la
                     // parada recuperada mientras el padre se quedaba con su estado y sus
                     // precargas desincronizados de lo que el usuario veía.
-                    const _resultadoParadaSnapshot = await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: { idPunto: snap.idPunto } });
+                    const _resultadoParadaSnapshot = await globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos: { idPunto } });
                     if (_resultadoParadaSnapshot?.exito) {
-                        logger.info(`[PADRE][SNAPSHOT] ✅ Parada restaurada para hijo2: ${snap.idPunto}`);
+                        logger.info(`[PADRE][SNAPSHOT] ✅ Parada restaurada para hijo2: ${idPunto}`);
                     } else {
                         logger.warn(`[PADRE][SNAPSHOT] Parada NO restaurada para hijo2: ${_resultadoParadaSnapshot?.error || 'sin detalle'}`);
                     }
                 }
-                if (hijoId === 'hijo3' && snap.audioActual) {
+                if (hijoId === 'hijo3' && _snapshotRecuperacion.audioActual) {
                     // El mismo camino reforzado que el cambio de parada (_enviarAudioRequestConReintento): confirmación real
                     // de hijo3.
-                    await _enviarAudioRequestConReintento({ ...snap.audioActual, timestamp: Date.now() }, '[PADRE][SNAPSHOT]');
+                    await _enviarAudioRequestConReintento({ ..._snapshotRecuperacion.audioActual, timestamp: Date.now() }, '[PADRE][SNAPSHOT]');
                     logger.info(`[PADRE][SNAPSHOT] ✅ Audio restaurado para hijo3`);
                 }
-                if (hijoId === 'hijo4' && snap.retoActual) {
-                    await enviarMensaje_S2({ tipo: TIPOS_MENSAJE.RETO.MOSTRAR, destino: 'hijo4', datos: { ...snap.retoActual, timestamp: Date.now() } });
+                if (hijoId === 'hijo4' && _snapshotRecuperacion.retoActual) {
+                    await enviarMensaje_S2({ tipo: TIPOS_MENSAJE.RETO.MOSTRAR, destino: 'hijo4', datos: { ..._snapshotRecuperacion.retoActual, timestamp: Date.now() } });
                     logger.info(`[PADRE][SNAPSHOT] ✅ Reto restaurado para hijo4`);
                 }
             } catch (e) { logger.error(`[PADRE][SNAPSHOT] Error restaurando ${hijoId}:`, e); }
