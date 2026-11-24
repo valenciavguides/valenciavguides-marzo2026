@@ -8501,7 +8501,7 @@ await _comprobarReanudacionAventura(logPrefix);
     <!-- Este script maneja inicialización del mapa y diagnósticos    -->
     <!-- ============================================================ -->
     <script type="module">
-        /* global showGpsSignalOverlay, limpiarDatosAventura, _ventanaVideoConReproductor, _videoLoadError */
+        /* global limpiarDatosAventura, _ventanaVideoConReproductor, _videoLoadError */
         // El almacenamiento del dispositivo pasa siempre por js/almacenamiento.js (ver Script 1).
         const almacen = globalThis.almacen;
 
@@ -11420,8 +11420,8 @@ await _comprobarReanudacionAventura(logPrefix);
                 try {
                     await activarGPS();
                 } catch (gpsErr) {
+                    // La pantalla de sin señal ya la ha enseñado activarGPS, que es quien sabe por qué no hay GPS: aquí solo se dice.
                     (globalThis.logger || console).error(`${logPrefix} ❌ GPS denegado:`, gpsErr?.message);
-                    showGpsSignalOverlay(1, gpsErr?.message);
                     return;
                 }
                 (globalThis.logger || console).info(`${logPrefix} ✅ GPS activo`);

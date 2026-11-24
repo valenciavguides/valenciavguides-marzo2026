@@ -4892,7 +4892,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-83d4f6e9a89a'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-6e9915736faf'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5059,7 +5059,7 @@ El iframe `En-busca-del-tesoro.html` es el punto de entrada del usuario.
 |-------|-------|
 | Payload | `{ timestamp }` |
 | Handler en padre | `_hdl_SELECCION_P15_MOSTRADA` |
-| Acción | `_fase2CargarDatos()` (los datos de la aventura, sin esperarlos) y, a la vez, `cargarRestoDeiframes()` (hijo1-4 y hijo6) + `cargarHijoCasa()` (hijo5). En cuanto terminan los hijos se marca `_iframesPreCargadosP15 = true`. Después: `activarGPS()` siempre, en prod y en dev por igual; si GPS deniega, `showGpsSignalOverlay(1)` y aborta — **el flag ya está puesto y así se queda**. Guard `_iframesPreCargadosP15` evita doble carga. |
+| Acción | `_fase2CargarDatos()` (los datos de la aventura, sin esperarlos) y, a la vez, `cargarRestoDeiframes()` (hijo1-4 y hijo6) + `cargarHijoCasa()` (hijo5). En cuanto terminan los hijos se marca `_iframesPreCargadosP15 = true`. Después: `activarGPS()` siempre, en prod y en dev por igual; si GPS deniega, la pantalla de sin señal ya la ha enseñado `activarGPS()` (con el código 1, los permisos: un solo sitio decide ese aviso) y el handler acaba ahí — **el flag ya está puesto y así se queda**. Guard `_iframesPreCargadosP15` evita doble carga. |
 
 > **El flag se marca con los iframes, no con el GPS.** `_iframesPreCargadosP15` afirma exactamente lo que dice su nombre, y sus dos únicos lectores (el `return` temprano de `_hdl_SELECCION_P15_MOSTRADA` y el `if` de `_hdl_SELECCION_AVENTURA_ACTIVADA`) solo preguntan por los iframes. Marcarlo después del bloque del GPS lo convertiría en una afirmación falsa por dos vías, ambas con los iframes ya cargados: si el GPS tarda —su bucle de reintentos alcanza 48 s con el backoff exponencial— y el usuario acepta la normativa antes, o si el GPS se deniega, en cuyo caso el `return` saldría sin marcarlo **nunca**. Esta segunda vía no sería una carrera sino un determinismo: cualquier usuario que deniegue la ubicación entraría siempre por la rama fallback de `AVENTURA_ACTIVADA`, que reasigna el `src` de los cinco iframes ya cargados.
 
@@ -8155,6 +8155,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `235-al-entrar-en-aventura-la-espera-a-los-hijos-no-se-cuelga.spec.js` | 4 | La espera a los hijos al entrar en AVENTURA (`esperarHijosListos`, §2.5): con todos listos contesta enseguida `{ listos: true, faltan: [] }` (EA-1); con un marco supervisado sin el apretón de manos dura su plazo y contesta que falta él, con desde cuándo carga y cuántas recargas seguidas lleva (EA-2); un marco registrado sin supervisar no cuenta (EA-3); y contra la aplicación real, con el service worker bloqueado, hijo2 recargado por el supervisor con su página retrasada: la entrada sigue a los 10 s, la consola dice que falta hijo2, y hijo2, al conectarse después, recibe el modo AVENTURA (EA-4) |
 | `236-un-hijo-que-vuelve-de-una-recarga-recibe-lo-de-ahora.spec.js` | 2 | Un hijo que vuelve de una recarga del supervisor recibe lo suyo como está al volver (`_vv_afterHijoListo`, §2.7a), contra la aplicación real con la página del hijo retrasada 25 s y el service worker bloqueado: hijo2, recargado antes de entrar en AVENTURA y de vuelta después, recibe su elemento, el actual (RS-1); si el usuario pasa del elemento A al B mientras hijo3 se recarga, hijo3 vuelve con el audio de B y no con el de A (RS-2) |
 | `237-los-avisos-que-nadie-usa-no-viajan.spec.js` | 3 | Los avisos sin uso no viajan por el bus: `RETO.MOSTRADO`, `RETO.CONFIRMADO`, `NAVEGACION.CAMBIO_PARADA_CONFIRMADO`, `SELECCION.PREPARAR_HIJOS`, `SISTEMA.APLICACION_INICIALIZADA` y `NAVEGACION.GPS.ERROR` no están en `TIPOS_MENSAJE` (AN-1), ni el padre ni hijo2, hijo3 o hijo4 tienen handler para ellos (AN-2), y por el camino real —AVENTURA, un elemento con reto activado y su reto a la vista— ningún frame recibe ninguno; hijo3 recibe el cambio de parada y hijo4 el reto (AN-3, control) |
+| `238-el-aviso-de-gps-denegado-lo-decide-un-solo-sitio.spec.js` | 1 | El aviso de GPS denegado lo decide un solo sitio, `activarGPS()`: en P15, con el permiso de ubicación denegado, la pantalla de sin señal sale una vez (GD-1); control: se ve, con el botón de los permisos, y los hijos se han cargado |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8693,7 +8694,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 227 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 228 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9211,7 +9212,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-83d4f6e9a89a';
+const CACHE_VERSION = 'v-6e9915736faf';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12619,7 +12620,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-83d4f6e9a89a';
+const CACHE_VERSION = 'v-6e9915736faf';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
