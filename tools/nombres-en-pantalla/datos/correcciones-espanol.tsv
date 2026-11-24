@@ -1,6 +1,6 @@
 # Los nombres en pantalla en español: el nombre de los datos (js/coordenadas-aventuras.js) → el que se enseña. Las
-# correcciones del usuario, las erratas claras y las que aprobó por analogía (sus Word, docs/nombres-en-pantalla, fuera de
-# git). Lo lee tools/nombres-en-pantalla/generar.cjs.
+# correcciones del usuario en su Word de revisión, las erratas claras y las que aprobó por analogía.
+# Lo lee tools/nombres-en-pantalla/generar.cjs.
 Calle de los Serranos (FINAL)	Calle de los Serranos
 Casa de los Gatos 😸	Casa de los Gatos
 Casa de los Gatos 😼	Casa de los Gatos
