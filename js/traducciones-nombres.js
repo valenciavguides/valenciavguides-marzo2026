@@ -4729,5 +4729,1581 @@ export const NOMBRES = {
       ],
       "Av34km-P-138": "Tours de Serranos"
     }
+  },
+  "it": {
+    "Aventura1": {
+      "REF-1": "Torri di Serranos",
+      "REF-2": "Palazzo dei Borgia (Parlamento Valenciano)",
+      "REF-3": "Piazza della Vergine",
+      "REF-4": "Piazza Decimo Giunio Bruto (Almoina)",
+      "REF-5": "Cattedrale di Valencia",
+      "REF-6": "Museo Archeologico dell'Almoina",
+      "REF-7": "Reale Basilica di Nostra Signora degli Abbandonati",
+      "REF-8": "Palazzo Arcivescovile",
+      "REF-9": "Piazza del Municipio",
+      "REF-10": "Municipio di Valencia",
+      "REF-11": "Stazione del Nord",
+      "REF-12": "Arena dei tori",
+      "REF-13": "Casa in stile arabo",
+      "REF-14": "Palazzo delle Comunicazioni (Poste)",
+      "REF-15": "Banca Centrale di Valencia",
+      "REF-16": "Palazzo del Marchese di Dos Aguas (Museo Nazionale della Ceramica)",
+      "REF-17": "Mercato Centrale",
+      "REF-18": "Reale Parrocchia dei Santos Juanes (San Juan del Mercado)",
+      "REF-19": "Loggia della Seta di Valencia",
+      "REF-20": "Piazza del Dottor López Collado",
+      "REF-21": "Piazza del Negrito",
+      "REF-22": "Via Caballeros",
+      "REF-23": "Palazzo della Generalitat Valenciana",
+      "Av1-P-0": "Torri di Serranos",
+      "Av1-TR-1": [
+        "Torri di Serranos",
+        "Piazza della Crida (Ponte di Serranos)"
+      ],
+      "Av1-P-1": "Piazza della Crida (Ponte di Serranos)",
+      "Av1-TR-2": [
+        "Piazza della Crida",
+        "Via Muro de Santa Ana"
+      ],
+      "Av1-P-2": "Via Muro de Santa Ana",
+      "Av1-TR-3": [
+        "Via Muro de Santa Ana",
+        "Palazzo dei Borgia (Parlamento Valenciano)"
+      ],
+      "Av1-P-3": "Chiesa di San Lorenzo",
+      "Av1-TR-4": [
+        "Chiesa di San Lorenzo",
+        "Piazza della Vergine"
+      ],
+      "Av1-P-4": "Piazza della Vergine",
+      "Av1-P-5": "Piazza della Vergine",
+      "Av1-P-6": "Piazza della Vergine",
+      "Av1-TR-5": [
+        "Piazza della Vergine",
+        "Piazza Decimo Giunio Bruto (Almoina)"
+      ],
+      "Av1-P-7": "Pannello di ceramica sul muro della Cattedrale",
+      "Av1-P-8": "Cappella esterna della Cattedrale",
+      "Av1-P-9": "Cappella esterna della Cattedrale",
+      "Av1-P-10": "Arco Novo della Cattedrale e Porta Nera della Basilica",
+      "Av1-P-11": "Casa del Punt de Gantxo (Casa dell'Uncinetto)",
+      "Av1-TR-6": [
+        "Piazza dell'Almoina",
+        "Piazza Decimo Giunio Bruto (Museo Archeologico dell'Almoina)"
+      ],
+      "Av1-P-12": "Museo Archeologico dell'Almoina",
+      "Av1-P-13": "Museo Archeologico dell'Almoina",
+      "Av1-P-14": "Vista della Cattedrale, tiburio",
+      "Av1-TR-7": [
+        "Museo Archeologico dell'Almoina",
+        "Palazzo Arcivescovile"
+      ],
+      "Av1-P-15": "Palazzo Arcivescovile e Porta Romanica della Cattedrale",
+      "Av1-P-16": "Porta Romanica della Cattedrale",
+      "Av1-TR-8": [
+        "Porta Romanica della Cattedrale",
+        "Piazza del Municipio"
+      ],
+      "Av1-P-17": "Piazza del Municipio",
+      "Av1-TR-9": [
+        "Piazza del Municipio",
+        "Palazzo del Municipio di Valencia"
+      ],
+      "Av1-P-18": "Palazzo del Municipio",
+      "Av1-P-19": "Palazzo del Municipio",
+      "Av1-TR-10": [
+        "Palazzo del Municipio",
+        "Stazione del Nord"
+      ],
+      "Av1-P-20": "Stazione del Nord",
+      "Av1-TR-11": [
+        "Stazione del Nord",
+        "Arena dei tori"
+      ],
+      "Av1-P-21": "Arena dei tori",
+      "Av1-TR-12": [
+        "Arena dei tori",
+        "Casa in stile arabo"
+      ],
+      "Av1-P-22": "Casa in stile arabo",
+      "Av1-TR-13": [
+        "Casa in stile arabo",
+        "Palazzo delle Comunicazioni (Poste)"
+      ],
+      "Av1-P-23": "Palazzo delle Comunicazioni (Poste)",
+      "Av1-P-24": "Edificio Suay (La Equitativa)",
+      "Av1-TR-14": [
+        "Palazzo delle Comunicazioni",
+        "Banca di Valencia"
+      ],
+      "Av1-P-25": "Banca di Valencia",
+      "Av1-TR-15": [
+        "Banca di Valencia",
+        "Palazzo del Marchese di Dos Aguas (Museo Nazionale della Ceramica)"
+      ],
+      "Av1-P-26": "Palazzo del Marchese di Dos Aguas (Museo Nazionale della Ceramica)",
+      "Av1-TR-16": [
+        "Palazzo del Marchese",
+        "Mercato Centrale"
+      ],
+      "Av1-P-27": "Mercato Centrale",
+      "Av1-TR-17": [
+        "Mercato Centrale",
+        "Chiesa dei Santos Juanes (San Juan del Mercado)"
+      ],
+      "Av1-P-28": "Chiesa dei Santos Juanes (San Juan del Mercado)",
+      "Av1-P-29": "Chiesa dei Santos Juanes (San Juan del Mercado)",
+      "Av1-TR-18": [
+        "Chiesa dei Santos Juanes (San Juan del Mercado)",
+        "Loggia della Seta di Valencia"
+      ],
+      "Av1-P-30": "Loggia della Seta di Valencia",
+      "Av1-P-31": "Loggia della Seta di Valencia",
+      "Av1-P-32": "Loggia della Seta di Valencia",
+      "Av1-P-33": "Loggia della Seta di Valencia",
+      "Av1-P-34": "Loggia della Seta di Valencia",
+      "Av1-P-35": "Loggia della Seta di Valencia",
+      "Av1-TR-19": [
+        "Loggia della Seta di Valencia",
+        "Loggia della Seta di Valencia"
+      ],
+      "Av1-P-36": "Loggia della Seta di Valencia",
+      "Av1-TR-20": [
+        "Loggia della Seta di Valencia",
+        "Loggia della Seta di Valencia"
+      ],
+      "Av1-TR-21": [
+        "Loggia della Seta di Valencia",
+        "Piazza del Dottor López Collado"
+      ],
+      "Av1-P-37": "Piazza del Dottor López Collado",
+      "Av1-TR-22": [
+        "Piazza del Dottor López Collado",
+        "Piazza del Negrito (Fontana del Negrito)"
+      ],
+      "Av1-P-38": "Fontana del Negrito",
+      "Av1-TR-23": [
+        "Piazza del Negrito",
+        "Via Caballeros"
+      ],
+      "Av1-P-39": "Palazzo della Generalitat",
+      "Av1-TR-24": [
+        "Palazzo della Generalitat",
+        "Via dei Serranos"
+      ],
+      "Av1-P-40": "Torri di Serranos"
+    },
+    "Aventura2": {
+      "REF-1": "Torri di Serranos",
+      "REF-2": "Rifugio della Guerra Civile Spagnola 1936-39",
+      "REF-3": "Palazzo della Generalitat Valenciana",
+      "REF-4": "Via Caballeros",
+      "REF-5": "Parrocchia di San Nicolás",
+      "REF-6": "Parrocchia di San Nicolás (Porta Gotica)",
+      "REF-7": "Piazza del Negrito",
+      "REF-8": "Piazza del Tossal",
+      "REF-9": "Portale della Valldigna",
+      "REF-10": "Torre dell'Angelo (araba)",
+      "REF-11": "Piazza della Vergine",
+      "REF-12": "Cattedrale di Valencia (Torre del Miguelete)",
+      "REF-13": "Cattedrale di Valencia (Porta Barocca)",
+      "REF-14": "Torre di Santa Catalina",
+      "REF-15": "Chiesa di Santa Catalina",
+      "REF-16": "Piazza Rotonda",
+      "REF-17": "Piazza del Miracolo del Mocadoret (fazzolettino)",
+      "Av2-P-0": "Torri di Serranos",
+      "Av2-P-1": "Torri di Serranos",
+      "Av2-P-2": "Torri di Serranos",
+      "Av2-TR-1": [
+        "Torri di Serranos",
+        "Rifugio della Guerra Civile Spagnola 1936-39"
+      ],
+      "Av2-P-3": "Rifugio della Guerra Civile Spagnola 1936-39",
+      "Av2-TR-2": [
+        "Rifugio della Guerra Civile Spagnola 1936-39",
+        "Palazzo della Generalitat"
+      ],
+      "Av2-P-4": "Palazzo della Generalitat",
+      "Av2-TR-3": [
+        "Palazzo della Generalitat",
+        "Via Caballeros"
+      ],
+      "Av2-TR-4": [
+        "Via Caballeros",
+        "Chiesa di San Nicolás"
+      ],
+      "Av2-P-5": "Chiesa di San Nicolás",
+      "Av2-TR-5": [
+        "Chiesa di San Nicolás",
+        "Chiesa di San Nicolás"
+      ],
+      "Av2-P-6": "Chiesa di San Nicolás",
+      "Av2-P-7": "Chiesa di San Nicolás",
+      "Av2-P-8": "Chiesa di San Nicolás",
+      "Av2-TR-6": [
+        "Chiesa di San Nicolás",
+        "Piazza del Negrito"
+      ],
+      "Av2-P-9": "Piazza del Negrito",
+      "Av2-TR-7": [
+        "Piazza del Negrito",
+        "Via Caballeros"
+      ],
+      "Av2-P-10": "Piazza del Tossal",
+      "Av2-P-11": "Piazza del Tossal",
+      "Av2-TR-8": [
+        "Piazza del Tossal",
+        "Portale della Valldigna"
+      ],
+      "Av2-P-12": "Portale della Valldigna",
+      "Av2-TR-9": [
+        "Portale della Valldigna",
+        "Torre dell'Angelo (torre araba)"
+      ],
+      "Av2-P-13": "Torre dell'Angelo (torre araba)",
+      "Av2-TR-10": [
+        "Torre dell'Angelo (torre araba)",
+        "Piazza della Vergine"
+      ],
+      "Av2-P-14": "Piazza della Vergine",
+      "Av2-P-15": "Piazza della Vergine (Fontana di Nettuno)",
+      "Av2-P-16": "Piazza della Vergine (Offerta dei fiori)",
+      "Av2-P-17": "Piazza della Vergine (Basilica)",
+      "Av2-P-18": "Piazza della Vergine (Tiburio della Cattedrale di Valencia)",
+      "Av2-P-19": "Piazza della Vergine",
+      "Av2-TR-11": [
+        "Piazza della Vergine",
+        "Porta Gotica della Cattedrale di Valencia"
+      ],
+      "Av2-TR-12": [
+        "Porta Gotica della Cattedrale di Valencia",
+        "Torre del Miguelete e Porta dei Ferri (barocca) della Cattedrale di Valencia"
+      ],
+      "Av2-P-20": "Torre del Miguelete",
+      "Av2-P-21": "Torre del Miguelete",
+      "Av2-P-22": "Porta dei Ferri (barocca) della Cattedrale di Valencia",
+      "Av2-TR-13": [
+        "Porta dei Ferri (barocca) della Cattedrale di Valencia",
+        "Torre Barocca della Chiesa di Santa Catalina"
+      ],
+      "Av2-P-23": "Torre Barocca di Santa Catalina",
+      "Av2-P-24": "Torre Barocca di Santa Catalina",
+      "Av2-TR-14": [
+        "Torre Barocca della Chiesa di Santa Catalina",
+        "Piazza Lope de Vega"
+      ],
+      "Av2-P-25": "Piazza Lope de Vega (Chiesa di Santa Catalina)",
+      "Av2-P-26": "Piazza Lope de Vega (Chiesa di Santa Catalina)",
+      "Av2-P-27": "Piazza Lope de Vega (edificio stretto)",
+      "Av2-TR-15": [
+        "Piazza Lope de Vega",
+        "Piazza Rotonda"
+      ],
+      "Av2-P-28": "Piazza Rotonda",
+      "Av2-TR-16": [
+        "Piazza Rotonda",
+        "Piazza del Miracolo del Mocadoret (fazzolettino)"
+      ],
+      "Av2-P-29": "Piazza del Miracolo del Mocadoret (fazzolettino)",
+      "Av2-TR-17": [
+        "Piazza del Miracolo del Mocadoret (fazzolettino)",
+        "Mercato di Tapinería"
+      ],
+      "Av2-TR-18": [
+        "Mercato di Tapinería",
+        "Palazzo della Generalitat"
+      ],
+      "Av2-TR-19": [
+        "Palazzo della Generalitat",
+        "Torri di Serranos"
+      ],
+      "Av2-P-30": "Torri di Serranos"
+    },
+    "Aventura3": {
+      "REF-1": "Torri di Serranos",
+      "REF-2": "Ponte di Serranos",
+      "REF-3": "Ponte di Legno",
+      "REF-4": "Ponte della Trinità",
+      "REF-5": "Museo di Belle Arti",
+      "REF-6": "Rovine nel Giardino del Turia",
+      "REF-7": "Giardini Reali (Viveros)",
+      "REF-8": "Ponte Reale",
+      "REF-9": "Ponte dell'Esposizione",
+      "REF-10": "Ponte dei Fiori",
+      "REF-11": "Ponte del Mare",
+      "REF-12": "Ponte di Aragona",
+      "REF-13": "Palazzo della Musica",
+      "REF-14": "Ponte dell'Angelo Custode",
+      "REF-15": "Gulliver",
+      "REF-16": "Ponte del Regno",
+      "REF-17": "Skatepark",
+      "REF-18": "Teatro dell'Opera Reina Sofía",
+      "REF-19": "Ponte di Monteolivete",
+      "REF-20": "Museo delle Scienze Príncipe Felipe",
+      "REF-21": "Ponte dell'Assut de l'Or (Diga d'Oro)",
+      "REF-22": "Ágora",
+      "REF-23": "Oceanogràfic (acquario)",
+      "REF-24": "Umbracle (passeggiata all'ombra)",
+      "REF-25": "Hemisfèric",
+      "REF-26": "Porta del Mare",
+      "REF-27": "Palazzo di Giustizia",
+      "REF-28": "Fondazione Bancaja",
+      "REF-29": "Parrocchia di Santo Tomás Apóstol e San Felipe Neri",
+      "REF-30": "Chiesa di San Juan del Hospital",
+      "REF-31": "Palazzo Arcivescovile",
+      "REF-32": "Cattedrale di Valencia",
+      "REF-33": "Piazza Decimo Giunio Bruto (Almoina)",
+      "REF-34": "Casa del Punt de Gantxo (Casa dell'Uncinetto)",
+      "REF-35": "Piazza della Vergine",
+      "Av3-P-0": "Torri di Serranos",
+      "Av3-TR-1": [
+        "Torri di Serranos",
+        "Piazza della Crida"
+      ],
+      "Av3-P-1": "Piazza della Crida",
+      "Av3-TR-2": [
+        "Piazza della Crida",
+        "Metà del Ponte di Serranos"
+      ],
+      "Av3-P-2": "Metà del Ponte di Serranos",
+      "Av3-P-3": "Metà del Ponte di Serranos",
+      "Av3-TR-3": [
+        "Metà del Ponte di Serranos",
+        "Rovine del Giardino del Turia"
+      ],
+      "Av3-P-4": "Rovine del Giardino del Turia",
+      "Av3-TR-4": [
+        "Rovine del Giardino del Turia",
+        "Giardini Reali (Viveros)"
+      ],
+      "Av3-P-5": "Giardini Reali (Viveros)",
+      "Av3-TR-5": [
+        "Giardini Reali (Viveros)",
+        "Ponte dell'Esposizione"
+      ],
+      "Av3-P-6": "Ponte dell'Esposizione",
+      "Av3-TR-6": [
+        "Ponte dell'Esposizione",
+        "Ponte dei Fiori"
+      ],
+      "Av3-P-7": "Ponte dei Fiori",
+      "Av3-TR-7": [
+        "Ponte dei Fiori",
+        "Ponte di Aragona (parte superiore)"
+      ],
+      "Av3-P-8": "Ponte di Aragona",
+      "Av3-P-9": "Ponte di Aragona",
+      "Av3-TR-8": [
+        "Ponte di Aragona (parte superiore)",
+        "Ponte del Mare (parte superiore)"
+      ],
+      "Av3-P-10": "Ponte del Mare (parte superiore)",
+      "Av3-TR-9": [
+        "Ponte del Mare",
+        "Palazzo della Musica"
+      ],
+      "Av3-P-11": "Palazzo della Musica",
+      "Av3-TR-10": [
+        "Palazzo della Musica",
+        "Gulliver"
+      ],
+      "Av3-P-12": "Gulliver",
+      "Av3-TR-11": [
+        "Gulliver",
+        "Skatepark"
+      ],
+      "Av3-P-13": "Skatepark",
+      "Av3-TR-12": [
+        "Skatepark",
+        "Belvedere della Città delle Arti e delle Scienze"
+      ],
+      "Av3-P-14": "Belvedere della Città delle Arti e delle Scienze",
+      "Av3-P-15": "Belvedere della Città delle Arti e delle Scienze",
+      "Av3-TR-13": [
+        "Belvedere della Città delle Arti e delle Scienze",
+        "Ponte dell'Assut de l'Or (Diga d'Oro)"
+      ],
+      "Av3-P-16": "Ponte dell'Assut de l'Or (Diga d'Oro)",
+      "Av3-TR-14": [
+        "Ponte dell'Assut de l'Or (Diga d'Oro)",
+        "Ágora e Oceanogràfic"
+      ],
+      "Av3-P-17": "Ágora e Oceanogràfic",
+      "Av3-TR-15": [
+        "Ágora e Oceanogràfic",
+        "Umbracle (passeggiata all'ombra)"
+      ],
+      "Av3-P-18": "Umbracle (passeggiata all'ombra)",
+      "Av3-TR-16": [
+        "Umbracle (passeggiata all'ombra)",
+        "Hemisfèric"
+      ],
+      "Av3-P-19": "Hemisfèric",
+      "Av3-TR-17": [
+        "Città delle Arti e delle Scienze",
+        "Ponte del Mare"
+      ],
+      "Av3-P-20": "Ponte del Mare",
+      "Av3-TR-18": [
+        "Ponte del Mare",
+        "Porta del Mare"
+      ],
+      "Av3-P-21": "Porta del Mare",
+      "Av3-TR-19": [
+        "Porta del Mare",
+        "Palazzo di Giustizia"
+      ],
+      "Av3-P-22": "Palazzo di Giustizia",
+      "Av3-TR-20": [
+        "Palazzo di Giustizia",
+        "Fondazione Bancaja"
+      ],
+      "Av3-P-23": "Fondazione Bancaja",
+      "Av3-TR-21": [
+        "Fondazione Bancaja",
+        "Fondazione Bancaja"
+      ],
+      "Av3-P-24": "Fondazione Bancaja",
+      "Av3-TR-22": [
+        "Fondazione Bancaja",
+        "Chiesa di Santo Tomás Apóstol e San Felipe Neri, fontana"
+      ],
+      "Av3-P-25": "Chiesa di Santo Tomás Apóstol e San Felipe Neri, fontana",
+      "Av3-P-26": "Chiesa di Santo Tomás Apóstol e San Felipe Neri",
+      "Av3-TR-23": [
+        "Chiesa di San Vicente Ferrer e San Felipe Neri",
+        "Chiesa di San Juan del Hospital"
+      ],
+      "Av3-P-27": "Chiesa di San Juan del Hospital",
+      "Av3-TR-24": [
+        "Chiesa di San Juan del Hospital",
+        "Palazzo Arcivescovile"
+      ],
+      "Av3-P-28": "Palazzo Arcivescovile",
+      "Av3-TR-25": [
+        "Palazzo Arcivescovile",
+        "Cattedrale di Valencia (Porta Romanica)"
+      ],
+      "Av3-P-29": "Cattedrale di Valencia (Porta Romanica)",
+      "Av3-TR-26": [
+        "Cattedrale di Valencia (Porta Romanica)",
+        "Piazza Decimo Giunio Bruto (Piazza dell'Almoina)"
+      ],
+      "Av3-P-30": "Piazza Decimo Giunio Bruto (Piazza dell'Almoina), muro nord della Cattedrale di Valencia",
+      "Av3-P-31": "Piazza Decimo Giunio Bruto (Piazza dell'Almoina), muro nord della Cattedrale di Valencia",
+      "Av3-P-32": "Piazza Decimo Giunio Bruto (Piazza dell'Almoina), muro nord della Cattedrale di Valencia",
+      "Av3-P-33": "Piazza Decimo Giunio Bruto (Piazza dell'Almoina), Basilica di Valencia",
+      "Av3-P-34": "Piazza Decimo Giunio Bruto (Piazza dell'Almoina), modernismo, Casa del Punt de Gantxo",
+      "Av3-TR-27": [
+        "Piazza Decimo Giunio Bruto (Piazza dell'Almoina)",
+        "Piazza Decimo Giunio Bruto (Piazza dell'Almoina), Museo Archeologico"
+      ],
+      "Av3-P-35": "Piazza Decimo Giunio Bruto (Piazza dell'Almoina), Museo Archeologico",
+      "Av3-P-36": "Piazza Decimo Giunio Bruto (Piazza dell'Almoina), Museo Archeologico",
+      "Av3-TR-28": [
+        "Piazza Decimo Giunio Bruto (Piazza dell'Almoina), Museo Archeologico",
+        "Piazza della Vergine"
+      ],
+      "Av3-P-37": "Piazza della Vergine (Fontana di Nettuno)",
+      "Av3-P-38": "Piazza della Vergine (Porta Gotica della Cattedrale di Valencia)",
+      "Av3-TR-29": [
+        "Piazza della Vergine",
+        "Torri di Serranos"
+      ],
+      "Av3-P-39": "Torri di Serranos"
+    },
+    "Aventura4": {
+      "REF-1": "Torri di Serranos",
+      "REF-2": "Museo del Corpus Christi (Museo delle Rocas)",
+      "REF-3": "Parrocchia della Santa Croce (Chiesa del Carmen)",
+      "REF-4": "Centro Culturale Contemporaneo El Carmen",
+      "REF-5": "Casa de los Gatos (Casa dei Gatti)",
+      "REF-6": "Museo IVAM",
+      "REF-7": "Ponte delle Arti",
+      "REF-8": "Ponte delle Glorie Valenciane",
+      "REF-9": "Stadio di atletica",
+      "REF-10": "Ponte di Campanar",
+      "REF-11": "Na Turia",
+      "REF-12": "Ponte Giallo (Casa dell'Acqua)",
+      "REF-13": "Ponte 9 Ottobre",
+      "REF-14": "Parco di Cabecera",
+      "REF-15": "Bioparc (biglietteria)",
+      "REF-16": "Bioparc (zoo)",
+      "REF-17": "Diga del Molino del Sol (Mulino del Sole)",
+      "REF-18": "Museo di Storia di Valencia",
+      "REF-19": "Conchiglia nel Turia",
+      "REF-20": "Ponte di San José",
+      "REF-21": "Ponte di Serranos (Piazza della Crida)",
+      "REF-22": "Ponte di Legno",
+      "REF-23": "Ponte della Trinità",
+      "REF-24": "Museo di Belle Arti",
+      "REF-25": "Rovine nel Giardino del Turia",
+      "REF-26": "Giardini Reali (Viveros)",
+      "REF-27": "Viale delle Palme",
+      "REF-28": "Rovine del Palazzo Reale",
+      "REF-29": "Collinetta di Elío",
+      "REF-30": "Casa del Capo Giardiniere",
+      "REF-31": "Circuito urbano di educazione stradale",
+      "REF-32": "Via dei Jardineros Mayores",
+      "REF-33": "Antica cascina di Canet",
+      "REF-34": "Museo di Scienze Naturali",
+      "REF-35": "Piccoli Giardini di Versailles",
+      "REF-36": "Roseto",
+      "REF-37": "Laghetto delle anatre",
+      "REF-38": "Portale del Convento di San Julián",
+      "REF-39": "",
+      "REF-40": "",
+      "REF-41": "",
+      "REF-42": "",
+      "REF-43": "Ponte Reale",
+      "REF-44": "Portale del Convento di San Julián",
+      "Av4-P-0": "Torri di Serranos",
+      "Av4-TR-1": [
+        "Torri di Serranos",
+        "Museo del Corpus Christi (Museo delle Rocas)"
+      ],
+      "Av4-P-1": "Museo del Corpus Christi (Museo delle Rocas)",
+      "Av4-TR-2": [
+        "Museo del Corpus Christi (Museo delle Rocas)",
+        "Parrocchia della Santa Croce (Chiesa del Carmen)"
+      ],
+      "Av4-P-2": "Parrocchia della Santa Croce (Chiesa del Carmen)",
+      "Av4-P-3": "Parrocchia della Santa Croce (Chiesa del Carmen)",
+      "Av4-TR-3": [
+        "Parrocchia della Santa Croce (Chiesa del Carmen)",
+        "Centro Culturale Contemporaneo El Carmen"
+      ],
+      "Av4-P-4": "Centro Culturale Contemporaneo El Carmen",
+      "Av4-P-5": "Centro Culturale Contemporaneo El Carmen",
+      "Av4-TR-4": [
+        "Centro Culturale Contemporaneo El Carmen",
+        "Casa de los Gatos (Casa dei Gatti)"
+      ],
+      "Av4-P-6": "Casa de los Gatos (Casa dei Gatti)",
+      "Av4-P-7": "Casa de los Gatos (Casa dei Gatti)",
+      "Av4-P-8": "Casa de los Gatos (Casa dei Gatti)",
+      "Av4-P-9": "Casa de los Gatos (Casa dei Gatti)",
+      "Av4-TR-5": [
+        "Casa de los Gatos (Casa dei Gatti)",
+        "Istituto Valenciano d'Arte Moderna (IVAM)"
+      ],
+      "Av4-P-10": "Istituto Valenciano d'Arte Moderna (IVAM)",
+      "Av4-P-11": "Istituto Valenciano d'Arte Moderna (IVAM)",
+      "Av4-TR-6": [
+        "Istituto Valenciano d'Arte Moderna (IVAM)",
+        "Stadio di atletica"
+      ],
+      "Av4-P-12": "Stadio di atletica",
+      "Av4-TR-7": [
+        "Stadio di atletica",
+        "Na Turia"
+      ],
+      "Av4-P-13": "Na Turia",
+      "Av4-TR-8": [
+        "Na Turia (piattaforma sopraelevata)",
+        "Na Turia (museo)"
+      ],
+      "Av4-P-14": "Na Turia",
+      "Av4-TR-9": [
+        "Na Turia",
+        "Ponte Giallo"
+      ],
+      "Av4-P-15": "Ponte Giallo",
+      "Av4-TR-10": [
+        "Ponte Giallo",
+        "Ponte 9 Ottobre"
+      ],
+      "Av4-P-16": "Ponte 9 Ottobre",
+      "Av4-TR-11": [
+        "Ponte 9 Ottobre",
+        "Parco di Cabecera (El Morro)"
+      ],
+      "Av4-P-17": "Parco di Cabecera (El Morro)",
+      "Av4-P-18": "Parco di Cabecera (El Morro)",
+      "Av4-TR-12": [
+        "Parco di Cabecera (El Morro)",
+        "Bioparc"
+      ],
+      "Av4-P-19": "Bioparc",
+      "Av4-TR-13": [
+        "Bioparc",
+        "Molino del Sol (Mulino del Sole)"
+      ],
+      "Av4-P-20": "Molino del Sol (Mulino del Sole)",
+      "Av4-TR-14": [
+        "Molino del Sol (Mulino del Sole)",
+        "Museo di Storia"
+      ],
+      "Av4-P-21": "Museo di Storia",
+      "Av4-TR-15": [
+        "Museo di Storia",
+        "Conchiglia nel Turia"
+      ],
+      "Av4-P-22": "Conchiglia nel Turia",
+      "Av4-TR-16": [
+        "Conchiglia nel Turia",
+        "Ponte di San José"
+      ],
+      "Av4-P-23": "Ponte di San José",
+      "Av4-TR-17": [
+        "Ponte di San José",
+        "Torri di Serranos"
+      ],
+      "Av4-P-24": "Torri di Serranos",
+      "Av4-TR-18": [
+        "Torri di Serranos",
+        "Metà del Ponte di Serranos"
+      ],
+      "Av4-P-25": "Metà del Ponte di Serranos",
+      "Av4-TR-19": [
+        "Metà del Ponte di Serranos",
+        "Rovine del Giardino del Turia"
+      ],
+      "Av4-P-26": "Rovine del Giardino del Turia",
+      "Av4-TR-20": [
+        "Rovine del Giardino del Turia",
+        "Giardini Reali (Viveros)"
+      ],
+      "Av4-P-27": "Giardini Reali (Viveros)",
+      "Av4-TR-21": [
+        "Giardini Reali (Viveros)",
+        "Viale delle Palme"
+      ],
+      "Av4-P-28": "Rovine del Palazzo Reale di Valencia e collinetta del generale Javier Elío",
+      "Av4-TR-22": [
+        "Rovine del Palazzo Reale di Valencia e collinetta del generale Javier Elío",
+        "Circuito urbano di educazione stradale"
+      ],
+      "Av4-TR-23": [
+        "Circuito urbano di educazione stradale",
+        "Museo di Scienze Naturali"
+      ],
+      "Av4-P-29": "Museo di Scienze Naturali",
+      "Av4-TR-24": [
+        "Museo di Scienze Naturali",
+        "Roseto"
+      ],
+      "Av4-P-30": "Roseto",
+      "Av4-P-31": "Giardini Reali (Viveros)",
+      "Av4-TR-25": [
+        "Cascina di Canet e Museo di Scienze Naturali",
+        "Laghetto delle anatre"
+      ],
+      "Av4-P-32": "Laghetto delle anatre",
+      "Av4-TR-26": [
+        "Laghetto delle anatre",
+        "Portale del Convento di San Julián"
+      ],
+      "Av4-P-33": "Portale del Convento di San Julián",
+      "Av4-TR-27": [
+        "Ingresso dei Giardini Reali (Viveros)",
+        "Ponte Reale"
+      ],
+      "Av4-P-34": "Ponte Reale",
+      "Av4-TR-28": [
+        "Ponte Reale",
+        "Torri di Serranos"
+      ],
+      "Av4-P-35": "Torri di Serranos"
+    },
+    "Aventura5": {
+      "REF-1": "Torri di Serranos",
+      "REF-2": "Ponte di Serranos",
+      "REF-3": "Rovine nel Giardino del Turia",
+      "REF-4": "Giardini Reali (Viveros)",
+      "REF-5": "Ponte dell'Esposizione",
+      "REF-6": "Ponte dei Fiori",
+      "REF-7": "Porta del Mare",
+      "REF-8": "Casa dei Draghi",
+      "REF-9": "Mercato di Colón",
+      "REF-10": "Antica Porta Ebraica",
+      "REF-11": "Arena dei tori",
+      "REF-12": "Stazione del Nord",
+      "REF-13": "Biblioteca dell'Ospedale",
+      "REF-14": "Museo e Collegio dell'Arte Maggiore della Seta",
+      "REF-15": "Mercato Centrale",
+      "REF-16": "Loggia della Seta di Valencia",
+      "REF-17": "Torri di Quart",
+      "REF-18": "Museo di Preistoria di Valencia",
+      "REF-19": "Museo Valenciano di Etnologia",
+      "REF-20": "Chiesa della Milagrosa",
+      "REF-21": "Istituto Valenciano d'Arte Moderna (IVAM)",
+      "Av5-P-0": "Torri di Serranos",
+      "Av5-TR-1": [
+        "Torri di Serranos",
+        "Piazza della Crida"
+      ],
+      "Av5-P-1": "Piazza della Crida",
+      "Av5-TR-2": [
+        "Piazza della Crida",
+        "Metà del Ponte di Serranos"
+      ],
+      "Av5-P-2": "Metà del Ponte di Serranos",
+      "Av5-P-3": "Metà del Ponte di Serranos",
+      "Av5-TR-3": [
+        "Metà del Ponte di Serranos",
+        "Rovine del Giardino del Turia"
+      ],
+      "Av5-P-4": "Rovine del Giardino del Turia",
+      "Av5-TR-4": [
+        "Rovine del Giardino del Turia",
+        "Giardini Reali (Viveros)"
+      ],
+      "Av5-P-5": "Giardini Reali (Viveros)",
+      "Av5-TR-5": [
+        "Giardini Reali (Viveros)",
+        "Ponte dell'Esposizione"
+      ],
+      "Av5-P-6": "Ponte dell'Esposizione",
+      "Av5-TR-6": [
+        "Ponte dell'Esposizione",
+        "Ponte dei Fiori"
+      ],
+      "Av5-P-7": "Ponte dei Fiori",
+      "Av5-TR-7": [
+        "Ponte dei Fiori",
+        "Porta del Mare"
+      ],
+      "Av5-P-8": "Porta del Mare",
+      "Av5-TR-8": [
+        "Porta del Mare",
+        "Via Colón"
+      ],
+      "Av5-P-9": "Casa dei Draghi",
+      "Av5-TR-9": [
+        "Casa dei Draghi",
+        "Mercato di Colón"
+      ],
+      "Av5-P-10": "Mercato di Colón",
+      "Av5-P-11": "Mercato di Colón",
+      "Av5-P-12": "Mercato di Colón",
+      "Av5-TR-10": [
+        "Mercato di Colón",
+        "Mercato di Colón"
+      ],
+      "Av5-P-13": "Mercato di Colón",
+      "Av5-P-14": "Mercato di Colón",
+      "Av5-TR-11": [
+        "Mercato di Colón",
+        "Antica Porta Ebraica delle mura, in Via Colón"
+      ],
+      "Av5-P-15": "Antica Porta Ebraica delle mura, in Via Colón",
+      "Av5-TR-12": [
+        "Antica Porta Ebraica delle mura, in Via Colón",
+        "Arena dei tori"
+      ],
+      "Av5-P-16": "Arena dei tori",
+      "Av5-TR-13": [
+        "Arena dei tori",
+        "Stazione del Nord"
+      ],
+      "Av5-P-17": "Stazione del Nord (treno)",
+      "Av5-TR-14": [
+        "Stazione del Nord",
+        "Stazione del Nord"
+      ],
+      "Av5-P-18": "Stazione del Nord",
+      "Av5-TR-15": [
+        "Stazione del Nord",
+        "Via dell'Ospedale"
+      ],
+      "Av5-P-19": "Via dell'Ospedale (Eremo di Santa Lucía)",
+      "Av5-P-20": "Via dell'Ospedale (Eremo di Santa Lucía)",
+      "Av5-P-21": "Via dell'Ospedale (Eremo di Santa Lucía)",
+      "Av5-TR-16": [
+        "Via dell'Ospedale (Eremo di Santa Lucía)",
+        "Museo e Collegio dell'Arte Maggiore della Seta"
+      ],
+      "Av5-P-22": "Museo e Collegio dell'Arte Maggiore della Seta",
+      "Av5-P-23": "Museo e Collegio dell'Arte Maggiore della Seta",
+      "Av5-TR-17": [
+        "Museo e Collegio dell'Arte Maggiore della Seta",
+        "Biblioteca dell'Ospedale"
+      ],
+      "Av5-P-24": "Biblioteca dell'Ospedale",
+      "Av5-TR-18": [
+        "Biblioteca dell'Ospedale",
+        "Mercato Centrale"
+      ],
+      "Av5-P-25": "Mercato Centrale",
+      "Av5-P-26": "Mercato Centrale",
+      "Av5-TR-19": [
+        "Mercato Centrale",
+        "Loggia della Seta di Valencia"
+      ],
+      "Av5-P-27": "Loggia della Seta di Valencia",
+      "Av5-P-28": "Loggia della Seta di Valencia",
+      "Av5-P-29": "Loggia della Seta di Valencia",
+      "Av5-P-30": "Loggia della Seta di Valencia",
+      "Av5-TR-20": [
+        "Loggia della Seta di Valencia",
+        "Torri di Quart"
+      ],
+      "Av5-P-31": "Torri di Quart",
+      "Av5-P-32": "Torri di Quart",
+      "Av5-TR-21": [
+        "Torri di Quart",
+        "Museo di Preistoria ed Etnologia"
+      ],
+      "Av5-P-33": "Museo di Preistoria ed Etnologia",
+      "Av5-TR-22": [
+        "Museo di Preistoria ed Etnologia",
+        "Chiesa della Milagrosa"
+      ],
+      "Av5-P-34": "Chiesa della Milagrosa",
+      "Av5-TR-23": [
+        "Chiesa della Milagrosa",
+        "Istituto Valenciano d'Arte Moderna (IVAM)"
+      ],
+      "Av5-P-35": "Istituto Valenciano d'Arte Moderna (IVAM)",
+      "Av5-TR-24": [
+        "Istituto Valenciano d'Arte Moderna (IVAM)",
+        "Torri di Serranos"
+      ],
+      "Av5-P-36": "Torri di Serranos"
+    },
+    "AventuraFallas": {
+      "REF-1": "Torri di Serranos",
+      "REF-2": "Ponte di Serranos",
+      "REF-3": "Via Muro de Santa Ana",
+      "REF-4": "Chiesa di San Lorenzo",
+      "REF-5": "Piazza della Vergine",
+      "REF-6": "Reale Basilica di Nostra Signora degli Abbandonati",
+      "REF-7": "Cattedrale di Valencia",
+      "REF-8": "Cattedrale di Valencia",
+      "REF-9": "Piazza della Regina",
+      "REF-10": "Torre di Santa Catalina",
+      "REF-11": "Piazza del Municipio",
+      "REF-12": "Municipio di Valencia",
+      "REF-13": "Palazzo delle Comunicazioni (Poste)",
+      "REF-14": "Edificio Suay",
+      "REF-15": "Mercato Centrale",
+      "REF-16": "Reale Parrocchia dei Santos Juanes (San Juan del Mercado)",
+      "REF-17": "Loggia della Seta di Valencia",
+      "REF-18": "Piazza del Dottor López Collado",
+      "REF-19": "Piazza del Negrito",
+      "REF-20": "Via Caballeros",
+      "REF-21": "Palazzo della Generalitat Valenciana",
+      "AvFallas-P-0": "Torri di Serranos",
+      "AvFallas-TR-1": [
+        "Torri di Serranos",
+        "Piazza della Crida"
+      ],
+      "AvFallas-P-1": "Piazza della Crida",
+      "AvFallas-TR-2": [
+        "Piazza della Crida",
+        "Ponte di Serranos"
+      ],
+      "AvFallas-P-2": "Ponte di Serranos",
+      "AvFallas-TR-3": [
+        "Piazza della Crida",
+        "Via Muro de Santa Ana"
+      ],
+      "AvFallas-P-3": "Via Muro de Santa Ana",
+      "AvFallas-TR-4": [
+        "Via Muro de Santa Ana",
+        "Chiesa di San Lorenzo"
+      ],
+      "AvFallas-P-4": "Chiesa di San Lorenzo",
+      "AvFallas-TR-5": [
+        "Chiesa di San Lorenzo",
+        "Piazza della Vergine"
+      ],
+      "AvFallas-P-5": "Piazza della Vergine",
+      "AvFallas-P-6": "Piazza della Vergine",
+      "AvFallas-P-7": "Piazza della Vergine",
+      "AvFallas-TR-6": [
+        "Piazza della Vergine",
+        "Torre del Miguelete"
+      ],
+      "AvFallas-P-8": "Torre del Miguelete",
+      "AvFallas-P-9": "Torre del Miguelete",
+      "AvFallas-P-10": "Porta dei Ferri (barocca) della Cattedrale di Valencia",
+      "AvFallas-P-11": "Porta dei Ferri (barocca) della Cattedrale di Valencia",
+      "AvFallas-TR-7": [
+        "Porta dei Ferri (barocca) della Cattedrale di Valencia",
+        "Torre Barocca della Chiesa di Santa Catalina"
+      ],
+      "AvFallas-P-12": "Torre Barocca di Santa Catalina",
+      "AvFallas-TR-8": [
+        "Torre Barocca di Santa Catalina",
+        "Piazza del Municipio"
+      ],
+      "AvFallas-P-13": "Piazza del Municipio",
+      "AvFallas-P-14": "Piazza del Municipio",
+      "AvFallas-TR-9": [
+        "Piazza del Municipio",
+        "Palazzo del Municipio di Valencia"
+      ],
+      "AvFallas-P-15": "Palazzo del Municipio",
+      "AvFallas-P-16": "Palazzo del Municipio",
+      "AvFallas-TR-10": [
+        "Palazzo del Municipio",
+        "Palazzo delle Comunicazioni (Poste)"
+      ],
+      "AvFallas-P-17": "Palazzo delle Comunicazioni (Poste)",
+      "AvFallas-P-18": "Edificio Suay (La Equitativa)",
+      "AvFallas-TR-11": [
+        "Palazzo delle Comunicazioni",
+        "Mercato Centrale"
+      ],
+      "AvFallas-P-19": "Mercato Centrale",
+      "AvFallas-TR-12": [
+        "Mercato Centrale",
+        "Chiesa dei Santos Juanes (San Juan del Mercado)"
+      ],
+      "AvFallas-P-20": "Chiesa dei Santos Juanes (San Juan del Mercado)",
+      "AvFallas-P-21": "Chiesa dei Santos Juanes (San Juan del Mercado)",
+      "AvFallas-TR-13": [
+        "Chiesa dei Santos Juanes",
+        "Loggia della Seta di Valencia"
+      ],
+      "AvFallas-P-22": "Loggia della Seta di Valencia",
+      "AvFallas-P-23": "Loggia della Seta di Valencia",
+      "AvFallas-TR-14": [
+        "Loggia della Seta di Valencia",
+        "Loggia della Seta di Valencia"
+      ],
+      "AvFallas-TR-15": [
+        "Loggia della Seta di Valencia",
+        "Piazza del Dottor López Collado"
+      ],
+      "AvFallas-P-24": "Piazza del Dottor López Collado",
+      "AvFallas-TR-16": [
+        "Piazza del Dottor López Collado",
+        "Piazza del Negrito (Fontana del Negrito)"
+      ],
+      "AvFallas-P-25": "Fontana del Negrito",
+      "AvFallas-TR-17": [
+        "Piazza del Negrito",
+        "Via Caballeros"
+      ],
+      "AvFallas-P-26": "Palazzo della Generalitat",
+      "AvFallas-TR-18": [
+        "Palazzo della Generalitat",
+        "Via dei Serranos"
+      ],
+      "AvFallas-P-27": "Torri di Serranos"
+    },
+    "Aventura34km": {
+      "REF-1": "Torri di Serranos",
+      "REF-2": "Ponte di Serranos (Piazza della Crida)",
+      "REF-3": "Museo di Belle Arti",
+      "REF-4": "Ponte dell'Esposizione",
+      "REF-5": "Ponte dei Fiori",
+      "REF-6": "Ponte del Mare",
+      "REF-7": "Ponte di Aragona",
+      "REF-8": "Palazzo della Musica",
+      "REF-9": "Ponte dell'Angelo Custode",
+      "REF-10": "Gulliver",
+      "REF-11": "Skatepark",
+      "REF-12": "Teatro dell'Opera Reina Sofía",
+      "REF-13": "Ponte di Monteolivete",
+      "REF-14": "Museo delle Scienze Príncipe Felipe",
+      "REF-15": "Ponte dell'Assut de l'Or (Diga d'Oro)",
+      "REF-16": "Ágora",
+      "REF-17": "Oceanogràfic (acquario)",
+      "REF-18": "Umbracle (passeggiata all'ombra)",
+      "REF-19": "Hemisfèric",
+      "REF-20": "Cisterna del Ponte dei Fiori",
+      "REF-21": "Porta del Mare",
+      "REF-22": "Casa dei Draghi",
+      "REF-23": "Mercato di Colón",
+      "REF-24": "Antica Porta Ebraica",
+      "REF-25": "Arena dei tori",
+      "REF-26": "Stazione del Nord",
+      "REF-27": "Piazza del Municipio",
+      "REF-28": "Piazza del Municipio",
+      "REF-29": "Palazzo delle Comunicazioni (Poste)",
+      "REF-30": "Banca Centrale di Valencia",
+      "REF-31": "Palazzo del Marchese di Dos Aguas (Museo Nazionale della Ceramica)",
+      "REF-32": "Mercato Centrale",
+      "REF-33": "Reale Parrocchia dei Santos Juanes (San Juan del Mercado)",
+      "REF-34": "Loggia della Seta di Valencia",
+      "REF-35": "Piazza del Dottor López Collado",
+      "REF-36": "Piazza Rotonda",
+      "REF-37": "Piazza Lope de Vega (edificio stretto)",
+      "REF-38": "Torre di Santa Catalina",
+      "REF-39": "Cattedrale di Valencia (Torre del Miguelete)",
+      "REF-40": "Cattedrale di Valencia",
+      "REF-41": "Reale Basilica di Nostra Signora degli Abbandonati",
+      "REF-42": "Museo Archeologico dell'Almoina",
+      "REF-43": "Piazza della Vergine",
+      "REF-44": "Palazzo della Generalitat Valenciana",
+      "REF-45": "Via Caballeros",
+      "REF-46": "Parrocchia di San Nicolás",
+      "REF-47": "Parrocchia di San Nicolás (Porta Gotica)",
+      "REF-48": "Piazza del Negrito",
+      "REF-49": "Piazza del Tossal",
+      "REF-50": "Portale della Valldigna",
+      "REF-51": "Torre dell'Angelo (araba)",
+      "REF-52": "Rifugio della Guerra Civile Spagnola 1936-39",
+      "REF-53": "Museo del Corpus Christi (Museo delle Rocas)",
+      "REF-54": "Parrocchia della Santa Croce (Chiesa del Carmen)",
+      "REF-55": "Centro Culturale Contemporaneo El Carmen",
+      "REF-56": "Casa de los Gatos (Casa dei Gatti)",
+      "REF-57": "Istituto Valenciano d'Arte Moderna (IVAM)",
+      "REF-58": "Museo di Preistoria di Valencia",
+      "REF-59": "Museo Valenciano di Etnologia",
+      "REF-60": "Chiesa della Milagrosa",
+      "REF-61": "Torri di Quart",
+      "REF-62": "Biblioteca dell'Ospedale",
+      "REF-63": "Museo e Collegio dell'Arte Maggiore della Seta",
+      "REF-64": "Orto Botanico",
+      "REF-65": "Giardino delle Esperidi",
+      "REF-66": "Stadio di atletica",
+      "REF-67": "Ponte di Campanar",
+      "REF-68": "Na Turia",
+      "REF-69": "Ponte Giallo (Casa dell'Acqua)",
+      "REF-70": "Ponte 9 Ottobre",
+      "REF-71": "Parco di Cabecera",
+      "REF-72": "Diga del Molino del Sol (Mulino del Sole)",
+      "REF-73": "Bioparc (biglietteria)",
+      "REF-74": "Museo di Storia di Valencia",
+      "REF-75": "Ponte di San José",
+      "REF-76": "Rovine nel Giardino del Turia",
+      "REF-77": "Giardini Reali (Viveros)",
+      "REF-78": "Ponte Reale",
+      "REF-79": "Giardino della Glorieta",
+      "REF-80": "Palazzo di Giustizia",
+      "REF-81": "Fondazione Bancaja",
+      "REF-82": "Parrocchia di Santo Tomás Apóstol e San Felipe Neri",
+      "REF-83": "Chiesa di San Juan del Hospital",
+      "REF-84": "Palazzo Arcivescovile",
+      "REF-85": "Museo della Città",
+      "REF-86": "Cripta di San Vicente Mártir",
+      "REF-87": "Almudín",
+      "REF-88": "Chiesa di San Lorenzo",
+      "REF-89": "Palazzo dei Borgia (Parlamento Valenciano)",
+      "REF-90": "Viale delle Palme",
+      "REF-91": "Circuito urbano di educazione stradale",
+      "Av34km-P-0": "Torri di Serranos",
+      "Av34km-TR-1": [
+        "Torri di Serranos",
+        "Piazza della Crida"
+      ],
+      "Av34km-P-1": "Piazza della Crida",
+      "Av34km-TR-2": [
+        "Piazza della Crida",
+        "Metà del Ponte di Serranos"
+      ],
+      "Av34km-P-2": "Metà del Ponte di Serranos",
+      "Av34km-TR-3": [
+        "Metà del Ponte di Serranos",
+        "Ponte dell'Esposizione"
+      ],
+      "Av34km-P-3": "Ponte dell'Esposizione",
+      "Av34km-TR-4": [
+        "Ponte dell'Esposizione",
+        "Ponte dei Fiori"
+      ],
+      "Av34km-P-4": "Ponte dei Fiori",
+      "Av34km-TR-5": [
+        "Ponte dei Fiori",
+        "Ponte di Aragona"
+      ],
+      "Av34km-P-5": "Ponte di Aragona",
+      "Av34km-TR-6": [
+        "Ponte di Aragona",
+        "Ponte del Mare"
+      ],
+      "Av34km-P-6": "Ponte del Mare",
+      "Av34km-TR-7": [
+        "Ponte del Mare",
+        "Palazzo della Musica"
+      ],
+      "Av34km-P-7": "Palazzo della Musica",
+      "Av34km-TR-8": [
+        "Palazzo della Musica",
+        "Gulliver"
+      ],
+      "Av34km-P-8": "Gulliver",
+      "Av34km-TR-9": [
+        "Gulliver",
+        "Skatepark"
+      ],
+      "Av34km-P-9": "Skatepark",
+      "Av34km-TR-10": [
+        "Skatepark",
+        "Belvedere della Città delle Arti e delle Scienze"
+      ],
+      "Av34km-P-10": "Belvedere della Città delle Arti e delle Scienze",
+      "Av34km-P-11": "Belvedere della Città delle Arti e delle Scienze",
+      "Av34km-TR-11": [
+        "Belvedere della Città delle Arti e delle Scienze",
+        "Ponte dell'Assut de l'Or (Diga d'Oro)"
+      ],
+      "Av34km-P-12": "Ponte dell'Assut de l'Or (Diga d'Oro)",
+      "Av34km-TR-12": [
+        "Ponte dell'Assut de l'Or (Diga d'Oro)",
+        "Ágora e Oceanogràfic"
+      ],
+      "Av34km-P-13": "Ágora e Oceanogràfic",
+      "Av34km-TR-13": [
+        "Ágora e Oceanogràfic",
+        "Umbracle (passeggiata all'ombra)"
+      ],
+      "Av34km-P-14": "Umbracle (passeggiata all'ombra)",
+      "Av34km-TR-14": [
+        "Umbracle (passeggiata all'ombra)",
+        "Hemisfèric"
+      ],
+      "Av34km-P-15": "Hemisfèric",
+      "Av34km-TR-15": [
+        "Città delle Arti e delle Scienze",
+        "Ponte del Mare"
+      ],
+      "Av34km-P-16": "Ponte del Mare",
+      "Av34km-TR-16": [
+        "Ponte del Mare",
+        "Porta del Mare"
+      ],
+      "Av34km-P-17": "Porta del Mare",
+      "Av34km-TR-17": [
+        "Porta del Mare",
+        "Via Colón"
+      ],
+      "Av34km-P-18": "Casa dei Draghi",
+      "Av34km-TR-18": [
+        "Casa dei Draghi",
+        "Mercato di Colón"
+      ],
+      "Av34km-P-19": "Mercato di Colón",
+      "Av34km-P-20": "Mercato di Colón",
+      "Av34km-P-21": "Mercato di Colón",
+      "Av34km-TR-19": [
+        "Mercato di Colón",
+        "Mercato di Colón"
+      ],
+      "Av34km-P-22": "Mercato di Colón",
+      "Av34km-TR-20": [
+        "Mercato di Colón",
+        "Antica Porta Ebraica delle mura, in Via Colón"
+      ],
+      "Av34km-P-23": "Antica Porta Ebraica delle mura, in Via Colón",
+      "Av34km-TR-21": [
+        "Antica Porta Ebraica delle mura, in Via Colón",
+        "Arena dei tori"
+      ],
+      "Av34km-P-24": "Arena dei tori",
+      "Av34km-TR-22": [
+        "Arena dei tori",
+        "Stazione del Nord"
+      ],
+      "Av34km-P-25": "Stazione del Nord (treno)",
+      "Av34km-TR-23": [
+        "Stazione del Nord",
+        "Stazione del Nord"
+      ],
+      "Av34km-P-26": "Stazione del Nord",
+      "Av34km-TR-24": [
+        "Stazione del Nord",
+        "Piazza del Municipio"
+      ],
+      "Av34km-P-27": "Piazza del Municipio",
+      "Av34km-P-28": "Palazzo del Municipio",
+      "Av34km-TR-25": [
+        "Palazzo del Municipio",
+        "Palazzo delle Comunicazioni (Poste)"
+      ],
+      "Av34km-P-29": "Palazzo delle Comunicazioni (Poste)",
+      "Av34km-P-30": "Edificio Suay (La Equitativa)",
+      "Av34km-TR-26": [
+        "Palazzo delle Comunicazioni",
+        "Banca di Valencia"
+      ],
+      "Av34km-P-31": "Banca di Valencia",
+      "Av34km-TR-27": [
+        "Banca di Valencia",
+        "Palazzo del Marchese di Dos Aguas (Museo Nazionale della Ceramica)"
+      ],
+      "Av34km-P-32": "Palazzo del Marchese di Dos Aguas (Museo Nazionale della Ceramica)",
+      "Av34km-TR-28": [
+        "Palazzo del Marchese",
+        "Mercato Centrale"
+      ],
+      "Av34km-P-33": "Mercato Centrale",
+      "Av34km-TR-29": [
+        "Mercato Centrale",
+        "Chiesa dei Santos Juanes (San Juan del Mercado)"
+      ],
+      "Av34km-P-34": "Chiesa dei Santos Juanes (San Juan del Mercado)",
+      "Av34km-P-35": "Chiesa dei Santos Juanes (San Juan del Mercado)",
+      "Av34km-TR-30": [
+        "Chiesa dei Santos Juanes (San Juan del Mercado)",
+        "Loggia della Seta di Valencia"
+      ],
+      "Av34km-P-36": "Loggia della Seta di Valencia",
+      "Av34km-P-37": "Loggia della Seta di Valencia",
+      "Av34km-P-38": "Loggia della Seta di Valencia",
+      "Av34km-P-39": "Loggia della Seta di Valencia",
+      "Av34km-P-40": "Loggia della Seta di Valencia",
+      "Av34km-P-41": "Loggia della Seta di Valencia",
+      "Av34km-TR-31": [
+        "Loggia della Seta di Valencia",
+        "Loggia della Seta di Valencia"
+      ],
+      "Av34km-P-42": "Loggia della Seta di Valencia",
+      "Av34km-TR-32": [
+        "Loggia della Seta di Valencia",
+        "Loggia della Seta di Valencia"
+      ],
+      "Av34km-TR-33": [
+        "Loggia della Seta di Valencia",
+        "Loggia della Seta di Valencia"
+      ],
+      "Av34km-P-43": "Loggia della Seta di Valencia",
+      "Av34km-TR-34": [
+        "Porta Gotica della Loggia della Seta",
+        "Piazza del Dottor López Collado"
+      ],
+      "Av34km-P-44": "Piazza del Dottor López Collado",
+      "Av34km-TR-35": [
+        "Piazza del Dottor López Collado",
+        "Piazza Rotonda"
+      ],
+      "Av34km-P-45": "Piazza Rotonda",
+      "Av34km-TR-36": [
+        "Piazza Rotonda",
+        "Piazza Lope de Vega"
+      ],
+      "Av34km-P-46": "Piazza Lope de Vega (edificio stretto)",
+      "Av34km-P-47": "Piazza Lope de Vega (Chiesa di Santa Catalina)",
+      "Av34km-P-48": "Piazza Lope de Vega (Chiesa di Santa Catalina)",
+      "Av34km-P-49": "Piazza Lope de Vega (Chiesa di Santa Catalina)",
+      "Av34km-TR-37": [
+        "Piazza Lope de Vega",
+        "Torre di Santa Catalina"
+      ],
+      "Av34km-P-50": "Torre Barocca di Santa Catalina",
+      "Av34km-P-51": "Torre Barocca di Santa Catalina",
+      "Av34km-TR-38": [
+        "Torre Barocca della Chiesa di Santa Catalina",
+        "Torre del Miguelete"
+      ],
+      "Av34km-P-52": "Torre del Miguelete",
+      "Av34km-P-53": "Torre del Miguelete",
+      "Av34km-P-54": "Porta dei Ferri (barocca) della Cattedrale di Valencia",
+      "Av34km-TR-39": [
+        "Porta dei Ferri (barocca) della Cattedrale di Valencia",
+        "Porta Romanica della Cattedrale di Valencia"
+      ],
+      "Av34km-P-55": "Cattedrale di Valencia (Porta Romanica)",
+      "Av34km-TR-40": [
+        "Cattedrale di Valencia (Porta Romanica)",
+        "Piazza Decimo Giunio Bruto (Piazza dell'Almoina)"
+      ],
+      "Av34km-P-56": "Piazza Decimo Giunio Bruto",
+      "Av34km-P-57": "Piazza Decimo Giunio Bruto",
+      "Av34km-P-58": "Piazza Decimo Giunio Bruto",
+      "Av34km-P-59": "Piazza Decimo Giunio Bruto (Basilica di Valencia)",
+      "Av34km-P-60": "Piazza Decimo Giunio Bruto",
+      "Av34km-P-61": "Piazza Decimo Giunio Bruto (Casa del Punt de Gantxo)",
+      "Av34km-P-62": "Piazza Decimo Giunio Bruto (Casa del Punt de Gantxo)",
+      "Av34km-TR-41": [
+        "Piazza Decimo Giunio Bruto",
+        "Piazza Decimo Giunio Bruto (Museo Archeologico)"
+      ],
+      "Av34km-P-63": "Piazza Decimo Giunio Bruto (Museo Archeologico)",
+      "Av34km-P-64": "Piazza Decimo Giunio Bruto (Piazza dell'Almoina), Museo Archeologico",
+      "Av34km-P-65": "Piazza Decimo Giunio Bruto (Tiburio della Cattedrale di Valencia)",
+      "Av34km-TR-42": [
+        "Piazza Decimo Giunio Bruto (Museo Archeologico)",
+        "Piazza della Vergine"
+      ],
+      "Av34km-P-66": "Piazza della Vergine",
+      "Av34km-P-67": "Piazza della Vergine",
+      "Av34km-P-68": "Piazza della Vergine",
+      "Av34km-TR-43": [
+        "Piazza della Vergine",
+        "Palazzo della Generalitat Valenciana"
+      ],
+      "Av34km-P-69": "Palazzo della Generalitat Valenciana",
+      "Av34km-TR-44": [
+        "Palazzo della Generalitat Valenciana",
+        "Via Caballeros"
+      ],
+      "Av34km-TR-45": [
+        "Via Caballeros",
+        "Chiesa di San Nicolás"
+      ],
+      "Av34km-P-70": "Chiesa di San Nicolás",
+      "Av34km-TR-46": [
+        "Chiesa di San Nicolás",
+        "Chiesa di San Nicolás"
+      ],
+      "Av34km-P-71": "Chiesa di San Nicolás",
+      "Av34km-P-72": "Chiesa di San Nicolás",
+      "Av34km-TR-47": [
+        "Chiesa di San Nicolás",
+        "Piazza del Negrito"
+      ],
+      "Av34km-P-73": "Piazza del Negrito",
+      "Av34km-TR-48": [
+        "Piazza del Negrito",
+        "Via Caballeros"
+      ],
+      "Av34km-P-74": "Piazza del Tossal",
+      "Av34km-P-75": "Piazza del Tossal",
+      "Av34km-TR-49": [
+        "Piazza del Tossal",
+        "Portale della Valldigna"
+      ],
+      "Av34km-P-76": "Portale della Valldigna",
+      "Av34km-TR-50": [
+        "Portale della Valldigna",
+        "Torre dell'Angelo (torre araba)"
+      ],
+      "Av34km-P-77": "Torre dell'Angelo (torre araba)",
+      "Av34km-TR-51": [
+        "Torre dell'Angelo (torre araba)",
+        "Rifugio della Guerra Civile Spagnola 1936-39"
+      ],
+      "Av34km-P-78": "Rifugio della Guerra Civile Spagnola 1936-39",
+      "Av34km-TR-52": [
+        "Rifugio della Guerra Civile Spagnola 1936-39",
+        "Museo del Corpus Christi (Museo delle Rocas)"
+      ],
+      "Av34km-P-79": "Museo del Corpus Christi (Museo delle Rocas)",
+      "Av34km-TR-53": [
+        "Museo del Corpus Christi (Museo delle Rocas)",
+        "Parrocchia della Santa Croce (Chiesa del Carmen)"
+      ],
+      "Av34km-P-80": "Parrocchia della Santa Croce (Chiesa del Carmen)",
+      "Av34km-P-81": "Parrocchia della Santa Croce (Chiesa del Carmen)",
+      "Av34km-TR-54": [
+        "Parrocchia della Santa Croce (Chiesa del Carmen)",
+        "Centro Culturale Contemporaneo El Carmen"
+      ],
+      "Av34km-P-82": "Centro Culturale Contemporaneo El Carmen",
+      "Av34km-P-83": "Centro Culturale Contemporaneo El Carmen",
+      "Av34km-TR-55": [
+        "Centro Culturale Contemporaneo El Carmen",
+        "Casa de los Gatos (Casa dei Gatti)"
+      ],
+      "Av34km-P-84": "Casa de los Gatos (Casa dei Gatti)",
+      "Av34km-P-85": "Casa de los Gatos (Casa dei Gatti)",
+      "Av34km-P-86": "Casa de los Gatos (Casa dei Gatti)",
+      "Av34km-P-87": "Casa de los Gatos (Casa dei Gatti)",
+      "Av34km-TR-56": [
+        "Casa de los Gatos (Casa dei Gatti)",
+        "Istituto Valenciano d'Arte Moderna (IVAM)"
+      ],
+      "Av34km-P-88": "Istituto Valenciano d'Arte Moderna (IVAM)",
+      "Av34km-P-89": "Istituto Valenciano d'Arte Moderna (IVAM)",
+      "Av34km-TR-57": [
+        "Istituto Valenciano d'Arte Moderna (IVAM)",
+        "Museo di Preistoria ed Etnologia"
+      ],
+      "Av34km-P-90": "Museo di Preistoria ed Etnologia",
+      "Av34km-TR-58": [
+        "Museo di Preistoria ed Etnologia",
+        "Chiesa della Milagrosa"
+      ],
+      "Av34km-P-91": "Chiesa della Milagrosa",
+      "Av34km-TR-59": [
+        "Chiesa della Milagrosa",
+        "Torri di Quart"
+      ],
+      "Av34km-P-92": "Torri di Quart",
+      "Av34km-P-93": "Torri di Quart",
+      "Av34km-TR-60": [
+        "Torri di Quart",
+        "Biblioteca dell'Ospedale"
+      ],
+      "Av34km-P-94": "Via dell'Ospedale (Eremo di Santa Lucía)",
+      "Av34km-P-95": "Via dell'Ospedale (Eremo di Santa Lucía)",
+      "Av34km-P-96": "Via dell'Ospedale (Eremo di Santa Lucía)",
+      "Av34km-TR-61": [
+        "Via dell'Ospedale (Eremo di Santa Lucía)",
+        "Museo e Collegio dell'Arte Maggiore della Seta"
+      ],
+      "Av34km-P-97": "Museo e Collegio dell'Arte Maggiore della Seta",
+      "Av34km-P-98": "Museo e Collegio dell'Arte Maggiore della Seta",
+      "Av34km-TR-62": [
+        "Museo e Collegio dell'Arte Maggiore della Seta",
+        "Biblioteca dell'Ospedale"
+      ],
+      "Av34km-P-99": "Biblioteca dell'Ospedale",
+      "Av34km-TR-63": [
+        "Biblioteca dell'Ospedale",
+        "Torri di Quart"
+      ],
+      "Av34km-P-100": "Torri di Quart",
+      "Av34km-TR-64": [
+        "Torri di Quart",
+        "Orto Botanico"
+      ],
+      "Av34km-P-101": "Orto Botanico",
+      "Av34km-TR-65": [
+        "Orto Botanico",
+        "Giardino delle Esperidi"
+      ],
+      "Av34km-P-102": "Giardino delle Esperidi",
+      "Av34km-TR-66": [
+        "Giardino delle Esperidi",
+        "Stadio di atletica"
+      ],
+      "Av34km-P-103": "Stadio di atletica",
+      "Av34km-TR-67": [
+        "Stadio di atletica",
+        "Na Turia"
+      ],
+      "Av34km-P-104": "Na Turia",
+      "Av34km-TR-68": [
+        "Na Turia (piattaforma sopraelevata)",
+        "Na Turia (museo)"
+      ],
+      "Av34km-P-105": "Na Turia",
+      "Av34km-TR-69": [
+        "Na Turia",
+        "Ponte Giallo"
+      ],
+      "Av34km-P-106": "Ponte Giallo",
+      "Av34km-TR-70": [
+        "Ponte Giallo",
+        "Ponte 9 Ottobre"
+      ],
+      "Av34km-P-107": "Ponte 9 Ottobre",
+      "Av34km-TR-71": [
+        "Ponte 9 Ottobre",
+        "Parco di Cabecera (El Morro)"
+      ],
+      "Av34km-P-108": "Parco di Cabecera (El Morro)",
+      "Av34km-P-109": "Parco di Cabecera (El Morro)",
+      "Av34km-TR-72": [
+        "Parco di Cabecera (El Morro)",
+        "Bioparc"
+      ],
+      "Av34km-P-110": "Bioparc",
+      "Av34km-TR-73": [
+        "Bioparc",
+        "Molino del Sol (Mulino del Sole)"
+      ],
+      "Av34km-P-111": "Molino del Sol (Mulino del Sole)",
+      "Av34km-TR-74": [
+        "Molino del Sol (Mulino del Sole)",
+        "Museo di Storia"
+      ],
+      "Av34km-P-112": "Museo di Storia",
+      "Av34km-TR-75": [
+        "Museo di Storia",
+        "Conchiglia nel Turia"
+      ],
+      "Av34km-P-113": "Conchiglia nel Turia",
+      "Av34km-TR-76": [
+        "Conchiglia nel Turia",
+        "Ponte di San José"
+      ],
+      "Av34km-P-114": "Ponte di San José",
+      "Av34km-TR-77": [
+        "Ponte di San José",
+        "Torri di Serranos"
+      ],
+      "Av34km-P-115": "Torri di Serranos",
+      "Av34km-TR-78": [
+        "Metà del Ponte di Serranos",
+        "Rovine del Giardino del Turia"
+      ],
+      "Av34km-P-116": "Rovine del Giardino del Turia",
+      "Av34km-TR-79": [
+        "Rovine del Giardino del Turia",
+        "Giardini Reali (Viveros)"
+      ],
+      "Av34km-P-117": "Giardini Reali (Viveros)",
+      "Av34km-TR-80": [
+        "Giardini Reali (Viveros)",
+        "Viale delle Palme"
+      ],
+      "Av34km-P-118": "Rovine del Palazzo Reale di Valencia e collinetta del generale Javier Elío",
+      "Av34km-TR-81": [
+        "Rovine del Palazzo Reale di Valencia e collinetta del generale Javier Elío",
+        "Circuito urbano di educazione stradale"
+      ],
+      "Av34km-TR-82": [
+        "Circuito urbano di educazione stradale",
+        "Museo di Scienze Naturali"
+      ],
+      "Av34km-P-119": "Museo di Scienze Naturali",
+      "Av34km-TR-83": [
+        "Museo di Scienze Naturali",
+        "Roseto"
+      ],
+      "Av34km-P-120": "Roseto",
+      "Av34km-P-121": "Giardini Reali (Viveros)",
+      "Av34km-TR-84": [
+        "Cascina di Canet e Museo di Scienze Naturali",
+        "Laghetto delle anatre"
+      ],
+      "Av34km-P-122": "Laghetto delle anatre",
+      "Av34km-TR-85": [
+        "Laghetto delle anatre",
+        "Portale del Convento di San Julián"
+      ],
+      "Av34km-P-123": "Portale del Convento di San Julián",
+      "Av34km-TR-86": [
+        "Ingresso dei Giardini Reali (Viveros)",
+        "Ponte Reale"
+      ],
+      "Av34km-P-124": "Ponte Reale",
+      "Av34km-TR-87": [
+        "Ponte Reale",
+        "Giardino della Glorieta"
+      ],
+      "Av34km-P-125": "Giardino della Glorieta",
+      "Av34km-TR-88": [
+        "Giardino della Glorieta",
+        "Palazzo di Giustizia"
+      ],
+      "Av34km-P-126": "Palazzo di Giustizia",
+      "Av34km-TR-89": [
+        "Palazzo di Giustizia",
+        "Fondazione Bancaja"
+      ],
+      "Av34km-P-127": "Fondazione Bancaja",
+      "Av34km-TR-90": [
+        "Fondazione Bancaja",
+        "Fondazione Bancaja"
+      ],
+      "Av34km-P-128": "Fondazione Bancaja",
+      "Av34km-TR-91": [
+        "Fondazione Bancaja",
+        "Chiesa di Santo Tomás Apóstol e San Felipe Neri, fontana"
+      ],
+      "Av34km-P-129": "Chiesa di Santo Tomás Apóstol e San Felipe Neri, fontana",
+      "Av34km-P-130": "Chiesa di Santo Tomás Apóstol e San Felipe Neri",
+      "Av34km-TR-92": [
+        "Chiesa di Santo Tomás Apóstol e San Felipe Neri",
+        "Chiesa di San Juan del Hospital"
+      ],
+      "Av34km-P-131": "Chiesa di San Juan del Hospital",
+      "Av34km-TR-93": [
+        "Chiesa di San Juan del Hospital",
+        "Palazzo Arcivescovile"
+      ],
+      "Av34km-P-132": "Palazzo Arcivescovile",
+      "Av34km-TR-94": [
+        "Palazzo Arcivescovile",
+        "Museo della Città"
+      ],
+      "Av34km-P-133": "Museo della Città",
+      "Av34km-P-134": "Cripta di San Vicente Mártir",
+      "Av34km-TR-95": [
+        "Cripta di San Vicente Mártir",
+        "Almudín"
+      ],
+      "Av34km-P-135": "Almudín",
+      "Av34km-TR-96": [
+        "Almudín",
+        "Chiesa di San Lorenzo e Parlamento Valenciano"
+      ],
+      "Av34km-P-136": "Chiesa di San Lorenzo",
+      "Av34km-P-137": "Palazzo dei Borgia (Parlamento Valenciano)",
+      "Av34km-TR-97": [
+        "Palazzo dei Borgia (Parlamento Valenciano)",
+        "Torri di Serranos"
+      ],
+      "Av34km-P-138": "Torri di Serranos"
+    }
   }
 };
