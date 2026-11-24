@@ -31,7 +31,7 @@ const PLACEHOLDER = { es: 'Escriba su respuesta aquí...', fr: 'Écrivez votre r
 /** El placeholder del campo de texto que pinta hijo4 al recibir un RETO.MOSTRAR con (o sin) `idioma`. */
 async function placeholderTrasMostrar(page, idioma) {
   const hijo = await abrirHijoEnMarco(page, 'retos-hijo4.html', { confirmar: true });
-  const datos = { retoId: RETO_TEXTO.id, retosArray: [RETO_TEXTO], contexto: 'manual', timestamp: Date.now() };
+  const datos = { retoId: RETO_TEXTO.id, retosArray: [RETO_TEXTO] };
   if (idioma) datos.idioma = idioma;
   await enviarAlHijo(page, { tipo: 'RETO.MOSTRAR', origen: 'padre', destino: 'hijo4', datos });
   await hijo.waitForSelector('#respuestaTexto', { timeout: 10_000 });
@@ -47,7 +47,7 @@ test.describe('ID — hijo4 recibe el idioma de la aventura', () => {
     const hijo = await abrirHijoEnMarco(page, 'retos-hijo4.html', { confirmar: true });
     const segundo = { ...RETO_TEXTO, id: 'id-texto-2' };
     const mostrarEn = async (reto, idioma) => {
-      await enviarAlHijo(page, { tipo: 'RETO.MOSTRAR', origen: 'padre', destino: 'hijo4', datos: { retoId: reto.id, retosArray: [RETO_TEXTO, segundo], contexto: 'manual', idioma, timestamp: Date.now() } });
+      await enviarAlHijo(page, { tipo: 'RETO.MOSTRAR', origen: 'padre', destino: 'hijo4', datos: { retoId: reto.id, retosArray: [RETO_TEXTO, segundo], idioma } });
       await hijo.waitForFunction((p) => document.getElementById('respuestaTexto')?.placeholder === p, PLACEHOLDER[idioma], { timeout: 10_000 }).catch(() => {});
       return hijo.evaluate(() => document.getElementById('respuestaTexto')?.placeholder);
     };
@@ -118,8 +118,8 @@ test.describe('ID — el padre manda el idioma en cada RETO.MOSTRAR', () => {
 
     const { hijo, leer } = await escuchar(page);
     await hijo.evaluate((id) => globalThis.mensajeria.enviarMensaje({ tipo: 'DATOS.SOLICITAR_RETOS', destino: 'padre', datos: { retoId: id } }), retoId);
-    await expect.poll(() => leer().then((r) => r.some((d) => d.contexto === 'solicitud_hijo')), { timeout: 8_000 }).toBe(true);
-    const respuesta = (await leer()).find((d) => d.contexto === 'solicitud_hijo');
+    await expect.poll(() => leer().then((r) => r.some((d) => d.retoId === retoId)), { timeout: 8_000 }).toBe(true);
+    const respuesta = (await leer()).find((d) => d.retoId === retoId);
     expect(respuesta.idioma, 'la respuesta a la petición de hijo4 lleva el idioma de la aventura').toBe('fr');
   });
 });

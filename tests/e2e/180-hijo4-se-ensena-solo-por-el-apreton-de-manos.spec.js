@@ -29,7 +29,7 @@ const pregunta = (hijo) => hijo.evaluate(() => document.querySelector('#reto h3'
 async function mandarReto(page, hijo) {
   await enviarAlHijo(page, {
     tipo: 'RETO.MOSTRAR', origen: 'padre', destino: 'hijo4',
-    datos: { retoId: RETO.id, retosArray: [RETO], contexto: 'manual', idioma: 'es', timestamp: Date.now() },
+    datos: { retoId: RETO.id, retosArray: [RETO], idioma: 'es' },
   });
   await expect.poll(() => pregunta(hijo), { message: 'hijo4 pinta el reto', timeout: 10_000 }).toBe(RETO.pregunta);
 }

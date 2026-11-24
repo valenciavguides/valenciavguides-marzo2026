@@ -18,8 +18,11 @@
  *   LN-4  El fuera de rango que apunta el padre no guarda de qué elemento es (solo se escribía): es siempre del actual,
  *         porque el de otro no se apunta y al cambiar de elemento se olvida. Control: se apunta.
  *   LN-5  El cambio de parada contesta `{ exito: true }`: de su respuesta solo se lee `exito` (o el error).
+ *   LN-6  RETO.MOSTRAR lleva `{ retoId, retosArray, idioma }` y nada más (hijo4 no lee `contexto` ni `timestamp`), por los
+ *         tres caminos que lo mandan, que son una sola función: el reto que se pide, la vuelta de hijo4 tras recargarse (el
+ *         reto a la vista) y el que hijo4 pide cuando no lo tiene (DATOS.SOLICITAR_RETOS). Control: los tres llegan.
  *
- * ROJO ANTES QUE VERDE: con el código anterior caen los cinco; los controles pasan antes y después.
+ * ROJO ANTES QUE VERDE: con el código anterior caen los seis; los controles pasan antes y después.
  */
 'use strict';
 
@@ -131,5 +134,27 @@ test.describe('LN — Lo que nadie lee no viaja ni se guarda', () => {
 
   test('LN-5. El cambio de parada contesta { exito: true }', async ({ page }) => {
     expect(await activar(page, PARADA.id)).toEqual({ exito: true });
+  });
+
+  test('LN-6. RETO.MOSTRAR lleva { retoId, retosArray, idioma }, por los tres caminos que lo mandan', async ({ page }) => {
+    const conReto = await page.evaluate(() => globalThis.DATOS_PADRE.Aventura1.es.elementosIDpadre.find((p) => p.tipo === 'parada' && p.reto_id)?.parada_id ?? null);
+    expect(conReto, 'precondición: la aventura tiene una parada con reto').not.toBeNull();
+    expect((await activar(page, conReto))?.exito, 'precondición: la parada se activa').toBe(true);
+    const leer = await escuchar(marcoDe(page, 'hijo4'), 'RETO.MOSTRAR');
+
+    // El reto que se pide (RETO.SOLICITAR_RETO, el botón de retos).
+    const pedido = await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'RETO.SOLICITAR_RETO', datos: {} }));
+    expect(pedido?.exito, `precondición: el reto se pide (${JSON.stringify(pedido)})`).toBe(true);
+    await expect.poll(async () => (await leer()).length, { timeout: 15_000, message: 'control: el reto pedido llega a hijo4' }).toBe(1);
+    // La vuelta de hijo4 tras recargarse: el reto a la vista.
+    await page.evaluate(async () => { globalThis._vv_beforeHijoReload('hijo4'); await globalThis._vv_afterHijoListo('hijo4'); });
+    await expect.poll(async () => (await leer()).length, { timeout: 15_000, message: 'control: el de la vuelta también' }).toBe(2);
+    // hijo4 lo pide porque no lo tiene (DATOS.SOLICITAR_RETOS, js/controladores-padre.js).
+    const retoId = (await leer())[0]?.retoId;
+    await desdeHijo(page, 'hijo4', 'DATOS.SOLICITAR_RETOS', { retoId });
+    await expect.poll(async () => (await leer()).length, { timeout: 15_000, message: 'control: y el que pide hijo4' }).toBe(3);
+
+    expect((await leer()).map((d) => Object.keys(d).sort().join(',')), 'los tres llevan retoId, retosArray e idioma, y nada más')
+      .toEqual(['idioma,retoId,retosArray', 'idioma,retoId,retosArray', 'idioma,retoId,retosArray']);
   });
 });

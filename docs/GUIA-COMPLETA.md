@@ -2101,7 +2101,7 @@ Los handlers de datos de aventuras están extraídos en el módulo `js/controlad
 | Handler | Tipo de mensaje | Responde con |
 |---------|----------------|--------------|
 | Un audio concreto (cache-miss en hijo3) | `DATOS.SOLICITAR_AUDIOS { audioId }` | `AUDIO.REPRODUCIR_REQUEST { audioId, audioData }` — resuelve solo ese id vía `cargarAudios()`, no reenvía la aventura |
-| Un reto concreto (cache-miss en hijo4) | `DATOS.SOLICITAR_RETOS { retoId }` | `RETO.MOSTRAR { retoId, retosArray: [reto], contexto: 'solicitud_hijo', idioma }` — resuelve solo ese id vía `cargarRetos()`, no reenvía la aventura |
+| Un reto concreto (cache-miss en hijo4) | `DATOS.SOLICITAR_RETOS { retoId }` | `RETO.MOSTRAR { retoId, retosArray: [reto], idioma }`, por `_enviarRetoMostrar` — resuelve solo ese id vía `cargarRetos()`, no reenvía la aventura |
 
 Los dos toman ese id de la lista de la aventura en su idioma que dan `cargarAudios()` y `cargarRetos()` (`js/data-loader.js`, que la descarga una vez y la guarda en `dataCache`) y envían al hijo solo ese: el hijo no recibe la aventura entera (protección pasiva por parada, §16). Los textos no se piden: el padre busca el de cada elemento por su `texto_id` con `cargarTextos()` cuando hijo2 pide la imagen (§10.5, FASE 11). La lista de paradas de hijo5 se la manda el padre al conectarse (`_enviarEstadoAHijo5`, Script 1, §10.12), con `listaDeParadasParaHijo5()` para `globalThis.aventuraSeleccionada` y `globalThis.idiomaSeleccionado`.
 
@@ -2909,7 +2909,7 @@ sequenceDiagram
     Note over H3: retosBtn.disabled = false
     Note over H3: Usuario pulsa retosBtn
     H3-->>P: RETO.SOLICITAR_RETO { contexto: 'manual', audioId }
-    P->>H4: RETO.MOSTRAR { retoId, contexto, retosArray: [reto], idioma }
+    P->>H4: RETO.MOSTRAR { retoId, retosArray: [reto], idioma }
 
     Note over P,H3: Al cambiar de parada (modo CASA)
     P->>H3: CONTROL.HABILITAR { control: 'retosBtn' }
@@ -3031,7 +3031,6 @@ btnPuzzleContinuar.addEventListener('click', async () => {
   tipo: TIPOS_MENSAJE.RETO.MOSTRAR,
   datos: {
     retoId: 'R1-Av1-es',
-    contexto: 'manual',          // 'manual' (lo pide el usuario), 'secuencial' (el siguiente de la cola) o 'solicitud_hijo' (hijo4 lo pide por DATOS.SOLICITAR_RETOS)
     idioma: 'es',                // para los dos textos propios de hijo4
     retosArray: [{               // el reto tal cual está en js/retos-aventuras.js, solo ese
       reto: 1,
@@ -3129,7 +3128,7 @@ sequenceDiagram
 
     Note over P,H4: Flujo completo de un reto
     H3-->>P: RETO.SOLICITAR_RETO { contexto: 'manual', audioId }
-    P->>H4: RETO.MOSTRAR { retoId, contexto, retosArray: [reto], idioma }
+    P->>H4: RETO.MOSTRAR { retoId, retosArray: [reto], idioma }
     H4->>H4: guarda el reto en caché local acotada; renderiza; deshabilita btnNextAfterReto
 
     alt tipo = 'puzzle'
@@ -4893,7 +4892,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-46ff9f7cd467'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-83d4f6e9a89a'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5091,7 +5090,7 @@ Con la aventura y el idioma elegidos, `distribuirDatosAventura()` deja la tabla 
 
 | Campo | Valor |
 |-------|-------|
-| Payload | `{ retoId, retosArray:[reto], contexto, idioma }` |
+| Payload | `{ retoId, retosArray:[reto], idioma }` |
 | Handler en hijo4 | `registrarControladorSeguro(TIPOS_MENSAJE.RETO.MOSTRAR, ...)` |
 | Acción | Añade el reto a la caché local acotada (máx. 2 ids); renderiza el reto |
 | Cuándo se envía | Cuando hijo4 pide el reto activo (`RETO.SOLICITAR_RETO`), al completar un reto con más en cola, al recargarse hijo4 (el último enviado, del snapshot de recuperación) y cuando hijo4 pide un id que no tiene (`DATOS.SOLICITAR_RETOS`) — siempre resuelto vía `cargarRetos()`, nunca con la aventura completa |
@@ -5325,8 +5324,8 @@ Dirección: hijo → padre. No hay ningún mensaje para desactivar el GPS, ni fu
 
 | Campo | Valor |
 |-------|-------|
-| Emitido por | Padre en `_hdl_RETO_SOLICITAR` (`contexto: 'manual'`), al avanzar al siguiente reto de una cola (`'secuencial'`), al recargarse hijo4 (el último enviado, del snapshot de recuperación) y en `js/controladores-padre.js` como respuesta a un cache-miss (`DATOS.SOLICITAR_RETOS`, `'solicitud_hijo'`) |
-| Payload | `{ retoId, contexto, retosArray:[retoData], idioma }` — `retoData` lo prepara `cargarRetoParaMostrar()` (`js/data-loader.js`: el reto de `cargarRetos()` y, si es un puzzle, su `imagenPuzzle` de `cargarPuzzle()`), protección pasiva por parada (ver §16), por un solo camino para los tres que preparan un reto (`_conseguirReto`, §13) |
+| Emitido por | Padre, siempre por `_enviarRetoMostrar`, su único constructor: en `_hdl_RETO_SOLICITAR`, al avanzar al siguiente reto de una cola, al volver hijo4 de una recarga (el reto a la vista, `_vv_afterHijoListo`) y en `js/controladores-padre.js` como respuesta a un cache-miss (`DATOS.SOLICITAR_RETOS`) |
+| Payload | `{ retoId, retosArray:[retoData], idioma }`, lo que hijo4 lee y nada más — `retoData` lo prepara `cargarRetoParaMostrar()` (`js/data-loader.js`: el reto de `cargarRetos()` y, si es un puzzle, su `imagenPuzzle` de `cargarPuzzle()`), protección pasiva por parada (ver §16), por un solo camino para los tres que preparan un reto (`_conseguirReto`, §13) |
 | Handler en hijo4 | sí |
 | Acción | Guarda el reto en su caché local acotada (máx. 2 ids); muestra el panel de reto al usuario |
 
@@ -5768,7 +5767,7 @@ Lo cubren los specs 213 (hijo5 recibe su estado al conectarse, y su marca sigue 
 
 #### DATOS.SOLICITAR_RETOS
 
-`DATOS.SOLICITAR_RETOS { retoId, motivo: 'cache_miss', timestamp }` — hijo4 pide un reto concreto que no encontró en su caché local acotada. El padre prepara solo ese id, por la misma función que el reto que pide el usuario (`_conseguirReto`: el reto y, si es un puzzle, la imagen de su puzzle), y responde, sin acuse, `RETO.MOSTRAR { retoId, retosArray:[reto], contexto: 'solicitud_hijo', idioma }` — nunca reenvía la aventura completa (protección pasiva por parada, ver §16). **Flujo activo.**
+`DATOS.SOLICITAR_RETOS { retoId, motivo: 'cache_miss', timestamp }` — hijo4 pide un reto concreto que no encontró en su caché local acotada. El padre prepara solo ese id, por la misma función que el reto que pide el usuario (`_conseguirReto`: el reto y, si es un puzzle, la imagen de su puzzle), y se lo entrega por la misma función que el reto que se pide (`_enviarRetoMostrar`), sin acuse: `RETO.MOSTRAR { retoId, retosArray:[reto], idioma }` — nunca reenvía la aventura completa (protección pasiva por parada, ver §16). **Flujo activo.**
 
 #### Diagnóstico del heartbeat: consultarHeartbeat
 
@@ -8122,7 +8121,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `201-la-version-cuenta-todo-lo-que-guarda-la-precarga.spec.js` | 2 | `CACHE_VERSION` cuenta todo lo que guarda la precarga (§21.1): cada fichero de `APP_SHELL`, leída entera, es del shell o de lo que la precarga guarda y no es código (CV-1); los bytes de una imagen de la precarga entran en la versión: con otros, el valor sale otro, y con los mismos, el mismo (CV-2) |
 | `202-el-mapa-antiguo-de-p7-espera-lo-suyo.spec.js` | 3 | El mapa antiguo de P7 espera lo suyo (§7.1, §31.1): con la imagen cortada, la ventana no se abre, P7 se queda y la imagen está en lo que falta con el aviso; el 🌐🔄 la trae y no abre la ventana, que se abre al elegir otra vez (MA-1); con la tabla de los mapas cortada, P7 se queda, sin saltar a P8, y con la tabla, al elegir otra vez, se abre (MA-2); con todo llegando, se abre con su imagen (MA-3) |
 | `203-el-clip-de-jaime-que-no-llega.spec.js` | 3 | El clip del vídeo de introducción que no llega sale en el aviso (§31.1, §35): con un 404 de verdad (en WebKit, `page.route` no ve la descarga de un `<video>`), el clip vigilado entra en lo que falta, y con el fichero en su sitio el 🌐🔄 lo trae (CJ-1); si ya ha fallado cuando se empieza a vigilar, entra enseguida y sale al dejar de vigilarlo (CJ-2); la escena del dron lo vigila y deja de vigilarlo al salir (CJ-3) |
-| `204-lo-que-nadie-lee-no-viaja.spec.js` | 5 | Lo que nadie lee no viaja ni se guarda (§10.5, §10.18): `AUDIO.REPRODUCIR_REQUEST` no lleva `contexto` por ninguno de los tres caminos que lo mandan, la activación de un elemento, la reanudación y la petición de hijo3 (LN-1); «avanzar» (`NAVEGACION.GPS.ACTIVAR`) llega al padre sin datos (LN-2); el registro de un elemento completado es `{ origen, causa, timestamp }`, en memoria y en `vv_paradas_completadas` (LN-3); el fuera de rango que apunta el padre es `{ activo, distancia, franja, timestamp }`, sin el elemento, que es siempre el actual (LN-4); el cambio de parada contesta `{ exito: true }` (LN-5). Cada uno con su control: llegan los tres audios, la pulsación, el elemento completado con su número de punto de clave y el fuera de rango apuntado. |
+| `204-lo-que-nadie-lee-no-viaja.spec.js` | 6 | Lo que nadie lee no viaja ni se guarda (§10.5, §10.18): `AUDIO.REPRODUCIR_REQUEST` no lleva `contexto` por ninguno de los tres caminos que lo mandan, la activación de un elemento, la reanudación y la petición de hijo3 (LN-1); «avanzar» (`NAVEGACION.GPS.ACTIVAR`) llega al padre sin datos (LN-2); el registro de un elemento completado es `{ origen, causa, timestamp }`, en memoria y en `vv_paradas_completadas` (LN-3); el fuera de rango que apunta el padre es `{ activo, distancia, franja, timestamp }`, sin el elemento, que es siempre el actual (LN-4); el cambio de parada contesta `{ exito: true }` (LN-5); `RETO.MOSTRAR` lleva `{ retoId, retosArray, idioma }` y nada más por sus tres caminos, que son una sola función (`_enviarRetoMostrar`): el reto que se pide, la vuelta de hijo4 tras recargarse y el que hijo4 pide cuando no lo tiene (LN-6). Cada uno con su control: llegan los tres audios, la pulsación, el elemento completado con su número de punto de clave, el fuera de rango apuntado y los tres retos. |
 | `205-el-elemento-actual-es-su-fila.spec.js` | 7 | El elemento actual del padre es su fila (§9.2.3, §9.10): tras un toque de hijo5, su elemento es la fila de la parada, con su número de punto y su `padreid`, y es lo único que el padre lleva del elemento (EA-1); al entrar en CASA otra vez, lo congelado (`estado.paradaRealCongelada`) es el número de punto (EA-2); la ficha de un elemento no guarda su tipo (EA-3); el padre publica `idPuntoDe`, `claveDe` y `filaPorPunto`: el texto `"null"` de una pre-intro no es un punto, y un punto que no está no tiene fila (EA-4); lo guardado en el dispositivo se reanuda igual: un tramo rescatado y completado vuelve listo para avanzar, con su rescate (EA-5), y una parada a medias, con su ficha (EA-6); y en el padre, el número de punto de una fila solo lo calcula `idPuntoDe` (EA-7). |
 | `206-el-cambio-de-parada-lleva-su-numero-de-punto.spec.js` | 4 | El cambio de parada lleva el número de punto del elemento en una sola casilla, `idPunto` (§10.5, §7.6): el padre reparte `{ idPunto, titulo }` a hijo3 (`titulo`: el rótulo de su banner), `{ idPunto }` a hijo5 y `{ idPunto, tipo, llegada, fueraDesde }` a hijo2; y el evento del mapa es `{ origen, datos: { idPunto } }` (CC-1); la lista de hijo5, la que le llega al conectarse, es una fila `{ idPunto, tipo, etiqueta, nombre }` por punto del recorrido, en el orden de la tabla del mapa, sin las pre-intro ni la intro, con la etiqueta de su número de punto (CC-2); el toque de un tramo en hijo5 manda `{ idPunto }` y deja el padre en ese tramo, y el cambio de parada que reparte el padre, que le llega también a hijo5, marca su botón él solo (CC-3); una fila de la lista sin número de punto o sin etiqueta no se pinta y se dice, y una sin nombre sí se pinta (CC-4). |
 | `207-los-avisos-del-gps-llevan-su-numero-de-punto.spec.js` | 5 | Los avisos del GPS y el del botón de retos llevan el número de punto del elemento en una sola casilla, `idPunto` (§10.5): la lectura del mapa a hijo2 (GN-1); la distancia y el fuera de rango de hijo2 al padre, que el padre apunta (GN-2); la llegada que da hijo2, que el padre apunta en la ficha del elemento (GN-3); y el aviso del botón de retos a hijo4 con el audio escuchado, `{ idPunto, razon }` (GN-4); y ningún envío de las páginas ni de `js/` lleva el número de un elemento con otro nombre, leído con el parser (`helpers/claves-de-los-envios.js`), con la lista de los envíos cuyo `datos` no se puede resolver (GN-5). |
@@ -9212,7 +9211,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-46ff9f7cd467';
+const CACHE_VERSION = 'v-83d4f6e9a89a';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11872,7 +11871,7 @@ Muestra el reto interactivo de cada parada. Permanece bloqueado (no interactuabl
 | `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ timestamp }` y envía `HIJO_LISTO` con reintentos | `SISTEMA.HIJO_LISTO` | Padre | Handshake — el reto en sí llega después, parada a parada |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, aplica `modoInicial` con `sincronizarEstadoModo` y muestra la UI | (ninguna) | — | Handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Valida el modo (si es inválido, `SISTEMA.ERROR`, `MODO_INVALIDO`); manda `ENTENDIDO`; si no hay reto en curso (`retoActual` y `estado.retoActualId` vacíos; este último lo fija `mostrarReto()` al abrir un reto, no `NAVEGACION.CAMBIO_PARADA`), limpia el estado del reto y su interfaz (`ocultarControles`); si lo hay, no lo toca y lo avisa en el log; aplica el modo (`sincronizarEstadoModo`) y manda `EFECTUADO`. Si falla, manda `SISTEMA.ERROR { codigo: 'CAMBIO_MODO_FALLIDO', mensaje }` y `SISTEMA.NACK` | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Que un cambio de modo limpie el reto ya terminado; un reto en curso no se toca |
-| `RETO.MOSTRAR` | Padre (cuando el usuario solicita el reto pulsando el botón, en respuesta a `RETO.SOLICITAR_RETO`; al avanzar al siguiente reto de una cola; al recargarse hijo4, del snapshot; y si hijo4 pide un reto que no tiene, `DATOS.SOLICITAR_RETOS`) — nunca al activar la parada | Recibe `{ retoId, contexto, retosArray:[retoData], idioma }` con el objeto reto ya resuelto; toma `idioma` para sus dos textos propios; lo guarda en su caché local acotada (máx. 2 ids: parada actual + 1 anterior); renderiza pregunta y opciones — el reto queda interactivo en este punto. Si `retosArray` llega vacío y el id no está en caché, pide `DATOS.SOLICITAR_RETOS` | (ninguna) | — | Protección pasiva por parada (§16): entregar solo el reto de la parada activa, no la aventura completa |
+| `RETO.MOSTRAR` | Padre (cuando el usuario solicita el reto pulsando el botón, en respuesta a `RETO.SOLICITAR_RETO`; al avanzar al siguiente reto de una cola; al recargarse hijo4, del snapshot; y si hijo4 pide un reto que no tiene, `DATOS.SOLICITAR_RETOS`) — nunca al activar la parada | Recibe `{ retoId, retosArray:[retoData], idioma }` con el objeto reto ya resuelto; toma `idioma` para sus dos textos propios; lo guarda en su caché local acotada (máx. 2 ids: parada actual + 1 anterior); renderiza pregunta y opciones — el reto queda interactivo en este punto. Si `retosArray` llega vacío y el id no está en caché, pide `DATOS.SOLICITAR_RETOS` | (ninguna) | — | Protección pasiva por parada (§16): entregar solo el reto de la parada activa, no la aventura completa |
 | `RETO.HABILITAR` | Padre (tras `FIN_REPRODUCCION` en modo AVENTURA, solo si la parada tiene retos) | Solo con `razon: 'audio_escuchado_1vez'` o `'sin_audio'`: muestra `#botonRetos-wrapper` y habilita `#botonRetos`; con otra `razon`, nada | (ninguna) | — | El botón de retos solo se activa después de escuchar el audio completo y solo en paradas con reto |
 | `RETO.ESTADO_CASA` | Padre (en `_hdl_NAVEGACION_CAMBIO_PARADA`) | Muestra y habilita `#botonRetos` si `habilitado: true` (parada con reto); lo oculta si `habilitado: false` (tramo o parada sin reto) | (ninguna) | — | Controla la visibilidad del botón de retos en modo CASA según si el elemento actual tiene reto o no |
 | `RETO.LIMPIAR_ESTADO` | Padre (`_hdl_RETO_OCULTAR`, justo tras recibir `RETO.OCULTAR` de este mismo hijo) | Limpia su estado interno del reto (caché de la pregunta activa, respuesta seleccionada) y, solo si `retoSigueActivo !== false`, restaura `#botonRetos-wrapper` en modo CASA | (ninguna) | — | Tipo distinto de `RETO.OCULTAR` a propósito: mismo nombre de concepto, direcciones opuestas y efectos distintos (ver §25, protocolo detallado) |
@@ -12135,7 +12134,7 @@ _hdl_SISTEMA_HIJO_LISTO(mensaje)     [codigo-padre.html Script 1]
 |---|---|---|
 | `estado.tiempoRestante` | `_hdl_AVENTURA_TIEMPO_ACTUALIZADO` (cada tick de hijo1) | `hijo1`: re-envía `AVENTURA.INICIADA` con tiempo restante |
 | `_snapshotRecuperacion.audioActual` | `_solicitarAudioParaParada()`, en cada cambio de parada (también el de una reanudación): resuelve `audioData` vía `_resolverAudioData()` antes de guardarlo | `hijo3`: re-envía `AUDIO.REPRODUCIR_REQUEST` con el audio ya resuelto, sin depender de un cache-miss posterior |
-| `_snapshotRecuperacion.retoActual` | `_enviarRetoMostrar()` antes del send — único constructor de `RETO.MOSTRAR`, llamado tanto desde `_hdl_RETO_SOLICITAR` como desde `_procesarResultadoReto()` cuando queda un siguiente reto en la cola de la misma parada; `_hdl_RETO_COMPLETADO` lo limpia a `null` nada más entrar, y esa misma llamada lo repuebla si la parada aún no ha cerrado; `_hdl_RETO_OCULTAR` lo limpia cuando el reto se cierra, resuelto o no: guarda solo un reto que está a la vista | `hijo4`: re-envía `RETO.MOSTRAR` |
+| `_snapshotRecuperacion.retoActual` | `_enviarRetoMostrar()` antes del send — único constructor de `RETO.MOSTRAR`, llamado desde `_hdl_RETO_SOLICITAR`, desde `_procesarResultadoReto()` cuando queda un siguiente reto en la cola de la misma parada, desde la vuelta de hijo4 (`_vv_afterHijoListo`) y desde la respuesta a `DATOS.SOLICITAR_RETOS` (`js/controladores-padre.js`); `_hdl_RETO_COMPLETADO` lo limpia a `null` nada más entrar, y esa misma llamada lo repuebla si la parada aún no ha cerrado; `_hdl_RETO_OCULTAR` lo limpia cuando el reto se cierra, resuelto o no: guarda solo un reto que está a la vista | `hijo4`: re-envía `RETO.MOSTRAR` |
 | `idPuntoDe(globalThis.estadoPadre.elementoActual)` | El punto del elemento actual del padre (lo fija `NAVEGACION.CAMBIO_PARADA`) | `hijo2`: el padre despacha en su propio bus `NAVEGACION.CAMBIO_PARADA` con esa parada, y su handler avisa a hijo2 como en cualquier cambio |
 
 #### Mensajes de restauración enviados tras reload
@@ -12145,7 +12144,7 @@ _hdl_SISTEMA_HIJO_LISTO(mensaje)     [codigo-padre.html Script 1]
 | `hijo1` | `AVENTURA.INICIADA { tiempoEstimado: tiempoRestante, pausado: false }` | `tiempoRestante !== undefined` y modo aventura al volver |
 | `hijo2` | Primero olvida el fuera de rango que le contó el hijo2 anterior —`_olvidarFueraDeRangoDeHijo2`: `estado.usuarioFueraRango` a `{ activo: false }`, y el audio, el botón de retos y «avanzar» resincronizados— y quita las cuatro pantallas de franja (`_ocultarPantallasDistanciaDelElemento`); luego `despacharLocal(NAVEGACION.CAMBIO_PARADA { idPunto })`, con el elemento actual, en el padre, no un envío a hijo2: pasa por `_hdl_NAVEGACION_CAMBIO_PARADA`, que avisa a hijo2 | modo aventura al volver (el `CAMBIO_PARADA`, con un elemento actual) |
 | `hijo3` | `AUDIO.REPRODUCIR_REQUEST { audioId, audioData, autoplay }` | `audioActual !== null` y modo aventura al volver |
-| `hijo4` | `RETO.MOSTRAR { retoId, contexto, retosArray, idioma }` | `retoActual !== null` y modo aventura al volver |
+| `hijo4` | `RETO.MOSTRAR { retoId, retosArray, idioma }`, por `_enviarRetoMostrar` | `retoActual !== null` y modo aventura al volver |
 
 Se decide con el modo del momento en que el hijo vuelve, y se le devuelve lo de ese momento: si al volver el modo no es aventura, no se le envía nada (en modo CASA no hay estado que devolver); si, mientras vuelve, la aplicación entra en AVENTURA o cambia el elemento, recibe el elemento y el audio de ese momento (spec 236).
 
@@ -12620,7 +12619,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-46ff9f7cd467';
+const CACHE_VERSION = 'v-83d4f6e9a89a';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

@@ -8545,7 +8545,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // hijo1 sin temporizador que restaurar en cuanto no la hubiera tocado.
         const _snapshotRecuperacion = {
             audioActual: null,         // { audioId, audioData, autoplay } del último REPRODUCIR_REQUEST
-            retoActual: null           // { retoId, contexto, retosArray, idioma } del reto a la vista (RETO.MOSTRAR; se borra al cerrarse)
+            retoActual: null           // { retoId, retosArray, idioma } del reto a la vista (RETO.MOSTRAR; se borra al cerrarse)
         };
         const _reloadsPendientes = new Set(); // los hijos que el supervisor está recargando, hasta que vuelven
 
@@ -8604,7 +8604,8 @@ await _comprobarReanudacionAventura(logPrefix);
                     logger.info(`[PADRE][SNAPSHOT] ✅ Audio restaurado para hijo3`);
                 }
                 if (hijoId === 'hijo4' && _snapshotRecuperacion.retoActual) {
-                    await enviarMensaje_S2({ tipo: TIPOS_MENSAJE.RETO.MOSTRAR, destino: 'hijo4', datos: { ..._snapshotRecuperacion.retoActual, timestamp: Date.now() } });
+                    const { retoId, retosArray } = _snapshotRecuperacion.retoActual;
+                    await _enviarRetoMostrar(retoId, retosArray, '[PADRE][SNAPSHOT]');
                     logger.info(`[PADRE][SNAPSHOT] ✅ Reto restaurado para hijo4`);
                 }
             } catch (e) { logger.error(`[PADRE][SNAPSHOT] Error restaurando ${hijoId}:`, e); }
@@ -9431,18 +9432,18 @@ await _comprobarReanudacionAventura(logPrefix);
         }
         globalThis._conseguirReto = _conseguirReto;
 
-        async function _enviarRetoMostrar(retoIdToUsar, _retosArray, logPrefix, contexto = 'manual') {
-            // Tracking para snapshot de reload
-            // El idioma de la aventura viaja con el reto: hijo4 lo usa para sus dos textos propios (la reposición tras recargar
-            // hijo4 sale de este mismo snapshot, así que lo lleva también).
+        // El único constructor de RETO.MOSTRAR: el reto que se pide (_hdl_RETO_SOLICITAR y el siguiente de una cola), la vuelta
+        // de hijo4 tras recargarse (_vv_afterHijoListo) y el que hijo4 pide cuando no lo tiene (DATOS.SOLICITAR_RETOS,
+        // js/controladores-padre.js). Lleva lo que hijo4 lee, y nada más: el reto, su array y el idioma de la aventura, que hijo4
+        // usa para sus dos textos propios. Apunta el reto a la vista, para devolvérselo a hijo4 si se recarga.
+        async function _enviarRetoMostrar(retoIdToUsar, _retosArray, logPrefix) {
             const idioma = globalThis.idiomaSeleccionado;
-            _snapshotRecuperacion.retoActual = { retoId: retoIdToUsar, contexto, retosArray: _retosArray, idioma };
+            _snapshotRecuperacion.retoActual = { retoId: retoIdToUsar, retosArray: _retosArray, idioma };
             const _retoMostrarMsg = {
                 tipo: TIPOS_MENSAJE.RETO.MOSTRAR,
                 destino: 'hijo4',
                 datos: {
                     retoId: retoIdToUsar,
-                    contexto,
                     retosArray: _retosArray,
                     idioma
                 }
@@ -9457,6 +9458,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 (globalThis.logger || console).error(`${logPrefix} Error inesperado enviando RETO.MOSTRAR:`, envioError);
             }
         }
+        globalThis._enviarRetoMostrar = _enviarRetoMostrar;
 
         // ============================================================
         // CONTROLADOR 1: RETO.SOLICITAR_RETO
@@ -9712,7 +9714,7 @@ await _comprobarReanudacionAventura(logPrefix);
                     // _hdl_RETO_COMPLETADO lo había puesto a null nada más entrar (asumiendo parada cerrada); si queda un
                     // siguiente reto en cola, esta llamada lo repuebla con el correcto antes de que nada pueda leerlo.
                     const _retoDataSec = await _conseguirReto(siguienteRetoEnCola, logPrefix);
-                    await _enviarRetoMostrar(siguienteRetoEnCola, _retoDataSec ? [_retoDataSec] : [], logPrefix, 'secuencial');
+                    await _enviarRetoMostrar(siguienteRetoEnCola, _retoDataSec ? [_retoDataSec] : [], logPrefix);
                 } catch (error_) {
                     (globalThis.logger || console).error(`${logPrefix} Error mostrando siguiente reto en cola:`, error_);
                 }

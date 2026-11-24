@@ -85,8 +85,8 @@ export function registrarControladoresDatos({
 
     // Protección pasiva por parada (ver docs/GUIA-COMPLETA.md §16): SOLICITAR_RETOS no reenvía la aventura completa. El
     // hijo pide un retoId concreto (cache-miss local) y el padre prepara solo ese reto, por la misma función que el reto que
-    // pide el usuario (_conseguirReto, codigo-padre.html: el reto y, si es un puzzle, la imagen de su puzzle), y responde con
-    // el mismo RETO.MOSTRAR que usa el flujo normal: un único camino para preparar un reto y para entregarlo.
+    // pide el usuario (_conseguirReto, codigo-padre.html: el reto y, si es un puzzle, la imagen de su puzzle), y se lo entrega
+    // por la misma función que el reto que se pide (_enviarRetoMostrar): un único camino para preparar un reto y para entregarlo.
     registrarControladorSeguro(TIPOS_MENSAJE.DATOS.SOLICITAR_RETOS, async (mensaje) => {
         const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[SOLICITAR_RETOS][${mensaje?.origen || 'desconocido'}]`;
         try {
@@ -103,11 +103,7 @@ export function registrarControladoresDatos({
             }
             const encontrado = await globalThis._conseguirReto(retoId, logPrefix);
             if (!encontrado) return; // lo dice _conseguirReto
-            await enviarMensaje({
-                tipo: TIPOS_MENSAJE.RETO.MOSTRAR,
-                destino: mensaje.origen,
-                datos: { retoId, retosArray: [encontrado], contexto: 'solicitud_hijo', idioma }
-            });
+            await globalThis._enviarRetoMostrar(retoId, [encontrado], logPrefix);
             logger.info(`${logPrefix} ✅ Reto ${retoId} reenviado a ${mensaje.origen}`);
         } catch (error) {
             logger.error(`${logPrefix} Error reenviando reto:`, error);
