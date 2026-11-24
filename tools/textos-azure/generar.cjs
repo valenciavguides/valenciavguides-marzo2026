@@ -47,6 +47,8 @@ const CONF = {
         voz: { Hombre: 'es-ES-AlvaroNeural', Mujer: 'es-ES-ElviraNeural' } },
     ingles: { locale: 'en-US', variante: 'lang', nombre: 'English', logo: 'Valencia Guides',
         voz: { Hombre: 'en-US-AndrewMultilingualNeural', Mujer: 'en-US-AvaMultilingualNeural' } },
+    frances: { locale: 'fr-FR', variante: 'lang', nombre: 'Français', logo: 'Guides de Valence',
+        voz: { Hombre: 'fr-FR-RemyMultilingualNeural', Mujer: 'fr-FR-VivienneMultilingualNeural' } },
 };
 const IDIOMAS = Object.keys(CONF);
 const flags = argumentosConocidos('textos-azure/generar', [...IDIOMAS, '--prueba', '--terminos', '--comprobar']);
@@ -269,6 +271,15 @@ const SIGLO_ES = [null, 'primero', 'segundo', 'tercero', 'cuarto', 'quinto', 'se
     'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiuno'];
 const ORDINAL_EN = [null, 'the First', 'the Second', 'the Third', 'the Fourth', 'the Fifth', 'the Sixth', 'the Seventh', 'the Eighth',
     'the Ninth', 'the Tenth'];
+// El francés dice el rey con el cardinal salvo el primero («Jacques Ier» → «Jacques premier», «Philippe V» → «Philippe
+// cinq») y el siglo con el ordinal («XV<sup>e</sup> siècle» → «quinzième siècle»).
+const CARDINAL_FR = [null, 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
+const ORDINAL_FR = [null, 'premier', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième', 'neuvième',
+    'dixième', 'onzième', 'douzième', 'treizième', 'quatorzième', 'quinzième', 'seizième', 'dix-septième', 'dix-huitième',
+    'dix-neuvième', 'vingtième', 'vingt et unième'];
+// «Guides de Valence» es plural: el verbo que va detrás también («vous recommande» → «vous recommandent»).
+const VERBO_PLURAL_FR = { recommande: 'recommandent', conseille: 'conseillent', invite: 'invitent', propose: 'proposent',
+    encourage: 'encouragent', suggère: 'suggèrent', fournira: 'fourniront', souhaite: 'souhaitent', incite: 'incitent' };
 // «Guías de Valencia» es plural: el verbo que va detrás también.
 const VERBO_PLURAL = { recomienda: 'recomiendan', aconseja: 'aconsejan', proporcionará: 'proporcionarán', incita: 'incitan',
     sugiere: 'sugieren', ofrecerá: 'ofrecerán', anima: 'animan', propone: 'proponen', invita: 'invitan', desea: 'desean', damos: 'damos' };
@@ -298,6 +309,21 @@ function paraAudio(clave, html, { sinRitmo = false } = {}) {
         // Los reyes con su ordinal en palabras (en la app se quedan «James I»); «Shall I» no casa: no es un nombre de rey.
         t = t.replace(/\b(James|Philip|Alfonso|Charles|Ferdinand|Peter|Henry|John|Pius|Benedict|Callixtus|Alexander|Martin) (I|II|III|IV|V|VI|VII|VIII|IX|X)\b/g,
             (m, n, r) => `${n} ${ORDINAL_EN[ROMANOS[r]]}`);
+    } else if (IDIOMA === 'frances') {
+        t = t.replace(/§LOGO§ vous (\p{L}+)/gu, (m, v) => {
+            if (VERBO_PLURAL_FR[v]) return `§LOGO§ vous ${VERBO_PLURAL_FR[v]}`;
+            avisos.push(`${clave}: verbo tras el logo sin su plural en VERBO_PLURAL_FR: «${v}»`);
+            return m;
+        });
+        t = t.replace(/\b(Jacques|Philippe|Charles|Alphonse|Ferdinand|Pierre|Henri|Jean|Pie|Benoît|Calixte|Alexandre|Martin|Louis) (Ier|II|III|IV|V|VI|VII|VIII|IX|X)\b/g,
+            (m, n, r) => `${n} ${r === 'Ier' ? 'premier' : CARDINAL_FR[ROMANOS[r]]}`);
+        // El <sup> ya se ha quitado: «XV<sup>e</sup>» llega como «XVe»; «Ier» es el primero.
+        t = t.replace(/\b([IVX]+)(er|e)\b/g, (m, r, suf) => {
+            if (r === 'I' && suf === 'er') return 'premier';
+            if (suf !== 'e' || !ORDINAL_FR[ROMANOS[r]]) { fallos.push(`${clave}: número romano sin palabra: «${m}»`); return m; }
+            return ORDINAL_FR[ROMANOS[r]];
+        });
+        t = t.replace(/\b1er\b/g, 'premier').replace(/J\.-C\./g, 'Jésus-Christ');
     }
     t = t.replace(/§LOGO§/g, C.logo);
     glosados = new Set();
@@ -389,7 +415,7 @@ const termina = () => {
                 frases.push({ fr: fr.replace(/\u0005[^\u0006]*\u0006/g, ''), nuevos });
             }
         }
-        const numero = IDIOMA === 'espanol' ? 'Número' : 'Number';
+        const numero = { espanol: 'Número', frances: 'Numéro' }[IDIOMA] || 'Number';
         const bloques = [[`Prueba de pronunciación — ${C.nombre} (${C.locale})`, true, 160],
             [`Cada término va dentro de la frase del texto donde sale por primera vez, con la voz ${C.voz.Mujer}, la velocidad y las pausas de los párrafos. Cada frase va precedida de su número. Apunte el número de la frase en la que algún término no suene bien.`, false, 200]];
         for (let j = 0; j * 20 < frases.length; j++) {
