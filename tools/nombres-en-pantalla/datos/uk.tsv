@@ -1,0 +1,256 @@
+# Los nombres en pantalla en ucraniano: el nombre de los datos (js/coordenadas-aventuras.js) → el de ese idioma, con el
+# criterio del inglés que aprobó el usuario. Lo lee tools/nombres-en-pantalla/generar.cjs.
+Ágora	Агора
+Ágora y Oceanogràfic	Агора і Океанографік
+Almudín	Альмудін
+Alquería de Canet y Museo de Ciencias Naturales	Садиба Канет і Музей природничих наук
+Antigua Alquería de Canet	Стара садиба Канет
+Antigua Puerta Judía	Старі Єврейські ворота
+Antigua Puerta Judía de la Muralla en Calle Colón	Старі Єврейські ворота міського муру, вулиця Колон
+Arco Novo Catedral y Puerta Negra Basílica	Арко-Ново собору і Чорні ворота базиліки
+Ayuntamiento de València	Мерія Валенсії
+Azud Molino del Sol	Гребля Моліно-дель-Соль (Сонячний млин)
+Banco Central de València	Центральний банк Валенсії
+Banco de València	Банк Валенсії
+Biblioteca del Hospital	Бібліотека Шпиталю
+Bioparc	Біопарк
+Bioparc (tickets)	Біопарк (каси)
+Bioparc (Zoo)	Біопарк (зоопарк)
+Calle Caballeros	Вулиця Кабальєрос
+Calle Colón	Вулиця Колон
+Calle de los Jardineros Mayores	Вулиця Хардінерос-Майорес
+Calle de los Serranos	Вулиця Серранос
+Calle de los Serranos (FINAL)	Вулиця Серранос
+Calle del Hospital	Шпитальна вулиця
+Calle del Hospital (Ermita de Santa Lucía)	Шпитальна вулиця (каплиця Санта-Лусія)
+Calle Muro de Santa Ana	Вулиця Муро-де-Санта-Ана
+Capilla exterior Catedral	Зовнішня каплиця собору
+Casa de los Dragones	Будинок драконів
+Casa de los Gatos	Каса-де-лос-Гатос (Будинок котів)
+Casa de los Gatos 😸	Каса-де-лос-Гатос (Будинок котів)
+Casa de los Gatos 😼	Каса-де-лос-Гатос (Будинок котів)
+Casa del Jardinero Mayor	Будинок головного садівника
+Casa del Punt de Gantxo	Будинок Пунт-де-Гантчо (Будинок гачкування)
+Casa del Punto de Gancho	Будинок Пунт-де-Гантчо (Будинок гачкування)
+Casa estilo árabe	Будинок в арабському стилі
+Catedral de València	Кафедральний собор Валенсії
+Catedral de València (Puerta Barroca)	Кафедральний собор Валенсії (Барокова брама)
+Catedral de València (Puerta Románica)	Кафедральний собор Валенсії (Романська брама)
+Catedral de València (Torre del Miguelete)	Кафедральний собор Валенсії (вежа Мігелете)
+Centro Cultural Contemporáneo “El Carmen”	Центр сучасної культури Ель-Кармен
+Centro Cultural Contemporáneo: El Carmen	Центр сучасної культури Ель-Кармен
+Centro Puente de Serranos	Середина мосту Серранос
+Centro Puente de Serranos 2	Середина мосту Серранос
+Centro Puente Serranos	Середина мосту Серранос
+Centro Puente Serranos 2	Середина мосту Серранос
+Circuito urbano de educación vial	Міський майданчик для навчання правил дорожнього руху
+Circuito Vial Urbano	Міський майданчик для навчання правил дорожнього руху
+Cisterna Puente de las Flores	Цистерна мосту Квітів
+Ciudad de las Artes y las Ciencias	Місто мистецтв і наук
+Cripta de San Vicente Mártir	Крипта Сан-Вісенте-Мартір
+Edificio del Ayuntamiento	Будівля мерії
+Edificio del Ayuntamiento de València	Будівля мерії Валенсії
+Edificio Suay	Будівля Суай
+Edificio Suay - La Equitativa	Будівля Суай (Ла-Екітатива)
+Entrada Jardines del Real (Viveros)	Вхід до Королівських садів (Віверос)
+Estación del Norte	Північний вокзал
+Estación del Norte (Tren)	Північний вокзал (потяг)
+Estación del Norte 🚂	Північний вокзал
+Estadio de Atletismo	Легкоатлетичний стадіон
+Estanque de los Patos	Качиний ставок
+Fuente del Negrito	Фонтан Негріто
+Fundación Bancaja	Фонд Банкаха
+Fundación Bancaja 1	Фонд Банкаха
+Fundación Bancaja 2	Фонд Банкаха
+Gulliver	Гуллівер
+Hemisfèric	Емісферик
+Iglesia de la Milagrosa	Церква Мілагроса
+Iglesia de los Santos Juanes (San Juan del Mercado)	Церква Сантос-Хуанес (Сан-Хуан-дель-Меркадо)
+Iglesia de los Santos Juanes o San Juan del Mercado	Церква Сантос-Хуанес (Сан-Хуан-дель-Меркадо)
+Iglesia de San Juan del Hospital	Церква Сан-Хуан-дель-Оспіталь
+Iglesia de San Lorenzo	Церква Сан-Лоренсо
+Iglesia de San Lorenzo y Cortes Valencianas	Церква Сан-Лоренсо і Валенсійський парламент
+Iglesia de San Nicolás	Церква Сан-Ніколас
+Iglesia de Santa Catalina	Церква Санта-Каталіна
+Iglesia San Juan del Hospital	Церква Сан-Хуан-дель-Оспіталь
+Iglesia San Vicente Ferrer y San Felipe Neri	Церква Сан-Вісенте-Феррер і Сан-Феліпе-Нері
+Iglesia Santo Tomás Apóstol y San Felipe Neri	Церква Санто-Томас-Апостол і Сан-Феліпе-Нері
+Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente	Церква Санто-Томас-Апостол і Сан-Феліпе-Нері, фонтан
+Iglesia Santos Juanes	Церква Сантос-Хуанес
+Iglesia Santos Juanes (San Juan del Mercado)	Церква Сантос-Хуанес (Сан-Хуан-дель-Меркадо)
+Instituto Valenciano de Arte Moderno (IVAM)	Валенсійський інститут сучасного мистецтва (IVAM)
+Jardín Botánico	Ботанічний сад
+Jardín de la Glorieta	Сад Глорьєта
+Jardín de la Rosaleda	Розарій
+Jardín de las Hespérides	Сад Гесперид
+Jardines del Real (Viveros)	Королівські сади (Віверос)
+Jardines del Real (Viveros) 2	Королівські сади (Віверос)
+Lonja (Mercado de la Seda)	Шовкова біржа Валенсії
+Lonja de la Seda	Шовкова біржа Валенсії
+Lonja de València (Mercado de la Seda)	Шовкова біржа Валенсії
+Lonja entrada visitantes	Шовкова біржа Валенсії
+Lonja Patio de los naranjos	Шовкова біржа Валенсії
+Mercado Central	Центральний ринок
+Mercado de Colón	Ринок Колон
+Mirador de la Ciudad de las Artes y de las Ciencias	Оглядовий майданчик Міста мистецтв і наук
+Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe	Оглядовий майданчик Міста мистецтв і наук
+Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía	Оглядовий майданчик Міста мистецтв і наук
+Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe	Оглядовий майданчик Міста мистецтв і наук
+Molino de Sol	Моліно-дель-Соль (Сонячний млин)
+Molino del Sol	Моліно-дель-Соль (Сонячний млин)
+Montículo de Elío	Пагорб Еліо
+Museo Arqueológico de la Almoína	Археологічний музей Альмоїна
+Museo Arqueológico La Almoína	Археологічний музей Альмоїна
+Museo Corpus Christi (Museo de las Rocas) 🛞	Музей Корпус-Крісті (Музей Рокас)
+Museo de Bellas Artes	Музей образотворчих мистецтв
+Museo de Ciencias Naturales	Музей природничих наук
+Museo de Corpus Christi (Casa de las Rocas)	Музей Корпус-Крісті (Музей Рокас)
+Museo de Etnología de València	Валенсійський етнологічний музей
+Museo de Historia	Історичний музей
+Museo de Historia de València	Музей історії Валенсії
+Museo de la Ciudad	Міський музей
+Museo de las Ciencias Príncipe Felipe	Музей науки Принца Філіпа
+Museo de Prehistoria de València	Музей доісторичної епохи Валенсії
+Museo de Prehistoria y Etnología	Музей доісторичної епохи та етнології
+Museo IVAM	Музей IVAM
+Museo y Colegio del Arte Mayor de la Seda	Музей і колегія шовкового цеху
+Na Turia	На Турія
+Na Turia (Museo)	На Турія (музей)
+Na Turia (Plataforma elevada)	На Турія (піднята платформа)
+Oceanogràfic	Океанографік (акваріум)
+Oceanogràfic (Acuario)	Океанографік (акваріум)
+Ópera Reina Sofía	Опера Королеви Софії
+Palacio Arzobispal	Архієпископський палац
+Palacio Arzobispal y Puerta Románica de la Catedral	Архієпископський палац і Романська брама собору
+Palacio de Comunicaciones	Палац зв'язку
+Palacio de Comunicaciones - Correos	Палац зв'язку (пошта)
+Palacio de Comunicaciones (Correos)	Палац зв'язку (пошта)
+Palacio de Comunicaciones (Correos) 📨	Палац зв'язку (пошта)
+Palacio de Comunicaciones: Correos	Палац зв'язку (пошта)
+Palacio de Justicia	Палац правосуддя
+Palacio de la Generalitat	Палац Женералітату
+Palacio de la Generalitat Valenciana	Палац Валенсійського Женералітату
+Palacio de la Música	Палац музики
+Palacio de los Borgia	Палац Борджіа (Валенсійський парламент)
+Palacio de los Borgia (Cortes Valencianas)	Палац Борджіа (Валенсійський парламент)
+Palacio del Marqués	Палац маркіза
+Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)	Палац маркіза де Дос-Агуас (Національний музей кераміки)
+Palau de la Generalitat	Палац Женералітату
+Panel cerámico muro Catedral	Керамічне панно на стіні собору
+Parque de Cabecera	Парк Кабесера
+Parque de Cabecera (El Morro)	Парк Кабесера (Ель-Морро)
+Parroquia de la Santísima Cruz (Carmen)	Парафіяльна церква Святого Хреста (церква Кармен)
+Parroquia de la Santísima Cruz (Iglesia del Carmen)	Парафіяльна церква Святого Хреста (церква Кармен)
+Parroquia de San Nicolás	Парафіяльна церква Сан-Ніколас
+Parroquia de San Nicolás (Puerta Gótica)	Парафіяльна церква Сан-Ніколас (Готична брама)
+Parroquia de Santo Tomás Apóstol y San Felipe Neri	Парафіяльна церква Санто-Томас-Апостол і Сан-Феліпе-Нері
+Paseo de las Palmeras	Пальмова алея
+Pechina en el Turia	Мушля в Турії
+Pequeños Jardines de Versalles	Малі Версальські сади
+Petxina en el Turia	Мушля в Турії
+Pistas de Patinaje	Скейт-парк
+Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias	Скейт-парк
+Plaza de la Almoína	Площа Альмоїна
+Plaza de la Crida	Площа Кріда
+Plaza de la Crida (Puente de Serranos)	Площа Кріда (міст Серранос)
+Plaza de la Reina	Площа Королеви
+Plaza de la Virgen	Площа Діви Марії
+Plaza de la Virgen - Basílica	Площа Діви Марії (базиліка)
+Plaza de la Virgen - Cimborrio Catedral de València	Площа Діви Марії (ліхтар кафедрального собору Валенсії)
+Plaza de la Virgen - Fuente Neptuno	Площа Діви Марії (фонтан Нептуна)
+Plaza de la Virgen - Historia de la Catedral de València	Площа Діви Марії
+Plaza de la Virgen - Introducción	Площа Діви Марії
+Plaza de la Virgen - Ofrenda	Площа Діви Марії (підношення квітів)
+Plaza de la Virgen (Fuente de Neptuno)	Площа Діви Марії (фонтан Нептуна)
+Plaza de la Virgen (Puerta Gótica de la Catedral de València)	Площа Діви Марії (Готична брама кафедрального собору Валенсії)
+Plaza de Toros	Арена для кориди
+Plaza de Toros 🐂	Арена для кориди
+Plaza de Toros de València	Арена для кориди
+Plaza Décimo Junio Bruto	Площа Децима Юнія Брута
+Plaza Décimo Junio Bruto (Almoína)	Площа Децима Юнія Брута (Альмоїна)
+Plaza Décimo Junio Bruto (Basílica de València)	Площа Децима Юнія Брута (базиліка Валенсії)
+Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)	Площа Децима Юнія Брута (Будинок Пунт-де-Гантчо)
+Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)	Площа Децима Юнія Брута (ліхтар кафедрального собору Валенсії)
+Plaza Décimo Junio Bruto (Museo Arqueológico de la Almoína)	Площа Децима Юнія Брута (Археологічний музей Альмоїна)
+Plaza Décimo Junio Bruto (Museo Arqueológico)	Площа Децима Юнія Брута (Археологічний музей)
+Plaza Décimo Junio Bruto (Plaza de la Almoína)	Площа Децима Юнія Брута (площа Альмоїна)
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València	Площа Децима Юнія Брута (площа Альмоїна), базиліка Валенсії
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo	Площа Децима Юнія Брута (площа Альмоїна), модерн, Будинок Пунт-де-Гантчо
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València	Площа Децима Юнія Брута (площа Альмоїна), північна стіна кафедрального собору Валенсії
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico	Площа Децима Юнія Брута (площа Альмоїна), Археологічний музей
+Plaza del Ayuntamiento	Площа Мерії
+Plaza del Doctor Collado	Площа Доктора Лопеса Кольядо
+Plaza del Doctor López Collado	Площа Доктора Лопеса Кольядо
+Plaza del Negrito	Площа Негріто
+Plaza del Negrito (Fuente del Negrito)	Площа Негріто (фонтан Негріто)
+Plaza del Tossal	Площа Тосаль
+Plaza Doctor López Collado	Площа Доктора Лопеса Кольядо
+Plaza Lope de Vega	Площа Лопе де Веги
+Plaza Lope de Vega - Edificio estrecho	Площа Лопе де Веги (вузька будівля)
+Plaza Lope de Vega - Iglesia de Santa Catalina	Площа Лопе де Веги (церква Санта-Каталіна)
+Plaza Lope de Vega - Iglesia de Santa Catalina 2	Площа Лопе де Веги (церква Санта-Каталіна)
+Plaza Milagro del Mocadoret	Площа Дива Мокадорет (хусточка)
+Plaza Milagro del Mocadoret (Mercado de Tapinería)	Площа Дива Мокадорет (хусточка)
+Plaza Redonda	Кругла площа
+Portal de la Valldigna	Портал Вальдінья
+Portón del Convento de San Julián	Ворота монастиря Сан-Хуліан
+Puente 9 de Octubre	Міст 9 Жовтня
+Puente Amarillo	Жовтий міст
+Puente Amarillo (Casa del Agua)	Жовтий міст (Будинок води)
+Puente de Aragón	Арагонський міст
+Puente de Aragón (parte superior)	Арагонський міст (верхній ярус)
+Puente de Aragón 2	Арагонський міст
+Puente de Campanar	Міст Кампанар
+Puente de l'Assut de l'Or	Міст Асут-де-л'Ор (Золота гребля)
+Puente de la Exposición	Міст Виставки
+Puente de la Mar	Морський міст
+Puente de la Mar (parte superior)	Морський міст (верхній ярус)
+Puente de la Trinidad	Міст Трійці
+Puente de las Artes	Міст Мистецтв
+Puente de las Flores	Міст Квітів
+Puente de las Glorias Valencianas	Міст Валенсійської слави
+Puente de Madera	Дерев'яний міст
+Puente de Monteolivete	Міст Монтеолівете
+Puente de San José	Міст Сан-Хосе
+Puente de Serranos	Міст Серранос
+Puente de Serranos (Plaza de la Crida)	Міст Серранос (площа Кріда)
+Puente del Ángel Custodio	Міст Ангела-Охоронця
+Puente del Mar	Морський міст
+Puente del Real	Королівський міст
+Puente del Reino	Міст Королівства
+Puente Serranos	Міст Серранос
+Puerta de la Mar	Морська брама
+Puerta de los Hierros (Barroca) de la Catedral de València	Залізна брама (барокова) кафедрального собору Валенсії
+Puerta del Mar	Морська брама
+Puerta Gótica de la Catedral de València	Готична брама кафедрального собору Валенсії
+Puerta Gótica Lonja (Mercado de la Seda)	Готична брама Шовкової біржі
+Puerta Románica de la Catedral	Романська брама собору
+Puerta Románica de la Catedral de València	Романська брама кафедрального собору Валенсії
+Real Basílica de Nuestra Señora de los Desamparados	Королівська базиліка Богоматері Покинутих
+Real Parroquia de los Santos Juanes (San Juan del Mercado)	Королівська парафіяльна церква Сантос-Хуанес (Сан-Хуан-дель-Меркадо)
+Refugio de la Guerra Civil 1936-39	Бомбосховище часів Громадянської війни в Іспанії 1936-39
+Refugio de la Guerra Civil Española	Бомбосховище часів Громадянської війни в Іспанії 1936-39
+Refugio Guerra Civil	Бомбосховище часів Громадянської війни в Іспанії 1936-39
+Rosaleda	Розарій
+Ruinas del Jardín del Turia	Руїни в парку Турія
+Ruinas del Palacio del Real	Руїни Королівського палацу
+Ruinas del Palacio Real de València y Montículo del General Javier Elío	Руїни Королівського палацу Валенсії і пагорб генерала Хав'єра Еліо
+Ruinas en el Jardín del Turia	Руїни в парку Турія
+Tapinería	Ринок Тапінерія
+Torre Barroca de la Iglesia de Santa Catalina	Барокова вежа церкви Санта-Каталіна
+Torre Barroca de Santa Catalina	Барокова вежа Санта-Каталіна
+Torre Barroca de Santa Catalina 2	Барокова вежа Санта-Каталіна
+Torre de Santa Catalina	Вежа Санта-Каталіна
+Torre del Ángel (árabe)	Вежа Ангела (арабська)
+Torre del Ángel (Torre árabe)	Вежа Ангела (арабська вежа)
+Torre del Miguelete	Вежа Мігелете
+Torre del Miguelete 2	Вежа Мігелете
+Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València	Вежа Мігелете і Залізна брама (барокова) кафедрального собору Валенсії
+Torres de Quart	Вежі Куарт
+Torres de Serranos	Вежі Серранос
+Torres de Serranos - Final	Вежі Серранос
+Torres de Serranos (Historia de la bandera)	Вежі Серранос
+Torres de Serranos (start)	Вежі Серранос
+Torres de Serranos Final	Вежі Серранос
+Umbracle	Умбракле (тіниста галерея)
+Vista de la Catedral, Cimborrio	Вид на собор, ліхтар
