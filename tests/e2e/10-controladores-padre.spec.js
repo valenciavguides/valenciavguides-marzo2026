@@ -10,11 +10,9 @@
  *         (confirma que llegaron al state-manager, no al fallback)
  *   CP-3  El total de tipos en __CONTROLADOR_REGISTRADOS incluye los 2 extraídos
  *         (regresión: el refactor no redujo el número total de controladores)
- *   CP-4  Enviar SOLICITAR_AUDIOS sintético: el padre responde con
- *         AUDIO.REPRODUCIR_REQUEST (protección pasiva por parada — ya no
- *         reenvía CARGAR_AUDIOS con la aventura completa, ver §16 de la guía)
- *   CP-5  Enviar SOLICITAR_RETOS sintético: el padre responde con RETO.MOSTRAR
- *         (mismo motivo que CP-4)
+ *
+ * Que el padre conteste a esas dos peticiones lo exigen los specs de quien las hace: 204 LN-1
+ * (DATOS.SOLICITAR_AUDIOS de hijo3) y 120 ID-4 (DATOS.SOLICITAR_RETOS de hijo4).
  *
  * Los textos y las coordenadas no se piden: hijo2 no guarda ninguna lista, y lo que enseñan sus
  * botones lo resuelve el padre (docs/estudio-caminos.md, K-130; spec 152).
@@ -84,68 +82,5 @@ test.describe('CP — Controladores de datos extraídos (js/controladores-padre.
       return (s instanceof Set) ? s.size : -1;
     });
     expect(setSize).toBeGreaterThanOrEqual(11);
-  });
-
-  // ── CP-4 y CP-5: Smoke tests de bidireccionalidad ───────────────────────
-  // Enviamos un mensaje sintético de "solicitar datos" y verificamos que el
-  // padre responde con el tipo de respuesta correspondiente (o maneja
-  // correctamente la ausencia de datos sin lanzar excepción).
-
-  async function enviarSolicitudYEsperarRespuesta(page, tipoSolicitud, tipoRespuestaEsperado) {
-    return page.evaluate(
-      async ({ tipoSolicitud, tipoRespuestaEsperado }) => {
-        return new Promise((resolve) => {
-          const timeout = setTimeout(() => {
-            resolve({ ok: false, razon: 'timeout — no se recibió respuesta en 3s' });
-          }, 1500);
-
-          // Escuchar la respuesta del padre
-          globalThis.addEventListener('message', function handler(ev) {
-            if (!ev.data || !ev.data.tipo) return;
-            if (ev.data.tipo === tipoRespuestaEsperado) {
-              clearTimeout(timeout);
-              globalThis.removeEventListener('message', handler);
-              resolve({ ok: true, tipo: ev.data.tipo });
-            }
-          });
-
-          // Enviar mensaje sintético al padre (self-dispatch para que el padre lo reciba)
-          // El padre escucha 'message' en window, y nosotros estamos EN el padre.
-          // Usamos postMessage a sí mismo para activar el listener de mensajería.
-          globalThis.postMessage({
-            tipo: tipoSolicitud,
-            origen: 'hijo5',  // simulamos que viene de hijo5
-            destino: 'padre',
-            timestamp: Date.now(),
-            datos: {}
-          }, globalThis.location.origin);
-        });
-      },
-      { tipoSolicitud, tipoRespuestaEsperado }
-    );
-  }
-
-  test('CP-4. SOLICITAR_AUDIOS → el padre responde AUDIO.REPRODUCIR_REQUEST o maneja sin lanzar', async ({ page }) => {
-    // Protección pasiva por parada: SOLICITAR_AUDIOS ya no reenvía la aventura completa
-    // (CARGAR_AUDIOS retirado) — resuelve un audioId concreto y responde con el mismo
-    // AUDIO.REPRODUCIR_REQUEST que usa el flujo normal de cambio de parada. Este smoke
-    // test corre antes de seleccionar aventura, así que sin audioId/aventura el handler
-    // hace no-op — el timeout es el resultado esperado, no un fallo.
-    const result = await enviarSolicitudYEsperarRespuesta(
-      page,
-      'DATOS.SOLICITAR_AUDIOS',
-      'AUDIO.REPRODUCIR_REQUEST'
-    );
-    expect(result.ok || result.razon.includes('timeout')).toBe(true);
-  });
-
-  test('CP-5. SOLICITAR_RETOS → handler registrado y no lanza', async ({ page }) => {
-    // Mismo motivo que CP-4: CARGAR_RETOS retirado, ahora responde con RETO.MOSTRAR.
-    const result = await enviarSolicitudYEsperarRespuesta(
-      page,
-      'DATOS.SOLICITAR_RETOS',
-      'RETO.MOSTRAR'
-    );
-    expect(result.ok || result.razon.includes('timeout')).toBe(true);
   });
 });

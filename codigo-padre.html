@@ -4256,38 +4256,9 @@
             }
         })();
 
-        // Alias global para compatibilidad usando getter para siempre referenciar el objeto actual
-        Object.defineProperty(globalThis, 'estadoScript1', {
-            get() { return globalThis.estadoPadre; },
-            configurable: true
-        });
-        var estado = globalThis.estadoScript1;
-
-        // Helper runtime-safe para obtener el estado del padre sin lanzar si aún no existe.
-        // Solución permanente pendiente: mover inicialización de estadoPadre al principio de Script 1 (Opción C).
-        function getEstadoSafe() {
-            if (!globalThis.estadoPadre) {
-                // Devuelve un Proxy que convierte bugs silenciosos en errores inmediatos y visibles.
-                // Lecturas devuelven undefined (seguro). Escrituras lanzan excepción con nombre del campo.
-                return new Proxy({}, {
-                    get(_, key) {
-                        (globalThis.logger || console).error(`[CRÍTICO] getEstadoSafe(): lectura de .${String(key)} antes de inicializar estadoPadre`);
-                        return undefined;
-                    },
-                    set(_, key) {
-                        throw new Error(`[CRÍTICO] getEstadoSafe(): escritura en .${String(key)} antes de inicializar estadoPadre`);
-                    }
-                });
-            }
-            return globalThis.estadoPadre;
-        }
-
-        // Expose `getEstadoSafe` to other scripts that may run in different scopes
-        try {
-            if (globalThis.getEstadoSafe === undefined) {
-                globalThis.getEstadoSafe = getEstadoSafe;
-            }
-        } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+        // El Script 1 lee el estado del padre por este nombre local, como el Script 2 por su `const estado`. `var`, y no
+        // `const`, para no cambiar desde cuándo existe el nombre (una lectura anterior a esta línea da undefined, no un error).
+        var estado = globalThis.estadoPadre;
 
         // Lo que se guarda de la ficha del elemento actual: lo que el usuario lleva hecho dentro
         // de él (llegada, audio y reto). El reloj de la ficha y sus datos de trabajo no se
@@ -5746,7 +5717,7 @@
             const logPrefix = '[PADRE][GPS][ACTIVAR]';
 
             // Mutex: si ya hay una activación en curso, devolver la promesa existente
-            const est = getEstadoSafe();
+            const est = globalThis.estadoPadre;
             est.gps = est.gps || {};
             if (est.gps.activando) {
                 (globalThis.logger || console).debug(`${logPrefix} Activación ya en progreso, esperando resultado existente`);
@@ -7206,7 +7177,7 @@
         // Un iframe que empieza a cargar no está listo, ni para el padre ni para el state-manager. Si alguno de los dos conservara la
         // constancia de la carga anterior, `crearPromiseHijoListo` resolvería al instante en vez de esperar al HIJO_LISTO nuevo, y el
         // supervisor del bus le exigiría latidos a un iframe que aún está arrancando en vez de darle la gracia de arranque.
-        // (Por `globalThis.estadoPadre` y no por `estado`: este cargador corre en el arranque, antes de que se evalúe la `const estado` del final del Script 1.)
+        // (Por `globalThis.estadoPadre` y no por `estado`: este cargador corre en el arranque, antes de que el Script 1 llegue a su `var estado`.)
         function _olvidarHijoListo(iframeId) {
             globalThis.estadoPadre.hijosInicializados.delete(iframeId);
             globalThis.__stateManager.olvidarHijoListo(iframeId);
@@ -10187,7 +10158,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 return coords;
             } catch (error) {
                 (globalThis.logger || console).warn(`${logPrefix} Error obteniendo ubicación GPS: ${error.message}`);
-                const estadoGPS = getEstadoSafe()?.gps?.posicionUsuario;
+                const estadoGPS = globalThis.estadoPadre.gps?.posicionUsuario;
                 if (estadoGPS && estadoGPS.lat && estadoGPS.lng) {
                     (globalThis.logger || console).debug(`${logPrefix} Usando ubicación del estado: [${estadoGPS.lat}, ${estadoGPS.lng}]`);
                     return estadoGPS;
@@ -12609,7 +12580,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
          * traducidos viven en js/traducciones-ui.js, no aquí.
          */
         function _estadoRescate() {
-            const est = getEstadoSafe() || {};
+            const est = globalThis.estadoPadre;
             const { max } = _limitesRescateDe(globalThis.aventuraSeleccionada);
             const usadas = typeof est.tramoSkipsUsados === 'number' ? est.tramoSkipsUsados : 0;
             const base = { usadas, total: max, restantes: Math.max(0, max - usadas), elemento: null, nombre: null };
@@ -13025,8 +12996,8 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
 
         function _ejecutarBarridoRecordatorioRescate() {
             try {
-                const est = getEstadoSafe();
-                if (est?.modo?.actual !== MODOS.AVENTURA) return;
+                const est = globalThis.estadoPadre;
+                if (est.modo.actual !== MODOS.AVENTURA) return;
 
                 const elemento = est.elementoActual;
                 // El punto de inicio queda fuera por lo mismo que queda fuera del rescate:
