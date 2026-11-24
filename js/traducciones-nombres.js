@@ -6305,5 +6305,1581 @@ export const NOMBRES = {
       ],
       "Av34km-P-138": "Torri di Serranos"
     }
+  },
+  "nl": {
+    "Aventura1": {
+      "REF-1": "Torens van Serranos",
+      "REF-2": "Paleis van de Borgia's (Valenciaans Parlement)",
+      "REF-3": "Plein van de Maagd",
+      "REF-4": "Decimus Junius Brutusplein (Almoina)",
+      "REF-5": "Kathedraal van Valencia",
+      "REF-6": "Archeologisch Museum van de Almoina",
+      "REF-7": "Koninklijke Basiliek van Onze-Lieve-Vrouw der Verlatenen",
+      "REF-8": "Aartsbisschoppelijk Paleis",
+      "REF-9": "Raadhuisplein",
+      "REF-10": "Stadhuis van Valencia",
+      "REF-11": "Noordstation",
+      "REF-12": "Stierenarena",
+      "REF-13": "Huis in Arabische stijl",
+      "REF-14": "Communicatiepaleis (postkantoor)",
+      "REF-15": "Centrale Bank van Valencia",
+      "REF-16": "Paleis van de Markies van Dos Aguas (Nationaal Keramiekmuseum)",
+      "REF-17": "Centrale Markt",
+      "REF-18": "Koninklijke Parochie van de Santos Juanes (San Juan del Mercado)",
+      "REF-19": "Zijdebeurs van Valencia",
+      "REF-20": "Plein van Dokter López Collado",
+      "REF-21": "Negritoplein",
+      "REF-22": "Caballerosstraat",
+      "REF-23": "Paleis van de Valenciaanse Generalitat",
+      "Av1-P-0": "Torens van Serranos",
+      "Av1-TR-1": [
+        "Torens van Serranos",
+        "Cridaplein (Serranosbrug)"
+      ],
+      "Av1-P-1": "Cridaplein (Serranosbrug)",
+      "Av1-TR-2": [
+        "Cridaplein",
+        "Muro de Santa Ana-straat"
+      ],
+      "Av1-P-2": "Muro de Santa Ana-straat",
+      "Av1-TR-3": [
+        "Muro de Santa Ana-straat",
+        "Paleis van de Borgia's (Valenciaans Parlement)"
+      ],
+      "Av1-P-3": "Kerk van San Lorenzo",
+      "Av1-TR-4": [
+        "Kerk van San Lorenzo",
+        "Plein van de Maagd"
+      ],
+      "Av1-P-4": "Plein van de Maagd",
+      "Av1-P-5": "Plein van de Maagd",
+      "Av1-P-6": "Plein van de Maagd",
+      "Av1-TR-5": [
+        "Plein van de Maagd",
+        "Decimus Junius Brutusplein (Almoina)"
+      ],
+      "Av1-P-7": "Keramisch paneel op de muur van de kathedraal",
+      "Av1-P-8": "Buitenkapel van de kathedraal",
+      "Av1-P-9": "Buitenkapel van de kathedraal",
+      "Av1-P-10": "Arco Novo van de kathedraal en Zwarte Poort van de basiliek",
+      "Av1-P-11": "Huis van de Punt de Gantxo (Haakwerkhuis)",
+      "Av1-TR-6": [
+        "Almoinaplein",
+        "Decimus Junius Brutusplein (Archeologisch Museum van de Almoina)"
+      ],
+      "Av1-P-12": "Archeologisch Museum van de Almoina",
+      "Av1-P-13": "Archeologisch Museum van de Almoina",
+      "Av1-P-14": "Zicht op de kathedraal, lantaarntoren",
+      "Av1-TR-7": [
+        "Archeologisch Museum van de Almoina",
+        "Aartsbisschoppelijk Paleis"
+      ],
+      "Av1-P-15": "Aartsbisschoppelijk Paleis en romaanse poort van de kathedraal",
+      "Av1-P-16": "Romaanse poort van de kathedraal",
+      "Av1-TR-8": [
+        "Romaanse poort van de kathedraal",
+        "Raadhuisplein"
+      ],
+      "Av1-P-17": "Raadhuisplein",
+      "Av1-TR-9": [
+        "Raadhuisplein",
+        "Stadhuisgebouw van Valencia"
+      ],
+      "Av1-P-18": "Stadhuisgebouw",
+      "Av1-P-19": "Stadhuisgebouw",
+      "Av1-TR-10": [
+        "Stadhuisgebouw",
+        "Noordstation"
+      ],
+      "Av1-P-20": "Noordstation",
+      "Av1-TR-11": [
+        "Noordstation",
+        "Stierenarena"
+      ],
+      "Av1-P-21": "Stierenarena",
+      "Av1-TR-12": [
+        "Stierenarena",
+        "Huis in Arabische stijl"
+      ],
+      "Av1-P-22": "Huis in Arabische stijl",
+      "Av1-TR-13": [
+        "Huis in Arabische stijl",
+        "Communicatiepaleis (postkantoor)"
+      ],
+      "Av1-P-23": "Communicatiepaleis (postkantoor)",
+      "Av1-P-24": "Suay-gebouw (La Equitativa)",
+      "Av1-TR-14": [
+        "Communicatiepaleis",
+        "Bank van Valencia"
+      ],
+      "Av1-P-25": "Bank van Valencia",
+      "Av1-TR-15": [
+        "Bank van Valencia",
+        "Paleis van de Markies van Dos Aguas (Nationaal Keramiekmuseum)"
+      ],
+      "Av1-P-26": "Paleis van de Markies van Dos Aguas (Nationaal Keramiekmuseum)",
+      "Av1-TR-16": [
+        "Paleis van de Markies",
+        "Centrale Markt"
+      ],
+      "Av1-P-27": "Centrale Markt",
+      "Av1-TR-17": [
+        "Centrale Markt",
+        "Kerk van de Santos Juanes (San Juan del Mercado)"
+      ],
+      "Av1-P-28": "Kerk van de Santos Juanes (San Juan del Mercado)",
+      "Av1-P-29": "Kerk van de Santos Juanes (San Juan del Mercado)",
+      "Av1-TR-18": [
+        "Kerk van de Santos Juanes (San Juan del Mercado)",
+        "Zijdebeurs van Valencia"
+      ],
+      "Av1-P-30": "Zijdebeurs van Valencia",
+      "Av1-P-31": "Zijdebeurs van Valencia",
+      "Av1-P-32": "Zijdebeurs van Valencia",
+      "Av1-P-33": "Zijdebeurs van Valencia",
+      "Av1-P-34": "Zijdebeurs van Valencia",
+      "Av1-P-35": "Zijdebeurs van Valencia",
+      "Av1-TR-19": [
+        "Zijdebeurs van Valencia",
+        "Zijdebeurs van Valencia"
+      ],
+      "Av1-P-36": "Zijdebeurs van Valencia",
+      "Av1-TR-20": [
+        "Zijdebeurs van Valencia",
+        "Zijdebeurs van Valencia"
+      ],
+      "Av1-TR-21": [
+        "Zijdebeurs van Valencia",
+        "Plein van Dokter López Collado"
+      ],
+      "Av1-P-37": "Plein van Dokter López Collado",
+      "Av1-TR-22": [
+        "Plein van Dokter López Collado",
+        "Negritoplein (Negrito-fontein)"
+      ],
+      "Av1-P-38": "Negrito-fontein",
+      "Av1-TR-23": [
+        "Negritoplein",
+        "Caballerosstraat"
+      ],
+      "Av1-P-39": "Paleis van de Generalitat",
+      "Av1-TR-24": [
+        "Paleis van de Generalitat",
+        "Serranosstraat"
+      ],
+      "Av1-P-40": "Torens van Serranos"
+    },
+    "Aventura2": {
+      "REF-1": "Torens van Serranos",
+      "REF-2": "Schuilkelder uit de Spaanse Burgeroorlog 1936-39",
+      "REF-3": "Paleis van de Valenciaanse Generalitat",
+      "REF-4": "Caballerosstraat",
+      "REF-5": "Parochie van San Nicolás",
+      "REF-6": "Parochie van San Nicolás (gotische poort)",
+      "REF-7": "Negritoplein",
+      "REF-8": "Tossalplein",
+      "REF-9": "Poort van de Valldigna",
+      "REF-10": "Engelentoren (Arabisch)",
+      "REF-11": "Plein van de Maagd",
+      "REF-12": "Kathedraal van Valencia (Miguelete-toren)",
+      "REF-13": "Kathedraal van Valencia (barokke poort)",
+      "REF-14": "Toren van Santa Catalina",
+      "REF-15": "Kerk van Santa Catalina",
+      "REF-16": "Rond Plein",
+      "REF-17": "Plein van het Wonder van de Mocadoret (zakdoekje)",
+      "Av2-P-0": "Torens van Serranos",
+      "Av2-P-1": "Torens van Serranos",
+      "Av2-P-2": "Torens van Serranos",
+      "Av2-TR-1": [
+        "Torens van Serranos",
+        "Schuilkelder uit de Spaanse Burgeroorlog 1936-39"
+      ],
+      "Av2-P-3": "Schuilkelder uit de Spaanse Burgeroorlog 1936-39",
+      "Av2-TR-2": [
+        "Schuilkelder uit de Spaanse Burgeroorlog 1936-39",
+        "Paleis van de Generalitat"
+      ],
+      "Av2-P-4": "Paleis van de Generalitat",
+      "Av2-TR-3": [
+        "Paleis van de Generalitat",
+        "Caballerosstraat"
+      ],
+      "Av2-TR-4": [
+        "Caballerosstraat",
+        "Kerk van San Nicolás"
+      ],
+      "Av2-P-5": "Kerk van San Nicolás",
+      "Av2-TR-5": [
+        "Kerk van San Nicolás",
+        "Kerk van San Nicolás"
+      ],
+      "Av2-P-6": "Kerk van San Nicolás",
+      "Av2-P-7": "Kerk van San Nicolás",
+      "Av2-P-8": "Kerk van San Nicolás",
+      "Av2-TR-6": [
+        "Kerk van San Nicolás",
+        "Negritoplein"
+      ],
+      "Av2-P-9": "Negritoplein",
+      "Av2-TR-7": [
+        "Negritoplein",
+        "Caballerosstraat"
+      ],
+      "Av2-P-10": "Tossalplein",
+      "Av2-P-11": "Tossalplein",
+      "Av2-TR-8": [
+        "Tossalplein",
+        "Poort van de Valldigna"
+      ],
+      "Av2-P-12": "Poort van de Valldigna",
+      "Av2-TR-9": [
+        "Poort van de Valldigna",
+        "Engelentoren (Arabische toren)"
+      ],
+      "Av2-P-13": "Engelentoren (Arabische toren)",
+      "Av2-TR-10": [
+        "Engelentoren (Arabische toren)",
+        "Plein van de Maagd"
+      ],
+      "Av2-P-14": "Plein van de Maagd",
+      "Av2-P-15": "Plein van de Maagd (Neptunusfontein)",
+      "Av2-P-16": "Plein van de Maagd (bloemenoffer)",
+      "Av2-P-17": "Plein van de Maagd (basiliek)",
+      "Av2-P-18": "Plein van de Maagd (lantaarntoren van de kathedraal van Valencia)",
+      "Av2-P-19": "Plein van de Maagd",
+      "Av2-TR-11": [
+        "Plein van de Maagd",
+        "Gotische poort van de kathedraal van Valencia"
+      ],
+      "Av2-TR-12": [
+        "Gotische poort van de kathedraal van Valencia",
+        "Miguelete-toren en IJzeren Poort (barok) van de kathedraal van Valencia"
+      ],
+      "Av2-P-20": "Miguelete-toren",
+      "Av2-P-21": "Miguelete-toren",
+      "Av2-P-22": "IJzeren Poort (barok) van de kathedraal van Valencia",
+      "Av2-TR-13": [
+        "IJzeren Poort (barok) van de kathedraal van Valencia",
+        "Barokke toren van de kerk van Santa Catalina"
+      ],
+      "Av2-P-23": "Barokke toren van Santa Catalina",
+      "Av2-P-24": "Barokke toren van Santa Catalina",
+      "Av2-TR-14": [
+        "Barokke toren van de kerk van Santa Catalina",
+        "Lope de Vegaplein"
+      ],
+      "Av2-P-25": "Lope de Vegaplein (kerk van Santa Catalina)",
+      "Av2-P-26": "Lope de Vegaplein (kerk van Santa Catalina)",
+      "Av2-P-27": "Lope de Vegaplein (smal gebouw)",
+      "Av2-TR-15": [
+        "Lope de Vegaplein",
+        "Rond Plein"
+      ],
+      "Av2-P-28": "Rond Plein",
+      "Av2-TR-16": [
+        "Rond Plein",
+        "Plein van het Wonder van de Mocadoret (zakdoekje)"
+      ],
+      "Av2-P-29": "Plein van het Wonder van de Mocadoret (zakdoekje)",
+      "Av2-TR-17": [
+        "Plein van het Wonder van de Mocadoret (zakdoekje)",
+        "Tapinería-markt"
+      ],
+      "Av2-TR-18": [
+        "Tapinería-markt",
+        "Paleis van de Generalitat"
+      ],
+      "Av2-TR-19": [
+        "Paleis van de Generalitat",
+        "Torens van Serranos"
+      ],
+      "Av2-P-30": "Torens van Serranos"
+    },
+    "Aventura3": {
+      "REF-1": "Torens van Serranos",
+      "REF-2": "Serranosbrug",
+      "REF-3": "Houten Brug",
+      "REF-4": "Drievuldigheidsbrug",
+      "REF-5": "Museum voor Schone Kunsten",
+      "REF-6": "Ruïnes in het Turiapark",
+      "REF-7": "Koninklijke Tuinen (Viveros)",
+      "REF-8": "Koninklijke Brug",
+      "REF-9": "Tentoonstellingsbrug",
+      "REF-10": "Bloemenbrug",
+      "REF-11": "Zeebrug",
+      "REF-12": "Aragonbrug",
+      "REF-13": "Muziekpaleis",
+      "REF-14": "Beschermengelbrug",
+      "REF-15": "Gulliver",
+      "REF-16": "Brug van het Koninkrijk",
+      "REF-17": "Skatepark",
+      "REF-18": "Opera Reina Sofía",
+      "REF-19": "Monteolivetebrug",
+      "REF-20": "Wetenschapsmuseum Príncipe Felipe",
+      "REF-21": "Brug van de Assut de l'Or (Gouden Stuw)",
+      "REF-22": "Ágora",
+      "REF-23": "Oceanogràfic (aquarium)",
+      "REF-24": "Umbracle (schaduwrijke wandelgang)",
+      "REF-25": "Hemisfèric",
+      "REF-26": "Zeepoort",
+      "REF-27": "Paleis van Justitie",
+      "REF-28": "Stichting Bancaja",
+      "REF-29": "Parochie van Santo Tomás Apóstol en San Felipe Neri",
+      "REF-30": "Kerk van San Juan del Hospital",
+      "REF-31": "Aartsbisschoppelijk Paleis",
+      "REF-32": "Kathedraal van Valencia",
+      "REF-33": "Decimus Junius Brutusplein (Almoina)",
+      "REF-34": "Huis van de Punt de Gantxo (Haakwerkhuis)",
+      "REF-35": "Plein van de Maagd",
+      "Av3-P-0": "Torens van Serranos",
+      "Av3-TR-1": [
+        "Torens van Serranos",
+        "Cridaplein"
+      ],
+      "Av3-P-1": "Cridaplein",
+      "Av3-TR-2": [
+        "Cridaplein",
+        "Midden van de Serranosbrug"
+      ],
+      "Av3-P-2": "Midden van de Serranosbrug",
+      "Av3-P-3": "Midden van de Serranosbrug",
+      "Av3-TR-3": [
+        "Midden van de Serranosbrug",
+        "Ruïnes in het Turiapark"
+      ],
+      "Av3-P-4": "Ruïnes in het Turiapark",
+      "Av3-TR-4": [
+        "Ruïnes in het Turiapark",
+        "Koninklijke Tuinen (Viveros)"
+      ],
+      "Av3-P-5": "Koninklijke Tuinen (Viveros)",
+      "Av3-TR-5": [
+        "Koninklijke Tuinen (Viveros)",
+        "Tentoonstellingsbrug"
+      ],
+      "Av3-P-6": "Tentoonstellingsbrug",
+      "Av3-TR-6": [
+        "Tentoonstellingsbrug",
+        "Bloemenbrug"
+      ],
+      "Av3-P-7": "Bloemenbrug",
+      "Av3-TR-7": [
+        "Bloemenbrug",
+        "Aragonbrug (bovenste deel)"
+      ],
+      "Av3-P-8": "Aragonbrug",
+      "Av3-P-9": "Aragonbrug",
+      "Av3-TR-8": [
+        "Aragonbrug (bovenste deel)",
+        "Zeebrug (bovenste deel)"
+      ],
+      "Av3-P-10": "Zeebrug (bovenste deel)",
+      "Av3-TR-9": [
+        "Zeebrug",
+        "Muziekpaleis"
+      ],
+      "Av3-P-11": "Muziekpaleis",
+      "Av3-TR-10": [
+        "Muziekpaleis",
+        "Gulliver"
+      ],
+      "Av3-P-12": "Gulliver",
+      "Av3-TR-11": [
+        "Gulliver",
+        "Skatepark"
+      ],
+      "Av3-P-13": "Skatepark",
+      "Av3-TR-12": [
+        "Skatepark",
+        "Uitkijkpunt van de Stad van Kunsten en Wetenschappen"
+      ],
+      "Av3-P-14": "Uitkijkpunt van de Stad van Kunsten en Wetenschappen",
+      "Av3-P-15": "Uitkijkpunt van de Stad van Kunsten en Wetenschappen",
+      "Av3-TR-13": [
+        "Uitkijkpunt van de Stad van Kunsten en Wetenschappen",
+        "Brug van de Assut de l'Or (Gouden Stuw)"
+      ],
+      "Av3-P-16": "Brug van de Assut de l'Or (Gouden Stuw)",
+      "Av3-TR-14": [
+        "Brug van de Assut de l'Or (Gouden Stuw)",
+        "Ágora en Oceanogràfic"
+      ],
+      "Av3-P-17": "Ágora en Oceanogràfic",
+      "Av3-TR-15": [
+        "Ágora en Oceanogràfic",
+        "Umbracle (schaduwrijke wandelgang)"
+      ],
+      "Av3-P-18": "Umbracle (schaduwrijke wandelgang)",
+      "Av3-TR-16": [
+        "Umbracle (schaduwrijke wandelgang)",
+        "Hemisfèric"
+      ],
+      "Av3-P-19": "Hemisfèric",
+      "Av3-TR-17": [
+        "Stad van Kunsten en Wetenschappen",
+        "Zeebrug"
+      ],
+      "Av3-P-20": "Zeebrug",
+      "Av3-TR-18": [
+        "Zeebrug",
+        "Zeepoort"
+      ],
+      "Av3-P-21": "Zeepoort",
+      "Av3-TR-19": [
+        "Zeepoort",
+        "Paleis van Justitie"
+      ],
+      "Av3-P-22": "Paleis van Justitie",
+      "Av3-TR-20": [
+        "Paleis van Justitie",
+        "Stichting Bancaja"
+      ],
+      "Av3-P-23": "Stichting Bancaja",
+      "Av3-TR-21": [
+        "Stichting Bancaja",
+        "Stichting Bancaja"
+      ],
+      "Av3-P-24": "Stichting Bancaja",
+      "Av3-TR-22": [
+        "Stichting Bancaja",
+        "Kerk van Santo Tomás Apóstol en San Felipe Neri, fontein"
+      ],
+      "Av3-P-25": "Kerk van Santo Tomás Apóstol en San Felipe Neri, fontein",
+      "Av3-P-26": "Kerk van Santo Tomás Apóstol en San Felipe Neri",
+      "Av3-TR-23": [
+        "Kerk van San Vicente Ferrer en San Felipe Neri",
+        "Kerk van San Juan del Hospital"
+      ],
+      "Av3-P-27": "Kerk van San Juan del Hospital",
+      "Av3-TR-24": [
+        "Kerk van San Juan del Hospital",
+        "Aartsbisschoppelijk Paleis"
+      ],
+      "Av3-P-28": "Aartsbisschoppelijk Paleis",
+      "Av3-TR-25": [
+        "Aartsbisschoppelijk Paleis",
+        "Kathedraal van Valencia (romaanse poort)"
+      ],
+      "Av3-P-29": "Kathedraal van Valencia (romaanse poort)",
+      "Av3-TR-26": [
+        "Kathedraal van Valencia (romaanse poort)",
+        "Decimus Junius Brutusplein (Almoinaplein)"
+      ],
+      "Av3-P-30": "Decimus Junius Brutusplein (Almoinaplein), noordmuur van de kathedraal van Valencia",
+      "Av3-P-31": "Decimus Junius Brutusplein (Almoinaplein), noordmuur van de kathedraal van Valencia",
+      "Av3-P-32": "Decimus Junius Brutusplein (Almoinaplein), noordmuur van de kathedraal van Valencia",
+      "Av3-P-33": "Decimus Junius Brutusplein (Almoinaplein), basiliek van Valencia",
+      "Av3-P-34": "Decimus Junius Brutusplein (Almoinaplein), modernisme, Huis van de Punt de Gantxo",
+      "Av3-TR-27": [
+        "Decimus Junius Brutusplein (Almoinaplein)",
+        "Decimus Junius Brutusplein (Almoinaplein), Archeologisch Museum"
+      ],
+      "Av3-P-35": "Decimus Junius Brutusplein (Almoinaplein), Archeologisch Museum",
+      "Av3-P-36": "Decimus Junius Brutusplein (Almoinaplein), Archeologisch Museum",
+      "Av3-TR-28": [
+        "Decimus Junius Brutusplein (Almoinaplein), Archeologisch Museum",
+        "Plein van de Maagd"
+      ],
+      "Av3-P-37": "Plein van de Maagd (Neptunusfontein)",
+      "Av3-P-38": "Plein van de Maagd (gotische poort van de kathedraal van Valencia)",
+      "Av3-TR-29": [
+        "Plein van de Maagd",
+        "Torens van Serranos"
+      ],
+      "Av3-P-39": "Torens van Serranos"
+    },
+    "Aventura4": {
+      "REF-1": "Torens van Serranos",
+      "REF-2": "Corpus Christi-museum (Museum van de Rocas)",
+      "REF-3": "Parochie van het Heilig Kruis (Carmenkerk)",
+      "REF-4": "Centrum voor Hedendaagse Cultuur El Carmen",
+      "REF-5": "Casa de los Gatos (Kattenhuis)",
+      "REF-6": "IVAM-museum",
+      "REF-7": "Kunstenbrug",
+      "REF-8": "Brug van de Valenciaanse Glorie",
+      "REF-9": "Atletiekstadion",
+      "REF-10": "Campanarbrug",
+      "REF-11": "Na Turia",
+      "REF-12": "Gele Brug (Waterhuis)",
+      "REF-13": "Brug van 9 Oktober",
+      "REF-14": "Cabecera-park",
+      "REF-15": "Bioparc (kassa)",
+      "REF-16": "Bioparc (dierentuin)",
+      "REF-17": "Stuw van de Molino del Sol (Zonnemolen)",
+      "REF-18": "Historisch Museum van Valencia",
+      "REF-19": "Schelp in de Turia",
+      "REF-20": "San Josébrug",
+      "REF-21": "Serranosbrug (Cridaplein)",
+      "REF-22": "Houten Brug",
+      "REF-23": "Drievuldigheidsbrug",
+      "REF-24": "Museum voor Schone Kunsten",
+      "REF-25": "Ruïnes in het Turiapark",
+      "REF-26": "Koninklijke Tuinen (Viveros)",
+      "REF-27": "Palmenlaan",
+      "REF-28": "Ruïnes van het Koninklijk Paleis",
+      "REF-29": "Heuvel van Elío",
+      "REF-30": "Huis van de Hoofdtuinman",
+      "REF-31": "Stedelijk verkeersparcours",
+      "REF-32": "Jardineros Mayores-straat",
+      "REF-33": "Oude boerderij van Canet",
+      "REF-34": "Natuurwetenschappelijk Museum",
+      "REF-35": "Kleine Tuinen van Versailles",
+      "REF-36": "Rozentuin",
+      "REF-37": "Eendenvijver",
+      "REF-38": "Poort van het klooster van San Julián",
+      "REF-39": "",
+      "REF-40": "",
+      "REF-41": "",
+      "REF-42": "",
+      "REF-43": "Koninklijke Brug",
+      "REF-44": "Poort van het klooster van San Julián",
+      "Av4-P-0": "Torens van Serranos",
+      "Av4-TR-1": [
+        "Torens van Serranos",
+        "Corpus Christi-museum (Museum van de Rocas)"
+      ],
+      "Av4-P-1": "Corpus Christi-museum (Museum van de Rocas)",
+      "Av4-TR-2": [
+        "Corpus Christi-museum (Museum van de Rocas)",
+        "Parochie van het Heilig Kruis (Carmenkerk)"
+      ],
+      "Av4-P-2": "Parochie van het Heilig Kruis (Carmenkerk)",
+      "Av4-P-3": "Parochie van het Heilig Kruis (Carmenkerk)",
+      "Av4-TR-3": [
+        "Parochie van het Heilig Kruis (Carmenkerk)",
+        "Centrum voor Hedendaagse Cultuur El Carmen"
+      ],
+      "Av4-P-4": "Centrum voor Hedendaagse Cultuur El Carmen",
+      "Av4-P-5": "Centrum voor Hedendaagse Cultuur El Carmen",
+      "Av4-TR-4": [
+        "Centrum voor Hedendaagse Cultuur El Carmen",
+        "Casa de los Gatos (Kattenhuis)"
+      ],
+      "Av4-P-6": "Casa de los Gatos (Kattenhuis)",
+      "Av4-P-7": "Casa de los Gatos (Kattenhuis)",
+      "Av4-P-8": "Casa de los Gatos (Kattenhuis)",
+      "Av4-P-9": "Casa de los Gatos (Kattenhuis)",
+      "Av4-TR-5": [
+        "Casa de los Gatos (Kattenhuis)",
+        "Valenciaans Instituut voor Moderne Kunst (IVAM)"
+      ],
+      "Av4-P-10": "Valenciaans Instituut voor Moderne Kunst (IVAM)",
+      "Av4-P-11": "Valenciaans Instituut voor Moderne Kunst (IVAM)",
+      "Av4-TR-6": [
+        "Valenciaans Instituut voor Moderne Kunst (IVAM)",
+        "Atletiekstadion"
+      ],
+      "Av4-P-12": "Atletiekstadion",
+      "Av4-TR-7": [
+        "Atletiekstadion",
+        "Na Turia"
+      ],
+      "Av4-P-13": "Na Turia",
+      "Av4-TR-8": [
+        "Na Turia (verhoogd platform)",
+        "Na Turia (museum)"
+      ],
+      "Av4-P-14": "Na Turia",
+      "Av4-TR-9": [
+        "Na Turia",
+        "Gele Brug"
+      ],
+      "Av4-P-15": "Gele Brug",
+      "Av4-TR-10": [
+        "Gele Brug",
+        "Brug van 9 Oktober"
+      ],
+      "Av4-P-16": "Brug van 9 Oktober",
+      "Av4-TR-11": [
+        "Brug van 9 Oktober",
+        "Cabecera-park (El Morro)"
+      ],
+      "Av4-P-17": "Cabecera-park (El Morro)",
+      "Av4-P-18": "Cabecera-park (El Morro)",
+      "Av4-TR-12": [
+        "Cabecera-park (El Morro)",
+        "Bioparc"
+      ],
+      "Av4-P-19": "Bioparc",
+      "Av4-TR-13": [
+        "Bioparc",
+        "Molino del Sol (Zonnemolen)"
+      ],
+      "Av4-P-20": "Molino del Sol (Zonnemolen)",
+      "Av4-TR-14": [
+        "Molino del Sol (Zonnemolen)",
+        "Historisch Museum"
+      ],
+      "Av4-P-21": "Historisch Museum",
+      "Av4-TR-15": [
+        "Historisch Museum",
+        "Schelp in de Turia"
+      ],
+      "Av4-P-22": "Schelp in de Turia",
+      "Av4-TR-16": [
+        "Schelp in de Turia",
+        "San Josébrug"
+      ],
+      "Av4-P-23": "San Josébrug",
+      "Av4-TR-17": [
+        "San Josébrug",
+        "Torens van Serranos"
+      ],
+      "Av4-P-24": "Torens van Serranos",
+      "Av4-TR-18": [
+        "Torens van Serranos",
+        "Midden van de Serranosbrug"
+      ],
+      "Av4-P-25": "Midden van de Serranosbrug",
+      "Av4-TR-19": [
+        "Midden van de Serranosbrug",
+        "Ruïnes in het Turiapark"
+      ],
+      "Av4-P-26": "Ruïnes in het Turiapark",
+      "Av4-TR-20": [
+        "Ruïnes in het Turiapark",
+        "Koninklijke Tuinen (Viveros)"
+      ],
+      "Av4-P-27": "Koninklijke Tuinen (Viveros)",
+      "Av4-TR-21": [
+        "Koninklijke Tuinen (Viveros)",
+        "Palmenlaan"
+      ],
+      "Av4-P-28": "Ruïnes van het Koninklijk Paleis van Valencia en heuvel van generaal Javier Elío",
+      "Av4-TR-22": [
+        "Ruïnes van het Koninklijk Paleis van Valencia en heuvel van generaal Javier Elío",
+        "Stedelijk verkeersparcours"
+      ],
+      "Av4-TR-23": [
+        "Stedelijk verkeersparcours",
+        "Natuurwetenschappelijk Museum"
+      ],
+      "Av4-P-29": "Natuurwetenschappelijk Museum",
+      "Av4-TR-24": [
+        "Natuurwetenschappelijk Museum",
+        "Rozentuin"
+      ],
+      "Av4-P-30": "Rozentuin",
+      "Av4-P-31": "Koninklijke Tuinen (Viveros)",
+      "Av4-TR-25": [
+        "Boerderij van Canet en Natuurwetenschappelijk Museum",
+        "Eendenvijver"
+      ],
+      "Av4-P-32": "Eendenvijver",
+      "Av4-TR-26": [
+        "Eendenvijver",
+        "Poort van het klooster van San Julián"
+      ],
+      "Av4-P-33": "Poort van het klooster van San Julián",
+      "Av4-TR-27": [
+        "Ingang van de Koninklijke Tuinen (Viveros)",
+        "Koninklijke Brug"
+      ],
+      "Av4-P-34": "Koninklijke Brug",
+      "Av4-TR-28": [
+        "Koninklijke Brug",
+        "Torens van Serranos"
+      ],
+      "Av4-P-35": "Torens van Serranos"
+    },
+    "Aventura5": {
+      "REF-1": "Torens van Serranos",
+      "REF-2": "Serranosbrug",
+      "REF-3": "Ruïnes in het Turiapark",
+      "REF-4": "Koninklijke Tuinen (Viveros)",
+      "REF-5": "Tentoonstellingsbrug",
+      "REF-6": "Bloemenbrug",
+      "REF-7": "Zeepoort",
+      "REF-8": "Huis van de Draken",
+      "REF-9": "Colónmarkt",
+      "REF-10": "Oude Joodse Poort",
+      "REF-11": "Stierenarena",
+      "REF-12": "Noordstation",
+      "REF-13": "Bibliotheek van het Hospitaal",
+      "REF-14": "Museum en College van het Zijdegilde",
+      "REF-15": "Centrale Markt",
+      "REF-16": "Zijdebeurs van Valencia",
+      "REF-17": "Torens van Quart",
+      "REF-18": "Museum voor Prehistorie van Valencia",
+      "REF-19": "Valenciaans Museum voor Etnologie",
+      "REF-20": "Kerk van La Milagrosa",
+      "REF-21": "Valenciaans Instituut voor Moderne Kunst (IVAM)",
+      "Av5-P-0": "Torens van Serranos",
+      "Av5-TR-1": [
+        "Torens van Serranos",
+        "Cridaplein"
+      ],
+      "Av5-P-1": "Cridaplein",
+      "Av5-TR-2": [
+        "Cridaplein",
+        "Midden van de Serranosbrug"
+      ],
+      "Av5-P-2": "Midden van de Serranosbrug",
+      "Av5-P-3": "Midden van de Serranosbrug",
+      "Av5-TR-3": [
+        "Midden van de Serranosbrug",
+        "Ruïnes in het Turiapark"
+      ],
+      "Av5-P-4": "Ruïnes in het Turiapark",
+      "Av5-TR-4": [
+        "Ruïnes in het Turiapark",
+        "Koninklijke Tuinen (Viveros)"
+      ],
+      "Av5-P-5": "Koninklijke Tuinen (Viveros)",
+      "Av5-TR-5": [
+        "Koninklijke Tuinen (Viveros)",
+        "Tentoonstellingsbrug"
+      ],
+      "Av5-P-6": "Tentoonstellingsbrug",
+      "Av5-TR-6": [
+        "Tentoonstellingsbrug",
+        "Bloemenbrug"
+      ],
+      "Av5-P-7": "Bloemenbrug",
+      "Av5-TR-7": [
+        "Bloemenbrug",
+        "Zeepoort"
+      ],
+      "Av5-P-8": "Zeepoort",
+      "Av5-TR-8": [
+        "Zeepoort",
+        "Colónstraat"
+      ],
+      "Av5-P-9": "Huis van de Draken",
+      "Av5-TR-9": [
+        "Huis van de Draken",
+        "Colónmarkt"
+      ],
+      "Av5-P-10": "Colónmarkt",
+      "Av5-P-11": "Colónmarkt",
+      "Av5-P-12": "Colónmarkt",
+      "Av5-TR-10": [
+        "Colónmarkt",
+        "Colónmarkt"
+      ],
+      "Av5-P-13": "Colónmarkt",
+      "Av5-P-14": "Colónmarkt",
+      "Av5-TR-11": [
+        "Colónmarkt",
+        "Oude Joodse Poort van de stadsmuur, Colónstraat"
+      ],
+      "Av5-P-15": "Oude Joodse Poort van de stadsmuur, Colónstraat",
+      "Av5-TR-12": [
+        "Oude Joodse Poort van de stadsmuur, Colónstraat",
+        "Stierenarena"
+      ],
+      "Av5-P-16": "Stierenarena",
+      "Av5-TR-13": [
+        "Stierenarena",
+        "Noordstation"
+      ],
+      "Av5-P-17": "Noordstation (trein)",
+      "Av5-TR-14": [
+        "Noordstation",
+        "Noordstation"
+      ],
+      "Av5-P-18": "Noordstation",
+      "Av5-TR-15": [
+        "Noordstation",
+        "Hospitaalstraat"
+      ],
+      "Av5-P-19": "Hospitaalstraat (kluizenarij van Santa Lucía)",
+      "Av5-P-20": "Hospitaalstraat (kluizenarij van Santa Lucía)",
+      "Av5-P-21": "Hospitaalstraat (kluizenarij van Santa Lucía)",
+      "Av5-TR-16": [
+        "Hospitaalstraat (kluizenarij van Santa Lucía)",
+        "Museum en College van het Zijdegilde"
+      ],
+      "Av5-P-22": "Museum en College van het Zijdegilde",
+      "Av5-P-23": "Museum en College van het Zijdegilde",
+      "Av5-TR-17": [
+        "Museum en College van het Zijdegilde",
+        "Bibliotheek van het Hospitaal"
+      ],
+      "Av5-P-24": "Bibliotheek van het Hospitaal",
+      "Av5-TR-18": [
+        "Bibliotheek van het Hospitaal",
+        "Centrale Markt"
+      ],
+      "Av5-P-25": "Centrale Markt",
+      "Av5-P-26": "Centrale Markt",
+      "Av5-TR-19": [
+        "Centrale Markt",
+        "Zijdebeurs van Valencia"
+      ],
+      "Av5-P-27": "Zijdebeurs van Valencia",
+      "Av5-P-28": "Zijdebeurs van Valencia",
+      "Av5-P-29": "Zijdebeurs van Valencia",
+      "Av5-P-30": "Zijdebeurs van Valencia",
+      "Av5-TR-20": [
+        "Zijdebeurs van Valencia",
+        "Torens van Quart"
+      ],
+      "Av5-P-31": "Torens van Quart",
+      "Av5-P-32": "Torens van Quart",
+      "Av5-TR-21": [
+        "Torens van Quart",
+        "Museum voor Prehistorie en Etnologie"
+      ],
+      "Av5-P-33": "Museum voor Prehistorie en Etnologie",
+      "Av5-TR-22": [
+        "Museum voor Prehistorie en Etnologie",
+        "Kerk van La Milagrosa"
+      ],
+      "Av5-P-34": "Kerk van La Milagrosa",
+      "Av5-TR-23": [
+        "Kerk van La Milagrosa",
+        "Valenciaans Instituut voor Moderne Kunst (IVAM)"
+      ],
+      "Av5-P-35": "Valenciaans Instituut voor Moderne Kunst (IVAM)",
+      "Av5-TR-24": [
+        "Valenciaans Instituut voor Moderne Kunst (IVAM)",
+        "Torens van Serranos"
+      ],
+      "Av5-P-36": "Torens van Serranos"
+    },
+    "AventuraFallas": {
+      "REF-1": "Torens van Serranos",
+      "REF-2": "Serranosbrug",
+      "REF-3": "Muro de Santa Ana-straat",
+      "REF-4": "Kerk van San Lorenzo",
+      "REF-5": "Plein van de Maagd",
+      "REF-6": "Koninklijke Basiliek van Onze-Lieve-Vrouw der Verlatenen",
+      "REF-7": "Kathedraal van Valencia",
+      "REF-8": "Kathedraal van Valencia",
+      "REF-9": "Koninginneplein",
+      "REF-10": "Toren van Santa Catalina",
+      "REF-11": "Raadhuisplein",
+      "REF-12": "Stadhuis van Valencia",
+      "REF-13": "Communicatiepaleis (postkantoor)",
+      "REF-14": "Suay-gebouw",
+      "REF-15": "Centrale Markt",
+      "REF-16": "Koninklijke Parochie van de Santos Juanes (San Juan del Mercado)",
+      "REF-17": "Zijdebeurs van Valencia",
+      "REF-18": "Plein van Dokter López Collado",
+      "REF-19": "Negritoplein",
+      "REF-20": "Caballerosstraat",
+      "REF-21": "Paleis van de Valenciaanse Generalitat",
+      "AvFallas-P-0": "Torens van Serranos",
+      "AvFallas-TR-1": [
+        "Torens van Serranos",
+        "Cridaplein"
+      ],
+      "AvFallas-P-1": "Cridaplein",
+      "AvFallas-TR-2": [
+        "Cridaplein",
+        "Serranosbrug"
+      ],
+      "AvFallas-P-2": "Serranosbrug",
+      "AvFallas-TR-3": [
+        "Cridaplein",
+        "Muro de Santa Ana-straat"
+      ],
+      "AvFallas-P-3": "Muro de Santa Ana-straat",
+      "AvFallas-TR-4": [
+        "Muro de Santa Ana-straat",
+        "Kerk van San Lorenzo"
+      ],
+      "AvFallas-P-4": "Kerk van San Lorenzo",
+      "AvFallas-TR-5": [
+        "Kerk van San Lorenzo",
+        "Plein van de Maagd"
+      ],
+      "AvFallas-P-5": "Plein van de Maagd",
+      "AvFallas-P-6": "Plein van de Maagd",
+      "AvFallas-P-7": "Plein van de Maagd",
+      "AvFallas-TR-6": [
+        "Plein van de Maagd",
+        "Miguelete-toren"
+      ],
+      "AvFallas-P-8": "Miguelete-toren",
+      "AvFallas-P-9": "Miguelete-toren",
+      "AvFallas-P-10": "IJzeren Poort (barok) van de kathedraal van Valencia",
+      "AvFallas-P-11": "IJzeren Poort (barok) van de kathedraal van Valencia",
+      "AvFallas-TR-7": [
+        "IJzeren Poort (barok) van de kathedraal van Valencia",
+        "Barokke toren van de kerk van Santa Catalina"
+      ],
+      "AvFallas-P-12": "Barokke toren van Santa Catalina",
+      "AvFallas-TR-8": [
+        "Barokke toren van Santa Catalina",
+        "Raadhuisplein"
+      ],
+      "AvFallas-P-13": "Raadhuisplein",
+      "AvFallas-P-14": "Raadhuisplein",
+      "AvFallas-TR-9": [
+        "Raadhuisplein",
+        "Stadhuisgebouw van Valencia"
+      ],
+      "AvFallas-P-15": "Stadhuisgebouw",
+      "AvFallas-P-16": "Stadhuisgebouw",
+      "AvFallas-TR-10": [
+        "Stadhuisgebouw",
+        "Communicatiepaleis (postkantoor)"
+      ],
+      "AvFallas-P-17": "Communicatiepaleis (postkantoor)",
+      "AvFallas-P-18": "Suay-gebouw (La Equitativa)",
+      "AvFallas-TR-11": [
+        "Communicatiepaleis",
+        "Centrale Markt"
+      ],
+      "AvFallas-P-19": "Centrale Markt",
+      "AvFallas-TR-12": [
+        "Centrale Markt",
+        "Kerk van de Santos Juanes (San Juan del Mercado)"
+      ],
+      "AvFallas-P-20": "Kerk van de Santos Juanes (San Juan del Mercado)",
+      "AvFallas-P-21": "Kerk van de Santos Juanes (San Juan del Mercado)",
+      "AvFallas-TR-13": [
+        "Kerk van de Santos Juanes",
+        "Zijdebeurs van Valencia"
+      ],
+      "AvFallas-P-22": "Zijdebeurs van Valencia",
+      "AvFallas-P-23": "Zijdebeurs van Valencia",
+      "AvFallas-TR-14": [
+        "Zijdebeurs van Valencia",
+        "Zijdebeurs van Valencia"
+      ],
+      "AvFallas-TR-15": [
+        "Zijdebeurs van Valencia",
+        "Plein van Dokter López Collado"
+      ],
+      "AvFallas-P-24": "Plein van Dokter López Collado",
+      "AvFallas-TR-16": [
+        "Plein van Dokter López Collado",
+        "Negritoplein (Negrito-fontein)"
+      ],
+      "AvFallas-P-25": "Negrito-fontein",
+      "AvFallas-TR-17": [
+        "Negritoplein",
+        "Caballerosstraat"
+      ],
+      "AvFallas-P-26": "Paleis van de Generalitat",
+      "AvFallas-TR-18": [
+        "Paleis van de Generalitat",
+        "Serranosstraat"
+      ],
+      "AvFallas-P-27": "Torens van Serranos"
+    },
+    "Aventura34km": {
+      "REF-1": "Torens van Serranos",
+      "REF-2": "Serranosbrug (Cridaplein)",
+      "REF-3": "Museum voor Schone Kunsten",
+      "REF-4": "Tentoonstellingsbrug",
+      "REF-5": "Bloemenbrug",
+      "REF-6": "Zeebrug",
+      "REF-7": "Aragonbrug",
+      "REF-8": "Muziekpaleis",
+      "REF-9": "Beschermengelbrug",
+      "REF-10": "Gulliver",
+      "REF-11": "Skatepark",
+      "REF-12": "Opera Reina Sofía",
+      "REF-13": "Monteolivetebrug",
+      "REF-14": "Wetenschapsmuseum Príncipe Felipe",
+      "REF-15": "Brug van de Assut de l'Or (Gouden Stuw)",
+      "REF-16": "Ágora",
+      "REF-17": "Oceanogràfic (aquarium)",
+      "REF-18": "Umbracle (schaduwrijke wandelgang)",
+      "REF-19": "Hemisfèric",
+      "REF-20": "Waterreservoir van de Bloemenbrug",
+      "REF-21": "Zeepoort",
+      "REF-22": "Huis van de Draken",
+      "REF-23": "Colónmarkt",
+      "REF-24": "Oude Joodse Poort",
+      "REF-25": "Stierenarena",
+      "REF-26": "Noordstation",
+      "REF-27": "Raadhuisplein",
+      "REF-28": "Raadhuisplein",
+      "REF-29": "Communicatiepaleis (postkantoor)",
+      "REF-30": "Centrale Bank van Valencia",
+      "REF-31": "Paleis van de Markies van Dos Aguas (Nationaal Keramiekmuseum)",
+      "REF-32": "Centrale Markt",
+      "REF-33": "Koninklijke Parochie van de Santos Juanes (San Juan del Mercado)",
+      "REF-34": "Zijdebeurs van Valencia",
+      "REF-35": "Plein van Dokter López Collado",
+      "REF-36": "Rond Plein",
+      "REF-37": "Lope de Vegaplein (smal gebouw)",
+      "REF-38": "Toren van Santa Catalina",
+      "REF-39": "Kathedraal van Valencia (Miguelete-toren)",
+      "REF-40": "Kathedraal van Valencia",
+      "REF-41": "Koninklijke Basiliek van Onze-Lieve-Vrouw der Verlatenen",
+      "REF-42": "Archeologisch Museum van de Almoina",
+      "REF-43": "Plein van de Maagd",
+      "REF-44": "Paleis van de Valenciaanse Generalitat",
+      "REF-45": "Caballerosstraat",
+      "REF-46": "Parochie van San Nicolás",
+      "REF-47": "Parochie van San Nicolás (gotische poort)",
+      "REF-48": "Negritoplein",
+      "REF-49": "Tossalplein",
+      "REF-50": "Poort van de Valldigna",
+      "REF-51": "Engelentoren (Arabisch)",
+      "REF-52": "Schuilkelder uit de Spaanse Burgeroorlog 1936-39",
+      "REF-53": "Corpus Christi-museum (Museum van de Rocas)",
+      "REF-54": "Parochie van het Heilig Kruis (Carmenkerk)",
+      "REF-55": "Centrum voor Hedendaagse Cultuur El Carmen",
+      "REF-56": "Casa de los Gatos (Kattenhuis)",
+      "REF-57": "Valenciaans Instituut voor Moderne Kunst (IVAM)",
+      "REF-58": "Museum voor Prehistorie van Valencia",
+      "REF-59": "Valenciaans Museum voor Etnologie",
+      "REF-60": "Kerk van La Milagrosa",
+      "REF-61": "Torens van Quart",
+      "REF-62": "Bibliotheek van het Hospitaal",
+      "REF-63": "Museum en College van het Zijdegilde",
+      "REF-64": "Botanische Tuin",
+      "REF-65": "Tuin van de Hesperiden",
+      "REF-66": "Atletiekstadion",
+      "REF-67": "Campanarbrug",
+      "REF-68": "Na Turia",
+      "REF-69": "Gele Brug (Waterhuis)",
+      "REF-70": "Brug van 9 Oktober",
+      "REF-71": "Cabecera-park",
+      "REF-72": "Stuw van de Molino del Sol (Zonnemolen)",
+      "REF-73": "Bioparc (kassa)",
+      "REF-74": "Historisch Museum van Valencia",
+      "REF-75": "San Josébrug",
+      "REF-76": "Ruïnes in het Turiapark",
+      "REF-77": "Koninklijke Tuinen (Viveros)",
+      "REF-78": "Koninklijke Brug",
+      "REF-79": "Glorieta-tuin",
+      "REF-80": "Paleis van Justitie",
+      "REF-81": "Stichting Bancaja",
+      "REF-82": "Parochie van Santo Tomás Apóstol en San Felipe Neri",
+      "REF-83": "Kerk van San Juan del Hospital",
+      "REF-84": "Aartsbisschoppelijk Paleis",
+      "REF-85": "Stadsmuseum",
+      "REF-86": "Crypte van San Vicente Mártir",
+      "REF-87": "Almudín",
+      "REF-88": "Kerk van San Lorenzo",
+      "REF-89": "Paleis van de Borgia's (Valenciaans Parlement)",
+      "REF-90": "Palmenlaan",
+      "REF-91": "Stedelijk verkeersparcours",
+      "Av34km-P-0": "Torens van Serranos",
+      "Av34km-TR-1": [
+        "Torens van Serranos",
+        "Cridaplein"
+      ],
+      "Av34km-P-1": "Cridaplein",
+      "Av34km-TR-2": [
+        "Cridaplein",
+        "Midden van de Serranosbrug"
+      ],
+      "Av34km-P-2": "Midden van de Serranosbrug",
+      "Av34km-TR-3": [
+        "Midden van de Serranosbrug",
+        "Tentoonstellingsbrug"
+      ],
+      "Av34km-P-3": "Tentoonstellingsbrug",
+      "Av34km-TR-4": [
+        "Tentoonstellingsbrug",
+        "Bloemenbrug"
+      ],
+      "Av34km-P-4": "Bloemenbrug",
+      "Av34km-TR-5": [
+        "Bloemenbrug",
+        "Aragonbrug"
+      ],
+      "Av34km-P-5": "Aragonbrug",
+      "Av34km-TR-6": [
+        "Aragonbrug",
+        "Zeebrug"
+      ],
+      "Av34km-P-6": "Zeebrug",
+      "Av34km-TR-7": [
+        "Zeebrug",
+        "Muziekpaleis"
+      ],
+      "Av34km-P-7": "Muziekpaleis",
+      "Av34km-TR-8": [
+        "Muziekpaleis",
+        "Gulliver"
+      ],
+      "Av34km-P-8": "Gulliver",
+      "Av34km-TR-9": [
+        "Gulliver",
+        "Skatepark"
+      ],
+      "Av34km-P-9": "Skatepark",
+      "Av34km-TR-10": [
+        "Skatepark",
+        "Uitkijkpunt van de Stad van Kunsten en Wetenschappen"
+      ],
+      "Av34km-P-10": "Uitkijkpunt van de Stad van Kunsten en Wetenschappen",
+      "Av34km-P-11": "Uitkijkpunt van de Stad van Kunsten en Wetenschappen",
+      "Av34km-TR-11": [
+        "Uitkijkpunt van de Stad van Kunsten en Wetenschappen",
+        "Brug van de Assut de l'Or (Gouden Stuw)"
+      ],
+      "Av34km-P-12": "Brug van de Assut de l'Or (Gouden Stuw)",
+      "Av34km-TR-12": [
+        "Brug van de Assut de l'Or (Gouden Stuw)",
+        "Ágora en Oceanogràfic"
+      ],
+      "Av34km-P-13": "Ágora en Oceanogràfic",
+      "Av34km-TR-13": [
+        "Ágora en Oceanogràfic",
+        "Umbracle (schaduwrijke wandelgang)"
+      ],
+      "Av34km-P-14": "Umbracle (schaduwrijke wandelgang)",
+      "Av34km-TR-14": [
+        "Umbracle (schaduwrijke wandelgang)",
+        "Hemisfèric"
+      ],
+      "Av34km-P-15": "Hemisfèric",
+      "Av34km-TR-15": [
+        "Stad van Kunsten en Wetenschappen",
+        "Zeebrug"
+      ],
+      "Av34km-P-16": "Zeebrug",
+      "Av34km-TR-16": [
+        "Zeebrug",
+        "Zeepoort"
+      ],
+      "Av34km-P-17": "Zeepoort",
+      "Av34km-TR-17": [
+        "Zeepoort",
+        "Colónstraat"
+      ],
+      "Av34km-P-18": "Huis van de Draken",
+      "Av34km-TR-18": [
+        "Huis van de Draken",
+        "Colónmarkt"
+      ],
+      "Av34km-P-19": "Colónmarkt",
+      "Av34km-P-20": "Colónmarkt",
+      "Av34km-P-21": "Colónmarkt",
+      "Av34km-TR-19": [
+        "Colónmarkt",
+        "Colónmarkt"
+      ],
+      "Av34km-P-22": "Colónmarkt",
+      "Av34km-TR-20": [
+        "Colónmarkt",
+        "Oude Joodse Poort van de stadsmuur, Colónstraat"
+      ],
+      "Av34km-P-23": "Oude Joodse Poort van de stadsmuur, Colónstraat",
+      "Av34km-TR-21": [
+        "Oude Joodse Poort van de stadsmuur, Colónstraat",
+        "Stierenarena"
+      ],
+      "Av34km-P-24": "Stierenarena",
+      "Av34km-TR-22": [
+        "Stierenarena",
+        "Noordstation"
+      ],
+      "Av34km-P-25": "Noordstation (trein)",
+      "Av34km-TR-23": [
+        "Noordstation",
+        "Noordstation"
+      ],
+      "Av34km-P-26": "Noordstation",
+      "Av34km-TR-24": [
+        "Noordstation",
+        "Raadhuisplein"
+      ],
+      "Av34km-P-27": "Raadhuisplein",
+      "Av34km-P-28": "Stadhuisgebouw",
+      "Av34km-TR-25": [
+        "Stadhuisgebouw",
+        "Communicatiepaleis (postkantoor)"
+      ],
+      "Av34km-P-29": "Communicatiepaleis (postkantoor)",
+      "Av34km-P-30": "Suay-gebouw (La Equitativa)",
+      "Av34km-TR-26": [
+        "Communicatiepaleis",
+        "Bank van Valencia"
+      ],
+      "Av34km-P-31": "Bank van Valencia",
+      "Av34km-TR-27": [
+        "Bank van Valencia",
+        "Paleis van de Markies van Dos Aguas (Nationaal Keramiekmuseum)"
+      ],
+      "Av34km-P-32": "Paleis van de Markies van Dos Aguas (Nationaal Keramiekmuseum)",
+      "Av34km-TR-28": [
+        "Paleis van de Markies",
+        "Centrale Markt"
+      ],
+      "Av34km-P-33": "Centrale Markt",
+      "Av34km-TR-29": [
+        "Centrale Markt",
+        "Kerk van de Santos Juanes (San Juan del Mercado)"
+      ],
+      "Av34km-P-34": "Kerk van de Santos Juanes (San Juan del Mercado)",
+      "Av34km-P-35": "Kerk van de Santos Juanes (San Juan del Mercado)",
+      "Av34km-TR-30": [
+        "Kerk van de Santos Juanes (San Juan del Mercado)",
+        "Zijdebeurs van Valencia"
+      ],
+      "Av34km-P-36": "Zijdebeurs van Valencia",
+      "Av34km-P-37": "Zijdebeurs van Valencia",
+      "Av34km-P-38": "Zijdebeurs van Valencia",
+      "Av34km-P-39": "Zijdebeurs van Valencia",
+      "Av34km-P-40": "Zijdebeurs van Valencia",
+      "Av34km-P-41": "Zijdebeurs van Valencia",
+      "Av34km-TR-31": [
+        "Zijdebeurs van Valencia",
+        "Zijdebeurs van Valencia"
+      ],
+      "Av34km-P-42": "Zijdebeurs van Valencia",
+      "Av34km-TR-32": [
+        "Zijdebeurs van Valencia",
+        "Zijdebeurs van Valencia"
+      ],
+      "Av34km-TR-33": [
+        "Zijdebeurs van Valencia",
+        "Zijdebeurs van Valencia"
+      ],
+      "Av34km-P-43": "Zijdebeurs van Valencia",
+      "Av34km-TR-34": [
+        "Gotische poort van de Zijdebeurs",
+        "Plein van Dokter López Collado"
+      ],
+      "Av34km-P-44": "Plein van Dokter López Collado",
+      "Av34km-TR-35": [
+        "Plein van Dokter López Collado",
+        "Rond Plein"
+      ],
+      "Av34km-P-45": "Rond Plein",
+      "Av34km-TR-36": [
+        "Rond Plein",
+        "Lope de Vegaplein"
+      ],
+      "Av34km-P-46": "Lope de Vegaplein (smal gebouw)",
+      "Av34km-P-47": "Lope de Vegaplein (kerk van Santa Catalina)",
+      "Av34km-P-48": "Lope de Vegaplein (kerk van Santa Catalina)",
+      "Av34km-P-49": "Lope de Vegaplein (kerk van Santa Catalina)",
+      "Av34km-TR-37": [
+        "Lope de Vegaplein",
+        "Toren van Santa Catalina"
+      ],
+      "Av34km-P-50": "Barokke toren van Santa Catalina",
+      "Av34km-P-51": "Barokke toren van Santa Catalina",
+      "Av34km-TR-38": [
+        "Barokke toren van de kerk van Santa Catalina",
+        "Miguelete-toren"
+      ],
+      "Av34km-P-52": "Miguelete-toren",
+      "Av34km-P-53": "Miguelete-toren",
+      "Av34km-P-54": "IJzeren Poort (barok) van de kathedraal van Valencia",
+      "Av34km-TR-39": [
+        "IJzeren Poort (barok) van de kathedraal van Valencia",
+        "Romaanse poort van de kathedraal van Valencia"
+      ],
+      "Av34km-P-55": "Kathedraal van Valencia (romaanse poort)",
+      "Av34km-TR-40": [
+        "Kathedraal van Valencia (romaanse poort)",
+        "Decimus Junius Brutusplein (Almoinaplein)"
+      ],
+      "Av34km-P-56": "Decimus Junius Brutusplein",
+      "Av34km-P-57": "Decimus Junius Brutusplein",
+      "Av34km-P-58": "Decimus Junius Brutusplein",
+      "Av34km-P-59": "Decimus Junius Brutusplein (basiliek van Valencia)",
+      "Av34km-P-60": "Decimus Junius Brutusplein",
+      "Av34km-P-61": "Decimus Junius Brutusplein (Huis van de Punt de Gantxo)",
+      "Av34km-P-62": "Decimus Junius Brutusplein (Huis van de Punt de Gantxo)",
+      "Av34km-TR-41": [
+        "Decimus Junius Brutusplein",
+        "Decimus Junius Brutusplein (Archeologisch Museum)"
+      ],
+      "Av34km-P-63": "Decimus Junius Brutusplein (Archeologisch Museum)",
+      "Av34km-P-64": "Decimus Junius Brutusplein (Almoinaplein), Archeologisch Museum",
+      "Av34km-P-65": "Decimus Junius Brutusplein (lantaarntoren van de kathedraal van Valencia)",
+      "Av34km-TR-42": [
+        "Decimus Junius Brutusplein (Archeologisch Museum)",
+        "Plein van de Maagd"
+      ],
+      "Av34km-P-66": "Plein van de Maagd",
+      "Av34km-P-67": "Plein van de Maagd",
+      "Av34km-P-68": "Plein van de Maagd",
+      "Av34km-TR-43": [
+        "Plein van de Maagd",
+        "Paleis van de Valenciaanse Generalitat"
+      ],
+      "Av34km-P-69": "Paleis van de Valenciaanse Generalitat",
+      "Av34km-TR-44": [
+        "Paleis van de Valenciaanse Generalitat",
+        "Caballerosstraat"
+      ],
+      "Av34km-TR-45": [
+        "Caballerosstraat",
+        "Kerk van San Nicolás"
+      ],
+      "Av34km-P-70": "Kerk van San Nicolás",
+      "Av34km-TR-46": [
+        "Kerk van San Nicolás",
+        "Kerk van San Nicolás"
+      ],
+      "Av34km-P-71": "Kerk van San Nicolás",
+      "Av34km-P-72": "Kerk van San Nicolás",
+      "Av34km-TR-47": [
+        "Kerk van San Nicolás",
+        "Negritoplein"
+      ],
+      "Av34km-P-73": "Negritoplein",
+      "Av34km-TR-48": [
+        "Negritoplein",
+        "Caballerosstraat"
+      ],
+      "Av34km-P-74": "Tossalplein",
+      "Av34km-P-75": "Tossalplein",
+      "Av34km-TR-49": [
+        "Tossalplein",
+        "Poort van de Valldigna"
+      ],
+      "Av34km-P-76": "Poort van de Valldigna",
+      "Av34km-TR-50": [
+        "Poort van de Valldigna",
+        "Engelentoren (Arabische toren)"
+      ],
+      "Av34km-P-77": "Engelentoren (Arabische toren)",
+      "Av34km-TR-51": [
+        "Engelentoren (Arabische toren)",
+        "Schuilkelder uit de Spaanse Burgeroorlog 1936-39"
+      ],
+      "Av34km-P-78": "Schuilkelder uit de Spaanse Burgeroorlog 1936-39",
+      "Av34km-TR-52": [
+        "Schuilkelder uit de Spaanse Burgeroorlog 1936-39",
+        "Corpus Christi-museum (Museum van de Rocas)"
+      ],
+      "Av34km-P-79": "Corpus Christi-museum (Museum van de Rocas)",
+      "Av34km-TR-53": [
+        "Corpus Christi-museum (Museum van de Rocas)",
+        "Parochie van het Heilig Kruis (Carmenkerk)"
+      ],
+      "Av34km-P-80": "Parochie van het Heilig Kruis (Carmenkerk)",
+      "Av34km-P-81": "Parochie van het Heilig Kruis (Carmenkerk)",
+      "Av34km-TR-54": [
+        "Parochie van het Heilig Kruis (Carmenkerk)",
+        "Centrum voor Hedendaagse Cultuur El Carmen"
+      ],
+      "Av34km-P-82": "Centrum voor Hedendaagse Cultuur El Carmen",
+      "Av34km-P-83": "Centrum voor Hedendaagse Cultuur El Carmen",
+      "Av34km-TR-55": [
+        "Centrum voor Hedendaagse Cultuur El Carmen",
+        "Casa de los Gatos (Kattenhuis)"
+      ],
+      "Av34km-P-84": "Casa de los Gatos (Kattenhuis)",
+      "Av34km-P-85": "Casa de los Gatos (Kattenhuis)",
+      "Av34km-P-86": "Casa de los Gatos (Kattenhuis)",
+      "Av34km-P-87": "Casa de los Gatos (Kattenhuis)",
+      "Av34km-TR-56": [
+        "Casa de los Gatos (Kattenhuis)",
+        "Valenciaans Instituut voor Moderne Kunst (IVAM)"
+      ],
+      "Av34km-P-88": "Valenciaans Instituut voor Moderne Kunst (IVAM)",
+      "Av34km-P-89": "Valenciaans Instituut voor Moderne Kunst (IVAM)",
+      "Av34km-TR-57": [
+        "Valenciaans Instituut voor Moderne Kunst (IVAM)",
+        "Museum voor Prehistorie en Etnologie"
+      ],
+      "Av34km-P-90": "Museum voor Prehistorie en Etnologie",
+      "Av34km-TR-58": [
+        "Museum voor Prehistorie en Etnologie",
+        "Kerk van La Milagrosa"
+      ],
+      "Av34km-P-91": "Kerk van La Milagrosa",
+      "Av34km-TR-59": [
+        "Kerk van La Milagrosa",
+        "Torens van Quart"
+      ],
+      "Av34km-P-92": "Torens van Quart",
+      "Av34km-P-93": "Torens van Quart",
+      "Av34km-TR-60": [
+        "Torens van Quart",
+        "Bibliotheek van het Hospitaal"
+      ],
+      "Av34km-P-94": "Hospitaalstraat (kluizenarij van Santa Lucía)",
+      "Av34km-P-95": "Hospitaalstraat (kluizenarij van Santa Lucía)",
+      "Av34km-P-96": "Hospitaalstraat (kluizenarij van Santa Lucía)",
+      "Av34km-TR-61": [
+        "Hospitaalstraat (kluizenarij van Santa Lucía)",
+        "Museum en College van het Zijdegilde"
+      ],
+      "Av34km-P-97": "Museum en College van het Zijdegilde",
+      "Av34km-P-98": "Museum en College van het Zijdegilde",
+      "Av34km-TR-62": [
+        "Museum en College van het Zijdegilde",
+        "Bibliotheek van het Hospitaal"
+      ],
+      "Av34km-P-99": "Bibliotheek van het Hospitaal",
+      "Av34km-TR-63": [
+        "Bibliotheek van het Hospitaal",
+        "Torens van Quart"
+      ],
+      "Av34km-P-100": "Torens van Quart",
+      "Av34km-TR-64": [
+        "Torens van Quart",
+        "Botanische Tuin"
+      ],
+      "Av34km-P-101": "Botanische Tuin",
+      "Av34km-TR-65": [
+        "Botanische Tuin",
+        "Tuin van de Hesperiden"
+      ],
+      "Av34km-P-102": "Tuin van de Hesperiden",
+      "Av34km-TR-66": [
+        "Tuin van de Hesperiden",
+        "Atletiekstadion"
+      ],
+      "Av34km-P-103": "Atletiekstadion",
+      "Av34km-TR-67": [
+        "Atletiekstadion",
+        "Na Turia"
+      ],
+      "Av34km-P-104": "Na Turia",
+      "Av34km-TR-68": [
+        "Na Turia (verhoogd platform)",
+        "Na Turia (museum)"
+      ],
+      "Av34km-P-105": "Na Turia",
+      "Av34km-TR-69": [
+        "Na Turia",
+        "Gele Brug"
+      ],
+      "Av34km-P-106": "Gele Brug",
+      "Av34km-TR-70": [
+        "Gele Brug",
+        "Brug van 9 Oktober"
+      ],
+      "Av34km-P-107": "Brug van 9 Oktober",
+      "Av34km-TR-71": [
+        "Brug van 9 Oktober",
+        "Cabecera-park (El Morro)"
+      ],
+      "Av34km-P-108": "Cabecera-park (El Morro)",
+      "Av34km-P-109": "Cabecera-park (El Morro)",
+      "Av34km-TR-72": [
+        "Cabecera-park (El Morro)",
+        "Bioparc"
+      ],
+      "Av34km-P-110": "Bioparc",
+      "Av34km-TR-73": [
+        "Bioparc",
+        "Molino del Sol (Zonnemolen)"
+      ],
+      "Av34km-P-111": "Molino del Sol (Zonnemolen)",
+      "Av34km-TR-74": [
+        "Molino del Sol (Zonnemolen)",
+        "Historisch Museum"
+      ],
+      "Av34km-P-112": "Historisch Museum",
+      "Av34km-TR-75": [
+        "Historisch Museum",
+        "Schelp in de Turia"
+      ],
+      "Av34km-P-113": "Schelp in de Turia",
+      "Av34km-TR-76": [
+        "Schelp in de Turia",
+        "San Josébrug"
+      ],
+      "Av34km-P-114": "San Josébrug",
+      "Av34km-TR-77": [
+        "San Josébrug",
+        "Torens van Serranos"
+      ],
+      "Av34km-P-115": "Torens van Serranos",
+      "Av34km-TR-78": [
+        "Midden van de Serranosbrug",
+        "Ruïnes in het Turiapark"
+      ],
+      "Av34km-P-116": "Ruïnes in het Turiapark",
+      "Av34km-TR-79": [
+        "Ruïnes in het Turiapark",
+        "Koninklijke Tuinen (Viveros)"
+      ],
+      "Av34km-P-117": "Koninklijke Tuinen (Viveros)",
+      "Av34km-TR-80": [
+        "Koninklijke Tuinen (Viveros)",
+        "Palmenlaan"
+      ],
+      "Av34km-P-118": "Ruïnes van het Koninklijk Paleis van Valencia en heuvel van generaal Javier Elío",
+      "Av34km-TR-81": [
+        "Ruïnes van het Koninklijk Paleis van Valencia en heuvel van generaal Javier Elío",
+        "Stedelijk verkeersparcours"
+      ],
+      "Av34km-TR-82": [
+        "Stedelijk verkeersparcours",
+        "Natuurwetenschappelijk Museum"
+      ],
+      "Av34km-P-119": "Natuurwetenschappelijk Museum",
+      "Av34km-TR-83": [
+        "Natuurwetenschappelijk Museum",
+        "Rozentuin"
+      ],
+      "Av34km-P-120": "Rozentuin",
+      "Av34km-P-121": "Koninklijke Tuinen (Viveros)",
+      "Av34km-TR-84": [
+        "Boerderij van Canet en Natuurwetenschappelijk Museum",
+        "Eendenvijver"
+      ],
+      "Av34km-P-122": "Eendenvijver",
+      "Av34km-TR-85": [
+        "Eendenvijver",
+        "Poort van het klooster van San Julián"
+      ],
+      "Av34km-P-123": "Poort van het klooster van San Julián",
+      "Av34km-TR-86": [
+        "Ingang van de Koninklijke Tuinen (Viveros)",
+        "Koninklijke Brug"
+      ],
+      "Av34km-P-124": "Koninklijke Brug",
+      "Av34km-TR-87": [
+        "Koninklijke Brug",
+        "Glorieta-tuin"
+      ],
+      "Av34km-P-125": "Glorieta-tuin",
+      "Av34km-TR-88": [
+        "Glorieta-tuin",
+        "Paleis van Justitie"
+      ],
+      "Av34km-P-126": "Paleis van Justitie",
+      "Av34km-TR-89": [
+        "Paleis van Justitie",
+        "Stichting Bancaja"
+      ],
+      "Av34km-P-127": "Stichting Bancaja",
+      "Av34km-TR-90": [
+        "Stichting Bancaja",
+        "Stichting Bancaja"
+      ],
+      "Av34km-P-128": "Stichting Bancaja",
+      "Av34km-TR-91": [
+        "Stichting Bancaja",
+        "Kerk van Santo Tomás Apóstol en San Felipe Neri, fontein"
+      ],
+      "Av34km-P-129": "Kerk van Santo Tomás Apóstol en San Felipe Neri, fontein",
+      "Av34km-P-130": "Kerk van Santo Tomás Apóstol en San Felipe Neri",
+      "Av34km-TR-92": [
+        "Kerk van Santo Tomás Apóstol en San Felipe Neri",
+        "Kerk van San Juan del Hospital"
+      ],
+      "Av34km-P-131": "Kerk van San Juan del Hospital",
+      "Av34km-TR-93": [
+        "Kerk van San Juan del Hospital",
+        "Aartsbisschoppelijk Paleis"
+      ],
+      "Av34km-P-132": "Aartsbisschoppelijk Paleis",
+      "Av34km-TR-94": [
+        "Aartsbisschoppelijk Paleis",
+        "Stadsmuseum"
+      ],
+      "Av34km-P-133": "Stadsmuseum",
+      "Av34km-P-134": "Crypte van San Vicente Mártir",
+      "Av34km-TR-95": [
+        "Crypte van San Vicente Mártir",
+        "Almudín"
+      ],
+      "Av34km-P-135": "Almudín",
+      "Av34km-TR-96": [
+        "Almudín",
+        "Kerk van San Lorenzo en Valenciaans Parlement"
+      ],
+      "Av34km-P-136": "Kerk van San Lorenzo",
+      "Av34km-P-137": "Paleis van de Borgia's (Valenciaans Parlement)",
+      "Av34km-TR-97": [
+        "Paleis van de Borgia's (Valenciaans Parlement)",
+        "Torens van Serranos"
+      ],
+      "Av34km-P-138": "Torens van Serranos"
+    }
   }
 };

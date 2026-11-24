@@ -1,0 +1,256 @@
+# Los nombres en pantalla en neerlandés: el nombre de los datos (js/coordenadas-aventuras.js) → el de ese idioma, con el
+# criterio del inglés que aprobó el usuario. Lo lee tools/nombres-en-pantalla/generar.cjs.
+Ágora	Ágora
+Ágora y Oceanogràfic	Ágora en Oceanogràfic
+Almudín	Almudín
+Alquería de Canet y Museo de Ciencias Naturales	Boerderij van Canet en Natuurwetenschappelijk Museum
+Antigua Alquería de Canet	Oude boerderij van Canet
+Antigua Puerta Judía	Oude Joodse Poort
+Antigua Puerta Judía de la Muralla en Calle Colón	Oude Joodse Poort van de stadsmuur, Colónstraat
+Arco Novo Catedral y Puerta Negra Basílica	Arco Novo van de kathedraal en Zwarte Poort van de basiliek
+Ayuntamiento de València	Stadhuis van Valencia
+Azud Molino del Sol	Stuw van de Molino del Sol (Zonnemolen)
+Banco Central de València	Centrale Bank van Valencia
+Banco de València	Bank van Valencia
+Biblioteca del Hospital	Bibliotheek van het Hospitaal
+Bioparc	Bioparc
+Bioparc (tickets)	Bioparc (kassa)
+Bioparc (Zoo)	Bioparc (dierentuin)
+Calle Caballeros	Caballerosstraat
+Calle Colón	Colónstraat
+Calle de los Jardineros Mayores	Jardineros Mayores-straat
+Calle de los Serranos	Serranosstraat
+Calle de los Serranos (FINAL)	Serranosstraat
+Calle del Hospital	Hospitaalstraat
+Calle del Hospital (Ermita de Santa Lucía)	Hospitaalstraat (kluizenarij van Santa Lucía)
+Calle Muro de Santa Ana	Muro de Santa Ana-straat
+Capilla exterior Catedral	Buitenkapel van de kathedraal
+Casa de los Dragones	Huis van de Draken
+Casa de los Gatos	Casa de los Gatos (Kattenhuis)
+Casa de los Gatos 😸	Casa de los Gatos (Kattenhuis)
+Casa de los Gatos 😼	Casa de los Gatos (Kattenhuis)
+Casa del Jardinero Mayor	Huis van de Hoofdtuinman
+Casa del Punt de Gantxo	Huis van de Punt de Gantxo (Haakwerkhuis)
+Casa del Punto de Gancho	Huis van de Punt de Gantxo (Haakwerkhuis)
+Casa estilo árabe	Huis in Arabische stijl
+Catedral de València	Kathedraal van Valencia
+Catedral de València (Puerta Barroca)	Kathedraal van Valencia (barokke poort)
+Catedral de València (Puerta Románica)	Kathedraal van Valencia (romaanse poort)
+Catedral de València (Torre del Miguelete)	Kathedraal van Valencia (Miguelete-toren)
+Centro Cultural Contemporáneo “El Carmen”	Centrum voor Hedendaagse Cultuur El Carmen
+Centro Cultural Contemporáneo: El Carmen	Centrum voor Hedendaagse Cultuur El Carmen
+Centro Puente de Serranos	Midden van de Serranosbrug
+Centro Puente de Serranos 2	Midden van de Serranosbrug
+Centro Puente Serranos	Midden van de Serranosbrug
+Centro Puente Serranos 2	Midden van de Serranosbrug
+Circuito urbano de educación vial	Stedelijk verkeersparcours
+Circuito Vial Urbano	Stedelijk verkeersparcours
+Cisterna Puente de las Flores	Waterreservoir van de Bloemenbrug
+Ciudad de las Artes y las Ciencias	Stad van Kunsten en Wetenschappen
+Cripta de San Vicente Mártir	Crypte van San Vicente Mártir
+Edificio del Ayuntamiento	Stadhuisgebouw
+Edificio del Ayuntamiento de València	Stadhuisgebouw van Valencia
+Edificio Suay	Suay-gebouw
+Edificio Suay - La Equitativa	Suay-gebouw (La Equitativa)
+Entrada Jardines del Real (Viveros)	Ingang van de Koninklijke Tuinen (Viveros)
+Estación del Norte	Noordstation
+Estación del Norte (Tren)	Noordstation (trein)
+Estación del Norte 🚂	Noordstation
+Estadio de Atletismo	Atletiekstadion
+Estanque de los Patos	Eendenvijver
+Fuente del Negrito	Negrito-fontein
+Fundación Bancaja	Stichting Bancaja
+Fundación Bancaja 1	Stichting Bancaja
+Fundación Bancaja 2	Stichting Bancaja
+Gulliver	Gulliver
+Hemisfèric	Hemisfèric
+Iglesia de la Milagrosa	Kerk van La Milagrosa
+Iglesia de los Santos Juanes (San Juan del Mercado)	Kerk van de Santos Juanes (San Juan del Mercado)
+Iglesia de los Santos Juanes o San Juan del Mercado	Kerk van de Santos Juanes (San Juan del Mercado)
+Iglesia de San Juan del Hospital	Kerk van San Juan del Hospital
+Iglesia de San Lorenzo	Kerk van San Lorenzo
+Iglesia de San Lorenzo y Cortes Valencianas	Kerk van San Lorenzo en Valenciaans Parlement
+Iglesia de San Nicolás	Kerk van San Nicolás
+Iglesia de Santa Catalina	Kerk van Santa Catalina
+Iglesia San Juan del Hospital	Kerk van San Juan del Hospital
+Iglesia San Vicente Ferrer y San Felipe Neri	Kerk van San Vicente Ferrer en San Felipe Neri
+Iglesia Santo Tomás Apóstol y San Felipe Neri	Kerk van Santo Tomás Apóstol en San Felipe Neri
+Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente	Kerk van Santo Tomás Apóstol en San Felipe Neri, fontein
+Iglesia Santos Juanes	Kerk van de Santos Juanes
+Iglesia Santos Juanes (San Juan del Mercado)	Kerk van de Santos Juanes (San Juan del Mercado)
+Instituto Valenciano de Arte Moderno (IVAM)	Valenciaans Instituut voor Moderne Kunst (IVAM)
+Jardín Botánico	Botanische Tuin
+Jardín de la Glorieta	Glorieta-tuin
+Jardín de la Rosaleda	Rozentuin
+Jardín de las Hespérides	Tuin van de Hesperiden
+Jardines del Real (Viveros)	Koninklijke Tuinen (Viveros)
+Jardines del Real (Viveros) 2	Koninklijke Tuinen (Viveros)
+Lonja (Mercado de la Seda)	Zijdebeurs van Valencia
+Lonja de la Seda	Zijdebeurs van Valencia
+Lonja de València (Mercado de la Seda)	Zijdebeurs van Valencia
+Lonja entrada visitantes	Zijdebeurs van Valencia
+Lonja Patio de los naranjos	Zijdebeurs van Valencia
+Mercado Central	Centrale Markt
+Mercado de Colón	Colónmarkt
+Mirador de la Ciudad de las Artes y de las Ciencias	Uitkijkpunt van de Stad van Kunsten en Wetenschappen
+Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe	Uitkijkpunt van de Stad van Kunsten en Wetenschappen
+Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía	Uitkijkpunt van de Stad van Kunsten en Wetenschappen
+Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe	Uitkijkpunt van de Stad van Kunsten en Wetenschappen
+Molino de Sol	Molino del Sol (Zonnemolen)
+Molino del Sol	Molino del Sol (Zonnemolen)
+Montículo de Elío	Heuvel van Elío
+Museo Arqueológico de la Almoína	Archeologisch Museum van de Almoina
+Museo Arqueológico La Almoína	Archeologisch Museum van de Almoina
+Museo Corpus Christi (Museo de las Rocas) 🛞	Corpus Christi-museum (Museum van de Rocas)
+Museo de Bellas Artes	Museum voor Schone Kunsten
+Museo de Ciencias Naturales	Natuurwetenschappelijk Museum
+Museo de Corpus Christi (Casa de las Rocas)	Corpus Christi-museum (Museum van de Rocas)
+Museo de Etnología de València	Valenciaans Museum voor Etnologie
+Museo de Historia	Historisch Museum
+Museo de Historia de València	Historisch Museum van Valencia
+Museo de la Ciudad	Stadsmuseum
+Museo de las Ciencias Príncipe Felipe	Wetenschapsmuseum Príncipe Felipe
+Museo de Prehistoria de València	Museum voor Prehistorie van Valencia
+Museo de Prehistoria y Etnología	Museum voor Prehistorie en Etnologie
+Museo IVAM	IVAM-museum
+Museo y Colegio del Arte Mayor de la Seda	Museum en College van het Zijdegilde
+Na Turia	Na Turia
+Na Turia (Museo)	Na Turia (museum)
+Na Turia (Plataforma elevada)	Na Turia (verhoogd platform)
+Oceanogràfic	Oceanogràfic (aquarium)
+Oceanogràfic (Acuario)	Oceanogràfic (aquarium)
+Ópera Reina Sofía	Opera Reina Sofía
+Palacio Arzobispal	Aartsbisschoppelijk Paleis
+Palacio Arzobispal y Puerta Románica de la Catedral	Aartsbisschoppelijk Paleis en romaanse poort van de kathedraal
+Palacio de Comunicaciones	Communicatiepaleis
+Palacio de Comunicaciones - Correos	Communicatiepaleis (postkantoor)
+Palacio de Comunicaciones (Correos)	Communicatiepaleis (postkantoor)
+Palacio de Comunicaciones (Correos) 📨	Communicatiepaleis (postkantoor)
+Palacio de Comunicaciones: Correos	Communicatiepaleis (postkantoor)
+Palacio de Justicia	Paleis van Justitie
+Palacio de la Generalitat	Paleis van de Generalitat
+Palacio de la Generalitat Valenciana	Paleis van de Valenciaanse Generalitat
+Palacio de la Música	Muziekpaleis
+Palacio de los Borgia	Paleis van de Borgia's (Valenciaans Parlement)
+Palacio de los Borgia (Cortes Valencianas)	Paleis van de Borgia's (Valenciaans Parlement)
+Palacio del Marqués	Paleis van de Markies
+Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)	Paleis van de Markies van Dos Aguas (Nationaal Keramiekmuseum)
+Palau de la Generalitat	Paleis van de Generalitat
+Panel cerámico muro Catedral	Keramisch paneel op de muur van de kathedraal
+Parque de Cabecera	Cabecera-park
+Parque de Cabecera (El Morro)	Cabecera-park (El Morro)
+Parroquia de la Santísima Cruz (Carmen)	Parochie van het Heilig Kruis (Carmenkerk)
+Parroquia de la Santísima Cruz (Iglesia del Carmen)	Parochie van het Heilig Kruis (Carmenkerk)
+Parroquia de San Nicolás	Parochie van San Nicolás
+Parroquia de San Nicolás (Puerta Gótica)	Parochie van San Nicolás (gotische poort)
+Parroquia de Santo Tomás Apóstol y San Felipe Neri	Parochie van Santo Tomás Apóstol en San Felipe Neri
+Paseo de las Palmeras	Palmenlaan
+Pechina en el Turia	Schelp in de Turia
+Pequeños Jardines de Versalles	Kleine Tuinen van Versailles
+Petxina en el Turia	Schelp in de Turia
+Pistas de Patinaje	Skatepark
+Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias	Skatepark
+Plaza de la Almoína	Almoinaplein
+Plaza de la Crida	Cridaplein
+Plaza de la Crida (Puente de Serranos)	Cridaplein (Serranosbrug)
+Plaza de la Reina	Koninginneplein
+Plaza de la Virgen	Plein van de Maagd
+Plaza de la Virgen - Basílica	Plein van de Maagd (basiliek)
+Plaza de la Virgen - Cimborrio Catedral de València	Plein van de Maagd (lantaarntoren van de kathedraal van Valencia)
+Plaza de la Virgen - Fuente Neptuno	Plein van de Maagd (Neptunusfontein)
+Plaza de la Virgen - Historia de la Catedral de València	Plein van de Maagd
+Plaza de la Virgen - Introducción	Plein van de Maagd
+Plaza de la Virgen - Ofrenda	Plein van de Maagd (bloemenoffer)
+Plaza de la Virgen (Fuente de Neptuno)	Plein van de Maagd (Neptunusfontein)
+Plaza de la Virgen (Puerta Gótica de la Catedral de València)	Plein van de Maagd (gotische poort van de kathedraal van Valencia)
+Plaza de Toros	Stierenarena
+Plaza de Toros 🐂	Stierenarena
+Plaza de Toros de València	Stierenarena
+Plaza Décimo Junio Bruto	Decimus Junius Brutusplein
+Plaza Décimo Junio Bruto (Almoína)	Decimus Junius Brutusplein (Almoina)
+Plaza Décimo Junio Bruto (Basílica de València)	Decimus Junius Brutusplein (basiliek van Valencia)
+Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)	Decimus Junius Brutusplein (Huis van de Punt de Gantxo)
+Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)	Decimus Junius Brutusplein (lantaarntoren van de kathedraal van Valencia)
+Plaza Décimo Junio Bruto (Museo Arqueológico de la Almoína)	Decimus Junius Brutusplein (Archeologisch Museum van de Almoina)
+Plaza Décimo Junio Bruto (Museo Arqueológico)	Decimus Junius Brutusplein (Archeologisch Museum)
+Plaza Décimo Junio Bruto (Plaza de la Almoína)	Decimus Junius Brutusplein (Almoinaplein)
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València	Decimus Junius Brutusplein (Almoinaplein), basiliek van Valencia
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo	Decimus Junius Brutusplein (Almoinaplein), modernisme, Huis van de Punt de Gantxo
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València	Decimus Junius Brutusplein (Almoinaplein), noordmuur van de kathedraal van Valencia
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico	Decimus Junius Brutusplein (Almoinaplein), Archeologisch Museum
+Plaza del Ayuntamiento	Raadhuisplein
+Plaza del Doctor Collado	Plein van Dokter López Collado
+Plaza del Doctor López Collado	Plein van Dokter López Collado
+Plaza del Negrito	Negritoplein
+Plaza del Negrito (Fuente del Negrito)	Negritoplein (Negrito-fontein)
+Plaza del Tossal	Tossalplein
+Plaza Doctor López Collado	Plein van Dokter López Collado
+Plaza Lope de Vega	Lope de Vegaplein
+Plaza Lope de Vega - Edificio estrecho	Lope de Vegaplein (smal gebouw)
+Plaza Lope de Vega - Iglesia de Santa Catalina	Lope de Vegaplein (kerk van Santa Catalina)
+Plaza Lope de Vega - Iglesia de Santa Catalina 2	Lope de Vegaplein (kerk van Santa Catalina)
+Plaza Milagro del Mocadoret	Plein van het Wonder van de Mocadoret (zakdoekje)
+Plaza Milagro del Mocadoret (Mercado de Tapinería)	Plein van het Wonder van de Mocadoret (zakdoekje)
+Plaza Redonda	Rond Plein
+Portal de la Valldigna	Poort van de Valldigna
+Portón del Convento de San Julián	Poort van het klooster van San Julián
+Puente 9 de Octubre	Brug van 9 Oktober
+Puente Amarillo	Gele Brug
+Puente Amarillo (Casa del Agua)	Gele Brug (Waterhuis)
+Puente de Aragón	Aragonbrug
+Puente de Aragón (parte superior)	Aragonbrug (bovenste deel)
+Puente de Aragón 2	Aragonbrug
+Puente de Campanar	Campanarbrug
+Puente de l'Assut de l'Or	Brug van de Assut de l'Or (Gouden Stuw)
+Puente de la Exposición	Tentoonstellingsbrug
+Puente de la Mar	Zeebrug
+Puente de la Mar (parte superior)	Zeebrug (bovenste deel)
+Puente de la Trinidad	Drievuldigheidsbrug
+Puente de las Artes	Kunstenbrug
+Puente de las Flores	Bloemenbrug
+Puente de las Glorias Valencianas	Brug van de Valenciaanse Glorie
+Puente de Madera	Houten Brug
+Puente de Monteolivete	Monteolivetebrug
+Puente de San José	San Josébrug
+Puente de Serranos	Serranosbrug
+Puente de Serranos (Plaza de la Crida)	Serranosbrug (Cridaplein)
+Puente del Ángel Custodio	Beschermengelbrug
+Puente del Mar	Zeebrug
+Puente del Real	Koninklijke Brug
+Puente del Reino	Brug van het Koninkrijk
+Puente Serranos	Serranosbrug
+Puerta de la Mar	Zeepoort
+Puerta de los Hierros (Barroca) de la Catedral de València	IJzeren Poort (barok) van de kathedraal van Valencia
+Puerta del Mar	Zeepoort
+Puerta Gótica de la Catedral de València	Gotische poort van de kathedraal van Valencia
+Puerta Gótica Lonja (Mercado de la Seda)	Gotische poort van de Zijdebeurs
+Puerta Románica de la Catedral	Romaanse poort van de kathedraal
+Puerta Románica de la Catedral de València	Romaanse poort van de kathedraal van Valencia
+Real Basílica de Nuestra Señora de los Desamparados	Koninklijke Basiliek van Onze-Lieve-Vrouw der Verlatenen
+Real Parroquia de los Santos Juanes (San Juan del Mercado)	Koninklijke Parochie van de Santos Juanes (San Juan del Mercado)
+Refugio de la Guerra Civil 1936-39	Schuilkelder uit de Spaanse Burgeroorlog 1936-39
+Refugio de la Guerra Civil Española	Schuilkelder uit de Spaanse Burgeroorlog 1936-39
+Refugio Guerra Civil	Schuilkelder uit de Spaanse Burgeroorlog 1936-39
+Rosaleda	Rozentuin
+Ruinas del Jardín del Turia	Ruïnes in het Turiapark
+Ruinas del Palacio del Real	Ruïnes van het Koninklijk Paleis
+Ruinas del Palacio Real de València y Montículo del General Javier Elío	Ruïnes van het Koninklijk Paleis van Valencia en heuvel van generaal Javier Elío
+Ruinas en el Jardín del Turia	Ruïnes in het Turiapark
+Tapinería	Tapinería-markt
+Torre Barroca de la Iglesia de Santa Catalina	Barokke toren van de kerk van Santa Catalina
+Torre Barroca de Santa Catalina	Barokke toren van Santa Catalina
+Torre Barroca de Santa Catalina 2	Barokke toren van Santa Catalina
+Torre de Santa Catalina	Toren van Santa Catalina
+Torre del Ángel (árabe)	Engelentoren (Arabisch)
+Torre del Ángel (Torre árabe)	Engelentoren (Arabische toren)
+Torre del Miguelete	Miguelete-toren
+Torre del Miguelete 2	Miguelete-toren
+Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València	Miguelete-toren en IJzeren Poort (barok) van de kathedraal van Valencia
+Torres de Quart	Torens van Quart
+Torres de Serranos	Torens van Serranos
+Torres de Serranos - Final	Torens van Serranos
+Torres de Serranos (Historia de la bandera)	Torens van Serranos
+Torres de Serranos (start)	Torens van Serranos
+Torres de Serranos Final	Torens van Serranos
+Umbracle	Umbracle (schaduwrijke wandelgang)
+Vista de la Catedral, Cimborrio	Zicht op de kathedraal, lantaarntoren
