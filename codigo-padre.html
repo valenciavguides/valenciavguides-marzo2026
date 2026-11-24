@@ -5148,14 +5148,14 @@
                 try {
                     if (!tipo) return;
                     if (globalThis.__CONTROLADOR_REGISTRADOS.has(tipo)) {
-                        (globalThis.logger || console).warn(`${(globalThis.CONFIG_PADRE && globalThis.CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'} Controlador ya registrado, omitiendo: ${tipo}`);
+                        (globalThis.logger || console).warn(`${CONFIG_PADRE.LOG_PREFIX} Controlador ya registrado, omitiendo: ${tipo}`);
                         return;
                     }
                     const result = registrarControlador_S1(tipo, handler, opciones);
                     globalThis.__CONTROLADOR_REGISTRADOS.add(tipo);
                     return result;
                 } catch (e) {
-                    (globalThis.logger || console).error(`${(globalThis.CONFIG_PADRE && globalThis.CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'} Error registrando controlador seguro ${tipo}:`, e && e.message);
+                    (globalThis.logger || console).error(`${CONFIG_PADRE.LOG_PREFIX} Error registrando controlador seguro ${tipo}:`, e && e.message);
                 }
             };
 
@@ -9480,8 +9480,9 @@ await _comprobarReanudacionAventura(logPrefix);
             _iniciarSpinAudioMain();
         }
 
-        // Usar globalThis.CONFIG_PADRE ya que CONFIG_PADRE no está en scope local de Script 2
-        var CONFIG_PADRE = globalThis.CONFIG_PADRE || { LOG_PREFIX: '[PADRE]' };
+        // La configuración del padre, por su nombre local, como en el Script 1. Ya existe: el Script 1 la crea antes que el
+        // estado del padre, y este script espera a ese estado antes de seguir.
+        var CONFIG_PADRE = globalThis.CONFIG_PADRE;
         (globalThis.logger || console).info(`${CONFIG_PADRE.LOG_PREFIX} Inicializando controladores del padre...`);
         inicializarControlesAudioPadre();
 
@@ -9546,7 +9547,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // El padre decide qué reto mostrar basado en su estado y array DATOS_PADRE
         // ============================================================
         async function _hdl_RETO_SOLICITAR(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[RETO.SOLICITAR_RETO]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[RETO.SOLICITAR_RETO]`;
 
             try {
                 (globalThis.logger || console).info(`${logPrefix} Solicitud de reto recibida de ${mensaje.origen}`);
@@ -9677,7 +9678,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_RETO_OCULTAR(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[RETO.OCULTAR]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[RETO.OCULTAR]`;
 
             try {
                 (globalThis.logger || console).info(`${logPrefix} Solicitud para ocultar retos recibida de ${mensaje.origen}`);
@@ -9805,7 +9806,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_RETO_COMPLETADO(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[RETO.COMPLETADO]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[RETO.COMPLETADO]`;
             // Limpiar snapshot de reto: ya no debe restaurarse si hijo4 se recarga después
             _snapshotRecuperacion.retoActual = null;
 
@@ -9872,7 +9873,7 @@ await _comprobarReanudacionAventura(logPrefix);
 
 
         async function _hdl_RETO_MOSTRADO(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[RETO.MOSTRADO]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[RETO.MOSTRADO]`;
             try {
                 const { retoId } = mensaje.datos || {};
                 (globalThis.logger || console).info(`${logPrefix} hijo4 confirmó que mostró el reto: ${retoId}`);
@@ -9898,7 +9899,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_NAVEGACION_GPS_ACTIVAR(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[GPS.ACTIVAR][${mensaje?.origen || 'desconocido'}]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[GPS.ACTIVAR][${mensaje?.origen || 'desconocido'}]`;
 
             try {
                 (globalThis.logger || console).info(`${logPrefix} Solicitud de activación GPS de ${mensaje.origen}`);
@@ -9973,7 +9974,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // muestran nunca desde aquí; y mientras dura ese bloqueo, la pantalla que se pide
         // aquí no sale (_puedeSalirPantallaDistanciaGPS, Script 1).
         async function _hdl_NAVEGACION_GPS_RESTRINGIDO(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[GPS.RESTRINGIDO][${mensaje?.origen || 'desconocido'}]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[GPS.RESTRINGIDO][${mensaje?.origen || 'desconocido'}]`;
 
             try {
                 const { distancia, franja, rangoMaximo, idPunto, timestampSalioDeRango } = mensaje.datos || {};
@@ -10028,7 +10029,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_NAVEGACION_GPS_DENTRO_DE_RANGO(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[GPS.DENTRO_DE_RANGO][${mensaje?.origen || 'desconocido'}]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[GPS.DENTRO_DE_RANGO][${mensaje?.origen || 'desconocido'}]`;
             try {
                 _ocultarTodasPantallasDistanciaGPS();
             } catch (error) {
@@ -10093,7 +10094,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_NAVEGACION_MOSTRAR_UBICACION_POLYLINE(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[MOSTRAR_UBICACION_POLYLINE][${mensaje?.origen || 'desconocido'}]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[MOSTRAR_UBICACION_POLYLINE][${mensaje?.origen || 'desconocido'}]`;
             try {
                 (globalThis.logger || console).debug(`${logPrefix} Solicitud de mostrar ubicación y polyline recibida de ${mensaje.origen}`);
                 const { ubicacionUsuario, centrar = true, zoom = 15 } = mensaje.datos || {};
@@ -10141,7 +10142,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_NAVEGACION_MOSTRAR_MAPA_COMPLETO(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[MOSTRAR_MAPA_COMPLETO][${mensaje?.origen || 'desconocido'}]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[MOSTRAR_MAPA_COMPLETO][${mensaje?.origen || 'desconocido'}]`;
 
             try {
                 // La aventura del mapa la decide el padre, y solo él: la que eligió el usuario. hijo2 pide el
@@ -10162,7 +10163,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_NAVEGACION_MOSTRAR_MAPA_VINTAGE(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[MOSTRAR_MAPA_VINTAGE][${mensaje?.origen || 'desconocido'}]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[MOSTRAR_MAPA_VINTAGE][${mensaje?.origen || 'desconocido'}]`;
             try {
                 // La URL la resuelve el PADRE, no el hijo. Antes coordenadas-hijo2.html
                 // importaba mapa-vintage-aventuras.js, resolvia la URL y se la mandaba aqui
@@ -10685,7 +10686,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_NAVEGACION_CAMBIO_PARADA(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[NAVEGACION.CAMBIO_PARADA]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[NAVEGACION.CAMBIO_PARADA]`;
 
             try {
                 const datos = mensaje.datos || {};
@@ -10902,7 +10903,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_NAVEGACION_CAMBIO_PARADA_CONFIRMADO(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[NAVEGACION.CAMBIO_PARADA_CONFIRMADO]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[NAVEGACION.CAMBIO_PARADA_CONFIRMADO]`;
             try {
                 (globalThis.logger || console).info(`${logPrefix} Confirmación recibida de ${mensaje.origen}`, { datos: mensaje.datos || {} });
             } catch (err) {
@@ -10923,7 +10924,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_NAVEGACION_LLEGADA_DETECTADA(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[NAVEGACION.LLEGADA_DETECTADA]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[NAVEGACION.LLEGADA_DETECTADA]`;
 
             try {
                 // Defensa en profundidad — mismo motivo que en _hdl_NAVEGACION_USUARIO_FUERA_RANGO:
@@ -11025,7 +11026,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_NAVEGACION_USUARIO_FUERA_RANGO(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[USUARIO_FUERA_RANGO][${mensaje?.origen || 'desconocido'}]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[USUARIO_FUERA_RANGO][${mensaje?.origen || 'desconocido'}]`;
 
             try {
                 // Defensa en profundidad: hijo2 ya no debería enviar esto fuera de AVENTURA
@@ -11094,7 +11095,7 @@ await _comprobarReanudacionAventura(logPrefix);
 
         function _hdl_UI_NAVEGACION_EXTERNA(mensaje) {
             const { url, titulo } = mensaje.datos || {};
-            (globalThis.logger || console).info(`${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[NAVEGACION_EXTERNA] URL abierta por ${mensaje.origen || 'desconocido'}: ${url || '(sin url)'}${titulo ? ` — ${titulo}` : ''}`);
+            (globalThis.logger || console).info(`${CONFIG_PADRE.LOG_PREFIX}[NAVEGACION_EXTERNA] URL abierta por ${mensaje.origen || 'desconocido'}: ${url || '(sin url)'}${titulo ? ` — ${titulo}` : ''}`);
             // Marcar salida a pestaña externa para mostrar diálogo al volver (visibilitychange)
             globalThis.__vv_salidaEnlaceExterno = true;
         }
@@ -11135,7 +11136,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_AUDIO_ESTADO_ACTUALIZADO(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[AUDIO.ESTADO_ACTUALIZADO]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[AUDIO.ESTADO_ACTUALIZADO]`;
 
             try {
                 const { audioId, estado: estadoAudio, timestamp: audioTimestamp } = mensaje.datos || {};
@@ -11209,7 +11210,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // _procesarFinAudioElemento habilitando retosBtn si procede) en vez de inventar
         // un camino paralelo — la parada/tramo no distingue "se escuchó" de "se saltó".
         async function _saltarAudioPulsado() {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[AUDIO_SALTAR]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[AUDIO_SALTAR]`;
             const audioId = obtenerAudioIdActivoPadre();
             if (!audioId || !estado.elementoActual || estado.elementoActual.audio_id !== audioId) return;
 
@@ -11230,7 +11231,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_AUDIO_FIN_REPRODUCCION(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[AUDIO.FIN_REPRODUCCION]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[AUDIO.FIN_REPRODUCCION]`;
 
             try {
                 const { audioId, duracion, timestamp: audioTimestamp } = mensaje.datos || {};
@@ -11339,7 +11340,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_AUDIO_ERROR(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[AUDIO.ERROR]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[AUDIO.ERROR]`;
 
             try {
                 const { audioId, error: errorMsg, timestamp: audioTimestamp } = mensaje.datos || {};
@@ -11376,7 +11377,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // ningún rastro y da feedback visible al usuario en el caso que sí se conoce hoy
         // (AUDIO_CONTROL_FALLIDO, ver _manejarAudioControl en audio-hijo3.html, §7.4).
         async function _hdl_SISTEMA_ERROR(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[SISTEMA.ERROR][${mensaje?.origen || 'desconocido'}]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[SISTEMA.ERROR][${mensaje?.origen || 'desconocido'}]`;
             try {
                 const { codigo } = mensaje?.datos || {};
                 (globalThis.logger || console).warn(`${logPrefix} ${textoDeUnAviso(mensaje?.datos)}`);
@@ -11408,7 +11409,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_SELECCION_IDIOMA_SELECCIONADO(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[SELECCION.IDIOMA]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[SELECCION.IDIOMA]`;
 
             // Es el único escritor del idioma elegido. La selección no sigue sin el acuse de este handler: sin idioma,
             // lanza, y el bus le contesta que ha fallado (la selección se queda en la elección de idioma).
@@ -11427,7 +11428,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // quiere, y la fila de este tipo no puede quedarse esperándolo (§10.24, BC-14). Sin textos para el idioma no se
         // enseñan (lo dice mostrarAvisosDelDispositivo) y la selección sigue igual.
         async function _hdl_SELECCION_IDIOMA_CONFIRMADO(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[SELECCION.IDIOMA_CONFIRMADO]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[SELECCION.IDIOMA_CONFIRMADO]`;
             (globalThis.logger || console).info(`${logPrefix} «Sí» de P3 desde ${mensaje?.origen}: las pantallas del dispositivo antes del vídeo`);
             void globalThis.mostrarAvisosDelDispositivo()
                 .then((enseñadas) => enviarMensaje_S2({ tipo: TIPOS_MENSAJE.SELECCION.AVISOS_DISPOSITIVO_CERRADOS, destino: 'seleccion', datos: { enseñadas } }))
@@ -11466,7 +11467,7 @@ await _comprobarReanudacionAventura(logPrefix);
         let _aventuraEnProceso = false; // guard contra double-fire de AVENTURA_SELECCIONADA/ACTIVADA
 
         async function _hdl_SELECCION_AVENTURA_SELECCIONADA(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[SELECCION.AVENTURA]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[SELECCION.AVENTURA]`;
             // Es el único escritor de la aventura elegida mientras se elige (la activación y la reanudación escriben la que
             // arranca). La selección no sigue sin el acuse de este handler: si aquí no se puede guardar la aventura, lanza, y
             // el bus le contesta que ha fallado (la selección se queda en la lista de aventuras).
@@ -11481,7 +11482,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_SELECCION_PREPARAR_HIJOS(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[PREPARAR_HIJOS]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[PREPARAR_HIJOS]`;
 
             try {
                 const { idioma, aventura } = mensaje.datos || {};
@@ -11493,13 +11494,13 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_SELECCION_CODIGO_VALIDADO(_mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[CODIGO_VALIDADO]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[CODIGO_VALIDADO]`;
             // P14 validó el código — GPS, iframes y datos se activan en P15_MOSTRADA
             (globalThis.logger || console).info(`${logPrefix} ✅ Código validado — carga delegada a P15_MOSTRADA`);
         }
 
         async function _hdl_SELECCION_P15_MOSTRADA(_mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[P15_MOSTRADA]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[P15_MOSTRADA]`;
             if (globalThis._iframesPreCargadosP15) {
                 (globalThis.logger || console).info(`${logPrefix} ⏭️ Ya cargado desde P15 — ignorando duplicado`);
                 return;
@@ -11589,7 +11590,7 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         async function _hdl_SELECCION_AVENTURA_ACTIVADA(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[SELECCION.ACTIVADA]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[SELECCION.ACTIVADA]`;
             (globalThis.logger || console).info('🎯 [PADRE] AVENTURA_ACTIVADA RECIBIDO:', mensaje);
             if (_aventuraEnProceso) {
                 (globalThis.logger || console).warn(`${logPrefix} Ya hay una activación en curso — ignorando AVENTURA_ACTIVADA concurrente`);
@@ -11769,7 +11770,7 @@ await _comprobarReanudacionAventura(logPrefix);
         try { globalThis._iniciarTemporizadorAventura = _iniciarTemporizadorAventura; } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
 
 async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[SELECCION.TERMINOS]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[SELECCION.TERMINOS]`;
 
             try {
                 const { aceptados } = mensaje.datos || {};
@@ -11821,7 +11822,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         }
 
         async function _hdl_AVENTURA_ESTADISTICAS_TIEMPO(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[ESTADISTICAS_TIEMPO]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[ESTADISTICAS_TIEMPO]`;
 
             try {
                 const { tiempoRestante, tiempoUsado, completado } = mensaje.datos || {};
@@ -11844,7 +11845,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         }
 
         async function _hdl_AVENTURA_TIEMPO_AGOTADO(_mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[TIEMPO_AGOTADO]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[TIEMPO_AGOTADO]`;
 
             try {
                 (globalThis.logger || console).error(`${logPrefix} ⏰ ¡TIEMPO AGOTADO! La aventura ha terminado.`);
@@ -12030,7 +12031,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         globalThis._cerrarVentanaTemporizador = _cerrarVentanaTemporizador;
 
         async function _hdl_TEMPORIZADOR_TOGGLE(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[TEMPORIZADOR.TOGGLE]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[TEMPORIZADOR.TOGGLE]`;
 
             try {
                 (globalThis.logger || console).info(`${logPrefix} Toggle de temporizador solicitado`);
@@ -12231,7 +12232,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         }
 
         async function _hdl_PARADAS_LISTADO_TOGGLE(_mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[PARADAS.LISTADO_TOGGLE]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[PARADAS.LISTADO_TOGGLE]`;
             try {
                 (globalThis.logger || console).info(`${logPrefix} Toggle de listado de paradas solicitado`);
 
@@ -12298,7 +12299,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             const av = globalThis.aventuraSeleccionada;
             const coordenadas = globalThis.__vv_DATOS_AVENTURAS?.[av]?.['coordenadas-hijo2.html']?.coordenadas;
             if (!Array.isArray(coordenadas) || coordenadas.length === 0) {
-                (globalThis.logger || console).error(`${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[MAPA_COMPLETO] Sin coordenadas para ${av} — el mapa quedara vacio`);
+                (globalThis.logger || console).error(`${CONFIG_PADRE.LOG_PREFIX}[MAPA_COMPLETO] Sin coordenadas para ${av} — el mapa quedara vacio`);
                 return { enviadas: 0 };
             }
 
@@ -12313,7 +12314,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                 destino: 'mapa-completo',
                 datos: { coordenadas: conNombres, numerosCompletados: _numerosDeMapaCompletados() },
             });
-            const prefijo = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[MAPA_COMPLETO]`;
+            const prefijo = `${CONFIG_PADRE.LOG_PREFIX}[MAPA_COMPLETO]`;
             if (!salio) {
                 (globalThis.logger || console).warn(`${prefijo} Pidieron las coordenadas de ${av}, pero no hay mapa registrado al que mandarlas`);
                 return { enviadas: 0 };
@@ -12325,7 +12326,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         /** El asistente pide que se le cierre. Quien cierra es el padre, no él. */
         async function _hdl_CHAT_CERRAR(_mensaje) {
             if (typeof globalThis.cerrarChatSoporte !== 'function') {
-                (globalThis.logger || console).error(`${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[CHAT] Piden cerrar el asistente y cerrarChatSoporte no existe: la ventana se queda abierta`);
+                (globalThis.logger || console).error(`${CONFIG_PADRE.LOG_PREFIX}[CHAT] Piden cerrar el asistente y cerrarChatSoporte no existe: la ventana se queda abierta`);
                 return false;
             }
             globalThis.cerrarChatSoporte();
@@ -12411,7 +12412,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                 await _registroControladoresScript2;
                 await globalThis.__vv_registroScript1;
                 await globalThis.__vv_stateManager.esperarRegistrosPendientes();
-                (globalThis.logger || console).info(`${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'} ✅ Controladores de Script 1 y Script 2 registrados`);
+                (globalThis.logger || console).info(`${CONFIG_PADRE.LOG_PREFIX} ✅ Controladores de Script 1 y Script 2 registrados`);
                 await globalThis.mensajeria.marcarScript2Listo();
                 (globalThis.logger || console).info(`[SCRIPT2] ✅ Script 2 marcado como LISTO (controladores registrados)`);
             } catch (error) {
@@ -12422,7 +12423,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         // ============================================================
         // INICIALIZACIÓN DEL MAPA
         // ============================================================
-        (globalThis.logger || console).info(`${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'} Esperando inicialización del mapa...`);
+        (globalThis.logger || console).info(`${CONFIG_PADRE.LOG_PREFIX} Esperando inicialización del mapa...`);
 
         // Esperar a que el mapa esté realmente inicializado antes de invalidar tamaño
         // Con límite, por retryUntilAvailable() (js/utils.js; guía §11, «Patrón retryUntilAvailable()»): una espera que se
@@ -12438,20 +12439,20 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             if (!mapaListo) return;
             invalidarTamañoMapa().then(success => {
                 if (success) {
-                    (globalThis.logger || console).info(`${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'} Tamaño del mapa actualizado`);
+                    (globalThis.logger || console).info(`${CONFIG_PADRE.LOG_PREFIX} Tamaño del mapa actualizado`);
                 } else {
-                    (globalThis.logger || console).warn(`${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'} No se pudo actualizar tamaño del mapa`);
+                    (globalThis.logger || console).warn(`${CONFIG_PADRE.LOG_PREFIX} No se pudo actualizar tamaño del mapa`);
                 }
             }).catch(error => {
-                (globalThis.logger || console).error(`${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'} Error actualizando mapa:`, error);
+                (globalThis.logger || console).error(`${CONFIG_PADRE.LOG_PREFIX} Error actualizando mapa:`, error);
             });
 
             diagnosticarMapa().then(_result => {
-                (globalThis.logger || console).debug(`${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'} Diagnóstico del mapa completado`);
+                (globalThis.logger || console).debug(`${CONFIG_PADRE.LOG_PREFIX} Diagnóstico del mapa completado`);
             });
         });
 
-        (globalThis.logger || console).info(`${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'} ✅ Proceso de inicialización completado`);
+        (globalThis.logger || console).info(`${CONFIG_PADRE.LOG_PREFIX} ✅ Proceso de inicialización completado`);
         estado.tiempoInicio = Date.now();
 
         /**
@@ -12849,7 +12850,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
          * seguidos abrirían dos flujos sobre el mismo elemento.
          */
         async function _hdl_CHAT_RESCATE_SOLICITADO(mensaje) {
-            const logPrefix = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[RESCATE]`;
+            const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[RESCATE]`;
             const estadoActual = _estadoRescate();
             (globalThis.logger || console).info(`${logPrefix} Petición desde ${mensaje?.origen || 'desconocido'}: ${estadoActual.puede ? 'disponible' : 'no disponible (' + estadoActual.motivo + ')'} — ${estadoActual.usadas}/${estadoActual.total} usados`);
 
