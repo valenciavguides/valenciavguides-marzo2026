@@ -3956,18 +3956,6 @@
         }
         globalThis._coordenadasDelInicio = _coordenadasDelInicio;
 
-        // 🔥 AUTO-DISTRIBUCIÓN: Si ya hay una aventura seleccionada, marcar como pendiente hasta que el sistema esté listo
-        if (globalThis.aventuraSeleccionada && globalThis.idiomaSeleccionado) {
-            (globalThis.logger || console).info('[PADRE] 🔄 Detectada aventura ya seleccionada, marcando distribución como pendiente hasta inicialización completa...');
-            // Marcar como pendiente - se procesará después de cargar iframes en ejecutarInicializacionAutomatica
-            globalThis.__pendingDistribucion = {
-                aventura: globalThis.aventuraSeleccionada,
-                idioma: globalThis.idiomaSeleccionado,
-                razon: 'aventura_preseleccionada'
-            };
-            (globalThis.logger || console).info('[PADRE] 📋 Distribución pendiente registrada para cuando el sistema esté listo');
-        }
-
         const logger_S1 = loggerModule.default;
 
         // Alias locales para compatibilidad
@@ -4013,49 +4001,6 @@
             // ajustarTimeoutPorConexion puede venir con sufijo S1 en este contexto
             if (globalThis.ajustarTimeoutPorConexion === undefined && ajustarTimeoutPorConexion_S1 !== undefined) {
                 globalThis.ajustarTimeoutPorConexion = ajustarTimeoutPorConexion_S1;
-            }
-        }
-
-        // 🔥 PROCESAR DISTRIBUCIONES PENDIENTES
-        // Si hay distribuciones pendientes esperando a que enviarMensaje_S1 esté disponible
-        if (globalThis.__pendingDistribucion) {
-            const { aventura, idioma } = globalThis.__pendingDistribucion;
-            (globalThis.logger || console).info('[PADRE] 🔄 Procesando distribución pendiente de aventura:', aventura, idioma);
-            try {
-                let _intentos = 0;
-                while (typeof globalThis.distribuirDatosAventura !== 'function' && _intentos++ < 40) {
-                    await sleep(250);
-                }
-                if (typeof globalThis.distribuirDatosAventura !== 'function') {
-                    (globalThis.logger || console).error('[PADRE] ❌ distribuirDatosAventura no disponible tras 10s — distribución pendiente cancelada');
-                    globalThis.__pendingDistribucion = undefined;
-                } else {
-                    const resultados = await globalThis.distribuirDatosAventura(aventura, idioma);
-                    if (resultados.pospuesto) {
-                        (globalThis.logger || console).warn('[PADRE] ⚠️ Distribución pendiente aún pospuesta:', resultados.mensaje);
-                    } else {
-                        (globalThis.logger || console).success('[PADRE] ✅ Distribución pendiente completada:', resultados);
-                        globalThis.__pendingDistribucion = undefined;
-                    }
-                }
-            } catch (error) {
-                (globalThis.logger || console).error('[PADRE] ❌ Error en distribución pendiente:', error);
-            }
-        }
-
-        // 🔥 PROCESAR BROADCASTS PENDIENTES
-        // Si hay broadcasts pendientes esperando a que enviarMensaje_S1 esté disponible
-        if (globalThis.__pendingBroadcast && Array.isArray(globalThis.__pendingBroadcast)) {
-            (globalThis.logger || console).info('[PADRE] 🔄 Procesando broadcasts pendientes:', globalThis.__pendingBroadcast.length);
-            try {
-                for (const mensaje of globalThis.__pendingBroadcast) {
-                    await enviarMensaje_S1(mensaje);
-                    (globalThis.logger || console).debug('[PADRE] ✅ Broadcast pendiente enviado:', mensaje.tipo);
-                }
-                globalThis.__pendingBroadcast = undefined;
-                (globalThis.logger || console).success('[PADRE] ✅ Todos los broadcasts pendientes procesados');
-            } catch (error) {
-                (globalThis.logger || console).error('[PADRE] ❌ Error procesando broadcasts pendientes:', error);
             }
         }
 
@@ -7228,18 +7173,6 @@
         async function cargarIframeSoloSeleccion() {
             (globalThis.logger || console).info(`${CONFIG_PADRE.LOG_PREFIX} Cargando el iframe de selección...`);
             await cargarHijo({ id: 'seleccion', src: 'En-busca-del-tesoro.html' }, { visibilidad: 'desde-el-principio' });
-
-            if (globalThis.__pendingDistribucion) {
-                const { aventura, idioma } = globalThis.__pendingDistribucion;
-                (globalThis.logger || console).info(`${CONFIG_PADRE.LOG_PREFIX} 🔄 Procesando distribución pendiente de aventura ${aventura} (${idioma}) después de carga de iframes...`);
-                try {
-                    const resultados = await globalThis.distribuirDatosAventura(aventura, idioma);
-                    if (resultados.pospuesto) { (globalThis.logger || console).warn(`${CONFIG_PADRE.LOG_PREFIX} ⚠️ Distribución pendiente aún pospuesta: ${resultados.mensaje}`); }
-                    else { (globalThis.logger || console).success(`${CONFIG_PADRE.LOG_PREFIX} ✅ Distribución pendiente completada:`, resultados); globalThis.__pendingDistribucion = undefined; }
-                } catch (error) {
-                    (globalThis.logger || console).error(`${CONFIG_PADRE.LOG_PREFIX} ❌ Error en distribución pendiente después de carga de iframes:`, error);
-                }
-            }
         }
 
         // Wait for MapLibre GL to load and initialize map
@@ -7323,23 +7256,6 @@
         // ============================================================
         // HELPERS: INICIALIZACIÓN AUTOMÁTICA
         // ============================================================
-
-        async function _procesarDistribucionPendiente(logPrefix) {
-            if (!globalThis.__pendingDistribucion) return;
-            const { aventura, idioma, razon } = globalThis.__pendingDistribucion;
-            (globalThis.logger || console).info(`${logPrefix} 🔄 Procesando distribución pendiente (${razon}): ${aventura}/${idioma}`);
-            try {
-                const resultados = await globalThis.distribuirDatosAventura(aventura, idioma);
-                if (resultados.pospuesto) {
-                    (globalThis.logger || console).warn(`${logPrefix} ⚠️ Distribución pendiente aún pospuesta:`, resultados.mensaje);
-                } else {
-                    (globalThis.logger || console).success(`${logPrefix} ✅ Distribución pendiente completada:`, resultados);
-                    globalThis.__pendingDistribucion = undefined;
-                }
-            } catch (error) {
-                (globalThis.logger || console).error(`${logPrefix} ❌ Error procesando distribución pendiente:`, error);
-            }
-        }
 
         async function _comprobarReanudacionAventura(logPrefix) {
             try {
@@ -7475,9 +7391,6 @@ await _comprobarReanudacionAventura(logPrefix);
                 // 5. Marcar sistema como inicializado
                 globalThis.sistemaInicializado = true;
                 (globalThis.logger || console).success(`${logPrefix} ✅ Sistema completo inicializado correctamente`);
-
-                // 🔥 PROCESAR DISTRIBUCIONES PENDIENTES DESPUÉS DE INICIALIZACIÓN COMPLETA
-                await _procesarDistribucionPendiente(logPrefix);
 
                 // 6. ✅ REMOVER OVERLAY DE CARGA - SISTEMA LISTO
                 updateLoadingStatus('Sistema listo', '¡Iniciando aplicación!');
