@@ -1578,6 +1578,1582 @@ export const NOMBRES = {
       "Av34km-P-138": "Torres de Serranos"
     }
   },
+  "de": {
+    "Aventura1": {
+      "REF-1": "Serranos-Türme",
+      "REF-2": "Borgia-Palast (Valencianisches Parlament)",
+      "REF-3": "Platz der Jungfrau",
+      "REF-4": "Decimus-Junius-Brutus-Platz (Almoina)",
+      "REF-5": "Kathedrale von Valencia",
+      "REF-6": "Archäologisches Museum der Almoina",
+      "REF-7": "Königliche Basilika Unserer Lieben Frau der Verlassenen",
+      "REF-8": "Erzbischöflicher Palast",
+      "REF-9": "Rathausplatz",
+      "REF-10": "Rathaus von Valencia",
+      "REF-11": "Nordbahnhof",
+      "REF-12": "Stierkampfarena",
+      "REF-13": "Haus im arabischen Stil",
+      "REF-14": "Palast der Kommunikation (Post)",
+      "REF-15": "Zentralbank von Valencia",
+      "REF-16": "Palast des Marqués de Dos Aguas (Nationales Keramikmuseum)",
+      "REF-17": "Zentralmarkt",
+      "REF-18": "Königliche Pfarrkirche der Santos Juanes (San Juan del Mercado)",
+      "REF-19": "Seidenbörse von Valencia",
+      "REF-20": "Doktor-López-Collado-Platz",
+      "REF-21": "Negrito-Platz",
+      "REF-22": "Caballeros-Straße",
+      "REF-23": "Palast der Generalitat Valenciana",
+      "Av1-P-0": "Serranos-Türme",
+      "Av1-TR-1": [
+        "Serranos-Türme",
+        "Crida-Platz (Serranos-Brücke)"
+      ],
+      "Av1-P-1": "Crida-Platz (Serranos-Brücke)",
+      "Av1-TR-2": [
+        "Crida-Platz",
+        "Muro-de-Santa-Ana-Straße"
+      ],
+      "Av1-P-2": "Muro-de-Santa-Ana-Straße",
+      "Av1-TR-3": [
+        "Muro-de-Santa-Ana-Straße",
+        "Borgia-Palast (Valencianisches Parlament)"
+      ],
+      "Av1-P-3": "Kirche San Lorenzo",
+      "Av1-TR-4": [
+        "Kirche San Lorenzo",
+        "Platz der Jungfrau"
+      ],
+      "Av1-P-4": "Platz der Jungfrau",
+      "Av1-P-5": "Platz der Jungfrau",
+      "Av1-P-6": "Platz der Jungfrau",
+      "Av1-TR-5": [
+        "Platz der Jungfrau",
+        "Decimus-Junius-Brutus-Platz (Almoina)"
+      ],
+      "Av1-P-7": "Keramiktafel an der Kathedralenmauer",
+      "Av1-P-8": "Außenkapelle der Kathedrale",
+      "Av1-P-9": "Außenkapelle der Kathedrale",
+      "Av1-P-10": "Arco Novo der Kathedrale und Schwarzes Tor der Basilika",
+      "Av1-P-11": "Haus des Punt de Gantxo (Häkelhaus)",
+      "Av1-TR-6": [
+        "Almoina-Platz",
+        "Decimus-Junius-Brutus-Platz (Archäologisches Museum der Almoina)"
+      ],
+      "Av1-P-12": "Archäologisches Museum der Almoina",
+      "Av1-P-13": "Archäologisches Museum der Almoina",
+      "Av1-P-14": "Blick auf die Kathedrale, Laternenturm",
+      "Av1-TR-7": [
+        "Archäologisches Museum der Almoina",
+        "Erzbischöflicher Palast"
+      ],
+      "Av1-P-15": "Erzbischöflicher Palast und Romanisches Tor der Kathedrale",
+      "Av1-P-16": "Romanisches Tor der Kathedrale",
+      "Av1-TR-8": [
+        "Romanisches Tor der Kathedrale",
+        "Rathausplatz"
+      ],
+      "Av1-P-17": "Rathausplatz",
+      "Av1-TR-9": [
+        "Rathausplatz",
+        "Rathausgebäude von Valencia"
+      ],
+      "Av1-P-18": "Rathausgebäude",
+      "Av1-P-19": "Rathausgebäude",
+      "Av1-TR-10": [
+        "Rathausgebäude",
+        "Nordbahnhof"
+      ],
+      "Av1-P-20": "Nordbahnhof",
+      "Av1-TR-11": [
+        "Nordbahnhof",
+        "Stierkampfarena"
+      ],
+      "Av1-P-21": "Stierkampfarena",
+      "Av1-TR-12": [
+        "Stierkampfarena",
+        "Haus im arabischen Stil"
+      ],
+      "Av1-P-22": "Haus im arabischen Stil",
+      "Av1-TR-13": [
+        "Haus im arabischen Stil",
+        "Palast der Kommunikation (Post)"
+      ],
+      "Av1-P-23": "Palast der Kommunikation (Post)",
+      "Av1-P-24": "Suay-Gebäude (La Equitativa)",
+      "Av1-TR-14": [
+        "Palast der Kommunikation",
+        "Bank von Valencia"
+      ],
+      "Av1-P-25": "Bank von Valencia",
+      "Av1-TR-15": [
+        "Bank von Valencia",
+        "Palast des Marqués de Dos Aguas (Nationales Keramikmuseum)"
+      ],
+      "Av1-P-26": "Palast des Marqués de Dos Aguas (Nationales Keramikmuseum)",
+      "Av1-TR-16": [
+        "Palast des Marqués",
+        "Zentralmarkt"
+      ],
+      "Av1-P-27": "Zentralmarkt",
+      "Av1-TR-17": [
+        "Zentralmarkt",
+        "Kirche der Santos Juanes (San Juan del Mercado)"
+      ],
+      "Av1-P-28": "Kirche der Santos Juanes (San Juan del Mercado)",
+      "Av1-P-29": "Kirche der Santos Juanes (San Juan del Mercado)",
+      "Av1-TR-18": [
+        "Kirche der Santos Juanes (San Juan del Mercado)",
+        "Seidenbörse von Valencia"
+      ],
+      "Av1-P-30": "Seidenbörse von Valencia",
+      "Av1-P-31": "Seidenbörse von Valencia",
+      "Av1-P-32": "Seidenbörse von Valencia",
+      "Av1-P-33": "Seidenbörse von Valencia",
+      "Av1-P-34": "Seidenbörse von Valencia",
+      "Av1-P-35": "Seidenbörse von Valencia",
+      "Av1-TR-19": [
+        "Seidenbörse von Valencia",
+        "Seidenbörse von Valencia"
+      ],
+      "Av1-P-36": "Seidenbörse von Valencia",
+      "Av1-TR-20": [
+        "Seidenbörse von Valencia",
+        "Seidenbörse von Valencia"
+      ],
+      "Av1-TR-21": [
+        "Seidenbörse von Valencia",
+        "Doktor-López-Collado-Platz"
+      ],
+      "Av1-P-37": "Doktor-López-Collado-Platz",
+      "Av1-TR-22": [
+        "Doktor-López-Collado-Platz",
+        "Negrito-Platz (Negrito-Brunnen)"
+      ],
+      "Av1-P-38": "Negrito-Brunnen",
+      "Av1-TR-23": [
+        "Negrito-Platz",
+        "Caballeros-Straße"
+      ],
+      "Av1-P-39": "Palast der Generalitat",
+      "Av1-TR-24": [
+        "Palast der Generalitat",
+        "Serranos-Straße"
+      ],
+      "Av1-P-40": "Serranos-Türme"
+    },
+    "Aventura2": {
+      "REF-1": "Serranos-Türme",
+      "REF-2": "Luftschutzbunker aus dem Spanischen Bürgerkrieg 1936-39",
+      "REF-3": "Palast der Generalitat Valenciana",
+      "REF-4": "Caballeros-Straße",
+      "REF-5": "Pfarrkirche San Nicolás",
+      "REF-6": "Pfarrkirche San Nicolás (Gotisches Tor)",
+      "REF-7": "Negrito-Platz",
+      "REF-8": "Tossal-Platz",
+      "REF-9": "Portal der Valldigna",
+      "REF-10": "Engelsturm (arabisch)",
+      "REF-11": "Platz der Jungfrau",
+      "REF-12": "Kathedrale von Valencia (Miguelete-Turm)",
+      "REF-13": "Kathedrale von Valencia (Barocktor)",
+      "REF-14": "Turm von Santa Catalina",
+      "REF-15": "Kirche Santa Catalina",
+      "REF-16": "Runder Platz",
+      "REF-17": "Platz des Wunders vom Mocadoret (Taschentüchlein)",
+      "Av2-P-0": "Serranos-Türme",
+      "Av2-P-1": "Serranos-Türme",
+      "Av2-P-2": "Serranos-Türme",
+      "Av2-TR-1": [
+        "Serranos-Türme",
+        "Luftschutzbunker aus dem Spanischen Bürgerkrieg 1936-39"
+      ],
+      "Av2-P-3": "Luftschutzbunker aus dem Spanischen Bürgerkrieg 1936-39",
+      "Av2-TR-2": [
+        "Luftschutzbunker aus dem Spanischen Bürgerkrieg 1936-39",
+        "Palast der Generalitat"
+      ],
+      "Av2-P-4": "Palast der Generalitat",
+      "Av2-TR-3": [
+        "Palast der Generalitat",
+        "Caballeros-Straße"
+      ],
+      "Av2-TR-4": [
+        "Caballeros-Straße",
+        "Kirche San Nicolás"
+      ],
+      "Av2-P-5": "Kirche San Nicolás",
+      "Av2-TR-5": [
+        "Kirche San Nicolás",
+        "Kirche San Nicolás"
+      ],
+      "Av2-P-6": "Kirche San Nicolás",
+      "Av2-P-7": "Kirche San Nicolás",
+      "Av2-P-8": "Kirche San Nicolás",
+      "Av2-TR-6": [
+        "Kirche San Nicolás",
+        "Negrito-Platz"
+      ],
+      "Av2-P-9": "Negrito-Platz",
+      "Av2-TR-7": [
+        "Negrito-Platz",
+        "Caballeros-Straße"
+      ],
+      "Av2-P-10": "Tossal-Platz",
+      "Av2-P-11": "Tossal-Platz",
+      "Av2-TR-8": [
+        "Tossal-Platz",
+        "Portal der Valldigna"
+      ],
+      "Av2-P-12": "Portal der Valldigna",
+      "Av2-TR-9": [
+        "Portal der Valldigna",
+        "Engelsturm (arabischer Turm)"
+      ],
+      "Av2-P-13": "Engelsturm (arabischer Turm)",
+      "Av2-TR-10": [
+        "Engelsturm (arabischer Turm)",
+        "Platz der Jungfrau"
+      ],
+      "Av2-P-14": "Platz der Jungfrau",
+      "Av2-P-15": "Platz der Jungfrau (Neptunbrunnen)",
+      "Av2-P-16": "Platz der Jungfrau (Blumenopfer)",
+      "Av2-P-17": "Platz der Jungfrau (Basilika)",
+      "Av2-P-18": "Platz der Jungfrau (Laternenturm der Kathedrale von Valencia)",
+      "Av2-P-19": "Platz der Jungfrau",
+      "Av2-TR-11": [
+        "Platz der Jungfrau",
+        "Gotisches Tor der Kathedrale von Valencia"
+      ],
+      "Av2-TR-12": [
+        "Gotisches Tor der Kathedrale von Valencia",
+        "Miguelete-Turm und Eisentor (barock) der Kathedrale von Valencia"
+      ],
+      "Av2-P-20": "Miguelete-Turm",
+      "Av2-P-21": "Miguelete-Turm",
+      "Av2-P-22": "Eisentor (barock) der Kathedrale von Valencia",
+      "Av2-TR-13": [
+        "Eisentor (barock) der Kathedrale von Valencia",
+        "Barockturm der Kirche Santa Catalina"
+      ],
+      "Av2-P-23": "Barockturm von Santa Catalina",
+      "Av2-P-24": "Barockturm von Santa Catalina",
+      "Av2-TR-14": [
+        "Barockturm der Kirche Santa Catalina",
+        "Lope-de-Vega-Platz"
+      ],
+      "Av2-P-25": "Lope-de-Vega-Platz (Kirche Santa Catalina)",
+      "Av2-P-26": "Lope-de-Vega-Platz (Kirche Santa Catalina)",
+      "Av2-P-27": "Lope-de-Vega-Platz (schmales Gebäude)",
+      "Av2-TR-15": [
+        "Lope-de-Vega-Platz",
+        "Runder Platz"
+      ],
+      "Av2-P-28": "Runder Platz",
+      "Av2-TR-16": [
+        "Runder Platz",
+        "Platz des Wunders vom Mocadoret (Taschentüchlein)"
+      ],
+      "Av2-P-29": "Platz des Wunders vom Mocadoret (Taschentüchlein)",
+      "Av2-TR-17": [
+        "Platz des Wunders vom Mocadoret (Taschentüchlein)",
+        "Tapinería-Markt"
+      ],
+      "Av2-TR-18": [
+        "Tapinería-Markt",
+        "Palast der Generalitat"
+      ],
+      "Av2-TR-19": [
+        "Palast der Generalitat",
+        "Serranos-Türme"
+      ],
+      "Av2-P-30": "Serranos-Türme"
+    },
+    "Aventura3": {
+      "REF-1": "Serranos-Türme",
+      "REF-2": "Serranos-Brücke",
+      "REF-3": "Holzbrücke",
+      "REF-4": "Dreifaltigkeitsbrücke",
+      "REF-5": "Museum der Schönen Künste",
+      "REF-6": "Ruinen im Turia-Park",
+      "REF-7": "Königliche Gärten (Viveros)",
+      "REF-8": "Königsbrücke",
+      "REF-9": "Ausstellungsbrücke",
+      "REF-10": "Blumenbrücke",
+      "REF-11": "Meeresbrücke",
+      "REF-12": "Aragón-Brücke",
+      "REF-13": "Musikpalast",
+      "REF-14": "Schutzengelbrücke",
+      "REF-15": "Gulliver",
+      "REF-16": "Brücke des Königreichs",
+      "REF-17": "Skatepark",
+      "REF-18": "Oper Reina Sofía",
+      "REF-19": "Monteolivete-Brücke",
+      "REF-20": "Wissenschaftsmuseum Príncipe Felipe",
+      "REF-21": "Brücke Assut de l'Or (Goldenes Wehr)",
+      "REF-22": "Ágora",
+      "REF-23": "Oceanogràfic (Aquarium)",
+      "REF-24": "Umbracle (schattiger Spazierweg)",
+      "REF-25": "Hemisfèric",
+      "REF-26": "Meerestor",
+      "REF-27": "Justizpalast",
+      "REF-28": "Stiftung Bancaja",
+      "REF-29": "Pfarrkirche Santo Tomás Apóstol und San Felipe Neri",
+      "REF-30": "Kirche San Juan del Hospital",
+      "REF-31": "Erzbischöflicher Palast",
+      "REF-32": "Kathedrale von Valencia",
+      "REF-33": "Decimus-Junius-Brutus-Platz (Almoina)",
+      "REF-34": "Haus des Punt de Gantxo (Häkelhaus)",
+      "REF-35": "Platz der Jungfrau",
+      "Av3-P-0": "Serranos-Türme",
+      "Av3-TR-1": [
+        "Serranos-Türme",
+        "Crida-Platz"
+      ],
+      "Av3-P-1": "Crida-Platz",
+      "Av3-TR-2": [
+        "Crida-Platz",
+        "Mitte der Serranos-Brücke"
+      ],
+      "Av3-P-2": "Mitte der Serranos-Brücke",
+      "Av3-P-3": "Mitte der Serranos-Brücke",
+      "Av3-TR-3": [
+        "Mitte der Serranos-Brücke",
+        "Ruinen im Turia-Park"
+      ],
+      "Av3-P-4": "Ruinen im Turia-Park",
+      "Av3-TR-4": [
+        "Ruinen im Turia-Park",
+        "Königliche Gärten (Viveros)"
+      ],
+      "Av3-P-5": "Königliche Gärten (Viveros)",
+      "Av3-TR-5": [
+        "Königliche Gärten (Viveros)",
+        "Ausstellungsbrücke"
+      ],
+      "Av3-P-6": "Ausstellungsbrücke",
+      "Av3-TR-6": [
+        "Ausstellungsbrücke",
+        "Blumenbrücke"
+      ],
+      "Av3-P-7": "Blumenbrücke",
+      "Av3-TR-7": [
+        "Blumenbrücke",
+        "Aragón-Brücke (obere Ebene)"
+      ],
+      "Av3-P-8": "Aragón-Brücke",
+      "Av3-P-9": "Aragón-Brücke",
+      "Av3-TR-8": [
+        "Aragón-Brücke (obere Ebene)",
+        "Meeresbrücke (obere Ebene)"
+      ],
+      "Av3-P-10": "Meeresbrücke (obere Ebene)",
+      "Av3-TR-9": [
+        "Meeresbrücke",
+        "Musikpalast"
+      ],
+      "Av3-P-11": "Musikpalast",
+      "Av3-TR-10": [
+        "Musikpalast",
+        "Gulliver"
+      ],
+      "Av3-P-12": "Gulliver",
+      "Av3-TR-11": [
+        "Gulliver",
+        "Skatepark"
+      ],
+      "Av3-P-13": "Skatepark",
+      "Av3-TR-12": [
+        "Skatepark",
+        "Aussichtspunkt der Stadt der Künste und der Wissenschaften"
+      ],
+      "Av3-P-14": "Aussichtspunkt der Stadt der Künste und der Wissenschaften",
+      "Av3-P-15": "Aussichtspunkt der Stadt der Künste und der Wissenschaften",
+      "Av3-TR-13": [
+        "Aussichtspunkt der Stadt der Künste und der Wissenschaften",
+        "Brücke Assut de l'Or (Goldenes Wehr)"
+      ],
+      "Av3-P-16": "Brücke Assut de l'Or (Goldenes Wehr)",
+      "Av3-TR-14": [
+        "Brücke Assut de l'Or (Goldenes Wehr)",
+        "Ágora und Oceanogràfic"
+      ],
+      "Av3-P-17": "Ágora und Oceanogràfic",
+      "Av3-TR-15": [
+        "Ágora und Oceanogràfic",
+        "Umbracle (schattiger Spazierweg)"
+      ],
+      "Av3-P-18": "Umbracle (schattiger Spazierweg)",
+      "Av3-TR-16": [
+        "Umbracle (schattiger Spazierweg)",
+        "Hemisfèric"
+      ],
+      "Av3-P-19": "Hemisfèric",
+      "Av3-TR-17": [
+        "Stadt der Künste und der Wissenschaften",
+        "Meeresbrücke"
+      ],
+      "Av3-P-20": "Meeresbrücke",
+      "Av3-TR-18": [
+        "Meeresbrücke",
+        "Meerestor"
+      ],
+      "Av3-P-21": "Meerestor",
+      "Av3-TR-19": [
+        "Meerestor",
+        "Justizpalast"
+      ],
+      "Av3-P-22": "Justizpalast",
+      "Av3-TR-20": [
+        "Justizpalast",
+        "Stiftung Bancaja"
+      ],
+      "Av3-P-23": "Stiftung Bancaja",
+      "Av3-TR-21": [
+        "Stiftung Bancaja",
+        "Stiftung Bancaja"
+      ],
+      "Av3-P-24": "Stiftung Bancaja",
+      "Av3-TR-22": [
+        "Stiftung Bancaja",
+        "Kirche Santo Tomás Apóstol und San Felipe Neri, Brunnen"
+      ],
+      "Av3-P-25": "Kirche Santo Tomás Apóstol und San Felipe Neri, Brunnen",
+      "Av3-P-26": "Kirche Santo Tomás Apóstol und San Felipe Neri",
+      "Av3-TR-23": [
+        "Kirche San Vicente Ferrer und San Felipe Neri",
+        "Kirche San Juan del Hospital"
+      ],
+      "Av3-P-27": "Kirche San Juan del Hospital",
+      "Av3-TR-24": [
+        "Kirche San Juan del Hospital",
+        "Erzbischöflicher Palast"
+      ],
+      "Av3-P-28": "Erzbischöflicher Palast",
+      "Av3-TR-25": [
+        "Erzbischöflicher Palast",
+        "Kathedrale von Valencia (Romanisches Tor)"
+      ],
+      "Av3-P-29": "Kathedrale von Valencia (Romanisches Tor)",
+      "Av3-TR-26": [
+        "Kathedrale von Valencia (Romanisches Tor)",
+        "Decimus-Junius-Brutus-Platz (Almoina-Platz)"
+      ],
+      "Av3-P-30": "Decimus-Junius-Brutus-Platz (Almoina-Platz), Nordmauer der Kathedrale von Valencia",
+      "Av3-P-31": "Decimus-Junius-Brutus-Platz (Almoina-Platz), Nordmauer der Kathedrale von Valencia",
+      "Av3-P-32": "Decimus-Junius-Brutus-Platz (Almoina-Platz), Nordmauer der Kathedrale von Valencia",
+      "Av3-P-33": "Decimus-Junius-Brutus-Platz (Almoina-Platz), Basilika von Valencia",
+      "Av3-P-34": "Decimus-Junius-Brutus-Platz (Almoina-Platz), Modernisme, Haus des Punt de Gantxo",
+      "Av3-TR-27": [
+        "Decimus-Junius-Brutus-Platz (Almoina-Platz)",
+        "Decimus-Junius-Brutus-Platz (Almoina-Platz), Archäologisches Museum"
+      ],
+      "Av3-P-35": "Decimus-Junius-Brutus-Platz (Almoina-Platz), Archäologisches Museum",
+      "Av3-P-36": "Decimus-Junius-Brutus-Platz (Almoina-Platz), Archäologisches Museum",
+      "Av3-TR-28": [
+        "Decimus-Junius-Brutus-Platz (Almoina-Platz), Archäologisches Museum",
+        "Platz der Jungfrau"
+      ],
+      "Av3-P-37": "Platz der Jungfrau (Neptunbrunnen)",
+      "Av3-P-38": "Platz der Jungfrau (Gotisches Tor der Kathedrale von Valencia)",
+      "Av3-TR-29": [
+        "Platz der Jungfrau",
+        "Serranos-Türme"
+      ],
+      "Av3-P-39": "Serranos-Türme"
+    },
+    "Aventura4": {
+      "REF-1": "Serranos-Türme",
+      "REF-2": "Fronleichnamsmuseum (Museum der Rocas)",
+      "REF-3": "Pfarrkirche vom Heiligen Kreuz (Carmen-Kirche)",
+      "REF-4": "Zeitgenössisches Kulturzentrum El Carmen",
+      "REF-5": "Casa de los Gatos (Katzenhaus)",
+      "REF-6": "IVAM-Museum",
+      "REF-7": "Brücke der Künste",
+      "REF-8": "Brücke der Valencianischen Glorien",
+      "REF-9": "Leichtathletikstadion",
+      "REF-10": "Campanar-Brücke",
+      "REF-11": "Na Turia",
+      "REF-12": "Gelbe Brücke (Wasserhaus)",
+      "REF-13": "Brücke des 9. Oktober",
+      "REF-14": "Cabecera-Park",
+      "REF-15": "Bioparc (Kasse)",
+      "REF-16": "Bioparc (Zoo)",
+      "REF-17": "Wehr des Molino del Sol (Sonnenmühle)",
+      "REF-18": "Geschichtsmuseum von Valencia",
+      "REF-19": "Muschel im Turia",
+      "REF-20": "San-José-Brücke",
+      "REF-21": "Serranos-Brücke (Crida-Platz)",
+      "REF-22": "Holzbrücke",
+      "REF-23": "Dreifaltigkeitsbrücke",
+      "REF-24": "Museum der Schönen Künste",
+      "REF-25": "Ruinen im Turia-Park",
+      "REF-26": "Königliche Gärten (Viveros)",
+      "REF-27": "Palmenallee",
+      "REF-28": "Ruinen des Königspalastes",
+      "REF-29": "Elío-Hügel",
+      "REF-30": "Haus des Obergärtners",
+      "REF-31": "Städtischer Verkehrsübungsplatz",
+      "REF-32": "Jardineros-Mayores-Straße",
+      "REF-33": "Alter Bauernhof von Canet",
+      "REF-34": "Naturwissenschaftliches Museum",
+      "REF-35": "Kleine Gärten von Versailles",
+      "REF-36": "Rosengarten",
+      "REF-37": "Ententeich",
+      "REF-38": "Tor des Klosters San Julián",
+      "REF-39": "",
+      "REF-40": "",
+      "REF-41": "",
+      "REF-42": "",
+      "REF-43": "Königsbrücke",
+      "REF-44": "Tor des Klosters San Julián",
+      "Av4-P-0": "Serranos-Türme",
+      "Av4-TR-1": [
+        "Serranos-Türme",
+        "Fronleichnamsmuseum (Museum der Rocas)"
+      ],
+      "Av4-P-1": "Fronleichnamsmuseum (Museum der Rocas)",
+      "Av4-TR-2": [
+        "Fronleichnamsmuseum (Museum der Rocas)",
+        "Pfarrkirche vom Heiligen Kreuz (Carmen-Kirche)"
+      ],
+      "Av4-P-2": "Pfarrkirche vom Heiligen Kreuz (Carmen-Kirche)",
+      "Av4-P-3": "Pfarrkirche vom Heiligen Kreuz (Carmen-Kirche)",
+      "Av4-TR-3": [
+        "Pfarrkirche vom Heiligen Kreuz (Carmen-Kirche)",
+        "Zeitgenössisches Kulturzentrum El Carmen"
+      ],
+      "Av4-P-4": "Zeitgenössisches Kulturzentrum El Carmen",
+      "Av4-P-5": "Zeitgenössisches Kulturzentrum El Carmen",
+      "Av4-TR-4": [
+        "Zeitgenössisches Kulturzentrum El Carmen",
+        "Casa de los Gatos (Katzenhaus)"
+      ],
+      "Av4-P-6": "Casa de los Gatos (Katzenhaus)",
+      "Av4-P-7": "Casa de los Gatos (Katzenhaus)",
+      "Av4-P-8": "Casa de los Gatos (Katzenhaus)",
+      "Av4-P-9": "Casa de los Gatos (Katzenhaus)",
+      "Av4-TR-5": [
+        "Casa de los Gatos (Katzenhaus)",
+        "Valencianisches Institut für Moderne Kunst (IVAM)"
+      ],
+      "Av4-P-10": "Valencianisches Institut für Moderne Kunst (IVAM)",
+      "Av4-P-11": "Valencianisches Institut für Moderne Kunst (IVAM)",
+      "Av4-TR-6": [
+        "Valencianisches Institut für Moderne Kunst (IVAM)",
+        "Leichtathletikstadion"
+      ],
+      "Av4-P-12": "Leichtathletikstadion",
+      "Av4-TR-7": [
+        "Leichtathletikstadion",
+        "Na Turia"
+      ],
+      "Av4-P-13": "Na Turia",
+      "Av4-TR-8": [
+        "Na Turia (erhöhte Plattform)",
+        "Na Turia (Museum)"
+      ],
+      "Av4-P-14": "Na Turia",
+      "Av4-TR-9": [
+        "Na Turia",
+        "Gelbe Brücke"
+      ],
+      "Av4-P-15": "Gelbe Brücke",
+      "Av4-TR-10": [
+        "Gelbe Brücke",
+        "Brücke des 9. Oktober"
+      ],
+      "Av4-P-16": "Brücke des 9. Oktober",
+      "Av4-TR-11": [
+        "Brücke des 9. Oktober",
+        "Cabecera-Park (El Morro)"
+      ],
+      "Av4-P-17": "Cabecera-Park (El Morro)",
+      "Av4-P-18": "Cabecera-Park (El Morro)",
+      "Av4-TR-12": [
+        "Cabecera-Park (El Morro)",
+        "Bioparc"
+      ],
+      "Av4-P-19": "Bioparc",
+      "Av4-TR-13": [
+        "Bioparc",
+        "Molino del Sol (Sonnenmühle)"
+      ],
+      "Av4-P-20": "Molino del Sol (Sonnenmühle)",
+      "Av4-TR-14": [
+        "Molino del Sol (Sonnenmühle)",
+        "Geschichtsmuseum"
+      ],
+      "Av4-P-21": "Geschichtsmuseum",
+      "Av4-TR-15": [
+        "Geschichtsmuseum",
+        "Muschel im Turia"
+      ],
+      "Av4-P-22": "Muschel im Turia",
+      "Av4-TR-16": [
+        "Muschel im Turia",
+        "San-José-Brücke"
+      ],
+      "Av4-P-23": "San-José-Brücke",
+      "Av4-TR-17": [
+        "San-José-Brücke",
+        "Serranos-Türme"
+      ],
+      "Av4-P-24": "Serranos-Türme",
+      "Av4-TR-18": [
+        "Serranos-Türme",
+        "Mitte der Serranos-Brücke"
+      ],
+      "Av4-P-25": "Mitte der Serranos-Brücke",
+      "Av4-TR-19": [
+        "Mitte der Serranos-Brücke",
+        "Ruinen im Turia-Park"
+      ],
+      "Av4-P-26": "Ruinen im Turia-Park",
+      "Av4-TR-20": [
+        "Ruinen im Turia-Park",
+        "Königliche Gärten (Viveros)"
+      ],
+      "Av4-P-27": "Königliche Gärten (Viveros)",
+      "Av4-TR-21": [
+        "Königliche Gärten (Viveros)",
+        "Palmenallee"
+      ],
+      "Av4-P-28": "Ruinen des Königspalastes von Valencia und Hügel des Generals Javier Elío",
+      "Av4-TR-22": [
+        "Ruinen des Königspalastes von Valencia und Hügel des Generals Javier Elío",
+        "Städtischer Verkehrsübungsplatz"
+      ],
+      "Av4-TR-23": [
+        "Städtischer Verkehrsübungsplatz",
+        "Naturwissenschaftliches Museum"
+      ],
+      "Av4-P-29": "Naturwissenschaftliches Museum",
+      "Av4-TR-24": [
+        "Naturwissenschaftliches Museum",
+        "Rosengarten"
+      ],
+      "Av4-P-30": "Rosengarten",
+      "Av4-P-31": "Königliche Gärten (Viveros)",
+      "Av4-TR-25": [
+        "Bauernhof von Canet und Naturwissenschaftliches Museum",
+        "Ententeich"
+      ],
+      "Av4-P-32": "Ententeich",
+      "Av4-TR-26": [
+        "Ententeich",
+        "Tor des Klosters San Julián"
+      ],
+      "Av4-P-33": "Tor des Klosters San Julián",
+      "Av4-TR-27": [
+        "Eingang der Königlichen Gärten (Viveros)",
+        "Königsbrücke"
+      ],
+      "Av4-P-34": "Königsbrücke",
+      "Av4-TR-28": [
+        "Königsbrücke",
+        "Serranos-Türme"
+      ],
+      "Av4-P-35": "Serranos-Türme"
+    },
+    "Aventura5": {
+      "REF-1": "Serranos-Türme",
+      "REF-2": "Serranos-Brücke",
+      "REF-3": "Ruinen im Turia-Park",
+      "REF-4": "Königliche Gärten (Viveros)",
+      "REF-5": "Ausstellungsbrücke",
+      "REF-6": "Blumenbrücke",
+      "REF-7": "Meerestor",
+      "REF-8": "Drachenhaus",
+      "REF-9": "Colón-Markt",
+      "REF-10": "Altes Judentor",
+      "REF-11": "Stierkampfarena",
+      "REF-12": "Nordbahnhof",
+      "REF-13": "Bibliothek des Hospitals",
+      "REF-14": "Museum und Kolleg der Seidenzunft",
+      "REF-15": "Zentralmarkt",
+      "REF-16": "Seidenbörse von Valencia",
+      "REF-17": "Quart-Türme",
+      "REF-18": "Museum für Vorgeschichte von Valencia",
+      "REF-19": "Valencianisches Museum für Ethnologie",
+      "REF-20": "Kirche La Milagrosa",
+      "REF-21": "Valencianisches Institut für Moderne Kunst (IVAM)",
+      "Av5-P-0": "Serranos-Türme",
+      "Av5-TR-1": [
+        "Serranos-Türme",
+        "Crida-Platz"
+      ],
+      "Av5-P-1": "Crida-Platz",
+      "Av5-TR-2": [
+        "Crida-Platz",
+        "Mitte der Serranos-Brücke"
+      ],
+      "Av5-P-2": "Mitte der Serranos-Brücke",
+      "Av5-P-3": "Mitte der Serranos-Brücke",
+      "Av5-TR-3": [
+        "Mitte der Serranos-Brücke",
+        "Ruinen im Turia-Park"
+      ],
+      "Av5-P-4": "Ruinen im Turia-Park",
+      "Av5-TR-4": [
+        "Ruinen im Turia-Park",
+        "Königliche Gärten (Viveros)"
+      ],
+      "Av5-P-5": "Königliche Gärten (Viveros)",
+      "Av5-TR-5": [
+        "Königliche Gärten (Viveros)",
+        "Ausstellungsbrücke"
+      ],
+      "Av5-P-6": "Ausstellungsbrücke",
+      "Av5-TR-6": [
+        "Ausstellungsbrücke",
+        "Blumenbrücke"
+      ],
+      "Av5-P-7": "Blumenbrücke",
+      "Av5-TR-7": [
+        "Blumenbrücke",
+        "Meerestor"
+      ],
+      "Av5-P-8": "Meerestor",
+      "Av5-TR-8": [
+        "Meerestor",
+        "Colón-Straße"
+      ],
+      "Av5-P-9": "Drachenhaus",
+      "Av5-TR-9": [
+        "Drachenhaus",
+        "Colón-Markt"
+      ],
+      "Av5-P-10": "Colón-Markt",
+      "Av5-P-11": "Colón-Markt",
+      "Av5-P-12": "Colón-Markt",
+      "Av5-TR-10": [
+        "Colón-Markt",
+        "Colón-Markt"
+      ],
+      "Av5-P-13": "Colón-Markt",
+      "Av5-P-14": "Colón-Markt",
+      "Av5-TR-11": [
+        "Colón-Markt",
+        "Altes Judentor der Stadtmauer, Colón-Straße"
+      ],
+      "Av5-P-15": "Altes Judentor der Stadtmauer, Colón-Straße",
+      "Av5-TR-12": [
+        "Altes Judentor der Stadtmauer, Colón-Straße",
+        "Stierkampfarena"
+      ],
+      "Av5-P-16": "Stierkampfarena",
+      "Av5-TR-13": [
+        "Stierkampfarena",
+        "Nordbahnhof"
+      ],
+      "Av5-P-17": "Nordbahnhof (Zug)",
+      "Av5-TR-14": [
+        "Nordbahnhof",
+        "Nordbahnhof"
+      ],
+      "Av5-P-18": "Nordbahnhof",
+      "Av5-TR-15": [
+        "Nordbahnhof",
+        "Hospitalstraße"
+      ],
+      "Av5-P-19": "Hospitalstraße (Einsiedelei Santa Lucía)",
+      "Av5-P-20": "Hospitalstraße (Einsiedelei Santa Lucía)",
+      "Av5-P-21": "Hospitalstraße (Einsiedelei Santa Lucía)",
+      "Av5-TR-16": [
+        "Hospitalstraße (Einsiedelei Santa Lucía)",
+        "Museum und Kolleg der Seidenzunft"
+      ],
+      "Av5-P-22": "Museum und Kolleg der Seidenzunft",
+      "Av5-P-23": "Museum und Kolleg der Seidenzunft",
+      "Av5-TR-17": [
+        "Museum und Kolleg der Seidenzunft",
+        "Bibliothek des Hospitals"
+      ],
+      "Av5-P-24": "Bibliothek des Hospitals",
+      "Av5-TR-18": [
+        "Bibliothek des Hospitals",
+        "Zentralmarkt"
+      ],
+      "Av5-P-25": "Zentralmarkt",
+      "Av5-P-26": "Zentralmarkt",
+      "Av5-TR-19": [
+        "Zentralmarkt",
+        "Seidenbörse von Valencia"
+      ],
+      "Av5-P-27": "Seidenbörse von Valencia",
+      "Av5-P-28": "Seidenbörse von Valencia",
+      "Av5-P-29": "Seidenbörse von Valencia",
+      "Av5-P-30": "Seidenbörse von Valencia",
+      "Av5-TR-20": [
+        "Seidenbörse von Valencia",
+        "Quart-Türme"
+      ],
+      "Av5-P-31": "Quart-Türme",
+      "Av5-P-32": "Quart-Türme",
+      "Av5-TR-21": [
+        "Quart-Türme",
+        "Museum für Vorgeschichte und Ethnologie"
+      ],
+      "Av5-P-33": "Museum für Vorgeschichte und Ethnologie",
+      "Av5-TR-22": [
+        "Museum für Vorgeschichte und Ethnologie",
+        "Kirche La Milagrosa"
+      ],
+      "Av5-P-34": "Kirche La Milagrosa",
+      "Av5-TR-23": [
+        "Kirche La Milagrosa",
+        "Valencianisches Institut für Moderne Kunst (IVAM)"
+      ],
+      "Av5-P-35": "Valencianisches Institut für Moderne Kunst (IVAM)",
+      "Av5-TR-24": [
+        "Valencianisches Institut für Moderne Kunst (IVAM)",
+        "Serranos-Türme"
+      ],
+      "Av5-P-36": "Serranos-Türme"
+    },
+    "AventuraFallas": {
+      "REF-1": "Serranos-Türme",
+      "REF-2": "Serranos-Brücke",
+      "REF-3": "Muro-de-Santa-Ana-Straße",
+      "REF-4": "Kirche San Lorenzo",
+      "REF-5": "Platz der Jungfrau",
+      "REF-6": "Königliche Basilika Unserer Lieben Frau der Verlassenen",
+      "REF-7": "Kathedrale von Valencia",
+      "REF-8": "Kathedrale von Valencia",
+      "REF-9": "Platz der Königin",
+      "REF-10": "Turm von Santa Catalina",
+      "REF-11": "Rathausplatz",
+      "REF-12": "Rathaus von Valencia",
+      "REF-13": "Palast der Kommunikation (Post)",
+      "REF-14": "Suay-Gebäude",
+      "REF-15": "Zentralmarkt",
+      "REF-16": "Königliche Pfarrkirche der Santos Juanes (San Juan del Mercado)",
+      "REF-17": "Seidenbörse von Valencia",
+      "REF-18": "Doktor-López-Collado-Platz",
+      "REF-19": "Negrito-Platz",
+      "REF-20": "Caballeros-Straße",
+      "REF-21": "Palast der Generalitat Valenciana",
+      "AvFallas-P-0": "Serranos-Türme",
+      "AvFallas-TR-1": [
+        "Serranos-Türme",
+        "Crida-Platz"
+      ],
+      "AvFallas-P-1": "Crida-Platz",
+      "AvFallas-TR-2": [
+        "Crida-Platz",
+        "Serranos-Brücke"
+      ],
+      "AvFallas-P-2": "Serranos-Brücke",
+      "AvFallas-TR-3": [
+        "Crida-Platz",
+        "Muro-de-Santa-Ana-Straße"
+      ],
+      "AvFallas-P-3": "Muro-de-Santa-Ana-Straße",
+      "AvFallas-TR-4": [
+        "Muro-de-Santa-Ana-Straße",
+        "Kirche San Lorenzo"
+      ],
+      "AvFallas-P-4": "Kirche San Lorenzo",
+      "AvFallas-TR-5": [
+        "Kirche San Lorenzo",
+        "Platz der Jungfrau"
+      ],
+      "AvFallas-P-5": "Platz der Jungfrau",
+      "AvFallas-P-6": "Platz der Jungfrau",
+      "AvFallas-P-7": "Platz der Jungfrau",
+      "AvFallas-TR-6": [
+        "Platz der Jungfrau",
+        "Miguelete-Turm"
+      ],
+      "AvFallas-P-8": "Miguelete-Turm",
+      "AvFallas-P-9": "Miguelete-Turm",
+      "AvFallas-P-10": "Eisentor (barock) der Kathedrale von Valencia",
+      "AvFallas-P-11": "Eisentor (barock) der Kathedrale von Valencia",
+      "AvFallas-TR-7": [
+        "Eisentor (barock) der Kathedrale von Valencia",
+        "Barockturm der Kirche Santa Catalina"
+      ],
+      "AvFallas-P-12": "Barockturm von Santa Catalina",
+      "AvFallas-TR-8": [
+        "Barockturm von Santa Catalina",
+        "Rathausplatz"
+      ],
+      "AvFallas-P-13": "Rathausplatz",
+      "AvFallas-P-14": "Rathausplatz",
+      "AvFallas-TR-9": [
+        "Rathausplatz",
+        "Rathausgebäude von Valencia"
+      ],
+      "AvFallas-P-15": "Rathausgebäude",
+      "AvFallas-P-16": "Rathausgebäude",
+      "AvFallas-TR-10": [
+        "Rathausgebäude",
+        "Palast der Kommunikation (Post)"
+      ],
+      "AvFallas-P-17": "Palast der Kommunikation (Post)",
+      "AvFallas-P-18": "Suay-Gebäude (La Equitativa)",
+      "AvFallas-TR-11": [
+        "Palast der Kommunikation",
+        "Zentralmarkt"
+      ],
+      "AvFallas-P-19": "Zentralmarkt",
+      "AvFallas-TR-12": [
+        "Zentralmarkt",
+        "Kirche der Santos Juanes (San Juan del Mercado)"
+      ],
+      "AvFallas-P-20": "Kirche der Santos Juanes (San Juan del Mercado)",
+      "AvFallas-P-21": "Kirche der Santos Juanes (San Juan del Mercado)",
+      "AvFallas-TR-13": [
+        "Kirche der Santos Juanes",
+        "Seidenbörse von Valencia"
+      ],
+      "AvFallas-P-22": "Seidenbörse von Valencia",
+      "AvFallas-P-23": "Seidenbörse von Valencia",
+      "AvFallas-TR-14": [
+        "Seidenbörse von Valencia",
+        "Seidenbörse von Valencia"
+      ],
+      "AvFallas-TR-15": [
+        "Seidenbörse von Valencia",
+        "Doktor-López-Collado-Platz"
+      ],
+      "AvFallas-P-24": "Doktor-López-Collado-Platz",
+      "AvFallas-TR-16": [
+        "Doktor-López-Collado-Platz",
+        "Negrito-Platz (Negrito-Brunnen)"
+      ],
+      "AvFallas-P-25": "Negrito-Brunnen",
+      "AvFallas-TR-17": [
+        "Negrito-Platz",
+        "Caballeros-Straße"
+      ],
+      "AvFallas-P-26": "Palast der Generalitat",
+      "AvFallas-TR-18": [
+        "Palast der Generalitat",
+        "Serranos-Straße"
+      ],
+      "AvFallas-P-27": "Serranos-Türme"
+    },
+    "Aventura34km": {
+      "REF-1": "Serranos-Türme",
+      "REF-2": "Serranos-Brücke (Crida-Platz)",
+      "REF-3": "Museum der Schönen Künste",
+      "REF-4": "Ausstellungsbrücke",
+      "REF-5": "Blumenbrücke",
+      "REF-6": "Meeresbrücke",
+      "REF-7": "Aragón-Brücke",
+      "REF-8": "Musikpalast",
+      "REF-9": "Schutzengelbrücke",
+      "REF-10": "Gulliver",
+      "REF-11": "Skatepark",
+      "REF-12": "Oper Reina Sofía",
+      "REF-13": "Monteolivete-Brücke",
+      "REF-14": "Wissenschaftsmuseum Príncipe Felipe",
+      "REF-15": "Brücke Assut de l'Or (Goldenes Wehr)",
+      "REF-16": "Ágora",
+      "REF-17": "Oceanogràfic (Aquarium)",
+      "REF-18": "Umbracle (schattiger Spazierweg)",
+      "REF-19": "Hemisfèric",
+      "REF-20": "Zisterne der Blumenbrücke",
+      "REF-21": "Meerestor",
+      "REF-22": "Drachenhaus",
+      "REF-23": "Colón-Markt",
+      "REF-24": "Altes Judentor",
+      "REF-25": "Stierkampfarena",
+      "REF-26": "Nordbahnhof",
+      "REF-27": "Rathausplatz",
+      "REF-28": "Rathausplatz",
+      "REF-29": "Palast der Kommunikation (Post)",
+      "REF-30": "Zentralbank von Valencia",
+      "REF-31": "Palast des Marqués de Dos Aguas (Nationales Keramikmuseum)",
+      "REF-32": "Zentralmarkt",
+      "REF-33": "Königliche Pfarrkirche der Santos Juanes (San Juan del Mercado)",
+      "REF-34": "Seidenbörse von Valencia",
+      "REF-35": "Doktor-López-Collado-Platz",
+      "REF-36": "Runder Platz",
+      "REF-37": "Lope-de-Vega-Platz (schmales Gebäude)",
+      "REF-38": "Turm von Santa Catalina",
+      "REF-39": "Kathedrale von Valencia (Miguelete-Turm)",
+      "REF-40": "Kathedrale von Valencia",
+      "REF-41": "Königliche Basilika Unserer Lieben Frau der Verlassenen",
+      "REF-42": "Archäologisches Museum der Almoina",
+      "REF-43": "Platz der Jungfrau",
+      "REF-44": "Palast der Generalitat Valenciana",
+      "REF-45": "Caballeros-Straße",
+      "REF-46": "Pfarrkirche San Nicolás",
+      "REF-47": "Pfarrkirche San Nicolás (Gotisches Tor)",
+      "REF-48": "Negrito-Platz",
+      "REF-49": "Tossal-Platz",
+      "REF-50": "Portal der Valldigna",
+      "REF-51": "Engelsturm (arabisch)",
+      "REF-52": "Luftschutzbunker aus dem Spanischen Bürgerkrieg 1936-39",
+      "REF-53": "Fronleichnamsmuseum (Museum der Rocas)",
+      "REF-54": "Pfarrkirche vom Heiligen Kreuz (Carmen-Kirche)",
+      "REF-55": "Zeitgenössisches Kulturzentrum El Carmen",
+      "REF-56": "Casa de los Gatos (Katzenhaus)",
+      "REF-57": "Valencianisches Institut für Moderne Kunst (IVAM)",
+      "REF-58": "Museum für Vorgeschichte von Valencia",
+      "REF-59": "Valencianisches Museum für Ethnologie",
+      "REF-60": "Kirche La Milagrosa",
+      "REF-61": "Quart-Türme",
+      "REF-62": "Bibliothek des Hospitals",
+      "REF-63": "Museum und Kolleg der Seidenzunft",
+      "REF-64": "Botanischer Garten",
+      "REF-65": "Garten der Hesperiden",
+      "REF-66": "Leichtathletikstadion",
+      "REF-67": "Campanar-Brücke",
+      "REF-68": "Na Turia",
+      "REF-69": "Gelbe Brücke (Wasserhaus)",
+      "REF-70": "Brücke des 9. Oktober",
+      "REF-71": "Cabecera-Park",
+      "REF-72": "Wehr des Molino del Sol (Sonnenmühle)",
+      "REF-73": "Bioparc (Kasse)",
+      "REF-74": "Geschichtsmuseum von Valencia",
+      "REF-75": "San-José-Brücke",
+      "REF-76": "Ruinen im Turia-Park",
+      "REF-77": "Königliche Gärten (Viveros)",
+      "REF-78": "Königsbrücke",
+      "REF-79": "Glorieta-Garten",
+      "REF-80": "Justizpalast",
+      "REF-81": "Stiftung Bancaja",
+      "REF-82": "Pfarrkirche Santo Tomás Apóstol und San Felipe Neri",
+      "REF-83": "Kirche San Juan del Hospital",
+      "REF-84": "Erzbischöflicher Palast",
+      "REF-85": "Stadtmuseum",
+      "REF-86": "Krypta von San Vicente Mártir",
+      "REF-87": "Almudín",
+      "REF-88": "Kirche San Lorenzo",
+      "REF-89": "Borgia-Palast (Valencianisches Parlament)",
+      "REF-90": "Palmenallee",
+      "REF-91": "Städtischer Verkehrsübungsplatz",
+      "Av34km-P-0": "Serranos-Türme",
+      "Av34km-TR-1": [
+        "Serranos-Türme",
+        "Crida-Platz"
+      ],
+      "Av34km-P-1": "Crida-Platz",
+      "Av34km-TR-2": [
+        "Crida-Platz",
+        "Mitte der Serranos-Brücke"
+      ],
+      "Av34km-P-2": "Mitte der Serranos-Brücke",
+      "Av34km-TR-3": [
+        "Mitte der Serranos-Brücke",
+        "Ausstellungsbrücke"
+      ],
+      "Av34km-P-3": "Ausstellungsbrücke",
+      "Av34km-TR-4": [
+        "Ausstellungsbrücke",
+        "Blumenbrücke"
+      ],
+      "Av34km-P-4": "Blumenbrücke",
+      "Av34km-TR-5": [
+        "Blumenbrücke",
+        "Aragón-Brücke"
+      ],
+      "Av34km-P-5": "Aragón-Brücke",
+      "Av34km-TR-6": [
+        "Aragón-Brücke",
+        "Meeresbrücke"
+      ],
+      "Av34km-P-6": "Meeresbrücke",
+      "Av34km-TR-7": [
+        "Meeresbrücke",
+        "Musikpalast"
+      ],
+      "Av34km-P-7": "Musikpalast",
+      "Av34km-TR-8": [
+        "Musikpalast",
+        "Gulliver"
+      ],
+      "Av34km-P-8": "Gulliver",
+      "Av34km-TR-9": [
+        "Gulliver",
+        "Skatepark"
+      ],
+      "Av34km-P-9": "Skatepark",
+      "Av34km-TR-10": [
+        "Skatepark",
+        "Aussichtspunkt der Stadt der Künste und der Wissenschaften"
+      ],
+      "Av34km-P-10": "Aussichtspunkt der Stadt der Künste und der Wissenschaften",
+      "Av34km-P-11": "Aussichtspunkt der Stadt der Künste und der Wissenschaften",
+      "Av34km-TR-11": [
+        "Aussichtspunkt der Stadt der Künste und der Wissenschaften",
+        "Brücke Assut de l'Or (Goldenes Wehr)"
+      ],
+      "Av34km-P-12": "Brücke Assut de l'Or (Goldenes Wehr)",
+      "Av34km-TR-12": [
+        "Brücke Assut de l'Or (Goldenes Wehr)",
+        "Ágora und Oceanogràfic"
+      ],
+      "Av34km-P-13": "Ágora und Oceanogràfic",
+      "Av34km-TR-13": [
+        "Ágora und Oceanogràfic",
+        "Umbracle (schattiger Spazierweg)"
+      ],
+      "Av34km-P-14": "Umbracle (schattiger Spazierweg)",
+      "Av34km-TR-14": [
+        "Umbracle (schattiger Spazierweg)",
+        "Hemisfèric"
+      ],
+      "Av34km-P-15": "Hemisfèric",
+      "Av34km-TR-15": [
+        "Stadt der Künste und der Wissenschaften",
+        "Meeresbrücke"
+      ],
+      "Av34km-P-16": "Meeresbrücke",
+      "Av34km-TR-16": [
+        "Meeresbrücke",
+        "Meerestor"
+      ],
+      "Av34km-P-17": "Meerestor",
+      "Av34km-TR-17": [
+        "Meerestor",
+        "Colón-Straße"
+      ],
+      "Av34km-P-18": "Drachenhaus",
+      "Av34km-TR-18": [
+        "Drachenhaus",
+        "Colón-Markt"
+      ],
+      "Av34km-P-19": "Colón-Markt",
+      "Av34km-P-20": "Colón-Markt",
+      "Av34km-P-21": "Colón-Markt",
+      "Av34km-TR-19": [
+        "Colón-Markt",
+        "Colón-Markt"
+      ],
+      "Av34km-P-22": "Colón-Markt",
+      "Av34km-TR-20": [
+        "Colón-Markt",
+        "Altes Judentor der Stadtmauer, Colón-Straße"
+      ],
+      "Av34km-P-23": "Altes Judentor der Stadtmauer, Colón-Straße",
+      "Av34km-TR-21": [
+        "Altes Judentor der Stadtmauer, Colón-Straße",
+        "Stierkampfarena"
+      ],
+      "Av34km-P-24": "Stierkampfarena",
+      "Av34km-TR-22": [
+        "Stierkampfarena",
+        "Nordbahnhof"
+      ],
+      "Av34km-P-25": "Nordbahnhof (Zug)",
+      "Av34km-TR-23": [
+        "Nordbahnhof",
+        "Nordbahnhof"
+      ],
+      "Av34km-P-26": "Nordbahnhof",
+      "Av34km-TR-24": [
+        "Nordbahnhof",
+        "Rathausplatz"
+      ],
+      "Av34km-P-27": "Rathausplatz",
+      "Av34km-P-28": "Rathausgebäude",
+      "Av34km-TR-25": [
+        "Rathausgebäude",
+        "Palast der Kommunikation (Post)"
+      ],
+      "Av34km-P-29": "Palast der Kommunikation (Post)",
+      "Av34km-P-30": "Suay-Gebäude (La Equitativa)",
+      "Av34km-TR-26": [
+        "Palast der Kommunikation",
+        "Bank von Valencia"
+      ],
+      "Av34km-P-31": "Bank von Valencia",
+      "Av34km-TR-27": [
+        "Bank von Valencia",
+        "Palast des Marqués de Dos Aguas (Nationales Keramikmuseum)"
+      ],
+      "Av34km-P-32": "Palast des Marqués de Dos Aguas (Nationales Keramikmuseum)",
+      "Av34km-TR-28": [
+        "Palast des Marqués",
+        "Zentralmarkt"
+      ],
+      "Av34km-P-33": "Zentralmarkt",
+      "Av34km-TR-29": [
+        "Zentralmarkt",
+        "Kirche der Santos Juanes (San Juan del Mercado)"
+      ],
+      "Av34km-P-34": "Kirche der Santos Juanes (San Juan del Mercado)",
+      "Av34km-P-35": "Kirche der Santos Juanes (San Juan del Mercado)",
+      "Av34km-TR-30": [
+        "Kirche der Santos Juanes (San Juan del Mercado)",
+        "Seidenbörse von Valencia"
+      ],
+      "Av34km-P-36": "Seidenbörse von Valencia",
+      "Av34km-P-37": "Seidenbörse von Valencia",
+      "Av34km-P-38": "Seidenbörse von Valencia",
+      "Av34km-P-39": "Seidenbörse von Valencia",
+      "Av34km-P-40": "Seidenbörse von Valencia",
+      "Av34km-P-41": "Seidenbörse von Valencia",
+      "Av34km-TR-31": [
+        "Seidenbörse von Valencia",
+        "Seidenbörse von Valencia"
+      ],
+      "Av34km-P-42": "Seidenbörse von Valencia",
+      "Av34km-TR-32": [
+        "Seidenbörse von Valencia",
+        "Seidenbörse von Valencia"
+      ],
+      "Av34km-TR-33": [
+        "Seidenbörse von Valencia",
+        "Seidenbörse von Valencia"
+      ],
+      "Av34km-P-43": "Seidenbörse von Valencia",
+      "Av34km-TR-34": [
+        "Gotisches Tor der Seidenbörse",
+        "Doktor-López-Collado-Platz"
+      ],
+      "Av34km-P-44": "Doktor-López-Collado-Platz",
+      "Av34km-TR-35": [
+        "Doktor-López-Collado-Platz",
+        "Runder Platz"
+      ],
+      "Av34km-P-45": "Runder Platz",
+      "Av34km-TR-36": [
+        "Runder Platz",
+        "Lope-de-Vega-Platz"
+      ],
+      "Av34km-P-46": "Lope-de-Vega-Platz (schmales Gebäude)",
+      "Av34km-P-47": "Lope-de-Vega-Platz (Kirche Santa Catalina)",
+      "Av34km-P-48": "Lope-de-Vega-Platz (Kirche Santa Catalina)",
+      "Av34km-P-49": "Lope-de-Vega-Platz (Kirche Santa Catalina)",
+      "Av34km-TR-37": [
+        "Lope-de-Vega-Platz",
+        "Turm von Santa Catalina"
+      ],
+      "Av34km-P-50": "Barockturm von Santa Catalina",
+      "Av34km-P-51": "Barockturm von Santa Catalina",
+      "Av34km-TR-38": [
+        "Barockturm der Kirche Santa Catalina",
+        "Miguelete-Turm"
+      ],
+      "Av34km-P-52": "Miguelete-Turm",
+      "Av34km-P-53": "Miguelete-Turm",
+      "Av34km-P-54": "Eisentor (barock) der Kathedrale von Valencia",
+      "Av34km-TR-39": [
+        "Eisentor (barock) der Kathedrale von Valencia",
+        "Romanisches Tor der Kathedrale von Valencia"
+      ],
+      "Av34km-P-55": "Kathedrale von Valencia (Romanisches Tor)",
+      "Av34km-TR-40": [
+        "Kathedrale von Valencia (Romanisches Tor)",
+        "Decimus-Junius-Brutus-Platz (Almoina-Platz)"
+      ],
+      "Av34km-P-56": "Decimus-Junius-Brutus-Platz",
+      "Av34km-P-57": "Decimus-Junius-Brutus-Platz",
+      "Av34km-P-58": "Decimus-Junius-Brutus-Platz",
+      "Av34km-P-59": "Decimus-Junius-Brutus-Platz (Basilika von Valencia)",
+      "Av34km-P-60": "Decimus-Junius-Brutus-Platz",
+      "Av34km-P-61": "Decimus-Junius-Brutus-Platz (Haus des Punt de Gantxo)",
+      "Av34km-P-62": "Decimus-Junius-Brutus-Platz (Haus des Punt de Gantxo)",
+      "Av34km-TR-41": [
+        "Decimus-Junius-Brutus-Platz",
+        "Decimus-Junius-Brutus-Platz (Archäologisches Museum)"
+      ],
+      "Av34km-P-63": "Decimus-Junius-Brutus-Platz (Archäologisches Museum)",
+      "Av34km-P-64": "Decimus-Junius-Brutus-Platz (Almoina-Platz), Archäologisches Museum",
+      "Av34km-P-65": "Decimus-Junius-Brutus-Platz (Laternenturm der Kathedrale von Valencia)",
+      "Av34km-TR-42": [
+        "Decimus-Junius-Brutus-Platz (Archäologisches Museum)",
+        "Platz der Jungfrau"
+      ],
+      "Av34km-P-66": "Platz der Jungfrau",
+      "Av34km-P-67": "Platz der Jungfrau",
+      "Av34km-P-68": "Platz der Jungfrau",
+      "Av34km-TR-43": [
+        "Platz der Jungfrau",
+        "Palast der Generalitat Valenciana"
+      ],
+      "Av34km-P-69": "Palast der Generalitat Valenciana",
+      "Av34km-TR-44": [
+        "Palast der Generalitat Valenciana",
+        "Caballeros-Straße"
+      ],
+      "Av34km-TR-45": [
+        "Caballeros-Straße",
+        "Kirche San Nicolás"
+      ],
+      "Av34km-P-70": "Kirche San Nicolás",
+      "Av34km-TR-46": [
+        "Kirche San Nicolás",
+        "Kirche San Nicolás"
+      ],
+      "Av34km-P-71": "Kirche San Nicolás",
+      "Av34km-P-72": "Kirche San Nicolás",
+      "Av34km-TR-47": [
+        "Kirche San Nicolás",
+        "Negrito-Platz"
+      ],
+      "Av34km-P-73": "Negrito-Platz",
+      "Av34km-TR-48": [
+        "Negrito-Platz",
+        "Caballeros-Straße"
+      ],
+      "Av34km-P-74": "Tossal-Platz",
+      "Av34km-P-75": "Tossal-Platz",
+      "Av34km-TR-49": [
+        "Tossal-Platz",
+        "Portal der Valldigna"
+      ],
+      "Av34km-P-76": "Portal der Valldigna",
+      "Av34km-TR-50": [
+        "Portal der Valldigna",
+        "Engelsturm (arabischer Turm)"
+      ],
+      "Av34km-P-77": "Engelsturm (arabischer Turm)",
+      "Av34km-TR-51": [
+        "Engelsturm (arabischer Turm)",
+        "Luftschutzbunker aus dem Spanischen Bürgerkrieg 1936-39"
+      ],
+      "Av34km-P-78": "Luftschutzbunker aus dem Spanischen Bürgerkrieg 1936-39",
+      "Av34km-TR-52": [
+        "Luftschutzbunker aus dem Spanischen Bürgerkrieg 1936-39",
+        "Fronleichnamsmuseum (Museum der Rocas)"
+      ],
+      "Av34km-P-79": "Fronleichnamsmuseum (Museum der Rocas)",
+      "Av34km-TR-53": [
+        "Fronleichnamsmuseum (Museum der Rocas)",
+        "Pfarrkirche vom Heiligen Kreuz (Carmen-Kirche)"
+      ],
+      "Av34km-P-80": "Pfarrkirche vom Heiligen Kreuz (Carmen-Kirche)",
+      "Av34km-P-81": "Pfarrkirche vom Heiligen Kreuz (Carmen-Kirche)",
+      "Av34km-TR-54": [
+        "Pfarrkirche vom Heiligen Kreuz (Carmen-Kirche)",
+        "Zeitgenössisches Kulturzentrum El Carmen"
+      ],
+      "Av34km-P-82": "Zeitgenössisches Kulturzentrum El Carmen",
+      "Av34km-P-83": "Zeitgenössisches Kulturzentrum El Carmen",
+      "Av34km-TR-55": [
+        "Zeitgenössisches Kulturzentrum El Carmen",
+        "Casa de los Gatos (Katzenhaus)"
+      ],
+      "Av34km-P-84": "Casa de los Gatos (Katzenhaus)",
+      "Av34km-P-85": "Casa de los Gatos (Katzenhaus)",
+      "Av34km-P-86": "Casa de los Gatos (Katzenhaus)",
+      "Av34km-P-87": "Casa de los Gatos (Katzenhaus)",
+      "Av34km-TR-56": [
+        "Casa de los Gatos (Katzenhaus)",
+        "Valencianisches Institut für Moderne Kunst (IVAM)"
+      ],
+      "Av34km-P-88": "Valencianisches Institut für Moderne Kunst (IVAM)",
+      "Av34km-P-89": "Valencianisches Institut für Moderne Kunst (IVAM)",
+      "Av34km-TR-57": [
+        "Valencianisches Institut für Moderne Kunst (IVAM)",
+        "Museum für Vorgeschichte und Ethnologie"
+      ],
+      "Av34km-P-90": "Museum für Vorgeschichte und Ethnologie",
+      "Av34km-TR-58": [
+        "Museum für Vorgeschichte und Ethnologie",
+        "Kirche La Milagrosa"
+      ],
+      "Av34km-P-91": "Kirche La Milagrosa",
+      "Av34km-TR-59": [
+        "Kirche La Milagrosa",
+        "Quart-Türme"
+      ],
+      "Av34km-P-92": "Quart-Türme",
+      "Av34km-P-93": "Quart-Türme",
+      "Av34km-TR-60": [
+        "Quart-Türme",
+        "Bibliothek des Hospitals"
+      ],
+      "Av34km-P-94": "Hospitalstraße (Einsiedelei Santa Lucía)",
+      "Av34km-P-95": "Hospitalstraße (Einsiedelei Santa Lucía)",
+      "Av34km-P-96": "Hospitalstraße (Einsiedelei Santa Lucía)",
+      "Av34km-TR-61": [
+        "Hospitalstraße (Einsiedelei Santa Lucía)",
+        "Museum und Kolleg der Seidenzunft"
+      ],
+      "Av34km-P-97": "Museum und Kolleg der Seidenzunft",
+      "Av34km-P-98": "Museum und Kolleg der Seidenzunft",
+      "Av34km-TR-62": [
+        "Museum und Kolleg der Seidenzunft",
+        "Bibliothek des Hospitals"
+      ],
+      "Av34km-P-99": "Bibliothek des Hospitals",
+      "Av34km-TR-63": [
+        "Bibliothek des Hospitals",
+        "Quart-Türme"
+      ],
+      "Av34km-P-100": "Quart-Türme",
+      "Av34km-TR-64": [
+        "Quart-Türme",
+        "Botanischer Garten"
+      ],
+      "Av34km-P-101": "Botanischer Garten",
+      "Av34km-TR-65": [
+        "Botanischer Garten",
+        "Garten der Hesperiden"
+      ],
+      "Av34km-P-102": "Garten der Hesperiden",
+      "Av34km-TR-66": [
+        "Garten der Hesperiden",
+        "Leichtathletikstadion"
+      ],
+      "Av34km-P-103": "Leichtathletikstadion",
+      "Av34km-TR-67": [
+        "Leichtathletikstadion",
+        "Na Turia"
+      ],
+      "Av34km-P-104": "Na Turia",
+      "Av34km-TR-68": [
+        "Na Turia (erhöhte Plattform)",
+        "Na Turia (Museum)"
+      ],
+      "Av34km-P-105": "Na Turia",
+      "Av34km-TR-69": [
+        "Na Turia",
+        "Gelbe Brücke"
+      ],
+      "Av34km-P-106": "Gelbe Brücke",
+      "Av34km-TR-70": [
+        "Gelbe Brücke",
+        "Brücke des 9. Oktober"
+      ],
+      "Av34km-P-107": "Brücke des 9. Oktober",
+      "Av34km-TR-71": [
+        "Brücke des 9. Oktober",
+        "Cabecera-Park (El Morro)"
+      ],
+      "Av34km-P-108": "Cabecera-Park (El Morro)",
+      "Av34km-P-109": "Cabecera-Park (El Morro)",
+      "Av34km-TR-72": [
+        "Cabecera-Park (El Morro)",
+        "Bioparc"
+      ],
+      "Av34km-P-110": "Bioparc",
+      "Av34km-TR-73": [
+        "Bioparc",
+        "Molino del Sol (Sonnenmühle)"
+      ],
+      "Av34km-P-111": "Molino del Sol (Sonnenmühle)",
+      "Av34km-TR-74": [
+        "Molino del Sol (Sonnenmühle)",
+        "Geschichtsmuseum"
+      ],
+      "Av34km-P-112": "Geschichtsmuseum",
+      "Av34km-TR-75": [
+        "Geschichtsmuseum",
+        "Muschel im Turia"
+      ],
+      "Av34km-P-113": "Muschel im Turia",
+      "Av34km-TR-76": [
+        "Muschel im Turia",
+        "San-José-Brücke"
+      ],
+      "Av34km-P-114": "San-José-Brücke",
+      "Av34km-TR-77": [
+        "San-José-Brücke",
+        "Serranos-Türme"
+      ],
+      "Av34km-P-115": "Serranos-Türme",
+      "Av34km-TR-78": [
+        "Mitte der Serranos-Brücke",
+        "Ruinen im Turia-Park"
+      ],
+      "Av34km-P-116": "Ruinen im Turia-Park",
+      "Av34km-TR-79": [
+        "Ruinen im Turia-Park",
+        "Königliche Gärten (Viveros)"
+      ],
+      "Av34km-P-117": "Königliche Gärten (Viveros)",
+      "Av34km-TR-80": [
+        "Königliche Gärten (Viveros)",
+        "Palmenallee"
+      ],
+      "Av34km-P-118": "Ruinen des Königspalastes von Valencia und Hügel des Generals Javier Elío",
+      "Av34km-TR-81": [
+        "Ruinen des Königspalastes von Valencia und Hügel des Generals Javier Elío",
+        "Städtischer Verkehrsübungsplatz"
+      ],
+      "Av34km-TR-82": [
+        "Städtischer Verkehrsübungsplatz",
+        "Naturwissenschaftliches Museum"
+      ],
+      "Av34km-P-119": "Naturwissenschaftliches Museum",
+      "Av34km-TR-83": [
+        "Naturwissenschaftliches Museum",
+        "Rosengarten"
+      ],
+      "Av34km-P-120": "Rosengarten",
+      "Av34km-P-121": "Königliche Gärten (Viveros)",
+      "Av34km-TR-84": [
+        "Bauernhof von Canet und Naturwissenschaftliches Museum",
+        "Ententeich"
+      ],
+      "Av34km-P-122": "Ententeich",
+      "Av34km-TR-85": [
+        "Ententeich",
+        "Tor des Klosters San Julián"
+      ],
+      "Av34km-P-123": "Tor des Klosters San Julián",
+      "Av34km-TR-86": [
+        "Eingang der Königlichen Gärten (Viveros)",
+        "Königsbrücke"
+      ],
+      "Av34km-P-124": "Königsbrücke",
+      "Av34km-TR-87": [
+        "Königsbrücke",
+        "Glorieta-Garten"
+      ],
+      "Av34km-P-125": "Glorieta-Garten",
+      "Av34km-TR-88": [
+        "Glorieta-Garten",
+        "Justizpalast"
+      ],
+      "Av34km-P-126": "Justizpalast",
+      "Av34km-TR-89": [
+        "Justizpalast",
+        "Stiftung Bancaja"
+      ],
+      "Av34km-P-127": "Stiftung Bancaja",
+      "Av34km-TR-90": [
+        "Stiftung Bancaja",
+        "Stiftung Bancaja"
+      ],
+      "Av34km-P-128": "Stiftung Bancaja",
+      "Av34km-TR-91": [
+        "Stiftung Bancaja",
+        "Kirche Santo Tomás Apóstol und San Felipe Neri, Brunnen"
+      ],
+      "Av34km-P-129": "Kirche Santo Tomás Apóstol und San Felipe Neri, Brunnen",
+      "Av34km-P-130": "Kirche Santo Tomás Apóstol und San Felipe Neri",
+      "Av34km-TR-92": [
+        "Kirche Santo Tomás Apóstol und San Felipe Neri",
+        "Kirche San Juan del Hospital"
+      ],
+      "Av34km-P-131": "Kirche San Juan del Hospital",
+      "Av34km-TR-93": [
+        "Kirche San Juan del Hospital",
+        "Erzbischöflicher Palast"
+      ],
+      "Av34km-P-132": "Erzbischöflicher Palast",
+      "Av34km-TR-94": [
+        "Erzbischöflicher Palast",
+        "Stadtmuseum"
+      ],
+      "Av34km-P-133": "Stadtmuseum",
+      "Av34km-P-134": "Krypta von San Vicente Mártir",
+      "Av34km-TR-95": [
+        "Krypta von San Vicente Mártir",
+        "Almudín"
+      ],
+      "Av34km-P-135": "Almudín",
+      "Av34km-TR-96": [
+        "Almudín",
+        "Kirche San Lorenzo und Valencianisches Parlament"
+      ],
+      "Av34km-P-136": "Kirche San Lorenzo",
+      "Av34km-P-137": "Borgia-Palast (Valencianisches Parlament)",
+      "Av34km-TR-97": [
+        "Borgia-Palast (Valencianisches Parlament)",
+        "Serranos-Türme"
+      ],
+      "Av34km-P-138": "Serranos-Türme"
+    }
+  },
   "en": {
     "Aventura1": {
       "REF-1": "Serranos Towers",

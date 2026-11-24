@@ -1,0 +1,256 @@
+# Los nombres en pantalla en alemán: el nombre de los datos (js/coordenadas-aventuras.js) → el de ese idioma, con el
+# criterio del inglés que aprobó el usuario. Lo lee tools/nombres-en-pantalla/generar.cjs.
+Ágora	Ágora
+Ágora y Oceanogràfic	Ágora und Oceanogràfic
+Almudín	Almudín
+Alquería de Canet y Museo de Ciencias Naturales	Bauernhof von Canet und Naturwissenschaftliches Museum
+Antigua Alquería de Canet	Alter Bauernhof von Canet
+Antigua Puerta Judía	Altes Judentor
+Antigua Puerta Judía de la Muralla en Calle Colón	Altes Judentor der Stadtmauer, Colón-Straße
+Arco Novo Catedral y Puerta Negra Basílica	Arco Novo der Kathedrale und Schwarzes Tor der Basilika
+Ayuntamiento de València	Rathaus von Valencia
+Azud Molino del Sol	Wehr des Molino del Sol (Sonnenmühle)
+Banco Central de València	Zentralbank von Valencia
+Banco de València	Bank von Valencia
+Biblioteca del Hospital	Bibliothek des Hospitals
+Bioparc	Bioparc
+Bioparc (tickets)	Bioparc (Kasse)
+Bioparc (Zoo)	Bioparc (Zoo)
+Calle Caballeros	Caballeros-Straße
+Calle Colón	Colón-Straße
+Calle de los Jardineros Mayores	Jardineros-Mayores-Straße
+Calle de los Serranos	Serranos-Straße
+Calle de los Serranos (FINAL)	Serranos-Straße
+Calle del Hospital	Hospitalstraße
+Calle del Hospital (Ermita de Santa Lucía)	Hospitalstraße (Einsiedelei Santa Lucía)
+Calle Muro de Santa Ana	Muro-de-Santa-Ana-Straße
+Capilla exterior Catedral	Außenkapelle der Kathedrale
+Casa de los Dragones	Drachenhaus
+Casa de los Gatos	Casa de los Gatos (Katzenhaus)
+Casa de los Gatos 😸	Casa de los Gatos (Katzenhaus)
+Casa de los Gatos 😼	Casa de los Gatos (Katzenhaus)
+Casa del Jardinero Mayor	Haus des Obergärtners
+Casa del Punt de Gantxo	Haus des Punt de Gantxo (Häkelhaus)
+Casa del Punto de Gancho	Haus des Punt de Gantxo (Häkelhaus)
+Casa estilo árabe	Haus im arabischen Stil
+Catedral de València	Kathedrale von Valencia
+Catedral de València (Puerta Barroca)	Kathedrale von Valencia (Barocktor)
+Catedral de València (Puerta Románica)	Kathedrale von Valencia (Romanisches Tor)
+Catedral de València (Torre del Miguelete)	Kathedrale von Valencia (Miguelete-Turm)
+Centro Cultural Contemporáneo “El Carmen”	Zeitgenössisches Kulturzentrum El Carmen
+Centro Cultural Contemporáneo: El Carmen	Zeitgenössisches Kulturzentrum El Carmen
+Centro Puente de Serranos	Mitte der Serranos-Brücke
+Centro Puente de Serranos 2	Mitte der Serranos-Brücke
+Centro Puente Serranos	Mitte der Serranos-Brücke
+Centro Puente Serranos 2	Mitte der Serranos-Brücke
+Circuito urbano de educación vial	Städtischer Verkehrsübungsplatz
+Circuito Vial Urbano	Städtischer Verkehrsübungsplatz
+Cisterna Puente de las Flores	Zisterne der Blumenbrücke
+Ciudad de las Artes y las Ciencias	Stadt der Künste und der Wissenschaften
+Cripta de San Vicente Mártir	Krypta von San Vicente Mártir
+Edificio del Ayuntamiento	Rathausgebäude
+Edificio del Ayuntamiento de València	Rathausgebäude von Valencia
+Edificio Suay	Suay-Gebäude
+Edificio Suay - La Equitativa	Suay-Gebäude (La Equitativa)
+Entrada Jardines del Real (Viveros)	Eingang der Königlichen Gärten (Viveros)
+Estación del Norte	Nordbahnhof
+Estación del Norte (Tren)	Nordbahnhof (Zug)
+Estación del Norte 🚂	Nordbahnhof
+Estadio de Atletismo	Leichtathletikstadion
+Estanque de los Patos	Ententeich
+Fuente del Negrito	Negrito-Brunnen
+Fundación Bancaja	Stiftung Bancaja
+Fundación Bancaja 1	Stiftung Bancaja
+Fundación Bancaja 2	Stiftung Bancaja
+Gulliver	Gulliver
+Hemisfèric	Hemisfèric
+Iglesia de la Milagrosa	Kirche La Milagrosa
+Iglesia de los Santos Juanes (San Juan del Mercado)	Kirche der Santos Juanes (San Juan del Mercado)
+Iglesia de los Santos Juanes o San Juan del Mercado	Kirche der Santos Juanes (San Juan del Mercado)
+Iglesia de San Juan del Hospital	Kirche San Juan del Hospital
+Iglesia de San Lorenzo	Kirche San Lorenzo
+Iglesia de San Lorenzo y Cortes Valencianas	Kirche San Lorenzo und Valencianisches Parlament
+Iglesia de San Nicolás	Kirche San Nicolás
+Iglesia de Santa Catalina	Kirche Santa Catalina
+Iglesia San Juan del Hospital	Kirche San Juan del Hospital
+Iglesia San Vicente Ferrer y San Felipe Neri	Kirche San Vicente Ferrer und San Felipe Neri
+Iglesia Santo Tomás Apóstol y San Felipe Neri	Kirche Santo Tomás Apóstol und San Felipe Neri
+Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente	Kirche Santo Tomás Apóstol und San Felipe Neri, Brunnen
+Iglesia Santos Juanes	Kirche der Santos Juanes
+Iglesia Santos Juanes (San Juan del Mercado)	Kirche der Santos Juanes (San Juan del Mercado)
+Instituto Valenciano de Arte Moderno (IVAM)	Valencianisches Institut für Moderne Kunst (IVAM)
+Jardín Botánico	Botanischer Garten
+Jardín de la Glorieta	Glorieta-Garten
+Jardín de la Rosaleda	Rosengarten
+Jardín de las Hespérides	Garten der Hesperiden
+Jardines del Real (Viveros)	Königliche Gärten (Viveros)
+Jardines del Real (Viveros) 2	Königliche Gärten (Viveros)
+Lonja (Mercado de la Seda)	Seidenbörse von Valencia
+Lonja de la Seda	Seidenbörse von Valencia
+Lonja de València (Mercado de la Seda)	Seidenbörse von Valencia
+Lonja entrada visitantes	Seidenbörse von Valencia
+Lonja Patio de los naranjos	Seidenbörse von Valencia
+Mercado Central	Zentralmarkt
+Mercado de Colón	Colón-Markt
+Mirador de la Ciudad de las Artes y de las Ciencias	Aussichtspunkt der Stadt der Künste und der Wissenschaften
+Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe	Aussichtspunkt der Stadt der Künste und der Wissenschaften
+Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía	Aussichtspunkt der Stadt der Künste und der Wissenschaften
+Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe	Aussichtspunkt der Stadt der Künste und der Wissenschaften
+Molino de Sol	Molino del Sol (Sonnenmühle)
+Molino del Sol	Molino del Sol (Sonnenmühle)
+Montículo de Elío	Elío-Hügel
+Museo Arqueológico de la Almoína	Archäologisches Museum der Almoina
+Museo Arqueológico La Almoína	Archäologisches Museum der Almoina
+Museo Corpus Christi (Museo de las Rocas) 🛞	Fronleichnamsmuseum (Museum der Rocas)
+Museo de Bellas Artes	Museum der Schönen Künste
+Museo de Ciencias Naturales	Naturwissenschaftliches Museum
+Museo de Corpus Christi (Casa de las Rocas)	Fronleichnamsmuseum (Museum der Rocas)
+Museo de Etnología de València	Valencianisches Museum für Ethnologie
+Museo de Historia	Geschichtsmuseum
+Museo de Historia de València	Geschichtsmuseum von Valencia
+Museo de la Ciudad	Stadtmuseum
+Museo de las Ciencias Príncipe Felipe	Wissenschaftsmuseum Príncipe Felipe
+Museo de Prehistoria de València	Museum für Vorgeschichte von Valencia
+Museo de Prehistoria y Etnología	Museum für Vorgeschichte und Ethnologie
+Museo IVAM	IVAM-Museum
+Museo y Colegio del Arte Mayor de la Seda	Museum und Kolleg der Seidenzunft
+Na Turia	Na Turia
+Na Turia (Museo)	Na Turia (Museum)
+Na Turia (Plataforma elevada)	Na Turia (erhöhte Plattform)
+Oceanogràfic	Oceanogràfic (Aquarium)
+Oceanogràfic (Acuario)	Oceanogràfic (Aquarium)
+Ópera Reina Sofía	Oper Reina Sofía
+Palacio Arzobispal	Erzbischöflicher Palast
+Palacio Arzobispal y Puerta Románica de la Catedral	Erzbischöflicher Palast und Romanisches Tor der Kathedrale
+Palacio de Comunicaciones	Palast der Kommunikation
+Palacio de Comunicaciones - Correos	Palast der Kommunikation (Post)
+Palacio de Comunicaciones (Correos)	Palast der Kommunikation (Post)
+Palacio de Comunicaciones (Correos) 📨	Palast der Kommunikation (Post)
+Palacio de Comunicaciones: Correos	Palast der Kommunikation (Post)
+Palacio de Justicia	Justizpalast
+Palacio de la Generalitat	Palast der Generalitat
+Palacio de la Generalitat Valenciana	Palast der Generalitat Valenciana
+Palacio de la Música	Musikpalast
+Palacio de los Borgia	Borgia-Palast (Valencianisches Parlament)
+Palacio de los Borgia (Cortes Valencianas)	Borgia-Palast (Valencianisches Parlament)
+Palacio del Marqués	Palast des Marqués
+Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)	Palast des Marqués de Dos Aguas (Nationales Keramikmuseum)
+Palau de la Generalitat	Palast der Generalitat
+Panel cerámico muro Catedral	Keramiktafel an der Kathedralenmauer
+Parque de Cabecera	Cabecera-Park
+Parque de Cabecera (El Morro)	Cabecera-Park (El Morro)
+Parroquia de la Santísima Cruz (Carmen)	Pfarrkirche vom Heiligen Kreuz (Carmen-Kirche)
+Parroquia de la Santísima Cruz (Iglesia del Carmen)	Pfarrkirche vom Heiligen Kreuz (Carmen-Kirche)
+Parroquia de San Nicolás	Pfarrkirche San Nicolás
+Parroquia de San Nicolás (Puerta Gótica)	Pfarrkirche San Nicolás (Gotisches Tor)
+Parroquia de Santo Tomás Apóstol y San Felipe Neri	Pfarrkirche Santo Tomás Apóstol und San Felipe Neri
+Paseo de las Palmeras	Palmenallee
+Pechina en el Turia	Muschel im Turia
+Pequeños Jardines de Versalles	Kleine Gärten von Versailles
+Petxina en el Turia	Muschel im Turia
+Pistas de Patinaje	Skatepark
+Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias	Skatepark
+Plaza de la Almoína	Almoina-Platz
+Plaza de la Crida	Crida-Platz
+Plaza de la Crida (Puente de Serranos)	Crida-Platz (Serranos-Brücke)
+Plaza de la Reina	Platz der Königin
+Plaza de la Virgen	Platz der Jungfrau
+Plaza de la Virgen - Basílica	Platz der Jungfrau (Basilika)
+Plaza de la Virgen - Cimborrio Catedral de València	Platz der Jungfrau (Laternenturm der Kathedrale von Valencia)
+Plaza de la Virgen - Fuente Neptuno	Platz der Jungfrau (Neptunbrunnen)
+Plaza de la Virgen - Historia de la Catedral de València	Platz der Jungfrau
+Plaza de la Virgen - Introducción	Platz der Jungfrau
+Plaza de la Virgen - Ofrenda	Platz der Jungfrau (Blumenopfer)
+Plaza de la Virgen (Fuente de Neptuno)	Platz der Jungfrau (Neptunbrunnen)
+Plaza de la Virgen (Puerta Gótica de la Catedral de València)	Platz der Jungfrau (Gotisches Tor der Kathedrale von Valencia)
+Plaza de Toros	Stierkampfarena
+Plaza de Toros 🐂	Stierkampfarena
+Plaza de Toros de València	Stierkampfarena
+Plaza Décimo Junio Bruto	Decimus-Junius-Brutus-Platz
+Plaza Décimo Junio Bruto (Almoína)	Decimus-Junius-Brutus-Platz (Almoina)
+Plaza Décimo Junio Bruto (Basílica de València)	Decimus-Junius-Brutus-Platz (Basilika von Valencia)
+Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)	Decimus-Junius-Brutus-Platz (Haus des Punt de Gantxo)
+Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)	Decimus-Junius-Brutus-Platz (Laternenturm der Kathedrale von Valencia)
+Plaza Décimo Junio Bruto (Museo Arqueológico de la Almoína)	Decimus-Junius-Brutus-Platz (Archäologisches Museum der Almoina)
+Plaza Décimo Junio Bruto (Museo Arqueológico)	Decimus-Junius-Brutus-Platz (Archäologisches Museum)
+Plaza Décimo Junio Bruto (Plaza de la Almoína)	Decimus-Junius-Brutus-Platz (Almoina-Platz)
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València	Decimus-Junius-Brutus-Platz (Almoina-Platz), Basilika von Valencia
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo	Decimus-Junius-Brutus-Platz (Almoina-Platz), Modernisme, Haus des Punt de Gantxo
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València	Decimus-Junius-Brutus-Platz (Almoina-Platz), Nordmauer der Kathedrale von Valencia
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico	Decimus-Junius-Brutus-Platz (Almoina-Platz), Archäologisches Museum
+Plaza del Ayuntamiento	Rathausplatz
+Plaza del Doctor Collado	Doktor-López-Collado-Platz
+Plaza del Doctor López Collado	Doktor-López-Collado-Platz
+Plaza del Negrito	Negrito-Platz
+Plaza del Negrito (Fuente del Negrito)	Negrito-Platz (Negrito-Brunnen)
+Plaza del Tossal	Tossal-Platz
+Plaza Doctor López Collado	Doktor-López-Collado-Platz
+Plaza Lope de Vega	Lope-de-Vega-Platz
+Plaza Lope de Vega - Edificio estrecho	Lope-de-Vega-Platz (schmales Gebäude)
+Plaza Lope de Vega - Iglesia de Santa Catalina	Lope-de-Vega-Platz (Kirche Santa Catalina)
+Plaza Lope de Vega - Iglesia de Santa Catalina 2	Lope-de-Vega-Platz (Kirche Santa Catalina)
+Plaza Milagro del Mocadoret	Platz des Wunders vom Mocadoret (Taschentüchlein)
+Plaza Milagro del Mocadoret (Mercado de Tapinería)	Platz des Wunders vom Mocadoret (Taschentüchlein)
+Plaza Redonda	Runder Platz
+Portal de la Valldigna	Portal der Valldigna
+Portón del Convento de San Julián	Tor des Klosters San Julián
+Puente 9 de Octubre	Brücke des 9. Oktober
+Puente Amarillo	Gelbe Brücke
+Puente Amarillo (Casa del Agua)	Gelbe Brücke (Wasserhaus)
+Puente de Aragón	Aragón-Brücke
+Puente de Aragón (parte superior)	Aragón-Brücke (obere Ebene)
+Puente de Aragón 2	Aragón-Brücke
+Puente de Campanar	Campanar-Brücke
+Puente de l'Assut de l'Or	Brücke Assut de l'Or (Goldenes Wehr)
+Puente de la Exposición	Ausstellungsbrücke
+Puente de la Mar	Meeresbrücke
+Puente de la Mar (parte superior)	Meeresbrücke (obere Ebene)
+Puente de la Trinidad	Dreifaltigkeitsbrücke
+Puente de las Artes	Brücke der Künste
+Puente de las Flores	Blumenbrücke
+Puente de las Glorias Valencianas	Brücke der Valencianischen Glorien
+Puente de Madera	Holzbrücke
+Puente de Monteolivete	Monteolivete-Brücke
+Puente de San José	San-José-Brücke
+Puente de Serranos	Serranos-Brücke
+Puente de Serranos (Plaza de la Crida)	Serranos-Brücke (Crida-Platz)
+Puente del Ángel Custodio	Schutzengelbrücke
+Puente del Mar	Meeresbrücke
+Puente del Real	Königsbrücke
+Puente del Reino	Brücke des Königreichs
+Puente Serranos	Serranos-Brücke
+Puerta de la Mar	Meerestor
+Puerta de los Hierros (Barroca) de la Catedral de València	Eisentor (barock) der Kathedrale von Valencia
+Puerta del Mar	Meerestor
+Puerta Gótica de la Catedral de València	Gotisches Tor der Kathedrale von Valencia
+Puerta Gótica Lonja (Mercado de la Seda)	Gotisches Tor der Seidenbörse
+Puerta Románica de la Catedral	Romanisches Tor der Kathedrale
+Puerta Románica de la Catedral de València	Romanisches Tor der Kathedrale von Valencia
+Real Basílica de Nuestra Señora de los Desamparados	Königliche Basilika Unserer Lieben Frau der Verlassenen
+Real Parroquia de los Santos Juanes (San Juan del Mercado)	Königliche Pfarrkirche der Santos Juanes (San Juan del Mercado)
+Refugio de la Guerra Civil 1936-39	Luftschutzbunker aus dem Spanischen Bürgerkrieg 1936-39
+Refugio de la Guerra Civil Española	Luftschutzbunker aus dem Spanischen Bürgerkrieg 1936-39
+Refugio Guerra Civil	Luftschutzbunker aus dem Spanischen Bürgerkrieg 1936-39
+Rosaleda	Rosengarten
+Ruinas del Jardín del Turia	Ruinen im Turia-Park
+Ruinas del Palacio del Real	Ruinen des Königspalastes
+Ruinas del Palacio Real de València y Montículo del General Javier Elío	Ruinen des Königspalastes von Valencia und Hügel des Generals Javier Elío
+Ruinas en el Jardín del Turia	Ruinen im Turia-Park
+Tapinería	Tapinería-Markt
+Torre Barroca de la Iglesia de Santa Catalina	Barockturm der Kirche Santa Catalina
+Torre Barroca de Santa Catalina	Barockturm von Santa Catalina
+Torre Barroca de Santa Catalina 2	Barockturm von Santa Catalina
+Torre de Santa Catalina	Turm von Santa Catalina
+Torre del Ángel (árabe)	Engelsturm (arabisch)
+Torre del Ángel (Torre árabe)	Engelsturm (arabischer Turm)
+Torre del Miguelete	Miguelete-Turm
+Torre del Miguelete 2	Miguelete-Turm
+Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València	Miguelete-Turm und Eisentor (barock) der Kathedrale von Valencia
+Torres de Quart	Quart-Türme
+Torres de Serranos	Serranos-Türme
+Torres de Serranos - Final	Serranos-Türme
+Torres de Serranos (Historia de la bandera)	Serranos-Türme
+Torres de Serranos (start)	Serranos-Türme
+Torres de Serranos Final	Serranos-Türme
+Umbracle	Umbracle (schattiger Spazierweg)
+Vista de la Catedral, Cimborrio	Blick auf die Kathedrale, Laternenturm
