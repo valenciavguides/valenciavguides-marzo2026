@@ -208,28 +208,24 @@ async function esperarRespuestas(mapaRespuestas, hijosEsperados, timeoutMs, tipo
     logger.warn(`[esperarRespuestas] Timeout esperando ${tipoRespuesta} de: ${noRespondieron.join(', ')}`);
 }
 
-// Al entrar en AVENTURA, la interfaz no se actualiza hasta que los hijos están listos (o pasa el plazo). La parada por defecto
-// no se elige aquí: la elige un solo sitio, ensureDefaultParada() del padre, que no hace nada si ya hay un elemento en curso
-// (estudio K-61: un segundo camino aquí activaba la parada de inicio en cada vuelta a AVENTURA desde CASA).
+// Al entrar en AVENTURA, la interfaz no se pone al día hasta que los hijos que vigila el supervisor del bus han completado el
+// apretón de manos, como mucho ESPERA_HIJOS_AVENTURA_MS. Pasado el plazo sigue sin el que falte, y la consola dice quién es:
+// a ese hijo lo sigue recuperando el supervisor, sin tope (lo recarga con una gracia creciente, guía §2.7), y al conectarse
+// recibe el modo vigente en la confirmación de su apretón de manos (`modoInicial`). Nada se queda esperándolo.
+// La parada por defecto no se elige aquí: la elige un solo sitio, ensureDefaultParada() del padre, que no hace nada si ya hay
+// un elemento en curso (estudio K-61: un segundo camino aquí activaba la parada de inicio en cada vuelta a AVENTURA desde CASA).
+const ESPERA_HIJOS_AVENTURA_MS = 10_000;
 async function _esperarHijosAlEntrarEnAventura() {
-    // 10 s de espera a los hijos antes de seguir. CONFIG.MENSAJERIA.TIMEOUTS.CONFIRMACION (5 s) no se lee aquí: ver docs/estudio-caminos.md (K-01).
-    const cfgConfirmTimeout = 10000;
-
-    const hijosPromise = globalThis.mensajeria.esperarHijosListos(cfgConfirmTimeout);
-
     try {
-        const race = await Promise.race([
-            hijosPromise,
-            new Promise(resolve => setTimeout(() => resolve({ timeout: true }), cfgConfirmTimeout * 2))
-        ]);
-
-        if (race?.timeout) {
-            logger.info('[APP][CAMBIO_MODO] HIJO_LISTO timed out; proceeding anyway');
-        } else {
-            logger.info('[APP][CAMBIO_MODO] HIJO_LISTO completed or settled');
+        const { listos, faltan } = await globalThis.mensajeria.esperarHijosListos(ESPERA_HIJOS_AVENTURA_MS);
+        if (listos) {
+            logger.info('[APP][CAMBIO_MODO] Los hijos están listos para AVENTURA');
+            return;
         }
+        const quienes = faltan.map((f) => `${f.id} (cargando desde hace ${Math.round(f.cargandoDesdeMs / 1000)} s; recargas seguidas: ${f.recargas})`).join(', ');
+        logger.warn(`[APP][CAMBIO_MODO] Al entrar en AVENTURA, ${ESPERA_HIJOS_AVENTURA_MS / 1000} s sin el apretón de manos de ${quienes}. La interfaz se pone al día sin esperar más: el supervisor del bus sigue recuperando a quien falta y, al conectarse, recibe el modo AVENTURA.`);
     } catch (e) {
-        logger.warn('[APP][CAMBIO_MODO] Error esperando a los hijos al entrar en AVENTURA:', e);
+        logger.error('[APP][CAMBIO_MODO] La espera a los hijos al entrar en AVENTURA ha fallado; la interfaz se pone al día igualmente:', e);
     }
 }
 

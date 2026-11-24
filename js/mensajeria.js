@@ -1210,20 +1210,27 @@ export function enviarHijoListoConReintento({ datos = {}, prefijoLog = `[${compo
     };
 }
 
-// Espera, como mucho `timeout` ms, a que todos los iframes registrados en el bus de este frame hayan completado el
-// apretón de manos (HIJO_LISTO). Solo la llama el padre, al entrar en AVENTURA (`_esperarHijosAlEntrarEnAventura`,
-// js/app.js). Sin state-manager o sin iframes registrados, resuelve al instante. Contesta `{ ready: true }` también
-// cuando vence el plazo, y cuenta también los iframes que no hacen el apretón: docs/estudio-caminos.md, K-144.
-export async function esperarHijosListos(timeout = 5000) {
+// Espera, como mucho `plazoMs`, a que los hijos que vigila el supervisor (los iframes registrados como supervisados en el bus
+// de este frame) hayan completado el apretón de manos (HIJO_LISTO). Los marcos sin supervisar no hacen ese apretón, y no se
+// esperan. Solo la llama el padre, al entrar en AVENTURA (`_esperarHijosAlEntrarEnAventura`, js/app.js).
+// Contesta `{ listos: true, faltan: [] }` si llegaron todos, y `{ listos: false, faltan }` si venció el plazo: por cada uno
+// que falta, `{ id, cargandoDesdeMs, recargas }` (desde cuándo carga y cuántas recargas seguidas lleva). Al que falta no lo
+// espera nadie más: lo sigue recuperando el supervisor, sin tope, y al conectarse recibe el modo vigente en la confirmación de
+// su apretón de manos.
+export async function esperarHijosListos(plazoMs) {
     const sm = obtenerStateManager();
-    if (!sm || typeof sm.crearPromiseHijoListo !== 'function') return { ready: true };
-    const ids = [...iframesRegistrados.keys()];
-    if (ids.length === 0) return { ready: true };
+    const supervisados = [...iframesRegistrados.values()].filter((registro) => registro.supervisado);
+    let plazo = null;
     await Promise.race([
-        Promise.all(ids.map(id => sm.crearPromiseHijoListo(id))),
-        new Promise(resolve => setTimeout(resolve, timeout))
+        Promise.all(supervisados.map((registro) => sm.crearPromiseHijoListo(registro.id))),
+        new Promise((resolve) => { plazo = setTimeout(resolve, plazoMs); })
     ]);
-    return { ready: true };
+    clearTimeout(plazo);
+    const ahora = Date.now();
+    const faltan = supervisados
+        .filter((registro) => !sm.hijoEstaListo(registro.id))
+        .map((registro) => ({ id: registro.id, cargandoDesdeMs: ahora - registro.cargaDesde, recargas: registro.recargas }));
+    return { listos: faltan.length === 0, faltan };
 }
 
 /**

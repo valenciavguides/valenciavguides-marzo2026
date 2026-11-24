@@ -377,7 +377,7 @@ el usuario no recargue la página, ese estado sigue presente.
 **Retorno a AVENTURA (misma sesión)**: un solo sitio decide qué elemento se activa.
 
 1. Dentro de `manejarCambioModo()` (`js/app.js`) solo se espera a que los hijos estén listos
-   (`_esperarHijosAlEntrarEnAventura()`: `esperarHijosListos` con 10 s, y un tope de 20 s) antes de actualizar la
+   (`_esperarHijosAlEntrarEnAventura()`: `esperarHijosListos` con 10 s, solo a los hijos que vigila el supervisor; si vence el plazo, la consola dice quién falta, desde cuándo carga y cuántas recargas seguidas lleva, y la entrada sigue sin él: lo sigue recuperando el supervisor, sin tope, y al conectarse recibe el modo en el `modoInicial` de su confirmación) antes de actualizar la
    interfaz. Ahí no se activa ninguna parada.
 2. De vuelta en `_hdl_SISTEMA_CAMBIO_MODO()` (`codigo-padre.html`, §2.4 paso 4), tras
    confirmar el éxito de `manejarCambioModo()`: si existe `estado.paradaRealCongelada`
@@ -1617,7 +1617,7 @@ Un iframe es una "ventana dentro de otra ventana" en una página web. La aplicac
 
 ### Espera de HIJO_LISTO: sistema de eventos centralizado
 
-El padre nunca usa polling para esperar que un hijo esté listo. **Una sola lista** dice qué hijos han completado el apretón de manos desde su última carga: `estadoPadre.hijosInicializados`, en el estado del padre. La cambian y la consultan cuatro funciones de `js/state-manager.js`: `marcarHijoListo(hijoId)` apunta al hijo al recibir su `HIJO_LISTO` y resuelve la Promise de quien lo espera; `olvidarHijoListo(hijoId)` lo quita cuando se carga o se recarga su iframe —lo hacen el cargador del padre (`cargarHijo`) y el supervisor del bus (§2.7)—, para que la siguiente espera aguarde el `HIJO_LISTO` nuevo en vez de resolver al instante; `crearPromiseHijoListo(hijoId)` devuelve la Promise, ya resuelta si el hijo está en la lista; y `hijoEstaListo(hijoId)` dice si está. Los sitios del padre que deciden si a un hijo se le manda algo leen esa misma lista, así que un hijo que se recarga deja de estar listo para el padre y para el bus a la vez: el padre no le manda nada mientras vuelve, y lo que le toca se lo devuelve al recibir su `HIJO_LISTO` nuevo (§2.7a). La espera **no tiene plazo**: dura lo que tarde el hijo en completar el apretón de manos, porque si no llega lo recupera el supervisor del bus (§2.7) y un plazo solo dejaría sin su hijo a quien espera mientras el supervisor aún lo recupera. Quien necesite acotarla la acota por fuera con `Promise.race` (`esperarHijosListos(timeout)`, de `js/mensajeria.js`).
+El padre nunca usa polling para esperar que un hijo esté listo. **Una sola lista** dice qué hijos han completado el apretón de manos desde su última carga: `estadoPadre.hijosInicializados`, en el estado del padre. La cambian y la consultan cuatro funciones de `js/state-manager.js`: `marcarHijoListo(hijoId)` apunta al hijo al recibir su `HIJO_LISTO` y resuelve la Promise de quien lo espera; `olvidarHijoListo(hijoId)` lo quita cuando se carga o se recarga su iframe —lo hacen el cargador del padre (`cargarHijo`) y el supervisor del bus (§2.7)—, para que la siguiente espera aguarde el `HIJO_LISTO` nuevo en vez de resolver al instante; `crearPromiseHijoListo(hijoId)` devuelve la Promise, ya resuelta si el hijo está en la lista; y `hijoEstaListo(hijoId)` dice si está. Los sitios del padre que deciden si a un hijo se le manda algo leen esa misma lista, así que un hijo que se recarga deja de estar listo para el padre y para el bus a la vez: el padre no le manda nada mientras vuelve, y lo que le toca se lo devuelve al recibir su `HIJO_LISTO` nuevo (§2.7a). La espera **no tiene plazo**: dura lo que tarde el hijo en completar el apretón de manos, porque si no llega lo recupera el supervisor del bus (§2.7) y un plazo solo dejaría sin su hijo a quien espera mientras el supervisor aún lo recupera. Quien necesite acotarla la acota por fuera con `Promise.race`: `esperarHijosListos(plazoMs)`, de `js/mensajeria.js`, que contesta si llegaron todos o venció el plazo, y quién falta.
 
 > **Invariante crítico — el cargador olvida al hijo antes de asignar `src`:** `cargarHijo` llama a `_olvidarHijoListo(id)` (lo quita de la lista de hijos listos con `olvidarHijoListo` y pone `estado.todosHijosListos` a `false`) **antes** de asignarle el `src`. Si lo hiciera después, existiría una ventana en la que el hijo recargado envía `HIJO_LISTO`, entra en `hijosInicializados` y lo borra el olvido: la espera de `cargarHijo` se quedaría pendiente de un segundo `HIJO_LISTO` que el hijo no vuelve a enviar y la activación de la aventura quedaría bloqueada. El orden es: olvidar → registrar en el bus → asignar `src` → esperar `HIJO_LISTO`.
 >
@@ -3714,6 +3714,7 @@ La comunicación entre `codigo-padre.html` y todos sus iframes usa la API nativa
 | `despacharLocal(mensaje)` | Entrega un mensaje a los handlers de **este mismo frame**, por la misma fila que los que llegan de fuera. Es la única forma correcta de que un frame se mande algo a sí mismo: `enviarMensaje` no puede, porque uno no está entre sus propios iframes registrados |
 | `iniciarHeartbeat(intervalo=5000)` | Enciende el reloj del supervisor, una vez por sesión (idempotente; el padre lo llama al cargar y no se apaga). Cada `intervalo` ms, `supervisarHijos()` recorre los iframes registrados con `supervisado: true`: al que `hijoEstaListo` da por listo le envía `SISTEMA.HEARTBEAT` y cuenta un latido sin respuesta; al que no, le deja su gracia de arranque (`LATIDOS_DE_GRACIA` × intervalo × 2^recargas, con un máximo de 4×). Si un listo suma `MAX_LATIDOS_SIN_RESPUESTA` (3) latidos seguidos sin una `HEARTBEAT_RESPONSE` sana (la que dice que le falta algo cuenta como no contestar), o a un no listo se le agota la gracia, `recuperarHijo()` lo dice por consola (`logger.error`) y `recargarIframe()` olvida su apretón de manos (`olvidarHijoListo`), avisa a `globalThis._vv_beforeHijoReload(hijoId)` para que el padre tome un snapshot del estado y recarga el iframe por self-assign (`elemento.src = elemento.src`). El estado del reloj (`activo`, `intervalo`) vive en el state-manager |
 | `procesarHeartbeatResponse(mensaje)` | Pone a 0 los `latidosSinRespuesta` del iframe que responde y, si ya completó el apretón de manos (`hijoEstaListo`), también sus `recargas` seguidas |
+| `esperarHijosListos(plazoMs)` | Espera, como mucho `plazoMs`, a que los iframes supervisados de este frame hayan completado el apretón de manos (`crearPromiseHijoListo` de cada uno) y contesta `{ listos: true, faltan: [] }` o, si vence el plazo, `{ listos: false, faltan: [{ id, cargandoDesdeMs, recargas }] }`: quién falta, desde cuándo carga y cuántas recargas seguidas lleva. Los marcos sin supervisar no se esperan. La llama el padre al entrar en AVENTURA (§2.5) |
 
 **Los hijos** envían siempre con `globalThis.parent.postMessage(mensaje, location.origin)`.
 **El padre** envía con `iframe.contentWindow.postMessage(mensaje, location.origin)` para destinos concretos — siempre con `destino: 'hijoX'` explícito (ver §10.17).
@@ -4917,7 +4918,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-a1a04d5c897d'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-f84a89e807f8'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8226,6 +8227,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `232-los-saltos-se-juzgan-por-su-velocidad.spec.js` | 5 | Los saltos del recorrido de un tramo se juzgan por su velocidad («Distancia recorrida»), con el padre y sus hijos en AVENTURA y las lecturas por el mapa con su hora: con el móvil en el bolsillo, el salto del inicio al final a paso humano cuenta (VS-1); el mismo salto en dos segundos es un fallo del GPS y no cuenta (VS-2, control); en bici, a 25 km/h con una lectura cada 30 s, cuenta (VS-3); en coche, a 50 km/h con una lectura cada 5 s, no (VS-4); y andando con el GPS temblando, una lectura por segundo a 25 m a un lado y a otro de la calle con ±30 m de precisión, cuenta: el salto se mide con el error de las dos lecturas (VS-5). |
 | `233-el-nombre-en-pantalla-lo-compone-un-solo-sitio.spec.js` | 16 | El nombre en pantalla lo compone un solo sitio, `js/nombres-en-pantalla.js` (§10.1, «Nombres en pantalla»): una parada, «📌N: nombre», con el nombre de la tabla, que no es el de los datos (CO-1); un tramo, «📌N: inicio → 🎯: fin», y con el banner « 🧭» al final (CO-2); el inicio lleva el 0 y un tramo sin flecha tiene el mismo inicio y fin (CO-3); un idioma sin tabla (la del francés, quitada en la página) enseña el español y lo dice una vez, y un punto que no existe da `null` y lo dice (CO-4); una referencia del mapa da su nombre tal cual, y una sin nombre, vacío y sin aviso (CO-5); cada idioma de la app tiene su tabla, con todos los puntos del español (CO-6). Con el padre y sus hijos en AVENTURA: el banner de hijo3 enseña el rótulo con su 🧭 al activarse una parada y un tramo (BN-1), y vuelve con él cuando el supervisor recarga hijo3 (BN-2); la ventana de la imagen de una parada lleva su rótulo de encabezado del texto y su nombre de `alt` de la foto (IM-1). Con nombres centinela puestos en la tabla: el cartel de paso a un tramo nombra lo terminado y el tramo con ellos (CA-1), y el de paso entre dos paradas también (CA-2); dos paradas seguidas con el mismo nombre en la tabla y distinto en sus filas, dos de la Lonja, dicen «la siguiente, en el mismo lugar» (CA-3); el «Ha llegado» del inicio (CA-4) y las dos pantallas del rescate (CA-5) llevan el de la tabla; el padre manda al mapa completo cada referencia con el suyo, y el resto como está (CA-6); y cada botón de hijo5, el de su punto (CA-7). |
 | `234-la-lista-de-hijos-listos-es-una-sola.spec.js` | 3 | Una sola lista dice qué hijos han completado el apretón de manos desde su última carga, la del estado del padre (§5, «Espera de HIJO_LISTO»), contra la aplicación real: cuando el supervisor del bus recarga a hijo4 (su documento pasa a `about:blank`), en ese instante no está listo ni para el padre ni para el bus, y con su `HIJO_LISTO` nuevo vuelve a estarlo para los dos, en su documento (LU-1); `olvidarHijoListo` y `marcarHijoListo` del state-manager cambian la lista del padre, y `hijoEstaListo` la lee (LU-2); el state-manager no guarda una copia del estado del padre: ni `getEstadoPadre` ni `setEstadoPadre`, y `getEstado()` sin `estadoPadre` (LU-3) |
+| `235-al-entrar-en-aventura-la-espera-a-los-hijos-no-se-cuelga.spec.js` | 4 | La espera a los hijos al entrar en AVENTURA (`esperarHijosListos`, §2.5): con todos listos contesta enseguida `{ listos: true, faltan: [] }` (EA-1); con un marco supervisado sin el apretón de manos dura su plazo y contesta que falta él, con desde cuándo carga y cuántas recargas seguidas lleva (EA-2); un marco registrado sin supervisar no cuenta (EA-3); y contra la aplicación real, con el service worker bloqueado, hijo2 recargado por el supervisor con su página retrasada: la entrada sigue a los 10 s, la consola dice que falta hijo2, y hijo2, al conectarse después, recibe el modo AVENTURA (EA-4) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8764,7 +8766,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 224 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 225 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9282,7 +9284,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-a1a04d5c897d';
+const CACHE_VERSION = 'v-f84a89e807f8';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12694,14 +12696,14 @@ Puntos de uso representativos:
 
 **Archivo:** `js/state-manager.js` (función `crearPromiseHijoListo`)
 
-`crearPromiseHijoListo` no arma ningún temporizador: la Promise se resuelve cuando `marcarHijoListo` recibe el `HIJO_LISTO` del hijo, tarde lo que tarde. Un dispositivo lento o una conexión de baja calidad pueden tardar más de 15 s en cargar los iframes hijo, y un plazo propio dejaría sin su hijo a quien espera mientras el supervisor del bus (§2.7) aún lo está recuperando. Quien necesita acotar la espera la acota por fuera con `Promise.race`: `esperarHijosListos(timeout)` (`js/mensajeria.js`) y `_gpsEsperarHijosListos()` (5 s).
+`crearPromiseHijoListo` no arma ningún temporizador: la Promise se resuelve cuando `marcarHijoListo` recibe el `HIJO_LISTO` del hijo, tarde lo que tarde. Un dispositivo lento o una conexión de baja calidad pueden tardar más de 15 s en cargar los iframes hijo, y un plazo propio dejaría sin su hijo a quien espera mientras el supervisor del bus (§2.7) aún lo está recuperando. Quien necesita acotar la espera la acota por fuera con `Promise.race`: `esperarHijosListos(plazoMs)` (`js/mensajeria.js`; 10 s al entrar en AVENTURA, solo a los hijos supervisados, y contesta `{ listos, faltan }`) y `_gpsEsperarHijosListos()` (5 s).
 
 ### 30.4 Ciclo de vida del Service Worker — CACHE_VERSION
 
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-a1a04d5c897d';
+const CACHE_VERSION = 'v-f84a89e807f8';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
