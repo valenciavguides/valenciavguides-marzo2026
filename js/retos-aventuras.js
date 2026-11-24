@@ -606,7 +606,7 @@ export const RETOS_AVENTURAS = {
                 reto: 1,
                 id: "R1-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
                 opciones: ["4", "5", "6", "7"],
                 correctas: ["7"],
                 multiple: false
@@ -615,7 +615,7 @@ export const RETOS_AVENTURAS = {
                 reto: 2,
                 id: "R2-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
+                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
                 opciones: ["Oui", "Non"],
                 correctas: ["?"],
                 multiple: false
@@ -624,7 +624,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
+                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
                 opciones: ["Torres de Quart", "Torres de Serranos", "Torre del Miguelete", "Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -633,7 +633,7 @@ export const RETOS_AVENTURAS = {
                 reto: 4,
                 id: "R4-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
+                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
                 opciones: ["Violet", "Vert", "Bleu"],
                 correctas: ["Bleu"],
                 multiple: false
@@ -642,14 +642,14 @@ export const RETOS_AVENTURAS = {
                 reto: 5,
                 id: "R5-Av1-fr",
                 tipo: "texto",
-                pregunta: "Pourriez-vous me dire le nom de la rue ?",
+                pregunta: "Pourriez-vous me dire le nom de la rue ?",
                 correctas: ["Calle Muro de Santa Ana"]
             },
             {
                 reto: 6,
                 id: "R6-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Que tient saint Laurent dans sa main ?",
+                pregunta: "Que tient saint Laurent dans sa main ?",
                 opciones: ["Une colombe", "Une cuillère", "Un gril"],
                 correctas: ["Un gril"],
                 multiple: false
@@ -658,7 +658,7 @@ export const RETOS_AVENTURAS = {
                 reto: 7,
                 id: "R7-Av1-fr",
                 tipo: "opcion",
-                pregunta: "De quelle main Neptune tient-il la corne d'abondance ?",
+                pregunta: "De quelle main Neptune tient-il la corne d'abondance ?",
                 opciones: ["Gauche", "Droite"],
                 correctas: ["Droite"],
                 multiple: false
@@ -667,7 +667,7 @@ export const RETOS_AVENTURAS = {
                 reto: 8,
                 id: "R8-Av1-fr",
                 tipo: "texto",
-                pregunta: "Combien de figures entourent la fontaine ?",
+                pregunta: "Combien de figures entourent la fontaine ?",
                 correctas: ["8"]
             },
             {
@@ -680,7 +680,7 @@ export const RETOS_AVENTURAS = {
                 reto: 10,
                 id: "R10-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Quelle figure sculptée peut-on voir dans le cadre du tableau ?",
+                pregunta: "Quelle figure sculptée peut-on voir dans le cadre du tableau ?",
                 opciones: ["Un dragon", "Une chauve-souris", "Une couronne"],
                 correctas: ["Une couronne"],
                 multiple: false
@@ -689,7 +689,7 @@ export const RETOS_AVENTURAS = {
                 reto: 11,
                 id: "R11-Av1-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Que peut-on voir à l'intérieur ?",
+                pregunta: "Que peut-on voir à l'intérieur ?",
                 opciones: ["Un autel", "Un drapeau", "Une épée"],
                 correctas: ["Un autel", "Un drapeau"],
                 multiple: true
@@ -698,21 +698,21 @@ export const RETOS_AVENTURAS = {
                 reto: 12,
                 id: "R12-Av1-fr",
                 tipo: "texto",
-                pregunta: "Sur celui-ci se trouve une plaque commémorative. En quelle année a-t-elle été placée ?",
+                pregunta: "Sur celui-ci se trouve une plaque commémorative. En quelle année a-t-elle été placée ?",
                 correctas: ["1952"]
             },
             {
                 reto: 13,
                 id: "R13-Av1-fr",
                 tipo: "texto",
-                pregunta: "En quelle année ce bâtiment a-t-il été construit ? Indice : regardez en haut de la façade.",
+                pregunta: "En quelle année ce bâtiment a-t-il été construit ? Indice : regardez en haut de la façade.",
                 correctas: ["1906"]
             },
             {
                 reto: 14,
                 id: "R14-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Que peut-on voir à l'intérieur ?",
+                pregunta: "Que peut-on voir à l'intérieur ?",
                 opciones: ["Une arène", "Des bains romains", "Une station de métro"],
                 correctas: ["Des bains romains"],
                 multiple: false
@@ -727,7 +727,7 @@ export const RETOS_AVENTURAS = {
                 reto: 16,
                 id: "R16-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Pourriez-vous déterminer sa géométrie ?",
+                pregunta: "Pourriez-vous déterminer sa géométrie ?",
                 opciones: ["Hexagonal", "Octogonal", "Quadrangulaire"],
                 correctas: ["Hexagonal"],
                 multiple: false
@@ -736,14 +736,14 @@ export const RETOS_AVENTURAS = {
                 reto: 17,
                 id: "R17-Av1-fr",
                 tipo: "texto",
-                pregunta: "Combien d'arcs composent la porte ?",
+                pregunta: "Combien d'arcs composent la porte ?",
                 correctas: ["6"]
             },
             {
                 reto: 18,
                 id: "R18-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Vous souvenez-vous de l'animal qui couronne le blason municipal ?",
+                pregunta: "Vous souvenez-vous de l'animal qui couronne le blason municipal ?",
                 opciones: ["Un dragon", "Une chauve-souris", "Un cheval"],
                 correctas: ["Une chauve-souris"],
                 multiple: false
@@ -752,7 +752,7 @@ export const RETOS_AVENTURAS = {
                 reto: 19,
                 id: "R19-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Prêtez attention à la façade de la première tour ! Quel agrume originaire de Valence décore la façade ?",
+                pregunta: "Prêtez attention à la façade de la première tour ! Quel agrume originaire de Valence décore la façade ?",
                 opciones: ["Citrons", "Pamplemousses", "Oranges"],
                 correctas: ["Oranges"],
                 multiple: false
@@ -767,14 +767,14 @@ export const RETOS_AVENTURAS = {
                 reto: 21,
                 id: "R21-Av1-fr",
                 tipo: "texto",
-                pregunta: "Pourriez-vous me dire quelle entreprise occupe ce bâtiment ?",
+                pregunta: "Pourriez-vous me dire quelle entreprise occupe ce bâtiment ?",
                 correctas: ["?"]
             },
             {
                 reto: 22,
                 id: "R22-Av1-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Au-dessus de l'entrée principale, dans un arc en plein cintre, des figures allégoriques représentent les cinq continents. Que tient la figure centrale ?",
+                pregunta: "Au-dessus de l'entrée principale, dans un arc en plein cintre, des figures allégoriques représentent les cinq continents. Que tient la figure centrale ?",
                 opciones: ["Une torche", "Une épée", "Une couronne"],
                 correctas: ["Une torche", "Une épée"],
                 multiple: true
@@ -783,7 +783,7 @@ export const RETOS_AVENTURAS = {
                 reto: 23,
                 id: "R23-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Que tient la figure dans sa main ?",
+                pregunta: "Que tient la figure dans sa main ?",
                 opciones: ["Une balance", "Un livre", "Une plume"],
                 correctas: ["Une balance"],
                 multiple: false
@@ -792,14 +792,14 @@ export const RETOS_AVENTURAS = {
                 reto: 24,
                 id: "R24-Av1-fr",
                 tipo: "texto",
-                pregunta: "Combien d'étages a le bâtiment ?",
+                pregunta: "Combien d'étages a le bâtiment ?",
                 correctas: ["10"]
             },
             {
                 reto: 25,
                 id: "R25-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Cherchez le vitrail aux couleurs de la Senyera valencienne sur la façade du bâtiment. Pourriez-vous déterminer quelle forme il a ?",
+                pregunta: "Cherchez le vitrail aux couleurs de la Senyera valencienne sur la façade du bâtiment. Pourriez-vous déterminer quelle forme il a ?",
                 opciones: ["Carré", "Rond", "Triangulaire"],
                 correctas: ["Rond"],
                 multiple: false
@@ -808,7 +808,7 @@ export const RETOS_AVENTURAS = {
                 reto: 26,
                 id: "R26-Av1-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Que tient la Vierge dans sa main ?",
+                pregunta: "Que tient la Vierge dans sa main ?",
                 opciones: ["Un chapelet", "Un enfant", "Une couronne"],
                 correctas: ["Un chapelet", "Un enfant"],
                 multiple: true
@@ -817,7 +817,7 @@ export const RETOS_AVENTURAS = {
                 reto: 27,
                 id: "R27-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Que donne l'ange à l'enfant ?",
+                pregunta: "Que donne l'ange à l'enfant ?",
                 opciones: ["Une colombe", "Un orbe", "De la nourriture"],
                 correctas: ["Un orbe"],
                 multiple: false
@@ -851,15 +851,15 @@ export const RETOS_AVENTURAS = {
                 id: "R31-Av1-fr",
                 tipo: "opcion-multiple",
                 pregunta: "À droite, un ange montre son pénis et…",
-                opciones: ["Il s'apprête à le placer dans un vase qu'il tient de l'autre main. Étrange et inhabituel, n'est-ce pas ?"],
-                correctas: ["Il s'apprête à le placer dans un vase qu'il tient de l'autre main. Étrange et inhabituel, n'est-ce pas ?"],
+                opciones: ["Il s'apprête à le placer dans un vase qu'il tient de l'autre main. Étrange et inhabituel, n'est-ce pas ?"],
+                correctas: ["Il s'apprête à le placer dans un vase qu'il tient de l'autre main. Étrange et inhabituel, n'est-ce pas ?"],
                 multiple: true
             },
             {
                 reto: 32,
                 id: "R32-Av1-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Au centre, l'homme barbu et le lion :",
+                pregunta: "Au centre, l'homme barbu et le lion :",
                 opciones: ["Scène originale et contradictoire où le doux est précisément le lion et non le vieil homme barbu."],
                 correctas: ["Scène originale et contradictoire où le doux est précisément le lion et non le vieil homme barbu."],
                 multiple: true
@@ -868,16 +868,16 @@ export const RETOS_AVENTURAS = {
                 reto: 33,
                 id: "R33-Av1-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Voici un défi supplémentaire ! Cherchez le fornicateur de la Bourse de la soie !",
-                opciones: ["Dans une de ses fenêtres, vous trouverez un homme sculpté ; sa tête n'est pas visible mais ses parties génitales le sont, très clairement."],
-                correctas: ["Dans une de ses fenêtres, vous trouverez un homme sculpté ; sa tête n'est pas visible mais ses parties génitales le sont, très clairement."],
+                pregunta: "Voici un défi supplémentaire ! Cherchez le fornicateur de la Bourse de la soie !",
+                opciones: ["Dans une de ses fenêtres, vous trouverez un homme sculpté ; sa tête n'est pas visible mais ses parties génitales le sont, très clairement."],
+                correctas: ["Dans une de ses fenêtres, vous trouverez un homme sculpté ; sa tête n'est pas visible mais ses parties génitales le sont, très clairement."],
                 multiple: true
             },
             {
                 reto: 34,
                 id: "R34-Av1-fr",
                 tipo: "opcion",
-                pregunta: "Que tient la figure dans ses mains ?",
+                pregunta: "Que tient la figure dans ses mains ?",
                 opciones: ["Un bouclier", "Une coquille", "Une cruche", "Une épée"],
                 correctas: ["Une coquille"],
                 multiple: false
@@ -3986,7 +3986,7 @@ export const RETOS_AVENTURAS = {
                 reto: 1,
                 id: "R1-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
                 opciones: ["4", "5", "6", "7"],
                 correctas: ["7"],
                 multiple: false
@@ -3995,7 +3995,7 @@ export const RETOS_AVENTURAS = {
                 reto: 2,
                 id: "R2-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
+                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
                 opciones: ["Oui", "Non"],
                 correctas: ["?"],
                 multiple: false
@@ -4004,7 +4004,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
+                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
                 opciones: ["Torres de Quart", "Torres de Serranos", "Torre del Miguelete", "Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -4013,7 +4013,7 @@ export const RETOS_AVENTURAS = {
                 reto: 4,
                 id: "R4-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
+                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
                 opciones: ["Violet", "Vert", "Bleu"],
                 correctas: ["Bleu"],
                 multiple: false
@@ -4022,7 +4022,7 @@ export const RETOS_AVENTURAS = {
                 reto: 5,
                 id: "R5-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Laquelle des deux tours pensez-vous être la plus récente, celle de la place ou celle que vous avez devant vous maintenant ?",
+                pregunta: "Laquelle des deux tours pensez-vous être la plus récente, celle de la place ou celle que vous avez devant vous maintenant ?",
                 opciones: ["La plus proche", "La plus éloignée"],
                 correctas: ["La plus éloignée"],
                 multiple: false
@@ -4037,7 +4037,7 @@ export const RETOS_AVENTURAS = {
                 reto: 7,
                 id: "R7-Av2-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Que peut-on voir sur ce panneau en céramique ? Sont-ce des crânes ? Est-ce une croix ? Y a-t-il aussi une colombe ?",
+                pregunta: "Que peut-on voir sur ce panneau en céramique ? Sont-ce des crânes ? Est-ce une croix ? Y a-t-il aussi une colombe ?",
                 opciones: ["Crânes", "Colombes", "Croix"],
                 correctas: ["Crânes", "Croix"],
                 multiple: true
@@ -4046,7 +4046,7 @@ export const RETOS_AVENTURAS = {
                 reto: 8,
                 id: "R8-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Combien de cloches cette tour abrite-t-elle ?",
+                pregunta: "Combien de cloches cette tour abrite-t-elle ?",
                 opciones: ["3", "4", "5"],
                 correctas: ["5"],
                 multiple: false
@@ -4055,7 +4055,7 @@ export const RETOS_AVENTURAS = {
                 reto: 9,
                 id: "R9-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Pourquoi ces heurtoirs ont-ils été placés si haut ?",
+                pregunta: "Pourquoi ces heurtoirs ont-ils été placés si haut ?",
                 opciones: ["Pour les personnes grandes", "Pour frapper en étant à cheval", "Pour ne pas être dérangé pendant la sieste"],
                 correctas: ["Pour frapper en étant à cheval"],
                 multiple: false
@@ -4064,7 +4064,7 @@ export const RETOS_AVENTURAS = {
                 reto: 10,
                 id: "R10-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Que tient la figure dans ses mains ?",
+                pregunta: "Que tient la figure dans ses mains ?",
                 opciones: ["Un bouclier", "Une coquille", "Une cruche", "Une épée"],
                 correctas: ["Une coquille"],
                 multiple: false
@@ -4073,7 +4073,7 @@ export const RETOS_AVENTURAS = {
                 reto: 11,
                 id: "R11-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Quelle direction prend le chemin établi ?",
+                pregunta: "Quelle direction prend le chemin établi ?",
                 opciones: ["Nord", "Sud", "Est", "Ouest"],
                 correctas: ["Nord"],
                 multiple: false
@@ -4082,7 +4082,7 @@ export const RETOS_AVENTURAS = {
                 reto: 12,
                 id: "R12-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Combien de portes possédait l’ancienne muraille arabe de Balansiya ?",
+                pregunta: "Combien de portes possédait l’ancienne muraille arabe de Balansiya ?",
                 opciones: ["5", "6", "7"],
                 correctas: ["7"],
                 multiple: false
@@ -4097,7 +4097,7 @@ export const RETOS_AVENTURAS = {
                 reto: 14,
                 id: "R14-Av2-fr",
                 tipo: "opcion",
-                pregunta: "De quelle main Neptune tient-il la corne d'abondance ?",
+                pregunta: "De quelle main Neptune tient-il la corne d'abondance ?",
                 opciones: ["Gauche", "Droite"],
                 correctas: ["Droite"],
                 multiple: false
@@ -4106,14 +4106,14 @@ export const RETOS_AVENTURAS = {
                 reto: 15,
                 id: "R15-Av2-fr",
                 tipo: "texto",
-                pregunta: "Combien de figures entourent la fontaine ?",
+                pregunta: "Combien de figures entourent la fontaine ?",
                 correctas: ["8"]
             },
             {
                 reto: 16,
                 id: "R16-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Sauriez-vous déterminer la géométrie de la tour-lanterne de la cathédrale de Valence ?",
+                pregunta: "Sauriez-vous déterminer la géométrie de la tour-lanterne de la cathédrale de Valence ?",
                 opciones: ["Hexagonale", "Octogonale", "Quadrangulaire"],
                 correctas: ["Octogonale"],
                 multiple: false
@@ -4122,7 +4122,7 @@ export const RETOS_AVENTURAS = {
                 reto: 17,
                 id: "R17-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Sauriez-vous déterminer la géométrie de la tour du Miguelete de Valence ?",
+                pregunta: "Sauriez-vous déterminer la géométrie de la tour du Miguelete de Valence ?",
                 opciones: ["Hexagonal", "Octogonal", "Quadrangulaire"],
                 correctas: ["Octogonal"],
                 multiple: false
@@ -4131,14 +4131,14 @@ export const RETOS_AVENTURAS = {
                 reto: 18,
                 id: "R18-Av2-fr",
                 tipo: "texto",
-                pregunta: "Combien de fenêtres pouvez-vous voir ?",
+                pregunta: "Combien de fenêtres pouvez-vous voir ?",
                 correctas: ["?"]
             },
             {
                 reto: 19,
                 id: "R19-Av2-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Que peut-on voir à plus de 35 mètres de hauteur au sommet de la façade baroque ?",
+                pregunta: "Que peut-on voir à plus de 35 mètres de hauteur au sommet de la façade baroque ?",
                 opciones: ["Une sphère", "Une chauve-souris", "Une croix", "Un cheval"],
                 correctas: ["Une sphère", "Une croix"],
                 multiple: true
@@ -4147,7 +4147,7 @@ export const RETOS_AVENTURAS = {
                 reto: 20,
                 id: "R20-Av2-fr",
                 tipo: "opcion",
-                pregunta: "Que trouve-t-on tout en haut de la tour baroque de Santa Catalina ?",
+                pregunta: "Que trouve-t-on tout en haut de la tour baroque de Santa Catalina ?",
                 opciones: ["Une croix", "Le soleil", "Une colombe"],
                 correctas: ["Une croix"],
                 multiple: false
@@ -4156,14 +4156,14 @@ export const RETOS_AVENTURAS = {
                 reto: 21,
                 id: "R21-Av2-fr",
                 tipo: "texto",
-                pregunta: "De quelle couleur sont les tuiles du dôme de la tour baroque de Santa Catalina ?",
+                pregunta: "De quelle couleur sont les tuiles du dôme de la tour baroque de Santa Catalina ?",
                 correctas: ["marrones"]
             },
             {
                 reto: 22,
                 id: "R22-Av2-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Trois arcs aveugles. Deux d’entre eux sont lisses, le troisième a été laissé sans enduit. Que peut-on voir dans cet arc sans enduit ?",
+                pregunta: "Trois arcs aveugles. Deux d’entre eux sont lisses, le troisième a été laissé sans enduit. Que peut-on voir dans cet arc sans enduit ?",
                 opciones: ["Un visage", "Un torse", "Une gargouille"],
                 correctas: ["Un visage", "Un torse"],
                 multiple: true
@@ -4172,7 +4172,7 @@ export const RETOS_AVENTURAS = {
                 reto: 23,
                 id: "R23-Av2-fr",
                 tipo: "texto",
-                pregunta: "Quelle est la largeur de l’entrée du bâtiment étroit ?",
+                pregunta: "Quelle est la largeur de l’entrée du bâtiment étroit ?",
                 correctas: ["1,35 metros"]
             },
             {
@@ -6610,7 +6610,7 @@ export const RETOS_AVENTURAS = {
                 reto: 1,
                 id: "R1-Av3-fr",
                 tipo: "opcion",
-                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
                 opciones: ["4", "5", "6", "7"],
                 correctas: ["7"],
                 multiple: false
@@ -6619,7 +6619,7 @@ export const RETOS_AVENTURAS = {
                 reto: 2,
                 id: "R2-Av3-fr",
                 tipo: "opcion",
-                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
+                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
                 opciones: ["Oui", "Non"],
                 correctas: ["?"],
                 multiple: false
@@ -6628,7 +6628,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-Av3-fr",
                 tipo: "opcion",
-                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
+                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
                 opciones: ["Torres de Quart", "Torres de Serranos", "Torre del Miguelete", "Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -6637,7 +6637,7 @@ export const RETOS_AVENTURAS = {
                 reto: 4,
                 id: "R4-Av3-fr",
                 tipo: "opcion",
-                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
+                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
                 opciones: ["Violet", "Vert", "Bleu"],
                 correctas: ["Bleu"],
                 multiple: false
@@ -6646,7 +6646,7 @@ export const RETOS_AVENTURAS = {
                 reto: 5,
                 id: "R5-Av3-fr",
                 tipo: "texto",
-                pregunta: "Pourriez-vous me dire le nom de cet ancien fleuve ?",
+                pregunta: "Pourriez-vous me dire le nom de cet ancien fleuve ?",
                 correctas: ["Turia"],
                 multiple: false
             },
@@ -6660,7 +6660,7 @@ export const RETOS_AVENTURAS = {
                 reto: 7,
                 id: "R7-Av3-fr",
                 tipo: "opcion",
-                pregunta: "Pourriez-vous me dire comment s'appellent ces fêtes populaires de Valence ?",
+                pregunta: "Pourriez-vous me dire comment s'appellent ces fêtes populaires de Valence ?",
                 opciones: ["Las Fallas", "La Tomatina", "Las Hogueras de San Juan"],
                 correctas: ["Las Fallas"],
                 multiple: false
@@ -6669,7 +6669,7 @@ export const RETOS_AVENTURAS = {
                 reto: 8,
                 id: "R8-Av3-fr",
                 tipo: "opcion",
-                pregunta: "La nature a sculpté le blason de Valence. Que peut-on voir en haut ?",
+                pregunta: "La nature a sculpté le blason de Valence. Que peut-on voir en haut ?",
                 opciones: ["Un bouclier", "Une chauve-souris", "Un dragon"],
                 correctas: ["Une chauve-souris"],
                 multiple: false
@@ -6678,7 +6678,7 @@ export const RETOS_AVENTURAS = {
                 reto: 9,
                 id: "R9-Av3-fr",
                 tipo: "texto",
-                pregunta: "Pourriez-vous deviner combien de marches il comporte ?",
+                pregunta: "Pourriez-vous deviner combien de marches il comporte ?",
                 correctas: ["16"],
                 multiple: false
             },
@@ -6686,7 +6686,7 @@ export const RETOS_AVENTURAS = {
                 reto: 10,
                 id: "R10-Av3-fr",
                 tipo: "opcion",
-                pregunta: "Quel type d'arbres pouvez-vous toucher en ce moment ?",
+                pregunta: "Quel type d'arbres pouvez-vous toucher en ce moment ?",
                 opciones: ["Oliviers", "Orangers", "Palmiers"],
                 correctas: ["Palmiers"],
                 multiple: false
@@ -6695,7 +6695,7 @@ export const RETOS_AVENTURAS = {
                 reto: 11,
                 id: "R11-Av3-fr",
                 tipo: "texto",
-                pregunta: "Pourriez-vous me dire le prix pour accéder à cette attraction ?",
+                pregunta: "Pourriez-vous me dire le prix pour accéder à cette attraction ?",
                 correctas: ["gratis"],
                 multiple: false
             },
@@ -6709,7 +6709,7 @@ export const RETOS_AVENTURAS = {
                 reto: 13,
                 id: "R13-Av3-fr",
                 tipo: "opcion",
-                pregunta: "De combien de monuments se compose la Cité des Arts et des Sciences ?",
+                pregunta: "De combien de monuments se compose la Cité des Arts et des Sciences ?",
                 opciones: ["5", "6", "7"],
                 correctas: ["6"],
                 multiple: false
@@ -6718,7 +6718,7 @@ export const RETOS_AVENTURAS = {
                 reto: 14,
                 id: "R14-Av3-fr",
                 tipo: "opcion",
-                pregunta: "De quoi est faite l'Orxata ?",
+                pregunta: "De quoi est faite l'Orxata ?",
                 opciones: ["Chufa", "Orge", "Riz"],
                 correctas: ["Chufa"],
                 multiple: false
@@ -6727,7 +6727,7 @@ export const RETOS_AVENTURAS = {
                 reto: 15,
                 id: "R15-Av3-fr",
                 tipo: "opcion",
-                pregunta: "Qu'est-ce qui entoure la base du pont ?",
+                pregunta: "Qu'est-ce qui entoure la base du pont ?",
                 opciones: ["Eau", "Herbe", "Canards"],
                 correctas: ["Eau"],
                 multiple: false
@@ -6736,7 +6736,7 @@ export const RETOS_AVENTURAS = {
                 reto: 16,
                 id: "R16-Av3-fr",
                 tipo: "opcion",
-                pregunta: "Vous souvenez-vous de l'animal qui couronne le blason de Valence ?",
+                pregunta: "Vous souvenez-vous de l'animal qui couronne le blason de Valence ?",
                 opciones: ["Chauve-souris", "Dragon", "Lion"],
                 correctas: ["Chauve-souris"],
                 multiple: false
@@ -6745,7 +6745,7 @@ export const RETOS_AVENTURAS = {
                 reto: 17,
                 id: "R17-Av3-fr",
                 tipo: "texto",
-                pregunta: "Sur cette façade il y a une horloge. Quelle heure indique-t-elle ?",
+                pregunta: "Sur cette façade il y a une horloge. Quelle heure indique-t-elle ?",
                 correctas: ["?"],
                 multiple: false
             },
@@ -6753,7 +6753,7 @@ export const RETOS_AVENTURAS = {
                 reto: 18,
                 id: "R18-Av3-fr",
                 tipo: "opcion",
-                pregunta: "Que tient la figure dans sa main ?",
+                pregunta: "Que tient la figure dans sa main ?",
                 opciones: ["Harpe", "Bouclier", "Cruche", "Épée"],
                 correctas: ["Bouclier"],
                 multiple: false
@@ -6762,7 +6762,7 @@ export const RETOS_AVENTURAS = {
                 reto: 19,
                 id: "R19-Av3-fr",
                 tipo: "texto",
-                pregunta: "Combien d'arcs composent la porte ?",
+                pregunta: "Combien d'arcs composent la porte ?",
                 correctas: ["8"],
                 multiple: false
             },
@@ -6770,7 +6770,7 @@ export const RETOS_AVENTURAS = {
                 reto: 20,
                 id: "R20-Av3-fr",
                 tipo: "opcion",
-                pregunta: "Quelle figure sculptée peut-on voir dans le cadre du tableau ?",
+                pregunta: "Quelle figure sculptée peut-on voir dans le cadre du tableau ?",
                 opciones: ["Chauve-souris", "Dragon", "Couronne"],
                 correctas: ["Couronne"],
                 multiple: false
@@ -6779,7 +6779,7 @@ export const RETOS_AVENTURAS = {
                 reto: 21,
                 id: "R21-Av3-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Que peut-on voir à l'intérieur ?",
+                pregunta: "Que peut-on voir à l'intérieur ?",
                 opciones: ["Autel", "Drapeau", "Épée"],
                 correctas: ["Autel", "Drapeau"],
                 multiple: true
@@ -6788,7 +6788,7 @@ export const RETOS_AVENTURAS = {
                 reto: 22,
                 id: "R22-Av3-fr",
                 tipo: "texto",
-                pregunta: "Au-dessus de cette porte se trouve une plaque commémorative. En quelle année cette plaque a-t-elle été exposée ?",
+                pregunta: "Au-dessus de cette porte se trouve une plaque commémorative. En quelle année cette plaque a-t-elle été exposée ?",
                 correctas: ["1952"],
                 multiple: false
             },
@@ -6796,7 +6796,7 @@ export const RETOS_AVENTURAS = {
                 reto: 23,
                 id: "R23-Av3-fr",
                 tipo: "texto",
-                pregunta: "En quelle année ce bâtiment a-t-il été construit ? Indice : regardez en haut de la façade.",
+                pregunta: "En quelle année ce bâtiment a-t-il été construit ? Indice : regardez en haut de la façade.",
                 correctas: ["1906"],
                 multiple: false
             },
@@ -6804,7 +6804,7 @@ export const RETOS_AVENTURAS = {
                 reto: 24,
                 id: "R24-Av3-fr",
                 tipo: "opcion",
-                pregunta: "À proximité, un portail temporel s'est ouvert ! Que peut-on voir à travers ?",
+                pregunta: "À proximité, un portail temporel s'est ouvert ! Que peut-on voir à travers ?",
                 opciones: ["Arènes", "Thermes Romains", "Station de Métro"],
                 correctas: ["Thermes Romains"],
                 multiple: false
@@ -6819,7 +6819,7 @@ export const RETOS_AVENTURAS = {
                 reto: 26,
                 id: "R26-Av3-fr",
                 tipo: "opcion",
-                pregunta: "De quelle main Neptune tient-il la corne d'abondance ?",
+                pregunta: "De quelle main Neptune tient-il la corne d'abondance ?",
                 opciones: ["Gauche", "Droite"],
                 correctas: ["Droite"],
                 multiple: false
@@ -6828,7 +6828,7 @@ export const RETOS_AVENTURAS = {
                 reto: 27,
                 id: "R27-Av3-fr",
                 tipo: "texto",
-                pregunta: "Combien de figures entourent la fontaine ?",
+                pregunta: "Combien de figures entourent la fontaine ?",
                 correctas: ["8"],
                 multiple: false
             },
@@ -9376,7 +9376,7 @@ export const RETOS_AVENTURAS = {
                 reto: 1,
                 id: "R1-Av4-fr",
                 tipo: "opcion",
-                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
                 opciones: ["4", "5", "6", "7"],
                 correctas: ["7"],
                 multiple: false
@@ -9385,7 +9385,7 @@ export const RETOS_AVENTURAS = {
                 reto: 2,
                 id: "R2-Av4-fr",
                 tipo: "opcion",
-                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
+                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
                 opciones: ["Oui", "Non"],
                 correctas: ["?"],
                 multiple: false
@@ -9394,7 +9394,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-Av4-fr",
                 tipo: "opcion",
-                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
+                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
                 opciones: ["Torres de Quart", "Torres de Serranos", "Torre del Miguelete", "Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -9418,7 +9418,7 @@ export const RETOS_AVENTURAS = {
                 reto: 6,
                 id: "R6-Av4-fr",
                 tipo: "opcion",
-                pregunta: "Que porte la Vierge dans ses bras ?",
+                pregunta: "Que porte la Vierge dans ses bras ?",
                 opciones: ["Un Cœur", "Une Colombe", "L'Enfant Jésus"],
                 correctas: ["L'Enfant Jésus"],
                 multiple: false
@@ -9427,7 +9427,7 @@ export const RETOS_AVENTURAS = {
                 reto: 7,
                 id: "R7-Av4-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Que porte sainte Thérèse dans ses mains ?",
+                pregunta: "Que porte sainte Thérèse dans ses mains ?",
                 opciones: ["Une plume", "Une épée", "Un livre", "Une cruche"],
                 correctas: ["Une plume", "Un livre"],
                 multiple: true
@@ -9436,7 +9436,7 @@ export const RETOS_AVENTURAS = {
                 reto: 8,
                 id: "R8-Av4-fr",
                 tipo: "texto",
-                pregunta: "Combien coûte l'entrée de ce musée ?",
+                pregunta: "Combien coûte l'entrée de ce musée ?",
                 correctas: ["Gratuit"],
                 multiple: false
             },
@@ -9444,7 +9444,7 @@ export const RETOS_AVENTURAS = {
                 reto: 9,
                 id: "R9-Av4-fr",
                 tipo: "opcion",
-                pregunta: "Combien de chats peut-on voir représentés sur le panneau ?",
+                pregunta: "Combien de chats peut-on voir représentés sur le panneau ?",
                 opciones: ["3", "4", "5"],
                 correctas: ["4"],
                 multiple: false
@@ -9453,7 +9453,7 @@ export const RETOS_AVENTURAS = {
                 reto: 10,
                 id: "R10-Av4-fr",
                 tipo: "texto",
-                pregunta: "Quelle hauteur indique ce panneau ?",
+                pregunta: "Quelle hauteur indique ce panneau ?",
                 correctas: ["1,90 mètre"],
                 multiple: false
             },
@@ -9461,7 +9461,7 @@ export const RETOS_AVENTURAS = {
                 reto: 11,
                 id: "R11-Av4-fr",
                 tipo: "texto",
-                pregunta: "Quelle année indique le panneau supérieur ?",
+                pregunta: "Quelle année indique le panneau supérieur ?",
                 correctas: ["2100"],
                 multiple: false
             },
@@ -9475,7 +9475,7 @@ export const RETOS_AVENTURAS = {
                 reto: 13,
                 id: "R13-Av4-fr",
                 tipo: "opcion",
-                pregunta: "Pourriez-vous me dire le nom de cet ancien fleuve ?",
+                pregunta: "Pourriez-vous me dire le nom de cet ancien fleuve ?",
                 opciones: ["Turia", "Júcar", "Segura", "Ebro"],
                 correctas: ["Turia"],
                 multiple: false
@@ -9496,7 +9496,7 @@ export const RETOS_AVENTURAS = {
                 reto: 16,
                 id: "R16-Av4-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Quels usages peuvent avoir ces blocs de pierre ?",
+                pregunta: "Quels usages peuvent avoir ces blocs de pierre ?",
                 opciones: ["Arrêter l'eau", "Stopper les roues des charrettes", "Recueillir les saletés du fleuve"],
                 correctas: ["Stopper les roues des charrettes", "Recueillir les saletés du fleuve"],
                 multiple: true
@@ -9505,7 +9505,7 @@ export const RETOS_AVENTURAS = {
                 reto: 17,
                 id: "R17-Av4-fr",
                 tipo: "opcion",
-                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
+                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
                 opciones: ["Violet", "Vert", "Bleu"],
                 correctas: ["Bleu"],
                 multiple: false
@@ -9520,7 +9520,7 @@ export const RETOS_AVENTURAS = {
                 reto: 19,
                 id: "R19-Av4-fr",
                 tipo: "opcion",
-                pregunta: "À quoi ce musée est-il consacré ?",
+                pregunta: "À quoi ce musée est-il consacré ?",
                 opciones: ["Architecture", "Histoire", "Sciences naturelles"],
                 correctas: ["Sciences naturelles"],
                 multiple: false
@@ -9529,7 +9529,7 @@ export const RETOS_AVENTURAS = {
                 reto: 20,
                 id: "R20-Av4-fr",
                 tipo: "opcion",
-                pregunta: "Quelle figure décore la fontaine ?",
+                pregunta: "Quelle figure décore la fontaine ?",
                 opciones: ["Un canard", "Une cigogne", "Un poisson"],
                 correctas: ["Une cigogne"],
                 multiple: false
@@ -11618,7 +11618,7 @@ export const RETOS_AVENTURAS = {
                 reto: 1,
                 id: "R1-Av5-fr",
                 tipo: "opcion",
-                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
                 opciones: ["4", "5", "6", "7"],
                 correctas: ["7"],
                 multiple: false
@@ -11627,7 +11627,7 @@ export const RETOS_AVENTURAS = {
                 reto: 2,
                 id: "R2-Av5-fr",
                 tipo: "opcion",
-                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
+                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
                 opciones: ["Oui", "Non"],
                 correctas: ["?"],
                 multiple: false
@@ -11636,7 +11636,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-Av5-fr",
                 tipo: "opcion",
-                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
+                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
                 opciones: ["Torres de Quart", "Torres de Serranos", "Torre del Miguelete", "Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -11645,7 +11645,7 @@ export const RETOS_AVENTURAS = {
                 reto: 4,
                 id: "R4-Av5-fr",
                 tipo: "opcion",
-                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
+                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
                 opciones: ["Violet", "Vert", "Bleu"],
                 correctas: ["Bleu"],
                 multiple: false
@@ -11654,7 +11654,7 @@ export const RETOS_AVENTURAS = {
                 reto: 5,
                 id: "R5-Av5-fr",
                 tipo: "texto",
-                pregunta: "Pourriez-vous me dire le nom de cet ancien fleuve ?",
+                pregunta: "Pourriez-vous me dire le nom de cet ancien fleuve ?",
                 correctas: ["Turia"],
                 multiple: false
             },
@@ -11669,7 +11669,7 @@ export const RETOS_AVENTURAS = {
                 reto: 7,
                 id: "R7-Av5-fr",
                 tipo: "opcion",
-                pregunta: "Pourriez-vous me dire comment s'appellent ces fêtes populaires de Valence ?",
+                pregunta: "Pourriez-vous me dire comment s'appellent ces fêtes populaires de Valence ?",
                 opciones: ["Las Fallas", "La Tomatina", "Las Hogueras de San Juan"],
                 correctas: ["Las Fallas"],
                 multiple: false
@@ -11678,7 +11678,7 @@ export const RETOS_AVENTURAS = {
                 reto: 8,
                 id: "R8-Av5-fr",
                 tipo: "texto",
-                pregunta: "Que peut-on voir dans le vide de l'arc central ?",
+                pregunta: "Que peut-on voir dans le vide de l'arc central ?",
                 correctas: ["Une croix"],
                 multiple: false
             },
@@ -11686,7 +11686,7 @@ export const RETOS_AVENTURAS = {
                 reto: 9,
                 id: "R9-Av5-fr",
                 tipo: "opcion",
-                pregunta: "Que peut-on voir sur la locomotive ?",
+                pregunta: "Que peut-on voir sur la locomotive ?",
                 opciones: ["Un dragon", "Une étoile", "Une date"],
                 correctas: ["Une étoile"],
                 multiple: false
@@ -11695,7 +11695,7 @@ export const RETOS_AVENTURAS = {
                 reto: 10,
                 id: "R10-Av5-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Quels éléments peut-on voir dans cette scène ?",
+                pregunta: "Quels éléments peut-on voir dans cette scène ?",
                 opciones: ["Un Fallero et une Fallera", "Des oranges", "Du raisin"],
                 correctas: ["Un Fallero et une Fallera", "Des oranges", "Du raisin"],
                 multiple: true
@@ -11704,7 +11704,7 @@ export const RETOS_AVENTURAS = {
                 reto: 11,
                 id: "R11-Av5-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Qu'est-ce que cela pourrait être ?",
+                pregunta: "Qu'est-ce que cela pourrait être ?",
                 opciones: ["Une miche de pain", "Des crabes", "Des pommes"],
                 correctas: ["Une miche de pain", "Des crabes"],
                 multiple: true
@@ -11713,7 +11713,7 @@ export const RETOS_AVENTURAS = {
                 reto: 12,
                 id: "R12-Av5-fr",
                 tipo: "texto",
-                pregunta: "Combien d'animaux pouvez-vous compter ? Notez qu'il y a parmi eux des vaches, des cochons…",
+                pregunta: "Combien d'animaux pouvez-vous compter ? Notez qu'il y a parmi eux des vaches, des cochons…",
                 correctas: ["?"],
                 multiple: false
             },
@@ -11721,7 +11721,7 @@ export const RETOS_AVENTURAS = {
                 reto: 13,
                 id: "R13-Av5-fr",
                 tipo: "opcion",
-                pregunta: "Quel animal surmonte le blason de Valence ?",
+                pregunta: "Quel animal surmonte le blason de Valence ?",
                 opciones: ["Un dragon", "Une chauve-souris", "Un cheval"],
                 correctas: ["Une chauve-souris"],
                 multiple: false
@@ -11730,7 +11730,7 @@ export const RETOS_AVENTURAS = {
                 reto: 14,
                 id: "R14-Av5-fr",
                 tipo: "texto",
-                pregunta: "Combien d'étages possède ce monument ?",
+                pregunta: "Combien d'étages possède ce monument ?",
                 correctas: ["4"],
                 multiple: false
             },
@@ -11738,7 +11738,7 @@ export const RETOS_AVENTURAS = {
                 reto: 15,
                 id: "R15-Av5-fr",
                 tipo: "opcion",
-                pregunta: "Prêtez attention à la façade de la première tour ! Quel agrume originaire de Valence décore la façade ?",
+                pregunta: "Prêtez attention à la façade de la première tour ! Quel agrume originaire de Valence décore la façade ?",
                 opciones: ["Citrons", "Pamplemousses", "Oranges"],
                 correctas: ["Oranges"],
                 multiple: false
@@ -11747,15 +11747,15 @@ export const RETOS_AVENTURAS = {
                 reto: 16,
                 id: "R16-Av5-fr",
                 tipo: "texto",
-                pregunta: "Pouvez-vous trouver votre langue ?",
-                correctas: ["Oui ? Non ?"],
+                pregunta: "Pouvez-vous trouver votre langue ?",
+                correctas: ["Oui ? Non ?"],
                 multiple: false
             },
             {
                 reto: 17,
                 id: "R17-Av5-fr",
                 tipo: "opcion",
-                pregunta: "Quelle forme a la fontaine ?",
+                pregunta: "Quelle forme a la fontaine ?",
                 opciones: ["Coquillage", "Poisson", "Personne"],
                 correctas: ["Personne"],
                 multiple: false
@@ -11764,7 +11764,7 @@ export const RETOS_AVENTURAS = {
                 reto: 18,
                 id: "R18-Av5-fr",
                 tipo: "texto",
-                pregunta: "En quelle année les travaux ont-ils commencé ? Regardez la façade !",
+                pregunta: "En quelle année les travaux ont-ils commencé ? Regardez la façade !",
                 correctas: ["1400"],
                 multiple: false
             },
@@ -11772,7 +11772,7 @@ export const RETOS_AVENTURAS = {
                 reto: 19,
                 id: "R19-Av5-fr",
                 tipo: "texto",
-                pregunta: "Pourriez-vous me dire l'année de sa dernière réhabilitation ? Vous l'avez sûrement déjà vue !",
+                pregunta: "Pourriez-vous me dire l'année de sa dernière réhabilitation ? Vous l'avez sûrement déjà vue !",
                 correctas: ["2012"],
                 multiple: false
             },
@@ -11780,7 +11780,7 @@ export const RETOS_AVENTURAS = {
                 reto: 20,
                 id: "R20-Av5-fr",
                 tipo: "texto",
-                pregunta: "En quelle année ces travaux ont-ils été réalisés ? Besoin d'un indice ? Regardez la façade du bâtiment.",
+                pregunta: "En quelle année ces travaux ont-ils été réalisés ? Besoin d'un indice ? Regardez la façade du bâtiment.",
                 correctas: ["1756"],
                 multiple: false
             },
@@ -11795,7 +11795,7 @@ export const RETOS_AVENTURAS = {
                 reto: 22,
                 id: "R22-Av5-fr",
                 tipo: "opcion",
-                pregunta: "Cherchez le vitrail aux couleurs de la Senyera valencienne sur la façade du bâtiment. Pourriez-vous déterminer quelle forme il a ?",
+                pregunta: "Cherchez le vitrail aux couleurs de la Senyera valencienne sur la façade du bâtiment. Pourriez-vous déterminer quelle forme il a ?",
                 opciones: ["Carré", "Rond", "Triangulaire"],
                 correctas: ["Rond"],
                 multiple: false
@@ -11829,7 +11829,7 @@ export const RETOS_AVENTURAS = {
                 reto: 26,
                 id: "R26-Av5-fr",
                 tipo: "texto",
-                pregunta: "Combien de perforations de projectiles pouvez-vous comptabiliser ?",
+                pregunta: "Combien de perforations de projectiles pouvez-vous comptabiliser ?",
                 correctas: ["?"],
                 multiple: false
             },
@@ -11844,7 +11844,7 @@ export const RETOS_AVENTURAS = {
                 reto: 28,
                 id: "R28-Av5-fr",
                 tipo: "opcion",
-                pregunta: "Qu'est-ce qui surmonte le blason ?",
+                pregunta: "Qu'est-ce qui surmonte le blason ?",
                 opciones: ["Une couronne", "Une chauve-souris", "Un dragon"],
                 correctas: ["Une couronne"],
                 multiple: false
@@ -14394,7 +14394,7 @@ export const RETOS_AVENTURAS = {
                 reto: 1,
                 id: "R1-AvFallas-fr",
                 tipo: "opcion",
-                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
                 opciones: ["4", "5", "6", "7"],
                 correctas: ["7"],
                 multiple: false
@@ -14403,7 +14403,7 @@ export const RETOS_AVENTURAS = {
                 reto: 2,
                 id: "R2-AvFallas-fr",
                 tipo: "opcion",
-                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
+                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
                 opciones: ["Oui", "Non"],
                 correctas: ["?"],
                 multiple: false
@@ -14412,7 +14412,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-AvFallas-fr",
                 tipo: "opcion",
-                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
+                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
                 opciones: ["Torres de Quart", "Torres de Serranos", "Torre del Miguelete", "Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -14421,7 +14421,7 @@ export const RETOS_AVENTURAS = {
                 reto: 4,
                 id: "R4-AvFallas-fr",
                 tipo: "opcion",
-                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
+                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
                 opciones: ["Violet", "Vert", "Bleu"],
                 correctas: ["Bleu"],
                 multiple: false
@@ -14430,7 +14430,7 @@ export const RETOS_AVENTURAS = {
                 reto: 5,
                 id: "R5-AvFallas-fr",
                 tipo: "texto",
-                pregunta: "Pourriez-vous me dire le nom de la rue ?",
+                pregunta: "Pourriez-vous me dire le nom de la rue ?",
                 correctas: ["Calle Muro de Santa Ana"],
                 multiple: false
             },
@@ -14438,7 +14438,7 @@ export const RETOS_AVENTURAS = {
                 reto: 6,
                 id: "R6-AvFallas-fr",
                 tipo: "opcion",
-                pregunta: "Que tient saint Laurent dans sa main ?",
+                pregunta: "Que tient saint Laurent dans sa main ?",
                 opciones: ["Une colombe", "Une cuillère", "Un gril"],
                 correctas: ["Un gril"],
                 multiple: false
@@ -14447,7 +14447,7 @@ export const RETOS_AVENTURAS = {
                 reto: 7,
                 id: "R7-AvFallas-fr",
                 tipo: "opcion",
-                pregunta: "De quelle main Neptune tient-il la corne d'abondance ?",
+                pregunta: "De quelle main Neptune tient-il la corne d'abondance ?",
                 opciones: ["Gauche", "Droite"],
                 correctas: ["Droite"],
                 multiple: false
@@ -14462,7 +14462,7 @@ export const RETOS_AVENTURAS = {
                 reto: 9,
                 id: "R9-AvFallas-fr",
                 tipo: "opcion",
-                pregunta: "Sauriez-vous déterminer la géométrie de la tour-lanterne de la cathédrale de Valence ?",
+                pregunta: "Sauriez-vous déterminer la géométrie de la tour-lanterne de la cathédrale de Valence ?",
                 opciones: ["Hexagonale", "Octogonale", "Quadrangulaire"],
                 correctas: ["Octogonale"],
                 multiple: false
@@ -14471,7 +14471,7 @@ export const RETOS_AVENTURAS = {
                 reto: 10,
                 id: "R10-AvFallas-fr",
                 tipo: "texto",
-                pregunta: "Combien de fenêtres pouvez-vous voir ?",
+                pregunta: "Combien de fenêtres pouvez-vous voir ?",
                 correctas: ["?"],
                 multiple: false
             },
@@ -14485,7 +14485,7 @@ export const RETOS_AVENTURAS = {
                 reto: 12,
                 id: "R12-AvFallas-fr",
                 tipo: "opcion",
-                pregunta: "Vous souvenez-vous de l'animal qui couronne le blason de Valence ?",
+                pregunta: "Vous souvenez-vous de l'animal qui couronne le blason de Valence ?",
                 opciones: ["Chauve-souris", "Dragon", "Lion"],
                 correctas: ["Chauve-souris"],
                 multiple: false
@@ -14494,7 +14494,7 @@ export const RETOS_AVENTURAS = {
                 reto: 13,
                 id: "R13-AvFallas-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Au-dessus de l'entrée principale, dans un arc en plein cintre, des figures allégoriques représentent les cinq continents. Que tient la figure centrale ?",
+                pregunta: "Au-dessus de l'entrée principale, dans un arc en plein cintre, des figures allégoriques représentent les cinq continents. Que tient la figure centrale ?",
                 opciones: ["Une torche", "Une épée", "Une couronne"],
                 correctas: ["Une torche", "Une épée"],
                 multiple: true
@@ -14503,7 +14503,7 @@ export const RETOS_AVENTURAS = {
                 reto: 14,
                 id: "R14-AvFallas-fr",
                 tipo: "opcion",
-                pregunta: "Que tient la figure dans sa main ?",
+                pregunta: "Que tient la figure dans sa main ?",
                 opciones: ["Une balance", "Un livre", "Une plume"],
                 correctas: ["Une balance"],
                 multiple: false
@@ -14512,7 +14512,7 @@ export const RETOS_AVENTURAS = {
                 reto: 15,
                 id: "R15-AvFallas-fr",
                 tipo: "opcion",
-                pregunta: "Cherchez le vitrail aux couleurs de la Senyera valencienne sur la façade du bâtiment. Pourriez-vous déterminer quelle forme il a ?",
+                pregunta: "Cherchez le vitrail aux couleurs de la Senyera valencienne sur la façade du bâtiment. Pourriez-vous déterminer quelle forme il a ?",
                 opciones: ["Carré", "Rond", "Triangulaire"],
                 correctas: ["Rond"],
                 multiple: false
@@ -14521,7 +14521,7 @@ export const RETOS_AVENTURAS = {
                 reto: 16,
                 id: "R16-AvFallas-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Que tient la Vierge dans sa main ?",
+                pregunta: "Que tient la Vierge dans sa main ?",
                 opciones: ["Un chapelet", "Un enfant", "Une couronne"],
                 correctas: ["Un chapelet", "Un enfant"],
                 multiple: true
@@ -14530,7 +14530,7 @@ export const RETOS_AVENTURAS = {
                 reto: 17,
                 id: "R17-AvFallas-fr",
                 tipo: "opcion",
-                pregunta: "Que donne l'ange à l'enfant ?",
+                pregunta: "Que donne l'ange à l'enfant ?",
                 opciones: ["Une colombe", "Un orbe", "De la nourriture"],
                 correctas: ["Un orbe"],
                 multiple: false
@@ -14545,7 +14545,7 @@ export const RETOS_AVENTURAS = {
                 reto: 19,
                 id: "R19-AvFallas-fr",
                 tipo: "opcion",
-                pregunta: "Que tient l'enfant dans ses mains ?",
+                pregunta: "Que tient l'enfant dans ses mains ?",
                 opciones: ["Une colombe", "Un coquillage", "De la nourriture"],
                 correctas: ["Un coquillage"],
                 multiple: false
@@ -17619,7 +17619,7 @@ export const RETOS_AVENTURAS = {
                 reto: 1,
                 id: "R1-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+                pregunta: "Combien d'aventures peut-on faire avec Valencia be Guides ?",
                 opciones: ["4", "5", "6", "7"],
                 correctas: ["7"],
                 multiple: false
@@ -17628,7 +17628,7 @@ export const RETOS_AVENTURAS = {
                 reto: 2,
                 id: "R2-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
+                pregunta: "Est-ce le bon moment pour commencer votre aventure ?",
                 opciones: ["Oui", "Non"],
                 correctas: ["?"],
                 multiple: false
@@ -17637,7 +17637,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
+                pregunta: "Voici votre premier défi, facile. Pourriez-vous me dire comment s'appellent ces tours ?",
                 opciones: ["Torres de Quart", "Torres de Serranos", "Torre del Miguelete", "Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -17652,7 +17652,7 @@ export const RETOS_AVENTURAS = {
                 reto: 5,
                 id: "R5-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Pourriez-vous me dire comment s'appellent ces fêtes populaires de Valence ?",
+                pregunta: "Pourriez-vous me dire comment s'appellent ces fêtes populaires de Valence ?",
                 opciones: ["Las Fallas", "La Tomatina", "Las Hogueras de San Juan"],
                 correctas: ["Las Fallas"],
                 multiple: false
@@ -17661,7 +17661,7 @@ export const RETOS_AVENTURAS = {
                 reto: 6,
                 id: "R6-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "La nature a sculpté le blason de Valence. Que peut-on voir en haut ?",
+                pregunta: "La nature a sculpté le blason de Valence. Que peut-on voir en haut ?",
                 opciones: ["Un bouclier", "Une chauve-souris", "Un dragon"],
                 correctas: ["Une chauve-souris"],
                 multiple: false
@@ -17670,7 +17670,7 @@ export const RETOS_AVENTURAS = {
                 reto: 7,
                 id: "R7-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Pourriez-vous deviner combien de marches il comporte ?",
+                pregunta: "Pourriez-vous deviner combien de marches il comporte ?",
                 correctas: ["16"],
                 multiple: false
             },
@@ -17678,7 +17678,7 @@ export const RETOS_AVENTURAS = {
                 reto: 8,
                 id: "R8-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Quel type d'arbres pouvez-vous toucher en ce moment ?",
+                pregunta: "Quel type d'arbres pouvez-vous toucher en ce moment ?",
                 opciones: ["Oliviers", "Orangers", "Palmiers"],
                 correctas: ["Palmiers"],
                 multiple: false
@@ -17687,7 +17687,7 @@ export const RETOS_AVENTURAS = {
                 reto: 9,
                 id: "R9-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Pourriez-vous me dire le prix pour accéder à cette attraction ?",
+                pregunta: "Pourriez-vous me dire le prix pour accéder à cette attraction ?",
                 correctas: ["gratis"],
                 multiple: false
             },
@@ -17701,7 +17701,7 @@ export const RETOS_AVENTURAS = {
                 reto: 11,
                 id: "R11-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "De combien de monuments se compose la Cité des Arts et des Sciences ?",
+                pregunta: "De combien de monuments se compose la Cité des Arts et des Sciences ?",
                 opciones: ["5", "6", "7"],
                 correctas: ["6"],
                 multiple: false
@@ -17710,7 +17710,7 @@ export const RETOS_AVENTURAS = {
                 reto: 12,
                 id: "R12-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "De quoi est faite l'Orxata ?",
+                pregunta: "De quoi est faite l'Orxata ?",
                 opciones: ["Chufa", "Orge", "Riz"],
                 correctas: ["Chufa"],
                 multiple: false
@@ -17719,7 +17719,7 @@ export const RETOS_AVENTURAS = {
                 reto: 13,
                 id: "R13-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Qu'est-ce qui entoure la base du pont ?",
+                pregunta: "Qu'est-ce qui entoure la base du pont ?",
                 opciones: ["Eau", "Herbe", "Canards"],
                 correctas: ["Eau"],
                 multiple: false
@@ -17728,7 +17728,7 @@ export const RETOS_AVENTURAS = {
                 reto: 14,
                 id: "R14-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Vous souvenez-vous de l'animal qui couronne le blason de Valence ?",
+                pregunta: "Vous souvenez-vous de l'animal qui couronne le blason de Valence ?",
                 opciones: ["Chauve-souris", "Dragon", "Lion"],
                 correctas: ["Chauve-souris"],
                 multiple: false
@@ -17737,7 +17737,7 @@ export const RETOS_AVENTURAS = {
                 reto: 15,
                 id: "R15-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Que peut-on voir sur la locomotive ?",
+                pregunta: "Que peut-on voir sur la locomotive ?",
                 opciones: ["Un dragon", "Une étoile", "Une date"],
                 correctas: ["Une étoile"],
                 multiple: false
@@ -17746,7 +17746,7 @@ export const RETOS_AVENTURAS = {
                 reto: 16,
                 id: "R16-Av34km-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Quels éléments peut-on voir dans cette scène ?",
+                pregunta: "Quels éléments peut-on voir dans cette scène ?",
                 opciones: ["Un Fallero et une Fallera", "Des oranges", "Du raisin"],
                 correctas: ["Un Fallero et une Fallera", "Des oranges", "Du raisin"],
                 multiple: true
@@ -17755,7 +17755,7 @@ export const RETOS_AVENTURAS = {
                 reto: 17,
                 id: "R17-Av34km-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Qu'est-ce que cela pourrait être ?",
+                pregunta: "Qu'est-ce que cela pourrait être ?",
                 opciones: ["Une miche de pain", "Des crabes", "Des pommes"],
                 correctas: ["Une miche de pain", "Des crabes"],
                 multiple: true
@@ -17764,7 +17764,7 @@ export const RETOS_AVENTURAS = {
                 reto: 18,
                 id: "R18-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Combien d'animaux pouvez-vous compter ? Notez qu'il y a parmi eux des vaches, des cochons…",
+                pregunta: "Combien d'animaux pouvez-vous compter ? Notez qu'il y a parmi eux des vaches, des cochons…",
                 correctas: ["?"],
                 multiple: false
             },
@@ -17778,7 +17778,7 @@ export const RETOS_AVENTURAS = {
                 reto: 20,
                 id: "R20-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Combien d'étages possède ce monument ?",
+                pregunta: "Combien d'étages possède ce monument ?",
                 correctas: ["4"],
                 multiple: false
             },
@@ -17786,7 +17786,7 @@ export const RETOS_AVENTURAS = {
                 reto: 21,
                 id: "R21-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Prêtez attention à la façade de la première tour ! Quel agrume originaire de Valence décore la façade ?",
+                pregunta: "Prêtez attention à la façade de la première tour ! Quel agrume originaire de Valence décore la façade ?",
                 opciones: ["Citrons", "Pamplemousses", "Oranges"],
                 correctas: ["Oranges"],
                 multiple: false
@@ -17795,15 +17795,15 @@ export const RETOS_AVENTURAS = {
                 reto: 22,
                 id: "R22-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Pouvez-vous trouver votre langue ?",
-                correctas: ["Oui ? Non ?"],
+                pregunta: "Pouvez-vous trouver votre langue ?",
+                correctas: ["Oui ? Non ?"],
                 multiple: false
             },
 {
                 reto: 23,
                 id: "R23-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Vous souvenez-vous de l'animal qui couronne le blason municipal ?",
+                pregunta: "Vous souvenez-vous de l'animal qui couronne le blason municipal ?",
                 opciones: ["Un dragon", "Une chauve-souris", "Un cheval"],
                 correctas: ["Une chauve-souris"],
                 multiple: false
@@ -17812,7 +17812,7 @@ export const RETOS_AVENTURAS = {
                 reto: 24,
                 id: "R24-Av34km-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Au-dessus de l'entrée principale, dans un arc en plein cintre, des figures allégoriques représentent les cinq continents. Que tient la figure centrale ?",
+                pregunta: "Au-dessus de l'entrée principale, dans un arc en plein cintre, des figures allégoriques représentent les cinq continents. Que tient la figure centrale ?",
                 opciones: ["Une torche", "Une épée", "Une couronne"],
                 correctas: ["Une torche", "Une épée"],
                 multiple: true
@@ -17821,7 +17821,7 @@ export const RETOS_AVENTURAS = {
                 reto: 25,
                 id: "R25-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Que tient la figure dans sa main ?",
+                pregunta: "Que tient la figure dans sa main ?",
                 opciones: ["Une balance", "Un livre", "Une plume"],
                 correctas: ["Une balance"],
                 multiple: false
@@ -17830,14 +17830,14 @@ export const RETOS_AVENTURAS = {
                 reto: 26,
                 id: "R26-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Combien d'étages a le bâtiment ?",
+                pregunta: "Combien d'étages a le bâtiment ?",
                 correctas: ["10"]
             },
 {
                 reto: 27,
                 id: "R27-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Cherchez le vitrail aux couleurs de la Senyera valencienne sur la façade du bâtiment. Pourriez-vous déterminer quelle forme il a ?",
+                pregunta: "Cherchez le vitrail aux couleurs de la Senyera valencienne sur la façade du bâtiment. Pourriez-vous déterminer quelle forme il a ?",
                 opciones: ["Carré", "Rond", "Triangulaire"],
                 correctas: ["Rond"],
                 multiple: false
@@ -17846,7 +17846,7 @@ export const RETOS_AVENTURAS = {
                 reto: 28,
                 id: "R28-Av34km-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Que tient la Vierge dans sa main ?",
+                pregunta: "Que tient la Vierge dans sa main ?",
                 opciones: ["Un chapelet", "Un enfant", "Une couronne"],
                 correctas: ["Un chapelet", "Un enfant"],
                 multiple: true
@@ -17855,7 +17855,7 @@ export const RETOS_AVENTURAS = {
                 reto: 29,
                 id: "R29-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Que donne l'ange à l'enfant ?",
+                pregunta: "Que donne l'ange à l'enfant ?",
                 opciones: ["Une colombe", "Un orbe", "De la nourriture"],
                 correctas: ["Un orbe"],
                 multiple: false
@@ -17889,15 +17889,15 @@ export const RETOS_AVENTURAS = {
                 id: "R33-Av34km-fr",
                 tipo: "opcion-multiple",
                 pregunta: "À droite, un ange montre son pénis et…",
-                opciones: ["Il s'apprête à le placer dans un vase qu'il tient de l'autre main. Étrange et inhabituel, n'est-ce pas ?"],
-                correctas: ["Il s'apprête à le placer dans un vase qu'il tient de l'autre main. Étrange et inhabituel, n'est-ce pas ?"],
+                opciones: ["Il s'apprête à le placer dans un vase qu'il tient de l'autre main. Étrange et inhabituel, n'est-ce pas ?"],
+                correctas: ["Il s'apprête à le placer dans un vase qu'il tient de l'autre main. Étrange et inhabituel, n'est-ce pas ?"],
                 multiple: true
             },
 {
                 reto: 34,
                 id: "R34-Av34km-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Au centre, l'homme barbu et le lion :",
+                pregunta: "Au centre, l'homme barbu et le lion :",
                 opciones: ["Scène originale et contradictoire où le doux est précisément le lion et non le vieil homme barbu."],
                 correctas: ["Scène originale et contradictoire où le doux est précisément le lion et non le vieil homme barbu."],
                 multiple: true
@@ -17906,9 +17906,9 @@ export const RETOS_AVENTURAS = {
                 reto: 35,
                 id: "R35-Av34km-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Voici un défi supplémentaire ! Cherchez le fornicateur de la Bourse de la soie !",
-                opciones: ["Dans une de ses fenêtres, vous trouverez un homme sculpté ; sa tête n'est pas visible mais ses parties génitales le sont, très clairement."],
-                correctas: ["Dans une de ses fenêtres, vous trouverez un homme sculpté ; sa tête n'est pas visible mais ses parties génitales le sont, très clairement."],
+                pregunta: "Voici un défi supplémentaire ! Cherchez le fornicateur de la Bourse de la soie !",
+                opciones: ["Dans une de ses fenêtres, vous trouverez un homme sculpté ; sa tête n'est pas visible mais ses parties génitales le sont, très clairement."],
+                correctas: ["Dans une de ses fenêtres, vous trouverez un homme sculpté ; sa tête n'est pas visible mais ses parties génitales le sont, très clairement."],
                 multiple: true
             },
 {
@@ -17921,14 +17921,14 @@ export const RETOS_AVENTURAS = {
                 reto: 37,
                 id: "R37-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Quelle est la largeur de l’entrée du bâtiment étroit ?",
+                pregunta: "Quelle est la largeur de l’entrée du bâtiment étroit ?",
                 correctas: ["1,35 metros"]
             },
 {
                 reto: 38,
                 id: "R38-Av34km-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Trois arcs aveugles. Deux d’entre eux sont lisses, le troisième a été laissé sans enduit. Que peut-on voir dans cet arc sans enduit ?",
+                pregunta: "Trois arcs aveugles. Deux d’entre eux sont lisses, le troisième a été laissé sans enduit. Que peut-on voir dans cet arc sans enduit ?",
                 opciones: ["Un visage", "Un torse", "Une gargouille"],
                 correctas: ["Un visage", "Un torse"],
                 multiple: true
@@ -17937,7 +17937,7 @@ export const RETOS_AVENTURAS = {
                 reto: 39,
                 id: "R39-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Que trouve-t-on tout en haut de la tour baroque de Santa Catalina ?",
+                pregunta: "Que trouve-t-on tout en haut de la tour baroque de Santa Catalina ?",
                 opciones: ["Une croix", "Le soleil", "Une colombe"],
                 correctas: ["Une croix"],
                 multiple: false
@@ -17946,14 +17946,14 @@ export const RETOS_AVENTURAS = {
                 reto: 40,
                 id: "R40-Av34km-fr",
                 tipo: "texto",
-                pregunta: "De quelle couleur sont les tuiles du dôme de la tour baroque de Santa Catalina ?",
+                pregunta: "De quelle couleur sont les tuiles du dôme de la tour baroque de Santa Catalina ?",
                 correctas: ["marrones"]
             },
 {
                 reto: 41,
                 id: "R41-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Sauriez-vous déterminer la géométrie de la tour du Miguelete de Valence ?",
+                pregunta: "Sauriez-vous déterminer la géométrie de la tour du Miguelete de Valence ?",
                 opciones: ["Hexagonal", "Octogonal", "Quadrangulaire"],
                 correctas: ["Octogonal"],
                 multiple: false
@@ -17962,14 +17962,14 @@ export const RETOS_AVENTURAS = {
                 reto: 42,
                 id: "R42-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Combien de fenêtres pouvez-vous voir ?",
+                pregunta: "Combien de fenêtres pouvez-vous voir ?",
                 correctas: ["?"]
             },
 {
                 reto: 43,
                 id: "R43-Av34km-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Que peut-on voir à plus de 35 mètres de hauteur au sommet de la façade baroque ?",
+                pregunta: "Que peut-on voir à plus de 35 mètres de hauteur au sommet de la façade baroque ?",
                 opciones: ["Une sphère", "Une chauve-souris", "Une croix", "Un cheval"],
                 correctas: ["Une sphère", "Une croix"],
                 multiple: true
@@ -17978,7 +17978,7 @@ export const RETOS_AVENTURAS = {
                 reto: 44,
                 id: "R44-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Combien d'arcs composent la porte ?",
+                pregunta: "Combien d'arcs composent la porte ?",
                 correctas: ["8"],
                 multiple: false
             },
@@ -17986,7 +17986,7 @@ export const RETOS_AVENTURAS = {
                 reto: 45,
                 id: "R45-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Quelle figure sculptée peut-on voir dans le cadre du tableau ?",
+                pregunta: "Quelle figure sculptée peut-on voir dans le cadre du tableau ?",
                 opciones: ["Un dragon", "Une chauve-souris", "Une couronne"],
                 correctas: ["Une couronne"],
                 multiple: false
@@ -17995,7 +17995,7 @@ export const RETOS_AVENTURAS = {
                 reto: 46,
                 id: "R46-Av34km-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Que peut-on voir à l'intérieur ?",
+                pregunta: "Que peut-on voir à l'intérieur ?",
                 opciones: ["Un autel", "Un drapeau", "Une épée"],
                 correctas: ["Un autel", "Un drapeau"],
                 multiple: true
@@ -18004,14 +18004,14 @@ export const RETOS_AVENTURAS = {
                 reto: 47,
                 id: "R47-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Sur celui-ci se trouve une plaque commémorative. En quelle année a-t-elle été placée ?",
+                pregunta: "Sur celui-ci se trouve une plaque commémorative. En quelle année a-t-elle été placée ?",
                 correctas: ["1952"]
             },
 {
                 reto: 48,
                 id: "R48-Av34km-fr",
                 tipo: "texto",
-                pregunta: "En quelle année ce bâtiment a-t-il été construit ? Indice : regardez en haut de la façade.",
+                pregunta: "En quelle année ce bâtiment a-t-il été construit ? Indice : regardez en haut de la façade.",
                 correctas: ["1906"]
             },
 {
@@ -18027,7 +18027,7 @@ export const RETOS_AVENTURAS = {
                 reto: 50,
                 id: "R50-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Que peut-on voir à l'intérieur ?",
+                pregunta: "Que peut-on voir à l'intérieur ?",
                 opciones: ["Une arène", "Des bains romains", "Une station de métro"],
                 correctas: ["Des bains romains"],
                 multiple: false
@@ -18042,7 +18042,7 @@ export const RETOS_AVENTURAS = {
                 reto: 52,
                 id: "R52-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Pourriez-vous déterminer sa géométrie ?",
+                pregunta: "Pourriez-vous déterminer sa géométrie ?",
                 opciones: ["Hexagonal", "Octogonal", "Quadrangulaire"],
                 correctas: ["Hexagonal"],
                 multiple: false
@@ -18051,7 +18051,7 @@ export const RETOS_AVENTURAS = {
                 reto: 53,
                 id: "R53-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "De quelle main Neptune tient-il la corne d'abondance ?",
+                pregunta: "De quelle main Neptune tient-il la corne d'abondance ?",
                 opciones: ["Gauche", "Droite"],
                 correctas: ["Droite"],
                 multiple: false
@@ -18060,7 +18060,7 @@ export const RETOS_AVENTURAS = {
                 reto: 54,
                 id: "R54-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Combien de figures entourent la fontaine ?",
+                pregunta: "Combien de figures entourent la fontaine ?",
                 correctas: ["8"]
             },
 {
@@ -18082,7 +18082,7 @@ export const RETOS_AVENTURAS = {
                 reto: 57,
                 id: "R57-Av34km-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Que peut-on voir sur ce panneau en céramique ? Sont-ce des crânes ? Est-ce une croix ? Y a-t-il aussi une colombe ?",
+                pregunta: "Que peut-on voir sur ce panneau en céramique ? Sont-ce des crânes ? Est-ce une croix ? Y a-t-il aussi une colombe ?",
                 opciones: ["Crânes", "Colombes", "Croix"],
                 correctas: ["Crânes", "Croix"],
                 multiple: true
@@ -18091,7 +18091,7 @@ export const RETOS_AVENTURAS = {
                 reto: 58,
                 id: "R58-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Combien de cloches cette tour abrite-t-elle ?",
+                pregunta: "Combien de cloches cette tour abrite-t-elle ?",
                 opciones: ["3", "4", "5"],
                 correctas: ["5"],
                 multiple: false
@@ -18100,7 +18100,7 @@ export const RETOS_AVENTURAS = {
                 reto: 59,
                 id: "R59-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Que tient la figure dans ses mains ?",
+                pregunta: "Que tient la figure dans ses mains ?",
                 opciones: ["Un bouclier", "Une coquille", "Une cruche", "Une épée"],
                 correctas: ["Une coquille"],
                 multiple: false
@@ -18109,7 +18109,7 @@ export const RETOS_AVENTURAS = {
                 reto: 60,
                 id: "R60-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Quelle direction prend le chemin établi ?",
+                pregunta: "Quelle direction prend le chemin établi ?",
                 opciones: ["Nord", "Sud", "Est", "Ouest"],
                 correctas: ["Nord"],
                 multiple: false
@@ -18118,7 +18118,7 @@ export const RETOS_AVENTURAS = {
                 reto: 61,
                 id: "R61-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Combien de portes possédait l’ancienne muraille arabe de Balansiya ?",
+                pregunta: "Combien de portes possédait l’ancienne muraille arabe de Balansiya ?",
                 opciones: ["5", "6", "7"],
                 correctas: ["7"],
                 multiple: false
@@ -18142,7 +18142,7 @@ export const RETOS_AVENTURAS = {
                 reto: 64,
                 id: "R64-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Que porte la Vierge dans ses bras ?",
+                pregunta: "Que porte la Vierge dans ses bras ?",
                 opciones: ["Un Cœur", "Une Colombe", "L'Enfant Jésus"],
                 correctas: ["L'Enfant Jésus"],
                 multiple: false
@@ -18151,7 +18151,7 @@ export const RETOS_AVENTURAS = {
                 reto: 65,
                 id: "R65-Av34km-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Que porte sainte Thérèse dans ses mains ?",
+                pregunta: "Que porte sainte Thérèse dans ses mains ?",
                 opciones: ["Une plume", "Une épée", "Un livre", "Une cruche"],
                 correctas: ["Une plume", "Un livre"],
                 multiple: true
@@ -18160,7 +18160,7 @@ export const RETOS_AVENTURAS = {
                 reto: 66,
                 id: "R66-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Combien coûte l'entrée de ce musée ?",
+                pregunta: "Combien coûte l'entrée de ce musée ?",
                 correctas: ["Gratuit"],
                 multiple: false
             },
@@ -18168,7 +18168,7 @@ export const RETOS_AVENTURAS = {
                 reto: 67,
                 id: "R67-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Combien de chats peut-on voir représentés sur le panneau ?",
+                pregunta: "Combien de chats peut-on voir représentés sur le panneau ?",
                 opciones: ["3", "4", "5"],
                 correctas: ["4"],
                 multiple: false
@@ -18177,7 +18177,7 @@ export const RETOS_AVENTURAS = {
                 reto: 68,
                 id: "R68-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Quelle hauteur indique ce panneau ?",
+                pregunta: "Quelle hauteur indique ce panneau ?",
                 correctas: ["1,90 mètre"],
                 multiple: false
             },
@@ -18185,7 +18185,7 @@ export const RETOS_AVENTURAS = {
                 reto: 69,
                 id: "R69-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Quelle année indique le panneau supérieur ?",
+                pregunta: "Quelle année indique le panneau supérieur ?",
                 correctas: ["2100"],
                 multiple: false
             },
@@ -18193,7 +18193,7 @@ export const RETOS_AVENTURAS = {
                 reto: 70,
                 id: "R70-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Qu'est-ce qui surmonte le blason ?",
+                pregunta: "Qu'est-ce qui surmonte le blason ?",
                 opciones: ["Une couronne", "Une chauve-souris", "Un dragon"],
                 correctas: ["Une couronne"],
                 multiple: false
@@ -18202,7 +18202,7 @@ export const RETOS_AVENTURAS = {
                 reto: 71,
                 id: "R71-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Combien de perforations de projectiles pouvez-vous comptabiliser ?",
+                pregunta: "Combien de perforations de projectiles pouvez-vous comptabiliser ?",
                 correctas: ["?"],
                 multiple: false
             },
@@ -18216,7 +18216,7 @@ export const RETOS_AVENTURAS = {
                 reto: 73,
                 id: "R73-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Quelle forme a la fontaine ?",
+                pregunta: "Quelle forme a la fontaine ?",
                 opciones: ["Coquillage", "Poisson", "Personne"],
                 correctas: ["Personne"],
                 multiple: false
@@ -18225,7 +18225,7 @@ export const RETOS_AVENTURAS = {
                 reto: 74,
                 id: "R74-Av34km-fr",
                 tipo: "texto",
-                pregunta: "En quelle année les travaux ont-ils commencé ? Regardez la façade !",
+                pregunta: "En quelle année les travaux ont-ils commencé ? Regardez la façade !",
                 correctas: ["1400"],
                 multiple: false
             },
@@ -18233,7 +18233,7 @@ export const RETOS_AVENTURAS = {
                 reto: 75,
                 id: "R75-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Pourriez-vous me dire l'année de sa dernière réhabilitation ? Vous l'avez sûrement déjà vue !",
+                pregunta: "Pourriez-vous me dire l'année de sa dernière réhabilitation ? Vous l'avez sûrement déjà vue !",
                 correctas: ["2012"],
                 multiple: false
             },
@@ -18241,7 +18241,7 @@ export const RETOS_AVENTURAS = {
                 reto: 76,
                 id: "R76-Av34km-fr",
                 tipo: "texto",
-                pregunta: "En quelle année ces travaux ont-ils été réalisés ? Besoin d'un indice ? Regardez la façade du bâtiment.",
+                pregunta: "En quelle année ces travaux ont-ils été réalisés ? Besoin d'un indice ? Regardez la façade du bâtiment.",
                 correctas: ["1756"],
                 multiple: false
             },
@@ -18261,7 +18261,7 @@ export const RETOS_AVENTURAS = {
                 reto: 79,
                 id: "R79-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Pourriez-vous me dire le nom de cet ancien fleuve ?",
+                pregunta: "Pourriez-vous me dire le nom de cet ancien fleuve ?",
                 opciones: ["Turia", "Júcar", "Segura", "Ebro"],
                 correctas: ["Turia"],
                 multiple: false
@@ -18282,7 +18282,7 @@ export const RETOS_AVENTURAS = {
                 reto: 82,
                 id: "R82-Av34km-fr",
                 tipo: "opcion-multiple",
-                pregunta: "Quels usages peuvent avoir ces blocs de pierre ?",
+                pregunta: "Quels usages peuvent avoir ces blocs de pierre ?",
                 opciones: ["Arrêter l'eau", "Stopper les roues des charrettes", "Recueillir les saletés du fleuve"],
                 correctas: ["Stopper les roues des charrettes", "Recueillir les saletés du fleuve"],
                 multiple: true
@@ -18291,7 +18291,7 @@ export const RETOS_AVENTURAS = {
                 reto: 83,
                 id: "R83-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
+                pregunta: "Au sommet des tours flotte le drapeau de Valence : ses couleurs sont le rouge, le jaune et… ?",
                 opciones: ["Violet", "Vert", "Bleu"],
                 correctas: ["Bleu"],
                 multiple: false
@@ -18306,7 +18306,7 @@ export const RETOS_AVENTURAS = {
                 reto: 85,
                 id: "R85-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "À quoi ce musée est-il consacré ?",
+                pregunta: "À quoi ce musée est-il consacré ?",
                 opciones: ["Architecture", "Histoire", "Sciences naturelles"],
                 correctas: ["Sciences naturelles"],
                 multiple: false
@@ -18315,7 +18315,7 @@ export const RETOS_AVENTURAS = {
                 reto: 86,
                 id: "R86-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Quelle figure décore la fontaine ?",
+                pregunta: "Quelle figure décore la fontaine ?",
                 opciones: ["Un canard", "Une cigogne", "Un poisson"],
                 correctas: ["Une cigogne"],
                 multiple: false
@@ -18324,7 +18324,7 @@ export const RETOS_AVENTURAS = {
                 reto: 87,
                 id: "R87-Av34km-fr",
                 tipo: "texto",
-                pregunta: "Sur cette façade il y a une horloge. Quelle heure indique-t-elle ?",
+                pregunta: "Sur cette façade il y a une horloge. Quelle heure indique-t-elle ?",
                 correctas: ["?"],
                 multiple: false
             },
@@ -18332,7 +18332,7 @@ export const RETOS_AVENTURAS = {
                 reto: 88,
                 id: "R88-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Que tient la figure dans sa main ?",
+                pregunta: "Que tient la figure dans sa main ?",
                 opciones: ["Harpe", "Bouclier", "Cruche", "Épée"],
                 correctas: ["Bouclier"],
                 multiple: false
@@ -18341,7 +18341,7 @@ export const RETOS_AVENTURAS = {
                 reto: 89,
                 id: "R89-Av34km-fr",
                 tipo: "opcion",
-                pregunta: "Que tient saint Laurent dans sa main ?",
+                pregunta: "Que tient saint Laurent dans sa main ?",
                 opciones: ["Une colombe", "Une cuillère", "Un gril"],
                 correctas: ["Un gril"],
                 multiple: false

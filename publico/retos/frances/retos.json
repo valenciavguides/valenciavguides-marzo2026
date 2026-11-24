@@ -4,7 +4,7 @@
       "reto": 1,
       "id": "R1-Av1-fr",
       "tipo": "opcion",
-      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
       "opciones": [
         "4",
         "5",
@@ -20,7 +20,7 @@
       "reto": 2,
       "id": "R2-Av1-fr",
       "tipo": "opcion",
-      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
+      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
       "opciones": [
         "Oui",
         "Non"
@@ -36,7 +36,7 @@
       "reto": 1,
       "id": "R1-Av2-fr",
       "tipo": "opcion",
-      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
       "opciones": [
         "4",
         "5",
@@ -52,7 +52,7 @@
       "reto": 2,
       "id": "R2-Av2-fr",
       "tipo": "opcion",
-      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
+      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
       "opciones": [
         "Oui",
         "Non"
@@ -68,7 +68,7 @@
       "reto": 1,
       "id": "R1-Av3-fr",
       "tipo": "opcion",
-      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
       "opciones": [
         "4",
         "5",
@@ -84,7 +84,7 @@
       "reto": 2,
       "id": "R2-Av3-fr",
       "tipo": "opcion",
-      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
+      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
       "opciones": [
         "Oui",
         "Non"
@@ -100,7 +100,7 @@
       "reto": 1,
       "id": "R1-Av4-fr",
       "tipo": "opcion",
-      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
       "opciones": [
         "4",
         "5",
@@ -116,7 +116,7 @@
       "reto": 2,
       "id": "R2-Av4-fr",
       "tipo": "opcion",
-      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
+      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
       "opciones": [
         "Oui",
         "Non"
@@ -132,7 +132,7 @@
       "reto": 1,
       "id": "R1-Av5-fr",
       "tipo": "opcion",
-      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
       "opciones": [
         "4",
         "5",
@@ -148,7 +148,7 @@
       "reto": 2,
       "id": "R2-Av5-fr",
       "tipo": "opcion",
-      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
+      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
       "opciones": [
         "Oui",
         "Non"
@@ -164,7 +164,7 @@
       "reto": 1,
       "id": "R1-AvFallas-fr",
       "tipo": "opcion",
-      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
       "opciones": [
         "4",
         "5",
@@ -180,7 +180,7 @@
       "reto": 2,
       "id": "R2-AvFallas-fr",
       "tipo": "opcion",
-      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
+      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
       "opciones": [
         "Oui",
         "Non"
@@ -196,7 +196,7 @@
       "reto": 1,
       "id": "R1-Av34km-fr",
       "tipo": "opcion",
-      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
+      "pregunta": "Combien d'aventures peut-on faire avec Valencia be Guides ?",
       "opciones": [
         "4",
         "5",
@@ -212,7 +212,7 @@
       "reto": 2,
       "id": "R2-Av34km-fr",
       "tipo": "opcion",
-      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
+      "pregunta": "Est-ce le bon moment pour commencer votre aventure ?",
       "opciones": [
         "Oui",
         "Non"

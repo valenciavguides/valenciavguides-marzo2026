@@ -72,8 +72,8 @@ export const TRADUCCIONES_REANUDACION = {
         ]
     },
     fr: {
-        titulo: 'Aventure en cours !',
-        info: 'Vous avez une aventure active :',
+        titulo: 'Aventure en cours !',
+        info: 'Vous avez une aventure active :',
         idioma: 'Langue',
         progreso: 'Progression',
         parada: 'arrêt',
@@ -83,7 +83,7 @@ export const TRADUCCIONES_REANUDACION = {
         autoContinuar: 'Reprise automatique dans',
         segundos: 's',
         advertenciaTitulo: '⚠️ Attention',
-        advertenciaTexto1: 'Vous perdrez toute la progression de votre aventure actuelle :',
+        advertenciaTexto1: 'Vous perdrez toute la progression de votre aventure actuelle :',
         advertenciaTexto2: 'De plus, vous devrez acheter une nouvelle aventure.',
         volver: 'Retourner à mon aventure',
         confirmarOtra: 'Oui, choisir une autre aventure',
@@ -396,7 +396,7 @@ export const TRADUCCIONES_REANUDACION = {
 export const TRADUCCIONES_FINALIZACION = {
     es: { titulo: '¡Felicidades!', completado: 'Ha completado', pregunta: '¿Qué desea hacer ahora?', btn_otra: 'Hacer otra aventura', btn_terminar: 'Terminar esta experiencia' },
     en: { titulo: 'Congratulations!', completado: 'You have completed', pregunta: 'What would you like to do now?', btn_otra: 'Start another adventure', btn_terminar: 'End this experience' },
-    fr: { titulo: 'Félicitations !', completado: 'Vous avez terminé', pregunta: 'Que souhaitez-vous faire maintenant ?', btn_otra: 'Commencer une autre aventure', btn_terminar: 'Terminer cette expérience' },
+    fr: { titulo: 'Félicitations !', completado: 'Vous avez terminé', pregunta: 'Que souhaitez-vous faire maintenant ?', btn_otra: 'Commencer une autre aventure', btn_terminar: 'Terminer cette expérience' },
     it: { titulo: 'Congratulazioni!', completado: 'Ha completato', pregunta: 'Cosa desidera fare adesso?', btn_otra: "Fare un'altra avventura", btn_terminar: 'Terminare questa esperienza' },
     nl: { titulo: 'Gefeliciteerd!', completado: 'U heeft voltooid', pregunta: 'Wat wilt u nu doen?', btn_otra: 'Een ander avontuur beginnen', btn_terminar: 'Deze ervaring beëindigen' },
     de: { titulo: 'Herzlichen Glückwunsch!', completado: 'Sie haben abgeschlossen', pregunta: 'Was möchten Sie jetzt tun?', btn_otra: 'Ein anderes Abenteuer beginnen', btn_terminar: 'Dieses Erlebnis beenden' },
@@ -466,9 +466,9 @@ export const TRADUCCIONES_QUE_HACER_AHORA = {
     fr: {
         A: 'Veuillez appuyer sur le bouton Suivant pour continuer.',
         P: 'Veuillez appuyer sur lecture pour écouter l’audio de votre aventure.',
-        S: 'Veuillez appuyer sur ⏩ pour continuer : l’audio n’est pas disponible pour le moment.',
+        S: 'Veuillez appuyer sur ⏩ pour continuer : l’audio n’est pas disponible pour le moment.',
         AP: 'Veuillez appuyer sur le bouton Suivant, puis sur lecture pour écouter l’audio de votre aventure.',
-        AS: 'Veuillez appuyer sur le bouton Suivant, puis sur ⏩ pour continuer : l’audio n’est pas disponible pour le moment.',
+        AS: 'Veuillez appuyer sur le bouton Suivant, puis sur ⏩ pour continuer : l’audio n’est pas disponible pour le moment.',
         L: 'Veuillez suivre la ligne bleue jusqu’au prochain point d’intérêt de votre aventure.',
         AL: 'Veuillez appuyer sur le bouton Suivant, puis suivre la ligne bleue jusqu’au prochain point d’intérêt de votre aventure.',
         PL: 'Veuillez appuyer sur lecture pour écouter l’audio, puis suivre la ligne bleue jusqu’au prochain point d’intérêt de votre aventure.',
@@ -721,7 +721,7 @@ export const TRADUCCIONES_RESCATE_BOTON_PEDIR = {
 export const TRADUCCIONES_RESCATE_RECORDATORIO = {
     es: { titulo: '¿Se ha encontrado con un obstáculo?', cuerpo: 'Consulte cómo seguir con el recorrido.', boton: 'Ver cómo continuar' },
     en: { titulo: 'Has something blocked your way?', cuerpo: 'Here is how to carry on with the route.', boton: 'See how to continue' },
-    fr: { titulo: 'Un obstacle vous barre la route ?', cuerpo: 'Voici comment poursuivre votre parcours.', boton: 'Voir comment continuer' },
+    fr: { titulo: 'Un obstacle vous barre la route ?', cuerpo: 'Voici comment poursuivre votre parcours.', boton: 'Voir comment continuer' },
     it: { titulo: 'Ha trovato un ostacolo?', cuerpo: 'Ecco come proseguire lungo il percorso.', boton: 'Scopri come proseguire' },
     nl: { titulo: 'Staat er iets in de weg?', cuerpo: 'Zo kunt u verder met de route.', boton: 'Bekijk hoe u verdergaat' },
     de: { titulo: 'Versperrt Ihnen etwas den Weg?', cuerpo: 'So können Sie Ihre Route fortsetzen.', boton: 'Weiter-Möglichkeiten ansehen' },
@@ -744,7 +744,7 @@ export const TRADUCCIONES_RESCATE_RECORDATORIO = {
 export const TRADUCCIONES_RESCATE_CONFIRMAR_1 = {
     es: { titulo: '¿Necesita un rescate?', cuerpo: 'Ha pulsado el botón de ayuda. Si ha sido sin querer, puede volver al recorrido sin que pase nada.', si: 'Sí, no puedo continuar', no: 'Volver al recorrido' },
     en: { titulo: 'Do you need a rescue?', cuerpo: 'You have tapped the help button. If that was by accident, you can go straight back to the route — nothing will happen.', si: 'Yes, I cannot go on', no: 'Back to the route' },
-    fr: { titulo: 'Avez-vous besoin d’un sauvetage ?', cuerpo: 'Vous avez appuyé sur le bouton d’aide. Si c’était par mégarde, vous pouvez revenir au parcours sans aucune conséquence.', si: 'Oui, je ne peux pas continuer', no: 'Revenir au parcours' },
+    fr: { titulo: 'Avez-vous besoin d’un sauvetage ?', cuerpo: 'Vous avez appuyé sur le bouton d’aide. Si c’était par mégarde, vous pouvez revenir au parcours sans aucune conséquence.', si: 'Oui, je ne peux pas continuer', no: 'Revenir au parcours' },
     it: { titulo: 'Ha bisogno di un salvataggio?', cuerpo: 'Ha premuto il pulsante di aiuto. Se è stato per sbaglio, può tornare al percorso senza alcuna conseguenza.', si: 'Sì, non riesco a proseguire', no: 'Torna al percorso' },
     nl: { titulo: 'Heeft u een redding nodig?', cuerpo: 'U heeft op de hulpknop gedrukt. Was dat per ongeluk? Dan kunt u zonder gevolgen terug naar de route.', si: 'Ja, ik kan niet verder', no: 'Terug naar de route' },
     de: { titulo: 'Brauchen Sie eine Rettung?', cuerpo: 'Sie haben die Hilfe-Schaltfläche gedrückt. War das versehentlich, können Sie folgenlos zur Route zurückkehren.', si: 'Ja, ich komme nicht weiter', no: 'Zurück zur Route' },
@@ -767,7 +767,7 @@ export const TRADUCCIONES_RESCATE_CONFIRMAR_1 = {
 export const TRADUCCIONES_RESCATE_CONFIRMAR_2 = {
     es: { titulo: 'Está a punto de usar un rescate en {nombre}.', cuerpo: 'Este punto se dará por visitado y su audio y sus retos quedarán resueltos: esa parte de la historia quedará sin descubrir y no podrá volver atrás.\n\nDespués le quedarán {restantes} de {total}.\n\n¿Seguimos adelante?', si: 'Sí', no: 'No' },
     en: { titulo: 'You are about to use a rescue at {nombre}.', cuerpo: 'This point will count as visited and its audio and challenges as done: that part of the story will stay untold, and there is no going back.\n\nYou will have {restantes} of {total} left.\n\nShall we carry on?', si: 'Yes', no: 'No' },
-    fr: { titulo: 'Vous êtes sur le point d’utiliser un sauvetage à {nombre}.', cuerpo: 'Ce point sera considéré comme visité, son audio et ses défis comme terminés : cette partie de l’histoire restera inconnue, et il n’y aura pas de retour en arrière.\n\nIl vous en restera {restantes} sur {total}.\n\nOn continue ?', si: 'Oui', no: 'Non' },
+    fr: { titulo: 'Vous êtes sur le point d’utiliser un sauvetage à {nombre}.', cuerpo: 'Ce point sera considéré comme visité, son audio et ses défis comme terminés : cette partie de l’histoire restera inconnue, et il n’y aura pas de retour en arrière.\n\nIl vous en restera {restantes} sur {total}.\n\nOn continue ?', si: 'Oui', no: 'Non' },
     it: { titulo: 'Sta per usare un salvataggio a {nombre}.', cuerpo: 'Questo punto risulterà visitato e il suo audio e le sue sfide risolti: quella parte della storia resterà da scoprire, e non si potrà tornare indietro.\n\nLe resteranno {restantes} su {total}.\n\nProseguiamo?', si: 'Sì', no: 'No' },
     nl: { titulo: 'U staat op het punt een redding te gebruiken bij {nombre}.', cuerpo: 'Dit punt telt dan als bezocht en de audio en opdrachten als voltooid: dat deel van het verhaal blijft ongehoord, en terugdraaien kan niet.\n\nU houdt er {restantes} van {total} over.\n\nZullen we doorgaan?', si: 'Ja', no: 'Nee' },
     de: { titulo: 'Sie sind dabei, eine Rettung bei {nombre} einzusetzen.', cuerpo: 'Dieser Punkt gilt dann als besucht, sein Audio und seine Rätsel als gelöst: Dieser Teil der Geschichte bleibt unerzählt, und rückgängig machen lässt sich das nicht.\n\nDanach bleiben Ihnen {restantes} von {total}.\n\nSollen wir fortfahren?', si: 'Ja', no: 'Nein' },
@@ -787,7 +787,7 @@ export const TRADUCCIONES_RESCATE_CONFIRMAR_2 = {
 export const TRADUCCIONES_RESCATE_AGOTADOS = {
     es: { titulo: 'Ha utilizado sus {total} rescates y ya no queda ninguno.', cuerpo: 'No se preocupe, aún queda mucho por descubrir. Un acceso cerrado suele abrirse al cabo de un rato, y casi siempre hay otra forma de acercarse: tiene el mapa completo y el mapa antiguo a mano para encontrarla.' },
     en: { titulo: 'You have used all {total} of your rescues.', cuerpo: 'Not to worry — there is still plenty to discover. A closed-off street often opens up after a while, and there is nearly always another way round: the full map and the old map are right there to help you find it.' },
-    fr: { titulo: 'Vous avez utilisé vos {total} sauvetages : il n’en reste aucun.', cuerpo: 'Pas d’inquiétude, il reste beaucoup à découvrir. Un accès fermé finit souvent par rouvrir, et il existe presque toujours un autre chemin : la carte complète et la carte ancienne sont là pour vous aider à le trouver.' },
+    fr: { titulo: 'Vous avez utilisé vos {total} sauvetages : il n’en reste aucun.', cuerpo: 'Pas d’inquiétude, il reste beaucoup à découvrir. Un accès fermé finit souvent par rouvrir, et il existe presque toujours un autre chemin : la carte complète et la carte ancienne sont là pour vous aider à le trouver.' },
     it: { titulo: 'Ha usato tutti i suoi {total} salvataggi.', cuerpo: 'Non si preoccupi, c’è ancora molto da scoprire. Un accesso chiuso spesso si riapre dopo un po’, e quasi sempre esiste un altro modo per avvicinarsi: ha a disposizione la mappa completa e la mappa antica per trovarlo.' },
     nl: { titulo: 'U heeft al uw {total} reddingen gebruikt.', cuerpo: 'Geen zorgen, er valt nog genoeg te ontdekken. Een afgesloten doorgang gaat vaak na een tijdje weer open, en er is bijna altijd een andere route: de volledige kaart en de oude kaart helpen u die te vinden.' },
     de: { titulo: 'Sie haben alle {total} Rettungen verbraucht.', cuerpo: 'Keine Sorge, es gibt noch viel zu entdecken. Ein gesperrter Zugang öffnet sich oft nach einer Weile, und fast immer gibt es einen anderen Weg: Die vollständige Karte und die alte Karte helfen Ihnen, ihn zu finden.' },
@@ -831,7 +831,7 @@ export const TRADUCCIONES_RESCATE_CONCEDIDO = {
 export const TRADUCCIONES_TIEMPO_AGOTADO = {
     es: { titulo: '¡Tiempo agotado!', cuerpo: 'El tiempo máximo para completar esta aventura ha terminado. Gracias por participar.' },
     en: { titulo: "Time's up!", cuerpo: 'The maximum time to complete this adventure has ended. Thank you for participating.' },
-    fr: { titulo: 'Temps écoulé !', cuerpo: 'Le temps imparti pour terminer cette aventure est écoulé. Merci pour votre participation.' },
+    fr: { titulo: 'Temps écoulé !', cuerpo: 'Le temps imparti pour terminer cette aventure est écoulé. Merci pour votre participation.' },
     it: { titulo: 'Tempo scaduto!', cuerpo: 'Il tempo massimo per completare questa avventura è terminato. Grazie per aver partecipato.' },
     nl: { titulo: 'Tijd verstreken!', cuerpo: 'De maximale tijd om dit avontuur te voltooien is verstreken. Bedankt voor uw deelname.' },
     de: { titulo: 'Zeit abgelaufen!', cuerpo: 'Die maximale Zeit für dieses Abenteuer ist abgelaufen. Danke für Ihre Teilnahme.' },
@@ -846,7 +846,7 @@ export const TRADUCCIONES_TIEMPO_AGOTADO = {
 export const TRADUCCIONES_DESPEDIDA = {
     es: '¡Hasta pronto! Gracias por explorar Valencia con nosotros.',
     en: 'Goodbye! Thank you for exploring Valencia with us.',
-    fr: 'Au revoir ! Merci d\'avoir exploré Valence avec nous.',
+    fr: 'Au revoir ! Merci d\'avoir exploré Valence avec nous.',
     it: 'Arrivederci! Grazie per aver esplorato Valencia con noi.',
     nl: 'Tot ziens! Bedankt voor het verkennen van Valencia met ons.',
     de: 'Auf Wiedersehen! Danke, dass Sie Valencia mit uns erkundet haben.',
@@ -1102,7 +1102,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_PERMISO_DENEGADO: {
         es: '¿Qué hago si denegué el permiso de ubicación por error?',
         en: 'What should I do if I accidentally denied the location permission?',
-        fr: 'Que faire si j’ai refusé l’autorisation de localisation par erreur ?',
+        fr: 'Que faire si j’ai refusé l’autorisation de localisation par erreur ?',
         it: 'Cosa devo fare se ho negato per errore il permesso di localizzazione?',
         nl: 'Wat moet ik doen als ik de locatietoestemming per ongeluk heb geweigerd?',
         ja: '誤って位置情報の許可を拒否してしまった場合はどうすればよいですか？',
@@ -1116,7 +1116,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_NO_DETECTA: {
         es: 'La aventura no detecta mi ubicación. ¿Qué puedo hacer?',
         en: 'The adventure isn’t detecting my location. What can I do?',
-        fr: 'L’aventure ne détecte pas ma position. Que puis-je faire ?',
+        fr: 'L’aventure ne détecte pas ma position. Que puis-je faire ?',
         it: 'L’avventura non rileva la mia posizione. Cosa posso fare?',
         nl: 'Het avontuur detecteert mijn locatie niet. Wat kan ik doen?',
         ja: 'アドベンチャーが位置情報を検出しません。どうすればよいですか？',
@@ -1130,7 +1130,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_PARADA_NO_ACTIVA: {
         es: 'Estoy en la parada, pero no se activa. ¿Qué puedo hacer?',
         en: 'I’m at the stop, but it isn’t activating. What can I do?',
-        fr: 'Je suis à l’arrêt, mais il ne s’active pas. Que puis-je faire ?',
+        fr: 'Je suis à l’arrêt, mais il ne s’active pas. Que puis-je faire ?',
         it: 'Sono alla tappa, ma non si attiva. Cosa posso fare?',
         nl: 'Ik ben bij de stop, maar deze wordt niet geactiveerd. Wat kan ik doen?',
         ja: '地点にいるのに反応しません。どうすればよいですか？',
@@ -1144,7 +1144,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_FUERA_RANGO: {
         es: '¿Qué significa el mensaje «Fuera de rango»?',
         en: 'What does the “Out of range” message mean?',
-        fr: 'Que signifie le message « Hors de portée » ?',
+        fr: 'Que signifie le message « Hors de portée » ?',
         it: 'Cosa significa il messaggio «Fuori portata»?',
         nl: 'Wat betekent het bericht “Buiten bereik”?',
         ja: '「範囲外」というメッセージはどういう意味ですか？',
@@ -1158,7 +1158,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_GPS_TARDA: {
         es: '¿Es normal que el GPS tarde unos segundos en localizarme?',
         en: 'Is it normal for the GPS to take a few seconds to locate me?',
-        fr: 'Est-il normal que le GPS mette quelques secondes à me localiser ?',
+        fr: 'Est-il normal que le GPS mette quelques secondes à me localiser ?',
         it: 'È normale che il GPS impieghi qualche secondo a localizzarmi?',
         nl: 'Is het normaal dat de GPS enkele seconden nodig heeft om mij te lokaliseren?',
         ja: 'GPSが位置を特定するのに数秒かかるのは普通ですか？',
@@ -1172,7 +1172,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_ALTA_PRECISION: {
         es: '¿Debo activar la ubicación de alta precisión?',
         en: 'Should I turn on high-accuracy location?',
-        fr: 'Dois-je activer la localisation haute précision ?',
+        fr: 'Dois-je activer la localisation haute précision ?',
         it: 'Devo attivare la localizzazione ad alta precisione?',
         nl: 'Moet ik locatiebepaling met hoge nauwkeurigheid inschakelen?',
         ja: '高精度の位置情報をオンにすべきですか？',
@@ -1186,7 +1186,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_SENAL_IMPRECISA: {
         es: '¿Qué puedo hacer si la señal de ubicación es imprecisa?',
         en: 'What can I do if the location signal is inaccurate?',
-        fr: 'Que puis-je faire si le signal de localisation est imprécis ?',
+        fr: 'Que puis-je faire si le signal de localisation est imprécis ?',
         it: 'Cosa posso fare se il segnale di localizzazione è impreciso?',
         nl: 'Wat kan ik doen als het locatiesignaal onnauwkeurig is?',
         ja: '位置情報の精度が悪い場合はどうすればよいですか？',
@@ -1200,7 +1200,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_POR_QUE_PERMISO: {
         es: '¿Por qué se solicita permiso para acceder a mi ubicación?',
         en: 'Why is location access permission requested?',
-        fr: 'Pourquoi l’autorisation d’accès à ma position est-elle demandée ?',
+        fr: 'Pourquoi l’autorisation d’accès à ma position est-elle demandée ?',
         it: 'Perché viene richiesto il permesso di accesso alla mia posizione?',
         nl: 'Waarom wordt er toestemming voor locatietoegang gevraagd?',
         ja: 'なぜ位置情報へのアクセス許可が求められるのですか？',
@@ -1214,7 +1214,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_SIGUIENTE_PARADA: {
         es: '¿Cómo puedo saber cuál es la siguiente parada?',
         en: 'How can I know which is the next stop?',
-        fr: 'Comment puis-je savoir quel est le prochain arrêt ?',
+        fr: 'Comment puis-je savoir quel est le prochain arrêt ?',
         it: 'Come posso sapere qual è la prossima tappa?',
         nl: 'Hoe weet ik wat de volgende stop is?',
         ja: '次の地点はどうすればわかりますか？',
@@ -1228,7 +1228,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_PARADAS_RESTANTES: {
         es: '¿Cómo puedo consultar cuántas paradas quedan?',
         en: 'How can I check how many stops are left?',
-        fr: 'Comment puis-je savoir combien d’arrêts il me reste ?',
+        fr: 'Comment puis-je savoir combien d’arrêts il me reste ?',
         it: 'Come posso vedere quante tappe mi restano?',
         nl: 'Hoe kan ik zien hoeveel stops er nog zijn?',
         ja: '残りの地点数はどうすれば確認できますか？',
@@ -1242,7 +1242,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_ORDEN_PARADAS: {
         es: '¿Puedo visitar las paradas en cualquier orden?',
         en: 'Can I visit the stops in any order?',
-        fr: 'Puis-je visiter les arrêts dans n’importe quel ordre ?',
+        fr: 'Puis-je visiter les arrêts dans n’importe quel ordre ?',
         it: 'Posso visitare le tappe in qualsiasi ordine?',
         nl: 'Kan ik de stops in willekeurige volgorde bezoeken?',
         ja: '地点はどの順番で訪れてもいいですか？',
@@ -1256,7 +1256,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_CAMINO_DIFERENTE: {
         es: '¿Puedo seguir un camino diferente al que aparece en el mapa?',
         en: 'Can I take a different path from the one shown on the map?',
-        fr: 'Puis-je emprunter un autre chemin que celui indiqué sur la carte ?',
+        fr: 'Puis-je emprunter un autre chemin que celui indiqué sur la carte ?',
         it: 'Posso seguire un percorso diverso da quello indicato sulla mappa?',
         nl: 'Kan ik een andere route volgen dan die op de kaart wordt getoond?',
         ja: '地図に表示されているルートと違う道を通ってもいいですか？',
@@ -1270,7 +1270,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_ATASCADO_TRAMO: {
         es: '¿Qué ocurre si no consigo llegar a un punto y no puedo continuar?',
         en: 'What happens if I cannot reach a point and cannot carry on?',
-        fr: 'Que se passe-t-il si je n’arrive pas à atteindre un point et que je ne peux pas continuer ?',
+        fr: 'Que se passe-t-il si je n’arrive pas à atteindre un point et que je ne peux pas continuer ?',
         it: 'Cosa succede se non riesco a raggiungere un punto e non posso proseguire?',
         nl: 'Wat gebeurt er als ik een punt niet kan bereiken en niet verder kan?',
         ja: 'ある地点にたどり着けず、先に進めない場合はどうなりますか？',
@@ -1284,7 +1284,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_PASO_DE_LARGO: {
         es: '¿Qué ocurre si paso de largo una parada?',
         en: 'What happens if I walk past a stop?',
-        fr: 'Que se passe-t-il si je dépasse un arrêt sans m’en rendre compte ?',
+        fr: 'Que se passe-t-il si je dépasse un arrêt sans m’en rendre compte ?',
         it: 'Cosa succede se supero una tappa senza fermarmi?',
         nl: 'Wat gebeurt er als ik een stop voorbijloop?',
         ja: '地点を通り過ぎてしまったらどうなりますか？',
@@ -1298,7 +1298,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_CAMARA_MAPA: {
         es: '¿Por qué el mapa ha dejado de seguir mi posición mientras camino?',
         en: 'Why has the map stopped following my position as I walk?',
-        fr: 'Pourquoi la carte a-t-elle cessé de suivre ma position pendant que je marche ?',
+        fr: 'Pourquoi la carte a-t-elle cessé de suivre ma position pendant que je marche ?',
         it: 'Perché la mappa ha smesso di seguire la mia posizione mentre cammino?',
         nl: 'Waarom volgt de kaart mijn positie niet meer terwijl ik loop?',
         ja: '歩いているのに地図が現在地を追従しなくなったのはなぜですか？',
@@ -1312,7 +1312,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_AVISOS_CARTEL: {
         es: '¿Qué son los avisos que aparecen brevemente en la parte superior de la pantalla?',
         en: 'What are the notices that appear briefly at the top of the screen?',
-        fr: 'Que sont les avis qui apparaissent brièvement en haut de l’écran ?',
+        fr: 'Que sont les avis qui apparaissent brièvement en haut de l’écran ?',
         it: 'Cosa sono gli avvisi che compaiono brevemente nella parte superiore dello schermo?',
         nl: 'Wat zijn de meldingen die kort bovenaan het scherm verschijnen?',
         ja: '画面上部に一瞬表示される案内は何ですか？',
@@ -1326,7 +1326,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_BOTONES_AUTOMATICOS: {
         es: '¿Por qué algunos botones se activan y desactivan solos?',
         en: 'Why do some buttons turn on and off by themselves?',
-        fr: 'Pourquoi certains boutons s’activent-ils et se désactivent-ils tout seuls ?',
+        fr: 'Pourquoi certains boutons s’activent-ils et se désactivent-ils tout seuls ?',
         it: 'Perché alcuni pulsanti si attivano e disattivano da soli?',
         nl: 'Waarom worden sommige knoppen automatisch in- en uitgeschakeld?',
         ja: '一部のボタンが自動的にオン・オフされるのはなぜですか？',
@@ -1340,7 +1340,7 @@ export const PREGUNTAS_CHAT = {
     UBIC_BOTONES_SIEMPRE_ACTIVOS: {
         es: '¿Por qué algunos botones siempre permanecen activados?',
         en: 'Why do some buttons always stay enabled?',
-        fr: 'Pourquoi certains boutons restent-ils toujours activés ?',
+        fr: 'Pourquoi certains boutons restent-ils toujours activés ?',
         it: 'Perché alcuni pulsanti restano sempre attivi?',
         nl: 'Waarom blijven sommige knoppen altijd ingeschakeld?',
         ja: '一部のボタンが常に有効になっているのはなぜですか？',
@@ -1354,7 +1354,7 @@ export const PREGUNTAS_CHAT = {
     AUDIO_NO_ESCUCHO: {
         es: 'No puedo escuchar el audio. ¿Qué puedo hacer?',
         en: 'I can’t hear the audio. What can I do?',
-        fr: 'Je n’entends pas l’audio. Que puis-je faire ?',
+        fr: 'Je n’entends pas l’audio. Que puis-je faire ?',
         it: 'Non riesco a sentire l’audio. Cosa posso fare?',
         nl: 'Ik hoor geen geluid. Wat kan ik doen?',
         ja: '音声が聞こえません。どうすればよいですか？',
@@ -1368,7 +1368,7 @@ export const PREGUNTAS_CHAT = {
     AUDIO_SE_DETIENE: {
         es: '¿Por qué se detiene el audio?',
         en: 'Why does the audio stop?',
-        fr: 'Pourquoi l’audio s’arrête-t-il ?',
+        fr: 'Pourquoi l’audio s’arrête-t-il ?',
         it: 'Perché l’audio si interrompe?',
         nl: 'Waarom stopt de audio?',
         ja: 'なぜ音声が止まるのですか？',
@@ -1382,7 +1382,7 @@ export const PREGUNTAS_CHAT = {
     AUDIO_AUTOMATICO: {
         es: '¿El audio se reproduce automáticamente?',
         en: 'Does the audio play automatically?',
-        fr: 'L’audio se lance-t-il automatiquement ?',
+        fr: 'L’audio se lance-t-il automatiquement ?',
         it: 'L’audio si riproduce automaticamente?',
         nl: 'Speelt de audio automatisch af?',
         ja: '音声は自動的に再生されますか？',
@@ -1396,7 +1396,7 @@ export const PREGUNTAS_CHAT = {
     AUDIO_VARIAS_VECES: {
         es: '¿Puedo escuchar un audio más de una vez?',
         en: 'Can I listen to an audio more than once?',
-        fr: 'Puis-je écouter un audio plusieurs fois ?',
+        fr: 'Puis-je écouter un audio plusieurs fois ?',
         it: 'Posso ascoltare un audio più di una volta?',
         nl: 'Kan ik een audio meer dan één keer beluisteren?',
         ja: '音声を何度も聞くことはできますか？',
@@ -1410,7 +1410,7 @@ export const PREGUNTAS_CHAT = {
     AUDIO_LLAMADA: {
         es: '¿Qué ocurre si recibo una llamada?',
         en: 'What happens if I receive a phone call?',
-        fr: 'Que se passe-t-il si je reçois un appel ?',
+        fr: 'Que se passe-t-il si je reçois un appel ?',
         it: 'Cosa succede se ricevo una chiamata?',
         nl: 'Wat gebeurt er als ik een telefoontje krijg?',
         ja: '電話がかかってきたらどうなりますか？',
@@ -1424,7 +1424,7 @@ export const PREGUNTAS_CHAT = {
     AUDIO_AURICULARES_VMP: {
         es: '¿Puedo utilizar auriculares o consultar el móvil durante la conducción?',
         en: 'Can I use headphones or check my phone while riding?',
-        fr: 'Puis-je utiliser des écouteurs ou consulter mon téléphone en conduisant ?',
+        fr: 'Puis-je utiliser des écouteurs ou consulter mon téléphone en conduisant ?',
         it: 'Posso usare le cuffie o controllare il telefono mentre guido?',
         nl: 'Mag ik een koptelefoon gebruiken of mijn telefoon raadplegen tijdens het rijden?',
         ja: '運転中にイヤホンを使用したり、スマートフォンを確認したりしてもいいですか？',
@@ -1438,7 +1438,7 @@ export const PREGUNTAS_CHAT = {
     TIEMPO_PROGRESO_GUARDADO: {
         es: '¿Se guarda mi progreso automáticamente?',
         en: 'Is my progress saved automatically?',
-        fr: 'Ma progression est-elle enregistrée automatiquement ?',
+        fr: 'Ma progression est-elle enregistrée automatiquement ?',
         it: 'Il mio progresso viene salvato automaticamente?',
         nl: 'Wordt mijn voortgang automatisch opgeslagen?',
         ja: '進行状況は自動的に保存されますか？',
@@ -1452,7 +1452,7 @@ export const PREGUNTAS_CHAT = {
     TIEMPO_PAUSA: {
         es: '¿Puedo hacer una pausa y continuar más tarde?',
         en: 'Can I pause and continue later?',
-        fr: 'Puis-je faire une pause et continuer plus tard ?',
+        fr: 'Puis-je faire une pause et continuer plus tard ?',
         it: 'Posso mettere in pausa e continuare più tardi?',
         nl: 'Kan ik pauzeren en later verdergaan?',
         ja: '一時停止して後で続きから再開できますか？',
@@ -1466,7 +1466,7 @@ export const PREGUNTAS_CHAT = {
     TIEMPO_OTRO_DISPOSITIVO: {
         es: '¿Puedo continuar la aventura en otro dispositivo?',
         en: 'Can I continue the adventure on another device?',
-        fr: "Puis-je continuer l'aventure sur un autre appareil ?",
+        fr: "Puis-je continuer l'aventure sur un autre appareil ?",
         it: "Posso continuare l'avventura su un altro dispositivo?",
         nl: 'Kan ik het avontuur op een ander toestel voortzetten?',
         ja: 'アドベンチャーを別の端末で続けることはできますか？',
@@ -1480,7 +1480,7 @@ export const PREGUNTAS_CHAT = {
     TIEMPO_SE_AGOTA: {
         es: '¿Qué ocurre si se agota el tiempo de mi aventura?',
         en: 'What happens if my adventure time runs out?',
-        fr: 'Que se passe-t-il si le temps de mon aventure est écoulé ?',
+        fr: 'Que se passe-t-il si le temps de mon aventure est écoulé ?',
         it: "Cosa succede se il tempo della mia avventura scade?",
         nl: 'Wat gebeurt er als de tijd van mijn avontuur verstrijkt?',
         ja: 'アドベンチャーの持ち時間が終了するとどうなりますか？',
@@ -1494,7 +1494,7 @@ export const PREGUNTAS_CHAT = {
     TIEMPO_CONSULTAR_RESTANTE: {
         es: '¿Cómo puedo consultar el tiempo restante?',
         en: 'How can I check the remaining time?',
-        fr: 'Comment puis-je consulter le temps restant ?',
+        fr: 'Comment puis-je consulter le temps restant ?',
         it: 'Come posso controllare il tempo rimanente?',
         nl: 'Hoe kan ik de resterende tijd raadplegen?',
         ja: '残り時間はどうすれば確認できますか？',
@@ -1508,7 +1508,7 @@ export const PREGUNTAS_CHAT = {
     TIEMPO_TERMINO_ANTES: {
         es: '¿Qué ocurre si termino antes del tiempo previsto?',
         en: 'What happens if I finish before the estimated time?',
-        fr: 'Que se passe-t-il si je termine avant le temps prévu ?',
+        fr: 'Que se passe-t-il si je termine avant le temps prévu ?',
         it: 'Cosa succede se termino prima del tempo previsto?',
         nl: 'Wat gebeurt er als ik eerder klaar ben dan gepland?',
         ja: '予定より早く終わったらどうなりますか？',
@@ -1522,7 +1522,7 @@ export const PREGUNTAS_CHAT = {
     TIEMPO_FIN_AVENTURA: {
         es: '¿Qué ocurre cuando finalizo la aventura?',
         en: 'What happens when I finish the adventure?',
-        fr: "Que se passe-t-il quand je termine l'aventure ?",
+        fr: "Que se passe-t-il quand je termine l'aventure ?",
         it: "Cosa succede quando termino l'avventura?",
         nl: 'Wat gebeurt er als ik het avontuur voltooi?',
         ja: 'アドベンチャーを終えるとどうなりますか？',
@@ -1536,7 +1536,7 @@ export const PREGUNTAS_CHAT = {
     RETOS_NO_ENTIENDO: {
         es: 'No entiendo un reto. ¿Qué puedo hacer?',
         en: "I don't understand a challenge. What can I do?",
-        fr: 'Je ne comprends pas un défi. Que puis-je faire ?',
+        fr: 'Je ne comprends pas un défi. Que puis-je faire ?',
         it: 'Non capisco una sfida. Cosa posso fare?',
         nl: 'Ik begrijp een uitdaging niet. Wat kan ik doen?',
         ja: 'チャレンジの内容が理解できません。どうすればいいですか？',
@@ -1578,7 +1578,7 @@ export const PREGUNTAS_CHAT = {
     RETOS_AVANZAR_DESACTIVADO: {
         es: '¿Por qué el botón «Avanzar» está desactivado?',
         en: 'Why is the Next button greyed out?',
-        fr: 'Pourquoi le bouton « Suivant » est-il désactivé ?',
+        fr: 'Pourquoi le bouton « Suivant » est-il désactivé ?',
         it: 'Perché il pulsante «Avanti» è disattivato?',
         nl: 'Waarom is de knop "Volgende" uitgeschakeld?',
         ja: '「次へ」ボタンが押せないのはなぜですか？',
@@ -1592,7 +1592,7 @@ export const PREGUNTAS_CHAT = {
     CONFIG_AHORRO_ENERGIA: {
         es: '¿Puedo utilizar el modo de ahorro de energía?',
         en: 'Can I use power-saving mode?',
-        fr: "Puis-je utiliser le mode économie d'énergie ?",
+        fr: "Puis-je utiliser le mode économie d'énergie ?",
         it: 'Posso utilizzare la modalità di risparmio energetico?',
         nl: 'Kan ik de energiebesparingsmodus gebruiken?',
         ja: '省電力モードは使用できますか？',
@@ -1606,7 +1606,7 @@ export const PREGUNTAS_CHAT = {
     CONFIG_USO_UBICACION: {
         es: '¿Cómo se utiliza mi ubicación?',
         en: 'How is my location used?',
-        fr: 'Comment ma localisation est-elle utilisée ?',
+        fr: 'Comment ma localisation est-elle utilisée ?',
         it: 'Come viene utilizzata la mia posizione?',
         nl: 'Hoe wordt mijn locatie gebruikt?',
         ja: '位置情報はどのように使用されますか？',
@@ -1620,7 +1620,7 @@ export const PREGUNTAS_CHAT = {
     CONFIG_DATOS_TERCEROS: {
         es: '¿Se comparten mis datos con terceros?',
         en: 'Is my data shared with third parties?',
-        fr: 'Mes données sont-elles partagées avec des tiers ?',
+        fr: 'Mes données sont-elles partagées avec des tiers ?',
         it: 'I miei dati vengono condivisi con terzi?',
         nl: 'Worden mijn gegevens gedeeld met derden?',
         ja: '私のデータは第三者と共有されますか？',
@@ -1634,7 +1634,7 @@ export const PREGUNTAS_CHAT = {
     AYUDA_NO_FUNCIONA: {
         es: '¿La aventura no está funcionando como esperaba?',
         en: "Is the adventure not working as expected?",
-        fr: "L'aventure ne fonctionne pas comme prévu ?",
+        fr: "L'aventure ne fonctionne pas comme prévu ?",
         it: "L'avventura non funziona come previsto?",
         nl: 'Werkt het avontuur niet zoals verwacht?',
         ja: 'アドベンチャーが思うように動作しませんか？',
@@ -1648,7 +1648,7 @@ export const PREGUNTAS_CHAT = {
     AYUDA_COMUNICAR_PROBLEMA: {
         es: '¿Cómo puedo comunicar un problema o una incidencia?',
         en: 'How can I report a problem or an issue?',
-        fr: 'Comment puis-je signaler un problème ou un incident ?',
+        fr: 'Comment puis-je signaler un problème ou un incident ?',
         it: 'Come posso segnalare un problema o un inconveniente?',
         nl: 'Hoe kan ik een probleem of incident melden?',
         ja: '問題やトラブルはどのように報告すればいいですか？',
@@ -1662,7 +1662,7 @@ export const PREGUNTAS_CHAT = {
     AYUDA_BUZON_ANONIMO: {
         es: '¿Es anónimo el buzón de sugerencias e incidencias?',
         en: 'Is the suggestions and issues inbox anonymous?',
-        fr: 'La boîte à suggestions et incidents est-elle anonyme ?',
+        fr: 'La boîte à suggestions et incidents est-elle anonyme ?',
         it: 'La casella dei suggerimenti e delle segnalazioni è anonima?',
         nl: 'Is de suggestie- en meldingenbus anoniem?',
         ja: 'ご意見・不具合報告フォームは匿名ですか？',
@@ -1676,7 +1676,7 @@ export const PREGUNTAS_CHAT = {
     INTRO_VOLVER_A_VER: {
         es: '¿Puedo volver a ver la introducción de la aventura?',
         en: 'Can I watch the introduction again?',
-        fr: "Puis-je revoir l'introduction de l'aventure ?",
+        fr: "Puis-je revoir l'introduction de l'aventure ?",
         it: "Posso rivedere l'introduzione dell'avventura?",
         nl: 'Kan ik de introductie opnieuw bekijken?',
         ja: 'アドベンチャーの紹介動画をもう一度見ることはできますか？',
@@ -1690,7 +1690,7 @@ export const PREGUNTAS_CHAT = {
     AGRADECIMIENTOS_VER: {
         es: '¿Puedo ver la página de agradecimientos?',
         en: 'Can I see the acknowledgments page?',
-        fr: 'Puis-je voir la page des remerciements ?',
+        fr: 'Puis-je voir la page des remerciements ?',
         it: 'Posso vedere la pagina dei ringraziamenti?',
         nl: 'Kan ik de dankwoordpagina bekijken?',
         ja: '謝辞のページを見ることはできますか？',
@@ -1810,7 +1810,7 @@ export const RESPUESTAS_CHAT = {
     UBIC_PARADA_NO_ACTIVA: _rChat({
         es: 'Compruebe que se encuentra en el lugar indicado 🎯 y espere unos segundos para que se actualice su ubicación. Si la parada requiere un nuevo impulso para activarse, pulse el botón de ubicación {{IMG:H2-fotodistancia}} para obtener una nueva posición. En ocasiones, el GPS necesita unos instantes para calcular una ubicación más precisa. Recuerde también que, para que una parada o un tramo se dé por completado, deben cumplirse varias condiciones a la vez: estar en las coordenadas correctas, haber escuchado el audio completo y, si corresponde, haber resuelto el reto (solo cuando el botón de retos {{IMG:H4-fotoretos}} se ha iluminado).',
         en: 'Check that you’re at the indicated spot 🎯 and wait a few seconds for your location to update. If the stop needs an extra nudge to activate, tap the location button {{IMG:H2-fotodistancia}} to get a new position. Sometimes GPS needs a moment to calculate a more precise location. Also keep in mind that, for a stop or route segment to be marked as complete, several conditions must be met at the same time: being at the correct coordinates, having listened to the audio in full, and — if applicable — having solved the challenge (only once the challenges button {{IMG:H4-fotoretos}} lights up).',
-        fr: 'Vérifiez que vous vous trouvez bien à l’endroit indiqué 🎯 et attendez quelques secondes que votre position se mette à jour. Si l’arrêt a besoin d’une nouvelle impulsion pour s’activer, appuyez sur le bouton de localisation {{IMG:H2-fotodistancia}} pour obtenir une nouvelle position. Le GPS a parfois besoin de quelques instants pour calculer une position plus précise. N’oubliez pas non plus que, pour qu’un arrêt ou un tronçon soit considéré comme terminé, plusieurs conditions doivent être réunies en même temps : se trouver aux bonnes coordonnées, avoir écouté l’audio en entier et, le cas échéant, avoir résolu le défi (uniquement lorsque le bouton des défis {{IMG:H4-fotoretos}} s’allume).',
+        fr: 'Vérifiez que vous vous trouvez bien à l’endroit indiqué 🎯 et attendez quelques secondes que votre position se mette à jour. Si l’arrêt a besoin d’une nouvelle impulsion pour s’activer, appuyez sur le bouton de localisation {{IMG:H2-fotodistancia}} pour obtenir une nouvelle position. Le GPS a parfois besoin de quelques instants pour calculer une position plus précise. N’oubliez pas non plus que, pour qu’un arrêt ou un tronçon soit considéré comme terminé, plusieurs conditions doivent être réunies en même temps : se trouver aux bonnes coordonnées, avoir écouté l’audio en entier et, le cas échéant, avoir résolu le défi (uniquement lorsque le bouton des défis {{IMG:H4-fotoretos}} s’allume).',
         it: 'Verifichi di trovarsi nel luogo indicato 🎯 e attenda qualche secondo che la posizione si aggiorni. Se la tappa ha bisogno di un nuovo impulso per attivarsi, tocchi il pulsante di localizzazione {{IMG:H2-fotodistancia}} per ottenere una nuova posizione. A volte il GPS ha bisogno di qualche istante per calcolare una posizione più precisa. Ricordi inoltre che, perché una tappa o un tratto risulti completato, devono verificarsi più condizioni contemporaneamente: trovarsi nelle coordinate corrette, aver ascoltato l’audio per intero e, se previsto, aver risolto la sfida (solo quando il pulsante delle sfide {{IMG:H4-fotoretos}} si illumina).',
         nl: 'Controleer of u zich op de aangegeven plek bevindt 🎯 en wacht enkele seconden tot uw locatie wordt bijgewerkt. Als de stop een extra impuls nodig heeft om te activeren, tik dan op de locatieknop {{IMG:H2-fotodistancia}} om een nieuwe positie op te vragen. Soms heeft de GPS even tijd nodig om een nauwkeurigere locatie te berekenen. Houd er ook rekening mee dat een stop of traject pas als voltooid wordt beschouwd wanneer aan meerdere voorwaarden tegelijk is voldaan: u bevindt zich op de juiste coördinaten, u heeft de audio volledig beluisterd en, indien van toepassing, u heeft de uitdaging opgelost (alleen wanneer de uitdagingenknop {{IMG:H4-fotoretos}} oplicht).',
         ja: '指定の場所にいることをご確認のうえ 🎯、数秒待って位置情報が更新されるのをお待ちください。地点の起動にもう一押し必要な場合は、位置情報ボタン{{IMG:H2-fotodistancia}}を押して新しい位置を取得してください。GPSが正確な位置を計算するのに少し時間がかかることがあります。また、地点や区間が完了と判定されるには、複数の条件を同時に満たす必要があることにご留意ください。正しい座標にいること、音声を最後まで聞いたこと、該当する場合はチャレンジを解決したこと（チャレンジボタン{{IMG:H4-fotoretos}}が点灯している場合のみ）です。',
@@ -1824,7 +1824,7 @@ export const RESPUESTAS_CHAT = {
     UBIC_FUERA_RANGO: _rChat({
         es: 'Este mensaje aparece cuando aún no ha llegado al punto de la parada, o cuando se ha desviado del camino marcado durante un tramo. El botón de ubicación {{IMG:H2-fotodistancia}} se habilita al momento para que pueda consultar el recorrido. Hasta que llegue a la parada, algunos controles (como el vídeo {{IMG:H2-fotodron}}, el audio {{IMG:boton-audio-central}}, los retos {{IMG:H4-fotoretos}} o el botón Avanzar {{IMG:fotoruta-A-B}}) permanecen desactivados. Si ya había llegado y se aleja un momento, o si se desvía durante un tramo, siguen disponibles 7 minutos hasta 50 m y 15 minutos hasta 150 m; más lejos, se desactivan al momento. En cuanto vuelva al área correspondiente, todo se reactivará de forma automática.',
         en: 'This message appears when you haven’t yet reached the stop, or when you’ve strayed from the marked path during a route segment. The location button {{IMG:H2-fotodistancia}} is enabled straight away so you can check the route. Until you reach the stop, some controls (such as video {{IMG:H2-fotodron}}, audio {{IMG:boton-audio-central}}, challenges {{IMG:H4-fotoretos}}, or the Next button {{IMG:fotoruta-A-B}}) stay disabled. If you had already arrived and step away for a moment, or if you stray during a route segment, they remain available for 7 minutes up to 50 m away and for 15 minutes up to 150 m; further away, they are disabled at once. As soon as you return to the corresponding area, everything will reactivate automatically.',
-        fr: 'Ce message apparaît tant que l’arrêt n’est pas encore atteint, ou lorsque vous vous écartez du chemin balisé pendant un tronçon. Le bouton de localisation {{IMG:H2-fotodistancia}} est activé immédiatement pour que vous puissiez consulter le parcours. Tant que l’arrêt n’est pas atteint, certaines commandes (comme la vidéo {{IMG:H2-fotodron}}, l’audio {{IMG:boton-audio-central}}, les défis {{IMG:H4-fotoretos}} ou le bouton Suivant {{IMG:fotoruta-A-B}}) restent désactivées. Si vous vous éloignez un instant d’un arrêt déjà atteint, ou si vous vous écartez pendant un tronçon, elles restent disponibles 7 minutes jusqu’à 50 m et 15 minutes jusqu’à 150 m ; au-delà, elles sont désactivées immédiatement. Dès que vous revenez dans la zone correspondante, tout se réactive automatiquement.',
+        fr: 'Ce message apparaît tant que l’arrêt n’est pas encore atteint, ou lorsque vous vous écartez du chemin balisé pendant un tronçon. Le bouton de localisation {{IMG:H2-fotodistancia}} est activé immédiatement pour que vous puissiez consulter le parcours. Tant que l’arrêt n’est pas atteint, certaines commandes (comme la vidéo {{IMG:H2-fotodron}}, l’audio {{IMG:boton-audio-central}}, les défis {{IMG:H4-fotoretos}} ou le bouton Suivant {{IMG:fotoruta-A-B}}) restent désactivées. Si vous vous éloignez un instant d’un arrêt déjà atteint, ou si vous vous écartez pendant un tronçon, elles restent disponibles 7 minutes jusqu’à 50 m et 15 minutes jusqu’à 150 m ; au-delà, elles sont désactivées immédiatement. Dès que vous revenez dans la zone correspondante, tout se réactive automatiquement.',
         it: 'Questo messaggio compare finché la tappa non viene raggiunta, oppure quando, durante un tratto, ci si allontana dal percorso segnato. Il pulsante di localizzazione {{IMG:H2-fotodistancia}} si attiva subito per consultare il percorso. Finché la tappa non viene raggiunta, alcuni controlli (come il video {{IMG:H2-fotodron}}, l’audio {{IMG:boton-audio-central}}, le sfide {{IMG:H4-fotoretos}} o il pulsante Avanti {{IMG:fotoruta-A-B}}) restano disattivati. Se ci si allontana per un momento da una tappa già raggiunta, oppure si esce dal percorso durante un tratto, restano disponibili per 7 minuti fino a 50 m e per 15 minuti fino a 150 m; più lontano si disattivano subito. Non appena si torna nell’area corrispondente, tutto si riattiva automaticamente.',
         nl: 'Dit bericht verschijnt wanneer u de stop nog niet heeft bereikt, of wanneer u tijdens een traject van het gemarkeerde pad bent afgeweken. De locatieknop {{IMG:H2-fotodistancia}} wordt meteen ingeschakeld, zodat u de route kunt raadplegen. Zolang u de stop niet heeft bereikt, blijven sommige bedieningselementen (zoals video {{IMG:H2-fotodron}}, audio {{IMG:boton-audio-central}}, uitdagingen {{IMG:H4-fotoretos}} of de knop Volgende {{IMG:fotoruta-A-B}}) uitgeschakeld. Was u er al en loopt u even weg, of wijkt u tijdens een traject af, dan blijven ze tot 50 m 7 minuten en tot 150 m 15 minuten beschikbaar; verder weg worden ze meteen uitgeschakeld. Zodra u terugkeert naar het bijbehorende gebied, wordt alles automatisch weer geactiveerd.',
         ja: 'このメッセージは、まだ地点に到着していない場合や、区間の途中で決められたルートから外れた場合に表示されます。ルートを確認できるよう、位置情報ボタン{{IMG:H2-fotodistancia}}はすぐに有効になります。地点に到着するまでは、動画{{IMG:H2-fotodron}}、音声{{IMG:boton-audio-central}}、チャレンジ{{IMG:H4-fotoretos}}、次へボタン{{IMG:fotoruta-A-B}}などの一部の操作は無効のままです。すでに到着していて少し離れた場合や、区間の途中でルートから外れた場合は、50 m以内なら7分間、150 m以内なら15分間そのまま使えます。それより離れるとすぐに無効になります。該当エリアに戻ると、すべて自動的に再開します。',
@@ -1950,7 +1950,7 @@ export const RESPUESTAS_CHAT = {
     UBIC_ATASCADO_TRAMO: _rChat({
         es: 'No se preocupe, tenemos una salida preparada.\n\nEn una ciudad pasan cosas: unas obras, una calle cortada, una valla que ayer no estaba… A veces, simplemente, el camino se complica.\n\nPara estos casos existen los rescates. Un rescate le permite dejar atrás este punto y continuar hasta el siguiente, tanto si se trata de una parada como de un tramo. En esta aventura dispone de {total} rescates.\n\nUsted decide cuándo utilizarlos. Cuando la ciudad le cierre el paso de verdad, este asistente le abrirá camino y seguirá su aventura con normalidad. Eso sí, úselos con cabeza: son limitados.\n\nTenga en cuenta que, al utilizar un rescate, este punto se dará por visitado y su audio y sus retos quedarán resueltos. Es decir, esa parte de la historia quedará sin descubrir y no podrá volver atrás.\n\nPor eso, nuestro consejo es sencillo: intente llegar siempre que pueda y guarde los rescates para cuando la ciudad de verdad le cierre el paso.',
         en: 'Not to worry — we have a way out ready for you.\n\nCities are living things: roadworks, a closed street, a fence that was not there yesterday… Sometimes the way ahead simply gets complicated.\n\nThat is what rescues are for. A rescue lets you leave the point behind and carry on to the next one, whether it is a stop or a segment. You have {total} rescues on this adventure.\n\nYou decide when to use them. When the city truly blocks your way, this assistant will open it up again and your adventure carries on as normal. Do use them wisely, though: they are limited.\n\nBear in mind that using a rescue marks the point as visited and its audio and challenges as done. That part of the story stays undiscovered, and there is no going back.\n\nSo our advice is simple: get there whenever you can, and save your rescues for when the city really does block your way.',
-        fr: 'Pas d’inquiétude, nous avons prévu une solution.\n\nUne ville, c’est vivant : des travaux, une rue barrée, une barrière qui n’était pas là hier… Parfois, le chemin se complique, tout simplement.\n\nC’est à cela que servent les sauvetages. Un sauvetage vous permet de laisser ce point derrière vous et de poursuivre jusqu’au suivant, qu’il s’agisse d’un arrêt ou d’un tronçon. Vous disposez de {total} sauvetages pour cette aventure.\n\nC’est vous qui décidez quand les utiliser. Quand la ville vous barre vraiment la route, cet assistant vous rouvre le passage et votre aventure se poursuit normalement. Utilisez-les avec discernement : ils sont limités.\n\nSachez qu’en utilisant un sauvetage, ce point sera considéré comme visité, son audio et ses défis comme terminés. Cette partie de l’histoire restera inconnue, et il n’y aura pas de retour en arrière.\n\nNotre conseil est donc simple : allez-y chaque fois que c’est possible, et gardez vos sauvetages pour les jours où la ville vous barre vraiment la route.',
+        fr: 'Pas d’inquiétude, nous avons prévu une solution.\n\nUne ville, c’est vivant : des travaux, une rue barrée, une barrière qui n’était pas là hier… Parfois, le chemin se complique, tout simplement.\n\nC’est à cela que servent les sauvetages. Un sauvetage vous permet de laisser ce point derrière vous et de poursuivre jusqu’au suivant, qu’il s’agisse d’un arrêt ou d’un tronçon. Vous disposez de {total} sauvetages pour cette aventure.\n\nC’est vous qui décidez quand les utiliser. Quand la ville vous barre vraiment la route, cet assistant vous rouvre le passage et votre aventure se poursuit normalement. Utilisez-les avec discernement : ils sont limités.\n\nSachez qu’en utilisant un sauvetage, ce point sera considéré comme visité, son audio et ses défis comme terminés. Cette partie de l’histoire restera inconnue, et il n’y aura pas de retour en arrière.\n\nNotre conseil est donc simple : allez-y chaque fois que c’est possible, et gardez vos sauvetages pour les jours où la ville vous barre vraiment la route.',
         it: 'Non si preoccupi, abbiamo già previsto una via d’uscita.\n\nIn una città capita di tutto: lavori in corso, una strada chiusa, una transenna che ieri non c’era… A volte il cammino si complica, semplicemente.\n\nPer questo esistono i salvataggi. Un salvataggio le permette di lasciarsi alle spalle questo punto e proseguire fino al successivo, che si tratti di una tappa o di un tratto. In questa avventura ne ha {total}.\n\nÈ lei a decidere quando usarli. Quando la città le sbarra davvero la strada, questo assistente le apre il passaggio e l’avventura prosegue normalmente. Li usi però con criterio: sono limitati.\n\nTenga presente che, usando un salvataggio, questo punto risulterà visitato e il suo audio e le sue sfide risolti. Quella parte della storia resterà da scoprire, e non si potrà tornare indietro.\n\nIl nostro consiglio è semplice: arrivi sul posto ogni volta che può, e conservi i salvataggi per quando la città le sbarra davvero la strada.',
         nl: 'Geen zorgen, wij hebben een uitweg klaarstaan.\n\nEen stad leeft: wegwerkzaamheden, een afgesloten straat, een hek dat er gisteren nog niet stond… Soms wordt de weg gewoon lastig.\n\nDaarvoor zijn de reddingen. Met een redding laat u dit punt achter u en gaat u door naar het volgende, of het nu een halte of een traject is. In dit avontuur heeft u er {total}.\n\nU bepaalt zelf wanneer u ze gebruikt. Belet de stad u echt de doorgang, dan maakt deze assistent de weg weer vrij en gaat uw avontuur gewoon verder. Gebruik ze wel met beleid: het aantal is beperkt.\n\nHoud er rekening mee dat een redding dit punt als bezocht markeert en de audio en opdrachten als voltooid. Dat deel van het verhaal blijft onontdekt, en terugdraaien kan niet.\n\nOns advies is daarom eenvoudig: ga erheen wanneer het kan, en bewaar uw reddingen voor de momenten waarop de stad u echt de doorgang belet.',
         ja: 'ご心配なく、逃げ道はご用意しています。\n\n街は生きものです。工事、通行止め、昨日はなかった柵——道が思わぬかたちで塞がることがあります。\n\nそんなときのための「レスキュー」です。レスキューを使うと、その地点を後にして次へ進めます。停留地点でも区間でも同じように使えます。この冒険では {total} 回ご利用いただけます。\n\nいつ使うかはお客様しだいです。街が本当に道を閉ざしてしまったときは、このアシスタントが道を開きます。冒険はそのまま続きます。ただし回数には限りがありますので、よくお考えのうえでお使いください。\n\nなお、レスキューを使うとその地点は訪問済みとなり、音声と謎も解決済みとして扱われます。その部分の物語は語られないままとなり、あとから戻ることはできません。\n\nですから、たどり着ける限りは足を運び、レスキューは街が本当に道を閉ざしたときのために取っておくことをおすすめします。',
@@ -1964,7 +1964,7 @@ export const RESPUESTAS_CHAT = {
     UBIC_PASO_DE_LARGO: _rChat({
         es: '¡Tranquilidad absoluta! Puede regresar a la parada mientras la aventura permanezca activa. Cuando vuelva a entrar en su área de detección, el contenido se activará automáticamente.',
         en: 'Not a problem at all! You can go back to the stop while the adventure remains active. Once you re-enter its detection area, the content will activate automatically.',
-        fr: 'Pas de panique ! Vous pouvez revenir à l’arrêt tant que l’aventure reste active. Dès que vous entrez à nouveau dans sa zone de détection, le contenu s’active automatiquement.',
+        fr: 'Pas de panique ! Vous pouvez revenir à l’arrêt tant que l’aventure reste active. Dès que vous entrez à nouveau dans sa zone de détection, le contenu s’active automatiquement.',
         it: 'Nessun problema! Può tornare alla tappa finché l’avventura resta attiva. Appena rientra nella sua area di rilevamento, il contenuto si attiva automaticamente.',
         nl: 'Geen zorgen! U kunt terugkeren naar de stop zolang het avontuur actief blijft. Zodra u opnieuw het detectiegebied binnengaat, wordt de inhoud automatisch geactiveerd.',
         ja: 'ご安心ください！アドベンチャーが有効な間は、地点に戻ることができます。検出エリアに再び入ると、コンテンツが自動的に有効になります。',
@@ -1978,7 +1978,7 @@ export const RESPUESTAS_CHAT = {
     UBIC_CAMARA_MAPA: _rChat({
         es: 'El mapa centra la cámara automáticamente sobre su ubicación mientras se desplaza. Si desliza el mapa con el dedo para mirar otra zona, ese seguimiento se detiene para dejarle explorar libremente. Para recuperarlo, pulse el icono de brújula {{IMG:boton-brujula}} en el borde izquierdo de la pantalla: se abrirá un menú con tres opciones.\n• {{IMG:brujula-centrar}} recupera el seguimiento y centra la cámara sobre usted de inmediato.\n• {{IMG:brujula-seguimiento}} hace que el mapa gire para mantener siempre su dirección de marcha "hacia arriba" en pantalla, como un navegador de coche.\n• {{IMG:brujula-norte}} mantiene el mapa fijo con el norte siempre arriba, sin rotar.',
         en: 'The map automatically centers the camera on your location as you move. If you drag the map with your finger to look at another area, that tracking pauses so you can explore freely. To get it back, tap the compass icon {{IMG:boton-brujula}} on the left edge of the screen: a menu with three options will open.\n• {{IMG:brujula-centrar}} resumes tracking and centers the camera on you right away.\n• {{IMG:brujula-seguimiento}} makes the map rotate to keep your direction of travel pointing "up" on screen, like a car navigation system.\n• {{IMG:brujula-norte}} keeps the map fixed with north always up, without rotating.',
-        fr: 'La carte centre automatiquement la caméra sur votre position pendant vos déplacements. Si vous faites glisser la carte du doigt pour regarder ailleurs, ce suivi s’interrompt pour vous laisser explorer librement. Pour le récupérer, appuyez sur l’icône de la boussole {{IMG:boton-brujula}} sur le bord gauche de l’écran : un menu à trois options s’ouvrira.\n• {{IMG:brujula-centrar}} reprend le suivi et recentre aussitôt la caméra sur vous.\n• {{IMG:brujula-seguimiento}} fait pivoter la carte pour garder votre direction de marche « vers le haut » à l’écran, comme un GPS de voiture.\n• {{IMG:brujula-norte}} maintient la carte fixe avec le nord toujours en haut, sans rotation.',
+        fr: 'La carte centre automatiquement la caméra sur votre position pendant vos déplacements. Si vous faites glisser la carte du doigt pour regarder ailleurs, ce suivi s’interrompt pour vous laisser explorer librement. Pour le récupérer, appuyez sur l’icône de la boussole {{IMG:boton-brujula}} sur le bord gauche de l’écran : un menu à trois options s’ouvrira.\n• {{IMG:brujula-centrar}} reprend le suivi et recentre aussitôt la caméra sur vous.\n• {{IMG:brujula-seguimiento}} fait pivoter la carte pour garder votre direction de marche « vers le haut » à l’écran, comme un GPS de voiture.\n• {{IMG:brujula-norte}} maintient la carte fixe avec le nord toujours en haut, sans rotation.',
         it: 'La mappa centra automaticamente la telecamera sulla sua posizione durante gli spostamenti. Se trascina la mappa con il dito per guardare un’altra zona, quel movimento automatico si interrompe per lasciarla esplorare liberamente. Per riattivarlo, tocchi l’icona della bussola {{IMG:boton-brujula}} sul bordo sinistro dello schermo: si aprirà un menu con tre opzioni.\n• {{IMG:brujula-centrar}} riprende il movimento automatico e centra subito la telecamera sulla sua posizione.\n• {{IMG:brujula-seguimiento}} fa ruotare la mappa per mantenere sempre la direzione di marcia rivolta "verso l’alto" sullo schermo, come un navigatore per auto.\n• {{IMG:brujula-norte}} mantiene la mappa fissa con il nord sempre in alto, senza ruotare.',
         nl: 'De kaart centreert de camera automatisch op uw locatie terwijl u zich verplaatst. Als u de kaart met uw vinger versleept om naar een ander gebied te kijken, stopt dat volgen zodat u vrij kunt verkennen. Om het te herstellen, tikt u op het kompaspictogram {{IMG:boton-brujula}} aan de linkerrand van het scherm: er opent een menu met drie opties.\n• {{IMG:brujula-centrar}} hervat het volgen en centreert de camera meteen weer op u.\n• {{IMG:brujula-seguimiento}} laat de kaart draaien zodat uw looprichting altijd "omhoog" op het scherm wijst, zoals bij autonavigatie.\n• {{IMG:brujula-norte}} houdt de kaart vast met het noorden altijd boven, zonder te draaien.',
         ja: '地図は移動中、あなたの位置に合わせて自動的にカメラを中央に保ちます。指で地図をドラッグして別の場所を見ると、自由に見て回れるようこの追従が一時停止します。元に戻すには、画面左端にあるコンパスのアイコン{{IMG:boton-brujula}}を押してください。3つの選択肢があるメニューが開きます。\n・{{IMG:brujula-centrar}}は追従を再開し、すぐにカメラをあなたの位置に戻します。\n・{{IMG:brujula-seguimiento}}は、カーナビのように進行方向が常に画面の「上」を向くよう地図を回転させます。\n・{{IMG:brujula-norte}}は地図を回転させず、常に北を上にして固定します。',
@@ -1992,7 +1992,7 @@ export const RESPUESTAS_CHAT = {
     UBIC_AVISOS_CARTEL: _rChat({
         es: 'Son avisos informativos que aparecen en los momentos clave de la aventura: al llegar al punto de inicio, cada vez que termina un tramo o una parada y comienza el siguiente, y al volver al camino o a la parada. Le indican lo que puede hacer en ese momento, y solo lo que se puede pulsar: el botón de avanzar {{IMG:fotoruta-A-B}}, el de audio {{IMG:boton-audio-central}} o, si el audio no está disponible, ⏩. Si lo que sigue es un tramo a pie, el aviso también le indica que siga la línea azul del mapa. Se cierran solos a los 10 segundos, o puede cerrarlos antes con el botón ✗.',
         en: 'These are informational notices that appear at key moments of the adventure: when you reach the starting point, each time a stop or route segment ends and the next one begins, and when you get back on the route or back to the stop. They tell you what you can do at that moment — and only what can actually be tapped: the Next button {{IMG:fotoruta-A-B}}, the audio button {{IMG:boton-audio-central}} or, if the audio isn’t available, ⏩. If what comes next is a walking segment, the notice also tells you to follow the blue line on the map. They close on their own after 10 seconds, or you can close them sooner with the ✗ button.',
-        fr: 'Ce sont des avis informatifs qui apparaissent aux moments clés de l’aventure : à l’arrivée au point de départ, chaque fois qu’un arrêt ou un tronçon se termine et que le suivant commence, et lors du retour sur le parcours ou à l’arrêt. Ils indiquent ce qu’il est possible de faire à ce moment-là, et uniquement ce qui peut être touché : le bouton Suivant {{IMG:fotoruta-A-B}}, celui de l’audio {{IMG:boton-audio-central}} ou, si l’audio n’est pas disponible, ⏩. Si ce qui suit est un tronçon à pied, l’avis indique aussi de suivre la ligne bleue de la carte. Ils se ferment seuls au bout de 10 secondes, ou vous pouvez les fermer plus tôt avec le bouton ✗.',
+        fr: 'Ce sont des avis informatifs qui apparaissent aux moments clés de l’aventure : à l’arrivée au point de départ, chaque fois qu’un arrêt ou un tronçon se termine et que le suivant commence, et lors du retour sur le parcours ou à l’arrêt. Ils indiquent ce qu’il est possible de faire à ce moment-là, et uniquement ce qui peut être touché : le bouton Suivant {{IMG:fotoruta-A-B}}, celui de l’audio {{IMG:boton-audio-central}} ou, si l’audio n’est pas disponible, ⏩. Si ce qui suit est un tronçon à pied, l’avis indique aussi de suivre la ligne bleue de la carte. Ils se ferment seuls au bout de 10 secondes, ou vous pouvez les fermer plus tôt avec le bouton ✗.',
         it: 'Sono avvisi informativi che compaiono nei momenti chiave dell’avventura: all’arrivo al punto di partenza, ogni volta che una tappa o un tratto termina e inizia il successivo, e al rientro sul percorso o nella tappa. Indicano ciò che si può fare in quel momento, e solo ciò che si può toccare: il pulsante Avanti {{IMG:fotoruta-A-B}}, quello dell’audio {{IMG:boton-audio-central}} oppure, se l’audio non è disponibile, ⏩. Se ciò che segue è un tratto a piedi, l’avviso indica anche di seguire la linea blu sulla mappa. Si chiudono da soli dopo 10 secondi, oppure può chiuderli prima con il pulsante ✗.',
         nl: 'Dit zijn informatieve meldingen die op belangrijke momenten van het avontuur verschijnen: bij aankomst op het startpunt, telkens wanneer een stop of traject eindigt en de volgende begint, en wanneer u terugkeert naar de route of de stop. Ze geven aan wat u op dat moment kunt doen, en alleen wat u ook echt kunt aantikken: de knop Volgende {{IMG:fotoruta-A-B}}, de audioknop {{IMG:boton-audio-central}} of, als de audio niet beschikbaar is, ⏩. Volgt er een wandeltraject, dan geeft de melding ook aan dat u de blauwe lijn op de kaart moet volgen. Ze sluiten na 10 seconden vanzelf, of u kunt ze eerder sluiten met de knop ✗.',
         ja: 'これは、冒険の大切な場面で画面上部に表示される案内メッセージです。出発地点に着いたとき、地点や区間が終わり次に進むとき、そしてルートや地点に戻ったときに表示されます。その時点でできること、つまり実際に押せるものだけを知らせます。「進む」ボタン{{IMG:fotoruta-A-B}}、音声ボタン{{IMG:boton-audio-central}}、音声が利用できない場合は⏩です。次が徒歩の区間の場合は、地図の青い線に沿って進むようにとも案内されます。10秒後に自動的に消えますが、✗ボタンで早く閉じることもできます。',
@@ -2006,7 +2006,7 @@ export const RESPUESTAS_CHAT = {
     UBIC_BOTONES_AUTOMATICOS: _rChat({
         es: 'La aplicación adapta los botones a su situación real en cada momento: si ya escuchó el audio completo, si está lo bastante cerca del punto indicado, o si tiene un reto abierto en pantalla. Por ejemplo, el botón de retos {{IMG:H4-fotoretos}} permanece desactivado hasta que termina el audio de la parada, y el de vídeo {{IMG:H2-fotodron}} solo se activa durante los tramos a pie, nunca en una parada. Así solo puede pulsar lo que realmente tiene sentido en ese momento.',
         en: 'The app adapts the buttons to your actual situation at each moment: whether you’ve finished listening to the audio, whether you’re close enough to the indicated point, or whether you have a challenge open on screen. For example, the challenges button {{IMG:H4-fotoretos}} stays disabled until the stop’s audio finishes, and the video button {{IMG:H2-fotodron}} only activates during walking segments, never at a stop. This way, you can only tap what actually makes sense at that moment.',
-        fr: 'L’application adapte les boutons à votre situation réelle à chaque instant : si vous avez déjà écouté l’audio en entier, si vous êtes assez proche du point indiqué, ou si un défi est ouvert à l’écran. Par exemple, le bouton des défis {{IMG:H4-fotoretos}} reste désactivé tant que l’audio de l’arrêt n’est pas terminé, et celui de la vidéo {{IMG:H2-fotodron}} ne s’active que pendant les tronçons à pied, jamais à un arrêt. Ainsi, vous ne pouvez appuyer que sur ce qui a réellement du sens à ce moment-là.',
+        fr: 'L’application adapte les boutons à votre situation réelle à chaque instant : si vous avez déjà écouté l’audio en entier, si vous êtes assez proche du point indiqué, ou si un défi est ouvert à l’écran. Par exemple, le bouton des défis {{IMG:H4-fotoretos}} reste désactivé tant que l’audio de l’arrêt n’est pas terminé, et celui de la vidéo {{IMG:H2-fotodron}} ne s’active que pendant les tronçons à pied, jamais à un arrêt. Ainsi, vous ne pouvez appuyer que sur ce qui a réellement du sens à ce moment-là.',
         it: 'L’applicazione adatta i pulsanti alla situazione reale in ogni momento: se l’audio è già stato ascoltato per intero, se ci si trova abbastanza vicino al punto indicato o se c’è una sfida aperta sullo schermo. Ad esempio, il pulsante delle sfide {{IMG:H4-fotoretos}} resta disattivato finché non termina l’audio della tappa, e quello del video {{IMG:H2-fotodron}} si attiva solo durante i tratti a piedi, mai in una tappa. Così si può toccare solo ciò che ha davvero senso in quel momento.',
         nl: 'De app past de knoppen aan uw werkelijke situatie op elk moment aan: of u de audio al volledig heeft beluisterd, of u dicht genoeg bij het aangegeven punt bent, of u een uitdaging op het scherm heeft openstaan. Zo blijft de knop voor uitdagingen {{IMG:H4-fotoretos}} bijvoorbeeld uitgeschakeld totdat de audio van de stop is afgelopen, en wordt de videoknop {{IMG:H2-fotodron}} alleen tijdens wandeltrajecten geactiveerd, nooit bij een stop. Zo kunt u alleen tikken op wat op dat moment werkelijk zinvol is.',
         ja: 'このアプリは、その時々のあなたの実際の状況——音声を最後まで聞いたか、指定の地点に十分近づいているか、画面にチャレンジが開いているか——に合わせてボタンを調整します。例えば、チャレンジボタン{{IMG:H4-fotoretos}}は地点の音声が終わるまで無効のままで、動画ボタン{{IMG:H2-fotodron}}は徒歩の区間中のみ有効になり、地点では有効になりません。こうすることで、その時点で本当に意味のある操作だけを行えるようになっています。',
@@ -2020,7 +2020,7 @@ export const RESPUESTAS_CHAT = {
     UBIC_BOTONES_SIEMPRE_ACTIVOS: _rChat({
         es: 'Los botones de orientación y ayuda —como el mapa completo {{IMG:H2-fotomapa-moderno}}, el mapa vintage {{IMG:H2-fotomapa-vintage}} y el chat de soporte {{IMG:fotochat-boton}}— no dependen de dónde se encuentre ni de lo que haya completado: están para ayudarle en cualquier momento de la aventura, así que nunca se bloquean.',
         en: 'Orientation and help buttons —such as the full map {{IMG:H2-fotomapa-moderno}}, the vintage map {{IMG:H2-fotomapa-vintage}}, and the support chat {{IMG:fotochat-boton}}— don’t depend on where you are or what you’ve completed: they’re there to help you at any point in the adventure, so they’re never blocked.',
-        fr: 'Les boutons d’orientation et d’aide —comme la carte complète {{IMG:H2-fotomapa-moderno}}, la carte vintage {{IMG:H2-fotomapa-vintage}} et le chat d’assistance {{IMG:fotochat-boton}}— ne dépendent ni de l’endroit où vous vous trouvez ni de ce que vous avez accompli : ils sont là pour vous aider à tout moment de l’aventure, donc ils ne se bloquent jamais.',
+        fr: 'Les boutons d’orientation et d’aide —comme la carte complète {{IMG:H2-fotomapa-moderno}}, la carte vintage {{IMG:H2-fotomapa-vintage}} et le chat d’assistance {{IMG:fotochat-boton}}— ne dépendent ni de l’endroit où vous vous trouvez ni de ce que vous avez accompli : ils sont là pour vous aider à tout moment de l’aventure, donc ils ne se bloquent jamais.',
         it: 'I pulsanti di orientamento e di aiuto —come la mappa completa {{IMG:H2-fotomapa-moderno}}, la mappa vintage {{IMG:H2-fotomapa-vintage}} e la chat di assistenza {{IMG:fotochat-boton}}— non dipendono dal luogo in cui si trova né da ciò che ha completato: sono lì per aiutarla in qualsiasi momento dell’avventura, quindi non si bloccano mai.',
         nl: 'Oriëntatie- en hulpknoppen —zoals de volledige kaart {{IMG:H2-fotomapa-moderno}}, de vintagekaart {{IMG:H2-fotomapa-vintage}} en de ondersteuningschat {{IMG:fotochat-boton}}— hangen niet af van waar u zich bevindt of wat u heeft voltooid: ze zijn er om u op elk moment van het avontuur te helpen, dus ze worden nooit geblokkeerd.',
         ja: '現在地マップ{{IMG:H2-fotomapa-moderno}}、ヴィンテージマップ{{IMG:H2-fotomapa-vintage}}、サポートチャット{{IMG:fotochat-boton}}などのガイド・ヘルプ系のボタンは、あなたがどこにいるか、何を完了したかに左右されません。アドベンチャーのどの時点でもあなたを助けるためにあるので、決して無効になりません。',
@@ -2188,7 +2188,7 @@ export const RESPUESTAS_CHAT = {
     TIEMPO_TERMINO_ANTES: _rChat({
         es: '¡Magnífico! Puede dedicar el tiempo restante a volver a escuchar los audios, revisar las paradas o visitar con calma aquellos lugares que más le hayan gustado.',
         en: 'Wonderful! You can spend the remaining time listening to the audios again, revisiting the stops, or taking your time to enjoy the places you liked most.',
-        fr: 'Formidable ! Vous pouvez consacrer le temps restant à réécouter les audios, revisiter les arrêts, ou profiter tranquillement des lieux que vous avez le plus appréciés.',
+        fr: 'Formidable ! Vous pouvez consacrer le temps restant à réécouter les audios, revisiter les arrêts, ou profiter tranquillement des lieux que vous avez le plus appréciés.',
         it: 'Magnifico! Può dedicare il tempo rimanente a riascoltare gli audio, rivedere le tappe o visitare con calma i luoghi che le sono piaciuti di più.',
         nl: 'Geweldig! U kunt de resterende tijd besteden aan het opnieuw beluisteren van de audio’s, het herbezoeken van de stops, of rustig genieten van de plekken die u het meest zijn bevallen.',
         ja: '素晴らしいですね！残った時間は、音声をもう一度聞いたり、地点を振り返ったり、特に気に入った場所をゆっくり訪れたりするのに使えます。',
@@ -2202,7 +2202,7 @@ export const RESPUESTAS_CHAT = {
     TIEMPO_FIN_AVENTURA: _rChat({
         es: '¡Enhorabuena! Ha completado la aventura. Esperamos que haya disfrutado de la experiencia y que este recorrido le haya permitido descubrir el entorno desde una perspectiva diferente. Si se ha quedado con ganas de seguir explorando, le invitamos a descubrir nuevas aventuras. Estaremos encantados de volver a acompañarle.',
         en: 'Congratulations! You’ve completed the adventure. We hope you enjoyed the experience, and that this route has allowed you to discover the surroundings from a different perspective. If you’re keen to keep exploring, we invite you to discover new adventures. We’d be delighted to accompany you again.',
-        fr: 'Félicitations ! Vous avez terminé l’aventure. Nous espérons que vous avez apprécié l’expérience et que ce parcours vous a permis de découvrir les environs sous un angle différent. Si l’envie d’explorer davantage vous a gagné, nous vous invitons à découvrir de nouvelles aventures. Ce sera un plaisir de vous accompagner à nouveau.',
+        fr: 'Félicitations ! Vous avez terminé l’aventure. Nous espérons que vous avez apprécié l’expérience et que ce parcours vous a permis de découvrir les environs sous un angle différent. Si l’envie d’explorer davantage vous a gagné, nous vous invitons à découvrir de nouvelles aventures. Ce sera un plaisir de vous accompagner à nouveau.',
         it: 'Congratulazioni! Ha completato l’avventura. Speriamo che l’esperienza le sia piaciuta e che questo percorso le abbia permesso di scoprire i dintorni da una prospettiva diversa. Se le è rimasta la voglia di continuare a esplorare, la invitiamo a scoprire nuove avventure. Saremo lieti di accompagnarla di nuovo.',
         nl: 'Gefeliciteerd! U heeft het avontuur voltooid. We hopen dat u van de ervaring heeft genoten en dat deze route u de omgeving vanuit een ander perspectief heeft laten ontdekken. Heeft u nog steeds zin om verder te ontdekken? Dan nodigen we u graag uit om nieuwe avonturen te beleven. We begeleiden u graag opnieuw.',
         ja: 'おめでとうございます！アドベンチャーを完了しました。この体験をお楽しみいただけたなら幸いです。この旅を通じて、いつもとは違う視点でこの地域を発見していただけたのではないでしょうか。もっと探検したいという方には、ぜひ新しいアドベンチャーをお試しください。またご一緒できることを楽しみにしております。',
@@ -2314,7 +2314,7 @@ export const RESPUESTAS_CHAT = {
     AYUDA_NO_FUNCIONA: _rChat({
         es: 'Antes de contactar con nosotros, le recomendamos comprobar lo siguiente:\n• Dispone de conexión a Internet.\n• La ubicación está activada.\n• Ha concedido el permiso de ubicación.\n• El volumen está activado.\n• Se encuentra en el lugar correcto.\n\nLa mayoría de las incidencias se resuelven de inmediato tras estas comprobaciones.',
         en: "Before contacting us, we recommend checking the following:\n• You have an internet connection.\n• Location is turned on.\n• You've granted location permission.\n• The volume is turned on.\n• You're in the correct place.\n\nMost issues are resolved immediately after these checks.",
-        fr: "Avant de nous contacter, nous vous recommandons de vérifier les points suivants :\n• Vous disposez d'une connexion Internet.\n• La localisation est activée.\n• Vous avez accordé l'autorisation de localisation.\n• Le volume est activé.\n• Vous vous trouvez au bon endroit.\n\nLa plupart des incidents se résolvent immédiatement après ces vérifications.",
+        fr: "Avant de nous contacter, nous vous recommandons de vérifier les points suivants :\n• Vous disposez d'une connexion Internet.\n• La localisation est activée.\n• Vous avez accordé l'autorisation de localisation.\n• Le volume est activé.\n• Vous vous trouvez au bon endroit.\n\nLa plupart des incidents se résolvent immédiatement après ces vérifications.",
         it: 'Prima di contattarci, le consigliamo di verificare quanto segue:\n• Il dispositivo è connesso a Internet.\n• La posizione è attivata.\n• Il permesso di localizzazione è stato concesso.\n• Il volume è attivo.\n• Si trova nel luogo corretto.\n\nLa maggior parte degli inconvenienti si risolve subito dopo questi controlli.',
         nl: 'Voordat u contact met ons opneemt, raden we aan het volgende te controleren:\n• U heeft een internetverbinding.\n• De locatie is ingeschakeld.\n• U heeft toestemming voor locatie verleend.\n• Het volume staat aan.\n• U bevindt zich op de juiste plek.\n\nDe meeste problemen zijn direct na deze controles opgelost.',
         ja: 'お問い合わせいただく前に、以下をご確認ください。\n・インターネットに接続していること\n・位置情報がオンになっていること\n・位置情報の使用を許可していること\n・音量がオンになっていること\n・正しい場所にいること\n\nほとんどの不具合は、これらの確認だけですぐに解決します。',
@@ -2390,7 +2390,7 @@ export const JAIME_SCENES = [
     {
         es: '¡Saludos! ¡Le damos la bienvenida a esta nueva aventura! Somos Jaime I y María de Castilla. Permítanos acompañarle durante los primeros pasos de su búsqueda del tesoro.',
         en: 'Welcome to your new adventure! We are James the First of Aragon and María of Castile — delighted to be your guides on this treasure hunt through Valencia.',
-        fr: 'Bienvenue dans cette nouvelle aventure ! Nous sommes Jacques Ier d\'Aragon et Marie de Castille — ravis d\'être vos guides pour cette chasse au trésor à travers Valence.',
+        fr: 'Bienvenue dans cette nouvelle aventure ! Nous sommes Jacques Ier d\'Aragon et Marie de Castille — ravis d\'être vos guides pour cette chasse au trésor à travers Valence.',
         it: 'Benvenuti in questa nuova avventura! Siamo Giacomo I d\'Aragona e María di Castiglia — felici di essere le vostre guide in questa caccia al tesoro attraverso Valencia.',
         nl: 'Welkom bij dit nieuwe avontuur! Wij zijn Jacobus I van Aragón en María van Castilië — verheugd om uw gidsen te zijn op deze schattenjacht door Valencia.',
         ja: 'この新しい冒険へようこそ！私たちはアラゴンのハイメ1世とカスティーリャのマリアです。バレンシアを巡るこの宝探しで、ぜひ皆さんのガイドを務めさせてください。',
@@ -2405,7 +2405,7 @@ export const JAIME_SCENES = [
     {
         es: 'Una pequeña cosa antes de partir: active el GPS, asegúrese de tener conexión a internet y conceda los permisos que le solicite su dispositivo.',
         en: 'One small thing before you set off: make sure GPS and internet are switched on, and grant any permissions your device asks for.',
-        fr: 'Avant de partir, une petite chose : vérifiez que le GPS et internet sont bien activés, et accordez les autorisations que votre appareil vous demande.',
+        fr: 'Avant de partir, une petite chose : vérifiez que le GPS et internet sont bien activés, et accordez les autorisations que votre appareil vous demande.',
         it: 'Prima di partire, una piccola cosa: assicuratevi che GPS e internet siano attivi e concedete i permessi che il vostro dispositivo vi chiede.',
         nl: 'Eén dingetje voor u vertrekt: zorg dat GPS en internet aanstaan en geef de toestemmingen die uw apparaat vraagt.',
         ja: '出発前に、ひとつだけ：GPSとインターネットがオンになっているか確認し、デバイスから求められる許可を承認してください。',
@@ -2435,7 +2435,7 @@ export const JAIME_SCENES = [
     {
         es: 'Un vistazo a su aventura al completo: paradas numeradas, ruta trazada. La ciudad entera, esperándole.',
         en: 'Your full adventure at a glance: numbered stops, a mapped-out route — and the whole city waiting to be explored.',
-        fr: 'Votre aventure en un coup d\'œil : arrêts numérotés, itinéraire tracé — et toute la ville qui n\'attend que vous.',
+        fr: 'Votre aventure en un coup d\'œil : arrêts numérotés, itinéraire tracé — et toute la ville qui n\'attend que vous.',
         it: 'La vostra avventura tutta d\'un colpo: tappe numerate, percorso tracciato — e l\'intera città pronta ad accogliervi.',
         nl: 'Uw avontuur in één oogopslag: genummerde haltes, uitgestippelde route — en de hele stad die op u wacht.',
         ja: 'あなたの冒険を一目で確認：番号付きの停車地、描かれたルート — そして、街全体があなたを待っています。',
@@ -2480,7 +2480,7 @@ export const JAIME_SCENES = [
     {
         es: 'Este botón le mostrará el mismo mapa, pero con alma de época. Un estilo vintage que le transportará siglos atrás. ¿cuál prefiere?',
         en: 'The same map — but with a soul all of its own. A vintage style that takes you centuries back in time. Which do you prefer?',
-        fr: 'La même carte — mais avec tout le charme d\'une autre époque. Un style vintage qui vous replonge plusieurs siècles en arrière. Laquelle préférez-vous ?',
+        fr: 'La même carte — mais avec tout le charme d\'une autre époque. Un style vintage qui vous replonge plusieurs siècles en arrière. Laquelle préférez-vous ?',
         it: 'La stessa mappa — ma con tutto il fascino di un\'altra epoca. Uno stile vintage che vi riporta indietro di secoli. Quale preferite?',
         nl: 'Dezelfde kaart — maar met de charme van een ander tijdperk. Een vintage stijl die u eeuwen terugvoert in de tijd. Welke heeft uw voorkeur?',
         ja: '同じ地図ですが、まるで別の時代のような雰囲気があります。ヴィンテージスタイルで、何世紀も昔へと引き込まれます。どちらがお好みですか？',
@@ -2510,7 +2510,7 @@ export const JAIME_SCENES = [
     {
         es: '¿Llegando a una nueva parada? Pulse este botón y un vistazo a la imagen de su próxima parada le ayudará a reconocer el lugar al instante.',
         en: 'Coming up on a new stop? Tap this button for a quick look at the photo so you can spot the place straight away.',
-        fr: 'Vous approchez d\'un nouvel arrêt ? Appuyez sur ce bouton pour voir la photo et repérer l\'endroit d\'un seul coup d\'œil.',
+        fr: 'Vous approchez d\'un nouvel arrêt ? Appuyez sur ce bouton pour voir la photo et repérer l\'endroit d\'un seul coup d\'œil.',
         it: 'Siete vicini a una nuova tappa? Premete questo pulsante per vedere la foto e riconoscere il posto in un colpo d\'occhio.',
         nl: 'Nadert u een nieuwe halte? Tik op deze knop voor een snelle blik op de foto en herken de plek meteen.',
         ja: '次の停車地が近づいてきましたか？このボタンを押して写真をちらっと確認すれば、すぐに場所がわかります。',
@@ -2525,7 +2525,7 @@ export const JAIME_SCENES = [
     {
         es: 'Para quienes prefieran anticiparse antes de llegar: pulsando este botón, un vídeo le guiará hasta la siguiente parada, sin perderse nada. Puede volver a ver el vídeo si lo necesita para no desviarse de la ruta designada.',
         en: 'Rather see where you\'re heading before you get there? Tap this button for a short video guide to the next stop. You can watch it again any time to stay on track.',
-        fr: 'Vous préférez voir où vous allez avant d\'y arriver ? Ce bouton lance une courte vidéo qui vous guide jusqu\'au prochain arrêt. Regardez-la autant de fois qu\'il le faut pour rester sur le bon chemin.',
+        fr: 'Vous préférez voir où vous allez avant d\'y arriver ? Ce bouton lance une courte vidéo qui vous guide jusqu\'au prochain arrêt. Regardez-la autant de fois qu\'il le faut pour rester sur le bon chemin.',
         it: 'Preferite sapere dove state andando prima di arrivarci? Premete questo pulsante per un breve video che vi guida fino alla prossima tappa. Rivedetelo quando volete per restare sul percorso giusto.',
         nl: 'Wilt u al weten waar u naartoe gaat? Druk op deze knop voor een korte video die u naar de volgende halte begeleidt. Bekijk hem opnieuw wanneer u dat nodig heeft om op de route te blijven.',
         ja: '着く前に行き先を確認したいですか？このボタンを押すと、次の停車地までの短い動画ガイドが始まります。ルートを外れないよう、何度でも見直せます。',
@@ -2570,7 +2570,7 @@ export const JAIME_SCENES = [
     {
         es: '¿Y si las preguntas no fueran tan simples? Algunas son de opción múltiple y pueden tener más de una respuesta correcta. ¡Lea con atención antes de responder y observe su entorno!',
         en: 'Not all questions are as simple as they look. Some are multiple choice — and more than one answer may be correct. Read carefully, look around you and think before you tap!',
-        fr: 'Les questions ne sont pas toujours aussi simples qu\'elles en ont l\'air. Certaines sont à choix multiples — et il peut y avoir plus d\'une bonne réponse. Lisez bien, regardez autour de vous et réfléchissez avant de répondre !',
+        fr: 'Les questions ne sont pas toujours aussi simples qu\'elles en ont l\'air. Certaines sont à choix multiples — et il peut y avoir plus d\'une bonne réponse. Lisez bien, regardez autour de vous et réfléchissez avant de répondre !',
         it: 'Non tutte le domande sono semplici come sembrano. Alcune sono a risposta multipla — e ci può essere più di una risposta giusta. Leggete con attenzione, guardate intorno a voi e ragionate prima di rispondere!',
         nl: 'Niet alle vragen zijn zo eenvoudig als ze lijken. Sommige zijn meerkeuzevragen — en er kan meer dan één juist antwoord zijn. Lees goed, kijk om u heen en denk na voor u tikt!',
         ja: '問題はいつも簡単とは限りません。複数選択式のものもあり、正しい答えが複数ある場合もあります。よく読んで、周りを見て、よく考えてからタップしましょう！',
@@ -2600,7 +2600,7 @@ export const JAIME_SCENES = [
     {
         es: '¿Se ha despistado? ¿Está lejos de la ruta predefinida? No se preocupe, este botón se activará automáticamente para mostrarle cómo volver a su aventura, simplemente púlselo cuando se active.',
         en: 'Lost your way? Wandered too far from the planned route? Don\'t worry — this button will activate automatically to show you how to get back on track. Just tap it when it lights up.',
-        fr: 'Vous vous êtes égaré ? Trop loin de l\'itinéraire prévu ? Pas d\'inquiétude — ce bouton s\'activera automatiquement pour vous montrer comment rejoindre votre aventure. Il vous suffit d\'appuyer dessus quand il s\'allume.',
+        fr: 'Vous vous êtes égaré ? Trop loin de l\'itinéraire prévu ? Pas d\'inquiétude — ce bouton s\'activera automatiquement pour vous montrer comment rejoindre votre aventure. Il vous suffit d\'appuyer dessus quand il s\'allume.',
         it: 'Vi siete persi? Troppo lontani dall\'itinerario previsto? Niente paura — questo pulsante si attiverà automaticamente per mostrarvi come tornare all\'avventura. Premetelo quando si accende.',
         nl: 'De weg kwijt? Te ver afgedwaald van de geplande route? Geen zorgen — deze knop activeert zich automatisch om u te laten zien hoe u terug kunt keren naar uw avontuur. Druk er gewoon op zodra hij oplicht.',
         ja: '道に迷いましたか？予定ルートから遠く離れてしまいましたか？ご心配なく――このボタンが自動的に有効になり、冒険に戻る道をご案内します。点灯したらタップするだけです。',
@@ -2662,7 +2662,7 @@ export const JAIME_SCENES = [
     {
         es: 'Todo preparado. Valencia le espera con sus monumentos, sus secretos y sus retos. ¡Que comience la aventura!',
         en: 'All set. Valencia is waiting — with its monuments, its secrets and its challenges. Let the adventure begin!',
-        fr: 'Tout est prêt. Valence vous attend — ses monuments, ses secrets, ses défis. Que l\'aventure commence !',
+        fr: 'Tout est prêt. Valence vous attend — ses monuments, ses secrets, ses défis. Que l\'aventure commence !',
         it: 'Tutto pronto. Valencia vi aspetta — con i suoi monumenti, i suoi segreti e le sue sfide. Che l\'avventura abbia inizio!',
         nl: 'Alles klaar. Valencia wacht op u — met zijn monumenten, zijn geheimen en zijn uitdagingen. Laat het avontuur beginnen!',
         ja: '準備完了。バレンシアが待っています — 名所と秘密と挑戦を携えて。さあ、冒険を始めましょう！',
@@ -2693,7 +2693,7 @@ export const JAIME_SCENES = [
 export const TEXTOS_BUZON_SUGERENCIAS = {
     es: { titulo: '¿Alguna sugerencia?', placeholder: 'Cuéntenos qué mejoraría o si algo no cuadra...', boton: 'Enviar', gracias: '¡Gracias! Hemos recibido su mensaje.' },
     en: { titulo: 'Any suggestions?', placeholder: 'Tell us what we could improve, or if something seems off...', boton: 'Send', gracias: 'Thank you! Your message has been received.' },
-    fr: { titulo: 'Une suggestion ?', placeholder: 'Dites-nous ce que nous pourrions améliorer, ou si quelque chose semble incorrect...', boton: 'Envoyer', gracias: 'Merci ! Votre message a bien été reçu.' },
+    fr: { titulo: 'Une suggestion ?', placeholder: 'Dites-nous ce que nous pourrions améliorer, ou si quelque chose semble incorrect...', boton: 'Envoyer', gracias: 'Merci ! Votre message a bien été reçu.' },
     it: { titulo: 'Un suggerimento?', placeholder: 'Diteci cosa potremmo migliorare, o se qualcosa non torna...', boton: 'Invia', gracias: 'Grazie! Il vostro messaggio è stato ricevuto.' },
     nl: { titulo: 'Een suggestie?', placeholder: 'Vertel ons wat we kunnen verbeteren, of als er iets niet klopt...', boton: 'Versturen', gracias: 'Bedankt! Uw bericht is ontvangen.' },
     de: { titulo: 'Haben Sie einen Vorschlag?', placeholder: 'Sagen Sie uns, was wir verbessern könnten, oder ob etwas nicht stimmt...', boton: 'Senden', gracias: 'Vielen Dank! Ihre Nachricht wurde empfangen.' },
@@ -2708,7 +2708,7 @@ export const TEXTOS_BUZON_SUGERENCIAS = {
 export const TEXTOS_VALORACION = {
     es: { preguntaLigera: '¿Qué tal por ahora?', preguntaFinal: '¿Qué tal la aventura?', comentario: 'Cuéntenos más (opcional)', botonFacebook: 'Cuéntaselo a otros en Facebook' },
     en: { preguntaLigera: 'How\'s it going so far?', preguntaFinal: 'How was the adventure?', comentario: 'Tell us more (optional)', botonFacebook: 'Tell others on Facebook' },
-    fr: { preguntaLigera: 'Comment ça se passe pour l\'instant ?', preguntaFinal: 'Comment était l\'aventure ?', comentario: 'Dites-nous en plus (facultatif)', botonFacebook: 'Partagez-le sur Facebook' },
+    fr: { preguntaLigera: 'Comment ça se passe pour l\'instant ?', preguntaFinal: 'Comment était l\'aventure ?', comentario: 'Dites-nous en plus (facultatif)', botonFacebook: 'Partagez-le sur Facebook' },
     it: { preguntaLigera: 'Come sta andando finora?', preguntaFinal: 'Com\'è stata l\'avventura?', comentario: 'Ditecelo di più (facoltativo)', botonFacebook: 'Parlatene su Facebook' },
     nl: { preguntaLigera: 'Hoe gaat het tot nu toe?', preguntaFinal: 'Hoe was het avontuur?', comentario: 'Vertel ons meer (optioneel)', botonFacebook: 'Vertel het anderen op Facebook' },
     de: { preguntaLigera: 'Wie läuft es bisher?', preguntaFinal: 'Wie war das Abenteuer?', comentario: 'Erzählen Sie uns mehr (optional)', botonFacebook: 'Erzählen Sie es anderen auf Facebook' },
