@@ -16,7 +16,8 @@
  *   CO-1  Una parada: «📌N: nombre», con el nombre corregido de la tabla (no el de los datos).
  *   CO-2  Un tramo: «📌N: inicio → 🎯: fin»; con el banner, « 🧭» al final.
  *   CO-3  El inicio lleva el 0; un tramo sin flecha en los datos tiene el mismo inicio y fin.
- *   CO-4  Un idioma sin tabla: el español, y se dice una vez; un punto que no existe: null, y se dice.
+ *   CO-4  Un idioma sin tabla (la del francés, quitada en la página): el español, y se dice una vez; un punto que no existe:
+ *         null, y se dice.
  *   CO-5  Una referencia del mapa: su nombre tal cual; una sin nombre, vacío y sin aviso.
  *   BN-1  El banner de hijo3 enseña el rótulo del elemento al activarse, una parada y un tramo, con su 🧭.
  *   BN-2  Recargado hijo3, el banner vuelve con el rótulo del elemento.
@@ -87,6 +88,8 @@ test.describe('CO — El compositor de los nombres en pantalla', () => {
   });
 
   test('CO-4. Un idioma sin tabla: el español, y se dice una vez; un punto que no existe: null, y se dice', async ({ page }) => {
+    // Los doce idiomas tienen tabla (CO-6): para el caso sin tabla, se quita la del francés del mismo módulo que lee el compositor.
+    await page.evaluate(async () => { delete (await import('/js/traducciones-nombres.js')).NOMBRES.fr; });
     const a = await componer(page, 'rotuloDelElemento', ['Aventura1', 'fr', PARADA.id]);
     expect(a.r, 'sin tabla en francés, el español').toBe(PARADA.rotulo);
     expect(a.dichos.filter(([n, t]) => n === 'warn' && t.includes('fr')).length, 'y se dice').toBe(1);

@@ -4931,7 +4931,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-8be436916d6d'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-ffe1c17db5af'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -9294,7 +9294,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-8be436916d6d';
+const CACHE_VERSION = 'v-ffe1c17db5af';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12713,7 +12713,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-8be436916d6d';
+const CACHE_VERSION = 'v-ffe1c17db5af';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14668,28 +14668,28 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `toggleRotationMessage` | módulo 1 (L4149) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2947) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L3012) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L13082) | clásico 14 | estado |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L13083) | clásico 14 | estado |
 | `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9524) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12145) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12146) | módulo 1 | función/objeto |
 | `_decidirAvanzar` | módulo 2 (L10693) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L13064) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12221) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11238) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11884) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L10743) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12313) | clásico 10 | función/objeto |
+| `_estadoRescate` | módulo 2 (L13065) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12222) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11239) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11885) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L10744) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12314) | clásico 10 | función/objeto |
 | `_reenviarProgressBarAHijo3` | módulo 2 (L9463) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L10753) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L10754) | módulo 1 | función/objeto |
 | `_retoBtnEncendido` | módulo 2 (L10566) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L10742) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L10743) | módulo 1 | función/objeto |
 | `_sincronizarAvanzar` | módulo 2 (L10712) | módulo 1 | función/objeto |
 | `_sincronizarRetoBtn` | módulo 2 (L10637) | módulo 1 | función/objeto |
 | `_vaciarRetoActual` | módulo 2 (L10599) | módulo 1 | función/objeto |
 | `_vv_afterHijoListo` | módulo 2 (L8759) | módulo 1 | función/objeto |
 | `distribuirDatosAventura` | módulo 2 (L8905) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L12097) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L12098) | módulo 1 | función/objeto |
 | `obtenerAudioIdActivoPadre` | módulo 2 (L9328) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L13098) | módulo 2 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L13099) | módulo 2 | función/objeto |
 
 </details>
 

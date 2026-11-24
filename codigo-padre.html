@@ -10718,7 +10718,8 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         // Los nombres en pantalla, del único compositor (js/nombres-en-pantalla.js), en la aventura y el idioma elegidos. Se carga la
-        // primera vez que hace falta: con su tabla pesa unos 56 KB, y sin él la app sigue, sin el nombre, y se dice.
+        // primera vez que hace falta: con la tabla de los doce idiomas pesa unos 690 KB (unos 90 KB comprimidos), y sin él la
+        // app sigue, sin el nombre, y se dice.
         let _compositorDeNombres = null;
         async function _compositor(idPunto) {
             try {
