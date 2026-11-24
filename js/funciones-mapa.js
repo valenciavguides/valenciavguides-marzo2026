@@ -230,24 +230,40 @@ export function restaurarRecorrido(recorrido) {
  * Exigiendo que el alejamiento se mantenga en la lectura siguiente, cae a cero, y andando
  * solo cuesta unos segundos más (43→45 s con ±5 m; 38→46 s con ±20 m).
  *
- * El techo de CONFIG.GPS.RECORRIDO_SALTO_MAXIMO_M se conserva por su motivo original: evita que un
- * único glitch de GPS complete el requisito de un tirón, sin penalizar tramos en
- * bici/patinete con huecos de lectura más largos de lo normal.
+ * POR QUÉ LA VELOCIDAD
+ *
+ * Cada salto entre la referencia y la lectura se juzga por su velocidad, con la hora que
+ * trae cada lectura (Position.timestamp): cuenta si cabe en lo que se recorre a
+ * CONFIG.GPS.RECORRIDO_VELOCIDAD_MAXIMA_KMH (30 km/h: a pie, en bici o en patinete) en el
+ * tiempo entre las dos, más el error de las dos (su accuracy), y lo confirma la lectura
+ * siguiente; si no cabe, es un fallo del GPS o un vehículo: no cuenta, y la referencia se
+ * mueve hasta él. Así cuenta el hueco de lecturas de un móvil en el bolsillo: la primera
+ * al desbloquear llega ya lejos, pero con el tiempo que ha pasado. Medido con los datos, sin
+ * ninguna lectura por el camino: con un tope fijo de 150 m por salto no se completan 132 de
+ * los 239 tramos; juzgando la velocidad, 9, los de recta de inicio a fin más corta que el
+ * 40 % de su camino.
  *
  * @param {number} lat
  * @param {number} lng
  * @param {number} [accuracy] Radio de precisión de la lectura, en metros
+ * @param {number} distanciaExigida Lo que pide la llegada del tramo (el 40 % de su camino), en metros
+ * @param {number} t La hora de la lectura, en ms (Position.timestamp)
  * @returns {boolean} si esta lectura ha sumado camino
  */
-function _acumularDistanciaRecorrida(lat, lng, accuracy, distanciaExigida) {
-
-    if (!estadoMapa._ultimaPosParaRecorrido) {
-        estadoMapa._ultimaPosParaRecorrido = { lat, lng };
+function _acumularDistanciaRecorrida(lat, lng, accuracy, distanciaExigida, t) {
+    const precision = typeof accuracy === 'number' ? accuracy : 0;
+    const ref = estadoMapa._ultimaPosParaRecorrido;
+    if (!ref) {
+        estadoMapa._ultimaPosParaRecorrido = { lat, lng, t, precision };
         estadoMapa._saltoPendienteRecorrido = null;
-        return;
+        return false;
     }
 
-    const salto = calcularDistancia(estadoMapa._ultimaPosParaRecorrido.lat, estadoMapa._ultimaPosParaRecorrido.lng, lat, lng);
+    // Una lectura con la hora de la referencia, o anterior —repetida, o que llega desordenada—, no dice nada del camino.
+    const segundos = (t - ref.t) / 1000;
+    if (!(segundos > 0)) return false;
+
+    const salto = calcularDistancia(ref.lat, ref.lng, lat, lng);
 
     // El umbral de ruido nunca puede pedir un paso mayor que la distancia que el propio
     // tramo exige. Sin este techo, un tramo más corto que el umbral es IMPOSIBLE de
@@ -265,48 +281,43 @@ function _acumularDistanciaRecorrida(lat, lng, accuracy, distanciaExigida) {
     // quieto no completa". Pero ahí esa protección no puede existir — con ±15 m de error,
     // andar 12 m y no moverse son indistinguibles para el GPS; es física, no código. Y
     // estar dentro del radio de llegada de un tramo de 12 m significa estar en el sitio.
-    const umbralBase = Math.max(CONFIG.GPS.RECORRIDO_PASO_MINIMO_M, (typeof accuracy === 'number' ? accuracy : 0) * CONFIG.GPS.RECORRIDO_FACTOR_PRECISION);
+    const umbralBase = Math.max(CONFIG.GPS.RECORRIDO_PASO_MINIMO_M, precision * CONFIG.GPS.RECORRIDO_FACTOR_PRECISION);
     const umbralRuido = (typeof distanciaExigida === 'number' && distanciaExigida > 0)
         ? Math.min(umbralBase, distanciaExigida)
         : umbralBase;
-    const plausible = salto >= umbralRuido && salto <= CONFIG.GPS.RECORRIDO_SALTO_MAXIMO_M;
 
-    if (salto > CONFIG.GPS.RECORRIDO_SALTO_MAXIMO_M) {
-        // Salto imposible andando: no cuenta, pero la referencia SÍ se re-ancla aquí.
-        //
-        // Sin esto, anclar la referencia y moverla solo al contar deja un agujero: un hueco
-        // de GPS (móvil en el bolsillo, señal perdida en un callejón) de más de 150 m deja la
-        // referencia atrás para siempre, porque toda lectura posterior está también a más de
-        // 150 m de ella y ninguna vuelve a contar nunca. Medido sobre Av4-TR-15 (1917 m,
-        // exige 767 m), andado entero: sin re-anclar, un corte de 200 m o de 400 m da 0
-        // llegadas; con re-anclaje, los dos completan. Afecta a los 70 tramos de más de
-        // 375 m, donde un corte así cabe dentro del 40 % exigido.
-        //
-        // Re-anclar no puede regalar distancia: nunca suma. Un glitch que salta lejos y
-        // vuelve re-ancla dos veces y no acumula nada, que es justo lo que se quiere.
-        estadoMapa._ultimaPosParaRecorrido = { lat, lng };
+    // Más deprisa de lo que se anda o se pedalea: un fallo del GPS o un vehículo. No cuenta, y la referencia se mueve
+    // hasta aquí: si solo se moviera al contar, tras un salto así quedaría atrás para siempre. Re-anclar no puede regalar
+    // distancia: nunca suma. Un fallo que salta lejos y vuelve re-ancla dos veces y no acumula nada.
+    // Lo que cabe es lo que se recorre a esa velocidad en el tiempo entre las dos lecturas, más el error de las dos: sin él,
+    // el temblor del GPS a una lectura por segundo parecería ir deprisa. Medido (300 pasadas andando Av1-TR-1 con ±30 m):
+    // contando el error, el 100 % llega al 40 %; sin él, el 69 %. Quieto en el destino, el 0 % en los dos casos.
+    const velocidadMaxima = CONFIG.GPS.RECORRIDO_VELOCIDAD_MAXIMA_KMH / 3.6; // m/s
+    const demasiadoRapido = salto > velocidadMaxima * segundos + ref.precision + precision;
+    if (demasiadoRapido) {
+        estadoMapa._ultimaPosParaRecorrido = { lat, lng, t, precision };
         estadoMapa._saltoPendienteRecorrido = null;
-        return;
+        return false;
     }
 
-    if (!plausible) {
+    if (salto < umbralRuido) {
         // Alejamiento por debajo del ruido esperado: ni suma, ni mueve la referencia. Estar
         // quieto —con el temblor del GPS oscilando alrededor del mismo punto— pasa siempre
         // por aquí, y es lo que impide completar un tramo sin andarlo.
         estadoMapa._saltoPendienteRecorrido = null;
-        return;
+        return false;
     }
 
     if (estadoMapa._saltoPendienteRecorrido === null) {
         // Primera lectura lejos: puede ser movimiento real o una lectura ruidosa suelta.
         // Se anota y se espera a la siguiente antes de contarla.
         estadoMapa._saltoPendienteRecorrido = salto;
-        return;
+        return false;
     }
 
     // Segunda lectura seguida lejos de la referencia: es desplazamiento real.
     estadoMapa._distanciaRecorridaTramo = (estadoMapa._distanciaRecorridaTramo || 0) + salto;
-    estadoMapa._ultimaPosParaRecorrido = { lat, lng };
+    estadoMapa._ultimaPosParaRecorrido = { lat, lng, t, precision };
     estadoMapa._saltoPendienteRecorrido = null;
     return true;
 }
@@ -348,7 +359,7 @@ const estadoMapa = {
     // lo pone a null limpiarPorEstado() en cada cambio de modo, sin que eso deba borrar
     // progreso real de caminata ya acumulado.
     _distanciaRecorridaTramo: 0,
-    _ultimaPosParaRecorrido: null, // {lat,lng} de la última lectura contabilizada
+    _ultimaPosParaRecorrido: null, // {lat, lng, t, precision}: la referencia, la última lectura contabilizada (o re-anclada), con su hora y su precisión
     _tramoDeRecorrido: null,       // id del tramo al que pertenece _distanciaRecorridaTramo
     _saltoPendienteRecorrido: null, // desplazamiento a la espera de confirmarse en la lectura siguiente
     // Estado para consultas de cambio de parada
@@ -2558,6 +2569,9 @@ async function procesarPosicionGPSParaAventura(posicion) {
         // Actualizar estado (estadoMapa es la única fuente de verdad)
         estadoMapa.gpsPrecision = accuracy;
         estadoMapa.ultimaUbicacion = { lat: latitude, lng: longitude };
+        // La hora de la lectura, la que trae el GPS (Position.timestamp); sin ella, la de ahora. Con ella juzga el recorrido
+        // de un tramo la velocidad de cada salto.
+        const horaDeLaLectura = Number.isFinite(posicion?.timestamp) ? posicion.timestamp : Date.now();
 
         // Sincronizar con el estado global del padre
         sincronizarEstadoGPSConPadre();
@@ -2675,7 +2689,7 @@ async function procesarPosicionGPSParaAventura(posicion) {
         const longitudRealTramo = esTramoActivo ? _calcularLongitudRealTramo(siguienteParada) : 0;
         // Lo andado se guarda con el progreso en cuanto crece (persistProgressState del padre, vv_progreso): una recarga a
         // mitad del tramo lo repone (restaurarRecorrido) y no hay que volver a andarlo (spec 231).
-        if (esTramoActivo && _acumularDistanciaRecorrida(latitude, longitude, accuracy, longitudRealTramo * CONFIG.GPS.RECORRIDO_MINIMO_TRAMO)) {
+        if (esTramoActivo && _acumularDistanciaRecorrida(latitude, longitude, accuracy, longitudRealTramo * CONFIG.GPS.RECORRIDO_MINIMO_TRAMO, horaDeLaLectura)) {
             if (typeof globalThis.persistProgressState === 'function') globalThis.persistProgressState();
             else logger.error(`${logPrefix} persistProgressState no está: lo andado del tramo no se guarda`);
         }

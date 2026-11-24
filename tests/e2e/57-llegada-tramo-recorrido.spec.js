@@ -27,7 +27,7 @@
  *   TA-1  Recorriendo el tramo entero a paso humano, la llegada se notifica.
  *   TA-2  Quieto en el destino sin haberlo recorrido, NO se notifica (±10/±20/±30 m).
  *   TA-3  Control: una parada sí se detecta al llegar — no exige recorrido.
- *   TA-4  Un corte de GPS mayor que el salto máximo plausible no deja el contador clavado.
+ *   TA-4  Un corte de GPS de cientos de metros, andando, no deja el contador clavado: el salto cuenta por su velocidad.
  *   TA-5  Un tramo más corto que el umbral de ruido se puede completar andándolo.
  */
 
@@ -123,6 +123,8 @@ async function recorrer(page, { id, modo, precision, corteMetros = 0 }) {
         }
       }
       for (let i = 0; i < 10; i++) posiciones.push(destino);   // parado al llegar
+      // La hora de cada lectura (1 Hz), antes de quitar el corte: tras él, la lectura llega con el tiempo que ha pasado.
+      posiciones.forEach((p, i) => { posiciones[i] = { lat: p.lat, lng: p.lng, t: i * 1000 }; });
       if (corte > 0) {
         // Corte de GPS: se pierden las lecturas de un trecho contiguo de `corte` metros a
         // partir de los 100 m de camino. Al recuperar señal el usuario reaparece mucho más
@@ -131,7 +133,7 @@ async function recorrer(page, { id, modo, precision, corteMetros = 0 }) {
         posiciones.splice(desde, Math.round(corte / 1.4));
       }
     } else {
-      for (let i = 0; i < 150; i++) posiciones.push(destino);  // aparece en el destino sin recorrer
+      for (let i = 0; i < 150; i++) posiciones.push({ lat: destino.lat, lng: destino.lng, t: i * 1000 });  // aparece en el destino sin recorrer
     }
 
     // Ruido DETERMINISTA (mulberry32 sembrado con la precisión): un test de la suite no
@@ -145,13 +147,15 @@ async function recorrer(page, { id, modo, precision, corteMetros = 0 }) {
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
 
+    // Cada lectura con su hora, como la trae un GPS (Position.timestamp): el contador juzga cada salto por su velocidad.
+    const base = Date.now();
     for (const p0 of posiciones) {
       // Ruido gaussiano (suma de 3 uniformes) dentro del círculo de precisión, como en la calle.
       const rl = (aleatorio() + aleatorio() + aleatorio() - 1.5) * prec / 1.5;
       const rg = (aleatorio() + aleatorio() + aleatorio() - 1.5) * prec / 1.5;
       await fm.procesarPosicionGPSParaAventura({
         coords: { latitude: p0.lat + rl / M, longitude: p0.lng + rg / (M * Math.cos(p0.lat * Math.PI / 180)), accuracy: prec },
-        timestamp: Date.now(),
+        timestamp: base + p0.t,
       });
     }
     return { lecturas: posiciones.length };
@@ -193,11 +197,9 @@ test.describe('TA — llegada a un tramo: exige recorrido real, y el recorrido d
     await conLlegada(page, 'Av1-P-1', 'una parada debe detectarse al llegar a ella');
   });
 
-  // Un corte de GPS más largo que SALTO_MAXIMO_PLAUSIBLE (150 m) no puede inutilizar el
-  // tramo: si la referencia del acumulador solo se moviera al contar, quedaría atrás para
-  // siempre y ninguna lectura posterior volvería a sumar. Av4-TR-15 es el tramo más largo
-  // del proyecto (1917 m, exige 767 m); los 70 tramos de más de 375 m admiten un corte así
-  // dentro del 40 % exigido.
+  // Un corte de GPS de cientos de metros no puede inutilizar el tramo: la lectura que llega tras él trae la hora, y a
+  // paso humano su salto cuenta por su velocidad (CONFIG.GPS.RECORRIDO_VELOCIDAD_MAXIMA_KMH). Av4-TR-15 es el tramo más
+  // largo del proyecto (1917 m, exige 767 m).
   for (const corteMetros of [200, 400]) {
     test(`TA-4.${corteMetros}. Un corte de GPS de ${corteMetros} m no deja el contador clavado`, async ({ page, context }) => {
       const resueltos = await prepararAventura(page, context, 'Av4-TR-15', 'Aventura4');

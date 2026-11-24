@@ -17,7 +17,7 @@
  *
  * Por los caminos reales: el padre con sus hijos en AVENTURA, en inglés (como el spec 229), las lecturas por el mapa
  * —cada punto del camino dos veces, la confirmación que pide el contador— y la recarga con su diálogo de reanudación. El
- * sensor emulado está a 400 m de todo el tramo: un salto de más de 150 m no suma (CONFIG.GPS.RECORRIDO_SALTO_MAXIMO_M), así
+ * sensor emulado está a 3 km del tramo: su lectura real salta más deprisa de lo que nadie anda (CONFIG.GPS.RECORRIDO_VELOCIDAD_MAXIMA_KMH), así
  * que las lecturas reales, lleguen cuando lleguen, no regalan camino.
  *
  * ROJO ANTES QUE VERDE: sin guardar lo andado caen RT-1 y RT-2; RT-3 pasa antes y después.
@@ -33,9 +33,11 @@ const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const TRAMO = { id: 'Av1-TR-1', clave: 'padre-TR1', fin: { lat: 39.47959, lng: -0.37583 } };
 const OTRO_TRAMO = 'Av1-TR-2';
 const R = 6371000; // el radio de la Tierra de calcularDistancia (js/utils.js)
-const LEJOS = { lat: TRAMO.fin.lat + (400 / R) * (180 / Math.PI), lng: TRAMO.fin.lng }; // 400 m al norte del final
+const LEJOS = { lat: TRAMO.fin.lat + (3000 / R) * (180 / Math.PI), lng: TRAMO.fin.lng }; // 3 km al norte del final
 
-const lectura = (page, p) => page.evaluate((x) => globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { latitude: x.lat, longitude: x.lng, accuracy: 5 }, timestamp: Date.now() }), p);
+// Cada lectura con su hora, como la trae un GPS (Position.timestamp): 30 s entre una y la siguiente, el paso de quien anda.
+let horaDeLaLectura = Date.now();
+const lectura = (page, p) => page.evaluate((x) => globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { latitude: x.lat, longitude: x.lng, accuracy: 5 }, timestamp: x.t }), { ...p, t: (horaDeLaLectura += 30_000) });
 const caminoDelTramo = (page) => page.evaluate(async (i) => {
   const { puntosDelCamino, calcularDistancia } = await import('/js/utils.js');
   const el = globalThis.AVENTURA_PARADAS.find((c) => c.id === i);

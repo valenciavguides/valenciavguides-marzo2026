@@ -54,8 +54,15 @@ const alNorte = (p, metros) => ({ lat: p.lat + (metros / R) * (180 / Math.PI), l
 // A 300 m de la parada y del final del tramo (son el mismo sitio): la franja «lejos».
 const LEJOS = alNorte(PARADA, 300);
 
-/** Una lectura del GPS por el mismo sitio por el que entra la del sensor. */
-const lectura = (page, p) => page.evaluate((x) => globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { latitude: x.lat, longitude: x.lng, accuracy: 5 }, timestamp: Date.now() }), p);
+/**
+ * Una lectura del GPS por el mismo sitio por el que entra la del sensor, con su hora: una por segundo, en un reloj de la
+ * página que va por delante del real (el recorrido de un tramo juzga cada salto por su velocidad, y la lectura real del
+ * sensor, más vieja que la referencia, no cuenta).
+ */
+const lectura = (page, p) => page.evaluate((x) => {
+  globalThis.__horaGpsE2E = (globalThis.__horaGpsE2E ?? Date.now() + 5_000) + 1_000;
+  return globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { latitude: x.lat, longitude: x.lng, accuracy: 5 }, timestamp: globalThis.__horaGpsE2E });
+}, p);
 
 const padre = (page, p) => page.evaluate((x) => {
   const e = globalThis.estadoPadre;
@@ -183,7 +190,11 @@ async function andarElTramo(page, { hastaElFinal }) {
       for (let k = 0; k < n; k++) posiciones.push({ lat: pts[i].lat + (pts[i + 1].lat - pts[i].lat) * (k / n), lng: pts[i].lng + (pts[i + 1].lng - pts[i].lng) * (k / n) });
     }
     for (let i = 0; i < 6; i++) posiciones.push(pts.at(-1));
-    for (const p of posiciones) await globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { latitude: p.lat, longitude: p.lng, accuracy: 5 }, timestamp: Date.now() });
+    // A 1,4 m/s, una lectura por segundo, con el reloj de `lectura`.
+    for (const p of posiciones) {
+      globalThis.__horaGpsE2E = (globalThis.__horaGpsE2E ?? Date.now() + 5_000) + 1_000;
+      await globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { latitude: p.lat, longitude: p.lng, accuracy: 5 }, timestamp: globalThis.__horaGpsE2E });
+    }
   }, { id: TRAMO.id, hastaElFinal });
 }
 

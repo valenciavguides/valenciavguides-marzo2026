@@ -61,10 +61,15 @@ async function activar(page, logs, id, tipo) {
   await expect.poll(() => logs.some((l) => l.includes(`[hijo2][CAMBIO_PARADA] parada=${id} tipo=${tipo}`)), { timeout: 10_000, message: `hijo2 toma ${id}` }).toBe(true);
 }
 
+// Cada lectura con su hora, como la trae un GPS (Position.timestamp): 30 s entre una y la siguiente, el tiempo de andar los
+// 40 m entre las lecturas de FC-2 (el recorrido de un tramo juzga cada salto por su velocidad). El reloj va por delante del
+// real: la lectura real del sensor emulado, más vieja que la referencia, no cuenta.
 async function enviarLectura(page, coords) {
   await page.evaluate(async (c) => {
+    globalThis.__horaGpsE2E = (globalThis.__horaGpsE2E ?? Date.now() + 5_000) + 30_000;
     await globalThis.funcionesMapa.procesarPosicionGPSParaAventura({
       coords: { latitude: c.lat, longitude: c.lng, accuracy: 8 },
+      timestamp: globalThis.__horaGpsE2E,
     });
   }, coords);
 }

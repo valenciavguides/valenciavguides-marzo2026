@@ -71,11 +71,12 @@ export const CONFIG = {
         /** Parte de la longitud real de un tramo que hay que recorrer antes de poder llegar a su final. */
         RECORRIDO_MINIMO_TRAMO: 0.4,
         /** El recorrido de un tramo no cuenta un paso menor que el ruido de la lectura: el mayor de RECORRIDO_PASO_MINIMO_M y
-         *  su precisión por RECORRIDO_FACTOR_PRECISION (nunca más que lo que el tramo exige). Un salto de más de
-         *  RECORRIDO_SALTO_MAXIMO_M no se cuenta: es imposible andando, y la referencia se mueve hasta él (metros). */
+         *  su precisión por RECORRIDO_FACTOR_PRECISION (metros; nunca más que lo que el tramo exige). Tampoco un salto que no
+         *  cabe en lo que se recorre a RECORRIDO_VELOCIDAD_MAXIMA_KMH (km/h: a pie, en bici o en patinete) en el tiempo entre
+         *  las dos lecturas, más el error de las dos: es un fallo del GPS o un vehículo, y la referencia se mueve hasta él. */
         RECORRIDO_PASO_MINIMO_M: 10,
         RECORRIDO_FACTOR_PRECISION: 1.5,
-        RECORRIDO_SALTO_MAXIMO_M: 150,
+        RECORRIDO_VELOCIDAD_MAXIMA_KMH: 30,
         /** El bloqueo por lejanía: a más de ZONA_M de toda la ruta, con ZONA_LECTURAS_PARA_BLOQUEAR lecturas seguidas de
          *  precisión no peor que ZONA_PRECISION_MAXIMA_M, comprobadas cada ZONA_ESPERA_MS mientras no hay bloqueo. */
         ZONA_M: 5000,

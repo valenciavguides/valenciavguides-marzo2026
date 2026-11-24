@@ -119,12 +119,17 @@ async function prepararEscenarioTramo(page) {
   }, TRAMO);
 }
 
+// La hora de cada lectura, como la trae un GPS de verdad (Position.timestamp): 30 s entre una y la siguiente, el paso de
+// quien anda. El recorrido de un tramo juzga cada salto por su velocidad (CONFIG.GPS.RECORRIDO_VELOCIDAD_MAXIMA_KMH).
+let horaDeLaLectura = Date.now();
 async function enviarLecturaGPS(page, coords, accuracy = 5) {
-  await page.evaluate(async ({ coords, accuracy }) => {
+  horaDeLaLectura += 30_000;
+  await page.evaluate(async ({ coords, accuracy, timestamp }) => {
     await globalThis.funcionesMapa.procesarPosicionGPSParaAventura({
       coords: { latitude: coords.lat, longitude: coords.lng, accuracy },
+      timestamp,
     });
-  }, { coords, accuracy });
+  }, { coords, accuracy, timestamp: horaDeLaLectura });
 }
 
 // Punto a una distancia y rumbo dados de un origen — mismo cálculo geodésico que
