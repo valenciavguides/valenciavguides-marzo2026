@@ -15894,38 +15894,38 @@ export const AUDIOS_AVENTURAS = {
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
-      // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+      // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
       {
         id: "audio-Av4-TR-7-es",
-        title: "Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada)",
+        title: "Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
-      // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+      // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
       {
         id: "audio-Av4-P-13-es",
-        title: "Parada 13: Na Turia (Plataforma elevada)",
+        title: "Parada 13: Naturia (Plataforma elevada)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
-      // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+      // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
       {
         id: "audio-Av4-TR-8-es",
-        title: "Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
-      // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+      // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
       {
         id: "audio-Av4-P-14-es",
-        title: "Parada 14: Na Turia (Museo)",
+        title: "Parada 14: Naturia (Museo)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
-      // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+      // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
       {
         id: "audio-Av4-TR-9-es",
-        title: "Tramo 9: Na Turia → Puente Amarillo",
+        title: "Tramo 9: Naturia → Puente Amarillo",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -16350,38 +16350,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+      // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
       {
         id: "audio-Av4-TR-7-en",
-        title: "Section 7: Estadio de Atletismo → Na Turia (Plataforma elevada)",
+        title: "Section 7: Estadio de Atletismo → Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+      // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
       {
         id: "audio-Av4-P-13-en",
-        title: "Stop 13: Na Turia (Plataforma elevada)",
+        title: "Stop 13: Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+      // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
       {
         id: "audio-Av4-TR-8-en",
-        title: "Section 8: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Section 8: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+      // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
       {
         id: "audio-Av4-P-14-en",
-        title: "Stop 14: Na Turia (Museo)",
+        title: "Stop 14: Naturia (Museo)",
         file: ""
       },
 
-      // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+      // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
       {
         id: "audio-Av4-TR-9-en",
-        title: "Section 9: Na Turia → Puente Amarillo",
+        title: "Section 9: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -16806,38 +16806,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+      // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
       {
         id: "audio-Av4-TR-7-fr",
-        title: "Section 7: Estadio de Atletismo → Na Turia (Plataforma elevada)",
+        title: "Section 7: Estadio de Atletismo → Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+      // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
       {
         id: "audio-Av4-P-13-fr",
-        title: "Étape 13: Na Turia (Plataforma elevada)",
+        title: "Étape 13: Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+      // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
       {
         id: "audio-Av4-TR-8-fr",
-        title: "Section 8: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Section 8: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+      // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
       {
         id: "audio-Av4-P-14-fr",
-        title: "Étape 14: Na Turia (Museo)",
+        title: "Étape 14: Naturia (Museo)",
         file: ""
       },
 
-      // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+      // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
       {
         id: "audio-Av4-TR-9-fr",
-        title: "Section 9: Na Turia → Puente Amarillo",
+        title: "Section 9: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -17262,38 +17262,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+      // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
       {
         id: "audio-Av4-TR-7-it",
-        title: "Tratto 7: Estadio de Atletismo → Na Turia (Plataforma elevada)",
+        title: "Tratto 7: Estadio de Atletismo → Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+      // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
       {
         id: "audio-Av4-P-13-it",
-        title: "Tappa 13: Na Turia (Plataforma elevada)",
+        title: "Tappa 13: Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+      // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
       {
         id: "audio-Av4-TR-8-it",
-        title: "Tratto 8: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Tratto 8: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+      // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
       {
         id: "audio-Av4-P-14-it",
-        title: "Tappa 14: Na Turia (Museo)",
+        title: "Tappa 14: Naturia (Museo)",
         file: ""
       },
 
-      // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+      // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
       {
         id: "audio-Av4-TR-9-it",
-        title: "Tratto 9: Na Turia → Puente Amarillo",
+        title: "Tratto 9: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -17718,38 +17718,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+      // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
       {
         id: "audio-Av4-TR-7-nl",
-        title: "Traject 7: Estadio de Atletismo → Na Turia (Plataforma elevada)",
+        title: "Traject 7: Estadio de Atletismo → Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+      // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
       {
         id: "audio-Av4-P-13-nl",
-        title: "Stop 13: Na Turia (Plataforma elevada)",
+        title: "Stop 13: Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+      // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
       {
         id: "audio-Av4-TR-8-nl",
-        title: "Traject 8: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Traject 8: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+      // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
       {
         id: "audio-Av4-P-14-nl",
-        title: "Stop 14: Na Turia (Museo)",
+        title: "Stop 14: Naturia (Museo)",
         file: ""
       },
 
-      // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+      // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
       {
         id: "audio-Av4-TR-9-nl",
-        title: "Traject 9: Na Turia → Puente Amarillo",
+        title: "Traject 9: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -18174,38 +18174,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+      // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
       {
         id: "audio-Av4-TR-7-ja",
-        title: "区間 7: Estadio de Atletismo → Na Turia (Plataforma elevada)",
+        title: "区間 7: Estadio de Atletismo → Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+      // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
       {
         id: "audio-Av4-P-13-ja",
-        title: "停留所 13: Na Turia (Plataforma elevada)",
+        title: "停留所 13: Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+      // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
       {
         id: "audio-Av4-TR-8-ja",
-        title: "区間 8: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "区間 8: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+      // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
       {
         id: "audio-Av4-P-14-ja",
-        title: "停留所 14: Na Turia (Museo)",
+        title: "停留所 14: Naturia (Museo)",
         file: ""
       },
 
-      // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+      // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
       {
         id: "audio-Av4-TR-9-ja",
-        title: "区間 9: Na Turia → Puente Amarillo",
+        title: "区間 9: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -18630,38 +18630,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+      // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
       {
         id: "audio-Av4-TR-7-de",
-        title: "Abschnitt 7: Estadio de Atletismo → Na Turia (Plataforma elevada)",
+        title: "Abschnitt 7: Estadio de Atletismo → Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+      // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
       {
         id: "audio-Av4-P-13-de",
-        title: "Halt 13: Na Turia (Plataforma elevada)",
+        title: "Halt 13: Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+      // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
       {
         id: "audio-Av4-TR-8-de",
-        title: "Abschnitt 8: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Abschnitt 8: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+      // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
       {
         id: "audio-Av4-P-14-de",
-        title: "Halt 14: Na Turia (Museo)",
+        title: "Halt 14: Naturia (Museo)",
         file: ""
       },
 
-      // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+      // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
       {
         id: "audio-Av4-TR-9-de",
-        title: "Abschnitt 9: Na Turia → Puente Amarillo",
+        title: "Abschnitt 9: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -19086,38 +19086,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+      // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
       {
         id: "audio-Av4-TR-7-zh",
-        title: "段 7: Estadio de Atletismo → Na Turia (Plataforma elevada)",
+        title: "段 7: Estadio de Atletismo → Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+      // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
       {
         id: "audio-Av4-P-13-zh",
-        title: "站 13: Na Turia (Plataforma elevada)",
+        title: "站 13: Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+      // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
       {
         id: "audio-Av4-TR-8-zh",
-        title: "段 8: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "段 8: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+      // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
       {
         id: "audio-Av4-P-14-zh",
-        title: "站 14: Na Turia (Museo)",
+        title: "站 14: Naturia (Museo)",
         file: ""
       },
 
-      // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+      // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
       {
         id: "audio-Av4-TR-9-zh",
-        title: "段 9: Na Turia → Puente Amarillo",
+        title: "段 9: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -19542,38 +19542,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+      // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
       {
         id: "audio-Av4-TR-7-pl",
-        title: "Odcinek 7: Estadio de Atletismo → Na Turia (Plataforma elevada)",
+        title: "Odcinek 7: Estadio de Atletismo → Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+      // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
       {
         id: "audio-Av4-P-13-pl",
-        title: "Przystanek 13: Na Turia (Plataforma elevada)",
+        title: "Przystanek 13: Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+      // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
       {
         id: "audio-Av4-TR-8-pl",
-        title: "Odcinek 8: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Odcinek 8: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+      // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
       {
         id: "audio-Av4-P-14-pl",
-        title: "Przystanek 14: Na Turia (Museo)",
+        title: "Przystanek 14: Naturia (Museo)",
         file: ""
       },
 
-      // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+      // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
       {
         id: "audio-Av4-TR-9-pl",
-        title: "Odcinek 9: Na Turia → Puente Amarillo",
+        title: "Odcinek 9: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -19998,38 +19998,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+      // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
       {
         id: "audio-Av4-TR-7-pt",
-        title: "Percurso 7: Estadio de Atletismo → Na Turia (Plataforma elevada)",
+        title: "Percurso 7: Estadio de Atletismo → Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+      // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
       {
         id: "audio-Av4-P-13-pt",
-        title: "Parada 13: Na Turia (Plataforma elevada)",
+        title: "Parada 13: Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+      // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
       {
         id: "audio-Av4-TR-8-pt",
-        title: "Percurso 8: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Percurso 8: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+      // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
       {
         id: "audio-Av4-P-14-pt",
-        title: "Parada 14: Na Turia (Museo)",
+        title: "Parada 14: Naturia (Museo)",
         file: ""
       },
 
-      // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+      // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
       {
         id: "audio-Av4-TR-9-pt",
-        title: "Percurso 9: Na Turia → Puente Amarillo",
+        title: "Percurso 9: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -20454,38 +20454,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+      // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
       {
         id: "audio-Av4-TR-7-ru",
-        title: "Участок 7: Estadio de Atletismo → Na Turia (Plataforma elevada)",
+        title: "Участок 7: Estadio de Atletismo → Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+      // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
       {
         id: "audio-Av4-P-13-ru",
-        title: "Остановка 13: Na Turia (Plataforma elevada)",
+        title: "Остановка 13: Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+      // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
       {
         id: "audio-Av4-TR-8-ru",
-        title: "Участок 8: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Участок 8: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+      // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
       {
         id: "audio-Av4-P-14-ru",
-        title: "Остановка 14: Na Turia (Museo)",
+        title: "Остановка 14: Naturia (Museo)",
         file: ""
       },
 
-      // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+      // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
       {
         id: "audio-Av4-TR-9-ru",
-        title: "Участок 9: Na Turia → Puente Amarillo",
+        title: "Участок 9: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -20910,38 +20910,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+      // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
       {
         id: "audio-Av4-TR-7-uk",
-        title: "Ділянка 7: Estadio de Atletismo → Na Turia (Plataforma elevada)",
+        title: "Ділянка 7: Estadio de Atletismo → Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+      // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
       {
         id: "audio-Av4-P-13-uk",
-        title: "Зупинка 13: Na Turia (Plataforma elevada)",
+        title: "Зупинка 13: Naturia (Plataforma elevada)",
         file: ""
       },
 
-      // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+      // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
       {
         id: "audio-Av4-TR-8-uk",
-        title: "Ділянка 8: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Ділянка 8: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+      // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
       {
         id: "audio-Av4-P-14-uk",
-        title: "Зупинка 14: Na Turia (Museo)",
+        title: "Зупинка 14: Naturia (Museo)",
         file: ""
       },
 
-      // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+      // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
       {
         id: "audio-Av4-TR-9-uk",
-        title: "Ділянка 9: Na Turia → Puente Amarillo",
+        title: "Ділянка 9: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -31612,38 +31612,38 @@ export const AUDIOS_AVENTURAS = {
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
-      // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+      // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
       {
         id: "audio-Av34km-TR-67-es",
-        title: "Tramo 67: Estadio de Atletismo → Na Turia",
+        title: "Tramo 67: Estadio de Atletismo → Naturia",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
-      // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+      // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
       {
         id: "audio-Av34km-P-104-es",
-        title: "Parada 104: Na Turia",
+        title: "Parada 104: Naturia",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
-      // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+      // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
       {
         id: "audio-Av34km-TR-68-es",
-        title: "Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
-      // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+      // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
       {
         id: "audio-Av34km-P-105-es",
-        title: "Parada 105: Na Turia",
+        title: "Parada 105: Naturia",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
-      // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+      // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
       {
         id: "audio-Av34km-TR-69-es",
-        title: "Tramo 69: Na Turia → Puente Amarillo",
+        title: "Tramo 69: Naturia → Puente Amarillo",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -33273,38 +33273,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+      // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
       {
         id: "audio-Av34km-TR-67-en",
-        title: "Section 67: Estadio de Atletismo → Na Turia",
+        title: "Section 67: Estadio de Atletismo → Naturia",
         file: ""
       },
 
-      // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+      // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
       {
         id: "audio-Av34km-P-104-en",
-        title: "Stop 104: Na Turia",
+        title: "Stop 104: Naturia",
         file: ""
       },
 
-      // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+      // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
       {
         id: "audio-Av34km-TR-68-en",
-        title: "Section 68: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Section 68: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+      // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
       {
         id: "audio-Av34km-P-105-en",
-        title: "Stop 105: Na Turia",
+        title: "Stop 105: Naturia",
         file: ""
       },
 
-      // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+      // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
       {
         id: "audio-Av34km-TR-69-en",
-        title: "Section 69: Na Turia → Puente Amarillo",
+        title: "Section 69: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -34934,38 +34934,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+      // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
       {
         id: "audio-Av34km-TR-67-fr",
-        title: "Section 67: Estadio de Atletismo → Na Turia",
+        title: "Section 67: Estadio de Atletismo → Naturia",
         file: ""
       },
 
-      // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+      // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
       {
         id: "audio-Av34km-P-104-fr",
-        title: "Étape 104: Na Turia",
+        title: "Étape 104: Naturia",
         file: ""
       },
 
-      // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+      // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
       {
         id: "audio-Av34km-TR-68-fr",
-        title: "Section 68: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Section 68: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+      // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
       {
         id: "audio-Av34km-P-105-fr",
-        title: "Étape 105: Na Turia",
+        title: "Étape 105: Naturia",
         file: ""
       },
 
-      // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+      // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
       {
         id: "audio-Av34km-TR-69-fr",
-        title: "Section 69: Na Turia → Puente Amarillo",
+        title: "Section 69: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -36595,38 +36595,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+      // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
       {
         id: "audio-Av34km-TR-67-it",
-        title: "Tratto 67: Estadio de Atletismo → Na Turia",
+        title: "Tratto 67: Estadio de Atletismo → Naturia",
         file: ""
       },
 
-      // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+      // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
       {
         id: "audio-Av34km-P-104-it",
-        title: "Tappa 104: Na Turia",
+        title: "Tappa 104: Naturia",
         file: ""
       },
 
-      // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+      // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
       {
         id: "audio-Av34km-TR-68-it",
-        title: "Tratto 68: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Tratto 68: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+      // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
       {
         id: "audio-Av34km-P-105-it",
-        title: "Tappa 105: Na Turia",
+        title: "Tappa 105: Naturia",
         file: ""
       },
 
-      // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+      // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
       {
         id: "audio-Av34km-TR-69-it",
-        title: "Tratto 69: Na Turia → Puente Amarillo",
+        title: "Tratto 69: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -38256,38 +38256,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+      // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
       {
         id: "audio-Av34km-TR-67-nl",
-        title: "Traject 67: Estadio de Atletismo → Na Turia",
+        title: "Traject 67: Estadio de Atletismo → Naturia",
         file: ""
       },
 
-      // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+      // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
       {
         id: "audio-Av34km-P-104-nl",
-        title: "Stop 104: Na Turia",
+        title: "Stop 104: Naturia",
         file: ""
       },
 
-      // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+      // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
       {
         id: "audio-Av34km-TR-68-nl",
-        title: "Traject 68: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Traject 68: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+      // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
       {
         id: "audio-Av34km-P-105-nl",
-        title: "Stop 105: Na Turia",
+        title: "Stop 105: Naturia",
         file: ""
       },
 
-      // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+      // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
       {
         id: "audio-Av34km-TR-69-nl",
-        title: "Traject 69: Na Turia → Puente Amarillo",
+        title: "Traject 69: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -39917,38 +39917,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+      // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
       {
         id: "audio-Av34km-TR-67-ja",
-        title: "区間 67: Estadio de Atletismo → Na Turia",
+        title: "区間 67: Estadio de Atletismo → Naturia",
         file: ""
       },
 
-      // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+      // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
       {
         id: "audio-Av34km-P-104-ja",
-        title: "停留所 104: Na Turia",
+        title: "停留所 104: Naturia",
         file: ""
       },
 
-      // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+      // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
       {
         id: "audio-Av34km-TR-68-ja",
-        title: "区間 68: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "区間 68: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+      // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
       {
         id: "audio-Av34km-P-105-ja",
-        title: "停留所 105: Na Turia",
+        title: "停留所 105: Naturia",
         file: ""
       },
 
-      // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+      // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
       {
         id: "audio-Av34km-TR-69-ja",
-        title: "区間 69: Na Turia → Puente Amarillo",
+        title: "区間 69: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -41578,38 +41578,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+      // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
       {
         id: "audio-Av34km-TR-67-de",
-        title: "Abschnitt 67: Estadio de Atletismo → Na Turia",
+        title: "Abschnitt 67: Estadio de Atletismo → Naturia",
         file: ""
       },
 
-      // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+      // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
       {
         id: "audio-Av34km-P-104-de",
-        title: "Halt 104: Na Turia",
+        title: "Halt 104: Naturia",
         file: ""
       },
 
-      // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+      // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
       {
         id: "audio-Av34km-TR-68-de",
-        title: "Abschnitt 68: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Abschnitt 68: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+      // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
       {
         id: "audio-Av34km-P-105-de",
-        title: "Halt 105: Na Turia",
+        title: "Halt 105: Naturia",
         file: ""
       },
 
-      // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+      // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
       {
         id: "audio-Av34km-TR-69-de",
-        title: "Abschnitt 69: Na Turia → Puente Amarillo",
+        title: "Abschnitt 69: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -43239,38 +43239,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+      // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
       {
         id: "audio-Av34km-TR-67-zh",
-        title: "段 67: Estadio de Atletismo → Na Turia",
+        title: "段 67: Estadio de Atletismo → Naturia",
         file: ""
       },
 
-      // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+      // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
       {
         id: "audio-Av34km-P-104-zh",
-        title: "站 104: Na Turia",
+        title: "站 104: Naturia",
         file: ""
       },
 
-      // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+      // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
       {
         id: "audio-Av34km-TR-68-zh",
-        title: "段 68: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "段 68: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+      // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
       {
         id: "audio-Av34km-P-105-zh",
-        title: "站 105: Na Turia",
+        title: "站 105: Naturia",
         file: ""
       },
 
-      // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+      // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
       {
         id: "audio-Av34km-TR-69-zh",
-        title: "段 69: Na Turia → Puente Amarillo",
+        title: "段 69: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -44900,38 +44900,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+      // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
       {
         id: "audio-Av34km-TR-67-pl",
-        title: "Odcinek 67: Estadio de Atletismo → Na Turia",
+        title: "Odcinek 67: Estadio de Atletismo → Naturia",
         file: ""
       },
 
-      // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+      // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
       {
         id: "audio-Av34km-P-104-pl",
-        title: "Przystanek 104: Na Turia",
+        title: "Przystanek 104: Naturia",
         file: ""
       },
 
-      // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+      // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
       {
         id: "audio-Av34km-TR-68-pl",
-        title: "Odcinek 68: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Odcinek 68: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+      // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
       {
         id: "audio-Av34km-P-105-pl",
-        title: "Przystanek 105: Na Turia",
+        title: "Przystanek 105: Naturia",
         file: ""
       },
 
-      // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+      // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
       {
         id: "audio-Av34km-TR-69-pl",
-        title: "Odcinek 69: Na Turia → Puente Amarillo",
+        title: "Odcinek 69: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -46561,38 +46561,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+      // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
       {
         id: "audio-Av34km-TR-67-pt",
-        title: "Percurso 67: Estadio de Atletismo → Na Turia",
+        title: "Percurso 67: Estadio de Atletismo → Naturia",
         file: ""
       },
 
-      // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+      // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
       {
         id: "audio-Av34km-P-104-pt",
-        title: "Parada 104: Na Turia",
+        title: "Parada 104: Naturia",
         file: ""
       },
 
-      // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+      // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
       {
         id: "audio-Av34km-TR-68-pt",
-        title: "Percurso 68: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Percurso 68: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+      // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
       {
         id: "audio-Av34km-P-105-pt",
-        title: "Parada 105: Na Turia",
+        title: "Parada 105: Naturia",
         file: ""
       },
 
-      // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+      // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
       {
         id: "audio-Av34km-TR-69-pt",
-        title: "Percurso 69: Na Turia → Puente Amarillo",
+        title: "Percurso 69: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -48222,38 +48222,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+      // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
       {
         id: "audio-Av34km-TR-67-ru",
-        title: "Участок 67: Estadio de Atletismo → Na Turia",
+        title: "Участок 67: Estadio de Atletismo → Naturia",
         file: ""
       },
 
-      // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+      // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
       {
         id: "audio-Av34km-P-104-ru",
-        title: "Остановка 104: Na Turia",
+        title: "Остановка 104: Naturia",
         file: ""
       },
 
-      // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+      // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
       {
         id: "audio-Av34km-TR-68-ru",
-        title: "Участок 68: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Участок 68: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+      // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
       {
         id: "audio-Av34km-P-105-ru",
-        title: "Остановка 105: Na Turia",
+        title: "Остановка 105: Naturia",
         file: ""
       },
 
-      // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+      // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
       {
         id: "audio-Av34km-TR-69-ru",
-        title: "Участок 69: Na Turia → Puente Amarillo",
+        title: "Участок 69: Naturia → Puente Amarillo",
         file: ""
       },
 
@@ -49883,38 +49883,38 @@ export const AUDIOS_AVENTURAS = {
         file: ""
       },
 
-      // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+      // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
       {
         id: "audio-Av34km-TR-67-uk",
-        title: "Ділянка 67: Estadio de Atletismo → Na Turia",
+        title: "Ділянка 67: Estadio de Atletismo → Naturia",
         file: ""
       },
 
-      // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+      // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
       {
         id: "audio-Av34km-P-104-uk",
-        title: "Зупинка 104: Na Turia",
+        title: "Зупинка 104: Naturia",
         file: ""
       },
 
-      // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+      // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
       {
         id: "audio-Av34km-TR-68-uk",
-        title: "Ділянка 68: Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        title: "Ділянка 68: Naturia (Plataforma elevada) → Naturia (Museo)",
         file: ""
       },
 
-      // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+      // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
       {
         id: "audio-Av34km-P-105-uk",
-        title: "Зупинка 105: Na Turia",
+        title: "Зупинка 105: Naturia",
         file: ""
       },
 
-      // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+      // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
       {
         id: "audio-Av34km-TR-69-uk",
-        title: "Ділянка 69: Na Turia → Puente Amarillo",
+        title: "Ділянка 69: Naturia → Puente Amarillo",
         file: ""
       },
 

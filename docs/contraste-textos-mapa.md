@@ -123,7 +123,7 @@ Párrafo `49-B`:
 
 ### 6. `Av4-TR-8` — Aventura4
 
-- **Sitio:** Na Turia (Plataforma elevada) → Na Turia (Museo)
+- **Sitio:** Naturia (Plataforma elevada) → Naturia (Museo)
 - **El mapa dice:** `11→11` → destino `11`
 - **El texto nombra:** 14
 - **En el recorrido:** Av4-P-13 (11)  →  Av4-TR-8 (11→11)  →  Av4-P-14 (11)
@@ -132,7 +132,7 @@ Párrafo `21`:
 
 > Corresponde al número 14 en su mapa.
 
-- [x] Revisado — decisión: **corregido el texto:** 15-D («número 11», Na Turia, a 46 m) en lugar de 21 («número 14», el Parque de Cabecera, a 884 m). El 21 sigue en los otros cuatro textos que lo usan. El 15-D ya existía en los 12 idiomas y no lo usaba nadie.
+- [x] Revisado — decisión: **corregido el texto:** 15-D («número 11», Naturia, a 46 m) en lugar de 21 («número 14», el Parque de Cabecera, a 884 m). El 21 sigue en los otros cuatro textos que lo usan. El 15-D ya existía en los 12 idiomas y no lo usaba nadie.
 
 ### 7. `Av5-P-4` — Aventura5
 

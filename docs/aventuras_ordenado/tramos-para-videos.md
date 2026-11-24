@@ -583,7 +583,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 49. Estadio de Atletismo → Na Turia
+## 49. Estadio de Atletismo → Naturia
 
 **Usado en 2 sitios:** Parque de Cabecera y Viveros (Av4-TR-7), Aventura 34 kilómetros (Av34km-TR-67)
 
@@ -595,7 +595,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 50. Na Turia (Plataforma elevada) → Na Turia (Museo)
+## 50. Naturia (Plataforma elevada) → Naturia (Museo)
 
 **Usado en 2 sitios:** Parque de Cabecera y Viveros (Av4-TR-8), Aventura 34 kilómetros (Av34km-TR-68)
 
@@ -607,7 +607,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 51. Na Turia → Puente Amarillo
+## 51. Naturia → Puente Amarillo
 
 **Usado en 2 sitios:** Parque de Cabecera y Viveros (Av4-TR-9), Aventura 34 kilómetros (Av34km-TR-69)
 

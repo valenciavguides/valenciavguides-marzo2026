@@ -495,7 +495,7 @@ export const NOMBRES = {
       "REF-8": "Puente de las Glorias Valencianas",
       "REF-9": "Estadio de Atletismo",
       "REF-10": "Puente de Campanar",
-      "REF-11": "Na Turia",
+      "REF-11": "Naturia",
       "REF-12": "Puente Amarillo (Casa del Agua)",
       "REF-13": "Puente 9 de Octubre",
       "REF-14": "Parque de Cabecera",
@@ -568,16 +568,16 @@ export const NOMBRES = {
       "Av4-P-12": "Estadio de Atletismo",
       "Av4-TR-7": [
         "Estadio de Atletismo",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av4-P-13": "Na Turia",
+      "Av4-P-13": "Naturia",
       "Av4-TR-8": [
-        "Na Turia (Plataforma elevada)",
-        "Na Turia (Museo)"
+        "Naturia (Plataforma elevada)",
+        "Naturia (Museo)"
       ],
-      "Av4-P-14": "Na Turia",
+      "Av4-P-14": "Naturia",
       "Av4-TR-9": [
-        "Na Turia",
+        "Naturia",
         "Puente Amarillo"
       ],
       "Av4-P-15": "Puente Amarillo",
@@ -1025,7 +1025,7 @@ export const NOMBRES = {
       "REF-65": "Jardín de las Hespérides",
       "REF-66": "Estadio de Atletismo",
       "REF-67": "Puente de Campanar",
-      "REF-68": "Na Turia",
+      "REF-68": "Naturia",
       "REF-69": "Puente Amarillo (Casa del Agua)",
       "REF-70": "Puente 9 de Octubre",
       "REF-71": "Parque de Cabecera",
@@ -1419,16 +1419,16 @@ export const NOMBRES = {
       "Av34km-P-103": "Estadio de Atletismo",
       "Av34km-TR-67": [
         "Estadio de Atletismo",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av34km-P-104": "Na Turia",
+      "Av34km-P-104": "Naturia",
       "Av34km-TR-68": [
-        "Na Turia (Plataforma elevada)",
-        "Na Turia (Museo)"
+        "Naturia (Plataforma elevada)",
+        "Naturia (Museo)"
       ],
-      "Av34km-P-105": "Na Turia",
+      "Av34km-P-105": "Naturia",
       "Av34km-TR-69": [
-        "Na Turia",
+        "Naturia",
         "Puente Amarillo"
       ],
       "Av34km-P-106": "Puente Amarillo",
@@ -2071,7 +2071,7 @@ export const NOMBRES = {
       "REF-8": "Brücke der Valencianischen Glorien",
       "REF-9": "Leichtathletikstadion",
       "REF-10": "Campanar-Brücke",
-      "REF-11": "Na Turia",
+      "REF-11": "Naturia",
       "REF-12": "Gelbe Brücke (Wasserhaus)",
       "REF-13": "Brücke des 9. Oktober",
       "REF-14": "Cabecera-Park",
@@ -2144,16 +2144,16 @@ export const NOMBRES = {
       "Av4-P-12": "Leichtathletikstadion",
       "Av4-TR-7": [
         "Leichtathletikstadion",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av4-P-13": "Na Turia",
+      "Av4-P-13": "Naturia",
       "Av4-TR-8": [
-        "Na Turia (erhöhte Plattform)",
-        "Na Turia (Museum)"
+        "Naturia (erhöhte Plattform)",
+        "Naturia (Museum)"
       ],
-      "Av4-P-14": "Na Turia",
+      "Av4-P-14": "Naturia",
       "Av4-TR-9": [
-        "Na Turia",
+        "Naturia",
         "Gelbe Brücke"
       ],
       "Av4-P-15": "Gelbe Brücke",
@@ -2601,7 +2601,7 @@ export const NOMBRES = {
       "REF-65": "Garten der Hesperiden",
       "REF-66": "Leichtathletikstadion",
       "REF-67": "Campanar-Brücke",
-      "REF-68": "Na Turia",
+      "REF-68": "Naturia",
       "REF-69": "Gelbe Brücke (Wasserhaus)",
       "REF-70": "Brücke des 9. Oktober",
       "REF-71": "Cabecera-Park",
@@ -2995,16 +2995,16 @@ export const NOMBRES = {
       "Av34km-P-103": "Leichtathletikstadion",
       "Av34km-TR-67": [
         "Leichtathletikstadion",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av34km-P-104": "Na Turia",
+      "Av34km-P-104": "Naturia",
       "Av34km-TR-68": [
-        "Na Turia (erhöhte Plattform)",
-        "Na Turia (Museum)"
+        "Naturia (erhöhte Plattform)",
+        "Naturia (Museum)"
       ],
-      "Av34km-P-105": "Na Turia",
+      "Av34km-P-105": "Naturia",
       "Av34km-TR-69": [
-        "Na Turia",
+        "Naturia",
         "Gelbe Brücke"
       ],
       "Av34km-P-106": "Gelbe Brücke",
@@ -3647,7 +3647,7 @@ export const NOMBRES = {
       "REF-8": "Bridge of the Valencian Glories",
       "REF-9": "Athletics Stadium",
       "REF-10": "Campanar Bridge",
-      "REF-11": "Na Turia",
+      "REF-11": "Naturia",
       "REF-12": "Yellow Bridge (Water House)",
       "REF-13": "Ninth of October Bridge",
       "REF-14": "Cabecera Park",
@@ -3720,16 +3720,16 @@ export const NOMBRES = {
       "Av4-P-12": "Athletics Stadium",
       "Av4-TR-7": [
         "Athletics Stadium",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av4-P-13": "Na Turia",
+      "Av4-P-13": "Naturia",
       "Av4-TR-8": [
-        "Na Turia (Raised Platform)",
-        "Na Turia (Museum)"
+        "Naturia (Raised Platform)",
+        "Naturia (Museum)"
       ],
-      "Av4-P-14": "Na Turia",
+      "Av4-P-14": "Naturia",
       "Av4-TR-9": [
-        "Na Turia",
+        "Naturia",
         "Yellow Bridge"
       ],
       "Av4-P-15": "Yellow Bridge",
@@ -4177,7 +4177,7 @@ export const NOMBRES = {
       "REF-65": "Garden of the Hesperides",
       "REF-66": "Athletics Stadium",
       "REF-67": "Campanar Bridge",
-      "REF-68": "Na Turia",
+      "REF-68": "Naturia",
       "REF-69": "Yellow Bridge (Water House)",
       "REF-70": "Ninth of October Bridge",
       "REF-71": "Cabecera Park",
@@ -4571,16 +4571,16 @@ export const NOMBRES = {
       "Av34km-P-103": "Athletics Stadium",
       "Av34km-TR-67": [
         "Athletics Stadium",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av34km-P-104": "Na Turia",
+      "Av34km-P-104": "Naturia",
       "Av34km-TR-68": [
-        "Na Turia (Raised Platform)",
-        "Na Turia (Museum)"
+        "Naturia (Raised Platform)",
+        "Naturia (Museum)"
       ],
-      "Av34km-P-105": "Na Turia",
+      "Av34km-P-105": "Naturia",
       "Av34km-TR-69": [
-        "Na Turia",
+        "Naturia",
         "Yellow Bridge"
       ],
       "Av34km-P-106": "Yellow Bridge",
@@ -5223,7 +5223,7 @@ export const NOMBRES = {
       "REF-8": "Pont des Gloires valenciennes",
       "REF-9": "Stade d'athlétisme",
       "REF-10": "Pont de Campanar",
-      "REF-11": "Na Turia",
+      "REF-11": "Naturia",
       "REF-12": "Pont Jaune (Maison de l'eau)",
       "REF-13": "Pont du 9-Octobre",
       "REF-14": "Parc de Cabecera",
@@ -5296,16 +5296,16 @@ export const NOMBRES = {
       "Av4-P-12": "Stade d'athlétisme",
       "Av4-TR-7": [
         "Stade d'athlétisme",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av4-P-13": "Na Turia",
+      "Av4-P-13": "Naturia",
       "Av4-TR-8": [
-        "Na Turia (plateforme surélevée)",
-        "Na Turia (musée)"
+        "Naturia (plateforme surélevée)",
+        "Naturia (musée)"
       ],
-      "Av4-P-14": "Na Turia",
+      "Av4-P-14": "Naturia",
       "Av4-TR-9": [
-        "Na Turia",
+        "Naturia",
         "Pont Jaune"
       ],
       "Av4-P-15": "Pont Jaune",
@@ -5753,7 +5753,7 @@ export const NOMBRES = {
       "REF-65": "Jardin des Hespérides",
       "REF-66": "Stade d'athlétisme",
       "REF-67": "Pont de Campanar",
-      "REF-68": "Na Turia",
+      "REF-68": "Naturia",
       "REF-69": "Pont Jaune (Maison de l'eau)",
       "REF-70": "Pont du 9-Octobre",
       "REF-71": "Parc de Cabecera",
@@ -6147,16 +6147,16 @@ export const NOMBRES = {
       "Av34km-P-103": "Stade d'athlétisme",
       "Av34km-TR-67": [
         "Stade d'athlétisme",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av34km-P-104": "Na Turia",
+      "Av34km-P-104": "Naturia",
       "Av34km-TR-68": [
-        "Na Turia (plateforme surélevée)",
-        "Na Turia (musée)"
+        "Naturia (plateforme surélevée)",
+        "Naturia (musée)"
       ],
-      "Av34km-P-105": "Na Turia",
+      "Av34km-P-105": "Naturia",
       "Av34km-TR-69": [
-        "Na Turia",
+        "Naturia",
         "Pont Jaune"
       ],
       "Av34km-P-106": "Pont Jaune",
@@ -6799,7 +6799,7 @@ export const NOMBRES = {
       "REF-8": "Ponte delle Glorie Valenciane",
       "REF-9": "Stadio di atletica",
       "REF-10": "Ponte di Campanar",
-      "REF-11": "Na Turia",
+      "REF-11": "Naturia",
       "REF-12": "Ponte Giallo (Casa dell'Acqua)",
       "REF-13": "Ponte 9 Ottobre",
       "REF-14": "Parco di Cabecera",
@@ -6872,16 +6872,16 @@ export const NOMBRES = {
       "Av4-P-12": "Stadio di atletica",
       "Av4-TR-7": [
         "Stadio di atletica",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av4-P-13": "Na Turia",
+      "Av4-P-13": "Naturia",
       "Av4-TR-8": [
-        "Na Turia (piattaforma sopraelevata)",
-        "Na Turia (museo)"
+        "Naturia (piattaforma sopraelevata)",
+        "Naturia (museo)"
       ],
-      "Av4-P-14": "Na Turia",
+      "Av4-P-14": "Naturia",
       "Av4-TR-9": [
-        "Na Turia",
+        "Naturia",
         "Ponte Giallo"
       ],
       "Av4-P-15": "Ponte Giallo",
@@ -7329,7 +7329,7 @@ export const NOMBRES = {
       "REF-65": "Giardino delle Esperidi",
       "REF-66": "Stadio di atletica",
       "REF-67": "Ponte di Campanar",
-      "REF-68": "Na Turia",
+      "REF-68": "Naturia",
       "REF-69": "Ponte Giallo (Casa dell'Acqua)",
       "REF-70": "Ponte 9 Ottobre",
       "REF-71": "Parco di Cabecera",
@@ -7723,16 +7723,16 @@ export const NOMBRES = {
       "Av34km-P-103": "Stadio di atletica",
       "Av34km-TR-67": [
         "Stadio di atletica",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av34km-P-104": "Na Turia",
+      "Av34km-P-104": "Naturia",
       "Av34km-TR-68": [
-        "Na Turia (piattaforma sopraelevata)",
-        "Na Turia (museo)"
+        "Naturia (piattaforma sopraelevata)",
+        "Naturia (museo)"
       ],
-      "Av34km-P-105": "Na Turia",
+      "Av34km-P-105": "Naturia",
       "Av34km-TR-69": [
-        "Na Turia",
+        "Naturia",
         "Ponte Giallo"
       ],
       "Av34km-P-106": "Ponte Giallo",
@@ -9951,7 +9951,7 @@ export const NOMBRES = {
       "REF-8": "Brug van de Valenciaanse Glorie",
       "REF-9": "Atletiekstadion",
       "REF-10": "Campanarbrug",
-      "REF-11": "Na Turia",
+      "REF-11": "Naturia",
       "REF-12": "Gele Brug (Waterhuis)",
       "REF-13": "Brug van 9 Oktober",
       "REF-14": "Cabecera-park",
@@ -10024,16 +10024,16 @@ export const NOMBRES = {
       "Av4-P-12": "Atletiekstadion",
       "Av4-TR-7": [
         "Atletiekstadion",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av4-P-13": "Na Turia",
+      "Av4-P-13": "Naturia",
       "Av4-TR-8": [
-        "Na Turia (verhoogd platform)",
-        "Na Turia (museum)"
+        "Naturia (verhoogd platform)",
+        "Naturia (museum)"
       ],
-      "Av4-P-14": "Na Turia",
+      "Av4-P-14": "Naturia",
       "Av4-TR-9": [
-        "Na Turia",
+        "Naturia",
         "Gele Brug"
       ],
       "Av4-P-15": "Gele Brug",
@@ -10481,7 +10481,7 @@ export const NOMBRES = {
       "REF-65": "Tuin van de Hesperiden",
       "REF-66": "Atletiekstadion",
       "REF-67": "Campanarbrug",
-      "REF-68": "Na Turia",
+      "REF-68": "Naturia",
       "REF-69": "Gele Brug (Waterhuis)",
       "REF-70": "Brug van 9 Oktober",
       "REF-71": "Cabecera-park",
@@ -10875,16 +10875,16 @@ export const NOMBRES = {
       "Av34km-P-103": "Atletiekstadion",
       "Av34km-TR-67": [
         "Atletiekstadion",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av34km-P-104": "Na Turia",
+      "Av34km-P-104": "Naturia",
       "Av34km-TR-68": [
-        "Na Turia (verhoogd platform)",
-        "Na Turia (museum)"
+        "Naturia (verhoogd platform)",
+        "Naturia (museum)"
       ],
-      "Av34km-P-105": "Na Turia",
+      "Av34km-P-105": "Naturia",
       "Av34km-TR-69": [
-        "Na Turia",
+        "Naturia",
         "Gele Brug"
       ],
       "Av34km-P-106": "Gele Brug",
@@ -11527,7 +11527,7 @@ export const NOMBRES = {
       "REF-8": "Most Chwał Walenckich",
       "REF-9": "Stadion lekkoatletyczny",
       "REF-10": "Most Campanar",
-      "REF-11": "Na Turia",
+      "REF-11": "Naturia",
       "REF-12": "Żółty Most (Dom Wody)",
       "REF-13": "Most 9 Października",
       "REF-14": "Park Cabecera",
@@ -11600,16 +11600,16 @@ export const NOMBRES = {
       "Av4-P-12": "Stadion lekkoatletyczny",
       "Av4-TR-7": [
         "Stadion lekkoatletyczny",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av4-P-13": "Na Turia",
+      "Av4-P-13": "Naturia",
       "Av4-TR-8": [
-        "Na Turia (podwyższona platforma)",
-        "Na Turia (muzeum)"
+        "Naturia (podwyższona platforma)",
+        "Naturia (muzeum)"
       ],
-      "Av4-P-14": "Na Turia",
+      "Av4-P-14": "Naturia",
       "Av4-TR-9": [
-        "Na Turia",
+        "Naturia",
         "Żółty Most"
       ],
       "Av4-P-15": "Żółty Most",
@@ -12057,7 +12057,7 @@ export const NOMBRES = {
       "REF-65": "Ogród Hesperyd",
       "REF-66": "Stadion lekkoatletyczny",
       "REF-67": "Most Campanar",
-      "REF-68": "Na Turia",
+      "REF-68": "Naturia",
       "REF-69": "Żółty Most (Dom Wody)",
       "REF-70": "Most 9 Października",
       "REF-71": "Park Cabecera",
@@ -12451,16 +12451,16 @@ export const NOMBRES = {
       "Av34km-P-103": "Stadion lekkoatletyczny",
       "Av34km-TR-67": [
         "Stadion lekkoatletyczny",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av34km-P-104": "Na Turia",
+      "Av34km-P-104": "Naturia",
       "Av34km-TR-68": [
-        "Na Turia (podwyższona platforma)",
-        "Na Turia (muzeum)"
+        "Naturia (podwyższona platforma)",
+        "Naturia (muzeum)"
       ],
-      "Av34km-P-105": "Na Turia",
+      "Av34km-P-105": "Naturia",
       "Av34km-TR-69": [
-        "Na Turia",
+        "Naturia",
         "Żółty Most"
       ],
       "Av34km-P-106": "Żółty Most",
@@ -13103,7 +13103,7 @@ export const NOMBRES = {
       "REF-8": "Ponte das Glórias Valencianas",
       "REF-9": "Estádio de Atletismo",
       "REF-10": "Ponte de Campanar",
-      "REF-11": "Na Turia",
+      "REF-11": "Naturia",
       "REF-12": "Ponte Amarela (Casa da Água)",
       "REF-13": "Ponte 9 de Outubro",
       "REF-14": "Parque de Cabecera",
@@ -13176,16 +13176,16 @@ export const NOMBRES = {
       "Av4-P-12": "Estádio de Atletismo",
       "Av4-TR-7": [
         "Estádio de Atletismo",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av4-P-13": "Na Turia",
+      "Av4-P-13": "Naturia",
       "Av4-TR-8": [
-        "Na Turia (plataforma elevada)",
-        "Na Turia (museu)"
+        "Naturia (plataforma elevada)",
+        "Naturia (museu)"
       ],
-      "Av4-P-14": "Na Turia",
+      "Av4-P-14": "Naturia",
       "Av4-TR-9": [
-        "Na Turia",
+        "Naturia",
         "Ponte Amarela"
       ],
       "Av4-P-15": "Ponte Amarela",
@@ -13633,7 +13633,7 @@ export const NOMBRES = {
       "REF-65": "Jardim das Hespérides",
       "REF-66": "Estádio de Atletismo",
       "REF-67": "Ponte de Campanar",
-      "REF-68": "Na Turia",
+      "REF-68": "Naturia",
       "REF-69": "Ponte Amarela (Casa da Água)",
       "REF-70": "Ponte 9 de Outubro",
       "REF-71": "Parque de Cabecera",
@@ -14027,16 +14027,16 @@ export const NOMBRES = {
       "Av34km-P-103": "Estádio de Atletismo",
       "Av34km-TR-67": [
         "Estádio de Atletismo",
-        "Na Turia"
+        "Naturia"
       ],
-      "Av34km-P-104": "Na Turia",
+      "Av34km-P-104": "Naturia",
       "Av34km-TR-68": [
-        "Na Turia (plataforma elevada)",
-        "Na Turia (museu)"
+        "Naturia (plataforma elevada)",
+        "Naturia (museu)"
       ],
-      "Av34km-P-105": "Na Turia",
+      "Av34km-P-105": "Naturia",
       "Av34km-TR-69": [
-        "Na Turia",
+        "Naturia",
         "Ponte Amarela"
       ],
       "Av34km-P-106": "Ponte Amarela",

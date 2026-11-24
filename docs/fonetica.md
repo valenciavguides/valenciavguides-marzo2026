@@ -96,7 +96,7 @@ Glosario de palabras y nombres propios extraídos de `docs/aventuras_ordenado/pa
 | Plaza Redonda | ES | /ˈpla.θa re.ˈðon.da/ | |
 | Cimborrio | ES | /θim.ˈbo.rjo/ | |
 | Muvim (Museu Valencià de la Il·lustració i la Modernitat) | VAL (sigla) | /ˈmu.βim/ | Se lee como palabra |
-| NaTuria / Na Turia | ES | /na.ˈtu.ɾja/ | |
+| Naturia | ES | /na.ˈtu.ɾja/ | |
 | Sala de Contratación | ES | /ˈsa.la ðe kon.tɾa.ta.ˈθjon/ | Dentro de la Lonja |
 | Sala del Consulado del Mar | ES | /ˈsa.la ðel kon.su.ˈla.ðo ðel ˈmaɾ/ | |
 | Puerta de los Pecados | ES | /ˈpwer.ta ðe los pe.ˈka.ðos/ | Portada de la Lonja |

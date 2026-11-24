@@ -3749,7 +3749,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-11",
         mapa_numero: 11,
         coordenadas: { lat: Number('39.475330'), lng: Number('-0.397600') },
-        nombre: "Na Turia",
+        nombre: "Naturia",
         imagen: "imagenes/imagenes-aventuras/naturia_front.jpg"
     },
     {
@@ -4292,13 +4292,13 @@ export const DATOS_AVENTURAS = {
         coordenadas: { lat: Number('39.476680'), lng: Number('-0.394290') },
         imagen: "imagenes/imagenes-aventuras/estadio_atletismo.jpg",
     },
-    // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B)
+    // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B)
     {
         id: "Av4-TR-7",
         tipo: "tramo",
         tramo: 7, // De mapa número 9 a mapa número 11
         mapa_numero: "9→10→11",
-        nombre: "Estadio de Atletismo → Na Turia",
+        nombre: "Estadio de Atletismo → Naturia",
         inicio: { lat: Number('39.476680'), lng: Number('-0.394290') },
          waypoints: [
             { lat: Number('39.476920'), lng: Number('-0.394470') },
@@ -4315,24 +4315,24 @@ export const DATOS_AVENTURAS = {
         imagen3: "imagenes/imagenes-aventuras/naturia_plataforma.jpg",
         video: "",
     },
-    // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610)
+    // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610)
     {
         id: "Av4-P-13",
         tipo: "parada",
         parada: 16, // mapa número 11
         mapa_numero: 11,
-        nombre: "Na Turia",
+        nombre: "Naturia",
         coordenadas: { lat: Number('39.475770'), lng: Number('-0.397480') },
         imagen: "imagenes/imagenes-aventuras/naturia_plataforma.jpg",
         imagen2: "",
     },
-    // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D)
+    // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D)
     {
         id: "Av4-TR-8",
         tipo: "tramo",
         tramo: 8, // De mapa número 11 a mapa número 11
         mapa_numero: "11→11",
-        nombre: "Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        nombre: "Naturia (Plataforma elevada) → Naturia (Museo)",
         inicio: { lat: Number('39.475770'), lng: Number('-0.397480') },
          waypoints: [
             { lat: Number('39.475850'), lng: Number('-0.397430') },
@@ -4350,25 +4350,25 @@ export const DATOS_AVENTURAS = {
         video: "",
     },
 
-    // Parada 14: Na Turia (Museo) (Párrafos: 713, 54)
+    // Parada 14: Naturia (Museo) (Párrafos: 713, 54)
     {
         id: "Av4-P-14",
         tipo: "parada",
         parada: 17, // mapa número 11
         mapa_numero: 11,
-        nombre: "Na Turia",
+        nombre: "Naturia",
         coordenadas: { lat: Number('39.475230'), lng: Number('-0.398120') },
         imagen: "imagenes/imagenes-aventuras/naturia_front.jpg",
         imagen2: "imagenes/imagenes-aventuras/naturia_2.jpg",
         imagen3: "imagenes/imagenes-aventuras/naturia_3.jpg",
     },
-    // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20)
+    // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20)
     {
         id: "Av4-TR-9",
         tipo: "tramo",
         tramo: 9, // De mapa número 11 a mapa número 12
         mapa_numero: "11→12",
-        nombre: "Na Turia → Puente Amarillo",
+        nombre: "Naturia → Puente Amarillo",
         inicio: { lat: Number('39.475230'), lng: Number('-0.398120') },
          waypoints: [
             { lat: Number('39.475180'), lng: Number('-0.398370') },
@@ -7829,7 +7829,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-68",
         mapa_numero: 68,
         coordenadas: { lat: Number('39.47533'), lng: Number('-0.3976') },
-        nombre: "Na Turia",
+        nombre: "Naturia",
         imagen: "imagenes/imagenes-aventuras/naturia_front.jpg",
     },
     {
@@ -10731,13 +10731,13 @@ export const DATOS_AVENTURAS = {
         coordenadas: { lat: Number('39.476680'), lng: Number('-0.394290') },
         imagen: "imagenes/imagenes-aventuras/estadio_atletismo.jpg",
     },
-    // Tramo 67: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604)
+    // Tramo 67: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604)
     {
         id: "Av34km-TR-67",
         tipo: "tramo",
         tramo: 67, // De mapa número 66 a mapa número 68
         mapa_numero: "66→67→68",
-        nombre: "Estadio de Atletismo → Na Turia",
+        nombre: "Estadio de Atletismo → Naturia",
         inicio: { lat: Number('39.476680'), lng: Number('-0.394290') },
          waypoints: [
             { lat: Number('39.476920'), lng: Number('-0.394470') },
@@ -10754,24 +10754,24 @@ export const DATOS_AVENTURAS = {
         imagen3: "imagenes/imagenes-aventuras/naturia_plataforma.jpg",
         video: "",
     },
-    // Parada 104: Na Turia (Plataforma elevada) (Reto 79) (Párrafos: 606, 231, 608, 609, 610)
+    // Parada 104: Naturia (Plataforma elevada) (Reto 79) (Párrafos: 606, 231, 608, 609, 610)
     {
         id: "Av34km-P-104",
         tipo: "parada",
         parada: 107, // mapa número 68
         mapa_numero: 68,
-        nombre: "Na Turia",
+        nombre: "Naturia",
         coordenadas: { lat: Number('39.475770'), lng: Number('-0.397480') },
         imagen: "imagenes/imagenes-aventuras/naturia_plataforma.jpg",
         imagen2: "",
     },
-    // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712)
+    // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712)
     {
         id: "Av34km-TR-68",
         tipo: "tramo",
         tramo: 68, // De mapa número 68 a mapa número 68
         mapa_numero: "68→68",
-        nombre: "Na Turia (Plataforma elevada) → Na Turia (Museo)",
+        nombre: "Naturia (Plataforma elevada) → Naturia (Museo)",
         inicio: { lat: Number('39.475770'), lng: Number('-0.397480') },
          waypoints: [
             { lat: Number('39.475850'), lng: Number('-0.397430') },
@@ -10789,25 +10789,25 @@ export const DATOS_AVENTURAS = {
         video: "",
     },
 
-    // Parada 105: Na Turia (Museo) (Párrafos: 713, 54)
+    // Parada 105: Naturia (Museo) (Párrafos: 713, 54)
     {
         id: "Av34km-P-105",
         tipo: "parada",
         parada: 108, // mapa número 68
         mapa_numero: 68,
-        nombre: "Na Turia",
+        nombre: "Naturia",
         coordenadas: { lat: Number('39.475230'), lng: Number('-0.398120') },
         imagen: "imagenes/imagenes-aventuras/naturia_front.jpg",
         imagen2: "imagenes/imagenes-aventuras/naturia_2.jpg",
         imagen3: "imagenes/imagenes-aventuras/naturia_3.jpg",
     },
-    // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79)
+    // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79)
     {
         id: "Av34km-TR-69",
         tipo: "tramo",
         tramo: 69, // De mapa número 68 a mapa número 69
         mapa_numero: "68→69",
-        nombre: "Na Turia → Puente Amarillo",
+        nombre: "Naturia → Puente Amarillo",
         inicio: { lat: Number('39.475230'), lng: Number('-0.398120') },
          waypoints: [
             { lat: Number('39.475180'), lng: Number('-0.398370') },

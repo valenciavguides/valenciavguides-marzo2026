@@ -4931,7 +4931,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-a05ffbf5465c'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-215fac1fea21'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -7037,7 +7037,7 @@ Un trozo real de la línea 2 en inglés:
    - El logo (`<img>`) se dice: «Guías de Valencia» en español, «Valencia Guides» en inglés, «Guides de Valence» en francés. En español y en francés es plural, y el verbo que lo sigue también: «le recomienda» → «le recomiendan», «vous recommande» → «vous recommandent» (`VERBO_PLURAL`, `VERBO_PLURAL_FR`; un verbo que no está ahí sale como aviso).
    - En español, «s. XV» → «siglo quince», y «los s. VI y VII» → «los siglos sexto y séptimo».
    - En inglés, el número del rey en palabras: «James I» → «James the First» (la app dice «James I»).
-   - En francés, el rey con su número en palabras («Jacques Ier» → «Jacques premier», «Philippe V» → «Philippe cinq»), el siglo con su ordinal («XV<sup>e</sup> siècle», que llega sin la etiqueta, → «quinzième siècle»; un número romano sin palabra para la herramienta), «1er» → «premier» y «J.-C.» → «Jésus-Christ».
+   - En francés, el rey con su número en palabras («Jacques Ier» → «Jacques premier», «Philippe V» → «Philippe cinq»), el siglo con su ordinal («XVe siècle» → «quinzième siècle»; un número romano sin palabra para la herramienta), «1er» → «premier» y «J.-C.» → «Jésus-Christ».
    - `ARREGLOS_AUDIO`: una frase que el usuario quiere decir de otra forma solo en el audio, por idioma y por clave, como un par «texto → texto nuevo», con los nombres que el texto nuevo traduce ya (sin aposición). Si el texto no está en el párrafo, la herramienta para. El inglés 370 dice «In its day, the Lonja, or Silk Exchange, was something like the Wall Street of 15th-century Valencia».
 6. **Lo que comprueba antes de escribir**: que cada SSML está bien formado (etiquetas abiertas y cerradas en orden, atributos entre comillas rectas, ningún `&` suelto), que no queda ninguna etiqueta de la app ni ninguna marca interna, que cada logo del texto se dice, que cada entrada de `voz-hombre.txt` es una clave, que cada clave de `parrafos_ordenados.md` está en el idioma y que la tabla de traducciones existe. Con un fallo sale con 1 y no escribe; `--comprobar` lo hace todo sin escribir. Imprime las cuentas del idioma: párrafos, voces, términos marcados, traducciones puestas, pausas antes del número de mapa y logos (en español y en inglés: 876 párrafos, 421 de hombre y 455 de mujer, 261 pausas y 89 logos).
 7. **Escribir el Word** necesita las librerías `docx` y `jszip`, que no son dependencias del proyecto: sin ellas la herramienta lo dice y sale con 1 (`--terminos` y `--comprobar` no las necesitan). El `.docx` sale sin entradas de carpeta en el zip, que Word puede rechazar al abrirlo en la nube.
@@ -9295,7 +9295,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-a05ffbf5465c';
+const CACHE_VERSION = 'v-215fac1fea21';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12714,7 +12714,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-a05ffbf5465c';
+const CACHE_VERSION = 'v-215fac1fea21';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

@@ -1973,7 +1973,7 @@
 
 ---
 
-## Tramo 67 — Estadio de Atletismo → Na Turia
+## Tramo 67 — Estadio de Atletismo → Naturia
 
 **Imágenes:** imagenes/imagenes-aventuras/estadio_atletismo.jpg, imagenes/imagenes-aventuras/puente_campanar.jpg, imagenes/imagenes-aventuras/naturia_plataforma.jpg
 
@@ -1983,7 +1983,7 @@
 
 ---
 
-## Parada 104 — Na Turia
+## Parada 104 — Naturia
 
 **Imágenes:** imagenes/imagenes-aventuras/naturia_plataforma.jpg
 
@@ -1997,29 +1997,29 @@
 
 ---
 
-## Tramo 68 — Na Turia (Plataforma elevada) → Na Turia (Museo)
+## Tramo 68 — Naturia (Plataforma elevada) → Naturia (Museo)
 
 **Imágenes:** imagenes/imagenes-aventuras/naturia_plataforma.jpg, imagenes/imagenes-aventuras/naturia_front.jpg
 
 **Párrafos:** 711, 712
 
-- **711:** El siguiente punto de interés en su aventura es un lugar muy especial en el cual el agua tiene gran importancia. El centro de exposiciones y museo NaTuria actúa como un punto de encuentro ciudadano para promover la sostenibilidad urbana, servir de centro formativo y ofrecer recursos educativos sobre ecología y medio ambiente.
+- **711:** El siguiente punto de interés en su aventura es un lugar muy especial en el cual el agua tiene gran importancia. El centro de exposiciones y museo Naturia actúa como un punto de encuentro ciudadano para promover la sostenibilidad urbana, servir de centro formativo y ofrecer recursos educativos sobre ecología y medio ambiente.
 - **712:** En su mapa corresponde al número 68.
 
 ---
 
-## Parada 105 — Na Turia
+## Parada 105 — Naturia
 
 **Imágenes:** imagenes/imagenes-aventuras/naturia_front.jpg, imagenes/imagenes-aventuras/naturia_2.jpg, imagenes/imagenes-aventuras/naturia_3.jpg
 
 **Párrafos:** 713, 54
 
-- **713:** NaTuria es un espacio educativo y ambiental cuyo objetivo es acercar la naturaleza a la ciudadanía y fomentar hábitos sostenibles en la vida cotidiana mediante exposiciones, cursos, talleres y visitas guiadas centradas en sostenibilidad, reciclaje, biodiversidad y calidad de vida urbana; en su entorno cercano se encuentra una pequeña presa o azud que retiene agua del antiguo cauce del río y forma parte del proyecto paisajístico del parque, recreando un entorno acuático que evoca el antiguo Turia con vegetación de ribera, fauna asociada como aves y anfibios, y zonas de paseo y observación, donde además se sitúa el Molino del Tell, un antiguo molino harinero restaurado integrado en las actividades del propio NaTuria, en el que se explica su historia, la vida sostenible tradicional y la relación histórica de Valencia con el agua, de modo que este conjunto —la presa y el entorno acuático— funciona principalmente como un elemento educativo y simbólico que recuerda el vínculo de la ciudad con su río y promueve el aprendizaje sobre la gestión sostenible del agua.
+- **713:** Naturia es un espacio educativo y ambiental cuyo objetivo es acercar la naturaleza a la ciudadanía y fomentar hábitos sostenibles en la vida cotidiana mediante exposiciones, cursos, talleres y visitas guiadas centradas en sostenibilidad, reciclaje, biodiversidad y calidad de vida urbana; en su entorno cercano se encuentra una pequeña presa o azud que retiene agua del antiguo cauce del río y forma parte del proyecto paisajístico del parque, recreando un entorno acuático que evoca el antiguo Turia con vegetación de ribera, fauna asociada como aves y anfibios, y zonas de paseo y observación, donde además se sitúa el Molino del Tell, un antiguo molino harinero restaurado integrado en las actividades del propio Naturia, en el que se explica su historia, la vida sostenible tradicional y la relación histórica de Valencia con el agua, de modo que este conjunto —la presa y el entorno acuático— funciona principalmente como un elemento educativo y simbólico que recuerda el vínculo de la ciudad con su río y promueve el aprendizaje sobre la gestión sostenible del agua.
 - **54:** Si se encuentra en horas de visita, le recomienda pulsar pausa, entrar a este espacio y disfrutar de sus exposiciones. Puede retomar su aventura una vez lo crea conveniente.
 
 ---
 
-## Tramo 69 — Na Turia → Puente Amarillo
+## Tramo 69 — Naturia → Puente Amarillo
 
 **Imágenes:** imagenes/imagenes-aventuras/naturia_front.jpg, imagenes/imagenes-aventuras/puente_amarillo.jpg
 

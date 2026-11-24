@@ -630,19 +630,19 @@
     // Parada 12: Estadio de Atletismo (Reto12puzzle PZ-10) (Párrafos: 603) (mapa 9)
     { id: "txt-Av4-P12", parrafos: [603] },
 
-    // Tramo 7: Estadio de Atletismo → Na Turia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
+    // Tramo 7: Estadio de Atletismo → Naturia (Plataforma elevada) (Párrafos: 604-B) (mapa 9→11)
     { id: "txt-Av4-TR7", parrafos: ["604-B"] },
 
-    // Parada 13: Na Turia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
+    // Parada 13: Naturia (Plataforma elevada) (Reto 13) (Párrafos: 606, 231, 608, 609, 602, 610) (mapa 11)
     { id: "txt-Av4-P13", parrafos: [606, 231, 608, 609, 602, 610] },
 
-    // Tramo 8: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
+    // Tramo 8: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 15-D) (mapa 11→11)
     { id: "txt-Av4-TR8", parrafos: [711, "15-D"] },
 
-    // Parada 14: Na Turia (Museo) (Párrafos: 713, 54) (mapa 11)
+    // Parada 14: Naturia (Museo) (Párrafos: 713, 54) (mapa 11)
     { id: "txt-Av4-P14", parrafos: [713, 54] },
 
-    // Tramo 9: Na Turia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
+    // Tramo 9: Naturia → Puente Amarillo (Párrafos: 611, 20) (mapa 11→12)
     { id: "txt-Av4-TR9", parrafos: [611, 20] },
 
     // Parada 15: Puente Amarillo (Párrafos: 128, 612, 613, 614, 615) (mapa 12)
@@ -1614,19 +1614,19 @@
     // Parada 103: Estadio de Atletismo (Párrafos: 602, 603) (mapa 66)
     { id: "txt-Av34km-P103", parrafos: [602, 603] },
 
-    // Tramo 67: Estadio de Atletismo → Na Turia (Párrafos: 604) (mapa 66→68)
+    // Tramo 67: Estadio de Atletismo → Naturia (Párrafos: 604) (mapa 66→68)
     { id: "txt-Av34km-TR67", parrafos: [604] },
 
-    // Parada 104: Na Turia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
+    // Parada 104: Naturia (Párrafos: 606, 231, 608, 609, 610) (mapa 68)
     { id: "txt-Av34km-P104", parrafos: [606, 231, 608, 609, 610] },
 
-    // Tramo 68: Na Turia (Plataforma elevada) → Na Turia (Museo) (Párrafos: 711, 712) (mapa 68→68)
+    // Tramo 68: Naturia (Plataforma elevada) → Naturia (Museo) (Párrafos: 711, 712) (mapa 68→68)
     { id: "txt-Av34km-TR68", parrafos: [711, 712] },
 
-    // Parada 105: Na Turia (Párrafos: 713, 54) (mapa 68)
+    // Parada 105: Naturia (Párrafos: 713, 54) (mapa 68)
     { id: "txt-Av34km-P105", parrafos: [713, 54] },
 
-    // Tramo 69: Na Turia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
+    // Tramo 69: Naturia → Puente Amarillo (Párrafos: 611, 79) (mapa 68→69)
     { id: "txt-Av34km-TR69", parrafos: [611, 79] },
 
     // Parada 106: Puente Amarillo (Párrafos: 128, 612, 613, 614, 615) (mapa 69)

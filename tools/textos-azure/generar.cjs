@@ -272,7 +272,7 @@ const SIGLO_ES = [null, 'primero', 'segundo', 'tercero', 'cuarto', 'quinto', 'se
 const ORDINAL_EN = [null, 'the First', 'the Second', 'the Third', 'the Fourth', 'the Fifth', 'the Sixth', 'the Seventh', 'the Eighth',
     'the Ninth', 'the Tenth'];
 // El francés dice el rey con el cardinal salvo el primero («Jacques Ier» → «Jacques premier», «Philippe V» → «Philippe
-// cinq») y el siglo con el ordinal («XV<sup>e</sup> siècle» → «quinzième siècle»).
+// cinq») y el siglo con el ordinal («XVe siècle» → «quinzième siècle»).
 const CARDINAL_FR = [null, 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
 const ORDINAL_FR = [null, 'premier', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième', 'neuvième',
     'dixième', 'onzième', 'douzième', 'treizième', 'quatorzième', 'quinzième', 'seizième', 'dix-septième', 'dix-huitième',
@@ -317,7 +317,7 @@ function paraAudio(clave, html, { sinRitmo = false } = {}) {
         });
         t = t.replace(/\b(Jacques|Philippe|Charles|Alphonse|Ferdinand|Pierre|Henri|Jean|Pie|Benoît|Calixte|Alexandre|Martin|Louis) (Ier|II|III|IV|V|VI|VII|VIII|IX|X)\b/g,
             (m, n, r) => `${n} ${r === 'Ier' ? 'premier' : CARDINAL_FR[ROMANOS[r]]}`);
-        // El <sup> ya se ha quitado: «XV<sup>e</sup>» llega como «XVe»; «Ier» es el primero.
+        // «XVe» → «quinzième»; «Ier» es el primero.
         t = t.replace(/\b([IVX]+)(er|e)\b/g, (m, r, suf) => {
             if (r === 'I' && suf === 'er') return 'premier';
             if (suf !== 'e' || !ORDINAL_FR[ROMANOS[r]]) { fallos.push(`${clave}: número romano sin palabra: «${m}»`); return m; }
@@ -445,7 +445,7 @@ const termina = () => {
         const s = ssml(C.voz[voz], paraAudio(k, texto[k]));
         const e = bienFormado(s);
         if (e) fallos.push(`${k}: ${e}`);
-        if (/<\/?(p|strong|mark|i|br|sup|img)[ >]/.test(s)) fallos.push(`${k}: queda una etiqueta de la app`);
+        if (/<\/?(p|strong|mark|i|br|img)[ >]/.test(s)) fallos.push(`${k}: queda una etiqueta de la app`);
         bloques.push([`${k} (${aventuras.length ? aventuras.join(', ') : 'NULL'}) ${voz}`, true, 40]);
         bloques.push([s, false, 200]);
     }
