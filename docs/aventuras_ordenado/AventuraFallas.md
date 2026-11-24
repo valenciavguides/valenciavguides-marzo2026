@@ -18,7 +18,7 @@
 
 ---
 
-## Tramo 1 — Torres de Serranos → Plaza de la Crída
+## Tramo 1 — Torres de Serranos → Plaza de la Crida
 
 **Imágenes:** imagenes/imagenes-aventuras/00_torres_de_serranos_back.jpg, imagenes/imagenes-aventuras/torres_de_serranos_front.jpg
 
@@ -47,7 +47,7 @@
 
 ---
 
-## Parada 1 — Plaza de la Crída
+## Parada 1 — Plaza de la Crida
 
 **Imágenes:** imagenes/imagenes-aventuras/torres_de_serranos_front.jpg
 
@@ -65,7 +65,7 @@
 
 ---
 
-## Tramo 2 — Plaza de la Crída → Puente de Serranos
+## Tramo 2 — Plaza de la Crida → Puente de Serranos
 
 **Imágenes:** imagenes/imagenes-aventuras/torres_de_serranos_front.jpg, imagenes/imagenes-aventuras/puente_serranos_2.jpg, imagenes/imagenes-aventuras/puente_serranos.jpg
 
@@ -92,7 +92,7 @@
 
 ---
 
-## Tramo 3 — Plaza de la Crída → Calle Muro de Santa Ana
+## Tramo 3 — Plaza de la Crida → Calle Muro de Santa Ana
 
 **Imágenes:** imagenes/imagenes-aventuras/torres_de_serranos_front.jpg, imagenes/imagenes-aventuras/calle_muro_santa_ana.jpg
 
@@ -222,7 +222,7 @@
 
 ---
 
-## Parada 10 — Puerta de los Hierros (Barroca) de la Catedral de Valencia
+## Parada 10 — Puerta de los Hierros (Barroca) de la Catedral de València
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg
 
@@ -235,7 +235,7 @@
 
 ---
 
-## Parada 11 — Puerta de los Hierros (Barroca) de la Catedral de Valencia
+## Parada 11 — Puerta de los Hierros (Barroca) de la Catedral de València
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg
 
@@ -249,7 +249,7 @@
 
 ---
 
-## Tramo 7 — Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina
+## Tramo 7 — Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg, imagenes/imagenes-aventuras/plaza_reina_2.jpg, imagenes/imagenes-aventuras/torre_santa_catalina.jpg
 

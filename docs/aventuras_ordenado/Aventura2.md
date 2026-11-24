@@ -337,7 +337,7 @@
 
 ---
 
-## Parada 18 — Plaza de la Virgen - Cimborrio Catedral de Valencia
+## Parada 18 — Plaza de la Virgen - Cimborrio Catedral de València
 
 **Imágenes:** imagenes/imagenes-aventuras/plaza_de_la_virgen.jpg
 
@@ -349,7 +349,7 @@
 
 ---
 
-## Parada 19 — Plaza de la Virgen - Historia de la Catedral de Valencia
+## Parada 19 — Plaza de la Virgen - Historia de la Catedral de València
 
 **Imágenes:** imagenes/imagenes-aventuras/plaza_de_la_virgen.jpg
 
@@ -361,7 +361,7 @@
 
 ---
 
-## Tramo 11 — Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
+## Tramo 11 — Plaza de la Virgen → Puerta Gótica de la Catedral de València
 
 **Imágenes:** imagenes/imagenes-aventuras/plaza_de_la_virgen.jpg, imagenes/imagenes-aventuras/puerta_gotica_catedral_2.jpg, imagenes/imagenes-aventuras/puerta_gotica_catedral.jpg
 
@@ -373,7 +373,7 @@
 
 ---
 
-## Tramo 12 — Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia
+## Tramo 12 — Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_gotica_catedral_2.jpg, imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg
 
@@ -406,7 +406,7 @@
 
 ---
 
-## Parada 22 — Puerta de los Hierros (Barroca) de la Catedral de Valencia
+## Parada 22 — Puerta de los Hierros (Barroca) de la Catedral de València
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg
 
@@ -418,7 +418,7 @@
 
 ---
 
-## Tramo 13 — Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina
+## Tramo 13 — Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg, imagenes/imagenes-aventuras/plaza_reina_2.jpg, imagenes/imagenes-aventuras/torre_santa_catalina.jpg
 
@@ -521,7 +521,7 @@
 
 ---
 
-## Tramo 16 — Plaza Redonda → Plaza Milagro del Mocaoret
+## Tramo 16 — Plaza Redonda → Plaza Milagro del Mocadoret
 
 **Imágenes:** imagenes/imagenes-aventuras/iglesia_santa_catalina.jpg, imagenes/imagenes-aventuras/milagro_del_mocaoret.jpg
 
@@ -531,7 +531,7 @@
 
 ---
 
-## Parada 29 — Plaza Milagro del Mocaoret
+## Parada 29 — Plaza Milagro del Mocadoret
 
 **Imágenes:** imagenes/imagenes-aventuras/milagro_del_mocaoret.jpg
 
@@ -546,7 +546,7 @@
 
 ---
 
-## Tramo 17 — Plaza Milagro del Mocaoret → Tapinería
+## Tramo 17 — Plaza Milagro del Mocadoret → Tapinería
 
 **Imágenes:** imagenes/imagenes-aventuras/milagro_del_mocaoret.jpg, imagenes/imagenes-aventuras/mercado_de_tapineria.jpg
 

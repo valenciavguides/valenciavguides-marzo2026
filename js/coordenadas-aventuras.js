@@ -106,7 +106,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-5",
         mapa_numero: 5,
         coordenadas: { lat: Number('39.475760'), lng: Number('-0.374860') },
-        nombre: "Catedral de Valencia",
+        nombre: "Catedral de València",
         imagen: "imagenes/imagenes-aventuras/catedral_almoina.jpg"
     },
     {
@@ -146,7 +146,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-10",
         mapa_numero: 10,
         coordenadas: { lat: Number('39.469810'), lng: Number('-0.377060') },
-        nombre: "Ayuntamiento de Valencia",
+        nombre: "Ayuntamiento de València",
         imagen: "imagenes/imagenes-aventuras/ayuntamiento.jpg"
     },
     {
@@ -186,7 +186,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-15",
         mapa_numero: 15,
         coordenadas: { lat: Number('39.470700'), lng: Number('-0.373910') },
-        nombre: "Banco Central de Valencia",
+        nombre: "Banco Central de València",
         imagen: "imagenes/imagenes-aventuras/banco_de_valencia.jpg"
     },
     {
@@ -276,7 +276,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 1, // De mapa número 1 a mapa número 1
         mapa_numero: "1→1",
-        nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         inicio: { lat: Number('39.478760'), lng: Number('-0.376260') },
         waypoints: [
             { lat: Number('39.479050'), lng: Number('-0.376130') },
@@ -295,7 +295,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 4, // mapa número 1 (Sí, hay dos 1 en el mapa por ser el mismo monumento desde diferente perspectiva)
         mapa_numero: 1,
-        nombre: "Plaza de la Crída (Puente de Serranos)",
+        nombre: "Plaza de la Crida (Puente de Serranos)",
         coordenadas: { lat: Number('39.479590'), lng: Number('-0.375830') },
         imagen: "imagenes/imagenes-aventuras/torres_de_serranos_front.jpg",
     },
@@ -305,7 +305,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 2, //De mapa número 1 a sin núemero en el mapa (Calle Muro de Santa Ana)
         mapa_numero: "1→-",
-        nombre: "Plaza de la Crída → Calle Muro de Santa Ana",
+        nombre: "Plaza de la Crida → Calle Muro de Santa Ana",
         inicio: { lat: Number('39.479590'), lng: Number('-0.375830') },
         waypoints: [
             { lat: Number('39.479390'), lng: Number('-0.375200') },
@@ -824,7 +824,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 28, // mapa número 15
         mapa_numero: 15,
-        nombre: "Banco de Valencia",
+        nombre: "Banco de València",
         coordenadas: { lat: Number('39.470610'), lng: Number('-0.374080') },
         imagen: "imagenes/imagenes-aventuras/banco_de_valencia.jpg",
     },
@@ -1296,7 +1296,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-12",
         mapa_numero: 12,
         coordenadas: { lat: Number('39.475330'), lng: Number('-0.375630') },
-        nombre: "Catedral de Valencia (Torre del Miguelete)",
+        nombre: "Catedral de València (Torre del Miguelete)",
         imagen: "imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg",
     },
     {
@@ -1304,7 +1304,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-13",
         mapa_numero: 13,
         coordenadas: { lat: Number('39.475280'), lng: Number('-0.375470') },
-        nombre: "Catedral de Valencia (Puerta Barroca)",
+        nombre: "Catedral de València (Puerta Barroca)",
         imagen: "imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg"
     },
     {
@@ -1792,7 +1792,7 @@ export const DATOS_AVENTURAS = {
                     tipo: "parada",
                     parada: 21, // mapa número 11
                     mapa_numero: 11,
-                    nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia",
+                    nombre: "Plaza de la Virgen - Cimborrio Catedral de València",
                     coordenadas: { lat: Number('39.476600'), lng: Number('-0.375250') },
                     imagen: "imagenes/imagenes-aventuras/plaza_de_la_virgen.jpg",
                 },
@@ -1803,7 +1803,7 @@ export const DATOS_AVENTURAS = {
                     tipo: "parada",
                     parada: 22, // mapa número 11
                     mapa_numero: 11,
-                    nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia",
+                    nombre: "Plaza de la Virgen - Historia de la Catedral de València",
                     coordenadas: { lat: Number('39.476600'), lng: Number('-0.375240') },
                     imagen: "imagenes/imagenes-aventuras/plaza_de_la_virgen.jpg",
                     imagenes_idioma: ["arquitectura-gotica", "arquitectura-detalles", "arquitectura-detalles-2", "arquitectura-iglesia", "arquitectura-iglesias"],
@@ -1815,7 +1815,7 @@ export const DATOS_AVENTURAS = {
                     tipo: "tramo",
                     tramo: 11, // De mapa número 11 a sin número de mapa (Puerta gótica Catedral de Valencia)
                     mapa_numero: "11→-",
-                    nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+                    nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València",
                     inicio: { lat: Number('39.476600'), lng: Number('-0.375240') },
                     waypoints:
                     [
@@ -1836,7 +1836,7 @@ export const DATOS_AVENTURAS = {
                     tipo: "tramo",
                     tramo: 12, // De mapa sin número a mapa número 12 y mapa número 13
                     mapa_numero: "-→12→13",
-                    nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+                    nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
                     inicio: { lat: Number('39.476040'), lng: Number('-0.375150') },
                     waypoints:
                     [
@@ -1880,7 +1880,7 @@ export const DATOS_AVENTURAS = {
                     tipo: "parada",
                     parada: 25, // mapa número 13
                     mapa_numero: 13,
-                    nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+                    nombre: "Puerta de los Hierros (Barroca) de la Catedral de València",
                     coordenadas: { lat: Number('39.475210'), lng: Number('-0.375610') },
                     imagen: "imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg",
                 },
@@ -1891,7 +1891,7 @@ export const DATOS_AVENTURAS = {
                     tipo: "tramo",
                     tramo: 13, // De mapa número 13 a mapa número 14
                     mapa_numero: "13→14",
-                    nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+                    nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
                     inicio: { lat: Number('39.475210'), lng: Number('-0.375610') },
                     waypoints:
                     [
@@ -2022,7 +2022,7 @@ export const DATOS_AVENTURAS = {
                     tipo: "tramo",
                     tramo: 16, // De mapa número 16 a mapa número 17
                     mapa_numero: "16→17",
-                    nombre: "Plaza Redonda → Plaza Milagro del Mocaoret",
+                    nombre: "Plaza Redonda → Plaza Milagro del Mocadoret",
                     inicio: { lat: Number('39.473690'), lng: Number('-0.376680') },
                     waypoints:
                     [
@@ -2046,7 +2046,7 @@ export const DATOS_AVENTURAS = {
                     tipo: "parada",
                     parada: 32, // mapa número 17
                     mapa_numero: 17,
-                    nombre: "Plaza Milagro del Mocaoret",
+                    nombre: "Plaza Milagro del Mocadoret",
                     coordenadas: { lat: Number('39.474410'), lng: Number('-0.376330') },
                     imagen: "imagenes/imagenes-aventuras/milagro_del_mocaoret.jpg",
                 },
@@ -2057,7 +2057,7 @@ export const DATOS_AVENTURAS = {
                     tipo: "tramo",
                     tramo: 17, // De mapa número 17 a sin número de mapa (Tapinería)
                     mapa_numero: "17→-",
-                    nombre: "Plaza Milagro del Mocaoret → Tapinería",
+                    nombre: "Plaza Milagro del Mocadoret → Tapinería",
                     inicio: { lat: Number('39.474410'), lng: Number('-0.376330') },
                     waypoints:
                     [
@@ -2284,7 +2284,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-18",
         mapa_numero: 18,
         coordenadas: { lat: Number('39.458050'), lng: Number('-0.355940') },
-        nombre: "Opera Reina Sofía",
+        nombre: "Ópera Reina Sofía",
         imagen: "imagenes/imagenes-aventuras/reina_sofia_side.jpg",
     },
     {
@@ -2300,7 +2300,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-20",
         mapa_numero: 20,
         coordenadas: { lat: Number('39.456100'), lng: Number('-0.352090') },
-        nombre: "Mueseo de las Ciencias Príncipe Felipe",
+        nombre: "Museo de las Ciencias Príncipe Felipe",
         imagen: "imagenes/imagenes-aventuras/museo_principe_felipe.jpg",
     },
     {
@@ -2308,7 +2308,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-21",
         mapa_numero: 21,
         coordenadas: { lat: Number('39.454720'), lng: Number('-0.349810') },
-        nombre: "Puente l'Assut de l'Or",
+        nombre: "Puente de l'Assut de l'Or",
         imagen: "imagenes/imagenes-aventuras/puente_assut.jpg",
     },
     {
@@ -2372,7 +2372,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-29",
         mapa_numero: 29,
         coordenadas: { lat: Number('39.474120'), lng: Number('-0.372490') },
-        nombre: "Parroquia de Santo Tomás Apostol y San Felipe Neri",
+        nombre: "Parroquia de Santo Tomás Apóstol y San Felipe Neri",
         imagen: "imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg",
     },
     {
@@ -2396,7 +2396,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-32",
         mapa_numero: 32,
         coordenadas: { lat: Number('39.475760'), lng: Number('-0.374860') },
-        nombre: "Catedral de Valencia",
+        nombre: "Catedral de València",
         imagen: "imagenes/imagenes-aventuras/catedral_almoina.jpg"
     },
     {
@@ -2444,7 +2444,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 1, // De mapa número 1 a mapa número 2
         mapa_numero: "1→2",
-        nombre: "Torres de Serranos → Plaza de la Crída",
+        nombre: "Torres de Serranos → Plaza de la Crida",
         inicio: { lat: Number('39.478760'), lng: Number('-0.376260') },
          waypoints: [
             { lat: Number('39.479050'), lng: Number('-0.376130') },
@@ -2463,7 +2463,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 4, // mapa número 2
         mapa_numero: 2,
-        nombre: "Plaza de la Crída",
+        nombre: "Plaza de la Crida",
         coordenadas: { lat: Number('39.480620'), lng: Number('-0.375350') },
         imagen: "imagenes/imagenes-aventuras/torres_de_serranos_front.jpg",
         imagenes_idioma: ["murallas-valencia", "arquitectura-defensiva", "arquitectura-civil", "muralla-construccion-partes"],
@@ -2474,7 +2474,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 2, // De mapa número 1 a sin número de mapa (Centro Puente de Serranos)
         mapa_numero: "1→2",
-        nombre: "Plaza de la Crída → Centro Puente de Serranos",
+        nombre: "Plaza de la Crida → Centro Puente de Serranos",
         inicio: { lat: Number('39.480620'), lng: Number('-0.375350') },
         waypoints:
         [
@@ -2895,7 +2895,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 12, // De mapa número 17 a sin número de mapa
         mapa_numero: "17→-",
-        nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         inicio: { lat: Number('39.459850'), lng: Number('-0.357590') },
         waypoints:
         [
@@ -2995,7 +2995,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 17, // mapa número 18
         mapa_numero: 18,
-        nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         coordenadas:  { lat: Number('39.456730'), lng: Number('-0.349399') },
         imagen: "imagenes/imagenes-aventuras/pano_cac.jpg",
         imagen2: "imagenes/imagenes-aventuras/reina_sofia_side.jpg"
@@ -3006,7 +3006,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 18, // mapa número 19/20
         mapa_numero: "19/20",
-        nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         coordenadas:  { lat: Number('39.456689'), lng: Number('-0.349407') },
         imagen: "imagenes/imagenes-aventuras/pano_cac.jpg",
         imagen2: "imagenes/imagenes-aventuras/museo_principe_felipe.jpg",
@@ -3018,7 +3018,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 13, // De sin número de mapa a mapa número 21
         mapa_numero: "-→21",
-        nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         inicio: { lat: Number('39.456689'), lng: Number('-0.349407') },
         waypoints:
         [
@@ -3047,7 +3047,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 19, // mapa número 21
         mapa_numero: 21,
-        nombre: "Puente l'Assut de l'Or",
+        nombre: "Puente de l'Assut de l'Or",
         coordenadas:  { lat: Number('39.455825'), lng: Number('-0.348149') },
         imagen: "imagenes/imagenes-aventuras/puente_assut_2.jpg",
     },
@@ -3057,7 +3057,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 14, // De mapa número 21 a mapa número 22 y 23
         mapa_numero: "21→22/23",
-        nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         inicio: { lat: Number('39.455825'), lng: Number('-0.348149') },
         waypoints:
         [
@@ -3130,7 +3130,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 16, // De mapa número 24 a mapa número 25
         mapa_numero: "24→25",
-        nombre: "Umbracle → Hemisféric",
+        nombre: "Umbracle → Hemisfèric",
         inicio: { lat: Number('39.455635'), lng: Number('-0.353670') },
         waypoints:
         [
@@ -3153,7 +3153,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 22, // mapa número 25
         mapa_numero: "25",
-        nombre: "Hemisféric",
+        nombre: "Hemisfèric",
         coordenadas:  { lat: Number('39.457675'), lng: Number('-0.353992') },
         imagen: "imagenes/imagenes-aventuras/hemisferic.jpg",
     },
@@ -3348,7 +3348,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 22, // De mapa número 28 a mapa número 29
         mapa_numero: "28→29",
-        nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         inicio: { lat: Number('39.473830'), lng: Number('-0.370067') },
         waypoints:
         [
@@ -3368,7 +3368,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 28, // mapa número 29
         mapa_numero: "29",
-        nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         coordenadas:  { lat: Number('39.473836'), lng: Number('-0.372444') },
         imagen: "imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg",
         imagenes_idioma: ["arcos", "arcos-evolucion"],
@@ -3379,7 +3379,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 29, // mapa número 29
         mapa_numero: "29",
-        nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri",
+        nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri",
         coordenadas:  { lat: Number('39.473833'), lng: Number('-0.372479') },
         imagen: "imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg",
     },
@@ -3450,7 +3450,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 25, // De mapa número 31 a mapa número 32
         mapa_numero: "31→32",
-        nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)",
         inicio: { lat: Number('39.475577'), lng: Number('-0.374196') },
         waypoints: [],
         fin: { lat: Number('39.475552'), lng: Number('-0.374557') },
@@ -3464,7 +3464,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 32, // mapa número 32
         mapa_numero: "32",
-        nombre: "Catedral de Valencia (Puerta Románica)",
+        nombre: "Catedral de València (Puerta Románica)",
         coordenadas:  { lat: Number('39.475552'), lng: Number('-0.374557') },
         imagen: "imagenes/imagenes-aventuras/puerta_romanica_catedral.jpg",
         imagenes_idioma: ["arquitectura-gotica", "arquitectura-detalles", "arquitectura-detalles-2", "arquitectura-iglesia", "arquitectura-iglesias"],
@@ -3475,7 +3475,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 26, // De mapa número 32 a mapa número 33
         mapa_numero: "32→33",
-        nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         inicio: { lat: Number('39.475552'), lng: Number('-0.374557') },
         waypoints:
         [
@@ -3492,7 +3492,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 33, // mapa número 33
         mapa_numero: "33",
-        nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia",
+        nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València",
         coordenadas:  { lat: Number('39.475986'), lng: Number('-0.374472') },
         imagen: "imagenes/imagenes-aventuras/plaza_de_la_almoina.jpg",
         imagen2: "imagenes/imagenes-aventuras/catedral_almoina.jpg",
@@ -3504,7 +3504,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 34, // mapa número 33
         mapa_numero: "33",
-        nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia",
+        nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València",
         coordenadas:  { lat: Number('39.476012'), lng: Number('-0.374604') },
         imagen: "imagenes/imagenes-aventuras/capilla_exterior_catedral.jpg",
     },
@@ -3514,7 +3514,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 35, // mapa número 33
         mapa_numero: "33",
-        nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia",
+        nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València",
         coordenadas:  { lat: Number('39.476025'), lng: Number('-0.374600') },
         imagen: "imagenes/imagenes-aventuras/capilla_exterior_catedral.jpg",
     },
@@ -3524,7 +3524,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 36, // mapa número 33/34
         mapa_numero: "33/34",
-        nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         coordenadas:  { lat: Number('39.476046'), lng: Number('-0.374656') },
         imagen: "imagenes/imagenes-aventuras/capilla_pared_catedral.jpg",
         imagen2: "imagenes/imagenes-aventuras/puerta_negra_relieve_basilica.jpg",
@@ -3617,7 +3617,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 41, // mapa número 35
         mapa_numero: "35",
-        nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         coordenadas:  { lat: Number('39.476600'), lng: Number('-0.375290') },
         imagen: "imagenes/imagenes-aventuras/puerta_gotica_catedral_2.jpg",
         imagen2: "imagenes/imagenes-aventuras/plaza_de_la_virgen.jpg",
@@ -3805,7 +3805,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-18",
         mapa_numero: 17,
         coordenadas: { lat: Number('39.472870'), lng: Number('-0.408270') },
-        nombre: "Museo de Historia de Valencia",
+        nombre: "Museo de Historia de València",
         imagen: "imagenes/imagenes-aventuras/museo_de_historia.jpg"
     },
     {
@@ -3829,7 +3829,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-21",
         mapa_numero: 20,
         coordenadas: { lat: Number('39.479770'), lng: Number('-0.375780') },
-        nombre: "Puente de Serranos (Plaza de la Crída)",
+        nombre: "Puente de Serranos (Plaza de la Crida)",
         imagen: "imagenes/imagenes-aventuras/torres_de_serranos_front.jpg"
     },
     {
@@ -3896,7 +3896,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-29",
         mapa_numero: "v3",
         coordenadas: { lat: Number('39.478210'), lng: Number('-0.367410') },
-        nombre: "Montículo de Elio",
+        nombre: "Montículo de Elío",
         imagen: "imagenes/imagenes-aventuras/viveros_monte_elio.jpg"
     },
     {
@@ -4944,7 +4944,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 31, // mapa número v2/v3
         mapa_numero: "v2/v3",
-        nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio",
+        nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío",
         coordenadas: { lat: Number('39.478239'), lng: Number('-0.367925') },
         imagen: "imagenes/imagenes-aventuras/viveros_maqueta_palacio.jpg",
         imagen2: "imagenes/imagenes-aventuras/viveros_restos_palacio.jpg",
@@ -4957,7 +4957,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 22, // De mapa número v3 a mapa número v5
         mapa_numero: "v3→v5",
-        nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         inicio: { lat: Number('39.478239'), lng: Number('-0.367925') },
          waypoints: [
             { lat: Number('39.478744'), lng: Number('-0.367728') },
@@ -5340,7 +5340,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-18",
         mapa_numero: 18,
         coordenadas: { lat: Number('39.478245'), lng: Number('-0.383135') },
-        nombre: "Museo de Prehistoria de Valencia",
+        nombre: "Museo de Prehistoria de València",
         imagen: "imagenes/imagenes-aventuras/museo_prehistoria_far.jpg",
     },
     {
@@ -5348,7 +5348,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-19",
         mapa_numero: 19,
         coordenadas: { lat: Number('39.478241'), lng: Number('-0.383093') },
-        nombre: "Museo de Etnología de Valencia",
+        nombre: "Museo de Etnología de València",
         imagen: "imagenes/imagenes-aventuras/museo_prehistoria_front.jpg",
     },
     {
@@ -5389,7 +5389,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 1, // De mapa número 1 a mapa número 2
         mapa_numero: "1→2",
-        nombre: "Torres de Serranos → Plaza de la Crída",
+        nombre: "Torres de Serranos → Plaza de la Crida",
         inicio: { lat: Number('39.478760'), lng: Number('-0.376260') },
          waypoints: [
             { lat: Number('39.479050'), lng: Number('-0.376130') },
@@ -5408,7 +5408,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 4, // mapa número 2
         mapa_numero: 2,
-        nombre: "Plaza de la Crída",
+        nombre: "Plaza de la Crida",
         coordenadas: { lat: Number('39.480620'), lng: Number('-0.375350') },
         imagen: "imagenes/imagenes-aventuras/torres_de_serranos_front.jpg",
     },
@@ -5418,7 +5418,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 2, // De mapa número 2 a sin número de mapa (Centro Puente de Serranos)
         mapa_numero: "2→-",
-        nombre: "Plaza de la Crída → Centro Puente de Serranos",
+        nombre: "Plaza de la Crida → Centro Puente de Serranos",
         inicio: { lat: Number('39.480620'), lng: Number('-0.375350') },
         waypoints:
         [
@@ -6506,7 +6506,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-7",
         mapa_numero: 7,
         coordenadas: { lat: Number('39.475982'), lng: Number('-0.375222')},
-        nombre: "Catedral de Valencia",
+        nombre: "Catedral de València",
         imagen: "imagenes/imagenes-aventuras/puerta_gotica_catedral_2.jpg"
     },
     {
@@ -6514,7 +6514,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-8",
         mapa_numero: 8,
         coordenadas: { lat: Number('39.475201'), lng: Number('-0.375554')},
-        nombre: "Catedral de Valencia",
+        nombre: "Catedral de València",
         imagen: "imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg"
     },
     {
@@ -6546,7 +6546,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-12",
         mapa_numero: 12,
         coordenadas: { lat: Number('39.469810'), lng: Number('-0.377060') },
-        nombre: "Ayuntamiento de Valencia",
+        nombre: "Ayuntamiento de València",
         imagen: "imagenes/imagenes-aventuras/ayuntamiento.jpg"
     },
     {
@@ -6641,7 +6641,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 1, // De mapa número 1 a sin número de mapa
         mapa_numero: "1→-",
-        nombre: "Torres de Serranos → Plaza de la Crída",
+        nombre: "Torres de Serranos → Plaza de la Crida",
         inicio: { lat: Number('39.478760'), lng: Number('-0.376260') },
          waypoints: [
             { lat: Number('39.479050'), lng: Number('-0.376130') },
@@ -6660,7 +6660,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 4, // sin número de mapa
         mapa_numero: 2,
-        nombre: "Plaza de la Crída",
+        nombre: "Plaza de la Crida",
         coordenadas: { lat: Number('39.480620'), lng: Number('-0.375350') },
         imagen: "imagenes/imagenes-aventuras/torres_de_serranos_front.jpg",
     },
@@ -6670,7 +6670,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 2, // De mapa número 1 a mapa número 2 (Plaza de la Crída)
         mapa_numero: "1→2",
-        nombre: "Plaza de la Crída → Puente de Serranos",
+        nombre: "Plaza de la Crida → Puente de Serranos",
         inicio: { lat: Number('39.480620'), lng: Number('-0.375350') },
         waypoints:
         [
@@ -6699,7 +6699,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 3, //De mapa número 1 a mapa número 3
         mapa_numero: "1→3",
-        nombre: "Plaza de la Crída → Calle Muro de Santa Ana",
+        nombre: "Plaza de la Crida → Calle Muro de Santa Ana",
         inicio: { lat: Number('39.480620'), lng: Number('-0.375350') },
         waypoints: [
             { lat: Number('39.479590'), lng: Number('-0.375830') },
@@ -6852,7 +6852,7 @@ export const DATOS_AVENTURAS = {
                     tipo: "parada",
                     parada: 13, // mapa número 8
                     mapa_numero: 8,
-                    nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+                    nombre: "Puerta de los Hierros (Barroca) de la Catedral de València",
                     coordenadas: { lat: Number('39.475204'), lng: Number('-0.375543') },
                     imagen: "imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg",
                 },
@@ -6862,7 +6862,7 @@ export const DATOS_AVENTURAS = {
                     tipo: "parada",
                     parada: 14, // mapa número 8
                     mapa_numero: 8,
-                    nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+                    nombre: "Puerta de los Hierros (Barroca) de la Catedral de València",
                     coordenadas: { lat: Number('39.475180'), lng: Number('-0.375505') },
                     imagen: "imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg",
                     imagenes_idioma: ["fallero", "fallera"],
@@ -6873,7 +6873,7 @@ export const DATOS_AVENTURAS = {
                     tipo: "tramo",
                     tramo: 7, // De mapa número 8 a mapa número 10
                     mapa_numero: "8→9→10",
-                    nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+                    nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
                     inicio: { lat: Number('39.475180'), lng: Number('-0.375505') },
                     waypoints:
                     [
@@ -7301,7 +7301,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-2",
         mapa_numero: 2,
         coordenadas: { lat: Number('39.47977'), lng: Number('-0.37578') },
-        nombre: "Puente de Serranos (Plaza de la Crída)",
+        nombre: "Puente de Serranos (Plaza de la Crida)",
         imagen: "imagenes/imagenes-aventuras/torres_de_serranos_front.jpg",
     },
     {
@@ -7381,7 +7381,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-12",
         mapa_numero: 12,
         coordenadas: { lat: Number('39.45805'), lng: Number('-0.35594') },
-        nombre: "Opera Reina Sofía",
+        nombre: "Ópera Reina Sofía",
         imagen: "imagenes/imagenes-aventuras/reina_sofia_side.jpg",
     },
     {
@@ -7397,7 +7397,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-14",
         mapa_numero: 14,
         coordenadas: { lat: Number('39.4561'), lng: Number('-0.35209') },
-        nombre: "Mueseo de las Ciencias Príncipe Felipe",
+        nombre: "Museo de las Ciencias Príncipe Felipe",
         imagen: "imagenes/imagenes-aventuras/museo_principe_felipe.jpg",
     },
     {
@@ -7405,7 +7405,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-15",
         mapa_numero: 15,
         coordenadas: { lat: Number('39.45472'), lng: Number('-0.34981') },
-        nombre: "Puente l'Assut de l'Or",
+        nombre: "Puente de l'Assut de l'Or",
         imagen: "imagenes/imagenes-aventuras/puente_assut.jpg",
     },
     {
@@ -7525,7 +7525,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-30",
         mapa_numero: 30,
         coordenadas: { lat: Number('39.4707'), lng: Number('-0.37391') },
-        nombre: "Banco Central de Valencia",
+        nombre: "Banco Central de València",
         imagen: "imagenes/imagenes-aventuras/banco_de_valencia.jpg",
     },
     {
@@ -7597,7 +7597,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-39",
         mapa_numero: 39,
         coordenadas: { lat: Number('39.47533'), lng: Number('-0.37563') },
-        nombre: "Catedral de Valencia (Torre del Miguelete)",
+        nombre: "Catedral de València (Torre del Miguelete)",
         imagen: "imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg",
     },
     {
@@ -7605,7 +7605,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-40",
         mapa_numero: 40,
         coordenadas: { lat: Number('39.47576'), lng: Number('-0.37486') },
-        nombre: "Catedral de Valencia",
+        nombre: "Catedral de València",
         imagen: "imagenes/imagenes-aventuras/catedral_almoina.jpg",
     },
     {
@@ -7749,7 +7749,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-58",
         mapa_numero: 58,
         coordenadas: { lat: Number('39.478245'), lng: Number('-0.383135') },
-        nombre: "Museo de Prehistoria de Valencia",
+        nombre: "Museo de Prehistoria de València",
         imagen: "imagenes/imagenes-aventuras/museo_prehistoria_front.jpg",
     },
     {
@@ -7757,7 +7757,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-59",
         mapa_numero: 59,
         coordenadas: { lat: Number('39.478241'), lng: Number('-0.383093') },
-        nombre: "Museo de Etnología de Valencia",
+        nombre: "Museo de Etnología de València",
         imagen: "imagenes/imagenes-aventuras/museo_prehistoria_front.jpg",
     },
     {
@@ -7877,7 +7877,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-74",
         mapa_numero: 74,
         coordenadas: { lat: Number('39.47287'), lng: Number('-0.40827') },
-        nombre: "Museo de Historia de Valencia",
+        nombre: "Museo de Historia de València",
         imagen: "imagenes/imagenes-aventuras/museo_de_historia.jpg",
     },
     {
@@ -7941,7 +7941,7 @@ export const DATOS_AVENTURAS = {
         id: "REF-82",
         mapa_numero: 82,
         coordenadas: { lat: Number('39.47412'), lng: Number('-0.37249') },
-        nombre: "Parroquia de Santo Tomás Apostol y San Felipe Neri",
+        nombre: "Parroquia de Santo Tomás Apóstol y San Felipe Neri",
         imagen: "imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg",
     },
     {
@@ -8038,7 +8038,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 1, // De mapa número 1 a mapa número 2
         mapa_numero: "1→2",
-        nombre: "Torres de Serranos → Plaza de la Crída",
+        nombre: "Torres de Serranos → Plaza de la Crida",
         inicio: { lat: Number('39.478760'), lng: Number('-0.376260') },
         waypoints: [
             { lat: Number('39.479050'), lng: Number('-0.376130') },
@@ -8057,7 +8057,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 4, // mapa número 2
         mapa_numero: 2,
-        nombre: "Plaza de la Crída",
+        nombre: "Plaza de la Crida",
         coordenadas: { lat: Number('39.480620'), lng: Number('-0.375350') },
         imagen: "imagenes/imagenes-aventuras/torres_de_serranos_front.jpg",
     },
@@ -8067,7 +8067,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 2, // De mapa número 2 a sin número de mapa (Centro Puente de Serranos)
         mapa_numero: "2→-",
-        nombre: "Plaza de la Crída → Centro Puente de Serranos",
+        nombre: "Plaza de la Crida → Centro Puente de Serranos",
         inicio: { lat: Number('39.480620'), lng: Number('-0.375350') },
         waypoints:
         [
@@ -8374,7 +8374,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 10, // De mapa número 11 a sin número de mapa
         mapa_numero: "11→-",
-        nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         inicio: { lat: Number('39.459850'), lng: Number('-0.357590') },
         waypoints:
         [
@@ -8474,7 +8474,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 13, // mapa número 12
         mapa_numero: 12,
-        nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         coordenadas:  { lat: Number('39.456730'), lng: Number('-0.349399') },
         imagen: "imagenes/imagenes-aventuras/pano_cac.jpg",
         imagen2: "imagenes/imagenes-aventuras/reina_sofia_side.jpg"
@@ -8485,7 +8485,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 14, // mapa número 13/14
         mapa_numero: "13/14",
-        nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         coordenadas:  { lat: Number('39.456689'), lng: Number('-0.349407') },
         imagen: "imagenes/imagenes-aventuras/pano_cac.jpg",
         imagen2: "imagenes/imagenes-aventuras/museo_principe_felipe.jpg",
@@ -8497,7 +8497,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 11, // De sin número de mapa a mapa número 15
         mapa_numero: "-→15",
-        nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         inicio: { lat: Number('39.456689'), lng: Number('-0.349407') },
         waypoints:
         [
@@ -8526,7 +8526,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 15, // mapa número 15
         mapa_numero: 15,
-        nombre: "Puente l'Assut de l'Or",
+        nombre: "Puente de l'Assut de l'Or",
         coordenadas:  { lat: Number('39.455825'), lng: Number('-0.348149') },
         imagen: "imagenes/imagenes-aventuras/puente_assut_2.jpg",
     },
@@ -8536,7 +8536,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 12, // De mapa número 15 a mapa número 16 y 17
         mapa_numero: "15→16/17",
-        nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         inicio: { lat: Number('39.455825'), lng: Number('-0.348149') },
         waypoints:
         [
@@ -8609,7 +8609,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 14, // De mapa número 18 a mapa número 19
         mapa_numero: "18→19",
-        nombre: "Umbracle → Hemisféric",
+        nombre: "Umbracle → Hemisfèric",
         inicio: { lat: Number('39.455635'), lng: Number('-0.353670') },
         waypoints:
         [
@@ -8632,7 +8632,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 18, // mapa número 19
         mapa_numero: "19",
-        nombre: "Hemisféric",
+        nombre: "Hemisfèric",
         coordenadas:  { lat: Number('39.457675'), lng: Number('-0.353992') },
         imagen: "imagenes/imagenes-aventuras/hemisferic.jpg",
     },
@@ -9108,7 +9108,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 34, // mapa número 30
         mapa_numero: 30,
-        nombre: "Banco de Valencia",
+        nombre: "Banco de València",
         coordenadas: { lat: Number('39.470610'), lng: Number('-0.374080') },
         imagen: "imagenes/imagenes-aventuras/banco_de_valencia.jpg",
     },
@@ -9226,7 +9226,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 30, // De mapa número 33 a mapa número 34
         mapa_numero: "33→34",
-        nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         inicio: { lat: Number('39.474240'), lng: Number('-0.378890') },
         waypoints: [],
         fin: { lat: Number('39.474220'), lng: Number('-0.378750') },
@@ -9577,7 +9577,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 57, // mapa número 39
         mapa_numero: 39,
-        nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        nombre: "Puerta de los Hierros (Barroca) de la Catedral de València",
         coordenadas: { lat: Number('39.475210'), lng: Number('-0.375610') },
         imagen: "imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg",
         imagenes_idioma: ["arquitectura-gotica", "arquitectura-detalles", "arquitectura-detalles-2", "arquitectura-iglesia", "arquitectura-iglesias"],
@@ -9588,7 +9588,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 39, // De mapa número 39 a mapa número 40
         mapa_numero: "39→40",
-        nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         inicio: { lat: Number('39.475210'), lng: Number('-0.375610') },
         waypoints:
         [
@@ -9608,7 +9608,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 58, // mapa número 40
         mapa_numero: "40",
-        nombre: "Catedral de Valencia (Puerta Románica)",
+        nombre: "Catedral de València (Puerta Románica)",
         coordenadas:  { lat: Number('39.475552'), lng: Number('-0.374557') },
         imagen: "imagenes/imagenes-aventuras/puerta_romanica_catedral.jpg",
     },
@@ -9618,7 +9618,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 40, // De mapa número 40 a mapa número 42
         mapa_numero: "40→42",
-        nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         inicio: { lat: Number('39.475552'), lng: Number('-0.374557') },
         waypoints:
         [
@@ -9667,7 +9667,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 62, // mapa número 42/41
         mapa_numero: "42/41",
-        nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        nombre: "Plaza Décimo Junio Bruto (Basílica de València)",
         coordenadas:  { lat: Number('39.476046'), lng: Number('-0.374656') },
         imagen: "imagenes/imagenes-aventuras/capilla_pared_catedral.jpg",
         imagen2: "imagenes/imagenes-aventuras/puerta_negra_relieve_basilica.jpg",
@@ -9750,7 +9750,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 68, // mapa número 42
         mapa_numero: "42",
-        nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         coordenadas:  { lat: Number('39.476297'), lng: Number('-0.374291') },
         imagen: "imagenes/imagenes-aventuras/plaza_de_la_almoina.jpg",
         imagen2: "imagenes/imagenes-aventuras/museo_la_almoina.jpg",
@@ -11351,7 +11351,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 121, // mapa número v2/v3
         mapa_numero: "v2/v3",
-        nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio",
+        nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío",
         coordenadas: { lat: Number('39.478239'), lng: Number('-0.367925') },
         imagen: "imagenes/imagenes-aventuras/viveros_maqueta_palacio.jpg",
         imagen2: "imagenes/imagenes-aventuras/viveros_restos_palacio.jpg",
@@ -11364,7 +11364,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 81, // De mapa número v3 a mapa número v5
         mapa_numero: "v3→v5",
-        nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         inicio: { lat: Number('39.478239'), lng: Number('-0.367925') },
          waypoints: [
             { lat: Number('39.478744'), lng: Number('-0.367728') },
@@ -11598,7 +11598,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 88, // De mapa número 79 a mapa número 80
         mapa_numero: "79→80",
-        nombre: "Jardin de la Glorieta → Palacio de Justicia",
+        nombre: "Jardín de la Glorieta → Palacio de Justicia",
         inicio: { lat: Number('39.473359'), lng: Number('-0.369589') },
          waypoints: [
             { lat: Number('39.473158'), lng: Number('-0.369459') },
@@ -11687,7 +11687,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 91, // De mapa número 81 a mapa número 82
         mapa_numero: "28→29",
-        nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         inicio: { lat: Number('39.473830'), lng: Number('-0.370067') },
         waypoints:
         [
@@ -11707,7 +11707,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 132, // mapa número 82
         mapa_numero: "82",
-        nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         coordenadas:  { lat: Number('39.473836'), lng: Number('-0.372444') },
         imagen: "imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg",
     },
@@ -11717,7 +11717,7 @@ export const DATOS_AVENTURAS = {
         tipo: "parada",
         parada: 133, // mapa número 82
         mapa_numero: "82",
-        nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri",
+        nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri",
         coordenadas:  { lat: Number('39.473833'), lng: Number('-0.372479') },
         imagen: "imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg",
     },
@@ -11727,7 +11727,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 92, // De mapa número 82 a mapa número 83
         mapa_numero: "82→83",
-        nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         inicio: { lat: Number('39.473833'), lng: Number('-0.372479') },
         waypoints:
         [
@@ -11829,7 +11829,7 @@ export const DATOS_AVENTURAS = {
         tipo: "tramo",
         tramo: 95, // De mapa número 86 a mapa número 87
         mapa_numero: "86→87",
-        nombre: "Cripta de San Vicente Mártir → Amudín",
+        nombre: "Cripta de San Vicente Mártir → Almudín",
         inicio: { lat: Number('39.475939'), lng: Number('-0.374076') },
         waypoints:
         [

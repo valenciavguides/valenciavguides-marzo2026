@@ -18,7 +18,7 @@
 
 ---
 
-## Tramo 1 — Torres de Serranos → Plaza de la Crída
+## Tramo 1 — Torres de Serranos → Plaza de la Crida
 
 **Imágenes:** imagenes/imagenes-aventuras/00_torres_de_serranos_back.jpg, imagenes/imagenes-aventuras/torres_de_serranos_front.jpg
 
@@ -29,7 +29,7 @@
 
 ---
 
-## Parada 1 — Plaza de la Crída
+## Parada 1 — Plaza de la Crida
 
 **Imágenes:** imagenes/imagenes-aventuras/torres_de_serranos_front.jpg
 
@@ -39,7 +39,7 @@
 
 ---
 
-## Tramo 2 — Plaza de la Crída → Centro Puente de Serranos
+## Tramo 2 — Plaza de la Crida → Centro Puente de Serranos
 
 **Imágenes:** imagenes/imagenes-aventuras/torres_de_serranos_front.jpg, imagenes/imagenes-aventuras/puente_serranos_2.jpg, imagenes/imagenes-aventuras/puente_serranos.jpg, imagenes/imagenes-aventuras/puente_serranos_3.jpg
 
@@ -237,7 +237,7 @@
 
 ---
 
-## Tramo 10 — Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
+## Tramo 10 — Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe
 
 **Imágenes:** imagenes/imagenes-aventuras/cac_patinaje.jpg, imagenes/imagenes-aventuras/cac_mapa.jpg, imagenes/imagenes-aventuras/pano_cac.jpg
 
@@ -248,7 +248,7 @@
 
 ---
 
-## Parada 10 — Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
+## Parada 10 — Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía
 
 **Imágenes:** imagenes/imagenes-aventuras/pano_cac.jpg, imagenes/imagenes-aventuras/reina_sofia_side.jpg
 
@@ -260,7 +260,7 @@
 
 ---
 
-## Parada 11 — Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
+## Parada 11 — Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe
 
 **Imágenes:** imagenes/imagenes-aventuras/pano_cac.jpg, imagenes/imagenes-aventuras/museo_principe_felipe.jpg, imagenes/imagenes-aventuras/cac_6.jpg
 
@@ -273,7 +273,7 @@
 
 ---
 
-## Tramo 11 — Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or
+## Tramo 11 — Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or
 
 **Imágenes:** imagenes/imagenes-aventuras/pano_cac.jpg, imagenes/imagenes-aventuras/puente_assut_2.jpg
 
@@ -284,7 +284,7 @@
 
 ---
 
-## Parada 12 — Puente l'Assut de l'Or
+## Parada 12 — Puente de l'Assut de l'Or
 
 **Imágenes:** imagenes/imagenes-aventuras/puente_assut_2.jpg
 
@@ -295,7 +295,7 @@
 
 ---
 
-## Tramo 12 — Puente l'Assut de l'Or → Ágora y Oceanogràfic
+## Tramo 12 — Puente de l'Assut de l'Or → Ágora y Oceanogràfic
 
 **Imágenes:** imagenes/imagenes-aventuras/puente_assut_2.jpg, imagenes/imagenes-aventuras/agora.jpg, imagenes/imagenes-aventuras/oceanografic.jpg, imagenes/imagenes-aventuras/agora_oceanografic.jpg
 
@@ -342,7 +342,7 @@
 
 ---
 
-## Tramo 14 — Umbracle → Hemisféric
+## Tramo 14 — Umbracle → Hemisfèric
 
 **Imágenes:** imagenes/imagenes-aventuras/umbracle.jpg, imagenes/imagenes-aventuras/reina_sofia_front.jpg, imagenes/imagenes-aventuras/hemisferic.jpg
 
@@ -353,7 +353,7 @@
 
 ---
 
-## Parada 15 — Hemisféric
+## Parada 15 — Hemisfèric
 
 **Imágenes:** imagenes/imagenes-aventuras/hemisferic.jpg
 
@@ -679,7 +679,7 @@
 
 ---
 
-## Parada 31 — Banco de Valencia
+## Parada 31 — Banco de València
 
 **Imágenes:** imagenes/imagenes-aventuras/banco_de_valencia.jpg
 
@@ -777,7 +777,7 @@
 
 ---
 
-## Tramo 30 — Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)
+## Tramo 30 — Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)
 
 **Imágenes:** imagenes/imagenes-aventuras/iglesia_san_juan_del_mercado.jpg, imagenes/imagenes-aventuras/lonja.jpg
 
@@ -1079,7 +1079,7 @@
 
 ---
 
-## Parada 54 — Puerta de los Hierros (Barroca) de la Catedral de Valencia
+## Parada 54 — Puerta de los Hierros (Barroca) de la Catedral de València
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg
 
@@ -1092,7 +1092,7 @@
 
 ---
 
-## Tramo 39 — Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia
+## Tramo 39 — Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_barroca_catedral_miguelete.jpg, imagenes/imagenes-aventuras/catedral_hacia_plaza_reina.jpg, imagenes/imagenes-aventuras/puerta_romanica_catedral.jpg
 
@@ -1104,7 +1104,7 @@
 
 ---
 
-## Parada 55 — Catedral de Valencia (Puerta Románica)
+## Parada 55 — Catedral de València (Puerta Románica)
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_romanica_catedral.jpg
 
@@ -1116,7 +1116,7 @@
 
 ---
 
-## Tramo 40 — Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
+## Tramo 40 — Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_romanica_catedral.jpg, imagenes/imagenes-aventuras/plaza_de_la_almoina.jpg
 
@@ -1158,7 +1158,7 @@
 
 ---
 
-## Parada 59 — Plaza Décimo Junio Bruto (Basílica de Valencia)
+## Parada 59 — Plaza Décimo Junio Bruto (Basílica de València)
 
 **Imágenes:** imagenes/imagenes-aventuras/capilla_pared_catedral.jpg, imagenes/imagenes-aventuras/puerta_negra_relieve_basilica.jpg, imagenes/imagenes-aventuras/basilica_almoina.jpg
 
@@ -1241,7 +1241,7 @@
 
 ---
 
-## Parada 65 — Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)
+## Parada 65 — Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)
 
 **Imágenes:** imagenes/imagenes-aventuras/plaza_de_la_almoina.jpg, imagenes/imagenes-aventuras/museo_la_almoina.jpg
 
@@ -2294,18 +2294,18 @@
 
 ---
 
-## Parada 118 — Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio
+## Parada 118 — Ruinas del Palacio Real de València y Montículo del General Javier Elío
 
 **Imágenes:** imagenes/imagenes-aventuras/viveros_maqueta_palacio.jpg, imagenes/imagenes-aventuras/viveros_restos_palacio.jpg, imagenes/imagenes-aventuras/viveros_monte_elio.jpg, imagenes/imagenes-aventuras/viveros_plano.jpg
 
 **Párrafos:** viv1, viv2
 
 - **viv1:** le recomienda seguir el curso de su mapa y recorrer el paseo. A mitad del paseo, a mano derecha, se ubican las ruinas de lo que sería en su día la Torre de la Reina del ya extinto palacio.
-- **viv2:** A continuación, verá un gran montículo de tierra. Este es un punto perfecto para tomar unas magníficas fotografías de las vistas que ofrece el jardín. El montículo recibe el nombre de Montañita de Elio, en honor a Francisco Javier de Elío, Capitán General de Valencia a comienzos del s. XIX. Curiosamente, Elío fue ejecutado en 1822, mediante garrote vil, en las inmediaciones de este mismo lugar. Este montículo fue creado en 1814 con los escombros del antiguo Palacio Real, demolido cuatro años antes durante la Guerra de la Independencia. Por orden del propio Elío, los restos se amontonaron formando dos pequeñas elevaciones sobre las que posteriormente se plantaron árboles y flores. Las Montañitas de Elio constituyen uno de los vestigios más antiguos de los actuales Jardines del Real, también conocidos como Viveros, y forman parte de los primeros espacios ajardinados que dieron lugar al parque que hoy conocemos. Estos puntos corresponden a los números 2 y 3, respectivamente.
+- **viv2:** A continuación, verá un gran montículo de tierra. Este es un punto perfecto para tomar unas magníficas fotografías de las vistas que ofrece el jardín. El montículo recibe el nombre de Montañita de Elío, en honor a Francisco Javier de Elío, Capitán General de Valencia a comienzos del s. XIX. Curiosamente, Elío fue ejecutado en 1822, mediante garrote vil, en las inmediaciones de este mismo lugar. Este montículo fue creado en 1814 con los escombros del antiguo Palacio Real, demolido cuatro años antes durante la Guerra de la Independencia. Por orden del propio Elío, los restos se amontonaron formando dos pequeñas elevaciones sobre las que posteriormente se plantaron árboles y flores. Las Montañitas de Elío constituyen uno de los vestigios más antiguos de los actuales Jardines del Real, también conocidos como Viveros, y forman parte de los primeros espacios ajardinados que dieron lugar al parque que hoy conocemos. Estos puntos corresponden a los números 2 y 3, respectivamente.
 
 ---
 
-## Tramo 81 — Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial
+## Tramo 81 — Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial
 
 **Imágenes:** imagenes/imagenes-aventuras/viveros_monte_elio.jpg, imagenes/imagenes-aventuras/viveros_casa_jardinero.jpg, imagenes/imagenes-aventuras/viveros_libre_4.jpg, imagenes/imagenes-aventuras/viveros_libre_2.jpg, imagenes/imagenes-aventuras/viveros_circuito_vial.jpg
 
@@ -2455,7 +2455,7 @@
 
 ---
 
-## Tramo 88 — Jardin de la Glorieta → Palacio de Justicia
+## Tramo 88 — Jardín de la Glorieta → Palacio de Justicia
 
 **Imágenes:** imagenes/imagenes-aventuras/jardin_glorieta_3.jpeg, imagenes/imagenes-aventuras/palacio_justicia.jpg
 
@@ -2518,7 +2518,7 @@
 
 ---
 
-## Tramo 91 — Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
+## Tramo 91 — Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente
 
 **Imágenes:** imagenes/imagenes-aventuras/edificio_bancaja_2.jpg, imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg
 
@@ -2529,7 +2529,7 @@
 
 ---
 
-## Parada 129 — Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
+## Parada 129 — Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente
 
 **Imágenes:** imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg
 
@@ -2540,7 +2540,7 @@
 
 ---
 
-## Parada 130 — Iglesia Santo Tomás Apostol y San Felipe Neri
+## Parada 130 — Iglesia Santo Tomás Apóstol y San Felipe Neri
 
 **Imágenes:** imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg
 
@@ -2550,7 +2550,7 @@
 
 ---
 
-## Tramo 92 — Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
+## Tramo 92 — Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital
 
 **Imágenes:** imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg, imagenes/imagenes-aventuras/iglesia_san_juan_del_hospital.jpg
 
@@ -2622,7 +2622,7 @@
 
 ---
 
-## Tramo 95 — Cripta de San Vicente Mártir → Amudín
+## Tramo 95 — Cripta de San Vicente Mártir → Almudín
 
 **Imágenes:** imagenes/imagenes-aventuras/cripta_san_vicente_martir.jpg, imagenes/imagenes-aventuras/museo_almudin_exterior_2.jpg
 

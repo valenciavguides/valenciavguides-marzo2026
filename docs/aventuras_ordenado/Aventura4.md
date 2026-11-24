@@ -572,18 +572,18 @@
 
 ---
 
-## Parada 28 — Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio
+## Parada 28 — Ruinas del Palacio Real de València y Montículo del General Javier Elío
 
 **Imágenes:** imagenes/imagenes-aventuras/viveros_maqueta_palacio.jpg, imagenes/imagenes-aventuras/viveros_restos_palacio.jpg, imagenes/imagenes-aventuras/viveros_monte_elio.jpg, imagenes/imagenes-aventuras/viveros_plano.jpg
 
 **Párrafos:** viv1, viv2
 
 - **viv1:** le recomienda seguir el curso de su mapa y recorrer el paseo. A mitad del paseo, a mano derecha, se ubican las ruinas de lo que sería en su día la Torre de la Reina del ya extinto palacio.
-- **viv2:** A continuación, verá un gran montículo de tierra. Este es un punto perfecto para tomar unas magníficas fotografías de las vistas que ofrece el jardín. El montículo recibe el nombre de Montañita de Elio, en honor a Francisco Javier de Elío, Capitán General de Valencia a comienzos del s. XIX. Curiosamente, Elío fue ejecutado en 1822, mediante garrote vil, en las inmediaciones de este mismo lugar. Este montículo fue creado en 1814 con los escombros del antiguo Palacio Real, demolido cuatro años antes durante la Guerra de la Independencia. Por orden del propio Elío, los restos se amontonaron formando dos pequeñas elevaciones sobre las que posteriormente se plantaron árboles y flores. Las Montañitas de Elio constituyen uno de los vestigios más antiguos de los actuales Jardines del Real, también conocidos como Viveros, y forman parte de los primeros espacios ajardinados que dieron lugar al parque que hoy conocemos. Estos puntos corresponden a los números 2 y 3, respectivamente.
+- **viv2:** A continuación, verá un gran montículo de tierra. Este es un punto perfecto para tomar unas magníficas fotografías de las vistas que ofrece el jardín. El montículo recibe el nombre de Montañita de Elío, en honor a Francisco Javier de Elío, Capitán General de Valencia a comienzos del s. XIX. Curiosamente, Elío fue ejecutado en 1822, mediante garrote vil, en las inmediaciones de este mismo lugar. Este montículo fue creado en 1814 con los escombros del antiguo Palacio Real, demolido cuatro años antes durante la Guerra de la Independencia. Por orden del propio Elío, los restos se amontonaron formando dos pequeñas elevaciones sobre las que posteriormente se plantaron árboles y flores. Las Montañitas de Elío constituyen uno de los vestigios más antiguos de los actuales Jardines del Real, también conocidos como Viveros, y forman parte de los primeros espacios ajardinados que dieron lugar al parque que hoy conocemos. Estos puntos corresponden a los números 2 y 3, respectivamente.
 
 ---
 
-## Tramo 22 — Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial
+## Tramo 22 — Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial
 
 **Imágenes:** imagenes/imagenes-aventuras/viveros_monte_elio.jpg, imagenes/imagenes-aventuras/viveros_casa_jardinero.jpg, imagenes/imagenes-aventuras/viveros_libre_4.jpg, imagenes/imagenes-aventuras/viveros_libre_2.jpg, imagenes/imagenes-aventuras/viveros_circuito_vial.jpg
 

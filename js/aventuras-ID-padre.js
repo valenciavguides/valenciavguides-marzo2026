@@ -22,11 +22,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av1-P-0", numero_mapa: 1, texto_id: "txt-Av1-P0-es", audio_id: "audio-Av1-P-0-es", reto_id: "R3-Av1-es" },
         // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-es", audio_id: "audio-Av1-TR-1-es" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-es", audio_id: "audio-Av1-TR-1-es" },
         // Parada 1: Plaza de la crída (Puente de Serranos) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-es", audio_id: "audio-Av1-P-1-es", reto_id: "R4-Av1-es" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-es", audio_id: "audio-Av1-P-1-es", reto_id: "R4-Av1-es" },
         // Tramo 2: Plaza de la crída → Calle Muro de Santa Ana
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-es", audio_id: "audio-Av1-TR-2-es" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-es", audio_id: "audio-Av1-TR-2-es" },
         // Parada 2: Calle Muro de Santa Ana (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "Av1-P-2", numero_mapa: null, texto_id: "txt-Av1-P2-es", audio_id: "audio-Av1-P-2-es", reto_id: "R5-Av1-es" },
         // Tramo 3: Calle Muro de Santa Ana → Palacio de los Borgia
@@ -98,7 +98,7 @@ export const DATOS_PADRE = {
         // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia
         { padreid: "padre-TR14", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av1-TR-14", numero_mapa: "14→15", texto_id: "txt-Av1-TR14-es", audio_id: "audio-Av1-TR-14-es" },
         // Parada 25: Banco de Valencia (Reto 24)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-es", audio_id: "audio-Av1-P-25-es", reto_id: "R24-Av1-es" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de València", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-es", audio_id: "audio-Av1-P-25-es", reto_id: "R24-Av1-es" },
         // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av1-TR-15", numero_mapa: "15→16", texto_id: "txt-Av1-TR15-es", audio_id: "audio-Av1-TR-15-es" },
         // Parada 26: Palacio del Marqués de Dos Aguas (sin reto)
@@ -162,11 +162,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av1-P-0", numero_mapa: 1, texto_id: "txt-Av1-P0-en", audio_id: "audio-Av1-P-0-en", reto_id: "R3-Av1-en" },
         // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-en", audio_id: "audio-Av1-TR-1-en" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-en", audio_id: "audio-Av1-TR-1-en" },
         // Parada 1: Plaza de la crída (Puente de Serranos) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-en", audio_id: "audio-Av1-P-1-en", reto_id: "R4-Av1-en" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-en", audio_id: "audio-Av1-P-1-en", reto_id: "R4-Av1-en" },
         // Tramo 2: Plaza de la crída → Calle Muro de Santa Ana
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-en", audio_id: "audio-Av1-TR-2-en" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-en", audio_id: "audio-Av1-TR-2-en" },
         // Parada 2: Calle Muro de Santa Ana (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "Av1-P-2", numero_mapa: null, texto_id: "txt-Av1-P2-en", audio_id: "audio-Av1-P-2-en", reto_id: "R5-Av1-en" },
         // Tramo 3: Calle Muro de Santa Ana → Palacio de los Borgia
@@ -238,7 +238,7 @@ export const DATOS_PADRE = {
         // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia
         { padreid: "padre-TR14", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av1-TR-14", numero_mapa: "14→15", texto_id: "txt-Av1-TR14-en", audio_id: "audio-Av1-TR-14-en" },
         // Parada 25: Banco de Valencia (Reto 24)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-en", audio_id: "audio-Av1-P-25-en", reto_id: "R24-Av1-en" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de València", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-en", audio_id: "audio-Av1-P-25-en", reto_id: "R24-Av1-en" },
         // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av1-TR-15", numero_mapa: "15→16", texto_id: "txt-Av1-TR15-en", audio_id: "audio-Av1-TR-15-en" },
         // Parada 26: Palacio del Marqués de Dos Aguas (sin reto)
@@ -302,11 +302,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av1-P-0", numero_mapa: 1, texto_id: "txt-Av1-P0-fr", audio_id: "audio-Av1-P-0-fr", reto_id: "R3-Av1-fr" },
         // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-fr", audio_id: "audio-Av1-TR-1-fr" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-fr", audio_id: "audio-Av1-TR-1-fr" },
         // Parada 1: Plaza de la crída (Puente de Serranos) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-fr", audio_id: "audio-Av1-P-1-fr", reto_id: "R4-Av1-fr" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-fr", audio_id: "audio-Av1-P-1-fr", reto_id: "R4-Av1-fr" },
         // Tramo 2: Plaza de la crída → Calle Muro de Santa Ana
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-fr", audio_id: "audio-Av1-TR-2-fr" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-fr", audio_id: "audio-Av1-TR-2-fr" },
         // Parada 2: Calle Muro de Santa Ana (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "Av1-P-2", numero_mapa: null, texto_id: "txt-Av1-P2-fr", audio_id: "audio-Av1-P-2-fr", reto_id: "R5-Av1-fr" },
         // Tramo 3: Calle Muro de Santa Ana → Palacio de los Borgia
@@ -378,7 +378,7 @@ export const DATOS_PADRE = {
         // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia
         { padreid: "padre-TR14", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av1-TR-14", numero_mapa: "14→15", texto_id: "txt-Av1-TR14-fr", audio_id: "audio-Av1-TR-14-fr" },
         // Parada 25: Banco de Valencia (Reto 24)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-fr", audio_id: "audio-Av1-P-25-fr", reto_id: "R24-Av1-fr" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de València", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-fr", audio_id: "audio-Av1-P-25-fr", reto_id: "R24-Av1-fr" },
         // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av1-TR-15", numero_mapa: "15→16", texto_id: "txt-Av1-TR15-fr", audio_id: "audio-Av1-TR-15-fr" },
         // Parada 26: Palacio del Marqués de Dos Aguas (sin reto)
@@ -442,11 +442,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av1-P-0", numero_mapa: 1, texto_id: "txt-Av1-P0-it", audio_id: "audio-Av1-P-0-it", reto_id: "R3-Av1-it" },
         // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-it", audio_id: "audio-Av1-TR-1-it" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-it", audio_id: "audio-Av1-TR-1-it" },
         // Parada 1: Plaza de la crída (Puente de Serranos) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-it", audio_id: "audio-Av1-P-1-it", reto_id: "R4-Av1-it" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-it", audio_id: "audio-Av1-P-1-it", reto_id: "R4-Av1-it" },
         // Tramo 2: Plaza de la crída → Calle Muro de Santa Ana
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-it", audio_id: "audio-Av1-TR-2-it" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-it", audio_id: "audio-Av1-TR-2-it" },
         // Parada 2: Calle Muro de Santa Ana (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "Av1-P-2", numero_mapa: null, texto_id: "txt-Av1-P2-it", audio_id: "audio-Av1-P-2-it", reto_id: "R5-Av1-it" },
         // Tramo 3: Calle Muro de Santa Ana → Palacio de los Borgia
@@ -518,7 +518,7 @@ export const DATOS_PADRE = {
         // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia
         { padreid: "padre-TR14", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av1-TR-14", numero_mapa: "14→15", texto_id: "txt-Av1-TR14-it", audio_id: "audio-Av1-TR-14-it" },
         // Parada 25: Banco de Valencia (Reto 24)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-it", audio_id: "audio-Av1-P-25-it", reto_id: "R24-Av1-it" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de València", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-it", audio_id: "audio-Av1-P-25-it", reto_id: "R24-Av1-it" },
         // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av1-TR-15", numero_mapa: "15→16", texto_id: "txt-Av1-TR15-it", audio_id: "audio-Av1-TR-15-it" },
         // Parada 26: Palacio del Marqués de Dos Aguas (sin reto)
@@ -582,11 +582,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av1-P-0", numero_mapa: 1, texto_id: "txt-Av1-P0-nl", audio_id: "audio-Av1-P-0-nl", reto_id: "R3-Av1-nl" },
         // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-nl", audio_id: "audio-Av1-TR-1-nl" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-nl", audio_id: "audio-Av1-TR-1-nl" },
         // Parada 1: Plaza de la crída (Puente de Serranos) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-nl", audio_id: "audio-Av1-P-1-nl", reto_id: "R4-Av1-nl" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-nl", audio_id: "audio-Av1-P-1-nl", reto_id: "R4-Av1-nl" },
         // Tramo 2: Plaza de la crída → Calle Muro de Santa Ana
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-nl", audio_id: "audio-Av1-TR-2-nl" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-nl", audio_id: "audio-Av1-TR-2-nl" },
         // Parada 2: Calle Muro de Santa Ana (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "Av1-P-2", numero_mapa: null, texto_id: "txt-Av1-P2-nl", audio_id: "audio-Av1-P-2-nl", reto_id: "R5-Av1-nl" },
         // Tramo 3: Calle Muro de Santa Ana → Palacio de los Borgia
@@ -658,7 +658,7 @@ export const DATOS_PADRE = {
         // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia
         { padreid: "padre-TR14", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av1-TR-14", numero_mapa: "14→15", texto_id: "txt-Av1-TR14-nl", audio_id: "audio-Av1-TR-14-nl" },
         // Parada 25: Banco de Valencia (Reto 24)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-nl", audio_id: "audio-Av1-P-25-nl", reto_id: "R24-Av1-nl" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de València", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-nl", audio_id: "audio-Av1-P-25-nl", reto_id: "R24-Av1-nl" },
         // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av1-TR-15", numero_mapa: "15→16", texto_id: "txt-Av1-TR15-nl", audio_id: "audio-Av1-TR-15-nl" },
         // Parada 26: Palacio del Marqués de Dos Aguas (sin reto)
@@ -722,11 +722,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av1-P-0", numero_mapa: 1, texto_id: "txt-Av1-P0-ja", audio_id: "audio-Av1-P-0-ja", reto_id: "R3-Av1-ja" },
         // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-ja", audio_id: "audio-Av1-TR-1-ja" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-ja", audio_id: "audio-Av1-TR-1-ja" },
         // Parada 1: Plaza de la crída (Puente de Serranos) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-ja", audio_id: "audio-Av1-P-1-ja", reto_id: "R4-Av1-ja" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-ja", audio_id: "audio-Av1-P-1-ja", reto_id: "R4-Av1-ja" },
         // Tramo 2: Plaza de la crída → Calle Muro de Santa Ana
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-ja", audio_id: "audio-Av1-TR-2-ja" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-ja", audio_id: "audio-Av1-TR-2-ja" },
         // Parada 2: Calle Muro de Santa Ana (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "Av1-P-2", numero_mapa: null, texto_id: "txt-Av1-P2-ja", audio_id: "audio-Av1-P-2-ja", reto_id: "R5-Av1-ja" },
         // Tramo 3: Calle Muro de Santa Ana → Palacio de los Borgia
@@ -798,7 +798,7 @@ export const DATOS_PADRE = {
         // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia
         { padreid: "padre-TR14", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av1-TR-14", numero_mapa: "14→15", texto_id: "txt-Av1-TR14-ja", audio_id: "audio-Av1-TR-14-ja" },
         // Parada 25: Banco de Valencia (Reto 24)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-ja", audio_id: "audio-Av1-P-25-ja", reto_id: "R24-Av1-ja" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de València", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-ja", audio_id: "audio-Av1-P-25-ja", reto_id: "R24-Av1-ja" },
         // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av1-TR-15", numero_mapa: "15→16", texto_id: "txt-Av1-TR15-ja", audio_id: "audio-Av1-TR-15-ja" },
         // Parada 26: Palacio del Marqués de Dos Aguas (sin reto)
@@ -862,11 +862,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av1-P-0", numero_mapa: 1, texto_id: "txt-Av1-P0-de", audio_id: "audio-Av1-P-0-de", reto_id: "R3-Av1-de" },
         // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-de", audio_id: "audio-Av1-TR-1-de" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-de", audio_id: "audio-Av1-TR-1-de" },
         // Parada 1: Plaza de la crída (Puente de Serranos) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-de", audio_id: "audio-Av1-P-1-de", reto_id: "R4-Av1-de" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-de", audio_id: "audio-Av1-P-1-de", reto_id: "R4-Av1-de" },
         // Tramo 2: Plaza de la crída → Calle Muro de Santa Ana
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-de", audio_id: "audio-Av1-TR-2-de" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-de", audio_id: "audio-Av1-TR-2-de" },
         // Parada 2: Calle Muro de Santa Ana (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "Av1-P-2", numero_mapa: null, texto_id: "txt-Av1-P2-de", audio_id: "audio-Av1-P-2-de", reto_id: "R5-Av1-de" },
         // Tramo 3: Calle Muro de Santa Ana → Palacio de los Borgia
@@ -938,7 +938,7 @@ export const DATOS_PADRE = {
         // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia
         { padreid: "padre-TR14", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av1-TR-14", numero_mapa: "14→15", texto_id: "txt-Av1-TR14-de", audio_id: "audio-Av1-TR-14-de" },
         // Parada 25: Banco de Valencia (Reto 24)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-de", audio_id: "audio-Av1-P-25-de", reto_id: "R24-Av1-de" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de València", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-de", audio_id: "audio-Av1-P-25-de", reto_id: "R24-Av1-de" },
         // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av1-TR-15", numero_mapa: "15→16", texto_id: "txt-Av1-TR15-de", audio_id: "audio-Av1-TR-15-de" },
         // Parada 26: Palacio del Marqués de Dos Aguas (sin reto)
@@ -1002,11 +1002,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av1-P-0", numero_mapa: 1, texto_id: "txt-Av1-P0-zh", audio_id: "audio-Av1-P-0-zh", reto_id: "R3-Av1-zh" },
         // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-zh", audio_id: "audio-Av1-TR-1-zh" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-zh", audio_id: "audio-Av1-TR-1-zh" },
         // Parada 1: Plaza de la crída (Puente de Serranos) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-zh", audio_id: "audio-Av1-P-1-zh", reto_id: "R4-Av1-zh" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-zh", audio_id: "audio-Av1-P-1-zh", reto_id: "R4-Av1-zh" },
         // Tramo 2: Plaza de la crída → Calle Muro de Santa Ana
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-zh", audio_id: "audio-Av1-TR-2-zh" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-zh", audio_id: "audio-Av1-TR-2-zh" },
         // Parada 2: Calle Muro de Santa Ana (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "Av1-P-2", numero_mapa: null, texto_id: "txt-Av1-P2-zh", audio_id: "audio-Av1-P-2-zh", reto_id: "R5-Av1-zh" },
         // Tramo 3: Calle Muro de Santa Ana → Palacio de los Borgia
@@ -1078,7 +1078,7 @@ export const DATOS_PADRE = {
         // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia
         { padreid: "padre-TR14", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av1-TR-14", numero_mapa: "14→15", texto_id: "txt-Av1-TR14-zh", audio_id: "audio-Av1-TR-14-zh" },
         // Parada 25: Banco de Valencia (Reto 24)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-zh", audio_id: "audio-Av1-P-25-zh", reto_id: "R24-Av1-zh" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de València", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-zh", audio_id: "audio-Av1-P-25-zh", reto_id: "R24-Av1-zh" },
         // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av1-TR-15", numero_mapa: "15→16", texto_id: "txt-Av1-TR15-zh", audio_id: "audio-Av1-TR-15-zh" },
         // Parada 26: Palacio del Marqués de Dos Aguas (sin reto)
@@ -1142,11 +1142,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av1-P-0", numero_mapa: 1, texto_id: "txt-Av1-P0-pl", audio_id: "audio-Av1-P-0-pl", reto_id: "R3-Av1-pl" },
         // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-pl", audio_id: "audio-Av1-TR-1-pl" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-pl", audio_id: "audio-Av1-TR-1-pl" },
         // Parada 1: Plaza de la crída (Puente de Serranos) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-pl", audio_id: "audio-Av1-P-1-pl", reto_id: "R4-Av1-pl" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-pl", audio_id: "audio-Av1-P-1-pl", reto_id: "R4-Av1-pl" },
         // Tramo 2: Plaza de la crída → Calle Muro de Santa Ana
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-pl", audio_id: "audio-Av1-TR-2-pl" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-pl", audio_id: "audio-Av1-TR-2-pl" },
         // Parada 2: Calle Muro de Santa Ana (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "Av1-P-2", numero_mapa: null, texto_id: "txt-Av1-P2-pl", audio_id: "audio-Av1-P-2-pl", reto_id: "R5-Av1-pl" },
         // Tramo 3: Calle Muro de Santa Ana → Palacio de los Borgia
@@ -1218,7 +1218,7 @@ export const DATOS_PADRE = {
         // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia
         { padreid: "padre-TR14", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av1-TR-14", numero_mapa: "14→15", texto_id: "txt-Av1-TR14-pl", audio_id: "audio-Av1-TR-14-pl" },
         // Parada 25: Banco de Valencia (Reto 24)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-pl", audio_id: "audio-Av1-P-25-pl", reto_id: "R24-Av1-pl" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de València", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-pl", audio_id: "audio-Av1-P-25-pl", reto_id: "R24-Av1-pl" },
         // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av1-TR-15", numero_mapa: "15→16", texto_id: "txt-Av1-TR15-pl", audio_id: "audio-Av1-TR-15-pl" },
         // Parada 26: Palacio del Marqués de Dos Aguas (sin reto)
@@ -1282,11 +1282,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av1-P-0", numero_mapa: 1, texto_id: "txt-Av1-P0-pt", audio_id: "audio-Av1-P-0-pt", reto_id: "R3-Av1-pt" },
         // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-pt", audio_id: "audio-Av1-TR-1-pt" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-pt", audio_id: "audio-Av1-TR-1-pt" },
         // Parada 1: Plaza de la crída (Puente de Serranos) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-pt", audio_id: "audio-Av1-P-1-pt", reto_id: "R4-Av1-pt" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-pt", audio_id: "audio-Av1-P-1-pt", reto_id: "R4-Av1-pt" },
         // Tramo 2: Plaza de la crída → Calle Muro de Santa Ana
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-pt", audio_id: "audio-Av1-TR-2-pt" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-pt", audio_id: "audio-Av1-TR-2-pt" },
         // Parada 2: Calle Muro de Santa Ana (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "Av1-P-2", numero_mapa: null, texto_id: "txt-Av1-P2-pt", audio_id: "audio-Av1-P-2-pt", reto_id: "R5-Av1-pt" },
         // Tramo 3: Calle Muro de Santa Ana → Palacio de los Borgia
@@ -1358,7 +1358,7 @@ export const DATOS_PADRE = {
         // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia
         { padreid: "padre-TR14", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av1-TR-14", numero_mapa: "14→15", texto_id: "txt-Av1-TR14-pt", audio_id: "audio-Av1-TR-14-pt" },
         // Parada 25: Banco de Valencia (Reto 24)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-pt", audio_id: "audio-Av1-P-25-pt", reto_id: "R24-Av1-pt" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de València", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-pt", audio_id: "audio-Av1-P-25-pt", reto_id: "R24-Av1-pt" },
         // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av1-TR-15", numero_mapa: "15→16", texto_id: "txt-Av1-TR15-pt", audio_id: "audio-Av1-TR-15-pt" },
         // Parada 26: Palacio del Marqués de Dos Aguas (sin reto)
@@ -1422,11 +1422,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av1-P-0", numero_mapa: 1, texto_id: "txt-Av1-P0-ru", audio_id: "audio-Av1-P-0-ru", reto_id: "R3-Av1-ru" },
         // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-ru", audio_id: "audio-Av1-TR-1-ru" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-ru", audio_id: "audio-Av1-TR-1-ru" },
         // Parada 1: Plaza de la crída (Puente de Serranos) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-ru", audio_id: "audio-Av1-P-1-ru", reto_id: "R4-Av1-ru" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-ru", audio_id: "audio-Av1-P-1-ru", reto_id: "R4-Av1-ru" },
         // Tramo 2: Plaza de la crída → Calle Muro de Santa Ana
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-ru", audio_id: "audio-Av1-TR-2-ru" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-ru", audio_id: "audio-Av1-TR-2-ru" },
         // Parada 2: Calle Muro de Santa Ana (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "Av1-P-2", numero_mapa: null, texto_id: "txt-Av1-P2-ru", audio_id: "audio-Av1-P-2-ru", reto_id: "R5-Av1-ru" },
         // Tramo 3: Calle Muro de Santa Ana → Palacio de los Borgia
@@ -1498,7 +1498,7 @@ export const DATOS_PADRE = {
         // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia
         { padreid: "padre-TR14", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av1-TR-14", numero_mapa: "14→15", texto_id: "txt-Av1-TR14-ru", audio_id: "audio-Av1-TR-14-ru" },
         // Parada 25: Banco de Valencia (Reto 24)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-ru", audio_id: "audio-Av1-P-25-ru", reto_id: "R24-Av1-ru" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de València", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-ru", audio_id: "audio-Av1-P-25-ru", reto_id: "R24-Av1-ru" },
         // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av1-TR-15", numero_mapa: "15→16", texto_id: "txt-Av1-TR15-ru", audio_id: "audio-Av1-TR-15-ru" },
         // Parada 26: Palacio del Marqués de Dos Aguas (sin reto)
@@ -1562,11 +1562,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av1-P-0", numero_mapa: 1, texto_id: "txt-Av1-P0-uk", audio_id: "audio-Av1-P-0-uk", reto_id: "R3-Av1-uk" },
         // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-uk", audio_id: "audio-Av1-TR-1-uk" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Puente de Serranos)", tramo_id: "Av1-TR-1", numero_mapa: "1→1", texto_id: "txt-Av1-TR1-uk", audio_id: "audio-Av1-TR-1-uk" },
         // Parada 1: Plaza de la crída (Puente de Serranos) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-uk", audio_id: "audio-Av1-P-1-uk", reto_id: "R4-Av1-uk" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Puente de Serranos)", parada_id: "Av1-P-1", numero_mapa: 1, texto_id: "txt-Av1-P1-uk", audio_id: "audio-Av1-P-1-uk", reto_id: "R4-Av1-uk" },
         // Tramo 2: Plaza de la crída → Calle Muro de Santa Ana
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-uk", audio_id: "audio-Av1-TR-2-uk" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "Av1-TR-2", numero_mapa: "1→-", texto_id: "txt-Av1-TR2-uk", audio_id: "audio-Av1-TR-2-uk" },
         // Parada 2: Calle Muro de Santa Ana (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "Av1-P-2", numero_mapa: null, texto_id: "txt-Av1-P2-uk", audio_id: "audio-Av1-P-2-uk", reto_id: "R5-Av1-uk" },
         // Tramo 3: Calle Muro de Santa Ana → Palacio de los Borgia
@@ -1638,7 +1638,7 @@ export const DATOS_PADRE = {
         // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia
         { padreid: "padre-TR14", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av1-TR-14", numero_mapa: "14→15", texto_id: "txt-Av1-TR14-uk", audio_id: "audio-Av1-TR-14-uk" },
         // Parada 25: Banco de Valencia (Reto 24)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-uk", audio_id: "audio-Av1-P-25-uk", reto_id: "R24-Av1-uk" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Banco de València", parada_id: "Av1-P-25", numero_mapa: 15, texto_id: "txt-Av1-P25-uk", audio_id: "audio-Av1-P-25-uk", reto_id: "R24-Av1-uk" },
         // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av1-TR-15", numero_mapa: "15→16", texto_id: "txt-Av1-TR15-uk", audio_id: "audio-Av1-TR-15-uk" },
         // Parada 26: Palacio del Marqués de Dos Aguas (sin reto)
@@ -1759,19 +1759,19 @@ export const DATOS_PADRE = {
         // Parada 17 - Plaza de la Virgen - Basílica (sin reto)
         { padreid: "padre-P17", tipo: "parada", nombre: "Plaza de la Virgen - Basílica", parada_id: "Av2-P-17", numero_mapa: 11, texto_id: "txt-Av2-P17-es", audio_id: "audio-Av2-P-17-es" },
         // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 15)
-        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-es", audio_id: "audio-Av2-P-18-es", reto_id: "R16-Av2-es" },
+        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de València", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-es", audio_id: "audio-Av2-P-18-es", reto_id: "R16-Av2-es" },
         // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (sin reto)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-es", audio_id: "audio-Av2-P-19-es" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de València", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-es", audio_id: "audio-Av2-P-19-es" },
         // Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-es", audio_id: "audio-Av2-TR-11-es" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-es", audio_id: "audio-Av2-TR-11-es" },
         // Tramo 12: Puerta Gótica Catedral → Torre del Miguelete y Puerta de los Hierros (Barroca)
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-es", audio_id: "audio-Av2-TR-12-es" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-es", audio_id: "audio-Av2-TR-12-es" },
         // Parada 20 - Torre del Miguelete (Reto 16)
         { padreid: "padre-P20", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av2-P-20", numero_mapa: 12, texto_id: "txt-Av2-P20-es", audio_id: "audio-Av2-P-20-es", reto_id: "R17-Av2-es" },
         // Parada 21 - Torre del Miguelete 2 (Reto 17)
         { padreid: "padre-P21", tipo: "parada", nombre: "Torre del Miguelete 2", parada_id: "Av2-P-21", numero_mapa: 12, texto_id: "txt-Av2-P21-es", audio_id: "audio-Av2-P-21-es", reto_id: "R18-Av2-es" },
         // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 18)
-        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-es", audio_id: "audio-Av2-P-22-es", reto_id: "R19-Av2-es" },
+        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-es", audio_id: "audio-Av2-P-22-es", reto_id: "R19-Av2-es" },
         // Tramo 13: Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina", tramo_id: "Av2-TR-13", numero_mapa: "13→14", texto_id: "txt-Av2-TR13-es", audio_id: "audio-Av2-TR-13-es" },
         // Parada 23 - Torre Barroca de Santa Catalina (Reto 19)
@@ -1791,11 +1791,11 @@ export const DATOS_PADRE = {
         // Parada 28 - Plaza Redonda (Reto 23 Puzzle PZ-07)
         { padreid: "padre-P28", tipo: "parada", nombre: "Plaza Redonda", parada_id: "Av2-P-28", numero_mapa: 16, texto_id: "txt-Av2-P28-es", audio_id: "audio-Av2-P-28-es", reto_id: "PZ-07" },
         // Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocaoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-es", audio_id: "audio-Av2-TR-16-es" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocadoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-es", audio_id: "audio-Av2-TR-16-es" },
         // Parada 29 - Plaza Milagro del Mocaoret (sin reto)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocaoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-es", audio_id: "audio-Av2-P-29-es" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocadoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-es", audio_id: "audio-Av2-P-29-es" },
         // Tramo 17: Plaza Milagro del Mocaoret → Tapinería
-        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocaoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-es", audio_id: "audio-Av2-TR-17-es" },
+        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocadoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-es", audio_id: "audio-Av2-TR-17-es" },
         // Tramo 18: Tapinería → Palau de la Generalitat
         { padreid: "padre-TR18", tipo: "tramo", nombre: "Tapinería → Palau de la Generalitat", tramo_id: "Av2-TR-18", numero_mapa: "-→3", texto_id: "txt-Av2-TR18-es", audio_id: "audio-Av2-TR-18-es" },
         // Tramo 19: Palau de la Generalitat → Torres de Serranos - Final
@@ -1869,19 +1869,19 @@ export const DATOS_PADRE = {
         // Parada 17 - Plaza de la Virgen - Basílica (sin reto)
         { padreid: "padre-P17", tipo: "parada", nombre: "Plaza de la Virgen - Basílica", parada_id: "Av2-P-17", numero_mapa: 11, texto_id: "txt-Av2-P17-en", audio_id: "audio-Av2-P-17-en" },
         // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 15)
-        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-en", audio_id: "audio-Av2-P-18-en", reto_id: "R16-Av2-en" },
+        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de València", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-en", audio_id: "audio-Av2-P-18-en", reto_id: "R16-Av2-en" },
         // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (sin reto)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-en", audio_id: "audio-Av2-P-19-en" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de València", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-en", audio_id: "audio-Av2-P-19-en" },
         // Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-en", audio_id: "audio-Av2-TR-11-en" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-en", audio_id: "audio-Av2-TR-11-en" },
         // Tramo 12: Puerta Gótica Catedral → Torre del Miguelete y Puerta de los Hierros (Barroca)
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-en", audio_id: "audio-Av2-TR-12-en" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-en", audio_id: "audio-Av2-TR-12-en" },
         // Parada 20 - Torre del Miguelete (Reto 16)
         { padreid: "padre-P20", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av2-P-20", numero_mapa: 12, texto_id: "txt-Av2-P20-en", audio_id: "audio-Av2-P-20-en", reto_id: "R17-Av2-en" },
         // Parada 21 - Torre del Miguelete 2 (Reto 17)
         { padreid: "padre-P21", tipo: "parada", nombre: "Torre del Miguelete 2", parada_id: "Av2-P-21", numero_mapa: 12, texto_id: "txt-Av2-P21-en", audio_id: "audio-Av2-P-21-en", reto_id: "R18-Av2-en" },
         // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 18)
-        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-en", audio_id: "audio-Av2-P-22-en", reto_id: "R19-Av2-en" },
+        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-en", audio_id: "audio-Av2-P-22-en", reto_id: "R19-Av2-en" },
         // Tramo 13: Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina", tramo_id: "Av2-TR-13", numero_mapa: "13→14", texto_id: "txt-Av2-TR13-en", audio_id: "audio-Av2-TR-13-en" },
         // Parada 23 - Torre Barroca de Santa Catalina (Reto 19)
@@ -1901,11 +1901,11 @@ export const DATOS_PADRE = {
         // Parada 28 - Plaza Redonda (Reto 23 Puzzle PZ-07)
         { padreid: "padre-P28", tipo: "parada", nombre: "Plaza Redonda", parada_id: "Av2-P-28", numero_mapa: 16, texto_id: "txt-Av2-P28-en", audio_id: "audio-Av2-P-28-en", reto_id: "PZ-07" },
         // Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocaoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-en", audio_id: "audio-Av2-TR-16-en" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocadoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-en", audio_id: "audio-Av2-TR-16-en" },
         // Parada 29 - Plaza Milagro del Mocaoret (sin reto)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocaoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-en", audio_id: "audio-Av2-P-29-en" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocadoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-en", audio_id: "audio-Av2-P-29-en" },
         // Tramo 17: Plaza Milagro del Mocaoret → Tapinería
-        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocaoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-en", audio_id: "audio-Av2-TR-17-en" },
+        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocadoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-en", audio_id: "audio-Av2-TR-17-en" },
         // Tramo 18: Tapinería → Palau de la Generalitat
         { padreid: "padre-TR18", tipo: "tramo", nombre: "Tapinería → Palau de la Generalitat", tramo_id: "Av2-TR-18", numero_mapa: "-→3", texto_id: "txt-Av2-TR18-en", audio_id: "audio-Av2-TR-18-en" },
         // Tramo 19: Palau de la Generalitat → Torres de Serranos - Final
@@ -1979,19 +1979,19 @@ export const DATOS_PADRE = {
         // Parada 17 - Plaza de la Virgen - Basílica (sin reto)
         { padreid: "padre-P17", tipo: "parada", nombre: "Plaza de la Virgen - Basílica", parada_id: "Av2-P-17", numero_mapa: 11, texto_id: "txt-Av2-P17-fr", audio_id: "audio-Av2-P-17-fr" },
         // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 15)
-        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-fr", audio_id: "audio-Av2-P-18-fr", reto_id: "R16-Av2-fr" },
+        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de València", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-fr", audio_id: "audio-Av2-P-18-fr", reto_id: "R16-Av2-fr" },
         // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (sin reto)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-fr", audio_id: "audio-Av2-P-19-fr" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de València", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-fr", audio_id: "audio-Av2-P-19-fr" },
         // Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-fr", audio_id: "audio-Av2-TR-11-fr" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-fr", audio_id: "audio-Av2-TR-11-fr" },
         // Tramo 12: Puerta Gótica Catedral → Torre del Miguelete y Puerta de los Hierros (Barroca)
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-fr", audio_id: "audio-Av2-TR-12-fr" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-fr", audio_id: "audio-Av2-TR-12-fr" },
         // Parada 20 - Torre del Miguelete (Reto 16)
         { padreid: "padre-P20", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av2-P-20", numero_mapa: 12, texto_id: "txt-Av2-P20-fr", audio_id: "audio-Av2-P-20-fr", reto_id: "R17-Av2-fr" },
         // Parada 21 - Torre del Miguelete 2 (Reto 17)
         { padreid: "padre-P21", tipo: "parada", nombre: "Torre del Miguelete 2", parada_id: "Av2-P-21", numero_mapa: 12, texto_id: "txt-Av2-P21-fr", audio_id: "audio-Av2-P-21-fr", reto_id: "R18-Av2-fr" },
         // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 18)
-        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-fr", audio_id: "audio-Av2-P-22-fr", reto_id: "R19-Av2-fr" },
+        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-fr", audio_id: "audio-Av2-P-22-fr", reto_id: "R19-Av2-fr" },
         // Tramo 13: Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina", tramo_id: "Av2-TR-13", numero_mapa: "13→14", texto_id: "txt-Av2-TR13-fr", audio_id: "audio-Av2-TR-13-fr" },
         // Parada 23 - Torre Barroca de Santa Catalina (Reto 19)
@@ -2011,11 +2011,11 @@ export const DATOS_PADRE = {
         // Parada 28 - Plaza Redonda (Reto 23 Puzzle PZ-07)
         { padreid: "padre-P28", tipo: "parada", nombre: "Plaza Redonda", parada_id: "Av2-P-28", numero_mapa: 16, texto_id: "txt-Av2-P28-fr", audio_id: "audio-Av2-P-28-fr", reto_id: "PZ-07" },
         // Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocaoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-fr", audio_id: "audio-Av2-TR-16-fr" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocadoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-fr", audio_id: "audio-Av2-TR-16-fr" },
         // Parada 29 - Plaza Milagro del Mocaoret (sin reto)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocaoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-fr", audio_id: "audio-Av2-P-29-fr" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocadoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-fr", audio_id: "audio-Av2-P-29-fr" },
         // Tramo 17: Plaza Milagro del Mocaoret → Tapinería
-        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocaoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-fr", audio_id: "audio-Av2-TR-17-fr" },
+        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocadoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-fr", audio_id: "audio-Av2-TR-17-fr" },
         // Tramo 18: Tapinería → Palau de la Generalitat
         { padreid: "padre-TR18", tipo: "tramo", nombre: "Tapinería → Palau de la Generalitat", tramo_id: "Av2-TR-18", numero_mapa: "-→3", texto_id: "txt-Av2-TR18-fr", audio_id: "audio-Av2-TR-18-fr" },
         // Tramo 19: Palau de la Generalitat → Torres de Serranos - Final
@@ -2089,19 +2089,19 @@ export const DATOS_PADRE = {
         // Parada 17 - Plaza de la Virgen - Basílica (sin reto)
         { padreid: "padre-P17", tipo: "parada", nombre: "Plaza de la Virgen - Basílica", parada_id: "Av2-P-17", numero_mapa: 11, texto_id: "txt-Av2-P17-it", audio_id: "audio-Av2-P-17-it" },
         // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 15)
-        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-it", audio_id: "audio-Av2-P-18-it", reto_id: "R16-Av2-it" },
+        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de València", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-it", audio_id: "audio-Av2-P-18-it", reto_id: "R16-Av2-it" },
         // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (sin reto)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-it", audio_id: "audio-Av2-P-19-it" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de València", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-it", audio_id: "audio-Av2-P-19-it" },
         // Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-it", audio_id: "audio-Av2-TR-11-it" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-it", audio_id: "audio-Av2-TR-11-it" },
         // Tramo 12: Puerta Gótica Catedral → Torre del Miguelete y Puerta de los Hierros (Barroca)
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-it", audio_id: "audio-Av2-TR-12-it" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-it", audio_id: "audio-Av2-TR-12-it" },
         // Parada 20 - Torre del Miguelete (Reto 16)
         { padreid: "padre-P20", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av2-P-20", numero_mapa: 12, texto_id: "txt-Av2-P20-it", audio_id: "audio-Av2-P-20-it", reto_id: "R17-Av2-it" },
         // Parada 21 - Torre del Miguelete 2 (Reto 17)
         { padreid: "padre-P21", tipo: "parada", nombre: "Torre del Miguelete 2", parada_id: "Av2-P-21", numero_mapa: 12, texto_id: "txt-Av2-P21-it", audio_id: "audio-Av2-P-21-it", reto_id: "R18-Av2-it" },
         // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 18)
-        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-it", audio_id: "audio-Av2-P-22-it", reto_id: "R19-Av2-it" },
+        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-it", audio_id: "audio-Av2-P-22-it", reto_id: "R19-Av2-it" },
         // Tramo 13: Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina", tramo_id: "Av2-TR-13", numero_mapa: "13→14", texto_id: "txt-Av2-TR13-it", audio_id: "audio-Av2-TR-13-it" },
         // Parada 23 - Torre Barroca de Santa Catalina (Reto 19)
@@ -2121,11 +2121,11 @@ export const DATOS_PADRE = {
         // Parada 28 - Plaza Redonda (Reto 23 Puzzle PZ-07)
         { padreid: "padre-P28", tipo: "parada", nombre: "Plaza Redonda", parada_id: "Av2-P-28", numero_mapa: 16, texto_id: "txt-Av2-P28-it", audio_id: "audio-Av2-P-28-it", reto_id: "PZ-07" },
         // Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocaoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-it", audio_id: "audio-Av2-TR-16-it" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocadoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-it", audio_id: "audio-Av2-TR-16-it" },
         // Parada 29 - Plaza Milagro del Mocaoret (sin reto)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocaoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-it", audio_id: "audio-Av2-P-29-it" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocadoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-it", audio_id: "audio-Av2-P-29-it" },
         // Tramo 17: Plaza Milagro del Mocaoret → Tapinería
-        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocaoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-it", audio_id: "audio-Av2-TR-17-it" },
+        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocadoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-it", audio_id: "audio-Av2-TR-17-it" },
         // Tramo 18: Tapinería → Palau de la Generalitat
         { padreid: "padre-TR18", tipo: "tramo", nombre: "Tapinería → Palau de la Generalitat", tramo_id: "Av2-TR-18", numero_mapa: "-→3", texto_id: "txt-Av2-TR18-it", audio_id: "audio-Av2-TR-18-it" },
         // Tramo 19: Palau de la Generalitat → Torres de Serranos - Final
@@ -2199,19 +2199,19 @@ export const DATOS_PADRE = {
         // Parada 17 - Plaza de la Virgen - Basílica (sin reto)
         { padreid: "padre-P17", tipo: "parada", nombre: "Plaza de la Virgen - Basílica", parada_id: "Av2-P-17", numero_mapa: 11, texto_id: "txt-Av2-P17-nl", audio_id: "audio-Av2-P-17-nl" },
         // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 15)
-        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-nl", audio_id: "audio-Av2-P-18-nl", reto_id: "R16-Av2-nl" },
+        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de València", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-nl", audio_id: "audio-Av2-P-18-nl", reto_id: "R16-Av2-nl" },
         // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (sin reto)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-nl", audio_id: "audio-Av2-P-19-nl" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de València", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-nl", audio_id: "audio-Av2-P-19-nl" },
         // Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-nl", audio_id: "audio-Av2-TR-11-nl" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-nl", audio_id: "audio-Av2-TR-11-nl" },
         // Tramo 12: Puerta Gótica Catedral → Torre del Miguelete y Puerta de los Hierros (Barroca)
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-nl", audio_id: "audio-Av2-TR-12-nl" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-nl", audio_id: "audio-Av2-TR-12-nl" },
         // Parada 20 - Torre del Miguelete (Reto 16)
         { padreid: "padre-P20", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av2-P-20", numero_mapa: 12, texto_id: "txt-Av2-P20-nl", audio_id: "audio-Av2-P-20-nl", reto_id: "R17-Av2-nl" },
         // Parada 21 - Torre del Miguelete 2 (Reto 17)
         { padreid: "padre-P21", tipo: "parada", nombre: "Torre del Miguelete 2", parada_id: "Av2-P-21", numero_mapa: 12, texto_id: "txt-Av2-P21-nl", audio_id: "audio-Av2-P-21-nl", reto_id: "R18-Av2-nl" },
         // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 18)
-        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-nl", audio_id: "audio-Av2-P-22-nl", reto_id: "R19-Av2-nl" },
+        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-nl", audio_id: "audio-Av2-P-22-nl", reto_id: "R19-Av2-nl" },
         // Tramo 13: Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina", tramo_id: "Av2-TR-13", numero_mapa: "13→14", texto_id: "txt-Av2-TR13-nl", audio_id: "audio-Av2-TR-13-nl" },
         // Parada 23 - Torre Barroca de Santa Catalina (Reto 19)
@@ -2231,11 +2231,11 @@ export const DATOS_PADRE = {
         // Parada 28 - Plaza Redonda (Reto 23 Puzzle PZ-07)
         { padreid: "padre-P28", tipo: "parada", nombre: "Plaza Redonda", parada_id: "Av2-P-28", numero_mapa: 16, texto_id: "txt-Av2-P28-nl", audio_id: "audio-Av2-P-28-nl", reto_id: "PZ-07" },
         // Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocaoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-nl", audio_id: "audio-Av2-TR-16-nl" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocadoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-nl", audio_id: "audio-Av2-TR-16-nl" },
         // Parada 29 - Plaza Milagro del Mocaoret (sin reto)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocaoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-nl", audio_id: "audio-Av2-P-29-nl" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocadoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-nl", audio_id: "audio-Av2-P-29-nl" },
         // Tramo 17: Plaza Milagro del Mocaoret → Tapinería
-        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocaoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-nl", audio_id: "audio-Av2-TR-17-nl" },
+        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocadoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-nl", audio_id: "audio-Av2-TR-17-nl" },
         // Tramo 18: Tapinería → Palau de la Generalitat
         { padreid: "padre-TR18", tipo: "tramo", nombre: "Tapinería → Palau de la Generalitat", tramo_id: "Av2-TR-18", numero_mapa: "-→3", texto_id: "txt-Av2-TR18-nl", audio_id: "audio-Av2-TR-18-nl" },
         // Tramo 19: Palau de la Generalitat → Torres de Serranos - Final
@@ -2309,19 +2309,19 @@ export const DATOS_PADRE = {
         // Parada 17 - Plaza de la Virgen - Basílica (sin reto)
         { padreid: "padre-P17", tipo: "parada", nombre: "Plaza de la Virgen - Basílica", parada_id: "Av2-P-17", numero_mapa: 11, texto_id: "txt-Av2-P17-ja", audio_id: "audio-Av2-P-17-ja" },
         // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 15)
-        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-ja", audio_id: "audio-Av2-P-18-ja", reto_id: "R16-Av2-ja" },
+        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de València", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-ja", audio_id: "audio-Av2-P-18-ja", reto_id: "R16-Av2-ja" },
         // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (sin reto)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-ja", audio_id: "audio-Av2-P-19-ja" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de València", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-ja", audio_id: "audio-Av2-P-19-ja" },
         // Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-ja", audio_id: "audio-Av2-TR-11-ja" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-ja", audio_id: "audio-Av2-TR-11-ja" },
         // Tramo 12: Puerta Gótica Catedral → Torre del Miguelete y Puerta de los Hierros (Barroca)
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-ja", audio_id: "audio-Av2-TR-12-ja" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-ja", audio_id: "audio-Av2-TR-12-ja" },
         // Parada 20 - Torre del Miguelete (Reto 16)
         { padreid: "padre-P20", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av2-P-20", numero_mapa: 12, texto_id: "txt-Av2-P20-ja", audio_id: "audio-Av2-P-20-ja", reto_id: "R17-Av2-ja" },
         // Parada 21 - Torre del Miguelete 2 (Reto 17)
         { padreid: "padre-P21", tipo: "parada", nombre: "Torre del Miguelete 2", parada_id: "Av2-P-21", numero_mapa: 12, texto_id: "txt-Av2-P21-ja", audio_id: "audio-Av2-P-21-ja", reto_id: "R18-Av2-ja" },
         // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 18)
-        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-ja", audio_id: "audio-Av2-P-22-ja", reto_id: "R19-Av2-ja" },
+        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-ja", audio_id: "audio-Av2-P-22-ja", reto_id: "R19-Av2-ja" },
         // Tramo 13: Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina", tramo_id: "Av2-TR-13", numero_mapa: "13→14", texto_id: "txt-Av2-TR13-ja", audio_id: "audio-Av2-TR-13-ja" },
         // Parada 23 - Torre Barroca de Santa Catalina (Reto 19)
@@ -2341,11 +2341,11 @@ export const DATOS_PADRE = {
         // Parada 28 - Plaza Redonda (Reto 23 Puzzle PZ-07)
         { padreid: "padre-P28", tipo: "parada", nombre: "Plaza Redonda", parada_id: "Av2-P-28", numero_mapa: 16, texto_id: "txt-Av2-P28-ja", audio_id: "audio-Av2-P-28-ja", reto_id: "PZ-07" },
         // Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocaoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-ja", audio_id: "audio-Av2-TR-16-ja" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocadoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-ja", audio_id: "audio-Av2-TR-16-ja" },
         // Parada 29 - Plaza Milagro del Mocaoret (sin reto)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocaoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-ja", audio_id: "audio-Av2-P-29-ja" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocadoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-ja", audio_id: "audio-Av2-P-29-ja" },
         // Tramo 17: Plaza Milagro del Mocaoret → Tapinería
-        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocaoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-ja", audio_id: "audio-Av2-TR-17-ja" },
+        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocadoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-ja", audio_id: "audio-Av2-TR-17-ja" },
         // Tramo 18: Tapinería → Palau de la Generalitat
         { padreid: "padre-TR18", tipo: "tramo", nombre: "Tapinería → Palau de la Generalitat", tramo_id: "Av2-TR-18", numero_mapa: "-→3", texto_id: "txt-Av2-TR18-ja", audio_id: "audio-Av2-TR-18-ja" },
         // Tramo 19: Palau de la Generalitat → Torres de Serranos - Final
@@ -2419,19 +2419,19 @@ export const DATOS_PADRE = {
         // Parada 17 - Plaza de la Virgen - Basílica (sin reto)
         { padreid: "padre-P17", tipo: "parada", nombre: "Plaza de la Virgen - Basílica", parada_id: "Av2-P-17", numero_mapa: 11, texto_id: "txt-Av2-P17-de", audio_id: "audio-Av2-P-17-de" },
         // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 15)
-        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-de", audio_id: "audio-Av2-P-18-de", reto_id: "R16-Av2-de" },
+        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de València", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-de", audio_id: "audio-Av2-P-18-de", reto_id: "R16-Av2-de" },
         // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (sin reto)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-de", audio_id: "audio-Av2-P-19-de" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de València", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-de", audio_id: "audio-Av2-P-19-de" },
         // Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-de", audio_id: "audio-Av2-TR-11-de" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-de", audio_id: "audio-Av2-TR-11-de" },
         // Tramo 12: Puerta Gótica Catedral → Torre del Miguelete y Puerta de los Hierros (Barroca)
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-de", audio_id: "audio-Av2-TR-12-de" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-de", audio_id: "audio-Av2-TR-12-de" },
         // Parada 20 - Torre del Miguelete (Reto 16)
         { padreid: "padre-P20", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av2-P-20", numero_mapa: 12, texto_id: "txt-Av2-P20-de", audio_id: "audio-Av2-P-20-de", reto_id: "R17-Av2-de" },
         // Parada 21 - Torre del Miguelete 2 (Reto 17)
         { padreid: "padre-P21", tipo: "parada", nombre: "Torre del Miguelete 2", parada_id: "Av2-P-21", numero_mapa: 12, texto_id: "txt-Av2-P21-de", audio_id: "audio-Av2-P-21-de", reto_id: "R18-Av2-de" },
         // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 18)
-        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-de", audio_id: "audio-Av2-P-22-de", reto_id: "R19-Av2-de" },
+        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-de", audio_id: "audio-Av2-P-22-de", reto_id: "R19-Av2-de" },
         // Tramo 13: Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina", tramo_id: "Av2-TR-13", numero_mapa: "13→14", texto_id: "txt-Av2-TR13-de", audio_id: "audio-Av2-TR-13-de" },
         // Parada 23 - Torre Barroca de Santa Catalina (Reto 19)
@@ -2451,11 +2451,11 @@ export const DATOS_PADRE = {
         // Parada 28 - Plaza Redonda (Reto 23 Puzzle PZ-07)
         { padreid: "padre-P28", tipo: "parada", nombre: "Plaza Redonda", parada_id: "Av2-P-28", numero_mapa: 16, texto_id: "txt-Av2-P28-de", audio_id: "audio-Av2-P-28-de", reto_id: "PZ-07" },
         // Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocaoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-de", audio_id: "audio-Av2-TR-16-de" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocadoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-de", audio_id: "audio-Av2-TR-16-de" },
         // Parada 29 - Plaza Milagro del Mocaoret (sin reto)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocaoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-de", audio_id: "audio-Av2-P-29-de" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocadoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-de", audio_id: "audio-Av2-P-29-de" },
         // Tramo 17: Plaza Milagro del Mocaoret → Tapinería
-        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocaoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-de", audio_id: "audio-Av2-TR-17-de" },
+        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocadoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-de", audio_id: "audio-Av2-TR-17-de" },
         // Tramo 18: Tapinería → Palau de la Generalitat
         { padreid: "padre-TR18", tipo: "tramo", nombre: "Tapinería → Palau de la Generalitat", tramo_id: "Av2-TR-18", numero_mapa: "-→3", texto_id: "txt-Av2-TR18-de", audio_id: "audio-Av2-TR-18-de" },
         // Tramo 19: Palau de la Generalitat → Torres de Serranos - Final
@@ -2529,19 +2529,19 @@ export const DATOS_PADRE = {
         // Parada 17 - Plaza de la Virgen - Basílica (sin reto)
         { padreid: "padre-P17", tipo: "parada", nombre: "Plaza de la Virgen - Basílica", parada_id: "Av2-P-17", numero_mapa: 11, texto_id: "txt-Av2-P17-zh", audio_id: "audio-Av2-P-17-zh" },
         // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 15)
-        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-zh", audio_id: "audio-Av2-P-18-zh", reto_id: "R16-Av2-zh" },
+        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de València", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-zh", audio_id: "audio-Av2-P-18-zh", reto_id: "R16-Av2-zh" },
         // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (sin reto)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-zh", audio_id: "audio-Av2-P-19-zh" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de València", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-zh", audio_id: "audio-Av2-P-19-zh" },
         // Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-zh", audio_id: "audio-Av2-TR-11-zh" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-zh", audio_id: "audio-Av2-TR-11-zh" },
         // Tramo 12: Puerta Gótica Catedral → Torre del Miguelete y Puerta de los Hierros (Barroca)
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-zh", audio_id: "audio-Av2-TR-12-zh" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-zh", audio_id: "audio-Av2-TR-12-zh" },
         // Parada 20 - Torre del Miguelete (Reto 16)
         { padreid: "padre-P20", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av2-P-20", numero_mapa: 12, texto_id: "txt-Av2-P20-zh", audio_id: "audio-Av2-P-20-zh", reto_id: "R17-Av2-zh" },
         // Parada 21 - Torre del Miguelete 2 (Reto 17)
         { padreid: "padre-P21", tipo: "parada", nombre: "Torre del Miguelete 2", parada_id: "Av2-P-21", numero_mapa: 12, texto_id: "txt-Av2-P21-zh", audio_id: "audio-Av2-P-21-zh", reto_id: "R18-Av2-zh" },
         // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 18)
-        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-zh", audio_id: "audio-Av2-P-22-zh", reto_id: "R19-Av2-zh" },
+        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-zh", audio_id: "audio-Av2-P-22-zh", reto_id: "R19-Av2-zh" },
         // Tramo 13: Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina", tramo_id: "Av2-TR-13", numero_mapa: "13→14", texto_id: "txt-Av2-TR13-zh", audio_id: "audio-Av2-TR-13-zh" },
         // Parada 23 - Torre Barroca de Santa Catalina (Reto 19)
@@ -2561,11 +2561,11 @@ export const DATOS_PADRE = {
         // Parada 28 - Plaza Redonda (Reto 23 Puzzle PZ-07)
         { padreid: "padre-P28", tipo: "parada", nombre: "Plaza Redonda", parada_id: "Av2-P-28", numero_mapa: 16, texto_id: "txt-Av2-P28-zh", audio_id: "audio-Av2-P-28-zh", reto_id: "PZ-07" },
         // Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocaoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-zh", audio_id: "audio-Av2-TR-16-zh" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocadoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-zh", audio_id: "audio-Av2-TR-16-zh" },
         // Parada 29 - Plaza Milagro del Mocaoret (sin reto)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocaoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-zh", audio_id: "audio-Av2-P-29-zh" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocadoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-zh", audio_id: "audio-Av2-P-29-zh" },
         // Tramo 17: Plaza Milagro del Mocaoret → Tapinería
-        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocaoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-zh", audio_id: "audio-Av2-TR-17-zh" },
+        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocadoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-zh", audio_id: "audio-Av2-TR-17-zh" },
         // Tramo 18: Tapinería → Palau de la Generalitat
         { padreid: "padre-TR18", tipo: "tramo", nombre: "Tapinería → Palau de la Generalitat", tramo_id: "Av2-TR-18", numero_mapa: "-→3", texto_id: "txt-Av2-TR18-zh", audio_id: "audio-Av2-TR-18-zh" },
         // Tramo 19: Palau de la Generalitat → Torres de Serranos - Final
@@ -2639,19 +2639,19 @@ export const DATOS_PADRE = {
         // Parada 17 - Plaza de la Virgen - Basílica (sin reto)
         { padreid: "padre-P17", tipo: "parada", nombre: "Plaza de la Virgen - Basílica", parada_id: "Av2-P-17", numero_mapa: 11, texto_id: "txt-Av2-P17-pl", audio_id: "audio-Av2-P-17-pl" },
         // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 15)
-        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-pl", audio_id: "audio-Av2-P-18-pl", reto_id: "R16-Av2-pl" },
+        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de València", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-pl", audio_id: "audio-Av2-P-18-pl", reto_id: "R16-Av2-pl" },
         // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (sin reto)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-pl", audio_id: "audio-Av2-P-19-pl" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de València", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-pl", audio_id: "audio-Av2-P-19-pl" },
         // Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-pl", audio_id: "audio-Av2-TR-11-pl" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-pl", audio_id: "audio-Av2-TR-11-pl" },
         // Tramo 12: Puerta Gótica Catedral → Torre del Miguelete y Puerta de los Hierros (Barroca)
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-pl", audio_id: "audio-Av2-TR-12-pl" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-pl", audio_id: "audio-Av2-TR-12-pl" },
         // Parada 20 - Torre del Miguelete (Reto 16)
         { padreid: "padre-P20", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av2-P-20", numero_mapa: 12, texto_id: "txt-Av2-P20-pl", audio_id: "audio-Av2-P-20-pl", reto_id: "R17-Av2-pl" },
         // Parada 21 - Torre del Miguelete 2 (Reto 17)
         { padreid: "padre-P21", tipo: "parada", nombre: "Torre del Miguelete 2", parada_id: "Av2-P-21", numero_mapa: 12, texto_id: "txt-Av2-P21-pl", audio_id: "audio-Av2-P-21-pl", reto_id: "R18-Av2-pl" },
         // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 18)
-        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-pl", audio_id: "audio-Av2-P-22-pl", reto_id: "R19-Av2-pl" },
+        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-pl", audio_id: "audio-Av2-P-22-pl", reto_id: "R19-Av2-pl" },
         // Tramo 13: Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina", tramo_id: "Av2-TR-13", numero_mapa: "13→14", texto_id: "txt-Av2-TR13-pl", audio_id: "audio-Av2-TR-13-pl" },
         // Parada 23 - Torre Barroca de Santa Catalina (Reto 19)
@@ -2671,11 +2671,11 @@ export const DATOS_PADRE = {
         // Parada 28 - Plaza Redonda (Reto 23 Puzzle PZ-07)
         { padreid: "padre-P28", tipo: "parada", nombre: "Plaza Redonda", parada_id: "Av2-P-28", numero_mapa: 16, texto_id: "txt-Av2-P28-pl", audio_id: "audio-Av2-P-28-pl", reto_id: "PZ-07" },
         // Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocaoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-pl", audio_id: "audio-Av2-TR-16-pl" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocadoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-pl", audio_id: "audio-Av2-TR-16-pl" },
         // Parada 29 - Plaza Milagro del Mocaoret (sin reto)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocaoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-pl", audio_id: "audio-Av2-P-29-pl" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocadoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-pl", audio_id: "audio-Av2-P-29-pl" },
         // Tramo 17: Plaza Milagro del Mocaoret → Tapinería
-        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocaoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-pl", audio_id: "audio-Av2-TR-17-pl" },
+        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocadoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-pl", audio_id: "audio-Av2-TR-17-pl" },
         // Tramo 18: Tapinería → Palau de la Generalitat
         { padreid: "padre-TR18", tipo: "tramo", nombre: "Tapinería → Palau de la Generalitat", tramo_id: "Av2-TR-18", numero_mapa: "-→3", texto_id: "txt-Av2-TR18-pl", audio_id: "audio-Av2-TR-18-pl" },
         // Tramo 19: Palau de la Generalitat → Torres de Serranos - Final
@@ -2749,19 +2749,19 @@ export const DATOS_PADRE = {
         // Parada 17 - Plaza de la Virgen - Basílica (sin reto)
         { padreid: "padre-P17", tipo: "parada", nombre: "Plaza de la Virgen - Basílica", parada_id: "Av2-P-17", numero_mapa: 11, texto_id: "txt-Av2-P17-pt", audio_id: "audio-Av2-P-17-pt" },
         // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 15)
-        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-pt", audio_id: "audio-Av2-P-18-pt", reto_id: "R16-Av2-pt" },
+        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de València", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-pt", audio_id: "audio-Av2-P-18-pt", reto_id: "R16-Av2-pt" },
         // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (sin reto)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-pt", audio_id: "audio-Av2-P-19-pt" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de València", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-pt", audio_id: "audio-Av2-P-19-pt" },
         // Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-pt", audio_id: "audio-Av2-TR-11-pt" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-pt", audio_id: "audio-Av2-TR-11-pt" },
         // Tramo 12: Puerta Gótica Catedral → Torre del Miguelete y Puerta de los Hierros (Barroca)
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-pt", audio_id: "audio-Av2-TR-12-pt" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-pt", audio_id: "audio-Av2-TR-12-pt" },
         // Parada 20 - Torre del Miguelete (Reto 16)
         { padreid: "padre-P20", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av2-P-20", numero_mapa: 12, texto_id: "txt-Av2-P20-pt", audio_id: "audio-Av2-P-20-pt", reto_id: "R17-Av2-pt" },
         // Parada 21 - Torre del Miguelete 2 (Reto 17)
         { padreid: "padre-P21", tipo: "parada", nombre: "Torre del Miguelete 2", parada_id: "Av2-P-21", numero_mapa: 12, texto_id: "txt-Av2-P21-pt", audio_id: "audio-Av2-P-21-pt", reto_id: "R18-Av2-pt" },
         // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 18)
-        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-pt", audio_id: "audio-Av2-P-22-pt", reto_id: "R19-Av2-pt" },
+        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-pt", audio_id: "audio-Av2-P-22-pt", reto_id: "R19-Av2-pt" },
         // Tramo 13: Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina", tramo_id: "Av2-TR-13", numero_mapa: "13→14", texto_id: "txt-Av2-TR13-pt", audio_id: "audio-Av2-TR-13-pt" },
         // Parada 23 - Torre Barroca de Santa Catalina (Reto 19)
@@ -2781,11 +2781,11 @@ export const DATOS_PADRE = {
         // Parada 28 - Plaza Redonda (Reto 23 Puzzle PZ-07)
         { padreid: "padre-P28", tipo: "parada", nombre: "Plaza Redonda", parada_id: "Av2-P-28", numero_mapa: 16, texto_id: "txt-Av2-P28-pt", audio_id: "audio-Av2-P-28-pt", reto_id: "PZ-07" },
         // Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocaoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-pt", audio_id: "audio-Av2-TR-16-pt" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocadoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-pt", audio_id: "audio-Av2-TR-16-pt" },
         // Parada 29 - Plaza Milagro del Mocaoret (sin reto)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocaoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-pt", audio_id: "audio-Av2-P-29-pt" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocadoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-pt", audio_id: "audio-Av2-P-29-pt" },
         // Tramo 17: Plaza Milagro del Mocaoret → Tapinería
-        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocaoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-pt", audio_id: "audio-Av2-TR-17-pt" },
+        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocadoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-pt", audio_id: "audio-Av2-TR-17-pt" },
         // Tramo 18: Tapinería → Palau de la Generalitat
         { padreid: "padre-TR18", tipo: "tramo", nombre: "Tapinería → Palau de la Generalitat", tramo_id: "Av2-TR-18", numero_mapa: "-→3", texto_id: "txt-Av2-TR18-pt", audio_id: "audio-Av2-TR-18-pt" },
         // Tramo 19: Palau de la Generalitat → Torres de Serranos - Final
@@ -2859,19 +2859,19 @@ export const DATOS_PADRE = {
         // Parada 17 - Plaza de la Virgen - Basílica (sin reto)
         { padreid: "padre-P17", tipo: "parada", nombre: "Plaza de la Virgen - Basílica", parada_id: "Av2-P-17", numero_mapa: 11, texto_id: "txt-Av2-P17-ru", audio_id: "audio-Av2-P-17-ru" },
         // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 15)
-        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-ru", audio_id: "audio-Av2-P-18-ru", reto_id: "R16-Av2-ru" },
+        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de València", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-ru", audio_id: "audio-Av2-P-18-ru", reto_id: "R16-Av2-ru" },
         // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (sin reto)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-ru", audio_id: "audio-Av2-P-19-ru" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de València", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-ru", audio_id: "audio-Av2-P-19-ru" },
         // Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-ru", audio_id: "audio-Av2-TR-11-ru" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-ru", audio_id: "audio-Av2-TR-11-ru" },
         // Tramo 12: Puerta Gótica Catedral → Torre del Miguelete y Puerta de los Hierros (Barroca)
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-ru", audio_id: "audio-Av2-TR-12-ru" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-ru", audio_id: "audio-Av2-TR-12-ru" },
         // Parada 20 - Torre del Miguelete (Reto 16)
         { padreid: "padre-P20", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av2-P-20", numero_mapa: 12, texto_id: "txt-Av2-P20-ru", audio_id: "audio-Av2-P-20-ru", reto_id: "R17-Av2-ru" },
         // Parada 21 - Torre del Miguelete 2 (Reto 17)
         { padreid: "padre-P21", tipo: "parada", nombre: "Torre del Miguelete 2", parada_id: "Av2-P-21", numero_mapa: 12, texto_id: "txt-Av2-P21-ru", audio_id: "audio-Av2-P-21-ru", reto_id: "R18-Av2-ru" },
         // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 18)
-        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-ru", audio_id: "audio-Av2-P-22-ru", reto_id: "R19-Av2-ru" },
+        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-ru", audio_id: "audio-Av2-P-22-ru", reto_id: "R19-Av2-ru" },
         // Tramo 13: Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina", tramo_id: "Av2-TR-13", numero_mapa: "13→14", texto_id: "txt-Av2-TR13-ru", audio_id: "audio-Av2-TR-13-ru" },
         // Parada 23 - Torre Barroca de Santa Catalina (Reto 19)
@@ -2891,11 +2891,11 @@ export const DATOS_PADRE = {
         // Parada 28 - Plaza Redonda (Reto 23 Puzzle PZ-07)
         { padreid: "padre-P28", tipo: "parada", nombre: "Plaza Redonda", parada_id: "Av2-P-28", numero_mapa: 16, texto_id: "txt-Av2-P28-ru", audio_id: "audio-Av2-P-28-ru", reto_id: "PZ-07" },
         // Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocaoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-ru", audio_id: "audio-Av2-TR-16-ru" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocadoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-ru", audio_id: "audio-Av2-TR-16-ru" },
         // Parada 29 - Plaza Milagro del Mocaoret (sin reto)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocaoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-ru", audio_id: "audio-Av2-P-29-ru" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocadoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-ru", audio_id: "audio-Av2-P-29-ru" },
         // Tramo 17: Plaza Milagro del Mocaoret → Tapinería
-        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocaoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-ru", audio_id: "audio-Av2-TR-17-ru" },
+        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocadoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-ru", audio_id: "audio-Av2-TR-17-ru" },
         // Tramo 18: Tapinería → Palau de la Generalitat
         { padreid: "padre-TR18", tipo: "tramo", nombre: "Tapinería → Palau de la Generalitat", tramo_id: "Av2-TR-18", numero_mapa: "-→3", texto_id: "txt-Av2-TR18-ru", audio_id: "audio-Av2-TR-18-ru" },
         // Tramo 19: Palau de la Generalitat → Torres de Serranos - Final
@@ -2969,19 +2969,19 @@ export const DATOS_PADRE = {
         // Parada 17 - Plaza de la Virgen - Basílica (sin reto)
         { padreid: "padre-P17", tipo: "parada", nombre: "Plaza de la Virgen - Basílica", parada_id: "Av2-P-17", numero_mapa: 11, texto_id: "txt-Av2-P17-uk", audio_id: "audio-Av2-P-17-uk" },
         // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 15)
-        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de Valencia", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-uk", audio_id: "audio-Av2-P-18-uk", reto_id: "R16-Av2-uk" },
+        { padreid: "padre-P18", tipo: "parada", nombre: "Plaza de la Virgen - Cimborrio Catedral de València", parada_id: "Av2-P-18", numero_mapa: 11, texto_id: "txt-Av2-P18-uk", audio_id: "audio-Av2-P-18-uk", reto_id: "R16-Av2-uk" },
         // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (sin reto)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de Valencia", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-uk", audio_id: "audio-Av2-P-19-uk" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Plaza de la Virgen - Historia de la Catedral de València", parada_id: "Av2-P-19", numero_mapa: 11, texto_id: "txt-Av2-P19-uk", audio_id: "audio-Av2-P-19-uk" },
         // Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-uk", audio_id: "audio-Av2-TR-11-uk" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Plaza de la Virgen → Puerta Gótica de la Catedral de València", tramo_id: "Av2-TR-11", numero_mapa: "11→-", texto_id: "txt-Av2-TR11-uk", audio_id: "audio-Av2-TR-11-uk" },
         // Tramo 12: Puerta Gótica Catedral → Torre del Miguelete y Puerta de los Hierros (Barroca)
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-uk", audio_id: "audio-Av2-TR-12-uk" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca)", tramo_id: "Av2-TR-12", numero_mapa: "-→12→13", texto_id: "txt-Av2-TR12-uk", audio_id: "audio-Av2-TR-12-uk" },
         // Parada 20 - Torre del Miguelete (Reto 16)
         { padreid: "padre-P20", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av2-P-20", numero_mapa: 12, texto_id: "txt-Av2-P20-uk", audio_id: "audio-Av2-P-20-uk", reto_id: "R17-Av2-uk" },
         // Parada 21 - Torre del Miguelete 2 (Reto 17)
         { padreid: "padre-P21", tipo: "parada", nombre: "Torre del Miguelete 2", parada_id: "Av2-P-21", numero_mapa: 12, texto_id: "txt-Av2-P21-uk", audio_id: "audio-Av2-P-21-uk", reto_id: "R18-Av2-uk" },
         // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 18)
-        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-uk", audio_id: "audio-Av2-P-22-uk", reto_id: "R19-Av2-uk" },
+        { padreid: "padre-P22", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av2-P-22", numero_mapa: 13, texto_id: "txt-Av2-P22-uk", audio_id: "audio-Av2-P-22-uk", reto_id: "R19-Av2-uk" },
         // Tramo 13: Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) → Torre Barroca de Santa Catalina", tramo_id: "Av2-TR-13", numero_mapa: "13→14", texto_id: "txt-Av2-TR13-uk", audio_id: "audio-Av2-TR-13-uk" },
         // Parada 23 - Torre Barroca de Santa Catalina (Reto 19)
@@ -3001,11 +3001,11 @@ export const DATOS_PADRE = {
         // Parada 28 - Plaza Redonda (Reto 23 Puzzle PZ-07)
         { padreid: "padre-P28", tipo: "parada", nombre: "Plaza Redonda", parada_id: "Av2-P-28", numero_mapa: 16, texto_id: "txt-Av2-P28-uk", audio_id: "audio-Av2-P-28-uk", reto_id: "PZ-07" },
         // Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocaoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-uk", audio_id: "audio-Av2-TR-16-uk" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Plaza Redonda → Plaza Milagro del Mocadoret", tramo_id: "Av2-TR-16", numero_mapa: "16→17", texto_id: "txt-Av2-TR16-uk", audio_id: "audio-Av2-TR-16-uk" },
         // Parada 29 - Plaza Milagro del Mocaoret (sin reto)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocaoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-uk", audio_id: "audio-Av2-P-29-uk" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Plaza Milagro del Mocadoret", parada_id: "Av2-P-29", numero_mapa: 17, texto_id: "txt-Av2-P29-uk", audio_id: "audio-Av2-P-29-uk" },
         // Tramo 17: Plaza Milagro del Mocaoret → Tapinería
-        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocaoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-uk", audio_id: "audio-Av2-TR-17-uk" },
+        { padreid: "padre-TR17", tipo: "tramo", nombre: "Plaza Milagro del Mocadoret → Tapinería", tramo_id: "Av2-TR-17", numero_mapa: "17→-", texto_id: "txt-Av2-TR17-uk", audio_id: "audio-Av2-TR-17-uk" },
         // Tramo 18: Tapinería → Palau de la Generalitat
         { padreid: "padre-TR18", tipo: "tramo", nombre: "Tapinería → Palau de la Generalitat", tramo_id: "Av2-TR-18", numero_mapa: "-→3", texto_id: "txt-Av2-TR18-uk", audio_id: "audio-Av2-TR-18-uk" },
         // Tramo 19: Palau de la Generalitat → Torres de Serranos - Final
@@ -3027,11 +3027,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av3-P-0", numero_mapa: 1, texto_id: "txt-Av3-P0-es", audio_id: "audio-Av3-P-0-es", reto_id: "R3-Av3-es" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-es", audio_id: "audio-Av3-TR-1-es" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-es", audio_id: "audio-Av3-TR-1-es" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-es", audio_id: "audio-Av3-P-1-es", reto_id: "R4-Av3-es" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-es", audio_id: "audio-Av3-P-1-es", reto_id: "R4-Av3-es" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-es", audio_id: "audio-Av3-TR-2-es" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-es", audio_id: "audio-Av3-TR-2-es" },
         // Parada 2: Centro Puente Serranos 1 (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av3-P-2", numero_mapa: null, texto_id: "txt-Av3-P2-es", audio_id: "audio-Av3-P-2-es", reto_id: "R5-Av3-es" },
         // Parada 3: Centro Puente Serranos 2
@@ -3075,13 +3075,13 @@ export const DATOS_PADRE = {
         // Parada 13: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias
         { padreid: "padre-P13", tipo: "parada", nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias", parada_id: "Av3-P-13", numero_mapa: 17, texto_id: "txt-Av3-P13-es", audio_id: "audio-Av3-P-13-es" },
         // Tramo 12: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-es", audio_id: "audio-Av3-TR-12-es" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-es", audio_id: "audio-Av3-TR-12-es" },
         // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
-        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-es", audio_id: "audio-Av3-P-14-es" },
+        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-es", audio_id: "audio-Av3-P-14-es" },
         // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
-        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-es", audio_id: "audio-Av3-P-15-es" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-es", audio_id: "audio-Av3-P-15-es" },
         // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l’Assut de l’Or
-        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-es", audio_id: "audio-Av3-TR-13-es" },
+        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-es", audio_id: "audio-Av3-TR-13-es" },
         // Parada 16: Puente l’Assut de l’Or (Reto12puzzle PZ-09)
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente l’Assut de l’Or", parada_id: "Av3-P-16", numero_mapa: 21, texto_id: "txt-Av3-P16-es", audio_id: "audio-Av3-P-16-es", reto_id: "PZ-09" },
         // Tramo 14: Puente l’Assut de l’Or → Ágora y Oceanogràfic
@@ -3093,9 +3093,9 @@ export const DATOS_PADRE = {
         // Parada 18: Umbracle (Reto 13)
         { padreid: "padre-P18", tipo: "parada", nombre: "Umbracle", parada_id: "Av3-P-18", numero_mapa: "24", texto_id: "txt-Av3-P18-es", audio_id: "audio-Av3-P-18-es", reto_id: "R13-Av3-es" },
         // Tramo 16: Umbracle → Hemisféric
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-es", audio_id: "audio-Av3-TR-16-es" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-es", audio_id: "audio-Av3-TR-16-es" },
         // Parada 19: Hemisféric (Reto 14)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisféric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-es", audio_id: "audio-Av3-P-19-es", reto_id: "R14-Av3-es" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-es", audio_id: "audio-Av3-P-19-es", reto_id: "R14-Av3-es" },
         // Tramo 17: Ciudad de las Artes y las Ciencias → Puente de la Mar
         { padreid: "padre-TR17", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av3-TR-17", numero_mapa: "25→11", texto_id: "txt-Av3-TR17-es", audio_id: "audio-Av3-TR-17-es" },
         // Parada 20: Puente de la Mar (Reto 15)
@@ -3117,11 +3117,11 @@ export const DATOS_PADRE = {
         // Parada 24: Fundación Bancaja 2
         { padreid: "padre-P24", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av3-P-24", numero_mapa: "28", texto_id: "txt-Av3-P24-es", audio_id: "audio-Av3-P-24-es" },
         // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-es", audio_id: "audio-Av3-TR-22-es" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-es", audio_id: "audio-Av3-TR-22-es" },
         // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-es", audio_id: "audio-Av3-P-25-es", reto_id: "R18-Av3-es" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-es", audio_id: "audio-Av3-P-25-es", reto_id: "R18-Av3-es" },
         // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri
-        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-es", audio_id: "audio-Av3-P-26-es" },
+        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-es", audio_id: "audio-Av3-P-26-es" },
         // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Iglesia San Vicente Ferrer y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av3-TR-23", numero_mapa: "29→30", texto_id: "txt-Av3-TR23-es", audio_id: "audio-Av3-TR-23-es" },
         // Parada 27: Iglesia San Juan del Hospital
@@ -3131,19 +3131,19 @@ export const DATOS_PADRE = {
         // Parada 28: Palacio Arzobispal
         { padreid: "padre-P28", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av3-P-28", numero_mapa: "31", texto_id: "txt-Av3-P28-es", audio_id: "audio-Av3-P-28-es" },
         // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
-        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-es", audio_id: "audio-Av3-TR-25-es" },
+        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-es", audio_id: "audio-Av3-TR-25-es" },
         // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-es", audio_id: "audio-Av3-P-29-es", reto_id: "R19-Av3-es" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-es", audio_id: "audio-Av3-P-29-es", reto_id: "R19-Av3-es" },
         // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
-        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-es", audio_id: "audio-Av3-TR-26-es" },
+        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-es", audio_id: "audio-Av3-TR-26-es" },
         // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20)
-        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-es", audio_id: "audio-Av3-P-30-es", reto_id: "R20-Av3-es" },
+        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-es", audio_id: "audio-Av3-P-30-es", reto_id: "R20-Av3-es" },
         // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21)
-        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-es", audio_id: "audio-Av3-P-31-es", reto_id: "R21-Av3-es" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-es", audio_id: "audio-Av3-P-31-es", reto_id: "R21-Av3-es" },
         // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22)
-        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-es", audio_id: "audio-Av3-P-32-es", reto_id: "R22-Av3-es" },
+        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-es", audio_id: "audio-Av3-P-32-es", reto_id: "R22-Av3-es" },
         // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
-        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-es", audio_id: "audio-Av3-P-33-es" },
+        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-es", audio_id: "audio-Av3-P-33-es" },
         // Parada 34: Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de gantxo (Reto 23)
         { padreid: "padre-P34", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo", parada_id: "Av3-P-34", numero_mapa: "33", texto_id: "txt-Av3-P34-es", audio_id: "audio-Av3-P-34-es", reto_id: "R23-Av3-es" },
         // Tramo 27: Plaza Décimo Junio Bruto (Plaza de la Almoína) → Museo Arqueológico
@@ -3157,7 +3157,7 @@ export const DATOS_PADRE = {
         // Parada 37: Plaza de la Virgen (Fuente de Neptuno) (Reto 26)
         { padreid: "padre-P37", tipo: "parada", nombre: "Plaza de la Virgen (Fuente de Neptuno)", parada_id: "Av3-P-37", numero_mapa: "35", texto_id: "txt-Av3-P37-es", audio_id: "audio-Av3-P-37-es", reto_id: "R26-Av3-es" },
         // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27)
-        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-es", audio_id: "audio-Av3-P-38-es", reto_id: "R27-Av3-es" },
+        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-es", audio_id: "audio-Av3-P-38-es", reto_id: "R27-Av3-es" },
         // Tramo 29: Plaza de la Virgen → Torres de Serranos
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Plaza de la Virgen → Torres de Serranos", tramo_id: "Av3-TR-29", numero_mapa: "35→1", texto_id: "txt-Av3-TR29-es", audio_id: "audio-Av3-TR-29-es" },
         // Parada 39 - FINAL: Torres de Serranos Final (Reto28Puzzle PZ-05)
@@ -3175,11 +3175,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av3-P-0", numero_mapa: 1, texto_id: "txt-Av3-P0-en", audio_id: "audio-Av3-P-0-en", reto_id: "R3-Av3-en" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-en", audio_id: "audio-Av3-TR-1-en" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-en", audio_id: "audio-Av3-TR-1-en" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-en", audio_id: "audio-Av3-P-1-en", reto_id: "R4-Av3-en" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-en", audio_id: "audio-Av3-P-1-en", reto_id: "R4-Av3-en" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-en", audio_id: "audio-Av3-TR-2-en" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-en", audio_id: "audio-Av3-TR-2-en" },
         // Parada 2: Centro Puente Serranos 1 (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av3-P-2", numero_mapa: null, texto_id: "txt-Av3-P2-en", audio_id: "audio-Av3-P-2-en", reto_id: "R5-Av3-en" },
         // Parada 3: Centro Puente Serranos 2
@@ -3223,13 +3223,13 @@ export const DATOS_PADRE = {
         // Parada 13: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias
         { padreid: "padre-P13", tipo: "parada", nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias", parada_id: "Av3-P-13", numero_mapa: 17, texto_id: "txt-Av3-P13-en", audio_id: "audio-Av3-P-13-en" },
         // Tramo 12: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-en", audio_id: "audio-Av3-TR-12-en" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-en", audio_id: "audio-Av3-TR-12-en" },
         // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
-        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-en", audio_id: "audio-Av3-P-14-en" },
+        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-en", audio_id: "audio-Av3-P-14-en" },
         // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
-        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-en", audio_id: "audio-Av3-P-15-en" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-en", audio_id: "audio-Av3-P-15-en" },
         // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l’Assut de l’Or
-        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-en", audio_id: "audio-Av3-TR-13-en" },
+        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-en", audio_id: "audio-Av3-TR-13-en" },
         // Parada 16: Puente l’Assut de l’Or (Reto12puzzle PZ-09)
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente l’Assut de l’Or", parada_id: "Av3-P-16", numero_mapa: 21, texto_id: "txt-Av3-P16-en", audio_id: "audio-Av3-P-16-en", reto_id: "PZ-09" },
         // Tramo 14: Puente l’Assut de l’Or → Ágora y Oceanogràfic
@@ -3241,9 +3241,9 @@ export const DATOS_PADRE = {
         // Parada 18: Umbracle (Reto 13)
         { padreid: "padre-P18", tipo: "parada", nombre: "Umbracle", parada_id: "Av3-P-18", numero_mapa: "24", texto_id: "txt-Av3-P18-en", audio_id: "audio-Av3-P-18-en", reto_id: "R13-Av3-en" },
         // Tramo 16: Umbracle → Hemisféric
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-en", audio_id: "audio-Av3-TR-16-en" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-en", audio_id: "audio-Av3-TR-16-en" },
         // Parada 19: Hemisféric (Reto 14)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisféric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-en", audio_id: "audio-Av3-P-19-en", reto_id: "R14-Av3-en" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-en", audio_id: "audio-Av3-P-19-en", reto_id: "R14-Av3-en" },
         // Tramo 17: Ciudad de las Artes y las Ciencias → Puente de la Mar
         { padreid: "padre-TR17", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av3-TR-17", numero_mapa: "25→11", texto_id: "txt-Av3-TR17-en", audio_id: "audio-Av3-TR-17-en" },
         // Parada 20: Puente de la Mar (Reto 15)
@@ -3265,11 +3265,11 @@ export const DATOS_PADRE = {
         // Parada 24: Fundación Bancaja 2
         { padreid: "padre-P24", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av3-P-24", numero_mapa: "28", texto_id: "txt-Av3-P24-en", audio_id: "audio-Av3-P-24-en" },
         // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-en", audio_id: "audio-Av3-TR-22-en" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-en", audio_id: "audio-Av3-TR-22-en" },
         // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-en", audio_id: "audio-Av3-P-25-en", reto_id: "R18-Av3-en" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-en", audio_id: "audio-Av3-P-25-en", reto_id: "R18-Av3-en" },
         // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri
-        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-en", audio_id: "audio-Av3-P-26-en" },
+        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-en", audio_id: "audio-Av3-P-26-en" },
         // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Iglesia San Vicente Ferrer y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av3-TR-23", numero_mapa: "29→30", texto_id: "txt-Av3-TR23-en", audio_id: "audio-Av3-TR-23-en" },
         // Parada 27: Iglesia San Juan del Hospital
@@ -3279,19 +3279,19 @@ export const DATOS_PADRE = {
         // Parada 28: Palacio Arzobispal
         { padreid: "padre-P28", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av3-P-28", numero_mapa: "31", texto_id: "txt-Av3-P28-en", audio_id: "audio-Av3-P-28-en" },
         // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
-        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-en", audio_id: "audio-Av3-TR-25-en" },
+        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-en", audio_id: "audio-Av3-TR-25-en" },
         // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-en", audio_id: "audio-Av3-P-29-en", reto_id: "R19-Av3-en" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-en", audio_id: "audio-Av3-P-29-en", reto_id: "R19-Av3-en" },
         // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
-        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-en", audio_id: "audio-Av3-TR-26-en" },
+        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-en", audio_id: "audio-Av3-TR-26-en" },
         // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20)
-        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-en", audio_id: "audio-Av3-P-30-en", reto_id: "R20-Av3-en" },
+        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-en", audio_id: "audio-Av3-P-30-en", reto_id: "R20-Av3-en" },
         // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21)
-        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-en", audio_id: "audio-Av3-P-31-en", reto_id: "R21-Av3-en" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-en", audio_id: "audio-Av3-P-31-en", reto_id: "R21-Av3-en" },
         // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22)
-        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-en", audio_id: "audio-Av3-P-32-en", reto_id: "R22-Av3-en" },
+        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-en", audio_id: "audio-Av3-P-32-en", reto_id: "R22-Av3-en" },
         // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
-        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-en", audio_id: "audio-Av3-P-33-en" },
+        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-en", audio_id: "audio-Av3-P-33-en" },
         // Parada 34: Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de gantxo (Reto 23)
         { padreid: "padre-P34", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo", parada_id: "Av3-P-34", numero_mapa: "33", texto_id: "txt-Av3-P34-en", audio_id: "audio-Av3-P-34-en", reto_id: "R23-Av3-en" },
         // Tramo 27: Plaza Décimo Junio Bruto (Plaza de la Almoína) → Museo Arqueológico
@@ -3305,7 +3305,7 @@ export const DATOS_PADRE = {
         // Parada 37: Plaza de la Virgen (Fuente de Neptuno) (Reto 26)
         { padreid: "padre-P37", tipo: "parada", nombre: "Plaza de la Virgen (Fuente de Neptuno)", parada_id: "Av3-P-37", numero_mapa: "35", texto_id: "txt-Av3-P37-en", audio_id: "audio-Av3-P-37-en", reto_id: "R26-Av3-en" },
         // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27)
-        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-en", audio_id: "audio-Av3-P-38-en", reto_id: "R27-Av3-en" },
+        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-en", audio_id: "audio-Av3-P-38-en", reto_id: "R27-Av3-en" },
         // Tramo 29: Plaza de la Virgen → Torres de Serranos
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Plaza de la Virgen → Torres de Serranos", tramo_id: "Av3-TR-29", numero_mapa: "35→1", texto_id: "txt-Av3-TR29-en", audio_id: "audio-Av3-TR-29-en" },
         // Parada 39 - FINAL: Torres de Serranos Final (Reto28Puzzle PZ-05)
@@ -3323,11 +3323,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av3-P-0", numero_mapa: 1, texto_id: "txt-Av3-P0-fr", audio_id: "audio-Av3-P-0-fr", reto_id: "R3-Av3-fr" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-fr", audio_id: "audio-Av3-TR-1-fr" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-fr", audio_id: "audio-Av3-TR-1-fr" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-fr", audio_id: "audio-Av3-P-1-fr", reto_id: "R4-Av3-fr" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-fr", audio_id: "audio-Av3-P-1-fr", reto_id: "R4-Av3-fr" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-fr", audio_id: "audio-Av3-TR-2-fr" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-fr", audio_id: "audio-Av3-TR-2-fr" },
         // Parada 2: Centro Puente Serranos 1 (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av3-P-2", numero_mapa: null, texto_id: "txt-Av3-P2-fr", audio_id: "audio-Av3-P-2-fr", reto_id: "R5-Av3-fr" },
         // Parada 3: Centro Puente Serranos 2
@@ -3371,13 +3371,13 @@ export const DATOS_PADRE = {
         // Parada 13: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias
         { padreid: "padre-P13", tipo: "parada", nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias", parada_id: "Av3-P-13", numero_mapa: 17, texto_id: "txt-Av3-P13-fr", audio_id: "audio-Av3-P-13-fr" },
         // Tramo 12: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-fr", audio_id: "audio-Av3-TR-12-fr" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-fr", audio_id: "audio-Av3-TR-12-fr" },
         // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
-        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-fr", audio_id: "audio-Av3-P-14-fr" },
+        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-fr", audio_id: "audio-Av3-P-14-fr" },
         // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
-        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-fr", audio_id: "audio-Av3-P-15-fr" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-fr", audio_id: "audio-Av3-P-15-fr" },
         // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l’Assut de l’Or
-        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-fr", audio_id: "audio-Av3-TR-13-fr" },
+        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-fr", audio_id: "audio-Av3-TR-13-fr" },
         // Parada 16: Puente l’Assut de l’Or (Reto12puzzle PZ-09)
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente l’Assut de l’Or", parada_id: "Av3-P-16", numero_mapa: 21, texto_id: "txt-Av3-P16-fr", audio_id: "audio-Av3-P-16-fr", reto_id: "PZ-09" },
         // Tramo 14: Puente l’Assut de l’Or → Ágora y Oceanogràfic
@@ -3389,9 +3389,9 @@ export const DATOS_PADRE = {
         // Parada 18: Umbracle (Reto 13)
         { padreid: "padre-P18", tipo: "parada", nombre: "Umbracle", parada_id: "Av3-P-18", numero_mapa: "24", texto_id: "txt-Av3-P18-fr", audio_id: "audio-Av3-P-18-fr", reto_id: "R13-Av3-fr" },
         // Tramo 16: Umbracle → Hemisféric
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-fr", audio_id: "audio-Av3-TR-16-fr" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-fr", audio_id: "audio-Av3-TR-16-fr" },
         // Parada 19: Hemisféric (Reto 14)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisféric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-fr", audio_id: "audio-Av3-P-19-fr", reto_id: "R14-Av3-fr" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-fr", audio_id: "audio-Av3-P-19-fr", reto_id: "R14-Av3-fr" },
         // Tramo 17: Ciudad de las Artes y las Ciencias → Puente de la Mar
         { padreid: "padre-TR17", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av3-TR-17", numero_mapa: "25→11", texto_id: "txt-Av3-TR17-fr", audio_id: "audio-Av3-TR-17-fr" },
         // Parada 20: Puente de la Mar (Reto 15)
@@ -3413,11 +3413,11 @@ export const DATOS_PADRE = {
         // Parada 24: Fundación Bancaja 2
         { padreid: "padre-P24", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av3-P-24", numero_mapa: "28", texto_id: "txt-Av3-P24-fr", audio_id: "audio-Av3-P-24-fr" },
         // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-fr", audio_id: "audio-Av3-TR-22-fr" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-fr", audio_id: "audio-Av3-TR-22-fr" },
         // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-fr", audio_id: "audio-Av3-P-25-fr", reto_id: "R18-Av3-fr" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-fr", audio_id: "audio-Av3-P-25-fr", reto_id: "R18-Av3-fr" },
         // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri
-        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-fr", audio_id: "audio-Av3-P-26-fr" },
+        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-fr", audio_id: "audio-Av3-P-26-fr" },
         // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Iglesia San Vicente Ferrer y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av3-TR-23", numero_mapa: "29→30", texto_id: "txt-Av3-TR23-fr", audio_id: "audio-Av3-TR-23-fr" },
         // Parada 27: Iglesia San Juan del Hospital
@@ -3427,19 +3427,19 @@ export const DATOS_PADRE = {
         // Parada 28: Palacio Arzobispal
         { padreid: "padre-P28", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av3-P-28", numero_mapa: "31", texto_id: "txt-Av3-P28-fr", audio_id: "audio-Av3-P-28-fr" },
         // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
-        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-fr", audio_id: "audio-Av3-TR-25-fr" },
+        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-fr", audio_id: "audio-Av3-TR-25-fr" },
         // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-fr", audio_id: "audio-Av3-P-29-fr", reto_id: "R19-Av3-fr" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-fr", audio_id: "audio-Av3-P-29-fr", reto_id: "R19-Av3-fr" },
         // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
-        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-fr", audio_id: "audio-Av3-TR-26-fr" },
+        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-fr", audio_id: "audio-Av3-TR-26-fr" },
         // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20)
-        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-fr", audio_id: "audio-Av3-P-30-fr", reto_id: "R20-Av3-fr" },
+        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-fr", audio_id: "audio-Av3-P-30-fr", reto_id: "R20-Av3-fr" },
         // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21)
-        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-fr", audio_id: "audio-Av3-P-31-fr", reto_id: "R21-Av3-fr" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-fr", audio_id: "audio-Av3-P-31-fr", reto_id: "R21-Av3-fr" },
         // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22)
-        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-fr", audio_id: "audio-Av3-P-32-fr", reto_id: "R22-Av3-fr" },
+        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-fr", audio_id: "audio-Av3-P-32-fr", reto_id: "R22-Av3-fr" },
         // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
-        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-fr", audio_id: "audio-Av3-P-33-fr" },
+        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-fr", audio_id: "audio-Av3-P-33-fr" },
         // Parada 34: Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de gantxo (Reto 23)
         { padreid: "padre-P34", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo", parada_id: "Av3-P-34", numero_mapa: "33", texto_id: "txt-Av3-P34-fr", audio_id: "audio-Av3-P-34-fr", reto_id: "R23-Av3-fr" },
         // Tramo 27: Plaza Décimo Junio Bruto (Plaza de la Almoína) → Museo Arqueológico
@@ -3453,7 +3453,7 @@ export const DATOS_PADRE = {
         // Parada 37: Plaza de la Virgen (Fuente de Neptuno) (Reto 26)
         { padreid: "padre-P37", tipo: "parada", nombre: "Plaza de la Virgen (Fuente de Neptuno)", parada_id: "Av3-P-37", numero_mapa: "35", texto_id: "txt-Av3-P37-fr", audio_id: "audio-Av3-P-37-fr", reto_id: "R26-Av3-fr" },
         // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27)
-        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-fr", audio_id: "audio-Av3-P-38-fr", reto_id: "R27-Av3-fr" },
+        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-fr", audio_id: "audio-Av3-P-38-fr", reto_id: "R27-Av3-fr" },
         // Tramo 29: Plaza de la Virgen → Torres de Serranos
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Plaza de la Virgen → Torres de Serranos", tramo_id: "Av3-TR-29", numero_mapa: "35→1", texto_id: "txt-Av3-TR29-fr", audio_id: "audio-Av3-TR-29-fr" },
         // Parada 39 - FINAL: Torres de Serranos Final (Reto28Puzzle PZ-05)
@@ -3471,11 +3471,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av3-P-0", numero_mapa: 1, texto_id: "txt-Av3-P0-it", audio_id: "audio-Av3-P-0-it", reto_id: "R3-Av3-it" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-it", audio_id: "audio-Av3-TR-1-it" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-it", audio_id: "audio-Av3-TR-1-it" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-it", audio_id: "audio-Av3-P-1-it", reto_id: "R4-Av3-it" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-it", audio_id: "audio-Av3-P-1-it", reto_id: "R4-Av3-it" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-it", audio_id: "audio-Av3-TR-2-it" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-it", audio_id: "audio-Av3-TR-2-it" },
         // Parada 2: Centro Puente Serranos 1 (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av3-P-2", numero_mapa: null, texto_id: "txt-Av3-P2-it", audio_id: "audio-Av3-P-2-it", reto_id: "R5-Av3-it" },
         // Parada 3: Centro Puente Serranos 2
@@ -3519,13 +3519,13 @@ export const DATOS_PADRE = {
         // Parada 13: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias
         { padreid: "padre-P13", tipo: "parada", nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias", parada_id: "Av3-P-13", numero_mapa: 17, texto_id: "txt-Av3-P13-it", audio_id: "audio-Av3-P-13-it" },
         // Tramo 12: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-it", audio_id: "audio-Av3-TR-12-it" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-it", audio_id: "audio-Av3-TR-12-it" },
         // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
-        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-it", audio_id: "audio-Av3-P-14-it" },
+        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-it", audio_id: "audio-Av3-P-14-it" },
         // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
-        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-it", audio_id: "audio-Av3-P-15-it" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-it", audio_id: "audio-Av3-P-15-it" },
         // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l’Assut de l’Or
-        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-it", audio_id: "audio-Av3-TR-13-it" },
+        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-it", audio_id: "audio-Av3-TR-13-it" },
         // Parada 16: Puente l’Assut de l’Or (Reto12puzzle PZ-09)
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente l’Assut de l’Or", parada_id: "Av3-P-16", numero_mapa: 21, texto_id: "txt-Av3-P16-it", audio_id: "audio-Av3-P-16-it", reto_id: "PZ-09" },
         // Tramo 14: Puente l’Assut de l’Or → Ágora y Oceanogràfic
@@ -3537,9 +3537,9 @@ export const DATOS_PADRE = {
         // Parada 18: Umbracle (Reto 13)
         { padreid: "padre-P18", tipo: "parada", nombre: "Umbracle", parada_id: "Av3-P-18", numero_mapa: "24", texto_id: "txt-Av3-P18-it", audio_id: "audio-Av3-P-18-it", reto_id: "R13-Av3-it" },
         // Tramo 16: Umbracle → Hemisféric
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-it", audio_id: "audio-Av3-TR-16-it" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-it", audio_id: "audio-Av3-TR-16-it" },
         // Parada 19: Hemisféric (Reto 14)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisféric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-it", audio_id: "audio-Av3-P-19-it", reto_id: "R14-Av3-it" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-it", audio_id: "audio-Av3-P-19-it", reto_id: "R14-Av3-it" },
         // Tramo 17: Ciudad de las Artes y las Ciencias → Puente de la Mar
         { padreid: "padre-TR17", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av3-TR-17", numero_mapa: "25→11", texto_id: "txt-Av3-TR17-it", audio_id: "audio-Av3-TR-17-it" },
         // Parada 20: Puente de la Mar (Reto 15)
@@ -3561,11 +3561,11 @@ export const DATOS_PADRE = {
         // Parada 24: Fundación Bancaja 2
         { padreid: "padre-P24", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av3-P-24", numero_mapa: "28", texto_id: "txt-Av3-P24-it", audio_id: "audio-Av3-P-24-it" },
         // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-it", audio_id: "audio-Av3-TR-22-it" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-it", audio_id: "audio-Av3-TR-22-it" },
         // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-it", audio_id: "audio-Av3-P-25-it", reto_id: "R18-Av3-it" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-it", audio_id: "audio-Av3-P-25-it", reto_id: "R18-Av3-it" },
         // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri
-        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-it", audio_id: "audio-Av3-P-26-it" },
+        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-it", audio_id: "audio-Av3-P-26-it" },
         // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Iglesia San Vicente Ferrer y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av3-TR-23", numero_mapa: "29→30", texto_id: "txt-Av3-TR23-it", audio_id: "audio-Av3-TR-23-it" },
         // Parada 27: Iglesia San Juan del Hospital
@@ -3575,19 +3575,19 @@ export const DATOS_PADRE = {
         // Parada 28: Palacio Arzobispal
         { padreid: "padre-P28", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av3-P-28", numero_mapa: "31", texto_id: "txt-Av3-P28-it", audio_id: "audio-Av3-P-28-it" },
         // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
-        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-it", audio_id: "audio-Av3-TR-25-it" },
+        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-it", audio_id: "audio-Av3-TR-25-it" },
         // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-it", audio_id: "audio-Av3-P-29-it", reto_id: "R19-Av3-it" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-it", audio_id: "audio-Av3-P-29-it", reto_id: "R19-Av3-it" },
         // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
-        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-it", audio_id: "audio-Av3-TR-26-it" },
+        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-it", audio_id: "audio-Av3-TR-26-it" },
         // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20)
-        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-it", audio_id: "audio-Av3-P-30-it", reto_id: "R20-Av3-it" },
+        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-it", audio_id: "audio-Av3-P-30-it", reto_id: "R20-Av3-it" },
         // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21)
-        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-it", audio_id: "audio-Av3-P-31-it", reto_id: "R21-Av3-it" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-it", audio_id: "audio-Av3-P-31-it", reto_id: "R21-Av3-it" },
         // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22)
-        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-it", audio_id: "audio-Av3-P-32-it", reto_id: "R22-Av3-it" },
+        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-it", audio_id: "audio-Av3-P-32-it", reto_id: "R22-Av3-it" },
         // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
-        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-it", audio_id: "audio-Av3-P-33-it" },
+        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-it", audio_id: "audio-Av3-P-33-it" },
         // Parada 34: Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de gantxo (Reto 23)
         { padreid: "padre-P34", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo", parada_id: "Av3-P-34", numero_mapa: "33", texto_id: "txt-Av3-P34-it", audio_id: "audio-Av3-P-34-it", reto_id: "R23-Av3-it" },
         // Tramo 27: Plaza Décimo Junio Bruto (Plaza de la Almoína) → Museo Arqueológico
@@ -3601,7 +3601,7 @@ export const DATOS_PADRE = {
         // Parada 37: Plaza de la Virgen (Fuente de Neptuno) (Reto 26)
         { padreid: "padre-P37", tipo: "parada", nombre: "Plaza de la Virgen (Fuente de Neptuno)", parada_id: "Av3-P-37", numero_mapa: "35", texto_id: "txt-Av3-P37-it", audio_id: "audio-Av3-P-37-it", reto_id: "R26-Av3-it" },
         // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27)
-        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-it", audio_id: "audio-Av3-P-38-it", reto_id: "R27-Av3-it" },
+        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-it", audio_id: "audio-Av3-P-38-it", reto_id: "R27-Av3-it" },
         // Tramo 29: Plaza de la Virgen → Torres de Serranos
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Plaza de la Virgen → Torres de Serranos", tramo_id: "Av3-TR-29", numero_mapa: "35→1", texto_id: "txt-Av3-TR29-it", audio_id: "audio-Av3-TR-29-it" },
         // Parada 39 - FINAL: Torres de Serranos Final (Reto28Puzzle PZ-05)
@@ -3619,11 +3619,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av3-P-0", numero_mapa: 1, texto_id: "txt-Av3-P0-nl", audio_id: "audio-Av3-P-0-nl", reto_id: "R3-Av3-nl" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-nl", audio_id: "audio-Av3-TR-1-nl" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-nl", audio_id: "audio-Av3-TR-1-nl" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-nl", audio_id: "audio-Av3-P-1-nl", reto_id: "R4-Av3-nl" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-nl", audio_id: "audio-Av3-P-1-nl", reto_id: "R4-Av3-nl" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-nl", audio_id: "audio-Av3-TR-2-nl" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-nl", audio_id: "audio-Av3-TR-2-nl" },
         // Parada 2: Centro Puente Serranos 1 (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av3-P-2", numero_mapa: null, texto_id: "txt-Av3-P2-nl", audio_id: "audio-Av3-P-2-nl", reto_id: "R5-Av3-nl" },
         // Parada 3: Centro Puente Serranos 2
@@ -3667,13 +3667,13 @@ export const DATOS_PADRE = {
         // Parada 13: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias
         { padreid: "padre-P13", tipo: "parada", nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias", parada_id: "Av3-P-13", numero_mapa: 17, texto_id: "txt-Av3-P13-nl", audio_id: "audio-Av3-P-13-nl" },
         // Tramo 12: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-nl", audio_id: "audio-Av3-TR-12-nl" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-nl", audio_id: "audio-Av3-TR-12-nl" },
         // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
-        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-nl", audio_id: "audio-Av3-P-14-nl" },
+        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-nl", audio_id: "audio-Av3-P-14-nl" },
         // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
-        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-nl", audio_id: "audio-Av3-P-15-nl" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-nl", audio_id: "audio-Av3-P-15-nl" },
         // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l’Assut de l’Or
-        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-nl", audio_id: "audio-Av3-TR-13-nl" },
+        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-nl", audio_id: "audio-Av3-TR-13-nl" },
         // Parada 16: Puente l’Assut de l’Or (Reto12puzzle PZ-09)
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente l’Assut de l’Or", parada_id: "Av3-P-16", numero_mapa: 21, texto_id: "txt-Av3-P16-nl", audio_id: "audio-Av3-P-16-nl", reto_id: "PZ-09" },
         // Tramo 14: Puente l’Assut de l’Or → Ágora y Oceanogràfic
@@ -3685,9 +3685,9 @@ export const DATOS_PADRE = {
         // Parada 18: Umbracle (Reto 13)
         { padreid: "padre-P18", tipo: "parada", nombre: "Umbracle", parada_id: "Av3-P-18", numero_mapa: "24", texto_id: "txt-Av3-P18-nl", audio_id: "audio-Av3-P-18-nl", reto_id: "R13-Av3-nl" },
         // Tramo 16: Umbracle → Hemisféric
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-nl", audio_id: "audio-Av3-TR-16-nl" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-nl", audio_id: "audio-Av3-TR-16-nl" },
         // Parada 19: Hemisféric (Reto 14)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisféric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-nl", audio_id: "audio-Av3-P-19-nl", reto_id: "R14-Av3-nl" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-nl", audio_id: "audio-Av3-P-19-nl", reto_id: "R14-Av3-nl" },
         // Tramo 17: Ciudad de las Artes y las Ciencias → Puente de la Mar
         { padreid: "padre-TR17", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av3-TR-17", numero_mapa: "25→11", texto_id: "txt-Av3-TR17-nl", audio_id: "audio-Av3-TR-17-nl" },
         // Parada 20: Puente de la Mar (Reto 15)
@@ -3709,11 +3709,11 @@ export const DATOS_PADRE = {
         // Parada 24: Fundación Bancaja 2
         { padreid: "padre-P24", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av3-P-24", numero_mapa: "28", texto_id: "txt-Av3-P24-nl", audio_id: "audio-Av3-P-24-nl" },
         // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-nl", audio_id: "audio-Av3-TR-22-nl" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-nl", audio_id: "audio-Av3-TR-22-nl" },
         // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-nl", audio_id: "audio-Av3-P-25-nl", reto_id: "R18-Av3-nl" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-nl", audio_id: "audio-Av3-P-25-nl", reto_id: "R18-Av3-nl" },
         // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri
-        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-nl", audio_id: "audio-Av3-P-26-nl" },
+        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-nl", audio_id: "audio-Av3-P-26-nl" },
         // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Iglesia San Vicente Ferrer y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av3-TR-23", numero_mapa: "29→30", texto_id: "txt-Av3-TR23-nl", audio_id: "audio-Av3-TR-23-nl" },
         // Parada 27: Iglesia San Juan del Hospital
@@ -3723,19 +3723,19 @@ export const DATOS_PADRE = {
         // Parada 28: Palacio Arzobispal
         { padreid: "padre-P28", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av3-P-28", numero_mapa: "31", texto_id: "txt-Av3-P28-nl", audio_id: "audio-Av3-P-28-nl" },
         // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
-        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-nl", audio_id: "audio-Av3-TR-25-nl" },
+        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-nl", audio_id: "audio-Av3-TR-25-nl" },
         // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-nl", audio_id: "audio-Av3-P-29-nl", reto_id: "R19-Av3-nl" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-nl", audio_id: "audio-Av3-P-29-nl", reto_id: "R19-Av3-nl" },
         // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
-        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-nl", audio_id: "audio-Av3-TR-26-nl" },
+        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-nl", audio_id: "audio-Av3-TR-26-nl" },
         // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20)
-        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-nl", audio_id: "audio-Av3-P-30-nl", reto_id: "R20-Av3-nl" },
+        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-nl", audio_id: "audio-Av3-P-30-nl", reto_id: "R20-Av3-nl" },
         // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21)
-        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-nl", audio_id: "audio-Av3-P-31-nl", reto_id: "R21-Av3-nl" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-nl", audio_id: "audio-Av3-P-31-nl", reto_id: "R21-Av3-nl" },
         // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22)
-        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-nl", audio_id: "audio-Av3-P-32-nl", reto_id: "R22-Av3-nl" },
+        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-nl", audio_id: "audio-Av3-P-32-nl", reto_id: "R22-Av3-nl" },
         // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
-        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-nl", audio_id: "audio-Av3-P-33-nl" },
+        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-nl", audio_id: "audio-Av3-P-33-nl" },
         // Parada 34: Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de gantxo (Reto 23)
         { padreid: "padre-P34", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo", parada_id: "Av3-P-34", numero_mapa: "33", texto_id: "txt-Av3-P34-nl", audio_id: "audio-Av3-P-34-nl", reto_id: "R23-Av3-nl" },
         // Tramo 27: Plaza Décimo Junio Bruto (Plaza de la Almoína) → Museo Arqueológico
@@ -3749,7 +3749,7 @@ export const DATOS_PADRE = {
         // Parada 37: Plaza de la Virgen (Fuente de Neptuno) (Reto 26)
         { padreid: "padre-P37", tipo: "parada", nombre: "Plaza de la Virgen (Fuente de Neptuno)", parada_id: "Av3-P-37", numero_mapa: "35", texto_id: "txt-Av3-P37-nl", audio_id: "audio-Av3-P-37-nl", reto_id: "R26-Av3-nl" },
         // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27)
-        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-nl", audio_id: "audio-Av3-P-38-nl", reto_id: "R27-Av3-nl" },
+        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-nl", audio_id: "audio-Av3-P-38-nl", reto_id: "R27-Av3-nl" },
         // Tramo 29: Plaza de la Virgen → Torres de Serranos
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Plaza de la Virgen → Torres de Serranos", tramo_id: "Av3-TR-29", numero_mapa: "35→1", texto_id: "txt-Av3-TR29-nl", audio_id: "audio-Av3-TR-29-nl" },
         // Parada 39 - FINAL: Torres de Serranos Final (Reto28Puzzle PZ-05)
@@ -3767,11 +3767,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av3-P-0", numero_mapa: 1, texto_id: "txt-Av3-P0-ja", audio_id: "audio-Av3-P-0-ja", reto_id: "R3-Av3-ja" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-ja", audio_id: "audio-Av3-TR-1-ja" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-ja", audio_id: "audio-Av3-TR-1-ja" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-ja", audio_id: "audio-Av3-P-1-ja", reto_id: "R4-Av3-ja" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-ja", audio_id: "audio-Av3-P-1-ja", reto_id: "R4-Av3-ja" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-ja", audio_id: "audio-Av3-TR-2-ja" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-ja", audio_id: "audio-Av3-TR-2-ja" },
         // Parada 2: Centro Puente Serranos 1 (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av3-P-2", numero_mapa: null, texto_id: "txt-Av3-P2-ja", audio_id: "audio-Av3-P-2-ja", reto_id: "R5-Av3-ja" },
         // Parada 3: Centro Puente Serranos 2
@@ -3815,13 +3815,13 @@ export const DATOS_PADRE = {
         // Parada 13: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias
         { padreid: "padre-P13", tipo: "parada", nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias", parada_id: "Av3-P-13", numero_mapa: 17, texto_id: "txt-Av3-P13-ja", audio_id: "audio-Av3-P-13-ja" },
         // Tramo 12: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-ja", audio_id: "audio-Av3-TR-12-ja" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-ja", audio_id: "audio-Av3-TR-12-ja" },
         // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
-        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-ja", audio_id: "audio-Av3-P-14-ja" },
+        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-ja", audio_id: "audio-Av3-P-14-ja" },
         // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
-        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-ja", audio_id: "audio-Av3-P-15-ja" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-ja", audio_id: "audio-Av3-P-15-ja" },
         // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l’Assut de l’Or
-        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-ja", audio_id: "audio-Av3-TR-13-ja" },
+        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-ja", audio_id: "audio-Av3-TR-13-ja" },
         // Parada 16: Puente l’Assut de l’Or (Reto12puzzle PZ-09)
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente l’Assut de l’Or", parada_id: "Av3-P-16", numero_mapa: 21, texto_id: "txt-Av3-P16-ja", audio_id: "audio-Av3-P-16-ja", reto_id: "PZ-09" },
         // Tramo 14: Puente l’Assut de l’Or → Ágora y Oceanogràfic
@@ -3833,9 +3833,9 @@ export const DATOS_PADRE = {
         // Parada 18: Umbracle (Reto 13)
         { padreid: "padre-P18", tipo: "parada", nombre: "Umbracle", parada_id: "Av3-P-18", numero_mapa: "24", texto_id: "txt-Av3-P18-ja", audio_id: "audio-Av3-P-18-ja", reto_id: "R13-Av3-ja" },
         // Tramo 16: Umbracle → Hemisféric
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-ja", audio_id: "audio-Av3-TR-16-ja" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-ja", audio_id: "audio-Av3-TR-16-ja" },
         // Parada 19: Hemisféric (Reto 14)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisféric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-ja", audio_id: "audio-Av3-P-19-ja", reto_id: "R14-Av3-ja" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-ja", audio_id: "audio-Av3-P-19-ja", reto_id: "R14-Av3-ja" },
         // Tramo 17: Ciudad de las Artes y las Ciencias → Puente de la Mar
         { padreid: "padre-TR17", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av3-TR-17", numero_mapa: "25→11", texto_id: "txt-Av3-TR17-ja", audio_id: "audio-Av3-TR-17-ja" },
         // Parada 20: Puente de la Mar (Reto 15)
@@ -3857,11 +3857,11 @@ export const DATOS_PADRE = {
         // Parada 24: Fundación Bancaja 2
         { padreid: "padre-P24", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av3-P-24", numero_mapa: "28", texto_id: "txt-Av3-P24-ja", audio_id: "audio-Av3-P-24-ja" },
         // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-ja", audio_id: "audio-Av3-TR-22-ja" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-ja", audio_id: "audio-Av3-TR-22-ja" },
         // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-ja", audio_id: "audio-Av3-P-25-ja", reto_id: "R18-Av3-ja" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-ja", audio_id: "audio-Av3-P-25-ja", reto_id: "R18-Av3-ja" },
         // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri
-        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-ja", audio_id: "audio-Av3-P-26-ja" },
+        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-ja", audio_id: "audio-Av3-P-26-ja" },
         // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Iglesia San Vicente Ferrer y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av3-TR-23", numero_mapa: "29→30", texto_id: "txt-Av3-TR23-ja", audio_id: "audio-Av3-TR-23-ja" },
         // Parada 27: Iglesia San Juan del Hospital
@@ -3871,19 +3871,19 @@ export const DATOS_PADRE = {
         // Parada 28: Palacio Arzobispal
         { padreid: "padre-P28", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av3-P-28", numero_mapa: "31", texto_id: "txt-Av3-P28-ja", audio_id: "audio-Av3-P-28-ja" },
         // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
-        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-ja", audio_id: "audio-Av3-TR-25-ja" },
+        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-ja", audio_id: "audio-Av3-TR-25-ja" },
         // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-ja", audio_id: "audio-Av3-P-29-ja", reto_id: "R19-Av3-ja" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-ja", audio_id: "audio-Av3-P-29-ja", reto_id: "R19-Av3-ja" },
         // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
-        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-ja", audio_id: "audio-Av3-TR-26-ja" },
+        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-ja", audio_id: "audio-Av3-TR-26-ja" },
         // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20)
-        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-ja", audio_id: "audio-Av3-P-30-ja", reto_id: "R20-Av3-ja" },
+        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-ja", audio_id: "audio-Av3-P-30-ja", reto_id: "R20-Av3-ja" },
         // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21)
-        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-ja", audio_id: "audio-Av3-P-31-ja", reto_id: "R21-Av3-ja" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-ja", audio_id: "audio-Av3-P-31-ja", reto_id: "R21-Av3-ja" },
         // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22)
-        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-ja", audio_id: "audio-Av3-P-32-ja", reto_id: "R22-Av3-ja" },
+        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-ja", audio_id: "audio-Av3-P-32-ja", reto_id: "R22-Av3-ja" },
         // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
-        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-ja", audio_id: "audio-Av3-P-33-ja" },
+        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-ja", audio_id: "audio-Av3-P-33-ja" },
         // Parada 34: Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de gantxo (Reto 23)
         { padreid: "padre-P34", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo", parada_id: "Av3-P-34", numero_mapa: "33", texto_id: "txt-Av3-P34-ja", audio_id: "audio-Av3-P-34-ja", reto_id: "R23-Av3-ja" },
         // Tramo 27: Plaza Décimo Junio Bruto (Plaza de la Almoína) → Museo Arqueológico
@@ -3897,7 +3897,7 @@ export const DATOS_PADRE = {
         // Parada 37: Plaza de la Virgen (Fuente de Neptuno) (Reto 26)
         { padreid: "padre-P37", tipo: "parada", nombre: "Plaza de la Virgen (Fuente de Neptuno)", parada_id: "Av3-P-37", numero_mapa: "35", texto_id: "txt-Av3-P37-ja", audio_id: "audio-Av3-P-37-ja", reto_id: "R26-Av3-ja" },
         // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27)
-        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-ja", audio_id: "audio-Av3-P-38-ja", reto_id: "R27-Av3-ja" },
+        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-ja", audio_id: "audio-Av3-P-38-ja", reto_id: "R27-Av3-ja" },
         // Tramo 29: Plaza de la Virgen → Torres de Serranos
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Plaza de la Virgen → Torres de Serranos", tramo_id: "Av3-TR-29", numero_mapa: "35→1", texto_id: "txt-Av3-TR29-ja", audio_id: "audio-Av3-TR-29-ja" },
         // Parada 39 - FINAL: Torres de Serranos Final (Reto28Puzzle PZ-05)
@@ -3915,11 +3915,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av3-P-0", numero_mapa: 1, texto_id: "txt-Av3-P0-de", audio_id: "audio-Av3-P-0-de", reto_id: "R3-Av3-de" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-de", audio_id: "audio-Av3-TR-1-de" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-de", audio_id: "audio-Av3-TR-1-de" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-de", audio_id: "audio-Av3-P-1-de", reto_id: "R4-Av3-de" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-de", audio_id: "audio-Av3-P-1-de", reto_id: "R4-Av3-de" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-de", audio_id: "audio-Av3-TR-2-de" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-de", audio_id: "audio-Av3-TR-2-de" },
         // Parada 2: Centro Puente Serranos 1 (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av3-P-2", numero_mapa: null, texto_id: "txt-Av3-P2-de", audio_id: "audio-Av3-P-2-de", reto_id: "R5-Av3-de" },
         // Parada 3: Centro Puente Serranos 2
@@ -3963,13 +3963,13 @@ export const DATOS_PADRE = {
         // Parada 13: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias
         { padreid: "padre-P13", tipo: "parada", nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias", parada_id: "Av3-P-13", numero_mapa: 17, texto_id: "txt-Av3-P13-de", audio_id: "audio-Av3-P-13-de" },
         // Tramo 12: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-de", audio_id: "audio-Av3-TR-12-de" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-de", audio_id: "audio-Av3-TR-12-de" },
         // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
-        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-de", audio_id: "audio-Av3-P-14-de" },
+        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-de", audio_id: "audio-Av3-P-14-de" },
         // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
-        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-de", audio_id: "audio-Av3-P-15-de" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-de", audio_id: "audio-Av3-P-15-de" },
         // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l’Assut de l’Or
-        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-de", audio_id: "audio-Av3-TR-13-de" },
+        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-de", audio_id: "audio-Av3-TR-13-de" },
         // Parada 16: Puente l’Assut de l’Or (Reto12puzzle PZ-09)
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente l’Assut de l’Or", parada_id: "Av3-P-16", numero_mapa: 21, texto_id: "txt-Av3-P16-de", audio_id: "audio-Av3-P-16-de", reto_id: "PZ-09" },
         // Tramo 14: Puente l’Assut de l’Or → Ágora y Oceanogràfic
@@ -3981,9 +3981,9 @@ export const DATOS_PADRE = {
         // Parada 18: Umbracle (Reto 13)
         { padreid: "padre-P18", tipo: "parada", nombre: "Umbracle", parada_id: "Av3-P-18", numero_mapa: "24", texto_id: "txt-Av3-P18-de", audio_id: "audio-Av3-P-18-de", reto_id: "R13-Av3-de" },
         // Tramo 16: Umbracle → Hemisféric
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-de", audio_id: "audio-Av3-TR-16-de" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-de", audio_id: "audio-Av3-TR-16-de" },
         // Parada 19: Hemisféric (Reto 14)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisféric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-de", audio_id: "audio-Av3-P-19-de", reto_id: "R14-Av3-de" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-de", audio_id: "audio-Av3-P-19-de", reto_id: "R14-Av3-de" },
         // Tramo 17: Ciudad de las Artes y las Ciencias → Puente de la Mar
         { padreid: "padre-TR17", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av3-TR-17", numero_mapa: "25→11", texto_id: "txt-Av3-TR17-de", audio_id: "audio-Av3-TR-17-de" },
         // Parada 20: Puente de la Mar (Reto 15)
@@ -4005,11 +4005,11 @@ export const DATOS_PADRE = {
         // Parada 24: Fundación Bancaja 2
         { padreid: "padre-P24", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av3-P-24", numero_mapa: "28", texto_id: "txt-Av3-P24-de", audio_id: "audio-Av3-P-24-de" },
         // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-de", audio_id: "audio-Av3-TR-22-de" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-de", audio_id: "audio-Av3-TR-22-de" },
         // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-de", audio_id: "audio-Av3-P-25-de", reto_id: "R18-Av3-de" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-de", audio_id: "audio-Av3-P-25-de", reto_id: "R18-Av3-de" },
         // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri
-        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-de", audio_id: "audio-Av3-P-26-de" },
+        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-de", audio_id: "audio-Av3-P-26-de" },
         // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Iglesia San Vicente Ferrer y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av3-TR-23", numero_mapa: "29→30", texto_id: "txt-Av3-TR23-de", audio_id: "audio-Av3-TR-23-de" },
         // Parada 27: Iglesia San Juan del Hospital
@@ -4019,19 +4019,19 @@ export const DATOS_PADRE = {
         // Parada 28: Palacio Arzobispal
         { padreid: "padre-P28", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av3-P-28", numero_mapa: "31", texto_id: "txt-Av3-P28-de", audio_id: "audio-Av3-P-28-de" },
         // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
-        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-de", audio_id: "audio-Av3-TR-25-de" },
+        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-de", audio_id: "audio-Av3-TR-25-de" },
         // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-de", audio_id: "audio-Av3-P-29-de", reto_id: "R19-Av3-de" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-de", audio_id: "audio-Av3-P-29-de", reto_id: "R19-Av3-de" },
         // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
-        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-de", audio_id: "audio-Av3-TR-26-de" },
+        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-de", audio_id: "audio-Av3-TR-26-de" },
         // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20)
-        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-de", audio_id: "audio-Av3-P-30-de", reto_id: "R20-Av3-de" },
+        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-de", audio_id: "audio-Av3-P-30-de", reto_id: "R20-Av3-de" },
         // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21)
-        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-de", audio_id: "audio-Av3-P-31-de", reto_id: "R21-Av3-de" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-de", audio_id: "audio-Av3-P-31-de", reto_id: "R21-Av3-de" },
         // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22)
-        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-de", audio_id: "audio-Av3-P-32-de", reto_id: "R22-Av3-de" },
+        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-de", audio_id: "audio-Av3-P-32-de", reto_id: "R22-Av3-de" },
         // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
-        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-de", audio_id: "audio-Av3-P-33-de" },
+        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-de", audio_id: "audio-Av3-P-33-de" },
         // Parada 34: Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de gantxo (Reto 23)
         { padreid: "padre-P34", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo", parada_id: "Av3-P-34", numero_mapa: "33", texto_id: "txt-Av3-P34-de", audio_id: "audio-Av3-P-34-de", reto_id: "R23-Av3-de" },
         // Tramo 27: Plaza Décimo Junio Bruto (Plaza de la Almoína) → Museo Arqueológico
@@ -4045,7 +4045,7 @@ export const DATOS_PADRE = {
         // Parada 37: Plaza de la Virgen (Fuente de Neptuno) (Reto 26)
         { padreid: "padre-P37", tipo: "parada", nombre: "Plaza de la Virgen (Fuente de Neptuno)", parada_id: "Av3-P-37", numero_mapa: "35", texto_id: "txt-Av3-P37-de", audio_id: "audio-Av3-P-37-de", reto_id: "R26-Av3-de" },
         // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27)
-        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-de", audio_id: "audio-Av3-P-38-de", reto_id: "R27-Av3-de" },
+        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-de", audio_id: "audio-Av3-P-38-de", reto_id: "R27-Av3-de" },
         // Tramo 29: Plaza de la Virgen → Torres de Serranos
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Plaza de la Virgen → Torres de Serranos", tramo_id: "Av3-TR-29", numero_mapa: "35→1", texto_id: "txt-Av3-TR29-de", audio_id: "audio-Av3-TR-29-de" },
         // Parada 39 - FINAL: Torres de Serranos Final (Reto28Puzzle PZ-05)
@@ -4063,11 +4063,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av3-P-0", numero_mapa: 1, texto_id: "txt-Av3-P0-zh", audio_id: "audio-Av3-P-0-zh", reto_id: "R3-Av3-zh" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-zh", audio_id: "audio-Av3-TR-1-zh" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-zh", audio_id: "audio-Av3-TR-1-zh" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-zh", audio_id: "audio-Av3-P-1-zh", reto_id: "R4-Av3-zh" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-zh", audio_id: "audio-Av3-P-1-zh", reto_id: "R4-Av3-zh" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-zh", audio_id: "audio-Av3-TR-2-zh" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-zh", audio_id: "audio-Av3-TR-2-zh" },
         // Parada 2: Centro Puente Serranos 1 (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av3-P-2", numero_mapa: null, texto_id: "txt-Av3-P2-zh", audio_id: "audio-Av3-P-2-zh", reto_id: "R5-Av3-zh" },
         // Parada 3: Centro Puente Serranos 2
@@ -4111,13 +4111,13 @@ export const DATOS_PADRE = {
         // Parada 13: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias
         { padreid: "padre-P13", tipo: "parada", nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias", parada_id: "Av3-P-13", numero_mapa: 17, texto_id: "txt-Av3-P13-zh", audio_id: "audio-Av3-P-13-zh" },
         // Tramo 12: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-zh", audio_id: "audio-Av3-TR-12-zh" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-zh", audio_id: "audio-Av3-TR-12-zh" },
         // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
-        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-zh", audio_id: "audio-Av3-P-14-zh" },
+        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-zh", audio_id: "audio-Av3-P-14-zh" },
         // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
-        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-zh", audio_id: "audio-Av3-P-15-zh" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-zh", audio_id: "audio-Av3-P-15-zh" },
         // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l’Assut de l’Or
-        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-zh", audio_id: "audio-Av3-TR-13-zh" },
+        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-zh", audio_id: "audio-Av3-TR-13-zh" },
         // Parada 16: Puente l’Assut de l’Or (Reto12puzzle PZ-09)
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente l’Assut de l’Or", parada_id: "Av3-P-16", numero_mapa: 21, texto_id: "txt-Av3-P16-zh", audio_id: "audio-Av3-P-16-zh", reto_id: "PZ-09" },
         // Tramo 14: Puente l’Assut de l’Or → Ágora y Oceanogràfic
@@ -4129,9 +4129,9 @@ export const DATOS_PADRE = {
         // Parada 18: Umbracle (Reto 13)
         { padreid: "padre-P18", tipo: "parada", nombre: "Umbracle", parada_id: "Av3-P-18", numero_mapa: "24", texto_id: "txt-Av3-P18-zh", audio_id: "audio-Av3-P-18-zh", reto_id: "R13-Av3-zh" },
         // Tramo 16: Umbracle → Hemisféric
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-zh", audio_id: "audio-Av3-TR-16-zh" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-zh", audio_id: "audio-Av3-TR-16-zh" },
         // Parada 19: Hemisféric (Reto 14)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisféric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-zh", audio_id: "audio-Av3-P-19-zh", reto_id: "R14-Av3-zh" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-zh", audio_id: "audio-Av3-P-19-zh", reto_id: "R14-Av3-zh" },
         // Tramo 17: Ciudad de las Artes y las Ciencias → Puente de la Mar
         { padreid: "padre-TR17", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av3-TR-17", numero_mapa: "25→11", texto_id: "txt-Av3-TR17-zh", audio_id: "audio-Av3-TR-17-zh" },
         // Parada 20: Puente de la Mar (Reto 15)
@@ -4153,11 +4153,11 @@ export const DATOS_PADRE = {
         // Parada 24: Fundación Bancaja 2
         { padreid: "padre-P24", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av3-P-24", numero_mapa: "28", texto_id: "txt-Av3-P24-zh", audio_id: "audio-Av3-P-24-zh" },
         // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-zh", audio_id: "audio-Av3-TR-22-zh" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-zh", audio_id: "audio-Av3-TR-22-zh" },
         // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-zh", audio_id: "audio-Av3-P-25-zh", reto_id: "R18-Av3-zh" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-zh", audio_id: "audio-Av3-P-25-zh", reto_id: "R18-Av3-zh" },
         // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri
-        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-zh", audio_id: "audio-Av3-P-26-zh" },
+        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-zh", audio_id: "audio-Av3-P-26-zh" },
         // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Iglesia San Vicente Ferrer y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av3-TR-23", numero_mapa: "29→30", texto_id: "txt-Av3-TR23-zh", audio_id: "audio-Av3-TR-23-zh" },
         // Parada 27: Iglesia San Juan del Hospital
@@ -4167,19 +4167,19 @@ export const DATOS_PADRE = {
         // Parada 28: Palacio Arzobispal
         { padreid: "padre-P28", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av3-P-28", numero_mapa: "31", texto_id: "txt-Av3-P28-zh", audio_id: "audio-Av3-P-28-zh" },
         // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
-        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-zh", audio_id: "audio-Av3-TR-25-zh" },
+        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-zh", audio_id: "audio-Av3-TR-25-zh" },
         // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-zh", audio_id: "audio-Av3-P-29-zh", reto_id: "R19-Av3-zh" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-zh", audio_id: "audio-Av3-P-29-zh", reto_id: "R19-Av3-zh" },
         // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
-        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-zh", audio_id: "audio-Av3-TR-26-zh" },
+        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-zh", audio_id: "audio-Av3-TR-26-zh" },
         // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20)
-        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-zh", audio_id: "audio-Av3-P-30-zh", reto_id: "R20-Av3-zh" },
+        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-zh", audio_id: "audio-Av3-P-30-zh", reto_id: "R20-Av3-zh" },
         // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21)
-        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-zh", audio_id: "audio-Av3-P-31-zh", reto_id: "R21-Av3-zh" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-zh", audio_id: "audio-Av3-P-31-zh", reto_id: "R21-Av3-zh" },
         // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22)
-        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-zh", audio_id: "audio-Av3-P-32-zh", reto_id: "R22-Av3-zh" },
+        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-zh", audio_id: "audio-Av3-P-32-zh", reto_id: "R22-Av3-zh" },
         // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
-        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-zh", audio_id: "audio-Av3-P-33-zh" },
+        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-zh", audio_id: "audio-Av3-P-33-zh" },
         // Parada 34: Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de gantxo (Reto 23)
         { padreid: "padre-P34", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo", parada_id: "Av3-P-34", numero_mapa: "33", texto_id: "txt-Av3-P34-zh", audio_id: "audio-Av3-P-34-zh", reto_id: "R23-Av3-zh" },
         // Tramo 27: Plaza Décimo Junio Bruto (Plaza de la Almoína) → Museo Arqueológico
@@ -4193,7 +4193,7 @@ export const DATOS_PADRE = {
         // Parada 37: Plaza de la Virgen (Fuente de Neptuno) (Reto 26)
         { padreid: "padre-P37", tipo: "parada", nombre: "Plaza de la Virgen (Fuente de Neptuno)", parada_id: "Av3-P-37", numero_mapa: "35", texto_id: "txt-Av3-P37-zh", audio_id: "audio-Av3-P-37-zh", reto_id: "R26-Av3-zh" },
         // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27)
-        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-zh", audio_id: "audio-Av3-P-38-zh", reto_id: "R27-Av3-zh" },
+        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-zh", audio_id: "audio-Av3-P-38-zh", reto_id: "R27-Av3-zh" },
         // Tramo 29: Plaza de la Virgen → Torres de Serranos
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Plaza de la Virgen → Torres de Serranos", tramo_id: "Av3-TR-29", numero_mapa: "35→1", texto_id: "txt-Av3-TR29-zh", audio_id: "audio-Av3-TR-29-zh" },
         // Parada 39 - FINAL: Torres de Serranos Final (Reto28Puzzle PZ-05)
@@ -4211,11 +4211,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av3-P-0", numero_mapa: 1, texto_id: "txt-Av3-P0-pl", audio_id: "audio-Av3-P-0-pl", reto_id: "R3-Av3-pl" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-pl", audio_id: "audio-Av3-TR-1-pl" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-pl", audio_id: "audio-Av3-TR-1-pl" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-pl", audio_id: "audio-Av3-P-1-pl", reto_id: "R4-Av3-pl" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-pl", audio_id: "audio-Av3-P-1-pl", reto_id: "R4-Av3-pl" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-pl", audio_id: "audio-Av3-TR-2-pl" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-pl", audio_id: "audio-Av3-TR-2-pl" },
         // Parada 2: Centro Puente Serranos 1 (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av3-P-2", numero_mapa: null, texto_id: "txt-Av3-P2-pl", audio_id: "audio-Av3-P-2-pl", reto_id: "R5-Av3-pl" },
         // Parada 3: Centro Puente Serranos 2
@@ -4259,13 +4259,13 @@ export const DATOS_PADRE = {
         // Parada 13: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias
         { padreid: "padre-P13", tipo: "parada", nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias", parada_id: "Av3-P-13", numero_mapa: 17, texto_id: "txt-Av3-P13-pl", audio_id: "audio-Av3-P-13-pl" },
         // Tramo 12: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-pl", audio_id: "audio-Av3-TR-12-pl" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-pl", audio_id: "audio-Av3-TR-12-pl" },
         // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
-        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-pl", audio_id: "audio-Av3-P-14-pl" },
+        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-pl", audio_id: "audio-Av3-P-14-pl" },
         // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
-        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-pl", audio_id: "audio-Av3-P-15-pl" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-pl", audio_id: "audio-Av3-P-15-pl" },
         // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l’Assut de l’Or
-        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-pl", audio_id: "audio-Av3-TR-13-pl" },
+        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-pl", audio_id: "audio-Av3-TR-13-pl" },
         // Parada 16: Puente l’Assut de l’Or (Reto12puzzle PZ-09)
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente l’Assut de l’Or", parada_id: "Av3-P-16", numero_mapa: 21, texto_id: "txt-Av3-P16-pl", audio_id: "audio-Av3-P-16-pl", reto_id: "PZ-09" },
         // Tramo 14: Puente l’Assut de l’Or → Ágora y Oceanogràfic
@@ -4277,9 +4277,9 @@ export const DATOS_PADRE = {
         // Parada 18: Umbracle (Reto 13)
         { padreid: "padre-P18", tipo: "parada", nombre: "Umbracle", parada_id: "Av3-P-18", numero_mapa: "24", texto_id: "txt-Av3-P18-pl", audio_id: "audio-Av3-P-18-pl", reto_id: "R13-Av3-pl" },
         // Tramo 16: Umbracle → Hemisféric
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-pl", audio_id: "audio-Av3-TR-16-pl" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-pl", audio_id: "audio-Av3-TR-16-pl" },
         // Parada 19: Hemisféric (Reto 14)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisféric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-pl", audio_id: "audio-Av3-P-19-pl", reto_id: "R14-Av3-pl" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-pl", audio_id: "audio-Av3-P-19-pl", reto_id: "R14-Av3-pl" },
         // Tramo 17: Ciudad de las Artes y las Ciencias → Puente de la Mar
         { padreid: "padre-TR17", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av3-TR-17", numero_mapa: "25→11", texto_id: "txt-Av3-TR17-pl", audio_id: "audio-Av3-TR-17-pl" },
         // Parada 20: Puente de la Mar (Reto 15)
@@ -4301,11 +4301,11 @@ export const DATOS_PADRE = {
         // Parada 24: Fundación Bancaja 2
         { padreid: "padre-P24", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av3-P-24", numero_mapa: "28", texto_id: "txt-Av3-P24-pl", audio_id: "audio-Av3-P-24-pl" },
         // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-pl", audio_id: "audio-Av3-TR-22-pl" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-pl", audio_id: "audio-Av3-TR-22-pl" },
         // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-pl", audio_id: "audio-Av3-P-25-pl", reto_id: "R18-Av3-pl" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-pl", audio_id: "audio-Av3-P-25-pl", reto_id: "R18-Av3-pl" },
         // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri
-        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-pl", audio_id: "audio-Av3-P-26-pl" },
+        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-pl", audio_id: "audio-Av3-P-26-pl" },
         // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Iglesia San Vicente Ferrer y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av3-TR-23", numero_mapa: "29→30", texto_id: "txt-Av3-TR23-pl", audio_id: "audio-Av3-TR-23-pl" },
         // Parada 27: Iglesia San Juan del Hospital
@@ -4315,19 +4315,19 @@ export const DATOS_PADRE = {
         // Parada 28: Palacio Arzobispal
         { padreid: "padre-P28", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av3-P-28", numero_mapa: "31", texto_id: "txt-Av3-P28-pl", audio_id: "audio-Av3-P-28-pl" },
         // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
-        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-pl", audio_id: "audio-Av3-TR-25-pl" },
+        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-pl", audio_id: "audio-Av3-TR-25-pl" },
         // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-pl", audio_id: "audio-Av3-P-29-pl", reto_id: "R19-Av3-pl" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-pl", audio_id: "audio-Av3-P-29-pl", reto_id: "R19-Av3-pl" },
         // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
-        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-pl", audio_id: "audio-Av3-TR-26-pl" },
+        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-pl", audio_id: "audio-Av3-TR-26-pl" },
         // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20)
-        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-pl", audio_id: "audio-Av3-P-30-pl", reto_id: "R20-Av3-pl" },
+        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-pl", audio_id: "audio-Av3-P-30-pl", reto_id: "R20-Av3-pl" },
         // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21)
-        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-pl", audio_id: "audio-Av3-P-31-pl", reto_id: "R21-Av3-pl" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-pl", audio_id: "audio-Av3-P-31-pl", reto_id: "R21-Av3-pl" },
         // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22)
-        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-pl", audio_id: "audio-Av3-P-32-pl", reto_id: "R22-Av3-pl" },
+        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-pl", audio_id: "audio-Av3-P-32-pl", reto_id: "R22-Av3-pl" },
         // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
-        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-pl", audio_id: "audio-Av3-P-33-pl" },
+        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-pl", audio_id: "audio-Av3-P-33-pl" },
         // Parada 34: Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de gantxo (Reto 23)
         { padreid: "padre-P34", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo", parada_id: "Av3-P-34", numero_mapa: "33", texto_id: "txt-Av3-P34-pl", audio_id: "audio-Av3-P-34-pl", reto_id: "R23-Av3-pl" },
         // Tramo 27: Plaza Décimo Junio Bruto (Plaza de la Almoína) → Museo Arqueológico
@@ -4341,7 +4341,7 @@ export const DATOS_PADRE = {
         // Parada 37: Plaza de la Virgen (Fuente de Neptuno) (Reto 26)
         { padreid: "padre-P37", tipo: "parada", nombre: "Plaza de la Virgen (Fuente de Neptuno)", parada_id: "Av3-P-37", numero_mapa: "35", texto_id: "txt-Av3-P37-pl", audio_id: "audio-Av3-P-37-pl", reto_id: "R26-Av3-pl" },
         // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27)
-        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-pl", audio_id: "audio-Av3-P-38-pl", reto_id: "R27-Av3-pl" },
+        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-pl", audio_id: "audio-Av3-P-38-pl", reto_id: "R27-Av3-pl" },
         // Tramo 29: Plaza de la Virgen → Torres de Serranos
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Plaza de la Virgen → Torres de Serranos", tramo_id: "Av3-TR-29", numero_mapa: "35→1", texto_id: "txt-Av3-TR29-pl", audio_id: "audio-Av3-TR-29-pl" },
         // Parada 39 - FINAL: Torres de Serranos Final (Reto28Puzzle PZ-05)
@@ -4359,11 +4359,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av3-P-0", numero_mapa: 1, texto_id: "txt-Av3-P0-pt", audio_id: "audio-Av3-P-0-pt", reto_id: "R3-Av3-pt" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-pt", audio_id: "audio-Av3-TR-1-pt" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-pt", audio_id: "audio-Av3-TR-1-pt" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-pt", audio_id: "audio-Av3-P-1-pt", reto_id: "R4-Av3-pt" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-pt", audio_id: "audio-Av3-P-1-pt", reto_id: "R4-Av3-pt" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-pt", audio_id: "audio-Av3-TR-2-pt" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-pt", audio_id: "audio-Av3-TR-2-pt" },
         // Parada 2: Centro Puente Serranos 1 (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av3-P-2", numero_mapa: null, texto_id: "txt-Av3-P2-pt", audio_id: "audio-Av3-P-2-pt", reto_id: "R5-Av3-pt" },
         // Parada 3: Centro Puente Serranos 2
@@ -4407,13 +4407,13 @@ export const DATOS_PADRE = {
         // Parada 13: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias
         { padreid: "padre-P13", tipo: "parada", nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias", parada_id: "Av3-P-13", numero_mapa: 17, texto_id: "txt-Av3-P13-pt", audio_id: "audio-Av3-P-13-pt" },
         // Tramo 12: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-pt", audio_id: "audio-Av3-TR-12-pt" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-pt", audio_id: "audio-Av3-TR-12-pt" },
         // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
-        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-pt", audio_id: "audio-Av3-P-14-pt" },
+        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-pt", audio_id: "audio-Av3-P-14-pt" },
         // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
-        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-pt", audio_id: "audio-Av3-P-15-pt" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-pt", audio_id: "audio-Av3-P-15-pt" },
         // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l’Assut de l’Or
-        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-pt", audio_id: "audio-Av3-TR-13-pt" },
+        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-pt", audio_id: "audio-Av3-TR-13-pt" },
         // Parada 16: Puente l’Assut de l’Or (Reto12puzzle PZ-09)
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente l’Assut de l’Or", parada_id: "Av3-P-16", numero_mapa: 21, texto_id: "txt-Av3-P16-pt", audio_id: "audio-Av3-P-16-pt", reto_id: "PZ-09" },
         // Tramo 14: Puente l’Assut de l’Or → Ágora y Oceanogràfic
@@ -4425,9 +4425,9 @@ export const DATOS_PADRE = {
         // Parada 18: Umbracle (Reto 13)
         { padreid: "padre-P18", tipo: "parada", nombre: "Umbracle", parada_id: "Av3-P-18", numero_mapa: "24", texto_id: "txt-Av3-P18-pt", audio_id: "audio-Av3-P-18-pt", reto_id: "R13-Av3-pt" },
         // Tramo 16: Umbracle → Hemisféric
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-pt", audio_id: "audio-Av3-TR-16-pt" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-pt", audio_id: "audio-Av3-TR-16-pt" },
         // Parada 19: Hemisféric (Reto 14)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisféric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-pt", audio_id: "audio-Av3-P-19-pt", reto_id: "R14-Av3-pt" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-pt", audio_id: "audio-Av3-P-19-pt", reto_id: "R14-Av3-pt" },
         // Tramo 17: Ciudad de las Artes y las Ciencias → Puente de la Mar
         { padreid: "padre-TR17", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av3-TR-17", numero_mapa: "25→11", texto_id: "txt-Av3-TR17-pt", audio_id: "audio-Av3-TR-17-pt" },
         // Parada 20: Puente de la Mar (Reto 15)
@@ -4449,11 +4449,11 @@ export const DATOS_PADRE = {
         // Parada 24: Fundación Bancaja 2
         { padreid: "padre-P24", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av3-P-24", numero_mapa: "28", texto_id: "txt-Av3-P24-pt", audio_id: "audio-Av3-P-24-pt" },
         // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-pt", audio_id: "audio-Av3-TR-22-pt" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-pt", audio_id: "audio-Av3-TR-22-pt" },
         // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-pt", audio_id: "audio-Av3-P-25-pt", reto_id: "R18-Av3-pt" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-pt", audio_id: "audio-Av3-P-25-pt", reto_id: "R18-Av3-pt" },
         // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri
-        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-pt", audio_id: "audio-Av3-P-26-pt" },
+        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-pt", audio_id: "audio-Av3-P-26-pt" },
         // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Iglesia San Vicente Ferrer y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av3-TR-23", numero_mapa: "29→30", texto_id: "txt-Av3-TR23-pt", audio_id: "audio-Av3-TR-23-pt" },
         // Parada 27: Iglesia San Juan del Hospital
@@ -4463,19 +4463,19 @@ export const DATOS_PADRE = {
         // Parada 28: Palacio Arzobispal
         { padreid: "padre-P28", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av3-P-28", numero_mapa: "31", texto_id: "txt-Av3-P28-pt", audio_id: "audio-Av3-P-28-pt" },
         // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
-        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-pt", audio_id: "audio-Av3-TR-25-pt" },
+        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-pt", audio_id: "audio-Av3-TR-25-pt" },
         // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-pt", audio_id: "audio-Av3-P-29-pt", reto_id: "R19-Av3-pt" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-pt", audio_id: "audio-Av3-P-29-pt", reto_id: "R19-Av3-pt" },
         // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
-        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-pt", audio_id: "audio-Av3-TR-26-pt" },
+        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-pt", audio_id: "audio-Av3-TR-26-pt" },
         // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20)
-        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-pt", audio_id: "audio-Av3-P-30-pt", reto_id: "R20-Av3-pt" },
+        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-pt", audio_id: "audio-Av3-P-30-pt", reto_id: "R20-Av3-pt" },
         // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21)
-        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-pt", audio_id: "audio-Av3-P-31-pt", reto_id: "R21-Av3-pt" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-pt", audio_id: "audio-Av3-P-31-pt", reto_id: "R21-Av3-pt" },
         // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22)
-        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-pt", audio_id: "audio-Av3-P-32-pt", reto_id: "R22-Av3-pt" },
+        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-pt", audio_id: "audio-Av3-P-32-pt", reto_id: "R22-Av3-pt" },
         // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
-        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-pt", audio_id: "audio-Av3-P-33-pt" },
+        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-pt", audio_id: "audio-Av3-P-33-pt" },
         // Parada 34: Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de gantxo (Reto 23)
         { padreid: "padre-P34", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo", parada_id: "Av3-P-34", numero_mapa: "33", texto_id: "txt-Av3-P34-pt", audio_id: "audio-Av3-P-34-pt", reto_id: "R23-Av3-pt" },
         // Tramo 27: Plaza Décimo Junio Bruto (Plaza de la Almoína) → Museo Arqueológico
@@ -4489,7 +4489,7 @@ export const DATOS_PADRE = {
         // Parada 37: Plaza de la Virgen (Fuente de Neptuno) (Reto 26)
         { padreid: "padre-P37", tipo: "parada", nombre: "Plaza de la Virgen (Fuente de Neptuno)", parada_id: "Av3-P-37", numero_mapa: "35", texto_id: "txt-Av3-P37-pt", audio_id: "audio-Av3-P-37-pt", reto_id: "R26-Av3-pt" },
         // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27)
-        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-pt", audio_id: "audio-Av3-P-38-pt", reto_id: "R27-Av3-pt" },
+        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-pt", audio_id: "audio-Av3-P-38-pt", reto_id: "R27-Av3-pt" },
         // Tramo 29: Plaza de la Virgen → Torres de Serranos
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Plaza de la Virgen → Torres de Serranos", tramo_id: "Av3-TR-29", numero_mapa: "35→1", texto_id: "txt-Av3-TR29-pt", audio_id: "audio-Av3-TR-29-pt" },
         // Parada 39 - FINAL: Torres de Serranos Final (Reto28Puzzle PZ-05)
@@ -4507,11 +4507,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av3-P-0", numero_mapa: 1, texto_id: "txt-Av3-P0-ru", audio_id: "audio-Av3-P-0-ru", reto_id: "R3-Av3-ru" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-ru", audio_id: "audio-Av3-TR-1-ru" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-ru", audio_id: "audio-Av3-TR-1-ru" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-ru", audio_id: "audio-Av3-P-1-ru", reto_id: "R4-Av3-ru" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-ru", audio_id: "audio-Av3-P-1-ru", reto_id: "R4-Av3-ru" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-ru", audio_id: "audio-Av3-TR-2-ru" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-ru", audio_id: "audio-Av3-TR-2-ru" },
         // Parada 2: Centro Puente Serranos 1 (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av3-P-2", numero_mapa: null, texto_id: "txt-Av3-P2-ru", audio_id: "audio-Av3-P-2-ru", reto_id: "R5-Av3-ru" },
         // Parada 3: Centro Puente Serranos 2
@@ -4555,13 +4555,13 @@ export const DATOS_PADRE = {
         // Parada 13: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias
         { padreid: "padre-P13", tipo: "parada", nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias", parada_id: "Av3-P-13", numero_mapa: 17, texto_id: "txt-Av3-P13-ru", audio_id: "audio-Av3-P-13-ru" },
         // Tramo 12: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-ru", audio_id: "audio-Av3-TR-12-ru" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-ru", audio_id: "audio-Av3-TR-12-ru" },
         // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
-        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-ru", audio_id: "audio-Av3-P-14-ru" },
+        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-ru", audio_id: "audio-Av3-P-14-ru" },
         // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
-        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-ru", audio_id: "audio-Av3-P-15-ru" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-ru", audio_id: "audio-Av3-P-15-ru" },
         // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l’Assut de l’Or
-        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-ru", audio_id: "audio-Av3-TR-13-ru" },
+        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-ru", audio_id: "audio-Av3-TR-13-ru" },
         // Parada 16: Puente l’Assut de l’Or (Reto12puzzle PZ-09)
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente l’Assut de l’Or", parada_id: "Av3-P-16", numero_mapa: 21, texto_id: "txt-Av3-P16-ru", audio_id: "audio-Av3-P-16-ru", reto_id: "PZ-09" },
         // Tramo 14: Puente l’Assut de l’Or → Ágora y Oceanogràfic
@@ -4573,9 +4573,9 @@ export const DATOS_PADRE = {
         // Parada 18: Umbracle (Reto 13)
         { padreid: "padre-P18", tipo: "parada", nombre: "Umbracle", parada_id: "Av3-P-18", numero_mapa: "24", texto_id: "txt-Av3-P18-ru", audio_id: "audio-Av3-P-18-ru", reto_id: "R13-Av3-ru" },
         // Tramo 16: Umbracle → Hemisféric
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-ru", audio_id: "audio-Av3-TR-16-ru" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-ru", audio_id: "audio-Av3-TR-16-ru" },
         // Parada 19: Hemisféric (Reto 14)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisféric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-ru", audio_id: "audio-Av3-P-19-ru", reto_id: "R14-Av3-ru" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-ru", audio_id: "audio-Av3-P-19-ru", reto_id: "R14-Av3-ru" },
         // Tramo 17: Ciudad de las Artes y las Ciencias → Puente de la Mar
         { padreid: "padre-TR17", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av3-TR-17", numero_mapa: "25→11", texto_id: "txt-Av3-TR17-ru", audio_id: "audio-Av3-TR-17-ru" },
         // Parada 20: Puente de la Mar (Reto 15)
@@ -4597,11 +4597,11 @@ export const DATOS_PADRE = {
         // Parada 24: Fundación Bancaja 2
         { padreid: "padre-P24", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av3-P-24", numero_mapa: "28", texto_id: "txt-Av3-P24-ru", audio_id: "audio-Av3-P-24-ru" },
         // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-ru", audio_id: "audio-Av3-TR-22-ru" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-ru", audio_id: "audio-Av3-TR-22-ru" },
         // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-ru", audio_id: "audio-Av3-P-25-ru", reto_id: "R18-Av3-ru" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-ru", audio_id: "audio-Av3-P-25-ru", reto_id: "R18-Av3-ru" },
         // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri
-        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-ru", audio_id: "audio-Av3-P-26-ru" },
+        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-ru", audio_id: "audio-Av3-P-26-ru" },
         // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Iglesia San Vicente Ferrer y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av3-TR-23", numero_mapa: "29→30", texto_id: "txt-Av3-TR23-ru", audio_id: "audio-Av3-TR-23-ru" },
         // Parada 27: Iglesia San Juan del Hospital
@@ -4611,19 +4611,19 @@ export const DATOS_PADRE = {
         // Parada 28: Palacio Arzobispal
         { padreid: "padre-P28", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av3-P-28", numero_mapa: "31", texto_id: "txt-Av3-P28-ru", audio_id: "audio-Av3-P-28-ru" },
         // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
-        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-ru", audio_id: "audio-Av3-TR-25-ru" },
+        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-ru", audio_id: "audio-Av3-TR-25-ru" },
         // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-ru", audio_id: "audio-Av3-P-29-ru", reto_id: "R19-Av3-ru" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-ru", audio_id: "audio-Av3-P-29-ru", reto_id: "R19-Av3-ru" },
         // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
-        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-ru", audio_id: "audio-Av3-TR-26-ru" },
+        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-ru", audio_id: "audio-Av3-TR-26-ru" },
         // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20)
-        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-ru", audio_id: "audio-Av3-P-30-ru", reto_id: "R20-Av3-ru" },
+        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-ru", audio_id: "audio-Av3-P-30-ru", reto_id: "R20-Av3-ru" },
         // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21)
-        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-ru", audio_id: "audio-Av3-P-31-ru", reto_id: "R21-Av3-ru" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-ru", audio_id: "audio-Av3-P-31-ru", reto_id: "R21-Av3-ru" },
         // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22)
-        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-ru", audio_id: "audio-Av3-P-32-ru", reto_id: "R22-Av3-ru" },
+        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-ru", audio_id: "audio-Av3-P-32-ru", reto_id: "R22-Av3-ru" },
         // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
-        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-ru", audio_id: "audio-Av3-P-33-ru" },
+        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-ru", audio_id: "audio-Av3-P-33-ru" },
         // Parada 34: Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de gantxo (Reto 23)
         { padreid: "padre-P34", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo", parada_id: "Av3-P-34", numero_mapa: "33", texto_id: "txt-Av3-P34-ru", audio_id: "audio-Av3-P-34-ru", reto_id: "R23-Av3-ru" },
         // Tramo 27: Plaza Décimo Junio Bruto (Plaza de la Almoína) → Museo Arqueológico
@@ -4637,7 +4637,7 @@ export const DATOS_PADRE = {
         // Parada 37: Plaza de la Virgen (Fuente de Neptuno) (Reto 26)
         { padreid: "padre-P37", tipo: "parada", nombre: "Plaza de la Virgen (Fuente de Neptuno)", parada_id: "Av3-P-37", numero_mapa: "35", texto_id: "txt-Av3-P37-ru", audio_id: "audio-Av3-P-37-ru", reto_id: "R26-Av3-ru" },
         // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27)
-        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-ru", audio_id: "audio-Av3-P-38-ru", reto_id: "R27-Av3-ru" },
+        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-ru", audio_id: "audio-Av3-P-38-ru", reto_id: "R27-Av3-ru" },
         // Tramo 29: Plaza de la Virgen → Torres de Serranos
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Plaza de la Virgen → Torres de Serranos", tramo_id: "Av3-TR-29", numero_mapa: "35→1", texto_id: "txt-Av3-TR29-ru", audio_id: "audio-Av3-TR-29-ru" },
         // Parada 39 - FINAL: Torres de Serranos Final (Reto28Puzzle PZ-05)
@@ -4655,11 +4655,11 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3)
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av3-P-0", numero_mapa: 1, texto_id: "txt-Av3-P0-uk", audio_id: "audio-Av3-P-0-uk", reto_id: "R3-Av3-uk" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-uk", audio_id: "audio-Av3-TR-1-uk" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)", tramo_id: "Av3-TR-1", numero_mapa: "1→2", texto_id: "txt-Av3-TR1-uk", audio_id: "audio-Av3-TR-1-uk" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4)
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-uk", audio_id: "audio-Av3-P-1-uk", reto_id: "R4-Av3-uk" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida (Torres de Serranos Front)", parada_id: "Av3-P-1", numero_mapa: 2, texto_id: "txt-Av3-P1-uk", audio_id: "audio-Av3-P-1-uk", reto_id: "R4-Av3-uk" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-uk", audio_id: "audio-Av3-TR-2-uk" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos", tramo_id: "Av3-TR-2", numero_mapa: "1→2", texto_id: "txt-Av3-TR2-uk", audio_id: "audio-Av3-TR-2-uk" },
         // Parada 2: Centro Puente Serranos 1 (Reto 5)
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av3-P-2", numero_mapa: null, texto_id: "txt-Av3-P2-uk", audio_id: "audio-Av3-P-2-uk", reto_id: "R5-Av3-uk" },
         // Parada 3: Centro Puente Serranos 2
@@ -4703,13 +4703,13 @@ export const DATOS_PADRE = {
         // Parada 13: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias
         { padreid: "padre-P13", tipo: "parada", nombre: "Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias", parada_id: "Av3-P-13", numero_mapa: 17, texto_id: "txt-Av3-P13-uk", audio_id: "audio-Av3-P-13-uk" },
         // Tramo 12: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-uk", audio_id: "audio-Av3-TR-12-uk" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av3-TR-12", numero_mapa: "17→-", texto_id: "txt-Av3-TR12-uk", audio_id: "audio-Av3-TR-12-uk" },
         // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
-        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-uk", audio_id: "audio-Av3-P-14-uk" },
+        { padreid: "padre-P14", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av3-P-14", numero_mapa: 18, texto_id: "txt-Av3-P14-uk", audio_id: "audio-Av3-P-14-uk" },
         // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
-        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-uk", audio_id: "audio-Av3-P-15-uk" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av3-P-15", numero_mapa: "19/20", texto_id: "txt-Av3-P15-uk", audio_id: "audio-Av3-P-15-uk" },
         // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l’Assut de l’Or
-        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-uk", audio_id: "audio-Av3-TR-13-uk" },
+        { padreid: "padre-TR13", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente l’Assut de l’Or", tramo_id: "Av3-TR-13", numero_mapa: "-→21", texto_id: "txt-Av3-TR13-uk", audio_id: "audio-Av3-TR-13-uk" },
         // Parada 16: Puente l’Assut de l’Or (Reto12puzzle PZ-09)
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente l’Assut de l’Or", parada_id: "Av3-P-16", numero_mapa: 21, texto_id: "txt-Av3-P16-uk", audio_id: "audio-Av3-P-16-uk", reto_id: "PZ-09" },
         // Tramo 14: Puente l’Assut de l’Or → Ágora y Oceanogràfic
@@ -4721,9 +4721,9 @@ export const DATOS_PADRE = {
         // Parada 18: Umbracle (Reto 13)
         { padreid: "padre-P18", tipo: "parada", nombre: "Umbracle", parada_id: "Av3-P-18", numero_mapa: "24", texto_id: "txt-Av3-P18-uk", audio_id: "audio-Av3-P-18-uk", reto_id: "R13-Av3-uk" },
         // Tramo 16: Umbracle → Hemisféric
-        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-uk", audio_id: "audio-Av3-TR-16-uk" },
+        { padreid: "padre-TR16", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av3-TR-16", numero_mapa: "24→25", texto_id: "txt-Av3-TR16-uk", audio_id: "audio-Av3-TR-16-uk" },
         // Parada 19: Hemisféric (Reto 14)
-        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisféric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-uk", audio_id: "audio-Av3-P-19-uk", reto_id: "R14-Av3-uk" },
+        { padreid: "padre-P19", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av3-P-19", numero_mapa: "25", texto_id: "txt-Av3-P19-uk", audio_id: "audio-Av3-P-19-uk", reto_id: "R14-Av3-uk" },
         // Tramo 17: Ciudad de las Artes y las Ciencias → Puente de la Mar
         { padreid: "padre-TR17", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av3-TR-17", numero_mapa: "25→11", texto_id: "txt-Av3-TR17-uk", audio_id: "audio-Av3-TR-17-uk" },
         // Parada 20: Puente de la Mar (Reto 15)
@@ -4745,11 +4745,11 @@ export const DATOS_PADRE = {
         // Parada 24: Fundación Bancaja 2
         { padreid: "padre-P24", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av3-P-24", numero_mapa: "28", texto_id: "txt-Av3-P24-uk", audio_id: "audio-Av3-P-24-uk" },
         // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-uk", audio_id: "audio-Av3-TR-22-uk" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av3-TR-22", numero_mapa: "28→29", texto_id: "txt-Av3-TR22-uk", audio_id: "audio-Av3-TR-22-uk" },
         // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18)
-        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-uk", audio_id: "audio-Av3-P-25-uk", reto_id: "R18-Av3-uk" },
+        { padreid: "padre-P25", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av3-P-25", numero_mapa: "29", texto_id: "txt-Av3-P25-uk", audio_id: "audio-Av3-P-25-uk", reto_id: "R18-Av3-uk" },
         // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri
-        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-uk", audio_id: "audio-Av3-P-26-uk" },
+        { padreid: "padre-P26", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av3-P-26", numero_mapa: "29", texto_id: "txt-Av3-P26-uk", audio_id: "audio-Av3-P-26-uk" },
         // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Iglesia San Vicente Ferrer y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av3-TR-23", numero_mapa: "29→30", texto_id: "txt-Av3-TR23-uk", audio_id: "audio-Av3-TR-23-uk" },
         // Parada 27: Iglesia San Juan del Hospital
@@ -4759,19 +4759,19 @@ export const DATOS_PADRE = {
         // Parada 28: Palacio Arzobispal
         { padreid: "padre-P28", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av3-P-28", numero_mapa: "31", texto_id: "txt-Av3-P28-uk", audio_id: "audio-Av3-P-28-uk" },
         // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
-        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de Valencia (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-uk", audio_id: "audio-Av3-TR-25-uk" },
+        { padreid: "padre-TR25", tipo: "tramo", nombre: "Palacio Arzobispal → Catedral de València (Puerta Románica)", tramo_id: "Av3-TR-25", numero_mapa: "31→32", texto_id: "txt-Av3-TR25-uk", audio_id: "audio-Av3-TR-25-uk" },
         // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19)
-        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-uk", audio_id: "audio-Av3-P-29-uk", reto_id: "R19-Av3-uk" },
+        { padreid: "padre-P29", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av3-P-29", numero_mapa: "32", texto_id: "txt-Av3-P29-uk", audio_id: "audio-Av3-P-29-uk", reto_id: "R19-Av3-uk" },
         // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
-        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-uk", audio_id: "audio-Av3-TR-26-uk" },
+        { padreid: "padre-TR26", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av3-TR-26", numero_mapa: "32→33", texto_id: "txt-Av3-TR26-uk", audio_id: "audio-Av3-TR-26-uk" },
         // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20)
-        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-uk", audio_id: "audio-Av3-P-30-uk", reto_id: "R20-Av3-uk" },
+        { padreid: "padre-P30", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico", parada_id: "Av3-P-30", numero_mapa: "33", texto_id: "txt-Av3-P30-uk", audio_id: "audio-Av3-P-30-uk", reto_id: "R20-Av3-uk" },
         // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21)
-        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-uk", audio_id: "audio-Av3-P-31-uk", reto_id: "R21-Av3-uk" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior", parada_id: "Av3-P-31", numero_mapa: "33", texto_id: "txt-Av3-P31-uk", audio_id: "audio-Av3-P-31-uk", reto_id: "R21-Av3-uk" },
         // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22)
-        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-uk", audio_id: "audio-Av3-P-32-uk", reto_id: "R22-Av3-uk" },
+        { padreid: "padre-P32", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior", parada_id: "Av3-P-32", numero_mapa: "33", texto_id: "txt-Av3-P32-uk", audio_id: "audio-Av3-P-32-uk", reto_id: "R22-Av3-uk" },
         // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
-        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-uk", audio_id: "audio-Av3-P-33-uk" },
+        { padreid: "padre-P33", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València", parada_id: "Av3-P-33", numero_mapa: "33/34", texto_id: "txt-Av3-P33-uk", audio_id: "audio-Av3-P-33-uk" },
         // Parada 34: Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de gantxo (Reto 23)
         { padreid: "padre-P34", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo", parada_id: "Av3-P-34", numero_mapa: "33", texto_id: "txt-Av3-P34-uk", audio_id: "audio-Av3-P-34-uk", reto_id: "R23-Av3-uk" },
         // Tramo 27: Plaza Décimo Junio Bruto (Plaza de la Almoína) → Museo Arqueológico
@@ -4785,7 +4785,7 @@ export const DATOS_PADRE = {
         // Parada 37: Plaza de la Virgen (Fuente de Neptuno) (Reto 26)
         { padreid: "padre-P37", tipo: "parada", nombre: "Plaza de la Virgen (Fuente de Neptuno)", parada_id: "Av3-P-37", numero_mapa: "35", texto_id: "txt-Av3-P37-uk", audio_id: "audio-Av3-P-37-uk", reto_id: "R26-Av3-uk" },
         // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27)
-        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-uk", audio_id: "audio-Av3-P-38-uk", reto_id: "R27-Av3-uk" },
+        { padreid: "padre-P38", tipo: "parada", nombre: "Plaza de la Virgen (Puerta Gótica de la Catedral de València)", parada_id: "Av3-P-38", numero_mapa: "35", texto_id: "txt-Av3-P38-uk", audio_id: "audio-Av3-P-38-uk", reto_id: "R27-Av3-uk" },
         // Tramo 29: Plaza de la Virgen → Torres de Serranos
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Plaza de la Virgen → Torres de Serranos", tramo_id: "Av3-TR-29", numero_mapa: "35→1", texto_id: "txt-Av3-TR29-uk", audio_id: "audio-Av3-TR-29-uk" },
         // Parada 39 - FINAL: Torres de Serranos Final (Reto28Puzzle PZ-05)
@@ -4848,8 +4848,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR20", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av4-TR-20", numero_mapa: "24→25", texto_id: "txt-Av4-TR20-es", audio_id: "audio-Av4-TR-20-es" },
         { padreid: "padre-P27", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av4-P-27", numero_mapa: 25, texto_id: "txt-Av4-P27-es", audio_id: "audio-Av4-P-27-es" },
         { padreid: "padre-TR21", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av4-TR-21", numero_mapa: "25→v1", texto_id: "txt-Av4-TR21-es", audio_id: "audio-Av4-TR-21-es" },
-        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-es", audio_id: "audio-Av4-P-28-es" },
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-es", audio_id: "audio-Av4-TR-22-es" },
+        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-es", audio_id: "audio-Av4-P-28-es" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-es", audio_id: "audio-Av4-TR-22-es" },
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av4-TR-23", numero_mapa: "v5→v8", texto_id: "txt-Av4-TR23-es", audio_id: "audio-Av4-TR-23-es" },
         { padreid: "padre-P29", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av4-P-29", numero_mapa: "v8", texto_id: "txt-Av4-P29-es", audio_id: "audio-Av4-P-29-es", reto_id: "R19-Av4-es" },
         { padreid: "padre-TR24", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av4-TR-24", numero_mapa: "v8→v10", texto_id: "txt-Av4-TR24-es", audio_id: "audio-Av4-TR-24-es" },
@@ -4919,8 +4919,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR20", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av4-TR-20", numero_mapa: "24→25", texto_id: "txt-Av4-TR20-en", audio_id: "audio-Av4-TR-20-en" },
         { padreid: "padre-P27", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av4-P-27", numero_mapa: 25, texto_id: "txt-Av4-P27-en", audio_id: "audio-Av4-P-27-en" },
         { padreid: "padre-TR21", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av4-TR-21", numero_mapa: "25→v1", texto_id: "txt-Av4-TR21-en", audio_id: "audio-Av4-TR-21-en" },
-        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-en", audio_id: "audio-Av4-P-28-en" },
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-en", audio_id: "audio-Av4-TR-22-en" },
+        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-en", audio_id: "audio-Av4-P-28-en" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-en", audio_id: "audio-Av4-TR-22-en" },
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av4-TR-23", numero_mapa: "v5→v8", texto_id: "txt-Av4-TR23-en", audio_id: "audio-Av4-TR-23-en" },
         { padreid: "padre-P29", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av4-P-29", numero_mapa: "v8", texto_id: "txt-Av4-P29-en", audio_id: "audio-Av4-P-29-en", reto_id: "R19-Av4-en" },
         { padreid: "padre-TR24", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av4-TR-24", numero_mapa: "v8→v10", texto_id: "txt-Av4-TR24-en", audio_id: "audio-Av4-TR-24-en" },
@@ -4990,8 +4990,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR20", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av4-TR-20", numero_mapa: "24→25", texto_id: "txt-Av4-TR20-fr", audio_id: "audio-Av4-TR-20-fr" },
         { padreid: "padre-P27", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av4-P-27", numero_mapa: 25, texto_id: "txt-Av4-P27-fr", audio_id: "audio-Av4-P-27-fr" },
         { padreid: "padre-TR21", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av4-TR-21", numero_mapa: "25→v1", texto_id: "txt-Av4-TR21-fr", audio_id: "audio-Av4-TR-21-fr" },
-        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-fr", audio_id: "audio-Av4-P-28-fr" },
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-fr", audio_id: "audio-Av4-TR-22-fr" },
+        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-fr", audio_id: "audio-Av4-P-28-fr" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-fr", audio_id: "audio-Av4-TR-22-fr" },
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av4-TR-23", numero_mapa: "v5→v8", texto_id: "txt-Av4-TR23-fr", audio_id: "audio-Av4-TR-23-fr" },
         { padreid: "padre-P29", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av4-P-29", numero_mapa: "v8", texto_id: "txt-Av4-P29-fr", audio_id: "audio-Av4-P-29-fr", reto_id: "R19-Av4-fr" },
         { padreid: "padre-TR24", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av4-TR-24", numero_mapa: "v8→v10", texto_id: "txt-Av4-TR24-fr", audio_id: "audio-Av4-TR-24-fr" },
@@ -5061,8 +5061,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR20", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av4-TR-20", numero_mapa: "24→25", texto_id: "txt-Av4-TR20-it", audio_id: "audio-Av4-TR-20-it" },
         { padreid: "padre-P27", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av4-P-27", numero_mapa: 25, texto_id: "txt-Av4-P27-it", audio_id: "audio-Av4-P-27-it" },
         { padreid: "padre-TR21", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av4-TR-21", numero_mapa: "25→v1", texto_id: "txt-Av4-TR21-it", audio_id: "audio-Av4-TR-21-it" },
-        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-it", audio_id: "audio-Av4-P-28-it" },
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-it", audio_id: "audio-Av4-TR-22-it" },
+        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-it", audio_id: "audio-Av4-P-28-it" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-it", audio_id: "audio-Av4-TR-22-it" },
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av4-TR-23", numero_mapa: "v5→v8", texto_id: "txt-Av4-TR23-it", audio_id: "audio-Av4-TR-23-it" },
         { padreid: "padre-P29", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av4-P-29", numero_mapa: "v8", texto_id: "txt-Av4-P29-it", audio_id: "audio-Av4-P-29-it", reto_id: "R19-Av4-it" },
         { padreid: "padre-TR24", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av4-TR-24", numero_mapa: "v8→v10", texto_id: "txt-Av4-TR24-it", audio_id: "audio-Av4-TR-24-it" },
@@ -5132,8 +5132,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR20", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av4-TR-20", numero_mapa: "24→25", texto_id: "txt-Av4-TR20-nl", audio_id: "audio-Av4-TR-20-nl" },
         { padreid: "padre-P27", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av4-P-27", numero_mapa: 25, texto_id: "txt-Av4-P27-nl", audio_id: "audio-Av4-P-27-nl" },
         { padreid: "padre-TR21", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av4-TR-21", numero_mapa: "25→v1", texto_id: "txt-Av4-TR21-nl", audio_id: "audio-Av4-TR-21-nl" },
-        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-nl", audio_id: "audio-Av4-P-28-nl" },
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-nl", audio_id: "audio-Av4-TR-22-nl" },
+        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-nl", audio_id: "audio-Av4-P-28-nl" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-nl", audio_id: "audio-Av4-TR-22-nl" },
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av4-TR-23", numero_mapa: "v5→v8", texto_id: "txt-Av4-TR23-nl", audio_id: "audio-Av4-TR-23-nl" },
         { padreid: "padre-P29", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av4-P-29", numero_mapa: "v8", texto_id: "txt-Av4-P29-nl", audio_id: "audio-Av4-P-29-nl", reto_id: "R19-Av4-nl" },
         { padreid: "padre-TR24", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av4-TR-24", numero_mapa: "v8→v10", texto_id: "txt-Av4-TR24-nl", audio_id: "audio-Av4-TR-24-nl" },
@@ -5203,8 +5203,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR20", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av4-TR-20", numero_mapa: "24→25", texto_id: "txt-Av4-TR20-ja", audio_id: "audio-Av4-TR-20-ja" },
         { padreid: "padre-P27", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av4-P-27", numero_mapa: 25, texto_id: "txt-Av4-P27-ja", audio_id: "audio-Av4-P-27-ja" },
         { padreid: "padre-TR21", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av4-TR-21", numero_mapa: "25→v1", texto_id: "txt-Av4-TR21-ja", audio_id: "audio-Av4-TR-21-ja" },
-        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-ja", audio_id: "audio-Av4-P-28-ja" },
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-ja", audio_id: "audio-Av4-TR-22-ja" },
+        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-ja", audio_id: "audio-Av4-P-28-ja" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-ja", audio_id: "audio-Av4-TR-22-ja" },
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av4-TR-23", numero_mapa: "v5→v8", texto_id: "txt-Av4-TR23-ja", audio_id: "audio-Av4-TR-23-ja" },
         { padreid: "padre-P29", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av4-P-29", numero_mapa: "v8", texto_id: "txt-Av4-P29-ja", audio_id: "audio-Av4-P-29-ja", reto_id: "R19-Av4-ja" },
         { padreid: "padre-TR24", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av4-TR-24", numero_mapa: "v8→v10", texto_id: "txt-Av4-TR24-ja", audio_id: "audio-Av4-TR-24-ja" },
@@ -5274,8 +5274,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR20", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av4-TR-20", numero_mapa: "24→25", texto_id: "txt-Av4-TR20-de", audio_id: "audio-Av4-TR-20-de" },
         { padreid: "padre-P27", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av4-P-27", numero_mapa: 25, texto_id: "txt-Av4-P27-de", audio_id: "audio-Av4-P-27-de" },
         { padreid: "padre-TR21", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av4-TR-21", numero_mapa: "25→v1", texto_id: "txt-Av4-TR21-de", audio_id: "audio-Av4-TR-21-de" },
-        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-de", audio_id: "audio-Av4-P-28-de" },
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-de", audio_id: "audio-Av4-TR-22-de" },
+        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-de", audio_id: "audio-Av4-P-28-de" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-de", audio_id: "audio-Av4-TR-22-de" },
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av4-TR-23", numero_mapa: "v5→v8", texto_id: "txt-Av4-TR23-de", audio_id: "audio-Av4-TR-23-de" },
         { padreid: "padre-P29", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av4-P-29", numero_mapa: "v8", texto_id: "txt-Av4-P29-de", audio_id: "audio-Av4-P-29-de", reto_id: "R19-Av4-de" },
         { padreid: "padre-TR24", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av4-TR-24", numero_mapa: "v8→v10", texto_id: "txt-Av4-TR24-de", audio_id: "audio-Av4-TR-24-de" },
@@ -5345,8 +5345,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR20", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av4-TR-20", numero_mapa: "24→25", texto_id: "txt-Av4-TR20-zh", audio_id: "audio-Av4-TR-20-zh" },
         { padreid: "padre-P27", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av4-P-27", numero_mapa: 25, texto_id: "txt-Av4-P27-zh", audio_id: "audio-Av4-P-27-zh" },
         { padreid: "padre-TR21", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av4-TR-21", numero_mapa: "25→v1", texto_id: "txt-Av4-TR21-zh", audio_id: "audio-Av4-TR-21-zh" },
-        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-zh", audio_id: "audio-Av4-P-28-zh" },
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-zh", audio_id: "audio-Av4-TR-22-zh" },
+        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-zh", audio_id: "audio-Av4-P-28-zh" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-zh", audio_id: "audio-Av4-TR-22-zh" },
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av4-TR-23", numero_mapa: "v5→v8", texto_id: "txt-Av4-TR23-zh", audio_id: "audio-Av4-TR-23-zh" },
         { padreid: "padre-P29", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av4-P-29", numero_mapa: "v8", texto_id: "txt-Av4-P29-zh", audio_id: "audio-Av4-P-29-zh", reto_id: "R19-Av4-zh" },
         { padreid: "padre-TR24", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av4-TR-24", numero_mapa: "v8→v10", texto_id: "txt-Av4-TR24-zh", audio_id: "audio-Av4-TR-24-zh" },
@@ -5416,8 +5416,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR20", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av4-TR-20", numero_mapa: "24→25", texto_id: "txt-Av4-TR20-pl", audio_id: "audio-Av4-TR-20-pl" },
         { padreid: "padre-P27", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av4-P-27", numero_mapa: 25, texto_id: "txt-Av4-P27-pl", audio_id: "audio-Av4-P-27-pl" },
         { padreid: "padre-TR21", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av4-TR-21", numero_mapa: "25→v1", texto_id: "txt-Av4-TR21-pl", audio_id: "audio-Av4-TR-21-pl" },
-        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-pl", audio_id: "audio-Av4-P-28-pl" },
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-pl", audio_id: "audio-Av4-TR-22-pl" },
+        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-pl", audio_id: "audio-Av4-P-28-pl" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-pl", audio_id: "audio-Av4-TR-22-pl" },
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av4-TR-23", numero_mapa: "v5→v8", texto_id: "txt-Av4-TR23-pl", audio_id: "audio-Av4-TR-23-pl" },
         { padreid: "padre-P29", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av4-P-29", numero_mapa: "v8", texto_id: "txt-Av4-P29-pl", audio_id: "audio-Av4-P-29-pl", reto_id: "R19-Av4-pl" },
         { padreid: "padre-TR24", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av4-TR-24", numero_mapa: "v8→v10", texto_id: "txt-Av4-TR24-pl", audio_id: "audio-Av4-TR-24-pl" },
@@ -5487,8 +5487,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR20", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av4-TR-20", numero_mapa: "24→25", texto_id: "txt-Av4-TR20-pt", audio_id: "audio-Av4-TR-20-pt" },
         { padreid: "padre-P27", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av4-P-27", numero_mapa: 25, texto_id: "txt-Av4-P27-pt", audio_id: "audio-Av4-P-27-pt" },
         { padreid: "padre-TR21", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av4-TR-21", numero_mapa: "25→v1", texto_id: "txt-Av4-TR21-pt", audio_id: "audio-Av4-TR-21-pt" },
-        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-pt", audio_id: "audio-Av4-P-28-pt" },
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-pt", audio_id: "audio-Av4-TR-22-pt" },
+        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-pt", audio_id: "audio-Av4-P-28-pt" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-pt", audio_id: "audio-Av4-TR-22-pt" },
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av4-TR-23", numero_mapa: "v5→v8", texto_id: "txt-Av4-TR23-pt", audio_id: "audio-Av4-TR-23-pt" },
         { padreid: "padre-P29", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av4-P-29", numero_mapa: "v8", texto_id: "txt-Av4-P29-pt", audio_id: "audio-Av4-P-29-pt", reto_id: "R19-Av4-pt" },
         { padreid: "padre-TR24", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av4-TR-24", numero_mapa: "v8→v10", texto_id: "txt-Av4-TR24-pt", audio_id: "audio-Av4-TR-24-pt" },
@@ -5558,8 +5558,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR20", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av4-TR-20", numero_mapa: "24→25", texto_id: "txt-Av4-TR20-ru", audio_id: "audio-Av4-TR-20-ru" },
         { padreid: "padre-P27", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av4-P-27", numero_mapa: 25, texto_id: "txt-Av4-P27-ru", audio_id: "audio-Av4-P-27-ru" },
         { padreid: "padre-TR21", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av4-TR-21", numero_mapa: "25→v1", texto_id: "txt-Av4-TR21-ru", audio_id: "audio-Av4-TR-21-ru" },
-        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-ru", audio_id: "audio-Av4-P-28-ru" },
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-ru", audio_id: "audio-Av4-TR-22-ru" },
+        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-ru", audio_id: "audio-Av4-P-28-ru" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-ru", audio_id: "audio-Av4-TR-22-ru" },
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av4-TR-23", numero_mapa: "v5→v8", texto_id: "txt-Av4-TR23-ru", audio_id: "audio-Av4-TR-23-ru" },
         { padreid: "padre-P29", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av4-P-29", numero_mapa: "v8", texto_id: "txt-Av4-P29-ru", audio_id: "audio-Av4-P-29-ru", reto_id: "R19-Av4-ru" },
         { padreid: "padre-TR24", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av4-TR-24", numero_mapa: "v8→v10", texto_id: "txt-Av4-TR24-ru", audio_id: "audio-Av4-TR-24-ru" },
@@ -5629,8 +5629,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR20", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av4-TR-20", numero_mapa: "24→25", texto_id: "txt-Av4-TR20-uk", audio_id: "audio-Av4-TR-20-uk" },
         { padreid: "padre-P27", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av4-P-27", numero_mapa: 25, texto_id: "txt-Av4-P27-uk", audio_id: "audio-Av4-P-27-uk" },
         { padreid: "padre-TR21", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av4-TR-21", numero_mapa: "25→v1", texto_id: "txt-Av4-TR21-uk", audio_id: "audio-Av4-TR-21-uk" },
-        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-uk", audio_id: "audio-Av4-P-28-uk" },
-        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-uk", audio_id: "audio-Av4-TR-22-uk" },
+        { padreid: "padre-P28", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av4-P-28", numero_mapa: "v2/v3", texto_id: "txt-Av4-P28-uk", audio_id: "audio-Av4-P-28-uk" },
+        { padreid: "padre-TR22", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av4-TR-22", numero_mapa: "v3→v5", texto_id: "txt-Av4-TR22-uk", audio_id: "audio-Av4-TR-22-uk" },
         { padreid: "padre-TR23", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av4-TR-23", numero_mapa: "v5→v8", texto_id: "txt-Av4-TR23-uk", audio_id: "audio-Av4-TR-23-uk" },
         { padreid: "padre-P29", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av4-P-29", numero_mapa: "v8", texto_id: "txt-Av4-P29-uk", audio_id: "audio-Av4-P-29-uk", reto_id: "R19-Av4-uk" },
         { padreid: "padre-TR24", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av4-TR-24", numero_mapa: "v8→v10", texto_id: "txt-Av4-TR24-uk", audio_id: "audio-Av4-TR-24-uk" },
@@ -5654,9 +5654,9 @@ export const DATOS_PADRE = {
         {padreid: "padre-pre-intro2", tipo: "pre-intro1", nombre: "pre-intro2", parada_id: "null", numero_mapa: null, texto_id: "null", audio_id: "null", reto_id: "R1-Av5-es" },
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-es", audio_id: "audio-intro-es", reto_id: "R2-Av5-es" },
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av5-P-0", numero_mapa: 1, texto_id: "txt-Av5-P0-es", audio_id: "audio-Av5-P-0-es", reto_id: "R3-Av5-es" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-es", audio_id: "audio-Av5-TR-1-es" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-es", audio_id: "audio-Av5-P-1-es", reto_id: "R4-Av5-es" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-es", audio_id: "audio-Av5-TR-2-es" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-es", audio_id: "audio-Av5-TR-1-es" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-es", audio_id: "audio-Av5-P-1-es", reto_id: "R4-Av5-es" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-es", audio_id: "audio-Av5-TR-2-es" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av5-P-2", numero_mapa: null, texto_id: "txt-Av5-P2-es", audio_id: "audio-Av5-P-2-es", reto_id: "R5-Av5-es" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Centro Puente Serranos 2", parada_id: "Av5-P-3", numero_mapa: null, texto_id: "txt-Av5-P3-es", audio_id: "audio-Av5-P-3-es" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos 2 → Ruinas del Jardín del Turia", tramo_id: "Av5-TR-3", numero_mapa: "-→3", texto_id: "txt-Av5-TR3-es", audio_id: "audio-Av5-TR-3-es" },
@@ -5722,9 +5722,9 @@ export const DATOS_PADRE = {
         {padreid: "padre-pre-intro2", tipo: "pre-intro1", nombre: "pre-intro2", parada_id: "null", numero_mapa: null, texto_id: "null", audio_id: "null", reto_id: "R1-Av5-en" },
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-en", audio_id: "audio-intro-en", reto_id: "R2-Av5-en" },
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av5-P-0", numero_mapa: 1, texto_id: "txt-Av5-P0-en", audio_id: "audio-Av5-P-0-en", reto_id: "R3-Av5-en" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-en", audio_id: "audio-Av5-TR-1-en" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-en", audio_id: "audio-Av5-P-1-en", reto_id: "R4-Av5-en" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-en", audio_id: "audio-Av5-TR-2-en" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-en", audio_id: "audio-Av5-TR-1-en" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-en", audio_id: "audio-Av5-P-1-en", reto_id: "R4-Av5-en" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-en", audio_id: "audio-Av5-TR-2-en" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av5-P-2", numero_mapa: null, texto_id: "txt-Av5-P2-en", audio_id: "audio-Av5-P-2-en", reto_id: "R5-Av5-en" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Centro Puente Serranos 2", parada_id: "Av5-P-3", numero_mapa: null, texto_id: "txt-Av5-P3-en", audio_id: "audio-Av5-P-3-en" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos 2 → Ruinas del Jardín del Turia", tramo_id: "Av5-TR-3", numero_mapa: "-→3", texto_id: "txt-Av5-TR3-en", audio_id: "audio-Av5-TR-3-en" },
@@ -5790,9 +5790,9 @@ export const DATOS_PADRE = {
         {padreid: "padre-pre-intro2", tipo: "pre-intro1", nombre: "pre-intro2", parada_id: "null", numero_mapa: null, texto_id: "null", audio_id: "null", reto_id: "R1-Av5-fr" },
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-fr", audio_id: "audio-intro-fr", reto_id: "R2-Av5-fr" },
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av5-P-0", numero_mapa: 1, texto_id: "txt-Av5-P0-fr", audio_id: "audio-Av5-P-0-fr", reto_id: "R3-Av5-fr" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-fr", audio_id: "audio-Av5-TR-1-fr" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-fr", audio_id: "audio-Av5-P-1-fr", reto_id: "R4-Av5-fr" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-fr", audio_id: "audio-Av5-TR-2-fr" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-fr", audio_id: "audio-Av5-TR-1-fr" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-fr", audio_id: "audio-Av5-P-1-fr", reto_id: "R4-Av5-fr" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-fr", audio_id: "audio-Av5-TR-2-fr" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av5-P-2", numero_mapa: null, texto_id: "txt-Av5-P2-fr", audio_id: "audio-Av5-P-2-fr", reto_id: "R5-Av5-fr" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Centro Puente Serranos 2", parada_id: "Av5-P-3", numero_mapa: null, texto_id: "txt-Av5-P3-fr", audio_id: "audio-Av5-P-3-fr" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos 2 → Ruinas del Jardín del Turia", tramo_id: "Av5-TR-3", numero_mapa: "-→3", texto_id: "txt-Av5-TR3-fr", audio_id: "audio-Av5-TR-3-fr" },
@@ -5858,9 +5858,9 @@ export const DATOS_PADRE = {
         {padreid: "padre-pre-intro2", tipo: "pre-intro1", nombre: "pre-intro2", parada_id: "null", numero_mapa: null, texto_id: "null", audio_id: "null", reto_id: "R1-Av5-it" },
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-it", audio_id: "audio-intro-it", reto_id: "R2-Av5-it" },
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av5-P-0", numero_mapa: 1, texto_id: "txt-Av5-P0-it", audio_id: "audio-Av5-P-0-it", reto_id: "R3-Av5-it" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-it", audio_id: "audio-Av5-TR-1-it" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-it", audio_id: "audio-Av5-P-1-it", reto_id: "R4-Av5-it" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-it", audio_id: "audio-Av5-TR-2-it" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-it", audio_id: "audio-Av5-TR-1-it" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-it", audio_id: "audio-Av5-P-1-it", reto_id: "R4-Av5-it" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-it", audio_id: "audio-Av5-TR-2-it" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av5-P-2", numero_mapa: null, texto_id: "txt-Av5-P2-it", audio_id: "audio-Av5-P-2-it", reto_id: "R5-Av5-it" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Centro Puente Serranos 2", parada_id: "Av5-P-3", numero_mapa: null, texto_id: "txt-Av5-P3-it", audio_id: "audio-Av5-P-3-it" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos 2 → Ruinas del Jardín del Turia", tramo_id: "Av5-TR-3", numero_mapa: "-→3", texto_id: "txt-Av5-TR3-it", audio_id: "audio-Av5-TR-3-it" },
@@ -5926,9 +5926,9 @@ export const DATOS_PADRE = {
         {padreid: "padre-pre-intro2", tipo: "pre-intro1", nombre: "pre-intro2", parada_id: "null", numero_mapa: null, texto_id: "null", audio_id: "null", reto_id: "R1-Av5-nl" },
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-nl", audio_id: "audio-intro-nl", reto_id: "R2-Av5-nl" },
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av5-P-0", numero_mapa: 1, texto_id: "txt-Av5-P0-nl", audio_id: "audio-Av5-P-0-nl", reto_id: "R3-Av5-nl" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-nl", audio_id: "audio-Av5-TR-1-nl" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-nl", audio_id: "audio-Av5-P-1-nl", reto_id: "R4-Av5-nl" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-nl", audio_id: "audio-Av5-TR-2-nl" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-nl", audio_id: "audio-Av5-TR-1-nl" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-nl", audio_id: "audio-Av5-P-1-nl", reto_id: "R4-Av5-nl" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-nl", audio_id: "audio-Av5-TR-2-nl" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av5-P-2", numero_mapa: null, texto_id: "txt-Av5-P2-nl", audio_id: "audio-Av5-P-2-nl", reto_id: "R5-Av5-nl" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Centro Puente Serranos 2", parada_id: "Av5-P-3", numero_mapa: null, texto_id: "txt-Av5-P3-nl", audio_id: "audio-Av5-P-3-nl" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos 2 → Ruinas del Jardín del Turia", tramo_id: "Av5-TR-3", numero_mapa: "-→3", texto_id: "txt-Av5-TR3-nl", audio_id: "audio-Av5-TR-3-nl" },
@@ -5994,9 +5994,9 @@ export const DATOS_PADRE = {
         {padreid: "padre-pre-intro2", tipo: "pre-intro1", nombre: "pre-intro2", parada_id: "null", numero_mapa: null, texto_id: "null", audio_id: "null", reto_id: "R1-Av5-ja" },
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-ja", audio_id: "audio-intro-ja", reto_id: "R2-Av5-ja" },
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av5-P-0", numero_mapa: 1, texto_id: "txt-Av5-P0-ja", audio_id: "audio-Av5-P-0-ja", reto_id: "R3-Av5-ja" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-ja", audio_id: "audio-Av5-TR-1-ja" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-ja", audio_id: "audio-Av5-P-1-ja", reto_id: "R4-Av5-ja" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-ja", audio_id: "audio-Av5-TR-2-ja" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-ja", audio_id: "audio-Av5-TR-1-ja" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-ja", audio_id: "audio-Av5-P-1-ja", reto_id: "R4-Av5-ja" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-ja", audio_id: "audio-Av5-TR-2-ja" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av5-P-2", numero_mapa: null, texto_id: "txt-Av5-P2-ja", audio_id: "audio-Av5-P-2-ja", reto_id: "R5-Av5-ja" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Centro Puente Serranos 2", parada_id: "Av5-P-3", numero_mapa: null, texto_id: "txt-Av5-P3-ja", audio_id: "audio-Av5-P-3-ja" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos 2 → Ruinas del Jardín del Turia", tramo_id: "Av5-TR-3", numero_mapa: "-→3", texto_id: "txt-Av5-TR3-ja", audio_id: "audio-Av5-TR-3-ja" },
@@ -6062,9 +6062,9 @@ export const DATOS_PADRE = {
         {padreid: "padre-pre-intro2", tipo: "pre-intro1", nombre: "pre-intro2", parada_id: "null", numero_mapa: null, texto_id: "null", audio_id: "null", reto_id: "R1-Av5-de" },
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-de", audio_id: "audio-intro-de", reto_id: "R2-Av5-de" },
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av5-P-0", numero_mapa: 1, texto_id: "txt-Av5-P0-de", audio_id: "audio-Av5-P-0-de", reto_id: "R3-Av5-de" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-de", audio_id: "audio-Av5-TR-1-de" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-de", audio_id: "audio-Av5-P-1-de", reto_id: "R4-Av5-de" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-de", audio_id: "audio-Av5-TR-2-de" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-de", audio_id: "audio-Av5-TR-1-de" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-de", audio_id: "audio-Av5-P-1-de", reto_id: "R4-Av5-de" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-de", audio_id: "audio-Av5-TR-2-de" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av5-P-2", numero_mapa: null, texto_id: "txt-Av5-P2-de", audio_id: "audio-Av5-P-2-de", reto_id: "R5-Av5-de" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Centro Puente Serranos 2", parada_id: "Av5-P-3", numero_mapa: null, texto_id: "txt-Av5-P3-de", audio_id: "audio-Av5-P-3-de" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos 2 → Ruinas del Jardín del Turia", tramo_id: "Av5-TR-3", numero_mapa: "-→3", texto_id: "txt-Av5-TR3-de", audio_id: "audio-Av5-TR-3-de" },
@@ -6130,9 +6130,9 @@ export const DATOS_PADRE = {
         {padreid: "padre-pre-intro2", tipo: "pre-intro1", nombre: "pre-intro2", parada_id: "null", numero_mapa: null, texto_id: "null", audio_id: "null", reto_id: "R1-Av5-zh" },
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-zh", audio_id: "audio-intro-zh", reto_id: "R2-Av5-zh" },
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av5-P-0", numero_mapa: 1, texto_id: "txt-Av5-P0-zh", audio_id: "audio-Av5-P-0-zh", reto_id: "R3-Av5-zh" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-zh", audio_id: "audio-Av5-TR-1-zh" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-zh", audio_id: "audio-Av5-P-1-zh", reto_id: "R4-Av5-zh" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-zh", audio_id: "audio-Av5-TR-2-zh" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-zh", audio_id: "audio-Av5-TR-1-zh" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-zh", audio_id: "audio-Av5-P-1-zh", reto_id: "R4-Av5-zh" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-zh", audio_id: "audio-Av5-TR-2-zh" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av5-P-2", numero_mapa: null, texto_id: "txt-Av5-P2-zh", audio_id: "audio-Av5-P-2-zh", reto_id: "R5-Av5-zh" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Centro Puente Serranos 2", parada_id: "Av5-P-3", numero_mapa: null, texto_id: "txt-Av5-P3-zh", audio_id: "audio-Av5-P-3-zh" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos 2 → Ruinas del Jardín del Turia", tramo_id: "Av5-TR-3", numero_mapa: "-→3", texto_id: "txt-Av5-TR3-zh", audio_id: "audio-Av5-TR-3-zh" },
@@ -6198,9 +6198,9 @@ export const DATOS_PADRE = {
         {padreid: "padre-pre-intro2", tipo: "pre-intro1", nombre: "pre-intro2", parada_id: "null", numero_mapa: null, texto_id: "null", audio_id: "null", reto_id: "R1-Av5-pl" },
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-pl", audio_id: "audio-intro-pl", reto_id: "R2-Av5-pl" },
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av5-P-0", numero_mapa: 1, texto_id: "txt-Av5-P0-pl", audio_id: "audio-Av5-P-0-pl", reto_id: "R3-Av5-pl" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-pl", audio_id: "audio-Av5-TR-1-pl" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-pl", audio_id: "audio-Av5-P-1-pl", reto_id: "R4-Av5-pl" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-pl", audio_id: "audio-Av5-TR-2-pl" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-pl", audio_id: "audio-Av5-TR-1-pl" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-pl", audio_id: "audio-Av5-P-1-pl", reto_id: "R4-Av5-pl" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-pl", audio_id: "audio-Av5-TR-2-pl" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av5-P-2", numero_mapa: null, texto_id: "txt-Av5-P2-pl", audio_id: "audio-Av5-P-2-pl", reto_id: "R5-Av5-pl" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Centro Puente Serranos 2", parada_id: "Av5-P-3", numero_mapa: null, texto_id: "txt-Av5-P3-pl", audio_id: "audio-Av5-P-3-pl" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos 2 → Ruinas del Jardín del Turia", tramo_id: "Av5-TR-3", numero_mapa: "-→3", texto_id: "txt-Av5-TR3-pl", audio_id: "audio-Av5-TR-3-pl" },
@@ -6266,9 +6266,9 @@ export const DATOS_PADRE = {
         {padreid: "padre-pre-intro2", tipo: "pre-intro1", nombre: "pre-intro2", parada_id: "null", numero_mapa: null, texto_id: "null", audio_id: "null", reto_id: "R1-Av5-pt" },
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-pt", audio_id: "audio-intro-pt", reto_id: "R2-Av5-pt" },
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av5-P-0", numero_mapa: 1, texto_id: "txt-Av5-P0-pt", audio_id: "audio-Av5-P-0-pt", reto_id: "R3-Av5-pt" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-pt", audio_id: "audio-Av5-TR-1-pt" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-pt", audio_id: "audio-Av5-P-1-pt", reto_id: "R4-Av5-pt" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-pt", audio_id: "audio-Av5-TR-2-pt" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-pt", audio_id: "audio-Av5-TR-1-pt" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-pt", audio_id: "audio-Av5-P-1-pt", reto_id: "R4-Av5-pt" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-pt", audio_id: "audio-Av5-TR-2-pt" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av5-P-2", numero_mapa: null, texto_id: "txt-Av5-P2-pt", audio_id: "audio-Av5-P-2-pt", reto_id: "R5-Av5-pt" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Centro Puente Serranos 2", parada_id: "Av5-P-3", numero_mapa: null, texto_id: "txt-Av5-P3-pt", audio_id: "audio-Av5-P-3-pt" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos 2 → Ruinas del Jardín del Turia", tramo_id: "Av5-TR-3", numero_mapa: "-→3", texto_id: "txt-Av5-TR3-pt", audio_id: "audio-Av5-TR-3-pt" },
@@ -6334,9 +6334,9 @@ export const DATOS_PADRE = {
         {padreid: "padre-pre-intro2", tipo: "pre-intro1", nombre: "pre-intro2", parada_id: "null", numero_mapa: null, texto_id: "null", audio_id: "null", reto_id: "R1-Av5-ru" },
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-ru", audio_id: "audio-intro-ru", reto_id: "R2-Av5-ru" },
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av5-P-0", numero_mapa: 1, texto_id: "txt-Av5-P0-ru", audio_id: "audio-Av5-P-0-ru", reto_id: "R3-Av5-ru" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-ru", audio_id: "audio-Av5-TR-1-ru" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-ru", audio_id: "audio-Av5-P-1-ru", reto_id: "R4-Av5-ru" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-ru", audio_id: "audio-Av5-TR-2-ru" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-ru", audio_id: "audio-Av5-TR-1-ru" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-ru", audio_id: "audio-Av5-P-1-ru", reto_id: "R4-Av5-ru" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-ru", audio_id: "audio-Av5-TR-2-ru" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av5-P-2", numero_mapa: null, texto_id: "txt-Av5-P2-ru", audio_id: "audio-Av5-P-2-ru", reto_id: "R5-Av5-ru" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Centro Puente Serranos 2", parada_id: "Av5-P-3", numero_mapa: null, texto_id: "txt-Av5-P3-ru", audio_id: "audio-Av5-P-3-ru" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos 2 → Ruinas del Jardín del Turia", tramo_id: "Av5-TR-3", numero_mapa: "-→3", texto_id: "txt-Av5-TR3-ru", audio_id: "audio-Av5-TR-3-ru" },
@@ -6402,9 +6402,9 @@ export const DATOS_PADRE = {
         {padreid: "padre-pre-intro2", tipo: "pre-intro1", nombre: "pre-intro2", parada_id: "null", numero_mapa: null, texto_id: "null", audio_id: "null", reto_id: "R1-Av5-uk" },
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-uk", audio_id: "audio-intro-uk", reto_id: "R2-Av5-uk" },
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av5-P-0", numero_mapa: 1, texto_id: "txt-Av5-P0-uk", audio_id: "audio-Av5-P-0-uk", reto_id: "R3-Av5-uk" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-uk", audio_id: "audio-Av5-TR-1-uk" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-uk", audio_id: "audio-Av5-P-1-uk", reto_id: "R4-Av5-uk" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-uk", audio_id: "audio-Av5-TR-2-uk" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av5-TR-1", numero_mapa: "1→2", texto_id: "txt-Av5-TR1-uk", audio_id: "audio-Av5-TR-1-uk" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av5-P-1", numero_mapa: 2, texto_id: "txt-Av5-P1-uk", audio_id: "audio-Av5-P-1-uk", reto_id: "R4-Av5-uk" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av5-TR-2", numero_mapa: "2→-", texto_id: "txt-Av5-TR2-uk", audio_id: "audio-Av5-TR-2-uk" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av5-P-2", numero_mapa: null, texto_id: "txt-Av5-P2-uk", audio_id: "audio-Av5-P-2-uk", reto_id: "R5-Av5-uk" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Centro Puente Serranos 2", parada_id: "Av5-P-3", numero_mapa: null, texto_id: "txt-Av5-P3-uk", audio_id: "audio-Av5-P-3-uk" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos 2 → Ruinas del Jardín del Turia", tramo_id: "Av5-TR-3", numero_mapa: "-→3", texto_id: "txt-Av5-TR3-uk", audio_id: "audio-Av5-TR-3-uk" },
@@ -6475,15 +6475,15 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228) (mapa 1)
         {padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "AvFallas-P-0", numero_mapa: 1, texto_id: "txt-AvFallas-P0-es", audio_id: "audio-AvFallas-P-0-es", reto_id: "R3-AvFallas-es" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
-        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-es", audio_id: "audio-AvFallas-TR-1-es" },
+        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-es", audio_id: "audio-AvFallas-TR-1-es" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
-        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-es", audio_id: "audio-AvFallas-P-1-es", reto_id: "R4-AvFallas-es" },
+        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-es", audio_id: "audio-AvFallas-P-1-es", reto_id: "R4-AvFallas-es" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
-        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-es", audio_id: "audio-AvFallas-TR-2-es" },
+        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-es", audio_id: "audio-AvFallas-TR-2-es" },
         // Parada 2: Centro Puente Serranos (Párrafos: 231, 234, 235, 148, 480, 240, 638) (mapa 2)
         {padreid: "padre-P2", tipo: "parada", nombre: "Puente Serranos", parada_id: "AvFallas-P-2", numero_mapa: 2, texto_id: "txt-AvFallas-P2-es", audio_id: "audio-AvFallas-P-2-es" },
         // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
-        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-es", audio_id: "audio-AvFallas-TR-3-es" },
+        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-es", audio_id: "audio-AvFallas-TR-3-es" },
         // Parada 3: calle Muro Santa Ana (Reto 5) (Párrafos: 68) (mapa 3)
         {padreid: "padre-P3", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "AvFallas-P-3", numero_mapa: 3, texto_id: "txt-AvFallas-P3-es", audio_id: "audio-AvFallas-P-3-es", reto_id: "R5-AvFallas-es" },
         // Tramo 4: Calle Muro de Santa Ana → Iglesia de San Lorenzo (Párrafos: 156, 682-B, 7, ) (mapa 3→4)
@@ -6505,11 +6505,11 @@ export const DATOS_PADRE = {
         // Parada 9 - Torre del Miguelete 2 (Reto 10) (Párrafos: 428) (mapa 7)
         {padreid: "padre-P9", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "AvFallas-P-9", numero_mapa: 7, texto_id: "txt-AvFallas-P9-es", audio_id: "audio-AvFallas-P-9-es", reto_id: "R10-AvFallas-es" },
         // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
-        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-es", audio_id: "audio-AvFallas-P-10-es" },
+        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-es", audio_id: "audio-AvFallas-P-10-es" },
         // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
-        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-es", audio_id: "audio-AvFallas-P-11-es" },
+        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-es", audio_id: "audio-AvFallas-P-11-es" },
         // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
-        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-es", audio_id: "audio-AvFallas-TR-7-es" },
+        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-es", audio_id: "audio-AvFallas-TR-7-es" },
         // Parada 12 - Torre Barroca de Santa Catalina (Reto11Puzzle PZ-17) (Párrafos: 169, 419, 14-C, 420, 425, 141) (mapa 10)
         {padreid: "padre-P12", tipo: "parada", nombre: "Torre Barroca de Santa Catalina", parada_id: "AvFallas-P-12", numero_mapa: 10, texto_id: "txt-AvFallas-P12-es", audio_id: "audio-AvFallas-P-12-es", reto_id: "PZ-17" },
         // Tramo 8: Torre Barroca de Santa Catalina → Plaza del Ayuntamiento (Párrafos: 170, 15) (mapa 10→11)
@@ -6575,15 +6575,15 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228) (mapa 1)
         {padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "AvFallas-P-0", numero_mapa: 1, texto_id: "txt-AvFallas-P0-en", audio_id: "audio-AvFallas-P-0-en", reto_id: "R3-AvFallas-en" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
-        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-en", audio_id: "audio-AvFallas-TR-1-en" },
+        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-en", audio_id: "audio-AvFallas-TR-1-en" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
-        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-en", audio_id: "audio-AvFallas-P-1-en", reto_id: "R4-AvFallas-en" },
+        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-en", audio_id: "audio-AvFallas-P-1-en", reto_id: "R4-AvFallas-en" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
-        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-en", audio_id: "audio-AvFallas-TR-2-en" },
+        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-en", audio_id: "audio-AvFallas-TR-2-en" },
         // Parada 2: Centro Puente Serranos (Párrafos: 231, 234, 235, 148, 480, 240, 638) (mapa 2)
         {padreid: "padre-P2", tipo: "parada", nombre: "Puente Serranos", parada_id: "AvFallas-P-2", numero_mapa: 2, texto_id: "txt-AvFallas-P2-en", audio_id: "audio-AvFallas-P-2-en" },
         // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
-        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-en", audio_id: "audio-AvFallas-TR-3-en" },
+        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-en", audio_id: "audio-AvFallas-TR-3-en" },
         // Parada 3: calle Muro Santa Ana (Reto 5) (Párrafos: 68) (mapa 3)
         {padreid: "padre-P3", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "AvFallas-P-3", numero_mapa: 3, texto_id: "txt-AvFallas-P3-en", audio_id: "audio-AvFallas-P-3-en", reto_id: "R5-AvFallas-en" },
         // Tramo 4: Calle Muro de Santa Ana → Iglesia de San Lorenzo (Párrafos: 156, 682-B, 7, ) (mapa 3→4)
@@ -6605,11 +6605,11 @@ export const DATOS_PADRE = {
         // Parada 9 - Torre del Miguelete 2 (Reto 10) (Párrafos: 428) (mapa 7)
         {padreid: "padre-P9", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "AvFallas-P-9", numero_mapa: 7, texto_id: "txt-AvFallas-P9-en", audio_id: "audio-AvFallas-P-9-en", reto_id: "R10-AvFallas-en" },
         // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
-        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-en", audio_id: "audio-AvFallas-P-10-en" },
+        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-en", audio_id: "audio-AvFallas-P-10-en" },
         // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
-        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-en", audio_id: "audio-AvFallas-P-11-en" },
+        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-en", audio_id: "audio-AvFallas-P-11-en" },
         // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
-        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-en", audio_id: "audio-AvFallas-TR-7-en" },
+        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-en", audio_id: "audio-AvFallas-TR-7-en" },
         // Parada 12 - Torre Barroca de Santa Catalina (Reto11Puzzle PZ-17) (Párrafos: 169, 419, 14-C, 420, 425, 141) (mapa 10)
         {padreid: "padre-P12", tipo: "parada", nombre: "Torre Barroca de Santa Catalina", parada_id: "AvFallas-P-12", numero_mapa: 10, texto_id: "txt-AvFallas-P12-en", audio_id: "audio-AvFallas-P-12-en", reto_id: "PZ-17" },
         // Tramo 8: Torre Barroca de Santa Catalina → Plaza del Ayuntamiento (Párrafos: 170, 15) (mapa 10→11)
@@ -6675,15 +6675,15 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228) (mapa 1)
         {padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "AvFallas-P-0", numero_mapa: 1, texto_id: "txt-AvFallas-P0-fr", audio_id: "audio-AvFallas-P-0-fr", reto_id: "R3-AvFallas-fr" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
-        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-fr", audio_id: "audio-AvFallas-TR-1-fr" },
+        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-fr", audio_id: "audio-AvFallas-TR-1-fr" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
-        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-fr", audio_id: "audio-AvFallas-P-1-fr", reto_id: "R4-AvFallas-fr" },
+        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-fr", audio_id: "audio-AvFallas-P-1-fr", reto_id: "R4-AvFallas-fr" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
-        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-fr", audio_id: "audio-AvFallas-TR-2-fr" },
+        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-fr", audio_id: "audio-AvFallas-TR-2-fr" },
         // Parada 2: Centro Puente Serranos (Párrafos: 231, 234, 235, 148, 480, 240, 638) (mapa 2)
         {padreid: "padre-P2", tipo: "parada", nombre: "Puente Serranos", parada_id: "AvFallas-P-2", numero_mapa: 2, texto_id: "txt-AvFallas-P2-fr", audio_id: "audio-AvFallas-P-2-fr" },
         // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
-        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-fr", audio_id: "audio-AvFallas-TR-3-fr" },
+        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-fr", audio_id: "audio-AvFallas-TR-3-fr" },
         // Parada 3: calle Muro Santa Ana (Reto 5) (Párrafos: 68) (mapa 3)
         {padreid: "padre-P3", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "AvFallas-P-3", numero_mapa: 3, texto_id: "txt-AvFallas-P3-fr", audio_id: "audio-AvFallas-P-3-fr", reto_id: "R5-AvFallas-fr" },
         // Tramo 4: Calle Muro de Santa Ana → Iglesia de San Lorenzo (Párrafos: 156, 682-B, 7, ) (mapa 3→4)
@@ -6705,11 +6705,11 @@ export const DATOS_PADRE = {
         // Parada 9 - Torre del Miguelete 2 (Reto 10) (Párrafos: 428) (mapa 7)
         {padreid: "padre-P9", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "AvFallas-P-9", numero_mapa: 7, texto_id: "txt-AvFallas-P9-fr", audio_id: "audio-AvFallas-P-9-fr", reto_id: "R10-AvFallas-fr" },
         // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
-        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-fr", audio_id: "audio-AvFallas-P-10-fr" },
+        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-fr", audio_id: "audio-AvFallas-P-10-fr" },
         // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
-        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-fr", audio_id: "audio-AvFallas-P-11-fr" },
+        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-fr", audio_id: "audio-AvFallas-P-11-fr" },
         // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
-        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-fr", audio_id: "audio-AvFallas-TR-7-fr" },
+        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-fr", audio_id: "audio-AvFallas-TR-7-fr" },
         // Parada 12 - Torre Barroca de Santa Catalina (Reto11Puzzle PZ-17) (Párrafos: 169, 419, 14-C, 420, 425, 141) (mapa 10)
         {padreid: "padre-P12", tipo: "parada", nombre: "Torre Barroca de Santa Catalina", parada_id: "AvFallas-P-12", numero_mapa: 10, texto_id: "txt-AvFallas-P12-fr", audio_id: "audio-AvFallas-P-12-fr", reto_id: "PZ-17" },
         // Tramo 8: Torre Barroca de Santa Catalina → Plaza del Ayuntamiento (Párrafos: 170, 15) (mapa 10→11)
@@ -6775,15 +6775,15 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228) (mapa 1)
         {padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "AvFallas-P-0", numero_mapa: 1, texto_id: "txt-AvFallas-P0-it", audio_id: "audio-AvFallas-P-0-it", reto_id: "R3-AvFallas-it" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
-        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-it", audio_id: "audio-AvFallas-TR-1-it" },
+        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-it", audio_id: "audio-AvFallas-TR-1-it" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
-        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-it", audio_id: "audio-AvFallas-P-1-it", reto_id: "R4-AvFallas-it" },
+        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-it", audio_id: "audio-AvFallas-P-1-it", reto_id: "R4-AvFallas-it" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
-        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-it", audio_id: "audio-AvFallas-TR-2-it" },
+        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-it", audio_id: "audio-AvFallas-TR-2-it" },
         // Parada 2: Centro Puente Serranos (Párrafos: 231, 234, 235, 148, 480, 240, 638) (mapa 2)
         {padreid: "padre-P2", tipo: "parada", nombre: "Puente Serranos", parada_id: "AvFallas-P-2", numero_mapa: 2, texto_id: "txt-AvFallas-P2-it", audio_id: "audio-AvFallas-P-2-it" },
         // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
-        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-it", audio_id: "audio-AvFallas-TR-3-it" },
+        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-it", audio_id: "audio-AvFallas-TR-3-it" },
         // Parada 3: calle Muro Santa Ana (Reto 5) (Párrafos: 68) (mapa 3)
         {padreid: "padre-P3", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "AvFallas-P-3", numero_mapa: 3, texto_id: "txt-AvFallas-P3-it", audio_id: "audio-AvFallas-P-3-it", reto_id: "R5-AvFallas-it" },
         // Tramo 4: Calle Muro de Santa Ana → Iglesia de San Lorenzo (Párrafos: 156, 682-B, 7, ) (mapa 3→4)
@@ -6805,11 +6805,11 @@ export const DATOS_PADRE = {
         // Parada 9 - Torre del Miguelete 2 (Reto 10) (Párrafos: 428) (mapa 7)
         {padreid: "padre-P9", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "AvFallas-P-9", numero_mapa: 7, texto_id: "txt-AvFallas-P9-it", audio_id: "audio-AvFallas-P-9-it", reto_id: "R10-AvFallas-it" },
         // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
-        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-it", audio_id: "audio-AvFallas-P-10-it" },
+        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-it", audio_id: "audio-AvFallas-P-10-it" },
         // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
-        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-it", audio_id: "audio-AvFallas-P-11-it" },
+        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-it", audio_id: "audio-AvFallas-P-11-it" },
         // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
-        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-it", audio_id: "audio-AvFallas-TR-7-it" },
+        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-it", audio_id: "audio-AvFallas-TR-7-it" },
         // Parada 12 - Torre Barroca de Santa Catalina (Reto11Puzzle PZ-17) (Párrafos: 169, 419, 14-C, 420, 425, 141) (mapa 10)
         {padreid: "padre-P12", tipo: "parada", nombre: "Torre Barroca de Santa Catalina", parada_id: "AvFallas-P-12", numero_mapa: 10, texto_id: "txt-AvFallas-P12-it", audio_id: "audio-AvFallas-P-12-it", reto_id: "PZ-17" },
         // Tramo 8: Torre Barroca de Santa Catalina → Plaza del Ayuntamiento (Párrafos: 170, 15) (mapa 10→11)
@@ -6875,15 +6875,15 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228) (mapa 1)
         {padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "AvFallas-P-0", numero_mapa: 1, texto_id: "txt-AvFallas-P0-nl", audio_id: "audio-AvFallas-P-0-nl", reto_id: "R3-AvFallas-nl" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
-        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-nl", audio_id: "audio-AvFallas-TR-1-nl" },
+        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-nl", audio_id: "audio-AvFallas-TR-1-nl" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
-        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-nl", audio_id: "audio-AvFallas-P-1-nl", reto_id: "R4-AvFallas-nl" },
+        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-nl", audio_id: "audio-AvFallas-P-1-nl", reto_id: "R4-AvFallas-nl" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
-        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-nl", audio_id: "audio-AvFallas-TR-2-nl" },
+        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-nl", audio_id: "audio-AvFallas-TR-2-nl" },
         // Parada 2: Centro Puente Serranos (Párrafos: 231, 234, 235, 148, 480, 240, 638) (mapa 2)
         {padreid: "padre-P2", tipo: "parada", nombre: "Puente Serranos", parada_id: "AvFallas-P-2", numero_mapa: 2, texto_id: "txt-AvFallas-P2-nl", audio_id: "audio-AvFallas-P-2-nl" },
         // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
-        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-nl", audio_id: "audio-AvFallas-TR-3-nl" },
+        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-nl", audio_id: "audio-AvFallas-TR-3-nl" },
         // Parada 3: calle Muro Santa Ana (Reto 5) (Párrafos: 68) (mapa 3)
         {padreid: "padre-P3", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "AvFallas-P-3", numero_mapa: 3, texto_id: "txt-AvFallas-P3-nl", audio_id: "audio-AvFallas-P-3-nl", reto_id: "R5-AvFallas-nl" },
         // Tramo 4: Calle Muro de Santa Ana → Iglesia de San Lorenzo (Párrafos: 156, 682-B, 7, ) (mapa 3→4)
@@ -6905,11 +6905,11 @@ export const DATOS_PADRE = {
         // Parada 9 - Torre del Miguelete 2 (Reto 10) (Párrafos: 428) (mapa 7)
         {padreid: "padre-P9", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "AvFallas-P-9", numero_mapa: 7, texto_id: "txt-AvFallas-P9-nl", audio_id: "audio-AvFallas-P-9-nl", reto_id: "R10-AvFallas-nl" },
         // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
-        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-nl", audio_id: "audio-AvFallas-P-10-nl" },
+        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-nl", audio_id: "audio-AvFallas-P-10-nl" },
         // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
-        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-nl", audio_id: "audio-AvFallas-P-11-nl" },
+        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-nl", audio_id: "audio-AvFallas-P-11-nl" },
         // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
-        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-nl", audio_id: "audio-AvFallas-TR-7-nl" },
+        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-nl", audio_id: "audio-AvFallas-TR-7-nl" },
         // Parada 12 - Torre Barroca de Santa Catalina (Reto11Puzzle PZ-17) (Párrafos: 169, 419, 14-C, 420, 425, 141) (mapa 10)
         {padreid: "padre-P12", tipo: "parada", nombre: "Torre Barroca de Santa Catalina", parada_id: "AvFallas-P-12", numero_mapa: 10, texto_id: "txt-AvFallas-P12-nl", audio_id: "audio-AvFallas-P-12-nl", reto_id: "PZ-17" },
         // Tramo 8: Torre Barroca de Santa Catalina → Plaza del Ayuntamiento (Párrafos: 170, 15) (mapa 10→11)
@@ -6975,15 +6975,15 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228) (mapa 1)
         {padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "AvFallas-P-0", numero_mapa: 1, texto_id: "txt-AvFallas-P0-ja", audio_id: "audio-AvFallas-P-0-ja", reto_id: "R3-AvFallas-ja" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
-        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-ja", audio_id: "audio-AvFallas-TR-1-ja" },
+        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-ja", audio_id: "audio-AvFallas-TR-1-ja" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
-        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-ja", audio_id: "audio-AvFallas-P-1-ja", reto_id: "R4-AvFallas-ja" },
+        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-ja", audio_id: "audio-AvFallas-P-1-ja", reto_id: "R4-AvFallas-ja" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
-        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-ja", audio_id: "audio-AvFallas-TR-2-ja" },
+        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-ja", audio_id: "audio-AvFallas-TR-2-ja" },
         // Parada 2: Centro Puente Serranos (Párrafos: 231, 234, 235, 148, 480, 240, 638) (mapa 2)
         {padreid: "padre-P2", tipo: "parada", nombre: "Puente Serranos", parada_id: "AvFallas-P-2", numero_mapa: 2, texto_id: "txt-AvFallas-P2-ja", audio_id: "audio-AvFallas-P-2-ja" },
         // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
-        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-ja", audio_id: "audio-AvFallas-TR-3-ja" },
+        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-ja", audio_id: "audio-AvFallas-TR-3-ja" },
         // Parada 3: calle Muro Santa Ana (Reto 5) (Párrafos: 68) (mapa 3)
         {padreid: "padre-P3", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "AvFallas-P-3", numero_mapa: 3, texto_id: "txt-AvFallas-P3-ja", audio_id: "audio-AvFallas-P-3-ja", reto_id: "R5-AvFallas-ja" },
         // Tramo 4: Calle Muro de Santa Ana → Iglesia de San Lorenzo (Párrafos: 156, 682-B, 7, ) (mapa 3→4)
@@ -7005,11 +7005,11 @@ export const DATOS_PADRE = {
         // Parada 9 - Torre del Miguelete 2 (Reto 10) (Párrafos: 428) (mapa 7)
         {padreid: "padre-P9", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "AvFallas-P-9", numero_mapa: 7, texto_id: "txt-AvFallas-P9-ja", audio_id: "audio-AvFallas-P-9-ja", reto_id: "R10-AvFallas-ja" },
         // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
-        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-ja", audio_id: "audio-AvFallas-P-10-ja" },
+        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-ja", audio_id: "audio-AvFallas-P-10-ja" },
         // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
-        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-ja", audio_id: "audio-AvFallas-P-11-ja" },
+        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-ja", audio_id: "audio-AvFallas-P-11-ja" },
         // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
-        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-ja", audio_id: "audio-AvFallas-TR-7-ja" },
+        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-ja", audio_id: "audio-AvFallas-TR-7-ja" },
         // Parada 12 - Torre Barroca de Santa Catalina (Reto11Puzzle PZ-17) (Párrafos: 169, 419, 14-C, 420, 425, 141) (mapa 10)
         {padreid: "padre-P12", tipo: "parada", nombre: "Torre Barroca de Santa Catalina", parada_id: "AvFallas-P-12", numero_mapa: 10, texto_id: "txt-AvFallas-P12-ja", audio_id: "audio-AvFallas-P-12-ja", reto_id: "PZ-17" },
         // Tramo 8: Torre Barroca de Santa Catalina → Plaza del Ayuntamiento (Párrafos: 170, 15) (mapa 10→11)
@@ -7075,15 +7075,15 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228) (mapa 1)
         {padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "AvFallas-P-0", numero_mapa: 1, texto_id: "txt-AvFallas-P0-de", audio_id: "audio-AvFallas-P-0-de", reto_id: "R3-AvFallas-de" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
-        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-de", audio_id: "audio-AvFallas-TR-1-de" },
+        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-de", audio_id: "audio-AvFallas-TR-1-de" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
-        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-de", audio_id: "audio-AvFallas-P-1-de", reto_id: "R4-AvFallas-de" },
+        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-de", audio_id: "audio-AvFallas-P-1-de", reto_id: "R4-AvFallas-de" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
-        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-de", audio_id: "audio-AvFallas-TR-2-de" },
+        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-de", audio_id: "audio-AvFallas-TR-2-de" },
         // Parada 2: Centro Puente Serranos (Párrafos: 231, 234, 235, 148, 480, 240, 638) (mapa 2)
         {padreid: "padre-P2", tipo: "parada", nombre: "Puente Serranos", parada_id: "AvFallas-P-2", numero_mapa: 2, texto_id: "txt-AvFallas-P2-de", audio_id: "audio-AvFallas-P-2-de" },
         // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
-        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-de", audio_id: "audio-AvFallas-TR-3-de" },
+        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-de", audio_id: "audio-AvFallas-TR-3-de" },
         // Parada 3: calle Muro Santa Ana (Reto 5) (Párrafos: 68) (mapa 3)
         {padreid: "padre-P3", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "AvFallas-P-3", numero_mapa: 3, texto_id: "txt-AvFallas-P3-de", audio_id: "audio-AvFallas-P-3-de", reto_id: "R5-AvFallas-de" },
         // Tramo 4: Calle Muro de Santa Ana → Iglesia de San Lorenzo (Párrafos: 156, 682-B, 7, ) (mapa 3→4)
@@ -7105,11 +7105,11 @@ export const DATOS_PADRE = {
         // Parada 9 - Torre del Miguelete 2 (Reto 10) (Párrafos: 428) (mapa 7)
         {padreid: "padre-P9", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "AvFallas-P-9", numero_mapa: 7, texto_id: "txt-AvFallas-P9-de", audio_id: "audio-AvFallas-P-9-de", reto_id: "R10-AvFallas-de" },
         // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
-        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-de", audio_id: "audio-AvFallas-P-10-de" },
+        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-de", audio_id: "audio-AvFallas-P-10-de" },
         // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
-        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-de", audio_id: "audio-AvFallas-P-11-de" },
+        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-de", audio_id: "audio-AvFallas-P-11-de" },
         // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
-        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-de", audio_id: "audio-AvFallas-TR-7-de" },
+        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-de", audio_id: "audio-AvFallas-TR-7-de" },
         // Parada 12 - Torre Barroca de Santa Catalina (Reto11Puzzle PZ-17) (Párrafos: 169, 419, 14-C, 420, 425, 141) (mapa 10)
         {padreid: "padre-P12", tipo: "parada", nombre: "Torre Barroca de Santa Catalina", parada_id: "AvFallas-P-12", numero_mapa: 10, texto_id: "txt-AvFallas-P12-de", audio_id: "audio-AvFallas-P-12-de", reto_id: "PZ-17" },
         // Tramo 8: Torre Barroca de Santa Catalina → Plaza del Ayuntamiento (Párrafos: 170, 15) (mapa 10→11)
@@ -7175,15 +7175,15 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228) (mapa 1)
         {padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "AvFallas-P-0", numero_mapa: 1, texto_id: "txt-AvFallas-P0-zh", audio_id: "audio-AvFallas-P-0-zh", reto_id: "R3-AvFallas-zh" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
-        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-zh", audio_id: "audio-AvFallas-TR-1-zh" },
+        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-zh", audio_id: "audio-AvFallas-TR-1-zh" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
-        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-zh", audio_id: "audio-AvFallas-P-1-zh", reto_id: "R4-AvFallas-zh" },
+        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-zh", audio_id: "audio-AvFallas-P-1-zh", reto_id: "R4-AvFallas-zh" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
-        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-zh", audio_id: "audio-AvFallas-TR-2-zh" },
+        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-zh", audio_id: "audio-AvFallas-TR-2-zh" },
         // Parada 2: Centro Puente Serranos (Párrafos: 231, 234, 235, 148, 480, 240, 638) (mapa 2)
         {padreid: "padre-P2", tipo: "parada", nombre: "Puente Serranos", parada_id: "AvFallas-P-2", numero_mapa: 2, texto_id: "txt-AvFallas-P2-zh", audio_id: "audio-AvFallas-P-2-zh" },
         // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
-        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-zh", audio_id: "audio-AvFallas-TR-3-zh" },
+        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-zh", audio_id: "audio-AvFallas-TR-3-zh" },
         // Parada 3: calle Muro Santa Ana (Reto 5) (Párrafos: 68) (mapa 3)
         {padreid: "padre-P3", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "AvFallas-P-3", numero_mapa: 3, texto_id: "txt-AvFallas-P3-zh", audio_id: "audio-AvFallas-P-3-zh", reto_id: "R5-AvFallas-zh" },
         // Tramo 4: Calle Muro de Santa Ana → Iglesia de San Lorenzo (Párrafos: 156, 682-B, 7, ) (mapa 3→4)
@@ -7205,11 +7205,11 @@ export const DATOS_PADRE = {
         // Parada 9 - Torre del Miguelete 2 (Reto 10) (Párrafos: 428) (mapa 7)
         {padreid: "padre-P9", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "AvFallas-P-9", numero_mapa: 7, texto_id: "txt-AvFallas-P9-zh", audio_id: "audio-AvFallas-P-9-zh", reto_id: "R10-AvFallas-zh" },
         // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
-        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-zh", audio_id: "audio-AvFallas-P-10-zh" },
+        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-zh", audio_id: "audio-AvFallas-P-10-zh" },
         // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
-        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-zh", audio_id: "audio-AvFallas-P-11-zh" },
+        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-zh", audio_id: "audio-AvFallas-P-11-zh" },
         // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
-        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-zh", audio_id: "audio-AvFallas-TR-7-zh" },
+        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-zh", audio_id: "audio-AvFallas-TR-7-zh" },
         // Parada 12 - Torre Barroca de Santa Catalina (Reto11Puzzle PZ-17) (Párrafos: 169, 419, 14-C, 420, 425, 141) (mapa 10)
         {padreid: "padre-P12", tipo: "parada", nombre: "Torre Barroca de Santa Catalina", parada_id: "AvFallas-P-12", numero_mapa: 10, texto_id: "txt-AvFallas-P12-zh", audio_id: "audio-AvFallas-P-12-zh", reto_id: "PZ-17" },
         // Tramo 8: Torre Barroca de Santa Catalina → Plaza del Ayuntamiento (Párrafos: 170, 15) (mapa 10→11)
@@ -7275,15 +7275,15 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228) (mapa 1)
         {padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "AvFallas-P-0", numero_mapa: 1, texto_id: "txt-AvFallas-P0-pl", audio_id: "audio-AvFallas-P-0-pl", reto_id: "R3-AvFallas-pl" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
-        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-pl", audio_id: "audio-AvFallas-TR-1-pl" },
+        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-pl", audio_id: "audio-AvFallas-TR-1-pl" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
-        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-pl", audio_id: "audio-AvFallas-P-1-pl", reto_id: "R4-AvFallas-pl" },
+        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-pl", audio_id: "audio-AvFallas-P-1-pl", reto_id: "R4-AvFallas-pl" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
-        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-pl", audio_id: "audio-AvFallas-TR-2-pl" },
+        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-pl", audio_id: "audio-AvFallas-TR-2-pl" },
         // Parada 2: Centro Puente Serranos (Párrafos: 231, 234, 235, 148, 480, 240, 638) (mapa 2)
         {padreid: "padre-P2", tipo: "parada", nombre: "Puente Serranos", parada_id: "AvFallas-P-2", numero_mapa: 2, texto_id: "txt-AvFallas-P2-pl", audio_id: "audio-AvFallas-P-2-pl" },
         // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
-        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-pl", audio_id: "audio-AvFallas-TR-3-pl" },
+        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-pl", audio_id: "audio-AvFallas-TR-3-pl" },
         // Parada 3: calle Muro Santa Ana (Reto 5) (Párrafos: 68) (mapa 3)
         {padreid: "padre-P3", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "AvFallas-P-3", numero_mapa: 3, texto_id: "txt-AvFallas-P3-pl", audio_id: "audio-AvFallas-P-3-pl", reto_id: "R5-AvFallas-pl" },
         // Tramo 4: Calle Muro de Santa Ana → Iglesia de San Lorenzo (Párrafos: 156, 682-B, 7, ) (mapa 3→4)
@@ -7305,11 +7305,11 @@ export const DATOS_PADRE = {
         // Parada 9 - Torre del Miguelete 2 (Reto 10) (Párrafos: 428) (mapa 7)
         {padreid: "padre-P9", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "AvFallas-P-9", numero_mapa: 7, texto_id: "txt-AvFallas-P9-pl", audio_id: "audio-AvFallas-P-9-pl", reto_id: "R10-AvFallas-pl" },
         // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
-        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-pl", audio_id: "audio-AvFallas-P-10-pl" },
+        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-pl", audio_id: "audio-AvFallas-P-10-pl" },
         // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
-        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-pl", audio_id: "audio-AvFallas-P-11-pl" },
+        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-pl", audio_id: "audio-AvFallas-P-11-pl" },
         // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
-        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-pl", audio_id: "audio-AvFallas-TR-7-pl" },
+        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-pl", audio_id: "audio-AvFallas-TR-7-pl" },
         // Parada 12 - Torre Barroca de Santa Catalina (Reto11Puzzle PZ-17) (Párrafos: 169, 419, 14-C, 420, 425, 141) (mapa 10)
         {padreid: "padre-P12", tipo: "parada", nombre: "Torre Barroca de Santa Catalina", parada_id: "AvFallas-P-12", numero_mapa: 10, texto_id: "txt-AvFallas-P12-pl", audio_id: "audio-AvFallas-P-12-pl", reto_id: "PZ-17" },
         // Tramo 8: Torre Barroca de Santa Catalina → Plaza del Ayuntamiento (Párrafos: 170, 15) (mapa 10→11)
@@ -7375,15 +7375,15 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228) (mapa 1)
         {padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "AvFallas-P-0", numero_mapa: 1, texto_id: "txt-AvFallas-P0-pt", audio_id: "audio-AvFallas-P-0-pt", reto_id: "R3-AvFallas-pt" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
-        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-pt", audio_id: "audio-AvFallas-TR-1-pt" },
+        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-pt", audio_id: "audio-AvFallas-TR-1-pt" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
-        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-pt", audio_id: "audio-AvFallas-P-1-pt", reto_id: "R4-AvFallas-pt" },
+        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-pt", audio_id: "audio-AvFallas-P-1-pt", reto_id: "R4-AvFallas-pt" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
-        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-pt", audio_id: "audio-AvFallas-TR-2-pt" },
+        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-pt", audio_id: "audio-AvFallas-TR-2-pt" },
         // Parada 2: Centro Puente Serranos (Párrafos: 231, 234, 235, 148, 480, 240, 638) (mapa 2)
         {padreid: "padre-P2", tipo: "parada", nombre: "Puente Serranos", parada_id: "AvFallas-P-2", numero_mapa: 2, texto_id: "txt-AvFallas-P2-pt", audio_id: "audio-AvFallas-P-2-pt" },
         // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
-        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-pt", audio_id: "audio-AvFallas-TR-3-pt" },
+        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-pt", audio_id: "audio-AvFallas-TR-3-pt" },
         // Parada 3: calle Muro Santa Ana (Reto 5) (Párrafos: 68) (mapa 3)
         {padreid: "padre-P3", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "AvFallas-P-3", numero_mapa: 3, texto_id: "txt-AvFallas-P3-pt", audio_id: "audio-AvFallas-P-3-pt", reto_id: "R5-AvFallas-pt" },
         // Tramo 4: Calle Muro de Santa Ana → Iglesia de San Lorenzo (Párrafos: 156, 682-B, 7, ) (mapa 3→4)
@@ -7405,11 +7405,11 @@ export const DATOS_PADRE = {
         // Parada 9 - Torre del Miguelete 2 (Reto 10) (Párrafos: 428) (mapa 7)
         {padreid: "padre-P9", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "AvFallas-P-9", numero_mapa: 7, texto_id: "txt-AvFallas-P9-pt", audio_id: "audio-AvFallas-P-9-pt", reto_id: "R10-AvFallas-pt" },
         // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
-        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-pt", audio_id: "audio-AvFallas-P-10-pt" },
+        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-pt", audio_id: "audio-AvFallas-P-10-pt" },
         // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
-        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-pt", audio_id: "audio-AvFallas-P-11-pt" },
+        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-pt", audio_id: "audio-AvFallas-P-11-pt" },
         // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
-        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-pt", audio_id: "audio-AvFallas-TR-7-pt" },
+        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-pt", audio_id: "audio-AvFallas-TR-7-pt" },
         // Parada 12 - Torre Barroca de Santa Catalina (Reto11Puzzle PZ-17) (Párrafos: 169, 419, 14-C, 420, 425, 141) (mapa 10)
         {padreid: "padre-P12", tipo: "parada", nombre: "Torre Barroca de Santa Catalina", parada_id: "AvFallas-P-12", numero_mapa: 10, texto_id: "txt-AvFallas-P12-pt", audio_id: "audio-AvFallas-P-12-pt", reto_id: "PZ-17" },
         // Tramo 8: Torre Barroca de Santa Catalina → Plaza del Ayuntamiento (Párrafos: 170, 15) (mapa 10→11)
@@ -7475,15 +7475,15 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228) (mapa 1)
         {padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "AvFallas-P-0", numero_mapa: 1, texto_id: "txt-AvFallas-P0-ru", audio_id: "audio-AvFallas-P-0-ru", reto_id: "R3-AvFallas-ru" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
-        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-ru", audio_id: "audio-AvFallas-TR-1-ru" },
+        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-ru", audio_id: "audio-AvFallas-TR-1-ru" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
-        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-ru", audio_id: "audio-AvFallas-P-1-ru", reto_id: "R4-AvFallas-ru" },
+        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-ru", audio_id: "audio-AvFallas-P-1-ru", reto_id: "R4-AvFallas-ru" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
-        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-ru", audio_id: "audio-AvFallas-TR-2-ru" },
+        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-ru", audio_id: "audio-AvFallas-TR-2-ru" },
         // Parada 2: Centro Puente Serranos (Párrafos: 231, 234, 235, 148, 480, 240, 638) (mapa 2)
         {padreid: "padre-P2", tipo: "parada", nombre: "Puente Serranos", parada_id: "AvFallas-P-2", numero_mapa: 2, texto_id: "txt-AvFallas-P2-ru", audio_id: "audio-AvFallas-P-2-ru" },
         // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
-        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-ru", audio_id: "audio-AvFallas-TR-3-ru" },
+        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-ru", audio_id: "audio-AvFallas-TR-3-ru" },
         // Parada 3: calle Muro Santa Ana (Reto 5) (Párrafos: 68) (mapa 3)
         {padreid: "padre-P3", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "AvFallas-P-3", numero_mapa: 3, texto_id: "txt-AvFallas-P3-ru", audio_id: "audio-AvFallas-P-3-ru", reto_id: "R5-AvFallas-ru" },
         // Tramo 4: Calle Muro de Santa Ana → Iglesia de San Lorenzo (Párrafos: 156, 682-B, 7, ) (mapa 3→4)
@@ -7505,11 +7505,11 @@ export const DATOS_PADRE = {
         // Parada 9 - Torre del Miguelete 2 (Reto 10) (Párrafos: 428) (mapa 7)
         {padreid: "padre-P9", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "AvFallas-P-9", numero_mapa: 7, texto_id: "txt-AvFallas-P9-ru", audio_id: "audio-AvFallas-P-9-ru", reto_id: "R10-AvFallas-ru" },
         // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
-        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-ru", audio_id: "audio-AvFallas-P-10-ru" },
+        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-ru", audio_id: "audio-AvFallas-P-10-ru" },
         // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
-        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-ru", audio_id: "audio-AvFallas-P-11-ru" },
+        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-ru", audio_id: "audio-AvFallas-P-11-ru" },
         // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
-        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-ru", audio_id: "audio-AvFallas-TR-7-ru" },
+        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-ru", audio_id: "audio-AvFallas-TR-7-ru" },
         // Parada 12 - Torre Barroca de Santa Catalina (Reto11Puzzle PZ-17) (Párrafos: 169, 419, 14-C, 420, 425, 141) (mapa 10)
         {padreid: "padre-P12", tipo: "parada", nombre: "Torre Barroca de Santa Catalina", parada_id: "AvFallas-P-12", numero_mapa: 10, texto_id: "txt-AvFallas-P12-ru", audio_id: "audio-AvFallas-P-12-ru", reto_id: "PZ-17" },
         // Tramo 8: Torre Barroca de Santa Catalina → Plaza del Ayuntamiento (Párrafos: 170, 15) (mapa 10→11)
@@ -7575,15 +7575,15 @@ export const DATOS_PADRE = {
         // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228) (mapa 1)
         {padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "AvFallas-P-0", numero_mapa: 1, texto_id: "txt-AvFallas-P0-uk", audio_id: "audio-AvFallas-P-0-uk", reto_id: "R3-AvFallas-uk" },
         // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
-        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-uk", audio_id: "audio-AvFallas-TR-1-uk" },
+        {padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "AvFallas-TR-1", numero_mapa: "1→-", texto_id: "txt-AvFallas-TR1-uk", audio_id: "audio-AvFallas-TR-1-uk" },
         // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
-        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-uk", audio_id: "audio-AvFallas-P-1-uk", reto_id: "R4-AvFallas-uk" },
+        {padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "AvFallas-P-1", numero_mapa: 2, texto_id: "txt-AvFallas-P1-uk", audio_id: "audio-AvFallas-P-1-uk", reto_id: "R4-AvFallas-uk" },
         // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
-        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-uk", audio_id: "audio-AvFallas-TR-2-uk" },
+        {padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Puente de Serranos", tramo_id: "AvFallas-TR-2", numero_mapa: "1→2", texto_id: "txt-AvFallas-TR2-uk", audio_id: "audio-AvFallas-TR-2-uk" },
         // Parada 2: Centro Puente Serranos (Párrafos: 231, 234, 235, 148, 480, 240, 638) (mapa 2)
         {padreid: "padre-P2", tipo: "parada", nombre: "Puente Serranos", parada_id: "AvFallas-P-2", numero_mapa: 2, texto_id: "txt-AvFallas-P2-uk", audio_id: "audio-AvFallas-P-2-uk" },
         // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
-        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crída → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-uk", audio_id: "audio-AvFallas-TR-3-uk" },
+        {padreid: "padre-TR3", tipo: "tramo", nombre: "Plaza de la Crida → Calle Muro de Santa Ana", tramo_id: "AvFallas-TR-3", numero_mapa: "1→3", texto_id: "txt-AvFallas-TR3-uk", audio_id: "audio-AvFallas-TR-3-uk" },
         // Parada 3: calle Muro Santa Ana (Reto 5) (Párrafos: 68) (mapa 3)
         {padreid: "padre-P3", tipo: "parada", nombre: "Calle Muro de Santa Ana", parada_id: "AvFallas-P-3", numero_mapa: 3, texto_id: "txt-AvFallas-P3-uk", audio_id: "audio-AvFallas-P-3-uk", reto_id: "R5-AvFallas-uk" },
         // Tramo 4: Calle Muro de Santa Ana → Iglesia de San Lorenzo (Párrafos: 156, 682-B, 7, ) (mapa 3→4)
@@ -7605,11 +7605,11 @@ export const DATOS_PADRE = {
         // Parada 9 - Torre del Miguelete 2 (Reto 10) (Párrafos: 428) (mapa 7)
         {padreid: "padre-P9", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "AvFallas-P-9", numero_mapa: 7, texto_id: "txt-AvFallas-P9-uk", audio_id: "audio-AvFallas-P-9-uk", reto_id: "R10-AvFallas-uk" },
         // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
-        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-uk", audio_id: "audio-AvFallas-P-10-uk" },
+        {padreid: "padre-P10", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-10", numero_mapa: 8, texto_id: "txt-AvFallas-P10-uk", audio_id: "audio-AvFallas-P-10-uk" },
         // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
-        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-uk", audio_id: "audio-AvFallas-P-11-uk" },
+        {padreid: "padre-P11", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "AvFallas-P-11", numero_mapa: 8, texto_id: "txt-AvFallas-P11-uk", audio_id: "audio-AvFallas-P-11-uk" },
         // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
-        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-uk", audio_id: "audio-AvFallas-TR-7-uk" },
+        {padreid: "padre-TR7", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina", tramo_id: "AvFallas-TR-7", numero_mapa: "8→9→10", texto_id: "txt-AvFallas-TR7-uk", audio_id: "audio-AvFallas-TR-7-uk" },
         // Parada 12 - Torre Barroca de Santa Catalina (Reto11Puzzle PZ-17) (Párrafos: 169, 419, 14-C, 420, 425, 141) (mapa 10)
         {padreid: "padre-P12", tipo: "parada", nombre: "Torre Barroca de Santa Catalina", parada_id: "AvFallas-P-12", numero_mapa: 10, texto_id: "txt-AvFallas-P12-uk", audio_id: "audio-AvFallas-P-12-uk", reto_id: "PZ-17" },
         // Tramo 8: Torre Barroca de Santa Catalina → Plaza del Ayuntamiento (Párrafos: 170, 15) (mapa 10→11)
@@ -7677,9 +7677,9 @@ export const DATOS_PADRE = {
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-es", audio_id: "audio-intro-es", reto_id: "R2-Av34km-es" },
 
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av34km-P-0", numero_mapa: 1, texto_id: "txt-Av34km-P0-es", audio_id: "audio-Av34km-P-0-es", reto_id: "R3-Av34km-es" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-es", audio_id: "audio-Av34km-TR-1-es" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-es", audio_id: "audio-Av34km-P-1-es", reto_id: "PZ-19" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-es", audio_id: "audio-Av34km-TR-2-es" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-es", audio_id: "audio-Av34km-TR-1-es" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-es", audio_id: "audio-Av34km-P-1-es", reto_id: "PZ-19" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-es", audio_id: "audio-Av34km-TR-2-es" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av34km-P-2", numero_mapa: "-", texto_id: "txt-Av34km-P2-es", audio_id: "audio-Av34km-P-2-es" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos → Puente de la Exposición", tramo_id: "Av34km-TR-3", numero_mapa: "-→3→4", texto_id: "txt-Av34km-TR3-es", audio_id: "audio-Av34km-TR-3-es" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Puente de la Exposición", parada_id: "Av34km-P-3", numero_mapa: 4, texto_id: "txt-Av34km-P3-es", audio_id: "audio-Av34km-P-3-es", reto_id: "R5-Av34km-es" },
@@ -7695,17 +7695,17 @@ export const DATOS_PADRE = {
         { padreid: "padre-P8", tipo: "parada", nombre: "Gulliver", parada_id: "Av34km-P-8", numero_mapa: 10, texto_id: "txt-Av34km-P8-es", audio_id: "audio-Av34km-P-8-es", reto_id: "R9-Av34km-es" },
         { padreid: "padre-TR9", tipo: "tramo", nombre: "Gulliver → Pistas de Patinaje", tramo_id: "Av34km-TR-9", numero_mapa: "10→11", texto_id: "txt-Av34km-TR9-es", audio_id: "audio-Av34km-TR-9-es" },
         { padreid: "padre-P9", tipo: "parada", nombre: "Pistas de Patinaje", parada_id: "Av34km-P-9", numero_mapa: 11, texto_id: "txt-Av34km-P9-es", audio_id: "audio-Av34km-P-9-es" },
-        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-es", audio_id: "audio-Av34km-TR-10-es" },
-        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-es", audio_id: "audio-Av34km-P-10-es" },
-        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-es", audio_id: "audio-Av34km-P-11-es" },
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-es", audio_id: "audio-Av34km-TR-11-es" },
-        { padreid: "padre-P12", tipo: "parada", nombre: "Puente l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-es", audio_id: "audio-Av34km-P-12-es", reto_id: "PZ-09" },
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-es", audio_id: "audio-Av34km-TR-12-es" },
+        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-es", audio_id: "audio-Av34km-TR-10-es" },
+        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-es", audio_id: "audio-Av34km-P-10-es" },
+        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-es", audio_id: "audio-Av34km-P-11-es" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-es", audio_id: "audio-Av34km-TR-11-es" },
+        { padreid: "padre-P12", tipo: "parada", nombre: "Puente de l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-es", audio_id: "audio-Av34km-P-12-es", reto_id: "PZ-09" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-es", audio_id: "audio-Av34km-TR-12-es" },
         { padreid: "padre-P13", tipo: "parada", nombre: "Ágora y Oceanogràfic", parada_id: "Av34km-P-13", numero_mapa: "16/17", texto_id: "txt-Av34km-P13-es", audio_id: "audio-Av34km-P-13-es" },
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Ágora y Oceanogràfic → Umbracle", tramo_id: "Av34km-TR-13", numero_mapa: "16/17→18", texto_id: "txt-Av34km-TR13-es", audio_id: "audio-Av34km-TR-13-es" },
         { padreid: "padre-P14", tipo: "parada", nombre: "Umbracle", parada_id: "Av34km-P-14", numero_mapa: 18, texto_id: "txt-Av34km-P14-es", audio_id: "audio-Av34km-P-14-es", reto_id: "R11-Av34km-es" },
-        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-es", audio_id: "audio-Av34km-TR-14-es" },
-        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisféric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-es", audio_id: "audio-Av34km-P-15-es", reto_id: "R12-Av34km-es" },
+        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-es", audio_id: "audio-Av34km-TR-14-es" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-es", audio_id: "audio-Av34km-P-15-es", reto_id: "R12-Av34km-es" },
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av34km-TR-15", numero_mapa: "19→6", texto_id: "txt-Av34km-TR15-es", audio_id: "audio-Av34km-TR-15-es" },
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente de la Mar", parada_id: "Av34km-P-16", numero_mapa: 6, texto_id: "txt-Av34km-P16-es", audio_id: "audio-Av34km-P-16-es", reto_id: "R13-Av34km-es" },
         { padreid: "padre-TR16", tipo: "tramo", nombre: "Puente de la Mar → Puerta de la Mar", tramo_id: "Av34km-TR-16", numero_mapa: "6→20→21", texto_id: "txt-Av34km-TR16-es", audio_id: "audio-Av34km-TR-16-es" },
@@ -7733,7 +7733,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-P29", tipo: "parada", nombre: "Palacio de Comunicaciones (Correos)", parada_id: "Av34km-P-29", numero_mapa: 29, texto_id: "txt-Av34km-P29-es", audio_id: "audio-Av34km-P-29-es", reto_id: "R24-Av34km-es" },
         { padreid: "padre-P30", tipo: "parada", nombre: "Edificio Suay - La Equitativa", parada_id: "Av34km-P-30", numero_mapa: "-", texto_id: "txt-Av34km-P30-es", audio_id: "audio-Av34km-P-30-es", reto_id: "R25-Av34km-es" },
         { padreid: "padre-TR26", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av34km-TR-26", numero_mapa: "29→30", texto_id: "txt-Av34km-TR26-es", audio_id: "audio-Av34km-TR-26-es" },
-        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-es", audio_id: "audio-Av34km-P-31-es", reto_id: "R26-Av34km-es" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de València", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-es", audio_id: "audio-Av34km-P-31-es", reto_id: "R26-Av34km-es" },
         { padreid: "padre-TR27", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av34km-TR-27", numero_mapa: "30→31", texto_id: "txt-Av34km-TR27-es", audio_id: "audio-Av34km-TR-27-es" },
         { padreid: "padre-P32", tipo: "parada", nombre: "Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", parada_id: "Av34km-P-32", numero_mapa: 31, texto_id: "txt-Av34km-P32-es", audio_id: "audio-Av34km-P-32-es" },
         { padreid: "padre-TR28", tipo: "tramo", nombre: "Palacio del Marqués → Mercado Central", tramo_id: "Av34km-TR-28", numero_mapa: "31→32", texto_id: "txt-Av34km-TR28-es", audio_id: "audio-Av34km-TR-28-es" },
@@ -7741,7 +7741,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Mercado Central → Iglesia de los Santos Juanes (San Juan del Mercado)", tramo_id: "Av34km-TR-29", numero_mapa: "32→33", texto_id: "txt-Av34km-TR29-es", audio_id: "audio-Av34km-TR-29-es" },
         { padreid: "padre-P34", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-34", numero_mapa: 33, texto_id: "txt-Av34km-P34-es", audio_id: "audio-Av34km-P-34-es", reto_id: "R28-Av34km-es" },
         { padreid: "padre-P35", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-35", numero_mapa: 33, texto_id: "txt-Av34km-P35-es", audio_id: "audio-Av34km-P-35-es", reto_id: "R29-Av34km-es" },
-        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-es", audio_id: "audio-Av34km-TR-30-es" },
+        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-es", audio_id: "audio-Av34km-TR-30-es" },
         { padreid: "padre-P36", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-36", numero_mapa: 34, texto_id: "txt-Av34km-P36-es", audio_id: "audio-Av34km-P-36-es", reto_id: "PZ-04" },
         { padreid: "padre-P37", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-37", numero_mapa: 34, texto_id: "txt-Av34km-P37-es", audio_id: "audio-Av34km-P-37-es", reto_id: "R31-Av34km-es" },
         { padreid: "padre-P38", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-38", numero_mapa: 34, texto_id: "txt-Av34km-P38-es", audio_id: "audio-Av34km-P-38-es", reto_id: "R32-Av34km-es" },
@@ -7768,21 +7768,21 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR38", tipo: "tramo", nombre: "Torre Barroca de la Iglesia de Santa Catalina → Torre del Miguelete", tramo_id: "Av34km-TR-38", numero_mapa: "38→39", texto_id: "txt-Av34km-TR38-es", audio_id: "audio-Av34km-TR-38-es" },
         { padreid: "padre-P52", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-52", numero_mapa: 39, texto_id: "txt-Av34km-P52-es", audio_id: "audio-Av34km-P-52-es", reto_id: "R41-Av34km-es" },
         { padreid: "padre-P53", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-53", numero_mapa: 39, texto_id: "txt-Av34km-P53-es", audio_id: "audio-Av34km-P-53-es", reto_id: "R42-Av34km-es" },
-        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-es", audio_id: "audio-Av34km-P-54-es", reto_id: "R43-Av34km-es" },
-        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-es", audio_id: "audio-Av34km-TR-39-es" },
-        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-es", audio_id: "audio-Av34km-P-55-es", reto_id: "R44-Av34km-es" },
-        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-es", audio_id: "audio-Av34km-TR-40-es" },
+        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-es", audio_id: "audio-Av34km-P-54-es", reto_id: "R43-Av34km-es" },
+        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-es", audio_id: "audio-Av34km-TR-39-es" },
+        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-es", audio_id: "audio-Av34km-P-55-es", reto_id: "R44-Av34km-es" },
+        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-es", audio_id: "audio-Av34km-TR-40-es" },
         { padreid: "padre-P56", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-56", numero_mapa: 42, texto_id: "txt-Av34km-P56-es", audio_id: "audio-Av34km-P-56-es", reto_id: "R45-Av34km-es" },
         { padreid: "padre-P57", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-57", numero_mapa: 42, texto_id: "txt-Av34km-P57-es", audio_id: "audio-Av34km-P-57-es", reto_id: "R46-Av34km-es" },
         { padreid: "padre-P58", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-58", numero_mapa: 42, texto_id: "txt-Av34km-P58-es", audio_id: "audio-Av34km-P-58-es", reto_id: "R47-Av34km-es" },
-        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-es", audio_id: "audio-Av34km-P-59-es" },
+        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de València)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-es", audio_id: "audio-Av34km-P-59-es" },
         { padreid: "padre-P60", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-60", numero_mapa: 42, texto_id: "txt-Av34km-P60-es", audio_id: "audio-Av34km-P-60-es" },
         { padreid: "padre-P61", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-61", numero_mapa: 42, texto_id: "txt-Av34km-P61-es", audio_id: "audio-Av34km-P-61-es", reto_id: "R48-Av34km-es" },
         { padreid: "padre-P62", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-62", numero_mapa: 42, texto_id: "txt-Av34km-P62-es", audio_id: "audio-Av34km-P-62-es", reto_id: "R49-Av34km-es" },
         { padreid: "padre-TR41", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto → Plaza Décimo Junio Bruto (Museo Arqueológico)", tramo_id: "Av34km-TR-41", numero_mapa: "42→42", texto_id: "txt-Av34km-TR41-es", audio_id: "audio-Av34km-TR-41-es" },
         { padreid: "padre-P63", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico)", parada_id: "Av34km-P-63", numero_mapa: 42, texto_id: "txt-Av34km-P63-es", audio_id: "audio-Av34km-P-63-es", reto_id: "R50-Av34km-es" },
         { padreid: "padre-P64", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico", parada_id: "Av34km-P-64", numero_mapa: 42, texto_id: "txt-Av34km-P64-es", audio_id: "audio-Av34km-P-64-es", reto_id: "PZ-02" },
-        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-es", audio_id: "audio-Av34km-P-65-es", reto_id: "R52-Av34km-es" },
+        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-es", audio_id: "audio-Av34km-P-65-es", reto_id: "R52-Av34km-es" },
         { padreid: "padre-TR42", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico) → Plaza de la Virgen", tramo_id: "Av34km-TR-42", numero_mapa: "42→43", texto_id: "txt-Av34km-TR42-es", audio_id: "audio-Av34km-TR-42-es" },
         { padreid: "padre-P66", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-66", numero_mapa: 43, texto_id: "txt-Av34km-P66-es", audio_id: "audio-Av34km-P-66-es" },
         { padreid: "padre-P67", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-67", numero_mapa: 43, texto_id: "txt-Av34km-P67-es", audio_id: "audio-Av34km-P-67-es", reto_id: "R53-Av34km-es" },
@@ -7874,8 +7874,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR79", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av34km-TR-79", numero_mapa: "76→77", texto_id: "txt-Av34km-TR79-es", audio_id: "audio-Av34km-TR-79-es" },
         { padreid: "padre-P117", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av34km-P-117", numero_mapa: 77, texto_id: "txt-Av34km-P117-es", audio_id: "audio-Av34km-P-117-es" },
         { padreid: "padre-TR80", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av34km-TR-80", numero_mapa: "77→v1", texto_id: "txt-Av34km-TR80-es", audio_id: "audio-Av34km-TR-80-es" },
-        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-es", audio_id: "audio-Av34km-P-118-es" },
-        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-es", audio_id: "audio-Av34km-TR-81-es" },
+        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-es", audio_id: "audio-Av34km-P-118-es" },
+        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-es", audio_id: "audio-Av34km-TR-81-es" },
         { padreid: "padre-TR82", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av34km-TR-82", numero_mapa: "v5→v8", texto_id: "txt-Av34km-TR82-es", audio_id: "audio-Av34km-TR-82-es" },
         { padreid: "padre-P119", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av34km-P-119", numero_mapa: "v8", texto_id: "txt-Av34km-P119-es", audio_id: "audio-Av34km-P-119-es", reto_id: "R85-Av34km-es" },
         { padreid: "padre-TR83", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av34km-TR-83", numero_mapa: "v8→v10", texto_id: "txt-Av34km-TR83-es", audio_id: "audio-Av34km-TR-83-es" },
@@ -7889,23 +7889,23 @@ export const DATOS_PADRE = {
         { padreid: "padre-P124", tipo: "parada", nombre: "Puente del Real", parada_id: "Av34km-P-124", numero_mapa: 78, texto_id: "txt-Av34km-P124-es", audio_id: "audio-Av34km-P-124-es" },
         { padreid: "padre-TR87", tipo: "tramo", nombre: "Puente del Real → Jardín de la Glorieta", tramo_id: "Av34km-TR-87", numero_mapa: "78→79", texto_id: "txt-Av34km-TR87-es", audio_id: "audio-Av34km-TR-87-es" },
         { padreid: "padre-P125", tipo: "parada", nombre: "Jardín de la Glorieta", parada_id: "Av34km-P-125", numero_mapa: 79, texto_id: "txt-Av34km-P125-es", audio_id: "audio-Av34km-P-125-es" },
-        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardin de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-es", audio_id: "audio-Av34km-TR-88-es" },
+        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardín de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-es", audio_id: "audio-Av34km-TR-88-es" },
         { padreid: "padre-P126", tipo: "parada", nombre: "Palacio de Justicia", parada_id: "Av34km-P-126", numero_mapa: 80, texto_id: "txt-Av34km-P126-es", audio_id: "audio-Av34km-P-126-es" },
         { padreid: "padre-TR89", tipo: "tramo", nombre: "Palacio de Justicia → Fundación Bancaja 1", tramo_id: "Av34km-TR-89", numero_mapa: "80→81", texto_id: "txt-Av34km-TR89-es", audio_id: "audio-Av34km-TR-89-es" },
         { padreid: "padre-P127", tipo: "parada", nombre: "Fundación Bancaja 1", parada_id: "Av34km-P-127", numero_mapa: 81, texto_id: "txt-Av34km-P127-es", audio_id: "audio-Av34km-P-127-es", reto_id: "R87-Av34km-es" },
         { padreid: "padre-TR90", tipo: "tramo", nombre: "Fundación Bancaja 1 → Fundación Bancaja 2", tramo_id: "Av34km-TR-90", numero_mapa: "81→81", texto_id: "txt-Av34km-TR90-es", audio_id: "audio-Av34km-TR-90-es" },
         { padreid: "padre-P128", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av34km-P-128", numero_mapa: 81, texto_id: "txt-Av34km-P128-es", audio_id: "audio-Av34km-P-128-es" },
-        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-es", audio_id: "audio-Av34km-TR-91-es" },
-        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-es", audio_id: "audio-Av34km-P-129-es", reto_id: "R88-Av34km-es" },
-        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-es", audio_id: "audio-Av34km-P-130-es" },
-        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-es", audio_id: "audio-Av34km-TR-92-es" },
+        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-es", audio_id: "audio-Av34km-TR-91-es" },
+        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-es", audio_id: "audio-Av34km-P-129-es", reto_id: "R88-Av34km-es" },
+        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-es", audio_id: "audio-Av34km-P-130-es" },
+        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-es", audio_id: "audio-Av34km-TR-92-es" },
         { padreid: "padre-P131", tipo: "parada", nombre: "Iglesia San Juan del Hospital", parada_id: "Av34km-P-131", numero_mapa: 83, texto_id: "txt-Av34km-P131-es", audio_id: "audio-Av34km-P-131-es" },
         { padreid: "padre-TR93", tipo: "tramo", nombre: "Iglesia San Juan del Hospital → Palacio Arzobispal", tramo_id: "Av34km-TR-93", numero_mapa: "83→84", texto_id: "txt-Av34km-TR93-es", audio_id: "audio-Av34km-TR-93-es" },
         { padreid: "padre-P132", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av34km-P-132", numero_mapa: 84, texto_id: "txt-Av34km-P132-es", audio_id: "audio-Av34km-P-132-es" },
         { padreid: "padre-TR94", tipo: "tramo", nombre: "Palacio Arzobispal → Museo de la Ciudad", tramo_id: "Av34km-TR-94", numero_mapa: "84→85", texto_id: "txt-Av34km-TR94-es", audio_id: "audio-Av34km-TR-94-es" },
         { padreid: "padre-P133", tipo: "parada", nombre: "Museo de la Ciudad", parada_id: "Av34km-P-133", numero_mapa: 85, texto_id: "txt-Av34km-P133-es", audio_id: "audio-Av34km-P-133-es" },
         { padreid: "padre-P134", tipo: "parada", nombre: "Cripta de San Vicente Mártir", parada_id: "Av34km-P-134", numero_mapa: 86, texto_id: "txt-Av34km-P134-es", audio_id: "audio-Av34km-P-134-es" },
-        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Amudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-es", audio_id: "audio-Av34km-TR-95-es" },
+        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Almudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-es", audio_id: "audio-Av34km-TR-95-es" },
         { padreid: "padre-P135", tipo: "parada", nombre: "Almudín", parada_id: "Av34km-P-135", numero_mapa: 87, texto_id: "txt-Av34km-P135-es", audio_id: "audio-Av34km-P-135-es" },
         { padreid: "padre-TR96", tipo: "tramo", nombre: "Almudín → Iglesia de San Lorenzo y Cortes Valencianas", tramo_id: "Av34km-TR-96", numero_mapa: "87→88/89", texto_id: "txt-Av34km-TR96-es", audio_id: "audio-Av34km-TR-96-es" },
         { padreid: "padre-P136", tipo: "parada", nombre: "Iglesia de San Lorenzo", parada_id: "Av34km-P-136", numero_mapa: 88, texto_id: "txt-Av34km-P136-es", audio_id: "audio-Av34km-P-136-es", reto_id: "R89-Av34km-es" },
@@ -7923,9 +7923,9 @@ export const DATOS_PADRE = {
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-en", audio_id: "audio-intro-en", reto_id: "R2-Av34km-en" },
 
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av34km-P-0", numero_mapa: 1, texto_id: "txt-Av34km-P0-en", audio_id: "audio-Av34km-P-0-en", reto_id: "R3-Av34km-en" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-en", audio_id: "audio-Av34km-TR-1-en" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-en", audio_id: "audio-Av34km-P-1-en", reto_id: "PZ-19" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-en", audio_id: "audio-Av34km-TR-2-en" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-en", audio_id: "audio-Av34km-TR-1-en" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-en", audio_id: "audio-Av34km-P-1-en", reto_id: "PZ-19" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-en", audio_id: "audio-Av34km-TR-2-en" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av34km-P-2", numero_mapa: "-", texto_id: "txt-Av34km-P2-en", audio_id: "audio-Av34km-P-2-en" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos → Puente de la Exposición", tramo_id: "Av34km-TR-3", numero_mapa: "-→3→4", texto_id: "txt-Av34km-TR3-en", audio_id: "audio-Av34km-TR-3-en" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Puente de la Exposición", parada_id: "Av34km-P-3", numero_mapa: 4, texto_id: "txt-Av34km-P3-en", audio_id: "audio-Av34km-P-3-en", reto_id: "R5-Av34km-en" },
@@ -7941,17 +7941,17 @@ export const DATOS_PADRE = {
         { padreid: "padre-P8", tipo: "parada", nombre: "Gulliver", parada_id: "Av34km-P-8", numero_mapa: 10, texto_id: "txt-Av34km-P8-en", audio_id: "audio-Av34km-P-8-en", reto_id: "R9-Av34km-en" },
         { padreid: "padre-TR9", tipo: "tramo", nombre: "Gulliver → Pistas de Patinaje", tramo_id: "Av34km-TR-9", numero_mapa: "10→11", texto_id: "txt-Av34km-TR9-en", audio_id: "audio-Av34km-TR-9-en" },
         { padreid: "padre-P9", tipo: "parada", nombre: "Pistas de Patinaje", parada_id: "Av34km-P-9", numero_mapa: 11, texto_id: "txt-Av34km-P9-en", audio_id: "audio-Av34km-P-9-en" },
-        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-en", audio_id: "audio-Av34km-TR-10-en" },
-        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-en", audio_id: "audio-Av34km-P-10-en" },
-        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-en", audio_id: "audio-Av34km-P-11-en" },
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-en", audio_id: "audio-Av34km-TR-11-en" },
-        { padreid: "padre-P12", tipo: "parada", nombre: "Puente l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-en", audio_id: "audio-Av34km-P-12-en", reto_id: "PZ-09" },
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-en", audio_id: "audio-Av34km-TR-12-en" },
+        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-en", audio_id: "audio-Av34km-TR-10-en" },
+        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-en", audio_id: "audio-Av34km-P-10-en" },
+        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-en", audio_id: "audio-Av34km-P-11-en" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-en", audio_id: "audio-Av34km-TR-11-en" },
+        { padreid: "padre-P12", tipo: "parada", nombre: "Puente de l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-en", audio_id: "audio-Av34km-P-12-en", reto_id: "PZ-09" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-en", audio_id: "audio-Av34km-TR-12-en" },
         { padreid: "padre-P13", tipo: "parada", nombre: "Ágora y Oceanogràfic", parada_id: "Av34km-P-13", numero_mapa: "16/17", texto_id: "txt-Av34km-P13-en", audio_id: "audio-Av34km-P-13-en" },
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Ágora y Oceanogràfic → Umbracle", tramo_id: "Av34km-TR-13", numero_mapa: "16/17→18", texto_id: "txt-Av34km-TR13-en", audio_id: "audio-Av34km-TR-13-en" },
         { padreid: "padre-P14", tipo: "parada", nombre: "Umbracle", parada_id: "Av34km-P-14", numero_mapa: 18, texto_id: "txt-Av34km-P14-en", audio_id: "audio-Av34km-P-14-en", reto_id: "R11-Av34km-en" },
-        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-en", audio_id: "audio-Av34km-TR-14-en" },
-        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisféric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-en", audio_id: "audio-Av34km-P-15-en", reto_id: "R12-Av34km-en" },
+        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-en", audio_id: "audio-Av34km-TR-14-en" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-en", audio_id: "audio-Av34km-P-15-en", reto_id: "R12-Av34km-en" },
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av34km-TR-15", numero_mapa: "19→6", texto_id: "txt-Av34km-TR15-en", audio_id: "audio-Av34km-TR-15-en" },
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente de la Mar", parada_id: "Av34km-P-16", numero_mapa: 6, texto_id: "txt-Av34km-P16-en", audio_id: "audio-Av34km-P-16-en", reto_id: "R13-Av34km-en" },
         { padreid: "padre-TR16", tipo: "tramo", nombre: "Puente de la Mar → Puerta de la Mar", tramo_id: "Av34km-TR-16", numero_mapa: "6→20→21", texto_id: "txt-Av34km-TR16-en", audio_id: "audio-Av34km-TR-16-en" },
@@ -7979,7 +7979,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-P29", tipo: "parada", nombre: "Palacio de Comunicaciones (Correos)", parada_id: "Av34km-P-29", numero_mapa: 29, texto_id: "txt-Av34km-P29-en", audio_id: "audio-Av34km-P-29-en", reto_id: "R24-Av34km-en" },
         { padreid: "padre-P30", tipo: "parada", nombre: "Edificio Suay - La Equitativa", parada_id: "Av34km-P-30", numero_mapa: "-", texto_id: "txt-Av34km-P30-en", audio_id: "audio-Av34km-P-30-en", reto_id: "R25-Av34km-en" },
         { padreid: "padre-TR26", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av34km-TR-26", numero_mapa: "29→30", texto_id: "txt-Av34km-TR26-en", audio_id: "audio-Av34km-TR-26-en" },
-        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-en", audio_id: "audio-Av34km-P-31-en", reto_id: "R26-Av34km-en" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de València", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-en", audio_id: "audio-Av34km-P-31-en", reto_id: "R26-Av34km-en" },
         { padreid: "padre-TR27", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av34km-TR-27", numero_mapa: "30→31", texto_id: "txt-Av34km-TR27-en", audio_id: "audio-Av34km-TR-27-en" },
         { padreid: "padre-P32", tipo: "parada", nombre: "Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", parada_id: "Av34km-P-32", numero_mapa: 31, texto_id: "txt-Av34km-P32-en", audio_id: "audio-Av34km-P-32-en" },
         { padreid: "padre-TR28", tipo: "tramo", nombre: "Palacio del Marqués → Mercado Central", tramo_id: "Av34km-TR-28", numero_mapa: "31→32", texto_id: "txt-Av34km-TR28-en", audio_id: "audio-Av34km-TR-28-en" },
@@ -7987,7 +7987,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Mercado Central → Iglesia de los Santos Juanes (San Juan del Mercado)", tramo_id: "Av34km-TR-29", numero_mapa: "32→33", texto_id: "txt-Av34km-TR29-en", audio_id: "audio-Av34km-TR-29-en" },
         { padreid: "padre-P34", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-34", numero_mapa: 33, texto_id: "txt-Av34km-P34-en", audio_id: "audio-Av34km-P-34-en", reto_id: "R28-Av34km-en" },
         { padreid: "padre-P35", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-35", numero_mapa: 33, texto_id: "txt-Av34km-P35-en", audio_id: "audio-Av34km-P-35-en", reto_id: "R29-Av34km-en" },
-        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-en", audio_id: "audio-Av34km-TR-30-en" },
+        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-en", audio_id: "audio-Av34km-TR-30-en" },
         { padreid: "padre-P36", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-36", numero_mapa: 34, texto_id: "txt-Av34km-P36-en", audio_id: "audio-Av34km-P-36-en", reto_id: "PZ-04" },
         { padreid: "padre-P37", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-37", numero_mapa: 34, texto_id: "txt-Av34km-P37-en", audio_id: "audio-Av34km-P-37-en", reto_id: "R31-Av34km-en" },
         { padreid: "padre-P38", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-38", numero_mapa: 34, texto_id: "txt-Av34km-P38-en", audio_id: "audio-Av34km-P-38-en", reto_id: "R32-Av34km-en" },
@@ -8014,21 +8014,21 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR38", tipo: "tramo", nombre: "Torre Barroca de la Iglesia de Santa Catalina → Torre del Miguelete", tramo_id: "Av34km-TR-38", numero_mapa: "38→39", texto_id: "txt-Av34km-TR38-en", audio_id: "audio-Av34km-TR-38-en" },
         { padreid: "padre-P52", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-52", numero_mapa: 39, texto_id: "txt-Av34km-P52-en", audio_id: "audio-Av34km-P-52-en", reto_id: "R41-Av34km-en" },
         { padreid: "padre-P53", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-53", numero_mapa: 39, texto_id: "txt-Av34km-P53-en", audio_id: "audio-Av34km-P-53-en", reto_id: "R42-Av34km-en" },
-        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-en", audio_id: "audio-Av34km-P-54-en", reto_id: "R43-Av34km-en" },
-        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-en", audio_id: "audio-Av34km-TR-39-en" },
-        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-en", audio_id: "audio-Av34km-P-55-en", reto_id: "R44-Av34km-en" },
-        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-en", audio_id: "audio-Av34km-TR-40-en" },
+        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-en", audio_id: "audio-Av34km-P-54-en", reto_id: "R43-Av34km-en" },
+        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-en", audio_id: "audio-Av34km-TR-39-en" },
+        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-en", audio_id: "audio-Av34km-P-55-en", reto_id: "R44-Av34km-en" },
+        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-en", audio_id: "audio-Av34km-TR-40-en" },
         { padreid: "padre-P56", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-56", numero_mapa: 42, texto_id: "txt-Av34km-P56-en", audio_id: "audio-Av34km-P-56-en", reto_id: "R45-Av34km-en" },
         { padreid: "padre-P57", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-57", numero_mapa: 42, texto_id: "txt-Av34km-P57-en", audio_id: "audio-Av34km-P-57-en", reto_id: "R46-Av34km-en" },
         { padreid: "padre-P58", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-58", numero_mapa: 42, texto_id: "txt-Av34km-P58-en", audio_id: "audio-Av34km-P-58-en", reto_id: "R47-Av34km-en" },
-        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-en", audio_id: "audio-Av34km-P-59-en" },
+        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de València)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-en", audio_id: "audio-Av34km-P-59-en" },
         { padreid: "padre-P60", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-60", numero_mapa: 42, texto_id: "txt-Av34km-P60-en", audio_id: "audio-Av34km-P-60-en" },
         { padreid: "padre-P61", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-61", numero_mapa: 42, texto_id: "txt-Av34km-P61-en", audio_id: "audio-Av34km-P-61-en", reto_id: "R48-Av34km-en" },
         { padreid: "padre-P62", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-62", numero_mapa: 42, texto_id: "txt-Av34km-P62-en", audio_id: "audio-Av34km-P-62-en", reto_id: "R49-Av34km-en" },
         { padreid: "padre-TR41", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto → Plaza Décimo Junio Bruto (Museo Arqueológico)", tramo_id: "Av34km-TR-41", numero_mapa: "42→42", texto_id: "txt-Av34km-TR41-en", audio_id: "audio-Av34km-TR-41-en" },
         { padreid: "padre-P63", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico)", parada_id: "Av34km-P-63", numero_mapa: 42, texto_id: "txt-Av34km-P63-en", audio_id: "audio-Av34km-P-63-en", reto_id: "R50-Av34km-en" },
         { padreid: "padre-P64", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico", parada_id: "Av34km-P-64", numero_mapa: 42, texto_id: "txt-Av34km-P64-en", audio_id: "audio-Av34km-P-64-en", reto_id: "PZ-02" },
-        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-en", audio_id: "audio-Av34km-P-65-en", reto_id: "R52-Av34km-en" },
+        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-en", audio_id: "audio-Av34km-P-65-en", reto_id: "R52-Av34km-en" },
         { padreid: "padre-TR42", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico) → Plaza de la Virgen", tramo_id: "Av34km-TR-42", numero_mapa: "42→43", texto_id: "txt-Av34km-TR42-en", audio_id: "audio-Av34km-TR-42-en" },
         { padreid: "padre-P66", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-66", numero_mapa: 43, texto_id: "txt-Av34km-P66-en", audio_id: "audio-Av34km-P-66-en" },
         { padreid: "padre-P67", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-67", numero_mapa: 43, texto_id: "txt-Av34km-P67-en", audio_id: "audio-Av34km-P-67-en", reto_id: "R53-Av34km-en" },
@@ -8120,8 +8120,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR79", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av34km-TR-79", numero_mapa: "76→77", texto_id: "txt-Av34km-TR79-en", audio_id: "audio-Av34km-TR-79-en" },
         { padreid: "padre-P117", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av34km-P-117", numero_mapa: 77, texto_id: "txt-Av34km-P117-en", audio_id: "audio-Av34km-P-117-en" },
         { padreid: "padre-TR80", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av34km-TR-80", numero_mapa: "77→v1", texto_id: "txt-Av34km-TR80-en", audio_id: "audio-Av34km-TR-80-en" },
-        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-en", audio_id: "audio-Av34km-P-118-en" },
-        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-en", audio_id: "audio-Av34km-TR-81-en" },
+        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-en", audio_id: "audio-Av34km-P-118-en" },
+        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-en", audio_id: "audio-Av34km-TR-81-en" },
         { padreid: "padre-TR82", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av34km-TR-82", numero_mapa: "v5→v8", texto_id: "txt-Av34km-TR82-en", audio_id: "audio-Av34km-TR-82-en" },
         { padreid: "padre-P119", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av34km-P-119", numero_mapa: "v8", texto_id: "txt-Av34km-P119-en", audio_id: "audio-Av34km-P-119-en", reto_id: "R85-Av34km-en" },
         { padreid: "padre-TR83", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av34km-TR-83", numero_mapa: "v8→v10", texto_id: "txt-Av34km-TR83-en", audio_id: "audio-Av34km-TR-83-en" },
@@ -8135,23 +8135,23 @@ export const DATOS_PADRE = {
         { padreid: "padre-P124", tipo: "parada", nombre: "Puente del Real", parada_id: "Av34km-P-124", numero_mapa: 78, texto_id: "txt-Av34km-P124-en", audio_id: "audio-Av34km-P-124-en" },
         { padreid: "padre-TR87", tipo: "tramo", nombre: "Puente del Real → Jardín de la Glorieta", tramo_id: "Av34km-TR-87", numero_mapa: "78→79", texto_id: "txt-Av34km-TR87-en", audio_id: "audio-Av34km-TR-87-en" },
         { padreid: "padre-P125", tipo: "parada", nombre: "Jardín de la Glorieta", parada_id: "Av34km-P-125", numero_mapa: 79, texto_id: "txt-Av34km-P125-en", audio_id: "audio-Av34km-P-125-en" },
-        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardin de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-en", audio_id: "audio-Av34km-TR-88-en" },
+        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardín de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-en", audio_id: "audio-Av34km-TR-88-en" },
         { padreid: "padre-P126", tipo: "parada", nombre: "Palacio de Justicia", parada_id: "Av34km-P-126", numero_mapa: 80, texto_id: "txt-Av34km-P126-en", audio_id: "audio-Av34km-P-126-en" },
         { padreid: "padre-TR89", tipo: "tramo", nombre: "Palacio de Justicia → Fundación Bancaja 1", tramo_id: "Av34km-TR-89", numero_mapa: "80→81", texto_id: "txt-Av34km-TR89-en", audio_id: "audio-Av34km-TR-89-en" },
         { padreid: "padre-P127", tipo: "parada", nombre: "Fundación Bancaja 1", parada_id: "Av34km-P-127", numero_mapa: 81, texto_id: "txt-Av34km-P127-en", audio_id: "audio-Av34km-P-127-en", reto_id: "R87-Av34km-en" },
         { padreid: "padre-TR90", tipo: "tramo", nombre: "Fundación Bancaja 1 → Fundación Bancaja 2", tramo_id: "Av34km-TR-90", numero_mapa: "81→81", texto_id: "txt-Av34km-TR90-en", audio_id: "audio-Av34km-TR-90-en" },
         { padreid: "padre-P128", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av34km-P-128", numero_mapa: 81, texto_id: "txt-Av34km-P128-en", audio_id: "audio-Av34km-P-128-en" },
-        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-en", audio_id: "audio-Av34km-TR-91-en" },
-        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-en", audio_id: "audio-Av34km-P-129-en", reto_id: "R88-Av34km-en" },
-        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-en", audio_id: "audio-Av34km-P-130-en" },
-        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-en", audio_id: "audio-Av34km-TR-92-en" },
+        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-en", audio_id: "audio-Av34km-TR-91-en" },
+        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-en", audio_id: "audio-Av34km-P-129-en", reto_id: "R88-Av34km-en" },
+        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-en", audio_id: "audio-Av34km-P-130-en" },
+        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-en", audio_id: "audio-Av34km-TR-92-en" },
         { padreid: "padre-P131", tipo: "parada", nombre: "Iglesia San Juan del Hospital", parada_id: "Av34km-P-131", numero_mapa: 83, texto_id: "txt-Av34km-P131-en", audio_id: "audio-Av34km-P-131-en" },
         { padreid: "padre-TR93", tipo: "tramo", nombre: "Iglesia San Juan del Hospital → Palacio Arzobispal", tramo_id: "Av34km-TR-93", numero_mapa: "83→84", texto_id: "txt-Av34km-TR93-en", audio_id: "audio-Av34km-TR-93-en" },
         { padreid: "padre-P132", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av34km-P-132", numero_mapa: 84, texto_id: "txt-Av34km-P132-en", audio_id: "audio-Av34km-P-132-en" },
         { padreid: "padre-TR94", tipo: "tramo", nombre: "Palacio Arzobispal → Museo de la Ciudad", tramo_id: "Av34km-TR-94", numero_mapa: "84→85", texto_id: "txt-Av34km-TR94-en", audio_id: "audio-Av34km-TR-94-en" },
         { padreid: "padre-P133", tipo: "parada", nombre: "Museo de la Ciudad", parada_id: "Av34km-P-133", numero_mapa: 85, texto_id: "txt-Av34km-P133-en", audio_id: "audio-Av34km-P-133-en" },
         { padreid: "padre-P134", tipo: "parada", nombre: "Cripta de San Vicente Mártir", parada_id: "Av34km-P-134", numero_mapa: 86, texto_id: "txt-Av34km-P134-en", audio_id: "audio-Av34km-P-134-en" },
-        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Amudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-en", audio_id: "audio-Av34km-TR-95-en" },
+        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Almudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-en", audio_id: "audio-Av34km-TR-95-en" },
         { padreid: "padre-P135", tipo: "parada", nombre: "Almudín", parada_id: "Av34km-P-135", numero_mapa: 87, texto_id: "txt-Av34km-P135-en", audio_id: "audio-Av34km-P-135-en" },
         { padreid: "padre-TR96", tipo: "tramo", nombre: "Almudín → Iglesia de San Lorenzo y Cortes Valencianas", tramo_id: "Av34km-TR-96", numero_mapa: "87→88/89", texto_id: "txt-Av34km-TR96-en", audio_id: "audio-Av34km-TR-96-en" },
         { padreid: "padre-P136", tipo: "parada", nombre: "Iglesia de San Lorenzo", parada_id: "Av34km-P-136", numero_mapa: 88, texto_id: "txt-Av34km-P136-en", audio_id: "audio-Av34km-P-136-en", reto_id: "R89-Av34km-en" },
@@ -8169,9 +8169,9 @@ export const DATOS_PADRE = {
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-fr", audio_id: "audio-intro-fr", reto_id: "R2-Av34km-fr" },
 
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av34km-P-0", numero_mapa: 1, texto_id: "txt-Av34km-P0-fr", audio_id: "audio-Av34km-P-0-fr", reto_id: "R3-Av34km-fr" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-fr", audio_id: "audio-Av34km-TR-1-fr" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-fr", audio_id: "audio-Av34km-P-1-fr", reto_id: "PZ-19" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-fr", audio_id: "audio-Av34km-TR-2-fr" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-fr", audio_id: "audio-Av34km-TR-1-fr" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-fr", audio_id: "audio-Av34km-P-1-fr", reto_id: "PZ-19" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-fr", audio_id: "audio-Av34km-TR-2-fr" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av34km-P-2", numero_mapa: "-", texto_id: "txt-Av34km-P2-fr", audio_id: "audio-Av34km-P-2-fr" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos → Puente de la Exposición", tramo_id: "Av34km-TR-3", numero_mapa: "-→3→4", texto_id: "txt-Av34km-TR3-fr", audio_id: "audio-Av34km-TR-3-fr" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Puente de la Exposición", parada_id: "Av34km-P-3", numero_mapa: 4, texto_id: "txt-Av34km-P3-fr", audio_id: "audio-Av34km-P-3-fr", reto_id: "R5-Av34km-fr" },
@@ -8187,17 +8187,17 @@ export const DATOS_PADRE = {
         { padreid: "padre-P8", tipo: "parada", nombre: "Gulliver", parada_id: "Av34km-P-8", numero_mapa: 10, texto_id: "txt-Av34km-P8-fr", audio_id: "audio-Av34km-P-8-fr", reto_id: "R9-Av34km-fr" },
         { padreid: "padre-TR9", tipo: "tramo", nombre: "Gulliver → Pistas de Patinaje", tramo_id: "Av34km-TR-9", numero_mapa: "10→11", texto_id: "txt-Av34km-TR9-fr", audio_id: "audio-Av34km-TR-9-fr" },
         { padreid: "padre-P9", tipo: "parada", nombre: "Pistas de Patinaje", parada_id: "Av34km-P-9", numero_mapa: 11, texto_id: "txt-Av34km-P9-fr", audio_id: "audio-Av34km-P-9-fr" },
-        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-fr", audio_id: "audio-Av34km-TR-10-fr" },
-        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-fr", audio_id: "audio-Av34km-P-10-fr" },
-        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-fr", audio_id: "audio-Av34km-P-11-fr" },
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-fr", audio_id: "audio-Av34km-TR-11-fr" },
-        { padreid: "padre-P12", tipo: "parada", nombre: "Puente l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-fr", audio_id: "audio-Av34km-P-12-fr", reto_id: "PZ-09" },
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-fr", audio_id: "audio-Av34km-TR-12-fr" },
+        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-fr", audio_id: "audio-Av34km-TR-10-fr" },
+        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-fr", audio_id: "audio-Av34km-P-10-fr" },
+        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-fr", audio_id: "audio-Av34km-P-11-fr" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-fr", audio_id: "audio-Av34km-TR-11-fr" },
+        { padreid: "padre-P12", tipo: "parada", nombre: "Puente de l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-fr", audio_id: "audio-Av34km-P-12-fr", reto_id: "PZ-09" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-fr", audio_id: "audio-Av34km-TR-12-fr" },
         { padreid: "padre-P13", tipo: "parada", nombre: "Ágora y Oceanogràfic", parada_id: "Av34km-P-13", numero_mapa: "16/17", texto_id: "txt-Av34km-P13-fr", audio_id: "audio-Av34km-P-13-fr" },
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Ágora y Oceanogràfic → Umbracle", tramo_id: "Av34km-TR-13", numero_mapa: "16/17→18", texto_id: "txt-Av34km-TR13-fr", audio_id: "audio-Av34km-TR-13-fr" },
         { padreid: "padre-P14", tipo: "parada", nombre: "Umbracle", parada_id: "Av34km-P-14", numero_mapa: 18, texto_id: "txt-Av34km-P14-fr", audio_id: "audio-Av34km-P-14-fr", reto_id: "R11-Av34km-fr" },
-        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-fr", audio_id: "audio-Av34km-TR-14-fr" },
-        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisféric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-fr", audio_id: "audio-Av34km-P-15-fr", reto_id: "R12-Av34km-fr" },
+        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-fr", audio_id: "audio-Av34km-TR-14-fr" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-fr", audio_id: "audio-Av34km-P-15-fr", reto_id: "R12-Av34km-fr" },
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av34km-TR-15", numero_mapa: "19→6", texto_id: "txt-Av34km-TR15-fr", audio_id: "audio-Av34km-TR-15-fr" },
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente de la Mar", parada_id: "Av34km-P-16", numero_mapa: 6, texto_id: "txt-Av34km-P16-fr", audio_id: "audio-Av34km-P-16-fr", reto_id: "R13-Av34km-fr" },
         { padreid: "padre-TR16", tipo: "tramo", nombre: "Puente de la Mar → Puerta de la Mar", tramo_id: "Av34km-TR-16", numero_mapa: "6→20→21", texto_id: "txt-Av34km-TR16-fr", audio_id: "audio-Av34km-TR-16-fr" },
@@ -8225,7 +8225,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-P29", tipo: "parada", nombre: "Palacio de Comunicaciones (Correos)", parada_id: "Av34km-P-29", numero_mapa: 29, texto_id: "txt-Av34km-P29-fr", audio_id: "audio-Av34km-P-29-fr", reto_id: "R24-Av34km-fr" },
         { padreid: "padre-P30", tipo: "parada", nombre: "Edificio Suay - La Equitativa", parada_id: "Av34km-P-30", numero_mapa: "-", texto_id: "txt-Av34km-P30-fr", audio_id: "audio-Av34km-P-30-fr", reto_id: "R25-Av34km-fr" },
         { padreid: "padre-TR26", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av34km-TR-26", numero_mapa: "29→30", texto_id: "txt-Av34km-TR26-fr", audio_id: "audio-Av34km-TR-26-fr" },
-        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-fr", audio_id: "audio-Av34km-P-31-fr", reto_id: "R26-Av34km-fr" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de València", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-fr", audio_id: "audio-Av34km-P-31-fr", reto_id: "R26-Av34km-fr" },
         { padreid: "padre-TR27", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av34km-TR-27", numero_mapa: "30→31", texto_id: "txt-Av34km-TR27-fr", audio_id: "audio-Av34km-TR-27-fr" },
         { padreid: "padre-P32", tipo: "parada", nombre: "Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", parada_id: "Av34km-P-32", numero_mapa: 31, texto_id: "txt-Av34km-P32-fr", audio_id: "audio-Av34km-P-32-fr" },
         { padreid: "padre-TR28", tipo: "tramo", nombre: "Palacio del Marqués → Mercado Central", tramo_id: "Av34km-TR-28", numero_mapa: "31→32", texto_id: "txt-Av34km-TR28-fr", audio_id: "audio-Av34km-TR-28-fr" },
@@ -8233,7 +8233,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Mercado Central → Iglesia de los Santos Juanes (San Juan del Mercado)", tramo_id: "Av34km-TR-29", numero_mapa: "32→33", texto_id: "txt-Av34km-TR29-fr", audio_id: "audio-Av34km-TR-29-fr" },
         { padreid: "padre-P34", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-34", numero_mapa: 33, texto_id: "txt-Av34km-P34-fr", audio_id: "audio-Av34km-P-34-fr", reto_id: "R28-Av34km-fr" },
         { padreid: "padre-P35", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-35", numero_mapa: 33, texto_id: "txt-Av34km-P35-fr", audio_id: "audio-Av34km-P-35-fr", reto_id: "R29-Av34km-fr" },
-        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-fr", audio_id: "audio-Av34km-TR-30-fr" },
+        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-fr", audio_id: "audio-Av34km-TR-30-fr" },
         { padreid: "padre-P36", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-36", numero_mapa: 34, texto_id: "txt-Av34km-P36-fr", audio_id: "audio-Av34km-P-36-fr", reto_id: "PZ-04" },
         { padreid: "padre-P37", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-37", numero_mapa: 34, texto_id: "txt-Av34km-P37-fr", audio_id: "audio-Av34km-P-37-fr", reto_id: "R31-Av34km-fr" },
         { padreid: "padre-P38", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-38", numero_mapa: 34, texto_id: "txt-Av34km-P38-fr", audio_id: "audio-Av34km-P-38-fr", reto_id: "R32-Av34km-fr" },
@@ -8260,21 +8260,21 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR38", tipo: "tramo", nombre: "Torre Barroca de la Iglesia de Santa Catalina → Torre del Miguelete", tramo_id: "Av34km-TR-38", numero_mapa: "38→39", texto_id: "txt-Av34km-TR38-fr", audio_id: "audio-Av34km-TR-38-fr" },
         { padreid: "padre-P52", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-52", numero_mapa: 39, texto_id: "txt-Av34km-P52-fr", audio_id: "audio-Av34km-P-52-fr", reto_id: "R41-Av34km-fr" },
         { padreid: "padre-P53", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-53", numero_mapa: 39, texto_id: "txt-Av34km-P53-fr", audio_id: "audio-Av34km-P-53-fr", reto_id: "R42-Av34km-fr" },
-        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-fr", audio_id: "audio-Av34km-P-54-fr", reto_id: "R43-Av34km-fr" },
-        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-fr", audio_id: "audio-Av34km-TR-39-fr" },
-        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-fr", audio_id: "audio-Av34km-P-55-fr", reto_id: "R44-Av34km-fr" },
-        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-fr", audio_id: "audio-Av34km-TR-40-fr" },
+        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-fr", audio_id: "audio-Av34km-P-54-fr", reto_id: "R43-Av34km-fr" },
+        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-fr", audio_id: "audio-Av34km-TR-39-fr" },
+        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-fr", audio_id: "audio-Av34km-P-55-fr", reto_id: "R44-Av34km-fr" },
+        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-fr", audio_id: "audio-Av34km-TR-40-fr" },
         { padreid: "padre-P56", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-56", numero_mapa: 42, texto_id: "txt-Av34km-P56-fr", audio_id: "audio-Av34km-P-56-fr", reto_id: "R45-Av34km-fr" },
         { padreid: "padre-P57", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-57", numero_mapa: 42, texto_id: "txt-Av34km-P57-fr", audio_id: "audio-Av34km-P-57-fr", reto_id: "R46-Av34km-fr" },
         { padreid: "padre-P58", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-58", numero_mapa: 42, texto_id: "txt-Av34km-P58-fr", audio_id: "audio-Av34km-P-58-fr", reto_id: "R47-Av34km-fr" },
-        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-fr", audio_id: "audio-Av34km-P-59-fr" },
+        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de València)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-fr", audio_id: "audio-Av34km-P-59-fr" },
         { padreid: "padre-P60", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-60", numero_mapa: 42, texto_id: "txt-Av34km-P60-fr", audio_id: "audio-Av34km-P-60-fr" },
         { padreid: "padre-P61", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-61", numero_mapa: 42, texto_id: "txt-Av34km-P61-fr", audio_id: "audio-Av34km-P-61-fr", reto_id: "R48-Av34km-fr" },
         { padreid: "padre-P62", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-62", numero_mapa: 42, texto_id: "txt-Av34km-P62-fr", audio_id: "audio-Av34km-P-62-fr", reto_id: "R49-Av34km-fr" },
         { padreid: "padre-TR41", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto → Plaza Décimo Junio Bruto (Museo Arqueológico)", tramo_id: "Av34km-TR-41", numero_mapa: "42→42", texto_id: "txt-Av34km-TR41-fr", audio_id: "audio-Av34km-TR-41-fr" },
         { padreid: "padre-P63", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico)", parada_id: "Av34km-P-63", numero_mapa: 42, texto_id: "txt-Av34km-P63-fr", audio_id: "audio-Av34km-P-63-fr", reto_id: "R50-Av34km-fr" },
         { padreid: "padre-P64", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico", parada_id: "Av34km-P-64", numero_mapa: 42, texto_id: "txt-Av34km-P64-fr", audio_id: "audio-Av34km-P-64-fr", reto_id: "PZ-02" },
-        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-fr", audio_id: "audio-Av34km-P-65-fr", reto_id: "R52-Av34km-fr" },
+        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-fr", audio_id: "audio-Av34km-P-65-fr", reto_id: "R52-Av34km-fr" },
         { padreid: "padre-TR42", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico) → Plaza de la Virgen", tramo_id: "Av34km-TR-42", numero_mapa: "42→43", texto_id: "txt-Av34km-TR42-fr", audio_id: "audio-Av34km-TR-42-fr" },
         { padreid: "padre-P66", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-66", numero_mapa: 43, texto_id: "txt-Av34km-P66-fr", audio_id: "audio-Av34km-P-66-fr" },
         { padreid: "padre-P67", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-67", numero_mapa: 43, texto_id: "txt-Av34km-P67-fr", audio_id: "audio-Av34km-P-67-fr", reto_id: "R53-Av34km-fr" },
@@ -8366,8 +8366,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR79", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av34km-TR-79", numero_mapa: "76→77", texto_id: "txt-Av34km-TR79-fr", audio_id: "audio-Av34km-TR-79-fr" },
         { padreid: "padre-P117", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av34km-P-117", numero_mapa: 77, texto_id: "txt-Av34km-P117-fr", audio_id: "audio-Av34km-P-117-fr" },
         { padreid: "padre-TR80", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av34km-TR-80", numero_mapa: "77→v1", texto_id: "txt-Av34km-TR80-fr", audio_id: "audio-Av34km-TR-80-fr" },
-        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-fr", audio_id: "audio-Av34km-P-118-fr" },
-        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-fr", audio_id: "audio-Av34km-TR-81-fr" },
+        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-fr", audio_id: "audio-Av34km-P-118-fr" },
+        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-fr", audio_id: "audio-Av34km-TR-81-fr" },
         { padreid: "padre-TR82", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av34km-TR-82", numero_mapa: "v5→v8", texto_id: "txt-Av34km-TR82-fr", audio_id: "audio-Av34km-TR-82-fr" },
         { padreid: "padre-P119", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av34km-P-119", numero_mapa: "v8", texto_id: "txt-Av34km-P119-fr", audio_id: "audio-Av34km-P-119-fr", reto_id: "R85-Av34km-fr" },
         { padreid: "padre-TR83", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av34km-TR-83", numero_mapa: "v8→v10", texto_id: "txt-Av34km-TR83-fr", audio_id: "audio-Av34km-TR-83-fr" },
@@ -8381,23 +8381,23 @@ export const DATOS_PADRE = {
         { padreid: "padre-P124", tipo: "parada", nombre: "Puente del Real", parada_id: "Av34km-P-124", numero_mapa: 78, texto_id: "txt-Av34km-P124-fr", audio_id: "audio-Av34km-P-124-fr" },
         { padreid: "padre-TR87", tipo: "tramo", nombre: "Puente del Real → Jardín de la Glorieta", tramo_id: "Av34km-TR-87", numero_mapa: "78→79", texto_id: "txt-Av34km-TR87-fr", audio_id: "audio-Av34km-TR-87-fr" },
         { padreid: "padre-P125", tipo: "parada", nombre: "Jardín de la Glorieta", parada_id: "Av34km-P-125", numero_mapa: 79, texto_id: "txt-Av34km-P125-fr", audio_id: "audio-Av34km-P-125-fr" },
-        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardin de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-fr", audio_id: "audio-Av34km-TR-88-fr" },
+        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardín de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-fr", audio_id: "audio-Av34km-TR-88-fr" },
         { padreid: "padre-P126", tipo: "parada", nombre: "Palacio de Justicia", parada_id: "Av34km-P-126", numero_mapa: 80, texto_id: "txt-Av34km-P126-fr", audio_id: "audio-Av34km-P-126-fr" },
         { padreid: "padre-TR89", tipo: "tramo", nombre: "Palacio de Justicia → Fundación Bancaja 1", tramo_id: "Av34km-TR-89", numero_mapa: "80→81", texto_id: "txt-Av34km-TR89-fr", audio_id: "audio-Av34km-TR-89-fr" },
         { padreid: "padre-P127", tipo: "parada", nombre: "Fundación Bancaja 1", parada_id: "Av34km-P-127", numero_mapa: 81, texto_id: "txt-Av34km-P127-fr", audio_id: "audio-Av34km-P-127-fr", reto_id: "R87-Av34km-fr" },
         { padreid: "padre-TR90", tipo: "tramo", nombre: "Fundación Bancaja 1 → Fundación Bancaja 2", tramo_id: "Av34km-TR-90", numero_mapa: "81→81", texto_id: "txt-Av34km-TR90-fr", audio_id: "audio-Av34km-TR-90-fr" },
         { padreid: "padre-P128", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av34km-P-128", numero_mapa: 81, texto_id: "txt-Av34km-P128-fr", audio_id: "audio-Av34km-P-128-fr" },
-        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-fr", audio_id: "audio-Av34km-TR-91-fr" },
-        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-fr", audio_id: "audio-Av34km-P-129-fr", reto_id: "R88-Av34km-fr" },
-        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-fr", audio_id: "audio-Av34km-P-130-fr" },
-        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-fr", audio_id: "audio-Av34km-TR-92-fr" },
+        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-fr", audio_id: "audio-Av34km-TR-91-fr" },
+        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-fr", audio_id: "audio-Av34km-P-129-fr", reto_id: "R88-Av34km-fr" },
+        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-fr", audio_id: "audio-Av34km-P-130-fr" },
+        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-fr", audio_id: "audio-Av34km-TR-92-fr" },
         { padreid: "padre-P131", tipo: "parada", nombre: "Iglesia San Juan del Hospital", parada_id: "Av34km-P-131", numero_mapa: 83, texto_id: "txt-Av34km-P131-fr", audio_id: "audio-Av34km-P-131-fr" },
         { padreid: "padre-TR93", tipo: "tramo", nombre: "Iglesia San Juan del Hospital → Palacio Arzobispal", tramo_id: "Av34km-TR-93", numero_mapa: "83→84", texto_id: "txt-Av34km-TR93-fr", audio_id: "audio-Av34km-TR-93-fr" },
         { padreid: "padre-P132", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av34km-P-132", numero_mapa: 84, texto_id: "txt-Av34km-P132-fr", audio_id: "audio-Av34km-P-132-fr" },
         { padreid: "padre-TR94", tipo: "tramo", nombre: "Palacio Arzobispal → Museo de la Ciudad", tramo_id: "Av34km-TR-94", numero_mapa: "84→85", texto_id: "txt-Av34km-TR94-fr", audio_id: "audio-Av34km-TR-94-fr" },
         { padreid: "padre-P133", tipo: "parada", nombre: "Museo de la Ciudad", parada_id: "Av34km-P-133", numero_mapa: 85, texto_id: "txt-Av34km-P133-fr", audio_id: "audio-Av34km-P-133-fr" },
         { padreid: "padre-P134", tipo: "parada", nombre: "Cripta de San Vicente Mártir", parada_id: "Av34km-P-134", numero_mapa: 86, texto_id: "txt-Av34km-P134-fr", audio_id: "audio-Av34km-P-134-fr" },
-        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Amudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-fr", audio_id: "audio-Av34km-TR-95-fr" },
+        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Almudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-fr", audio_id: "audio-Av34km-TR-95-fr" },
         { padreid: "padre-P135", tipo: "parada", nombre: "Almudín", parada_id: "Av34km-P-135", numero_mapa: 87, texto_id: "txt-Av34km-P135-fr", audio_id: "audio-Av34km-P-135-fr" },
         { padreid: "padre-TR96", tipo: "tramo", nombre: "Almudín → Iglesia de San Lorenzo y Cortes Valencianas", tramo_id: "Av34km-TR-96", numero_mapa: "87→88/89", texto_id: "txt-Av34km-TR96-fr", audio_id: "audio-Av34km-TR-96-fr" },
         { padreid: "padre-P136", tipo: "parada", nombre: "Iglesia de San Lorenzo", parada_id: "Av34km-P-136", numero_mapa: 88, texto_id: "txt-Av34km-P136-fr", audio_id: "audio-Av34km-P-136-fr", reto_id: "R89-Av34km-fr" },
@@ -8415,9 +8415,9 @@ export const DATOS_PADRE = {
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-it", audio_id: "audio-intro-it", reto_id: "R2-Av34km-it" },
 
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av34km-P-0", numero_mapa: 1, texto_id: "txt-Av34km-P0-it", audio_id: "audio-Av34km-P-0-it", reto_id: "R3-Av34km-it" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-it", audio_id: "audio-Av34km-TR-1-it" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-it", audio_id: "audio-Av34km-P-1-it", reto_id: "PZ-19" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-it", audio_id: "audio-Av34km-TR-2-it" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-it", audio_id: "audio-Av34km-TR-1-it" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-it", audio_id: "audio-Av34km-P-1-it", reto_id: "PZ-19" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-it", audio_id: "audio-Av34km-TR-2-it" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av34km-P-2", numero_mapa: "-", texto_id: "txt-Av34km-P2-it", audio_id: "audio-Av34km-P-2-it" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos → Puente de la Exposición", tramo_id: "Av34km-TR-3", numero_mapa: "-→3→4", texto_id: "txt-Av34km-TR3-it", audio_id: "audio-Av34km-TR-3-it" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Puente de la Exposición", parada_id: "Av34km-P-3", numero_mapa: 4, texto_id: "txt-Av34km-P3-it", audio_id: "audio-Av34km-P-3-it", reto_id: "R5-Av34km-it" },
@@ -8433,17 +8433,17 @@ export const DATOS_PADRE = {
         { padreid: "padre-P8", tipo: "parada", nombre: "Gulliver", parada_id: "Av34km-P-8", numero_mapa: 10, texto_id: "txt-Av34km-P8-it", audio_id: "audio-Av34km-P-8-it", reto_id: "R9-Av34km-it" },
         { padreid: "padre-TR9", tipo: "tramo", nombre: "Gulliver → Pistas de Patinaje", tramo_id: "Av34km-TR-9", numero_mapa: "10→11", texto_id: "txt-Av34km-TR9-it", audio_id: "audio-Av34km-TR-9-it" },
         { padreid: "padre-P9", tipo: "parada", nombre: "Pistas de Patinaje", parada_id: "Av34km-P-9", numero_mapa: 11, texto_id: "txt-Av34km-P9-it", audio_id: "audio-Av34km-P-9-it" },
-        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-it", audio_id: "audio-Av34km-TR-10-it" },
-        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-it", audio_id: "audio-Av34km-P-10-it" },
-        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-it", audio_id: "audio-Av34km-P-11-it" },
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-it", audio_id: "audio-Av34km-TR-11-it" },
-        { padreid: "padre-P12", tipo: "parada", nombre: "Puente l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-it", audio_id: "audio-Av34km-P-12-it", reto_id: "PZ-09" },
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-it", audio_id: "audio-Av34km-TR-12-it" },
+        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-it", audio_id: "audio-Av34km-TR-10-it" },
+        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-it", audio_id: "audio-Av34km-P-10-it" },
+        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-it", audio_id: "audio-Av34km-P-11-it" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-it", audio_id: "audio-Av34km-TR-11-it" },
+        { padreid: "padre-P12", tipo: "parada", nombre: "Puente de l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-it", audio_id: "audio-Av34km-P-12-it", reto_id: "PZ-09" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-it", audio_id: "audio-Av34km-TR-12-it" },
         { padreid: "padre-P13", tipo: "parada", nombre: "Ágora y Oceanogràfic", parada_id: "Av34km-P-13", numero_mapa: "16/17", texto_id: "txt-Av34km-P13-it", audio_id: "audio-Av34km-P-13-it" },
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Ágora y Oceanogràfic → Umbracle", tramo_id: "Av34km-TR-13", numero_mapa: "16/17→18", texto_id: "txt-Av34km-TR13-it", audio_id: "audio-Av34km-TR-13-it" },
         { padreid: "padre-P14", tipo: "parada", nombre: "Umbracle", parada_id: "Av34km-P-14", numero_mapa: 18, texto_id: "txt-Av34km-P14-it", audio_id: "audio-Av34km-P-14-it", reto_id: "R11-Av34km-it" },
-        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-it", audio_id: "audio-Av34km-TR-14-it" },
-        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisféric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-it", audio_id: "audio-Av34km-P-15-it", reto_id: "R12-Av34km-it" },
+        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-it", audio_id: "audio-Av34km-TR-14-it" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-it", audio_id: "audio-Av34km-P-15-it", reto_id: "R12-Av34km-it" },
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av34km-TR-15", numero_mapa: "19→6", texto_id: "txt-Av34km-TR15-it", audio_id: "audio-Av34km-TR-15-it" },
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente de la Mar", parada_id: "Av34km-P-16", numero_mapa: 6, texto_id: "txt-Av34km-P16-it", audio_id: "audio-Av34km-P-16-it", reto_id: "R13-Av34km-it" },
         { padreid: "padre-TR16", tipo: "tramo", nombre: "Puente de la Mar → Puerta de la Mar", tramo_id: "Av34km-TR-16", numero_mapa: "6→20→21", texto_id: "txt-Av34km-TR16-it", audio_id: "audio-Av34km-TR-16-it" },
@@ -8471,7 +8471,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-P29", tipo: "parada", nombre: "Palacio de Comunicaciones (Correos)", parada_id: "Av34km-P-29", numero_mapa: 29, texto_id: "txt-Av34km-P29-it", audio_id: "audio-Av34km-P-29-it", reto_id: "R24-Av34km-it" },
         { padreid: "padre-P30", tipo: "parada", nombre: "Edificio Suay - La Equitativa", parada_id: "Av34km-P-30", numero_mapa: "-", texto_id: "txt-Av34km-P30-it", audio_id: "audio-Av34km-P-30-it", reto_id: "R25-Av34km-it" },
         { padreid: "padre-TR26", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av34km-TR-26", numero_mapa: "29→30", texto_id: "txt-Av34km-TR26-it", audio_id: "audio-Av34km-TR-26-it" },
-        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-it", audio_id: "audio-Av34km-P-31-it", reto_id: "R26-Av34km-it" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de València", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-it", audio_id: "audio-Av34km-P-31-it", reto_id: "R26-Av34km-it" },
         { padreid: "padre-TR27", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av34km-TR-27", numero_mapa: "30→31", texto_id: "txt-Av34km-TR27-it", audio_id: "audio-Av34km-TR-27-it" },
         { padreid: "padre-P32", tipo: "parada", nombre: "Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", parada_id: "Av34km-P-32", numero_mapa: 31, texto_id: "txt-Av34km-P32-it", audio_id: "audio-Av34km-P-32-it" },
         { padreid: "padre-TR28", tipo: "tramo", nombre: "Palacio del Marqués → Mercado Central", tramo_id: "Av34km-TR-28", numero_mapa: "31→32", texto_id: "txt-Av34km-TR28-it", audio_id: "audio-Av34km-TR-28-it" },
@@ -8479,7 +8479,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Mercado Central → Iglesia de los Santos Juanes (San Juan del Mercado)", tramo_id: "Av34km-TR-29", numero_mapa: "32→33", texto_id: "txt-Av34km-TR29-it", audio_id: "audio-Av34km-TR-29-it" },
         { padreid: "padre-P34", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-34", numero_mapa: 33, texto_id: "txt-Av34km-P34-it", audio_id: "audio-Av34km-P-34-it", reto_id: "R28-Av34km-it" },
         { padreid: "padre-P35", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-35", numero_mapa: 33, texto_id: "txt-Av34km-P35-it", audio_id: "audio-Av34km-P-35-it", reto_id: "R29-Av34km-it" },
-        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-it", audio_id: "audio-Av34km-TR-30-it" },
+        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-it", audio_id: "audio-Av34km-TR-30-it" },
         { padreid: "padre-P36", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-36", numero_mapa: 34, texto_id: "txt-Av34km-P36-it", audio_id: "audio-Av34km-P-36-it", reto_id: "PZ-04" },
         { padreid: "padre-P37", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-37", numero_mapa: 34, texto_id: "txt-Av34km-P37-it", audio_id: "audio-Av34km-P-37-it", reto_id: "R31-Av34km-it" },
         { padreid: "padre-P38", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-38", numero_mapa: 34, texto_id: "txt-Av34km-P38-it", audio_id: "audio-Av34km-P-38-it", reto_id: "R32-Av34km-it" },
@@ -8506,21 +8506,21 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR38", tipo: "tramo", nombre: "Torre Barroca de la Iglesia de Santa Catalina → Torre del Miguelete", tramo_id: "Av34km-TR-38", numero_mapa: "38→39", texto_id: "txt-Av34km-TR38-it", audio_id: "audio-Av34km-TR-38-it" },
         { padreid: "padre-P52", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-52", numero_mapa: 39, texto_id: "txt-Av34km-P52-it", audio_id: "audio-Av34km-P-52-it", reto_id: "R41-Av34km-it" },
         { padreid: "padre-P53", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-53", numero_mapa: 39, texto_id: "txt-Av34km-P53-it", audio_id: "audio-Av34km-P-53-it", reto_id: "R42-Av34km-it" },
-        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-it", audio_id: "audio-Av34km-P-54-it", reto_id: "R43-Av34km-it" },
-        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-it", audio_id: "audio-Av34km-TR-39-it" },
-        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-it", audio_id: "audio-Av34km-P-55-it", reto_id: "R44-Av34km-it" },
-        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-it", audio_id: "audio-Av34km-TR-40-it" },
+        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-it", audio_id: "audio-Av34km-P-54-it", reto_id: "R43-Av34km-it" },
+        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-it", audio_id: "audio-Av34km-TR-39-it" },
+        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-it", audio_id: "audio-Av34km-P-55-it", reto_id: "R44-Av34km-it" },
+        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-it", audio_id: "audio-Av34km-TR-40-it" },
         { padreid: "padre-P56", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-56", numero_mapa: 42, texto_id: "txt-Av34km-P56-it", audio_id: "audio-Av34km-P-56-it", reto_id: "R45-Av34km-it" },
         { padreid: "padre-P57", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-57", numero_mapa: 42, texto_id: "txt-Av34km-P57-it", audio_id: "audio-Av34km-P-57-it", reto_id: "R46-Av34km-it" },
         { padreid: "padre-P58", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-58", numero_mapa: 42, texto_id: "txt-Av34km-P58-it", audio_id: "audio-Av34km-P-58-it", reto_id: "R47-Av34km-it" },
-        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-it", audio_id: "audio-Av34km-P-59-it" },
+        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de València)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-it", audio_id: "audio-Av34km-P-59-it" },
         { padreid: "padre-P60", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-60", numero_mapa: 42, texto_id: "txt-Av34km-P60-it", audio_id: "audio-Av34km-P-60-it" },
         { padreid: "padre-P61", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-61", numero_mapa: 42, texto_id: "txt-Av34km-P61-it", audio_id: "audio-Av34km-P-61-it", reto_id: "R48-Av34km-it" },
         { padreid: "padre-P62", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-62", numero_mapa: 42, texto_id: "txt-Av34km-P62-it", audio_id: "audio-Av34km-P-62-it", reto_id: "R49-Av34km-it" },
         { padreid: "padre-TR41", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto → Plaza Décimo Junio Bruto (Museo Arqueológico)", tramo_id: "Av34km-TR-41", numero_mapa: "42→42", texto_id: "txt-Av34km-TR41-it", audio_id: "audio-Av34km-TR-41-it" },
         { padreid: "padre-P63", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico)", parada_id: "Av34km-P-63", numero_mapa: 42, texto_id: "txt-Av34km-P63-it", audio_id: "audio-Av34km-P-63-it", reto_id: "R50-Av34km-it" },
         { padreid: "padre-P64", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico", parada_id: "Av34km-P-64", numero_mapa: 42, texto_id: "txt-Av34km-P64-it", audio_id: "audio-Av34km-P-64-it", reto_id: "PZ-02" },
-        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-it", audio_id: "audio-Av34km-P-65-it", reto_id: "R52-Av34km-it" },
+        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-it", audio_id: "audio-Av34km-P-65-it", reto_id: "R52-Av34km-it" },
         { padreid: "padre-TR42", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico) → Plaza de la Virgen", tramo_id: "Av34km-TR-42", numero_mapa: "42→43", texto_id: "txt-Av34km-TR42-it", audio_id: "audio-Av34km-TR-42-it" },
         { padreid: "padre-P66", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-66", numero_mapa: 43, texto_id: "txt-Av34km-P66-it", audio_id: "audio-Av34km-P-66-it" },
         { padreid: "padre-P67", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-67", numero_mapa: 43, texto_id: "txt-Av34km-P67-it", audio_id: "audio-Av34km-P-67-it", reto_id: "R53-Av34km-it" },
@@ -8612,8 +8612,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR79", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av34km-TR-79", numero_mapa: "76→77", texto_id: "txt-Av34km-TR79-it", audio_id: "audio-Av34km-TR-79-it" },
         { padreid: "padre-P117", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av34km-P-117", numero_mapa: 77, texto_id: "txt-Av34km-P117-it", audio_id: "audio-Av34km-P-117-it" },
         { padreid: "padre-TR80", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av34km-TR-80", numero_mapa: "77→v1", texto_id: "txt-Av34km-TR80-it", audio_id: "audio-Av34km-TR-80-it" },
-        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-it", audio_id: "audio-Av34km-P-118-it" },
-        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-it", audio_id: "audio-Av34km-TR-81-it" },
+        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-it", audio_id: "audio-Av34km-P-118-it" },
+        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-it", audio_id: "audio-Av34km-TR-81-it" },
         { padreid: "padre-TR82", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av34km-TR-82", numero_mapa: "v5→v8", texto_id: "txt-Av34km-TR82-it", audio_id: "audio-Av34km-TR-82-it" },
         { padreid: "padre-P119", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av34km-P-119", numero_mapa: "v8", texto_id: "txt-Av34km-P119-it", audio_id: "audio-Av34km-P-119-it", reto_id: "R85-Av34km-it" },
         { padreid: "padre-TR83", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av34km-TR-83", numero_mapa: "v8→v10", texto_id: "txt-Av34km-TR83-it", audio_id: "audio-Av34km-TR-83-it" },
@@ -8627,23 +8627,23 @@ export const DATOS_PADRE = {
         { padreid: "padre-P124", tipo: "parada", nombre: "Puente del Real", parada_id: "Av34km-P-124", numero_mapa: 78, texto_id: "txt-Av34km-P124-it", audio_id: "audio-Av34km-P-124-it" },
         { padreid: "padre-TR87", tipo: "tramo", nombre: "Puente del Real → Jardín de la Glorieta", tramo_id: "Av34km-TR-87", numero_mapa: "78→79", texto_id: "txt-Av34km-TR87-it", audio_id: "audio-Av34km-TR-87-it" },
         { padreid: "padre-P125", tipo: "parada", nombre: "Jardín de la Glorieta", parada_id: "Av34km-P-125", numero_mapa: 79, texto_id: "txt-Av34km-P125-it", audio_id: "audio-Av34km-P-125-it" },
-        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardin de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-it", audio_id: "audio-Av34km-TR-88-it" },
+        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardín de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-it", audio_id: "audio-Av34km-TR-88-it" },
         { padreid: "padre-P126", tipo: "parada", nombre: "Palacio de Justicia", parada_id: "Av34km-P-126", numero_mapa: 80, texto_id: "txt-Av34km-P126-it", audio_id: "audio-Av34km-P-126-it" },
         { padreid: "padre-TR89", tipo: "tramo", nombre: "Palacio de Justicia → Fundación Bancaja 1", tramo_id: "Av34km-TR-89", numero_mapa: "80→81", texto_id: "txt-Av34km-TR89-it", audio_id: "audio-Av34km-TR-89-it" },
         { padreid: "padre-P127", tipo: "parada", nombre: "Fundación Bancaja 1", parada_id: "Av34km-P-127", numero_mapa: 81, texto_id: "txt-Av34km-P127-it", audio_id: "audio-Av34km-P-127-it", reto_id: "R87-Av34km-it" },
         { padreid: "padre-TR90", tipo: "tramo", nombre: "Fundación Bancaja 1 → Fundación Bancaja 2", tramo_id: "Av34km-TR-90", numero_mapa: "81→81", texto_id: "txt-Av34km-TR90-it", audio_id: "audio-Av34km-TR-90-it" },
         { padreid: "padre-P128", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av34km-P-128", numero_mapa: 81, texto_id: "txt-Av34km-P128-it", audio_id: "audio-Av34km-P-128-it" },
-        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-it", audio_id: "audio-Av34km-TR-91-it" },
-        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-it", audio_id: "audio-Av34km-P-129-it", reto_id: "R88-Av34km-it" },
-        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-it", audio_id: "audio-Av34km-P-130-it" },
-        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-it", audio_id: "audio-Av34km-TR-92-it" },
+        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-it", audio_id: "audio-Av34km-TR-91-it" },
+        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-it", audio_id: "audio-Av34km-P-129-it", reto_id: "R88-Av34km-it" },
+        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-it", audio_id: "audio-Av34km-P-130-it" },
+        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-it", audio_id: "audio-Av34km-TR-92-it" },
         { padreid: "padre-P131", tipo: "parada", nombre: "Iglesia San Juan del Hospital", parada_id: "Av34km-P-131", numero_mapa: 83, texto_id: "txt-Av34km-P131-it", audio_id: "audio-Av34km-P-131-it" },
         { padreid: "padre-TR93", tipo: "tramo", nombre: "Iglesia San Juan del Hospital → Palacio Arzobispal", tramo_id: "Av34km-TR-93", numero_mapa: "83→84", texto_id: "txt-Av34km-TR93-it", audio_id: "audio-Av34km-TR-93-it" },
         { padreid: "padre-P132", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av34km-P-132", numero_mapa: 84, texto_id: "txt-Av34km-P132-it", audio_id: "audio-Av34km-P-132-it" },
         { padreid: "padre-TR94", tipo: "tramo", nombre: "Palacio Arzobispal → Museo de la Ciudad", tramo_id: "Av34km-TR-94", numero_mapa: "84→85", texto_id: "txt-Av34km-TR94-it", audio_id: "audio-Av34km-TR-94-it" },
         { padreid: "padre-P133", tipo: "parada", nombre: "Museo de la Ciudad", parada_id: "Av34km-P-133", numero_mapa: 85, texto_id: "txt-Av34km-P133-it", audio_id: "audio-Av34km-P-133-it" },
         { padreid: "padre-P134", tipo: "parada", nombre: "Cripta de San Vicente Mártir", parada_id: "Av34km-P-134", numero_mapa: 86, texto_id: "txt-Av34km-P134-it", audio_id: "audio-Av34km-P-134-it" },
-        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Amudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-it", audio_id: "audio-Av34km-TR-95-it" },
+        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Almudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-it", audio_id: "audio-Av34km-TR-95-it" },
         { padreid: "padre-P135", tipo: "parada", nombre: "Almudín", parada_id: "Av34km-P-135", numero_mapa: 87, texto_id: "txt-Av34km-P135-it", audio_id: "audio-Av34km-P-135-it" },
         { padreid: "padre-TR96", tipo: "tramo", nombre: "Almudín → Iglesia de San Lorenzo y Cortes Valencianas", tramo_id: "Av34km-TR-96", numero_mapa: "87→88/89", texto_id: "txt-Av34km-TR96-it", audio_id: "audio-Av34km-TR-96-it" },
         { padreid: "padre-P136", tipo: "parada", nombre: "Iglesia de San Lorenzo", parada_id: "Av34km-P-136", numero_mapa: 88, texto_id: "txt-Av34km-P136-it", audio_id: "audio-Av34km-P-136-it", reto_id: "R89-Av34km-it" },
@@ -8661,9 +8661,9 @@ export const DATOS_PADRE = {
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-nl", audio_id: "audio-intro-nl", reto_id: "R2-Av34km-nl" },
 
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av34km-P-0", numero_mapa: 1, texto_id: "txt-Av34km-P0-nl", audio_id: "audio-Av34km-P-0-nl", reto_id: "R3-Av34km-nl" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-nl", audio_id: "audio-Av34km-TR-1-nl" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-nl", audio_id: "audio-Av34km-P-1-nl", reto_id: "PZ-19" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-nl", audio_id: "audio-Av34km-TR-2-nl" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-nl", audio_id: "audio-Av34km-TR-1-nl" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-nl", audio_id: "audio-Av34km-P-1-nl", reto_id: "PZ-19" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-nl", audio_id: "audio-Av34km-TR-2-nl" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av34km-P-2", numero_mapa: "-", texto_id: "txt-Av34km-P2-nl", audio_id: "audio-Av34km-P-2-nl" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos → Puente de la Exposición", tramo_id: "Av34km-TR-3", numero_mapa: "-→3→4", texto_id: "txt-Av34km-TR3-nl", audio_id: "audio-Av34km-TR-3-nl" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Puente de la Exposición", parada_id: "Av34km-P-3", numero_mapa: 4, texto_id: "txt-Av34km-P3-nl", audio_id: "audio-Av34km-P-3-nl", reto_id: "R5-Av34km-nl" },
@@ -8679,17 +8679,17 @@ export const DATOS_PADRE = {
         { padreid: "padre-P8", tipo: "parada", nombre: "Gulliver", parada_id: "Av34km-P-8", numero_mapa: 10, texto_id: "txt-Av34km-P8-nl", audio_id: "audio-Av34km-P-8-nl", reto_id: "R9-Av34km-nl" },
         { padreid: "padre-TR9", tipo: "tramo", nombre: "Gulliver → Pistas de Patinaje", tramo_id: "Av34km-TR-9", numero_mapa: "10→11", texto_id: "txt-Av34km-TR9-nl", audio_id: "audio-Av34km-TR-9-nl" },
         { padreid: "padre-P9", tipo: "parada", nombre: "Pistas de Patinaje", parada_id: "Av34km-P-9", numero_mapa: 11, texto_id: "txt-Av34km-P9-nl", audio_id: "audio-Av34km-P-9-nl" },
-        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-nl", audio_id: "audio-Av34km-TR-10-nl" },
-        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-nl", audio_id: "audio-Av34km-P-10-nl" },
-        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-nl", audio_id: "audio-Av34km-P-11-nl" },
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-nl", audio_id: "audio-Av34km-TR-11-nl" },
-        { padreid: "padre-P12", tipo: "parada", nombre: "Puente l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-nl", audio_id: "audio-Av34km-P-12-nl", reto_id: "PZ-09" },
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-nl", audio_id: "audio-Av34km-TR-12-nl" },
+        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-nl", audio_id: "audio-Av34km-TR-10-nl" },
+        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-nl", audio_id: "audio-Av34km-P-10-nl" },
+        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-nl", audio_id: "audio-Av34km-P-11-nl" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-nl", audio_id: "audio-Av34km-TR-11-nl" },
+        { padreid: "padre-P12", tipo: "parada", nombre: "Puente de l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-nl", audio_id: "audio-Av34km-P-12-nl", reto_id: "PZ-09" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-nl", audio_id: "audio-Av34km-TR-12-nl" },
         { padreid: "padre-P13", tipo: "parada", nombre: "Ágora y Oceanogràfic", parada_id: "Av34km-P-13", numero_mapa: "16/17", texto_id: "txt-Av34km-P13-nl", audio_id: "audio-Av34km-P-13-nl" },
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Ágora y Oceanogràfic → Umbracle", tramo_id: "Av34km-TR-13", numero_mapa: "16/17→18", texto_id: "txt-Av34km-TR13-nl", audio_id: "audio-Av34km-TR-13-nl" },
         { padreid: "padre-P14", tipo: "parada", nombre: "Umbracle", parada_id: "Av34km-P-14", numero_mapa: 18, texto_id: "txt-Av34km-P14-nl", audio_id: "audio-Av34km-P-14-nl", reto_id: "R11-Av34km-nl" },
-        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-nl", audio_id: "audio-Av34km-TR-14-nl" },
-        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisféric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-nl", audio_id: "audio-Av34km-P-15-nl", reto_id: "R12-Av34km-nl" },
+        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-nl", audio_id: "audio-Av34km-TR-14-nl" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-nl", audio_id: "audio-Av34km-P-15-nl", reto_id: "R12-Av34km-nl" },
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av34km-TR-15", numero_mapa: "19→6", texto_id: "txt-Av34km-TR15-nl", audio_id: "audio-Av34km-TR-15-nl" },
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente de la Mar", parada_id: "Av34km-P-16", numero_mapa: 6, texto_id: "txt-Av34km-P16-nl", audio_id: "audio-Av34km-P-16-nl", reto_id: "R13-Av34km-nl" },
         { padreid: "padre-TR16", tipo: "tramo", nombre: "Puente de la Mar → Puerta de la Mar", tramo_id: "Av34km-TR-16", numero_mapa: "6→20→21", texto_id: "txt-Av34km-TR16-nl", audio_id: "audio-Av34km-TR-16-nl" },
@@ -8717,7 +8717,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-P29", tipo: "parada", nombre: "Palacio de Comunicaciones (Correos)", parada_id: "Av34km-P-29", numero_mapa: 29, texto_id: "txt-Av34km-P29-nl", audio_id: "audio-Av34km-P-29-nl", reto_id: "R24-Av34km-nl" },
         { padreid: "padre-P30", tipo: "parada", nombre: "Edificio Suay - La Equitativa", parada_id: "Av34km-P-30", numero_mapa: "-", texto_id: "txt-Av34km-P30-nl", audio_id: "audio-Av34km-P-30-nl", reto_id: "R25-Av34km-nl" },
         { padreid: "padre-TR26", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av34km-TR-26", numero_mapa: "29→30", texto_id: "txt-Av34km-TR26-nl", audio_id: "audio-Av34km-TR-26-nl" },
-        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-nl", audio_id: "audio-Av34km-P-31-nl", reto_id: "R26-Av34km-nl" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de València", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-nl", audio_id: "audio-Av34km-P-31-nl", reto_id: "R26-Av34km-nl" },
         { padreid: "padre-TR27", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av34km-TR-27", numero_mapa: "30→31", texto_id: "txt-Av34km-TR27-nl", audio_id: "audio-Av34km-TR-27-nl" },
         { padreid: "padre-P32", tipo: "parada", nombre: "Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", parada_id: "Av34km-P-32", numero_mapa: 31, texto_id: "txt-Av34km-P32-nl", audio_id: "audio-Av34km-P-32-nl" },
         { padreid: "padre-TR28", tipo: "tramo", nombre: "Palacio del Marqués → Mercado Central", tramo_id: "Av34km-TR-28", numero_mapa: "31→32", texto_id: "txt-Av34km-TR28-nl", audio_id: "audio-Av34km-TR-28-nl" },
@@ -8725,7 +8725,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Mercado Central → Iglesia de los Santos Juanes (San Juan del Mercado)", tramo_id: "Av34km-TR-29", numero_mapa: "32→33", texto_id: "txt-Av34km-TR29-nl", audio_id: "audio-Av34km-TR-29-nl" },
         { padreid: "padre-P34", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-34", numero_mapa: 33, texto_id: "txt-Av34km-P34-nl", audio_id: "audio-Av34km-P-34-nl", reto_id: "R28-Av34km-nl" },
         { padreid: "padre-P35", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-35", numero_mapa: 33, texto_id: "txt-Av34km-P35-nl", audio_id: "audio-Av34km-P-35-nl", reto_id: "R29-Av34km-nl" },
-        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-nl", audio_id: "audio-Av34km-TR-30-nl" },
+        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-nl", audio_id: "audio-Av34km-TR-30-nl" },
         { padreid: "padre-P36", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-36", numero_mapa: 34, texto_id: "txt-Av34km-P36-nl", audio_id: "audio-Av34km-P-36-nl", reto_id: "PZ-04" },
         { padreid: "padre-P37", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-37", numero_mapa: 34, texto_id: "txt-Av34km-P37-nl", audio_id: "audio-Av34km-P-37-nl", reto_id: "R31-Av34km-nl" },
         { padreid: "padre-P38", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-38", numero_mapa: 34, texto_id: "txt-Av34km-P38-nl", audio_id: "audio-Av34km-P-38-nl", reto_id: "R32-Av34km-nl" },
@@ -8752,21 +8752,21 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR38", tipo: "tramo", nombre: "Torre Barroca de la Iglesia de Santa Catalina → Torre del Miguelete", tramo_id: "Av34km-TR-38", numero_mapa: "38→39", texto_id: "txt-Av34km-TR38-nl", audio_id: "audio-Av34km-TR-38-nl" },
         { padreid: "padre-P52", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-52", numero_mapa: 39, texto_id: "txt-Av34km-P52-nl", audio_id: "audio-Av34km-P-52-nl", reto_id: "R41-Av34km-nl" },
         { padreid: "padre-P53", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-53", numero_mapa: 39, texto_id: "txt-Av34km-P53-nl", audio_id: "audio-Av34km-P-53-nl", reto_id: "R42-Av34km-nl" },
-        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-nl", audio_id: "audio-Av34km-P-54-nl", reto_id: "R43-Av34km-nl" },
-        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-nl", audio_id: "audio-Av34km-TR-39-nl" },
-        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-nl", audio_id: "audio-Av34km-P-55-nl", reto_id: "R44-Av34km-nl" },
-        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-nl", audio_id: "audio-Av34km-TR-40-nl" },
+        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-nl", audio_id: "audio-Av34km-P-54-nl", reto_id: "R43-Av34km-nl" },
+        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-nl", audio_id: "audio-Av34km-TR-39-nl" },
+        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-nl", audio_id: "audio-Av34km-P-55-nl", reto_id: "R44-Av34km-nl" },
+        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-nl", audio_id: "audio-Av34km-TR-40-nl" },
         { padreid: "padre-P56", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-56", numero_mapa: 42, texto_id: "txt-Av34km-P56-nl", audio_id: "audio-Av34km-P-56-nl", reto_id: "R45-Av34km-nl" },
         { padreid: "padre-P57", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-57", numero_mapa: 42, texto_id: "txt-Av34km-P57-nl", audio_id: "audio-Av34km-P-57-nl", reto_id: "R46-Av34km-nl" },
         { padreid: "padre-P58", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-58", numero_mapa: 42, texto_id: "txt-Av34km-P58-nl", audio_id: "audio-Av34km-P-58-nl", reto_id: "R47-Av34km-nl" },
-        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-nl", audio_id: "audio-Av34km-P-59-nl" },
+        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de València)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-nl", audio_id: "audio-Av34km-P-59-nl" },
         { padreid: "padre-P60", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-60", numero_mapa: 42, texto_id: "txt-Av34km-P60-nl", audio_id: "audio-Av34km-P-60-nl" },
         { padreid: "padre-P61", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-61", numero_mapa: 42, texto_id: "txt-Av34km-P61-nl", audio_id: "audio-Av34km-P-61-nl", reto_id: "R48-Av34km-nl" },
         { padreid: "padre-P62", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-62", numero_mapa: 42, texto_id: "txt-Av34km-P62-nl", audio_id: "audio-Av34km-P-62-nl", reto_id: "R49-Av34km-nl" },
         { padreid: "padre-TR41", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto → Plaza Décimo Junio Bruto (Museo Arqueológico)", tramo_id: "Av34km-TR-41", numero_mapa: "42→42", texto_id: "txt-Av34km-TR41-nl", audio_id: "audio-Av34km-TR-41-nl" },
         { padreid: "padre-P63", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico)", parada_id: "Av34km-P-63", numero_mapa: 42, texto_id: "txt-Av34km-P63-nl", audio_id: "audio-Av34km-P-63-nl", reto_id: "R50-Av34km-nl" },
         { padreid: "padre-P64", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico", parada_id: "Av34km-P-64", numero_mapa: 42, texto_id: "txt-Av34km-P64-nl", audio_id: "audio-Av34km-P-64-nl", reto_id: "PZ-02" },
-        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-nl", audio_id: "audio-Av34km-P-65-nl", reto_id: "R52-Av34km-nl" },
+        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-nl", audio_id: "audio-Av34km-P-65-nl", reto_id: "R52-Av34km-nl" },
         { padreid: "padre-TR42", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico) → Plaza de la Virgen", tramo_id: "Av34km-TR-42", numero_mapa: "42→43", texto_id: "txt-Av34km-TR42-nl", audio_id: "audio-Av34km-TR-42-nl" },
         { padreid: "padre-P66", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-66", numero_mapa: 43, texto_id: "txt-Av34km-P66-nl", audio_id: "audio-Av34km-P-66-nl" },
         { padreid: "padre-P67", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-67", numero_mapa: 43, texto_id: "txt-Av34km-P67-nl", audio_id: "audio-Av34km-P-67-nl", reto_id: "R53-Av34km-nl" },
@@ -8858,8 +8858,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR79", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av34km-TR-79", numero_mapa: "76→77", texto_id: "txt-Av34km-TR79-nl", audio_id: "audio-Av34km-TR-79-nl" },
         { padreid: "padre-P117", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av34km-P-117", numero_mapa: 77, texto_id: "txt-Av34km-P117-nl", audio_id: "audio-Av34km-P-117-nl" },
         { padreid: "padre-TR80", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av34km-TR-80", numero_mapa: "77→v1", texto_id: "txt-Av34km-TR80-nl", audio_id: "audio-Av34km-TR-80-nl" },
-        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-nl", audio_id: "audio-Av34km-P-118-nl" },
-        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-nl", audio_id: "audio-Av34km-TR-81-nl" },
+        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-nl", audio_id: "audio-Av34km-P-118-nl" },
+        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-nl", audio_id: "audio-Av34km-TR-81-nl" },
         { padreid: "padre-TR82", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av34km-TR-82", numero_mapa: "v5→v8", texto_id: "txt-Av34km-TR82-nl", audio_id: "audio-Av34km-TR-82-nl" },
         { padreid: "padre-P119", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av34km-P-119", numero_mapa: "v8", texto_id: "txt-Av34km-P119-nl", audio_id: "audio-Av34km-P-119-nl", reto_id: "R85-Av34km-nl" },
         { padreid: "padre-TR83", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av34km-TR-83", numero_mapa: "v8→v10", texto_id: "txt-Av34km-TR83-nl", audio_id: "audio-Av34km-TR-83-nl" },
@@ -8873,23 +8873,23 @@ export const DATOS_PADRE = {
         { padreid: "padre-P124", tipo: "parada", nombre: "Puente del Real", parada_id: "Av34km-P-124", numero_mapa: 78, texto_id: "txt-Av34km-P124-nl", audio_id: "audio-Av34km-P-124-nl" },
         { padreid: "padre-TR87", tipo: "tramo", nombre: "Puente del Real → Jardín de la Glorieta", tramo_id: "Av34km-TR-87", numero_mapa: "78→79", texto_id: "txt-Av34km-TR87-nl", audio_id: "audio-Av34km-TR-87-nl" },
         { padreid: "padre-P125", tipo: "parada", nombre: "Jardín de la Glorieta", parada_id: "Av34km-P-125", numero_mapa: 79, texto_id: "txt-Av34km-P125-nl", audio_id: "audio-Av34km-P-125-nl" },
-        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardin de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-nl", audio_id: "audio-Av34km-TR-88-nl" },
+        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardín de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-nl", audio_id: "audio-Av34km-TR-88-nl" },
         { padreid: "padre-P126", tipo: "parada", nombre: "Palacio de Justicia", parada_id: "Av34km-P-126", numero_mapa: 80, texto_id: "txt-Av34km-P126-nl", audio_id: "audio-Av34km-P-126-nl" },
         { padreid: "padre-TR89", tipo: "tramo", nombre: "Palacio de Justicia → Fundación Bancaja 1", tramo_id: "Av34km-TR-89", numero_mapa: "80→81", texto_id: "txt-Av34km-TR89-nl", audio_id: "audio-Av34km-TR-89-nl" },
         { padreid: "padre-P127", tipo: "parada", nombre: "Fundación Bancaja 1", parada_id: "Av34km-P-127", numero_mapa: 81, texto_id: "txt-Av34km-P127-nl", audio_id: "audio-Av34km-P-127-nl", reto_id: "R87-Av34km-nl" },
         { padreid: "padre-TR90", tipo: "tramo", nombre: "Fundación Bancaja 1 → Fundación Bancaja 2", tramo_id: "Av34km-TR-90", numero_mapa: "81→81", texto_id: "txt-Av34km-TR90-nl", audio_id: "audio-Av34km-TR-90-nl" },
         { padreid: "padre-P128", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av34km-P-128", numero_mapa: 81, texto_id: "txt-Av34km-P128-nl", audio_id: "audio-Av34km-P-128-nl" },
-        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-nl", audio_id: "audio-Av34km-TR-91-nl" },
-        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-nl", audio_id: "audio-Av34km-P-129-nl", reto_id: "R88-Av34km-nl" },
-        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-nl", audio_id: "audio-Av34km-P-130-nl" },
-        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-nl", audio_id: "audio-Av34km-TR-92-nl" },
+        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-nl", audio_id: "audio-Av34km-TR-91-nl" },
+        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-nl", audio_id: "audio-Av34km-P-129-nl", reto_id: "R88-Av34km-nl" },
+        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-nl", audio_id: "audio-Av34km-P-130-nl" },
+        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-nl", audio_id: "audio-Av34km-TR-92-nl" },
         { padreid: "padre-P131", tipo: "parada", nombre: "Iglesia San Juan del Hospital", parada_id: "Av34km-P-131", numero_mapa: 83, texto_id: "txt-Av34km-P131-nl", audio_id: "audio-Av34km-P-131-nl" },
         { padreid: "padre-TR93", tipo: "tramo", nombre: "Iglesia San Juan del Hospital → Palacio Arzobispal", tramo_id: "Av34km-TR-93", numero_mapa: "83→84", texto_id: "txt-Av34km-TR93-nl", audio_id: "audio-Av34km-TR-93-nl" },
         { padreid: "padre-P132", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av34km-P-132", numero_mapa: 84, texto_id: "txt-Av34km-P132-nl", audio_id: "audio-Av34km-P-132-nl" },
         { padreid: "padre-TR94", tipo: "tramo", nombre: "Palacio Arzobispal → Museo de la Ciudad", tramo_id: "Av34km-TR-94", numero_mapa: "84→85", texto_id: "txt-Av34km-TR94-nl", audio_id: "audio-Av34km-TR-94-nl" },
         { padreid: "padre-P133", tipo: "parada", nombre: "Museo de la Ciudad", parada_id: "Av34km-P-133", numero_mapa: 85, texto_id: "txt-Av34km-P133-nl", audio_id: "audio-Av34km-P-133-nl" },
         { padreid: "padre-P134", tipo: "parada", nombre: "Cripta de San Vicente Mártir", parada_id: "Av34km-P-134", numero_mapa: 86, texto_id: "txt-Av34km-P134-nl", audio_id: "audio-Av34km-P-134-nl" },
-        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Amudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-nl", audio_id: "audio-Av34km-TR-95-nl" },
+        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Almudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-nl", audio_id: "audio-Av34km-TR-95-nl" },
         { padreid: "padre-P135", tipo: "parada", nombre: "Almudín", parada_id: "Av34km-P-135", numero_mapa: 87, texto_id: "txt-Av34km-P135-nl", audio_id: "audio-Av34km-P-135-nl" },
         { padreid: "padre-TR96", tipo: "tramo", nombre: "Almudín → Iglesia de San Lorenzo y Cortes Valencianas", tramo_id: "Av34km-TR-96", numero_mapa: "87→88/89", texto_id: "txt-Av34km-TR96-nl", audio_id: "audio-Av34km-TR-96-nl" },
         { padreid: "padre-P136", tipo: "parada", nombre: "Iglesia de San Lorenzo", parada_id: "Av34km-P-136", numero_mapa: 88, texto_id: "txt-Av34km-P136-nl", audio_id: "audio-Av34km-P-136-nl", reto_id: "R89-Av34km-nl" },
@@ -8907,9 +8907,9 @@ export const DATOS_PADRE = {
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-ja", audio_id: "audio-intro-ja", reto_id: "R2-Av34km-ja" },
 
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av34km-P-0", numero_mapa: 1, texto_id: "txt-Av34km-P0-ja", audio_id: "audio-Av34km-P-0-ja", reto_id: "R3-Av34km-ja" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-ja", audio_id: "audio-Av34km-TR-1-ja" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-ja", audio_id: "audio-Av34km-P-1-ja", reto_id: "PZ-19" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-ja", audio_id: "audio-Av34km-TR-2-ja" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-ja", audio_id: "audio-Av34km-TR-1-ja" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-ja", audio_id: "audio-Av34km-P-1-ja", reto_id: "PZ-19" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-ja", audio_id: "audio-Av34km-TR-2-ja" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av34km-P-2", numero_mapa: "-", texto_id: "txt-Av34km-P2-ja", audio_id: "audio-Av34km-P-2-ja" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos → Puente de la Exposición", tramo_id: "Av34km-TR-3", numero_mapa: "-→3→4", texto_id: "txt-Av34km-TR3-ja", audio_id: "audio-Av34km-TR-3-ja" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Puente de la Exposición", parada_id: "Av34km-P-3", numero_mapa: 4, texto_id: "txt-Av34km-P3-ja", audio_id: "audio-Av34km-P-3-ja", reto_id: "R5-Av34km-ja" },
@@ -8925,17 +8925,17 @@ export const DATOS_PADRE = {
         { padreid: "padre-P8", tipo: "parada", nombre: "Gulliver", parada_id: "Av34km-P-8", numero_mapa: 10, texto_id: "txt-Av34km-P8-ja", audio_id: "audio-Av34km-P-8-ja", reto_id: "R9-Av34km-ja" },
         { padreid: "padre-TR9", tipo: "tramo", nombre: "Gulliver → Pistas de Patinaje", tramo_id: "Av34km-TR-9", numero_mapa: "10→11", texto_id: "txt-Av34km-TR9-ja", audio_id: "audio-Av34km-TR-9-ja" },
         { padreid: "padre-P9", tipo: "parada", nombre: "Pistas de Patinaje", parada_id: "Av34km-P-9", numero_mapa: 11, texto_id: "txt-Av34km-P9-ja", audio_id: "audio-Av34km-P-9-ja" },
-        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-ja", audio_id: "audio-Av34km-TR-10-ja" },
-        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-ja", audio_id: "audio-Av34km-P-10-ja" },
-        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-ja", audio_id: "audio-Av34km-P-11-ja" },
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-ja", audio_id: "audio-Av34km-TR-11-ja" },
-        { padreid: "padre-P12", tipo: "parada", nombre: "Puente l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-ja", audio_id: "audio-Av34km-P-12-ja", reto_id: "PZ-09" },
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-ja", audio_id: "audio-Av34km-TR-12-ja" },
+        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-ja", audio_id: "audio-Av34km-TR-10-ja" },
+        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-ja", audio_id: "audio-Av34km-P-10-ja" },
+        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-ja", audio_id: "audio-Av34km-P-11-ja" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-ja", audio_id: "audio-Av34km-TR-11-ja" },
+        { padreid: "padre-P12", tipo: "parada", nombre: "Puente de l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-ja", audio_id: "audio-Av34km-P-12-ja", reto_id: "PZ-09" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-ja", audio_id: "audio-Av34km-TR-12-ja" },
         { padreid: "padre-P13", tipo: "parada", nombre: "Ágora y Oceanogràfic", parada_id: "Av34km-P-13", numero_mapa: "16/17", texto_id: "txt-Av34km-P13-ja", audio_id: "audio-Av34km-P-13-ja" },
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Ágora y Oceanogràfic → Umbracle", tramo_id: "Av34km-TR-13", numero_mapa: "16/17→18", texto_id: "txt-Av34km-TR13-ja", audio_id: "audio-Av34km-TR-13-ja" },
         { padreid: "padre-P14", tipo: "parada", nombre: "Umbracle", parada_id: "Av34km-P-14", numero_mapa: 18, texto_id: "txt-Av34km-P14-ja", audio_id: "audio-Av34km-P-14-ja", reto_id: "R11-Av34km-ja" },
-        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-ja", audio_id: "audio-Av34km-TR-14-ja" },
-        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisféric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-ja", audio_id: "audio-Av34km-P-15-ja", reto_id: "R12-Av34km-ja" },
+        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-ja", audio_id: "audio-Av34km-TR-14-ja" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-ja", audio_id: "audio-Av34km-P-15-ja", reto_id: "R12-Av34km-ja" },
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av34km-TR-15", numero_mapa: "19→6", texto_id: "txt-Av34km-TR15-ja", audio_id: "audio-Av34km-TR-15-ja" },
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente de la Mar", parada_id: "Av34km-P-16", numero_mapa: 6, texto_id: "txt-Av34km-P16-ja", audio_id: "audio-Av34km-P-16-ja", reto_id: "R13-Av34km-ja" },
         { padreid: "padre-TR16", tipo: "tramo", nombre: "Puente de la Mar → Puerta de la Mar", tramo_id: "Av34km-TR-16", numero_mapa: "6→20→21", texto_id: "txt-Av34km-TR16-ja", audio_id: "audio-Av34km-TR-16-ja" },
@@ -8963,7 +8963,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-P29", tipo: "parada", nombre: "Palacio de Comunicaciones (Correos)", parada_id: "Av34km-P-29", numero_mapa: 29, texto_id: "txt-Av34km-P29-ja", audio_id: "audio-Av34km-P-29-ja", reto_id: "R24-Av34km-ja" },
         { padreid: "padre-P30", tipo: "parada", nombre: "Edificio Suay - La Equitativa", parada_id: "Av34km-P-30", numero_mapa: "-", texto_id: "txt-Av34km-P30-ja", audio_id: "audio-Av34km-P-30-ja", reto_id: "R25-Av34km-ja" },
         { padreid: "padre-TR26", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av34km-TR-26", numero_mapa: "29→30", texto_id: "txt-Av34km-TR26-ja", audio_id: "audio-Av34km-TR-26-ja" },
-        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-ja", audio_id: "audio-Av34km-P-31-ja", reto_id: "R26-Av34km-ja" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de València", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-ja", audio_id: "audio-Av34km-P-31-ja", reto_id: "R26-Av34km-ja" },
         { padreid: "padre-TR27", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av34km-TR-27", numero_mapa: "30→31", texto_id: "txt-Av34km-TR27-ja", audio_id: "audio-Av34km-TR-27-ja" },
         { padreid: "padre-P32", tipo: "parada", nombre: "Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", parada_id: "Av34km-P-32", numero_mapa: 31, texto_id: "txt-Av34km-P32-ja", audio_id: "audio-Av34km-P-32-ja" },
         { padreid: "padre-TR28", tipo: "tramo", nombre: "Palacio del Marqués → Mercado Central", tramo_id: "Av34km-TR-28", numero_mapa: "31→32", texto_id: "txt-Av34km-TR28-ja", audio_id: "audio-Av34km-TR-28-ja" },
@@ -8971,7 +8971,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Mercado Central → Iglesia de los Santos Juanes (San Juan del Mercado)", tramo_id: "Av34km-TR-29", numero_mapa: "32→33", texto_id: "txt-Av34km-TR29-ja", audio_id: "audio-Av34km-TR-29-ja" },
         { padreid: "padre-P34", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-34", numero_mapa: 33, texto_id: "txt-Av34km-P34-ja", audio_id: "audio-Av34km-P-34-ja", reto_id: "R28-Av34km-ja" },
         { padreid: "padre-P35", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-35", numero_mapa: 33, texto_id: "txt-Av34km-P35-ja", audio_id: "audio-Av34km-P-35-ja", reto_id: "R29-Av34km-ja" },
-        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-ja", audio_id: "audio-Av34km-TR-30-ja" },
+        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-ja", audio_id: "audio-Av34km-TR-30-ja" },
         { padreid: "padre-P36", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-36", numero_mapa: 34, texto_id: "txt-Av34km-P36-ja", audio_id: "audio-Av34km-P-36-ja", reto_id: "PZ-04" },
         { padreid: "padre-P37", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-37", numero_mapa: 34, texto_id: "txt-Av34km-P37-ja", audio_id: "audio-Av34km-P-37-ja", reto_id: "R31-Av34km-ja" },
         { padreid: "padre-P38", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-38", numero_mapa: 34, texto_id: "txt-Av34km-P38-ja", audio_id: "audio-Av34km-P-38-ja", reto_id: "R32-Av34km-ja" },
@@ -8998,21 +8998,21 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR38", tipo: "tramo", nombre: "Torre Barroca de la Iglesia de Santa Catalina → Torre del Miguelete", tramo_id: "Av34km-TR-38", numero_mapa: "38→39", texto_id: "txt-Av34km-TR38-ja", audio_id: "audio-Av34km-TR-38-ja" },
         { padreid: "padre-P52", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-52", numero_mapa: 39, texto_id: "txt-Av34km-P52-ja", audio_id: "audio-Av34km-P-52-ja", reto_id: "R41-Av34km-ja" },
         { padreid: "padre-P53", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-53", numero_mapa: 39, texto_id: "txt-Av34km-P53-ja", audio_id: "audio-Av34km-P-53-ja", reto_id: "R42-Av34km-ja" },
-        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-ja", audio_id: "audio-Av34km-P-54-ja", reto_id: "R43-Av34km-ja" },
-        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-ja", audio_id: "audio-Av34km-TR-39-ja" },
-        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-ja", audio_id: "audio-Av34km-P-55-ja", reto_id: "R44-Av34km-ja" },
-        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-ja", audio_id: "audio-Av34km-TR-40-ja" },
+        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-ja", audio_id: "audio-Av34km-P-54-ja", reto_id: "R43-Av34km-ja" },
+        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-ja", audio_id: "audio-Av34km-TR-39-ja" },
+        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-ja", audio_id: "audio-Av34km-P-55-ja", reto_id: "R44-Av34km-ja" },
+        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-ja", audio_id: "audio-Av34km-TR-40-ja" },
         { padreid: "padre-P56", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-56", numero_mapa: 42, texto_id: "txt-Av34km-P56-ja", audio_id: "audio-Av34km-P-56-ja", reto_id: "R45-Av34km-ja" },
         { padreid: "padre-P57", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-57", numero_mapa: 42, texto_id: "txt-Av34km-P57-ja", audio_id: "audio-Av34km-P-57-ja", reto_id: "R46-Av34km-ja" },
         { padreid: "padre-P58", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-58", numero_mapa: 42, texto_id: "txt-Av34km-P58-ja", audio_id: "audio-Av34km-P-58-ja", reto_id: "R47-Av34km-ja" },
-        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-ja", audio_id: "audio-Av34km-P-59-ja" },
+        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de València)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-ja", audio_id: "audio-Av34km-P-59-ja" },
         { padreid: "padre-P60", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-60", numero_mapa: 42, texto_id: "txt-Av34km-P60-ja", audio_id: "audio-Av34km-P-60-ja" },
         { padreid: "padre-P61", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-61", numero_mapa: 42, texto_id: "txt-Av34km-P61-ja", audio_id: "audio-Av34km-P-61-ja", reto_id: "R48-Av34km-ja" },
         { padreid: "padre-P62", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-62", numero_mapa: 42, texto_id: "txt-Av34km-P62-ja", audio_id: "audio-Av34km-P-62-ja", reto_id: "R49-Av34km-ja" },
         { padreid: "padre-TR41", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto → Plaza Décimo Junio Bruto (Museo Arqueológico)", tramo_id: "Av34km-TR-41", numero_mapa: "42→42", texto_id: "txt-Av34km-TR41-ja", audio_id: "audio-Av34km-TR-41-ja" },
         { padreid: "padre-P63", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico)", parada_id: "Av34km-P-63", numero_mapa: 42, texto_id: "txt-Av34km-P63-ja", audio_id: "audio-Av34km-P-63-ja", reto_id: "R50-Av34km-ja" },
         { padreid: "padre-P64", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico", parada_id: "Av34km-P-64", numero_mapa: 42, texto_id: "txt-Av34km-P64-ja", audio_id: "audio-Av34km-P-64-ja", reto_id: "PZ-02" },
-        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-ja", audio_id: "audio-Av34km-P-65-ja", reto_id: "R52-Av34km-ja" },
+        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-ja", audio_id: "audio-Av34km-P-65-ja", reto_id: "R52-Av34km-ja" },
         { padreid: "padre-TR42", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico) → Plaza de la Virgen", tramo_id: "Av34km-TR-42", numero_mapa: "42→43", texto_id: "txt-Av34km-TR42-ja", audio_id: "audio-Av34km-TR-42-ja" },
         { padreid: "padre-P66", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-66", numero_mapa: 43, texto_id: "txt-Av34km-P66-ja", audio_id: "audio-Av34km-P-66-ja" },
         { padreid: "padre-P67", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-67", numero_mapa: 43, texto_id: "txt-Av34km-P67-ja", audio_id: "audio-Av34km-P-67-ja", reto_id: "R53-Av34km-ja" },
@@ -9104,8 +9104,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR79", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av34km-TR-79", numero_mapa: "76→77", texto_id: "txt-Av34km-TR79-ja", audio_id: "audio-Av34km-TR-79-ja" },
         { padreid: "padre-P117", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av34km-P-117", numero_mapa: 77, texto_id: "txt-Av34km-P117-ja", audio_id: "audio-Av34km-P-117-ja" },
         { padreid: "padre-TR80", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av34km-TR-80", numero_mapa: "77→v1", texto_id: "txt-Av34km-TR80-ja", audio_id: "audio-Av34km-TR-80-ja" },
-        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-ja", audio_id: "audio-Av34km-P-118-ja" },
-        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-ja", audio_id: "audio-Av34km-TR-81-ja" },
+        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-ja", audio_id: "audio-Av34km-P-118-ja" },
+        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-ja", audio_id: "audio-Av34km-TR-81-ja" },
         { padreid: "padre-TR82", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av34km-TR-82", numero_mapa: "v5→v8", texto_id: "txt-Av34km-TR82-ja", audio_id: "audio-Av34km-TR-82-ja" },
         { padreid: "padre-P119", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av34km-P-119", numero_mapa: "v8", texto_id: "txt-Av34km-P119-ja", audio_id: "audio-Av34km-P-119-ja", reto_id: "R85-Av34km-ja" },
         { padreid: "padre-TR83", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av34km-TR-83", numero_mapa: "v8→v10", texto_id: "txt-Av34km-TR83-ja", audio_id: "audio-Av34km-TR-83-ja" },
@@ -9119,23 +9119,23 @@ export const DATOS_PADRE = {
         { padreid: "padre-P124", tipo: "parada", nombre: "Puente del Real", parada_id: "Av34km-P-124", numero_mapa: 78, texto_id: "txt-Av34km-P124-ja", audio_id: "audio-Av34km-P-124-ja" },
         { padreid: "padre-TR87", tipo: "tramo", nombre: "Puente del Real → Jardín de la Glorieta", tramo_id: "Av34km-TR-87", numero_mapa: "78→79", texto_id: "txt-Av34km-TR87-ja", audio_id: "audio-Av34km-TR-87-ja" },
         { padreid: "padre-P125", tipo: "parada", nombre: "Jardín de la Glorieta", parada_id: "Av34km-P-125", numero_mapa: 79, texto_id: "txt-Av34km-P125-ja", audio_id: "audio-Av34km-P-125-ja" },
-        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardin de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-ja", audio_id: "audio-Av34km-TR-88-ja" },
+        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardín de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-ja", audio_id: "audio-Av34km-TR-88-ja" },
         { padreid: "padre-P126", tipo: "parada", nombre: "Palacio de Justicia", parada_id: "Av34km-P-126", numero_mapa: 80, texto_id: "txt-Av34km-P126-ja", audio_id: "audio-Av34km-P-126-ja" },
         { padreid: "padre-TR89", tipo: "tramo", nombre: "Palacio de Justicia → Fundación Bancaja 1", tramo_id: "Av34km-TR-89", numero_mapa: "80→81", texto_id: "txt-Av34km-TR89-ja", audio_id: "audio-Av34km-TR-89-ja" },
         { padreid: "padre-P127", tipo: "parada", nombre: "Fundación Bancaja 1", parada_id: "Av34km-P-127", numero_mapa: 81, texto_id: "txt-Av34km-P127-ja", audio_id: "audio-Av34km-P-127-ja", reto_id: "R87-Av34km-ja" },
         { padreid: "padre-TR90", tipo: "tramo", nombre: "Fundación Bancaja 1 → Fundación Bancaja 2", tramo_id: "Av34km-TR-90", numero_mapa: "81→81", texto_id: "txt-Av34km-TR90-ja", audio_id: "audio-Av34km-TR-90-ja" },
         { padreid: "padre-P128", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av34km-P-128", numero_mapa: 81, texto_id: "txt-Av34km-P128-ja", audio_id: "audio-Av34km-P-128-ja" },
-        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-ja", audio_id: "audio-Av34km-TR-91-ja" },
-        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-ja", audio_id: "audio-Av34km-P-129-ja", reto_id: "R88-Av34km-ja" },
-        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-ja", audio_id: "audio-Av34km-P-130-ja" },
-        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-ja", audio_id: "audio-Av34km-TR-92-ja" },
+        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-ja", audio_id: "audio-Av34km-TR-91-ja" },
+        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-ja", audio_id: "audio-Av34km-P-129-ja", reto_id: "R88-Av34km-ja" },
+        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-ja", audio_id: "audio-Av34km-P-130-ja" },
+        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-ja", audio_id: "audio-Av34km-TR-92-ja" },
         { padreid: "padre-P131", tipo: "parada", nombre: "Iglesia San Juan del Hospital", parada_id: "Av34km-P-131", numero_mapa: 83, texto_id: "txt-Av34km-P131-ja", audio_id: "audio-Av34km-P-131-ja" },
         { padreid: "padre-TR93", tipo: "tramo", nombre: "Iglesia San Juan del Hospital → Palacio Arzobispal", tramo_id: "Av34km-TR-93", numero_mapa: "83→84", texto_id: "txt-Av34km-TR93-ja", audio_id: "audio-Av34km-TR-93-ja" },
         { padreid: "padre-P132", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av34km-P-132", numero_mapa: 84, texto_id: "txt-Av34km-P132-ja", audio_id: "audio-Av34km-P-132-ja" },
         { padreid: "padre-TR94", tipo: "tramo", nombre: "Palacio Arzobispal → Museo de la Ciudad", tramo_id: "Av34km-TR-94", numero_mapa: "84→85", texto_id: "txt-Av34km-TR94-ja", audio_id: "audio-Av34km-TR-94-ja" },
         { padreid: "padre-P133", tipo: "parada", nombre: "Museo de la Ciudad", parada_id: "Av34km-P-133", numero_mapa: 85, texto_id: "txt-Av34km-P133-ja", audio_id: "audio-Av34km-P-133-ja" },
         { padreid: "padre-P134", tipo: "parada", nombre: "Cripta de San Vicente Mártir", parada_id: "Av34km-P-134", numero_mapa: 86, texto_id: "txt-Av34km-P134-ja", audio_id: "audio-Av34km-P-134-ja" },
-        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Amudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-ja", audio_id: "audio-Av34km-TR-95-ja" },
+        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Almudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-ja", audio_id: "audio-Av34km-TR-95-ja" },
         { padreid: "padre-P135", tipo: "parada", nombre: "Almudín", parada_id: "Av34km-P-135", numero_mapa: 87, texto_id: "txt-Av34km-P135-ja", audio_id: "audio-Av34km-P-135-ja" },
         { padreid: "padre-TR96", tipo: "tramo", nombre: "Almudín → Iglesia de San Lorenzo y Cortes Valencianas", tramo_id: "Av34km-TR-96", numero_mapa: "87→88/89", texto_id: "txt-Av34km-TR96-ja", audio_id: "audio-Av34km-TR-96-ja" },
         { padreid: "padre-P136", tipo: "parada", nombre: "Iglesia de San Lorenzo", parada_id: "Av34km-P-136", numero_mapa: 88, texto_id: "txt-Av34km-P136-ja", audio_id: "audio-Av34km-P-136-ja", reto_id: "R89-Av34km-ja" },
@@ -9153,9 +9153,9 @@ export const DATOS_PADRE = {
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-de", audio_id: "audio-intro-de", reto_id: "R2-Av34km-de" },
 
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av34km-P-0", numero_mapa: 1, texto_id: "txt-Av34km-P0-de", audio_id: "audio-Av34km-P-0-de", reto_id: "R3-Av34km-de" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-de", audio_id: "audio-Av34km-TR-1-de" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-de", audio_id: "audio-Av34km-P-1-de", reto_id: "PZ-19" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-de", audio_id: "audio-Av34km-TR-2-de" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-de", audio_id: "audio-Av34km-TR-1-de" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-de", audio_id: "audio-Av34km-P-1-de", reto_id: "PZ-19" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-de", audio_id: "audio-Av34km-TR-2-de" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av34km-P-2", numero_mapa: "-", texto_id: "txt-Av34km-P2-de", audio_id: "audio-Av34km-P-2-de" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos → Puente de la Exposición", tramo_id: "Av34km-TR-3", numero_mapa: "-→3→4", texto_id: "txt-Av34km-TR3-de", audio_id: "audio-Av34km-TR-3-de" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Puente de la Exposición", parada_id: "Av34km-P-3", numero_mapa: 4, texto_id: "txt-Av34km-P3-de", audio_id: "audio-Av34km-P-3-de", reto_id: "R5-Av34km-de" },
@@ -9171,17 +9171,17 @@ export const DATOS_PADRE = {
         { padreid: "padre-P8", tipo: "parada", nombre: "Gulliver", parada_id: "Av34km-P-8", numero_mapa: 10, texto_id: "txt-Av34km-P8-de", audio_id: "audio-Av34km-P-8-de", reto_id: "R9-Av34km-de" },
         { padreid: "padre-TR9", tipo: "tramo", nombre: "Gulliver → Pistas de Patinaje", tramo_id: "Av34km-TR-9", numero_mapa: "10→11", texto_id: "txt-Av34km-TR9-de", audio_id: "audio-Av34km-TR-9-de" },
         { padreid: "padre-P9", tipo: "parada", nombre: "Pistas de Patinaje", parada_id: "Av34km-P-9", numero_mapa: 11, texto_id: "txt-Av34km-P9-de", audio_id: "audio-Av34km-P-9-de" },
-        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-de", audio_id: "audio-Av34km-TR-10-de" },
-        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-de", audio_id: "audio-Av34km-P-10-de" },
-        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-de", audio_id: "audio-Av34km-P-11-de" },
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-de", audio_id: "audio-Av34km-TR-11-de" },
-        { padreid: "padre-P12", tipo: "parada", nombre: "Puente l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-de", audio_id: "audio-Av34km-P-12-de", reto_id: "PZ-09" },
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-de", audio_id: "audio-Av34km-TR-12-de" },
+        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-de", audio_id: "audio-Av34km-TR-10-de" },
+        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-de", audio_id: "audio-Av34km-P-10-de" },
+        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-de", audio_id: "audio-Av34km-P-11-de" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-de", audio_id: "audio-Av34km-TR-11-de" },
+        { padreid: "padre-P12", tipo: "parada", nombre: "Puente de l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-de", audio_id: "audio-Av34km-P-12-de", reto_id: "PZ-09" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-de", audio_id: "audio-Av34km-TR-12-de" },
         { padreid: "padre-P13", tipo: "parada", nombre: "Ágora y Oceanogràfic", parada_id: "Av34km-P-13", numero_mapa: "16/17", texto_id: "txt-Av34km-P13-de", audio_id: "audio-Av34km-P-13-de" },
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Ágora y Oceanogràfic → Umbracle", tramo_id: "Av34km-TR-13", numero_mapa: "16/17→18", texto_id: "txt-Av34km-TR13-de", audio_id: "audio-Av34km-TR-13-de" },
         { padreid: "padre-P14", tipo: "parada", nombre: "Umbracle", parada_id: "Av34km-P-14", numero_mapa: 18, texto_id: "txt-Av34km-P14-de", audio_id: "audio-Av34km-P-14-de", reto_id: "R11-Av34km-de" },
-        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-de", audio_id: "audio-Av34km-TR-14-de" },
-        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisféric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-de", audio_id: "audio-Av34km-P-15-de", reto_id: "R12-Av34km-de" },
+        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-de", audio_id: "audio-Av34km-TR-14-de" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-de", audio_id: "audio-Av34km-P-15-de", reto_id: "R12-Av34km-de" },
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av34km-TR-15", numero_mapa: "19→6", texto_id: "txt-Av34km-TR15-de", audio_id: "audio-Av34km-TR-15-de" },
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente de la Mar", parada_id: "Av34km-P-16", numero_mapa: 6, texto_id: "txt-Av34km-P16-de", audio_id: "audio-Av34km-P-16-de", reto_id: "R13-Av34km-de" },
         { padreid: "padre-TR16", tipo: "tramo", nombre: "Puente de la Mar → Puerta de la Mar", tramo_id: "Av34km-TR-16", numero_mapa: "6→20→21", texto_id: "txt-Av34km-TR16-de", audio_id: "audio-Av34km-TR-16-de" },
@@ -9209,7 +9209,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-P29", tipo: "parada", nombre: "Palacio de Comunicaciones (Correos)", parada_id: "Av34km-P-29", numero_mapa: 29, texto_id: "txt-Av34km-P29-de", audio_id: "audio-Av34km-P-29-de", reto_id: "R24-Av34km-de" },
         { padreid: "padre-P30", tipo: "parada", nombre: "Edificio Suay - La Equitativa", parada_id: "Av34km-P-30", numero_mapa: "-", texto_id: "txt-Av34km-P30-de", audio_id: "audio-Av34km-P-30-de", reto_id: "R25-Av34km-de" },
         { padreid: "padre-TR26", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av34km-TR-26", numero_mapa: "29→30", texto_id: "txt-Av34km-TR26-de", audio_id: "audio-Av34km-TR-26-de" },
-        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-de", audio_id: "audio-Av34km-P-31-de", reto_id: "R26-Av34km-de" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de València", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-de", audio_id: "audio-Av34km-P-31-de", reto_id: "R26-Av34km-de" },
         { padreid: "padre-TR27", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av34km-TR-27", numero_mapa: "30→31", texto_id: "txt-Av34km-TR27-de", audio_id: "audio-Av34km-TR-27-de" },
         { padreid: "padre-P32", tipo: "parada", nombre: "Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", parada_id: "Av34km-P-32", numero_mapa: 31, texto_id: "txt-Av34km-P32-de", audio_id: "audio-Av34km-P-32-de" },
         { padreid: "padre-TR28", tipo: "tramo", nombre: "Palacio del Marqués → Mercado Central", tramo_id: "Av34km-TR-28", numero_mapa: "31→32", texto_id: "txt-Av34km-TR28-de", audio_id: "audio-Av34km-TR-28-de" },
@@ -9217,7 +9217,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Mercado Central → Iglesia de los Santos Juanes (San Juan del Mercado)", tramo_id: "Av34km-TR-29", numero_mapa: "32→33", texto_id: "txt-Av34km-TR29-de", audio_id: "audio-Av34km-TR-29-de" },
         { padreid: "padre-P34", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-34", numero_mapa: 33, texto_id: "txt-Av34km-P34-de", audio_id: "audio-Av34km-P-34-de", reto_id: "R28-Av34km-de" },
         { padreid: "padre-P35", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-35", numero_mapa: 33, texto_id: "txt-Av34km-P35-de", audio_id: "audio-Av34km-P-35-de", reto_id: "R29-Av34km-de" },
-        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-de", audio_id: "audio-Av34km-TR-30-de" },
+        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-de", audio_id: "audio-Av34km-TR-30-de" },
         { padreid: "padre-P36", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-36", numero_mapa: 34, texto_id: "txt-Av34km-P36-de", audio_id: "audio-Av34km-P-36-de", reto_id: "PZ-04" },
         { padreid: "padre-P37", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-37", numero_mapa: 34, texto_id: "txt-Av34km-P37-de", audio_id: "audio-Av34km-P-37-de", reto_id: "R31-Av34km-de" },
         { padreid: "padre-P38", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-38", numero_mapa: 34, texto_id: "txt-Av34km-P38-de", audio_id: "audio-Av34km-P-38-de", reto_id: "R32-Av34km-de" },
@@ -9244,21 +9244,21 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR38", tipo: "tramo", nombre: "Torre Barroca de la Iglesia de Santa Catalina → Torre del Miguelete", tramo_id: "Av34km-TR-38", numero_mapa: "38→39", texto_id: "txt-Av34km-TR38-de", audio_id: "audio-Av34km-TR-38-de" },
         { padreid: "padre-P52", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-52", numero_mapa: 39, texto_id: "txt-Av34km-P52-de", audio_id: "audio-Av34km-P-52-de", reto_id: "R41-Av34km-de" },
         { padreid: "padre-P53", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-53", numero_mapa: 39, texto_id: "txt-Av34km-P53-de", audio_id: "audio-Av34km-P-53-de", reto_id: "R42-Av34km-de" },
-        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-de", audio_id: "audio-Av34km-P-54-de", reto_id: "R43-Av34km-de" },
-        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-de", audio_id: "audio-Av34km-TR-39-de" },
-        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-de", audio_id: "audio-Av34km-P-55-de", reto_id: "R44-Av34km-de" },
-        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-de", audio_id: "audio-Av34km-TR-40-de" },
+        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-de", audio_id: "audio-Av34km-P-54-de", reto_id: "R43-Av34km-de" },
+        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-de", audio_id: "audio-Av34km-TR-39-de" },
+        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-de", audio_id: "audio-Av34km-P-55-de", reto_id: "R44-Av34km-de" },
+        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-de", audio_id: "audio-Av34km-TR-40-de" },
         { padreid: "padre-P56", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-56", numero_mapa: 42, texto_id: "txt-Av34km-P56-de", audio_id: "audio-Av34km-P-56-de", reto_id: "R45-Av34km-de" },
         { padreid: "padre-P57", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-57", numero_mapa: 42, texto_id: "txt-Av34km-P57-de", audio_id: "audio-Av34km-P-57-de", reto_id: "R46-Av34km-de" },
         { padreid: "padre-P58", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-58", numero_mapa: 42, texto_id: "txt-Av34km-P58-de", audio_id: "audio-Av34km-P-58-de", reto_id: "R47-Av34km-de" },
-        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-de", audio_id: "audio-Av34km-P-59-de" },
+        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de València)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-de", audio_id: "audio-Av34km-P-59-de" },
         { padreid: "padre-P60", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-60", numero_mapa: 42, texto_id: "txt-Av34km-P60-de", audio_id: "audio-Av34km-P-60-de" },
         { padreid: "padre-P61", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-61", numero_mapa: 42, texto_id: "txt-Av34km-P61-de", audio_id: "audio-Av34km-P-61-de", reto_id: "R48-Av34km-de" },
         { padreid: "padre-P62", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-62", numero_mapa: 42, texto_id: "txt-Av34km-P62-de", audio_id: "audio-Av34km-P-62-de", reto_id: "R49-Av34km-de" },
         { padreid: "padre-TR41", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto → Plaza Décimo Junio Bruto (Museo Arqueológico)", tramo_id: "Av34km-TR-41", numero_mapa: "42→42", texto_id: "txt-Av34km-TR41-de", audio_id: "audio-Av34km-TR-41-de" },
         { padreid: "padre-P63", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico)", parada_id: "Av34km-P-63", numero_mapa: 42, texto_id: "txt-Av34km-P63-de", audio_id: "audio-Av34km-P-63-de", reto_id: "R50-Av34km-de" },
         { padreid: "padre-P64", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico", parada_id: "Av34km-P-64", numero_mapa: 42, texto_id: "txt-Av34km-P64-de", audio_id: "audio-Av34km-P-64-de", reto_id: "PZ-02" },
-        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-de", audio_id: "audio-Av34km-P-65-de", reto_id: "R52-Av34km-de" },
+        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-de", audio_id: "audio-Av34km-P-65-de", reto_id: "R52-Av34km-de" },
         { padreid: "padre-TR42", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico) → Plaza de la Virgen", tramo_id: "Av34km-TR-42", numero_mapa: "42→43", texto_id: "txt-Av34km-TR42-de", audio_id: "audio-Av34km-TR-42-de" },
         { padreid: "padre-P66", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-66", numero_mapa: 43, texto_id: "txt-Av34km-P66-de", audio_id: "audio-Av34km-P-66-de" },
         { padreid: "padre-P67", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-67", numero_mapa: 43, texto_id: "txt-Av34km-P67-de", audio_id: "audio-Av34km-P-67-de", reto_id: "R53-Av34km-de" },
@@ -9350,8 +9350,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR79", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av34km-TR-79", numero_mapa: "76→77", texto_id: "txt-Av34km-TR79-de", audio_id: "audio-Av34km-TR-79-de" },
         { padreid: "padre-P117", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av34km-P-117", numero_mapa: 77, texto_id: "txt-Av34km-P117-de", audio_id: "audio-Av34km-P-117-de" },
         { padreid: "padre-TR80", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av34km-TR-80", numero_mapa: "77→v1", texto_id: "txt-Av34km-TR80-de", audio_id: "audio-Av34km-TR-80-de" },
-        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-de", audio_id: "audio-Av34km-P-118-de" },
-        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-de", audio_id: "audio-Av34km-TR-81-de" },
+        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-de", audio_id: "audio-Av34km-P-118-de" },
+        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-de", audio_id: "audio-Av34km-TR-81-de" },
         { padreid: "padre-TR82", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av34km-TR-82", numero_mapa: "v5→v8", texto_id: "txt-Av34km-TR82-de", audio_id: "audio-Av34km-TR-82-de" },
         { padreid: "padre-P119", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av34km-P-119", numero_mapa: "v8", texto_id: "txt-Av34km-P119-de", audio_id: "audio-Av34km-P-119-de", reto_id: "R85-Av34km-de" },
         { padreid: "padre-TR83", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av34km-TR-83", numero_mapa: "v8→v10", texto_id: "txt-Av34km-TR83-de", audio_id: "audio-Av34km-TR-83-de" },
@@ -9365,23 +9365,23 @@ export const DATOS_PADRE = {
         { padreid: "padre-P124", tipo: "parada", nombre: "Puente del Real", parada_id: "Av34km-P-124", numero_mapa: 78, texto_id: "txt-Av34km-P124-de", audio_id: "audio-Av34km-P-124-de" },
         { padreid: "padre-TR87", tipo: "tramo", nombre: "Puente del Real → Jardín de la Glorieta", tramo_id: "Av34km-TR-87", numero_mapa: "78→79", texto_id: "txt-Av34km-TR87-de", audio_id: "audio-Av34km-TR-87-de" },
         { padreid: "padre-P125", tipo: "parada", nombre: "Jardín de la Glorieta", parada_id: "Av34km-P-125", numero_mapa: 79, texto_id: "txt-Av34km-P125-de", audio_id: "audio-Av34km-P-125-de" },
-        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardin de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-de", audio_id: "audio-Av34km-TR-88-de" },
+        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardín de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-de", audio_id: "audio-Av34km-TR-88-de" },
         { padreid: "padre-P126", tipo: "parada", nombre: "Palacio de Justicia", parada_id: "Av34km-P-126", numero_mapa: 80, texto_id: "txt-Av34km-P126-de", audio_id: "audio-Av34km-P-126-de" },
         { padreid: "padre-TR89", tipo: "tramo", nombre: "Palacio de Justicia → Fundación Bancaja 1", tramo_id: "Av34km-TR-89", numero_mapa: "80→81", texto_id: "txt-Av34km-TR89-de", audio_id: "audio-Av34km-TR-89-de" },
         { padreid: "padre-P127", tipo: "parada", nombre: "Fundación Bancaja 1", parada_id: "Av34km-P-127", numero_mapa: 81, texto_id: "txt-Av34km-P127-de", audio_id: "audio-Av34km-P-127-de", reto_id: "R87-Av34km-de" },
         { padreid: "padre-TR90", tipo: "tramo", nombre: "Fundación Bancaja 1 → Fundación Bancaja 2", tramo_id: "Av34km-TR-90", numero_mapa: "81→81", texto_id: "txt-Av34km-TR90-de", audio_id: "audio-Av34km-TR-90-de" },
         { padreid: "padre-P128", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av34km-P-128", numero_mapa: 81, texto_id: "txt-Av34km-P128-de", audio_id: "audio-Av34km-P-128-de" },
-        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-de", audio_id: "audio-Av34km-TR-91-de" },
-        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-de", audio_id: "audio-Av34km-P-129-de", reto_id: "R88-Av34km-de" },
-        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-de", audio_id: "audio-Av34km-P-130-de" },
-        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-de", audio_id: "audio-Av34km-TR-92-de" },
+        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-de", audio_id: "audio-Av34km-TR-91-de" },
+        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-de", audio_id: "audio-Av34km-P-129-de", reto_id: "R88-Av34km-de" },
+        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-de", audio_id: "audio-Av34km-P-130-de" },
+        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-de", audio_id: "audio-Av34km-TR-92-de" },
         { padreid: "padre-P131", tipo: "parada", nombre: "Iglesia San Juan del Hospital", parada_id: "Av34km-P-131", numero_mapa: 83, texto_id: "txt-Av34km-P131-de", audio_id: "audio-Av34km-P-131-de" },
         { padreid: "padre-TR93", tipo: "tramo", nombre: "Iglesia San Juan del Hospital → Palacio Arzobispal", tramo_id: "Av34km-TR-93", numero_mapa: "83→84", texto_id: "txt-Av34km-TR93-de", audio_id: "audio-Av34km-TR-93-de" },
         { padreid: "padre-P132", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av34km-P-132", numero_mapa: 84, texto_id: "txt-Av34km-P132-de", audio_id: "audio-Av34km-P-132-de" },
         { padreid: "padre-TR94", tipo: "tramo", nombre: "Palacio Arzobispal → Museo de la Ciudad", tramo_id: "Av34km-TR-94", numero_mapa: "84→85", texto_id: "txt-Av34km-TR94-de", audio_id: "audio-Av34km-TR-94-de" },
         { padreid: "padre-P133", tipo: "parada", nombre: "Museo de la Ciudad", parada_id: "Av34km-P-133", numero_mapa: 85, texto_id: "txt-Av34km-P133-de", audio_id: "audio-Av34km-P-133-de" },
         { padreid: "padre-P134", tipo: "parada", nombre: "Cripta de San Vicente Mártir", parada_id: "Av34km-P-134", numero_mapa: 86, texto_id: "txt-Av34km-P134-de", audio_id: "audio-Av34km-P-134-de" },
-        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Amudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-de", audio_id: "audio-Av34km-TR-95-de" },
+        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Almudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-de", audio_id: "audio-Av34km-TR-95-de" },
         { padreid: "padre-P135", tipo: "parada", nombre: "Almudín", parada_id: "Av34km-P-135", numero_mapa: 87, texto_id: "txt-Av34km-P135-de", audio_id: "audio-Av34km-P-135-de" },
         { padreid: "padre-TR96", tipo: "tramo", nombre: "Almudín → Iglesia de San Lorenzo y Cortes Valencianas", tramo_id: "Av34km-TR-96", numero_mapa: "87→88/89", texto_id: "txt-Av34km-TR96-de", audio_id: "audio-Av34km-TR-96-de" },
         { padreid: "padre-P136", tipo: "parada", nombre: "Iglesia de San Lorenzo", parada_id: "Av34km-P-136", numero_mapa: 88, texto_id: "txt-Av34km-P136-de", audio_id: "audio-Av34km-P-136-de", reto_id: "R89-Av34km-de" },
@@ -9399,9 +9399,9 @@ export const DATOS_PADRE = {
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-zh", audio_id: "audio-intro-zh", reto_id: "R2-Av34km-zh" },
 
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av34km-P-0", numero_mapa: 1, texto_id: "txt-Av34km-P0-zh", audio_id: "audio-Av34km-P-0-zh", reto_id: "R3-Av34km-zh" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-zh", audio_id: "audio-Av34km-TR-1-zh" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-zh", audio_id: "audio-Av34km-P-1-zh", reto_id: "PZ-19" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-zh", audio_id: "audio-Av34km-TR-2-zh" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-zh", audio_id: "audio-Av34km-TR-1-zh" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-zh", audio_id: "audio-Av34km-P-1-zh", reto_id: "PZ-19" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-zh", audio_id: "audio-Av34km-TR-2-zh" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av34km-P-2", numero_mapa: "-", texto_id: "txt-Av34km-P2-zh", audio_id: "audio-Av34km-P-2-zh" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos → Puente de la Exposición", tramo_id: "Av34km-TR-3", numero_mapa: "-→3→4", texto_id: "txt-Av34km-TR3-zh", audio_id: "audio-Av34km-TR-3-zh" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Puente de la Exposición", parada_id: "Av34km-P-3", numero_mapa: 4, texto_id: "txt-Av34km-P3-zh", audio_id: "audio-Av34km-P-3-zh", reto_id: "R5-Av34km-zh" },
@@ -9417,17 +9417,17 @@ export const DATOS_PADRE = {
         { padreid: "padre-P8", tipo: "parada", nombre: "Gulliver", parada_id: "Av34km-P-8", numero_mapa: 10, texto_id: "txt-Av34km-P8-zh", audio_id: "audio-Av34km-P-8-zh", reto_id: "R9-Av34km-zh" },
         { padreid: "padre-TR9", tipo: "tramo", nombre: "Gulliver → Pistas de Patinaje", tramo_id: "Av34km-TR-9", numero_mapa: "10→11", texto_id: "txt-Av34km-TR9-zh", audio_id: "audio-Av34km-TR-9-zh" },
         { padreid: "padre-P9", tipo: "parada", nombre: "Pistas de Patinaje", parada_id: "Av34km-P-9", numero_mapa: 11, texto_id: "txt-Av34km-P9-zh", audio_id: "audio-Av34km-P-9-zh" },
-        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-zh", audio_id: "audio-Av34km-TR-10-zh" },
-        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-zh", audio_id: "audio-Av34km-P-10-zh" },
-        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-zh", audio_id: "audio-Av34km-P-11-zh" },
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-zh", audio_id: "audio-Av34km-TR-11-zh" },
-        { padreid: "padre-P12", tipo: "parada", nombre: "Puente l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-zh", audio_id: "audio-Av34km-P-12-zh", reto_id: "PZ-09" },
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-zh", audio_id: "audio-Av34km-TR-12-zh" },
+        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-zh", audio_id: "audio-Av34km-TR-10-zh" },
+        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-zh", audio_id: "audio-Av34km-P-10-zh" },
+        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-zh", audio_id: "audio-Av34km-P-11-zh" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-zh", audio_id: "audio-Av34km-TR-11-zh" },
+        { padreid: "padre-P12", tipo: "parada", nombre: "Puente de l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-zh", audio_id: "audio-Av34km-P-12-zh", reto_id: "PZ-09" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-zh", audio_id: "audio-Av34km-TR-12-zh" },
         { padreid: "padre-P13", tipo: "parada", nombre: "Ágora y Oceanogràfic", parada_id: "Av34km-P-13", numero_mapa: "16/17", texto_id: "txt-Av34km-P13-zh", audio_id: "audio-Av34km-P-13-zh" },
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Ágora y Oceanogràfic → Umbracle", tramo_id: "Av34km-TR-13", numero_mapa: "16/17→18", texto_id: "txt-Av34km-TR13-zh", audio_id: "audio-Av34km-TR-13-zh" },
         { padreid: "padre-P14", tipo: "parada", nombre: "Umbracle", parada_id: "Av34km-P-14", numero_mapa: 18, texto_id: "txt-Av34km-P14-zh", audio_id: "audio-Av34km-P-14-zh", reto_id: "R11-Av34km-zh" },
-        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-zh", audio_id: "audio-Av34km-TR-14-zh" },
-        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisféric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-zh", audio_id: "audio-Av34km-P-15-zh", reto_id: "R12-Av34km-zh" },
+        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-zh", audio_id: "audio-Av34km-TR-14-zh" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-zh", audio_id: "audio-Av34km-P-15-zh", reto_id: "R12-Av34km-zh" },
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av34km-TR-15", numero_mapa: "19→6", texto_id: "txt-Av34km-TR15-zh", audio_id: "audio-Av34km-TR-15-zh" },
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente de la Mar", parada_id: "Av34km-P-16", numero_mapa: 6, texto_id: "txt-Av34km-P16-zh", audio_id: "audio-Av34km-P-16-zh", reto_id: "R13-Av34km-zh" },
         { padreid: "padre-TR16", tipo: "tramo", nombre: "Puente de la Mar → Puerta de la Mar", tramo_id: "Av34km-TR-16", numero_mapa: "6→20→21", texto_id: "txt-Av34km-TR16-zh", audio_id: "audio-Av34km-TR-16-zh" },
@@ -9455,7 +9455,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-P29", tipo: "parada", nombre: "Palacio de Comunicaciones (Correos)", parada_id: "Av34km-P-29", numero_mapa: 29, texto_id: "txt-Av34km-P29-zh", audio_id: "audio-Av34km-P-29-zh", reto_id: "R24-Av34km-zh" },
         { padreid: "padre-P30", tipo: "parada", nombre: "Edificio Suay - La Equitativa", parada_id: "Av34km-P-30", numero_mapa: "-", texto_id: "txt-Av34km-P30-zh", audio_id: "audio-Av34km-P-30-zh", reto_id: "R25-Av34km-zh" },
         { padreid: "padre-TR26", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av34km-TR-26", numero_mapa: "29→30", texto_id: "txt-Av34km-TR26-zh", audio_id: "audio-Av34km-TR-26-zh" },
-        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-zh", audio_id: "audio-Av34km-P-31-zh", reto_id: "R26-Av34km-zh" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de València", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-zh", audio_id: "audio-Av34km-P-31-zh", reto_id: "R26-Av34km-zh" },
         { padreid: "padre-TR27", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av34km-TR-27", numero_mapa: "30→31", texto_id: "txt-Av34km-TR27-zh", audio_id: "audio-Av34km-TR-27-zh" },
         { padreid: "padre-P32", tipo: "parada", nombre: "Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", parada_id: "Av34km-P-32", numero_mapa: 31, texto_id: "txt-Av34km-P32-zh", audio_id: "audio-Av34km-P-32-zh" },
         { padreid: "padre-TR28", tipo: "tramo", nombre: "Palacio del Marqués → Mercado Central", tramo_id: "Av34km-TR-28", numero_mapa: "31→32", texto_id: "txt-Av34km-TR28-zh", audio_id: "audio-Av34km-TR-28-zh" },
@@ -9463,7 +9463,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Mercado Central → Iglesia de los Santos Juanes (San Juan del Mercado)", tramo_id: "Av34km-TR-29", numero_mapa: "32→33", texto_id: "txt-Av34km-TR29-zh", audio_id: "audio-Av34km-TR-29-zh" },
         { padreid: "padre-P34", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-34", numero_mapa: 33, texto_id: "txt-Av34km-P34-zh", audio_id: "audio-Av34km-P-34-zh", reto_id: "R28-Av34km-zh" },
         { padreid: "padre-P35", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-35", numero_mapa: 33, texto_id: "txt-Av34km-P35-zh", audio_id: "audio-Av34km-P-35-zh", reto_id: "R29-Av34km-zh" },
-        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-zh", audio_id: "audio-Av34km-TR-30-zh" },
+        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-zh", audio_id: "audio-Av34km-TR-30-zh" },
         { padreid: "padre-P36", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-36", numero_mapa: 34, texto_id: "txt-Av34km-P36-zh", audio_id: "audio-Av34km-P-36-zh", reto_id: "PZ-04" },
         { padreid: "padre-P37", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-37", numero_mapa: 34, texto_id: "txt-Av34km-P37-zh", audio_id: "audio-Av34km-P-37-zh", reto_id: "R31-Av34km-zh" },
         { padreid: "padre-P38", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-38", numero_mapa: 34, texto_id: "txt-Av34km-P38-zh", audio_id: "audio-Av34km-P-38-zh", reto_id: "R32-Av34km-zh" },
@@ -9490,21 +9490,21 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR38", tipo: "tramo", nombre: "Torre Barroca de la Iglesia de Santa Catalina → Torre del Miguelete", tramo_id: "Av34km-TR-38", numero_mapa: "38→39", texto_id: "txt-Av34km-TR38-zh", audio_id: "audio-Av34km-TR-38-zh" },
         { padreid: "padre-P52", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-52", numero_mapa: 39, texto_id: "txt-Av34km-P52-zh", audio_id: "audio-Av34km-P-52-zh", reto_id: "R41-Av34km-zh" },
         { padreid: "padre-P53", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-53", numero_mapa: 39, texto_id: "txt-Av34km-P53-zh", audio_id: "audio-Av34km-P-53-zh", reto_id: "R42-Av34km-zh" },
-        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-zh", audio_id: "audio-Av34km-P-54-zh", reto_id: "R43-Av34km-zh" },
-        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-zh", audio_id: "audio-Av34km-TR-39-zh" },
-        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-zh", audio_id: "audio-Av34km-P-55-zh", reto_id: "R44-Av34km-zh" },
-        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-zh", audio_id: "audio-Av34km-TR-40-zh" },
+        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-zh", audio_id: "audio-Av34km-P-54-zh", reto_id: "R43-Av34km-zh" },
+        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-zh", audio_id: "audio-Av34km-TR-39-zh" },
+        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-zh", audio_id: "audio-Av34km-P-55-zh", reto_id: "R44-Av34km-zh" },
+        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-zh", audio_id: "audio-Av34km-TR-40-zh" },
         { padreid: "padre-P56", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-56", numero_mapa: 42, texto_id: "txt-Av34km-P56-zh", audio_id: "audio-Av34km-P-56-zh", reto_id: "R45-Av34km-zh" },
         { padreid: "padre-P57", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-57", numero_mapa: 42, texto_id: "txt-Av34km-P57-zh", audio_id: "audio-Av34km-P-57-zh", reto_id: "R46-Av34km-zh" },
         { padreid: "padre-P58", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-58", numero_mapa: 42, texto_id: "txt-Av34km-P58-zh", audio_id: "audio-Av34km-P-58-zh", reto_id: "R47-Av34km-zh" },
-        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-zh", audio_id: "audio-Av34km-P-59-zh" },
+        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de València)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-zh", audio_id: "audio-Av34km-P-59-zh" },
         { padreid: "padre-P60", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-60", numero_mapa: 42, texto_id: "txt-Av34km-P60-zh", audio_id: "audio-Av34km-P-60-zh" },
         { padreid: "padre-P61", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-61", numero_mapa: 42, texto_id: "txt-Av34km-P61-zh", audio_id: "audio-Av34km-P-61-zh", reto_id: "R48-Av34km-zh" },
         { padreid: "padre-P62", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-62", numero_mapa: 42, texto_id: "txt-Av34km-P62-zh", audio_id: "audio-Av34km-P-62-zh", reto_id: "R49-Av34km-zh" },
         { padreid: "padre-TR41", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto → Plaza Décimo Junio Bruto (Museo Arqueológico)", tramo_id: "Av34km-TR-41", numero_mapa: "42→42", texto_id: "txt-Av34km-TR41-zh", audio_id: "audio-Av34km-TR-41-zh" },
         { padreid: "padre-P63", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico)", parada_id: "Av34km-P-63", numero_mapa: 42, texto_id: "txt-Av34km-P63-zh", audio_id: "audio-Av34km-P-63-zh", reto_id: "R50-Av34km-zh" },
         { padreid: "padre-P64", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico", parada_id: "Av34km-P-64", numero_mapa: 42, texto_id: "txt-Av34km-P64-zh", audio_id: "audio-Av34km-P-64-zh", reto_id: "PZ-02" },
-        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-zh", audio_id: "audio-Av34km-P-65-zh", reto_id: "R52-Av34km-zh" },
+        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-zh", audio_id: "audio-Av34km-P-65-zh", reto_id: "R52-Av34km-zh" },
         { padreid: "padre-TR42", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico) → Plaza de la Virgen", tramo_id: "Av34km-TR-42", numero_mapa: "42→43", texto_id: "txt-Av34km-TR42-zh", audio_id: "audio-Av34km-TR-42-zh" },
         { padreid: "padre-P66", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-66", numero_mapa: 43, texto_id: "txt-Av34km-P66-zh", audio_id: "audio-Av34km-P-66-zh" },
         { padreid: "padre-P67", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-67", numero_mapa: 43, texto_id: "txt-Av34km-P67-zh", audio_id: "audio-Av34km-P-67-zh", reto_id: "R53-Av34km-zh" },
@@ -9596,8 +9596,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR79", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av34km-TR-79", numero_mapa: "76→77", texto_id: "txt-Av34km-TR79-zh", audio_id: "audio-Av34km-TR-79-zh" },
         { padreid: "padre-P117", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av34km-P-117", numero_mapa: 77, texto_id: "txt-Av34km-P117-zh", audio_id: "audio-Av34km-P-117-zh" },
         { padreid: "padre-TR80", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av34km-TR-80", numero_mapa: "77→v1", texto_id: "txt-Av34km-TR80-zh", audio_id: "audio-Av34km-TR-80-zh" },
-        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-zh", audio_id: "audio-Av34km-P-118-zh" },
-        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-zh", audio_id: "audio-Av34km-TR-81-zh" },
+        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-zh", audio_id: "audio-Av34km-P-118-zh" },
+        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-zh", audio_id: "audio-Av34km-TR-81-zh" },
         { padreid: "padre-TR82", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av34km-TR-82", numero_mapa: "v5→v8", texto_id: "txt-Av34km-TR82-zh", audio_id: "audio-Av34km-TR-82-zh" },
         { padreid: "padre-P119", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av34km-P-119", numero_mapa: "v8", texto_id: "txt-Av34km-P119-zh", audio_id: "audio-Av34km-P-119-zh", reto_id: "R85-Av34km-zh" },
         { padreid: "padre-TR83", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av34km-TR-83", numero_mapa: "v8→v10", texto_id: "txt-Av34km-TR83-zh", audio_id: "audio-Av34km-TR-83-zh" },
@@ -9611,23 +9611,23 @@ export const DATOS_PADRE = {
         { padreid: "padre-P124", tipo: "parada", nombre: "Puente del Real", parada_id: "Av34km-P-124", numero_mapa: 78, texto_id: "txt-Av34km-P124-zh", audio_id: "audio-Av34km-P-124-zh" },
         { padreid: "padre-TR87", tipo: "tramo", nombre: "Puente del Real → Jardín de la Glorieta", tramo_id: "Av34km-TR-87", numero_mapa: "78→79", texto_id: "txt-Av34km-TR87-zh", audio_id: "audio-Av34km-TR-87-zh" },
         { padreid: "padre-P125", tipo: "parada", nombre: "Jardín de la Glorieta", parada_id: "Av34km-P-125", numero_mapa: 79, texto_id: "txt-Av34km-P125-zh", audio_id: "audio-Av34km-P-125-zh" },
-        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardin de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-zh", audio_id: "audio-Av34km-TR-88-zh" },
+        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardín de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-zh", audio_id: "audio-Av34km-TR-88-zh" },
         { padreid: "padre-P126", tipo: "parada", nombre: "Palacio de Justicia", parada_id: "Av34km-P-126", numero_mapa: 80, texto_id: "txt-Av34km-P126-zh", audio_id: "audio-Av34km-P-126-zh" },
         { padreid: "padre-TR89", tipo: "tramo", nombre: "Palacio de Justicia → Fundación Bancaja 1", tramo_id: "Av34km-TR-89", numero_mapa: "80→81", texto_id: "txt-Av34km-TR89-zh", audio_id: "audio-Av34km-TR-89-zh" },
         { padreid: "padre-P127", tipo: "parada", nombre: "Fundación Bancaja 1", parada_id: "Av34km-P-127", numero_mapa: 81, texto_id: "txt-Av34km-P127-zh", audio_id: "audio-Av34km-P-127-zh", reto_id: "R87-Av34km-zh" },
         { padreid: "padre-TR90", tipo: "tramo", nombre: "Fundación Bancaja 1 → Fundación Bancaja 2", tramo_id: "Av34km-TR-90", numero_mapa: "81→81", texto_id: "txt-Av34km-TR90-zh", audio_id: "audio-Av34km-TR-90-zh" },
         { padreid: "padre-P128", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av34km-P-128", numero_mapa: 81, texto_id: "txt-Av34km-P128-zh", audio_id: "audio-Av34km-P-128-zh" },
-        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-zh", audio_id: "audio-Av34km-TR-91-zh" },
-        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-zh", audio_id: "audio-Av34km-P-129-zh", reto_id: "R88-Av34km-zh" },
-        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-zh", audio_id: "audio-Av34km-P-130-zh" },
-        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-zh", audio_id: "audio-Av34km-TR-92-zh" },
+        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-zh", audio_id: "audio-Av34km-TR-91-zh" },
+        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-zh", audio_id: "audio-Av34km-P-129-zh", reto_id: "R88-Av34km-zh" },
+        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-zh", audio_id: "audio-Av34km-P-130-zh" },
+        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-zh", audio_id: "audio-Av34km-TR-92-zh" },
         { padreid: "padre-P131", tipo: "parada", nombre: "Iglesia San Juan del Hospital", parada_id: "Av34km-P-131", numero_mapa: 83, texto_id: "txt-Av34km-P131-zh", audio_id: "audio-Av34km-P-131-zh" },
         { padreid: "padre-TR93", tipo: "tramo", nombre: "Iglesia San Juan del Hospital → Palacio Arzobispal", tramo_id: "Av34km-TR-93", numero_mapa: "83→84", texto_id: "txt-Av34km-TR93-zh", audio_id: "audio-Av34km-TR-93-zh" },
         { padreid: "padre-P132", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av34km-P-132", numero_mapa: 84, texto_id: "txt-Av34km-P132-zh", audio_id: "audio-Av34km-P-132-zh" },
         { padreid: "padre-TR94", tipo: "tramo", nombre: "Palacio Arzobispal → Museo de la Ciudad", tramo_id: "Av34km-TR-94", numero_mapa: "84→85", texto_id: "txt-Av34km-TR94-zh", audio_id: "audio-Av34km-TR-94-zh" },
         { padreid: "padre-P133", tipo: "parada", nombre: "Museo de la Ciudad", parada_id: "Av34km-P-133", numero_mapa: 85, texto_id: "txt-Av34km-P133-zh", audio_id: "audio-Av34km-P-133-zh" },
         { padreid: "padre-P134", tipo: "parada", nombre: "Cripta de San Vicente Mártir", parada_id: "Av34km-P-134", numero_mapa: 86, texto_id: "txt-Av34km-P134-zh", audio_id: "audio-Av34km-P-134-zh" },
-        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Amudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-zh", audio_id: "audio-Av34km-TR-95-zh" },
+        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Almudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-zh", audio_id: "audio-Av34km-TR-95-zh" },
         { padreid: "padre-P135", tipo: "parada", nombre: "Almudín", parada_id: "Av34km-P-135", numero_mapa: 87, texto_id: "txt-Av34km-P135-zh", audio_id: "audio-Av34km-P-135-zh" },
         { padreid: "padre-TR96", tipo: "tramo", nombre: "Almudín → Iglesia de San Lorenzo y Cortes Valencianas", tramo_id: "Av34km-TR-96", numero_mapa: "87→88/89", texto_id: "txt-Av34km-TR96-zh", audio_id: "audio-Av34km-TR-96-zh" },
         { padreid: "padre-P136", tipo: "parada", nombre: "Iglesia de San Lorenzo", parada_id: "Av34km-P-136", numero_mapa: 88, texto_id: "txt-Av34km-P136-zh", audio_id: "audio-Av34km-P-136-zh", reto_id: "R89-Av34km-zh" },
@@ -9645,9 +9645,9 @@ export const DATOS_PADRE = {
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-pl", audio_id: "audio-intro-pl", reto_id: "R2-Av34km-pl" },
 
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av34km-P-0", numero_mapa: 1, texto_id: "txt-Av34km-P0-pl", audio_id: "audio-Av34km-P-0-pl", reto_id: "R3-Av34km-pl" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-pl", audio_id: "audio-Av34km-TR-1-pl" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-pl", audio_id: "audio-Av34km-P-1-pl", reto_id: "PZ-19" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-pl", audio_id: "audio-Av34km-TR-2-pl" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-pl", audio_id: "audio-Av34km-TR-1-pl" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-pl", audio_id: "audio-Av34km-P-1-pl", reto_id: "PZ-19" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-pl", audio_id: "audio-Av34km-TR-2-pl" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av34km-P-2", numero_mapa: "-", texto_id: "txt-Av34km-P2-pl", audio_id: "audio-Av34km-P-2-pl" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos → Puente de la Exposición", tramo_id: "Av34km-TR-3", numero_mapa: "-→3→4", texto_id: "txt-Av34km-TR3-pl", audio_id: "audio-Av34km-TR-3-pl" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Puente de la Exposición", parada_id: "Av34km-P-3", numero_mapa: 4, texto_id: "txt-Av34km-P3-pl", audio_id: "audio-Av34km-P-3-pl", reto_id: "R5-Av34km-pl" },
@@ -9663,17 +9663,17 @@ export const DATOS_PADRE = {
         { padreid: "padre-P8", tipo: "parada", nombre: "Gulliver", parada_id: "Av34km-P-8", numero_mapa: 10, texto_id: "txt-Av34km-P8-pl", audio_id: "audio-Av34km-P-8-pl", reto_id: "R9-Av34km-pl" },
         { padreid: "padre-TR9", tipo: "tramo", nombre: "Gulliver → Pistas de Patinaje", tramo_id: "Av34km-TR-9", numero_mapa: "10→11", texto_id: "txt-Av34km-TR9-pl", audio_id: "audio-Av34km-TR-9-pl" },
         { padreid: "padre-P9", tipo: "parada", nombre: "Pistas de Patinaje", parada_id: "Av34km-P-9", numero_mapa: 11, texto_id: "txt-Av34km-P9-pl", audio_id: "audio-Av34km-P-9-pl" },
-        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-pl", audio_id: "audio-Av34km-TR-10-pl" },
-        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-pl", audio_id: "audio-Av34km-P-10-pl" },
-        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-pl", audio_id: "audio-Av34km-P-11-pl" },
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-pl", audio_id: "audio-Av34km-TR-11-pl" },
-        { padreid: "padre-P12", tipo: "parada", nombre: "Puente l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-pl", audio_id: "audio-Av34km-P-12-pl", reto_id: "PZ-09" },
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-pl", audio_id: "audio-Av34km-TR-12-pl" },
+        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-pl", audio_id: "audio-Av34km-TR-10-pl" },
+        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-pl", audio_id: "audio-Av34km-P-10-pl" },
+        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-pl", audio_id: "audio-Av34km-P-11-pl" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-pl", audio_id: "audio-Av34km-TR-11-pl" },
+        { padreid: "padre-P12", tipo: "parada", nombre: "Puente de l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-pl", audio_id: "audio-Av34km-P-12-pl", reto_id: "PZ-09" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-pl", audio_id: "audio-Av34km-TR-12-pl" },
         { padreid: "padre-P13", tipo: "parada", nombre: "Ágora y Oceanogràfic", parada_id: "Av34km-P-13", numero_mapa: "16/17", texto_id: "txt-Av34km-P13-pl", audio_id: "audio-Av34km-P-13-pl" },
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Ágora y Oceanogràfic → Umbracle", tramo_id: "Av34km-TR-13", numero_mapa: "16/17→18", texto_id: "txt-Av34km-TR13-pl", audio_id: "audio-Av34km-TR-13-pl" },
         { padreid: "padre-P14", tipo: "parada", nombre: "Umbracle", parada_id: "Av34km-P-14", numero_mapa: 18, texto_id: "txt-Av34km-P14-pl", audio_id: "audio-Av34km-P-14-pl", reto_id: "R11-Av34km-pl" },
-        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-pl", audio_id: "audio-Av34km-TR-14-pl" },
-        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisféric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-pl", audio_id: "audio-Av34km-P-15-pl", reto_id: "R12-Av34km-pl" },
+        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-pl", audio_id: "audio-Av34km-TR-14-pl" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-pl", audio_id: "audio-Av34km-P-15-pl", reto_id: "R12-Av34km-pl" },
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av34km-TR-15", numero_mapa: "19→6", texto_id: "txt-Av34km-TR15-pl", audio_id: "audio-Av34km-TR-15-pl" },
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente de la Mar", parada_id: "Av34km-P-16", numero_mapa: 6, texto_id: "txt-Av34km-P16-pl", audio_id: "audio-Av34km-P-16-pl", reto_id: "R13-Av34km-pl" },
         { padreid: "padre-TR16", tipo: "tramo", nombre: "Puente de la Mar → Puerta de la Mar", tramo_id: "Av34km-TR-16", numero_mapa: "6→20→21", texto_id: "txt-Av34km-TR16-pl", audio_id: "audio-Av34km-TR-16-pl" },
@@ -9701,7 +9701,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-P29", tipo: "parada", nombre: "Palacio de Comunicaciones (Correos)", parada_id: "Av34km-P-29", numero_mapa: 29, texto_id: "txt-Av34km-P29-pl", audio_id: "audio-Av34km-P-29-pl", reto_id: "R24-Av34km-pl" },
         { padreid: "padre-P30", tipo: "parada", nombre: "Edificio Suay - La Equitativa", parada_id: "Av34km-P-30", numero_mapa: "-", texto_id: "txt-Av34km-P30-pl", audio_id: "audio-Av34km-P-30-pl", reto_id: "R25-Av34km-pl" },
         { padreid: "padre-TR26", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av34km-TR-26", numero_mapa: "29→30", texto_id: "txt-Av34km-TR26-pl", audio_id: "audio-Av34km-TR-26-pl" },
-        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-pl", audio_id: "audio-Av34km-P-31-pl", reto_id: "R26-Av34km-pl" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de València", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-pl", audio_id: "audio-Av34km-P-31-pl", reto_id: "R26-Av34km-pl" },
         { padreid: "padre-TR27", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av34km-TR-27", numero_mapa: "30→31", texto_id: "txt-Av34km-TR27-pl", audio_id: "audio-Av34km-TR-27-pl" },
         { padreid: "padre-P32", tipo: "parada", nombre: "Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", parada_id: "Av34km-P-32", numero_mapa: 31, texto_id: "txt-Av34km-P32-pl", audio_id: "audio-Av34km-P-32-pl" },
         { padreid: "padre-TR28", tipo: "tramo", nombre: "Palacio del Marqués → Mercado Central", tramo_id: "Av34km-TR-28", numero_mapa: "31→32", texto_id: "txt-Av34km-TR28-pl", audio_id: "audio-Av34km-TR-28-pl" },
@@ -9709,7 +9709,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Mercado Central → Iglesia de los Santos Juanes (San Juan del Mercado)", tramo_id: "Av34km-TR-29", numero_mapa: "32→33", texto_id: "txt-Av34km-TR29-pl", audio_id: "audio-Av34km-TR-29-pl" },
         { padreid: "padre-P34", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-34", numero_mapa: 33, texto_id: "txt-Av34km-P34-pl", audio_id: "audio-Av34km-P-34-pl", reto_id: "R28-Av34km-pl" },
         { padreid: "padre-P35", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-35", numero_mapa: 33, texto_id: "txt-Av34km-P35-pl", audio_id: "audio-Av34km-P-35-pl", reto_id: "R29-Av34km-pl" },
-        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-pl", audio_id: "audio-Av34km-TR-30-pl" },
+        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-pl", audio_id: "audio-Av34km-TR-30-pl" },
         { padreid: "padre-P36", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-36", numero_mapa: 34, texto_id: "txt-Av34km-P36-pl", audio_id: "audio-Av34km-P-36-pl", reto_id: "PZ-04" },
         { padreid: "padre-P37", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-37", numero_mapa: 34, texto_id: "txt-Av34km-P37-pl", audio_id: "audio-Av34km-P-37-pl", reto_id: "R31-Av34km-pl" },
         { padreid: "padre-P38", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-38", numero_mapa: 34, texto_id: "txt-Av34km-P38-pl", audio_id: "audio-Av34km-P-38-pl", reto_id: "R32-Av34km-pl" },
@@ -9736,21 +9736,21 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR38", tipo: "tramo", nombre: "Torre Barroca de la Iglesia de Santa Catalina → Torre del Miguelete", tramo_id: "Av34km-TR-38", numero_mapa: "38→39", texto_id: "txt-Av34km-TR38-pl", audio_id: "audio-Av34km-TR-38-pl" },
         { padreid: "padre-P52", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-52", numero_mapa: 39, texto_id: "txt-Av34km-P52-pl", audio_id: "audio-Av34km-P-52-pl", reto_id: "R41-Av34km-pl" },
         { padreid: "padre-P53", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-53", numero_mapa: 39, texto_id: "txt-Av34km-P53-pl", audio_id: "audio-Av34km-P-53-pl", reto_id: "R42-Av34km-pl" },
-        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-pl", audio_id: "audio-Av34km-P-54-pl", reto_id: "R43-Av34km-pl" },
-        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-pl", audio_id: "audio-Av34km-TR-39-pl" },
-        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-pl", audio_id: "audio-Av34km-P-55-pl", reto_id: "R44-Av34km-pl" },
-        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-pl", audio_id: "audio-Av34km-TR-40-pl" },
+        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-pl", audio_id: "audio-Av34km-P-54-pl", reto_id: "R43-Av34km-pl" },
+        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-pl", audio_id: "audio-Av34km-TR-39-pl" },
+        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-pl", audio_id: "audio-Av34km-P-55-pl", reto_id: "R44-Av34km-pl" },
+        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-pl", audio_id: "audio-Av34km-TR-40-pl" },
         { padreid: "padre-P56", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-56", numero_mapa: 42, texto_id: "txt-Av34km-P56-pl", audio_id: "audio-Av34km-P-56-pl", reto_id: "R45-Av34km-pl" },
         { padreid: "padre-P57", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-57", numero_mapa: 42, texto_id: "txt-Av34km-P57-pl", audio_id: "audio-Av34km-P-57-pl", reto_id: "R46-Av34km-pl" },
         { padreid: "padre-P58", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-58", numero_mapa: 42, texto_id: "txt-Av34km-P58-pl", audio_id: "audio-Av34km-P-58-pl", reto_id: "R47-Av34km-pl" },
-        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-pl", audio_id: "audio-Av34km-P-59-pl" },
+        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de València)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-pl", audio_id: "audio-Av34km-P-59-pl" },
         { padreid: "padre-P60", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-60", numero_mapa: 42, texto_id: "txt-Av34km-P60-pl", audio_id: "audio-Av34km-P-60-pl" },
         { padreid: "padre-P61", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-61", numero_mapa: 42, texto_id: "txt-Av34km-P61-pl", audio_id: "audio-Av34km-P-61-pl", reto_id: "R48-Av34km-pl" },
         { padreid: "padre-P62", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-62", numero_mapa: 42, texto_id: "txt-Av34km-P62-pl", audio_id: "audio-Av34km-P-62-pl", reto_id: "R49-Av34km-pl" },
         { padreid: "padre-TR41", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto → Plaza Décimo Junio Bruto (Museo Arqueológico)", tramo_id: "Av34km-TR-41", numero_mapa: "42→42", texto_id: "txt-Av34km-TR41-pl", audio_id: "audio-Av34km-TR-41-pl" },
         { padreid: "padre-P63", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico)", parada_id: "Av34km-P-63", numero_mapa: 42, texto_id: "txt-Av34km-P63-pl", audio_id: "audio-Av34km-P-63-pl", reto_id: "R50-Av34km-pl" },
         { padreid: "padre-P64", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico", parada_id: "Av34km-P-64", numero_mapa: 42, texto_id: "txt-Av34km-P64-pl", audio_id: "audio-Av34km-P-64-pl", reto_id: "PZ-02" },
-        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-pl", audio_id: "audio-Av34km-P-65-pl", reto_id: "R52-Av34km-pl" },
+        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-pl", audio_id: "audio-Av34km-P-65-pl", reto_id: "R52-Av34km-pl" },
         { padreid: "padre-TR42", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico) → Plaza de la Virgen", tramo_id: "Av34km-TR-42", numero_mapa: "42→43", texto_id: "txt-Av34km-TR42-pl", audio_id: "audio-Av34km-TR-42-pl" },
         { padreid: "padre-P66", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-66", numero_mapa: 43, texto_id: "txt-Av34km-P66-pl", audio_id: "audio-Av34km-P-66-pl" },
         { padreid: "padre-P67", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-67", numero_mapa: 43, texto_id: "txt-Av34km-P67-pl", audio_id: "audio-Av34km-P-67-pl", reto_id: "R53-Av34km-pl" },
@@ -9842,8 +9842,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR79", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av34km-TR-79", numero_mapa: "76→77", texto_id: "txt-Av34km-TR79-pl", audio_id: "audio-Av34km-TR-79-pl" },
         { padreid: "padre-P117", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av34km-P-117", numero_mapa: 77, texto_id: "txt-Av34km-P117-pl", audio_id: "audio-Av34km-P-117-pl" },
         { padreid: "padre-TR80", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av34km-TR-80", numero_mapa: "77→v1", texto_id: "txt-Av34km-TR80-pl", audio_id: "audio-Av34km-TR-80-pl" },
-        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-pl", audio_id: "audio-Av34km-P-118-pl" },
-        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-pl", audio_id: "audio-Av34km-TR-81-pl" },
+        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-pl", audio_id: "audio-Av34km-P-118-pl" },
+        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-pl", audio_id: "audio-Av34km-TR-81-pl" },
         { padreid: "padre-TR82", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av34km-TR-82", numero_mapa: "v5→v8", texto_id: "txt-Av34km-TR82-pl", audio_id: "audio-Av34km-TR-82-pl" },
         { padreid: "padre-P119", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av34km-P-119", numero_mapa: "v8", texto_id: "txt-Av34km-P119-pl", audio_id: "audio-Av34km-P-119-pl", reto_id: "R85-Av34km-pl" },
         { padreid: "padre-TR83", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av34km-TR-83", numero_mapa: "v8→v10", texto_id: "txt-Av34km-TR83-pl", audio_id: "audio-Av34km-TR-83-pl" },
@@ -9857,23 +9857,23 @@ export const DATOS_PADRE = {
         { padreid: "padre-P124", tipo: "parada", nombre: "Puente del Real", parada_id: "Av34km-P-124", numero_mapa: 78, texto_id: "txt-Av34km-P124-pl", audio_id: "audio-Av34km-P-124-pl" },
         { padreid: "padre-TR87", tipo: "tramo", nombre: "Puente del Real → Jardín de la Glorieta", tramo_id: "Av34km-TR-87", numero_mapa: "78→79", texto_id: "txt-Av34km-TR87-pl", audio_id: "audio-Av34km-TR-87-pl" },
         { padreid: "padre-P125", tipo: "parada", nombre: "Jardín de la Glorieta", parada_id: "Av34km-P-125", numero_mapa: 79, texto_id: "txt-Av34km-P125-pl", audio_id: "audio-Av34km-P-125-pl" },
-        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardin de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-pl", audio_id: "audio-Av34km-TR-88-pl" },
+        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardín de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-pl", audio_id: "audio-Av34km-TR-88-pl" },
         { padreid: "padre-P126", tipo: "parada", nombre: "Palacio de Justicia", parada_id: "Av34km-P-126", numero_mapa: 80, texto_id: "txt-Av34km-P126-pl", audio_id: "audio-Av34km-P-126-pl" },
         { padreid: "padre-TR89", tipo: "tramo", nombre: "Palacio de Justicia → Fundación Bancaja 1", tramo_id: "Av34km-TR-89", numero_mapa: "80→81", texto_id: "txt-Av34km-TR89-pl", audio_id: "audio-Av34km-TR-89-pl" },
         { padreid: "padre-P127", tipo: "parada", nombre: "Fundación Bancaja 1", parada_id: "Av34km-P-127", numero_mapa: 81, texto_id: "txt-Av34km-P127-pl", audio_id: "audio-Av34km-P-127-pl", reto_id: "R87-Av34km-pl" },
         { padreid: "padre-TR90", tipo: "tramo", nombre: "Fundación Bancaja 1 → Fundación Bancaja 2", tramo_id: "Av34km-TR-90", numero_mapa: "81→81", texto_id: "txt-Av34km-TR90-pl", audio_id: "audio-Av34km-TR-90-pl" },
         { padreid: "padre-P128", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av34km-P-128", numero_mapa: 81, texto_id: "txt-Av34km-P128-pl", audio_id: "audio-Av34km-P-128-pl" },
-        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-pl", audio_id: "audio-Av34km-TR-91-pl" },
-        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-pl", audio_id: "audio-Av34km-P-129-pl", reto_id: "R88-Av34km-pl" },
-        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-pl", audio_id: "audio-Av34km-P-130-pl" },
-        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-pl", audio_id: "audio-Av34km-TR-92-pl" },
+        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-pl", audio_id: "audio-Av34km-TR-91-pl" },
+        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-pl", audio_id: "audio-Av34km-P-129-pl", reto_id: "R88-Av34km-pl" },
+        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-pl", audio_id: "audio-Av34km-P-130-pl" },
+        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-pl", audio_id: "audio-Av34km-TR-92-pl" },
         { padreid: "padre-P131", tipo: "parada", nombre: "Iglesia San Juan del Hospital", parada_id: "Av34km-P-131", numero_mapa: 83, texto_id: "txt-Av34km-P131-pl", audio_id: "audio-Av34km-P-131-pl" },
         { padreid: "padre-TR93", tipo: "tramo", nombre: "Iglesia San Juan del Hospital → Palacio Arzobispal", tramo_id: "Av34km-TR-93", numero_mapa: "83→84", texto_id: "txt-Av34km-TR93-pl", audio_id: "audio-Av34km-TR-93-pl" },
         { padreid: "padre-P132", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av34km-P-132", numero_mapa: 84, texto_id: "txt-Av34km-P132-pl", audio_id: "audio-Av34km-P-132-pl" },
         { padreid: "padre-TR94", tipo: "tramo", nombre: "Palacio Arzobispal → Museo de la Ciudad", tramo_id: "Av34km-TR-94", numero_mapa: "84→85", texto_id: "txt-Av34km-TR94-pl", audio_id: "audio-Av34km-TR-94-pl" },
         { padreid: "padre-P133", tipo: "parada", nombre: "Museo de la Ciudad", parada_id: "Av34km-P-133", numero_mapa: 85, texto_id: "txt-Av34km-P133-pl", audio_id: "audio-Av34km-P-133-pl" },
         { padreid: "padre-P134", tipo: "parada", nombre: "Cripta de San Vicente Mártir", parada_id: "Av34km-P-134", numero_mapa: 86, texto_id: "txt-Av34km-P134-pl", audio_id: "audio-Av34km-P-134-pl" },
-        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Amudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-pl", audio_id: "audio-Av34km-TR-95-pl" },
+        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Almudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-pl", audio_id: "audio-Av34km-TR-95-pl" },
         { padreid: "padre-P135", tipo: "parada", nombre: "Almudín", parada_id: "Av34km-P-135", numero_mapa: 87, texto_id: "txt-Av34km-P135-pl", audio_id: "audio-Av34km-P-135-pl" },
         { padreid: "padre-TR96", tipo: "tramo", nombre: "Almudín → Iglesia de San Lorenzo y Cortes Valencianas", tramo_id: "Av34km-TR-96", numero_mapa: "87→88/89", texto_id: "txt-Av34km-TR96-pl", audio_id: "audio-Av34km-TR-96-pl" },
         { padreid: "padre-P136", tipo: "parada", nombre: "Iglesia de San Lorenzo", parada_id: "Av34km-P-136", numero_mapa: 88, texto_id: "txt-Av34km-P136-pl", audio_id: "audio-Av34km-P-136-pl", reto_id: "R89-Av34km-pl" },
@@ -9891,9 +9891,9 @@ export const DATOS_PADRE = {
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-pt", audio_id: "audio-intro-pt", reto_id: "R2-Av34km-pt" },
 
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av34km-P-0", numero_mapa: 1, texto_id: "txt-Av34km-P0-pt", audio_id: "audio-Av34km-P-0-pt", reto_id: "R3-Av34km-pt" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-pt", audio_id: "audio-Av34km-TR-1-pt" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-pt", audio_id: "audio-Av34km-P-1-pt", reto_id: "PZ-19" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-pt", audio_id: "audio-Av34km-TR-2-pt" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-pt", audio_id: "audio-Av34km-TR-1-pt" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-pt", audio_id: "audio-Av34km-P-1-pt", reto_id: "PZ-19" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-pt", audio_id: "audio-Av34km-TR-2-pt" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av34km-P-2", numero_mapa: "-", texto_id: "txt-Av34km-P2-pt", audio_id: "audio-Av34km-P-2-pt" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos → Puente de la Exposición", tramo_id: "Av34km-TR-3", numero_mapa: "-→3→4", texto_id: "txt-Av34km-TR3-pt", audio_id: "audio-Av34km-TR-3-pt" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Puente de la Exposición", parada_id: "Av34km-P-3", numero_mapa: 4, texto_id: "txt-Av34km-P3-pt", audio_id: "audio-Av34km-P-3-pt", reto_id: "R5-Av34km-pt" },
@@ -9909,17 +9909,17 @@ export const DATOS_PADRE = {
         { padreid: "padre-P8", tipo: "parada", nombre: "Gulliver", parada_id: "Av34km-P-8", numero_mapa: 10, texto_id: "txt-Av34km-P8-pt", audio_id: "audio-Av34km-P-8-pt", reto_id: "R9-Av34km-pt" },
         { padreid: "padre-TR9", tipo: "tramo", nombre: "Gulliver → Pistas de Patinaje", tramo_id: "Av34km-TR-9", numero_mapa: "10→11", texto_id: "txt-Av34km-TR9-pt", audio_id: "audio-Av34km-TR-9-pt" },
         { padreid: "padre-P9", tipo: "parada", nombre: "Pistas de Patinaje", parada_id: "Av34km-P-9", numero_mapa: 11, texto_id: "txt-Av34km-P9-pt", audio_id: "audio-Av34km-P-9-pt" },
-        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-pt", audio_id: "audio-Av34km-TR-10-pt" },
-        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-pt", audio_id: "audio-Av34km-P-10-pt" },
-        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-pt", audio_id: "audio-Av34km-P-11-pt" },
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-pt", audio_id: "audio-Av34km-TR-11-pt" },
-        { padreid: "padre-P12", tipo: "parada", nombre: "Puente l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-pt", audio_id: "audio-Av34km-P-12-pt", reto_id: "PZ-09" },
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-pt", audio_id: "audio-Av34km-TR-12-pt" },
+        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-pt", audio_id: "audio-Av34km-TR-10-pt" },
+        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-pt", audio_id: "audio-Av34km-P-10-pt" },
+        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-pt", audio_id: "audio-Av34km-P-11-pt" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-pt", audio_id: "audio-Av34km-TR-11-pt" },
+        { padreid: "padre-P12", tipo: "parada", nombre: "Puente de l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-pt", audio_id: "audio-Av34km-P-12-pt", reto_id: "PZ-09" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-pt", audio_id: "audio-Av34km-TR-12-pt" },
         { padreid: "padre-P13", tipo: "parada", nombre: "Ágora y Oceanogràfic", parada_id: "Av34km-P-13", numero_mapa: "16/17", texto_id: "txt-Av34km-P13-pt", audio_id: "audio-Av34km-P-13-pt" },
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Ágora y Oceanogràfic → Umbracle", tramo_id: "Av34km-TR-13", numero_mapa: "16/17→18", texto_id: "txt-Av34km-TR13-pt", audio_id: "audio-Av34km-TR-13-pt" },
         { padreid: "padre-P14", tipo: "parada", nombre: "Umbracle", parada_id: "Av34km-P-14", numero_mapa: 18, texto_id: "txt-Av34km-P14-pt", audio_id: "audio-Av34km-P-14-pt", reto_id: "R11-Av34km-pt" },
-        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-pt", audio_id: "audio-Av34km-TR-14-pt" },
-        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisféric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-pt", audio_id: "audio-Av34km-P-15-pt", reto_id: "R12-Av34km-pt" },
+        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-pt", audio_id: "audio-Av34km-TR-14-pt" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-pt", audio_id: "audio-Av34km-P-15-pt", reto_id: "R12-Av34km-pt" },
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av34km-TR-15", numero_mapa: "19→6", texto_id: "txt-Av34km-TR15-pt", audio_id: "audio-Av34km-TR-15-pt" },
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente de la Mar", parada_id: "Av34km-P-16", numero_mapa: 6, texto_id: "txt-Av34km-P16-pt", audio_id: "audio-Av34km-P-16-pt", reto_id: "R13-Av34km-pt" },
         { padreid: "padre-TR16", tipo: "tramo", nombre: "Puente de la Mar → Puerta de la Mar", tramo_id: "Av34km-TR-16", numero_mapa: "6→20→21", texto_id: "txt-Av34km-TR16-pt", audio_id: "audio-Av34km-TR-16-pt" },
@@ -9947,7 +9947,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-P29", tipo: "parada", nombre: "Palacio de Comunicaciones (Correos)", parada_id: "Av34km-P-29", numero_mapa: 29, texto_id: "txt-Av34km-P29-pt", audio_id: "audio-Av34km-P-29-pt", reto_id: "R24-Av34km-pt" },
         { padreid: "padre-P30", tipo: "parada", nombre: "Edificio Suay - La Equitativa", parada_id: "Av34km-P-30", numero_mapa: "-", texto_id: "txt-Av34km-P30-pt", audio_id: "audio-Av34km-P-30-pt", reto_id: "R25-Av34km-pt" },
         { padreid: "padre-TR26", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av34km-TR-26", numero_mapa: "29→30", texto_id: "txt-Av34km-TR26-pt", audio_id: "audio-Av34km-TR-26-pt" },
-        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-pt", audio_id: "audio-Av34km-P-31-pt", reto_id: "R26-Av34km-pt" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de València", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-pt", audio_id: "audio-Av34km-P-31-pt", reto_id: "R26-Av34km-pt" },
         { padreid: "padre-TR27", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av34km-TR-27", numero_mapa: "30→31", texto_id: "txt-Av34km-TR27-pt", audio_id: "audio-Av34km-TR-27-pt" },
         { padreid: "padre-P32", tipo: "parada", nombre: "Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", parada_id: "Av34km-P-32", numero_mapa: 31, texto_id: "txt-Av34km-P32-pt", audio_id: "audio-Av34km-P-32-pt" },
         { padreid: "padre-TR28", tipo: "tramo", nombre: "Palacio del Marqués → Mercado Central", tramo_id: "Av34km-TR-28", numero_mapa: "31→32", texto_id: "txt-Av34km-TR28-pt", audio_id: "audio-Av34km-TR-28-pt" },
@@ -9955,7 +9955,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Mercado Central → Iglesia de los Santos Juanes (San Juan del Mercado)", tramo_id: "Av34km-TR-29", numero_mapa: "32→33", texto_id: "txt-Av34km-TR29-pt", audio_id: "audio-Av34km-TR-29-pt" },
         { padreid: "padre-P34", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-34", numero_mapa: 33, texto_id: "txt-Av34km-P34-pt", audio_id: "audio-Av34km-P-34-pt", reto_id: "R28-Av34km-pt" },
         { padreid: "padre-P35", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-35", numero_mapa: 33, texto_id: "txt-Av34km-P35-pt", audio_id: "audio-Av34km-P-35-pt", reto_id: "R29-Av34km-pt" },
-        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-pt", audio_id: "audio-Av34km-TR-30-pt" },
+        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-pt", audio_id: "audio-Av34km-TR-30-pt" },
         { padreid: "padre-P36", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-36", numero_mapa: 34, texto_id: "txt-Av34km-P36-pt", audio_id: "audio-Av34km-P-36-pt", reto_id: "PZ-04" },
         { padreid: "padre-P37", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-37", numero_mapa: 34, texto_id: "txt-Av34km-P37-pt", audio_id: "audio-Av34km-P-37-pt", reto_id: "R31-Av34km-pt" },
         { padreid: "padre-P38", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-38", numero_mapa: 34, texto_id: "txt-Av34km-P38-pt", audio_id: "audio-Av34km-P-38-pt", reto_id: "R32-Av34km-pt" },
@@ -9982,21 +9982,21 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR38", tipo: "tramo", nombre: "Torre Barroca de la Iglesia de Santa Catalina → Torre del Miguelete", tramo_id: "Av34km-TR-38", numero_mapa: "38→39", texto_id: "txt-Av34km-TR38-pt", audio_id: "audio-Av34km-TR-38-pt" },
         { padreid: "padre-P52", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-52", numero_mapa: 39, texto_id: "txt-Av34km-P52-pt", audio_id: "audio-Av34km-P-52-pt", reto_id: "R41-Av34km-pt" },
         { padreid: "padre-P53", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-53", numero_mapa: 39, texto_id: "txt-Av34km-P53-pt", audio_id: "audio-Av34km-P-53-pt", reto_id: "R42-Av34km-pt" },
-        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-pt", audio_id: "audio-Av34km-P-54-pt", reto_id: "R43-Av34km-pt" },
-        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-pt", audio_id: "audio-Av34km-TR-39-pt" },
-        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-pt", audio_id: "audio-Av34km-P-55-pt", reto_id: "R44-Av34km-pt" },
-        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-pt", audio_id: "audio-Av34km-TR-40-pt" },
+        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-pt", audio_id: "audio-Av34km-P-54-pt", reto_id: "R43-Av34km-pt" },
+        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-pt", audio_id: "audio-Av34km-TR-39-pt" },
+        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-pt", audio_id: "audio-Av34km-P-55-pt", reto_id: "R44-Av34km-pt" },
+        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-pt", audio_id: "audio-Av34km-TR-40-pt" },
         { padreid: "padre-P56", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-56", numero_mapa: 42, texto_id: "txt-Av34km-P56-pt", audio_id: "audio-Av34km-P-56-pt", reto_id: "R45-Av34km-pt" },
         { padreid: "padre-P57", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-57", numero_mapa: 42, texto_id: "txt-Av34km-P57-pt", audio_id: "audio-Av34km-P-57-pt", reto_id: "R46-Av34km-pt" },
         { padreid: "padre-P58", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-58", numero_mapa: 42, texto_id: "txt-Av34km-P58-pt", audio_id: "audio-Av34km-P-58-pt", reto_id: "R47-Av34km-pt" },
-        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-pt", audio_id: "audio-Av34km-P-59-pt" },
+        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de València)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-pt", audio_id: "audio-Av34km-P-59-pt" },
         { padreid: "padre-P60", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-60", numero_mapa: 42, texto_id: "txt-Av34km-P60-pt", audio_id: "audio-Av34km-P-60-pt" },
         { padreid: "padre-P61", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-61", numero_mapa: 42, texto_id: "txt-Av34km-P61-pt", audio_id: "audio-Av34km-P-61-pt", reto_id: "R48-Av34km-pt" },
         { padreid: "padre-P62", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-62", numero_mapa: 42, texto_id: "txt-Av34km-P62-pt", audio_id: "audio-Av34km-P-62-pt", reto_id: "R49-Av34km-pt" },
         { padreid: "padre-TR41", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto → Plaza Décimo Junio Bruto (Museo Arqueológico)", tramo_id: "Av34km-TR-41", numero_mapa: "42→42", texto_id: "txt-Av34km-TR41-pt", audio_id: "audio-Av34km-TR-41-pt" },
         { padreid: "padre-P63", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico)", parada_id: "Av34km-P-63", numero_mapa: 42, texto_id: "txt-Av34km-P63-pt", audio_id: "audio-Av34km-P-63-pt", reto_id: "R50-Av34km-pt" },
         { padreid: "padre-P64", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico", parada_id: "Av34km-P-64", numero_mapa: 42, texto_id: "txt-Av34km-P64-pt", audio_id: "audio-Av34km-P-64-pt", reto_id: "PZ-02" },
-        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-pt", audio_id: "audio-Av34km-P-65-pt", reto_id: "R52-Av34km-pt" },
+        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-pt", audio_id: "audio-Av34km-P-65-pt", reto_id: "R52-Av34km-pt" },
         { padreid: "padre-TR42", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico) → Plaza de la Virgen", tramo_id: "Av34km-TR-42", numero_mapa: "42→43", texto_id: "txt-Av34km-TR42-pt", audio_id: "audio-Av34km-TR-42-pt" },
         { padreid: "padre-P66", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-66", numero_mapa: 43, texto_id: "txt-Av34km-P66-pt", audio_id: "audio-Av34km-P-66-pt" },
         { padreid: "padre-P67", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-67", numero_mapa: 43, texto_id: "txt-Av34km-P67-pt", audio_id: "audio-Av34km-P-67-pt", reto_id: "R53-Av34km-pt" },
@@ -10088,8 +10088,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR79", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av34km-TR-79", numero_mapa: "76→77", texto_id: "txt-Av34km-TR79-pt", audio_id: "audio-Av34km-TR-79-pt" },
         { padreid: "padre-P117", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av34km-P-117", numero_mapa: 77, texto_id: "txt-Av34km-P117-pt", audio_id: "audio-Av34km-P-117-pt" },
         { padreid: "padre-TR80", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av34km-TR-80", numero_mapa: "77→v1", texto_id: "txt-Av34km-TR80-pt", audio_id: "audio-Av34km-TR-80-pt" },
-        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-pt", audio_id: "audio-Av34km-P-118-pt" },
-        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-pt", audio_id: "audio-Av34km-TR-81-pt" },
+        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-pt", audio_id: "audio-Av34km-P-118-pt" },
+        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-pt", audio_id: "audio-Av34km-TR-81-pt" },
         { padreid: "padre-TR82", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av34km-TR-82", numero_mapa: "v5→v8", texto_id: "txt-Av34km-TR82-pt", audio_id: "audio-Av34km-TR-82-pt" },
         { padreid: "padre-P119", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av34km-P-119", numero_mapa: "v8", texto_id: "txt-Av34km-P119-pt", audio_id: "audio-Av34km-P-119-pt", reto_id: "R85-Av34km-pt" },
         { padreid: "padre-TR83", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av34km-TR-83", numero_mapa: "v8→v10", texto_id: "txt-Av34km-TR83-pt", audio_id: "audio-Av34km-TR-83-pt" },
@@ -10103,23 +10103,23 @@ export const DATOS_PADRE = {
         { padreid: "padre-P124", tipo: "parada", nombre: "Puente del Real", parada_id: "Av34km-P-124", numero_mapa: 78, texto_id: "txt-Av34km-P124-pt", audio_id: "audio-Av34km-P-124-pt" },
         { padreid: "padre-TR87", tipo: "tramo", nombre: "Puente del Real → Jardín de la Glorieta", tramo_id: "Av34km-TR-87", numero_mapa: "78→79", texto_id: "txt-Av34km-TR87-pt", audio_id: "audio-Av34km-TR-87-pt" },
         { padreid: "padre-P125", tipo: "parada", nombre: "Jardín de la Glorieta", parada_id: "Av34km-P-125", numero_mapa: 79, texto_id: "txt-Av34km-P125-pt", audio_id: "audio-Av34km-P-125-pt" },
-        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardin de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-pt", audio_id: "audio-Av34km-TR-88-pt" },
+        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardín de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-pt", audio_id: "audio-Av34km-TR-88-pt" },
         { padreid: "padre-P126", tipo: "parada", nombre: "Palacio de Justicia", parada_id: "Av34km-P-126", numero_mapa: 80, texto_id: "txt-Av34km-P126-pt", audio_id: "audio-Av34km-P-126-pt" },
         { padreid: "padre-TR89", tipo: "tramo", nombre: "Palacio de Justicia → Fundación Bancaja 1", tramo_id: "Av34km-TR-89", numero_mapa: "80→81", texto_id: "txt-Av34km-TR89-pt", audio_id: "audio-Av34km-TR-89-pt" },
         { padreid: "padre-P127", tipo: "parada", nombre: "Fundación Bancaja 1", parada_id: "Av34km-P-127", numero_mapa: 81, texto_id: "txt-Av34km-P127-pt", audio_id: "audio-Av34km-P-127-pt", reto_id: "R87-Av34km-pt" },
         { padreid: "padre-TR90", tipo: "tramo", nombre: "Fundación Bancaja 1 → Fundación Bancaja 2", tramo_id: "Av34km-TR-90", numero_mapa: "81→81", texto_id: "txt-Av34km-TR90-pt", audio_id: "audio-Av34km-TR-90-pt" },
         { padreid: "padre-P128", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av34km-P-128", numero_mapa: 81, texto_id: "txt-Av34km-P128-pt", audio_id: "audio-Av34km-P-128-pt" },
-        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-pt", audio_id: "audio-Av34km-TR-91-pt" },
-        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-pt", audio_id: "audio-Av34km-P-129-pt", reto_id: "R88-Av34km-pt" },
-        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-pt", audio_id: "audio-Av34km-P-130-pt" },
-        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-pt", audio_id: "audio-Av34km-TR-92-pt" },
+        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-pt", audio_id: "audio-Av34km-TR-91-pt" },
+        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-pt", audio_id: "audio-Av34km-P-129-pt", reto_id: "R88-Av34km-pt" },
+        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-pt", audio_id: "audio-Av34km-P-130-pt" },
+        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-pt", audio_id: "audio-Av34km-TR-92-pt" },
         { padreid: "padre-P131", tipo: "parada", nombre: "Iglesia San Juan del Hospital", parada_id: "Av34km-P-131", numero_mapa: 83, texto_id: "txt-Av34km-P131-pt", audio_id: "audio-Av34km-P-131-pt" },
         { padreid: "padre-TR93", tipo: "tramo", nombre: "Iglesia San Juan del Hospital → Palacio Arzobispal", tramo_id: "Av34km-TR-93", numero_mapa: "83→84", texto_id: "txt-Av34km-TR93-pt", audio_id: "audio-Av34km-TR-93-pt" },
         { padreid: "padre-P132", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av34km-P-132", numero_mapa: 84, texto_id: "txt-Av34km-P132-pt", audio_id: "audio-Av34km-P-132-pt" },
         { padreid: "padre-TR94", tipo: "tramo", nombre: "Palacio Arzobispal → Museo de la Ciudad", tramo_id: "Av34km-TR-94", numero_mapa: "84→85", texto_id: "txt-Av34km-TR94-pt", audio_id: "audio-Av34km-TR-94-pt" },
         { padreid: "padre-P133", tipo: "parada", nombre: "Museo de la Ciudad", parada_id: "Av34km-P-133", numero_mapa: 85, texto_id: "txt-Av34km-P133-pt", audio_id: "audio-Av34km-P-133-pt" },
         { padreid: "padre-P134", tipo: "parada", nombre: "Cripta de San Vicente Mártir", parada_id: "Av34km-P-134", numero_mapa: 86, texto_id: "txt-Av34km-P134-pt", audio_id: "audio-Av34km-P-134-pt" },
-        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Amudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-pt", audio_id: "audio-Av34km-TR-95-pt" },
+        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Almudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-pt", audio_id: "audio-Av34km-TR-95-pt" },
         { padreid: "padre-P135", tipo: "parada", nombre: "Almudín", parada_id: "Av34km-P-135", numero_mapa: 87, texto_id: "txt-Av34km-P135-pt", audio_id: "audio-Av34km-P-135-pt" },
         { padreid: "padre-TR96", tipo: "tramo", nombre: "Almudín → Iglesia de San Lorenzo y Cortes Valencianas", tramo_id: "Av34km-TR-96", numero_mapa: "87→88/89", texto_id: "txt-Av34km-TR96-pt", audio_id: "audio-Av34km-TR-96-pt" },
         { padreid: "padre-P136", tipo: "parada", nombre: "Iglesia de San Lorenzo", parada_id: "Av34km-P-136", numero_mapa: 88, texto_id: "txt-Av34km-P136-pt", audio_id: "audio-Av34km-P-136-pt", reto_id: "R89-Av34km-pt" },
@@ -10137,9 +10137,9 @@ export const DATOS_PADRE = {
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-ru", audio_id: "audio-intro-ru", reto_id: "R2-Av34km-ru" },
 
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av34km-P-0", numero_mapa: 1, texto_id: "txt-Av34km-P0-ru", audio_id: "audio-Av34km-P-0-ru", reto_id: "R3-Av34km-ru" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-ru", audio_id: "audio-Av34km-TR-1-ru" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-ru", audio_id: "audio-Av34km-P-1-ru", reto_id: "PZ-19" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-ru", audio_id: "audio-Av34km-TR-2-ru" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-ru", audio_id: "audio-Av34km-TR-1-ru" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-ru", audio_id: "audio-Av34km-P-1-ru", reto_id: "PZ-19" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-ru", audio_id: "audio-Av34km-TR-2-ru" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av34km-P-2", numero_mapa: "-", texto_id: "txt-Av34km-P2-ru", audio_id: "audio-Av34km-P-2-ru" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos → Puente de la Exposición", tramo_id: "Av34km-TR-3", numero_mapa: "-→3→4", texto_id: "txt-Av34km-TR3-ru", audio_id: "audio-Av34km-TR-3-ru" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Puente de la Exposición", parada_id: "Av34km-P-3", numero_mapa: 4, texto_id: "txt-Av34km-P3-ru", audio_id: "audio-Av34km-P-3-ru", reto_id: "R5-Av34km-ru" },
@@ -10155,17 +10155,17 @@ export const DATOS_PADRE = {
         { padreid: "padre-P8", tipo: "parada", nombre: "Gulliver", parada_id: "Av34km-P-8", numero_mapa: 10, texto_id: "txt-Av34km-P8-ru", audio_id: "audio-Av34km-P-8-ru", reto_id: "R9-Av34km-ru" },
         { padreid: "padre-TR9", tipo: "tramo", nombre: "Gulliver → Pistas de Patinaje", tramo_id: "Av34km-TR-9", numero_mapa: "10→11", texto_id: "txt-Av34km-TR9-ru", audio_id: "audio-Av34km-TR-9-ru" },
         { padreid: "padre-P9", tipo: "parada", nombre: "Pistas de Patinaje", parada_id: "Av34km-P-9", numero_mapa: 11, texto_id: "txt-Av34km-P9-ru", audio_id: "audio-Av34km-P-9-ru" },
-        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-ru", audio_id: "audio-Av34km-TR-10-ru" },
-        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-ru", audio_id: "audio-Av34km-P-10-ru" },
-        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-ru", audio_id: "audio-Av34km-P-11-ru" },
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-ru", audio_id: "audio-Av34km-TR-11-ru" },
-        { padreid: "padre-P12", tipo: "parada", nombre: "Puente l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-ru", audio_id: "audio-Av34km-P-12-ru", reto_id: "PZ-09" },
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-ru", audio_id: "audio-Av34km-TR-12-ru" },
+        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-ru", audio_id: "audio-Av34km-TR-10-ru" },
+        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-ru", audio_id: "audio-Av34km-P-10-ru" },
+        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-ru", audio_id: "audio-Av34km-P-11-ru" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-ru", audio_id: "audio-Av34km-TR-11-ru" },
+        { padreid: "padre-P12", tipo: "parada", nombre: "Puente de l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-ru", audio_id: "audio-Av34km-P-12-ru", reto_id: "PZ-09" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-ru", audio_id: "audio-Av34km-TR-12-ru" },
         { padreid: "padre-P13", tipo: "parada", nombre: "Ágora y Oceanogràfic", parada_id: "Av34km-P-13", numero_mapa: "16/17", texto_id: "txt-Av34km-P13-ru", audio_id: "audio-Av34km-P-13-ru" },
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Ágora y Oceanogràfic → Umbracle", tramo_id: "Av34km-TR-13", numero_mapa: "16/17→18", texto_id: "txt-Av34km-TR13-ru", audio_id: "audio-Av34km-TR-13-ru" },
         { padreid: "padre-P14", tipo: "parada", nombre: "Umbracle", parada_id: "Av34km-P-14", numero_mapa: 18, texto_id: "txt-Av34km-P14-ru", audio_id: "audio-Av34km-P-14-ru", reto_id: "R11-Av34km-ru" },
-        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-ru", audio_id: "audio-Av34km-TR-14-ru" },
-        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisféric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-ru", audio_id: "audio-Av34km-P-15-ru", reto_id: "R12-Av34km-ru" },
+        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-ru", audio_id: "audio-Av34km-TR-14-ru" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-ru", audio_id: "audio-Av34km-P-15-ru", reto_id: "R12-Av34km-ru" },
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av34km-TR-15", numero_mapa: "19→6", texto_id: "txt-Av34km-TR15-ru", audio_id: "audio-Av34km-TR-15-ru" },
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente de la Mar", parada_id: "Av34km-P-16", numero_mapa: 6, texto_id: "txt-Av34km-P16-ru", audio_id: "audio-Av34km-P-16-ru", reto_id: "R13-Av34km-ru" },
         { padreid: "padre-TR16", tipo: "tramo", nombre: "Puente de la Mar → Puerta de la Mar", tramo_id: "Av34km-TR-16", numero_mapa: "6→20→21", texto_id: "txt-Av34km-TR16-ru", audio_id: "audio-Av34km-TR-16-ru" },
@@ -10193,7 +10193,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-P29", tipo: "parada", nombre: "Palacio de Comunicaciones (Correos)", parada_id: "Av34km-P-29", numero_mapa: 29, texto_id: "txt-Av34km-P29-ru", audio_id: "audio-Av34km-P-29-ru", reto_id: "R24-Av34km-ru" },
         { padreid: "padre-P30", tipo: "parada", nombre: "Edificio Suay - La Equitativa", parada_id: "Av34km-P-30", numero_mapa: "-", texto_id: "txt-Av34km-P30-ru", audio_id: "audio-Av34km-P-30-ru", reto_id: "R25-Av34km-ru" },
         { padreid: "padre-TR26", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av34km-TR-26", numero_mapa: "29→30", texto_id: "txt-Av34km-TR26-ru", audio_id: "audio-Av34km-TR-26-ru" },
-        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-ru", audio_id: "audio-Av34km-P-31-ru", reto_id: "R26-Av34km-ru" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de València", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-ru", audio_id: "audio-Av34km-P-31-ru", reto_id: "R26-Av34km-ru" },
         { padreid: "padre-TR27", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av34km-TR-27", numero_mapa: "30→31", texto_id: "txt-Av34km-TR27-ru", audio_id: "audio-Av34km-TR-27-ru" },
         { padreid: "padre-P32", tipo: "parada", nombre: "Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", parada_id: "Av34km-P-32", numero_mapa: 31, texto_id: "txt-Av34km-P32-ru", audio_id: "audio-Av34km-P-32-ru" },
         { padreid: "padre-TR28", tipo: "tramo", nombre: "Palacio del Marqués → Mercado Central", tramo_id: "Av34km-TR-28", numero_mapa: "31→32", texto_id: "txt-Av34km-TR28-ru", audio_id: "audio-Av34km-TR-28-ru" },
@@ -10201,7 +10201,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Mercado Central → Iglesia de los Santos Juanes (San Juan del Mercado)", tramo_id: "Av34km-TR-29", numero_mapa: "32→33", texto_id: "txt-Av34km-TR29-ru", audio_id: "audio-Av34km-TR-29-ru" },
         { padreid: "padre-P34", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-34", numero_mapa: 33, texto_id: "txt-Av34km-P34-ru", audio_id: "audio-Av34km-P-34-ru", reto_id: "R28-Av34km-ru" },
         { padreid: "padre-P35", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-35", numero_mapa: 33, texto_id: "txt-Av34km-P35-ru", audio_id: "audio-Av34km-P-35-ru", reto_id: "R29-Av34km-ru" },
-        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-ru", audio_id: "audio-Av34km-TR-30-ru" },
+        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-ru", audio_id: "audio-Av34km-TR-30-ru" },
         { padreid: "padre-P36", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-36", numero_mapa: 34, texto_id: "txt-Av34km-P36-ru", audio_id: "audio-Av34km-P-36-ru", reto_id: "PZ-04" },
         { padreid: "padre-P37", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-37", numero_mapa: 34, texto_id: "txt-Av34km-P37-ru", audio_id: "audio-Av34km-P-37-ru", reto_id: "R31-Av34km-ru" },
         { padreid: "padre-P38", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-38", numero_mapa: 34, texto_id: "txt-Av34km-P38-ru", audio_id: "audio-Av34km-P-38-ru", reto_id: "R32-Av34km-ru" },
@@ -10228,21 +10228,21 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR38", tipo: "tramo", nombre: "Torre Barroca de la Iglesia de Santa Catalina → Torre del Miguelete", tramo_id: "Av34km-TR-38", numero_mapa: "38→39", texto_id: "txt-Av34km-TR38-ru", audio_id: "audio-Av34km-TR-38-ru" },
         { padreid: "padre-P52", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-52", numero_mapa: 39, texto_id: "txt-Av34km-P52-ru", audio_id: "audio-Av34km-P-52-ru", reto_id: "R41-Av34km-ru" },
         { padreid: "padre-P53", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-53", numero_mapa: 39, texto_id: "txt-Av34km-P53-ru", audio_id: "audio-Av34km-P-53-ru", reto_id: "R42-Av34km-ru" },
-        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-ru", audio_id: "audio-Av34km-P-54-ru", reto_id: "R43-Av34km-ru" },
-        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-ru", audio_id: "audio-Av34km-TR-39-ru" },
-        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-ru", audio_id: "audio-Av34km-P-55-ru", reto_id: "R44-Av34km-ru" },
-        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-ru", audio_id: "audio-Av34km-TR-40-ru" },
+        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-ru", audio_id: "audio-Av34km-P-54-ru", reto_id: "R43-Av34km-ru" },
+        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-ru", audio_id: "audio-Av34km-TR-39-ru" },
+        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-ru", audio_id: "audio-Av34km-P-55-ru", reto_id: "R44-Av34km-ru" },
+        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-ru", audio_id: "audio-Av34km-TR-40-ru" },
         { padreid: "padre-P56", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-56", numero_mapa: 42, texto_id: "txt-Av34km-P56-ru", audio_id: "audio-Av34km-P-56-ru", reto_id: "R45-Av34km-ru" },
         { padreid: "padre-P57", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-57", numero_mapa: 42, texto_id: "txt-Av34km-P57-ru", audio_id: "audio-Av34km-P-57-ru", reto_id: "R46-Av34km-ru" },
         { padreid: "padre-P58", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-58", numero_mapa: 42, texto_id: "txt-Av34km-P58-ru", audio_id: "audio-Av34km-P-58-ru", reto_id: "R47-Av34km-ru" },
-        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-ru", audio_id: "audio-Av34km-P-59-ru" },
+        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de València)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-ru", audio_id: "audio-Av34km-P-59-ru" },
         { padreid: "padre-P60", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-60", numero_mapa: 42, texto_id: "txt-Av34km-P60-ru", audio_id: "audio-Av34km-P-60-ru" },
         { padreid: "padre-P61", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-61", numero_mapa: 42, texto_id: "txt-Av34km-P61-ru", audio_id: "audio-Av34km-P-61-ru", reto_id: "R48-Av34km-ru" },
         { padreid: "padre-P62", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-62", numero_mapa: 42, texto_id: "txt-Av34km-P62-ru", audio_id: "audio-Av34km-P-62-ru", reto_id: "R49-Av34km-ru" },
         { padreid: "padre-TR41", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto → Plaza Décimo Junio Bruto (Museo Arqueológico)", tramo_id: "Av34km-TR-41", numero_mapa: "42→42", texto_id: "txt-Av34km-TR41-ru", audio_id: "audio-Av34km-TR-41-ru" },
         { padreid: "padre-P63", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico)", parada_id: "Av34km-P-63", numero_mapa: 42, texto_id: "txt-Av34km-P63-ru", audio_id: "audio-Av34km-P-63-ru", reto_id: "R50-Av34km-ru" },
         { padreid: "padre-P64", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico", parada_id: "Av34km-P-64", numero_mapa: 42, texto_id: "txt-Av34km-P64-ru", audio_id: "audio-Av34km-P-64-ru", reto_id: "PZ-02" },
-        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-ru", audio_id: "audio-Av34km-P-65-ru", reto_id: "R52-Av34km-ru" },
+        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-ru", audio_id: "audio-Av34km-P-65-ru", reto_id: "R52-Av34km-ru" },
         { padreid: "padre-TR42", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico) → Plaza de la Virgen", tramo_id: "Av34km-TR-42", numero_mapa: "42→43", texto_id: "txt-Av34km-TR42-ru", audio_id: "audio-Av34km-TR-42-ru" },
         { padreid: "padre-P66", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-66", numero_mapa: 43, texto_id: "txt-Av34km-P66-ru", audio_id: "audio-Av34km-P-66-ru" },
         { padreid: "padre-P67", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-67", numero_mapa: 43, texto_id: "txt-Av34km-P67-ru", audio_id: "audio-Av34km-P-67-ru", reto_id: "R53-Av34km-ru" },
@@ -10334,8 +10334,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR79", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av34km-TR-79", numero_mapa: "76→77", texto_id: "txt-Av34km-TR79-ru", audio_id: "audio-Av34km-TR-79-ru" },
         { padreid: "padre-P117", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av34km-P-117", numero_mapa: 77, texto_id: "txt-Av34km-P117-ru", audio_id: "audio-Av34km-P-117-ru" },
         { padreid: "padre-TR80", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av34km-TR-80", numero_mapa: "77→v1", texto_id: "txt-Av34km-TR80-ru", audio_id: "audio-Av34km-TR-80-ru" },
-        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-ru", audio_id: "audio-Av34km-P-118-ru" },
-        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-ru", audio_id: "audio-Av34km-TR-81-ru" },
+        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-ru", audio_id: "audio-Av34km-P-118-ru" },
+        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-ru", audio_id: "audio-Av34km-TR-81-ru" },
         { padreid: "padre-TR82", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av34km-TR-82", numero_mapa: "v5→v8", texto_id: "txt-Av34km-TR82-ru", audio_id: "audio-Av34km-TR-82-ru" },
         { padreid: "padre-P119", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av34km-P-119", numero_mapa: "v8", texto_id: "txt-Av34km-P119-ru", audio_id: "audio-Av34km-P-119-ru", reto_id: "R85-Av34km-ru" },
         { padreid: "padre-TR83", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av34km-TR-83", numero_mapa: "v8→v10", texto_id: "txt-Av34km-TR83-ru", audio_id: "audio-Av34km-TR-83-ru" },
@@ -10349,23 +10349,23 @@ export const DATOS_PADRE = {
         { padreid: "padre-P124", tipo: "parada", nombre: "Puente del Real", parada_id: "Av34km-P-124", numero_mapa: 78, texto_id: "txt-Av34km-P124-ru", audio_id: "audio-Av34km-P-124-ru" },
         { padreid: "padre-TR87", tipo: "tramo", nombre: "Puente del Real → Jardín de la Glorieta", tramo_id: "Av34km-TR-87", numero_mapa: "78→79", texto_id: "txt-Av34km-TR87-ru", audio_id: "audio-Av34km-TR-87-ru" },
         { padreid: "padre-P125", tipo: "parada", nombre: "Jardín de la Glorieta", parada_id: "Av34km-P-125", numero_mapa: 79, texto_id: "txt-Av34km-P125-ru", audio_id: "audio-Av34km-P-125-ru" },
-        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardin de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-ru", audio_id: "audio-Av34km-TR-88-ru" },
+        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardín de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-ru", audio_id: "audio-Av34km-TR-88-ru" },
         { padreid: "padre-P126", tipo: "parada", nombre: "Palacio de Justicia", parada_id: "Av34km-P-126", numero_mapa: 80, texto_id: "txt-Av34km-P126-ru", audio_id: "audio-Av34km-P-126-ru" },
         { padreid: "padre-TR89", tipo: "tramo", nombre: "Palacio de Justicia → Fundación Bancaja 1", tramo_id: "Av34km-TR-89", numero_mapa: "80→81", texto_id: "txt-Av34km-TR89-ru", audio_id: "audio-Av34km-TR-89-ru" },
         { padreid: "padre-P127", tipo: "parada", nombre: "Fundación Bancaja 1", parada_id: "Av34km-P-127", numero_mapa: 81, texto_id: "txt-Av34km-P127-ru", audio_id: "audio-Av34km-P-127-ru", reto_id: "R87-Av34km-ru" },
         { padreid: "padre-TR90", tipo: "tramo", nombre: "Fundación Bancaja 1 → Fundación Bancaja 2", tramo_id: "Av34km-TR-90", numero_mapa: "81→81", texto_id: "txt-Av34km-TR90-ru", audio_id: "audio-Av34km-TR-90-ru" },
         { padreid: "padre-P128", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av34km-P-128", numero_mapa: 81, texto_id: "txt-Av34km-P128-ru", audio_id: "audio-Av34km-P-128-ru" },
-        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-ru", audio_id: "audio-Av34km-TR-91-ru" },
-        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-ru", audio_id: "audio-Av34km-P-129-ru", reto_id: "R88-Av34km-ru" },
-        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-ru", audio_id: "audio-Av34km-P-130-ru" },
-        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-ru", audio_id: "audio-Av34km-TR-92-ru" },
+        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-ru", audio_id: "audio-Av34km-TR-91-ru" },
+        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-ru", audio_id: "audio-Av34km-P-129-ru", reto_id: "R88-Av34km-ru" },
+        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-ru", audio_id: "audio-Av34km-P-130-ru" },
+        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-ru", audio_id: "audio-Av34km-TR-92-ru" },
         { padreid: "padre-P131", tipo: "parada", nombre: "Iglesia San Juan del Hospital", parada_id: "Av34km-P-131", numero_mapa: 83, texto_id: "txt-Av34km-P131-ru", audio_id: "audio-Av34km-P-131-ru" },
         { padreid: "padre-TR93", tipo: "tramo", nombre: "Iglesia San Juan del Hospital → Palacio Arzobispal", tramo_id: "Av34km-TR-93", numero_mapa: "83→84", texto_id: "txt-Av34km-TR93-ru", audio_id: "audio-Av34km-TR-93-ru" },
         { padreid: "padre-P132", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av34km-P-132", numero_mapa: 84, texto_id: "txt-Av34km-P132-ru", audio_id: "audio-Av34km-P-132-ru" },
         { padreid: "padre-TR94", tipo: "tramo", nombre: "Palacio Arzobispal → Museo de la Ciudad", tramo_id: "Av34km-TR-94", numero_mapa: "84→85", texto_id: "txt-Av34km-TR94-ru", audio_id: "audio-Av34km-TR-94-ru" },
         { padreid: "padre-P133", tipo: "parada", nombre: "Museo de la Ciudad", parada_id: "Av34km-P-133", numero_mapa: 85, texto_id: "txt-Av34km-P133-ru", audio_id: "audio-Av34km-P-133-ru" },
         { padreid: "padre-P134", tipo: "parada", nombre: "Cripta de San Vicente Mártir", parada_id: "Av34km-P-134", numero_mapa: 86, texto_id: "txt-Av34km-P134-ru", audio_id: "audio-Av34km-P-134-ru" },
-        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Amudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-ru", audio_id: "audio-Av34km-TR-95-ru" },
+        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Almudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-ru", audio_id: "audio-Av34km-TR-95-ru" },
         { padreid: "padre-P135", tipo: "parada", nombre: "Almudín", parada_id: "Av34km-P-135", numero_mapa: 87, texto_id: "txt-Av34km-P135-ru", audio_id: "audio-Av34km-P-135-ru" },
         { padreid: "padre-TR96", tipo: "tramo", nombre: "Almudín → Iglesia de San Lorenzo y Cortes Valencianas", tramo_id: "Av34km-TR-96", numero_mapa: "87→88/89", texto_id: "txt-Av34km-TR96-ru", audio_id: "audio-Av34km-TR-96-ru" },
         { padreid: "padre-P136", tipo: "parada", nombre: "Iglesia de San Lorenzo", parada_id: "Av34km-P-136", numero_mapa: 88, texto_id: "txt-Av34km-P136-ru", audio_id: "audio-Av34km-P-136-ru", reto_id: "R89-Av34km-ru" },
@@ -10383,9 +10383,9 @@ export const DATOS_PADRE = {
         { padreid: "padre-intro", tipo: "intro", nombre: "Intro", parada_id: "intro", numero_mapa: null, texto_id: "txt-intro-uk", audio_id: "audio-intro-uk", reto_id: "R2-Av34km-uk" },
 
         { padreid: "padre-P0", tipo: "inicio", nombre: "Torres de Serranos (start)", parada_id: "Av34km-P-0", numero_mapa: 1, texto_id: "txt-Av34km-P0-uk", audio_id: "audio-Av34km-P-0-uk", reto_id: "R3-Av34km-uk" },
-        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crída", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-uk", audio_id: "audio-Av34km-TR-1-uk" },
-        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crída", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-uk", audio_id: "audio-Av34km-P-1-uk", reto_id: "PZ-19" },
-        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crída → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-uk", audio_id: "audio-Av34km-TR-2-uk" },
+        { padreid: "padre-TR1", tipo: "tramo", nombre: "Torres de Serranos → Plaza de la Crida", tramo_id: "Av34km-TR-1", numero_mapa: "1→2", texto_id: "txt-Av34km-TR1-uk", audio_id: "audio-Av34km-TR-1-uk" },
+        { padreid: "padre-P1", tipo: "parada", nombre: "Plaza de la Crida", parada_id: "Av34km-P-1", numero_mapa: 2, texto_id: "txt-Av34km-P1-uk", audio_id: "audio-Av34km-P-1-uk", reto_id: "PZ-19" },
+        { padreid: "padre-TR2", tipo: "tramo", nombre: "Plaza de la Crida → Centro Puente de Serranos", tramo_id: "Av34km-TR-2", numero_mapa: "2→-", texto_id: "txt-Av34km-TR2-uk", audio_id: "audio-Av34km-TR-2-uk" },
         { padreid: "padre-P2", tipo: "parada", nombre: "Centro Puente Serranos", parada_id: "Av34km-P-2", numero_mapa: "-", texto_id: "txt-Av34km-P2-uk", audio_id: "audio-Av34km-P-2-uk" },
         { padreid: "padre-TR3", tipo: "tramo", nombre: "Centro Puente de Serranos → Puente de la Exposición", tramo_id: "Av34km-TR-3", numero_mapa: "-→3→4", texto_id: "txt-Av34km-TR3-uk", audio_id: "audio-Av34km-TR-3-uk" },
         { padreid: "padre-P3", tipo: "parada", nombre: "Puente de la Exposición", parada_id: "Av34km-P-3", numero_mapa: 4, texto_id: "txt-Av34km-P3-uk", audio_id: "audio-Av34km-P-3-uk", reto_id: "R5-Av34km-uk" },
@@ -10401,17 +10401,17 @@ export const DATOS_PADRE = {
         { padreid: "padre-P8", tipo: "parada", nombre: "Gulliver", parada_id: "Av34km-P-8", numero_mapa: 10, texto_id: "txt-Av34km-P8-uk", audio_id: "audio-Av34km-P-8-uk", reto_id: "R9-Av34km-uk" },
         { padreid: "padre-TR9", tipo: "tramo", nombre: "Gulliver → Pistas de Patinaje", tramo_id: "Av34km-TR-9", numero_mapa: "10→11", texto_id: "txt-Av34km-TR9-uk", audio_id: "audio-Av34km-TR-9-uk" },
         { padreid: "padre-P9", tipo: "parada", nombre: "Pistas de Patinaje", parada_id: "Av34km-P-9", numero_mapa: 11, texto_id: "txt-Av34km-P9-uk", audio_id: "audio-Av34km-P-9-uk" },
-        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-uk", audio_id: "audio-Av34km-TR-10-uk" },
-        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-uk", audio_id: "audio-Av34km-P-10-uk" },
-        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-uk", audio_id: "audio-Av34km-P-11-uk" },
-        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-uk", audio_id: "audio-Av34km-TR-11-uk" },
-        { padreid: "padre-P12", tipo: "parada", nombre: "Puente l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-uk", audio_id: "audio-Av34km-P-12-uk", reto_id: "PZ-09" },
-        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-uk", audio_id: "audio-Av34km-TR-12-uk" },
+        { padreid: "padre-TR10", tipo: "tramo", nombre: "Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe", tramo_id: "Av34km-TR-10", numero_mapa: "11→-", texto_id: "txt-Av34km-TR10-uk", audio_id: "audio-Av34km-TR-10-uk" },
+        { padreid: "padre-P10", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía", parada_id: "Av34km-P-10", numero_mapa: 12, texto_id: "txt-Av34km-P10-uk", audio_id: "audio-Av34km-P-10-uk" },
+        { padreid: "padre-P11", tipo: "parada", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe", parada_id: "Av34km-P-11", numero_mapa: "13/14", texto_id: "txt-Av34km-P11-uk", audio_id: "audio-Av34km-P-11-uk" },
+        { padreid: "padre-TR11", tipo: "tramo", nombre: "Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or", tramo_id: "Av34km-TR-11", numero_mapa: "-→15", texto_id: "txt-Av34km-TR11-uk", audio_id: "audio-Av34km-TR-11-uk" },
+        { padreid: "padre-P12", tipo: "parada", nombre: "Puente de l'Assut de l'Or", parada_id: "Av34km-P-12", numero_mapa: 15, texto_id: "txt-Av34km-P12-uk", audio_id: "audio-Av34km-P-12-uk", reto_id: "PZ-09" },
+        { padreid: "padre-TR12", tipo: "tramo", nombre: "Puente de l'Assut de l'Or → Ágora y Oceanogràfic", tramo_id: "Av34km-TR-12", numero_mapa: "15→16/17", texto_id: "txt-Av34km-TR12-uk", audio_id: "audio-Av34km-TR-12-uk" },
         { padreid: "padre-P13", tipo: "parada", nombre: "Ágora y Oceanogràfic", parada_id: "Av34km-P-13", numero_mapa: "16/17", texto_id: "txt-Av34km-P13-uk", audio_id: "audio-Av34km-P-13-uk" },
         { padreid: "padre-TR13", tipo: "tramo", nombre: "Ágora y Oceanogràfic → Umbracle", tramo_id: "Av34km-TR-13", numero_mapa: "16/17→18", texto_id: "txt-Av34km-TR13-uk", audio_id: "audio-Av34km-TR-13-uk" },
         { padreid: "padre-P14", tipo: "parada", nombre: "Umbracle", parada_id: "Av34km-P-14", numero_mapa: 18, texto_id: "txt-Av34km-P14-uk", audio_id: "audio-Av34km-P-14-uk", reto_id: "R11-Av34km-uk" },
-        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisféric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-uk", audio_id: "audio-Av34km-TR-14-uk" },
-        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisféric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-uk", audio_id: "audio-Av34km-P-15-uk", reto_id: "R12-Av34km-uk" },
+        { padreid: "padre-TR14", tipo: "tramo", nombre: "Umbracle → Hemisfèric", tramo_id: "Av34km-TR-14", numero_mapa: "18→19", texto_id: "txt-Av34km-TR14-uk", audio_id: "audio-Av34km-TR-14-uk" },
+        { padreid: "padre-P15", tipo: "parada", nombre: "Hemisfèric", parada_id: "Av34km-P-15", numero_mapa: 19, texto_id: "txt-Av34km-P15-uk", audio_id: "audio-Av34km-P-15-uk", reto_id: "R12-Av34km-uk" },
         { padreid: "padre-TR15", tipo: "tramo", nombre: "Ciudad de las Artes y las Ciencias → Puente de la Mar", tramo_id: "Av34km-TR-15", numero_mapa: "19→6", texto_id: "txt-Av34km-TR15-uk", audio_id: "audio-Av34km-TR-15-uk" },
         { padreid: "padre-P16", tipo: "parada", nombre: "Puente de la Mar", parada_id: "Av34km-P-16", numero_mapa: 6, texto_id: "txt-Av34km-P16-uk", audio_id: "audio-Av34km-P-16-uk", reto_id: "R13-Av34km-uk" },
         { padreid: "padre-TR16", tipo: "tramo", nombre: "Puente de la Mar → Puerta de la Mar", tramo_id: "Av34km-TR-16", numero_mapa: "6→20→21", texto_id: "txt-Av34km-TR16-uk", audio_id: "audio-Av34km-TR-16-uk" },
@@ -10439,7 +10439,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-P29", tipo: "parada", nombre: "Palacio de Comunicaciones (Correos)", parada_id: "Av34km-P-29", numero_mapa: 29, texto_id: "txt-Av34km-P29-uk", audio_id: "audio-Av34km-P-29-uk", reto_id: "R24-Av34km-uk" },
         { padreid: "padre-P30", tipo: "parada", nombre: "Edificio Suay - La Equitativa", parada_id: "Av34km-P-30", numero_mapa: "-", texto_id: "txt-Av34km-P30-uk", audio_id: "audio-Av34km-P-30-uk", reto_id: "R25-Av34km-uk" },
         { padreid: "padre-TR26", tipo: "tramo", nombre: "Palacio de Comunicaciones → Banco de València", tramo_id: "Av34km-TR-26", numero_mapa: "29→30", texto_id: "txt-Av34km-TR26-uk", audio_id: "audio-Av34km-TR-26-uk" },
-        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de Valencia", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-uk", audio_id: "audio-Av34km-P-31-uk", reto_id: "R26-Av34km-uk" },
+        { padreid: "padre-P31", tipo: "parada", nombre: "Banco de València", parada_id: "Av34km-P-31", numero_mapa: 30, texto_id: "txt-Av34km-P31-uk", audio_id: "audio-Av34km-P-31-uk", reto_id: "R26-Av34km-uk" },
         { padreid: "padre-TR27", tipo: "tramo", nombre: "Banco de València → Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", tramo_id: "Av34km-TR-27", numero_mapa: "30→31", texto_id: "txt-Av34km-TR27-uk", audio_id: "audio-Av34km-TR-27-uk" },
         { padreid: "padre-P32", tipo: "parada", nombre: "Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)", parada_id: "Av34km-P-32", numero_mapa: 31, texto_id: "txt-Av34km-P32-uk", audio_id: "audio-Av34km-P-32-uk" },
         { padreid: "padre-TR28", tipo: "tramo", nombre: "Palacio del Marqués → Mercado Central", tramo_id: "Av34km-TR-28", numero_mapa: "31→32", texto_id: "txt-Av34km-TR28-uk", audio_id: "audio-Av34km-TR-28-uk" },
@@ -10447,7 +10447,7 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR29", tipo: "tramo", nombre: "Mercado Central → Iglesia de los Santos Juanes (San Juan del Mercado)", tramo_id: "Av34km-TR-29", numero_mapa: "32→33", texto_id: "txt-Av34km-TR29-uk", audio_id: "audio-Av34km-TR-29-uk" },
         { padreid: "padre-P34", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-34", numero_mapa: 33, texto_id: "txt-Av34km-P34-uk", audio_id: "audio-Av34km-P-34-uk", reto_id: "R28-Av34km-uk" },
         { padreid: "padre-P35", tipo: "parada", nombre: "Iglesia de los Santos Juanes (San Juan del Mercado)", parada_id: "Av34km-P-35", numero_mapa: 33, texto_id: "txt-Av34km-P35-uk", audio_id: "audio-Av34km-P-35-uk", reto_id: "R29-Av34km-uk" },
-        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-uk", audio_id: "audio-Av34km-TR-30-uk" },
+        { padreid: "padre-TR30", tipo: "tramo", nombre: "Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)", tramo_id: "Av34km-TR-30", numero_mapa: "33→34", texto_id: "txt-Av34km-TR30-uk", audio_id: "audio-Av34km-TR-30-uk" },
         { padreid: "padre-P36", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-36", numero_mapa: 34, texto_id: "txt-Av34km-P36-uk", audio_id: "audio-Av34km-P-36-uk", reto_id: "PZ-04" },
         { padreid: "padre-P37", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-37", numero_mapa: 34, texto_id: "txt-Av34km-P37-uk", audio_id: "audio-Av34km-P-37-uk", reto_id: "R31-Av34km-uk" },
         { padreid: "padre-P38", tipo: "parada", nombre: "Lonja (Mercado de la Seda)", parada_id: "Av34km-P-38", numero_mapa: 34, texto_id: "txt-Av34km-P38-uk", audio_id: "audio-Av34km-P-38-uk", reto_id: "R32-Av34km-uk" },
@@ -10474,21 +10474,21 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR38", tipo: "tramo", nombre: "Torre Barroca de la Iglesia de Santa Catalina → Torre del Miguelete", tramo_id: "Av34km-TR-38", numero_mapa: "38→39", texto_id: "txt-Av34km-TR38-uk", audio_id: "audio-Av34km-TR-38-uk" },
         { padreid: "padre-P52", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-52", numero_mapa: 39, texto_id: "txt-Av34km-P52-uk", audio_id: "audio-Av34km-P-52-uk", reto_id: "R41-Av34km-uk" },
         { padreid: "padre-P53", tipo: "parada", nombre: "Torre del Miguelete", parada_id: "Av34km-P-53", numero_mapa: 39, texto_id: "txt-Av34km-P53-uk", audio_id: "audio-Av34km-P-53-uk", reto_id: "R42-Av34km-uk" },
-        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-uk", audio_id: "audio-Av34km-P-54-uk", reto_id: "R43-Av34km-uk" },
-        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-uk", audio_id: "audio-Av34km-TR-39-uk" },
-        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de Valencia (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-uk", audio_id: "audio-Av34km-P-55-uk", reto_id: "R44-Av34km-uk" },
-        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-uk", audio_id: "audio-Av34km-TR-40-uk" },
+        { padreid: "padre-P54", tipo: "parada", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València", parada_id: "Av34km-P-54", numero_mapa: 39, texto_id: "txt-Av34km-P54-uk", audio_id: "audio-Av34km-P-54-uk", reto_id: "R43-Av34km-uk" },
+        { padreid: "padre-TR39", tipo: "tramo", nombre: "Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València", tramo_id: "Av34km-TR-39", numero_mapa: "39→40", texto_id: "txt-Av34km-TR39-uk", audio_id: "audio-Av34km-TR-39-uk" },
+        { padreid: "padre-P55", tipo: "parada", nombre: "Catedral de València (Puerta Románica)", parada_id: "Av34km-P-55", numero_mapa: 40, texto_id: "txt-Av34km-P55-uk", audio_id: "audio-Av34km-P-55-uk", reto_id: "R44-Av34km-uk" },
+        { padreid: "padre-TR40", tipo: "tramo", nombre: "Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)", tramo_id: "Av34km-TR-40", numero_mapa: "40→42", texto_id: "txt-Av34km-TR40-uk", audio_id: "audio-Av34km-TR-40-uk" },
         { padreid: "padre-P56", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-56", numero_mapa: 42, texto_id: "txt-Av34km-P56-uk", audio_id: "audio-Av34km-P-56-uk", reto_id: "R45-Av34km-uk" },
         { padreid: "padre-P57", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-57", numero_mapa: 42, texto_id: "txt-Av34km-P57-uk", audio_id: "audio-Av34km-P-57-uk", reto_id: "R46-Av34km-uk" },
         { padreid: "padre-P58", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-58", numero_mapa: 42, texto_id: "txt-Av34km-P58-uk", audio_id: "audio-Av34km-P-58-uk", reto_id: "R47-Av34km-uk" },
-        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de Valencia)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-uk", audio_id: "audio-Av34km-P-59-uk" },
+        { padreid: "padre-P59", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Basílica de València)", parada_id: "Av34km-P-59", numero_mapa: "42/41", texto_id: "txt-Av34km-P59-uk", audio_id: "audio-Av34km-P-59-uk" },
         { padreid: "padre-P60", tipo: "parada", nombre: "Plaza Décimo Junio Bruto", parada_id: "Av34km-P-60", numero_mapa: 42, texto_id: "txt-Av34km-P60-uk", audio_id: "audio-Av34km-P-60-uk" },
         { padreid: "padre-P61", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-61", numero_mapa: 42, texto_id: "txt-Av34km-P61-uk", audio_id: "audio-Av34km-P-61-uk", reto_id: "R48-Av34km-uk" },
         { padreid: "padre-P62", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)", parada_id: "Av34km-P-62", numero_mapa: 42, texto_id: "txt-Av34km-P62-uk", audio_id: "audio-Av34km-P-62-uk", reto_id: "R49-Av34km-uk" },
         { padreid: "padre-TR41", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto → Plaza Décimo Junio Bruto (Museo Arqueológico)", tramo_id: "Av34km-TR-41", numero_mapa: "42→42", texto_id: "txt-Av34km-TR41-uk", audio_id: "audio-Av34km-TR-41-uk" },
         { padreid: "padre-P63", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico)", parada_id: "Av34km-P-63", numero_mapa: 42, texto_id: "txt-Av34km-P63-uk", audio_id: "audio-Av34km-P-63-uk", reto_id: "R50-Av34km-uk" },
         { padreid: "padre-P64", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico", parada_id: "Av34km-P-64", numero_mapa: 42, texto_id: "txt-Av34km-P64-uk", audio_id: "audio-Av34km-P-64-uk", reto_id: "PZ-02" },
-        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-uk", audio_id: "audio-Av34km-P-65-uk", reto_id: "R52-Av34km-uk" },
+        { padreid: "padre-P65", tipo: "parada", nombre: "Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)", parada_id: "Av34km-P-65", numero_mapa: 42, texto_id: "txt-Av34km-P65-uk", audio_id: "audio-Av34km-P-65-uk", reto_id: "R52-Av34km-uk" },
         { padreid: "padre-TR42", tipo: "tramo", nombre: "Plaza Décimo Junio Bruto (Museo Arqueológico) → Plaza de la Virgen", tramo_id: "Av34km-TR-42", numero_mapa: "42→43", texto_id: "txt-Av34km-TR42-uk", audio_id: "audio-Av34km-TR-42-uk" },
         { padreid: "padre-P66", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-66", numero_mapa: 43, texto_id: "txt-Av34km-P66-uk", audio_id: "audio-Av34km-P-66-uk" },
         { padreid: "padre-P67", tipo: "parada", nombre: "Plaza de la Virgen", parada_id: "Av34km-P-67", numero_mapa: 43, texto_id: "txt-Av34km-P67-uk", audio_id: "audio-Av34km-P-67-uk", reto_id: "R53-Av34km-uk" },
@@ -10580,8 +10580,8 @@ export const DATOS_PADRE = {
         { padreid: "padre-TR79", tipo: "tramo", nombre: "Ruinas del Jardín del Turia → Jardines del Real (Viveros)", tramo_id: "Av34km-TR-79", numero_mapa: "76→77", texto_id: "txt-Av34km-TR79-uk", audio_id: "audio-Av34km-TR-79-uk" },
         { padreid: "padre-P117", tipo: "parada", nombre: "Jardines del Real (Viveros)", parada_id: "Av34km-P-117", numero_mapa: 77, texto_id: "txt-Av34km-P117-uk", audio_id: "audio-Av34km-P-117-uk" },
         { padreid: "padre-TR80", tipo: "tramo", nombre: "Jardines del Real (Viveros) → Paseo de las Palmeras", tramo_id: "Av34km-TR-80", numero_mapa: "77→v1", texto_id: "txt-Av34km-TR80-uk", audio_id: "audio-Av34km-TR-80-uk" },
-        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-uk", audio_id: "audio-Av34km-P-118-uk" },
-        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-uk", audio_id: "audio-Av34km-TR-81-uk" },
+        { padreid: "padre-P118", tipo: "parada", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío", parada_id: "Av34km-P-118", numero_mapa: "v2/v3", texto_id: "txt-Av34km-P118-uk", audio_id: "audio-Av34km-P-118-uk" },
+        { padreid: "padre-TR81", tipo: "tramo", nombre: "Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial", tramo_id: "Av34km-TR-81", numero_mapa: "v3→v5", texto_id: "txt-Av34km-TR81-uk", audio_id: "audio-Av34km-TR-81-uk" },
         { padreid: "padre-TR82", tipo: "tramo", nombre: "Circuito urbano de educación vial → Museo de Ciencias Naturales", tramo_id: "Av34km-TR-82", numero_mapa: "v5→v8", texto_id: "txt-Av34km-TR82-uk", audio_id: "audio-Av34km-TR-82-uk" },
         { padreid: "padre-P119", tipo: "parada", nombre: "Museo de Ciencias Naturales", parada_id: "Av34km-P-119", numero_mapa: "v8", texto_id: "txt-Av34km-P119-uk", audio_id: "audio-Av34km-P-119-uk", reto_id: "R85-Av34km-uk" },
         { padreid: "padre-TR83", tipo: "tramo", nombre: "Museo de Ciencias Naturales → Jardín de la Rosaleda", tramo_id: "Av34km-TR-83", numero_mapa: "v8→v10", texto_id: "txt-Av34km-TR83-uk", audio_id: "audio-Av34km-TR-83-uk" },
@@ -10595,23 +10595,23 @@ export const DATOS_PADRE = {
         { padreid: "padre-P124", tipo: "parada", nombre: "Puente del Real", parada_id: "Av34km-P-124", numero_mapa: 78, texto_id: "txt-Av34km-P124-uk", audio_id: "audio-Av34km-P-124-uk" },
         { padreid: "padre-TR87", tipo: "tramo", nombre: "Puente del Real → Jardín de la Glorieta", tramo_id: "Av34km-TR-87", numero_mapa: "78→79", texto_id: "txt-Av34km-TR87-uk", audio_id: "audio-Av34km-TR-87-uk" },
         { padreid: "padre-P125", tipo: "parada", nombre: "Jardín de la Glorieta", parada_id: "Av34km-P-125", numero_mapa: 79, texto_id: "txt-Av34km-P125-uk", audio_id: "audio-Av34km-P-125-uk" },
-        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardin de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-uk", audio_id: "audio-Av34km-TR-88-uk" },
+        { padreid: "padre-TR88", tipo: "tramo", nombre: "Jardín de la Glorieta → Palacio de Justicia", tramo_id: "Av34km-TR-88", numero_mapa: "79→80", texto_id: "txt-Av34km-TR88-uk", audio_id: "audio-Av34km-TR-88-uk" },
         { padreid: "padre-P126", tipo: "parada", nombre: "Palacio de Justicia", parada_id: "Av34km-P-126", numero_mapa: 80, texto_id: "txt-Av34km-P126-uk", audio_id: "audio-Av34km-P-126-uk" },
         { padreid: "padre-TR89", tipo: "tramo", nombre: "Palacio de Justicia → Fundación Bancaja 1", tramo_id: "Av34km-TR-89", numero_mapa: "80→81", texto_id: "txt-Av34km-TR89-uk", audio_id: "audio-Av34km-TR-89-uk" },
         { padreid: "padre-P127", tipo: "parada", nombre: "Fundación Bancaja 1", parada_id: "Av34km-P-127", numero_mapa: 81, texto_id: "txt-Av34km-P127-uk", audio_id: "audio-Av34km-P-127-uk", reto_id: "R87-Av34km-uk" },
         { padreid: "padre-TR90", tipo: "tramo", nombre: "Fundación Bancaja 1 → Fundación Bancaja 2", tramo_id: "Av34km-TR-90", numero_mapa: "81→81", texto_id: "txt-Av34km-TR90-uk", audio_id: "audio-Av34km-TR-90-uk" },
         { padreid: "padre-P128", tipo: "parada", nombre: "Fundación Bancaja 2", parada_id: "Av34km-P-128", numero_mapa: 81, texto_id: "txt-Av34km-P128-uk", audio_id: "audio-Av34km-P-128-uk" },
-        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-uk", audio_id: "audio-Av34km-TR-91-uk" },
-        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-uk", audio_id: "audio-Av34km-P-129-uk", reto_id: "R88-Av34km-uk" },
-        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-uk", audio_id: "audio-Av34km-P-130-uk" },
-        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-uk", audio_id: "audio-Av34km-TR-92-uk" },
+        { padreid: "padre-TR91", tipo: "tramo", nombre: "Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", tramo_id: "Av34km-TR-91", numero_mapa: "28→29", texto_id: "txt-Av34km-TR91-uk", audio_id: "audio-Av34km-TR-91-uk" },
+        { padreid: "padre-P129", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente", parada_id: "Av34km-P-129", numero_mapa: 82, texto_id: "txt-Av34km-P129-uk", audio_id: "audio-Av34km-P-129-uk", reto_id: "R88-Av34km-uk" },
+        { padreid: "padre-P130", tipo: "parada", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri", parada_id: "Av34km-P-130", numero_mapa: 82, texto_id: "txt-Av34km-P130-uk", audio_id: "audio-Av34km-P-130-uk" },
+        { padreid: "padre-TR92", tipo: "tramo", nombre: "Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital", tramo_id: "Av34km-TR-92", numero_mapa: "82→83", texto_id: "txt-Av34km-TR92-uk", audio_id: "audio-Av34km-TR-92-uk" },
         { padreid: "padre-P131", tipo: "parada", nombre: "Iglesia San Juan del Hospital", parada_id: "Av34km-P-131", numero_mapa: 83, texto_id: "txt-Av34km-P131-uk", audio_id: "audio-Av34km-P-131-uk" },
         { padreid: "padre-TR93", tipo: "tramo", nombre: "Iglesia San Juan del Hospital → Palacio Arzobispal", tramo_id: "Av34km-TR-93", numero_mapa: "83→84", texto_id: "txt-Av34km-TR93-uk", audio_id: "audio-Av34km-TR-93-uk" },
         { padreid: "padre-P132", tipo: "parada", nombre: "Palacio Arzobispal", parada_id: "Av34km-P-132", numero_mapa: 84, texto_id: "txt-Av34km-P132-uk", audio_id: "audio-Av34km-P-132-uk" },
         { padreid: "padre-TR94", tipo: "tramo", nombre: "Palacio Arzobispal → Museo de la Ciudad", tramo_id: "Av34km-TR-94", numero_mapa: "84→85", texto_id: "txt-Av34km-TR94-uk", audio_id: "audio-Av34km-TR-94-uk" },
         { padreid: "padre-P133", tipo: "parada", nombre: "Museo de la Ciudad", parada_id: "Av34km-P-133", numero_mapa: 85, texto_id: "txt-Av34km-P133-uk", audio_id: "audio-Av34km-P-133-uk" },
         { padreid: "padre-P134", tipo: "parada", nombre: "Cripta de San Vicente Mártir", parada_id: "Av34km-P-134", numero_mapa: 86, texto_id: "txt-Av34km-P134-uk", audio_id: "audio-Av34km-P-134-uk" },
-        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Amudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-uk", audio_id: "audio-Av34km-TR-95-uk" },
+        { padreid: "padre-TR95", tipo: "tramo", nombre: "Cripta de San Vicente Mártir → Almudín", tramo_id: "Av34km-TR-95", numero_mapa: "86→87", texto_id: "txt-Av34km-TR95-uk", audio_id: "audio-Av34km-TR-95-uk" },
         { padreid: "padre-P135", tipo: "parada", nombre: "Almudín", parada_id: "Av34km-P-135", numero_mapa: 87, texto_id: "txt-Av34km-P135-uk", audio_id: "audio-Av34km-P-135-uk" },
         { padreid: "padre-TR96", tipo: "tramo", nombre: "Almudín → Iglesia de San Lorenzo y Cortes Valencianas", tramo_id: "Av34km-TR-96", numero_mapa: "87→88/89", texto_id: "txt-Av34km-TR96-uk", audio_id: "audio-Av34km-TR-96-uk" },
         { padreid: "padre-P136", tipo: "parada", nombre: "Iglesia de San Lorenzo", parada_id: "Av34km-P-136", numero_mapa: 88, texto_id: "txt-Av34km-P136-uk", audio_id: "audio-Av34km-P-136-uk", reto_id: "R89-Av34km-uk" },

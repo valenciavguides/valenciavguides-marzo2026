@@ -18,7 +18,7 @@
 
 ---
 
-## Tramo 1 — Torres de Serranos → Plaza de la Crída
+## Tramo 1 — Torres de Serranos → Plaza de la Crida
 
 **Imágenes:** imagenes/imagenes-aventuras/00_torres_de_serranos_back.jpg, imagenes/imagenes-aventuras/torres_de_serranos_front.jpg
 
@@ -29,7 +29,7 @@
 
 ---
 
-## Parada 1 — Plaza de la Crída
+## Parada 1 — Plaza de la Crida
 
 **Imágenes:** imagenes/imagenes-aventuras/torres_de_serranos_front.jpg
 
@@ -45,7 +45,7 @@
 
 ---
 
-## Tramo 2 — Plaza de la Crída → Centro Puente de Serranos
+## Tramo 2 — Plaza de la Crida → Centro Puente de Serranos
 
 **Imágenes:** imagenes/imagenes-aventuras/torres_de_serranos_front.jpg, imagenes/imagenes-aventuras/puente_serranos_2.jpg, imagenes/imagenes-aventuras/puente_serranos.jpg, imagenes/imagenes-aventuras/puente_serranos_3.jpg
 

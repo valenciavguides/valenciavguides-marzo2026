@@ -18,7 +18,7 @@
 
 ---
 
-## Tramo 1 — Torres de Serranos → Plaza de la crida (Puente de Serranos)
+## Tramo 1 — Torres de Serranos → Plaza de la Crida (Puente de Serranos)
 
 **Imágenes:** imagenes/imagenes-aventuras/00_torres_de_serranos_back.jpg, imagenes/imagenes-aventuras/torres_de_serranos_front.jpg
 
@@ -29,7 +29,7 @@
 
 ---
 
-## Parada 1 — Plaza de la Crída (Puente de Serranos)
+## Parada 1 — Plaza de la Crida (Puente de Serranos)
 
 **Imágenes:** imagenes/imagenes-aventuras/torres_de_serranos_front.jpg
 
@@ -40,7 +40,7 @@
 
 ---
 
-## Tramo 2 — Plaza de la Crída → Calle Muro de Santa Ana
+## Tramo 2 — Plaza de la Crida → Calle Muro de Santa Ana
 
 **Imágenes:** imagenes/imagenes-aventuras/torres_de_serranos_front.jpg, imagenes/imagenes-aventuras/serranos_pont_fusta.jpg, imagenes/imagenes-aventuras/calle_muro_santa_ana.jpg
 
@@ -450,7 +450,7 @@
 
 ---
 
-## Parada 25 — Banco de Valencia
+## Parada 25 — Banco de València
 
 **Imágenes:** imagenes/imagenes-aventuras/banco_de_valencia.jpg
 

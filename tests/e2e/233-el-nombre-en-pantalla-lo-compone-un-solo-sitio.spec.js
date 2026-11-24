@@ -69,8 +69,9 @@ test.describe('CO — El compositor de los nombres en pantalla', () => {
 
   test('CO-1. Una parada: «📌N: nombre», con el nombre corregido de la tabla', async ({ page }) => {
     expect((await componer(page, 'rotuloDelElemento', ['Aventura1', 'es', PARADA.id])).r).toBe(PARADA.rotulo);
-    const enLosDatos = await page.evaluate(async (i) => (await import('/js/coordenadas-aventuras.js')).DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas.find((c) => c.id === i).nombre, PARADA.id);
-    expect(enLosDatos, 'control: en los datos se llama de otra forma («crida» en minúscula)').not.toBe('Plaza de la Crida (Puente de Serranos)');
+    expect((await componer(page, 'rotuloDelElemento', ['Aventura1', 'es', 'Av1-P-23'])).r).toBe('📌23: Palacio de Comunicaciones (Correos)');
+    const enLosDatos = await page.evaluate(async () => (await import('/js/coordenadas-aventuras.js')).DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas.find((c) => c.id === 'Av1-P-23').nombre);
+    expect(enLosDatos, 'control: en los datos se llama de otra forma').toBe('Palacio de Comunicaciones: Correos');
   });
 
   test('CO-2. Un tramo: «📌N: inicio → 🎯: fin»; con el banner, « 🧭» al final', async ({ page }) => {

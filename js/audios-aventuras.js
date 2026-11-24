@@ -18,7 +18,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)(Párrafos: 229, 2) (mapa 1→1)
       {
         id: "audio-Av1-TR-1-es",
-        title: "Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        title: "Tramo 1: Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -277,21 +277,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia (Párrafos: 345, 347, 348, 22) (mapa 14→15)
       {
         id: "audio-Av1-TR-14-es",
-        title: "Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia",
+        title: "Tramo 14: Palacio de Comunicaciones (Correos) → Banco de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 25: Banco de Valencia (Reto: 24) (Párrafos: 349, 350) (mapa 15)
       {
         id: "audio-Av1-P-25-es",
-        title: "Parada 25: Banco de Valencia",
+        title: "Parada 25: Banco de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas "Museo Nacional de Cerámica" (Párrafos: 351, 23-B, 352, 354) (mapa 15→16)
       {
         id: "audio-Av1-TR-15-es",
-        title: "Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
+        title: "Tramo 15: Banco de València → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -340,7 +340,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 28) (mapa 18→19)
       {
         id: "audio-Av1-TR-18-es",
-        title: "Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -481,7 +481,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)(Párrafos: 229, 2) (mapa 1→1)
       {
         id: "audio-Av1-TR-1-en",
-        title: "Section 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        title: "Section 1: Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         file: ""
       },
 
@@ -740,21 +740,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia (Párrafos: 345, 347, 348, 22) (mapa 14→15)
       {
         id: "audio-Av1-TR-14-en",
-        title: "Section 14: Palacio de Comunicaciones (Correos) → Banco de Valencia",
+        title: "Section 14: Palacio de Comunicaciones (Correos) → Banco de València",
         file: ""
       },
 
       // Parada 25: Banco de Valencia (Reto: 24) (Párrafos: 349, 350) (mapa 15)
       {
         id: "audio-Av1-P-25-en",
-        title: "Stop 25: Banco de Valencia",
+        title: "Stop 25: Banco de València",
         file: ""
       },
 
       // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas "Museo Nacional de Cerámica" (Párrafos: 351, 23-B, 352, 354) (mapa 15→16)
       {
         id: "audio-Av1-TR-15-en",
-        title: "Section 15: Banco de Valencia → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
+        title: "Section 15: Banco de València → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
         file: ""
       },
 
@@ -803,7 +803,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 28) (mapa 18→19)
       {
         id: "audio-Av1-TR-18-en",
-        title: "Section 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Section 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -944,7 +944,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)(Párrafos: 229, 2) (mapa 1→1)
       {
         id: "audio-Av1-TR-1-fr",
-        title: "Section 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        title: "Section 1: Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         file: ""
       },
 
@@ -1203,21 +1203,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia (Párrafos: 345, 347, 348, 22) (mapa 14→15)
       {
         id: "audio-Av1-TR-14-fr",
-        title: "Section 14: Palacio de Comunicaciones (Correos) → Banco de Valencia",
+        title: "Section 14: Palacio de Comunicaciones (Correos) → Banco de València",
         file: ""
       },
 
       // Parada 25: Banco de Valencia (Reto: 24) (Párrafos: 349, 350) (mapa 15)
       {
         id: "audio-Av1-P-25-fr",
-        title: "Étape 25: Banco de Valencia",
+        title: "Étape 25: Banco de València",
         file: ""
       },
 
       // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas "Museo Nacional de Cerámica" (Párrafos: 351, 23-B, 352, 354) (mapa 15→16)
       {
         id: "audio-Av1-TR-15-fr",
-        title: "Section 15: Banco de Valencia → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
+        title: "Section 15: Banco de València → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
         file: ""
       },
 
@@ -1266,7 +1266,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 28) (mapa 18→19)
       {
         id: "audio-Av1-TR-18-fr",
-        title: "Section 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Section 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -1407,7 +1407,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)(Párrafos: 229, 2) (mapa 1→1)
       {
         id: "audio-Av1-TR-1-it",
-        title: "Tratto 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        title: "Tratto 1: Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         file: ""
       },
 
@@ -1666,21 +1666,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia (Párrafos: 345, 347, 348, 22) (mapa 14→15)
       {
         id: "audio-Av1-TR-14-it",
-        title: "Tratto 14: Palacio de Comunicaciones (Correos) → Banco de Valencia",
+        title: "Tratto 14: Palacio de Comunicaciones (Correos) → Banco de València",
         file: ""
       },
 
       // Parada 25: Banco de Valencia (Reto: 24) (Párrafos: 349, 350) (mapa 15)
       {
         id: "audio-Av1-P-25-it",
-        title: "Tappa 25: Banco de Valencia",
+        title: "Tappa 25: Banco de València",
         file: ""
       },
 
       // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas "Museo Nacional de Cerámica" (Párrafos: 351, 23-B, 352, 354) (mapa 15→16)
       {
         id: "audio-Av1-TR-15-it",
-        title: "Tratto 15: Banco de Valencia → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
+        title: "Tratto 15: Banco de València → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
         file: ""
       },
 
@@ -1729,7 +1729,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 28) (mapa 18→19)
       {
         id: "audio-Av1-TR-18-it",
-        title: "Tratto 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Tratto 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -1870,7 +1870,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)(Párrafos: 229, 2) (mapa 1→1)
       {
         id: "audio-Av1-TR-1-nl",
-        title: "Traject 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        title: "Traject 1: Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         file: ""
       },
 
@@ -2129,21 +2129,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia (Párrafos: 345, 347, 348, 22) (mapa 14→15)
       {
         id: "audio-Av1-TR-14-nl",
-        title: "Traject 14: Palacio de Comunicaciones (Correos) → Banco de Valencia",
+        title: "Traject 14: Palacio de Comunicaciones (Correos) → Banco de València",
         file: ""
       },
 
       // Parada 25: Banco de Valencia (Reto: 24) (Párrafos: 349, 350) (mapa 15)
       {
         id: "audio-Av1-P-25-nl",
-        title: "Stop 25: Banco de Valencia",
+        title: "Stop 25: Banco de València",
         file: ""
       },
 
       // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas "Museo Nacional de Cerámica" (Párrafos: 351, 23-B, 352, 354) (mapa 15→16)
       {
         id: "audio-Av1-TR-15-nl",
-        title: "Traject 15: Banco de Valencia → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
+        title: "Traject 15: Banco de València → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
         file: ""
       },
 
@@ -2192,7 +2192,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 28) (mapa 18→19)
       {
         id: "audio-Av1-TR-18-nl",
-        title: "Traject 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Traject 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -2333,7 +2333,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)(Párrafos: 229, 2) (mapa 1→1)
       {
         id: "audio-Av1-TR-1-ja",
-        title: "区間 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        title: "区間 1: Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         file: ""
       },
 
@@ -2592,21 +2592,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia (Párrafos: 345, 347, 348, 22) (mapa 14→15)
       {
         id: "audio-Av1-TR-14-ja",
-        title: "区間 14: Palacio de Comunicaciones (Correos) → Banco de Valencia",
+        title: "区間 14: Palacio de Comunicaciones (Correos) → Banco de València",
         file: ""
       },
 
       // Parada 25: Banco de Valencia (Reto: 24) (Párrafos: 349, 350) (mapa 15)
       {
         id: "audio-Av1-P-25-ja",
-        title: "停留所 25: Banco de Valencia",
+        title: "停留所 25: Banco de València",
         file: ""
       },
 
       // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas "Museo Nacional de Cerámica" (Párrafos: 351, 23-B, 352, 354) (mapa 15→16)
       {
         id: "audio-Av1-TR-15-ja",
-        title: "区間 15: Banco de Valencia → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
+        title: "区間 15: Banco de València → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
         file: ""
       },
 
@@ -2655,7 +2655,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 28) (mapa 18→19)
       {
         id: "audio-Av1-TR-18-ja",
-        title: "区間 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "区間 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -2796,7 +2796,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)(Párrafos: 229, 2) (mapa 1→1)
       {
         id: "audio-Av1-TR-1-de",
-        title: "Abschnitt 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        title: "Abschnitt 1: Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         file: ""
       },
 
@@ -3055,21 +3055,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia (Párrafos: 345, 347, 348, 22) (mapa 14→15)
       {
         id: "audio-Av1-TR-14-de",
-        title: "Abschnitt 14: Palacio de Comunicaciones (Correos) → Banco de Valencia",
+        title: "Abschnitt 14: Palacio de Comunicaciones (Correos) → Banco de València",
         file: ""
       },
 
       // Parada 25: Banco de Valencia (Reto: 24) (Párrafos: 349, 350) (mapa 15)
       {
         id: "audio-Av1-P-25-de",
-        title: "Halt 25: Banco de Valencia",
+        title: "Halt 25: Banco de València",
         file: ""
       },
 
       // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas "Museo Nacional de Cerámica" (Párrafos: 351, 23-B, 352, 354) (mapa 15→16)
       {
         id: "audio-Av1-TR-15-de",
-        title: "Abschnitt 15: Banco de Valencia → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
+        title: "Abschnitt 15: Banco de València → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
         file: ""
       },
 
@@ -3118,7 +3118,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 28) (mapa 18→19)
       {
         id: "audio-Av1-TR-18-de",
-        title: "Abschnitt 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Abschnitt 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -3259,7 +3259,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)(Párrafos: 229, 2) (mapa 1→1)
       {
         id: "audio-Av1-TR-1-zh",
-        title: "段 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        title: "段 1: Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         file: ""
       },
 
@@ -3518,21 +3518,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia (Párrafos: 345, 347, 348, 22) (mapa 14→15)
       {
         id: "audio-Av1-TR-14-zh",
-        title: "段 14: Palacio de Comunicaciones (Correos) → Banco de Valencia",
+        title: "段 14: Palacio de Comunicaciones (Correos) → Banco de València",
         file: ""
       },
 
       // Parada 25: Banco de Valencia (Reto: 24) (Párrafos: 349, 350) (mapa 15)
       {
         id: "audio-Av1-P-25-zh",
-        title: "站 25: Banco de Valencia",
+        title: "站 25: Banco de València",
         file: ""
       },
 
       // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas "Museo Nacional de Cerámica" (Párrafos: 351, 23-B, 352, 354) (mapa 15→16)
       {
         id: "audio-Av1-TR-15-zh",
-        title: "段 15: Banco de Valencia → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
+        title: "段 15: Banco de València → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
         file: ""
       },
 
@@ -3581,7 +3581,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 28) (mapa 18→19)
       {
         id: "audio-Av1-TR-18-zh",
-        title: "段 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "段 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -3722,7 +3722,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)(Párrafos: 229, 2) (mapa 1→1)
       {
         id: "audio-Av1-TR-1-pl",
-        title: "Odcinek 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        title: "Odcinek 1: Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         file: ""
       },
 
@@ -3981,21 +3981,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia (Párrafos: 345, 347, 348, 22) (mapa 14→15)
       {
         id: "audio-Av1-TR-14-pl",
-        title: "Odcinek 14: Palacio de Comunicaciones (Correos) → Banco de Valencia",
+        title: "Odcinek 14: Palacio de Comunicaciones (Correos) → Banco de València",
         file: ""
       },
 
       // Parada 25: Banco de Valencia (Reto: 24) (Párrafos: 349, 350) (mapa 15)
       {
         id: "audio-Av1-P-25-pl",
-        title: "Przystanek 25: Banco de Valencia",
+        title: "Przystanek 25: Banco de València",
         file: ""
       },
 
       // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas "Museo Nacional de Cerámica" (Párrafos: 351, 23-B, 352, 354) (mapa 15→16)
       {
         id: "audio-Av1-TR-15-pl",
-        title: "Odcinek 15: Banco de Valencia → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
+        title: "Odcinek 15: Banco de València → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
         file: ""
       },
 
@@ -4044,7 +4044,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 28) (mapa 18→19)
       {
         id: "audio-Av1-TR-18-pl",
-        title: "Odcinek 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Odcinek 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -4185,7 +4185,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)(Párrafos: 229, 2) (mapa 1→1)
       {
         id: "audio-Av1-TR-1-pt",
-        title: "Percurso 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        title: "Percurso 1: Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         file: ""
       },
 
@@ -4444,21 +4444,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia (Párrafos: 345, 347, 348, 22) (mapa 14→15)
       {
         id: "audio-Av1-TR-14-pt",
-        title: "Percurso 14: Palacio de Comunicaciones (Correos) → Banco de Valencia",
+        title: "Percurso 14: Palacio de Comunicaciones (Correos) → Banco de València",
         file: ""
       },
 
       // Parada 25: Banco de Valencia (Reto: 24) (Párrafos: 349, 350) (mapa 15)
       {
         id: "audio-Av1-P-25-pt",
-        title: "Parada 25: Banco de Valencia",
+        title: "Parada 25: Banco de València",
         file: ""
       },
 
       // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas "Museo Nacional de Cerámica" (Párrafos: 351, 23-B, 352, 354) (mapa 15→16)
       {
         id: "audio-Av1-TR-15-pt",
-        title: "Percurso 15: Banco de Valencia → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
+        title: "Percurso 15: Banco de València → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
         file: ""
       },
 
@@ -4507,7 +4507,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 28) (mapa 18→19)
       {
         id: "audio-Av1-TR-18-pt",
-        title: "Percurso 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Percurso 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -4648,7 +4648,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)(Párrafos: 229, 2) (mapa 1→1)
       {
         id: "audio-Av1-TR-1-ru",
-        title: "Участок 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        title: "Участок 1: Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         file: ""
       },
 
@@ -4907,21 +4907,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia (Párrafos: 345, 347, 348, 22) (mapa 14→15)
       {
         id: "audio-Av1-TR-14-ru",
-        title: "Участок 14: Palacio de Comunicaciones (Correos) → Banco de Valencia",
+        title: "Участок 14: Palacio de Comunicaciones (Correos) → Banco de València",
         file: ""
       },
 
       // Parada 25: Banco de Valencia (Reto: 24) (Párrafos: 349, 350) (mapa 15)
       {
         id: "audio-Av1-P-25-ru",
-        title: "Остановка 25: Banco de Valencia",
+        title: "Остановка 25: Banco de València",
         file: ""
       },
 
       // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas "Museo Nacional de Cerámica" (Párrafos: 351, 23-B, 352, 354) (mapa 15→16)
       {
         id: "audio-Av1-TR-15-ru",
-        title: "Участок 15: Banco de Valencia → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
+        title: "Участок 15: Banco de València → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
         file: ""
       },
 
@@ -4970,7 +4970,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 28) (mapa 18→19)
       {
         id: "audio-Av1-TR-18-ru",
-        title: "Участок 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Участок 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -5111,7 +5111,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)(Párrafos: 229, 2) (mapa 1→1)
       {
         id: "audio-Av1-TR-1-uk",
-        title: "Ділянка 1: Torres de Serranos → Plaza de la crida (Puente de Serranos)",
+        title: "Ділянка 1: Torres de Serranos → Plaza de la Crida (Puente de Serranos)",
         file: ""
       },
 
@@ -5370,21 +5370,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Palacio de Comunicaciones (Correos) → Banco de Valencia (Párrafos: 345, 347, 348, 22) (mapa 14→15)
       {
         id: "audio-Av1-TR-14-uk",
-        title: "Ділянка 14: Palacio de Comunicaciones (Correos) → Banco de Valencia",
+        title: "Ділянка 14: Palacio de Comunicaciones (Correos) → Banco de València",
         file: ""
       },
 
       // Parada 25: Banco de Valencia (Reto: 24) (Párrafos: 349, 350) (mapa 15)
       {
         id: "audio-Av1-P-25-uk",
-        title: "Зупинка 25: Banco de Valencia",
+        title: "Зупинка 25: Banco de València",
         file: ""
       },
 
       // Tramo 15: Banco de Valencia → Palacio del Marqués de Dos Aguas "Museo Nacional de Cerámica" (Párrafos: 351, 23-B, 352, 354) (mapa 15→16)
       {
         id: "audio-Av1-TR-15-uk",
-        title: "Ділянка 15: Banco de Valencia → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
+        title: "Ділянка 15: Banco de València → Palacio del Marqués de Dos Aguas \"Museo Nacional de Cerámica\"",
         file: ""
       },
 
@@ -5433,7 +5433,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 28) (mapa 18→19)
       {
         id: "audio-Av1-TR-18-uk",
-        title: "Ділянка 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Ділянка 18: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -5766,28 +5766,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 16) (Párrafos: 476, 355, 464) (mapa 11)
       {
         id: "audio-Av2-P-18-es",
-        title: "Parada 18: Plaza de la Virgen - Cimborrio Catedral de Valencia",
+        title: "Parada 18: Plaza de la Virgen - Cimborrio Catedral de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (Párrafos: 147, 149, 150) (mapa 11)
       {
         id: "audio-Av2-P-19-es",
-        title: "Parada 19: Plaza de la Virgen - Historia de la Catedral de Valencia",
+        title: "Parada 19: Plaza de la Virgen - Historia de la Catedral de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 11 - Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia (Párrafos: 477, 478, 479) (mapa 11→-)
       {
         id: "audio-Av2-TR-11-es",
-        title: "Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+        title: "Tramo 11: Plaza de la Virgen → Puerta Gótica de la Catedral de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 12 - Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 440, 426, 19, 695) (mapa -→12→13)
       {
         id: "audio-Av2-TR-12-es",
-        title: "Tramo 12: Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Tramo 12: Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -5808,14 +5808,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 19) (Párrafos: 430, 432, 431) (mapa 13)
       {
         id: "audio-Av2-P-22-es",
-        title: "Parada 22: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Parada 22: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 13 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-C, 694, 419) (mapa 13→14)
       {
         id: "audio-Av2-TR-13-es",
-        title: "Tramo 13: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Tramo 13: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -5878,21 +5878,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16 - Plaza Redonda → Plaza Milagro del Mocaoret (Párrafos: 24-E) (mapa 16→17)
       {
         id: "audio-Av2-TR-16-es",
-        title: "Tramo 16: Plaza Redonda → Plaza Milagro del Mocaoret",
+        title: "Tramo 16: Plaza Redonda → Plaza Milagro del Mocadoret",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 29 - Plaza Milagro del Mocaoret (Párrafos: 394, 399, 152, 400, 401-B, 402) (mapa 17)
       {
         id: "audio-Av2-P-29-es",
-        title: "Parada 29: Plaza Milagro del Mocaoret",
+        title: "Parada 29: Plaza Milagro del Mocadoret",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 17 - Plaza Milagro del Mocaoret → Tapinería (Párrafos: 333, 424, 492) (mapa 17→-)
       {
         id: "audio-Av2-TR-17-es",
-        title: "Tramo 17: Plaza Milagro del Mocaoret → Tapinería",
+        title: "Tramo 17: Plaza Milagro del Mocadoret → Tapinería",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -6124,28 +6124,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 16) (Párrafos: 476, 355, 464) (mapa 11)
       {
         id: "audio-Av2-P-18-en",
-        title: "Stop 18: Plaza de la Virgen - Cimborrio Catedral de Valencia",
+        title: "Stop 18: Plaza de la Virgen - Cimborrio Catedral de València",
         file: ""
       },
 
       // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (Párrafos: 147, 149, 150) (mapa 11)
       {
         id: "audio-Av2-P-19-en",
-        title: "Stop 19: Plaza de la Virgen - Historia de la Catedral de Valencia",
+        title: "Stop 19: Plaza de la Virgen - Historia de la Catedral de València",
         file: ""
       },
 
       // Tramo 11 - Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia (Párrafos: 477, 478, 479) (mapa 11→-)
       {
         id: "audio-Av2-TR-11-en",
-        title: "Section 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+        title: "Section 11: Plaza de la Virgen → Puerta Gótica de la Catedral de València",
         file: ""
       },
 
       // Tramo 12 - Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 440, 426, 19, 695) (mapa -→12→13)
       {
         id: "audio-Av2-TR-12-en",
-        title: "Section 12: Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Section 12: Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
@@ -6166,14 +6166,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 19) (Párrafos: 430, 432, 431) (mapa 13)
       {
         id: "audio-Av2-P-22-en",
-        title: "Stop 22: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Stop 22: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 13 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-C, 694, 419) (mapa 13→14)
       {
         id: "audio-Av2-TR-13-en",
-        title: "Section 13: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Section 13: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -6236,21 +6236,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16 - Plaza Redonda → Plaza Milagro del Mocaoret (Párrafos: 24-E) (mapa 16→17)
       {
         id: "audio-Av2-TR-16-en",
-        title: "Section 16: Plaza Redonda → Plaza Milagro del Mocaoret",
+        title: "Section 16: Plaza Redonda → Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Parada 29 - Plaza Milagro del Mocaoret (Párrafos: 394, 399, 152, 400, 401-B, 402) (mapa 17)
       {
         id: "audio-Av2-P-29-en",
-        title: "Stop 29: Plaza Milagro del Mocaoret",
+        title: "Stop 29: Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Tramo 17 - Plaza Milagro del Mocaoret → Tapinería (Párrafos: 333, 424, 492) (mapa 17→-)
       {
         id: "audio-Av2-TR-17-en",
-        title: "Section 17: Plaza Milagro del Mocaoret → Tapinería",
+        title: "Section 17: Plaza Milagro del Mocadoret → Tapinería",
         file: ""
       },
 
@@ -6482,28 +6482,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 16) (Párrafos: 476, 355, 464) (mapa 11)
       {
         id: "audio-Av2-P-18-fr",
-        title: "Étape 18: Plaza de la Virgen - Cimborrio Catedral de Valencia",
+        title: "Étape 18: Plaza de la Virgen - Cimborrio Catedral de València",
         file: ""
       },
 
       // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (Párrafos: 147, 149, 150) (mapa 11)
       {
         id: "audio-Av2-P-19-fr",
-        title: "Étape 19: Plaza de la Virgen - Historia de la Catedral de Valencia",
+        title: "Étape 19: Plaza de la Virgen - Historia de la Catedral de València",
         file: ""
       },
 
       // Tramo 11 - Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia (Párrafos: 477, 478, 479) (mapa 11→-)
       {
         id: "audio-Av2-TR-11-fr",
-        title: "Section 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+        title: "Section 11: Plaza de la Virgen → Puerta Gótica de la Catedral de València",
         file: ""
       },
 
       // Tramo 12 - Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 440, 426, 19, 695) (mapa -→12→13)
       {
         id: "audio-Av2-TR-12-fr",
-        title: "Section 12: Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Section 12: Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
@@ -6524,14 +6524,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 19) (Párrafos: 430, 432, 431) (mapa 13)
       {
         id: "audio-Av2-P-22-fr",
-        title: "Étape 22: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Étape 22: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 13 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-C, 694, 419) (mapa 13→14)
       {
         id: "audio-Av2-TR-13-fr",
-        title: "Section 13: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Section 13: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -6594,21 +6594,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16 - Plaza Redonda → Plaza Milagro del Mocaoret (Párrafos: 24-E) (mapa 16→17)
       {
         id: "audio-Av2-TR-16-fr",
-        title: "Section 16: Plaza Redonda → Plaza Milagro del Mocaoret",
+        title: "Section 16: Plaza Redonda → Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Parada 29 - Plaza Milagro del Mocaoret (Párrafos: 394, 399, 152, 400, 401-B, 402) (mapa 17)
       {
         id: "audio-Av2-P-29-fr",
-        title: "Étape 29: Plaza Milagro del Mocaoret",
+        title: "Étape 29: Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Tramo 17 - Plaza Milagro del Mocaoret → Tapinería (Párrafos: 333, 424, 492) (mapa 17→-)
       {
         id: "audio-Av2-TR-17-fr",
-        title: "Section 17: Plaza Milagro del Mocaoret → Tapinería",
+        title: "Section 17: Plaza Milagro del Mocadoret → Tapinería",
         file: ""
       },
 
@@ -6840,28 +6840,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 16) (Párrafos: 476, 355, 464) (mapa 11)
       {
         id: "audio-Av2-P-18-it",
-        title: "Tappa 18: Plaza de la Virgen - Cimborrio Catedral de Valencia",
+        title: "Tappa 18: Plaza de la Virgen - Cimborrio Catedral de València",
         file: ""
       },
 
       // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (Párrafos: 147, 149, 150) (mapa 11)
       {
         id: "audio-Av2-P-19-it",
-        title: "Tappa 19: Plaza de la Virgen - Historia de la Catedral de Valencia",
+        title: "Tappa 19: Plaza de la Virgen - Historia de la Catedral de València",
         file: ""
       },
 
       // Tramo 11 - Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia (Párrafos: 477, 478, 479) (mapa 11→-)
       {
         id: "audio-Av2-TR-11-it",
-        title: "Tratto 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+        title: "Tratto 11: Plaza de la Virgen → Puerta Gótica de la Catedral de València",
         file: ""
       },
 
       // Tramo 12 - Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 440, 426, 19, 695) (mapa -→12→13)
       {
         id: "audio-Av2-TR-12-it",
-        title: "Tratto 12: Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Tratto 12: Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
@@ -6882,14 +6882,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 19) (Párrafos: 430, 432, 431) (mapa 13)
       {
         id: "audio-Av2-P-22-it",
-        title: "Tappa 22: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Tappa 22: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 13 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-C, 694, 419) (mapa 13→14)
       {
         id: "audio-Av2-TR-13-it",
-        title: "Tratto 13: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Tratto 13: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -6952,21 +6952,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16 - Plaza Redonda → Plaza Milagro del Mocaoret (Párrafos: 24-E) (mapa 16→17)
       {
         id: "audio-Av2-TR-16-it",
-        title: "Tratto 16: Plaza Redonda → Plaza Milagro del Mocaoret",
+        title: "Tratto 16: Plaza Redonda → Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Parada 29 - Plaza Milagro del Mocaoret (Párrafos: 394, 399, 152, 400, 401-B, 402) (mapa 17)
       {
         id: "audio-Av2-P-29-it",
-        title: "Tappa 29: Plaza Milagro del Mocaoret",
+        title: "Tappa 29: Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Tramo 17 - Plaza Milagro del Mocaoret → Tapinería (Párrafos: 333, 424, 492) (mapa 17→-)
       {
         id: "audio-Av2-TR-17-it",
-        title: "Tratto 17: Plaza Milagro del Mocaoret → Tapinería",
+        title: "Tratto 17: Plaza Milagro del Mocadoret → Tapinería",
         file: ""
       },
 
@@ -7198,28 +7198,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 16) (Párrafos: 476, 355, 464) (mapa 11)
       {
         id: "audio-Av2-P-18-nl",
-        title: "Stop 18: Plaza de la Virgen - Cimborrio Catedral de Valencia",
+        title: "Stop 18: Plaza de la Virgen - Cimborrio Catedral de València",
         file: ""
       },
 
       // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (Párrafos: 147, 149, 150) (mapa 11)
       {
         id: "audio-Av2-P-19-nl",
-        title: "Stop 19: Plaza de la Virgen - Historia de la Catedral de Valencia",
+        title: "Stop 19: Plaza de la Virgen - Historia de la Catedral de València",
         file: ""
       },
 
       // Tramo 11 - Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia (Párrafos: 477, 478, 479) (mapa 11→-)
       {
         id: "audio-Av2-TR-11-nl",
-        title: "Traject 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+        title: "Traject 11: Plaza de la Virgen → Puerta Gótica de la Catedral de València",
         file: ""
       },
 
       // Tramo 12 - Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 440, 426, 19, 695) (mapa -→12→13)
       {
         id: "audio-Av2-TR-12-nl",
-        title: "Traject 12: Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Traject 12: Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
@@ -7240,14 +7240,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 19) (Párrafos: 430, 432, 431) (mapa 13)
       {
         id: "audio-Av2-P-22-nl",
-        title: "Stop 22: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Stop 22: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 13 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-C, 694, 419) (mapa 13→14)
       {
         id: "audio-Av2-TR-13-nl",
-        title: "Traject 13: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Traject 13: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -7310,21 +7310,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16 - Plaza Redonda → Plaza Milagro del Mocaoret (Párrafos: 24-E) (mapa 16→17)
       {
         id: "audio-Av2-TR-16-nl",
-        title: "Traject 16: Plaza Redonda → Plaza Milagro del Mocaoret",
+        title: "Traject 16: Plaza Redonda → Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Parada 29 - Plaza Milagro del Mocaoret (Párrafos: 394, 399, 152, 400, 401-B, 402) (mapa 17)
       {
         id: "audio-Av2-P-29-nl",
-        title: "Stop 29: Plaza Milagro del Mocaoret",
+        title: "Stop 29: Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Tramo 17 - Plaza Milagro del Mocaoret → Tapinería (Párrafos: 333, 424, 492) (mapa 17→-)
       {
         id: "audio-Av2-TR-17-nl",
-        title: "Traject 17: Plaza Milagro del Mocaoret → Tapinería",
+        title: "Traject 17: Plaza Milagro del Mocadoret → Tapinería",
         file: ""
       },
 
@@ -7556,28 +7556,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 16) (Párrafos: 476, 355, 464) (mapa 11)
       {
         id: "audio-Av2-P-18-ja",
-        title: "停留所 18: Plaza de la Virgen - Cimborrio Catedral de Valencia",
+        title: "停留所 18: Plaza de la Virgen - Cimborrio Catedral de València",
         file: ""
       },
 
       // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (Párrafos: 147, 149, 150) (mapa 11)
       {
         id: "audio-Av2-P-19-ja",
-        title: "停留所 19: Plaza de la Virgen - Historia de la Catedral de Valencia",
+        title: "停留所 19: Plaza de la Virgen - Historia de la Catedral de València",
         file: ""
       },
 
       // Tramo 11 - Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia (Párrafos: 477, 478, 479) (mapa 11→-)
       {
         id: "audio-Av2-TR-11-ja",
-        title: "区間 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+        title: "区間 11: Plaza de la Virgen → Puerta Gótica de la Catedral de València",
         file: ""
       },
 
       // Tramo 12 - Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 440, 426, 19, 695) (mapa -→12→13)
       {
         id: "audio-Av2-TR-12-ja",
-        title: "区間 12: Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "区間 12: Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
@@ -7598,14 +7598,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 19) (Párrafos: 430, 432, 431) (mapa 13)
       {
         id: "audio-Av2-P-22-ja",
-        title: "停留所 22: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "停留所 22: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 13 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-C, 694, 419) (mapa 13→14)
       {
         id: "audio-Av2-TR-13-ja",
-        title: "区間 13: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "区間 13: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -7668,21 +7668,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16 - Plaza Redonda → Plaza Milagro del Mocaoret (Párrafos: 24-E) (mapa 16→17)
       {
         id: "audio-Av2-TR-16-ja",
-        title: "区間 16: Plaza Redonda → Plaza Milagro del Mocaoret",
+        title: "区間 16: Plaza Redonda → Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Parada 29 - Plaza Milagro del Mocaoret (Párrafos: 394, 399, 152, 400, 401-B, 402) (mapa 17)
       {
         id: "audio-Av2-P-29-ja",
-        title: "停留所 29: Plaza Milagro del Mocaoret",
+        title: "停留所 29: Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Tramo 17 - Plaza Milagro del Mocaoret → Tapinería (Párrafos: 333, 424, 492) (mapa 17→-)
       {
         id: "audio-Av2-TR-17-ja",
-        title: "区間 17: Plaza Milagro del Mocaoret → Tapinería",
+        title: "区間 17: Plaza Milagro del Mocadoret → Tapinería",
         file: ""
       },
 
@@ -7914,28 +7914,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 16) (Párrafos: 476, 355, 464) (mapa 11)
       {
         id: "audio-Av2-P-18-de",
-        title: "Halt 18: Plaza de la Virgen - Cimborrio Catedral de Valencia",
+        title: "Halt 18: Plaza de la Virgen - Cimborrio Catedral de València",
         file: ""
       },
 
       // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (Párrafos: 147, 149, 150) (mapa 11)
       {
         id: "audio-Av2-P-19-de",
-        title: "Halt 19: Plaza de la Virgen - Historia de la Catedral de Valencia",
+        title: "Halt 19: Plaza de la Virgen - Historia de la Catedral de València",
         file: ""
       },
 
       // Tramo 11 - Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia (Párrafos: 477, 478, 479) (mapa 11→-)
       {
         id: "audio-Av2-TR-11-de",
-        title: "Abschnitt 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+        title: "Abschnitt 11: Plaza de la Virgen → Puerta Gótica de la Catedral de València",
         file: ""
       },
 
       // Tramo 12 - Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 440, 426, 19, 695) (mapa -→12→13)
       {
         id: "audio-Av2-TR-12-de",
-        title: "Abschnitt 12: Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Abschnitt 12: Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
@@ -7956,14 +7956,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 19) (Párrafos: 430, 432, 431) (mapa 13)
       {
         id: "audio-Av2-P-22-de",
-        title: "Halt 22: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Halt 22: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 13 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-C, 694, 419) (mapa 13→14)
       {
         id: "audio-Av2-TR-13-de",
-        title: "Abschnitt 13: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Abschnitt 13: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -8026,21 +8026,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16 - Plaza Redonda → Plaza Milagro del Mocaoret (Párrafos: 24-E) (mapa 16→17)
       {
         id: "audio-Av2-TR-16-de",
-        title: "Abschnitt 16: Plaza Redonda → Plaza Milagro del Mocaoret",
+        title: "Abschnitt 16: Plaza Redonda → Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Parada 29 - Plaza Milagro del Mocaoret (Párrafos: 394, 399, 152, 400, 401-B, 402) (mapa 17)
       {
         id: "audio-Av2-P-29-de",
-        title: "Halt 29: Plaza Milagro del Mocaoret",
+        title: "Halt 29: Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Tramo 17 - Plaza Milagro del Mocaoret → Tapinería (Párrafos: 333, 424, 492) (mapa 17→-)
       {
         id: "audio-Av2-TR-17-de",
-        title: "Abschnitt 17: Plaza Milagro del Mocaoret → Tapinería",
+        title: "Abschnitt 17: Plaza Milagro del Mocadoret → Tapinería",
         file: ""
       },
 
@@ -8272,28 +8272,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 16) (Párrafos: 476, 355, 464) (mapa 11)
       {
         id: "audio-Av2-P-18-zh",
-        title: "站 18: Plaza de la Virgen - Cimborrio Catedral de Valencia",
+        title: "站 18: Plaza de la Virgen - Cimborrio Catedral de València",
         file: ""
       },
 
       // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (Párrafos: 147, 149, 150) (mapa 11)
       {
         id: "audio-Av2-P-19-zh",
-        title: "站 19: Plaza de la Virgen - Historia de la Catedral de Valencia",
+        title: "站 19: Plaza de la Virgen - Historia de la Catedral de València",
         file: ""
       },
 
       // Tramo 11 - Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia (Párrafos: 477, 478, 479) (mapa 11→-)
       {
         id: "audio-Av2-TR-11-zh",
-        title: "段 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+        title: "段 11: Plaza de la Virgen → Puerta Gótica de la Catedral de València",
         file: ""
       },
 
       // Tramo 12 - Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 440, 426, 19, 695) (mapa -→12→13)
       {
         id: "audio-Av2-TR-12-zh",
-        title: "段 12: Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "段 12: Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
@@ -8314,14 +8314,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 19) (Párrafos: 430, 432, 431) (mapa 13)
       {
         id: "audio-Av2-P-22-zh",
-        title: "站 22: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "站 22: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 13 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-C, 694, 419) (mapa 13→14)
       {
         id: "audio-Av2-TR-13-zh",
-        title: "段 13: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "段 13: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -8384,21 +8384,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16 - Plaza Redonda → Plaza Milagro del Mocaoret (Párrafos: 24-E) (mapa 16→17)
       {
         id: "audio-Av2-TR-16-zh",
-        title: "段 16: Plaza Redonda → Plaza Milagro del Mocaoret",
+        title: "段 16: Plaza Redonda → Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Parada 29 - Plaza Milagro del Mocaoret (Párrafos: 394, 399, 152, 400, 401-B, 402) (mapa 17)
       {
         id: "audio-Av2-P-29-zh",
-        title: "站 29: Plaza Milagro del Mocaoret",
+        title: "站 29: Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Tramo 17 - Plaza Milagro del Mocaoret → Tapinería (Párrafos: 333, 424, 492) (mapa 17→-)
       {
         id: "audio-Av2-TR-17-zh",
-        title: "段 17: Plaza Milagro del Mocaoret → Tapinería",
+        title: "段 17: Plaza Milagro del Mocadoret → Tapinería",
         file: ""
       },
 
@@ -8630,28 +8630,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 16) (Párrafos: 476, 355, 464) (mapa 11)
       {
         id: "audio-Av2-P-18-pl",
-        title: "Przystanek 18: Plaza de la Virgen - Cimborrio Catedral de Valencia",
+        title: "Przystanek 18: Plaza de la Virgen - Cimborrio Catedral de València",
         file: ""
       },
 
       // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (Párrafos: 147, 149, 150) (mapa 11)
       {
         id: "audio-Av2-P-19-pl",
-        title: "Przystanek 19: Plaza de la Virgen - Historia de la Catedral de Valencia",
+        title: "Przystanek 19: Plaza de la Virgen - Historia de la Catedral de València",
         file: ""
       },
 
       // Tramo 11 - Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia (Párrafos: 477, 478, 479) (mapa 11→-)
       {
         id: "audio-Av2-TR-11-pl",
-        title: "Odcinek 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+        title: "Odcinek 11: Plaza de la Virgen → Puerta Gótica de la Catedral de València",
         file: ""
       },
 
       // Tramo 12 - Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 440, 426, 19, 695) (mapa -→12→13)
       {
         id: "audio-Av2-TR-12-pl",
-        title: "Odcinek 12: Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Odcinek 12: Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
@@ -8672,14 +8672,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 19) (Párrafos: 430, 432, 431) (mapa 13)
       {
         id: "audio-Av2-P-22-pl",
-        title: "Przystanek 22: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Przystanek 22: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 13 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-C, 694, 419) (mapa 13→14)
       {
         id: "audio-Av2-TR-13-pl",
-        title: "Odcinek 13: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Odcinek 13: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -8742,21 +8742,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16 - Plaza Redonda → Plaza Milagro del Mocaoret (Párrafos: 24-E) (mapa 16→17)
       {
         id: "audio-Av2-TR-16-pl",
-        title: "Odcinek 16: Plaza Redonda → Plaza Milagro del Mocaoret",
+        title: "Odcinek 16: Plaza Redonda → Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Parada 29 - Plaza Milagro del Mocaoret (Párrafos: 394, 399, 152, 400, 401-B, 402) (mapa 17)
       {
         id: "audio-Av2-P-29-pl",
-        title: "Przystanek 29: Plaza Milagro del Mocaoret",
+        title: "Przystanek 29: Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Tramo 17 - Plaza Milagro del Mocaoret → Tapinería (Párrafos: 333, 424, 492) (mapa 17→-)
       {
         id: "audio-Av2-TR-17-pl",
-        title: "Odcinek 17: Plaza Milagro del Mocaoret → Tapinería",
+        title: "Odcinek 17: Plaza Milagro del Mocadoret → Tapinería",
         file: ""
       },
 
@@ -8988,28 +8988,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 16) (Párrafos: 476, 355, 464) (mapa 11)
       {
         id: "audio-Av2-P-18-pt",
-        title: "Parada 18: Plaza de la Virgen - Cimborrio Catedral de Valencia",
+        title: "Parada 18: Plaza de la Virgen - Cimborrio Catedral de València",
         file: ""
       },
 
       // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (Párrafos: 147, 149, 150) (mapa 11)
       {
         id: "audio-Av2-P-19-pt",
-        title: "Parada 19: Plaza de la Virgen - Historia de la Catedral de Valencia",
+        title: "Parada 19: Plaza de la Virgen - Historia de la Catedral de València",
         file: ""
       },
 
       // Tramo 11 - Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia (Párrafos: 477, 478, 479) (mapa 11→-)
       {
         id: "audio-Av2-TR-11-pt",
-        title: "Percurso 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+        title: "Percurso 11: Plaza de la Virgen → Puerta Gótica de la Catedral de València",
         file: ""
       },
 
       // Tramo 12 - Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 440, 426, 19, 695) (mapa -→12→13)
       {
         id: "audio-Av2-TR-12-pt",
-        title: "Percurso 12: Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Percurso 12: Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
@@ -9030,14 +9030,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 19) (Párrafos: 430, 432, 431) (mapa 13)
       {
         id: "audio-Av2-P-22-pt",
-        title: "Parada 22: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Parada 22: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 13 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-C, 694, 419) (mapa 13→14)
       {
         id: "audio-Av2-TR-13-pt",
-        title: "Percurso 13: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Percurso 13: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -9100,21 +9100,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16 - Plaza Redonda → Plaza Milagro del Mocaoret (Párrafos: 24-E) (mapa 16→17)
       {
         id: "audio-Av2-TR-16-pt",
-        title: "Percurso 16: Plaza Redonda → Plaza Milagro del Mocaoret",
+        title: "Percurso 16: Plaza Redonda → Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Parada 29 - Plaza Milagro del Mocaoret (Párrafos: 394, 399, 152, 400, 401-B, 402) (mapa 17)
       {
         id: "audio-Av2-P-29-pt",
-        title: "Parada 29: Plaza Milagro del Mocaoret",
+        title: "Parada 29: Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Tramo 17 - Plaza Milagro del Mocaoret → Tapinería (Párrafos: 333, 424, 492) (mapa 17→-)
       {
         id: "audio-Av2-TR-17-pt",
-        title: "Percurso 17: Plaza Milagro del Mocaoret → Tapinería",
+        title: "Percurso 17: Plaza Milagro del Mocadoret → Tapinería",
         file: ""
       },
 
@@ -9346,28 +9346,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 16) (Párrafos: 476, 355, 464) (mapa 11)
       {
         id: "audio-Av2-P-18-ru",
-        title: "Остановка 18: Plaza de la Virgen - Cimborrio Catedral de Valencia",
+        title: "Остановка 18: Plaza de la Virgen - Cimborrio Catedral de València",
         file: ""
       },
 
       // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (Párrafos: 147, 149, 150) (mapa 11)
       {
         id: "audio-Av2-P-19-ru",
-        title: "Остановка 19: Plaza de la Virgen - Historia de la Catedral de Valencia",
+        title: "Остановка 19: Plaza de la Virgen - Historia de la Catedral de València",
         file: ""
       },
 
       // Tramo 11 - Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia (Párrafos: 477, 478, 479) (mapa 11→-)
       {
         id: "audio-Av2-TR-11-ru",
-        title: "Участок 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+        title: "Участок 11: Plaza de la Virgen → Puerta Gótica de la Catedral de València",
         file: ""
       },
 
       // Tramo 12 - Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 440, 426, 19, 695) (mapa -→12→13)
       {
         id: "audio-Av2-TR-12-ru",
-        title: "Участок 12: Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Участок 12: Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
@@ -9388,14 +9388,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 19) (Párrafos: 430, 432, 431) (mapa 13)
       {
         id: "audio-Av2-P-22-ru",
-        title: "Остановка 22: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Остановка 22: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 13 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-C, 694, 419) (mapa 13→14)
       {
         id: "audio-Av2-TR-13-ru",
-        title: "Участок 13: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Участок 13: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -9458,21 +9458,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16 - Plaza Redonda → Plaza Milagro del Mocaoret (Párrafos: 24-E) (mapa 16→17)
       {
         id: "audio-Av2-TR-16-ru",
-        title: "Участок 16: Plaza Redonda → Plaza Milagro del Mocaoret",
+        title: "Участок 16: Plaza Redonda → Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Parada 29 - Plaza Milagro del Mocaoret (Párrafos: 394, 399, 152, 400, 401-B, 402) (mapa 17)
       {
         id: "audio-Av2-P-29-ru",
-        title: "Остановка 29: Plaza Milagro del Mocaoret",
+        title: "Остановка 29: Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Tramo 17 - Plaza Milagro del Mocaoret → Tapinería (Párrafos: 333, 424, 492) (mapa 17→-)
       {
         id: "audio-Av2-TR-17-ru",
-        title: "Участок 17: Plaza Milagro del Mocaoret → Tapinería",
+        title: "Участок 17: Plaza Milagro del Mocadoret → Tapinería",
         file: ""
       },
 
@@ -9704,28 +9704,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 18 - Plaza de la Virgen - Cimborrio Catedral de Valencia (Reto 16) (Párrafos: 476, 355, 464) (mapa 11)
       {
         id: "audio-Av2-P-18-uk",
-        title: "Зупинка 18: Plaza de la Virgen - Cimborrio Catedral de Valencia",
+        title: "Зупинка 18: Plaza de la Virgen - Cimborrio Catedral de València",
         file: ""
       },
 
       // Parada 19 - Plaza de la Virgen - Historia de la Catedral de Valencia (Párrafos: 147, 149, 150) (mapa 11)
       {
         id: "audio-Av2-P-19-uk",
-        title: "Зупинка 19: Plaza de la Virgen - Historia de la Catedral de Valencia",
+        title: "Зупинка 19: Plaza de la Virgen - Historia de la Catedral de València",
         file: ""
       },
 
       // Tramo 11 - Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia (Párrafos: 477, 478, 479) (mapa 11→-)
       {
         id: "audio-Av2-TR-11-uk",
-        title: "Ділянка 11: Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia",
+        title: "Ділянка 11: Plaza de la Virgen → Puerta Gótica de la Catedral de València",
         file: ""
       },
 
       // Tramo 12 - Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 440, 426, 19, 695) (mapa -→12→13)
       {
         id: "audio-Av2-TR-12-uk",
-        title: "Ділянка 12: Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Ділянка 12: Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
@@ -9746,14 +9746,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 22 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Reto 19) (Párrafos: 430, 432, 431) (mapa 13)
       {
         id: "audio-Av2-P-22-uk",
-        title: "Зупинка 22: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Зупинка 22: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 13 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-C, 694, 419) (mapa 13→14)
       {
         id: "audio-Av2-TR-13-uk",
-        title: "Ділянка 13: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Ділянка 13: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -9816,21 +9816,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16 - Plaza Redonda → Plaza Milagro del Mocaoret (Párrafos: 24-E) (mapa 16→17)
       {
         id: "audio-Av2-TR-16-uk",
-        title: "Ділянка 16: Plaza Redonda → Plaza Milagro del Mocaoret",
+        title: "Ділянка 16: Plaza Redonda → Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Parada 29 - Plaza Milagro del Mocaoret (Párrafos: 394, 399, 152, 400, 401-B, 402) (mapa 17)
       {
         id: "audio-Av2-P-29-uk",
-        title: "Зупинка 29: Plaza Milagro del Mocaoret",
+        title: "Зупинка 29: Plaza Milagro del Mocadoret",
         file: ""
       },
 
       // Tramo 17 - Plaza Milagro del Mocaoret → Tapinería (Párrafos: 333, 424, 492) (mapa 17→-)
       {
         id: "audio-Av2-TR-17-uk",
-        title: "Ділянка 17: Plaza Milagro del Mocaoret → Tapinería",
+        title: "Ділянка 17: Plaza Milagro del Mocadoret → Tapinería",
         file: ""
       },
 
@@ -9876,21 +9876,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av3-TR-1-es",
-        title: "Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Tramo 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233) (mapa 2)
       {
         id: "audio-Av3-P-1-es",
-        title: "Parada 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Parada 1: Plaza de la Crida (Torres de Serranos Front)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 1→2)
       {
         id: "audio-Av3-TR-2-es",
-        title: "Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Tramo 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -10044,42 +10044,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 17→-)
       {
         id: "audio-Av3-TR-12-es",
-        title: "Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 27-B, 271) (mapa 18)
       {
         id: "audio-Av3-P-14-es",
-        title: "Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 31, 273, 275) (mapa 20)
       {
         id: "audio-Av3-P-15-es",
-        title: "Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or (Párrafos: 276, 32-B) (mapa 20→21)
       {
         id: "audio-Av3-TR-13-es",
-        title: "Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        title: "Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 16: Puente l'Assut de l'Or (Reto12puzzle PZ-09) (Párrafos: 277, 278) (mapa 21)
       {
         id: "audio-Av3-P-16-es",
-        title: "Parada 16: Puente l'Assut de l'Or",
+        title: "Parada 16: Puente de l'Assut de l'Or",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 116) (mapa 21→22/23)
       {
         id: "audio-Av3-TR-14-es",
-        title: "Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Tramo 14: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -10107,14 +10107,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16: Umbracle → Hemisféric (Párrafos: 287-B, 290) (mapa 24→25)
       {
         id: "audio-Av3-TR-16-es",
-        title: "Tramo 16: Umbracle → Hemisféric",
+        title: "Tramo 16: Umbracle → Hemisfèric",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 19: Hemisféric (Reto 14) (Párrafos: 291, 707) (mapa 25)
       {
         id: "audio-Av3-P-19-es",
-        title: "Parada 19: Hemisféric",
+        title: "Parada 19: Hemisfèric",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -10191,28 +10191,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 41) (mapa 28→29)
       {
         id: "audio-Av3-TR-22-es",
-        title: "Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18) (Párrafos: 667-B, 668) (mapa 29)
       {
         id: "audio-Av3-P-25-es",
-        title: "Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Parada 25: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 29)
       {
         id: "audio-Av3-P-26-es",
-        title: "Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Parada 26: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670-B) (mapa 29→30)
       {
         id: "audio-Av3-TR-23-es",
-        title: "Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Tramo 23: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -10240,49 +10240,49 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica) (Párrafos: 44-B, 426-B, 141) (mapa 31→32)
       {
         id: "audio-Av3-TR-25-es",
-        title: "Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        title: "Tramo 25: Palacio Arzobispal → Catedral de València (Puerta Románica)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19) (Párrafos: 437, 439, 438) (mapa 32)
       {
         id: "audio-Av3-P-29-es",
-        title: "Parada 29: Catedral de Valencia (Puerta Románica)",
+        title: "Parada 29: Catedral de València (Puerta Románica)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 45-B) (mapa 32→33)
       {
         id: "audio-Av3-TR-26-es",
-        title: "Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Tramo 26: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20) (Párrafos: 441, 442) (mapa 33)
       {
         id: "audio-Av3-P-30-es",
-        title: "Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico",
+        title: "Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21) (Párrafos: 443, 444) (mapa 33)
       {
         id: "audio-Av3-P-31-es",
-        title: "Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior",
+        title: "Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22) (Párrafos: 445) (mapa 33)
       {
         id: "audio-Av3-P-32-es",
-        title: "Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior",
+        title: "Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia (Párrafos: 446, 447, 46-B, 452, 45-C) (mapa 33/34)
       {
         id: "audio-Av3-P-33-es",
-        title: "Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        title: "Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -10331,7 +10331,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27) (Párrafos: 477-B, 479, 141, 468) (mapa 35)
       {
         id: "audio-Av3-P-38-es",
-        title: "Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        title: "Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -10367,21 +10367,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av3-TR-1-en",
-        title: "Section 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Section 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233) (mapa 2)
       {
         id: "audio-Av3-P-1-en",
-        title: "Stop 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Stop 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 1→2)
       {
         id: "audio-Av3-TR-2-en",
-        title: "Section 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Section 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -10535,42 +10535,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 17→-)
       {
         id: "audio-Av3-TR-12-en",
-        title: "Section 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Section 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 27-B, 271) (mapa 18)
       {
         id: "audio-Av3-P-14-en",
-        title: "Stop 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Stop 14: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 31, 273, 275) (mapa 20)
       {
         id: "audio-Av3-P-15-en",
-        title: "Stop 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Stop 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or (Párrafos: 276, 32-B) (mapa 20→21)
       {
         id: "audio-Av3-TR-13-en",
-        title: "Section 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        title: "Section 13: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 16: Puente l'Assut de l'Or (Reto12puzzle PZ-09) (Párrafos: 277, 278) (mapa 21)
       {
         id: "audio-Av3-P-16-en",
-        title: "Stop 16: Puente l'Assut de l'Or",
+        title: "Stop 16: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 116) (mapa 21→22/23)
       {
         id: "audio-Av3-TR-14-en",
-        title: "Section 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Section 14: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -10598,14 +10598,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16: Umbracle → Hemisféric (Párrafos: 287-B, 290) (mapa 24→25)
       {
         id: "audio-Av3-TR-16-en",
-        title: "Section 16: Umbracle → Hemisféric",
+        title: "Section 16: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 19: Hemisféric (Reto 14) (Párrafos: 291, 707) (mapa 25)
       {
         id: "audio-Av3-P-19-en",
-        title: "Stop 19: Hemisféric",
+        title: "Stop 19: Hemisfèric",
         file: ""
       },
 
@@ -10682,28 +10682,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 41) (mapa 28→29)
       {
         id: "audio-Av3-TR-22-en",
-        title: "Section 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Section 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18) (Párrafos: 667-B, 668) (mapa 29)
       {
         id: "audio-Av3-P-25-en",
-        title: "Stop 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Stop 25: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 29)
       {
         id: "audio-Av3-P-26-en",
-        title: "Stop 26: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Stop 26: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670-B) (mapa 29→30)
       {
         id: "audio-Av3-TR-23-en",
-        title: "Section 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Section 23: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -10731,49 +10731,49 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica) (Párrafos: 44-B, 426-B, 141) (mapa 31→32)
       {
         id: "audio-Av3-TR-25-en",
-        title: "Section 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        title: "Section 25: Palacio Arzobispal → Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19) (Párrafos: 437, 439, 438) (mapa 32)
       {
         id: "audio-Av3-P-29-en",
-        title: "Stop 29: Catedral de Valencia (Puerta Románica)",
+        title: "Stop 29: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 45-B) (mapa 32→33)
       {
         id: "audio-Av3-TR-26-en",
-        title: "Section 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Section 26: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
       // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20) (Párrafos: 441, 442) (mapa 33)
       {
         id: "audio-Av3-P-30-en",
-        title: "Stop 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico",
+        title: "Stop 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico",
         file: ""
       },
 
       // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21) (Párrafos: 443, 444) (mapa 33)
       {
         id: "audio-Av3-P-31-en",
-        title: "Stop 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior",
+        title: "Stop 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior",
         file: ""
       },
 
       // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22) (Párrafos: 445) (mapa 33)
       {
         id: "audio-Av3-P-32-en",
-        title: "Stop 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior",
+        title: "Stop 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior",
         file: ""
       },
 
       // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia (Párrafos: 446, 447, 46-B, 452, 45-C) (mapa 33/34)
       {
         id: "audio-Av3-P-33-en",
-        title: "Stop 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        title: "Stop 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         file: ""
       },
 
@@ -10822,7 +10822,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27) (Párrafos: 477-B, 479, 141, 468) (mapa 35)
       {
         id: "audio-Av3-P-38-en",
-        title: "Stop 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        title: "Stop 38: Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         file: ""
       },
 
@@ -10858,21 +10858,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av3-TR-1-fr",
-        title: "Section 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Section 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233) (mapa 2)
       {
         id: "audio-Av3-P-1-fr",
-        title: "Étape 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Étape 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 1→2)
       {
         id: "audio-Av3-TR-2-fr",
-        title: "Section 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Section 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -11026,42 +11026,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 17→-)
       {
         id: "audio-Av3-TR-12-fr",
-        title: "Section 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Section 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 27-B, 271) (mapa 18)
       {
         id: "audio-Av3-P-14-fr",
-        title: "Étape 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Étape 14: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 31, 273, 275) (mapa 20)
       {
         id: "audio-Av3-P-15-fr",
-        title: "Étape 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Étape 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or (Párrafos: 276, 32-B) (mapa 20→21)
       {
         id: "audio-Av3-TR-13-fr",
-        title: "Section 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        title: "Section 13: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 16: Puente l'Assut de l'Or (Reto12puzzle PZ-09) (Párrafos: 277, 278) (mapa 21)
       {
         id: "audio-Av3-P-16-fr",
-        title: "Étape 16: Puente l'Assut de l'Or",
+        title: "Étape 16: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 116) (mapa 21→22/23)
       {
         id: "audio-Av3-TR-14-fr",
-        title: "Section 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Section 14: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -11089,14 +11089,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16: Umbracle → Hemisféric (Párrafos: 287-B, 290) (mapa 24→25)
       {
         id: "audio-Av3-TR-16-fr",
-        title: "Section 16: Umbracle → Hemisféric",
+        title: "Section 16: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 19: Hemisféric (Reto 14) (Párrafos: 291, 707) (mapa 25)
       {
         id: "audio-Av3-P-19-fr",
-        title: "Étape 19: Hemisféric",
+        title: "Étape 19: Hemisfèric",
         file: ""
       },
 
@@ -11173,28 +11173,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 41) (mapa 28→29)
       {
         id: "audio-Av3-TR-22-fr",
-        title: "Section 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Section 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18) (Párrafos: 667-B, 668) (mapa 29)
       {
         id: "audio-Av3-P-25-fr",
-        title: "Étape 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Étape 25: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 29)
       {
         id: "audio-Av3-P-26-fr",
-        title: "Étape 26: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Étape 26: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670-B) (mapa 29→30)
       {
         id: "audio-Av3-TR-23-fr",
-        title: "Section 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Section 23: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -11222,49 +11222,49 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica) (Párrafos: 44-B, 426-B, 141) (mapa 31→32)
       {
         id: "audio-Av3-TR-25-fr",
-        title: "Section 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        title: "Section 25: Palacio Arzobispal → Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19) (Párrafos: 437, 439, 438) (mapa 32)
       {
         id: "audio-Av3-P-29-fr",
-        title: "Étape 29: Catedral de Valencia (Puerta Románica)",
+        title: "Étape 29: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 45-B) (mapa 32→33)
       {
         id: "audio-Av3-TR-26-fr",
-        title: "Section 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Section 26: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
       // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20) (Párrafos: 441, 442) (mapa 33)
       {
         id: "audio-Av3-P-30-fr",
-        title: "Étape 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico",
+        title: "Étape 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico",
         file: ""
       },
 
       // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21) (Párrafos: 443, 444) (mapa 33)
       {
         id: "audio-Av3-P-31-fr",
-        title: "Étape 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior",
+        title: "Étape 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior",
         file: ""
       },
 
       // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22) (Párrafos: 445) (mapa 33)
       {
         id: "audio-Av3-P-32-fr",
-        title: "Étape 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior",
+        title: "Étape 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior",
         file: ""
       },
 
       // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia (Párrafos: 446, 447, 46-B, 452, 45-C) (mapa 33/34)
       {
         id: "audio-Av3-P-33-fr",
-        title: "Étape 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        title: "Étape 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         file: ""
       },
 
@@ -11313,7 +11313,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27) (Párrafos: 477-B, 479, 141, 468) (mapa 35)
       {
         id: "audio-Av3-P-38-fr",
-        title: "Étape 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        title: "Étape 38: Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         file: ""
       },
 
@@ -11349,21 +11349,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av3-TR-1-it",
-        title: "Tratto 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Tratto 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233) (mapa 2)
       {
         id: "audio-Av3-P-1-it",
-        title: "Tappa 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Tappa 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 1→2)
       {
         id: "audio-Av3-TR-2-it",
-        title: "Tratto 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Tratto 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -11517,42 +11517,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 17→-)
       {
         id: "audio-Av3-TR-12-it",
-        title: "Tratto 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Tratto 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 27-B, 271) (mapa 18)
       {
         id: "audio-Av3-P-14-it",
-        title: "Tappa 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Tappa 14: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 31, 273, 275) (mapa 20)
       {
         id: "audio-Av3-P-15-it",
-        title: "Tappa 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Tappa 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or (Párrafos: 276, 32-B) (mapa 20→21)
       {
         id: "audio-Av3-TR-13-it",
-        title: "Tratto 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        title: "Tratto 13: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 16: Puente l'Assut de l'Or (Reto12puzzle PZ-09) (Párrafos: 277, 278) (mapa 21)
       {
         id: "audio-Av3-P-16-it",
-        title: "Tappa 16: Puente l'Assut de l'Or",
+        title: "Tappa 16: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 116) (mapa 21→22/23)
       {
         id: "audio-Av3-TR-14-it",
-        title: "Tratto 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Tratto 14: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -11580,14 +11580,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16: Umbracle → Hemisféric (Párrafos: 287-B, 290) (mapa 24→25)
       {
         id: "audio-Av3-TR-16-it",
-        title: "Tratto 16: Umbracle → Hemisféric",
+        title: "Tratto 16: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 19: Hemisféric (Reto 14) (Párrafos: 291, 707) (mapa 25)
       {
         id: "audio-Av3-P-19-it",
-        title: "Tappa 19: Hemisféric",
+        title: "Tappa 19: Hemisfèric",
         file: ""
       },
 
@@ -11664,28 +11664,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 41) (mapa 28→29)
       {
         id: "audio-Av3-TR-22-it",
-        title: "Tratto 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Tratto 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18) (Párrafos: 667-B, 668) (mapa 29)
       {
         id: "audio-Av3-P-25-it",
-        title: "Tappa 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Tappa 25: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 29)
       {
         id: "audio-Av3-P-26-it",
-        title: "Tappa 26: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Tappa 26: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670-B) (mapa 29→30)
       {
         id: "audio-Av3-TR-23-it",
-        title: "Tratto 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Tratto 23: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -11713,49 +11713,49 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica) (Párrafos: 44-B, 426-B, 141) (mapa 31→32)
       {
         id: "audio-Av3-TR-25-it",
-        title: "Tratto 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        title: "Tratto 25: Palacio Arzobispal → Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19) (Párrafos: 437, 439, 438) (mapa 32)
       {
         id: "audio-Av3-P-29-it",
-        title: "Tappa 29: Catedral de Valencia (Puerta Románica)",
+        title: "Tappa 29: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 45-B) (mapa 32→33)
       {
         id: "audio-Av3-TR-26-it",
-        title: "Tratto 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Tratto 26: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
       // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20) (Párrafos: 441, 442) (mapa 33)
       {
         id: "audio-Av3-P-30-it",
-        title: "Tappa 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico",
+        title: "Tappa 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico",
         file: ""
       },
 
       // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21) (Párrafos: 443, 444) (mapa 33)
       {
         id: "audio-Av3-P-31-it",
-        title: "Tappa 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior",
+        title: "Tappa 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior",
         file: ""
       },
 
       // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22) (Párrafos: 445) (mapa 33)
       {
         id: "audio-Av3-P-32-it",
-        title: "Tappa 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior",
+        title: "Tappa 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior",
         file: ""
       },
 
       // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia (Párrafos: 446, 447, 46-B, 452, 45-C) (mapa 33/34)
       {
         id: "audio-Av3-P-33-it",
-        title: "Tappa 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        title: "Tappa 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         file: ""
       },
 
@@ -11804,7 +11804,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27) (Párrafos: 477-B, 479, 141, 468) (mapa 35)
       {
         id: "audio-Av3-P-38-it",
-        title: "Tappa 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        title: "Tappa 38: Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         file: ""
       },
 
@@ -11840,21 +11840,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av3-TR-1-nl",
-        title: "Traject 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Traject 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233) (mapa 2)
       {
         id: "audio-Av3-P-1-nl",
-        title: "Stop 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Stop 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 1→2)
       {
         id: "audio-Av3-TR-2-nl",
-        title: "Traject 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Traject 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -12008,42 +12008,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 17→-)
       {
         id: "audio-Av3-TR-12-nl",
-        title: "Traject 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Traject 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 27-B, 271) (mapa 18)
       {
         id: "audio-Av3-P-14-nl",
-        title: "Stop 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Stop 14: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 31, 273, 275) (mapa 20)
       {
         id: "audio-Av3-P-15-nl",
-        title: "Stop 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Stop 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or (Párrafos: 276, 32-B) (mapa 20→21)
       {
         id: "audio-Av3-TR-13-nl",
-        title: "Traject 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        title: "Traject 13: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 16: Puente l'Assut de l'Or (Reto12puzzle PZ-09) (Párrafos: 277, 278) (mapa 21)
       {
         id: "audio-Av3-P-16-nl",
-        title: "Stop 16: Puente l'Assut de l'Or",
+        title: "Stop 16: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 116) (mapa 21→22/23)
       {
         id: "audio-Av3-TR-14-nl",
-        title: "Traject 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Traject 14: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -12071,14 +12071,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16: Umbracle → Hemisféric (Párrafos: 287-B, 290) (mapa 24→25)
       {
         id: "audio-Av3-TR-16-nl",
-        title: "Traject 16: Umbracle → Hemisféric",
+        title: "Traject 16: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 19: Hemisféric (Reto 14) (Párrafos: 291, 707) (mapa 25)
       {
         id: "audio-Av3-P-19-nl",
-        title: "Stop 19: Hemisféric",
+        title: "Stop 19: Hemisfèric",
         file: ""
       },
 
@@ -12155,28 +12155,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 41) (mapa 28→29)
       {
         id: "audio-Av3-TR-22-nl",
-        title: "Traject 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Traject 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18) (Párrafos: 667-B, 668) (mapa 29)
       {
         id: "audio-Av3-P-25-nl",
-        title: "Stop 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Stop 25: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 29)
       {
         id: "audio-Av3-P-26-nl",
-        title: "Stop 26: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Stop 26: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670-B) (mapa 29→30)
       {
         id: "audio-Av3-TR-23-nl",
-        title: "Traject 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Traject 23: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -12204,49 +12204,49 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica) (Párrafos: 44-B, 426-B, 141) (mapa 31→32)
       {
         id: "audio-Av3-TR-25-nl",
-        title: "Traject 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        title: "Traject 25: Palacio Arzobispal → Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19) (Párrafos: 437, 439, 438) (mapa 32)
       {
         id: "audio-Av3-P-29-nl",
-        title: "Stop 29: Catedral de Valencia (Puerta Románica)",
+        title: "Stop 29: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 45-B) (mapa 32→33)
       {
         id: "audio-Av3-TR-26-nl",
-        title: "Traject 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Traject 26: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
       // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20) (Párrafos: 441, 442) (mapa 33)
       {
         id: "audio-Av3-P-30-nl",
-        title: "Stop 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico",
+        title: "Stop 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico",
         file: ""
       },
 
       // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21) (Párrafos: 443, 444) (mapa 33)
       {
         id: "audio-Av3-P-31-nl",
-        title: "Stop 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior",
+        title: "Stop 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior",
         file: ""
       },
 
       // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22) (Párrafos: 445) (mapa 33)
       {
         id: "audio-Av3-P-32-nl",
-        title: "Stop 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior",
+        title: "Stop 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior",
         file: ""
       },
 
       // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia (Párrafos: 446, 447, 46-B, 452, 45-C) (mapa 33/34)
       {
         id: "audio-Av3-P-33-nl",
-        title: "Stop 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        title: "Stop 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         file: ""
       },
 
@@ -12295,7 +12295,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27) (Párrafos: 477-B, 479, 141, 468) (mapa 35)
       {
         id: "audio-Av3-P-38-nl",
-        title: "Stop 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        title: "Stop 38: Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         file: ""
       },
 
@@ -12331,21 +12331,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av3-TR-1-ja",
-        title: "区間 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "区間 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233) (mapa 2)
       {
         id: "audio-Av3-P-1-ja",
-        title: "停留所 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "停留所 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 1→2)
       {
         id: "audio-Av3-TR-2-ja",
-        title: "区間 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "区間 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -12499,42 +12499,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 17→-)
       {
         id: "audio-Av3-TR-12-ja",
-        title: "区間 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "区間 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 27-B, 271) (mapa 18)
       {
         id: "audio-Av3-P-14-ja",
-        title: "停留所 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "停留所 14: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 31, 273, 275) (mapa 20)
       {
         id: "audio-Av3-P-15-ja",
-        title: "停留所 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "停留所 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or (Párrafos: 276, 32-B) (mapa 20→21)
       {
         id: "audio-Av3-TR-13-ja",
-        title: "区間 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        title: "区間 13: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 16: Puente l'Assut de l'Or (Reto12puzzle PZ-09) (Párrafos: 277, 278) (mapa 21)
       {
         id: "audio-Av3-P-16-ja",
-        title: "停留所 16: Puente l'Assut de l'Or",
+        title: "停留所 16: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 116) (mapa 21→22/23)
       {
         id: "audio-Av3-TR-14-ja",
-        title: "区間 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "区間 14: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -12562,14 +12562,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16: Umbracle → Hemisféric (Párrafos: 287-B, 290) (mapa 24→25)
       {
         id: "audio-Av3-TR-16-ja",
-        title: "区間 16: Umbracle → Hemisféric",
+        title: "区間 16: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 19: Hemisféric (Reto 14) (Párrafos: 291, 707) (mapa 25)
       {
         id: "audio-Av3-P-19-ja",
-        title: "停留所 19: Hemisféric",
+        title: "停留所 19: Hemisfèric",
         file: ""
       },
 
@@ -12646,28 +12646,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 41) (mapa 28→29)
       {
         id: "audio-Av3-TR-22-ja",
-        title: "区間 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "区間 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18) (Párrafos: 667-B, 668) (mapa 29)
       {
         id: "audio-Av3-P-25-ja",
-        title: "停留所 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "停留所 25: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 29)
       {
         id: "audio-Av3-P-26-ja",
-        title: "停留所 26: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "停留所 26: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670-B) (mapa 29→30)
       {
         id: "audio-Av3-TR-23-ja",
-        title: "区間 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "区間 23: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -12695,49 +12695,49 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica) (Párrafos: 44-B, 426-B, 141) (mapa 31→32)
       {
         id: "audio-Av3-TR-25-ja",
-        title: "区間 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        title: "区間 25: Palacio Arzobispal → Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19) (Párrafos: 437, 439, 438) (mapa 32)
       {
         id: "audio-Av3-P-29-ja",
-        title: "停留所 29: Catedral de Valencia (Puerta Románica)",
+        title: "停留所 29: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 45-B) (mapa 32→33)
       {
         id: "audio-Av3-TR-26-ja",
-        title: "区間 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "区間 26: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
       // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20) (Párrafos: 441, 442) (mapa 33)
       {
         id: "audio-Av3-P-30-ja",
-        title: "停留所 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico",
+        title: "停留所 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico",
         file: ""
       },
 
       // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21) (Párrafos: 443, 444) (mapa 33)
       {
         id: "audio-Av3-P-31-ja",
-        title: "停留所 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior",
+        title: "停留所 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior",
         file: ""
       },
 
       // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22) (Párrafos: 445) (mapa 33)
       {
         id: "audio-Av3-P-32-ja",
-        title: "停留所 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior",
+        title: "停留所 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior",
         file: ""
       },
 
       // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia (Párrafos: 446, 447, 46-B, 452, 45-C) (mapa 33/34)
       {
         id: "audio-Av3-P-33-ja",
-        title: "停留所 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        title: "停留所 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         file: ""
       },
 
@@ -12786,7 +12786,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27) (Párrafos: 477-B, 479, 141, 468) (mapa 35)
       {
         id: "audio-Av3-P-38-ja",
-        title: "停留所 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        title: "停留所 38: Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         file: ""
       },
 
@@ -12822,21 +12822,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av3-TR-1-de",
-        title: "Abschnitt 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Abschnitt 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233) (mapa 2)
       {
         id: "audio-Av3-P-1-de",
-        title: "Halt 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Halt 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 1→2)
       {
         id: "audio-Av3-TR-2-de",
-        title: "Abschnitt 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Abschnitt 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -12990,42 +12990,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 17→-)
       {
         id: "audio-Av3-TR-12-de",
-        title: "Abschnitt 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Abschnitt 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 27-B, 271) (mapa 18)
       {
         id: "audio-Av3-P-14-de",
-        title: "Halt 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Halt 14: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 31, 273, 275) (mapa 20)
       {
         id: "audio-Av3-P-15-de",
-        title: "Halt 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Halt 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or (Párrafos: 276, 32-B) (mapa 20→21)
       {
         id: "audio-Av3-TR-13-de",
-        title: "Abschnitt 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        title: "Abschnitt 13: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 16: Puente l'Assut de l'Or (Reto12puzzle PZ-09) (Párrafos: 277, 278) (mapa 21)
       {
         id: "audio-Av3-P-16-de",
-        title: "Halt 16: Puente l'Assut de l'Or",
+        title: "Halt 16: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 116) (mapa 21→22/23)
       {
         id: "audio-Av3-TR-14-de",
-        title: "Abschnitt 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Abschnitt 14: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -13053,14 +13053,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16: Umbracle → Hemisféric (Párrafos: 287-B, 290) (mapa 24→25)
       {
         id: "audio-Av3-TR-16-de",
-        title: "Abschnitt 16: Umbracle → Hemisféric",
+        title: "Abschnitt 16: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 19: Hemisféric (Reto 14) (Párrafos: 291, 707) (mapa 25)
       {
         id: "audio-Av3-P-19-de",
-        title: "Halt 19: Hemisféric",
+        title: "Halt 19: Hemisfèric",
         file: ""
       },
 
@@ -13137,28 +13137,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 41) (mapa 28→29)
       {
         id: "audio-Av3-TR-22-de",
-        title: "Abschnitt 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Abschnitt 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18) (Párrafos: 667-B, 668) (mapa 29)
       {
         id: "audio-Av3-P-25-de",
-        title: "Halt 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Halt 25: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 29)
       {
         id: "audio-Av3-P-26-de",
-        title: "Halt 26: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Halt 26: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670-B) (mapa 29→30)
       {
         id: "audio-Av3-TR-23-de",
-        title: "Abschnitt 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Abschnitt 23: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -13186,49 +13186,49 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica) (Párrafos: 44-B, 426-B, 141) (mapa 31→32)
       {
         id: "audio-Av3-TR-25-de",
-        title: "Abschnitt 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        title: "Abschnitt 25: Palacio Arzobispal → Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19) (Párrafos: 437, 439, 438) (mapa 32)
       {
         id: "audio-Av3-P-29-de",
-        title: "Halt 29: Catedral de Valencia (Puerta Románica)",
+        title: "Halt 29: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 45-B) (mapa 32→33)
       {
         id: "audio-Av3-TR-26-de",
-        title: "Abschnitt 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Abschnitt 26: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
       // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20) (Párrafos: 441, 442) (mapa 33)
       {
         id: "audio-Av3-P-30-de",
-        title: "Halt 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico",
+        title: "Halt 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico",
         file: ""
       },
 
       // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21) (Párrafos: 443, 444) (mapa 33)
       {
         id: "audio-Av3-P-31-de",
-        title: "Halt 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior",
+        title: "Halt 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior",
         file: ""
       },
 
       // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22) (Párrafos: 445) (mapa 33)
       {
         id: "audio-Av3-P-32-de",
-        title: "Halt 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior",
+        title: "Halt 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior",
         file: ""
       },
 
       // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia (Párrafos: 446, 447, 46-B, 452, 45-C) (mapa 33/34)
       {
         id: "audio-Av3-P-33-de",
-        title: "Halt 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        title: "Halt 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         file: ""
       },
 
@@ -13277,7 +13277,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27) (Párrafos: 477-B, 479, 141, 468) (mapa 35)
       {
         id: "audio-Av3-P-38-de",
-        title: "Halt 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        title: "Halt 38: Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         file: ""
       },
 
@@ -13313,21 +13313,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av3-TR-1-zh",
-        title: "段 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "段 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233) (mapa 2)
       {
         id: "audio-Av3-P-1-zh",
-        title: "站 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "站 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 1→2)
       {
         id: "audio-Av3-TR-2-zh",
-        title: "段 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "段 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -13481,42 +13481,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 17→-)
       {
         id: "audio-Av3-TR-12-zh",
-        title: "段 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "段 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 27-B, 271) (mapa 18)
       {
         id: "audio-Av3-P-14-zh",
-        title: "站 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "站 14: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 31, 273, 275) (mapa 20)
       {
         id: "audio-Av3-P-15-zh",
-        title: "站 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "站 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or (Párrafos: 276, 32-B) (mapa 20→21)
       {
         id: "audio-Av3-TR-13-zh",
-        title: "段 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        title: "段 13: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 16: Puente l'Assut de l'Or (Reto12puzzle PZ-09) (Párrafos: 277, 278) (mapa 21)
       {
         id: "audio-Av3-P-16-zh",
-        title: "站 16: Puente l'Assut de l'Or",
+        title: "站 16: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 116) (mapa 21→22/23)
       {
         id: "audio-Av3-TR-14-zh",
-        title: "段 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "段 14: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -13544,14 +13544,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16: Umbracle → Hemisféric (Párrafos: 287-B, 290) (mapa 24→25)
       {
         id: "audio-Av3-TR-16-zh",
-        title: "段 16: Umbracle → Hemisféric",
+        title: "段 16: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 19: Hemisféric (Reto 14) (Párrafos: 291, 707) (mapa 25)
       {
         id: "audio-Av3-P-19-zh",
-        title: "站 19: Hemisféric",
+        title: "站 19: Hemisfèric",
         file: ""
       },
 
@@ -13628,28 +13628,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 41) (mapa 28→29)
       {
         id: "audio-Av3-TR-22-zh",
-        title: "段 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "段 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18) (Párrafos: 667-B, 668) (mapa 29)
       {
         id: "audio-Av3-P-25-zh",
-        title: "站 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "站 25: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 29)
       {
         id: "audio-Av3-P-26-zh",
-        title: "站 26: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "站 26: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670-B) (mapa 29→30)
       {
         id: "audio-Av3-TR-23-zh",
-        title: "段 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "段 23: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -13677,49 +13677,49 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica) (Párrafos: 44-B, 426-B, 141) (mapa 31→32)
       {
         id: "audio-Av3-TR-25-zh",
-        title: "段 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        title: "段 25: Palacio Arzobispal → Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19) (Párrafos: 437, 439, 438) (mapa 32)
       {
         id: "audio-Av3-P-29-zh",
-        title: "站 29: Catedral de Valencia (Puerta Románica)",
+        title: "站 29: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 45-B) (mapa 32→33)
       {
         id: "audio-Av3-TR-26-zh",
-        title: "段 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "段 26: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
       // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20) (Párrafos: 441, 442) (mapa 33)
       {
         id: "audio-Av3-P-30-zh",
-        title: "站 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico",
+        title: "站 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico",
         file: ""
       },
 
       // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21) (Párrafos: 443, 444) (mapa 33)
       {
         id: "audio-Av3-P-31-zh",
-        title: "站 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior",
+        title: "站 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior",
         file: ""
       },
 
       // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22) (Párrafos: 445) (mapa 33)
       {
         id: "audio-Av3-P-32-zh",
-        title: "站 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior",
+        title: "站 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior",
         file: ""
       },
 
       // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia (Párrafos: 446, 447, 46-B, 452, 45-C) (mapa 33/34)
       {
         id: "audio-Av3-P-33-zh",
-        title: "站 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        title: "站 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         file: ""
       },
 
@@ -13768,7 +13768,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27) (Párrafos: 477-B, 479, 141, 468) (mapa 35)
       {
         id: "audio-Av3-P-38-zh",
-        title: "站 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        title: "站 38: Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         file: ""
       },
 
@@ -13804,21 +13804,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av3-TR-1-pl",
-        title: "Odcinek 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Odcinek 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233) (mapa 2)
       {
         id: "audio-Av3-P-1-pl",
-        title: "Przystanek 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Przystanek 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 1→2)
       {
         id: "audio-Av3-TR-2-pl",
-        title: "Odcinek 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Odcinek 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -13972,42 +13972,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 17→-)
       {
         id: "audio-Av3-TR-12-pl",
-        title: "Odcinek 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Odcinek 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 27-B, 271) (mapa 18)
       {
         id: "audio-Av3-P-14-pl",
-        title: "Przystanek 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Przystanek 14: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 31, 273, 275) (mapa 20)
       {
         id: "audio-Av3-P-15-pl",
-        title: "Przystanek 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Przystanek 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or (Párrafos: 276, 32-B) (mapa 20→21)
       {
         id: "audio-Av3-TR-13-pl",
-        title: "Odcinek 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        title: "Odcinek 13: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 16: Puente l'Assut de l'Or (Reto12puzzle PZ-09) (Párrafos: 277, 278) (mapa 21)
       {
         id: "audio-Av3-P-16-pl",
-        title: "Przystanek 16: Puente l'Assut de l'Or",
+        title: "Przystanek 16: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 116) (mapa 21→22/23)
       {
         id: "audio-Av3-TR-14-pl",
-        title: "Odcinek 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Odcinek 14: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -14035,14 +14035,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16: Umbracle → Hemisféric (Párrafos: 287-B, 290) (mapa 24→25)
       {
         id: "audio-Av3-TR-16-pl",
-        title: "Odcinek 16: Umbracle → Hemisféric",
+        title: "Odcinek 16: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 19: Hemisféric (Reto 14) (Párrafos: 291, 707) (mapa 25)
       {
         id: "audio-Av3-P-19-pl",
-        title: "Przystanek 19: Hemisféric",
+        title: "Przystanek 19: Hemisfèric",
         file: ""
       },
 
@@ -14119,28 +14119,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 41) (mapa 28→29)
       {
         id: "audio-Av3-TR-22-pl",
-        title: "Odcinek 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Odcinek 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18) (Párrafos: 667-B, 668) (mapa 29)
       {
         id: "audio-Av3-P-25-pl",
-        title: "Przystanek 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Przystanek 25: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 29)
       {
         id: "audio-Av3-P-26-pl",
-        title: "Przystanek 26: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Przystanek 26: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670-B) (mapa 29→30)
       {
         id: "audio-Av3-TR-23-pl",
-        title: "Odcinek 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Odcinek 23: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -14168,49 +14168,49 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica) (Párrafos: 44-B, 426-B, 141) (mapa 31→32)
       {
         id: "audio-Av3-TR-25-pl",
-        title: "Odcinek 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        title: "Odcinek 25: Palacio Arzobispal → Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19) (Párrafos: 437, 439, 438) (mapa 32)
       {
         id: "audio-Av3-P-29-pl",
-        title: "Przystanek 29: Catedral de Valencia (Puerta Románica)",
+        title: "Przystanek 29: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 45-B) (mapa 32→33)
       {
         id: "audio-Av3-TR-26-pl",
-        title: "Odcinek 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Odcinek 26: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
       // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20) (Párrafos: 441, 442) (mapa 33)
       {
         id: "audio-Av3-P-30-pl",
-        title: "Przystanek 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico",
+        title: "Przystanek 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico",
         file: ""
       },
 
       // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21) (Párrafos: 443, 444) (mapa 33)
       {
         id: "audio-Av3-P-31-pl",
-        title: "Przystanek 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior",
+        title: "Przystanek 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior",
         file: ""
       },
 
       // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22) (Párrafos: 445) (mapa 33)
       {
         id: "audio-Av3-P-32-pl",
-        title: "Przystanek 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior",
+        title: "Przystanek 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior",
         file: ""
       },
 
       // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia (Párrafos: 446, 447, 46-B, 452, 45-C) (mapa 33/34)
       {
         id: "audio-Av3-P-33-pl",
-        title: "Przystanek 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        title: "Przystanek 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         file: ""
       },
 
@@ -14259,7 +14259,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27) (Párrafos: 477-B, 479, 141, 468) (mapa 35)
       {
         id: "audio-Av3-P-38-pl",
-        title: "Przystanek 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        title: "Przystanek 38: Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         file: ""
       },
 
@@ -14295,21 +14295,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av3-TR-1-pt",
-        title: "Percurso 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Percurso 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233) (mapa 2)
       {
         id: "audio-Av3-P-1-pt",
-        title: "Parada 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Parada 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 1→2)
       {
         id: "audio-Av3-TR-2-pt",
-        title: "Percurso 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Percurso 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -14463,42 +14463,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 17→-)
       {
         id: "audio-Av3-TR-12-pt",
-        title: "Percurso 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Percurso 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 27-B, 271) (mapa 18)
       {
         id: "audio-Av3-P-14-pt",
-        title: "Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 31, 273, 275) (mapa 20)
       {
         id: "audio-Av3-P-15-pt",
-        title: "Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or (Párrafos: 276, 32-B) (mapa 20→21)
       {
         id: "audio-Av3-TR-13-pt",
-        title: "Percurso 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        title: "Percurso 13: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 16: Puente l'Assut de l'Or (Reto12puzzle PZ-09) (Párrafos: 277, 278) (mapa 21)
       {
         id: "audio-Av3-P-16-pt",
-        title: "Parada 16: Puente l'Assut de l'Or",
+        title: "Parada 16: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 116) (mapa 21→22/23)
       {
         id: "audio-Av3-TR-14-pt",
-        title: "Percurso 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Percurso 14: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -14526,14 +14526,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16: Umbracle → Hemisféric (Párrafos: 287-B, 290) (mapa 24→25)
       {
         id: "audio-Av3-TR-16-pt",
-        title: "Percurso 16: Umbracle → Hemisféric",
+        title: "Percurso 16: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 19: Hemisféric (Reto 14) (Párrafos: 291, 707) (mapa 25)
       {
         id: "audio-Av3-P-19-pt",
-        title: "Parada 19: Hemisféric",
+        title: "Parada 19: Hemisfèric",
         file: ""
       },
 
@@ -14610,28 +14610,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 41) (mapa 28→29)
       {
         id: "audio-Av3-TR-22-pt",
-        title: "Percurso 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Percurso 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18) (Párrafos: 667-B, 668) (mapa 29)
       {
         id: "audio-Av3-P-25-pt",
-        title: "Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Parada 25: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 29)
       {
         id: "audio-Av3-P-26-pt",
-        title: "Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Parada 26: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670-B) (mapa 29→30)
       {
         id: "audio-Av3-TR-23-pt",
-        title: "Percurso 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Percurso 23: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -14659,49 +14659,49 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica) (Párrafos: 44-B, 426-B, 141) (mapa 31→32)
       {
         id: "audio-Av3-TR-25-pt",
-        title: "Percurso 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        title: "Percurso 25: Palacio Arzobispal → Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19) (Párrafos: 437, 439, 438) (mapa 32)
       {
         id: "audio-Av3-P-29-pt",
-        title: "Parada 29: Catedral de Valencia (Puerta Románica)",
+        title: "Parada 29: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 45-B) (mapa 32→33)
       {
         id: "audio-Av3-TR-26-pt",
-        title: "Percurso 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Percurso 26: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
       // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20) (Párrafos: 441, 442) (mapa 33)
       {
         id: "audio-Av3-P-30-pt",
-        title: "Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico",
+        title: "Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico",
         file: ""
       },
 
       // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21) (Párrafos: 443, 444) (mapa 33)
       {
         id: "audio-Av3-P-31-pt",
-        title: "Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior",
+        title: "Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior",
         file: ""
       },
 
       // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22) (Párrafos: 445) (mapa 33)
       {
         id: "audio-Av3-P-32-pt",
-        title: "Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior",
+        title: "Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior",
         file: ""
       },
 
       // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia (Párrafos: 446, 447, 46-B, 452, 45-C) (mapa 33/34)
       {
         id: "audio-Av3-P-33-pt",
-        title: "Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        title: "Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         file: ""
       },
 
@@ -14750,7 +14750,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27) (Párrafos: 477-B, 479, 141, 468) (mapa 35)
       {
         id: "audio-Av3-P-38-pt",
-        title: "Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        title: "Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         file: ""
       },
 
@@ -14786,21 +14786,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av3-TR-1-ru",
-        title: "Участок 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Участок 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233) (mapa 2)
       {
         id: "audio-Av3-P-1-ru",
-        title: "Остановка 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Остановка 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 1→2)
       {
         id: "audio-Av3-TR-2-ru",
-        title: "Участок 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Участок 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -14954,42 +14954,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 17→-)
       {
         id: "audio-Av3-TR-12-ru",
-        title: "Участок 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Участок 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 27-B, 271) (mapa 18)
       {
         id: "audio-Av3-P-14-ru",
-        title: "Остановка 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Остановка 14: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 31, 273, 275) (mapa 20)
       {
         id: "audio-Av3-P-15-ru",
-        title: "Остановка 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Остановка 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or (Párrafos: 276, 32-B) (mapa 20→21)
       {
         id: "audio-Av3-TR-13-ru",
-        title: "Участок 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        title: "Участок 13: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 16: Puente l'Assut de l'Or (Reto12puzzle PZ-09) (Párrafos: 277, 278) (mapa 21)
       {
         id: "audio-Av3-P-16-ru",
-        title: "Остановка 16: Puente l'Assut de l'Or",
+        title: "Остановка 16: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 116) (mapa 21→22/23)
       {
         id: "audio-Av3-TR-14-ru",
-        title: "Участок 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Участок 14: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -15017,14 +15017,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16: Umbracle → Hemisféric (Párrafos: 287-B, 290) (mapa 24→25)
       {
         id: "audio-Av3-TR-16-ru",
-        title: "Участок 16: Umbracle → Hemisféric",
+        title: "Участок 16: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 19: Hemisféric (Reto 14) (Párrafos: 291, 707) (mapa 25)
       {
         id: "audio-Av3-P-19-ru",
-        title: "Остановка 19: Hemisféric",
+        title: "Остановка 19: Hemisfèric",
         file: ""
       },
 
@@ -15101,28 +15101,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 41) (mapa 28→29)
       {
         id: "audio-Av3-TR-22-ru",
-        title: "Участок 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Участок 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18) (Párrafos: 667-B, 668) (mapa 29)
       {
         id: "audio-Av3-P-25-ru",
-        title: "Остановка 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Остановка 25: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 29)
       {
         id: "audio-Av3-P-26-ru",
-        title: "Остановка 26: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Остановка 26: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670-B) (mapa 29→30)
       {
         id: "audio-Av3-TR-23-ru",
-        title: "Участок 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Участок 23: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -15150,49 +15150,49 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica) (Párrafos: 44-B, 426-B, 141) (mapa 31→32)
       {
         id: "audio-Av3-TR-25-ru",
-        title: "Участок 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        title: "Участок 25: Palacio Arzobispal → Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19) (Párrafos: 437, 439, 438) (mapa 32)
       {
         id: "audio-Av3-P-29-ru",
-        title: "Остановка 29: Catedral de Valencia (Puerta Románica)",
+        title: "Остановка 29: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 45-B) (mapa 32→33)
       {
         id: "audio-Av3-TR-26-ru",
-        title: "Участок 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Участок 26: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
       // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20) (Párrafos: 441, 442) (mapa 33)
       {
         id: "audio-Av3-P-30-ru",
-        title: "Остановка 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico",
+        title: "Остановка 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico",
         file: ""
       },
 
       // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21) (Párrafos: 443, 444) (mapa 33)
       {
         id: "audio-Av3-P-31-ru",
-        title: "Остановка 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior",
+        title: "Остановка 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior",
         file: ""
       },
 
       // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22) (Párrafos: 445) (mapa 33)
       {
         id: "audio-Av3-P-32-ru",
-        title: "Остановка 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior",
+        title: "Остановка 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior",
         file: ""
       },
 
       // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia (Párrafos: 446, 447, 46-B, 452, 45-C) (mapa 33/34)
       {
         id: "audio-Av3-P-33-ru",
-        title: "Остановка 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        title: "Остановка 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         file: ""
       },
 
@@ -15241,7 +15241,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27) (Párrafos: 477-B, 479, 141, 468) (mapa 35)
       {
         id: "audio-Av3-P-38-ru",
-        title: "Остановка 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        title: "Остановка 38: Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         file: ""
       },
 
@@ -15277,21 +15277,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av3-TR-1-uk",
-        title: "Ділянка 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Ділянка 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233) (mapa 2)
       {
         id: "audio-Av3-P-1-uk",
-        title: "Зупинка 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Зупинка 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 1→2)
       {
         id: "audio-Av3-TR-2-uk",
-        title: "Ділянка 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Ділянка 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -15445,42 +15445,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 17→-)
       {
         id: "audio-Av3-TR-12-uk",
-        title: "Ділянка 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Ділянка 12: Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 27-B, 271) (mapa 18)
       {
         id: "audio-Av3-P-14-uk",
-        title: "Зупинка 14: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Зупинка 14: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 31, 273, 275) (mapa 20)
       {
         id: "audio-Av3-P-15-uk",
-        title: "Зупинка 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Зупинка 15: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or (Párrafos: 276, 32-B) (mapa 20→21)
       {
         id: "audio-Av3-TR-13-uk",
-        title: "Ділянка 13: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or",
+        title: "Ділянка 13: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 16: Puente l'Assut de l'Or (Reto12puzzle PZ-09) (Párrafos: 277, 278) (mapa 21)
       {
         id: "audio-Av3-P-16-uk",
-        title: "Зупинка 16: Puente l'Assut de l'Or",
+        title: "Зупинка 16: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 116) (mapa 21→22/23)
       {
         id: "audio-Av3-TR-14-uk",
-        title: "Ділянка 14: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Ділянка 14: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -15508,14 +15508,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 16: Umbracle → Hemisféric (Párrafos: 287-B, 290) (mapa 24→25)
       {
         id: "audio-Av3-TR-16-uk",
-        title: "Ділянка 16: Umbracle → Hemisféric",
+        title: "Ділянка 16: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 19: Hemisféric (Reto 14) (Párrafos: 291, 707) (mapa 25)
       {
         id: "audio-Av3-P-19-uk",
-        title: "Зупинка 19: Hemisféric",
+        title: "Зупинка 19: Hemisfèric",
         file: ""
       },
 
@@ -15592,28 +15592,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 41) (mapa 28→29)
       {
         id: "audio-Av3-TR-22-uk",
-        title: "Ділянка 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Ділянка 22: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Reto 18) (Párrafos: 667-B, 668) (mapa 29)
       {
         id: "audio-Av3-P-25-uk",
-        title: "Зупинка 25: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Зупинка 25: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 26: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 29)
       {
         id: "audio-Av3-P-26-uk",
-        title: "Зупинка 26: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Зупинка 26: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670-B) (mapa 29→30)
       {
         id: "audio-Av3-TR-23-uk",
-        title: "Ділянка 23: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Ділянка 23: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -15641,49 +15641,49 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica) (Párrafos: 44-B, 426-B, 141) (mapa 31→32)
       {
         id: "audio-Av3-TR-25-uk",
-        title: "Ділянка 25: Palacio Arzobispal → Catedral de Valencia (Puerta Románica)",
+        title: "Ділянка 25: Palacio Arzobispal → Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Parada 29: Catedral de Valencia (Puerta Románica) (Reto 19) (Párrafos: 437, 439, 438) (mapa 32)
       {
         id: "audio-Av3-P-29-uk",
-        title: "Зупинка 29: Catedral de Valencia (Puerta Románica)",
+        title: "Зупинка 29: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 45-B) (mapa 32→33)
       {
         id: "audio-Av3-TR-26-uk",
-        title: "Ділянка 26: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Ділянка 26: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
       // Parada 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico (reto 20) (Párrafos: 441, 442) (mapa 33)
       {
         id: "audio-Av3-P-30-uk",
-        title: "Зупинка 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 1, Panel cerámico",
+        title: "Зупинка 30: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 1, Panel cerámico",
         file: ""
       },
 
       // Parada 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior (reto 21) (Párrafos: 443, 444) (mapa 33)
       {
         id: "audio-Av3-P-31-uk",
-        title: "Зупинка 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 2, Capilla exterior",
+        title: "Зупинка 31: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 2, Capilla exterior",
         file: ""
       },
 
       // Parada 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior (reto 22) (Párrafos: 445) (mapa 33)
       {
         id: "audio-Av3-P-32-uk",
-        title: "Зупинка 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia 3, Capilla exterior",
+        title: "Зупинка 32: Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València 3, Capilla exterior",
         file: ""
       },
 
       // Parada 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia (Párrafos: 446, 447, 46-B, 452, 45-C) (mapa 33/34)
       {
         id: "audio-Av3-P-33-uk",
-        title: "Зупинка 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia",
+        title: "Зупинка 33: Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València",
         file: ""
       },
 
@@ -15732,7 +15732,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia) (Reto 27) (Párrafos: 477-B, 479, 141, 468) (mapa 35)
       {
         id: "audio-Av3-P-38-uk",
-        title: "Зупинка 38: Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)",
+        title: "Зупинка 38: Plaza de la Virgen (Puerta Gótica de la Catedral de València)",
         file: ""
       },
 
@@ -16107,14 +16107,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2→v3)
       {
         id: "audio-Av4-P-28-es",
-        title: "Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Parada 28: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av4-TR-22-es",
-        title: "Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Tramo 22: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -16563,14 +16563,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2→v3)
       {
         id: "audio-Av4-P-28-en",
-        title: "Stop 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Stop 28: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av4-TR-22-en",
-        title: "Section 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Section 22: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -17019,14 +17019,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2→v3)
       {
         id: "audio-Av4-P-28-fr",
-        title: "Étape 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Étape 28: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av4-TR-22-fr",
-        title: "Section 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Section 22: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -17475,14 +17475,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2→v3)
       {
         id: "audio-Av4-P-28-it",
-        title: "Tappa 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Tappa 28: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av4-TR-22-it",
-        title: "Tratto 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Tratto 22: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -17931,14 +17931,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2→v3)
       {
         id: "audio-Av4-P-28-nl",
-        title: "Stop 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Stop 28: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av4-TR-22-nl",
-        title: "Traject 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Traject 22: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -18387,14 +18387,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2→v3)
       {
         id: "audio-Av4-P-28-ja",
-        title: "停留所 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "停留所 28: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av4-TR-22-ja",
-        title: "区間 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "区間 22: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -18843,14 +18843,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2→v3)
       {
         id: "audio-Av4-P-28-de",
-        title: "Halt 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Halt 28: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av4-TR-22-de",
-        title: "Abschnitt 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Abschnitt 22: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -19299,14 +19299,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2→v3)
       {
         id: "audio-Av4-P-28-zh",
-        title: "站 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "站 28: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av4-TR-22-zh",
-        title: "段 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "段 22: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -19755,14 +19755,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2→v3)
       {
         id: "audio-Av4-P-28-pl",
-        title: "Przystanek 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Przystanek 28: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av4-TR-22-pl",
-        title: "Odcinek 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Odcinek 22: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -20211,14 +20211,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2→v3)
       {
         id: "audio-Av4-P-28-pt",
-        title: "Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Parada 28: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av4-TR-22-pt",
-        title: "Percurso 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Percurso 22: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -20667,14 +20667,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2→v3)
       {
         id: "audio-Av4-P-28-ru",
-        title: "Остановка 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Остановка 28: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av4-TR-22-ru",
-        title: "Участок 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Участок 22: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -21123,14 +21123,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2→v3)
       {
         id: "audio-Av4-P-28-uk",
-        title: "Зупинка 28: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Зупинка 28: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av4-TR-22-uk",
-        title: "Ділянка 22: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Ділянка 22: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -21246,21 +21246,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av5-TR-1-es",
-        title: "Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Tramo 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233, 641, 642, 643, 562, 689) (mapa 2)
       {
         id: "audio-Av5-P-1-es",
-        title: "Parada 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Parada 1: Plaza de la Crida (Torres de Serranos Front)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 2→-)
       {
         id: "audio-Av5-TR-2-es",
-        title: "Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Tramo 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -21681,21 +21681,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av5-TR-1-en",
-        title: "Section 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Section 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233, 641, 642, 643, 562, 689) (mapa 2)
       {
         id: "audio-Av5-P-1-en",
-        title: "Stop 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Stop 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 2→-)
       {
         id: "audio-Av5-TR-2-en",
-        title: "Section 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Section 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -22116,21 +22116,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av5-TR-1-fr",
-        title: "Section 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Section 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233, 641, 642, 643, 562, 689) (mapa 2)
       {
         id: "audio-Av5-P-1-fr",
-        title: "Étape 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Étape 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 2→-)
       {
         id: "audio-Av5-TR-2-fr",
-        title: "Section 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Section 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -22551,21 +22551,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av5-TR-1-it",
-        title: "Tratto 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Tratto 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233, 641, 642, 643, 562, 689) (mapa 2)
       {
         id: "audio-Av5-P-1-it",
-        title: "Tappa 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Tappa 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 2→-)
       {
         id: "audio-Av5-TR-2-it",
-        title: "Tratto 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Tratto 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -22986,21 +22986,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av5-TR-1-nl",
-        title: "Traject 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Traject 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233, 641, 642, 643, 562, 689) (mapa 2)
       {
         id: "audio-Av5-P-1-nl",
-        title: "Stop 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Stop 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 2→-)
       {
         id: "audio-Av5-TR-2-nl",
-        title: "Traject 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Traject 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -23421,21 +23421,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av5-TR-1-ja",
-        title: "区間 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "区間 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233, 641, 642, 643, 562, 689) (mapa 2)
       {
         id: "audio-Av5-P-1-ja",
-        title: "停留所 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "停留所 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 2→-)
       {
         id: "audio-Av5-TR-2-ja",
-        title: "区間 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "区間 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -23856,21 +23856,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av5-TR-1-de",
-        title: "Abschnitt 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Abschnitt 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233, 641, 642, 643, 562, 689) (mapa 2)
       {
         id: "audio-Av5-P-1-de",
-        title: "Halt 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Halt 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 2→-)
       {
         id: "audio-Av5-TR-2-de",
-        title: "Abschnitt 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Abschnitt 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -24291,21 +24291,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av5-TR-1-zh",
-        title: "段 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "段 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233, 641, 642, 643, 562, 689) (mapa 2)
       {
         id: "audio-Av5-P-1-zh",
-        title: "站 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "站 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 2→-)
       {
         id: "audio-Av5-TR-2-zh",
-        title: "段 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "段 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -24726,21 +24726,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av5-TR-1-pl",
-        title: "Odcinek 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Odcinek 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233, 641, 642, 643, 562, 689) (mapa 2)
       {
         id: "audio-Av5-P-1-pl",
-        title: "Przystanek 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Przystanek 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 2→-)
       {
         id: "audio-Av5-TR-2-pl",
-        title: "Odcinek 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Odcinek 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -25161,21 +25161,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av5-TR-1-pt",
-        title: "Percurso 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Percurso 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233, 641, 642, 643, 562, 689) (mapa 2)
       {
         id: "audio-Av5-P-1-pt",
-        title: "Parada 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Parada 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 2→-)
       {
         id: "audio-Av5-TR-2-pt",
-        title: "Percurso 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Percurso 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -25596,21 +25596,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av5-TR-1-ru",
-        title: "Участок 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Участок 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233, 641, 642, 643, 562, 689) (mapa 2)
       {
         id: "audio-Av5-P-1-ru",
-        title: "Остановка 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Остановка 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 2→-)
       {
         id: "audio-Av5-TR-2-ru",
-        title: "Участок 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Участок 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -26031,21 +26031,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av5-TR-1-uk",
-        title: "Ділянка 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Ділянка 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 126, 233, 641, 642, 643, 562, 689) (mapa 2)
       {
         id: "audio-Av5-P-1-uk",
-        title: "Зупинка 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Зупинка 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 231) (mapa 2→-)
       {
         id: "audio-Av5-TR-2-uk",
-        title: "Ділянка 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Ділянка 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -26469,21 +26469,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
       {
         id: "audio-AvFallas-TR-1-es",
-        title: "Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Tramo 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
       {
         id: "audio-AvFallas-P-1-es",
-        title: "Parada 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Parada 1: Plaza de la Crida (Torres de Serranos Front)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
       {
         id: "audio-AvFallas-TR-2-es",
-        title: "Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Tramo 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -26497,7 +26497,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
       {
         id: "audio-AvFallas-TR-3-es",
-        title: "Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana",
+        title: "Tramo 3: Plaza de la Crida → Calle Muro de Santa Ana",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -26574,21 +26574,21 @@ export const AUDIOS_AVENTURAS = {
       // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
       {
         id: "audio-AvFallas-P-10-es",
-        title: "Parada 10: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Parada 10: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
       {
         id: "audio-AvFallas-P-11-es",
-        title: "Parada 11: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Parada 11: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
       {
         id: "audio-AvFallas-TR-7-es",
-        title: "Tramo 7: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Tramo 7: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -26700,7 +26700,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 24-D) (mapa 16→17)
       {
         id: "audio-AvFallas-TR-13-es",
-        title: "Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -26799,21 +26799,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
       {
         id: "audio-AvFallas-TR-1-en",
-        title: "Section 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Section 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
       {
         id: "audio-AvFallas-P-1-en",
-        title: "Stop 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Stop 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
       {
         id: "audio-AvFallas-TR-2-en",
-        title: "Section 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Section 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -26827,7 +26827,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
       {
         id: "audio-AvFallas-TR-3-en",
-        title: "Section 3: Plaza de la Crída → Calle Muro de Santa Ana",
+        title: "Section 3: Plaza de la Crida → Calle Muro de Santa Ana",
         file: ""
       },
 
@@ -26904,21 +26904,21 @@ export const AUDIOS_AVENTURAS = {
       // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
       {
         id: "audio-AvFallas-P-10-en",
-        title: "Stop 10: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Stop 10: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
       {
         id: "audio-AvFallas-P-11-en",
-        title: "Stop 11: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Stop 11: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
       {
         id: "audio-AvFallas-TR-7-en",
-        title: "Section 7: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Section 7: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -27030,7 +27030,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 24-D) (mapa 16→17)
       {
         id: "audio-AvFallas-TR-13-en",
-        title: "Section 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Section 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -27129,21 +27129,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
       {
         id: "audio-AvFallas-TR-1-fr",
-        title: "Section 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Section 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
       {
         id: "audio-AvFallas-P-1-fr",
-        title: "Étape 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Étape 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
       {
         id: "audio-AvFallas-TR-2-fr",
-        title: "Section 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Section 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -27157,7 +27157,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
       {
         id: "audio-AvFallas-TR-3-fr",
-        title: "Section 3: Plaza de la Crída → Calle Muro de Santa Ana",
+        title: "Section 3: Plaza de la Crida → Calle Muro de Santa Ana",
         file: ""
       },
 
@@ -27234,21 +27234,21 @@ export const AUDIOS_AVENTURAS = {
       // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
       {
         id: "audio-AvFallas-P-10-fr",
-        title: "Étape 10: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Étape 10: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
       {
         id: "audio-AvFallas-P-11-fr",
-        title: "Étape 11: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Étape 11: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
       {
         id: "audio-AvFallas-TR-7-fr",
-        title: "Section 7: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Section 7: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -27360,7 +27360,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 24-D) (mapa 16→17)
       {
         id: "audio-AvFallas-TR-13-fr",
-        title: "Section 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Section 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -27459,21 +27459,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
       {
         id: "audio-AvFallas-TR-1-it",
-        title: "Tratto 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Tratto 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
       {
         id: "audio-AvFallas-P-1-it",
-        title: "Tappa 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Tappa 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
       {
         id: "audio-AvFallas-TR-2-it",
-        title: "Tratto 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Tratto 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -27487,7 +27487,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
       {
         id: "audio-AvFallas-TR-3-it",
-        title: "Tratto 3: Plaza de la Crída → Calle Muro de Santa Ana",
+        title: "Tratto 3: Plaza de la Crida → Calle Muro de Santa Ana",
         file: ""
       },
 
@@ -27564,21 +27564,21 @@ export const AUDIOS_AVENTURAS = {
       // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
       {
         id: "audio-AvFallas-P-10-it",
-        title: "Tappa 10: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Tappa 10: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
       {
         id: "audio-AvFallas-P-11-it",
-        title: "Tappa 11: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Tappa 11: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
       {
         id: "audio-AvFallas-TR-7-it",
-        title: "Tratto 7: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Tratto 7: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -27690,7 +27690,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 24-D) (mapa 16→17)
       {
         id: "audio-AvFallas-TR-13-it",
-        title: "Tratto 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Tratto 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -27789,21 +27789,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
       {
         id: "audio-AvFallas-TR-1-nl",
-        title: "Traject 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Traject 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
       {
         id: "audio-AvFallas-P-1-nl",
-        title: "Stop 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Stop 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
       {
         id: "audio-AvFallas-TR-2-nl",
-        title: "Traject 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Traject 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -27817,7 +27817,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
       {
         id: "audio-AvFallas-TR-3-nl",
-        title: "Traject 3: Plaza de la Crída → Calle Muro de Santa Ana",
+        title: "Traject 3: Plaza de la Crida → Calle Muro de Santa Ana",
         file: ""
       },
 
@@ -27894,21 +27894,21 @@ export const AUDIOS_AVENTURAS = {
       // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
       {
         id: "audio-AvFallas-P-10-nl",
-        title: "Stop 10: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Stop 10: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
       {
         id: "audio-AvFallas-P-11-nl",
-        title: "Stop 11: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Stop 11: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
       {
         id: "audio-AvFallas-TR-7-nl",
-        title: "Traject 7: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Traject 7: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -28020,7 +28020,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 24-D) (mapa 16→17)
       {
         id: "audio-AvFallas-TR-13-nl",
-        title: "Traject 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Traject 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -28119,21 +28119,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
       {
         id: "audio-AvFallas-TR-1-ja",
-        title: "区間 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "区間 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
       {
         id: "audio-AvFallas-P-1-ja",
-        title: "停留所 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "停留所 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
       {
         id: "audio-AvFallas-TR-2-ja",
-        title: "区間 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "区間 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -28147,7 +28147,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
       {
         id: "audio-AvFallas-TR-3-ja",
-        title: "区間 3: Plaza de la Crída → Calle Muro de Santa Ana",
+        title: "区間 3: Plaza de la Crida → Calle Muro de Santa Ana",
         file: ""
       },
 
@@ -28224,21 +28224,21 @@ export const AUDIOS_AVENTURAS = {
       // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
       {
         id: "audio-AvFallas-P-10-ja",
-        title: "停留所 10: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "停留所 10: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
       {
         id: "audio-AvFallas-P-11-ja",
-        title: "停留所 11: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "停留所 11: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
       {
         id: "audio-AvFallas-TR-7-ja",
-        title: "区間 7: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "区間 7: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -28350,7 +28350,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 24-D) (mapa 16→17)
       {
         id: "audio-AvFallas-TR-13-ja",
-        title: "区間 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "区間 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -28449,21 +28449,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
       {
         id: "audio-AvFallas-TR-1-de",
-        title: "Abschnitt 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Abschnitt 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
       {
         id: "audio-AvFallas-P-1-de",
-        title: "Halt 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Halt 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
       {
         id: "audio-AvFallas-TR-2-de",
-        title: "Abschnitt 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Abschnitt 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -28477,7 +28477,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
       {
         id: "audio-AvFallas-TR-3-de",
-        title: "Abschnitt 3: Plaza de la Crída → Calle Muro de Santa Ana",
+        title: "Abschnitt 3: Plaza de la Crida → Calle Muro de Santa Ana",
         file: ""
       },
 
@@ -28554,21 +28554,21 @@ export const AUDIOS_AVENTURAS = {
       // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
       {
         id: "audio-AvFallas-P-10-de",
-        title: "Halt 10: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Halt 10: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
       {
         id: "audio-AvFallas-P-11-de",
-        title: "Halt 11: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Halt 11: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
       {
         id: "audio-AvFallas-TR-7-de",
-        title: "Abschnitt 7: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Abschnitt 7: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -28680,7 +28680,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 24-D) (mapa 16→17)
       {
         id: "audio-AvFallas-TR-13-de",
-        title: "Abschnitt 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Abschnitt 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -28779,21 +28779,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
       {
         id: "audio-AvFallas-TR-1-zh",
-        title: "段 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "段 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
       {
         id: "audio-AvFallas-P-1-zh",
-        title: "站 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "站 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
       {
         id: "audio-AvFallas-TR-2-zh",
-        title: "段 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "段 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -28807,7 +28807,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
       {
         id: "audio-AvFallas-TR-3-zh",
-        title: "段 3: Plaza de la Crída → Calle Muro de Santa Ana",
+        title: "段 3: Plaza de la Crida → Calle Muro de Santa Ana",
         file: ""
       },
 
@@ -28884,21 +28884,21 @@ export const AUDIOS_AVENTURAS = {
       // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
       {
         id: "audio-AvFallas-P-10-zh",
-        title: "站 10: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "站 10: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
       {
         id: "audio-AvFallas-P-11-zh",
-        title: "站 11: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "站 11: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
       {
         id: "audio-AvFallas-TR-7-zh",
-        title: "段 7: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "段 7: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -29010,7 +29010,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 24-D) (mapa 16→17)
       {
         id: "audio-AvFallas-TR-13-zh",
-        title: "段 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "段 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -29109,21 +29109,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
       {
         id: "audio-AvFallas-TR-1-pl",
-        title: "Odcinek 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Odcinek 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
       {
         id: "audio-AvFallas-P-1-pl",
-        title: "Przystanek 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Przystanek 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
       {
         id: "audio-AvFallas-TR-2-pl",
-        title: "Odcinek 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Odcinek 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -29137,7 +29137,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
       {
         id: "audio-AvFallas-TR-3-pl",
-        title: "Odcinek 3: Plaza de la Crída → Calle Muro de Santa Ana",
+        title: "Odcinek 3: Plaza de la Crida → Calle Muro de Santa Ana",
         file: ""
       },
 
@@ -29214,21 +29214,21 @@ export const AUDIOS_AVENTURAS = {
       // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
       {
         id: "audio-AvFallas-P-10-pl",
-        title: "Przystanek 10: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Przystanek 10: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
       {
         id: "audio-AvFallas-P-11-pl",
-        title: "Przystanek 11: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Przystanek 11: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
       {
         id: "audio-AvFallas-TR-7-pl",
-        title: "Odcinek 7: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Odcinek 7: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -29340,7 +29340,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 24-D) (mapa 16→17)
       {
         id: "audio-AvFallas-TR-13-pl",
-        title: "Odcinek 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Odcinek 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -29439,21 +29439,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
       {
         id: "audio-AvFallas-TR-1-pt",
-        title: "Percurso 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Percurso 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
       {
         id: "audio-AvFallas-P-1-pt",
-        title: "Parada 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Parada 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
       {
         id: "audio-AvFallas-TR-2-pt",
-        title: "Percurso 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Percurso 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -29467,7 +29467,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
       {
         id: "audio-AvFallas-TR-3-pt",
-        title: "Percurso 3: Plaza de la Crída → Calle Muro de Santa Ana",
+        title: "Percurso 3: Plaza de la Crida → Calle Muro de Santa Ana",
         file: ""
       },
 
@@ -29544,21 +29544,21 @@ export const AUDIOS_AVENTURAS = {
       // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
       {
         id: "audio-AvFallas-P-10-pt",
-        title: "Parada 10: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Parada 10: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
       {
         id: "audio-AvFallas-P-11-pt",
-        title: "Parada 11: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Parada 11: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
       {
         id: "audio-AvFallas-TR-7-pt",
-        title: "Percurso 7: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Percurso 7: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -29670,7 +29670,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 24-D) (mapa 16→17)
       {
         id: "audio-AvFallas-TR-13-pt",
-        title: "Percurso 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Percurso 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -29769,21 +29769,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
       {
         id: "audio-AvFallas-TR-1-ru",
-        title: "Участок 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Участок 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
       {
         id: "audio-AvFallas-P-1-ru",
-        title: "Остановка 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Остановка 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
       {
         id: "audio-AvFallas-TR-2-ru",
-        title: "Участок 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Участок 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -29797,7 +29797,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
       {
         id: "audio-AvFallas-TR-3-ru",
-        title: "Участок 3: Plaza de la Crída → Calle Muro de Santa Ana",
+        title: "Участок 3: Plaza de la Crida → Calle Muro de Santa Ana",
         file: ""
       },
 
@@ -29874,21 +29874,21 @@ export const AUDIOS_AVENTURAS = {
       // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
       {
         id: "audio-AvFallas-P-10-ru",
-        title: "Остановка 10: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Остановка 10: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
       {
         id: "audio-AvFallas-P-11-ru",
-        title: "Остановка 11: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Остановка 11: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
       {
         id: "audio-AvFallas-TR-7-ru",
-        title: "Участок 7: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Участок 7: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -30000,7 +30000,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 24-D) (mapa 16→17)
       {
         id: "audio-AvFallas-TR-13-ru",
-        title: "Участок 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Участок 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -30099,21 +30099,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)(Párrafos: 229, 129, 593, 129-B, 471, 5, 607, 626, 629, 697, 698, 118, 130, 666, 696, 131, 132, 133, 134, 135) (mapa 1→-)
       {
         id: "audio-AvFallas-TR-1-uk",
-        title: "Ділянка 1: Torres de Serranos → Plaza de la Crída (Torres de Serranos Front)",
+        title: "Ділянка 1: Torres de Serranos → Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Torres de Serranos Front) (Reto 4) (Párrafos: 137, 126, 141, 470, 404, 138, 139, 153, 233) (mapa 2)
       {
         id: "audio-AvFallas-P-1-uk",
-        title: "Зупинка 1: Plaza de la Crída (Torres de Serranos Front)",
+        title: "Зупинка 1: Plaza de la Crida (Torres de Serranos Front)",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1 (Párrafos: 230, 5-B) (mapa 1→2)
       {
         id: "audio-AvFallas-TR-2-uk",
-        title: "Ділянка 2: Plaza de la Crída (Torres de Serranos Front) → Centro Puente de Serranos 1",
+        title: "Ділянка 2: Plaza de la Crida (Torres de Serranos Front) → Centro Puente de Serranos 1",
         file: ""
       },
 
@@ -30127,7 +30127,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 3: Plaza de la Crída → Calle Muro de Santa Ana (Párrafos: 81, 6-B) (mapa 1→3)
       {
         id: "audio-AvFallas-TR-3-uk",
-        title: "Ділянка 3: Plaza de la Crída → Calle Muro de Santa Ana",
+        title: "Ділянка 3: Plaza de la Crida → Calle Muro de Santa Ana",
         file: ""
       },
 
@@ -30204,21 +30204,21 @@ export const AUDIOS_AVENTURAS = {
       // Parada 10 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 216, 12, 432, 141) (mapa 8)
       {
         id: "audio-AvFallas-P-10-uk",
-        title: "Зупинка 10: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Зупинка 10: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Parada 11 - Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 163, 164, 165, 166, 167) (mapa 8)
       {
         id: "audio-AvFallas-P-11-uk",
-        title: "Зупинка 11: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Зупинка 11: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 7 - Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina (Párrafos: 21-D, 694, 13-C, 307, 699) (mapa 8→10)
       {
         id: "audio-AvFallas-TR-7-uk",
-        title: "Ділянка 7: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina",
+        title: "Ділянка 7: Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina",
         file: ""
       },
 
@@ -30330,7 +30330,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 24-D) (mapa 16→17)
       {
         id: "audio-AvFallas-TR-13-uk",
-        title: "Ділянка 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Ділянка 13: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -30432,21 +30432,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av34km-TR-1-es",
-        title: "Tramo 1: Torres de Serranos → Plaza de la Crída",
+        title: "Tramo 1: Torres de Serranos → Plaza de la Crida",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 1: Plaza de la Crída (Párrafos: 126) (mapa 2)
       {
         id: "audio-Av34km-P-1-es",
-        title: "Parada 1: Plaza de la Crída",
+        title: "Parada 1: Plaza de la Crida",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 2: Plaza de la Crída → Centro Puente de Serranos (Párrafos: 230) (mapa 2→-)
       {
         id: "audio-Av34km-TR-2-es",
-        title: "Tramo 2: Plaza de la Crída → Centro Puente de Serranos",
+        title: "Tramo 2: Plaza de la Crida → Centro Puente de Serranos",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -30558,42 +30558,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 11→-)
       {
         id: "audio-Av34km-TR-10-es",
-        title: "Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 19, 271) (mapa 12)
       {
         id: "audio-Av34km-P-10-es",
-        title: "Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 21, 273, 275) (mapa 14)
       {
         id: "audio-Av34km-P-11-es",
-        title: "Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or (Párrafos: 276, 22) (mapa -→15)
       {
         id: "audio-Av34km-TR-11-es",
-        title: "Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        title: "Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 12: Puente l'Assut de l'Or (Párrafos: 277, 278) (mapa 15)
       {
         id: "audio-Av34km-P-12-es",
-        title: "Parada 12: Puente l'Assut de l'Or",
+        title: "Parada 12: Puente de l'Assut de l'Or",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 279) (mapa 15→16/17)
       {
         id: "audio-Av34km-TR-12-es",
-        title: "Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Tramo 12: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -30621,14 +30621,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Umbracle → Hemisféric (Párrafos: 287, 290) (mapa 18→19)
       {
         id: "audio-Av34km-TR-14-es",
-        title: "Tramo 14: Umbracle → Hemisféric",
+        title: "Tramo 14: Umbracle → Hemisfèric",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 15: Hemisféric (Párrafos: 291, 707) (mapa 19)
       {
         id: "audio-Av34km-P-15-es",
-        title: "Parada 15: Hemisféric",
+        title: "Parada 15: Hemisfèric",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -30824,7 +30824,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 31: Banco de Valencia (Párrafos: 349, 350) (mapa 30)
       {
         id: "audio-Av34km-P-31-es",
-        title: "Parada 31: Banco de Valencia",
+        title: "Parada 31: Banco de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -30880,7 +30880,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 46) (mapa 33→34)
       {
         id: "audio-Av34km-TR-30-es",
-        title: "Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -31069,28 +31069,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 429, 430, 432, 431) (mapa 39)
       {
         id: "audio-Av34km-P-54-es",
-        title: "Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Parada 54: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia (Párrafos: 434, 435, 49) (mapa 39→40)
       {
         id: "audio-Av34km-TR-39-es",
-        title: "Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        title: "Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 55: Catedral de Valencia (Puerta Románica) (Párrafos: 437, 439, 438) (mapa 40)
       {
         id: "audio-Av34km-P-55-es",
-        title: "Parada 55: Catedral de Valencia (Puerta Románica)",
+        title: "Parada 55: Catedral de València (Puerta Románica)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 714) (mapa 40→42)
       {
         id: "audio-Av34km-TR-40-es",
-        title: "Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Tramo 40: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -31118,7 +31118,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia) (Párrafos: 446, 447, 50, 452, 51-B) (mapa 42/41)
       {
         id: "audio-Av34km-P-59-es",
-        title: "Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        title: "Parada 59: Plaza Décimo Junio Bruto (Basílica de València)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -31167,7 +31167,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia) (Párrafos: 49-B, 464) (mapa 42)
       {
         id: "audio-Av34km-P-65-es",
-        title: "Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        title: "Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -31811,14 +31811,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2/v3)
       {
         id: "audio-Av34km-P-118-es",
-        title: "Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Parada 118: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av34km-TR-81-es",
-        title: "Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Tramo 81: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -31916,7 +31916,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 88: Jardin de la Glorieta → Palacio de Justicia (Párrafos: 658, 95) (mapa 79→80)
       {
         id: "audio-Av34km-TR-88-es",
-        title: "Tramo 88: Jardin de la Glorieta → Palacio de Justicia",
+        title: "Tramo 88: Jardín de la Glorieta → Palacio de Justicia",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -31958,28 +31958,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 97) (mapa 28→29)
       {
         id: "audio-Av34km-TR-91-es",
-        title: "Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 667, 668) (mapa 82)
       {
         id: "audio-Av34km-P-129-es",
-        title: "Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Parada 129: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 82)
       {
         id: "audio-Av34km-P-130-es",
-        title: "Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Parada 130: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
       // Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670) (mapa 82→83)
       {
         id: "audio-Av34km-TR-92-es",
-        title: "Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Tramo 92: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -32028,7 +32028,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 95: Cripta de San Vicente Mártir → Amudín (Párrafos: 676) (mapa 86→87)
       {
         id: "audio-Av34km-TR-95-es",
-        title: "Tramo 95: Cripta de San Vicente Mártir → Amudín",
+        title: "Tramo 95: Cripta de San Vicente Mártir → Almudín",
         file: "audios-aventuras/espanol/02-intro-espanol-2.mp3"
       },
 
@@ -32093,21 +32093,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av34km-TR-1-en",
-        title: "Section 1: Torres de Serranos → Plaza de la Crída",
+        title: "Section 1: Torres de Serranos → Plaza de la Crida",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Párrafos: 126) (mapa 2)
       {
         id: "audio-Av34km-P-1-en",
-        title: "Stop 1: Plaza de la Crída",
+        title: "Stop 1: Plaza de la Crida",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída → Centro Puente de Serranos (Párrafos: 230) (mapa 2→-)
       {
         id: "audio-Av34km-TR-2-en",
-        title: "Section 2: Plaza de la Crída → Centro Puente de Serranos",
+        title: "Section 2: Plaza de la Crida → Centro Puente de Serranos",
         file: ""
       },
 
@@ -32219,42 +32219,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 11→-)
       {
         id: "audio-Av34km-TR-10-en",
-        title: "Section 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Section 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 19, 271) (mapa 12)
       {
         id: "audio-Av34km-P-10-en",
-        title: "Stop 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Stop 10: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 21, 273, 275) (mapa 14)
       {
         id: "audio-Av34km-P-11-en",
-        title: "Stop 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Stop 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or (Párrafos: 276, 22) (mapa -→15)
       {
         id: "audio-Av34km-TR-11-en",
-        title: "Section 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        title: "Section 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 12: Puente l'Assut de l'Or (Párrafos: 277, 278) (mapa 15)
       {
         id: "audio-Av34km-P-12-en",
-        title: "Stop 12: Puente l'Assut de l'Or",
+        title: "Stop 12: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 279) (mapa 15→16/17)
       {
         id: "audio-Av34km-TR-12-en",
-        title: "Section 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Section 12: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -32282,14 +32282,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Umbracle → Hemisféric (Párrafos: 287, 290) (mapa 18→19)
       {
         id: "audio-Av34km-TR-14-en",
-        title: "Section 14: Umbracle → Hemisféric",
+        title: "Section 14: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 15: Hemisféric (Párrafos: 291, 707) (mapa 19)
       {
         id: "audio-Av34km-P-15-en",
-        title: "Stop 15: Hemisféric",
+        title: "Stop 15: Hemisfèric",
         file: ""
       },
 
@@ -32485,7 +32485,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 31: Banco de Valencia (Párrafos: 349, 350) (mapa 30)
       {
         id: "audio-Av34km-P-31-en",
-        title: "Stop 31: Banco de Valencia",
+        title: "Stop 31: Banco de València",
         file: ""
       },
 
@@ -32541,7 +32541,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 46) (mapa 33→34)
       {
         id: "audio-Av34km-TR-30-en",
-        title: "Section 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Section 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -32730,28 +32730,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 429, 430, 432, 431) (mapa 39)
       {
         id: "audio-Av34km-P-54-en",
-        title: "Stop 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Stop 54: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia (Párrafos: 434, 435, 49) (mapa 39→40)
       {
         id: "audio-Av34km-TR-39-en",
-        title: "Section 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        title: "Section 39: Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         file: ""
       },
 
       // Parada 55: Catedral de Valencia (Puerta Románica) (Párrafos: 437, 439, 438) (mapa 40)
       {
         id: "audio-Av34km-P-55-en",
-        title: "Stop 55: Catedral de Valencia (Puerta Románica)",
+        title: "Stop 55: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 714) (mapa 40→42)
       {
         id: "audio-Av34km-TR-40-en",
-        title: "Section 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Section 40: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
@@ -32779,7 +32779,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia) (Párrafos: 446, 447, 50, 452, 51-B) (mapa 42/41)
       {
         id: "audio-Av34km-P-59-en",
-        title: "Stop 59: Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        title: "Stop 59: Plaza Décimo Junio Bruto (Basílica de València)",
         file: ""
       },
 
@@ -32828,7 +32828,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia) (Párrafos: 49-B, 464) (mapa 42)
       {
         id: "audio-Av34km-P-65-en",
-        title: "Stop 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        title: "Stop 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         file: ""
       },
 
@@ -33472,14 +33472,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2/v3)
       {
         id: "audio-Av34km-P-118-en",
-        title: "Stop 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Stop 118: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av34km-TR-81-en",
-        title: "Section 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Section 81: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -33577,7 +33577,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 88: Jardin de la Glorieta → Palacio de Justicia (Párrafos: 658, 95) (mapa 79→80)
       {
         id: "audio-Av34km-TR-88-en",
-        title: "Section 88: Jardin de la Glorieta → Palacio de Justicia",
+        title: "Section 88: Jardín de la Glorieta → Palacio de Justicia",
         file: ""
       },
 
@@ -33619,28 +33619,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 97) (mapa 28→29)
       {
         id: "audio-Av34km-TR-91-en",
-        title: "Section 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Section 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 667, 668) (mapa 82)
       {
         id: "audio-Av34km-P-129-en",
-        title: "Stop 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Stop 129: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 82)
       {
         id: "audio-Av34km-P-130-en",
-        title: "Stop 130: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Stop 130: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670) (mapa 82→83)
       {
         id: "audio-Av34km-TR-92-en",
-        title: "Section 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Section 92: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -33689,7 +33689,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 95: Cripta de San Vicente Mártir → Amudín (Párrafos: 676) (mapa 86→87)
       {
         id: "audio-Av34km-TR-95-en",
-        title: "Section 95: Cripta de San Vicente Mártir → Amudín",
+        title: "Section 95: Cripta de San Vicente Mártir → Almudín",
         file: ""
       },
 
@@ -33754,21 +33754,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av34km-TR-1-fr",
-        title: "Section 1: Torres de Serranos → Plaza de la Crída",
+        title: "Section 1: Torres de Serranos → Plaza de la Crida",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Párrafos: 126) (mapa 2)
       {
         id: "audio-Av34km-P-1-fr",
-        title: "Étape 1: Plaza de la Crída",
+        title: "Étape 1: Plaza de la Crida",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída → Centro Puente de Serranos (Párrafos: 230) (mapa 2→-)
       {
         id: "audio-Av34km-TR-2-fr",
-        title: "Section 2: Plaza de la Crída → Centro Puente de Serranos",
+        title: "Section 2: Plaza de la Crida → Centro Puente de Serranos",
         file: ""
       },
 
@@ -33880,42 +33880,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 11→-)
       {
         id: "audio-Av34km-TR-10-fr",
-        title: "Section 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Section 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 19, 271) (mapa 12)
       {
         id: "audio-Av34km-P-10-fr",
-        title: "Étape 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Étape 10: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 21, 273, 275) (mapa 14)
       {
         id: "audio-Av34km-P-11-fr",
-        title: "Étape 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Étape 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or (Párrafos: 276, 22) (mapa -→15)
       {
         id: "audio-Av34km-TR-11-fr",
-        title: "Section 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        title: "Section 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 12: Puente l'Assut de l'Or (Párrafos: 277, 278) (mapa 15)
       {
         id: "audio-Av34km-P-12-fr",
-        title: "Étape 12: Puente l'Assut de l'Or",
+        title: "Étape 12: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 279) (mapa 15→16/17)
       {
         id: "audio-Av34km-TR-12-fr",
-        title: "Section 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Section 12: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -33943,14 +33943,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Umbracle → Hemisféric (Párrafos: 287, 290) (mapa 18→19)
       {
         id: "audio-Av34km-TR-14-fr",
-        title: "Section 14: Umbracle → Hemisféric",
+        title: "Section 14: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 15: Hemisféric (Párrafos: 291, 707) (mapa 19)
       {
         id: "audio-Av34km-P-15-fr",
-        title: "Étape 15: Hemisféric",
+        title: "Étape 15: Hemisfèric",
         file: ""
       },
 
@@ -34146,7 +34146,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 31: Banco de Valencia (Párrafos: 349, 350) (mapa 30)
       {
         id: "audio-Av34km-P-31-fr",
-        title: "Étape 31: Banco de Valencia",
+        title: "Étape 31: Banco de València",
         file: ""
       },
 
@@ -34202,7 +34202,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 46) (mapa 33→34)
       {
         id: "audio-Av34km-TR-30-fr",
-        title: "Section 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Section 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -34391,28 +34391,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 429, 430, 432, 431) (mapa 39)
       {
         id: "audio-Av34km-P-54-fr",
-        title: "Étape 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Étape 54: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia (Párrafos: 434, 435, 49) (mapa 39→40)
       {
         id: "audio-Av34km-TR-39-fr",
-        title: "Section 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        title: "Section 39: Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         file: ""
       },
 
       // Parada 55: Catedral de Valencia (Puerta Románica) (Párrafos: 437, 439, 438) (mapa 40)
       {
         id: "audio-Av34km-P-55-fr",
-        title: "Étape 55: Catedral de Valencia (Puerta Románica)",
+        title: "Étape 55: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 714) (mapa 40→42)
       {
         id: "audio-Av34km-TR-40-fr",
-        title: "Section 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Section 40: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
@@ -34440,7 +34440,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia) (Párrafos: 446, 447, 50, 452, 51-B) (mapa 42/41)
       {
         id: "audio-Av34km-P-59-fr",
-        title: "Étape 59: Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        title: "Étape 59: Plaza Décimo Junio Bruto (Basílica de València)",
         file: ""
       },
 
@@ -34489,7 +34489,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia) (Párrafos: 49-B, 464) (mapa 42)
       {
         id: "audio-Av34km-P-65-fr",
-        title: "Étape 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        title: "Étape 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         file: ""
       },
 
@@ -35133,14 +35133,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2/v3)
       {
         id: "audio-Av34km-P-118-fr",
-        title: "Étape 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Étape 118: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av34km-TR-81-fr",
-        title: "Section 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Section 81: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -35238,7 +35238,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 88: Jardin de la Glorieta → Palacio de Justicia (Párrafos: 658, 95) (mapa 79→80)
       {
         id: "audio-Av34km-TR-88-fr",
-        title: "Section 88: Jardin de la Glorieta → Palacio de Justicia",
+        title: "Section 88: Jardín de la Glorieta → Palacio de Justicia",
         file: ""
       },
 
@@ -35280,28 +35280,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 97) (mapa 28→29)
       {
         id: "audio-Av34km-TR-91-fr",
-        title: "Section 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Section 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 667, 668) (mapa 82)
       {
         id: "audio-Av34km-P-129-fr",
-        title: "Étape 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Étape 129: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 82)
       {
         id: "audio-Av34km-P-130-fr",
-        title: "Étape 130: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Étape 130: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670) (mapa 82→83)
       {
         id: "audio-Av34km-TR-92-fr",
-        title: "Section 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Section 92: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -35350,7 +35350,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 95: Cripta de San Vicente Mártir → Amudín (Párrafos: 676) (mapa 86→87)
       {
         id: "audio-Av34km-TR-95-fr",
-        title: "Section 95: Cripta de San Vicente Mártir → Amudín",
+        title: "Section 95: Cripta de San Vicente Mártir → Almudín",
         file: ""
       },
 
@@ -35415,21 +35415,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av34km-TR-1-it",
-        title: "Tratto 1: Torres de Serranos → Plaza de la Crída",
+        title: "Tratto 1: Torres de Serranos → Plaza de la Crida",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Párrafos: 126) (mapa 2)
       {
         id: "audio-Av34km-P-1-it",
-        title: "Tappa 1: Plaza de la Crída",
+        title: "Tappa 1: Plaza de la Crida",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída → Centro Puente de Serranos (Párrafos: 230) (mapa 2→-)
       {
         id: "audio-Av34km-TR-2-it",
-        title: "Tratto 2: Plaza de la Crída → Centro Puente de Serranos",
+        title: "Tratto 2: Plaza de la Crida → Centro Puente de Serranos",
         file: ""
       },
 
@@ -35541,42 +35541,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 11→-)
       {
         id: "audio-Av34km-TR-10-it",
-        title: "Tratto 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Tratto 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 19, 271) (mapa 12)
       {
         id: "audio-Av34km-P-10-it",
-        title: "Tappa 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Tappa 10: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 21, 273, 275) (mapa 14)
       {
         id: "audio-Av34km-P-11-it",
-        title: "Tappa 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Tappa 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or (Párrafos: 276, 22) (mapa -→15)
       {
         id: "audio-Av34km-TR-11-it",
-        title: "Tratto 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        title: "Tratto 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 12: Puente l'Assut de l'Or (Párrafos: 277, 278) (mapa 15)
       {
         id: "audio-Av34km-P-12-it",
-        title: "Tappa 12: Puente l'Assut de l'Or",
+        title: "Tappa 12: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 279) (mapa 15→16/17)
       {
         id: "audio-Av34km-TR-12-it",
-        title: "Tratto 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Tratto 12: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -35604,14 +35604,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Umbracle → Hemisféric (Párrafos: 287, 290) (mapa 18→19)
       {
         id: "audio-Av34km-TR-14-it",
-        title: "Tratto 14: Umbracle → Hemisféric",
+        title: "Tratto 14: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 15: Hemisféric (Párrafos: 291, 707) (mapa 19)
       {
         id: "audio-Av34km-P-15-it",
-        title: "Tappa 15: Hemisféric",
+        title: "Tappa 15: Hemisfèric",
         file: ""
       },
 
@@ -35807,7 +35807,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 31: Banco de Valencia (Párrafos: 349, 350) (mapa 30)
       {
         id: "audio-Av34km-P-31-it",
-        title: "Tappa 31: Banco de Valencia",
+        title: "Tappa 31: Banco de València",
         file: ""
       },
 
@@ -35863,7 +35863,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 46) (mapa 33→34)
       {
         id: "audio-Av34km-TR-30-it",
-        title: "Tratto 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Tratto 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -36052,28 +36052,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 429, 430, 432, 431) (mapa 39)
       {
         id: "audio-Av34km-P-54-it",
-        title: "Tappa 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Tappa 54: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia (Párrafos: 434, 435, 49) (mapa 39→40)
       {
         id: "audio-Av34km-TR-39-it",
-        title: "Tratto 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        title: "Tratto 39: Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         file: ""
       },
 
       // Parada 55: Catedral de Valencia (Puerta Románica) (Párrafos: 437, 439, 438) (mapa 40)
       {
         id: "audio-Av34km-P-55-it",
-        title: "Tappa 55: Catedral de Valencia (Puerta Románica)",
+        title: "Tappa 55: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 714) (mapa 40→42)
       {
         id: "audio-Av34km-TR-40-it",
-        title: "Tratto 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Tratto 40: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
@@ -36101,7 +36101,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia) (Párrafos: 446, 447, 50, 452, 51-B) (mapa 42/41)
       {
         id: "audio-Av34km-P-59-it",
-        title: "Tappa 59: Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        title: "Tappa 59: Plaza Décimo Junio Bruto (Basílica de València)",
         file: ""
       },
 
@@ -36150,7 +36150,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia) (Párrafos: 49-B, 464) (mapa 42)
       {
         id: "audio-Av34km-P-65-it",
-        title: "Tappa 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        title: "Tappa 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         file: ""
       },
 
@@ -36794,14 +36794,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2/v3)
       {
         id: "audio-Av34km-P-118-it",
-        title: "Tappa 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Tappa 118: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av34km-TR-81-it",
-        title: "Tratto 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Tratto 81: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -36899,7 +36899,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 88: Jardin de la Glorieta → Palacio de Justicia (Párrafos: 658, 95) (mapa 79→80)
       {
         id: "audio-Av34km-TR-88-it",
-        title: "Tratto 88: Jardin de la Glorieta → Palacio de Justicia",
+        title: "Tratto 88: Jardín de la Glorieta → Palacio de Justicia",
         file: ""
       },
 
@@ -36941,28 +36941,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 97) (mapa 28→29)
       {
         id: "audio-Av34km-TR-91-it",
-        title: "Tratto 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Tratto 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 667, 668) (mapa 82)
       {
         id: "audio-Av34km-P-129-it",
-        title: "Tappa 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Tappa 129: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 82)
       {
         id: "audio-Av34km-P-130-it",
-        title: "Tappa 130: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Tappa 130: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670) (mapa 82→83)
       {
         id: "audio-Av34km-TR-92-it",
-        title: "Tratto 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Tratto 92: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -37011,7 +37011,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 95: Cripta de San Vicente Mártir → Amudín (Párrafos: 676) (mapa 86→87)
       {
         id: "audio-Av34km-TR-95-it",
-        title: "Tratto 95: Cripta de San Vicente Mártir → Amudín",
+        title: "Tratto 95: Cripta de San Vicente Mártir → Almudín",
         file: ""
       },
 
@@ -37076,21 +37076,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av34km-TR-1-nl",
-        title: "Traject 1: Torres de Serranos → Plaza de la Crída",
+        title: "Traject 1: Torres de Serranos → Plaza de la Crida",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Párrafos: 126) (mapa 2)
       {
         id: "audio-Av34km-P-1-nl",
-        title: "Stop 1: Plaza de la Crída",
+        title: "Stop 1: Plaza de la Crida",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída → Centro Puente de Serranos (Párrafos: 230) (mapa 2→-)
       {
         id: "audio-Av34km-TR-2-nl",
-        title: "Traject 2: Plaza de la Crída → Centro Puente de Serranos",
+        title: "Traject 2: Plaza de la Crida → Centro Puente de Serranos",
         file: ""
       },
 
@@ -37202,42 +37202,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 11→-)
       {
         id: "audio-Av34km-TR-10-nl",
-        title: "Traject 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Traject 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 19, 271) (mapa 12)
       {
         id: "audio-Av34km-P-10-nl",
-        title: "Stop 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Stop 10: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 21, 273, 275) (mapa 14)
       {
         id: "audio-Av34km-P-11-nl",
-        title: "Stop 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Stop 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or (Párrafos: 276, 22) (mapa -→15)
       {
         id: "audio-Av34km-TR-11-nl",
-        title: "Traject 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        title: "Traject 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 12: Puente l'Assut de l'Or (Párrafos: 277, 278) (mapa 15)
       {
         id: "audio-Av34km-P-12-nl",
-        title: "Stop 12: Puente l'Assut de l'Or",
+        title: "Stop 12: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 279) (mapa 15→16/17)
       {
         id: "audio-Av34km-TR-12-nl",
-        title: "Traject 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Traject 12: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -37265,14 +37265,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Umbracle → Hemisféric (Párrafos: 287, 290) (mapa 18→19)
       {
         id: "audio-Av34km-TR-14-nl",
-        title: "Traject 14: Umbracle → Hemisféric",
+        title: "Traject 14: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 15: Hemisféric (Párrafos: 291, 707) (mapa 19)
       {
         id: "audio-Av34km-P-15-nl",
-        title: "Stop 15: Hemisféric",
+        title: "Stop 15: Hemisfèric",
         file: ""
       },
 
@@ -37468,7 +37468,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 31: Banco de Valencia (Párrafos: 349, 350) (mapa 30)
       {
         id: "audio-Av34km-P-31-nl",
-        title: "Stop 31: Banco de Valencia",
+        title: "Stop 31: Banco de València",
         file: ""
       },
 
@@ -37524,7 +37524,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 46) (mapa 33→34)
       {
         id: "audio-Av34km-TR-30-nl",
-        title: "Traject 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Traject 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -37713,28 +37713,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 429, 430, 432, 431) (mapa 39)
       {
         id: "audio-Av34km-P-54-nl",
-        title: "Stop 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Stop 54: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia (Párrafos: 434, 435, 49) (mapa 39→40)
       {
         id: "audio-Av34km-TR-39-nl",
-        title: "Traject 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        title: "Traject 39: Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         file: ""
       },
 
       // Parada 55: Catedral de Valencia (Puerta Románica) (Párrafos: 437, 439, 438) (mapa 40)
       {
         id: "audio-Av34km-P-55-nl",
-        title: "Stop 55: Catedral de Valencia (Puerta Románica)",
+        title: "Stop 55: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 714) (mapa 40→42)
       {
         id: "audio-Av34km-TR-40-nl",
-        title: "Traject 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Traject 40: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
@@ -37762,7 +37762,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia) (Párrafos: 446, 447, 50, 452, 51-B) (mapa 42/41)
       {
         id: "audio-Av34km-P-59-nl",
-        title: "Stop 59: Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        title: "Stop 59: Plaza Décimo Junio Bruto (Basílica de València)",
         file: ""
       },
 
@@ -37811,7 +37811,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia) (Párrafos: 49-B, 464) (mapa 42)
       {
         id: "audio-Av34km-P-65-nl",
-        title: "Stop 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        title: "Stop 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         file: ""
       },
 
@@ -38455,14 +38455,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2/v3)
       {
         id: "audio-Av34km-P-118-nl",
-        title: "Stop 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Stop 118: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av34km-TR-81-nl",
-        title: "Traject 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Traject 81: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -38560,7 +38560,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 88: Jardin de la Glorieta → Palacio de Justicia (Párrafos: 658, 95) (mapa 79→80)
       {
         id: "audio-Av34km-TR-88-nl",
-        title: "Traject 88: Jardin de la Glorieta → Palacio de Justicia",
+        title: "Traject 88: Jardín de la Glorieta → Palacio de Justicia",
         file: ""
       },
 
@@ -38602,28 +38602,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 97) (mapa 28→29)
       {
         id: "audio-Av34km-TR-91-nl",
-        title: "Traject 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Traject 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 667, 668) (mapa 82)
       {
         id: "audio-Av34km-P-129-nl",
-        title: "Stop 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Stop 129: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 82)
       {
         id: "audio-Av34km-P-130-nl",
-        title: "Stop 130: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Stop 130: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670) (mapa 82→83)
       {
         id: "audio-Av34km-TR-92-nl",
-        title: "Traject 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Traject 92: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -38672,7 +38672,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 95: Cripta de San Vicente Mártir → Amudín (Párrafos: 676) (mapa 86→87)
       {
         id: "audio-Av34km-TR-95-nl",
-        title: "Traject 95: Cripta de San Vicente Mártir → Amudín",
+        title: "Traject 95: Cripta de San Vicente Mártir → Almudín",
         file: ""
       },
 
@@ -38737,21 +38737,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av34km-TR-1-ja",
-        title: "区間 1: Torres de Serranos → Plaza de la Crída",
+        title: "区間 1: Torres de Serranos → Plaza de la Crida",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Párrafos: 126) (mapa 2)
       {
         id: "audio-Av34km-P-1-ja",
-        title: "停留所 1: Plaza de la Crída",
+        title: "停留所 1: Plaza de la Crida",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída → Centro Puente de Serranos (Párrafos: 230) (mapa 2→-)
       {
         id: "audio-Av34km-TR-2-ja",
-        title: "区間 2: Plaza de la Crída → Centro Puente de Serranos",
+        title: "区間 2: Plaza de la Crida → Centro Puente de Serranos",
         file: ""
       },
 
@@ -38863,42 +38863,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 11→-)
       {
         id: "audio-Av34km-TR-10-ja",
-        title: "区間 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "区間 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 19, 271) (mapa 12)
       {
         id: "audio-Av34km-P-10-ja",
-        title: "停留所 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "停留所 10: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 21, 273, 275) (mapa 14)
       {
         id: "audio-Av34km-P-11-ja",
-        title: "停留所 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "停留所 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or (Párrafos: 276, 22) (mapa -→15)
       {
         id: "audio-Av34km-TR-11-ja",
-        title: "区間 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        title: "区間 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 12: Puente l'Assut de l'Or (Párrafos: 277, 278) (mapa 15)
       {
         id: "audio-Av34km-P-12-ja",
-        title: "停留所 12: Puente l'Assut de l'Or",
+        title: "停留所 12: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 279) (mapa 15→16/17)
       {
         id: "audio-Av34km-TR-12-ja",
-        title: "区間 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "区間 12: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -38926,14 +38926,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Umbracle → Hemisféric (Párrafos: 287, 290) (mapa 18→19)
       {
         id: "audio-Av34km-TR-14-ja",
-        title: "区間 14: Umbracle → Hemisféric",
+        title: "区間 14: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 15: Hemisféric (Párrafos: 291, 707) (mapa 19)
       {
         id: "audio-Av34km-P-15-ja",
-        title: "停留所 15: Hemisféric",
+        title: "停留所 15: Hemisfèric",
         file: ""
       },
 
@@ -39129,7 +39129,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 31: Banco de Valencia (Párrafos: 349, 350) (mapa 30)
       {
         id: "audio-Av34km-P-31-ja",
-        title: "停留所 31: Banco de Valencia",
+        title: "停留所 31: Banco de València",
         file: ""
       },
 
@@ -39185,7 +39185,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 46) (mapa 33→34)
       {
         id: "audio-Av34km-TR-30-ja",
-        title: "区間 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "区間 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -39374,28 +39374,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 429, 430, 432, 431) (mapa 39)
       {
         id: "audio-Av34km-P-54-ja",
-        title: "停留所 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "停留所 54: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia (Párrafos: 434, 435, 49) (mapa 39→40)
       {
         id: "audio-Av34km-TR-39-ja",
-        title: "区間 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        title: "区間 39: Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         file: ""
       },
 
       // Parada 55: Catedral de Valencia (Puerta Románica) (Párrafos: 437, 439, 438) (mapa 40)
       {
         id: "audio-Av34km-P-55-ja",
-        title: "停留所 55: Catedral de Valencia (Puerta Románica)",
+        title: "停留所 55: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 714) (mapa 40→42)
       {
         id: "audio-Av34km-TR-40-ja",
-        title: "区間 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "区間 40: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
@@ -39423,7 +39423,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia) (Párrafos: 446, 447, 50, 452, 51-B) (mapa 42/41)
       {
         id: "audio-Av34km-P-59-ja",
-        title: "停留所 59: Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        title: "停留所 59: Plaza Décimo Junio Bruto (Basílica de València)",
         file: ""
       },
 
@@ -39472,7 +39472,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia) (Párrafos: 49-B, 464) (mapa 42)
       {
         id: "audio-Av34km-P-65-ja",
-        title: "停留所 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        title: "停留所 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         file: ""
       },
 
@@ -40116,14 +40116,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2/v3)
       {
         id: "audio-Av34km-P-118-ja",
-        title: "停留所 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "停留所 118: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av34km-TR-81-ja",
-        title: "区間 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "区間 81: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -40221,7 +40221,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 88: Jardin de la Glorieta → Palacio de Justicia (Párrafos: 658, 95) (mapa 79→80)
       {
         id: "audio-Av34km-TR-88-ja",
-        title: "区間 88: Jardin de la Glorieta → Palacio de Justicia",
+        title: "区間 88: Jardín de la Glorieta → Palacio de Justicia",
         file: ""
       },
 
@@ -40263,28 +40263,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 97) (mapa 28→29)
       {
         id: "audio-Av34km-TR-91-ja",
-        title: "区間 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "区間 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 667, 668) (mapa 82)
       {
         id: "audio-Av34km-P-129-ja",
-        title: "停留所 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "停留所 129: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 82)
       {
         id: "audio-Av34km-P-130-ja",
-        title: "停留所 130: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "停留所 130: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670) (mapa 82→83)
       {
         id: "audio-Av34km-TR-92-ja",
-        title: "区間 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "区間 92: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -40333,7 +40333,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 95: Cripta de San Vicente Mártir → Amudín (Párrafos: 676) (mapa 86→87)
       {
         id: "audio-Av34km-TR-95-ja",
-        title: "区間 95: Cripta de San Vicente Mártir → Amudín",
+        title: "区間 95: Cripta de San Vicente Mártir → Almudín",
         file: ""
       },
 
@@ -40398,21 +40398,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av34km-TR-1-de",
-        title: "Abschnitt 1: Torres de Serranos → Plaza de la Crída",
+        title: "Abschnitt 1: Torres de Serranos → Plaza de la Crida",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Párrafos: 126) (mapa 2)
       {
         id: "audio-Av34km-P-1-de",
-        title: "Halt 1: Plaza de la Crída",
+        title: "Halt 1: Plaza de la Crida",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída → Centro Puente de Serranos (Párrafos: 230) (mapa 2→-)
       {
         id: "audio-Av34km-TR-2-de",
-        title: "Abschnitt 2: Plaza de la Crída → Centro Puente de Serranos",
+        title: "Abschnitt 2: Plaza de la Crida → Centro Puente de Serranos",
         file: ""
       },
 
@@ -40524,42 +40524,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 11→-)
       {
         id: "audio-Av34km-TR-10-de",
-        title: "Abschnitt 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Abschnitt 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 19, 271) (mapa 12)
       {
         id: "audio-Av34km-P-10-de",
-        title: "Halt 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Halt 10: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 21, 273, 275) (mapa 14)
       {
         id: "audio-Av34km-P-11-de",
-        title: "Halt 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Halt 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or (Párrafos: 276, 22) (mapa -→15)
       {
         id: "audio-Av34km-TR-11-de",
-        title: "Abschnitt 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        title: "Abschnitt 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 12: Puente l'Assut de l'Or (Párrafos: 277, 278) (mapa 15)
       {
         id: "audio-Av34km-P-12-de",
-        title: "Halt 12: Puente l'Assut de l'Or",
+        title: "Halt 12: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 279) (mapa 15→16/17)
       {
         id: "audio-Av34km-TR-12-de",
-        title: "Abschnitt 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Abschnitt 12: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -40587,14 +40587,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Umbracle → Hemisféric (Párrafos: 287, 290) (mapa 18→19)
       {
         id: "audio-Av34km-TR-14-de",
-        title: "Abschnitt 14: Umbracle → Hemisféric",
+        title: "Abschnitt 14: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 15: Hemisféric (Párrafos: 291, 707) (mapa 19)
       {
         id: "audio-Av34km-P-15-de",
-        title: "Halt 15: Hemisféric",
+        title: "Halt 15: Hemisfèric",
         file: ""
       },
 
@@ -40790,7 +40790,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 31: Banco de Valencia (Párrafos: 349, 350) (mapa 30)
       {
         id: "audio-Av34km-P-31-de",
-        title: "Halt 31: Banco de Valencia",
+        title: "Halt 31: Banco de València",
         file: ""
       },
 
@@ -40846,7 +40846,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 46) (mapa 33→34)
       {
         id: "audio-Av34km-TR-30-de",
-        title: "Abschnitt 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Abschnitt 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -41035,28 +41035,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 429, 430, 432, 431) (mapa 39)
       {
         id: "audio-Av34km-P-54-de",
-        title: "Halt 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Halt 54: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia (Párrafos: 434, 435, 49) (mapa 39→40)
       {
         id: "audio-Av34km-TR-39-de",
-        title: "Abschnitt 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        title: "Abschnitt 39: Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         file: ""
       },
 
       // Parada 55: Catedral de Valencia (Puerta Románica) (Párrafos: 437, 439, 438) (mapa 40)
       {
         id: "audio-Av34km-P-55-de",
-        title: "Halt 55: Catedral de Valencia (Puerta Románica)",
+        title: "Halt 55: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 714) (mapa 40→42)
       {
         id: "audio-Av34km-TR-40-de",
-        title: "Abschnitt 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Abschnitt 40: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
@@ -41084,7 +41084,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia) (Párrafos: 446, 447, 50, 452, 51-B) (mapa 42/41)
       {
         id: "audio-Av34km-P-59-de",
-        title: "Halt 59: Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        title: "Halt 59: Plaza Décimo Junio Bruto (Basílica de València)",
         file: ""
       },
 
@@ -41133,7 +41133,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia) (Párrafos: 49-B, 464) (mapa 42)
       {
         id: "audio-Av34km-P-65-de",
-        title: "Halt 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        title: "Halt 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         file: ""
       },
 
@@ -41777,14 +41777,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2/v3)
       {
         id: "audio-Av34km-P-118-de",
-        title: "Halt 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Halt 118: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av34km-TR-81-de",
-        title: "Abschnitt 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Abschnitt 81: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -41882,7 +41882,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 88: Jardin de la Glorieta → Palacio de Justicia (Párrafos: 658, 95) (mapa 79→80)
       {
         id: "audio-Av34km-TR-88-de",
-        title: "Abschnitt 88: Jardin de la Glorieta → Palacio de Justicia",
+        title: "Abschnitt 88: Jardín de la Glorieta → Palacio de Justicia",
         file: ""
       },
 
@@ -41924,28 +41924,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 97) (mapa 28→29)
       {
         id: "audio-Av34km-TR-91-de",
-        title: "Abschnitt 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Abschnitt 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 667, 668) (mapa 82)
       {
         id: "audio-Av34km-P-129-de",
-        title: "Halt 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Halt 129: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 82)
       {
         id: "audio-Av34km-P-130-de",
-        title: "Halt 130: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Halt 130: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670) (mapa 82→83)
       {
         id: "audio-Av34km-TR-92-de",
-        title: "Abschnitt 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Abschnitt 92: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -41994,7 +41994,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 95: Cripta de San Vicente Mártir → Amudín (Párrafos: 676) (mapa 86→87)
       {
         id: "audio-Av34km-TR-95-de",
-        title: "Abschnitt 95: Cripta de San Vicente Mártir → Amudín",
+        title: "Abschnitt 95: Cripta de San Vicente Mártir → Almudín",
         file: ""
       },
 
@@ -42059,21 +42059,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av34km-TR-1-zh",
-        title: "段 1: Torres de Serranos → Plaza de la Crída",
+        title: "段 1: Torres de Serranos → Plaza de la Crida",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Párrafos: 126) (mapa 2)
       {
         id: "audio-Av34km-P-1-zh",
-        title: "站 1: Plaza de la Crída",
+        title: "站 1: Plaza de la Crida",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída → Centro Puente de Serranos (Párrafos: 230) (mapa 2→-)
       {
         id: "audio-Av34km-TR-2-zh",
-        title: "段 2: Plaza de la Crída → Centro Puente de Serranos",
+        title: "段 2: Plaza de la Crida → Centro Puente de Serranos",
         file: ""
       },
 
@@ -42185,42 +42185,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 11→-)
       {
         id: "audio-Av34km-TR-10-zh",
-        title: "段 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "段 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 19, 271) (mapa 12)
       {
         id: "audio-Av34km-P-10-zh",
-        title: "站 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "站 10: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 21, 273, 275) (mapa 14)
       {
         id: "audio-Av34km-P-11-zh",
-        title: "站 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "站 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or (Párrafos: 276, 22) (mapa -→15)
       {
         id: "audio-Av34km-TR-11-zh",
-        title: "段 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        title: "段 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 12: Puente l'Assut de l'Or (Párrafos: 277, 278) (mapa 15)
       {
         id: "audio-Av34km-P-12-zh",
-        title: "站 12: Puente l'Assut de l'Or",
+        title: "站 12: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 279) (mapa 15→16/17)
       {
         id: "audio-Av34km-TR-12-zh",
-        title: "段 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "段 12: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -42248,14 +42248,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Umbracle → Hemisféric (Párrafos: 287, 290) (mapa 18→19)
       {
         id: "audio-Av34km-TR-14-zh",
-        title: "段 14: Umbracle → Hemisféric",
+        title: "段 14: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 15: Hemisféric (Párrafos: 291, 707) (mapa 19)
       {
         id: "audio-Av34km-P-15-zh",
-        title: "站 15: Hemisféric",
+        title: "站 15: Hemisfèric",
         file: ""
       },
 
@@ -42451,7 +42451,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 31: Banco de Valencia (Párrafos: 349, 350) (mapa 30)
       {
         id: "audio-Av34km-P-31-zh",
-        title: "站 31: Banco de Valencia",
+        title: "站 31: Banco de València",
         file: ""
       },
 
@@ -42507,7 +42507,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 46) (mapa 33→34)
       {
         id: "audio-Av34km-TR-30-zh",
-        title: "段 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "段 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -42696,28 +42696,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 429, 430, 432, 431) (mapa 39)
       {
         id: "audio-Av34km-P-54-zh",
-        title: "站 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "站 54: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia (Párrafos: 434, 435, 49) (mapa 39→40)
       {
         id: "audio-Av34km-TR-39-zh",
-        title: "段 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        title: "段 39: Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         file: ""
       },
 
       // Parada 55: Catedral de Valencia (Puerta Románica) (Párrafos: 437, 439, 438) (mapa 40)
       {
         id: "audio-Av34km-P-55-zh",
-        title: "站 55: Catedral de Valencia (Puerta Románica)",
+        title: "站 55: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 714) (mapa 40→42)
       {
         id: "audio-Av34km-TR-40-zh",
-        title: "段 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "段 40: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
@@ -42745,7 +42745,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia) (Párrafos: 446, 447, 50, 452, 51-B) (mapa 42/41)
       {
         id: "audio-Av34km-P-59-zh",
-        title: "站 59: Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        title: "站 59: Plaza Décimo Junio Bruto (Basílica de València)",
         file: ""
       },
 
@@ -42794,7 +42794,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia) (Párrafos: 49-B, 464) (mapa 42)
       {
         id: "audio-Av34km-P-65-zh",
-        title: "站 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        title: "站 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         file: ""
       },
 
@@ -43438,14 +43438,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2/v3)
       {
         id: "audio-Av34km-P-118-zh",
-        title: "站 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "站 118: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av34km-TR-81-zh",
-        title: "段 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "段 81: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -43543,7 +43543,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 88: Jardin de la Glorieta → Palacio de Justicia (Párrafos: 658, 95) (mapa 79→80)
       {
         id: "audio-Av34km-TR-88-zh",
-        title: "段 88: Jardin de la Glorieta → Palacio de Justicia",
+        title: "段 88: Jardín de la Glorieta → Palacio de Justicia",
         file: ""
       },
 
@@ -43585,28 +43585,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 97) (mapa 28→29)
       {
         id: "audio-Av34km-TR-91-zh",
-        title: "段 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "段 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 667, 668) (mapa 82)
       {
         id: "audio-Av34km-P-129-zh",
-        title: "站 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "站 129: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 82)
       {
         id: "audio-Av34km-P-130-zh",
-        title: "站 130: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "站 130: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670) (mapa 82→83)
       {
         id: "audio-Av34km-TR-92-zh",
-        title: "段 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "段 92: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -43655,7 +43655,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 95: Cripta de San Vicente Mártir → Amudín (Párrafos: 676) (mapa 86→87)
       {
         id: "audio-Av34km-TR-95-zh",
-        title: "段 95: Cripta de San Vicente Mártir → Amudín",
+        title: "段 95: Cripta de San Vicente Mártir → Almudín",
         file: ""
       },
 
@@ -43720,21 +43720,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av34km-TR-1-pl",
-        title: "Odcinek 1: Torres de Serranos → Plaza de la Crída",
+        title: "Odcinek 1: Torres de Serranos → Plaza de la Crida",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Párrafos: 126) (mapa 2)
       {
         id: "audio-Av34km-P-1-pl",
-        title: "Przystanek 1: Plaza de la Crída",
+        title: "Przystanek 1: Plaza de la Crida",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída → Centro Puente de Serranos (Párrafos: 230) (mapa 2→-)
       {
         id: "audio-Av34km-TR-2-pl",
-        title: "Odcinek 2: Plaza de la Crída → Centro Puente de Serranos",
+        title: "Odcinek 2: Plaza de la Crida → Centro Puente de Serranos",
         file: ""
       },
 
@@ -43846,42 +43846,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 11→-)
       {
         id: "audio-Av34km-TR-10-pl",
-        title: "Odcinek 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Odcinek 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 19, 271) (mapa 12)
       {
         id: "audio-Av34km-P-10-pl",
-        title: "Przystanek 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Przystanek 10: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 21, 273, 275) (mapa 14)
       {
         id: "audio-Av34km-P-11-pl",
-        title: "Przystanek 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Przystanek 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or (Párrafos: 276, 22) (mapa -→15)
       {
         id: "audio-Av34km-TR-11-pl",
-        title: "Odcinek 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        title: "Odcinek 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 12: Puente l'Assut de l'Or (Párrafos: 277, 278) (mapa 15)
       {
         id: "audio-Av34km-P-12-pl",
-        title: "Przystanek 12: Puente l'Assut de l'Or",
+        title: "Przystanek 12: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 279) (mapa 15→16/17)
       {
         id: "audio-Av34km-TR-12-pl",
-        title: "Odcinek 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Odcinek 12: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -43909,14 +43909,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Umbracle → Hemisféric (Párrafos: 287, 290) (mapa 18→19)
       {
         id: "audio-Av34km-TR-14-pl",
-        title: "Odcinek 14: Umbracle → Hemisféric",
+        title: "Odcinek 14: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 15: Hemisféric (Párrafos: 291, 707) (mapa 19)
       {
         id: "audio-Av34km-P-15-pl",
-        title: "Przystanek 15: Hemisféric",
+        title: "Przystanek 15: Hemisfèric",
         file: ""
       },
 
@@ -44112,7 +44112,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 31: Banco de Valencia (Párrafos: 349, 350) (mapa 30)
       {
         id: "audio-Av34km-P-31-pl",
-        title: "Przystanek 31: Banco de Valencia",
+        title: "Przystanek 31: Banco de València",
         file: ""
       },
 
@@ -44168,7 +44168,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 46) (mapa 33→34)
       {
         id: "audio-Av34km-TR-30-pl",
-        title: "Odcinek 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Odcinek 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -44357,28 +44357,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 429, 430, 432, 431) (mapa 39)
       {
         id: "audio-Av34km-P-54-pl",
-        title: "Przystanek 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Przystanek 54: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia (Párrafos: 434, 435, 49) (mapa 39→40)
       {
         id: "audio-Av34km-TR-39-pl",
-        title: "Odcinek 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        title: "Odcinek 39: Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         file: ""
       },
 
       // Parada 55: Catedral de Valencia (Puerta Románica) (Párrafos: 437, 439, 438) (mapa 40)
       {
         id: "audio-Av34km-P-55-pl",
-        title: "Przystanek 55: Catedral de Valencia (Puerta Románica)",
+        title: "Przystanek 55: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 714) (mapa 40→42)
       {
         id: "audio-Av34km-TR-40-pl",
-        title: "Odcinek 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Odcinek 40: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
@@ -44406,7 +44406,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia) (Párrafos: 446, 447, 50, 452, 51-B) (mapa 42/41)
       {
         id: "audio-Av34km-P-59-pl",
-        title: "Przystanek 59: Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        title: "Przystanek 59: Plaza Décimo Junio Bruto (Basílica de València)",
         file: ""
       },
 
@@ -44455,7 +44455,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia) (Párrafos: 49-B, 464) (mapa 42)
       {
         id: "audio-Av34km-P-65-pl",
-        title: "Przystanek 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        title: "Przystanek 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         file: ""
       },
 
@@ -45099,14 +45099,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2/v3)
       {
         id: "audio-Av34km-P-118-pl",
-        title: "Przystanek 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Przystanek 118: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av34km-TR-81-pl",
-        title: "Odcinek 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Odcinek 81: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -45204,7 +45204,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 88: Jardin de la Glorieta → Palacio de Justicia (Párrafos: 658, 95) (mapa 79→80)
       {
         id: "audio-Av34km-TR-88-pl",
-        title: "Odcinek 88: Jardin de la Glorieta → Palacio de Justicia",
+        title: "Odcinek 88: Jardín de la Glorieta → Palacio de Justicia",
         file: ""
       },
 
@@ -45246,28 +45246,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 97) (mapa 28→29)
       {
         id: "audio-Av34km-TR-91-pl",
-        title: "Odcinek 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Odcinek 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 667, 668) (mapa 82)
       {
         id: "audio-Av34km-P-129-pl",
-        title: "Przystanek 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Przystanek 129: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 82)
       {
         id: "audio-Av34km-P-130-pl",
-        title: "Przystanek 130: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Przystanek 130: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670) (mapa 82→83)
       {
         id: "audio-Av34km-TR-92-pl",
-        title: "Odcinek 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Odcinek 92: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -45316,7 +45316,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 95: Cripta de San Vicente Mártir → Amudín (Párrafos: 676) (mapa 86→87)
       {
         id: "audio-Av34km-TR-95-pl",
-        title: "Odcinek 95: Cripta de San Vicente Mártir → Amudín",
+        title: "Odcinek 95: Cripta de San Vicente Mártir → Almudín",
         file: ""
       },
 
@@ -45381,21 +45381,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av34km-TR-1-pt",
-        title: "Percurso 1: Torres de Serranos → Plaza de la Crída",
+        title: "Percurso 1: Torres de Serranos → Plaza de la Crida",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Párrafos: 126) (mapa 2)
       {
         id: "audio-Av34km-P-1-pt",
-        title: "Parada 1: Plaza de la Crída",
+        title: "Parada 1: Plaza de la Crida",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída → Centro Puente de Serranos (Párrafos: 230) (mapa 2→-)
       {
         id: "audio-Av34km-TR-2-pt",
-        title: "Percurso 2: Plaza de la Crída → Centro Puente de Serranos",
+        title: "Percurso 2: Plaza de la Crida → Centro Puente de Serranos",
         file: ""
       },
 
@@ -45507,42 +45507,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 11→-)
       {
         id: "audio-Av34km-TR-10-pt",
-        title: "Percurso 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Percurso 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 19, 271) (mapa 12)
       {
         id: "audio-Av34km-P-10-pt",
-        title: "Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 21, 273, 275) (mapa 14)
       {
         id: "audio-Av34km-P-11-pt",
-        title: "Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or (Párrafos: 276, 22) (mapa -→15)
       {
         id: "audio-Av34km-TR-11-pt",
-        title: "Percurso 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        title: "Percurso 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 12: Puente l'Assut de l'Or (Párrafos: 277, 278) (mapa 15)
       {
         id: "audio-Av34km-P-12-pt",
-        title: "Parada 12: Puente l'Assut de l'Or",
+        title: "Parada 12: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 279) (mapa 15→16/17)
       {
         id: "audio-Av34km-TR-12-pt",
-        title: "Percurso 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Percurso 12: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -45570,14 +45570,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Umbracle → Hemisféric (Párrafos: 287, 290) (mapa 18→19)
       {
         id: "audio-Av34km-TR-14-pt",
-        title: "Percurso 14: Umbracle → Hemisféric",
+        title: "Percurso 14: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 15: Hemisféric (Párrafos: 291, 707) (mapa 19)
       {
         id: "audio-Av34km-P-15-pt",
-        title: "Parada 15: Hemisféric",
+        title: "Parada 15: Hemisfèric",
         file: ""
       },
 
@@ -45773,7 +45773,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 31: Banco de Valencia (Párrafos: 349, 350) (mapa 30)
       {
         id: "audio-Av34km-P-31-pt",
-        title: "Parada 31: Banco de Valencia",
+        title: "Parada 31: Banco de València",
         file: ""
       },
 
@@ -45829,7 +45829,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 46) (mapa 33→34)
       {
         id: "audio-Av34km-TR-30-pt",
-        title: "Percurso 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Percurso 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -46018,28 +46018,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 429, 430, 432, 431) (mapa 39)
       {
         id: "audio-Av34km-P-54-pt",
-        title: "Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Parada 54: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia (Párrafos: 434, 435, 49) (mapa 39→40)
       {
         id: "audio-Av34km-TR-39-pt",
-        title: "Percurso 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        title: "Percurso 39: Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         file: ""
       },
 
       // Parada 55: Catedral de Valencia (Puerta Románica) (Párrafos: 437, 439, 438) (mapa 40)
       {
         id: "audio-Av34km-P-55-pt",
-        title: "Parada 55: Catedral de Valencia (Puerta Románica)",
+        title: "Parada 55: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 714) (mapa 40→42)
       {
         id: "audio-Av34km-TR-40-pt",
-        title: "Percurso 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Percurso 40: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
@@ -46067,7 +46067,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia) (Párrafos: 446, 447, 50, 452, 51-B) (mapa 42/41)
       {
         id: "audio-Av34km-P-59-pt",
-        title: "Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        title: "Parada 59: Plaza Décimo Junio Bruto (Basílica de València)",
         file: ""
       },
 
@@ -46116,7 +46116,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia) (Párrafos: 49-B, 464) (mapa 42)
       {
         id: "audio-Av34km-P-65-pt",
-        title: "Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        title: "Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         file: ""
       },
 
@@ -46760,14 +46760,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2/v3)
       {
         id: "audio-Av34km-P-118-pt",
-        title: "Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Parada 118: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av34km-TR-81-pt",
-        title: "Percurso 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Percurso 81: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -46865,7 +46865,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 88: Jardin de la Glorieta → Palacio de Justicia (Párrafos: 658, 95) (mapa 79→80)
       {
         id: "audio-Av34km-TR-88-pt",
-        title: "Percurso 88: Jardin de la Glorieta → Palacio de Justicia",
+        title: "Percurso 88: Jardín de la Glorieta → Palacio de Justicia",
         file: ""
       },
 
@@ -46907,28 +46907,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 97) (mapa 28→29)
       {
         id: "audio-Av34km-TR-91-pt",
-        title: "Percurso 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Percurso 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 667, 668) (mapa 82)
       {
         id: "audio-Av34km-P-129-pt",
-        title: "Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Parada 129: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 82)
       {
         id: "audio-Av34km-P-130-pt",
-        title: "Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Parada 130: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670) (mapa 82→83)
       {
         id: "audio-Av34km-TR-92-pt",
-        title: "Percurso 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Percurso 92: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -46977,7 +46977,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 95: Cripta de San Vicente Mártir → Amudín (Párrafos: 676) (mapa 86→87)
       {
         id: "audio-Av34km-TR-95-pt",
-        title: "Percurso 95: Cripta de San Vicente Mártir → Amudín",
+        title: "Percurso 95: Cripta de San Vicente Mártir → Almudín",
         file: ""
       },
 
@@ -47042,21 +47042,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av34km-TR-1-ru",
-        title: "Участок 1: Torres de Serranos → Plaza de la Crída",
+        title: "Участок 1: Torres de Serranos → Plaza de la Crida",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Párrafos: 126) (mapa 2)
       {
         id: "audio-Av34km-P-1-ru",
-        title: "Остановка 1: Plaza de la Crída",
+        title: "Остановка 1: Plaza de la Crida",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída → Centro Puente de Serranos (Párrafos: 230) (mapa 2→-)
       {
         id: "audio-Av34km-TR-2-ru",
-        title: "Участок 2: Plaza de la Crída → Centro Puente de Serranos",
+        title: "Участок 2: Plaza de la Crida → Centro Puente de Serranos",
         file: ""
       },
 
@@ -47168,42 +47168,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 11→-)
       {
         id: "audio-Av34km-TR-10-ru",
-        title: "Участок 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Участок 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 19, 271) (mapa 12)
       {
         id: "audio-Av34km-P-10-ru",
-        title: "Остановка 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Остановка 10: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 21, 273, 275) (mapa 14)
       {
         id: "audio-Av34km-P-11-ru",
-        title: "Остановка 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Остановка 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or (Párrafos: 276, 22) (mapa -→15)
       {
         id: "audio-Av34km-TR-11-ru",
-        title: "Участок 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        title: "Участок 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 12: Puente l'Assut de l'Or (Párrafos: 277, 278) (mapa 15)
       {
         id: "audio-Av34km-P-12-ru",
-        title: "Остановка 12: Puente l'Assut de l'Or",
+        title: "Остановка 12: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 279) (mapa 15→16/17)
       {
         id: "audio-Av34km-TR-12-ru",
-        title: "Участок 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Участок 12: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -47231,14 +47231,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Umbracle → Hemisféric (Párrafos: 287, 290) (mapa 18→19)
       {
         id: "audio-Av34km-TR-14-ru",
-        title: "Участок 14: Umbracle → Hemisféric",
+        title: "Участок 14: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 15: Hemisféric (Párrafos: 291, 707) (mapa 19)
       {
         id: "audio-Av34km-P-15-ru",
-        title: "Остановка 15: Hemisféric",
+        title: "Остановка 15: Hemisfèric",
         file: ""
       },
 
@@ -47434,7 +47434,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 31: Banco de Valencia (Párrafos: 349, 350) (mapa 30)
       {
         id: "audio-Av34km-P-31-ru",
-        title: "Остановка 31: Banco de Valencia",
+        title: "Остановка 31: Banco de València",
         file: ""
       },
 
@@ -47490,7 +47490,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 46) (mapa 33→34)
       {
         id: "audio-Av34km-TR-30-ru",
-        title: "Участок 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Участок 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -47679,28 +47679,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 429, 430, 432, 431) (mapa 39)
       {
         id: "audio-Av34km-P-54-ru",
-        title: "Остановка 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Остановка 54: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia (Párrafos: 434, 435, 49) (mapa 39→40)
       {
         id: "audio-Av34km-TR-39-ru",
-        title: "Участок 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        title: "Участок 39: Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         file: ""
       },
 
       // Parada 55: Catedral de Valencia (Puerta Románica) (Párrafos: 437, 439, 438) (mapa 40)
       {
         id: "audio-Av34km-P-55-ru",
-        title: "Остановка 55: Catedral de Valencia (Puerta Románica)",
+        title: "Остановка 55: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 714) (mapa 40→42)
       {
         id: "audio-Av34km-TR-40-ru",
-        title: "Участок 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Участок 40: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
@@ -47728,7 +47728,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia) (Párrafos: 446, 447, 50, 452, 51-B) (mapa 42/41)
       {
         id: "audio-Av34km-P-59-ru",
-        title: "Остановка 59: Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        title: "Остановка 59: Plaza Décimo Junio Bruto (Basílica de València)",
         file: ""
       },
 
@@ -47777,7 +47777,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia) (Párrafos: 49-B, 464) (mapa 42)
       {
         id: "audio-Av34km-P-65-ru",
-        title: "Остановка 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        title: "Остановка 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         file: ""
       },
 
@@ -48421,14 +48421,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2/v3)
       {
         id: "audio-Av34km-P-118-ru",
-        title: "Остановка 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Остановка 118: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av34km-TR-81-ru",
-        title: "Участок 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Участок 81: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -48526,7 +48526,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 88: Jardin de la Glorieta → Palacio de Justicia (Párrafos: 658, 95) (mapa 79→80)
       {
         id: "audio-Av34km-TR-88-ru",
-        title: "Участок 88: Jardin de la Glorieta → Palacio de Justicia",
+        title: "Участок 88: Jardín de la Glorieta → Palacio de Justicia",
         file: ""
       },
 
@@ -48568,28 +48568,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 97) (mapa 28→29)
       {
         id: "audio-Av34km-TR-91-ru",
-        title: "Участок 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Участок 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 667, 668) (mapa 82)
       {
         id: "audio-Av34km-P-129-ru",
-        title: "Остановка 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Остановка 129: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 82)
       {
         id: "audio-Av34km-P-130-ru",
-        title: "Остановка 130: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Остановка 130: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670) (mapa 82→83)
       {
         id: "audio-Av34km-TR-92-ru",
-        title: "Участок 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Участок 92: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -48638,7 +48638,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 95: Cripta de San Vicente Mártir → Amudín (Párrafos: 676) (mapa 86→87)
       {
         id: "audio-Av34km-TR-95-ru",
-        title: "Участок 95: Cripta de San Vicente Mártir → Amudín",
+        title: "Участок 95: Cripta de San Vicente Mártir → Almudín",
         file: ""
       },
 
@@ -48703,21 +48703,21 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 1: Torres de Serranos → Plaza de la Crída (Párrafos: 229, 5) (mapa 1→2)
       {
         id: "audio-Av34km-TR-1-uk",
-        title: "Ділянка 1: Torres de Serranos → Plaza de la Crída",
+        title: "Ділянка 1: Torres de Serranos → Plaza de la Crida",
         file: ""
       },
 
       // Parada 1: Plaza de la Crída (Párrafos: 126) (mapa 2)
       {
         id: "audio-Av34km-P-1-uk",
-        title: "Зупинка 1: Plaza de la Crída",
+        title: "Зупинка 1: Plaza de la Crida",
         file: ""
       },
 
       // Tramo 2: Plaza de la Crída → Centro Puente de Serranos (Párrafos: 230) (mapa 2→-)
       {
         id: "audio-Av34km-TR-2-uk",
-        title: "Ділянка 2: Plaza de la Crída → Centro Puente de Serranos",
+        title: "Ділянка 2: Plaza de la Crida → Centro Puente de Serranos",
         file: ""
       },
 
@@ -48829,42 +48829,42 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe (Párrafos: 268, 269) (mapa 11→-)
       {
         id: "audio-Av34km-TR-10-uk",
-        title: "Ділянка 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe",
+        title: "Ділянка 10: Pistas de Patinaje → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe",
         file: ""
       },
 
       // Parada 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía (Párrafos: 270, 19, 271) (mapa 12)
       {
         id: "audio-Av34km-P-10-uk",
-        title: "Зупинка 10: Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía",
+        title: "Зупинка 10: Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía",
         file: ""
       },
 
       // Parada 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe (Párrafos: 272, 21, 273, 275) (mapa 14)
       {
         id: "audio-Av34km-P-11-uk",
-        title: "Зупинка 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe",
+        title: "Зупинка 11: Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe",
         file: ""
       },
 
       // Tramo 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or (Párrafos: 276, 22) (mapa -→15)
       {
         id: "audio-Av34km-TR-11-uk",
-        title: "Ділянка 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente l'Assut de l'Or",
+        title: "Ділянка 11: Mirador de la Ciudad de las Artes y de las Ciencias → Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Parada 12: Puente l'Assut de l'Or (Párrafos: 277, 278) (mapa 15)
       {
         id: "audio-Av34km-P-12-uk",
-        title: "Зупинка 12: Puente l'Assut de l'Or",
+        title: "Зупинка 12: Puente de l'Assut de l'Or",
         file: ""
       },
 
       // Tramo 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic (Párrafos: 279) (mapa 15→16/17)
       {
         id: "audio-Av34km-TR-12-uk",
-        title: "Ділянка 12: Puente l'Assut de l'Or → Ágora y Oceanogràfic",
+        title: "Ділянка 12: Puente de l'Assut de l'Or → Ágora y Oceanogràfic",
         file: ""
       },
 
@@ -48892,14 +48892,14 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 14: Umbracle → Hemisféric (Párrafos: 287, 290) (mapa 18→19)
       {
         id: "audio-Av34km-TR-14-uk",
-        title: "Ділянка 14: Umbracle → Hemisféric",
+        title: "Ділянка 14: Umbracle → Hemisfèric",
         file: ""
       },
 
       // Parada 15: Hemisféric (Párrafos: 291, 707) (mapa 19)
       {
         id: "audio-Av34km-P-15-uk",
-        title: "Зупинка 15: Hemisféric",
+        title: "Зупинка 15: Hemisfèric",
         file: ""
       },
 
@@ -49095,7 +49095,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 31: Banco de Valencia (Párrafos: 349, 350) (mapa 30)
       {
         id: "audio-Av34km-P-31-uk",
-        title: "Зупинка 31: Banco de Valencia",
+        title: "Зупинка 31: Banco de València",
         file: ""
       },
 
@@ -49151,7 +49151,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda) (Párrafos: 369, 46) (mapa 33→34)
       {
         id: "audio-Av34km-TR-30-uk",
-        title: "Ділянка 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de Valencia (Mercado de la Seda)",
+        title: "Ділянка 30: Iglesia Santos Juanes (San Juan del Mercado) → Lonja de València (Mercado de la Seda)",
         file: ""
       },
 
@@ -49340,28 +49340,28 @@ export const AUDIOS_AVENTURAS = {
       // Parada 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia (Párrafos: 429, 430, 432, 431) (mapa 39)
       {
         id: "audio-Av34km-P-54-uk",
-        title: "Зупинка 54: Puerta de los Hierros (Barroca) de la Catedral de Valencia",
+        title: "Зупинка 54: Puerta de los Hierros (Barroca) de la Catedral de València",
         file: ""
       },
 
       // Tramo 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia (Párrafos: 434, 435, 49) (mapa 39→40)
       {
         id: "audio-Av34km-TR-39-uk",
-        title: "Ділянка 39: Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia",
+        title: "Ділянка 39: Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València",
         file: ""
       },
 
       // Parada 55: Catedral de Valencia (Puerta Románica) (Párrafos: 437, 439, 438) (mapa 40)
       {
         id: "audio-Av34km-P-55-uk",
-        title: "Зупинка 55: Catedral de Valencia (Puerta Románica)",
+        title: "Зупинка 55: Catedral de València (Puerta Románica)",
         file: ""
       },
 
       // Tramo 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína) (Párrafos: 714) (mapa 40→42)
       {
         id: "audio-Av34km-TR-40-uk",
-        title: "Ділянка 40: Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
+        title: "Ділянка 40: Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)",
         file: ""
       },
 
@@ -49389,7 +49389,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 59: Plaza Décimo Junio Bruto (Basílica de Valencia) (Párrafos: 446, 447, 50, 452, 51-B) (mapa 42/41)
       {
         id: "audio-Av34km-P-59-uk",
-        title: "Зупинка 59: Plaza Décimo Junio Bruto (Basílica de Valencia)",
+        title: "Зупинка 59: Plaza Décimo Junio Bruto (Basílica de València)",
         file: ""
       },
 
@@ -49438,7 +49438,7 @@ export const AUDIOS_AVENTURAS = {
       // Parada 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia) (Párrafos: 49-B, 464) (mapa 42)
       {
         id: "audio-Av34km-P-65-uk",
-        title: "Зупинка 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de Valencia)",
+        title: "Зупинка 65: Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)",
         file: ""
       },
 
@@ -50082,14 +50082,14 @@ export const AUDIOS_AVENTURAS = {
       // Parada 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio (Párrafos: viv1, viv2) (mapa v2/v3)
       {
         id: "audio-Av34km-P-118-uk",
-        title: "Зупинка 118: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio",
+        title: "Зупинка 118: Ruinas del Palacio real de València y Montículo del General Javier Elío",
         file: ""
       },
 
       // Tramo 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial (Párrafos: viv3) (mapa v3→v5)
       {
         id: "audio-Av34km-TR-81-uk",
-        title: "Ділянка 81: Ruinas del Palacio real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial",
+        title: "Ділянка 81: Ruinas del Palacio real de València y Montículo del General Javier Elío → Circuito urbano de educación vial",
         file: ""
       },
 
@@ -50187,7 +50187,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 88: Jardin de la Glorieta → Palacio de Justicia (Párrafos: 658, 95) (mapa 79→80)
       {
         id: "audio-Av34km-TR-88-uk",
-        title: "Ділянка 88: Jardin de la Glorieta → Palacio de Justicia",
+        title: "Ділянка 88: Jardín de la Glorieta → Palacio de Justicia",
         file: ""
       },
 
@@ -50229,28 +50229,28 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 665, 97) (mapa 28→29)
       {
         id: "audio-Av34km-TR-91-uk",
-        title: "Ділянка 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Ділянка 91: Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente (Párrafos: 667, 668) (mapa 82)
       {
         id: "audio-Av34km-P-129-uk",
-        title: "Зупинка 129: Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente",
+        title: "Зупинка 129: Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente",
         file: ""
       },
 
       // Parada 130: Iglesia Santo Tomás Apostol y San Felipe Neri (Párrafos: 669) (mapa 82)
       {
         id: "audio-Av34km-P-130-uk",
-        title: "Зупинка 130: Iglesia Santo Tomás Apostol y San Felipe Neri",
+        title: "Зупинка 130: Iglesia Santo Tomás Apóstol y San Felipe Neri",
         file: ""
       },
 
       // Tramo 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital (Párrafos: 670) (mapa 82→83)
       {
         id: "audio-Av34km-TR-92-uk",
-        title: "Ділянка 92: Iglesia Santo Tomás Apostol y San Felipe Neri → Iglesia San Juan del Hospital",
+        title: "Ділянка 92: Iglesia Santo Tomás Apóstol y San Felipe Neri → Iglesia San Juan del Hospital",
         file: ""
       },
 
@@ -50299,7 +50299,7 @@ export const AUDIOS_AVENTURAS = {
       // Tramo 95: Cripta de San Vicente Mártir → Amudín (Párrafos: 676) (mapa 86→87)
       {
         id: "audio-Av34km-TR-95-uk",
-        title: "Ділянка 95: Cripta de San Vicente Mártir → Amudín",
+        title: "Ділянка 95: Cripta de San Vicente Mártir → Almudín",
         file: ""
       },
 

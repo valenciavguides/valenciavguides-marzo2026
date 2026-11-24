@@ -55,7 +55,7 @@ const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, cargarHijosDelPadr
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 
 // Datos reales de js/coordenadas-aventuras.js — Av1-TR-1 (Torres de Serranos → Plaza de la
-// crida). Distancia inicio↔fin ≈120m, muy por encima de cualquier tolerancia GPS real,
+// Crida). Distancia inicio↔fin ≈120m, muy por encima de cualquier tolerancia GPS real,
 // así que discrimina con margen si el fix mide contra el punto correcto.
 const TRAMO = {
   id: 'Av1-TR-1',

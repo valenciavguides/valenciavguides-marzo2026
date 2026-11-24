@@ -7,7 +7,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 1. Torres de Serranos → Plaza de la crida (Puente de Serranos)
+## 1. Torres de Serranos → Plaza de la Crida (Puente de Serranos)
 
 **Usado en 5 sitios:** València centro histórico 1 (Av1-TR-1), Ciudad de las Artes y las Ciencias (Av3-TR-1), Murallas de València (Av5-TR-1), València en Fallas (AvFallas-TR-1), Aventura 34 kilómetros (Av34km-TR-1)
 
@@ -55,7 +55,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 5. Plaza de la Crída → Centro Puente de Serranos
+## 5. Plaza de la Crida → Centro Puente de Serranos
 
 **Usado en 3 sitios:** Ciudad de las Artes y las Ciencias (Av3-TR-2), Murallas de València (Av5-TR-2), València en Fallas (AvFallas-TR-2)
 
@@ -379,7 +379,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 32. Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
+## 32. Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe
 
 **Usado en 2 sitios:** Ciudad de las Artes y las Ciencias (Av3-TR-12), Aventura 34 kilómetros (Av34km-TR-10)
 
@@ -391,7 +391,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 33. Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or
+## 33. Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or
 
 **Usado en 2 sitios:** Ciudad de las Artes y las Ciencias (Av3-TR-13), Aventura 34 kilómetros (Av34km-TR-11)
 
@@ -403,7 +403,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 34. Puente l'Assut de l'Or → Ágora y Oceanogràfic
+## 34. Puente de l'Assut de l'Or → Ágora y Oceanogràfic
 
 **Usado en 2 sitios:** Ciudad de las Artes y las Ciencias (Av3-TR-14), Aventura 34 kilómetros (Av34km-TR-12)
 
@@ -427,7 +427,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 36. Umbracle → Hemisféric
+## 36. Umbracle → Hemisfèric
 
 **Usado en 2 sitios:** Ciudad de las Artes y las Ciencias (Av3-TR-16), Aventura 34 kilómetros (Av34km-TR-14)
 
@@ -475,7 +475,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 40. Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
+## 40. Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente
 
 **Usado en 2 sitios:** Ciudad de las Artes y las Ciencias (Av3-TR-22), Aventura 34 kilómetros (Av34km-TR-91)
 
@@ -511,7 +511,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 43. Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
+## 43. Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
 
 **Usado en 2 sitios:** Ciudad de las Artes y las Ciencias (Av3-TR-26), Aventura 34 kilómetros (Av34km-TR-40)
 
@@ -727,7 +727,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 61. Ruinas del Palacio Real de Valencia y Montículo del General Javier Elio → Circuito urbano de educación vial
+## 61. Ruinas del Palacio Real de València y Montículo del General Javier Elío → Circuito urbano de educación vial
 
 **Usado en 2 sitios:** Parque de Cabecera y Viveros (Av4-TR-22), Aventura 34 kilómetros (Av34km-TR-81)
 
@@ -931,7 +931,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 78. Plaza de la Crída → Calle Muro de Santa Ana
+## 78. Plaza de la Crida → Calle Muro de Santa Ana
 
 **Usado en 1 sitio:** València centro histórico 1 (Av1-TR-2)
 
@@ -1087,7 +1087,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 91. Plaza de la Virgen → Puerta Gótica de la Catedral de Valencia
+## 91. Plaza de la Virgen → Puerta Gótica de la Catedral de València
 
 **Usado en 1 sitio:** València centro histórico 2 (Av2-TR-11)
 
@@ -1099,7 +1099,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 92. Puerta Gótica de la Catedral de Valencia → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de Valencia
+## 92. Puerta Gótica de la Catedral de València → Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València
 
 **Usado en 1 sitio:** València centro histórico 2 (Av2-TR-12)
 
@@ -1111,7 +1111,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 93. Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina
+## 93. Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina
 
 **Usado en 1 sitio:** València centro histórico 2 (Av2-TR-13)
 
@@ -1147,7 +1147,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 96. Plaza Redonda → Plaza Milagro del Mocaoret
+## 96. Plaza Redonda → Plaza Milagro del Mocadoret
 
 **Usado en 1 sitio:** València centro histórico 2 (Av2-TR-16)
 
@@ -1159,7 +1159,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 97. Plaza Milagro del Mocaoret → Tapinería
+## 97. Plaza Milagro del Mocadoret → Tapinería
 
 **Usado en 1 sitio:** València centro histórico 2 (Av2-TR-17)
 
@@ -1219,7 +1219,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 102. Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
+## 102. Palacio Arzobispal → Catedral de València (Puerta Románica)
 
 **Usado en 1 sitio:** Ciudad de las Artes y las Ciencias (Av3-TR-25)
 
@@ -1411,7 +1411,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 118. Plaza de la Crída → Calle Muro de Santa Ana
+## 118. Plaza de la Crida → Calle Muro de Santa Ana
 
 **Usado en 1 sitio:** València en Fallas (AvFallas-TR-3)
 
@@ -1447,7 +1447,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 121. Puerta de los Hierros (Barroca) de la Catedral de Valencia → Torre Barroca de la Iglesia de Santa Catalina
+## 121. Puerta de los Hierros (Barroca) de la Catedral de València → Torre Barroca de la Iglesia de Santa Catalina
 
 **Usado en 1 sitio:** València en Fallas (AvFallas-TR-7)
 
@@ -1495,7 +1495,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 125. Plaza de la Crída → Centro Puente de Serranos
+## 125. Plaza de la Crida → Centro Puente de Serranos
 
 **Usado en 1 sitio:** Aventura 34 kilómetros (Av34km-TR-2)
 
@@ -1603,7 +1603,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 134. Puerta de los Hierros (Barroca) de la Catedral de Valencia → Puerta Románica de la Catedral de Valencia
+## 134. Puerta de los Hierros (Barroca) de la Catedral de València → Puerta Románica de la Catedral de València
 
 **Usado en 1 sitio:** Aventura 34 kilómetros (Av34km-TR-39)
 
@@ -1771,7 +1771,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 148. Jardin de la Glorieta → Palacio de Justicia
+## 148. Jardín de la Glorieta → Palacio de Justicia
 
 **Usado en 1 sitio:** Aventura 34 kilómetros (Av34km-TR-88)
 
@@ -1807,7 +1807,7 @@ Cada bloque es un recorrido real (inicio → waypoints → fin) que el usuario r
 
 ---
 
-## 151. Cripta de San Vicente Mártir → Amudín
+## 151. Cripta de San Vicente Mártir → Almudín
 
 **Usado en 1 sitio:** Aventura 34 kilómetros (Av34km-TR-95)
 

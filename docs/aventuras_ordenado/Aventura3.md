@@ -18,7 +18,7 @@
 
 ---
 
-## Tramo 1 — Torres de Serranos → Plaza de la Crída
+## Tramo 1 — Torres de Serranos → Plaza de la Crida
 
 **Imágenes:** imagenes/imagenes-aventuras/00_torres_de_serranos_back.jpg, imagenes/imagenes-aventuras/torres_de_serranos_front.jpg
 
@@ -29,7 +29,7 @@
 
 ---
 
-## Parada 1 — Plaza de la Crída
+## Parada 1 — Plaza de la Crida
 
 **Imágenes:** imagenes/imagenes-aventuras/torres_de_serranos_front.jpg
 
@@ -40,7 +40,7 @@
 
 ---
 
-## Tramo 2 — Plaza de la Crída → Centro Puente de Serranos
+## Tramo 2 — Plaza de la Crida → Centro Puente de Serranos
 
 **Imágenes:** imagenes/imagenes-aventuras/torres_de_serranos_front.jpg, imagenes/imagenes-aventuras/puente_serranos_2.jpg, imagenes/imagenes-aventuras/puente_serranos.jpg, imagenes/imagenes-aventuras/puente_serranos_3.jpg
 
@@ -305,7 +305,7 @@
 
 ---
 
-## Tramo 12 — Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe
+## Tramo 12 — Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias → Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe
 
 **Imágenes:** imagenes/imagenes-aventuras/cac_patinaje.jpg, imagenes/imagenes-aventuras/cac_mapa.jpg, imagenes/imagenes-aventuras/pano_cac.jpg
 
@@ -316,7 +316,7 @@
 
 ---
 
-## Parada 14 — Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía
+## Parada 14 — Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía
 
 **Imágenes:** imagenes/imagenes-aventuras/pano_cac.jpg, imagenes/imagenes-aventuras/reina_sofia_side.jpg
 
@@ -328,7 +328,7 @@
 
 ---
 
-## Parada 15 — Mirador de la Ciudad de las Artes y de las Ciencias: Museo Principe Felipe
+## Parada 15 — Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe
 
 **Imágenes:** imagenes/imagenes-aventuras/pano_cac.jpg, imagenes/imagenes-aventuras/museo_principe_felipe.jpg, imagenes/imagenes-aventuras/cac_6.jpg
 
@@ -341,7 +341,7 @@
 
 ---
 
-## Tramo 13 — Mirador de la Ciudad de las Artes y de las Ciencias: Opera Reina Sofía y Museo Principe Felipe → Puente l'Assut de l'Or
+## Tramo 13 — Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe → Puente de l'Assut de l'Or
 
 **Imágenes:** imagenes/imagenes-aventuras/pano_cac.jpg, imagenes/imagenes-aventuras/puente_assut_2.jpg
 
@@ -352,7 +352,7 @@
 
 ---
 
-## Parada 16 — Puente l'Assut de l'Or
+## Parada 16 — Puente de l'Assut de l'Or
 
 **Imágenes:** imagenes/imagenes-aventuras/puente_assut_2.jpg
 
@@ -363,7 +363,7 @@
 
 ---
 
-## Tramo 14 — Puente l'Assut de l'Or → Ágora y Oceanogràfic
+## Tramo 14 — Puente de l'Assut de l'Or → Ágora y Oceanogràfic
 
 **Imágenes:** imagenes/imagenes-aventuras/puente_assut_2.jpg, imagenes/imagenes-aventuras/agora.jpg, imagenes/imagenes-aventuras/oceanografic.jpg, imagenes/imagenes-aventuras/agora_oceanografic.jpg
 
@@ -410,7 +410,7 @@
 
 ---
 
-## Tramo 16 — Umbracle → Hemisféric
+## Tramo 16 — Umbracle → Hemisfèric
 
 **Imágenes:** imagenes/imagenes-aventuras/umbracle.jpg, imagenes/imagenes-aventuras/reina_sofia_front.jpg, imagenes/imagenes-aventuras/hemisferic.jpg
 
@@ -421,7 +421,7 @@
 
 ---
 
-## Parada 19 — Hemisféric
+## Parada 19 — Hemisfèric
 
 **Imágenes:** imagenes/imagenes-aventuras/hemisferic.jpg
 
@@ -548,7 +548,7 @@
 
 ---
 
-## Tramo 22 — Fundación Bancaja 2 → Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
+## Tramo 22 — Fundación Bancaja 2 → Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente
 
 **Imágenes:** imagenes/imagenes-aventuras/edificio_bancaja_2.jpg, imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg
 
@@ -559,7 +559,7 @@
 
 ---
 
-## Parada 25 — Iglesia Santo Tomás Apostol y San Felipe Neri, Fuente
+## Parada 25 — Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente
 
 **Imágenes:** imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg
 
@@ -570,7 +570,7 @@
 
 ---
 
-## Parada 26 — Iglesia Santo Tomás Apostol y San Felipe Neri
+## Parada 26 — Iglesia Santo Tomás Apóstol y San Felipe Neri
 
 **Imágenes:** imagenes/imagenes-aventuras/iglesia_san_felipe_neri.jpg
 
@@ -623,7 +623,7 @@
 
 ---
 
-## Tramo 25 — Palacio Arzobispal → Catedral de Valencia (Puerta Románica)
+## Tramo 25 — Palacio Arzobispal → Catedral de València (Puerta Románica)
 
 **Imágenes:** imagenes/imagenes-aventuras/palacio_arzobispal.jpg, imagenes/imagenes-aventuras/puerta_romanica_catedral.jpg
 
@@ -635,7 +635,7 @@
 
 ---
 
-## Parada 29 — Catedral de Valencia (Puerta Románica)
+## Parada 29 — Catedral de València (Puerta Románica)
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_romanica_catedral.jpg
 
@@ -647,7 +647,7 @@
 
 ---
 
-## Tramo 26 — Catedral de Valencia (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
+## Tramo 26 — Catedral de València (Puerta Románica) → Plaza Décimo Junio Bruto (Plaza de la Almoína)
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_romanica_catedral.jpg, imagenes/imagenes-aventuras/plaza_de_la_almoina.jpg
 
@@ -657,7 +657,7 @@
 
 ---
 
-## Parada 30 — Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia
+## Parada 30 — Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València
 
 **Imágenes:** imagenes/imagenes-aventuras/plaza_de_la_almoina.jpg, imagenes/imagenes-aventuras/catedral_almoina.jpg, imagenes/imagenes-aventuras/panel_ceramico_muro_norte_catedral.jpg
 
@@ -668,7 +668,7 @@
 
 ---
 
-## Parada 31 — Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia
+## Parada 31 — Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València
 
 **Imágenes:** imagenes/imagenes-aventuras/capilla_exterior_catedral.jpg
 
@@ -679,7 +679,7 @@
 
 ---
 
-## Parada 32 — Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de Valencia
+## Parada 32 — Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València
 
 **Imágenes:** imagenes/imagenes-aventuras/capilla_exterior_catedral.jpg
 
@@ -689,7 +689,7 @@
 
 ---
 
-## Parada 33 — Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de Valencia
+## Parada 33 — Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València
 
 **Imágenes:** imagenes/imagenes-aventuras/capilla_pared_catedral.jpg, imagenes/imagenes-aventuras/puerta_negra_relieve_basilica.jpg, imagenes/imagenes-aventuras/basilica_almoina.jpg
 
@@ -772,7 +772,7 @@
 
 ---
 
-## Parada 38 — Plaza de la Virgen (Puerta Gótica de la Catedral de Valencia)
+## Parada 38 — Plaza de la Virgen (Puerta Gótica de la Catedral de València)
 
 **Imágenes:** imagenes/imagenes-aventuras/puerta_gotica_catedral_2.jpg, imagenes/imagenes-aventuras/plaza_de_la_virgen.jpg
 
