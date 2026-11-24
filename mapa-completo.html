@@ -142,6 +142,7 @@
     import { TIPOS_MENSAJE } from './js/constants.js';
     import logger from './js/logger.js';
     import { capaQueSeCierraConAtras } from './js/capa-con-atras.js';
+    import { puntosDelCamino } from './js/utils.js';
 
     // Publica el logger en el globalThis de ESTA ventana. Cada iframe tiene el suyo, y el
     // `globalThis.logger = ...` de codigo-padre.html solo alcanza al del padre: sin esta
@@ -220,9 +221,8 @@
         if (entry.tipo === 'parada' || entry.tipo === 'inicio') {
           rutaPuntos.push([entry.coordenadas.lat, entry.coordenadas.lng]);
         } else if (entry.tipo === 'tramo') {
-          rutaPuntos.push([entry.inicio.lat, entry.inicio.lng]);
-          entry.waypoints.forEach(wp => rutaPuntos.push([wp.lat, wp.lng]));
-          rutaPuntos.push([entry.fin.lat, entry.fin.lng]);
+          // El camino de un tramo, con la misma definición que el mapa principal (puntosDelCamino, js/utils.js).
+          for (const p of puntosDelCamino(entry)) rutaPuntos.push([p.lat, p.lng]);
         }
       });
 

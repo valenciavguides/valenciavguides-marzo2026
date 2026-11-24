@@ -186,7 +186,7 @@ for (const gesto of ['ratón', 'dedo']) {
         const casos = [
           ['galería', '#imagen-overlay', (u) => globalThis.mostrarImagenOverlay(u.IMAGEN, 'galería')],
           ['sin imágenes', '#imagen-overlay', () => globalThis.mostrarImagenOverlay('', '', 'sin imagen')],
-          ['vídeo sin dirección', '#video-overlay', () => globalThis.mostrarVideoOverlay('', '', 'sin vídeo')],
+          ['vídeo sin dirección', '#video-overlay', () => globalThis.mostrarVideoOverlay('', 'sin vídeo')],
           ['vídeo', '#video-overlay', (u) => globalThis.mostrarVideoOverlay(u.VIDEO)],
           ['mapa completo', '#iframe-overlay', () => globalThis.mostrarIframeOverlay('mapa-completo.html')],
           ['lo que no llega', '#internet-overlay', () => globalThis.mensajeria.apuntarFalta('EQ-1', { reintentar: () => {} })],
@@ -210,7 +210,7 @@ for (const gesto of ['ratón', 'dedo']) {
           ['cartel-inicio-tramo', () => globalThis.mostrarCartelInicioTramo('parada', 'Torres de Serranos', 'Hacia la Plaza de la Virgen')],
           ['cartel-llegada-parada', () => globalThis.mostrarCartelLlegadaParada('Plaza de la Virgen')],
           ['cartel-bienvenida-tramo', () => globalThis.mostrarCartelBienvenidaTramo()],
-          ['cartel-bienvenida-parada', () => globalThis.mostrarCartelBienvenidaParada('Plaza de la Virgen')],
+          ['cartel-bienvenida-parada', () => globalThis.mostrarCartelBienvenidaParada()],
           ['cartel-recordatorio-rescate', () => globalThis._mostrarCartelRecordatorioRescate()],
         ];
         for (const [id, abrir] of casos) {

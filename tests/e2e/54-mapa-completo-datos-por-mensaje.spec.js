@@ -28,10 +28,13 @@
  *         Jardines del Real (v…) no se pinta (docs/estudio-caminos.md, K-190).
  *   MC-9  Si el padre no puede calcular los números completados, MAPA_COMPLETO.VISIBLE sale sin lista —una vacía diría
  *         «ninguno completado» y el mapa quitaría los verdes— y el error queda en el log.
+ *   MC-10 El mapa completo dibuja el camino de cada tramo con puntosDelCamino (js/utils.js), la misma definición del camino
+ *         que el mapa principal: el inicio, sus waypoints y el fin.
  */
 
 const { test, expect } = require('@playwright/test');
 const path = require('path');
+const fs = require('fs');
 const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./helpers/boot');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
@@ -307,5 +310,12 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
     const sinLista = await page.evaluate(() => globalThis.__visibles[0] !== undefined && globalThis.__visibles[0].numerosCompletados === undefined);
     expect(sinLista, 'VISIBLE sale, pero sin lista de números completados').toBe(true);
     await expect.poll(() => errores.some((t) => t.includes('[PADRE][MAPA_COMPLETO] Sin los números completados')), { timeout: 5_000 }).toBe(true);
+  });
+
+  test('MC-10. El camino de cada tramo, con puntosDelCamino: la definición del mapa principal', () => {
+    const fuente = fs.readFileSync(path.join(__dirname, '..', '..', 'mapa-completo.html'), 'utf8');
+    expect(fuente, 'importa puntosDelCamino de js/utils.js').toContain("import { puntosDelCamino } from './js/utils.js';");
+    expect((fuente.match(/puntosDelCamino\(entry\)/g) || []).length, 'y la usa con cada tramo').toBe(1);
+    expect(fuente, 'sin recorrer a mano sus waypoints').not.toMatch(/\.waypoints\.forEach/);
   });
 });

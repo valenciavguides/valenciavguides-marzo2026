@@ -67,7 +67,7 @@ test.describe('CT — Cartel al completar un tramo seguido de parada', () => {
       const txt = await (await fetch('./codigo-padre.html')).text();
       const i = txt.indexOf('const elementoCompletado = globalThis.filaPorPunto(idLimpio);');
       if (i < 0) return { error: 'no se encontro el reparto de carteles' };
-      const bloque = txt.slice(i, i + 1800);
+      const bloque = txt.slice(i, i + 3000); // el reparto entero, con los nombres del compositor
       return {
         // La rama que sobraba: "si es tramo y hay siguiente, cartel de llegada".
         tieneRamaVieja: /esTramo\s*&&\s*elementoSiguiente\?\.nombre[\s\S]{0,120}mostrarCartelLlegadaParada/.test(bloque),

@@ -43,7 +43,7 @@ test.describe('AV — una dirección de vídeo que no se lee', () => {
     const errores = [];
     page.on('console', (m) => { if (m.type() === 'error' && m.text().includes(DIRECCION_ROTA)) errores.push(m.text()); });
     await prepararPadre(page, context);
-    await page.evaluate((u) => globalThis.mostrarVideoOverlay(u, 'spec 197'), DIRECCION_ROTA);
+    await page.evaluate((u) => globalThis.mostrarVideoOverlay(u), DIRECCION_ROTA);
     await expect.poll(() => page.evaluate(() => {
       const ventana = document.getElementById('video-overlay');
       return {

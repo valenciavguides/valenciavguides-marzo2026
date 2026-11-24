@@ -193,7 +193,7 @@ test.describe('CI — Carteles informativos no bloqueantes', () => {
   test('CI-5. Cartel de bienvenida de vuelta (parada): sin mención a la línea azul', async ({ page }) => {
     await page.waitForFunction(() => typeof globalThis.mostrarCartelBienvenidaParada === 'function', null, { timeout: 15000 });
     await ponerBotones(page, { avanzar: false, audio: 'play' });
-    await page.evaluate(() => { globalThis.mostrarCartelBienvenidaParada('Torres de Serranos'); });
+    await page.evaluate(() => { globalThis.mostrarCartelBienvenidaParada(); });
     const info = await leerCartel(page, 'cartel-bienvenida-parada');
     expect(info.texto).toContain('Ha vuelto a su aventura.');
     expect(info.texto).not.toContain('línea azul');

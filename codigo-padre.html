@@ -2148,7 +2148,7 @@
             _videoQueFalta = null;
         }
 
-        globalThis.mostrarVideoOverlay = function(urlVideo, _titulo = '', mensajeError = null) {
+        globalThis.mostrarVideoOverlay = function(urlVideo, mensajeError = null) {
             // Sin URL: la ventana flotante principal, con su aviso
             if (!urlVideo || !urlVideo.trim() || urlVideo === 'undefined' || urlVideo === 'null') {
                 _mostrarVideoSinUrl(mensajeError);
@@ -2995,12 +2995,17 @@
             const m = /(?:^|-)(?:P|TR)-(\d+)$/.exec(idPunto || '');
             return `${tipo === 'tramo' ? 'T' : 'P'}${m ? Number.parseInt(m[1], 10) : '?'}`;
         }
-        function listaDeParadasParaHijo5(aventura, idioma) {
+        // El nombre de cada botón, en el idioma elegido, lo da el compositor de los nombres en pantalla (_nombreDe, que publica
+        // Script 2: los hijos se cargan tras P15, con Script 2 ya listo); sin él, el de la fila, en español, y se dice.
+        async function listaDeParadasParaHijo5(aventura, idioma) {
             const filas = DATOS_PADRE[aventura]?.[idioma]?.elementosIDpadre || [];
-            return filas.filter((f) => TIPOS_NAVEGABLES.includes(f.tipo)).map((f) => {
+            const nombreDe = typeof globalThis._nombreDe === 'function' ? globalThis._nombreDe : null;
+            if (!nombreDe) (globalThis.logger || console).error('[PADRE][HIJO5] Sin _nombreDe (Script 2): los botones de hijo5 llevan el nombre de los datos');
+            return Promise.all(filas.filter((f) => TIPOS_NAVEGABLES.includes(f.tipo)).map(async (f) => {
                 const idPunto = idPuntoDe(f);
-                return { idPunto, tipo: f.tipo, etiqueta: _etiquetaDelPunto(f.tipo, idPunto), nombre: f.nombre };
-            });
+                const nombre = (nombreDe ? await nombreDe(idPunto) : null) ?? f.nombre;
+                return { idPunto, tipo: f.tipo, etiqueta: _etiquetaDelPunto(f.tipo, idPunto), nombre };
+            }));
         }
         // La galería de imágenes y la ventana del vídeo viven en un script clásico, que no puede importar: las toman de aquí.
         globalThis.escaparHTML = escaparHTML;
@@ -6714,7 +6719,7 @@
         async function _enviarEstadoAHijo5(logPrefix) {
             const av = globalThis.aventuraSeleccionada;
             const idioma = globalThis.idiomaSeleccionado;
-            const paradas = listaDeParadasParaHijo5(av, idioma);
+            const paradas = await listaDeParadasParaHijo5(av, idioma);
             if (paradas.length === 0) {
                 (globalThis.logger || console).error(`${logPrefix} hijo5 se conecta sin lista de paradas (aventura ${av ?? 'sin elegir'}, idioma ${idioma ?? 'sin elegir'})`);
                 return;
@@ -7109,7 +7114,7 @@
             let mensajeError = null;
             if (!id) mensajeError = 'No hay parada/tramo seleccionado';
             else if (!urlVideo) mensajeError = 'No hay video disponible para esta parada/tramo';
-            globalThis.mostrarVideoOverlay(urlVideo, entrada?.nombre || '', mensajeError);
+            globalThis.mostrarVideoOverlay(urlVideo, mensajeError);
             (globalThis.logger || console).info(`${logPrefix} Vídeo de ${id || 'ningún elemento'}: ${urlVideo || 'sin vídeo'}`);
         }
 
@@ -7840,8 +7845,8 @@ await _comprobarReanudacionAventura(logPrefix);
                 const plantillaTermina = tipo1 === 'tramo' ? t.terminaTramo : t.terminaParada;
                 let cuerpo = plantillaTermina.replace('{nombre}', escaparHTML(nombre1));
                 if (tipo2 && nombre2) {
-                    // Dos paradas seguidas en el mismo sitio llevan el mismo nombre en los datos: el cartel no lo repite y
-                    // dice que la siguiente está en el mismo lugar (docs/estudio-caminos.md, K-119).
+                    // Dos paradas seguidas en el mismo sitio llevan el mismo nombre en pantalla (el de la tabla de los nombres):
+                    // el cartel no lo repite y dice que la siguiente está en el mismo lugar (docs/estudio-caminos.md, K-119).
                     const mismoLugar = tipo1 !== 'tramo' && tipo2 !== 'tramo' && String(nombre2).trim() === String(nombre1).trim();
                     const plantillaEmpieza = tipo2 === 'tramo' ? t.empiezaTramo : t.empiezaParada;
                     cuerpo += mismoLugar
@@ -8107,7 +8112,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // PARADA (no tramo) en la que ya estuvo y de la que se alejó antes de completarla —
         // mismo disparador que mostrarCartelBienvenidaTramo (estadoMapa._elementoVisitadoDeCerca),
         // pero sin mención a la línea azul, porque una parada no tiene polyline propia que seguir.
-        async function mostrarCartelBienvenidaParada(nombreParada) {
+        async function mostrarCartelBienvenidaParada() {
             try {
                 const { TRADUCCIONES_BIENVENIDA_PARADA } = await import('./js/traducciones-ui.js');
                 const idioma = globalThis.idiomaSeleccionado;
@@ -8157,7 +8162,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 cartel.querySelector('.btn-cerrar-overlay').onclick = cerrar;
                 setTimeout(cerrar, 10000);
 
-                (globalThis.logger || console).info('[PADRE][CARTEL_BIENVENIDA_PARADA] Mostrado:', { nombreParada });
+                (globalThis.logger || console).info('[PADRE][CARTEL_BIENVENIDA_PARADA] Mostrado');
             } catch (error) {
                 (globalThis.logger || console).error('[PADRE][CARTEL_BIENVENIDA_PARADA] Error mostrando cartel:', error);
             }
@@ -9287,18 +9292,18 @@ await _comprobarReanudacionAventura(logPrefix);
                             // gasta el avance.
                             if (estado.rescateEnCurso?.elementoId === idLimpio) {
                                 (globalThis.logger || console).debug(`${logPrefix} ${idLimpio}, rescatado: sin cartel de transición`);
-                            } else if (elementoSiguiente?.tipo === 'tramo') {
-                                globalThis.mostrarCartelInicioTramo?.(
-                                    esTramo ? 'tramo' : 'parada',
-                                    elementoCompletado?.nombre || null,
-                                    elementoSiguiente.nombre || null
-                                );
-                            } else if (elementoCompletado?.nombre) {
-                                globalThis.mostrarCartelTransicion?.(
-                                    esTramo ? 'tramo' : 'parada', elementoCompletado.nombre,
-                                    elementoSiguiente ? 'parada' : null,
-                                    elementoSiguiente?.nombre || null
-                                );
+                            } else {
+                                // Los dos nombres, en el idioma elegido, del compositor de los nombres en pantalla (_nombreDe); sin él,
+                                // los de las filas, en español (el compositor ya dice por qué).
+                                const [nombreCompletado, nombreSiguiente] = await Promise.all([
+                                    elementoCompletado ? _nombreDe(idLimpio).then((n) => n ?? elementoCompletado.nombre ?? null) : null,
+                                    elementoSiguiente ? _nombreDe(globalThis.idPuntoDe(elementoSiguiente)).then((n) => n ?? elementoSiguiente.nombre ?? null) : null,
+                                ]);
+                                if (elementoSiguiente?.tipo === 'tramo') {
+                                    globalThis.mostrarCartelInicioTramo?.(esTramo ? 'tramo' : 'parada', nombreCompletado, nombreSiguiente);
+                                } else if (nombreCompletado) {
+                                    globalThis.mostrarCartelTransicion?.(esTramo ? 'tramo' : 'parada', nombreCompletado, elementoSiguiente ? 'parada' : null, nombreSiguiente);
+                                }
                             }
                         } catch (cartelErr) {
                             (globalThis.logger || console).warn(`${logPrefix} Error mostrando cartel de transición:`, cartelErr);
@@ -11062,9 +11067,14 @@ await _comprobarReanudacionAventura(logPrefix);
                 // (marcarParadaCompletada).
                 const fila = estado.elementoActual;
                 if (fila?.tipo === 'inicio' && !_llegadaEn(fila)) {
-                    const nombre = globalThis._entradaDeCoordenadas(idPunto)?.nombre;
-                    if (nombre) void globalThis.mostrarCartelLlegadaParada(nombre);
-                    else (globalThis.logger || console).warn(`${logPrefix} El inicio ${idPunto} no tiene nombre en la tabla de coordenadas: sin cartel «Ha llegado»`);
+                    // Su nombre en el idioma elegido, del compositor; sin él, el de la tabla de coordenadas, en español. El cartel
+                    // no se espera: la llegada entra en la ficha en esta misma vuelta, y con ella la regla de una vez por punto.
+                    void _nombreDe(idPunto).then((n) => {
+                        const nombre = n ?? globalThis._entradaDeCoordenadas(idPunto)?.nombre;
+                        if (nombre) return globalThis.mostrarCartelLlegadaParada(nombre);
+                        (globalThis.logger || console).warn(`${logPrefix} El inicio ${idPunto} no tiene nombre: sin cartel «Ha llegado»`);
+                        return null;
+                    });
                 }
 
                 // Audio ya cargado en CAMBIO_PARADA para paradas y tramos (ambos modos, autoplay: false)
@@ -12410,10 +12420,13 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             // El resultado se mira: `enviarMensaje` devuelve false si el destino no está
             // registrado —el overlay cerrado, por ejemplo— y dar por enviadas unas coordenadas
             // que no salieron deja un log que miente justo cuando hace falta que no mienta.
+            // Cada referencia, con su nombre en el idioma elegido, del compositor (sin él, el de los datos, en español): el
+            // mapa enseña el nombre que recibe, sin traducir nada.
+            const conNombres = await Promise.all(coordenadas.map(async (c) => (c.tipo === 'referencia' ? { ...c, nombre: (await _nombreDe(c.id)) ?? c.nombre } : c)));
             const salio = await globalThis.mensajeria.enviarMensaje({
                 tipo: TIPOS_MENSAJE_S2.MAPA_COMPLETO.DATOS,
                 destino: 'mapa-completo',
-                datos: { coordenadas, numerosCompletados: _numerosDeMapaCompletados() },
+                datos: { coordenadas: conNombres, numerosCompletados: _numerosDeMapaCompletados() },
             });
             const prefijo = `${(CONFIG_PADRE && CONFIG_PADRE.LOG_PREFIX) || '[PADRE]'}[MAPA_COMPLETO]`;
             if (!salio) {
@@ -12909,7 +12922,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             estado.tramoSkipsUsados = ahora.usadas + 1;
             globalThis.persistProgressState();
             (globalThis.logger || console).info(`${logPrefix} Rescate concedido y cobrado en ${elementoId} — ${estado.tramoSkipsUsados} usados`);
-            return { nombre: ahora.nombre, usadas: estado.tramoSkipsUsados, total: ahora.total };
+            return { usadas: estado.tramoSkipsUsados, total: ahora.total };
         }
 
         /**
@@ -12922,9 +12935,10 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
          * descontada: es lo que va a tener, no lo que tiene.
          */
         async function _flujoRescateAPeticion(estadoInicial, logPrefix) {
-            const confirmado = await _pedirConfirmacionRescate(
-                estadoInicial.nombre, estadoInicial.restantes - 1, estadoInicial.total, logPrefix,
-            );
+            // El nombre del punto en las dos pantallas, en el idioma elegido: el del compositor; sin él, el de su fila, en
+            // español (el compositor ya dice por qué).
+            const nombre = (await _nombreDe(estadoInicial.elemento)) ?? estadoInicial.nombre;
+            const confirmado = await _pedirConfirmacionRescate(nombre, estadoInicial.restantes - 1, estadoInicial.total, logPrefix);
             if (!confirmado) return;
 
             const concedido = await _concederRescate(estadoInicial.elemento, logPrefix);
@@ -12934,7 +12948,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                 // encadenarle otro encima sería ruido. El motivo queda en el log.
                 return;
             }
-            await _mostrarRescateConcedido(concedido.nombre, concedido.usadas, concedido.total, logPrefix);
+            await _mostrarRescateConcedido(nombre, concedido.usadas, concedido.total, logPrefix);
         }
 
         /**

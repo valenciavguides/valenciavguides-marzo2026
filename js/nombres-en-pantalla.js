@@ -13,8 +13,8 @@
  * o sin el punto en ella, se enseña el español y se dice en la consola: una vez por idioma, o por punto si es la tabla la
  * que no lo tiene. Un punto que no está ni en español no tiene nombre: null, y se dice.
  *
- * Solo lo importa el padre (codigo-padre.html y js/funciones-mapa.js, que vive en su ventana): los hijos reciben el nombre
- * ya compuesto.
+ * Solo lo carga el padre (codigo-padre.html, Script 2: _nombreDe y _rotuloDe): los hijos y el mapa completo reciben el
+ * nombre ya compuesto.
  */
 import { NOMBRES } from './traducciones-nombres.js';
 

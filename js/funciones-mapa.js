@@ -2803,9 +2803,9 @@ async function procesarPosicionGPSParaAventura(posicion) {
                         } else {
                             logger.warn(`${logPrefix} mostrarCartelBienvenidaTramo no disponible — aviso de bienvenida perdido`);
                         }
-                    } else if (siguienteParada.nombre) {
+                    } else {
                         if (typeof globalThis.mostrarCartelBienvenidaParada === 'function') {
-                            globalThis.mostrarCartelBienvenidaParada(siguienteParada.nombre);
+                            globalThis.mostrarCartelBienvenidaParada();
                         } else {
                             logger.warn(`${logPrefix} mostrarCartelBienvenidaParada no disponible — aviso de bienvenida perdido`);
                         }

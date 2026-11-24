@@ -14,8 +14,7 @@
  *         hijo2 ve llegar el aviso de cambio de parada.
  *   H2-2  El botón de imagen: hijo2 solo pide la acción; el padre abre su ventana con la imagen, las imágenes y el texto
  *         del elemento actual, sacados de sus datos (el texto, por el `texto_id` del elemento).
- *   H2-3  El botón de vídeo en un tramo: hijo2 solo pide la acción; el padre abre su ventana con el vídeo y el nombre de
- *         ese tramo.
+ *   H2-3  El botón de vídeo en un tramo: hijo2 solo pide la acción; el padre abre su ventana con el vídeo de ese tramo.
  *   H2-4  «Volver a la ruta»: hijo2 solo manda su posición; ni el elemento ni su id viajan en el mensaje.
  *
  * ROJO ANTES QUE VERDE: con hijo2 guardando las listas y mandando el contenido, caen los cuatro: hijo2 recibe
@@ -163,7 +162,7 @@ test.describe('H2 — hijo2 pide, y el padre resuelve con sus datos', () => {
     expect(elegido, 'un tramo de Aventura1 con fila en el itinerario').not.toBeNull();
     const { entrada } = elegido;
     await page.evaluate(() => {
-      globalThis.mostrarVideoOverlay = (url, nombre, mensajeError) => { globalThis.__videoPedido = { url, nombre, mensajeError }; };
+      globalThis.mostrarVideoOverlay = (url, mensajeError) => { globalThis.__videoPedido = { url, mensajeError }; };
     });
     await activar(page, entrada.id);
     await pulsar(page, 'btn-video');
@@ -173,7 +172,6 @@ test.describe('H2 — hijo2 pide, y el padre resuelve con sus datos', () => {
     const pedido = await page.evaluate(() => globalThis.__videoPedido);
     const video = typeof entrada.video === 'string' && entrada.video.trim() !== '' ? entrada.video : null;
     expect(pedido.url, 'el vídeo del tramo, de los datos del padre (o ninguno)').toBe(video);
-    expect(pedido.nombre, 'su nombre').toBe(entrada.nombre);
     if (!video) expect(pedido.mensajeError, 'sin vídeo, la ventana lo dice').toBeTruthy();
 
     const mensajes = await mensajesDeHijo2(page, 'UI.ACCION_USUARIO', 'reproducir-video');

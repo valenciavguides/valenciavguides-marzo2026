@@ -1284,7 +1284,7 @@ El trazado se comporta exactamente igual que en AVENTURA en cuanto a **cuándo**
 
 ### 4.7e. Ventana de vídeo sin vídeo (`#video-overlay`)
 
-`globalThis.mostrarVideoOverlay(urlVideo, titulo, mensajeError)` (`codigo-padre.html`, en el mismo `<script>` clásico que la galería, §4.7f) abre la ventana del vídeo. Cuando el elemento no tiene un vídeo que enseñar, la misma ventana sale sin reproductor (`_mostrarVideoSinUrl(mensajeError)`): un 🎬 atenuado, el texto del aviso y la ✗ de cierre (`.btn-cerrar-overlay`), como la galería sin imágenes (§4.7f). Sale en tres casos:
+`globalThis.mostrarVideoOverlay(urlVideo, mensajeError)` (`codigo-padre.html`, en el mismo `<script>` clásico que la galería, §4.7f) abre la ventana del vídeo. Cuando el elemento no tiene un vídeo que enseñar, la misma ventana sale sin reproductor (`_mostrarVideoSinUrl(mensajeError)`): un 🎬 atenuado, el texto del aviso y la ✗ de cierre (`.btn-cerrar-overlay`), como la galería sin imágenes (§4.7f). Sale en tres casos:
 
 | Caso | Texto |
 |---|---|
@@ -1330,14 +1330,15 @@ Cinco carteles cubren las transiciones entre elementos. Cada uno corresponde a u
 **Por qué la clave es "qué sigue", no "qué acaba":** la única razón para mostrar el cartel de Inicio de tramo en vez del de Transición es que haya una polyline nueva que seguir — eso depende exclusivamente del tipo del elemento **siguiente**, nunca del que se acaba de completar. Por eso el cartel de Inicio de tramo (#2) dispara igual tanto si lo anterior era una parada como si era otro tramo (`tramo→tramo` existe de verdad en los datos de varias aventuras — confirmado, no es un caso teórico). El **texto**, en cambio, siempre nombra los dos elementos igual que el cartel de Transición (§4.7h) — la única diferencia real entre ambos carteles es el aviso añadido de "siga la línea azul", no si se nombra o no. Y por eso tramo→parada (#3) tiene su propio cartel distinto del genérico de transición (#1): un tramo nunca se completa "estando quieto" — se completa por **audio + llegada GPS**, y la llegada es, por construcción, un evento de posición, no de estar parado esperando. En el código, la selección exacta es:
 
 ```javascript
+// Los dos nombres, del compositor de los nombres en pantalla (§10.1); sin él, los de las filas de DATOS_PADRE
+const [nombreCompletado, nombreSiguiente] = await Promise.all([
+    elementoCompletado ? _nombreDe(idLimpio).then((n) => n ?? elementoCompletado.nombre ?? null) : null,
+    elementoSiguiente ? _nombreDe(globalThis.idPuntoDe(elementoSiguiente)).then((n) => n ?? elementoSiguiente.nombre ?? null) : null,
+]);
 if (elementoSiguiente?.tipo === 'tramo') {
-    globalThis.mostrarCartelInicioTramo(
-        esTramo ? 'tramo' : 'parada',
-        elementoCompletado?.nombre || null,
-        elementoSiguiente.nombre || null
-    );
-} else if (elementoCompletado?.nombre) {
-    globalThis.mostrarCartelTransicion(esTramo ? 'tramo' : 'parada', elementoCompletado.nombre, elementoSiguiente ? 'parada' : null, elementoSiguiente?.nombre || null);
+    globalThis.mostrarCartelInicioTramo?.(esTramo ? 'tramo' : 'parada', nombreCompletado, nombreSiguiente);
+} else if (nombreCompletado) {
+    globalThis.mostrarCartelTransicion?.(esTramo ? 'tramo' : 'parada', nombreCompletado, elementoSiguiente ? 'parada' : null, nombreSiguiente);
 }
 ```
 
@@ -1360,7 +1361,7 @@ Cubierto por `tests/e2e/22-carteles-informativos.spec.js`, prueba CI-6: dispara 
 **Contenido:** dos líneas de texto sobre fondo `#fff8e7` (mismo celeste-crema que el panel de texto en `btn-imagen` de hijo2), borde `clamp(2.5px,0.6vmin,4px)` sólido `#FF8C00` (el naranja estándar de toda la app — badges, selector de mapa, círculo de activación de 15m), esquinas redondeadas `0.75rem`:
 
 - Línea 1 (eyebrow, mayúsculas, `#8b5e1a`): el nombre de la aventura, de `_nombreDeAventura(aventuraSeleccionada)` (Script 1). Es la única función que lo lee de `INDICE_AVENTURAS[…].nombre`, para los cinco carteles, el modal de fin y el diálogo de reanudación (que saca el del idioma de `MAPEO_IDIOMAS` con `_nombreDeIdioma()`); si el índice no lo trae, enseña el id y lo dice con un error en el log.
-- Línea 2 (`#333`): el mensaje combinado, construido a partir de `TRADUCCIONES_CARTEL_TRANSICION` (`js/traducciones-ui.js`, 12 idiomas) — plantilla `terminaParada`/`terminaTramo` según `tipo1`, con `{nombre}` sustituido por `nombre1` (escapado con `escaparHTML()` de `js/utils.js`, previene inyección HTML si un nombre de parada llegara a contener caracteres especiales); si hay elemento siguiente, se concatena ` — ` + plantilla `empiezaParada`/`empiezaTramo` según `tipo2` con `nombre2`. En español: *"Ha terminado la parada Torres de Serranos — va a empezar la parada Portal de la Mar"*. Si las dos son paradas con el mismo nombre (dos paradas seguidas en el mismo sitio), la segunda mitad es la plantilla `empiezaParadaMismoLugar`, que no repite el nombre: *"Ha terminado la parada Plaza de la Virgen — va a empezar la siguiente, en el mismo lugar"*. Todas las plantillas usan registro formal ("usted"/equivalente por idioma — mismo criterio que `TRADUCCIONES_FINALIZACION`, ver más abajo) y frases naturales por idioma, no traducciones literales palabra por palabra (p. ej. polaco usa una construcción impersonal — "następny przystanek: {nombre}" — en vez de un pronombre de género que no se puede inferir).
+- Línea 2 (`#333`): el mensaje combinado, construido a partir de `TRADUCCIONES_CARTEL_TRANSICION` (`js/traducciones-ui.js`, 12 idiomas) — plantilla `terminaParada`/`terminaTramo` según `tipo1`, con `{nombre}` sustituido por `nombre1` —el nombre del elemento terminado en el idioma elegido, que `marcarParadaCompletada()` le pide al compositor de los nombres en pantalla (§10.1, «Nombres en pantalla»; sin él, el de su fila de `DATOS_PADRE`, en español)— (escapado con `escaparHTML()` de `js/utils.js`, previene inyección HTML si un nombre de parada llegara a contener caracteres especiales); si hay elemento siguiente, se concatena ` — ` + plantilla `empiezaParada`/`empiezaTramo` según `tipo2` con `nombre2`. En español: *"Ha terminado la parada Torres de Serranos — va a empezar la parada Portal de la Mar"*. Si las dos son paradas con el mismo nombre en pantalla (dos paradas seguidas en el mismo sitio, como las de la Lonja de la Aventura1, que en sus filas de `DATOS_PADRE` llevan cada una el suyo), la segunda mitad es la plantilla `empiezaParadaMismoLugar`, que no repite el nombre: *"Ha terminado la parada Plaza de la Virgen — va a empezar la siguiente, en el mismo lugar"*. Todas las plantillas usan registro formal ("usted"/equivalente por idioma — mismo criterio que `TRADUCCIONES_FINALIZACION`, ver más abajo) y frases naturales por idioma, no traducciones literales palabra por palabra (p. ej. polaco usa una construcción impersonal — "następny przystanek: {nombre}" — en vez de un pronombre de género que no se puede inferir).
 
 **Cierre:** la ✗ común (§4.3, esquina superior derecha; el cartel reserva a su derecha el ancho de la ✗ más 0,5rem, `padding-right: calc(var(--vv-equis) + 0.5rem)`, para que no pise el texto) y cierre automático a los 10 segundos (`setTimeout`) si el usuario no interactúa. Un flag `cerrado` local evita que ambos disparadores intenten eliminar el nodo dos veces. `document.getElementById('cartel-transicion')?.remove()` al principio de la función asegura que un segundo cartel (dos completados seguidos muy rápido) reemplaza al anterior en vez de apilarse.
 
@@ -1374,7 +1375,7 @@ Cubierto por `tests/e2e/22-carteles-informativos.spec.js`, prueba CI-6: dispara 
 
 **Por qué existe:** cuando lo que sigue es un tramo, hace falta decirle al usuario, además de "pulse avanzar y play", que va a aparecer una línea azul nueva que seguir — la polyline persistente del tramo (§4.6). Sin este aviso específico, el mismo texto genérico de §4.7h no explicaría qué hacer con esa línea.
 
-**Disparo:** `globalThis.mostrarCartelInicioTramo(tipoAnterior, nombreAnterior, nombreTramoNuevo)`, definida en `codigo-padre.html` justo después de `mostrarCartelTransicion`, con la misma estructura visual. Se invoca desde `marcarParadaCompletada()`, exactamente en el mismo instante que §4.7h (cuando el elemento queda listo para avanzar) — no al confirmarse por GPS que el usuario llegó a `.inicio`: esperar esa confirmación retrasaría el aviso de "sigue la línea azul" incluso cuando el usuario ya está físicamente ahí, el caso del 95% de los tramos (ver la nota de coincidencia de coordenadas en §4.7j). Así, el cartel llega en el mismo instante que el resto de la familia de carteles, junto con "pulse avanzar", y es el revelado real de 📌/🎯/línea azul (gobernado por `procesarPosicionGPSParaAventura()`, §4.7d) el que sigue esperando esa confirmación GPS por separado — el cartel no depende de ella para aparecer. `tipoAnterior` es `'tramo'` o `'parada'` según `esTramo`; `nombreAnterior` es el nombre del elemento que se acaba de completar; `nombreTramoNuevo` es siempre el nombre del tramo que empieza (lo siguiente, aquí, es por definición un tramo — ver la bifurcación de §4.7g).
+**Disparo:** `globalThis.mostrarCartelInicioTramo(tipoAnterior, nombreAnterior, nombreTramoNuevo)`, definida en `codigo-padre.html` justo después de `mostrarCartelTransicion`, con la misma estructura visual. Se invoca desde `marcarParadaCompletada()`, exactamente en el mismo instante que §4.7h (cuando el elemento queda listo para avanzar) — no al confirmarse por GPS que el usuario llegó a `.inicio`: esperar esa confirmación retrasaría el aviso de "sigue la línea azul" incluso cuando el usuario ya está físicamente ahí, el caso del 95% de los tramos (ver la nota de coincidencia de coordenadas en §4.7j). Así, el cartel llega en el mismo instante que el resto de la familia de carteles, junto con "pulse avanzar", y es el revelado real de 📌/🎯/línea azul (gobernado por `procesarPosicionGPSParaAventura()`, §4.7d) el que sigue esperando esa confirmación GPS por separado — el cartel no depende de ella para aparecer. `tipoAnterior` es `'tramo'` o `'parada'` según `esTramo`; `nombreAnterior` es el nombre del elemento que se acaba de completar; `nombreTramoNuevo` es siempre el nombre del tramo que empieza (los dos, del compositor, como en §4.7h) (lo siguiente, aquí, es por definición un tramo — ver la bifurcación de §4.7g).
 
 **Contenido — mismo mecanismo que el cartel de Transición (§4.7h):** "Ha terminado [la parada/el tramo] X — va a empezar el tramo Y." (plantilla `terminaParada`/`terminaTramo` según `tipoAnterior`, seguida de `empiezaTramo` — las de `TRADUCCIONES_CARTEL_TRANSICION`, reutilizadas, no duplicadas: mismas 12 traducciones, un solo sitio que mantener) y, detrás, lo que se puede pulsar con la línea azul (`_accionesDelCartel({ lineaAzul: true })`, ver «Lo que pide un cartel» en §4.7h). Dos variantes de ejemplo en español, con «avanzar» y play pulsables:
 
@@ -1393,9 +1394,9 @@ Con «avanzar» y play pulsables, dos iconos: avanzar (`fotoruta-A-B.png`) y aud
 
 **Disparo:** `globalThis.mostrarCartelLlegadaParada(nombreParada)`, en **un solo sitio**:
 
-1. **El punto de inicio de la aventura** — el único sitio donde "ha llegado" es literal, porque no hay ningún elemento anterior que cerrar: el aviso de llegada del padre (`_hdl_NAVEGACION_LLEGADA_DETECTADA`, Script 2), en modo AVENTURA, cuando el elemento actual es de tipo `'inicio'` y su ficha todavía no tiene la llegada (`_llegadaEn()`, §9.2.3). Saca el cartel con el nombre del punto en la tabla de coordenadas (`globalThis._entradaDeCoordenadas(idPunto).nombre`) y después anota la llegada. La llegada la da hijo2 con dos de las cuatro últimas lecturas a 15 m o menos (§25.5): una lectura suelta dentro del radio no lo saca, y el ruido del GPS urbano la produce estando a 30 m. Sale una sola vez por punto, porque lo decide la ficha: no lo vuelven a sacar otra llegada de hijo2 (la da otra vez si el usuario se aleja y vuelve), ir a CASA y volver ni una recarga que trae la ficha guardada. No hay ningún elemento previo cuya compleción dispare nada, así que este es el único cartel que anuncia la llegada al primer punto de la aventura (p. ej. Torres de Serranos), nunca en el instante de revelar el trazado. En CASA no sale: el padre no atiende la llegada fuera de AVENTURA. Un inicio sin nombre en la tabla no lo saca, y lo dice un `warn`. Cubierto por `tests/e2e/32-llegada-inicio-gps-confirmada.spec.js` (LI-1..LI-5: lejos no sale, con la llegada sí, no se repite, nunca en CASA, y las lecturas de precisión peor que 50 m no cuentan), por el camino real de la selección por `tests/e2e/169-llegada-al-inicio-carteles-y-audio.spec.js` (LL-1: una lectura suelta no basta; LL-2: ir a CASA y volver no lo repite) y, tras una recarga, por `tests/e2e/224-la-llegada-la-decide-hijo2-y-la-ficha-manda.spec.js` (LH-5).
+1. **El punto de inicio de la aventura** — el único sitio donde "ha llegado" es literal, porque no hay ningún elemento anterior que cerrar: el aviso de llegada del padre (`_hdl_NAVEGACION_LLEGADA_DETECTADA`, Script 2), en modo AVENTURA, cuando el elemento actual es de tipo `'inicio'` y su ficha todavía no tiene la llegada (`_llegadaEn()`, §9.2.3). Saca el cartel con el nombre del punto en el idioma elegido, del compositor (`_nombreDe`, §10.1; sin él, el de la tabla de coordenadas, en español), sin esperarlo: la llegada se anota en esa misma vuelta, y con ella la regla de una vez por punto. La llegada la da hijo2 con dos de las cuatro últimas lecturas a 15 m o menos (§25.5): una lectura suelta dentro del radio no lo saca, y el ruido del GPS urbano la produce estando a 30 m. Sale una sola vez por punto, porque lo decide la ficha: no lo vuelven a sacar otra llegada de hijo2 (la da otra vez si el usuario se aleja y vuelve), ir a CASA y volver ni una recarga que trae la ficha guardada. No hay ningún elemento previo cuya compleción dispare nada, así que este es el único cartel que anuncia la llegada al primer punto de la aventura (p. ej. Torres de Serranos), nunca en el instante de revelar el trazado. En CASA no sale: el padre no atiende la llegada fuera de AVENTURA. Un inicio sin nombre no lo saca, y lo dice un `warn`. Cubierto por `tests/e2e/32-llegada-inicio-gps-confirmada.spec.js` (LI-1..LI-5: lejos no sale, con la llegada sí, no se repite, nunca en CASA, y las lecturas de precisión peor que 50 m no cuentan), por el camino real de la selección por `tests/e2e/169-llegada-al-inicio-carteles-y-audio.spec.js` (LL-1: una lectura suelta no basta; LL-2: ir a CASA y volver no lo repite) y, tras una recarga, por `tests/e2e/224-la-llegada-la-decide-hijo2-y-la-ficha-manda.spec.js` (LH-5).
 
-**Contenido:** mismo estilo visual que el resto de la familia. El titular de `TRADUCCIONES_LLEGADA_PARADA` (12 idiomas, clave `mensaje` con `{nombre}`) — en español: *"Ha llegado a la parada Torres de Serranos (start)."* — y, detrás, lo que se puede pulsar (§4.7h, «Lo que pide un cartel»). Al llegar, «avanzar» está apagado, porque la parada no está completada, y el audio se enciende con la llegada confirmada: en español pide play (*"Por favor, pulse play para escuchar el audio relacionado con su aventura."*, con su icono) y, en un idioma sin audio grabado, ⏩.
+**Contenido:** mismo estilo visual que el resto de la familia. El titular de `TRADUCCIONES_LLEGADA_PARADA` (12 idiomas, clave `mensaje` con `{nombre}`) — en español: *"Ha llegado a la parada Torres de Serranos."* — y, detrás, lo que se puede pulsar (§4.7h, «Lo que pide un cartel»). Al llegar, «avanzar» está apagado, porque la parada no está completada, y el audio se enciende con la llegada confirmada: en español pide play (*"Por favor, pulse play para escuchar el audio relacionado con su aventura."*, con su icono) y, en un idioma sin audio grabado, ⏩.
 
 **Sobre la coincidencia de coordenadas:** de los 239 tramos de las 7 aventuras (verificado con `calcularDistancia` sobre `js/coordenadas-aventuras.js`, comparando el `.fin` de cada tramo contra la parada que le sigue en la secuencia real, no contra la parada más cercana cualquiera), **216 de los 228 seguidos de una parada** coinciden (≤5 m) con las coordenadas de esa parada — 224 de los 239 coinciden al metro — geográficamente son el mismo sitio, así que la confirmación GPS de llegada llega casi de inmediato tras empezar a caminar el tramo. **12 excepciones reales** tienen una distancia genuina, hasta 122m — recurrente en el primer tramo de varias aventuras: `Av3-TR-1→Av3-P-1`, `Av5-TR-1→Av5-P-1`, `AvFallas-TR-1→AvFallas-P-1`, `Av34km-TR-1→Av34km-P-1`, los cuatro a 122m casi exactos (121.7m) — ahí el cartel no aparece hasta que el usuario camina esa distancia real y el GPS lo confirma, que es exactamente cuando hace falta. Los **11 tramos restantes** van seguidos de otro tramo, sin parada intermedia en la secuencia — no aplica la comparación con una parada (216+12+11=239).
 
@@ -1413,7 +1414,7 @@ Con «avanzar» y play pulsables, dos iconos: avanzar (`fotoruta-A-B.png`) y aud
 
 **Por qué existe:** mismo caso que §4.7k, pero para una parada de la que el usuario se alejó antes de completarla. Sin línea azul que mencionar — una parada no tiene una polyline propia que seguir.
 
-**Disparo:** `globalThis.mostrarCartelBienvenidaParada(nombreParada)`, mismo punto y misma condición que §4.7k (al limpiarse la línea manual y revelarse el trazado de nuevo, de vuelta en el círculo naranja del punto, y solo si el usuario ya estuvo dentro de él en ese elemento), pero para el caso de una parada en vez de un tramo. Por eso no sale al llegar por primera vez al inicio de una aventura, ni a una de las 12 paradas lejos del final de su tramo (§4.7j), aunque el usuario haya pedido la línea para llegar.
+**Disparo:** `globalThis.mostrarCartelBienvenidaParada()`, mismo punto y misma condición que §4.7k (al limpiarse la línea manual y revelarse el trazado de nuevo, de vuelta en el círculo naranja del punto, y solo si el usuario ya estuvo dentro de él en ese elemento), pero para el caso de una parada en vez de un tramo. Por eso no sale al llegar por primera vez al inicio de una aventura, ni a una de las 12 paradas lejos del final de su tramo (§4.7j), aunque el usuario haya pedido la línea para llegar.
 
 **Contenido:** mismo estilo visual que el resto de la familia. El titular de `TRADUCCIONES_BIENVENIDA_PARADA` (12 idiomas, clave `mensaje`, sin `{nombre}`) — en español: *"Ha vuelto a su aventura."* — y, detrás, lo que se puede pulsar (§4.7h, «Lo que pide un cartel»). Con la parada a medias, «avanzar» está apagado; el audio depende de la llegada a esa parada: si está confirmada y la gracia sigue en curso, el audio está encendido y el cartel pide play; si no, el audio se enciende al llegar a la parada (§25.7) y el cartel no pide nada.
 
@@ -4930,7 +4931,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-900a8fb8ac26'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-d0d83b9dab7f'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5813,7 +5814,7 @@ Lo cubren `tests/e2e/84-el-modo-llega-por-un-camino.spec.js`, un caso por frame,
 
 ### 10.12 La lista de paradas de hijo5 — NAVEGACION.LISTA_PARADAS
 
-hijo5 (modo DEV, ver §24) recibe su estado al conectarse, como cada hijo (§26.13): en su `HIJO_LISTO` —al cargarse y cada vez que el supervisor del bus lo recarga (§2.7)—, el padre le manda en un solo mensaje la lista de sus botones y la parada en la que está (`_enviarEstadoAHijo5`, Script 1). La lista la construye `listaDeParadasParaHijo5()` (Script 1) con las filas de `DATOS_PADRE` (`js/aventuras-ID-padre.js`): una fila `{ idPunto, tipo, etiqueta, nombre }` por punto del recorrido (`TIPOS_NAVEGABLES`, `js/constants.js`), con la etiqueta que el padre saca del número de punto (`_etiquetaDelPunto`: «P1» para `Av1-P-1`, «T2» para `Av1-TR-2`, «Inicio» para el inicio). El mapa no la usa: lo pinta el padre con `AVENTURA_PARADAS` (§10.9).
+hijo5 (modo DEV, ver §24) recibe su estado al conectarse, como cada hijo (§26.13): en su `HIJO_LISTO` —al cargarse y cada vez que el supervisor del bus lo recarga (§2.7)—, el padre le manda en un solo mensaje la lista de sus botones y la parada en la que está (`_enviarEstadoAHijo5`, Script 1). La lista la construye `listaDeParadasParaHijo5()` (Script 1) con las filas de `DATOS_PADRE` (`js/aventuras-ID-padre.js`): una fila `{ idPunto, tipo, etiqueta, nombre }` por punto del recorrido (`TIPOS_NAVEGABLES`, `js/constants.js`), con la etiqueta que el padre saca del número de punto (`_etiquetaDelPunto`: «P1» para `Av1-P-1`, «T2» para `Av1-TR-2`, «Inicio» para el inicio) y el nombre de cada punto en el idioma elegido, del compositor de los nombres en pantalla (`_nombreDe`, que publica Script 2, §10.1; sin él, el de su fila, en español, y lo dice un `error`). El mapa no la usa: lo pinta el padre con `AVENTURA_PARADAS` (§10.9).
 
 ```text
 hijo5 → padre   SISTEMA.HIJO_LISTO
@@ -6791,7 +6792,7 @@ Se crean con `L.divIcon` usando `iconSize: null` para que Leaflet no restrinja e
 Qué número de mapa está completado lo decide el padre, con la regla del listado de paradas (§7.2): `_numerosDeMapaCompletados()` (Script 2) recorre las filas de `_filasDelRecorrido(aventura)` —las del listado, sin títulos— y da por completado un número cuando lo están todas sus filas: las de las paradas y del punto de salida que lo llevan o, si no lo lleva ninguna, las de puente que lo nombran. Solo los números de la ruta principal: la numeración interior de los Jardines del Real (`v1`…`v13`) no se pinta. La lista viaja en `MAPA_COMPLETO.DATOS` (`{ coordenadas, numerosCompletados }`) y en el `MAPA_COMPLETO.VISIBLE` de cada apertura (`{ numerosCompletados }`, al día). El mapa solo la pinta: `marcarCompletados(numeros)` pone la clase `completado` a esos marcadores —la píldora en verde, el del listado: fondo y borde `#1e7e34`, texto blanco— y se la quita a los demás; si el mensaje llega sin lista, los números se quedan como estén. Un monumento que no lleva ninguna parada ni nombra ningún tramo no tiene filas, así que no se pone en verde (§7.2). El `parada_id` de cada parada del padre es el `id` de su punto en las coordenadas del mapa: lo vigila `npm run verificar-datos` (§18.2).
 
 **Ficha al pulsar un marcador:**  
-`mostrarMonumento(ref)` abre `#monumento-overlay` con la imagen del monumento si `ref.imagen` está definida (si no, un emoji 🏛️ de relleno; si apunta a un fichero que no existe, el `<img>` sale roto, sin respaldo: que todas existan con su grafía exacta lo vigila `npm run verificar-datos`, §18.2) y compone el número y el nombre en `#monumento-numero` (`Nº {mapa_numero} · {nombre}`; `#monumento-nombre` se queda oculto con `display:none`). La cierra `cerrarOverlay()`, que llaman su ✕ (`#monumento-cerrar`), un toque fuera de la ficha y el botón atrás del dispositivo: la ficha es la capa del mapa completo que «atrás» cierra antes que el propio mapa (`js/capa-con-atras.js`, §34.3; solo con padre, porque sin él no hay marcadores). `mostrarMonumento` y `cerrarOverlay` avisan al padre con `UI.CAPA_ABIERTA { abierta }`.
+`mostrarMonumento(ref)` abre `#monumento-overlay` con la imagen del monumento si `ref.imagen` está definida (si no, un emoji 🏛️ de relleno; si apunta a un fichero que no existe, el `<img>` sale roto, sin respaldo: que todas existan con su grafía exacta lo vigila `npm run verificar-datos`, §18.2) y compone el número y el nombre en `#monumento-numero` (`Nº {mapa_numero} · {nombre}`, con el nombre que le manda el padre: el de la tabla de los nombres en el idioma elegido, §10.1; `#monumento-nombre` se queda oculto con `display:none`). La cierra `cerrarOverlay()`, que llaman su ✕ (`#monumento-cerrar`), un toque fuera de la ficha y el botón atrás del dispositivo: la ficha es la capa del mapa completo que «atrás» cierra antes que el propio mapa (`js/capa-con-atras.js`, §34.3; solo con padre, porque sin él no hay marcadores). `mostrarMonumento` y `cerrarOverlay` avisan al padre con `UI.CAPA_ABIERTA { abierta }`.
 
 ### Configuración del GPS (`js/config.js` → `CONFIG.GPS`)
 
@@ -7379,7 +7380,7 @@ parrafos-texto-ingles.json["200"]      → HTML en inglés
 
 Los `title` de las entradas de `js/audios-aventuras.js` no los lee la app: son documentación de cada audio (el nombre de cada elemento en pantalla lo compone `js/nombres-en-pantalla.js`, en el párrafo siguiente), y `tools/build-demo.js` copia el del audio de introducción en la demo (`publico/audios/`), que tampoco lo lee. Llevan «Parada» o «Tramo» en el idioma de la entrada y el nombre del lugar en castellano, en los 12 idiomas: «Parada 0: Torres de Serranos (start)» en español, «Stop 0: Torres de Serranos (start)» en inglés, «Étape 0: Torres de Serranos (start)» en francés.
 
-**Nombres en pantalla.** El nombre de un elemento, tal como se enseña, lo compone un solo sitio, `js/nombres-en-pantalla.js`, que solo importa el padre: `rotuloDelElemento(aventura, idioma, id, { banner })` da «📌N: nombre» en una parada o en el inicio y «📌N: inicio → 🎯: fin» en un tramo, con « 🧭» al final en el banner del audio; N es el número del id del elemento (el 1 de `Av1-P-1`, el 17 de `Av5-TR-17`, el 0 del inicio). `nombreDelPunto(aventura, idioma, id)` da el nombre tal cual: el de una parada, el inicio o una referencia del mapa; el de un tramo, «inicio → fin»; el de una referencia sin nombre (las huellas v13 de la Aventura4), vacío. Los nombres salen de una tabla por idioma, por aventura y por id, `js/traducciones-nombres.js` (`NOMBRES[idioma][aventura][id]`: un nombre o, en un tramo, `[inicio, fin]`; por aventura, porque los ids de las referencias se repiten en cada una), que escribe `tools/nombres-en-pantalla/generar.cjs` (con `--comprobar`, no escribe y sale con 1 si no está al día). El español sale del `nombre` de cada entrada de `js/coordenadas-aventuras.js` —el de un tramo, partido por «→»; sin flecha, el mismo de inicio y de fin— con las correcciones de `tools/nombres-en-pantalla/datos/correcciones-espanol.tsv` (el nombre de los datos → el que se enseña); cada idioma traducido, de `tools/nombres-en-pantalla/datos/<código del idioma>.tsv`. Solo el español tiene tabla. Sin tabla para el idioma elegido, o sin el punto en ella, se enseña el español y se dice en la consola (`warn`, una vez por idioma, o por punto si es la tabla la que no lo tiene); un punto que no existe no tiene nombre (`null`, con un `error`). Lo enseñan el banner del audio de hijo3, el listado de paradas y la ventana de la imagen. Al banner, el padre le manda el rótulo con su cambio de parada (`NAVEGACION.CAMBIO_PARADA { idPunto, titulo }`, `_notificarCambioParadaHijos`) y, a un hijo3 recién listo —al arrancar o recargado por su supervisor—, con el que le reenvía su `HIJO_LISTO` (`_reenviarTituloAHijo3`, antes que el estado del botón de retos, que ese cambio de parada apaga). El listado lleva el rótulo de cada parada y, en cada puente, el nombre de su referencia (§7.2, «Listado de paradas»). La ventana de la imagen lleva el rótulo de encabezado de su texto y el nombre de `alt` de la foto (§4.7f). El padre carga el compositor la primera vez que lo necesita (`_compositor`, con `importarConReintentos`, §16.1b) y le pide el rótulo con `_rotuloDe(id, opciones)` y el nombre con `_nombreDe(id)`, en Script 2, que los publica en `globalThis` para la ventana de la imagen (Script 1). Sin el compositor, el banner y la ventana se quedan sin el nombre, el listado enseña el `nombre` de los datos, y se dice. Lo fijan `tests/e2e/233-el-nombre-en-pantalla-lo-compone-un-solo-sitio.spec.js` (CO-1 a CO-5, BN-1, BN-2 e IM-1) y `tests/e2e/154-el-listado-titula-con-el-rotulo-del-elemento.spec.js` (LT-1 a LT-3).
+**Nombres en pantalla.** El nombre de un elemento, tal como se enseña, lo compone un solo sitio, `js/nombres-en-pantalla.js`, que solo importa el padre: `rotuloDelElemento(aventura, idioma, id, { banner })` da «📌N: nombre» en una parada o en el inicio y «📌N: inicio → 🎯: fin» en un tramo, con « 🧭» al final en el banner del audio; N es el número del id del elemento (el 1 de `Av1-P-1`, el 17 de `Av5-TR-17`, el 0 del inicio). `nombreDelPunto(aventura, idioma, id)` da el nombre tal cual: el de una parada, el inicio o una referencia del mapa; el de un tramo, «inicio → fin»; el de una referencia sin nombre (las huellas v13 de la Aventura4), vacío. Los nombres salen de una tabla por idioma, por aventura y por id, `js/traducciones-nombres.js` (`NOMBRES[idioma][aventura][id]`: un nombre o, en un tramo, `[inicio, fin]`; por aventura, porque los ids de las referencias se repiten en cada una), que escribe `tools/nombres-en-pantalla/generar.cjs` (con `--comprobar`, no escribe y sale con 1 si no está al día). El español sale del `nombre` de cada entrada de `js/coordenadas-aventuras.js` —el de un tramo, partido por «→»; sin flecha, el mismo de inicio y de fin— con las correcciones de `tools/nombres-en-pantalla/datos/correcciones-espanol.tsv` (el nombre de los datos → el que se enseña); cada idioma traducido, de `tools/nombres-en-pantalla/datos/<código del idioma>.tsv`. Solo el español tiene tabla. Sin tabla para el idioma elegido, o sin el punto en ella, se enseña el español y se dice en la consola (`warn`, una vez por idioma, o por punto si es la tabla la que no lo tiene); un punto que no existe no tiene nombre (`null`, con un `error`). Lo enseñan el banner del audio de hijo3, el listado de paradas, la ventana de la imagen, los carteles de transición, de inicio de tramo y de llegada al inicio, las dos pantallas del rescate, los botones de hijo5 y las fichas del mapa completo. Al banner, el padre le manda el rótulo con su cambio de parada (`NAVEGACION.CAMBIO_PARADA { idPunto, titulo }`, `_notificarCambioParadaHijos`) y, a un hijo3 recién listo —al arrancar o recargado por su supervisor—, con el que le reenvía su `HIJO_LISTO` (`_reenviarTituloAHijo3`, antes que el estado del botón de retos, que ese cambio de parada apaga). El listado lleva el rótulo de cada parada y, en cada puente, el nombre de su referencia (§7.2, «Listado de paradas»). La ventana de la imagen lleva el rótulo de encabezado de su texto y el nombre de `alt` de la foto (§4.7f). Los carteles y el rescate ponen el nombre de cada punto en su frase («Ha terminado la parada …», §4.7h-j; «Está a punto de usar un rescate en …», §25.19); hijo5 lo recibe en su lista (`NAVEGACION.LISTA_PARADAS`, §10.12), y el mapa completo, en cada referencia de las coordenadas que le manda el padre (`MAPA_COMPLETO.DATOS`, §11). El padre carga el compositor la primera vez que lo necesita (`_compositor`, con `importarConReintentos`, §16.1b) y le pide el rótulo con `_rotuloDe(id, opciones)` y el nombre con `_nombreDe(id)`, en Script 2, que los publica en `globalThis` para la ventana de la imagen (Script 1). Sin el compositor, el banner y la ventana se quedan sin el nombre; el listado, los carteles, el rescate, hijo5 y el mapa completo enseñan el `nombre` de los datos, en español; y se dice. Lo fijan `tests/e2e/233-el-nombre-en-pantalla-lo-compone-un-solo-sitio.spec.js` (CO-1 a CO-5, BN-1, BN-2, IM-1 y CA-1 a CA-7) y `tests/e2e/154-el-listado-titula-con-el-rotulo-del-elemento.spec.js` (LT-1 a LT-3).
 
 #### Criterios de traducción de los párrafos
 
@@ -8064,7 +8065,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `51-mapa-id-parada-resuelto.spec.js` | 3 | El mapa encuentra el elemento por el número de punto que le da el evento `vv-parada-cambiada` (§10.5): una parada (`Av1-P-2`, MI-1) y un tramo (`Av1-TR-1`, MI-2) se encuentran y se dibujan sin el error de "no encontrada en datos base"; el control (MI-3) es un elemento sin entrada en la tabla del mapa (la intro), que sí deja el error. |
 | `52-gps-no-se-apaga-al-cambiar-modo.spec.js` | 3 | `watchPosition()` se enciende una vez y **no se detiene** al cambiar de modo (§2.6). `limpiarPorEstado()` resetea parada, tramo, posición y seguimiento, pero el estado del sensor no entra ahí (es del padre): el modo decide si las posiciones fuerzan avance, no si el sensor corre. |
 | `53-camara-no-sigue-en-casa.spec.js` | 1 | En CASA el GPS no manda sobre el mapa: el marcador 🛸 se sigue dibujando y moviendo —sirve para ver que el sensor está vivo— pero la cámara no se recentra sola en cada posición. |
-| `54-mapa-completo-datos-por-mensaje.spec.js` | 9 | `mapa-completo.html` recibe las coordenadas por mensaje del padre en vez de importar `DATOS_AVENTURAS` por su cuenta, que sería uno de los caminos que se saltan `data-loader.js` (§22.12, pendiente 13). La aventura del mapa la decide el padre: un `NAVEGACION.MOSTRAR_MAPA_COMPLETO` que traiga otra aventura y otra URL abre `mapa-completo.html`, sin parámetros, con la aventura elegida (MC-5). Los números que el padre da por completados salen en verde, el del listado de paradas, y los demás no (MC-6); el `MAPA_COMPLETO.VISIBLE` de cada apertura repinta los números con la lista al día, también para quitar un verde (MC-7); con el padre de verdad, el mapa y el listado de paradas dicen lo mismo —un número sale verde cuando lo están todas sus filas del listado, también las de un puente— y la numeración interior de los Jardines del Real no se pinta (MC-8); y si el padre no puede calcular los números, `VISIBLE` sale sin lista y el error queda en el log (MC-9). |
+| `54-mapa-completo-datos-por-mensaje.spec.js` | 10 | `mapa-completo.html` recibe las coordenadas por mensaje del padre en vez de importar `DATOS_AVENTURAS` por su cuenta, que sería uno de los caminos que se saltan `data-loader.js` (§22.12, pendiente 13). La aventura del mapa la decide el padre: un `NAVEGACION.MOSTRAR_MAPA_COMPLETO` que traiga otra aventura y otra URL abre `mapa-completo.html`, sin parámetros, con la aventura elegida (MC-5). Los números que el padre da por completados salen en verde, el del listado de paradas, y los demás no (MC-6); el `MAPA_COMPLETO.VISIBLE` de cada apertura repinta los números con la lista al día, también para quitar un verde (MC-7); con el padre de verdad, el mapa y el listado de paradas dicen lo mismo —un número sale verde cuando lo están todas sus filas del listado, también las de un puente— y la numeración interior de los Jardines del Real no se pinta (MC-8); si el padre no puede calcular los números, `VISIBLE` sale sin lista y el error queda en el log (MC-9); y el camino de cada tramo lo dibuja con `puntosDelCamino`, la definición del mapa principal (MC-10). |
 | `55-mapa-vintage-resuelto-por-el-padre.spec.js` | 6 | El mapa vintage lo resuelve el padre, no el hijo: hijo2 suelto no descarga `mapa-vintage-aventuras.js` (MV-1); el padre resuelve la URL de una aventura con mapa (MV-2); Aventura34km obtiene su mapa (`Av34km_Mapa.jpg`) y activa zoom (MV-3); el padre ignora una URL que llegue en el mensaje y usa su propia fuente (MV-4); el mapa vintage suprime el aviso de girar el móvil y al cerrarlo lo devuelve (MV-5); y el padre ignora también la aventura que llegue en el mensaje: el mapa es el de la aventura elegida (MV-6) |
 | `56-distancia-a-la-ruta.spec.js` | 5 | `_check5kmFromRoute()` (§31.5), que corta la aventura si el GPS sitúa al usuario a más de 5 km de TODA la ruta: dentro de la ruta no bloquea ni enseña el cartel del bloqueo (DR-1); sin coordenadas no bloquea —la ausencia de dato no es veredicto—, no enseña el cartel y deja error (DR-2); lejos pero con precisión mala ignora la lectura (DR-3); lejos con buena precisión hacen falta 3 lecturas seguidas para bloquear (DR-4); volver dentro desbloquea y quita el cartel (DR-5). |
 | `57-llegada-tramo-recorrido.spec.js` | 9 | `_acumularDistanciaRecorrida()` y el 40 % de recorrido real que exige la llegada a un tramo (la da hijo2, por el camino real), ejercitado **a paso humano** (1,4 m/s, lecturas a 1 Hz, ruido determinista) — un régimen que no cubre ningún otro test, ver §36.27.6 — más que estar quieto no completa y que un corte de GPS no deja el contador clavado; cada lectura lleva su hora, como la de un GPS, porque el contador juzga cada salto por su velocidad. |
@@ -8156,7 +8157,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `149-la-demo-gratis-con-su-carpeta-publica.spec.js` | 8 | La demo gratis lee lo suyo de las copias de `publico/` y el resto de la app, de los originales: la lista de rutas protegidas del spec es la de `PROTECTED_FILES` de `js/server.js` (DM-0); con todo lo protegido contestando 403 y el service worker bloqueado, en español el puzzle de P6, el reto R-1 de P8, el paso a P10 sin aviso, los términos de P10, el audio (de `publico/audios/espanol/`) y el texto de P11, la normativa de P15, el reto R-2 de P16 y los agradecimientos de P18 salen de `publico/`, y no se pide nada protegido (DM-1); en inglés, sin audio, sale el aviso de P9, P11 enseña el texto sin reproductor y sale el R-2 (DM-2); cada copia pública es la de su original —los retos 1 y 2, el audio de introducción, si hay audio, el texto que monta `cargarTextos()`, el puzzle, los términos, la normativa, los agradecimientos y los textos de Jaime— en las siete aventuras y los doce idiomas (DM-3); las siete tarjetas de P7 y la de P9 llevan su foto de `publico/imagenes/` y el mapa que sale al elegir cada aventura en P7 (`mostrarMapaVintage()`) es de `publico/imagenes/mapas-vintage/`, todo carga y no se pide nada protegido (DM-4); `video-intro.html` (P4) no pide ninguna ruta protegida ni importa los textos de Jaime de `js/`, su foto, su mapa y su clip están en `publico/`, y su primer bocadillo es el texto público del idioma (DM-5); fuera de la demo nadie apunta a `publico/`, y cada mapa de `js/mapa-vintage-aventuras.js` está en `imagenes/mapas-vintage/` y tiene su copia (DM-6); y `publico/` está al día: el generador no ve copias desfasadas, ficheros de más ni piezas que falten, y cada medio de `publico/` es idéntico byte a byte a su original (DM-7) |
 | `150-los-desplegables-del-mapa-caben-enteros.spec.js` | 3 | Los dos desplegables del mapa (`#selector-tipo-mapa` y `#brujula-modo`) se abren enteros, sin desplazamiento interno, en tres pantallas: un iPhone con las barras de Safari (390×664), un Android corriente (393×727) y el iPhone con la app instalada (390×844). En cada una, con la banda del logo a la vista como al activarse la aventura, cada desplegable abierto enseña todo su contenido (DE-1) y su borde de arriba queda por debajo de la banda (DE-2) |
 | `151-cada-ruta-del-service-worker-en-un-sitio.spec.js` | 6 | Cada ruta de media la decide un solo sitio de `sw.js`: ninguna carpeta de `esMedia()` es de las que el manejador `fetch` deja ir antes directas a red (audios y vídeos), y las dos listas se leen enteras —cada `startsWith(` de `esMedia()` y cada vuelta temprana del manejador— (SW-1); las imágenes de los avisos con imagen del padre (`avisoConImagen.IMAGENES`: sin GPS, sin red y servidor) están en `APP_SHELL`, porque los avisos salen justo cuando no hay red (SW-2); y `APP_SHELL` no lleva nada de `PROTECTED_FILES` (`js/server.js`): las dos listas se leen enteras y se comparan como las compara el servidor, por prefijo y sin distinguir mayúsculas (SW-3, §22.9); y lo que cargan las páginas de `APP_SHELL` —sus `<script src>`, sus hojas de estilo y los imports estáticos de sus páginas y módulos— está en `APP_SHELL`, con cada etiqueta leída (SW-4); y las imágenes de las pantallas del GPS del padre —las de distancia y la de precisión, leídas del código: cada `gps-overlay-img` con su `src`— están en `APP_SHELL` (SW-5); y cada módulo `.js` de `APP_SHELL` lo nombra alguna página de la raíz o algún módulo de `js/` (SW-6) |
-| `152-hijo2-pide-y-el-padre-resuelve.spec.js` | 4 | hijo2 no guarda listas: pide, y el padre resuelve con sus datos (§9.6, §10.5): al repartir los datos y activar una parada, hijo2 no recibe ninguna lista ni petición de coordenadas, y no pide ni confirma nada de eso (H2-1); el botón de imagen solo manda la acción y el padre abre su ventana con la imagen, las imágenes, el nombre en pantalla y el texto del elemento actual —el nombre, del compositor (§10.1, «Nombres en pantalla»); el texto, por su `texto_id`— (H2-2); el de vídeo, en un tramo, igual con el vídeo y el nombre del tramo (H2-3); y «volver a la ruta» solo manda la posición, sin el elemento ni su id (H2-4) |
+| `152-hijo2-pide-y-el-padre-resuelve.spec.js` | 4 | hijo2 no guarda listas: pide, y el padre resuelve con sus datos (§9.6, §10.5): al repartir los datos y activar una parada, hijo2 no recibe ninguna lista ni petición de coordenadas, y no pide ni confirma nada de eso (H2-1); el botón de imagen solo manda la acción y el padre abre su ventana con la imagen, las imágenes, el nombre en pantalla y el texto del elemento actual —el nombre, del compositor (§10.1, «Nombres en pantalla»); el texto, por su `texto_id`— (H2-2); el de vídeo, en un tramo, con el vídeo del tramo (H2-3); y «volver a la ruta» solo manda la posición, sin el elemento ni su id (H2-4) |
 | `153-la-fase-2-carga-solo-la-aventura-elegida.spec.js` | 4 | La fase 2 carga solo la aventura y el idioma elegidos, por `js/data-loader.js` (§7.1, §22.12): sus globales llevan esa aventura y ese idioma y no hay global de puzzles (F2-1); si cambian, vuelve a cargar (F2-2); con la API simulada y los ficheros protegidos en 403, la fase 2 y `cargarPuzzle()` leen de la API y no piden ningún fichero protegido (F2-3); y el reto de puzzle llega a hijo4 con la imagen de su puzzle (F2-4) |
 | `154-el-listado-titula-con-el-rotulo-del-elemento.spec.js` | 3 | El listado de paradas titula cada parada con el rótulo de su elemento, del compositor de los nombres en pantalla (§7.2, «Listado de paradas»; §10.1, «Nombres en pantalla»): en el listado de Aventura1 en español, el rótulo de Av1-P-1 y el de Av1-P-2 salen una vez cada uno (LT-1); con el `texto_id` de Av1-P-1 apuntando al texto de Av1-P-2, el listado no cambia: el título sale del número de punto, no del texto (LT-2, control); y cada puente (los números 2, 4 y 22) lleva el nombre de su referencia, el del compositor (LT-3) |
 | `155-una-sola-copia-de-cada-ayudante.spec.js` | 14 | Cada ayudante de uso común tiene una sola definición, en `js/` (estudio, K-28): `sleep` solo en `js/utils.js` y sin publicar en `globalThis` (UC-1); el mapa de escape de HTML, una vez, en `escaparHTML` de `js/utils.js` (UC-2); la galería escapa como el resto, y un nombre con comillas dobles llega entero al `alt` de la imagen (UC-3); el título del texto de la galería con etiquetas sale como texto (UC-4, control); la entrada del historial que intercepta «atrás» la apila una sola función del padre, `_apilarEntradaDeAventura()`: `history.pushState` en un solo sitio (UC-5, §34.3); la vibración, una sola llamada a `navigator.vibrate`, la de `vibrar()` de `js/utils.js` (UC-6, §4.7m); las frases de las pantallas de carga, un solo algoritmo, `rotarFrasesDeCarga()` de `js/utils.js` (UC-7), y en las dos pantallas, la del padre (UC-8) y la de arrancar una aventura en la selección (UC-9), rotan con las frases del idioma y, al parar, no vuelve ninguna; los fuegos artificiales en canvas, un solo motor, `lanzarFuegosArtificiales()` de `js/utils.js` (UC-10); la ventana del código de desarrollador y su hash, una sola vez, en `js/utils.js` (UC-11, leído en el fuente), y las tres ventanas, abiertas por su camino real —la del panel de registros, con el modo desarrollador encendido—, con su título, su capa y su fondo, que con un código malo dicen «Código incorrecto» y vacían el campo y con Escape se cierran (UC-12 a UC-14; §24) |
@@ -8236,7 +8237,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `230-cerca-es-el-circulo-naranja.spec.js` | 7 | «Cerca» es el círculo naranja (`CONFIG.GPS.RADIO_LLEGADA_M`, 15 m), hasta el punto de una parada o hasta el camino de un tramo (§4.7d, §25.5c), con el padre y sus hijos en AVENTURA, lecturas por el mapa y la línea pedida con el mismo mensaje que manda el botón de ubicación: en un tramo, la línea va al punto de su camino más cercano al usuario, a mitad de un segmento, y no a su inicio (CN-1); en una parada, a su punto (CN-2, control); en una parada se quita a 5 m y no a 30 (CN-3); en un tramo se quita al volver a su camino, a mitad de él, y no a 40 m (CN-4); `proximidadReal` en un tramo es su camino —a mitad, sí; a 40 m, no— (CN-5) y en una parada su círculo —a 30 m, no; a 5 m, sí— (CN-6); quien estuvo en el camino de un tramo, se fue, pidió la línea y vuelve a él a mitad, ve «Ha vuelto al camino» (CN-7). |
 | `231-lo-andado-de-un-tramo-sobrevive-a-una-recarga.spec.js` | 3 | Lo andado de un tramo sobrevive a una recarga («Distancia recorrida», §25.10), con el padre y sus hijos en AVENTURA, lecturas por el mapa y la recarga real con su diálogo de reanudación: lo andado se guarda con el progreso, el tramo y sus metros, los mismos que lleva el mapa (RT-1); tras recargar a mitad del tramo, lo andado vuelve y las lecturas en el final dan la llegada (RT-2); lo andado de otro tramo no vale para este (RT-3, control). |
 | `232-los-saltos-se-juzgan-por-su-velocidad.spec.js` | 5 | Los saltos del recorrido de un tramo se juzgan por su velocidad («Distancia recorrida»), con el padre y sus hijos en AVENTURA y las lecturas por el mapa con su hora: con el móvil en el bolsillo, el salto del inicio al final a paso humano cuenta (VS-1); el mismo salto en dos segundos es un fallo del GPS y no cuenta (VS-2, control); en bici, a 25 km/h con una lectura cada 30 s, cuenta (VS-3); en coche, a 50 km/h con una lectura cada 5 s, no (VS-4); y andando con el GPS temblando, una lectura por segundo a 25 m a un lado y a otro de la calle con ±30 m de precisión, cuenta: el salto se mide con el error de las dos lecturas (VS-5). |
-| `233-el-nombre-en-pantalla-lo-compone-un-solo-sitio.spec.js` | 8 | El nombre en pantalla lo compone un solo sitio, `js/nombres-en-pantalla.js` (§10.1, «Nombres en pantalla»): una parada, «📌N: nombre», con el nombre de la tabla, que no es el de los datos (CO-1); un tramo, «📌N: inicio → 🎯: fin», y con el banner « 🧭» al final (CO-2); el inicio lleva el 0 y un tramo sin flecha tiene el mismo inicio y fin (CO-3); un idioma sin tabla enseña el español y lo dice una vez, y un punto que no existe da `null` y lo dice (CO-4); una referencia del mapa da su nombre tal cual, y una sin nombre, vacío y sin aviso (CO-5). Con el padre y sus hijos en AVENTURA: el banner de hijo3 enseña el rótulo con su 🧭 al activarse una parada y un tramo (BN-1), y vuelve con él cuando el supervisor recarga hijo3 (BN-2); la ventana de la imagen de una parada lleva su rótulo de encabezado del texto y su nombre de `alt` de la foto (IM-1). |
+| `233-el-nombre-en-pantalla-lo-compone-un-solo-sitio.spec.js` | 15 | El nombre en pantalla lo compone un solo sitio, `js/nombres-en-pantalla.js` (§10.1, «Nombres en pantalla»): una parada, «📌N: nombre», con el nombre de la tabla, que no es el de los datos (CO-1); un tramo, «📌N: inicio → 🎯: fin», y con el banner « 🧭» al final (CO-2); el inicio lleva el 0 y un tramo sin flecha tiene el mismo inicio y fin (CO-3); un idioma sin tabla enseña el español y lo dice una vez, y un punto que no existe da `null` y lo dice (CO-4); una referencia del mapa da su nombre tal cual, y una sin nombre, vacío y sin aviso (CO-5). Con el padre y sus hijos en AVENTURA: el banner de hijo3 enseña el rótulo con su 🧭 al activarse una parada y un tramo (BN-1), y vuelve con él cuando el supervisor recarga hijo3 (BN-2); la ventana de la imagen de una parada lleva su rótulo de encabezado del texto y su nombre de `alt` de la foto (IM-1). Con nombres centinela puestos en la tabla: el cartel de paso a un tramo nombra lo terminado y el tramo con ellos (CA-1), y el de paso entre dos paradas también (CA-2); dos paradas seguidas con el mismo nombre en la tabla y distinto en sus filas, dos de la Lonja, dicen «la siguiente, en el mismo lugar» (CA-3); el «Ha llegado» del inicio (CA-4) y las dos pantallas del rescate (CA-5) llevan el de la tabla; el padre manda al mapa completo cada referencia con el suyo, y el resto como está (CA-6); y cada botón de hijo5, el de su punto (CA-7). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -9293,7 +9294,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-900a8fb8ac26';
+const CACHE_VERSION = 'v-d0d83b9dab7f';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11767,7 +11768,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `SELECCION.P15_MOSTRADA` | Pantalla de selección (P15, la normativa; `{ timestamp }`) | `_hdl_SELECCION_P15_MOSTRADA`: si `_iframesPreCargadosP15` ya es `true`, ignora el duplicado; si no, pide los datos sin esperarlos (`_fase2CargarDatos`) y carga los iframes (`cargarRestoDeiframes`, `cargarHijoCasa`), marca `_iframesPreCargadosP15` al terminar estos y `_codigoValidadoP14` y después activa el GPS (`activarGPS()`; si se deniega, muestra `showGpsSignalOverlay`) | (ninguna) | — | La carga de iframes, datos y GPS espera a que el usuario llegue a P15 (§2.3) |
 | `SELECCION.REINICIAR` | Pantalla de selección (`_avisarReinicioAlPadre()`: el «no» del reto R-2, P16; el ✗ de P3 y el «No» del aviso sin audio) | `_hdl_SELECCION_REINICIAR`: pone `_codigoValidadoP14` e `_iframesPreCargadosP15` a `false` y borra `vv_idioma` | (ninguna) | — | Que la siguiente activación vuelva a cargar iframes y datos (§2.3), y que el idioma guardado lo escriba la siguiente bandera |
 | `CHAT.RESCATE_SOLICITADO` | Hijo 6 (el usuario pulsa el botón de rescate del asistente; se envía con acuse, `datos: {}`) | `_hdl_CHAT_RESCATE_SOLICITADO`: devuelve en el acto el estado del rescate (`{ puede, motivo, usadas, total, restantes, elemento, nombre, atendida, motivoNoAtendida? }`) y lanza, sin esperarla, la pantalla que corresponde: «agotados» si `motivo` es `'agotados'`, el flujo de rescate (confirmación, concesión y pantalla de resultado) si `puede`; con una pantalla de rescate ya abierta la ignora (`atendida: false`, `motivoNoAtendida: 'ya-abierta'`) y, si no hay pantalla para el motivo, deja un `warn` (`atendida: false`, `motivoNoAtendida: 'sin-pantalla'`) | El estado, en el acuse del bus | Hijo 6 | El padre decide y enseña las pantallas porque sus carteles van por encima del iframe del asistente (§25.19) |
-| `MAPA_COMPLETO.SOLICITAR_DATOS` | mapa-completo (nada más cargarse; `{}`) | `_hdl_MAPA_COMPLETO_SOLICITAR_DATOS`: busca las coordenadas de la aventura elegida (`aventuraSeleccionada`) en `__vv_DATOS_AVENTURAS`, las mismas que recibe hijo2 (`['coordenadas-hijo2.html'].coordenadas`); sin ellas deja un `error` en el log y devuelve `{ enviadas: 0 }`; si el mapa no está registrado en el bus (overlay cerrado), `{ enviadas: 0 }` con un `warn`; si no, devuelve `{ enviadas: n }` | `MAPA_COMPLETO.DATOS` (`{ coordenadas, numerosCompletados }`; los números, de `_numerosDeMapaCompletados()`) | mapa-completo | El mapa pinta la ruta y los números completados con lo que reciba; mapa-completo no tiene datos propios |
+| `MAPA_COMPLETO.SOLICITAR_DATOS` | mapa-completo (nada más cargarse; `{}`) | `_hdl_MAPA_COMPLETO_SOLICITAR_DATOS`: busca las coordenadas de la aventura elegida (`aventuraSeleccionada`) en `__vv_DATOS_AVENTURAS`, las mismas que recibe hijo2 (`['coordenadas-hijo2.html'].coordenadas`); sin ellas deja un `error` en el log y devuelve `{ enviadas: 0 }`; si el mapa no está registrado en el bus (overlay cerrado), `{ enviadas: 0 }` con un `warn`; si no, devuelve `{ enviadas: n }` | `MAPA_COMPLETO.DATOS` (`{ coordenadas, numerosCompletados }`: cada referencia, con su nombre en el idioma elegido, del compositor —`_nombreDe`; sin él, el de los datos—; los números, de `_numerosDeMapaCompletados()`) | mapa-completo | El mapa pinta la ruta y los números completados con lo que reciba; mapa-completo no tiene datos propios |
 
 ---
 
@@ -12712,7 +12713,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-900a8fb8ac26';
+const CACHE_VERSION = 'v-d0d83b9dab7f';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -13240,7 +13241,7 @@ El módulo, al cargarse:
 
 Al llegar `MAPA_COMPLETO.DATOS`, `pintarRuta(coordenadas)` —solo la primera vez (`_pintado`) y solo con un array no vacío—:
 
-1. Polyline de la ruta, en el orden de las coordenadas: el punto de cada parada y del punto de salida, y de cada tramo su `inicio`, sus `waypoints` y su `fin` → `_bounds = polyline.getBounds()`.
+1. Polyline de la ruta, en el orden de las coordenadas: el punto de cada parada y del punto de salida, y de cada tramo su camino, `puntosDelCamino(entry)` (`js/utils.js`: su `inicio`, sus `waypoints` y su `fin`, la misma definición que el mapa principal) → `_bounds = polyline.getBounds()`.
 2. Marcadores de referencia (`tipo === 'referencia'`), cada uno guardado con su número en `_marcadores`.
 3. `_reajustarVista()` — `map.invalidateSize()` + `map.fitBounds(_bounds, {padding:[24,24]})` —: la vista pasa a la de la ruta, y Leaflet pide las teselas que le falten para ella.
 
@@ -14589,7 +14590,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `mostrarImagenOverlay` | clásico 10 (L1750) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2151) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1786) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L8669) | clásico 10 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L8674) | clásico 10 | función/objeto |
 | `avisoConImagen` | clásico 4 (L73) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L218) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L292) | módulo 1 | función/objeto |
@@ -14600,95 +14601,95 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `actualizarVisibilidadSelectorMapa` | clásico 9 (L1542) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
 | `cerrarChatSoporte` | clásico 9 (L1657) | módulo 1, módulo 2 | función/objeto |
 | `construirEstadoChat` | clásico 9 (L1660) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3904) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5198) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L4067) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5661) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3839) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3838) | módulo 2 | función/objeto |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3822) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3840) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3720) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L5012) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4998) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4969) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6892) | módulo 2 | función/objeto |
-| `_coordenadasDelInicio` | módulo 1 (L3952) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L8271) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8497) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8397) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L4165) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3939) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8366) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8581) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8473) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8372) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8589) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8241) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7769) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5993) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L6013) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6556) | clásico 4 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L4010) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L5134) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7555) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7554) | módulo 2 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3909) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5203) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L4072) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5666) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3844) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3843) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3827) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3845) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3725) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L5017) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L5003) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4974) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6897) | módulo 2 | función/objeto |
+| `_coordenadasDelInicio` | módulo 1 (L3957) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L8276) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L8502) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8402) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L4170) | módulo 2, módulo 5 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3944) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L8371) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L8586) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8478) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8377) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8594) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8246) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7774) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5998) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L6018) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6561) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L4015) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L5139) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L7560) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7559) | módulo 2 | función/objeto |
 | `claveDe` | módulo 1 (L2986) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L4083) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L4004) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L4005) | módulo 2 | función/objeto |
-| `escaparHTML` | módulo 1 (L3006) | clásico 10, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L4170) | clásico 9, módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L4088) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L4009) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L4010) | módulo 2 | función/objeto |
+| `escaparHTML` | módulo 1 (L3011) | clásico 10, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L4175) | clásico 9, módulo 2 | función/objeto |
 | `filaPorPunto` | módulo 1 (L2987) | módulo 2 | función/objeto |
-| `getEstadoSafe` | módulo 1 (L4283) | módulo 2 | función/objeto |
+| `getEstadoSafe` | módulo 1 (L4288) | módulo 2 | función/objeto |
 | `hideParentLoadingOverlay` | módulo 1 (L2931) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L5135) | clásico 7, clásico 9, módulo 2 | estado |
+| `idiomaSeleccionado` | módulo 1 (L5140) | clásico 7, clásico 9, módulo 2 | estado |
 | `idPuntoDe` | módulo 1 (L2985) | módulo 2 | función/objeto |
-| `limpiarDatosAventura` | módulo 1 (L3011) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L4003) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4835) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7972) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L8041) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7899) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7709) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7752) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4392) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5226) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5253) | módulo 2 | función/objeto |
-| `reproducirVideoConBuffer` | módulo 1 (L3024) | clásico 10 | función/objeto |
+| `limpiarDatosAventura` | módulo 1 (L3016) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L4008) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4840) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7977) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L8046) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7904) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7714) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7757) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4397) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L5231) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L5258) | módulo 2 | función/objeto |
+| `reproducirVideoConBuffer` | módulo 1 (L3029) | clásico 10 | función/objeto |
 | `retryUntilAvailable` | módulo 1 (L2963) | módulo 2 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L6266) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L6194) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L6124) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6343) | módulo 2 | función/objeto |
-| `showGpsSignalOverlay` | módulo 1 (L6560) | módulo 2 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L6271) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L6199) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L6129) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L6348) | módulo 2 | función/objeto |
+| `showGpsSignalOverlay` | módulo 1 (L6565) | módulo 2 | función/objeto |
 | `showParentLoadingOverlay` | módulo 1 (L2919) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L4002) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L4144) | clásico 10, módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L4007) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L4149) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2947) | módulo 2 | función/objeto |
-| `volverAPedir` | módulo 1 (L3007) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L13068) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9519) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L12135) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10688) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L13050) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L12211) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11228) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11874) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L10738) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12303) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9458) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L10748) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10561) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L10737) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10707) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10632) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10594) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8754) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8900) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L12087) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9323) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L13084) | módulo 2 | función/objeto |
+| `volverAPedir` | módulo 1 (L3012) | clásico 10 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L13082) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9524) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L12145) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10693) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L13064) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L12221) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11238) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11884) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L10743) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12313) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9463) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L10753) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10566) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L10742) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10712) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10637) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10599) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8759) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8905) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L12097) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9328) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L13098) | módulo 2 | función/objeto |
 
 </details>
 

@@ -105,7 +105,7 @@ test.describe('VP — volver a pedir, de una sola forma', () => {
     page.on('console', (m) => { if (/\[video-playback-utils\] error de carga tras \d+ reintentos/.test(m.text())) rendido.si = true; });
     await prepararPadre(page, context);
     const url = `videos-aventuras/${nombreNuevo('mp4')}`;
-    await page.evaluate((u) => globalThis.mostrarVideoOverlay(u, 'spec 198'), url);
+    await page.evaluate((u) => globalThis.mostrarVideoOverlay(u), url);
     await expect.poll(() => loQueFalta(page), { timeout: 10_000, message: 'el vídeo, en lo que falta' }).toEqual([`video:${url}`]);
     // Con sus reintentos propios rendidos, nada más cambia su dirección: lo que la cambie es el 🌐🔄.
     await expect.poll(() => rendido.si, { timeout: 20_000, message: 'el reintento propio del vídeo se rinde' }).toBe(true);
