@@ -9458,6 +9458,1582 @@ export const NOMBRES = {
       "Av34km-P-138": "Torens van Serranos"
     }
   },
+  "pl": {
+    "Aventura1": {
+      "REF-1": "Wieże Serranos",
+      "REF-2": "Pałac Borgiów (Parlament Walencki)",
+      "REF-3": "Plac Matki Bożej",
+      "REF-4": "Plac Decymusa Juniusza Brutusa (Almoina)",
+      "REF-5": "Katedra w Walencji",
+      "REF-6": "Muzeum Archeologiczne Almoina",
+      "REF-7": "Królewska Bazylika Matki Bożej Opuszczonych",
+      "REF-8": "Pałac Arcybiskupi",
+      "REF-9": "Plac Ratuszowy",
+      "REF-10": "Ratusz w Walencji",
+      "REF-11": "Dworzec Północny",
+      "REF-12": "Arena walk byków",
+      "REF-13": "Dom w stylu arabskim",
+      "REF-14": "Pałac Komunikacji (poczta)",
+      "REF-15": "Bank Centralny Walencji",
+      "REF-16": "Pałac Markiza de Dos Aguas (Narodowe Muzeum Ceramiki)",
+      "REF-17": "Hala Targowa",
+      "REF-18": "Królewska Parafia Santos Juanes (San Juan del Mercado)",
+      "REF-19": "Giełda Jedwabiu w Walencji",
+      "REF-20": "Plac Doktora Lópeza Collado",
+      "REF-21": "Plac Negrito",
+      "REF-22": "Ulica Caballeros",
+      "REF-23": "Pałac Generalitat Walenckiej",
+      "Av1-P-0": "Wieże Serranos",
+      "Av1-TR-1": [
+        "Wieże Serranos",
+        "Plac Crida (Most Serranos)"
+      ],
+      "Av1-P-1": "Plac Crida (Most Serranos)",
+      "Av1-TR-2": [
+        "Plac Crida",
+        "Ulica Muro de Santa Ana"
+      ],
+      "Av1-P-2": "Ulica Muro de Santa Ana",
+      "Av1-TR-3": [
+        "Ulica Muro de Santa Ana",
+        "Pałac Borgiów (Parlament Walencki)"
+      ],
+      "Av1-P-3": "Kościół San Lorenzo",
+      "Av1-TR-4": [
+        "Kościół San Lorenzo",
+        "Plac Matki Bożej"
+      ],
+      "Av1-P-4": "Plac Matki Bożej",
+      "Av1-P-5": "Plac Matki Bożej",
+      "Av1-P-6": "Plac Matki Bożej",
+      "Av1-TR-5": [
+        "Plac Matki Bożej",
+        "Plac Decymusa Juniusza Brutusa (Almoina)"
+      ],
+      "Av1-P-7": "Panel ceramiczny na murze katedry",
+      "Av1-P-8": "Zewnętrzna kaplica katedry",
+      "Av1-P-9": "Zewnętrzna kaplica katedry",
+      "Av1-P-10": "Arco Novo katedry i Czarna Brama bazyliki",
+      "Av1-P-11": "Dom Punt de Gantxo (Dom Szydełka)",
+      "Av1-TR-6": [
+        "Plac Almoina",
+        "Plac Decymusa Juniusza Brutusa (Muzeum Archeologiczne Almoina)"
+      ],
+      "Av1-P-12": "Muzeum Archeologiczne Almoina",
+      "Av1-P-13": "Muzeum Archeologiczne Almoina",
+      "Av1-P-14": "Widok na katedrę, latarnia",
+      "Av1-TR-7": [
+        "Muzeum Archeologiczne Almoina",
+        "Pałac Arcybiskupi"
+      ],
+      "Av1-P-15": "Pałac Arcybiskupi i Brama Romańska katedry",
+      "Av1-P-16": "Brama Romańska katedry",
+      "Av1-TR-8": [
+        "Brama Romańska katedry",
+        "Plac Ratuszowy"
+      ],
+      "Av1-P-17": "Plac Ratuszowy",
+      "Av1-TR-9": [
+        "Plac Ratuszowy",
+        "Gmach ratusza w Walencji"
+      ],
+      "Av1-P-18": "Gmach ratusza",
+      "Av1-P-19": "Gmach ratusza",
+      "Av1-TR-10": [
+        "Gmach ratusza",
+        "Dworzec Północny"
+      ],
+      "Av1-P-20": "Dworzec Północny",
+      "Av1-TR-11": [
+        "Dworzec Północny",
+        "Arena walk byków"
+      ],
+      "Av1-P-21": "Arena walk byków",
+      "Av1-TR-12": [
+        "Arena walk byków",
+        "Dom w stylu arabskim"
+      ],
+      "Av1-P-22": "Dom w stylu arabskim",
+      "Av1-TR-13": [
+        "Dom w stylu arabskim",
+        "Pałac Komunikacji (poczta)"
+      ],
+      "Av1-P-23": "Pałac Komunikacji (poczta)",
+      "Av1-P-24": "Budynek Suay (La Equitativa)",
+      "Av1-TR-14": [
+        "Pałac Komunikacji",
+        "Bank Walencji"
+      ],
+      "Av1-P-25": "Bank Walencji",
+      "Av1-TR-15": [
+        "Bank Walencji",
+        "Pałac Markiza de Dos Aguas (Narodowe Muzeum Ceramiki)"
+      ],
+      "Av1-P-26": "Pałac Markiza de Dos Aguas (Narodowe Muzeum Ceramiki)",
+      "Av1-TR-16": [
+        "Pałac Markiza",
+        "Hala Targowa"
+      ],
+      "Av1-P-27": "Hala Targowa",
+      "Av1-TR-17": [
+        "Hala Targowa",
+        "Kościół Santos Juanes (San Juan del Mercado)"
+      ],
+      "Av1-P-28": "Kościół Santos Juanes (San Juan del Mercado)",
+      "Av1-P-29": "Kościół Santos Juanes (San Juan del Mercado)",
+      "Av1-TR-18": [
+        "Kościół Santos Juanes (San Juan del Mercado)",
+        "Giełda Jedwabiu w Walencji"
+      ],
+      "Av1-P-30": "Giełda Jedwabiu w Walencji",
+      "Av1-P-31": "Giełda Jedwabiu w Walencji",
+      "Av1-P-32": "Giełda Jedwabiu w Walencji",
+      "Av1-P-33": "Giełda Jedwabiu w Walencji",
+      "Av1-P-34": "Giełda Jedwabiu w Walencji",
+      "Av1-P-35": "Giełda Jedwabiu w Walencji",
+      "Av1-TR-19": [
+        "Giełda Jedwabiu w Walencji",
+        "Giełda Jedwabiu w Walencji"
+      ],
+      "Av1-P-36": "Giełda Jedwabiu w Walencji",
+      "Av1-TR-20": [
+        "Giełda Jedwabiu w Walencji",
+        "Giełda Jedwabiu w Walencji"
+      ],
+      "Av1-TR-21": [
+        "Giełda Jedwabiu w Walencji",
+        "Plac Doktora Lópeza Collado"
+      ],
+      "Av1-P-37": "Plac Doktora Lópeza Collado",
+      "Av1-TR-22": [
+        "Plac Doktora Lópeza Collado",
+        "Plac Negrito (Fontanna Negrito)"
+      ],
+      "Av1-P-38": "Fontanna Negrito",
+      "Av1-TR-23": [
+        "Plac Negrito",
+        "Ulica Caballeros"
+      ],
+      "Av1-P-39": "Pałac Generalitat",
+      "Av1-TR-24": [
+        "Pałac Generalitat",
+        "Ulica Serranos"
+      ],
+      "Av1-P-40": "Wieże Serranos"
+    },
+    "Aventura2": {
+      "REF-1": "Wieże Serranos",
+      "REF-2": "Schron z czasów hiszpańskiej wojny domowej 1936-39",
+      "REF-3": "Pałac Generalitat Walenckiej",
+      "REF-4": "Ulica Caballeros",
+      "REF-5": "Parafia San Nicolás",
+      "REF-6": "Parafia San Nicolás (Brama Gotycka)",
+      "REF-7": "Plac Negrito",
+      "REF-8": "Plac Tossal",
+      "REF-9": "Brama Valldigna",
+      "REF-10": "Wieża Anioła (arabska)",
+      "REF-11": "Plac Matki Bożej",
+      "REF-12": "Katedra w Walencji (Wieża Miguelete)",
+      "REF-13": "Katedra w Walencji (Brama Barokowa)",
+      "REF-14": "Wieża Santa Catalina",
+      "REF-15": "Kościół Santa Catalina",
+      "REF-16": "Plac Okrągły",
+      "REF-17": "Plac Cudu Mocadoret (chusteczka)",
+      "Av2-P-0": "Wieże Serranos",
+      "Av2-P-1": "Wieże Serranos",
+      "Av2-P-2": "Wieże Serranos",
+      "Av2-TR-1": [
+        "Wieże Serranos",
+        "Schron z czasów hiszpańskiej wojny domowej 1936-39"
+      ],
+      "Av2-P-3": "Schron z czasów hiszpańskiej wojny domowej 1936-39",
+      "Av2-TR-2": [
+        "Schron z czasów hiszpańskiej wojny domowej 1936-39",
+        "Pałac Generalitat"
+      ],
+      "Av2-P-4": "Pałac Generalitat",
+      "Av2-TR-3": [
+        "Pałac Generalitat",
+        "Ulica Caballeros"
+      ],
+      "Av2-TR-4": [
+        "Ulica Caballeros",
+        "Kościół San Nicolás"
+      ],
+      "Av2-P-5": "Kościół San Nicolás",
+      "Av2-TR-5": [
+        "Kościół San Nicolás",
+        "Kościół San Nicolás"
+      ],
+      "Av2-P-6": "Kościół San Nicolás",
+      "Av2-P-7": "Kościół San Nicolás",
+      "Av2-P-8": "Kościół San Nicolás",
+      "Av2-TR-6": [
+        "Kościół San Nicolás",
+        "Plac Negrito"
+      ],
+      "Av2-P-9": "Plac Negrito",
+      "Av2-TR-7": [
+        "Plac Negrito",
+        "Ulica Caballeros"
+      ],
+      "Av2-P-10": "Plac Tossal",
+      "Av2-P-11": "Plac Tossal",
+      "Av2-TR-8": [
+        "Plac Tossal",
+        "Brama Valldigna"
+      ],
+      "Av2-P-12": "Brama Valldigna",
+      "Av2-TR-9": [
+        "Brama Valldigna",
+        "Wieża Anioła (wieża arabska)"
+      ],
+      "Av2-P-13": "Wieża Anioła (wieża arabska)",
+      "Av2-TR-10": [
+        "Wieża Anioła (wieża arabska)",
+        "Plac Matki Bożej"
+      ],
+      "Av2-P-14": "Plac Matki Bożej",
+      "Av2-P-15": "Plac Matki Bożej (Fontanna Neptuna)",
+      "Av2-P-16": "Plac Matki Bożej (ofiarowanie kwiatów)",
+      "Av2-P-17": "Plac Matki Bożej (bazylika)",
+      "Av2-P-18": "Plac Matki Bożej (latarnia katedry w Walencji)",
+      "Av2-P-19": "Plac Matki Bożej",
+      "Av2-TR-11": [
+        "Plac Matki Bożej",
+        "Brama Gotycka katedry w Walencji"
+      ],
+      "Av2-TR-12": [
+        "Brama Gotycka katedry w Walencji",
+        "Wieża Miguelete i Brama Żelazna (barokowa) katedry w Walencji"
+      ],
+      "Av2-P-20": "Wieża Miguelete",
+      "Av2-P-21": "Wieża Miguelete",
+      "Av2-P-22": "Brama Żelazna (barokowa) katedry w Walencji",
+      "Av2-TR-13": [
+        "Brama Żelazna (barokowa) katedry w Walencji",
+        "Barokowa Wieża Kościoła Santa Catalina"
+      ],
+      "Av2-P-23": "Barokowa Wieża Santa Catalina",
+      "Av2-P-24": "Barokowa Wieża Santa Catalina",
+      "Av2-TR-14": [
+        "Barokowa Wieża Kościoła Santa Catalina",
+        "Plac Lopego de Vegi"
+      ],
+      "Av2-P-25": "Plac Lopego de Vegi (Kościół Santa Catalina)",
+      "Av2-P-26": "Plac Lopego de Vegi (Kościół Santa Catalina)",
+      "Av2-P-27": "Plac Lopego de Vegi (wąski budynek)",
+      "Av2-TR-15": [
+        "Plac Lopego de Vegi",
+        "Plac Okrągły"
+      ],
+      "Av2-P-28": "Plac Okrągły",
+      "Av2-TR-16": [
+        "Plac Okrągły",
+        "Plac Cudu Mocadoret (chusteczka)"
+      ],
+      "Av2-P-29": "Plac Cudu Mocadoret (chusteczka)",
+      "Av2-TR-17": [
+        "Plac Cudu Mocadoret (chusteczka)",
+        "Targ Tapinería"
+      ],
+      "Av2-TR-18": [
+        "Targ Tapinería",
+        "Pałac Generalitat"
+      ],
+      "Av2-TR-19": [
+        "Pałac Generalitat",
+        "Wieże Serranos"
+      ],
+      "Av2-P-30": "Wieże Serranos"
+    },
+    "Aventura3": {
+      "REF-1": "Wieże Serranos",
+      "REF-2": "Most Serranos",
+      "REF-3": "Drewniany Most",
+      "REF-4": "Most Trójcy Świętej",
+      "REF-5": "Muzeum Sztuk Pięknych",
+      "REF-6": "Ruiny w parku Turia",
+      "REF-7": "Ogrody Królewskie (Viveros)",
+      "REF-8": "Most Królewski",
+      "REF-9": "Most Wystawowy",
+      "REF-10": "Most Kwiatów",
+      "REF-11": "Most Morski",
+      "REF-12": "Most Aragoński",
+      "REF-13": "Pałac Muzyki",
+      "REF-14": "Most Anioła Stróża",
+      "REF-15": "Gulliver",
+      "REF-16": "Most Królestwa",
+      "REF-17": "Skatepark",
+      "REF-18": "Opera Reina Sofía",
+      "REF-19": "Most Monteolivete",
+      "REF-20": "Muzeum Nauki Príncipe Felipe",
+      "REF-21": "Most Assut de l'Or (Złoty Jaz)",
+      "REF-22": "Ágora",
+      "REF-23": "Oceanogràfic (oceanarium)",
+      "REF-24": "Umbracle (zacieniona promenada)",
+      "REF-25": "Hemisfèric",
+      "REF-26": "Brama Morska",
+      "REF-27": "Pałac Sprawiedliwości",
+      "REF-28": "Fundacja Bancaja",
+      "REF-29": "Parafia Santo Tomás Apóstol i San Felipe Neri",
+      "REF-30": "Kościół San Juan del Hospital",
+      "REF-31": "Pałac Arcybiskupi",
+      "REF-32": "Katedra w Walencji",
+      "REF-33": "Plac Decymusa Juniusza Brutusa (Almoina)",
+      "REF-34": "Dom Punt de Gantxo (Dom Szydełka)",
+      "REF-35": "Plac Matki Bożej",
+      "Av3-P-0": "Wieże Serranos",
+      "Av3-TR-1": [
+        "Wieże Serranos",
+        "Plac Crida"
+      ],
+      "Av3-P-1": "Plac Crida",
+      "Av3-TR-2": [
+        "Plac Crida",
+        "Środek Mostu Serranos"
+      ],
+      "Av3-P-2": "Środek Mostu Serranos",
+      "Av3-P-3": "Środek Mostu Serranos",
+      "Av3-TR-3": [
+        "Środek Mostu Serranos",
+        "Ruiny w parku Turia"
+      ],
+      "Av3-P-4": "Ruiny w parku Turia",
+      "Av3-TR-4": [
+        "Ruiny w parku Turia",
+        "Ogrody Królewskie (Viveros)"
+      ],
+      "Av3-P-5": "Ogrody Królewskie (Viveros)",
+      "Av3-TR-5": [
+        "Ogrody Królewskie (Viveros)",
+        "Most Wystawowy"
+      ],
+      "Av3-P-6": "Most Wystawowy",
+      "Av3-TR-6": [
+        "Most Wystawowy",
+        "Most Kwiatów"
+      ],
+      "Av3-P-7": "Most Kwiatów",
+      "Av3-TR-7": [
+        "Most Kwiatów",
+        "Most Aragoński (górna część)"
+      ],
+      "Av3-P-8": "Most Aragoński",
+      "Av3-P-9": "Most Aragoński",
+      "Av3-TR-8": [
+        "Most Aragoński (górna część)",
+        "Most Morski (górna część)"
+      ],
+      "Av3-P-10": "Most Morski (górna część)",
+      "Av3-TR-9": [
+        "Most Morski",
+        "Pałac Muzyki"
+      ],
+      "Av3-P-11": "Pałac Muzyki",
+      "Av3-TR-10": [
+        "Pałac Muzyki",
+        "Gulliver"
+      ],
+      "Av3-P-12": "Gulliver",
+      "Av3-TR-11": [
+        "Gulliver",
+        "Skatepark"
+      ],
+      "Av3-P-13": "Skatepark",
+      "Av3-TR-12": [
+        "Skatepark",
+        "Punkt widokowy Miasta Sztuki i Nauki"
+      ],
+      "Av3-P-14": "Punkt widokowy Miasta Sztuki i Nauki",
+      "Av3-P-15": "Punkt widokowy Miasta Sztuki i Nauki",
+      "Av3-TR-13": [
+        "Punkt widokowy Miasta Sztuki i Nauki",
+        "Most Assut de l'Or (Złoty Jaz)"
+      ],
+      "Av3-P-16": "Most Assut de l'Or (Złoty Jaz)",
+      "Av3-TR-14": [
+        "Most Assut de l'Or (Złoty Jaz)",
+        "Ágora i Oceanogràfic"
+      ],
+      "Av3-P-17": "Ágora i Oceanogràfic",
+      "Av3-TR-15": [
+        "Ágora i Oceanogràfic",
+        "Umbracle (zacieniona promenada)"
+      ],
+      "Av3-P-18": "Umbracle (zacieniona promenada)",
+      "Av3-TR-16": [
+        "Umbracle (zacieniona promenada)",
+        "Hemisfèric"
+      ],
+      "Av3-P-19": "Hemisfèric",
+      "Av3-TR-17": [
+        "Miasto Sztuki i Nauki",
+        "Most Morski"
+      ],
+      "Av3-P-20": "Most Morski",
+      "Av3-TR-18": [
+        "Most Morski",
+        "Brama Morska"
+      ],
+      "Av3-P-21": "Brama Morska",
+      "Av3-TR-19": [
+        "Brama Morska",
+        "Pałac Sprawiedliwości"
+      ],
+      "Av3-P-22": "Pałac Sprawiedliwości",
+      "Av3-TR-20": [
+        "Pałac Sprawiedliwości",
+        "Fundacja Bancaja"
+      ],
+      "Av3-P-23": "Fundacja Bancaja",
+      "Av3-TR-21": [
+        "Fundacja Bancaja",
+        "Fundacja Bancaja"
+      ],
+      "Av3-P-24": "Fundacja Bancaja",
+      "Av3-TR-22": [
+        "Fundacja Bancaja",
+        "Kościół Santo Tomás Apóstol i San Felipe Neri, fontanna"
+      ],
+      "Av3-P-25": "Kościół Santo Tomás Apóstol i San Felipe Neri, fontanna",
+      "Av3-P-26": "Kościół Santo Tomás Apóstol i San Felipe Neri",
+      "Av3-TR-23": [
+        "Kościół San Vicente Ferrer i San Felipe Neri",
+        "Kościół San Juan del Hospital"
+      ],
+      "Av3-P-27": "Kościół San Juan del Hospital",
+      "Av3-TR-24": [
+        "Kościół San Juan del Hospital",
+        "Pałac Arcybiskupi"
+      ],
+      "Av3-P-28": "Pałac Arcybiskupi",
+      "Av3-TR-25": [
+        "Pałac Arcybiskupi",
+        "Katedra w Walencji (Brama Romańska)"
+      ],
+      "Av3-P-29": "Katedra w Walencji (Brama Romańska)",
+      "Av3-TR-26": [
+        "Katedra w Walencji (Brama Romańska)",
+        "Plac Decymusa Juniusza Brutusa (Plac Almoina)"
+      ],
+      "Av3-P-30": "Plac Decymusa Juniusza Brutusa (Plac Almoina), północny mur katedry w Walencji",
+      "Av3-P-31": "Plac Decymusa Juniusza Brutusa (Plac Almoina), północny mur katedry w Walencji",
+      "Av3-P-32": "Plac Decymusa Juniusza Brutusa (Plac Almoina), północny mur katedry w Walencji",
+      "Av3-P-33": "Plac Decymusa Juniusza Brutusa (Plac Almoina), Bazylika w Walencji",
+      "Av3-P-34": "Plac Decymusa Juniusza Brutusa (Plac Almoina), modernizm, Dom Punt de Gantxo",
+      "Av3-TR-27": [
+        "Plac Decymusa Juniusza Brutusa (Plac Almoina)",
+        "Plac Decymusa Juniusza Brutusa (Plac Almoina), Muzeum Archeologiczne"
+      ],
+      "Av3-P-35": "Plac Decymusa Juniusza Brutusa (Plac Almoina), Muzeum Archeologiczne",
+      "Av3-P-36": "Plac Decymusa Juniusza Brutusa (Plac Almoina), Muzeum Archeologiczne",
+      "Av3-TR-28": [
+        "Plac Decymusa Juniusza Brutusa (Plac Almoina), Muzeum Archeologiczne",
+        "Plac Matki Bożej"
+      ],
+      "Av3-P-37": "Plac Matki Bożej (Fontanna Neptuna)",
+      "Av3-P-38": "Plac Matki Bożej (Brama Gotycka katedry w Walencji)",
+      "Av3-TR-29": [
+        "Plac Matki Bożej",
+        "Wieże Serranos"
+      ],
+      "Av3-P-39": "Wieże Serranos"
+    },
+    "Aventura4": {
+      "REF-1": "Wieże Serranos",
+      "REF-2": "Muzeum Bożego Ciała (Muzeum Rocas)",
+      "REF-3": "Parafia Świętego Krzyża (Kościół Carmen)",
+      "REF-4": "Centrum Kultury Współczesnej El Carmen",
+      "REF-5": "Casa de los Gatos (Dom Kotów)",
+      "REF-6": "Muzeum IVAM",
+      "REF-7": "Most Sztuk",
+      "REF-8": "Most Chwał Walenckich",
+      "REF-9": "Stadion lekkoatletyczny",
+      "REF-10": "Most Campanar",
+      "REF-11": "Na Turia",
+      "REF-12": "Żółty Most (Dom Wody)",
+      "REF-13": "Most 9 Października",
+      "REF-14": "Park Cabecera",
+      "REF-15": "Bioparc (kasy biletowe)",
+      "REF-16": "Bioparc (zoo)",
+      "REF-17": "Jaz Molino del Sol (Młyn Słońca)",
+      "REF-18": "Muzeum Historii Walencji",
+      "REF-19": "Muszla w Turii",
+      "REF-20": "Most San José",
+      "REF-21": "Most Serranos (Plac Crida)",
+      "REF-22": "Drewniany Most",
+      "REF-23": "Most Trójcy Świętej",
+      "REF-24": "Muzeum Sztuk Pięknych",
+      "REF-25": "Ruiny w parku Turia",
+      "REF-26": "Ogrody Królewskie (Viveros)",
+      "REF-27": "Aleja Palmowa",
+      "REF-28": "Ruiny Pałacu Królewskiego",
+      "REF-29": "Pagórek Elío",
+      "REF-30": "Dom Głównego Ogrodnika",
+      "REF-31": "Miasteczko ruchu drogowego",
+      "REF-32": "Ulica Jardineros Mayores",
+      "REF-33": "Dawna zagroda Canet",
+      "REF-34": "Muzeum Nauk Przyrodniczych",
+      "REF-35": "Małe Ogrody Wersalskie",
+      "REF-36": "Ogród różany",
+      "REF-37": "Staw z kaczkami",
+      "REF-38": "Brama klasztoru San Julián",
+      "REF-39": "",
+      "REF-40": "",
+      "REF-41": "",
+      "REF-42": "",
+      "REF-43": "Most Królewski",
+      "REF-44": "Brama klasztoru San Julián",
+      "Av4-P-0": "Wieże Serranos",
+      "Av4-TR-1": [
+        "Wieże Serranos",
+        "Muzeum Bożego Ciała (Muzeum Rocas)"
+      ],
+      "Av4-P-1": "Muzeum Bożego Ciała (Muzeum Rocas)",
+      "Av4-TR-2": [
+        "Muzeum Bożego Ciała (Muzeum Rocas)",
+        "Parafia Świętego Krzyża (Kościół Carmen)"
+      ],
+      "Av4-P-2": "Parafia Świętego Krzyża (Kościół Carmen)",
+      "Av4-P-3": "Parafia Świętego Krzyża (Kościół Carmen)",
+      "Av4-TR-3": [
+        "Parafia Świętego Krzyża (Kościół Carmen)",
+        "Centrum Kultury Współczesnej El Carmen"
+      ],
+      "Av4-P-4": "Centrum Kultury Współczesnej El Carmen",
+      "Av4-P-5": "Centrum Kultury Współczesnej El Carmen",
+      "Av4-TR-4": [
+        "Centrum Kultury Współczesnej El Carmen",
+        "Casa de los Gatos (Dom Kotów)"
+      ],
+      "Av4-P-6": "Casa de los Gatos (Dom Kotów)",
+      "Av4-P-7": "Casa de los Gatos (Dom Kotów)",
+      "Av4-P-8": "Casa de los Gatos (Dom Kotów)",
+      "Av4-P-9": "Casa de los Gatos (Dom Kotów)",
+      "Av4-TR-5": [
+        "Casa de los Gatos (Dom Kotów)",
+        "Walencki Instytut Sztuki Nowoczesnej (IVAM)"
+      ],
+      "Av4-P-10": "Walencki Instytut Sztuki Nowoczesnej (IVAM)",
+      "Av4-P-11": "Walencki Instytut Sztuki Nowoczesnej (IVAM)",
+      "Av4-TR-6": [
+        "Walencki Instytut Sztuki Nowoczesnej (IVAM)",
+        "Stadion lekkoatletyczny"
+      ],
+      "Av4-P-12": "Stadion lekkoatletyczny",
+      "Av4-TR-7": [
+        "Stadion lekkoatletyczny",
+        "Na Turia"
+      ],
+      "Av4-P-13": "Na Turia",
+      "Av4-TR-8": [
+        "Na Turia (podwyższona platforma)",
+        "Na Turia (muzeum)"
+      ],
+      "Av4-P-14": "Na Turia",
+      "Av4-TR-9": [
+        "Na Turia",
+        "Żółty Most"
+      ],
+      "Av4-P-15": "Żółty Most",
+      "Av4-TR-10": [
+        "Żółty Most",
+        "Most 9 Października"
+      ],
+      "Av4-P-16": "Most 9 Października",
+      "Av4-TR-11": [
+        "Most 9 Października",
+        "Park Cabecera (El Morro)"
+      ],
+      "Av4-P-17": "Park Cabecera (El Morro)",
+      "Av4-P-18": "Park Cabecera (El Morro)",
+      "Av4-TR-12": [
+        "Park Cabecera (El Morro)",
+        "Bioparc"
+      ],
+      "Av4-P-19": "Bioparc",
+      "Av4-TR-13": [
+        "Bioparc",
+        "Molino del Sol (Młyn Słońca)"
+      ],
+      "Av4-P-20": "Molino del Sol (Młyn Słońca)",
+      "Av4-TR-14": [
+        "Molino del Sol (Młyn Słońca)",
+        "Muzeum Historii"
+      ],
+      "Av4-P-21": "Muzeum Historii",
+      "Av4-TR-15": [
+        "Muzeum Historii",
+        "Muszla w Turii"
+      ],
+      "Av4-P-22": "Muszla w Turii",
+      "Av4-TR-16": [
+        "Muszla w Turii",
+        "Most San José"
+      ],
+      "Av4-P-23": "Most San José",
+      "Av4-TR-17": [
+        "Most San José",
+        "Wieże Serranos"
+      ],
+      "Av4-P-24": "Wieże Serranos",
+      "Av4-TR-18": [
+        "Wieże Serranos",
+        "Środek Mostu Serranos"
+      ],
+      "Av4-P-25": "Środek Mostu Serranos",
+      "Av4-TR-19": [
+        "Środek Mostu Serranos",
+        "Ruiny w parku Turia"
+      ],
+      "Av4-P-26": "Ruiny w parku Turia",
+      "Av4-TR-20": [
+        "Ruiny w parku Turia",
+        "Ogrody Królewskie (Viveros)"
+      ],
+      "Av4-P-27": "Ogrody Królewskie (Viveros)",
+      "Av4-TR-21": [
+        "Ogrody Królewskie (Viveros)",
+        "Aleja Palmowa"
+      ],
+      "Av4-P-28": "Ruiny Pałacu Królewskiego w Walencji i pagórek generała Javiera Elío",
+      "Av4-TR-22": [
+        "Ruiny Pałacu Królewskiego w Walencji i pagórek generała Javiera Elío",
+        "Miasteczko ruchu drogowego"
+      ],
+      "Av4-TR-23": [
+        "Miasteczko ruchu drogowego",
+        "Muzeum Nauk Przyrodniczych"
+      ],
+      "Av4-P-29": "Muzeum Nauk Przyrodniczych",
+      "Av4-TR-24": [
+        "Muzeum Nauk Przyrodniczych",
+        "Ogród różany"
+      ],
+      "Av4-P-30": "Ogród różany",
+      "Av4-P-31": "Ogrody Królewskie (Viveros)",
+      "Av4-TR-25": [
+        "Zagroda Canet i Muzeum Nauk Przyrodniczych",
+        "Staw z kaczkami"
+      ],
+      "Av4-P-32": "Staw z kaczkami",
+      "Av4-TR-26": [
+        "Staw z kaczkami",
+        "Brama klasztoru San Julián"
+      ],
+      "Av4-P-33": "Brama klasztoru San Julián",
+      "Av4-TR-27": [
+        "Wejście do Ogrodów Królewskich (Viveros)",
+        "Most Królewski"
+      ],
+      "Av4-P-34": "Most Królewski",
+      "Av4-TR-28": [
+        "Most Królewski",
+        "Wieże Serranos"
+      ],
+      "Av4-P-35": "Wieże Serranos"
+    },
+    "Aventura5": {
+      "REF-1": "Wieże Serranos",
+      "REF-2": "Most Serranos",
+      "REF-3": "Ruiny w parku Turia",
+      "REF-4": "Ogrody Królewskie (Viveros)",
+      "REF-5": "Most Wystawowy",
+      "REF-6": "Most Kwiatów",
+      "REF-7": "Brama Morska",
+      "REF-8": "Dom Smoków",
+      "REF-9": "Targ Colón",
+      "REF-10": "Dawna Brama Żydowska",
+      "REF-11": "Arena walk byków",
+      "REF-12": "Dworzec Północny",
+      "REF-13": "Biblioteka Szpitala",
+      "REF-14": "Muzeum i Kolegium Cechu Jedwabników",
+      "REF-15": "Hala Targowa",
+      "REF-16": "Giełda Jedwabiu w Walencji",
+      "REF-17": "Wieże Quart",
+      "REF-18": "Muzeum Prehistorii Walencji",
+      "REF-19": "Walenckie Muzeum Etnologiczne",
+      "REF-20": "Kościół La Milagrosa",
+      "REF-21": "Walencki Instytut Sztuki Nowoczesnej (IVAM)",
+      "Av5-P-0": "Wieże Serranos",
+      "Av5-TR-1": [
+        "Wieże Serranos",
+        "Plac Crida"
+      ],
+      "Av5-P-1": "Plac Crida",
+      "Av5-TR-2": [
+        "Plac Crida",
+        "Środek Mostu Serranos"
+      ],
+      "Av5-P-2": "Środek Mostu Serranos",
+      "Av5-P-3": "Środek Mostu Serranos",
+      "Av5-TR-3": [
+        "Środek Mostu Serranos",
+        "Ruiny w parku Turia"
+      ],
+      "Av5-P-4": "Ruiny w parku Turia",
+      "Av5-TR-4": [
+        "Ruiny w parku Turia",
+        "Ogrody Królewskie (Viveros)"
+      ],
+      "Av5-P-5": "Ogrody Królewskie (Viveros)",
+      "Av5-TR-5": [
+        "Ogrody Królewskie (Viveros)",
+        "Most Wystawowy"
+      ],
+      "Av5-P-6": "Most Wystawowy",
+      "Av5-TR-6": [
+        "Most Wystawowy",
+        "Most Kwiatów"
+      ],
+      "Av5-P-7": "Most Kwiatów",
+      "Av5-TR-7": [
+        "Most Kwiatów",
+        "Brama Morska"
+      ],
+      "Av5-P-8": "Brama Morska",
+      "Av5-TR-8": [
+        "Brama Morska",
+        "Ulica Colón"
+      ],
+      "Av5-P-9": "Dom Smoków",
+      "Av5-TR-9": [
+        "Dom Smoków",
+        "Targ Colón"
+      ],
+      "Av5-P-10": "Targ Colón",
+      "Av5-P-11": "Targ Colón",
+      "Av5-P-12": "Targ Colón",
+      "Av5-TR-10": [
+        "Targ Colón",
+        "Targ Colón"
+      ],
+      "Av5-P-13": "Targ Colón",
+      "Av5-P-14": "Targ Colón",
+      "Av5-TR-11": [
+        "Targ Colón",
+        "Dawna Brama Żydowska w murach miejskich, ulica Colón"
+      ],
+      "Av5-P-15": "Dawna Brama Żydowska w murach miejskich, ulica Colón",
+      "Av5-TR-12": [
+        "Dawna Brama Żydowska w murach miejskich, ulica Colón",
+        "Arena walk byków"
+      ],
+      "Av5-P-16": "Arena walk byków",
+      "Av5-TR-13": [
+        "Arena walk byków",
+        "Dworzec Północny"
+      ],
+      "Av5-P-17": "Dworzec Północny (pociąg)",
+      "Av5-TR-14": [
+        "Dworzec Północny",
+        "Dworzec Północny"
+      ],
+      "Av5-P-18": "Dworzec Północny",
+      "Av5-TR-15": [
+        "Dworzec Północny",
+        "Ulica Szpitalna"
+      ],
+      "Av5-P-19": "Ulica Szpitalna (pustelnia Santa Lucía)",
+      "Av5-P-20": "Ulica Szpitalna (pustelnia Santa Lucía)",
+      "Av5-P-21": "Ulica Szpitalna (pustelnia Santa Lucía)",
+      "Av5-TR-16": [
+        "Ulica Szpitalna (pustelnia Santa Lucía)",
+        "Muzeum i Kolegium Cechu Jedwabników"
+      ],
+      "Av5-P-22": "Muzeum i Kolegium Cechu Jedwabników",
+      "Av5-P-23": "Muzeum i Kolegium Cechu Jedwabników",
+      "Av5-TR-17": [
+        "Muzeum i Kolegium Cechu Jedwabników",
+        "Biblioteka Szpitala"
+      ],
+      "Av5-P-24": "Biblioteka Szpitala",
+      "Av5-TR-18": [
+        "Biblioteka Szpitala",
+        "Hala Targowa"
+      ],
+      "Av5-P-25": "Hala Targowa",
+      "Av5-P-26": "Hala Targowa",
+      "Av5-TR-19": [
+        "Hala Targowa",
+        "Giełda Jedwabiu w Walencji"
+      ],
+      "Av5-P-27": "Giełda Jedwabiu w Walencji",
+      "Av5-P-28": "Giełda Jedwabiu w Walencji",
+      "Av5-P-29": "Giełda Jedwabiu w Walencji",
+      "Av5-P-30": "Giełda Jedwabiu w Walencji",
+      "Av5-TR-20": [
+        "Giełda Jedwabiu w Walencji",
+        "Wieże Quart"
+      ],
+      "Av5-P-31": "Wieże Quart",
+      "Av5-P-32": "Wieże Quart",
+      "Av5-TR-21": [
+        "Wieże Quart",
+        "Muzeum Prehistorii i Etnologii"
+      ],
+      "Av5-P-33": "Muzeum Prehistorii i Etnologii",
+      "Av5-TR-22": [
+        "Muzeum Prehistorii i Etnologii",
+        "Kościół La Milagrosa"
+      ],
+      "Av5-P-34": "Kościół La Milagrosa",
+      "Av5-TR-23": [
+        "Kościół La Milagrosa",
+        "Walencki Instytut Sztuki Nowoczesnej (IVAM)"
+      ],
+      "Av5-P-35": "Walencki Instytut Sztuki Nowoczesnej (IVAM)",
+      "Av5-TR-24": [
+        "Walencki Instytut Sztuki Nowoczesnej (IVAM)",
+        "Wieże Serranos"
+      ],
+      "Av5-P-36": "Wieże Serranos"
+    },
+    "AventuraFallas": {
+      "REF-1": "Wieże Serranos",
+      "REF-2": "Most Serranos",
+      "REF-3": "Ulica Muro de Santa Ana",
+      "REF-4": "Kościół San Lorenzo",
+      "REF-5": "Plac Matki Bożej",
+      "REF-6": "Królewska Bazylika Matki Bożej Opuszczonych",
+      "REF-7": "Katedra w Walencji",
+      "REF-8": "Katedra w Walencji",
+      "REF-9": "Plac Królowej",
+      "REF-10": "Wieża Santa Catalina",
+      "REF-11": "Plac Ratuszowy",
+      "REF-12": "Ratusz w Walencji",
+      "REF-13": "Pałac Komunikacji (poczta)",
+      "REF-14": "Budynek Suay",
+      "REF-15": "Hala Targowa",
+      "REF-16": "Królewska Parafia Santos Juanes (San Juan del Mercado)",
+      "REF-17": "Giełda Jedwabiu w Walencji",
+      "REF-18": "Plac Doktora Lópeza Collado",
+      "REF-19": "Plac Negrito",
+      "REF-20": "Ulica Caballeros",
+      "REF-21": "Pałac Generalitat Walenckiej",
+      "AvFallas-P-0": "Wieże Serranos",
+      "AvFallas-TR-1": [
+        "Wieże Serranos",
+        "Plac Crida"
+      ],
+      "AvFallas-P-1": "Plac Crida",
+      "AvFallas-TR-2": [
+        "Plac Crida",
+        "Most Serranos"
+      ],
+      "AvFallas-P-2": "Most Serranos",
+      "AvFallas-TR-3": [
+        "Plac Crida",
+        "Ulica Muro de Santa Ana"
+      ],
+      "AvFallas-P-3": "Ulica Muro de Santa Ana",
+      "AvFallas-TR-4": [
+        "Ulica Muro de Santa Ana",
+        "Kościół San Lorenzo"
+      ],
+      "AvFallas-P-4": "Kościół San Lorenzo",
+      "AvFallas-TR-5": [
+        "Kościół San Lorenzo",
+        "Plac Matki Bożej"
+      ],
+      "AvFallas-P-5": "Plac Matki Bożej",
+      "AvFallas-P-6": "Plac Matki Bożej",
+      "AvFallas-P-7": "Plac Matki Bożej",
+      "AvFallas-TR-6": [
+        "Plac Matki Bożej",
+        "Wieża Miguelete"
+      ],
+      "AvFallas-P-8": "Wieża Miguelete",
+      "AvFallas-P-9": "Wieża Miguelete",
+      "AvFallas-P-10": "Brama Żelazna (barokowa) katedry w Walencji",
+      "AvFallas-P-11": "Brama Żelazna (barokowa) katedry w Walencji",
+      "AvFallas-TR-7": [
+        "Brama Żelazna (barokowa) katedry w Walencji",
+        "Barokowa Wieża Kościoła Santa Catalina"
+      ],
+      "AvFallas-P-12": "Barokowa Wieża Santa Catalina",
+      "AvFallas-TR-8": [
+        "Barokowa Wieża Santa Catalina",
+        "Plac Ratuszowy"
+      ],
+      "AvFallas-P-13": "Plac Ratuszowy",
+      "AvFallas-P-14": "Plac Ratuszowy",
+      "AvFallas-TR-9": [
+        "Plac Ratuszowy",
+        "Gmach ratusza w Walencji"
+      ],
+      "AvFallas-P-15": "Gmach ratusza",
+      "AvFallas-P-16": "Gmach ratusza",
+      "AvFallas-TR-10": [
+        "Gmach ratusza",
+        "Pałac Komunikacji (poczta)"
+      ],
+      "AvFallas-P-17": "Pałac Komunikacji (poczta)",
+      "AvFallas-P-18": "Budynek Suay (La Equitativa)",
+      "AvFallas-TR-11": [
+        "Pałac Komunikacji",
+        "Hala Targowa"
+      ],
+      "AvFallas-P-19": "Hala Targowa",
+      "AvFallas-TR-12": [
+        "Hala Targowa",
+        "Kościół Santos Juanes (San Juan del Mercado)"
+      ],
+      "AvFallas-P-20": "Kościół Santos Juanes (San Juan del Mercado)",
+      "AvFallas-P-21": "Kościół Santos Juanes (San Juan del Mercado)",
+      "AvFallas-TR-13": [
+        "Kościół Santos Juanes",
+        "Giełda Jedwabiu w Walencji"
+      ],
+      "AvFallas-P-22": "Giełda Jedwabiu w Walencji",
+      "AvFallas-P-23": "Giełda Jedwabiu w Walencji",
+      "AvFallas-TR-14": [
+        "Giełda Jedwabiu w Walencji",
+        "Giełda Jedwabiu w Walencji"
+      ],
+      "AvFallas-TR-15": [
+        "Giełda Jedwabiu w Walencji",
+        "Plac Doktora Lópeza Collado"
+      ],
+      "AvFallas-P-24": "Plac Doktora Lópeza Collado",
+      "AvFallas-TR-16": [
+        "Plac Doktora Lópeza Collado",
+        "Plac Negrito (Fontanna Negrito)"
+      ],
+      "AvFallas-P-25": "Fontanna Negrito",
+      "AvFallas-TR-17": [
+        "Plac Negrito",
+        "Ulica Caballeros"
+      ],
+      "AvFallas-P-26": "Pałac Generalitat",
+      "AvFallas-TR-18": [
+        "Pałac Generalitat",
+        "Ulica Serranos"
+      ],
+      "AvFallas-P-27": "Wieże Serranos"
+    },
+    "Aventura34km": {
+      "REF-1": "Wieże Serranos",
+      "REF-2": "Most Serranos (Plac Crida)",
+      "REF-3": "Muzeum Sztuk Pięknych",
+      "REF-4": "Most Wystawowy",
+      "REF-5": "Most Kwiatów",
+      "REF-6": "Most Morski",
+      "REF-7": "Most Aragoński",
+      "REF-8": "Pałac Muzyki",
+      "REF-9": "Most Anioła Stróża",
+      "REF-10": "Gulliver",
+      "REF-11": "Skatepark",
+      "REF-12": "Opera Reina Sofía",
+      "REF-13": "Most Monteolivete",
+      "REF-14": "Muzeum Nauki Príncipe Felipe",
+      "REF-15": "Most Assut de l'Or (Złoty Jaz)",
+      "REF-16": "Ágora",
+      "REF-17": "Oceanogràfic (oceanarium)",
+      "REF-18": "Umbracle (zacieniona promenada)",
+      "REF-19": "Hemisfèric",
+      "REF-20": "Cysterna Mostu Kwiatów",
+      "REF-21": "Brama Morska",
+      "REF-22": "Dom Smoków",
+      "REF-23": "Targ Colón",
+      "REF-24": "Dawna Brama Żydowska",
+      "REF-25": "Arena walk byków",
+      "REF-26": "Dworzec Północny",
+      "REF-27": "Plac Ratuszowy",
+      "REF-28": "Plac Ratuszowy",
+      "REF-29": "Pałac Komunikacji (poczta)",
+      "REF-30": "Bank Centralny Walencji",
+      "REF-31": "Pałac Markiza de Dos Aguas (Narodowe Muzeum Ceramiki)",
+      "REF-32": "Hala Targowa",
+      "REF-33": "Królewska Parafia Santos Juanes (San Juan del Mercado)",
+      "REF-34": "Giełda Jedwabiu w Walencji",
+      "REF-35": "Plac Doktora Lópeza Collado",
+      "REF-36": "Plac Okrągły",
+      "REF-37": "Plac Lopego de Vegi (wąski budynek)",
+      "REF-38": "Wieża Santa Catalina",
+      "REF-39": "Katedra w Walencji (Wieża Miguelete)",
+      "REF-40": "Katedra w Walencji",
+      "REF-41": "Królewska Bazylika Matki Bożej Opuszczonych",
+      "REF-42": "Muzeum Archeologiczne Almoina",
+      "REF-43": "Plac Matki Bożej",
+      "REF-44": "Pałac Generalitat Walenckiej",
+      "REF-45": "Ulica Caballeros",
+      "REF-46": "Parafia San Nicolás",
+      "REF-47": "Parafia San Nicolás (Brama Gotycka)",
+      "REF-48": "Plac Negrito",
+      "REF-49": "Plac Tossal",
+      "REF-50": "Brama Valldigna",
+      "REF-51": "Wieża Anioła (arabska)",
+      "REF-52": "Schron z czasów hiszpańskiej wojny domowej 1936-39",
+      "REF-53": "Muzeum Bożego Ciała (Muzeum Rocas)",
+      "REF-54": "Parafia Świętego Krzyża (Kościół Carmen)",
+      "REF-55": "Centrum Kultury Współczesnej El Carmen",
+      "REF-56": "Casa de los Gatos (Dom Kotów)",
+      "REF-57": "Walencki Instytut Sztuki Nowoczesnej (IVAM)",
+      "REF-58": "Muzeum Prehistorii Walencji",
+      "REF-59": "Walenckie Muzeum Etnologiczne",
+      "REF-60": "Kościół La Milagrosa",
+      "REF-61": "Wieże Quart",
+      "REF-62": "Biblioteka Szpitala",
+      "REF-63": "Muzeum i Kolegium Cechu Jedwabników",
+      "REF-64": "Ogród Botaniczny",
+      "REF-65": "Ogród Hesperyd",
+      "REF-66": "Stadion lekkoatletyczny",
+      "REF-67": "Most Campanar",
+      "REF-68": "Na Turia",
+      "REF-69": "Żółty Most (Dom Wody)",
+      "REF-70": "Most 9 Października",
+      "REF-71": "Park Cabecera",
+      "REF-72": "Jaz Molino del Sol (Młyn Słońca)",
+      "REF-73": "Bioparc (kasy biletowe)",
+      "REF-74": "Muzeum Historii Walencji",
+      "REF-75": "Most San José",
+      "REF-76": "Ruiny w parku Turia",
+      "REF-77": "Ogrody Królewskie (Viveros)",
+      "REF-78": "Most Królewski",
+      "REF-79": "Ogród Glorieta",
+      "REF-80": "Pałac Sprawiedliwości",
+      "REF-81": "Fundacja Bancaja",
+      "REF-82": "Parafia Santo Tomás Apóstol i San Felipe Neri",
+      "REF-83": "Kościół San Juan del Hospital",
+      "REF-84": "Pałac Arcybiskupi",
+      "REF-85": "Muzeum Miejskie",
+      "REF-86": "Krypta San Vicente Mártir",
+      "REF-87": "Almudín",
+      "REF-88": "Kościół San Lorenzo",
+      "REF-89": "Pałac Borgiów (Parlament Walencki)",
+      "REF-90": "Aleja Palmowa",
+      "REF-91": "Miasteczko ruchu drogowego",
+      "Av34km-P-0": "Wieże Serranos",
+      "Av34km-TR-1": [
+        "Wieże Serranos",
+        "Plac Crida"
+      ],
+      "Av34km-P-1": "Plac Crida",
+      "Av34km-TR-2": [
+        "Plac Crida",
+        "Środek Mostu Serranos"
+      ],
+      "Av34km-P-2": "Środek Mostu Serranos",
+      "Av34km-TR-3": [
+        "Środek Mostu Serranos",
+        "Most Wystawowy"
+      ],
+      "Av34km-P-3": "Most Wystawowy",
+      "Av34km-TR-4": [
+        "Most Wystawowy",
+        "Most Kwiatów"
+      ],
+      "Av34km-P-4": "Most Kwiatów",
+      "Av34km-TR-5": [
+        "Most Kwiatów",
+        "Most Aragoński"
+      ],
+      "Av34km-P-5": "Most Aragoński",
+      "Av34km-TR-6": [
+        "Most Aragoński",
+        "Most Morski"
+      ],
+      "Av34km-P-6": "Most Morski",
+      "Av34km-TR-7": [
+        "Most Morski",
+        "Pałac Muzyki"
+      ],
+      "Av34km-P-7": "Pałac Muzyki",
+      "Av34km-TR-8": [
+        "Pałac Muzyki",
+        "Gulliver"
+      ],
+      "Av34km-P-8": "Gulliver",
+      "Av34km-TR-9": [
+        "Gulliver",
+        "Skatepark"
+      ],
+      "Av34km-P-9": "Skatepark",
+      "Av34km-TR-10": [
+        "Skatepark",
+        "Punkt widokowy Miasta Sztuki i Nauki"
+      ],
+      "Av34km-P-10": "Punkt widokowy Miasta Sztuki i Nauki",
+      "Av34km-P-11": "Punkt widokowy Miasta Sztuki i Nauki",
+      "Av34km-TR-11": [
+        "Punkt widokowy Miasta Sztuki i Nauki",
+        "Most Assut de l'Or (Złoty Jaz)"
+      ],
+      "Av34km-P-12": "Most Assut de l'Or (Złoty Jaz)",
+      "Av34km-TR-12": [
+        "Most Assut de l'Or (Złoty Jaz)",
+        "Ágora i Oceanogràfic"
+      ],
+      "Av34km-P-13": "Ágora i Oceanogràfic",
+      "Av34km-TR-13": [
+        "Ágora i Oceanogràfic",
+        "Umbracle (zacieniona promenada)"
+      ],
+      "Av34km-P-14": "Umbracle (zacieniona promenada)",
+      "Av34km-TR-14": [
+        "Umbracle (zacieniona promenada)",
+        "Hemisfèric"
+      ],
+      "Av34km-P-15": "Hemisfèric",
+      "Av34km-TR-15": [
+        "Miasto Sztuki i Nauki",
+        "Most Morski"
+      ],
+      "Av34km-P-16": "Most Morski",
+      "Av34km-TR-16": [
+        "Most Morski",
+        "Brama Morska"
+      ],
+      "Av34km-P-17": "Brama Morska",
+      "Av34km-TR-17": [
+        "Brama Morska",
+        "Ulica Colón"
+      ],
+      "Av34km-P-18": "Dom Smoków",
+      "Av34km-TR-18": [
+        "Dom Smoków",
+        "Targ Colón"
+      ],
+      "Av34km-P-19": "Targ Colón",
+      "Av34km-P-20": "Targ Colón",
+      "Av34km-P-21": "Targ Colón",
+      "Av34km-TR-19": [
+        "Targ Colón",
+        "Targ Colón"
+      ],
+      "Av34km-P-22": "Targ Colón",
+      "Av34km-TR-20": [
+        "Targ Colón",
+        "Dawna Brama Żydowska w murach miejskich, ulica Colón"
+      ],
+      "Av34km-P-23": "Dawna Brama Żydowska w murach miejskich, ulica Colón",
+      "Av34km-TR-21": [
+        "Dawna Brama Żydowska w murach miejskich, ulica Colón",
+        "Arena walk byków"
+      ],
+      "Av34km-P-24": "Arena walk byków",
+      "Av34km-TR-22": [
+        "Arena walk byków",
+        "Dworzec Północny"
+      ],
+      "Av34km-P-25": "Dworzec Północny (pociąg)",
+      "Av34km-TR-23": [
+        "Dworzec Północny",
+        "Dworzec Północny"
+      ],
+      "Av34km-P-26": "Dworzec Północny",
+      "Av34km-TR-24": [
+        "Dworzec Północny",
+        "Plac Ratuszowy"
+      ],
+      "Av34km-P-27": "Plac Ratuszowy",
+      "Av34km-P-28": "Gmach ratusza",
+      "Av34km-TR-25": [
+        "Gmach ratusza",
+        "Pałac Komunikacji (poczta)"
+      ],
+      "Av34km-P-29": "Pałac Komunikacji (poczta)",
+      "Av34km-P-30": "Budynek Suay (La Equitativa)",
+      "Av34km-TR-26": [
+        "Pałac Komunikacji",
+        "Bank Walencji"
+      ],
+      "Av34km-P-31": "Bank Walencji",
+      "Av34km-TR-27": [
+        "Bank Walencji",
+        "Pałac Markiza de Dos Aguas (Narodowe Muzeum Ceramiki)"
+      ],
+      "Av34km-P-32": "Pałac Markiza de Dos Aguas (Narodowe Muzeum Ceramiki)",
+      "Av34km-TR-28": [
+        "Pałac Markiza",
+        "Hala Targowa"
+      ],
+      "Av34km-P-33": "Hala Targowa",
+      "Av34km-TR-29": [
+        "Hala Targowa",
+        "Kościół Santos Juanes (San Juan del Mercado)"
+      ],
+      "Av34km-P-34": "Kościół Santos Juanes (San Juan del Mercado)",
+      "Av34km-P-35": "Kościół Santos Juanes (San Juan del Mercado)",
+      "Av34km-TR-30": [
+        "Kościół Santos Juanes (San Juan del Mercado)",
+        "Giełda Jedwabiu w Walencji"
+      ],
+      "Av34km-P-36": "Giełda Jedwabiu w Walencji",
+      "Av34km-P-37": "Giełda Jedwabiu w Walencji",
+      "Av34km-P-38": "Giełda Jedwabiu w Walencji",
+      "Av34km-P-39": "Giełda Jedwabiu w Walencji",
+      "Av34km-P-40": "Giełda Jedwabiu w Walencji",
+      "Av34km-P-41": "Giełda Jedwabiu w Walencji",
+      "Av34km-TR-31": [
+        "Giełda Jedwabiu w Walencji",
+        "Giełda Jedwabiu w Walencji"
+      ],
+      "Av34km-P-42": "Giełda Jedwabiu w Walencji",
+      "Av34km-TR-32": [
+        "Giełda Jedwabiu w Walencji",
+        "Giełda Jedwabiu w Walencji"
+      ],
+      "Av34km-TR-33": [
+        "Giełda Jedwabiu w Walencji",
+        "Giełda Jedwabiu w Walencji"
+      ],
+      "Av34km-P-43": "Giełda Jedwabiu w Walencji",
+      "Av34km-TR-34": [
+        "Brama Gotycka Giełdy Jedwabiu",
+        "Plac Doktora Lópeza Collado"
+      ],
+      "Av34km-P-44": "Plac Doktora Lópeza Collado",
+      "Av34km-TR-35": [
+        "Plac Doktora Lópeza Collado",
+        "Plac Okrągły"
+      ],
+      "Av34km-P-45": "Plac Okrągły",
+      "Av34km-TR-36": [
+        "Plac Okrągły",
+        "Plac Lopego de Vegi"
+      ],
+      "Av34km-P-46": "Plac Lopego de Vegi (wąski budynek)",
+      "Av34km-P-47": "Plac Lopego de Vegi (Kościół Santa Catalina)",
+      "Av34km-P-48": "Plac Lopego de Vegi (Kościół Santa Catalina)",
+      "Av34km-P-49": "Plac Lopego de Vegi (Kościół Santa Catalina)",
+      "Av34km-TR-37": [
+        "Plac Lopego de Vegi",
+        "Wieża Santa Catalina"
+      ],
+      "Av34km-P-50": "Barokowa Wieża Santa Catalina",
+      "Av34km-P-51": "Barokowa Wieża Santa Catalina",
+      "Av34km-TR-38": [
+        "Barokowa Wieża Kościoła Santa Catalina",
+        "Wieża Miguelete"
+      ],
+      "Av34km-P-52": "Wieża Miguelete",
+      "Av34km-P-53": "Wieża Miguelete",
+      "Av34km-P-54": "Brama Żelazna (barokowa) katedry w Walencji",
+      "Av34km-TR-39": [
+        "Brama Żelazna (barokowa) katedry w Walencji",
+        "Brama Romańska katedry w Walencji"
+      ],
+      "Av34km-P-55": "Katedra w Walencji (Brama Romańska)",
+      "Av34km-TR-40": [
+        "Katedra w Walencji (Brama Romańska)",
+        "Plac Decymusa Juniusza Brutusa (Plac Almoina)"
+      ],
+      "Av34km-P-56": "Plac Decymusa Juniusza Brutusa",
+      "Av34km-P-57": "Plac Decymusa Juniusza Brutusa",
+      "Av34km-P-58": "Plac Decymusa Juniusza Brutusa",
+      "Av34km-P-59": "Plac Decymusa Juniusza Brutusa (Bazylika w Walencji)",
+      "Av34km-P-60": "Plac Decymusa Juniusza Brutusa",
+      "Av34km-P-61": "Plac Decymusa Juniusza Brutusa (Dom Punt de Gantxo)",
+      "Av34km-P-62": "Plac Decymusa Juniusza Brutusa (Dom Punt de Gantxo)",
+      "Av34km-TR-41": [
+        "Plac Decymusa Juniusza Brutusa",
+        "Plac Decymusa Juniusza Brutusa (Muzeum Archeologiczne)"
+      ],
+      "Av34km-P-63": "Plac Decymusa Juniusza Brutusa (Muzeum Archeologiczne)",
+      "Av34km-P-64": "Plac Decymusa Juniusza Brutusa (Plac Almoina), Muzeum Archeologiczne",
+      "Av34km-P-65": "Plac Decymusa Juniusza Brutusa (latarnia katedry w Walencji)",
+      "Av34km-TR-42": [
+        "Plac Decymusa Juniusza Brutusa (Muzeum Archeologiczne)",
+        "Plac Matki Bożej"
+      ],
+      "Av34km-P-66": "Plac Matki Bożej",
+      "Av34km-P-67": "Plac Matki Bożej",
+      "Av34km-P-68": "Plac Matki Bożej",
+      "Av34km-TR-43": [
+        "Plac Matki Bożej",
+        "Pałac Generalitat Walenckiej"
+      ],
+      "Av34km-P-69": "Pałac Generalitat Walenckiej",
+      "Av34km-TR-44": [
+        "Pałac Generalitat Walenckiej",
+        "Ulica Caballeros"
+      ],
+      "Av34km-TR-45": [
+        "Ulica Caballeros",
+        "Kościół San Nicolás"
+      ],
+      "Av34km-P-70": "Kościół San Nicolás",
+      "Av34km-TR-46": [
+        "Kościół San Nicolás",
+        "Kościół San Nicolás"
+      ],
+      "Av34km-P-71": "Kościół San Nicolás",
+      "Av34km-P-72": "Kościół San Nicolás",
+      "Av34km-TR-47": [
+        "Kościół San Nicolás",
+        "Plac Negrito"
+      ],
+      "Av34km-P-73": "Plac Negrito",
+      "Av34km-TR-48": [
+        "Plac Negrito",
+        "Ulica Caballeros"
+      ],
+      "Av34km-P-74": "Plac Tossal",
+      "Av34km-P-75": "Plac Tossal",
+      "Av34km-TR-49": [
+        "Plac Tossal",
+        "Brama Valldigna"
+      ],
+      "Av34km-P-76": "Brama Valldigna",
+      "Av34km-TR-50": [
+        "Brama Valldigna",
+        "Wieża Anioła (wieża arabska)"
+      ],
+      "Av34km-P-77": "Wieża Anioła (wieża arabska)",
+      "Av34km-TR-51": [
+        "Wieża Anioła (wieża arabska)",
+        "Schron z czasów hiszpańskiej wojny domowej 1936-39"
+      ],
+      "Av34km-P-78": "Schron z czasów hiszpańskiej wojny domowej 1936-39",
+      "Av34km-TR-52": [
+        "Schron z czasów hiszpańskiej wojny domowej 1936-39",
+        "Muzeum Bożego Ciała (Muzeum Rocas)"
+      ],
+      "Av34km-P-79": "Muzeum Bożego Ciała (Muzeum Rocas)",
+      "Av34km-TR-53": [
+        "Muzeum Bożego Ciała (Muzeum Rocas)",
+        "Parafia Świętego Krzyża (Kościół Carmen)"
+      ],
+      "Av34km-P-80": "Parafia Świętego Krzyża (Kościół Carmen)",
+      "Av34km-P-81": "Parafia Świętego Krzyża (Kościół Carmen)",
+      "Av34km-TR-54": [
+        "Parafia Świętego Krzyża (Kościół Carmen)",
+        "Centrum Kultury Współczesnej El Carmen"
+      ],
+      "Av34km-P-82": "Centrum Kultury Współczesnej El Carmen",
+      "Av34km-P-83": "Centrum Kultury Współczesnej El Carmen",
+      "Av34km-TR-55": [
+        "Centrum Kultury Współczesnej El Carmen",
+        "Casa de los Gatos (Dom Kotów)"
+      ],
+      "Av34km-P-84": "Casa de los Gatos (Dom Kotów)",
+      "Av34km-P-85": "Casa de los Gatos (Dom Kotów)",
+      "Av34km-P-86": "Casa de los Gatos (Dom Kotów)",
+      "Av34km-P-87": "Casa de los Gatos (Dom Kotów)",
+      "Av34km-TR-56": [
+        "Casa de los Gatos (Dom Kotów)",
+        "Walencki Instytut Sztuki Nowoczesnej (IVAM)"
+      ],
+      "Av34km-P-88": "Walencki Instytut Sztuki Nowoczesnej (IVAM)",
+      "Av34km-P-89": "Walencki Instytut Sztuki Nowoczesnej (IVAM)",
+      "Av34km-TR-57": [
+        "Walencki Instytut Sztuki Nowoczesnej (IVAM)",
+        "Muzeum Prehistorii i Etnologii"
+      ],
+      "Av34km-P-90": "Muzeum Prehistorii i Etnologii",
+      "Av34km-TR-58": [
+        "Muzeum Prehistorii i Etnologii",
+        "Kościół La Milagrosa"
+      ],
+      "Av34km-P-91": "Kościół La Milagrosa",
+      "Av34km-TR-59": [
+        "Kościół La Milagrosa",
+        "Wieże Quart"
+      ],
+      "Av34km-P-92": "Wieże Quart",
+      "Av34km-P-93": "Wieże Quart",
+      "Av34km-TR-60": [
+        "Wieże Quart",
+        "Biblioteka Szpitala"
+      ],
+      "Av34km-P-94": "Ulica Szpitalna (pustelnia Santa Lucía)",
+      "Av34km-P-95": "Ulica Szpitalna (pustelnia Santa Lucía)",
+      "Av34km-P-96": "Ulica Szpitalna (pustelnia Santa Lucía)",
+      "Av34km-TR-61": [
+        "Ulica Szpitalna (pustelnia Santa Lucía)",
+        "Muzeum i Kolegium Cechu Jedwabników"
+      ],
+      "Av34km-P-97": "Muzeum i Kolegium Cechu Jedwabników",
+      "Av34km-P-98": "Muzeum i Kolegium Cechu Jedwabników",
+      "Av34km-TR-62": [
+        "Muzeum i Kolegium Cechu Jedwabników",
+        "Biblioteka Szpitala"
+      ],
+      "Av34km-P-99": "Biblioteka Szpitala",
+      "Av34km-TR-63": [
+        "Biblioteka Szpitala",
+        "Wieże Quart"
+      ],
+      "Av34km-P-100": "Wieże Quart",
+      "Av34km-TR-64": [
+        "Wieże Quart",
+        "Ogród Botaniczny"
+      ],
+      "Av34km-P-101": "Ogród Botaniczny",
+      "Av34km-TR-65": [
+        "Ogród Botaniczny",
+        "Ogród Hesperyd"
+      ],
+      "Av34km-P-102": "Ogród Hesperyd",
+      "Av34km-TR-66": [
+        "Ogród Hesperyd",
+        "Stadion lekkoatletyczny"
+      ],
+      "Av34km-P-103": "Stadion lekkoatletyczny",
+      "Av34km-TR-67": [
+        "Stadion lekkoatletyczny",
+        "Na Turia"
+      ],
+      "Av34km-P-104": "Na Turia",
+      "Av34km-TR-68": [
+        "Na Turia (podwyższona platforma)",
+        "Na Turia (muzeum)"
+      ],
+      "Av34km-P-105": "Na Turia",
+      "Av34km-TR-69": [
+        "Na Turia",
+        "Żółty Most"
+      ],
+      "Av34km-P-106": "Żółty Most",
+      "Av34km-TR-70": [
+        "Żółty Most",
+        "Most 9 Października"
+      ],
+      "Av34km-P-107": "Most 9 Października",
+      "Av34km-TR-71": [
+        "Most 9 Października",
+        "Park Cabecera (El Morro)"
+      ],
+      "Av34km-P-108": "Park Cabecera (El Morro)",
+      "Av34km-P-109": "Park Cabecera (El Morro)",
+      "Av34km-TR-72": [
+        "Park Cabecera (El Morro)",
+        "Bioparc"
+      ],
+      "Av34km-P-110": "Bioparc",
+      "Av34km-TR-73": [
+        "Bioparc",
+        "Molino del Sol (Młyn Słońca)"
+      ],
+      "Av34km-P-111": "Molino del Sol (Młyn Słońca)",
+      "Av34km-TR-74": [
+        "Molino del Sol (Młyn Słońca)",
+        "Muzeum Historii"
+      ],
+      "Av34km-P-112": "Muzeum Historii",
+      "Av34km-TR-75": [
+        "Muzeum Historii",
+        "Muszla w Turii"
+      ],
+      "Av34km-P-113": "Muszla w Turii",
+      "Av34km-TR-76": [
+        "Muszla w Turii",
+        "Most San José"
+      ],
+      "Av34km-P-114": "Most San José",
+      "Av34km-TR-77": [
+        "Most San José",
+        "Wieże Serranos"
+      ],
+      "Av34km-P-115": "Wieże Serranos",
+      "Av34km-TR-78": [
+        "Środek Mostu Serranos",
+        "Ruiny w parku Turia"
+      ],
+      "Av34km-P-116": "Ruiny w parku Turia",
+      "Av34km-TR-79": [
+        "Ruiny w parku Turia",
+        "Ogrody Królewskie (Viveros)"
+      ],
+      "Av34km-P-117": "Ogrody Królewskie (Viveros)",
+      "Av34km-TR-80": [
+        "Ogrody Królewskie (Viveros)",
+        "Aleja Palmowa"
+      ],
+      "Av34km-P-118": "Ruiny Pałacu Królewskiego w Walencji i pagórek generała Javiera Elío",
+      "Av34km-TR-81": [
+        "Ruiny Pałacu Królewskiego w Walencji i pagórek generała Javiera Elío",
+        "Miasteczko ruchu drogowego"
+      ],
+      "Av34km-TR-82": [
+        "Miasteczko ruchu drogowego",
+        "Muzeum Nauk Przyrodniczych"
+      ],
+      "Av34km-P-119": "Muzeum Nauk Przyrodniczych",
+      "Av34km-TR-83": [
+        "Muzeum Nauk Przyrodniczych",
+        "Ogród różany"
+      ],
+      "Av34km-P-120": "Ogród różany",
+      "Av34km-P-121": "Ogrody Królewskie (Viveros)",
+      "Av34km-TR-84": [
+        "Zagroda Canet i Muzeum Nauk Przyrodniczych",
+        "Staw z kaczkami"
+      ],
+      "Av34km-P-122": "Staw z kaczkami",
+      "Av34km-TR-85": [
+        "Staw z kaczkami",
+        "Brama klasztoru San Julián"
+      ],
+      "Av34km-P-123": "Brama klasztoru San Julián",
+      "Av34km-TR-86": [
+        "Wejście do Ogrodów Królewskich (Viveros)",
+        "Most Królewski"
+      ],
+      "Av34km-P-124": "Most Królewski",
+      "Av34km-TR-87": [
+        "Most Królewski",
+        "Ogród Glorieta"
+      ],
+      "Av34km-P-125": "Ogród Glorieta",
+      "Av34km-TR-88": [
+        "Ogród Glorieta",
+        "Pałac Sprawiedliwości"
+      ],
+      "Av34km-P-126": "Pałac Sprawiedliwości",
+      "Av34km-TR-89": [
+        "Pałac Sprawiedliwości",
+        "Fundacja Bancaja"
+      ],
+      "Av34km-P-127": "Fundacja Bancaja",
+      "Av34km-TR-90": [
+        "Fundacja Bancaja",
+        "Fundacja Bancaja"
+      ],
+      "Av34km-P-128": "Fundacja Bancaja",
+      "Av34km-TR-91": [
+        "Fundacja Bancaja",
+        "Kościół Santo Tomás Apóstol i San Felipe Neri, fontanna"
+      ],
+      "Av34km-P-129": "Kościół Santo Tomás Apóstol i San Felipe Neri, fontanna",
+      "Av34km-P-130": "Kościół Santo Tomás Apóstol i San Felipe Neri",
+      "Av34km-TR-92": [
+        "Kościół Santo Tomás Apóstol i San Felipe Neri",
+        "Kościół San Juan del Hospital"
+      ],
+      "Av34km-P-131": "Kościół San Juan del Hospital",
+      "Av34km-TR-93": [
+        "Kościół San Juan del Hospital",
+        "Pałac Arcybiskupi"
+      ],
+      "Av34km-P-132": "Pałac Arcybiskupi",
+      "Av34km-TR-94": [
+        "Pałac Arcybiskupi",
+        "Muzeum Miejskie"
+      ],
+      "Av34km-P-133": "Muzeum Miejskie",
+      "Av34km-P-134": "Krypta San Vicente Mártir",
+      "Av34km-TR-95": [
+        "Krypta San Vicente Mártir",
+        "Almudín"
+      ],
+      "Av34km-P-135": "Almudín",
+      "Av34km-TR-96": [
+        "Almudín",
+        "Kościół San Lorenzo i Parlament Walencki"
+      ],
+      "Av34km-P-136": "Kościół San Lorenzo",
+      "Av34km-P-137": "Pałac Borgiów (Parlament Walencki)",
+      "Av34km-TR-97": [
+        "Pałac Borgiów (Parlament Walencki)",
+        "Wieże Serranos"
+      ],
+      "Av34km-P-138": "Wieże Serranos"
+    }
+  },
   "pt": {
     "Aventura1": {
       "REF-1": "Torres de Serranos",

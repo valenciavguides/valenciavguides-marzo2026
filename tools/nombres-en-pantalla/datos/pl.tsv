@@ -1,0 +1,256 @@
+# Los nombres en pantalla en polaco: el nombre de los datos (js/coordenadas-aventuras.js) → el de ese idioma, con el
+# criterio del inglés que aprobó el usuario. Lo lee tools/nombres-en-pantalla/generar.cjs.
+Ágora	Ágora
+Ágora y Oceanogràfic	Ágora i Oceanogràfic
+Almudín	Almudín
+Alquería de Canet y Museo de Ciencias Naturales	Zagroda Canet i Muzeum Nauk Przyrodniczych
+Antigua Alquería de Canet	Dawna zagroda Canet
+Antigua Puerta Judía	Dawna Brama Żydowska
+Antigua Puerta Judía de la Muralla en Calle Colón	Dawna Brama Żydowska w murach miejskich, ulica Colón
+Arco Novo Catedral y Puerta Negra Basílica	Arco Novo katedry i Czarna Brama bazyliki
+Ayuntamiento de València	Ratusz w Walencji
+Azud Molino del Sol	Jaz Molino del Sol (Młyn Słońca)
+Banco Central de València	Bank Centralny Walencji
+Banco de València	Bank Walencji
+Biblioteca del Hospital	Biblioteka Szpitala
+Bioparc	Bioparc
+Bioparc (tickets)	Bioparc (kasy biletowe)
+Bioparc (Zoo)	Bioparc (zoo)
+Calle Caballeros	Ulica Caballeros
+Calle Colón	Ulica Colón
+Calle de los Jardineros Mayores	Ulica Jardineros Mayores
+Calle de los Serranos	Ulica Serranos
+Calle de los Serranos (FINAL)	Ulica Serranos
+Calle del Hospital	Ulica Szpitalna
+Calle del Hospital (Ermita de Santa Lucía)	Ulica Szpitalna (pustelnia Santa Lucía)
+Calle Muro de Santa Ana	Ulica Muro de Santa Ana
+Capilla exterior Catedral	Zewnętrzna kaplica katedry
+Casa de los Dragones	Dom Smoków
+Casa de los Gatos	Casa de los Gatos (Dom Kotów)
+Casa de los Gatos 😸	Casa de los Gatos (Dom Kotów)
+Casa de los Gatos 😼	Casa de los Gatos (Dom Kotów)
+Casa del Jardinero Mayor	Dom Głównego Ogrodnika
+Casa del Punt de Gantxo	Dom Punt de Gantxo (Dom Szydełka)
+Casa del Punto de Gancho	Dom Punt de Gantxo (Dom Szydełka)
+Casa estilo árabe	Dom w stylu arabskim
+Catedral de València	Katedra w Walencji
+Catedral de València (Puerta Barroca)	Katedra w Walencji (Brama Barokowa)
+Catedral de València (Puerta Románica)	Katedra w Walencji (Brama Romańska)
+Catedral de València (Torre del Miguelete)	Katedra w Walencji (Wieża Miguelete)
+Centro Cultural Contemporáneo “El Carmen”	Centrum Kultury Współczesnej El Carmen
+Centro Cultural Contemporáneo: El Carmen	Centrum Kultury Współczesnej El Carmen
+Centro Puente de Serranos	Środek Mostu Serranos
+Centro Puente de Serranos 2	Środek Mostu Serranos
+Centro Puente Serranos	Środek Mostu Serranos
+Centro Puente Serranos 2	Środek Mostu Serranos
+Circuito urbano de educación vial	Miasteczko ruchu drogowego
+Circuito Vial Urbano	Miasteczko ruchu drogowego
+Cisterna Puente de las Flores	Cysterna Mostu Kwiatów
+Ciudad de las Artes y las Ciencias	Miasto Sztuki i Nauki
+Cripta de San Vicente Mártir	Krypta San Vicente Mártir
+Edificio del Ayuntamiento	Gmach ratusza
+Edificio del Ayuntamiento de València	Gmach ratusza w Walencji
+Edificio Suay	Budynek Suay
+Edificio Suay - La Equitativa	Budynek Suay (La Equitativa)
+Entrada Jardines del Real (Viveros)	Wejście do Ogrodów Królewskich (Viveros)
+Estación del Norte	Dworzec Północny
+Estación del Norte (Tren)	Dworzec Północny (pociąg)
+Estación del Norte 🚂	Dworzec Północny
+Estadio de Atletismo	Stadion lekkoatletyczny
+Estanque de los Patos	Staw z kaczkami
+Fuente del Negrito	Fontanna Negrito
+Fundación Bancaja	Fundacja Bancaja
+Fundación Bancaja 1	Fundacja Bancaja
+Fundación Bancaja 2	Fundacja Bancaja
+Gulliver	Gulliver
+Hemisfèric	Hemisfèric
+Iglesia de la Milagrosa	Kościół La Milagrosa
+Iglesia de los Santos Juanes (San Juan del Mercado)	Kościół Santos Juanes (San Juan del Mercado)
+Iglesia de los Santos Juanes o San Juan del Mercado	Kościół Santos Juanes (San Juan del Mercado)
+Iglesia de San Juan del Hospital	Kościół San Juan del Hospital
+Iglesia de San Lorenzo	Kościół San Lorenzo
+Iglesia de San Lorenzo y Cortes Valencianas	Kościół San Lorenzo i Parlament Walencki
+Iglesia de San Nicolás	Kościół San Nicolás
+Iglesia de Santa Catalina	Kościół Santa Catalina
+Iglesia San Juan del Hospital	Kościół San Juan del Hospital
+Iglesia San Vicente Ferrer y San Felipe Neri	Kościół San Vicente Ferrer i San Felipe Neri
+Iglesia Santo Tomás Apóstol y San Felipe Neri	Kościół Santo Tomás Apóstol i San Felipe Neri
+Iglesia Santo Tomás Apóstol y San Felipe Neri, Fuente	Kościół Santo Tomás Apóstol i San Felipe Neri, fontanna
+Iglesia Santos Juanes	Kościół Santos Juanes
+Iglesia Santos Juanes (San Juan del Mercado)	Kościół Santos Juanes (San Juan del Mercado)
+Instituto Valenciano de Arte Moderno (IVAM)	Walencki Instytut Sztuki Nowoczesnej (IVAM)
+Jardín Botánico	Ogród Botaniczny
+Jardín de la Glorieta	Ogród Glorieta
+Jardín de la Rosaleda	Ogród różany
+Jardín de las Hespérides	Ogród Hesperyd
+Jardines del Real (Viveros)	Ogrody Królewskie (Viveros)
+Jardines del Real (Viveros) 2	Ogrody Królewskie (Viveros)
+Lonja (Mercado de la Seda)	Giełda Jedwabiu w Walencji
+Lonja de la Seda	Giełda Jedwabiu w Walencji
+Lonja de València (Mercado de la Seda)	Giełda Jedwabiu w Walencji
+Lonja entrada visitantes	Giełda Jedwabiu w Walencji
+Lonja Patio de los naranjos	Giełda Jedwabiu w Walencji
+Mercado Central	Hala Targowa
+Mercado de Colón	Targ Colón
+Mirador de la Ciudad de las Artes y de las Ciencias	Punkt widokowy Miasta Sztuki i Nauki
+Mirador de la Ciudad de las Artes y de las Ciencias: Museo Príncipe Felipe	Punkt widokowy Miasta Sztuki i Nauki
+Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía	Punkt widokowy Miasta Sztuki i Nauki
+Mirador de la Ciudad de las Artes y de las Ciencias: Ópera Reina Sofía y Museo Príncipe Felipe	Punkt widokowy Miasta Sztuki i Nauki
+Molino de Sol	Molino del Sol (Młyn Słońca)
+Molino del Sol	Molino del Sol (Młyn Słońca)
+Montículo de Elío	Pagórek Elío
+Museo Arqueológico de la Almoína	Muzeum Archeologiczne Almoina
+Museo Arqueológico La Almoína	Muzeum Archeologiczne Almoina
+Museo Corpus Christi (Museo de las Rocas) 🛞	Muzeum Bożego Ciała (Muzeum Rocas)
+Museo de Bellas Artes	Muzeum Sztuk Pięknych
+Museo de Ciencias Naturales	Muzeum Nauk Przyrodniczych
+Museo de Corpus Christi (Casa de las Rocas)	Muzeum Bożego Ciała (Muzeum Rocas)
+Museo de Etnología de València	Walenckie Muzeum Etnologiczne
+Museo de Historia	Muzeum Historii
+Museo de Historia de València	Muzeum Historii Walencji
+Museo de la Ciudad	Muzeum Miejskie
+Museo de las Ciencias Príncipe Felipe	Muzeum Nauki Príncipe Felipe
+Museo de Prehistoria de València	Muzeum Prehistorii Walencji
+Museo de Prehistoria y Etnología	Muzeum Prehistorii i Etnologii
+Museo IVAM	Muzeum IVAM
+Museo y Colegio del Arte Mayor de la Seda	Muzeum i Kolegium Cechu Jedwabników
+Na Turia	Na Turia
+Na Turia (Museo)	Na Turia (muzeum)
+Na Turia (Plataforma elevada)	Na Turia (podwyższona platforma)
+Oceanogràfic	Oceanogràfic (oceanarium)
+Oceanogràfic (Acuario)	Oceanogràfic (oceanarium)
+Ópera Reina Sofía	Opera Reina Sofía
+Palacio Arzobispal	Pałac Arcybiskupi
+Palacio Arzobispal y Puerta Románica de la Catedral	Pałac Arcybiskupi i Brama Romańska katedry
+Palacio de Comunicaciones	Pałac Komunikacji
+Palacio de Comunicaciones - Correos	Pałac Komunikacji (poczta)
+Palacio de Comunicaciones (Correos)	Pałac Komunikacji (poczta)
+Palacio de Comunicaciones (Correos) 📨	Pałac Komunikacji (poczta)
+Palacio de Comunicaciones: Correos	Pałac Komunikacji (poczta)
+Palacio de Justicia	Pałac Sprawiedliwości
+Palacio de la Generalitat	Pałac Generalitat
+Palacio de la Generalitat Valenciana	Pałac Generalitat Walenckiej
+Palacio de la Música	Pałac Muzyki
+Palacio de los Borgia	Pałac Borgiów (Parlament Walencki)
+Palacio de los Borgia (Cortes Valencianas)	Pałac Borgiów (Parlament Walencki)
+Palacio del Marqués	Pałac Markiza
+Palacio del Marqués de Dos Aguas (Museo Nacional de Cerámica)	Pałac Markiza de Dos Aguas (Narodowe Muzeum Ceramiki)
+Palau de la Generalitat	Pałac Generalitat
+Panel cerámico muro Catedral	Panel ceramiczny na murze katedry
+Parque de Cabecera	Park Cabecera
+Parque de Cabecera (El Morro)	Park Cabecera (El Morro)
+Parroquia de la Santísima Cruz (Carmen)	Parafia Świętego Krzyża (Kościół Carmen)
+Parroquia de la Santísima Cruz (Iglesia del Carmen)	Parafia Świętego Krzyża (Kościół Carmen)
+Parroquia de San Nicolás	Parafia San Nicolás
+Parroquia de San Nicolás (Puerta Gótica)	Parafia San Nicolás (Brama Gotycka)
+Parroquia de Santo Tomás Apóstol y San Felipe Neri	Parafia Santo Tomás Apóstol i San Felipe Neri
+Paseo de las Palmeras	Aleja Palmowa
+Pechina en el Turia	Muszla w Turii
+Pequeños Jardines de Versalles	Małe Ogrody Wersalskie
+Petxina en el Turia	Muszla w Turii
+Pistas de Patinaje	Skatepark
+Pistas de Patinaje: Introducción a la Ciudad de las Artes y las Ciencias	Skatepark
+Plaza de la Almoína	Plac Almoina
+Plaza de la Crida	Plac Crida
+Plaza de la Crida (Puente de Serranos)	Plac Crida (Most Serranos)
+Plaza de la Reina	Plac Królowej
+Plaza de la Virgen	Plac Matki Bożej
+Plaza de la Virgen - Basílica	Plac Matki Bożej (bazylika)
+Plaza de la Virgen - Cimborrio Catedral de València	Plac Matki Bożej (latarnia katedry w Walencji)
+Plaza de la Virgen - Fuente Neptuno	Plac Matki Bożej (Fontanna Neptuna)
+Plaza de la Virgen - Historia de la Catedral de València	Plac Matki Bożej
+Plaza de la Virgen - Introducción	Plac Matki Bożej
+Plaza de la Virgen - Ofrenda	Plac Matki Bożej (ofiarowanie kwiatów)
+Plaza de la Virgen (Fuente de Neptuno)	Plac Matki Bożej (Fontanna Neptuna)
+Plaza de la Virgen (Puerta Gótica de la Catedral de València)	Plac Matki Bożej (Brama Gotycka katedry w Walencji)
+Plaza de Toros	Arena walk byków
+Plaza de Toros 🐂	Arena walk byków
+Plaza de Toros de València	Arena walk byków
+Plaza Décimo Junio Bruto	Plac Decymusa Juniusza Brutusa
+Plaza Décimo Junio Bruto (Almoína)	Plac Decymusa Juniusza Brutusa (Almoina)
+Plaza Décimo Junio Bruto (Basílica de València)	Plac Decymusa Juniusza Brutusa (Bazylika w Walencji)
+Plaza Décimo Junio Bruto (Casa del Punt de Gantxo)	Plac Decymusa Juniusza Brutusa (Dom Punt de Gantxo)
+Plaza Décimo Junio Bruto (Cimborrio de la Catedral de València)	Plac Decymusa Juniusza Brutusa (latarnia katedry w Walencji)
+Plaza Décimo Junio Bruto (Museo Arqueológico de la Almoína)	Plac Decymusa Juniusza Brutusa (Muzeum Archeologiczne Almoina)
+Plaza Décimo Junio Bruto (Museo Arqueológico)	Plac Decymusa Juniusza Brutusa (Muzeum Archeologiczne)
+Plaza Décimo Junio Bruto (Plaza de la Almoína)	Plac Decymusa Juniusza Brutusa (Plac Almoina)
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Basílica de València	Plac Decymusa Juniusza Brutusa (Plac Almoina), Bazylika w Walencji
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Modernismo, Casa del Punt de Gantxo	Plac Decymusa Juniusza Brutusa (Plac Almoina), modernizm, Dom Punt de Gantxo
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Muro Norte de la Catedral de València	Plac Decymusa Juniusza Brutusa (Plac Almoina), północny mur katedry w Walencji
+Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico	Plac Decymusa Juniusza Brutusa (Plac Almoina), Muzeum Archeologiczne
+Plaza del Ayuntamiento	Plac Ratuszowy
+Plaza del Doctor Collado	Plac Doktora Lópeza Collado
+Plaza del Doctor López Collado	Plac Doktora Lópeza Collado
+Plaza del Negrito	Plac Negrito
+Plaza del Negrito (Fuente del Negrito)	Plac Negrito (Fontanna Negrito)
+Plaza del Tossal	Plac Tossal
+Plaza Doctor López Collado	Plac Doktora Lópeza Collado
+Plaza Lope de Vega	Plac Lopego de Vegi
+Plaza Lope de Vega - Edificio estrecho	Plac Lopego de Vegi (wąski budynek)
+Plaza Lope de Vega - Iglesia de Santa Catalina	Plac Lopego de Vegi (Kościół Santa Catalina)
+Plaza Lope de Vega - Iglesia de Santa Catalina 2	Plac Lopego de Vegi (Kościół Santa Catalina)
+Plaza Milagro del Mocadoret	Plac Cudu Mocadoret (chusteczka)
+Plaza Milagro del Mocadoret (Mercado de Tapinería)	Plac Cudu Mocadoret (chusteczka)
+Plaza Redonda	Plac Okrągły
+Portal de la Valldigna	Brama Valldigna
+Portón del Convento de San Julián	Brama klasztoru San Julián
+Puente 9 de Octubre	Most 9 Października
+Puente Amarillo	Żółty Most
+Puente Amarillo (Casa del Agua)	Żółty Most (Dom Wody)
+Puente de Aragón	Most Aragoński
+Puente de Aragón (parte superior)	Most Aragoński (górna część)
+Puente de Aragón 2	Most Aragoński
+Puente de Campanar	Most Campanar
+Puente de l'Assut de l'Or	Most Assut de l'Or (Złoty Jaz)
+Puente de la Exposición	Most Wystawowy
+Puente de la Mar	Most Morski
+Puente de la Mar (parte superior)	Most Morski (górna część)
+Puente de la Trinidad	Most Trójcy Świętej
+Puente de las Artes	Most Sztuk
+Puente de las Flores	Most Kwiatów
+Puente de las Glorias Valencianas	Most Chwał Walenckich
+Puente de Madera	Drewniany Most
+Puente de Monteolivete	Most Monteolivete
+Puente de San José	Most San José
+Puente de Serranos	Most Serranos
+Puente de Serranos (Plaza de la Crida)	Most Serranos (Plac Crida)
+Puente del Ángel Custodio	Most Anioła Stróża
+Puente del Mar	Most Morski
+Puente del Real	Most Królewski
+Puente del Reino	Most Królestwa
+Puente Serranos	Most Serranos
+Puerta de la Mar	Brama Morska
+Puerta de los Hierros (Barroca) de la Catedral de València	Brama Żelazna (barokowa) katedry w Walencji
+Puerta del Mar	Brama Morska
+Puerta Gótica de la Catedral de València	Brama Gotycka katedry w Walencji
+Puerta Gótica Lonja (Mercado de la Seda)	Brama Gotycka Giełdy Jedwabiu
+Puerta Románica de la Catedral	Brama Romańska katedry
+Puerta Románica de la Catedral de València	Brama Romańska katedry w Walencji
+Real Basílica de Nuestra Señora de los Desamparados	Królewska Bazylika Matki Bożej Opuszczonych
+Real Parroquia de los Santos Juanes (San Juan del Mercado)	Królewska Parafia Santos Juanes (San Juan del Mercado)
+Refugio de la Guerra Civil 1936-39	Schron z czasów hiszpańskiej wojny domowej 1936-39
+Refugio de la Guerra Civil Española	Schron z czasów hiszpańskiej wojny domowej 1936-39
+Refugio Guerra Civil	Schron z czasów hiszpańskiej wojny domowej 1936-39
+Rosaleda	Ogród różany
+Ruinas del Jardín del Turia	Ruiny w parku Turia
+Ruinas del Palacio del Real	Ruiny Pałacu Królewskiego
+Ruinas del Palacio Real de València y Montículo del General Javier Elío	Ruiny Pałacu Królewskiego w Walencji i pagórek generała Javiera Elío
+Ruinas en el Jardín del Turia	Ruiny w parku Turia
+Tapinería	Targ Tapinería
+Torre Barroca de la Iglesia de Santa Catalina	Barokowa Wieża Kościoła Santa Catalina
+Torre Barroca de Santa Catalina	Barokowa Wieża Santa Catalina
+Torre Barroca de Santa Catalina 2	Barokowa Wieża Santa Catalina
+Torre de Santa Catalina	Wieża Santa Catalina
+Torre del Ángel (árabe)	Wieża Anioła (arabska)
+Torre del Ángel (Torre árabe)	Wieża Anioła (wieża arabska)
+Torre del Miguelete	Wieża Miguelete
+Torre del Miguelete 2	Wieża Miguelete
+Torre del Miguelete y Puerta de los Hierros (Barroca) de la Catedral de València	Wieża Miguelete i Brama Żelazna (barokowa) katedry w Walencji
+Torres de Quart	Wieże Quart
+Torres de Serranos	Wieże Serranos
+Torres de Serranos - Final	Wieże Serranos
+Torres de Serranos (Historia de la bandera)	Wieże Serranos
+Torres de Serranos (start)	Wieże Serranos
+Torres de Serranos Final	Wieże Serranos
+Umbracle	Umbracle (zacieniona promenada)
+Vista de la Catedral, Cimborrio	Widok na katedrę, latarnia
