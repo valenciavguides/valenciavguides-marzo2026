@@ -90,7 +90,7 @@ test.describe('RO — un hijo vivo pero roto por dentro', () => {
     await preparar(page, context);
     await gotoAndWaitForFase1(page);
     await cargarHijosDelPadre(page);
-    await page.waitForFunction(() => globalThis.__stateManager?.hijoEstaListo?.('hijo2') === true, null, { timeout: 60_000 });
+    await page.waitForFunction(() => globalThis.__vv_stateManager?.hijoEstaListo?.('hijo2') === true, null, { timeout: 60_000 });
     expect(errores.filter((t) => /hijo2.*no está entero/.test(t)), 'control: entero, nadie dice que le falte nada').toEqual([]);
 
     await frame(page, 'hijo2').evaluate(() => document.getElementById('btn-video').remove());
@@ -103,7 +103,7 @@ test.describe('RO — un hijo vivo pero roto por dentro', () => {
     await expect.poll(async () => frame(page, 'hijo2')?.evaluate(() => !!document.getElementById('btn-video')).catch(() => false), {
       timeout: 60_000, message: 'recargado, el botón vuelve a estar',
     }).toBe(true);
-    await page.waitForFunction(() => globalThis.__stateManager?.hijoEstaListo?.('hijo2') === true, null, { timeout: 60_000 });
+    await page.waitForFunction(() => globalThis.__vv_stateManager?.hijoEstaListo?.('hijo2') === true, null, { timeout: 60_000 });
   });
 
   test('RO-3. Roto al arrancar: hijo2 con el botón del vídeo con otro nombre no dice «preparado», y la consola dice qué falta', async ({ page, context }) => {

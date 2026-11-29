@@ -146,7 +146,7 @@ export async function inicializarMensajeria(opciones = {}) {
     // Si por alguna razón sm es null y globalThis.__vv_stateManager tampoco está disponible,
     // obtenerStateManager() lo encontrará dinámicamente en cada operación posterior.
     if (!stateManager && globalThis.window !== undefined) {
-        stateManager = globalThis.__vv_stateManager || globalThis.__stateManager;
+        stateManager = globalThis.__vv_stateManager;
         if (!stateManager && id === 'padre') {
             logger.warn('[mensajeria] ⚠️ state-manager no disponible en init — se usará fallback local. obtenerStateManager() lo buscará dinámicamente en cada operación.');
         }
@@ -290,7 +290,7 @@ export async function registrarControlador(tipo, handler, opciones = {}) {
 
     // Intentar usar state-manager centralizado (buscar dinámicamente)
     const sm = obtenerStateManager();
-    if (sm && typeof sm.registrarManejador === 'function') {
+    if (sm && typeof sm.registrarControladorCentral === 'function') {
         try {
             // CRÍTICO: Pasar tipoMensaje en opciones para que state-manager pueda
             // indexar el handler correctamente y getMapaControladoresSync() lo encuentre
@@ -298,7 +298,7 @@ export async function registrarControlador(tipo, handler, opciones = {}) {
                 ...opciones,
                 tipoMensaje: tipo
             };
-            const resultado = await sm.registrarManejador(tipo, handler, opcionesCompletas);
+            const resultado = await sm.registrarControladorCentral(tipo, handler, opcionesCompletas);
             logger.debug(`[mensajeria] Controlador delegado a state-manager: ${tipo} (con tipoMensaje en opciones)`);
             return resultado;
         } catch (error) {
@@ -322,8 +322,8 @@ export async function registrarControlador(tipo, handler, opciones = {}) {
 function obtenerMapaManejadores() {
     // Intentar obtener del state-manager (buscar dinámicamente)
     const sm = obtenerStateManager();
-    if (sm && typeof sm.getManejadores === 'function') {
-        return sm.getManejadores();
+    if (sm && typeof sm.getMapaControladoresSync === 'function') {
+        return sm.getMapaControladoresSync();
     }
 
     // Crear mapa local como último recurso
@@ -976,7 +976,7 @@ export function migrarManejadoresTempranos() {
     const sm = obtenerStateManager();
     if (!sm) return [];
     try {
-        const mapa = sm.getManejadores ? sm.getManejadores() : null;
+        const mapa = sm.getMapaControladoresSync ? sm.getMapaControladoresSync() : null;
         if (!mapa) return [];
         return Array.from(mapa.keys()).map(tipo => ({ tipo, duplicado: false }));
     } catch (e) {

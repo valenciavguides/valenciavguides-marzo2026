@@ -98,12 +98,12 @@ async function prepararPadre(page, context) {
  */
 async function recargarComoElSupervisor(page) {
   await page.evaluate(() => {
-    globalThis.__stateManager.olvidarHijoListo('hijo5');
+    globalThis.__vv_stateManager.olvidarHijoListo('hijo5');
     globalThis._vv_beforeHijoReload('hijo5');
     const el = document.getElementById('hijo5');
     el.src = el.src; // NOSONAR — auto-asignar el src recarga el iframe, como recargarIframe
   });
-  await page.waitForFunction(() => globalThis.__stateManager.hijoEstaListo('hijo5') === true, null, { timeout: 60_000 });
+  await page.waitForFunction(() => globalThis.__vv_stateManager.hijoEstaListo('hijo5') === true, null, { timeout: 60_000 });
 }
 
 /** Toca el botón de una parada en hijo5, con el ratón. */

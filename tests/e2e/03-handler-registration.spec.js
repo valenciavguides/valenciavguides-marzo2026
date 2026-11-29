@@ -49,8 +49,8 @@ test.describe('Registro de handlers — estado tras FASE 1', () => {
       const sm = globalThis.__vv_stateManager;
       if (!sm) return -1;
       try {
-        // getManejadores() devuelve el Map de controladores
-        const manejadores = sm.getManejadores ? sm.getManejadores() : null;
+        // getMapaControladoresSync() devuelve el Map de controladores
+        const manejadores = sm.getMapaControladoresSync ? sm.getMapaControladoresSync() : null;
         if (!manejadores) return 0;
         // Puede ser un Map o un objeto
         if (manejadores instanceof Map) return manejadores.size;
@@ -68,8 +68,8 @@ test.describe('Registro de handlers — estado tras FASE 1', () => {
       const sm = globalThis.__vv_stateManager;
       if (!sm) return { ok: false, reason: 'no state-manager' };
       try {
-        const mapa = sm.getManejadores ? sm.getManejadores() : null;
-        if (!mapa) return { ok: false, reason: 'getManejadores() retornó null' };
+        const mapa = sm.getMapaControladoresSync ? sm.getMapaControladoresSync() : null;
+        if (!mapa) return { ok: false, reason: 'getMapaControladoresSync() retornó null' };
         const size = mapa instanceof Map ? mapa.size : Object.keys(mapa).length;
         return { ok: true, size };
       } catch (e) {

@@ -461,7 +461,7 @@ test.describe('RC-9 — El asistente (hijo6) se carga con los demás y se ve al 
     expect(await page.evaluate(() => globalThis.__estadosChat), 'al abrirlo se le entrega el estado de ahora: el que recibió al cargarse es el de P15').toEqual(['hijo6-chat']);
 
     // Si después lo recarga el supervisor (deja de estar listo), el botón no lo abre.
-    await page.evaluate(() => { globalThis.cerrarChatSoporte(); globalThis.__stateManager.olvidarHijoListo('hijo6-chat'); });
+    await page.evaluate(() => { globalThis.cerrarChatSoporte(); globalThis.__vv_stateManager.olvidarHijoListo('hijo6-chat'); });
     await tocarBoton();
     await page.waitForTimeout(500); // VENTANA-OBSERVACION: lo que se mide es que NO pasa nada tras ese toque
     expect(await estiloChat(), 'un asistente que se está recuperando no se abre').toEqual({ display: 'none', visibility: 'hidden' });
@@ -501,7 +501,7 @@ test.describe('RC-10 — hijo4 recibe el reto cuando está listo, como cualquier
 
     // hijo4 «se está recuperando»: para el state-manager (que es de quien se fía el bus) ya no está listo.
     await page.evaluate(() => {
-      globalThis.__stateManager.olvidarHijoListo('hijo4');
+      globalThis.__vv_stateManager.olvidarHijoListo('hijo4');
       globalThis.__reto = { terminado: false, resultado: null };
       globalThis.mensajeria.despacharLocal({ tipo: 'RETO.SOLICITAR_RETO', origen: 'hijo3', datos: {} })
         .then((r) => { globalThis.__reto = { terminado: true, resultado: r }; });
@@ -513,7 +513,7 @@ test.describe('RC-10 — hijo4 recibe el reto cuando está listo, como cualquier
     expect(await page.evaluate(() => globalThis.__reto.terminado), 'y la petición del reto espera').toBe(false);
 
     // Vuelve a estar listo.
-    await page.evaluate(() => globalThis.__stateManager.marcarHijoListo('hijo4'));
+    await page.evaluate(() => globalThis.__vv_stateManager.marcarHijoListo('hijo4'));
     await expect.poll(hijo4Visible, { timeout: 10_000, message: 'listo hijo4, se muestra' }).toBe(true);
     await expect.poll(() => page.evaluate(() => globalThis.__reto.terminado), { timeout: 10_000, message: 'y la petición del reto sigue adelante' }).toBe(true);
     expect((await page.evaluate(() => globalThis.__reto.resultado))?.exito, 'con el reto servido').toBe(true);

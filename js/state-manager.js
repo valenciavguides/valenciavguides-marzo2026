@@ -238,7 +238,7 @@ export async function getControladoresPorTipo(tipo) {
 }
 
 /**
- * Mapa tipo -> handler de los controladores activos: el que consulta mensajeria.js (su alias en la API es `getManejadores`)
+ * Mapa tipo -> handler de los controladores activos: el que consulta mensajeria.js
  * NOTA: Esta versión no usa mutex, es para uso en handlers síncronos
  * @returns {Map} - Map of tipo -> handler
  */
@@ -263,11 +263,9 @@ export async function inicializarStateManager() {
     const stateManagerAPI = {
       // Funciones de controladores
       registrarControladorCentral,
-      registrarManejador: registrarControladorCentral, // Alias para compatibilidad con mensajeria.js
       getControladoresRegistrados,
       getControladoresPorTipo,
       getMapaControladoresSync,
-      getManejadores: getMapaControladoresSync, // Alias SÍNCRONO para compatibilidad con mensajeria.js
 
       // Funciones de mensajes
 
@@ -285,7 +283,6 @@ export async function inicializarStateManager() {
       hijoEstaListo,
 
       // Diagnóstico
-      diagnosticar: diagnosticarStateManager,
       diagnosticarStateManager,
 
       // Utilidad
@@ -297,11 +294,10 @@ export async function inicializarStateManager() {
       })
     };
 
-    // Exponer en ambos nombres para compatibilidad
-    globalThis.__stateManager = stateManagerAPI;
-    globalThis.__vv_stateManager = stateManagerAPI; // Nombre esperado por mensajeria.js
+    // Un solo nombre, con el prefijo de los demás globales del proyecto: el bus y el padre lo leen por él.
+    globalThis.__vv_stateManager = stateManagerAPI;
 
-    (globalThis.logger || console).info('[STATE-MANAGER] API expuesta en globalThis.__stateManager y globalThis.__vv_stateManager');
+    (globalThis.logger || console).info('[STATE-MANAGER] API expuesta en globalThis.__vv_stateManager');
   }
 
 }

@@ -59,13 +59,13 @@ test.describe('FASE 1 — Secuencia de arranque del padre', () => {
       const sm = globalThis.__vv_stateManager;
       if (!sm) return null;
       return {
-        hasRegistrarManejador: typeof sm.registrarManejador === 'function',
-        hasGetManejadores: typeof sm.getManejadores === 'function',
+        hasRegistrarControladorCentral: typeof sm.registrarControladorCentral === 'function',
+        hasGetMapaControladoresSync: typeof sm.getMapaControladoresSync === 'function',
       };
     });
     expect(api).not.toBeNull();
-    expect(api.hasRegistrarManejador).toBe(true);
-    expect(api.hasGetManejadores).toBe(true);
+    expect(api.hasRegistrarControladorCentral).toBe(true);
+    expect(api.hasGetMapaControladoresSync).toBe(true);
   });
 
   // ── globalThis.mensajeria API ─────────────────────────────────────────────

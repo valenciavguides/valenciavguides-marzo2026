@@ -420,7 +420,7 @@ test.describe('BC — Contrato del bus único', () => {
     const errores = logs.filter((l) => l.tipo === 'error' && /mudo-listo/.test(l.texto));
     expect(errores.length, 'la consola lo dice como error, con el nombre del iframe').toBeGreaterThan(0);
     expect(errores[0].texto, 'y dice por qué: dejó de contestar al latido').toMatch(/dejó de contestar al latido/);
-    expect(await padre.evaluate(() => globalThis.__stateManager.hijoEstaListo('mudo-listo')),
+    expect(await padre.evaluate(() => globalThis.__vv_stateManager.hijoEstaListo('mudo-listo')),
       'recargado, vuelve a no estar listo: su apretón de manos empieza de nuevo').toBe(false);
 
     // Controles: lo que no debe recargarse no se recarga.
@@ -434,7 +434,7 @@ test.describe('BC — Contrato del bus único', () => {
     const { padre } = await montar(page);
     const r = await padre.evaluate(async () => {
       const m = globalThis.mensajeria;
-      const hb = await globalThis.__stateManager.getHeartbeat();
+      const hb = await globalThis.__vv_stateManager.getHeartbeat();
       return {
         sobrantes: ['pausarHeartbeat', 'reanudarHeartbeat', 'preiniciarHeartbeat', 'adelantarLatido'].filter((n) => typeof m[n] === 'function'),
         iniciar: typeof m.iniciarHeartbeat,
@@ -527,7 +527,7 @@ test.describe('BC — Contrato del bus único', () => {
       globalThis.__arnes.cargasT.roto = [];
       el.addEventListener('load', () => { globalThis.__arnes.cargas.roto += 1; globalThis.__arnes.cargasT.roto.push(Date.now()); });
       globalThis.mensajeria.registrarIframe('roto', el, { supervisado: true });
-      globalThis.__stateManager.marcarHijoListo('roto');
+      globalThis.__vv_stateManager.marcarHijoListo('roto');
       document.body.appendChild(el);
       el.src = 'roto.html';
       globalThis.__respuestas = [];
@@ -647,7 +647,7 @@ test.describe('BC — Contrato del bus único', () => {
 
     // Intervalo largo: el reloj está activo (si no, el control pasaría porque nada vigila) pero no llega a dar ninguna vuelta.
     await padre.evaluate(async () => { await globalThis.mensajeria.iniciarHeartbeat(60_000); });
-    expect(await padre.evaluate(async () => (await globalThis.__stateManager.getHeartbeat()).activo), 'precondición: el reloj está activo').toBe(true);
+    expect(await padre.evaluate(async () => (await globalThis.__vv_stateManager.getHeartbeat()).activo), 'precondición: el reloj está activo').toBe(true);
 
     await padre.evaluate(() => globalThis.dispatchEvent(new Event('online')));
     // Una recarga por el evento sería inmediata (sale del `.then` de la lectura del reloj): 500 ms sobran para verla.
@@ -655,7 +655,7 @@ test.describe('BC — Contrato del bus único', () => {
     await page.waitForTimeout(500);
     expect(await padre.evaluate(() => ({ ...globalThis.__arnes.cargas })), 'ningún iframe se recarga: ninguno había fallado todavía').toEqual(base);
     // Y el reloj sigue activo: el control no pasó por haberlo parado.
-    expect(await padre.evaluate(async () => (await globalThis.__stateManager.getHeartbeat()).activo), 'el reloj sigue activo').toBe(true);
+    expect(await padre.evaluate(async () => (await globalThis.__vv_stateManager.getHeartbeat()).activo), 'el reloj sigue activo').toBe(true);
   });
 
   test('BC-14. Un handler que no termina nunca no deja su tipo parado para siempre', async ({ page }) => {

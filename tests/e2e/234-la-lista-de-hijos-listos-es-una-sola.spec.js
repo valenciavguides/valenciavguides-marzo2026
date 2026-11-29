@@ -16,9 +16,12 @@
  *   LU-2  `olvidarHijoListo` y `marcarHijoListo` del state-manager cambian la lista del padre, y `hijoEstaListo` la lee.
  *   LU-3  El state-manager no guarda una copia del estado del padre: su objeto no tiene `getEstadoPadre` ni `setEstadoPadre`, y
  *         `getEstado()` no trae `estadoPadre`.
+ *   LU-4  El state-manager se publica con un solo nombre (`__vv_stateManager`) y cada función con el suyo, el de su export
+ *         (`registrarControladorCentral`, `getMapaControladoresSync`, `diagnosticarStateManager`): sin alias.
  *
- * ROJO ANTES QUE VERDE: con dos listas caen los tres: LU-1 (en la recarga, el padre aún tiene a hijo4 por listo), LU-2 (olvidar y
- * marcar no tocan la lista del padre) y LU-3 (la copia y sus dos accesores existen).
+ * ROJO ANTES QUE VERDE: con dos listas caen los tres primeros: LU-1 (en la recarga, el padre aún tiene a hijo4 por listo), LU-2
+ * (olvidar y marcar no tocan la lista del padre) y LU-3 (la copia y sus dos accesores existen). Con los dos nombres y los alias
+ * cae LU-4.
  */
 'use strict';
 
@@ -94,5 +97,17 @@ test.describe('LU — La lista de los hijos listos es una sola', () => {
       return { getEstadoPadre: typeof sm.getEstadoPadre, setEstadoPadre: typeof sm.setEstadoPadre, enGetEstado: 'estadoPadre' in sm.getEstado() };
     });
     expect(r).toEqual({ getEstadoPadre: 'undefined', setEstadoPadre: 'undefined', enGetEstado: false });
+  });
+
+  test('LU-4. El state-manager se publica con un solo nombre, y cada función con el suyo', async ({ page }) => {
+    const r = await page.evaluate(() => {
+      const sm = globalThis.__vv_stateManager;
+      return {
+        otroNombre: typeof globalThis.__stateManager,
+        alias: ['registrarManejador', 'getManejadores', 'diagnosticar'].filter((n) => n in sm),
+        suyos: ['registrarControladorCentral', 'getMapaControladoresSync', 'diagnosticarStateManager'].map((n) => typeof sm[n]),
+      };
+    });
+    expect(r).toEqual({ otroNombre: 'undefined', alias: [], suyos: ['function', 'function', 'function'] });
   });
 });

@@ -1637,7 +1637,7 @@
                 }
 
                 function abrirChat() {
-                    if (!globalThis.__stateManager.hijoEstaListo('hijo6-chat')) return;
+                    if (!globalThis.__vv_stateManager.hijoEstaListo('hijo6-chat')) return;
                     // Se le entrega el estado de ahora (parada, rescate) antes de enseñarlo: el que recibió al cargarse es el de P15
                     globalThis.mensajeria.enviarMensaje({
                         tipo: globalThis.TIPOS_MENSAJE.CHAT.ESTADO_PADRE,
@@ -5224,7 +5224,7 @@
 
         async function _gpsEsperarHijosListos(logPrefix) {
             try {
-                const sm = globalThis.__stateManager || globalThis.__vv_stateManager;
+                const sm = globalThis.__vv_stateManager || globalThis.__vv_stateManager;
                 const dynamicTimeout = globalThis.ajustarTimeoutPorConexion ? globalThis.ajustarTimeoutPorConexion(5000) : 5000;
                 const waitPromise = sm.crearPromiseHijoListo('hijo2');
                 const race = await Promise.race([waitPromise, new Promise(r => setTimeout(() => r({ timeout: true }), dynamicTimeout))]);
@@ -6542,7 +6542,7 @@
             try {
                 const hijoId = mensaje.origen;
                 // A la lista de hijos listos (la del estado del padre); quien lo espera sigue (crearPromiseHijoListo).
-                await globalThis.__stateManager.marcarHijoListo(hijoId);
+                await globalThis.__vv_stateManager.marcarHijoListo(hijoId);
                 const { version = '1.0.0', capacidades = [], tiempoInicializacion = 0 } = mensaje.datos || {};
                 (globalThis.logger || console).info(`${logPrefix} Hijo listo: ${hijoId}`, { version, capacidades: capacidades.length, tiempoInicializacion });
                 (globalThis.logger || console).info(`${logPrefix} ✅ ${hijoId} listo.`);
@@ -7045,7 +7045,7 @@
         // arranque.
         // (Por `globalThis.estadoPadre` y no por `estado`: este cargador corre en el arranque, antes de que el Script 1 llegue a su `var estado`.)
         function _olvidarHijoListo(iframeId) {
-            globalThis.__stateManager.olvidarHijoListo(iframeId);
+            globalThis.__vv_stateManager.olvidarHijoListo(iframeId);
             globalThis.estadoPadre.todosHijosListos = false;
         }
 
@@ -7077,7 +7077,7 @@
             }
             (globalThis.logger || console).info(`${CONFIG_PADRE.LOG_PREFIX} Asignando src a ${iframe.id}: ${iframe.src}`);
             iframeEl.src = iframe.src;
-            await globalThis.__stateManager.crearPromiseHijoListo(iframe.id);
+            await globalThis.__vv_stateManager.crearPromiseHijoListo(iframe.id);
             if (visibilidad !== 'no-tocar') {
                 iframeEl.style.display = '';
                 iframeEl.style.visibility = 'visible';
@@ -9536,7 +9536,7 @@ await _comprobarReanudacionAventura(logPrefix);
 
                 // hijo4 se muestra y recibe el reto cuando está listo, como cualquier hijo: si se está recuperando (lo recarga el supervisor del
                 // bus, §2.7) se espera sin plazo a su HIJO_LISTO nuevo.
-                await globalThis.__stateManager.crearPromiseHijoListo('hijo4');
+                await globalThis.__vv_stateManager.crearPromiseHijoListo('hijo4');
                 await mostrarHijo4();
 
                 await _enviarRetoMostrar(retoIdToUsar, _retosArray, logPrefix);
@@ -13004,7 +13004,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                 // Helper: Consultar estado del heartbeat via mensajería
                 globalThis.consultarHeartbeat = async function() {
                     try {
-                        const sm = globalThis.__stateManager || globalThis.__vv_stateManager;
+                        const sm = globalThis.__vv_stateManager || globalThis.__vv_stateManager;
                         const hb = await sm.getHeartbeat();
                         const respuesta = { estado: { activo: !!hb?.activo, intervaloActivo: !!hb?.intervalo } };
                         (globalThis.logger || console).info('[PADRE] Estado heartbeat:', respuesta);

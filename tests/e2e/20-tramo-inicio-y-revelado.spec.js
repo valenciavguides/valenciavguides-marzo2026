@@ -370,7 +370,7 @@ test.describe('UB — _obtenerUbicacionUsuario(): fallback a GPS fresco cuando e
     // ocurre de forma asíncrona (IIFE de Script 2). Sin esta espera, el postMessage de abajo
     // puede llegar antes de que exista handler registrado y se pierde (sin buffering/replay).
     await page.waitForFunction(() => {
-      const sm = globalThis.__stateManager || globalThis.__vv_stateManager;
+      const sm = globalThis.__vv_stateManager || globalThis.__vv_stateManager;
       return !!sm?.getMapaControladoresSync?.()?.has('NAVEGACION.MOSTRAR_UBICACION_POLYLINE');
     }, null, { timeout: 15_000 });
 

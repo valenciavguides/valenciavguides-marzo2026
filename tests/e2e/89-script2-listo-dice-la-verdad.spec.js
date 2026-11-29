@@ -64,7 +64,7 @@ async function arrancarEspiandoElMarcado(page, { retrasarControladoresDatosMs = 
         if (typeof original !== 'function' || original.__espiado) return;
         const espia = function (valor) {
           if (valor === true) {
-            const mapa = v.getManejadores ? v.getManejadores() : null;
+            const mapa = v.getMapaControladoresSync ? v.getMapaControladoresSync() : null;
             globalThis.__marcados.push({ tipos: mapa instanceof Map ? [...mapa.keys()] : null });
           }
           return original.apply(this, arguments);
@@ -88,12 +88,12 @@ async function arrancarEspiandoElMarcado(page, { retrasarControladoresDatosMs = 
 async function controladoresFinales(page) {
   let anterior = -1;
   await expect.poll(async () => {
-    const actual = await page.evaluate(() => globalThis.__vv_stateManager.getManejadores().size);
+    const actual = await page.evaluate(() => globalThis.__vv_stateManager.getMapaControladoresSync().size);
     const estable = actual === anterior;
     anterior = actual;
     return estable;
   }, { timeout: 15_000, intervals: [500] }).toBe(true);
-  return page.evaluate(() => [...globalThis.__vv_stateManager.getManejadores().keys()]);
+  return page.evaluate(() => [...globalThis.__vv_stateManager.getMapaControladoresSync().keys()]);
 }
 
 test.describe('S2 — script2Listo dice la verdad', () => {

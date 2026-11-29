@@ -120,7 +120,7 @@ test.describe('Performance baseline — arranque FASE 1 (pre-refactor)', () => {
       let handlerCount = -1;
       if (sm) {
         try {
-          const mapa = sm.getManejadores ? sm.getManejadores() : null;
+          const mapa = sm.getMapaControladoresSync ? sm.getMapaControladoresSync() : null;
           if (mapa instanceof Map) handlerCount = mapa.size;
           else if (mapa) handlerCount = Object.keys(mapa).length;
         } catch (e) { handlerCount = -2; }

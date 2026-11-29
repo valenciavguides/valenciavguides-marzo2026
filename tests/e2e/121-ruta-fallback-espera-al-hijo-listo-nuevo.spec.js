@@ -48,7 +48,7 @@ test.describe('HL — la ruta fallback espera al HIJO_LISTO nuevo', () => {
     async function activarPorRutaFallback(page) {
       await prepararPadreConHijosCargados(page);
       await page.evaluate(() => {
-        const sm = globalThis.__stateManager;
+        const sm = globalThis.__vv_stateManager;
         globalThis.__hl = { esperas: [], marcados: [], inicio: performance.now() };
         const crear = sm.crearPromiseHijoListo;
         sm.crearPromiseHijoListo = (id) => {
@@ -104,7 +104,7 @@ test.describe('HL — la ruta fallback espera al HIJO_LISTO nuevo', () => {
     await stubCDNResources(page);
     await gotoAndWaitForFase1(page);
     const r = await page.evaluate(async () => {
-      const sm = globalThis.__stateManager;
+      const sm = globalThis.__vv_stateManager;
       const PENDIENTE = Symbol('pendiente');
       const estado = (p) => Promise.race([p.then(() => 'resuelta', () => 'rechazada'), new Promise((res) => setTimeout(() => res(PENDIENTE), 100))]); // VENTANA-OBSERVACION: lo que tarda una promesa ya resuelta en dejarse ver
       const out = { tieneOlvidar: typeof sm.olvidarHijoListo };
@@ -133,7 +133,7 @@ test.describe('HL — la ruta fallback espera al HIJO_LISTO nuevo', () => {
     await stubCDNResources(page);
     await gotoAndWaitForFase1(page);
     const pedidos = await page.evaluate(() => {
-      const sm = globalThis.__stateManager;
+      const sm = globalThis.__vv_stateManager;
       const plazos = [];
       const original = globalThis.setTimeout;
       globalThis.setTimeout = function (fn, ms, ...resto) { plazos.push(Number(ms) || 0); return original.call(this, fn, ms, ...resto); };
