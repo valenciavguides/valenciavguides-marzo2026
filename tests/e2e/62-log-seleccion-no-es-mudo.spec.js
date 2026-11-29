@@ -8,7 +8,7 @@
  *     const _log = { info: Function.prototype, warn: Function.prototype, ... };
  *
  * `Function.prototype` es una funcion que no hace nada. El comentario decia que era para
- * evitar el uso directo de `console` (SonarLint S106) — y lo conseguia, pero tirando los
+ * evitar el uso directo de `console` — y lo conseguia, pero tirando los
  * mensajes: las 34 llamadas del fichero no escribian en ningun sitio. Entre ellas, todos
  * los fallos de carga de la pantalla (terminos, audio intro, retos R1/R2, puzzle, texto
  * intro, aventuras) y el error de validacion de acceso de P14.

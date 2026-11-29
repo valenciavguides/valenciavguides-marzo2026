@@ -156,7 +156,7 @@ export async function inicializarMensajeria(opciones = {}) {
 
     // Configurar listener de mensajes
     if (globalThis.window !== undefined) {
-        globalThis.addEventListener('message', manejarMensajeEntrante); // NOSONAR
+        globalThis.addEventListener('message', manejarMensajeEntrante);
 
         ventanaPadre = (globalThis.parent && globalThis.parent !== globalThis) ? globalThis.parent : null;
     }
@@ -980,7 +980,7 @@ export function migrarManejadoresTempranos() {
         if (!mapa) return [];
         return Array.from(mapa.keys()).map(tipo => ({ tipo, duplicado: false }));
     } catch (e) {
-        logger.warn('[mensajeria] Error en migrarManejadoresTempranos:', e?.message); // NOSONAR
+        logger.warn('[mensajeria] Error en migrarManejadoresTempranos:', e?.message);
         return [];
     }
 }
@@ -1343,7 +1343,7 @@ function recargarIframe(registro) {
     } catch (error) {
         logger.warn(`[mensajeria] El aviso previo a recargar ${registro.id} falló; se recarga igualmente:`, error);
     }
-    registro.elemento.src = registro.elemento.src; // NOSONAR — auto-asignar el src fuerza la recarga del iframe
+    registro.elemento.src = registro.elemento.src; // auto-asignar el src fuerza la recarga del iframe
 }
 
 /**

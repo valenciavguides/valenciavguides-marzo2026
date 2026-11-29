@@ -7,7 +7,7 @@
         function escalar(){
             var w, h;
             try { w = (globalThis.top || globalThis.parent).innerWidth; h = (globalThis.top || globalThis.parent).innerHeight; }
-            catch(error_) { w = globalThis.innerWidth; h = globalThis.innerHeight; logger.debug?.('[puzzle] Cross-origin access fallback:', error_?.message); } // NOSONAR
+            catch(error_) { w = globalThis.innerWidth; h = globalThis.innerHeight; logger.debug?.('[puzzle] Cross-origin access fallback:', error_?.message); }
             var f = Math.min(w, h) * 0.025; // Sin límites - proporcional puro
             document.documentElement.style.fontSize = f + "px";
         }
@@ -25,7 +25,7 @@
     })();
     </script>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" /> <!-- NOSONAR -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
 <title>Puzzle - Valencia be Guides</title>
 <style>

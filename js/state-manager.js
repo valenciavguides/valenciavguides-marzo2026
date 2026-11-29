@@ -1,7 +1,7 @@
 // Simple lock implementation for browser compatibility (no async-mutex dependency)
 class SimpleMutex {
   constructor() {
-    this.lock = Promise.resolve(); // NOSONAR — inicialización intencional del mutex
+    this.lock = Promise.resolve(); // inicialización intencional del mutex
   }
 
   async runExclusive(fn) {
@@ -170,7 +170,7 @@ function _hashString(s) {
 export async function registrarControladorCentral(controladorId, handler, opciones = {}) {
   return await mutexes.controladores.runExclusive(() => {
     let handlerSrc = '';
-    try { handlerSrc = handler?.toString?.() ?? String(handler); } catch (_e) { handlerSrc = String(handler); } // NOSONAR
+    try { handlerSrc = handler?.toString?.() ?? String(handler); } catch (_e) { handlerSrc = String(handler); }
     const tipo = opciones?.tipoMensaje ?? '';
     const fingerprint = `${tipo}|${_hashString(handlerSrc)}`;
 
@@ -184,7 +184,7 @@ export async function registrarControladorCentral(controladorId, handler, opcion
           (globalThis.logger || console).debug(`[STATE-MGR] Controlador lógicamente duplicado detectado (fingerprint). Skipping registration for '${controladorId}' (matches '${id}')`);
           return false;
         }
-      } catch (_e) {} // NOSONAR
+      } catch (_e) {}
     }
 
     if (state.controladores.has(controladorId)) {
@@ -202,7 +202,7 @@ export async function registrarControladorCentral(controladorId, handler, opcion
 
     try {
       (globalThis.logger || console).debug(`[STATE-MGR] Controlador registrado: '${controladorId}' tipo='${tipo || 'any'}' total=${state.controladores.size}`);
-    } catch (_e) {} // NOSONAR
+    } catch (_e) {}
 
     return true;
   });
@@ -307,7 +307,7 @@ export async function inicializarStateManager() {
  * @returns {Object} Información de diagnóstico
  */
 export async function diagnosticarStateManager() {
-  const controladores = await getControladoresRegistrados(); // NOSONAR
+  const controladores = await getControladoresRegistrados();
   const controladoresPorTipo = new Map();
 
   await mutexes.controladores.runExclusive(() => {

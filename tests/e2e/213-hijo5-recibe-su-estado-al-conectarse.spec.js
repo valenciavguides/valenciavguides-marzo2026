@@ -101,7 +101,7 @@ async function recargarComoElSupervisor(page) {
     globalThis.__vv_stateManager.olvidarHijoListo('hijo5');
     globalThis._vv_beforeHijoReload('hijo5');
     const el = document.getElementById('hijo5');
-    el.src = el.src; // NOSONAR — auto-asignar el src recarga el iframe, como recargarIframe
+    el.src = el.src; // auto-asignar el src recarga el iframe, como recargarIframe
   });
   await page.waitForFunction(() => globalThis.__vv_stateManager.hijoEstaListo('hijo5') === true, null, { timeout: 60_000 });
 }

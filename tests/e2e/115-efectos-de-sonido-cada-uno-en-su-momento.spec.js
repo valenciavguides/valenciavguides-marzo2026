@@ -266,7 +266,7 @@ async function mostrarReto(page, hijo, reto, selectorEspera) {
     try {
       await hijo.waitForSelector(selectorEspera, { timeout: 1000 });
       return;
-    } catch (_e) { /* reintentar */ } // NOSONAR
+    } catch (_e) { /* reintentar */ }
   }
   await hijo.waitForSelector(selectorEspera, { timeout: 5000 });
 }

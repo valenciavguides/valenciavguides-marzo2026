@@ -246,7 +246,7 @@ async function _notificarErrorCambioModo(mensaje, errorMsg, error, modo, logPref
                 modoSolicitado: modo
             }
         });
-    } catch (errorNotificacion) { // NOSONAR
+    } catch (errorNotificacion) {
         logger.error(`${logPrefix} Error al notificar fallo: ${errorNotificacion.message}`, {
             error: errorNotificacion
         });
@@ -311,7 +311,7 @@ export async function manejarCambioModo(estado, mensaje) {
             try {
                 await withTimeout(actualizarInterfazModo(estado, modoPedido), 15000, 'actualizarInterfazModo(resync)');
                 resincronizado = true;
-            } catch (errResync) { // NOSONAR
+            } catch (errResync) {
                 logger.warn(`${logPrefix} Resincronización de hijos falló: ${errResync?.message}`);
             }
             return { exito: true, cambiado: false, resincronizado, modoActual };
@@ -356,7 +356,7 @@ export async function manejarCambioModo(estado, mensaje) {
         try {
             await limpiarRecursosPorModo(estado, modoPedido, opciones, restaurado);
             logger.info(`${logPrefix} Recursos limpiados inmediatamente después del cambio de modo`);
-        } catch (errorLimpieza) { // NOSONAR
+        } catch (errorLimpieza) {
             logger.warn(`${logPrefix} Error limpiando recursos:`, errorLimpieza);
             // No bloquear el cambio de modo por errores de limpieza
         }
@@ -397,7 +397,7 @@ export async function manejarCambioModo(estado, mensaje) {
                 timestamp
             };
 
-        } catch (errorCambio) { // NOSONAR
+        } catch (errorCambio) {
             const errorMsg = `Error durante el cambio de modo: ${errorCambio.message}`;
             logger.error(`${logPrefix} ${errorMsg}`, {
                 error: errorCambio,
@@ -409,7 +409,7 @@ export async function manejarCambioModo(estado, mensaje) {
             // Intentar restaurar el estado anterior
             try {
                 await restaurarEstadoModoAnterior(estado, modoActual, modo, errorMsg);
-            } catch (errorRestauracion) { // NOSONAR
+            } catch (errorRestauracion) {
                 logger.error(`${logPrefix} Error al restaurar el modo anterior: ${errorRestauracion.message}`, {
                     error: errorRestauracion,
                     modoActual,

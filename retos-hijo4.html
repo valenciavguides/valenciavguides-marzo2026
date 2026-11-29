@@ -1175,7 +1175,7 @@
             // Ya oculto al principio del modulo, antes de los awaits: ver alli el porque. La enseñan solo la confirmación del
             // padre y el último recurso del apretón de manos (alAgotarse): un solo camino, sin guarda (docs/estudio-caminos.md, K-191).
             function mostrarUI() {
-                try { mostrarInterfaz(); logger.info(`[hijo4] UI visible tras PADRE_CONFIRMA_HIJO_LISTO — body.display=${document.body?.style.display}`); } catch (_e) {} // NOSONAR
+                try { mostrarInterfaz(); logger.info(`[hijo4] UI visible tras PADRE_CONFIRMA_HIJO_LISTO — body.display=${document.body?.style.display}`); } catch (_e) {}
             }
 
             // La serie de HIJO_LISTO en marcha (bus.enviarHijoListoConReintento): PADRE_CONFIRMA_HIJO_LISTO la para.
@@ -1219,7 +1219,7 @@
                 }
 
                 // Mostrar UI ahora que el padre confirmó
-                try { mostrarUI(); } catch (_e) { /* ignore */ } // NOSONAR
+                try { mostrarUI(); } catch (_e) { /* ignore */ }
 
             });
 

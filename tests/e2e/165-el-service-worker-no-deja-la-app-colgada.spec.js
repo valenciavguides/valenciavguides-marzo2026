@@ -180,7 +180,7 @@ test.describe('SWR — el service worker no deja la app colgada', () => {
     await expect.poll(async () => (await marco()?.evaluate(() => document.title).catch(() => null)), { timeout: 30_000 }).toBe(TITULO_SELECCION);
     await page.evaluate(() => { document.getElementById('seleccion').contentWindow.__vvDocumentoViejo = true; });
     const regla = red.regla(SELECCION, { modo: 'colgada' });
-    await page.evaluate(() => { const f = document.getElementById('seleccion'); f.src = f.src; }); // NOSONAR — lo que hace el supervisor
+    await page.evaluate(() => { const f = document.getElementById('seleccion'); f.src = f.src; }); // lo que hace el supervisor
     await expect.poll(() => page.evaluate(() => {
       const w = document.getElementById('seleccion').contentWindow;
       return w.__vvDocumentoViejo === undefined && w.document.title;
@@ -212,7 +212,7 @@ test.describe('SWR — el service worker no deja la app colgada', () => {
     expect(await olvidarCopia(page, '/En-busca-del-tesoro.html'), 'se ha borrado la copia de la selección').toBeGreaterThan(0);
     await page.evaluate(() => { document.getElementById('seleccion').contentWindow.__vvDocumentoViejo = true; });
     const regla = red.regla(SELECCION, { modo: 'cortada' });
-    await page.evaluate(() => { const f = document.getElementById('seleccion'); f.src = f.src; }); // NOSONAR — lo que hace el supervisor
+    await page.evaluate(() => { const f = document.getElementById('seleccion'); f.src = f.src; }); // lo que hace el supervisor
     // Por la marca y no por el título: la página «sin internet» lleva el mismo título que la selección.
     await expect.poll(() => page.evaluate(() => document.getElementById('seleccion').contentWindow.__vvDocumentoViejo === undefined),
       { timeout: 15_000, message: 'el iframe tiene un documento nuevo' }).toBe(true);

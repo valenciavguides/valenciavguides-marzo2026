@@ -1075,8 +1075,8 @@
     // Envoltorio de log de este fichero: delega en el logger central.
     //
     // NO convertir estos metodos en no-ops (`Function.prototype` y similares) para callar a
-    // SonarLint S106 o a la regla no-console de eslint. Las dos se callan igual delegando
-    // —el objeto que reciben no es `console`— y un no-op tira las 34 llamadas del fichero,
+    // la regla no-console de eslint. Se calla igual delegando
+    // —el objeto que recibe no es `console`— y un no-op tira las 34 llamadas del fichero,
     // entre ellas todos los fallos de carga de esta pantalla y el error de validacion de
     // acceso de P14: se quedan sin salida a ninguna consola y el fallo pasa a ser invisible.
     // Delegando, ademas, quedan bajo CONFIG.DEBUG.NIVEL_LOG como el resto del proyecto.

@@ -4247,7 +4247,7 @@
                 try {
                     const paradas = DATOS_PADRE[globalThis.aventuraSeleccionada]?.[globalThis.idiomaSeleccionado]?.elementosIDpadre;
                     if (Array.isArray(paradas)) totalParadas = paradas.length;
-                } catch (_e) { (globalThis.logger || console).debug('[VV]:', _e?.message); } // NOSONAR
+                } catch (_e) { (globalThis.logger || console).debug('[VV]:', _e?.message); }
                 const payload = {
                     // El elemento en curso se reanuda por su identificador (elementoActualId; docs/estudio-caminos.md,
                     // K-117). El índice y totalParadas solo los enseña el diálogo de reanudación («parada N de M»).
@@ -4288,7 +4288,7 @@
                 // _mostrarCartelAvisoProgreso más abajo).
                 if (!estado._avisoPersistenciaMostrado) {
                     estado._avisoPersistenciaMostrado = true;
-                    try { _mostrarCartelAvisoProgresoConReintento(); } catch (e2) { (globalThis.logger || console).debug('[VV]:', e2?.message); } // NOSONAR
+                    try { _mostrarCartelAvisoProgresoConReintento(); } catch (e2) { (globalThis.logger || console).debug('[VV]:', e2?.message); }
                 }
             }
         }
@@ -4298,7 +4298,7 @@
             if (globalThis.window !== undefined && globalThis.persistProgressState === undefined) {
                 globalThis.persistProgressState = persistProgressState;
             }
-        } catch (e) { // NOSONAR
+        } catch (e) {
             (globalThis.logger || console).debug('[VV]:', e?.message);
         }
 
@@ -4428,9 +4428,9 @@
                 // El handler de CAMBIO_PARADA vive en Script 2: se le despacha por el bus, con la misma
                 // fila que un cambio de parada que llegue de fuera.
                 globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, datos })
-                    .catch(err => (globalThis.logger || console).debug('[VV]:', err?.message)) // NOSONAR
+                    .catch(err => (globalThis.logger || console).debug('[VV]:', err?.message))
                     .finally(soltarFichaGuardada);
-            } catch (e) { soltarFichaGuardada(); (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            } catch (e) { soltarFichaGuardada(); (globalThis.logger || console).debug('[VV]:', e?.message); }
         }
 
         function restoreProgressFromStorage() {
@@ -4442,7 +4442,7 @@
                 if (_restoreCheckStale(obj, logPrefix)) return null;
                 if (_restoreCheckMismatch(obj, logPrefix)) return null;
                 if (!_restoreApplyState(obj)) return null;
-                try { _restoreBroadcast(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                try { _restoreBroadcast(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
                 return obj;
             } catch (e) {
                 (globalThis.logger || console).warn(`${logPrefix} Error restaurando vv_progreso`, e);
@@ -4900,7 +4900,7 @@
         // (el escucha de popstate, que la vuelve a apilar). Sin estado: el escucha no mira la entrada a la que se llega
         // (docs/estudio-caminos.md, K-105 y K-28).
         function _apilarEntradaDeAventura() {
-            try { history.pushState(null, ''); } catch (_e) { /* NOSONAR */ }
+            try { history.pushState(null, ''); } catch (_e) {}
         }
         globalThis._apilarEntradaDeAventura = _apilarEntradaDeAventura;
 
@@ -5240,9 +5240,9 @@
             try {
                 consultarPermisoGeolocalizacion().then((r) => {
                     if (r) (globalThis.logger || console).debug(`${logPrefix} permisos.geolocation state: ${r.state}`);
-                }).catch(() => {}); // NOSONAR
+                }).catch(() => {});
                 (globalThis.logger || console).debug(`${logPrefix} userAgent: ${navigator.userAgent}`);
-            } catch (diagErr) { (globalThis.logger || console).debug('[VV]:', diagErr?.message); } // NOSONAR
+            } catch (diagErr) { (globalThis.logger || console).debug('[VV]:', diagErr?.message); }
         }
 
         async function _gpsInicializarPreActivacion(est, logPrefix) {
@@ -5313,7 +5313,7 @@
                         // intentos fallaron por precisión insuficiente, no por error del navegador).
                         try {
                             showGpsSignalOverlay(ultimoError?.code || 2, ultimoError?.message || 'No se obtuvo una posición con precisión suficiente tras varios intentos.');
-                        } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                        } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
                         _aplicarFallbackCoordenadasGPS(est, logPrefix, maxAttempts);
                     }
                 }
@@ -5380,7 +5380,7 @@
         // abrir otra y activarGPS() antes de abrir la suya.
         function _cerrarVigilanciaGPS(est) {
             if (est.gps.watchId !== null && est.gps.watchId !== undefined) {
-                try { navigator.geolocation.clearWatch(est.gps.watchId); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                try { navigator.geolocation.clearWatch(est.gps.watchId); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
             }
             est.gps.watchId = null;
         }
@@ -5442,7 +5442,7 @@
             if (globalThis._gpsHistorial.length > 20) globalThis._gpsHistorial.shift();
 
             // GPS ha vuelto: ocultar overlay de señal perdida (§31.2/§31.3)
-            try { hideGpsSignalOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            try { hideGpsSignalOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
 
             // La precisión no descarta la lectura aquí: en calles estrechas del centro
             // histórico se degrada constantemente, y descartarla congelaría a la vez el
@@ -5566,7 +5566,7 @@
                     if (!wasBlocked) {
                         (globalThis.logger || console).warn(`[PADRE][GPS][5KM] Usuario a ${Math.round(minDistM / 1000)}km de la ruta tras ${globalThis.__VV_5KM_SEGUIDAS} lecturas — bloqueando aventura`);
                         globalThis.__VV_5KM_BLOCKED = true;
-                        try { showGpsOutOfRangeOverlay(`Ubicación fuera de la zona de la aventura, a más de ${Math.round(minDistM / 1000)} km`); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                        try { showGpsOutOfRangeOverlay(`Ubicación fuera de la zona de la aventura, a más de ${Math.round(minDistM / 1000)} km`); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
                         // «Avanzar» lo decide un solo sitio (Script 2), que mira este bloqueo cada vez
                         // que decide: basta con avisarle del cambio, y nada lo enciende mientras dure.
                         try {
@@ -5576,11 +5576,11 @@
                 } else if (!fuera && wasBlocked) {
                     (globalThis.logger || console).info(`[PADRE][GPS][5KM] Usuario volvió dentro de la ruta (${Math.round(minDistM)}m) — desbloqueando`);
                     globalThis.__VV_5KM_BLOCKED = false;
-                    try { hideGpsOutOfRangeOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                    try { hideGpsOutOfRangeOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
                     // Lo que el bloqueo tapaba vuelve: el aviso de precisión, si está pedido y la precisión no ha
                     // vuelto (se pide una vez por episodio, precisionDeLaLectura). Las pantallas de franja vuelven solas con la
                     // lectura siguiente.
-                    try { if (_avisoPrecisionPedido) showGpsPrecisionOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                    try { if (_avisoPrecisionPedido) showGpsPrecisionOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
                     try {
                         globalThis._sincronizarAvanzar('[PADRE][GPS][5KM]').catch(e => (globalThis.logger || console).warn('[PADRE][GPS][5KM] Error sincronizando btnAvanzar:', e?.message));
                     } catch (e) { (globalThis.logger || console).error('[PADRE][GPS][5KM] No se pudo avisar a «avanzar» del fin del bloqueo:', e?.message); }
@@ -5620,7 +5620,7 @@
             _gpsRetryOnTimeout(error, est, logPrefix);
 
             // Mostrar overlay de GPS sin señal / sin permiso (solo en modo AVENTURA) (§31.2/§31.3)
-            try { showGpsSignalOverlay(error.code, error.message); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            try { showGpsSignalOverlay(error.code, error.message); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
         }
 
         /**
@@ -5731,7 +5731,7 @@
                 rejectActivacion && rejectActivacion(error);
                 // Si los permisos fueron denegados antes de iniciar watchPosition,
                 // _watchPositionError nunca se llama → mostrar overlay manualmente.
-                try { showGpsSignalOverlay(1, error.message); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                try { showGpsSignalOverlay(1, error.message); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
                 throw error;
             } finally {
                 // Limpiar bandera de activación en curso
@@ -5752,7 +5752,7 @@
         }
 
         // If an early stub registered pending calls, provide the real implementation
-        try { globalThis.__setRealActivarGPS(activarGPS); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+        try { globalThis.__setRealActivarGPS(activarGPS); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
 
         // ============================================================
         // UI: el cartel del bloqueo de los 5 km (§31.5)
@@ -5782,7 +5782,7 @@
             closeBtnMain.title = 'Cerrar';
             closeBtnMain.innerHTML = '<span class="icono-x-cerrar">✗</span>';
             closeBtnMain.addEventListener('click', () => {
-                try { _snoozearOverlayDistancia('gps-out-of-range-overlay'); hideGpsOutOfRangeOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                try { _snoozearOverlayDistancia('gps-out-of-range-overlay'); hideGpsOutOfRangeOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
             });
 
             // Sin botón de reintento, a diferencia de las otras cinco: mientras dura el bloqueo, una lectura nueva no
@@ -5814,7 +5814,7 @@
             try {
                 const el = document.getElementById('gps-out-of-range-overlay');
                 if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
         }
 
         // ──────────────────────────────────────────────────────────────
@@ -5838,7 +5838,7 @@
                 if (actualEl) actualEl.textContent = Math.round(distanciaActual);
                 if (maxEl && typeof distanciaMax === 'number') maxEl.textContent = Math.round(distanciaMax);
                 row.style.display = 'flex';
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
         }
 
         // Asegura que solo una de las pantallas de distancia/precisión esté visible a la vez
@@ -5860,7 +5860,7 @@
             try {
                 if (!globalThis.__VV_GPS_OVERLAY_SNOOZE) globalThis.__VV_GPS_OVERLAY_SNOOZE = {};
                 globalThis.__VV_GPS_OVERLAY_SNOOZE[id] = Date.now() + (_SNOOZE_DURACION_MS[id] || 60000);
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
         }
 
         function _overlayDistanciaEnSnooze(id) {
@@ -5891,7 +5891,7 @@
                     const el = document.getElementById(id);
                     if (el) el.classList.remove('show');
                 });
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
         }
 
         // Oculta las seis. Volver dentro del rango (GPS.DENTRO_DE_RANGO) y entrar en CASA empiezan de cero y vacían
@@ -5947,7 +5947,7 @@
                     (globalThis.logger || console).warn(`${logPrefix} Reintento falló:`, err && err.message);
                     try {
                         showGpsSignalOverlay(err?.code || 2, err?.message);
-                    } catch (e2) { (globalThis.logger || console).debug('[VV]:', e2?.message); } // NOSONAR
+                    } catch (e2) { (globalThis.logger || console).debug('[VV]:', e2?.message); }
                 });
             } catch (gerr) { (globalThis.logger || console).warn(`${logPrefix} Error en el reintento:`, gerr); }
         }
@@ -6019,7 +6019,7 @@
             try {
                 const el = document.getElementById('foto-lejos-overlay');
                 if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
         }
 
         function _ensureFotoFueraRangoOverlay() {
@@ -6089,7 +6089,7 @@
             try {
                 const el = document.getElementById('foto-fuera-rango-overlay');
                 if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
         }
 
         // Franja "desviado" (50-150m) — nueva, añadida en la ronda 2026-08-16 (gracia por
@@ -6161,7 +6161,7 @@
             try {
                 const el = document.getElementById('foto-desviado-overlay');
                 if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
         }
 
         // Franja "perdido" (>2000m del elemento actual) — nueva, añadida en la ronda
@@ -6238,7 +6238,7 @@
             try {
                 const el = document.getElementById('foto-perdido-overlay');
                 if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
         }
 
         // Precisión GPS insuficiente (accuracy > CONFIG.GPS.PRECISION_MINIMA). Distinto de las 4
@@ -6314,7 +6314,7 @@
             try {
                 const el = document.getElementById('gps-precision-overlay');
                 if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
         }
 
         // Si cada lectura es fiable lo decide el mapa (js/funciones-mapa.js, con CONFIG.GPS.PRECISION_MINIMA), y se lo dice
@@ -6405,7 +6405,7 @@
         }
 
         function hideGpsSignalOverlay() {
-            try { globalThis.avisoConImagen.ocultar('gps'); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            try { globalThis.avisoConImagen.ocultar('gps'); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
         }
 
         // ──────────────────────────────────────────────────────────────
@@ -6449,7 +6449,7 @@
         globalThis.mensajeria.alCambiarLoQueFalta(actualizarAvisoDeLoQueFalta);
 
         // Exponer el aviso del GPS (guía §31.2) para que Script 2 pueda llamarlo desde sus handlers
-        try { globalThis.showGpsSignalOverlay = showGpsSignalOverlay; } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+        try { globalThis.showGpsSignalOverlay = showGpsSignalOverlay; } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
 
         // ============================================================
         // CONTROLADOR CRÍTICO: SISTEMA.HIJO_PREPARADO
@@ -6756,7 +6756,7 @@
                     // Todo lo del GPS se cierra aquí, en un solo sitio y al empezar el cambio
                     // (docs/estudio-caminos.md, K-49): repartido entre esta rama y el final de la secuencia, cada
                     // camino cerraba una parte y la pérdida de uno no la veía ningún test.
-                    try { _ocultarTodasPantallasDistanciaGPS(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                    try { _ocultarTodasPantallasDistanciaGPS(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
                     // Con las pantallas se cierra el episodio de señal no fiable: de vuelta en AVENTURA, la primera lectura no
                     // fiable vuelve a pedir el aviso (precisionDeLaLectura).
                     _episodioSenalNoFiable = false;
@@ -6765,7 +6765,7 @@
                     // La polyline manual de navegación (verde, botón ubicación) es exclusiva de
                     // AVENTURA — nada la limpiaba al cambiar de modo, así que se quedaba pegada
                     // en pantalla en CASA junto al 🛸 simulado (reporte de uso real 2026-08-17).
-                    try { globalThis.funcionesMapa?.limpiarPolylineNavegacion?.(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                    try { globalThis.funcionesMapa?.limpiarPolylineNavegacion?.(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
                     // _codigoValidadoP14 se pone a true justo antes de activarGPS() en P15
                     // (guard para que showGpsSignalOverlay() no se calle si el GPS falla ahí,
                     // antes de que el modo esté decidido) y nunca se resetea después — sin
@@ -7208,7 +7208,7 @@
                         let _ventanaCompraExcedida = false;
                         try {
                             _ventanaCompraExcedida = verificarTimeoutAventura()?.excedido === true;
-                        } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                        } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
                         if (_ttlSuperado || _ventanaCompraExcedida) {
                             (globalThis.logger || console).info(`${logPrefix} Sesión guardada caducada (${_ventanaCompraExcedida ? 'ventana de compra agotada' : 'TTL de 7 días'}, ${Math.round((Date.now() - datosGuardados.timestamp) / 3600000)}h) — mostrando modal de tiempo agotado en vez de ofrecer reanudarla`);
                             // Aún no ha pasado por ninguna pantalla de selección en este arranque en frío: el
@@ -8490,9 +8490,9 @@ await _comprobarReanudacionAventura(logPrefix);
                     // cuando se rinde de verdad (§25.18).
                     if (tgt && tgt.dataset && tgt.dataset.vvEscalera === '1') return;
                     if (tgt && tgt.tagName === 'IMG') globalThis.ponerHuecoDeImagen(tgt);
-                } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
             }, true);
-        } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+        } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
     </script>
 
     <!-- ============================================================ -->
@@ -8902,7 +8902,7 @@ await _comprobarReanudacionAventura(logPrefix);
 
             try {
                 // Reiniciar spin del botón de audio al cambiar de elemento
-                try { globalThis._resetSpinAudioMainPadre(); } catch(_e) {} // NOSONAR
+                try { globalThis._resetSpinAudioMainPadre(); } catch(_e) {}
 
                 // Limpieza: eliminar pendientes de elemento anterior si existían
                 const elementoAnterior = obtenerElementoActual();
@@ -8998,7 +8998,7 @@ await _comprobarReanudacionAventura(logPrefix);
                         if (ventanaListado && ventanaListado.style.display !== 'none') {
                             _renderizarListadoParadas(ventanaListado);
                         }
-                    } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                    } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
 
                     // Pulso ligero de valoración al 33%/66% de progreso — solo cuenta paradas
                     // reales (no tramos, causa==='audio_reto'), una vez por aventura cada uno.
@@ -9019,7 +9019,7 @@ await _comprobarReanudacionAventura(logPrefix);
                                 }
                             }
                         }
-                    } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                    } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
 
                     // Política de progresión:
                     // - Aquí se llega con el elemento ya completo: su única llamadora
@@ -9818,7 +9818,7 @@ await _comprobarReanudacionAventura(logPrefix);
                             });
                             return;
                         }
-                    } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                    } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
 
                 // Se avanza con la misma respuesta que enciende el botón (_decidirAvanzar): una
                 // pulsación que ya iba de camino cuando se abrió un reto, o cuando el usuario salió de
@@ -10004,7 +10004,7 @@ await _comprobarReanudacionAventura(logPrefix);
 
                 // El usuario ya vio el aviso y pulsó ubicación — quitar la pantalla de por medio, sin tocar el descanso
                 // que le dio su ✗: si no, la pantalla vuelve encima de la línea con la lectura siguiente (K-145).
-                try { _ocultarTodasPantallasDistanciaGPS({ conservarDescansos: true }); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                try { _ocultarTodasPantallasDistanciaGPS({ conservarDescansos: true }); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
 
                 const coordenadasUsuario = await _obtenerUbicacionUsuario(ubicacionUsuario, logPrefix);
                 if (!coordenadasUsuario) return { exito: false, error: 'No se pudo obtener ubicación del usuario' };
@@ -10281,7 +10281,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 const unicas = [...new Set(urls)];
                 unicas.forEach(u => {
                     const img = new Image();
-                    try { img.fetchPriority = 'low'; } catch (_e) { /* no soportado: sin impacto */ } // NOSONAR
+                    try { img.fetchPriority = 'low'; } catch (_e) { /* no soportado: sin impacto */ }
                     img.decoding = 'async';
                     img.src = u;
                 });
@@ -10643,7 +10643,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 if (idAnterior !== idPunto) {
                     estado.usuarioFueraRango = { activo: false };
                     estado.salidaDeRango = null;
-                    try { globalThis._ocultarPantallasDistanciaDelElemento(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                    try { globalThis._ocultarPantallasDistanciaDelElemento(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
                 }
 
                 // Un elemento ya completado al que solo le falta la pulsación de «avanzar» sigue
@@ -10680,7 +10680,7 @@ await _comprobarReanudacionAventura(logPrefix);
                             });
                             (globalThis.logger || console).info(`${logPrefix} Ficha de ${padreIdNorm} restaurada: llegada ${fichaGuardada.llegada === true}, audio ${fichaGuardada.audio === true}, reto ${fichaGuardada.reto === true}`);
                         }
-                    } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                    } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
                 }
                 (globalThis.logger || console).success(`${logPrefix} Estado actualizado: ${idAnterior} → ${idPunto}`);
 
@@ -10961,7 +10961,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 // btn-imagen quedan fuera a propósito — no dependen de la proximidad real. Los dos botones
                 // los apaga el sitio único que decide cada uno (_sincronizarRetoBtn, _sincronizarAvanzar),
                 // que ya ve el flag de arriba.
-                try { actualizarEstadoControlesAudioPadre(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+                try { actualizarEstadoControlesAudioPadre(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
                 try {
                     await _sincronizarRetoBtn(logPrefix);
                 } catch (e) { (globalThis.logger || console).warn(`${logPrefix} Error sincronizando retosBtn:`, e); }
@@ -11646,7 +11646,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // porque la reanudación pasa por ese mismo handler con restaurado:true — de ahí
         // saca también `timestampInicioRest`, la fecha real de compra. En dev mode devuelve sin
         // hacer nada: el temporizador cuenta tiempo de compra real, y en dev no hay compra.
-        try { globalThis._iniciarTemporizadorAventura = _iniciarTemporizadorAventura; } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+        try { globalThis._iniciarTemporizadorAventura = _iniciarTemporizadorAventura; } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
 
 async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[SELECCION.TERMINOS]`;
@@ -11845,12 +11845,12 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                         const iframe = document.getElementById(iframeId);
                         if (iframe) { iframe.style.pointerEvents = ''; iframe.style.opacity = ''; }
                     }
-                } catch (e2) { (globalThis.logger || console).debug('[VV]:', e2?.message); } // NOSONAR
+                } catch (e2) { (globalThis.logger || console).debug('[VV]:', e2?.message); }
                 try {
                     const tFallback = TRADUCCIONES_TIEMPO_AGOTADO[globalThis.idiomaSeleccionado];
                     alert(`${tFallback.titulo}\n\n${tFallback.cuerpo}`);
                     globalThis.location.reload();
-                } catch (e3) { (globalThis.logger || console).debug('[VV]:', e3?.message); } // NOSONAR
+                } catch (e3) { (globalThis.logger || console).debug('[VV]:', e3?.message); }
             }
         }
         // Expuesta para que Script 1 (_comprobarReanudacionAventura, _restoreCheckTimeout) pueda
@@ -11866,7 +11866,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             try {
                 const tr = mensaje.datos?.tiempoRestante;
                 if (typeof tr === 'number') estado.tiempoRestante = tr;
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
 
             // Con la ventana del reloj abierta, cada segundo de la cuenta la vuelve a pintar.
             const ventana = document.getElementById('ventana-temporizador-padre');
@@ -12843,13 +12843,13 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             if (globalThis.window !== undefined && globalThis.progresarSiguienteElemento === undefined) {
                 globalThis.progresarSiguienteElemento = progresarSiguienteElemento;
             }
-        } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+        } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
 
         try {
             if (globalThis.window !== undefined && globalThis._ejecutarBarridoRecordatorioRescate === undefined) {
                 globalThis._ejecutarBarridoRecordatorioRescate = _ejecutarBarridoRecordatorioRescate;
             }
-        } catch (e) { // NOSONAR
+        } catch (e) {
             (globalThis.logger || console).debug('[VV]:', e?.message);
         }
         if (!globalThis.__VV_PENDING_CLEANUP) {
@@ -12979,7 +12979,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         // Migrar controladores registrados tempranamente en módulos al sistema de mensajería
         try {
             const { registrarControladoresApp } = await import('./js/app.js');
-            try { await registrarControladoresApp(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); } // NOSONAR
+            try { await registrarControladoresApp(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
         } catch (e) {
             (globalThis.logger || console).warn('No se pudieron migrar algunos controladores:', e.message);
         }
@@ -13302,10 +13302,10 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                     // sesión de pruebas podía seguir sirviendo la versión vieja durante horas
                     // aunque ya hubiera una nueva en el servidor, dando la sensación de que la
                     // app "vuelve a un estado anterior" al azar entre recargas.
-                    try { registration.update(); } catch (_e) { (globalThis.logger || console).debug('[VV]:', _e?.message); } // NOSONAR
+                    try { registration.update(); } catch (_e) { (globalThis.logger || console).debug('[VV]:', _e?.message); }
                     document.addEventListener('visibilitychange', () => {
                         if (document.visibilityState === 'hidden') {
-                            try { registration.update(); } catch (_e) { (globalThis.logger || console).debug('[VV]:', _e?.message); } // NOSONAR
+                            try { registration.update(); } catch (_e) { (globalThis.logger || console).debug('[VV]:', _e?.message); }
                         } else {
                             // La PWA recupera el foco: si el proceso sobrevivió cerrado/en
                             // segundo plano en vez de recargarse de verdad, este es el único

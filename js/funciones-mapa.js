@@ -937,14 +937,14 @@ function reescalarMarcadoresEmoji() {
             }
 
             el.innerHTML = _htmlEmojiRuta(emoji, size);
-        } catch (_e) { /* ignore individual marker errors */ } // NOSONAR
+        } catch (_e) { /* ignore individual marker errors */ }
     });
 
     // Re-escalar marcador de destino de navegación (🎯)
     if (marcadorDestinoNavegacion) {
         try {
             marcadorDestinoNavegacion.getElement().innerHTML = _htmlEmojiRuta('🎯', iconos.destino, true);
-        } catch (_e) { /* ignore */ } // NOSONAR
+        } catch (_e) { /* ignore */ }
     }
 }
 
@@ -1266,7 +1266,7 @@ export async function setMapView(center, zoom, opciones = {}) {
                 finalZoom = opciones?.zoom ? Number(opciones.zoom) : undefined;
             }
             if (finalZoom === undefined || finalZoom === null || !Number.isFinite(finalZoom)) {
-                try { finalZoom = _mapaInstance ? _mapaInstance.getZoom() : finalZoom; } catch (_e) { /* ignore */ } // NOSONAR
+                try { finalZoom = _mapaInstance ? _mapaInstance.getZoom() : finalZoom; } catch (_e) { /* ignore */ }
             }
 
             // Si aún no tenemos un zoom válido, se usa 15 como fallback
@@ -1704,7 +1704,7 @@ async function activarBrujula() {
             compassActiva = true;
             logger.info(`[brujula] Activada (${_brujulaEventoActivo}) — flecha GPS rota en tiempo real`);
         }
-    } catch (e) { // NOSONAR
+    } catch (e) {
         logger.warn('[brujula] No disponible:', e);
     }
 }
@@ -1946,21 +1946,21 @@ async function completarCambioParada() {
 
             // Limpiar marcador anterior si existía
             if (marcadorParadaActual) {
-                try { marcadorParadaActual.remove(); } catch (_e) { /* ignore */ } // NOSONAR
+                try { marcadorParadaActual.remove(); } catch (_e) { /* ignore */ }
                 marcadorParadaActual = null;
                 marcadoresParadas.delete('parada-actual');
             }
 
             // Limpiar polylines/rutas activas antes de dibujar la nueva
-            rutasActivas.forEach(r => { try { r.remove(); } catch (_e){} }); // NOSONAR
+            rutasActivas.forEach(r => { try { r.remove(); } catch (_e){} });
             rutasActivas = [];
-            rutasTramos.forEach(r => { try { r.remove(); } catch (_e){} }); // NOSONAR
+            rutasTramos.forEach(r => { try { r.remove(); } catch (_e){} });
             rutasTramos = [];
 
             // Limpiar marcadores de tramo anteriores (siempre, no solo al dibujar tramo nuevo)
             ['tramo-inicio-ruta', 'tramo-fin-ruta'].forEach(k => {
                 const old = marcadoresParadas.get(k);
-                if (old) { try { old.remove(); } catch (_e) {} marcadoresParadas.delete(k); } // NOSONAR
+                if (old) { try { old.remove(); } catch (_e) {} marcadoresParadas.delete(k); }
             });
 
             // Limpiar polyline/marcador manual del botón ubicación del elemento anterior —
@@ -2016,7 +2016,7 @@ async function completarCambioParada() {
                     const _ic = getIconoEscalado();
                     ['tramo-inicio-ruta', 'tramo-fin-ruta'].forEach(k => {
                         const old = marcadoresParadas.get(k);
-                        if (old) { try { old.remove(); } catch (_e) {} marcadoresParadas.delete(k); } // NOSONAR
+                        if (old) { try { old.remove(); } catch (_e) {} marcadoresParadas.delete(k); }
                     });
                     if (tramoData.inicio) {
                         const mI = _crearMarcadorHTML(tramoData.inicio,
@@ -2032,7 +2032,7 @@ async function completarCambioParada() {
                         );
                         marcadoresParadas.set('tramo-fin-ruta', mF);
                     }
-                } catch(e) { logger.warn(`${logPrefix} Error añadiendo marcadores tramo:`, e); } // NOSONAR
+                } catch(e) { logger.warn(`${logPrefix} Error añadiendo marcadores tramo:`, e); }
 
                 const puntos = puntosDelCamino(tramoData);
 
@@ -2065,7 +2065,7 @@ async function completarCambioParada() {
                     // encoge con el zoom, a diferencia de los 📌/🎯 de un tramo, que sí
                     // están en este Map desde su creación.
                     marcadoresParadas.set('parada-actual', mP);
-                } catch(e) { logger.warn(`${logPrefix} Error añadiendo marcador parada:`, e); } // NOSONAR
+                } catch(e) { logger.warn(`${logPrefix} Error añadiendo marcador parada:`, e); }
 
                 logger.info(`${logPrefix} 🎬 Zoom de la PARADA ${idPunto} (${tieneParadaAnterior ? 'alejar y acercar' : 'acercar'})`);
                 if (!(await alejarYAcercar(destino))) {
@@ -2131,17 +2131,17 @@ async function completarCambioParada() {
  * síntoma observado.
  */
 function _ocultarMarcador(marcador) {
-    try { marcador?.remove?.(); } catch (e) { logger.debug('[funciones-mapa]:', e?.message); } // NOSONAR
+    try { marcador?.remove?.(); } catch (e) { logger.debug('[funciones-mapa]:', e?.message); }
 }
 function _revelarMarcador(marcador) {
-    try { marcador?.addTo?.(_mapaInstance); } catch (e) { logger.debug('[funciones-mapa]:', e?.message); } // NOSONAR
+    try { marcador?.addTo?.(_mapaInstance); } catch (e) { logger.debug('[funciones-mapa]:', e?.message); }
 }
 
 function _ocultarNavegacion() {
     const _tIni = marcadoresParadas.get('tramo-inicio-ruta');
     const _tFin = marcadoresParadas.get('tramo-fin-ruta');
     logger.info(`[funciones-mapa] 🔎 DIAG _ocultarNavegacion(): tramo-inicio-ruta=${!!_tIni} tramo-fin-ruta=${!!_tFin} marcadorParadaActual=${!!marcadorParadaActual} rutasActivas=${rutasActivas.length} marcadoresParadas.keys=${JSON.stringify(Array.from(marcadoresParadas.keys()))}`);
-    rutasActivas.forEach(r => { try { r.setStyle({ opacity: 0 }); } catch(e) {} }); // NOSONAR
+    rutasActivas.forEach(r => { try { r.setStyle({ opacity: 0 }); } catch(e) {} });
     if (_tIni) _ocultarMarcador(_tIni);
     if (_tFin) _ocultarMarcador(_tFin);
     if (marcadorParadaActual) _ocultarMarcador(marcadorParadaActual);
@@ -2153,7 +2153,7 @@ export function revelarNavegacion() {
     const _tIni = marcadoresParadas.get('tramo-inicio-ruta');
     const _tFin = marcadoresParadas.get('tramo-fin-ruta');
     logger.info(`[funciones-mapa] 🔎 DIAG revelarNavegacion(): tramo-inicio-ruta=${!!_tIni} tramo-fin-ruta=${!!_tFin} marcadorParadaActual=${!!marcadorParadaActual} rutasActivas=${rutasActivas.length} marcadoresParadas.keys=${JSON.stringify(Array.from(marcadoresParadas.keys()))}`);
-    rutasActivas.forEach(r => { try { r.setStyle({ opacity: 0.7 }); } catch(e) {} }); // NOSONAR
+    rutasActivas.forEach(r => { try { r.setStyle({ opacity: 0.7 }); } catch(e) {} });
     if (_tIni) _revelarMarcador(_tIni);
     if (_tFin) _revelarMarcador(_tFin);
     if (marcadorParadaActual) _revelarMarcador(marcadorParadaActual);
@@ -2386,7 +2386,7 @@ export function registrarManejadoresMensajes() {
                 logger.info('[funciones-mapa] ⚡ Evento vv-parada-cambiada recibido:', mensajeOriginal?.datos);
                 if (mensajeOriginal?.datos) {
                     logger.info('[funciones-mapa] Iniciando manejarCambiarParada para visualización');
-                    await manejarCambiarParada(mensajeOriginal); // NOSONAR
+                    await manejarCambiarParada(mensajeOriginal);
                     logger.info('[funciones-mapa] ✅ manejarCambiarParada completado');
                 } else {
                     logger.warn('[funciones-mapa] Evento vv-parada-cambiada sin datos');
@@ -3115,7 +3115,7 @@ function reescalarMarcadorUsuario() {
         const el = marcadorUsuarioGPS.getElement?.();
         if (!el) return;
         el.innerHTML = _htmlMarcadorUsuario(_modoMarcadorUsuario);
-    } catch (_e) { /* ignore */ } // NOSONAR
+    } catch (_e) { /* ignore */ }
 }
 
 /**
