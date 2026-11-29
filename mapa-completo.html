@@ -270,7 +270,6 @@
       bus.registrarControlador(TIPOS_MENSAJE.MAPA_COMPLETO.DATOS, (mensaje) => {
         pintarRuta(mensaje.datos?.coordenadas);
         marcarCompletados(mensaje.datos?.numerosCompletados);
-        return { pintadas: mensaje.datos?.coordenadas?.length ?? 0 };
       });
 
       // El overlay acaba de hacerse visible: hasta ahora el contenedor no tenia tamaño y
@@ -279,7 +278,6 @@
         marcarCompletados(mensaje?.datos?.numerosCompletados);
         _reajustarVista();
         setTimeout(_reajustarVista, 300);
-        return true;
       });
 
       // Pedir los datos, sin decir de que aventura: la decide el padre, la que eligio el usuario

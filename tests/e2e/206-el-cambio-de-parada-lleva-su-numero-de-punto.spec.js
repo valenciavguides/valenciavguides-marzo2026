@@ -55,7 +55,7 @@ async function prepararPadre(page, context) {
     globalThis.idiomaSeleccionado = 'es';
     if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
     if (!globalThis.AVENTURA_PARADAS?.length) {
-      const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.['coordenadas-hijo2.html']?.coordenadas;
+      const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.coordenadas;
       if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
     }
   });
@@ -129,7 +129,7 @@ test.describe('CC — El cambio de parada lleva su número de punto en idPunto',
     await expect.poll(() => hijo5.evaluate(() => globalThis.__listas?.length ?? 0), { timeout: 15_000, message: 'control: la lista llega' }).toBeGreaterThan(0);
     const { paradas } = (await hijo5.evaluate(() => globalThis.__listas)).at(-1);
     // Los puntos del recorrido, de la otra tabla: las entradas del mapa que no son de referencia, en su orden.
-    const puntos = await page.evaluate(() => globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas
+    const puntos = await page.evaluate(() => globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas
       .filter((c) => c.tipo !== 'referencia').map((c) => ({ id: c.id, tipo: c.tipo })));
     expect(paradas.map((p) => Object.keys(p).sort().join(',')).filter((k) => k !== 'etiqueta,idPunto,nombre,tipo'), 'cada fila lleva idPunto, tipo, etiqueta y nombre, y nada más').toEqual([]);
     expect(paradas.map((p) => ({ id: p.idPunto, tipo: p.tipo })), 'los puntos del recorrido, en su orden').toEqual(puntos);

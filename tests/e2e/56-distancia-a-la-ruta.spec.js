@@ -92,7 +92,7 @@ test.describe('DR — distancia a la ruta: no bloquear sin haber medido', () => 
 
     // Se vacían las coordenadas: es exactamente el estado que provocaba `Infinity`.
     await page.evaluate(() => {
-      globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas = [];
+      globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas = [];
     });
     const r = await comprobar(page, LEJOS, 20, 3);
 

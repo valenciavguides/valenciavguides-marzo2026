@@ -66,7 +66,7 @@ function idATextId(id) {
 
 function generarAventura(clave) {
     const meta = INDICE_AVENTURAS[clave];
-    const coordEntradas = DATOS_AVENTURAS[clave]['coordenadas-hijo2.html'].coordenadas
+    const coordEntradas = DATOS_AVENTURAS[clave].coordenadas
         .filter(e => e.tipo === 'inicio' || e.tipo === 'parada' || e.tipo === 'tramo');
     const textosLista = TEXTOS_AVENTURAS[clave] || [];
     const textosPorId = new Map(textosLista.map(t => [t.id, t.parrafos || []]));

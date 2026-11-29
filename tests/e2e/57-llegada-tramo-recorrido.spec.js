@@ -61,7 +61,7 @@ async function prepararAventura(page, context, elementoId, aventura = 'Aventura1
     globalThis.aventuraSeleccionada = av;
     globalThis.idiomaSeleccionado = 'es';
     if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
-    globalThis.AVENTURA_PARADAS = globalThis.__vv_DATOS_AVENTURAS?.[av]?.['coordenadas-hijo2.html']?.coordenadas || [];
+    globalThis.AVENTURA_PARADAS = globalThis.__vv_DATOS_AVENTURAS?.[av]?.coordenadas || [];
   }, aventura);
   await cargarHijosDelPadre(page);
   await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });

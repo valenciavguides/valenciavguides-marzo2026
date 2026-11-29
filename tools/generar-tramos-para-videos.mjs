@@ -49,7 +49,7 @@ let totalTramos = 0;
 
 for (const clave of AVENTURAS) {
     const nombreAventura = INDICE_AVENTURAS[clave]?.nombre || clave;
-    const entradas = DATOS_AVENTURAS[clave]['coordenadas-hijo2.html'].coordenadas.filter(e => e.tipo === 'tramo');
+    const entradas = DATOS_AVENTURAS[clave].coordenadas.filter(e => e.tipo === 'tramo');
     for (const entrada of entradas) {
         totalTramos++;
         const key = claveRecorrido(entrada);

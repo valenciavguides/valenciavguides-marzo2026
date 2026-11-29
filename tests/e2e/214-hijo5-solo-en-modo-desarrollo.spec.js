@@ -137,7 +137,7 @@ const botonesDeHijo5 = (page) => marco(page, 'hijo5').evaluate(() => ({
   actual: [...document.querySelectorAll('.parada-tramo-btn.actual')].map((b) => b.dataset.idPunto),
 }));
 
-const puntosDelRecorrido = (page) => page.evaluate(() => globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas
+const puntosDelRecorrido = (page) => page.evaluate(() => globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas
   .filter((c) => c.tipo !== 'referencia').length);
 
 /** Reanuda la sesión guardada: «Continuar» en el diálogo de reanudación, y espera al modo que tenía. */

@@ -30,6 +30,11 @@
  *         «ninguno completado» y el mapa quitaría los verdes— y el error queda en el log.
  *   MC-10 El mapa completo dibuja el camino de cada tramo con puntosDelCamino (js/utils.js), la misma definición del camino
  *         que el mapa principal: el inicio, sus waypoints y el fin.
+ *   MC-11 Con el padre de verdad, al mapa completo le llega solo lo que pinta (lo que nadie lee no viaja): de cada punto de
+ *         la ruta, su sitio —el punto de salida y las paradas, su punto; cada tramo, su camino—, y de cada referencia, su
+ *         sitio, su número, su nombre y su foto; todos los puntos de la ruta y todas las referencias. Control: el mapa pinta
+ *         la línea de la ruta y un marcador por referencia. Rojo antes que verde: el padre anterior mandaba cada entrada
+ *         entera (su id, los nombres de las paradas, sus fotos, los nombres de sus imágenes por idioma…).
  */
 
 const { test, expect } = require('@playwright/test');
@@ -89,7 +94,7 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
           globalThis.addEventListener('message', (ev) => {
             if (ev.data?.tipo !== TIPOS_MENSAJE.MAPA_COMPLETO.SOLICITAR_DATOS) return;
             // Como el padre real: contesta con SU aventura elegida, el mapa no la dice (K-107).
-            const c = m.DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas;
+            const c = m.DATOS_AVENTURAS.Aventura1.coordenadas;
             ev.source.postMessage({
               tipo: TIPOS_MENSAJE.MAPA_COMPLETO.DATOS,
               origen: 'padre',
@@ -191,7 +196,7 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
       <script type="module">
         const m = await import('/js/coordenadas-aventuras.js');
         const { TIPOS_MENSAJE } = await import('/js/constants.js');
-        const c = m.DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas;
+        const c = m.DATOS_AVENTURAS.Aventura1.coordenadas;
         const numeros = [...new Set(c.filter((e) => e.tipo === 'referencia').map((e) => String(e.mapa_numero)))];
         globalThis.__caso = { a: numeros[0], b: numeros[1] };
         const mandar = (tipo, datos) => document.getElementById('f').contentWindow.postMessage({ tipo, origen: 'padre', destino: 'mapa-completo', datos }, globalThis.location.origin);
@@ -247,7 +252,7 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
       globalThis.aventuraSeleccionada = 'Aventura34km';
       globalThis.idiomaSeleccionado = 'es';
       if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
-      const c = globalThis.__vv_DATOS_AVENTURAS.Aventura34km['coordenadas-hijo2.html'].coordenadas;
+      const c = globalThis.__vv_DATOS_AVENTURAS.Aventura34km.coordenadas;
       const puntos = c.filter((e) => e.tipo === 'inicio' || e.tipo === 'parada');
       const hechos = puntos.slice(0, Math.ceil(puntos.length * 0.6)).map((e) => e.id);
       const delJardin = puntos.filter((e) => String(e.mapa_numero).startsWith('v')).map((e) => e.id);
@@ -317,5 +322,43 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
     expect(fuente, 'importa puntosDelCamino de js/utils.js').toContain("import { puntosDelCamino } from './js/utils.js';");
     expect((fuente.match(/puntosDelCamino\(entry\)/g) || []).length, 'y la usa con cada tramo').toBe(1);
     expect(fuente, 'sin recorrer a mano sus waypoints').not.toMatch(/\.waypoints\.forEach/);
+  });
+
+  test('MC-11. Al mapa completo le llega solo lo que pinta, y lo pinta', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.addInitScript({ path: MAPLIBRE_STUB });
+    await injectInitSpy(page);
+    await stubCDNResources(page);
+    // Leaflet de verdad, como en el MC-8: el mapa tiene que pintar lo que recibe.
+    await page.route('**/cdnjs.cloudflare.com/ajax/libs/leaflet/**', (route) => route.continue());
+    await gotoAndWaitForFase1(page);
+    await expect.poll(() => page.evaluate(() => globalThis.mensajeria.tieneControlador('NAVEGACION.MOSTRAR_MAPA_COMPLETO')), { timeout: 20_000 }).toBe(true);
+    const enLaTabla = await page.evaluate(async () => {
+      globalThis.aventuraSeleccionada = 'Aventura1';
+      globalThis.idiomaSeleccionado = 'es';
+      await globalThis.__cargarDatosAventuraDiferidos();
+      // Lo que el padre manda al mapa completo, sin cambiar el envío (como el CA-6 del spec 233).
+      globalThis.__alMapa = null;
+      const enviar = globalThis.mensajeria.enviarMensaje;
+      globalThis.mensajeria.enviarMensaje = (m, ...resto) => {
+        if (m?.tipo === 'MAPA_COMPLETO.DATOS') globalThis.__alMapa = m.datos;
+        return enviar.call(globalThis.mensajeria, m, ...resto);
+      };
+      await globalThis.mensajeria.despacharLocal({ tipo: globalThis.TIPOS_MENSAJE.NAVEGACION.MOSTRAR_MAPA_COMPLETO, datos: {} });
+      const tabla = globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas;
+      return { ruta: tabla.filter((e) => e.tipo !== 'referencia').length, referencias: tabla.filter((e) => e.tipo === 'referencia').length };
+    });
+    await expect.poll(() => page.evaluate(() => globalThis.__alMapa !== null), { timeout: 30_000, message: 'el padre contesta al mapa' }).toBe(true);
+    const mandado = await page.evaluate(() => globalThis.__alMapa.coordenadas);
+    // Lo que lee el mapa de cada entrada (pintarRuta, mapa-completo.html), según su tipo; nada más.
+    const LEE = { inicio: ['coordenadas', 'tipo'], parada: ['coordenadas', 'tipo'], tramo: ['fin', 'inicio', 'tipo', 'waypoints'], referencia: ['coordenadas', 'imagen', 'mapa_numero', 'nombre', 'tipo'] };
+    const deMas = mandado.filter((e) => Object.keys(e).some((k) => !(LEE[e.tipo] || []).includes(k))).map((e) => `${e.tipo}: ${Object.keys(e).sort().join(', ')}`);
+    expect([...new Set(deMas)], 'ninguna entrada lleva lo que el mapa no lee').toEqual([]);
+    expect(mandado.filter((e) => e.tipo !== 'referencia').length, 'todos los puntos de la ruta').toBe(enLaTabla.ruta);
+    expect(mandado.filter((e) => e.tipo === 'referencia').length, 'y todas las referencias').toBe(enLaTabla.referencias);
+    await expect.poll(() => page.frames().some((f) => f.url().includes('mapa-completo.html')), { timeout: 10_000 }).toBe(true);
+    const frame = page.frames().find((f) => f.url().includes('mapa-completo.html'));
+    await frame.waitForFunction((n) => document.querySelectorAll('.monumento-marker').length === n, enLaTabla.referencias, { timeout: 30_000 });
+    expect(await frame.evaluate(() => document.querySelectorAll('.leaflet-overlay-pane path').length), 'control: y la línea de la ruta').toBeGreaterThan(0);
   });
 });

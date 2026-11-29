@@ -64,7 +64,7 @@ function candidatas(nombre, ficheros) {
 
   const aventuras = soloEsta ? [soloEsta] : Object.keys(DATOS_AVENTURAS);
   for (const av of aventuras) {
-    const coords = DATOS_AVENTURAS[av]?.['coordenadas-hijo2.html']?.coordenadas || [];
+    const coords = DATOS_AVENTURAS[av]?.coordenadas || [];
     const refs = coords.filter((e) => e.tipo === 'referencia' && typeof e.mapa_numero === 'number');
     if (!refs.length) continue;
 

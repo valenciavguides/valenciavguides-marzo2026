@@ -75,7 +75,7 @@ async function prepararEscenarioTramo(page) {
       await globalThis.__cargarDatosAventuraDiferidos();
     }
     if (!globalThis.AVENTURA_PARADAS?.length && globalThis.__vv_DATOS_AVENTURAS?.Aventura1) {
-      const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html']?.coordenadas;
+      const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas;
       if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
     }
     const fm = globalThis.funcionesMapa;
@@ -121,7 +121,7 @@ test.describe('PC — Polyline manual al camino del tramo (no a P-0)', () => {
       const { DATOS_PADRE } = await import('/js/aventuras-ID-padre.js');
       const { puntoMasCercanoEnLinea, puntosDelCamino } = await import('/js/utils.js');
       const fila = DATOS_PADRE.Aventura1.es.elementosIDpadre.find((f) => f.tramo_id === 'Av1-TR-4');
-      const entradas = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas;
+      const entradas = globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas;
       const tramo = entradas.find((e) => e.id === 'Av1-TR-4');
       const inicioAventura = entradas.find((e) => e.tipo === 'inicio').coordenadas;
       const usuario = { lat: 39.46000, lng: -0.39000 };

@@ -121,7 +121,7 @@ async function apiClient() {
 /**
  * Carga las coordenadas de una aventura. En modo 'api', `/coordenadas/:aventuraId` responde
  * `{ exito, coordenadas }` con la misma forma que `DATOS_AVENTURAS[aventuraId]` de
- * coordenadas-aventuras.js: `{ 'coordenadas-hijo2.html': { coordenadas: [ …entradas… ] } }`.
+ * coordenadas-aventuras.js: `{ coordenadas: [ …entradas… ] }`.
  */
 export async function cargarCoordenadas(aventuraId) {
     const key = getCacheKey('coords', aventuraId);

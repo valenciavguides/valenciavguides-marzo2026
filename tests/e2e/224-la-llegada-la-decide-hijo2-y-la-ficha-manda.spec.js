@@ -74,7 +74,7 @@ async function prepararPadreConHijos(page) {
     globalThis.idiomaSeleccionado = 'es';
     if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
     if (!globalThis.AVENTURA_PARADAS?.length) {
-      const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.['coordenadas-hijo2.html']?.coordenadas;
+      const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.coordenadas;
       if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
     }
   });
@@ -154,7 +154,7 @@ test.describe('LH — La llegada la decide hijo2, y la que vale es la de la fich
       globalThis.aventuraSeleccionada = 'Aventura1';
       globalThis.idiomaSeleccionado = 'es';
       await globalThis.__cargarDatosAventuraDiferidos();
-      globalThis.AVENTURA_PARADAS = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.['coordenadas-hijo2.html']?.coordenadas || [];
+      globalThis.AVENTURA_PARADAS = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.coordenadas || [];
       const fm = globalThis.funcionesMapa;
       fm.sincronizarModoMapa('aventura');
       fm.limpiarPorEstado({ modo: 'aventura', resetCompleto: true });

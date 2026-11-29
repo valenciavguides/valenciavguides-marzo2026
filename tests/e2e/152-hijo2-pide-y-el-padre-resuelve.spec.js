@@ -72,7 +72,7 @@ async function activar(page, id) {
 
 /** El primer elemento del tipo pedido (con imagen, si se pide), de los datos del padre; con su fila del itinerario. */
 const elementoDe = (page, tipo, { conImagen = false } = {}) => page.evaluate(async ({ tipo, conImagen }) => {
-  const entradas = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas;
+  const entradas = globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas;
   const { DATOS_PADRE } = await import('/js/aventuras-ID-padre.js');
   const filas = DATOS_PADRE.Aventura1.es.elementosIDpadre;
   for (const entrada of entradas) {

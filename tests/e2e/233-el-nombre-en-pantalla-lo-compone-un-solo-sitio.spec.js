@@ -29,7 +29,8 @@
  *         distinto): el cartel no lo repite y dice que la siguiente está en el mismo lugar.
  *   CA-4  El cartel «Ha llegado» del inicio lleva el nombre de la tabla.
  *   CA-5  Las dos pantallas del rescate llevan el nombre de la tabla.
- *   CA-6  El padre manda al mapa completo cada referencia con su nombre de la tabla, y el resto como está.
+ *   CA-6  El padre manda al mapa completo cada referencia con su nombre de la tabla, y a los puntos de la ruta, ninguno: el
+ *         mapa completo no los enseña.
  *   CA-7  Cada botón de hijo5 lleva el nombre de su punto de la tabla.
  *
  * Por los caminos reales: el módulo importado en la página; y el padre con sus hijos en AVENTURA, el elemento activado por
@@ -72,7 +73,7 @@ test.describe('CO — El compositor de los nombres en pantalla', () => {
   test('CO-1. Una parada: «📌N: nombre», con el nombre corregido de la tabla', async ({ page }) => {
     expect((await componer(page, 'rotuloDelElemento', ['Aventura1', 'es', PARADA.id])).r).toBe(PARADA.rotulo);
     expect((await componer(page, 'rotuloDelElemento', ['Aventura1', 'es', 'Av1-P-23'])).r).toBe('📌23: Palacio de Comunicaciones (Correos)');
-    const enLosDatos = await page.evaluate(async () => (await import('/js/coordenadas-aventuras.js')).DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas.find((c) => c.id === 'Av1-P-23').nombre);
+    const enLosDatos = await page.evaluate(async () => (await import('/js/coordenadas-aventuras.js')).DATOS_AVENTURAS.Aventura1.coordenadas.find((c) => c.id === 'Av1-P-23').nombre);
     expect(enLosDatos, 'control: en los datos se llama de otra forma').toBe('Palacio de Comunicaciones: Correos');
   });
 
@@ -141,7 +142,7 @@ const enLaAventura1 = (page) => page.evaluate(async () => {
   globalThis.idiomaSeleccionado = 'es';
   if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
   if (!globalThis.AVENTURA_PARADAS?.length) {
-    const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.['coordenadas-hijo2.html']?.coordenadas;
+    const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.coordenadas;
     if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
   }
 });
@@ -296,7 +297,7 @@ test.describe('CA — Los carteles, el rescate y el mapa completo enseñan el no
       .toContain('Rescate utilizado. Centinela 30 queda atrás.');
   });
 
-  test('CA-6. El padre manda al mapa completo cada referencia con su nombre de la tabla, y el resto como está', async ({ page }) => {
+  test('CA-6. El padre manda al mapa completo cada referencia con su nombre de la tabla, y a los puntos de la ruta ninguno', async ({ page }) => {
     await centinela(page, 'REF-1', 'Centinela REF-1');
     const d = await page.evaluate(async () => {
       // Lo que el padre manda al mapa completo, sin cambiar el envío (como el MC-9 del spec 54).
@@ -307,13 +308,16 @@ test.describe('CA — Los carteles, el rescate y el mapa completo enseñan el no
         return enviar.call(globalThis.mensajeria, m, ...resto);
       };
       try { await globalThis.mensajeria.despacharLocal({ tipo: 'MAPA_COMPLETO.SOLICITAR_DATOS', datos: {} }); } finally { globalThis.mensajeria.enviarMensaje = enviar; }
-      const datos = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas;
-      const de = (lista, id) => lista?.find((c) => c.id === id)?.nombre ?? null;
-      return { ref: de(mandado?.coordenadas, 'REF-1'), refDatos: de(datos, 'REF-1'), parada: de(mandado?.coordenadas, 'Av1-P-1'), paradaDatos: de(datos, 'Av1-P-1') };
+      const ref1 = globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas.find((c) => c.id === 'REF-1');
+      // Al mapa, las referencias le llegan sin id (no lo lee): la de REF-1 es la de su número y su sitio.
+      const enviada = (mandado?.coordenadas || []).find((c) => c.tipo === 'referencia' && c.mapa_numero === ref1.mapa_numero && c.coordenadas?.lat === ref1.coordenadas.lat && c.coordenadas?.lng === ref1.coordenadas.lng);
+      const puntos = (mandado?.coordenadas || []).filter((c) => c.tipo !== 'referencia');
+      return { ref: enviada?.nombre ?? null, refDatos: ref1.nombre, puntos: puntos.length, conNombre: puntos.filter((c) => 'nombre' in c).length };
     });
     expect(d.ref, 'la referencia, con su nombre de la tabla').toBe('Centinela REF-1');
     expect(d.refDatos, 'y los datos del padre, sin tocar').not.toBe('Centinela REF-1');
-    expect(d.parada, 'una parada, como está en los datos: el mapa completo no la enseña').toBe(d.paradaDatos);
+    expect(d.puntos, 'control: van los puntos de la ruta').toBeGreaterThan(0);
+    expect(d.conNombre, 'ninguno con nombre: el mapa completo no lo enseña').toBe(0);
   });
 });
 

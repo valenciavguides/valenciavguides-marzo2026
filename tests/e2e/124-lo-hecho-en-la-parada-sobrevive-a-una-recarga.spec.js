@@ -91,7 +91,7 @@ async function prepararParada(page) {
     globalThis.idiomaSeleccionado = 'en';
     if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
     if (!globalThis.AVENTURA_PARADAS?.length) {
-      const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.['coordenadas-hijo2.html']?.coordenadas;
+      const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.coordenadas;
       if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
     }
   });

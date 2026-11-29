@@ -65,7 +65,7 @@ async function prepararEscenarioTramo(page) {
       await globalThis.__cargarDatosAventuraDiferidos();
     }
     if (!globalThis.AVENTURA_PARADAS?.length && globalThis.__vv_DATOS_AVENTURAS?.Aventura1) {
-      const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html']?.coordenadas;
+      const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas;
       if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
     }
     const fm = globalThis.funcionesMapa;

@@ -1,10 +1,7 @@
-﻿// Parada 63: Plaza Décimo Junio Bruto (Plaza de la Almoína) Museo Arqueológico (Reto 24) (Párrafos: 458)* oxlint-disable no-zero-fractions */
-/* biome-ignore-all lint/style/noZeroFractions: Coordenadas con precision decimal fija para consistencia cartografica. */
-/*
- * IMPORTANTE: este archivo mantiene fracciones con cero final (por ejemplo 39.479210)
- * para preservar formato cartografico estable y trazabilidad en revisiones.
- * En SonarLint standalone se excluye del analisis para evitar falsos positivos
- * de la regla "Don't use a zero fraction in the number".
+﻿/*
+ * IMPORTANTE: las coordenadas se escriben con sus decimales tal cual, también los ceros del final (por ejemplo 39.479210),
+ * para que su formato no cambie y cada cambio de verdad se vea en las revisiones. Por eso van como texto,
+ * `Number('39.479210')`: escritas como número, un formateador (Prettier) les quitaría esos ceros; una cadena no la toca.
  */
 /*
  * ESTRUCTURA DE ENTRADAS — tres tipos posibles dentro del array .coordenadas
@@ -66,7 +63,6 @@
  */
 export const DATOS_AVENTURAS = {
   Aventura1: {
-    "coordenadas-hijo2.html": {
       coordenadas: [
     // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
     {
@@ -256,7 +252,7 @@ export const DATOS_AVENTURAS = {
 
 
     // ────-------------------------------------------------
-// coordenadas completas hijo2 Aventura1 //
+// coordenadas completas Aventura1 //
 
     // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228)
     {
@@ -1196,10 +1192,8 @@ export const DATOS_AVENTURAS = {
     },
 
       ]
-    }
   },
   Aventura2: {
-    "coordenadas-hijo2.html": {
             coordenadas: [
 
     // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
@@ -1342,7 +1336,7 @@ export const DATOS_AVENTURAS = {
 
     // ────---------------------------------------------
 
-                // coordenadas completas hijo2 Aventura2 //
+                // coordenadas completas Aventura2 //
                 // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228)
                 {
                     id: "Av2-P-0",
@@ -2134,10 +2128,8 @@ export const DATOS_AVENTURAS = {
                     imagenes_idioma: ["murallas-valencia", "arquitectura-defensiva", "arquitectura-civil", "muralla-construccion-partes"],
                 },
             ]
-    }
   },
   Aventura3: {
-    "coordenadas-hijo2.html": {
       coordenadas:
       [
 
@@ -3658,10 +3650,8 @@ export const DATOS_AVENTURAS = {
                     imagenes_idioma: ["murallas-valencia", "arquitectura-defensiva", "arquitectura-civil", "muralla-construccion-partes"],
                 }
       ]
-    }
   },
   Aventura4: {
-    "coordenadas-hijo2.html": {
       coordenadas: [
     // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
     {
@@ -5193,10 +5183,8 @@ export const DATOS_AVENTURAS = {
         imagenes_idioma: ["murallas-valencia", "arquitectura-defensiva", "arquitectura-civil", "muralla-construccion-partes"],
     },
     ]
-    }
   },
   Aventura5: {
-    "coordenadas-hijo2.html": {
       coordenadas: [
         // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
     {
@@ -6447,10 +6435,8 @@ export const DATOS_AVENTURAS = {
         imagenes_idioma: ["murallas-valencia", "arquitectura-defensiva", "arquitectura-civil", "muralla-construccion-partes"],
     },
     ]
-    }
   },
   AventuraFallas: {
-    "coordenadas-hijo2.html": {
       coordenadas: [
     // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
     {
@@ -6622,7 +6608,7 @@ export const DATOS_AVENTURAS = {
         imagen: "imagenes/imagenes-aventuras/palau_de_la_generalitat.jpg"
     },
     // ────-------------------------------------------------
-// coordenadas completas hijo2 Aventura Fallas //
+// coordenadas completas Aventura Fallas //
     // Parada 0 - Torres de Serranos (start) (Reto 3) (Párrafos: 223, 226, 228)
     {
         id: "AvFallas-P-0",
@@ -7282,10 +7268,8 @@ export const DATOS_AVENTURAS = {
         imagenes_idioma: ["murallas-valencia", "arquitectura-defensiva", "arquitectura-civil", "muralla-construccion-partes"],
     },
        ]
-    }
   },
   Aventura34km: {
-    "coordenadas-hijo2.html": {
       coordenadas: [
         // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
     {
@@ -11928,6 +11912,5 @@ export const DATOS_AVENTURAS = {
         imagenes_idioma: ["murallas-valencia", "arquitectura-defensiva", "arquitectura-civil", "muralla-construccion-partes"],
     },
     ]
-    }
   },
 };

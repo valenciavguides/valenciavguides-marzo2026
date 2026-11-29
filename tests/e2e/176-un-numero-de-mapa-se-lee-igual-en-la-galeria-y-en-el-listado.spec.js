@@ -131,12 +131,12 @@ test.describe('NM — Un número de mapa se lee igual en la galería y en el lis
       ['Aventura34km', 'Av34km-P-10', 'Av34km-P-11', '13', '13/14'],
     ]) {
       await elegirAventura(page, aventura);
-      const valor = await page.evaluate(({ aventura, museo }) => globalThis.__vv_DATOS_AVENTURAS[aventura]['coordenadas-hijo2.html'].coordenadas
+      const valor = await page.evaluate(({ aventura, museo }) => globalThis.__vv_DATOS_AVENTURAS[aventura].coordenadas
         .find((e) => e.id === museo)?.mapa_numero, { aventura, museo });
       expect((await etiquetas(page, 'parada', valor)).parada, `${aventura}: la galería del Museo`).toBe(delMuseo);
       expect(await pinesDelListado(page), `${aventura}: la fila del Museo en el listado`).toContain(`📍${delMuseo}`);
       const verdes = (hastaMuseo) => page.evaluate(({ aventura, ultima }) => {
-        const puntos = globalThis.__vv_DATOS_AVENTURAS[aventura]['coordenadas-hijo2.html'].coordenadas
+        const puntos = globalThis.__vv_DATOS_AVENTURAS[aventura].coordenadas
           .filter((e) => e.tipo === 'inicio' || e.tipo === 'parada').map((e) => e.id);
         const hechos = puntos.slice(0, puntos.indexOf(ultima) + 1);
         globalThis.estadoPadre.paradasCompletadas = new Map(hechos.map((id) => [id, { completada: true }]));

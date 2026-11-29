@@ -53,7 +53,7 @@ async function main() {
     for (const i of idiomas) tabla[i] = {};
     for (const av of Object.keys(C)) {
         for (const i of Object.keys(tabla)) tabla[i][av] = {};
-        for (const e of C[av]['coordenadas-hijo2.html'].coordenadas) {
+        for (const e of C[av].coordenadas) {
             if (!['parada', 'inicio', 'referencia', 'tramo'].includes(e.tipo)) continue;
             const datos = e.tipo === 'tramo'
                 ? (() => { const p = String(e.nombre || '').split('→').map((s) => s.trim()); return [p[0], p.length > 1 ? p[1] : p[0]]; })()

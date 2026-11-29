@@ -19,7 +19,7 @@
  *
  * QUÉ COMPRUEBA
  *
- *   1. Los cinco módulos de datos exportan lo que dicen exportar
+ *   1. Los cuatro módulos de datos exportan lo que dicen exportar
  *   2. Ningún campo `video` apunta a una imagen, y todos acaban en .mp4
  *   3. Cada vídeo está en la carpeta de SU aventura, y ninguno usa el prefijo antiguo
  *   4. `imagen`, `imagen2` e `imagen3` tienen extensión de imagen
@@ -36,6 +36,7 @@
  *  15. Cada audio con fichero está en la carpeta de su idioma (la de su fichero de párrafos: espanol, ingles…), con un nombre
  *      en minúsculas, sin espacios ni tildes
  *  16. Los guiones de docs/aventuras_ordenado/ están al día con los datos (los rehace el hook: tools/build-guiones.js)
+ *  17. Cada elemento del padre encuentra su audio, su reto y su texto, y cada texto sus párrafos, en cada idioma
  *
  * Lo que NO comprueba: que cada fichero que piden los datos exista (las fotos, los audios, los vídeos y las imágenes por
  * idioma): eso es de `npm run verificar-rutas`, que lo mira contra los nombres de git, los que se publican, para todo lo que
@@ -77,9 +78,7 @@ function check(nombre, errores, detalleOk) {
 /** Recorre todos los puntos (paradas y tramos) de todas las aventuras. */
 function* puntos(DATOS) {
     for (const [aventuraId, aventura] of Object.entries(DATOS)) {
-        for (const seccion of Object.values(aventura)) {
-            for (const punto of seccion?.coordenadas || []) yield { aventuraId, punto };
-        }
+        for (const punto of aventura?.coordenadas || []) yield { aventuraId, punto };
     }
 }
 
@@ -138,11 +137,9 @@ async function main() {
     // ── 5. Ids repetidos
     const dups = [];
     for (const [aventuraId, aventura] of Object.entries(DATOS_AVENTURAS)) {
-        for (const [clave, seccion] of Object.entries(aventura)) {
-            const ids = (seccion?.coordenadas || []).map((c) => c.id).filter(Boolean);
-            const repes = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
-            if (repes.length) dups.push(`${aventuraId}/${clave}: ${repes.join(', ')}`);
-        }
+        const ids = (aventura?.coordenadas || []).map((c) => c.id).filter(Boolean);
+        const repes = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+        if (repes.length) dups.push(`${aventuraId}: ${repes.join(', ')}`);
     }
     check('No hay ids repetidos dentro de una aventura', dups, 'todos únicos');
 
@@ -218,7 +215,7 @@ async function main() {
         if (!info || typeof info !== 'object') continue;
         const hayAudios = Object.values(AUDIOS_AVENTURAS[aventuraId] || {}).some((l) => Array.isArray(l) && l.length);
         const hayRetos = Object.values(RETOS_AVENTURAS[aventuraId] || {}).some((l) => Array.isArray(l) && l.length);
-        const hayCoords = Object.values(DATOS_AVENTURAS[aventuraId] || {}).some((s) => (s?.coordenadas || []).length);
+        const hayCoords = (DATOS_AVENTURAS[aventuraId]?.coordenadas || []).length > 0;
         if (info.disponible === true) {
             if (!hayAudios) indiceMal.push(`${aventuraId}: marcada disponible y no tiene entradas de audio`);
             if (!hayRetos) indiceMal.push(`${aventuraId}: marcada disponible y no tiene retos`);
@@ -304,7 +301,7 @@ async function main() {
     const CRUZADOS = new Set(TIPOS_NAVEGABLES);
     const cruceMal = []; let cruzados = 0;
     for (const aventuraId of new Set([...Object.keys(DATOS_PADRE || {}), ...Object.keys(DATOS_AVENTURAS)])) {
-        const delMapa = (DATOS_AVENTURAS[aventuraId]?.['coordenadas-hijo2.html']?.coordenadas || []).filter((c) => CRUZADOS.has(c.tipo));
+        const delMapa = (DATOS_AVENTURAS[aventuraId]?.coordenadas || []).filter((c) => CRUZADOS.has(c.tipo));
         const porId = new Map(delMapa.map((c) => [c.id, c]));
         const idiomas = Object.entries(DATOS_PADRE?.[aventuraId] || {});
         if (idiomas.length === 0) cruceMal.push(`${aventuraId}: está en el mapa y no en el padre`);
@@ -364,6 +361,44 @@ async function main() {
         problemasGuiones.push(`los generadores no se pudieron lanzar: ${e.message}`);
     }
     check('Los guiones de docs/aventuras_ordenado/ están al día con los datos', problemasGuiones, `${guionesOk} guiones`);
+
+    // ── 17. Cada elemento encuentra lo suyo en las otras tablas: su audio, su reto y su texto, y cada texto sus párrafos
+    // El padre resuelve cada elemento al activarse: su punto del mapa (14), su audio por `audio_id`, su reto por `reto_id`,
+    // su texto por `texto_id` —el id de su entrada de js/textos-aventuras.js con el idioma detrás, como lo monta
+    // ensamblarTexto (js/data-loader.js)— y los párrafos de ese texto, del fichero de su idioma. Lo que no casa no avisa a
+    // nadie: el elemento sale sin audio, sin reto o sin texto, y un párrafo que falta deja el texto más corto. Las filas
+    // pre-intro llevan «null» en su audio y en su texto a propósito, porque no tienen ni uno ni otro; en otra fila, es un agujero.
+    const { TEXTOS_AVENTURAS } = await imp('js/textos-aventuras.js');
+    const parrafosDe = Object.fromEntries(Object.entries(LANG_ARCHIVO_PARRAFOS)
+        .map(([idioma, archivo]) => [idioma, require(path.join(RAIZ, 'js', 'parrafos-textos', `parrafos-texto-${archivo}.json`))]));
+    const cruceSuyo = []; let filasCruzadas = 0;
+    for (const [aventuraId, porIdioma] of Object.entries(DATOS_PADRE || {})) {
+        const entradasTexto = TEXTOS_AVENTURAS?.[aventuraId] || [];
+        for (const [idioma, d] of Object.entries(porIdioma || {})) {
+            const donde = `${aventuraId}/${idioma}`;
+            const parrafos = parrafosDe[idioma];
+            if (!parrafos) { cruceSuyo.push(`${donde}: el idioma no tiene fichero de párrafos (LANG_ARCHIVO_PARRAFOS)`); continue; }
+            const tablas = {
+                audio_id: new Set((AUDIOS_AVENTURAS?.[aventuraId]?.[idioma] || []).map((a) => a.id)),
+                reto_id: new Set((RETOS_AVENTURAS?.[aventuraId]?.[idioma] || []).map((r) => r.id)),
+                texto_id: new Map(entradasTexto.map((t) => [`${t.id}-${idioma}`, t])),
+            };
+            for (const fila of d?.elementosIDpadre || []) {
+                filasCruzadas++;
+                for (const [campo, tabla] of Object.entries(tablas)) {
+                    const valor = fila[campo];
+                    if (valor === undefined || valor === null || valor === '') continue;
+                    if (valor === 'null' && campo !== 'reto_id' && fila.tipo === 'pre-intro1') continue;
+                    if (!tabla.has(valor)) cruceSuyo.push(`${donde}/${fila.padreid}: ${campo} «${valor}» no está en su tabla`);
+                }
+                for (const n of tablas.texto_id.get(fila.texto_id)?.parrafos || []) {
+                    if (!(String(n) in parrafos)) cruceSuyo.push(`${donde}/${fila.padreid}: el párrafo ${n} de ${fila.texto_id} no está en el fichero de su idioma`);
+                }
+            }
+        }
+    }
+    check('Cada elemento del padre encuentra su audio, su reto y su texto, y cada texto sus párrafos, en cada idioma', cruceSuyo,
+        `${filasCruzadas} elementos, todos los idiomas`);
 
     informe();
 }

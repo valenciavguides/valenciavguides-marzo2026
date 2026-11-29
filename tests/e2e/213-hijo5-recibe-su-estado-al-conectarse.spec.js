@@ -60,7 +60,7 @@ const verHijo5 = (page) => marco(page, 'hijo5').evaluate(() => ({
 }));
 
 /** Los puntos del recorrido de la aventura, de la tabla del mapa: sus entradas que no son de referencia. */
-const puntosDelRecorrido = (page) => page.evaluate(() => globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas
+const puntosDelRecorrido = (page) => page.evaluate(() => globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas
   .filter((c) => c.tipo !== 'referencia').length);
 
 /** El padre con sus hijos, en CASA con el modo desarrollo, como lo deja la activación de desarrollo: hijo5 con sus botones. */
@@ -77,7 +77,7 @@ async function prepararPadre(page, context) {
     globalThis.idiomaSeleccionado = 'es';
     if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
     if (!globalThis.AVENTURA_PARADAS?.length) {
-      const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.['coordenadas-hijo2.html']?.coordenadas;
+      const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.coordenadas;
       if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
     }
     // hijo5 es la herramienta del modo desarrollo: encendido, como lo deja la puerta del logo de P1.

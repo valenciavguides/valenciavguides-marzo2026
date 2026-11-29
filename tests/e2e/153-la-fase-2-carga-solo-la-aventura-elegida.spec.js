@@ -37,7 +37,7 @@ const cargarFase2 = (page, aventura, idioma) => page.evaluate(async ([a, i]) => 
   return {
     ok,
     coordenadas: Object.keys(globalThis.__vv_DATOS_AVENTURAS || {}),
-    entradas: globalThis.__vv_DATOS_AVENTURAS?.[a]?.['coordenadas-hijo2.html']?.coordenadas?.length ?? 0,
+    entradas: globalThis.__vv_DATOS_AVENTURAS?.[a]?.coordenadas?.length ?? 0,
     audios: Object.fromEntries(Object.entries(audios).map(([av, porIdioma]) => [av, Object.keys(porIdioma)])),
     pistas: audios[a]?.[i]?.length ?? 0,
     puzzles: typeof globalThis.__vv_PUZZLES,
@@ -108,7 +108,7 @@ test.describe('F2 — la fase 2 carga solo la aventura elegida', () => {
       await page.route('**/api/health', json({ ok: true }));
       await page.route('**/api/coordenadas/**', json({
         exito: true,
-        coordenadas: { 'coordenadas-hijo2.html': { coordenadas: [{ id: 'API-P-0', tipo: 'inicio', nombre: 'Desde la API', coordenadas: { lat: 39.47876, lng: -0.37626 } }] } },
+        coordenadas: { coordenadas: [{ id: 'API-P-0', tipo: 'inicio', nombre: 'Desde la API', coordenadas: { lat: 39.47876, lng: -0.37626 } }] },
       }));
       await page.route('**/api/audios/**', json({ exito: true, audios: [{ id: 'audio-API-es', title: 'Desde la API', file: '' }] }));
       await page.route('**/api/puzzles/**', json({ exito: true, puzzle: { id: 'PZ-01', imagen: 'desde-la-api.jpg' } }));
@@ -133,7 +133,7 @@ test.describe('F2 — la fase 2 carga solo la aventura elegida', () => {
         return {
           ok,
           modo: getDataMode(),
-          entrada: globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.['coordenadas-hijo2.html']?.coordenadas?.[0]?.id ?? null,
+          entrada: globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.coordenadas?.[0]?.id ?? null,
           audio: globalThis.__vv_AUDIOS_AVENTURAS?.Aventura1?.es?.[0]?.id ?? null,
           puzzle,
         };

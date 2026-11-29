@@ -3866,7 +3866,7 @@
                 // (§22.12), con el plazo y los reintentos de todo lo que la app descarga.
                 importarConReintentos('./js/mapa-vintage-aventuras.js')
             ]);
-            const entradas = coordenadas?.['coordenadas-hijo2.html']?.coordenadas;
+            const entradas = coordenadas?.coordenadas;
             if (!Array.isArray(entradas) || !entradas.length) throw new Error(`${aventura} no tiene coordenadas`);
             if (!Array.isArray(audios)) {
                 (globalThis.logger || console).error(`${logPrefix} ❌ ${aventura} no tiene lista de audios en ${idioma}: ningún elemento tendrá audio`);
@@ -3934,7 +3934,7 @@
         // K-130).
         function _entradaDeCoordenadas(id) {
             if (!id) return null;
-            const entradas = globalThis.__vv_DATOS_AVENTURAS?.[globalThis.aventuraSeleccionada]?.['coordenadas-hijo2.html']?.coordenadas || [];
+            const entradas = globalThis.__vv_DATOS_AVENTURAS?.[globalThis.aventuraSeleccionada]?.coordenadas || [];
             return entradas.find((e) => e.id === id) || null;
         }
         globalThis._entradaDeCoordenadas = _entradaDeCoordenadas;
@@ -3944,7 +3944,7 @@
         // (_aplicarFallbackCoordenadasGPS) y el destino de la línea de ubicación sin elemento actual (Script 2, por
         // globalThis). Sin entrada de inicio no se inventa ningún punto: se dice en el registro y se devuelve null.
         function _coordenadasDelInicio(logPrefix) {
-            const entradas = globalThis.__vv_DATOS_AVENTURAS?.[globalThis.aventuraSeleccionada]?.['coordenadas-hijo2.html']?.coordenadas || [];
+            const entradas = globalThis.__vv_DATOS_AVENTURAS?.[globalThis.aventuraSeleccionada]?.coordenadas || [];
             const inicio = entradas.find((e) => e.tipo === 'inicio')?.coordenadas;
             if (inicio?.lat && inicio?.lng) return { lat: inicio.lat, lng: inicio.lng };
             (globalThis.logger || console).error(`${logPrefix} ${globalThis.aventuraSeleccionada || 'Sin aventura elegida'}: no hay punto de inicio en su tabla de coordenadas`);
@@ -5477,7 +5477,7 @@
          *     audio_id/reto_id/tramo_id (verificado sobre los 68 de Av1). Así que minDistM
          *     se quedaba en Infinity SIEMPRE, e `Infinity > 5000` es siempre cierto: creía
          *     que todo el mundo estaba lejos. Las coordenadas viven en
-         *     __vv_DATOS_AVENTURAS[av]['coordenadas-hijo2.html'].coordenadas, que es de
+         *     __vv_DATOS_AVENTURAS[av].coordenadas, que es de
          *     donde las lee el resto del padre.
          *
          *  2. EL DAÑO REAL: al "bloquear" ocultaba #gps-error-action (el botón de reintentar
@@ -5531,7 +5531,7 @@
                 }
 
                 const av = globalThis.aventuraSeleccionada;
-                const coordenadas = globalThis.__vv_DATOS_AVENTURAS?.[av]?.['coordenadas-hijo2.html']?.coordenadas;
+                const coordenadas = globalThis.__vv_DATOS_AVENTURAS?.[av]?.coordenadas;
                 if (!Array.isArray(coordenadas) || coordenadas.length === 0) {
                     // Ruidoso a propósito: sin datos no se bloquea a nadie, pero que se sepa.
                     (globalThis.logger || console).error(`[PADRE][GPS][5KM] Sin coordenadas para ${av} — no se puede comprobar la distancia a la ruta`);
@@ -8677,7 +8677,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 // lee funciones-mapa.js. No sale de aquí hacia ningún hijo:
                 // hijo2 recibe solo el elemento en el que está, en CAMBIO_PARADA, y lo que enseñan sus botones
                 // lo resuelve el padre (docs/estudio-caminos.md, K-130).
-                const coords = globalThis.__vv_DATOS_AVENTURAS?.[aventura]?.['coordenadas-hijo2.html']?.coordenadas || [];
+                const coords = globalThis.__vv_DATOS_AVENTURAS?.[aventura]?.coordenadas || [];
                 (globalThis.logger || console).info(`${logPrefix} 📍 Coordenadas disponibles: ${coords.length} para ${aventura}`);
 
                 if (coords.length > 0) {
@@ -11990,7 +11990,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         // paradas, que les pone los títulos (_construirFilasListadoParadas), y los números en verde del mapa moderno
         // (_numerosDeMapaCompletados; docs/estudio-caminos.md, K-190).
         function _filasDelRecorrido(aventura) {
-            const coords = globalThis.__vv_DATOS_AVENTURAS?.[aventura]?.['coordenadas-hijo2.html']?.coordenadas || [];
+            const coords = globalThis.__vv_DATOS_AVENTURAS?.[aventura]?.coordenadas || [];
             const referencias = new Map();
             for (const c of coords) {
                 if (c.tipo === 'referencia') referencias.set(String(c.mapa_numero), { id: c.id, nombre: c.nombre });
@@ -12168,36 +12168,47 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
          * este frame haya registrado, y el mapa se registra al abrir el overlay y se da de baja
          * al cerrarlo. Antes esto era una escucha suelta que tenía que comprobarlo a mano.
          *
+         * Le manda lo que pinta, y nada más: de cada punto de la ruta, su sitio, y de cada referencia, su sitio, su número,
+         * su nombre y su foto (_entradaParaElMapaCompleto). La tabla entera —los nombres de las paradas, sus fotos y sus
+         * vídeos, los nombres de las imágenes por idioma— no sale del padre.
+         *
          * El día del backend cambia solo esta lectura: los datos vendrán con token y
          * mapa-completo.html no se entera.
          */
         async function _hdl_MAPA_COMPLETO_SOLICITAR_DATOS(_mensaje) {
             // Las coordenadas de la aventura elegida: el mapa no dice cuál (K-107).
             const av = globalThis.aventuraSeleccionada;
-            const coordenadas = globalThis.__vv_DATOS_AVENTURAS?.[av]?.['coordenadas-hijo2.html']?.coordenadas;
+            const coordenadas = globalThis.__vv_DATOS_AVENTURAS?.[av]?.coordenadas;
             if (!Array.isArray(coordenadas) || coordenadas.length === 0) {
                 (globalThis.logger || console).error(`${CONFIG_PADRE.LOG_PREFIX}[MAPA_COMPLETO] Sin coordenadas para ${av} — el mapa quedara vacio`);
-                return { enviadas: 0 };
+                return;
             }
 
             // El resultado se mira: `enviarMensaje` devuelve false si el destino no está
             // registrado —el overlay cerrado, por ejemplo— y dar por enviadas unas coordenadas
             // que no salieron deja un log que miente justo cuando hace falta que no mienta.
-            // Cada referencia, con su nombre en el idioma elegido, del compositor (sin él, el de los datos, en español): el
-            // mapa enseña el nombre que recibe, sin traducir nada.
-            const conNombres = await Promise.all(coordenadas.map(async (c) => (c.tipo === 'referencia' ? { ...c, nombre: (await _nombreDe(c.id)) ?? c.nombre } : c)));
+            const paraElMapa = await Promise.all(coordenadas.map(_entradaParaElMapaCompleto));
             const salio = await globalThis.mensajeria.enviarMensaje({
                 tipo: TIPOS_MENSAJE_S2.MAPA_COMPLETO.DATOS,
                 destino: 'mapa-completo',
-                datos: { coordenadas: conNombres, numerosCompletados: _numerosDeMapaCompletados() },
+                datos: { coordenadas: paraElMapa, numerosCompletados: _numerosDeMapaCompletados() },
             });
             const prefijo = `${CONFIG_PADRE.LOG_PREFIX}[MAPA_COMPLETO]`;
             if (!salio) {
                 (globalThis.logger || console).warn(`${prefijo} Pidieron las coordenadas de ${av}, pero no hay mapa registrado al que mandarlas`);
-                return { enviadas: 0 };
+                return;
             }
-            (globalThis.logger || console).info(`${prefijo} Enviadas ${coordenadas.length} coordenadas de ${av}`);
-            return { enviadas: coordenadas.length };
+            (globalThis.logger || console).info(`${prefijo} Enviadas ${paraElMapa.length} coordenadas de ${av}`);
+        }
+
+        // Lo que el mapa completo lee de una entrada de la tabla (pintarRuta, mapa-completo.html), según su tipo: del punto de
+        // salida y de cada parada, su punto; de un tramo, su camino (su inicio, sus waypoints y su fin, de donde saca
+        // puntosDelCamino); y de una referencia, su sitio, su número, su foto y su nombre en el idioma elegido, del compositor
+        // (sin él, el de los datos, en español): el mapa enseña el nombre que recibe, sin traducir nada.
+        async function _entradaParaElMapaCompleto(c) {
+            if (c.tipo === 'referencia') return { tipo: c.tipo, coordenadas: c.coordenadas, mapa_numero: c.mapa_numero, nombre: (await _nombreDe(c.id)) ?? c.nombre, imagen: c.imagen };
+            if (c.tipo === 'tramo') return { tipo: c.tipo, inicio: c.inicio, waypoints: c.waypoints, fin: c.fin };
+            return { tipo: c.tipo, coordenadas: c.coordenadas };
         }
 
         /** El asistente pide que se le cierre. Quien cierra es el padre, no él. */

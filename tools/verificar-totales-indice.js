@@ -56,11 +56,11 @@ function calcularTotales() {
   const indice = cargarDatos('indice-aventuras.js', 'INDICE_AVENTURAS');
 
   const resultado = {};
-  for (const [id, meta] of Object.entries(indice)) {
+  for (const id of Object.keys(indice)) {
     // Mismo cálculo que hacía _calcularTotalesAventura() en runtime, con 'es' como idioma
     // de referencia: los totales no dependen del idioma elegido.
     const elementos = padre?.[id]?.es?.elementosIDpadre || [];
-    const coordenadas = coord?.[id]?.[meta.claveCoord]?.coordenadas || [];
+    const coordenadas = coord?.[id]?.coordenadas || [];
     const retosEs = retos?.[id]?.es;
     const audiosEs = audios?.[id]?.es;
 
@@ -102,8 +102,8 @@ function escribirEnIndice(totales) {
 
     salida.push(linea);
 
-    // Se insertan justo después de `claveCoord`, que toda entrada tiene.
-    if (aventuraActual && linea.trim().startsWith('claveCoord:')) {
+    // Se insertan justo después de `disponible`, que toda entrada tiene.
+    if (aventuraActual && linea.trim().startsWith('disponible:')) {
       const t = totales[aventuraActual];
       CAMPOS.forEach((c) => salida.push(`        ${c}: ${t[c]},`));
       escritas++;

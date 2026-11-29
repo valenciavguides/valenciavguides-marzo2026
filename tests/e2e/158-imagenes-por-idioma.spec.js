@@ -65,7 +65,7 @@ async function imagenesDeLaVentana(page) {
 
 /** Las fotos de una entrada, tal como las lista la ventana. */
 const fotosDe = (page, id) => page.evaluate((elementoId) => {
-  const e = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html'].coordenadas.find((x) => x.id === elementoId);
+  const e = globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas.find((x) => x.id === elementoId);
   return [e.imagen, e.imagen2, e.imagen3, e.imagen4].filter((u) => typeof u === 'string' && u.trim() !== '');
 }, id);
 

@@ -74,7 +74,7 @@ async function prepararPadre(page) {
 async function prepararParadaConVideoDetras(page, urlVideo) {
   return page.evaluate((url) => {
     const els = globalThis.DATOS_PADRE?.[globalThis.aventuraSeleccionada]?.[globalThis.idiomaSeleccionado]?.elementosIDpadre;
-    const coords = globalThis.__vv_DATOS_AVENTURAS?.[globalThis.aventuraSeleccionada]?.['coordenadas-hijo2.html']?.coordenadas;
+    const coords = globalThis.__vv_DATOS_AVENTURAS?.[globalThis.aventuraSeleccionada]?.coordenadas;
     if (!Array.isArray(els) || !Array.isArray(coords)) return null;
     for (let i = 0; i < els.length - 1; i++) {
       const act = els[i];

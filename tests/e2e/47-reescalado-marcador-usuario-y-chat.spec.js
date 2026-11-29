@@ -106,7 +106,7 @@ async function prepararAventura(page) {
       await globalThis.__cargarDatosAventuraDiferidos();
     }
     if (!globalThis.AVENTURA_PARADAS?.length && globalThis.__vv_DATOS_AVENTURAS?.Aventura1) {
-      const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html']?.coordenadas;
+      const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas;
       if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
     }
     const fm = globalThis.funcionesMapa;
@@ -313,7 +313,7 @@ test.describe('MU — El marcador de posición propia sigue al zoom', () => {
       globalThis.idiomaSeleccionado = 'es';
       await globalThis.__cargarDatosAventuraDiferidos();
       if (!globalThis.AVENTURA_PARADAS?.length && globalThis.__vv_DATOS_AVENTURAS?.Aventura1) {
-        const c = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html']?.coordenadas;
+        const c = globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas;
         if (c?.length) globalThis.AVENTURA_PARADAS = c;
       }
       globalThis.funcionesMapa.sincronizarModoMapa('aventura');

@@ -92,7 +92,7 @@ async function prepararEscenarioTramo(page) {
     // array todavía no está poblado — necesario para que procesarPosicionGPSParaAventura
     // pueda encontrar el tramo por id.
     if (!globalThis.AVENTURA_PARADAS?.length && globalThis.__vv_DATOS_AVENTURAS?.Aventura1) {
-      const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html']?.coordenadas;
+      const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas;
       if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
     }
 
@@ -249,7 +249,7 @@ test.describe('GT — Lo que el mapa mide de un tramo (sin hijo2)', () => {
         await globalThis.__cargarDatosAventuraDiferidos();
       }
       if (!globalThis.AVENTURA_PARADAS?.length && globalThis.__vv_DATOS_AVENTURAS?.Aventura1) {
-        const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html']?.coordenadas;
+        const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas;
         if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
       }
       const fm = globalThis.funcionesMapa;
@@ -413,7 +413,7 @@ test.describe('GT — Lo que el mapa mide de un tramo (sin hijo2)', () => {
         await globalThis.__cargarDatosAventuraDiferidos();
       }
       if (!globalThis.AVENTURA_PARADAS?.length && globalThis.__vv_DATOS_AVENTURAS?.Aventura1) {
-        const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1['coordenadas-hijo2.html']?.coordenadas;
+        const coords = globalThis.__vv_DATOS_AVENTURAS.Aventura1.coordenadas;
         if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
       }
       const fm = globalThis.funcionesMapa;
@@ -474,7 +474,7 @@ test.describe('GT — La llegada al tramo, que decide hijo2', () => {
       globalThis.idiomaSeleccionado = 'es';
       if (typeof globalThis.__cargarDatosAventuraDiferidos === 'function') await globalThis.__cargarDatosAventuraDiferidos();
       if (!globalThis.AVENTURA_PARADAS?.length) {
-        const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.['coordenadas-hijo2.html']?.coordenadas;
+        const coords = globalThis.__vv_DATOS_AVENTURAS?.Aventura1?.coordenadas;
         if (coords?.length) globalThis.AVENTURA_PARADAS = coords;
       }
     });
