@@ -119,9 +119,9 @@ async function apiClient() {
 // ═══════════════════════════════════════════════════
 
 /**
- * Carga las coordenadas de una aventura. En modo 'api', `/coordenadas/:aventuraId` responde
- * `{ exito, coordenadas }` con la misma forma que `DATOS_AVENTURAS[aventuraId]` de
- * coordenadas-aventuras.js: `{ coordenadas: [ …entradas… ] }`.
+ * Carga las coordenadas de una aventura, con la forma de `DATOS_AVENTURAS[aventuraId]` de coordenadas-aventuras.js:
+ * `{ coordenadas: [ …entradas… ] }`. En modo 'api', `/coordenadas/:aventuraId` responde `{ exito, coordenadas }` con la
+ * lista de sus entradas, como los audios y los retos, y aquí se envuelve: el padre la lee igual en los dos modos.
  */
 export async function cargarCoordenadas(aventuraId) {
     const key = getCacheKey('coords', aventuraId);
@@ -133,7 +133,7 @@ export async function cargarCoordenadas(aventuraId) {
         result = DATOS_AVENTURAS[aventuraId];
     } else {
         const data = await (await apiClient()).getCoordenadas(aventuraId);
-        result = data.coordenadas;
+        result = { coordenadas: data.coordenadas };
     }
 
     dataCache.set(key, result);
@@ -278,9 +278,9 @@ export async function cargarAudios(aventuraId, idioma) {
 
 /**
  * Un puzzle, por su id: el del reto que lo pide (el reto de tipo puzzle lleva el id de su puzzle).
- * En modo 'local' se busca en puzzles-aventuras.js, un solo grupo con todos los puzzles y sus ids
+ * En modo 'local' se busca en la lista de puzzles-aventuras.js, con todos los puzzles y sus ids
  * únicos; en modo 'api', `/puzzles/:aventuraId/:puzzleId` responde `{ exito, puzzle }` con la forma de
- * una entrada de ese grupo: `{ id, imagen }`. Devuelve null si no existe.
+ * una entrada de esa lista: `{ id, imagen }`. Devuelve null si no existe.
  */
 export async function cargarPuzzle(aventuraId, puzzleId) {
     const key = getCacheKey('puzzle', aventuraId, puzzleId);
@@ -289,10 +289,7 @@ export async function cargarPuzzle(aventuraId, puzzleId) {
     let result = null;
     if (await asegurarModo() === 'local') {
         const { PUZZLES_AVENTURAS } = await importarDatos('puzzles-aventuras.js');
-        for (const grupo of Object.values(PUZZLES_AVENTURAS)) {
-            const hallado = (grupo?.['puzzle.html']?.puzzle_id || []).find((p) => p.id === puzzleId);
-            if (hallado) { result = hallado; break; }
-        }
+        result = (PUZZLES_AVENTURAS || []).find((p) => p.id === puzzleId) ?? null;
     } else {
         const data = await (await apiClient()).getPuzzle(aventuraId, puzzleId);
         result = data.puzzle ?? null;

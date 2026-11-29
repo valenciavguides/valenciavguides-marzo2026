@@ -139,7 +139,7 @@ async function generarPublico({ staged = false } = {}) {
     if (!aventuras.length) faltas.push('js/indice-aventuras.js no trae ninguna aventura');
     if (!idiomas.length) faltas.push('js/indice-aventuras.js no trae ningún idioma');
 
-    const puzzle = PUZZLES_AVENTURAS?.INTRO?.['puzzle.html']?.puzzle_id?.find((p) => p.id === 'PZ-intro') ?? null;
+    const puzzle = PUZZLES_AVENTURAS?.find?.((p) => p.id === 'PZ-intro') ?? null;
     if (!puzzle) faltas.push('js/puzzles-aventuras.js no trae el puzzle PZ-intro');
     else textos.set(`${CARPETA}/puzzles/puzzles.json`, json({ 'PZ-intro': puzzle }));
 

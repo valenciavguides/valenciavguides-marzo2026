@@ -1,7 +1,8 @@
-export const PUZZLES_AVENTURAS = {
-  INTRO: {"puzzle.html": {
-      puzzle_id: [
-        // puzzles para las aventuras//
+// Los puzzles: la imagen de cada uno, por su id, el de su reto (de tipo `puzzle`, en js/retos-aventuras.js). La misma lista
+// para todas las aventuras e idiomas. Al enseñarse el reto, el padre le añade su imagen (cargarRetoParaMostrar,
+// js/data-loader.js), y hijo4 se la pasa a puzzle.html; la demo gratis copia solo el de la introducción, PZ-intro
+// (tools/build-demo.js). Que cada reto de puzzle tenga aquí el suyo, con su imagen, lo comprueba npm run verificar-datos.
+export const PUZZLES_AVENTURAS = [
     {
         id:"PZ-intro",
         imagen: "imagenes/imagenes-aplicación/logo-luna.png",
@@ -86,7 +87,4 @@ export const PUZZLES_AVENTURAS = {
         id: "PZ-20",
         imagen: "imagenes/imagenes-aventuras/mercado_de_colon_2.jpg",
     },
-      ]
-    }
-  }
-};
+];

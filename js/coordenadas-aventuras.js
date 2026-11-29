@@ -64,7 +64,7 @@
 export const DATOS_AVENTURAS = {
   Aventura1: {
       coordenadas: [
-    // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
+    // poner las coordenadas específicas de los puntos a visitar del mapa.
     {
         tipo: "referencia",
         id: "REF-1",
@@ -1196,7 +1196,7 @@ export const DATOS_AVENTURAS = {
   Aventura2: {
             coordenadas: [
 
-    // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
+    // poner las coordenadas específicas de los puntos a visitar del mapa.
     {
         tipo: "referencia",
         id: "REF-1",
@@ -2133,7 +2133,7 @@ export const DATOS_AVENTURAS = {
       coordenadas:
       [
 
-    // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
+    // poner las coordenadas específicas de los puntos a visitar del mapa.
     {
         tipo: "referencia",
         id: "REF-1",
@@ -3653,7 +3653,7 @@ export const DATOS_AVENTURAS = {
   },
   Aventura4: {
       coordenadas: [
-    // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
+    // poner las coordenadas específicas de los puntos a visitar del mapa.
     {
         tipo: "referencia",
         id: "REF-1",
@@ -5186,7 +5186,7 @@ export const DATOS_AVENTURAS = {
   },
   Aventura5: {
       coordenadas: [
-        // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
+        // poner las coordenadas específicas de los puntos a visitar del mapa.
     {
         tipo: "referencia",
         id: "REF-1",
@@ -6438,7 +6438,7 @@ export const DATOS_AVENTURAS = {
   },
   AventuraFallas: {
       coordenadas: [
-    // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
+    // poner las coordenadas específicas de los puntos a visitar del mapa.
     {
         tipo: "referencia",
         id: "REF-1",
@@ -7271,7 +7271,7 @@ export const DATOS_AVENTURAS = {
   },
   Aventura34km: {
       coordenadas: [
-        // poner las coordenadas específicas de los puntos a visitar del mapa. mapa-completo.html ignora automáticamente las que tengan coordenadas: null.
+        // poner las coordenadas específicas de los puntos a visitar del mapa.
     {
         tipo: "referencia",
         id: "REF-1",

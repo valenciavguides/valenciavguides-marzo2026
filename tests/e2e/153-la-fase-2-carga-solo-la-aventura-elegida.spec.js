@@ -108,7 +108,7 @@ test.describe('F2 — la fase 2 carga solo la aventura elegida', () => {
       await page.route('**/api/health', json({ ok: true }));
       await page.route('**/api/coordenadas/**', json({
         exito: true,
-        coordenadas: { coordenadas: [{ id: 'API-P-0', tipo: 'inicio', nombre: 'Desde la API', coordenadas: { lat: 39.47876, lng: -0.37626 } }] },
+        coordenadas: [{ id: 'API-P-0', tipo: 'inicio', nombre: 'Desde la API', coordenadas: { lat: 39.47876, lng: -0.37626 } }],
       }));
       await page.route('**/api/audios/**', json({ exito: true, audios: [{ id: 'audio-API-es', title: 'Desde la API', file: '' }] }));
       await page.route('**/api/puzzles/**', json({ exito: true, puzzle: { id: 'PZ-01', imagen: 'desde-la-api.jpg' } }));

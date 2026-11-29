@@ -71,7 +71,7 @@ describe('DataService', () => {
             expect(dataService._cache.coordenadas).toEqual({ DATOS_AVENTURAS: {} });
             expect(dataService._cache.audios).toEqual({ AUDIOS_AVENTURAS: {} });
             expect(dataService._cache.retos).toEqual({ RETOS_AVENTURAS: {} });
-            expect(dataService._cache.puzzles).toEqual({ PUZZLES_AVENTURAS: {} });
+            expect(dataService._cache.puzzles).toEqual({ PUZZLES_AVENTURAS: [] });
 
             // Restaurar datos originales
             dataService._loadData();
@@ -304,7 +304,7 @@ describe('DataService', () => {
         });
     });
 
-    describe('nested optional chaining fallbacks', () => {
+    describe('datos sin su lista', () => {
         let originalCache;
 
         beforeEach(() => {
@@ -315,22 +315,14 @@ describe('DataService', () => {
             dataService._loadData();
         });
 
-        it('getCoordenadas debe retornar [] si nested object no tiene .coordenadas', () => {
-            dataService._cache.coordenadas = {
-                DATOS_AVENTURAS: {
-                    AventuraTest: { 'test.html': {} }
-                }
-            };
+        it('getCoordenadas debe retornar [] si la aventura no tiene .coordenadas', () => {
+            dataService._cache.coordenadas = { DATOS_AVENTURAS: { AventuraTest: {} } };
             expect(dataService.getCoordenadas('AventuraTest')).toEqual([]);
         });
 
-        it('getPuzzles debe retornar [] si nested object no tiene .puzzle_id', () => {
-            dataService._cache.puzzles = {
-                PUZZLES_AVENTURAS: {
-                    AventuraTest: { 'test.html': {} }
-                }
-            };
-            expect(dataService.getPuzzles('AventuraTest')).toEqual([]);
+        it('getPuzzles debe retornar [] si la lista de puzzles está vacía', () => {
+            dataService._cache.puzzles = { PUZZLES_AVENTURAS: [] };
+            expect(dataService.getPuzzles('Aventura1')).toEqual([]);
         });
     });
 

@@ -232,7 +232,6 @@
       }
 
       coordenadas.filter(c => c.tipo === 'referencia').forEach(ref => {
-        if (!ref.coordenadas || ref.coordenadas.lat == null) return;
         const icono = L.divIcon({
           html: `<div class="monumento-marker">🏛️ ${ref.mapa_numero}</div>`,
           className: '', iconSize: null, iconAnchor: [0, 0]

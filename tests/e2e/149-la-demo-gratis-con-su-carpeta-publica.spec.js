@@ -201,7 +201,7 @@ test.describe('DM — la demo gratis con su carpeta pública', () => {
       const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       const fallos = [];
       const puzzles = await leer('puzzles/puzzles.json');
-      if (!igual(puzzles, { 'PZ-intro': PUZZLES_AVENTURAS.INTRO['puzzle.html'].puzzle_id.find((p) => p.id === 'PZ-intro') })) fallos.push('el puzzle');
+      if (!igual(puzzles, { 'PZ-intro': PUZZLES_AVENTURAS.find((p) => p.id === 'PZ-intro') })) fallos.push('el puzzle');
       const intro = await leer('textos/intro.json');
       let vistas = 0;
       for (const i of Object.keys(MAPEO_IDIOMAS)) {

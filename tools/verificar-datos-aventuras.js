@@ -38,6 +38,7 @@
  *      en minúsculas, sin espacios ni tildes
  *  16. Los guiones de docs/aventuras_ordenado/ están al día con los datos (los rehace el hook: tools/build-guiones.js)
  *  17. Cada elemento del padre encuentra su audio, su reto y su texto, y cada texto sus párrafos, en cada idioma
+ *  18. Cada reto de puzzle encuentra su puzzle, con su imagen, y su página lo pide por su id
  *
  * Lo que NO comprueba: que cada fichero que piden los datos exista (las fotos, los audios, los vídeos y las imágenes por
  * idioma): eso es de `npm run verificar-rutas`, que lo mira contra los nombres de git, los que se publican, para todo lo que
@@ -406,6 +407,36 @@ async function revisar({ raiz = RAIZ } = {}) {
     }
     check('Cada elemento del padre encuentra su audio, su reto y su texto, y cada texto sus párrafos, en cada idioma', cruceSuyo,
         `${filasCruzadas} elementos, todos los idiomas`);
+
+    // ── 18. Cada reto de puzzle encuentra su puzzle, con su imagen
+    // Un reto de tipo `puzzle` no lleva pregunta: lleva la página que lo enseña, `src: 'puzzle.html?id=<su id>'`, y su imagen
+    // está en js/puzzles-aventuras.js, la lista de los puzzles (`{ id, imagen }`), la misma para todas las aventuras e
+    // idiomas. Al enseñarse, el padre se la añade al reto (cargarRetoParaMostrar, js/data-loader.js) y hijo4 se la pasa a
+    // puzzle.html en la dirección: un reto cuyo puzzle no está, o no tiene imagen, no se puede montar, y uno cuya página pide
+    // otro id enseña otro puzzle. Que el fichero de cada imagen exista lo comprueba tools/verificar-rutas.js.
+    const puzzleMal = []; let retosPuzzle = 0; let lista = [];
+    try {
+        const { PUZZLES_AVENTURAS } = await imp('js/puzzles-aventuras.js');
+        if (Array.isArray(PUZZLES_AVENTURAS)) lista = PUZZLES_AVENTURAS;
+        else puzzleMal.push('js/puzzles-aventuras.js no exporta la lista de los puzzles (PUZZLES_AVENTURAS)');
+    } catch (e) { puzzleMal.push(`js/puzzles-aventuras.js no se puede importar: ${e.message}`); }
+    const imagenDe = new Map(lista.map((p) => [p?.id, p?.imagen]));
+    if (imagenDe.size !== lista.length) puzzleMal.push(`js/puzzles-aventuras.js repite ids: ${lista.length} puzzles y ${imagenDe.size} ids`);
+    for (const [aventuraId, idiomas] of Object.entries(RETOS_AVENTURAS)) {
+        for (const [idioma, retos] of Object.entries(idiomas || {})) {
+            for (const r of Array.isArray(retos) ? retos : []) {
+                if (r?.tipo !== 'puzzle') continue;
+                retosPuzzle++;
+                const donde = `${aventuraId}/${idioma}/${r.id}`;
+                const imagen = imagenDe.get(r.id);
+                if (!imagenDe.has(r.id)) puzzleMal.push(`${donde}: su puzzle no está en js/puzzles-aventuras.js`);
+                else if (typeof imagen !== 'string' || !imagen.trim()) puzzleMal.push(`${donde}: su puzzle no tiene imagen`);
+                if (r.src !== `puzzle.html?id=${r.id}`) puzzleMal.push(`${donde}: su página es «${r.src}» y tiene que ser puzzle.html?id=${r.id}`);
+            }
+        }
+    }
+    check('Cada reto de puzzle encuentra su puzzle, con su imagen, y su página lo pide por su id', puzzleMal,
+        `${retosPuzzle} retos de puzzle, ${lista.length} puzzles`);
 
     return { fallos: [...fallos], oks: [...oks] };
 }
