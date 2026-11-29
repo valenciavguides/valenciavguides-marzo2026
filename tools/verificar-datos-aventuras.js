@@ -15,7 +15,8 @@
  * y aquí se miran las 7 aventuras y todos sus idiomas.
  *
  * Es de datos puros: no necesita navegador. Por eso es un script de `tools/`, como sus
- * hermanos `verificar-totales-indice` y `verificar-mensajeria`, y no un spec.
+ * hermanos `verificar-totales-indice` y `verificar-mensajeria`, y no un spec: el spec 240 lo pasa con la suite con
+ * `revisar()`, como el 209 a `verificar-rutas`.
  *
  * QUÉ COMPRUEBA
  *
@@ -46,11 +47,14 @@
  * Uso:
  *   npm run verificar-datos            informe completo
  *   npm run verificar-datos -- --quiet  solo los fallos; sale con 1 si hay alguno
+ *   revisar({ raiz })                   las mismas comprobaciones, sin imprimir ni salir: { fallos, oks }. `raiz`, la
+ *                                       carpeta de la que lee js/ (por omisión, la del proyecto)
  */
 'use strict';
 
+const fs = require('node:fs');
 const path = require('node:path');
-const { pathToFileURL } = require('node:url');
+const { importarTexto } = require('./lib/importar-texto.js');
 
 const RAIZ = path.resolve(__dirname, '..');
 const quiet = process.argv.includes('--quiet');
@@ -82,8 +86,11 @@ function* puntos(DATOS) {
     }
 }
 
-async function main() {
-    const imp = async (rel) => import(pathToFileURL(path.join(RAIZ, rel)).href);
+async function revisar({ raiz = RAIZ } = {}) {
+    fallos.length = 0;
+    oks.length = 0;
+    // Cada módulo, desde su texto (tools/lib/importar-texto.js): así vale también dentro de la suite (spec 240).
+    const imp = async (rel) => importarTexto(fs.readFileSync(path.join(raiz, rel), 'utf8'));
 
     // ── 1. Los módulos exportan lo que dicen
     const faltan = [];
@@ -101,7 +108,7 @@ async function main() {
         } catch (e) { faltan.push(`${rel} no se puede importar: ${e.message}`); }
     }
     check('Los módulos de datos exportan lo que dicen', faltan, `${Object.keys(mods).length} módulos`);
-    if (faltan.length) return informe();
+    if (faltan.length) return { fallos: [...fallos], oks: [...oks] };
 
     const { DATOS_AVENTURAS, AUDIOS_AVENTURAS, RETOS_AVENTURAS, INDICE_AVENTURAS } = mods;
 
@@ -370,7 +377,7 @@ async function main() {
     // pre-intro llevan «null» en su audio y en su texto a propósito, porque no tienen ni uno ni otro; en otra fila, es un agujero.
     const { TEXTOS_AVENTURAS } = await imp('js/textos-aventuras.js');
     const parrafosDe = Object.fromEntries(Object.entries(LANG_ARCHIVO_PARRAFOS)
-        .map(([idioma, archivo]) => [idioma, require(path.join(RAIZ, 'js', 'parrafos-textos', `parrafos-texto-${archivo}.json`))]));
+        .map(([idioma, archivo]) => [idioma, require(path.join(raiz, 'js', 'parrafos-textos', `parrafos-texto-${archivo}.json`))]));
     const cruceSuyo = []; let filasCruzadas = 0;
     for (const [aventuraId, porIdioma] of Object.entries(DATOS_PADRE || {})) {
         const entradasTexto = TEXTOS_AVENTURAS?.[aventuraId] || [];
@@ -400,10 +407,10 @@ async function main() {
     check('Cada elemento del padre encuentra su audio, su reto y su texto, y cada texto sus párrafos, en cada idioma', cruceSuyo,
         `${filasCruzadas} elementos, todos los idiomas`);
 
-    informe();
+    return { fallos: [...fallos], oks: [...oks] };
 }
 
-function informe() {
+function informe({ fallos, oks }) {
     if (!quiet) {
         for (const o of oks) console.log(`  ✅ ${o.nombre}${o.detalle ? ` — ${o.detalle}` : ''}`);
     }
@@ -419,4 +426,6 @@ function informe() {
     if (!quiet) console.log(`\n[datos-aventuras] ✅ Las ${oks.length} comprobaciones pasan.`);
 }
 
-main().catch((e) => { console.error('[datos-aventuras] error inesperado:', e); process.exit(1); });
+if (require.main === module) revisar().then(informe).catch((e) => { console.error('[datos-aventuras] error inesperado:', e); process.exit(1); });
+
+module.exports = { revisar };

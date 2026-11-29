@@ -71,11 +71,8 @@ const MEDIA_DEMO = [
 ];
 const copiaDeMedia = (original) => `${CARPETA}/${/\.(mp4|webm|mov)$/i.test(original) ? 'videos' : 'imagenes'}/${path.posix.basename(original)}`;
 
-/** Un módulo ESM de datos a partir de su texto (sin BOM): así sirve igual el del índice de git que el del disco. */
-function importarTexto(texto) {
-    const limpio = texto.replace(/^﻿/, '');
-    return import('data:text/javascript;base64,' + Buffer.from(limpio, 'utf8').toString('base64'));
-}
+// Un módulo ESM de datos a partir de su texto: así sirve igual el del índice de git que el del disco (tools/lib).
+const { importarTexto } = require('./lib/importar-texto.js');
 
 /** Un fichero binario del índice de git (--staged) o del disco; null si no está. */
 function leerBinario(rel, staged) {
