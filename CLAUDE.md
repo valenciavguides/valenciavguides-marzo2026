@@ -138,6 +138,7 @@ Cada decisión de código tiene una sola forma. Esta lista recoge las ya decidid
 - **Un texto de una línea que no cabe:** nunca se corta (`text-overflow` no se usa): corre en marquesina con `ponerEnMarquesina` (`js/utils.js`) y `css/marquesina.css`; lo que rota solo con un reloj espera su vuelta entera (la duración que devuelve `ponerEnMarquesina`, como en `rotarFrasesDeCarga`). El spec 248 lo exige.
 - **Esperar a que algo exista:** con `retryUntilAvailable` (`js/utils.js`), con su plazo (`maxIntentos` × `intervalo`), importada en cada script que la usa; quien la llama decide qué hace al agotarse. Fuera de `js/utils.js`, ningún bucle con pausa (`await sleep(…)`) ni ningún `setInterval` que resuelva una promesa. El spec 250 lo exige.
 - **Lo que viaja en un mensaje:** solo lo que lee el marco que lo recibe (o lo escribe entero en su registro); las claves preparadas para el backend, nombradas en el spec 251, que lo exige con el extractor de cargas (`tools/auditoria/extract-payload.cjs`, por destino).
+- **La posición del GPS:** la última lectura es del padre (`estadoPadre.gps.posicionUsuario`, que escribe él al recibirla); el mapa guarda su copia para dibujar y al padre solo le copia lo que decide él (`visualActivo`, `proximidadReal`). El spec 252 lo exige.
 
 ## Documentación de autoridad
 

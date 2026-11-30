@@ -4086,11 +4086,9 @@
                 activo: false,
                 watchId: null,
                 retryTimeoutId: null, // setTimeout pendiente de _gpsDoRetrySetup — cancelar antes de crear/cerrar otro watch
-                posicionUsuario: null,
+                posicionUsuario: null, // la última lectura, { lat, lng, accuracy, timestamp }: la escribe el padre al recibirla
                 permisos: null, // null = desconocido, true = concedidos, false = denegados
-                precision: null,
                 error: null,
-                ultimaUbicacion: null,
                 visualActivo: false, // Controla si polyline y emojis se muestran en modo AVENTURA
                 proximidadReal: false, // Si la última lectura fiable está dentro del círculo naranja del punto o del camino del elemento activo (funciones-mapa.js); la leen los recordatorios — a diferencia de visualActivo, nunca se activa solo por revelarse el trazado
             },
@@ -5190,8 +5188,6 @@
             const inicio = _coordenadasDelInicio(logPrefix);
             if (!inicio) return;
             est.gps.posicionUsuario = { ...inicio, accuracy: 1000, timestamp: Date.now() };
-            est.gps.ultimaUbicacion = est.gps.posicionUsuario;
-            est.gps.precision = 1000;
             (globalThis.logger || console).warn(`${logPrefix} No se obtuvo posición inicial aceptable tras ${maxAttempts} intentos; fallback a inicio aplicado: [${est.gps.posicionUsuario.lat}, ${est.gps.posicionUsuario.lng}]`);
         }
 
@@ -5204,8 +5200,6 @@
                 (globalThis.logger || console).info(`${logPrefix} getCurrentPosition inicial intento ${i + 1}/${maxAttempts}: [${fresh.coords.latitude.toFixed(6)}, ${fresh.coords.longitude.toFixed(6)}] (±${Math.round(a2)}m)`);
                 if (typeof a2 === 'number' && a2 < acceptThreshold) {
                     est.gps.posicionUsuario = { lat: fresh.coords.latitude, lng: fresh.coords.longitude, accuracy: a2, timestamp: fresh.timestamp };
-                    est.gps.ultimaUbicacion = est.gps.posicionUsuario;
-                    est.gps.precision = a2;
                     est.gps.permisos = true;
                     (globalThis.logger || console).debug(`${logPrefix} ✅ Posición inicial de alta precisión aceptada (±${Math.round(a2)}m)`);
                     return { ok: true, error: null };
@@ -5264,8 +5258,6 @@
 
                         // Actualizar estado inmediatamente
                         est.gps.posicionUsuario = { lat, lng, accuracy, timestamp: position.timestamp };
-                        est.gps.ultimaUbicacion = { lat, lng, accuracy, timestamp: position.timestamp };
-                        est.gps.precision = accuracy;
                         est.gps.activo = true;
                         est.gps.permisos = true;
                     },
@@ -5287,14 +5279,6 @@
             } catch (error) {
                 (globalThis.logger || console).error(`${logPrefix} Error notificando estado GPS:`, error);
             }
-
-            // Sincronizar estado local con global (nunca sobrescribir el objeto completo)
-            if (!globalThis.estadoPadre) {
-                (globalThis.logger || console).error(`${logPrefix} ❌ CRITICAL: globalThis.estadoPadre no existe al sincronizar GPS`);
-                return;
-            }
-            if (!globalThis.estadoPadre.gps) globalThis.estadoPadre.gps = {};
-            Object.assign(globalThis.estadoPadre.gps, est.gps);
         }
 
         // La vigilancia continua del GPS se abre solo aquí y se cierra solo en _cerrarVigilanciaGPS (docs/estudio-caminos.md,
@@ -5382,8 +5366,6 @@
             // saca conclusiones de distancia (`lecturaFiable`), y la llegada pide dos de las
             // cuatro últimas lecturas dentro del radio.
             est.gps.posicionUsuario = { lat, lng, accuracy, timestamp: position.timestamp };
-            est.gps.ultimaUbicacion = { lat, lng, accuracy, timestamp: position.timestamp };
-            est.gps.precision = accuracy;
             est.gps.error = null;
             est.gps.activo = true;
             est.gps.retries = 0;

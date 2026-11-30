@@ -340,9 +340,11 @@ let _camaraSiguiendoUsuario = true; // false tras un arrastre manual del usuario
 let _camaraSiguiendoRumbo = false; // true tras elegir "Seguir mi rumbo" en el menú de #brujula-modo — ver _registrarSeguimientoRumbo()
 
 // Estado del mapa. Este módulo solo lo carga el padre.
-// Lo que escribe el mapa al procesar las posiciones (posición, precisión, última ubicación, `gpsVisualActivo` y
-// `proximidadReal`) se copia a globalThis.estadoPadre.gps con sincronizarEstadoGPSConPadre(). El estado del sensor
-// (activo, watchId, permisos y error) no está aquí: es del padre, que lo escriben activarGPS() y sus callbacks.
+// La posición, la precisión y la última ubicación de aquí son la copia del mapa, para dibujar: la última lectura es del
+// padre (globalThis.estadoPadre.gps.posicionUsuario, que escribe él al recibirla). Lo que decide el mapa,
+// `gpsVisualActivo` y `proximidadReal`, se copia a globalThis.estadoPadre.gps con sincronizarEstadoGPSConPadre(). El
+// estado del sensor (activo, watchId, permisos y error) no está aquí: es del padre, que lo escriben activarGPS() y sus
+// callbacks.
 const estadoMapa = {
     modo: MODOS.CASA,
     posicionUsuario: null,
@@ -1116,8 +1118,8 @@ export function desactivarSeguimientoRumbo() {
 }
 
 /**
- * Copia a globalThis.estadoPadre.gps lo que escribe el mapa: posición, precisión, última ubicación, visualActivo y
- * proximidadReal. El estado del sensor (activo, watchId, permisos y error) es del padre y aquí no se toca.
+ * Copia a globalThis.estadoPadre.gps lo que decide el mapa: visualActivo y proximidadReal. La última lectura
+ * (posicionUsuario) y el estado del sensor (activo, watchId, permisos y error) son del padre y aquí no se tocan.
  * @private
  */
 function sincronizarEstadoGPSConPadre() {
@@ -1142,10 +1144,9 @@ function sincronizarEstadoGPSConPadre() {
         // Copiarlos desde estadoMapa los pisaba, con cada posicion, con los valores de partida: en estadoMapa solo
         // los ponian dos ramas de manejarGPSActivar() que no corrian nunca (docs/estudio-caminos.md, K-122).
         //
-        // Los demas campos son los que escribe el mapa, y se copian.
-        globalThis.estadoPadre.gps.precision = estadoMapa.gpsPrecision;
-        globalThis.estadoPadre.gps.posicionUsuario = estadoMapa.posicionUsuario;
-        globalThis.estadoPadre.gps.ultimaUbicacion = estadoMapa.ultimaUbicacion;
+        // La posición tampoco: es la última lectura, y la escribe el padre al recibirla. La copia del mapa es para dibujar
+        // y no siempre la tiene (una limpieza la vacía): copiarla dejaba al padre sin su última lectura (spec 252).
+        // Se copia lo que decide el mapa.
         globalThis.estadoPadre.gps.visualActivo = estadoMapa.gpsVisualActivo;
         globalThis.estadoPadre.gps.proximidadReal = estadoMapa.proximidadReal;
     }
@@ -3141,8 +3142,7 @@ export function actualizarMarcadorUsuario(lat, lng, accuracy = 0, modo = MODOS.A
         // ── CRÍTICO: Actualizar estadoMapa.posicionUsuario ──────────────
         // Esta es la ÚNICA ruta viva que recibe posiciones GPS — NAVEGACION.ACTUALIZAR_ESTADO
         // llega directo desde padre. Actualizamos el estado interno aquí porque es la fuente
-        // que usa procesarPosicionGPSParaAventura() para proximidad/fuera de rango, y la que
-        // se sincroniza con estadoPadre.gps.posicionUsuario.
+        // que usa procesarPosicionGPSParaAventura() para proximidad/fuera de rango.
         estadoMapa.posicionUsuario = {
             lat,
             lng,
