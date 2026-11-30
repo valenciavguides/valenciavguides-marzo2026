@@ -1,7 +1,7 @@
 // Barrido de js/constants.js: (A) claves de cada export con/sin lector (por ruta), (B) valores string usados como literal crudo fuera de constants.js.
 const fs = require('fs');
 const path = require('path');
-const { pathToFileURL } = require('url');
+const { importarModulo } = require('../lib/importar-texto.js');
 const { ROOT, salida } = require('./lib.cjs');
 const acorn = require(path.join(ROOT, 'node_modules/acorn'));
 const DATOS = new Set(['js/aventuras-ID-padre.js','js/coordenadas-aventuras.js','js/retos-aventuras.js','js/textos-aventuras.js','js/audios-aventuras.js','js/traducciones-ui.js','js/puzzles-aventuras.js','js/terminos-aventuras.js','js/agradecimientos-aventuras.js','js/mapa-vintage-aventuras.js','js/constants.js']);
@@ -16,7 +16,7 @@ function blocksOf(rel, src) {
 function walk(n, v, ps) { if (!n || typeof n.type !== 'string') return; v(n, ps); const np = ps.concat(n); for (const k of Object.keys(n)) { if (k === 'type' || k === 'start' || k === 'end' || k === 'loc') continue; const x = n[k]; if (Array.isArray(x)) x.forEach(c => c && typeof c.type === 'string' && walk(c, v, np)); else if (x && typeof x.type === 'string') walk(x, v, np); } }
 function memberPath(n) { const segs = []; let cur = n; while (cur) { if (cur.type === 'MemberExpression') { segs.unshift(cur.computed ? (cur.property.type === 'Literal' ? String(cur.property.value) : '[]') : cur.property.name); cur = cur.object; } else if (cur.type === 'ChainExpression') cur = cur.expression; else if (cur.type === 'Identifier') { segs.unshift(cur.name); break; } else return null; } return segs; }
 (async () => {
-  const C = await import(pathToFileURL(path.join(ROOT, 'js/constants.js')).href);
+  const C = await importarModulo('js/constants.js');
   // Los nueve objetos que exportaba el commit base de la ronda (ffe9bfc); se miden los que existan en el árbol que se analiza.
   const EXPORTS = ['LOG_LEVELS', 'MODOS', 'TTL_LIMPIEZA', 'TIPOS_MENSAJE', 'ERRORES', 'ESTADOS', 'CODIGOS_ERROR', 'DESTINOS', 'CSS_CLASES']
     .filter((e) => C[e] && typeof C[e] === 'object');

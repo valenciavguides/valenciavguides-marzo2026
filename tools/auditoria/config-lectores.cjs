@@ -1,8 +1,8 @@
 const fs=require('fs'),path=require('path');
-const { pathToFileURL } = require('url');
+const { importarModulo } = require('../lib/importar-texto.js');
 const { ROOT, salida } = require('./lib.cjs');
 (async()=>{
-  const mod=await import(pathToFileURL(path.join(ROOT,'js/config.js')).href);
+  const mod=await importarModulo('js/config.js');
   const CONFIG=mod.CONFIG;
   const leaves=[];
   (function rec(o,p){ for(const [k,v] of Object.entries(o)){ const np=p.concat(k); if(v&&typeof v==='object'&&!Array.isArray(v)) rec(v,np); else leaves.push(np); } })(CONFIG,[]);

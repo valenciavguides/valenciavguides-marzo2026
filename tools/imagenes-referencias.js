@@ -23,6 +23,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { importarModulo } = require('./lib/importar-texto.js');
 
 const DIR_IMAGENES = 'imagenes/imagenes-aventuras/';
 
@@ -54,7 +55,7 @@ function candidatas(nombre, ficheros) {
 (async () => {
   const soloEsta = process.argv[2] || null;
   const ficheros = fs.readdirSync(DIR_IMAGENES);
-  const { DATOS_AVENTURAS } = await import('../js/coordenadas-aventuras.js');
+  const { DATOS_AVENTURAS } = await importarModulo('js/coordenadas-aventuras.js');
 
   // Ficheros con truco: doble extension, o mayusculas sueltas. En Windows dan igual; en
   // GitHub Pages, que SI distingue mayusculas, una ruta que no coincida exactamente es

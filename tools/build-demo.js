@@ -71,8 +71,8 @@ const MEDIA_DEMO = [
 ];
 const copiaDeMedia = (original) => `${CARPETA}/${/\.(mp4|webm|mov)$/i.test(original) ? 'videos' : 'imagenes'}/${path.posix.basename(original)}`;
 
-// Un módulo ESM de datos a partir de su texto: así sirve igual el del índice de git que el del disco (tools/lib).
-const { importarTexto } = require('./lib/importar-texto.js');
+// Los módulos de datos, de la forma única de tools/ (tools/lib/importar-texto.js), desde su texto: el del índice de git o el del disco.
+const { importarModulo } = require('./lib/importar-texto.js');
 
 /** Un fichero binario del índice de git (--staged) o del disco; null si no está. */
 function leerBinario(rel, staged) {
@@ -117,7 +117,7 @@ async function generarPublico({ staged = false } = {}) {
         if (t == null) throw new Error(`no se pudo leer ${rel} (${staged ? 'índice de git' : 'working tree'})`);
         return t;
     };
-    const mod = (rel) => importarTexto(leerObligatorio(rel));
+    const mod = (rel) => importarModulo(rel, { leer: leerObligatorio });
 
     const { PUZZLES_AVENTURAS } = await mod(FUENTES.puzzles);
     const { RETOS_AVENTURAS } = await mod(FUENTES.retos);

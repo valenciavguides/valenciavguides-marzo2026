@@ -37,12 +37,11 @@ const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const SALIDA = 'docs/aventuras_ordenado';
 const GENERADORES = ['tools/generar-guiones-aventuras.mjs', 'tools/generar-tramos-para-videos.mjs'];
-// Lo que los generadores importan de tools/: su comprobación de la línea de órdenes.
-const APOYO = ['tools/lib/argumentos.js'];
-// Lo que leen los dos generadores: sus `import` de datos y el JSON de párrafos en español. package.json va para que
-// Node trate los módulos de datos igual que en el proyecto.
+// Lo que los generadores importan de tools/: su comprobación de la línea de órdenes y la forma única de leer los datos.
+const APOYO = ['tools/lib/argumentos.js', 'tools/lib/importar-texto.js'];
+// Lo que leen los dos generadores: sus módulos de datos (con importarModulo, desde su texto) y el JSON de párrafos en
+// español.
 const FUENTES = [
-    'package.json',
     'js/coordenadas-aventuras.js',
     'js/textos-aventuras.js',
     'js/indice-aventuras.js',

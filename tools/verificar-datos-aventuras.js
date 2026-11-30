@@ -55,7 +55,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { importarTexto } = require('./lib/importar-texto.js');
+const { importarModulo } = require('./lib/importar-texto.js');
 
 const RAIZ = path.resolve(__dirname, '..');
 const quiet = process.argv.includes('--quiet');
@@ -90,8 +90,8 @@ function* puntos(DATOS) {
 async function revisar({ raiz = RAIZ } = {}) {
     fallos.length = 0;
     oks.length = 0;
-    // Cada módulo, desde su texto (tools/lib/importar-texto.js): así vale también dentro de la suite (spec 240).
-    const imp = async (rel) => importarTexto(fs.readFileSync(path.join(raiz, rel), 'utf8'));
+    // Cada módulo, de la forma única de tools/ (tools/lib/importar-texto.js): así vale también dentro de la suite (spec 240).
+    const imp = (rel) => importarModulo(rel, { raiz });
 
     // ── 1. Los módulos exportan lo que dicen
     const faltan = [];
@@ -378,7 +378,7 @@ async function revisar({ raiz = RAIZ } = {}) {
     // pre-intro llevan «null» en su audio y en su texto a propósito, porque no tienen ni uno ni otro; en otra fila, es un agujero.
     const { TEXTOS_AVENTURAS } = await imp('js/textos-aventuras.js');
     const parrafosDe = Object.fromEntries(Object.entries(LANG_ARCHIVO_PARRAFOS)
-        .map(([idioma, archivo]) => [idioma, require(path.join(raiz, 'js', 'parrafos-textos', `parrafos-texto-${archivo}.json`))]));
+        .map(([idioma, archivo]) => [idioma, JSON.parse(fs.readFileSync(path.join(raiz, 'js', 'parrafos-textos', `parrafos-texto-${archivo}.json`), 'utf8'))]));
     const cruceSuyo = []; let filasCruzadas = 0;
     for (const [aventuraId, porIdioma] of Object.entries(DATOS_PADRE || {})) {
         const entradasTexto = TEXTOS_AVENTURAS?.[aventuraId] || [];

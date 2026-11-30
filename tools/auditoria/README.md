@@ -17,9 +17,10 @@ node tools/auditoria/correr.cjs          # todos, en orden, con un resumen
 - Desde cualquier carpeta: `lib.cjs` resuelve la raíz del repo desde su propia ubicación.
 - Los ficheros intermedios (`funciones.json`, `mensajes.json`…) y los informes se escriben en
   `<carpeta temporal del sistema>/auditoria`, o en la que diga la variable de entorno `AUDITORIA_SALIDA`. Nunca en el repo.
-- `NODE_NO_WARNINGS=1` silencia el aviso de Node por importar un módulo ES (`js/constants.js`, `js/config.js`) sin `"type"` en
-  `package.json`; no cambia ningún resultado.
-- `globals-sin-lector.cjs`, `tipos-citados.cjs` y `comentarios-nombres-citados.cjs` usan además `tools/lib/analisis-js.js`.
+- Los módulos de `js/` cuyos valores leen (`js/constants.js`, `js/config.js`) los cargan con `importarModulo`
+  (`tools/lib/importar-texto.js`), la forma única de `tools/`: `npm run verificar-lecturas` lo vigila.
+- `globals-sin-lector.cjs`, `comentarios-nombres-citados.cjs`, `descargas.cjs` y `guia-payloads.cjs` usan además
+  `tools/lib/analisis-js.js`.
 - Los cuatro que comparan la guía con el código (`guia-handlers-por-frame`, `guia-fichas-mensaje`, `guia-payloads`, `guia-nombres-citados`) leen `docs/GUIA-COMPLETA.md`,
   o la copia que diga la variable `AUDITORIA_GUIA` (`git show <commit>:docs/GUIA-COMPLETA.md > copia.md`): ejecutados contra la guía de un
   commit anterior son el control de que detectan lo que dicen detectar.

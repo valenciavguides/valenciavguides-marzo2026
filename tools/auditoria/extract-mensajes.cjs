@@ -2,7 +2,7 @@
 // Control de residuo: se imprimen TODOS los sitios que parecen emisor/receptor y no se pudieron resolver a un tipo canónico.
 const fs = require('fs');
 const path = require('path');
-const { pathToFileURL } = require('url');
+const { importarModulo } = require('../lib/importar-texto.js');
 const { ROOT, salida } = require('./lib.cjs');
 const acorn = require(path.join(ROOT, 'node_modules/acorn'));
 
@@ -62,7 +62,7 @@ function calleeText(c) {
 }
 
 (async () => {
-  const mod = await import(pathToFileURL(path.join(ROOT, 'js/constants.js')).href);
+  const mod = await importarModulo('js/constants.js');
   const T = mod.TIPOS_MENSAJE;
   // `TIPOS_MENSAJE_VALIDOS` (la lista plana que exportaba el commit base de la ronda) ya no existe: los valores válidos salen de las hojas de TIPOS_MENSAJE.
   const hojas = (o) => Object.values(o).flatMap((v) => (v && typeof v === 'object' ? hojas(v) : [v]));

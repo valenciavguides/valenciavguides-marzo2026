@@ -23,6 +23,7 @@
     "verificar-datos": "node tools/verificar-datos-aventuras.js",
     "verificar-rutas": "node tools/verificar-rutas.js",
     "verificar-frames": "node tools/verificar-frames.js",
+    "verificar-lecturas": "node tools/verificar-lecturas.js",
     "sync:master-test": "node tools/sync-master-test.js",
     "lint": "eslint \"js/**/*.js\" \"*.html\"",
     "lint:fix": "eslint \"js/**/*.js\" \"*.html\" --fix",

@@ -35,25 +35,23 @@ const fs = require('fs');
 const path = require('path');
 
 require('./lib/argumentos.js').argumentosConocidos('verificar-totales-indice', ['--escribir']);
+const { importarModulo } = require('./lib/importar-texto.js');
 
 const RAIZ = path.join(__dirname, '..');
 const RUTA_INDICE = path.join(RAIZ, 'js', 'indice-aventuras.js');
 const CAMPOS = ['totalParadas', 'totalTramos', 'totalRetos', 'totalMonumentos', 'totalAudios'];
 
-/** Carga un módulo de datos sin ESM: se le quita `export` y se evalúa. */
-function cargarDatos(fichero, nombreExport) {
-  const fuente = fs.readFileSync(path.join(RAIZ, 'js', fichero), 'utf-8').replace(/export\s+/g, '');
-  const modulo = { exports: {} };
-  new Function('module', `${fuente}\nmodule.exports = { valor: ${nombreExport} };`)(modulo);
-  return modulo.exports.valor;
+/** Un módulo de datos de js/, de la forma única de tools/ (tools/lib/importar-texto.js). */
+async function cargarDatos(fichero, nombreExport) {
+  return (await importarModulo(`js/${fichero}`))[nombreExport];
 }
 
-function calcularTotales() {
-  const padre = cargarDatos('aventuras-ID-padre.js', 'DATOS_PADRE');
-  const coord = cargarDatos('coordenadas-aventuras.js', 'DATOS_AVENTURAS');
-  const retos = cargarDatos('retos-aventuras.js', 'RETOS_AVENTURAS');
-  const audios = cargarDatos('audios-aventuras.js', 'AUDIOS_AVENTURAS');
-  const indice = cargarDatos('indice-aventuras.js', 'INDICE_AVENTURAS');
+async function calcularTotales() {
+  const padre = await cargarDatos('aventuras-ID-padre.js', 'DATOS_PADRE');
+  const coord = await cargarDatos('coordenadas-aventuras.js', 'DATOS_AVENTURAS');
+  const retos = await cargarDatos('retos-aventuras.js', 'RETOS_AVENTURAS');
+  const audios = await cargarDatos('audios-aventuras.js', 'AUDIOS_AVENTURAS');
+  const indice = await cargarDatos('indice-aventuras.js', 'INDICE_AVENTURAS');
 
   const resultado = {};
   for (const id of Object.keys(indice)) {
@@ -119,38 +117,40 @@ function escribirEnIndice(totales) {
   return escritas;
 }
 
-const { resultado, indice } = calcularTotales();
+(async () => {
+  const { resultado, indice } = await calcularTotales();
 
-if (process.argv.includes('--escribir')) {
-  const n = escribirEnIndice(resultado);
-  console.log(`[totales] ✅ Índice actualizado (${n} aventuras):`);
-  for (const [id, t] of Object.entries(resultado)) {
-    const resumen = CAMPOS.map((c) => `${c.replace('total', '').toLowerCase()}=${t[c]}`).join('  ');
-    console.log(`   ${id.padEnd(16)} ${resumen}`);
+  if (process.argv.includes('--escribir')) {
+    const n = escribirEnIndice(resultado);
+    console.log(`[totales] ✅ Índice actualizado (${n} aventuras):`);
+    for (const [id, t] of Object.entries(resultado)) {
+      const resumen = CAMPOS.map((c) => `${c.replace('total', '').toLowerCase()}=${t[c]}`).join('  ');
+      console.log(`   ${id.padEnd(16)} ${resumen}`);
+    }
+    process.exit(0);
   }
-  process.exit(0);
-}
 
-// Modo verificación: recalcular desde la fuente y comparar con lo escrito.
-const derivas = [];
-for (const [id, t] of Object.entries(resultado)) {
-  for (const campo of CAMPOS) {
-    const enIndice = indice[id]?.[campo];
-    if (enIndice === undefined) {
-      derivas.push(`${id}.${campo}: falta en el índice (real: ${t[campo]})`);
-    } else if (enIndice !== t[campo]) {
-      derivas.push(`${id}.${campo}: el índice dice ${enIndice}, la fuente dice ${t[campo]}`);
+  // Modo verificación: recalcular desde la fuente y comparar con lo escrito.
+  const derivas = [];
+  for (const [id, t] of Object.entries(resultado)) {
+    for (const campo of CAMPOS) {
+      const enIndice = indice[id]?.[campo];
+      if (enIndice === undefined) {
+        derivas.push(`${id}.${campo}: falta en el índice (real: ${t[campo]})`);
+      } else if (enIndice !== t[campo]) {
+        derivas.push(`${id}.${campo}: el índice dice ${enIndice}, la fuente dice ${t[campo]}`);
+      }
     }
   }
-}
 
-if (derivas.length > 0) {
-  console.error(`\n[totales] ❌ El índice está desincronizado de los datos (${derivas.length}):\n`);
-  derivas.forEach((d) => console.error(`   · ${d}`));
-  console.error('\n  Estos totales se muestran en los botones de la pantalla de selección. Si el');
-  console.error('  contenido cambia y no se regeneran, el usuario ve números viejos y nadie se entera.\n');
-  console.error('  Arreglar con:  npm run verificar-totales -- --escribir\n');
-  process.exit(1);
-}
+  if (derivas.length > 0) {
+    console.error(`\n[totales] ❌ El índice está desincronizado de los datos (${derivas.length}):\n`);
+    derivas.forEach((d) => console.error(`   · ${d}`));
+    console.error('\n  Estos totales se muestran en los botones de la pantalla de selección. Si el');
+    console.error('  contenido cambia y no se regeneran, el usuario ve números viejos y nadie se entera.\n');
+    console.error('  Arreglar con:  npm run verificar-totales -- --escribir\n');
+    process.exit(1);
+  }
 
-console.log(`[totales] ✅ Los ${Object.keys(resultado).length * CAMPOS.length} totales del índice coinciden con los datos.`);
+  console.log(`[totales] ✅ Los ${Object.keys(resultado).length * CAMPOS.length} totales del índice coinciden con los datos.`);
+})().catch((e) => { console.error('[totales] error inesperado:', e); process.exit(1); });

@@ -2,7 +2,7 @@
 // Marca como INCIERTO todo lo que no se puede resolver de forma estática (emisor con `datos` no literal / spread, handler que pasa `datos` entero a otra función).
 const fs = require('fs');
 const path = require('path');
-const { pathToFileURL } = require('url');
+const { importarModulo } = require('../lib/importar-texto.js');
 const { ROOT, salida } = require('./lib.cjs');
 const acorn = require(path.join(ROOT, 'node_modules/acorn'));
 const DATOS_FICHEROS = new Set(['js/aventuras-ID-padre.js','js/coordenadas-aventuras.js','js/retos-aventuras.js','js/textos-aventuras.js','js/audios-aventuras.js','js/traducciones-ui.js','js/puzzles-aventuras.js','js/terminos-aventuras.js','js/agradecimientos-aventuras.js','js/mapa-vintage-aventuras.js','js/indice-aventuras.js']);
@@ -31,7 +31,7 @@ function objectsOf(n, localDecl) {
 }
 
 (async () => {
-  const mod = await import(pathToFileURL(path.join(ROOT, 'js/constants.js')).href);
+  const mod = await importarModulo('js/constants.js');
   const T = mod.TIPOS_MENSAJE;
   // `TIPOS_MENSAJE_VALIDOS` (la lista plana que exportaba el commit base de la ronda) ya no existe: los valores válidos salen de las hojas de TIPOS_MENSAJE.
   const hojas = (o) => Object.values(o).flatMap((v) => (v && typeof v === 'object' ? hojas(v) : [v]));

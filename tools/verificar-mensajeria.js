@@ -44,7 +44,7 @@
 'use strict';
 
 const path = require('node:path');
-const { pathToFileURL } = require('node:url');
+const { importarModulo } = require('./lib/importar-texto.js');
 const L = require('./lib/analisis-js');
 
 const ARGS = process.argv.slice(2);
@@ -126,7 +126,7 @@ async function cargarTipos() {
     const debug = console.debug;
     console.debug = () => {};
     try {
-        const m = await import(pathToFileURL(path.join(L.RAIZ, 'js', 'constants.js')).href);
+        const m = await importarModulo('js/constants.js');
         return m.TIPOS_MENSAJE;
     } finally {
         console.debug = debug;

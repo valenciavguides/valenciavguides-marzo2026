@@ -133,6 +133,7 @@ Cada decisión de código tiene una sola forma. Esta lista recoge las ya decidid
 - **El número de un elemento:** en todo mensaje viaja en una sola casilla, `idPunto` (el id de su entrada en la tabla del mapa: `Av1-P-1`, `Av1-TR-1`). En el padre, de una fila se saca con `idPuntoDe`, la fila de un número con `filaPorPunto` y la clave de su ficha con `claveDe` (la `padreid`); solo el padre traduce. El spec 207 (GN-5) lo exige en todos los envíos.
 - **Audios, carpeta y nombre:** cada audio va en `audios-aventuras/<carpeta del idioma>/`, con la carpeta de `LANG_ARCHIVO_PARRAFOS` (`js/data-loader.js`: `espanol`, `ingles`…), y su fichero en minúsculas, sin espacios ni tildes; `npm run verificar-datos` lo exige.
 - **Herramientas que escriben (`tools/`):** un flag que no conocen las para con error, sin hacer nada (`tools/lib/argumentos.js`); «solo comprobar» se dice `--comprobar` en todas.
+- **Herramientas que leen datos (`tools/`):** un módulo de `js/` se carga con `importarModulo` (`tools/lib/importar-texto.js`), desde su texto y con sus imports relativos resueltos, y un JSON, con `JSON.parse` de su texto; `npm run verificar-lecturas` lo exige.
 
 ## Documentación de autoridad
 

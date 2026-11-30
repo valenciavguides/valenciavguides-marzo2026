@@ -20,7 +20,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { pathToFileURL } = require('url');
+const { importarModulo } = require('../lib/importar-texto.js');
 const { argumentosConocidos } = require('../lib/argumentos.js');
 
 const args = argumentosConocidos('nombres-en-pantalla', ['--comprobar']);
@@ -42,7 +42,7 @@ function leerTsv(fichero) {
 }
 
 async function main() {
-    const { DATOS_AVENTURAS: C } = await import(pathToFileURL(path.join(REPO, 'js', 'coordenadas-aventuras.js')).href);
+    const { DATOS_AVENTURAS: C } = await importarModulo('js/coordenadas-aventuras.js');
     const correcciones = leerTsv(path.join(DATOS, 'correcciones-espanol.tsv'));
     const idiomas = fs.readdirSync(DATOS).filter((f) => /^[a-z]{2}\.tsv$/.test(f)).map((f) => f.slice(0, 2)).sort();
     const traducciones = Object.fromEntries(idiomas.map((i) => [i, leerTsv(path.join(DATOS, `${i}.tsv`))]));
