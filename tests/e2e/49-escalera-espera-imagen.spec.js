@@ -12,7 +12,7 @@
  * midiendo y que dejaba la escalera inservible **sin dar ningún error**:
  *
  *   EI-1  Camino feliz: una imagen que carga rápido nunca enseña el spinner, y la
- *         escalera se retira sola (sin marca `data-vv-escalera` colgando).
+ *         escalera se retira sola (sin marca `data-vv-con-dueno` colgando).
  *   EI-2  Camino lento: la línea de tiempo real — silencio, spinner sostenido
  *         durante los tres reintentos, y rendición con `img-fallback`.
  *         Si alguien reintroduce el reintento dentro de `img.onerror`, la cascada
@@ -20,7 +20,7 @@
  *         este test lo caza porque exige spinner visible a los 8 s y a los 12 s.
  *   EI-3  El fallback global de imágenes rotas (listener de 'error' en captura sobre
  *         `document`) NO pisa una imagen gestionada por la escalera. Sin el guard de
- *         `data-vv-escalera`, sustituye el src por el SVG transparente, la imagen
+ *         `data-vv-con-dueno`, sustituye el src por el SVG transparente, la imagen
  *         "carga" al instante y la escalera lo toma por éxito: cero reintentos.
  *   EI-4  `_precargarImagenParada()` calienta la caché al activar la parada.
  */
@@ -70,7 +70,7 @@ async function estadoGaleria(page) {
     return {
       spinner: w ? w.classList.contains('cargando') : null,
       fallback: img ? img.classList.contains('img-fallback') : null,
-      marca: img ? img.dataset.vvEscalera === '1' : null,
+      marca: img ? img.dataset.vvConDueno === '1' : null,
       opacity: img ? img.style.opacity : null
     };
   });

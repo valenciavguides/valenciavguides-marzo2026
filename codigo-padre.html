@@ -1948,14 +1948,14 @@
             // Otra foto: la anterior ya no hace falta. La misma (se vuelve a pedir): sigue en lo que falta hasta que llegue.
             const idEnLoQueFalta = `foto:${url}`;
             if (_fotoQueFalta !== idEnLoQueFalta) _olvidarFotoQueFalta();
-            if (!url) { delete img.dataset.vvEscalera; img.style.opacity = '1'; return; }
+            if (!url) { delete img.dataset.vvConDueno; img.style.opacity = '1'; return; }
 
             let intentos = 0;
             let llego = false;
             let apuntada = _fotoQueFalta === idEnLoQueFalta;
             // Marca de propiedad: mientras esté puesta, el fallback global de imágenes rotas
             // (listener de 'error' en captura sobre document) no toca este <img>.
-            img.dataset.vvEscalera = '1';
+            img.dataset.vvConDueno = '1';
             // Una carga nueva (también la que pide el 🌐🔄 tras rendirse): la marca de hueco de la rendición anterior no es suya.
             img.classList.remove('img-fallback');
 
@@ -1976,7 +1976,7 @@
 
             const terminar = (falloReal = false) => {
                 _cancelarEscaleraImagen(wrapper);
-                delete img.dataset.vvEscalera;
+                delete img.dataset.vvConDueno;
                 if (falloReal) {
                     // Rendida, el hueco de una imagen que no llega, el mismo de todo el padre (ponerHuecoDeImagen). La foto
                     // sigue en lo que falta, y la carga del hueco no cuenta como llegada.
@@ -2938,7 +2938,7 @@
             (globalThis.logger || console).debug(`[LOADING] ${message}${details ? ' - ' + details : ''}`);
         };
 
-        import { calcularDistancia, debounce, retryUntilAvailable, escaparHTML, importarConReintentos, pedirTesela, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir, mostrarPulsoValoracion } from './js/utils.js';
+        import { calcularDistancia, debounce, retryUntilAvailable, escaparHTML, importarConReintentos, pedirTesela, vigilarTesela, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir, mostrarPulsoValoracion } from './js/utils.js';
         import { TIPOS_NAVEGABLES } from './js/constants.js';
         import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
         // El número de punto de una fila de la aventura (DATOS_PADRE): su parada_id o su tramo_id, el id de su entrada en la
@@ -3038,6 +3038,44 @@
                     // app (no un tile de proveedor), así que no depende de red ni de terceros y
                     // muestra exactamente lo que el usuario va a ver al elegirlo.
                     const _THUMB_NOCTURNO = 'imagenes/imagenes-aplicación/mapa-thumb-nocturno.png';
+                    // El satélite, más vivo (la muestra C, elegida por el usuario): la pintura de su capa. Su miniatura del selector la
+                    // imita con un filtro hecho con los mismos valores y las mismas fórmulas que aplica MapLibre a una capa raster (spec 255).
+                    const _SATELITE_VIVO = { 'raster-saturation': 0.5, 'raster-contrast': 0.15, 'raster-brightness-min': 0.1 };
+                    // Un filtro SVG que hace con una imagen lo que `pintura` hace con una capa raster en MapLibre (el shader de
+                    // js/vendor/maplibre-gl-csp.js): la saturación contra la media de R, G y B, después el contraste alrededor de 0,5 y al
+                    // final el brillo entre su mínimo y su máximo, todo en sRGB. Devuelve el valor de `filter` que lo aplica.
+                    function _filtroComoLaPintura(id, pintura) {
+                        const s = pintura['raster-saturation'] ?? 0;
+                        const c = pintura['raster-contrast'] ?? 0;
+                        const bajo = pintura['raster-brightness-min'] ?? 0;
+                        const alto = pintura['raster-brightness-max'] ?? 1;
+                        const f = s > 0 ? 1 - 1 / (1.001 - s) : -s;
+                        const k = c > 0 ? 1 / (1 - c) : 1 + c;
+                        const a = 1 - (2 * f) / 3;
+                        const b = f / 3;
+                        const ns = 'http://www.w3.org/2000/svg';
+                        const svg = document.createElementNS(ns, 'svg');
+                        svg.setAttribute('aria-hidden', 'true');
+                        svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;';
+                        const filtro = document.createElementNS(ns, 'filter');
+                        filtro.id = id;
+                        filtro.setAttribute('color-interpolation-filters', 'sRGB');
+                        const matriz = document.createElementNS(ns, 'feColorMatrix');
+                        matriz.setAttribute('type', 'matrix');
+                        matriz.setAttribute('values', `${a} ${b} ${b} 0 0 ${b} ${a} ${b} 0 0 ${b} ${b} ${a} 0 0 0 0 0 1 0`);
+                        const transferencia = document.createElementNS(ns, 'feComponentTransfer');
+                        for (const canal of ['feFuncR', 'feFuncG', 'feFuncB']) {
+                            const lineal = document.createElementNS(ns, canal);
+                            lineal.setAttribute('type', 'linear');
+                            lineal.setAttribute('slope', String((alto - bajo) * k));
+                            lineal.setAttribute('intercept', String(bajo + 0.5 * (alto - bajo) * (1 - k)));
+                            transferencia.appendChild(lineal);
+                        }
+                        filtro.append(matriz, transferencia);
+                        svg.appendChild(filtro);
+                        document.body.appendChild(svg);
+                        return `url(#${id})`;
+                    }
 
                     // ── Nombres de calle (texto vectorial, OpenFreeMap) ────────
                     // Solo Satélite y Nocturno los necesitan — Callejero ya trae los nombres
@@ -3131,7 +3169,7 @@
                             },
                         },
                         layers: [
-                            { id: 'satelite-layer', type: 'raster', source: 'satelite-src', layout: { visibility: 'visible' } },
+                            { id: 'satelite-layer', type: 'raster', source: 'satelite-src', layout: { visibility: 'visible' }, paint: _SATELITE_VIVO },
                             { id: 'callejero-layer', type: 'raster', source: 'callejero-src', layout: { visibility: 'none' } },
                             // ── Base del Nocturno (vectorial, OpenFreeMap) ──────────────
                             // No hay basemap raster oscuro: CARTO dejó de servir sus tiles sin
@@ -3341,7 +3379,7 @@
                         // el Nocturno se dibuja con varias capas vectoriales — no existe basemap
                         // raster oscuro gratuito. Por eso todos declaran una lista, aunque dos de
                         // ellos solo tengan un elemento.
-                        { id: 'satelite', nombre: 'Satélite',  thumb: _THUMB_SAT,      capaIds: ['satelite-layer'] },
+                        { id: 'satelite', nombre: 'Satélite',  thumb: _THUMB_SAT,      capaIds: ['satelite-layer'], filtro: _filtroComoLaPintura('vv-satelite-vivo', _SATELITE_VIVO) },
                         { id: 'osm',      nombre: 'Callejero',  thumb: _THUMB_OSM,      capaIds: ['callejero-layer'] },
                         { id: 'nocturno', nombre: 'Nocturno',   thumb: _THUMB_NOCTURNO, capaIds: _CAPAS_BASE_NOCTURNO },
                     ];
@@ -3353,7 +3391,7 @@
                     // total realmente renderizado (borde incluido), y el cálculo de `right` del
                     // contenedor (más abajo) que centra este botón contra #btn-chat-soporte no
                     // tiene que compensar el borde aparte.
-                    const _BTN_STYLE_DROPDOWN = 'box-sizing:border-box;width:clamp(37px,10.6vmin,54px);height:clamp(37px,10.6vmin,54px);border-radius:50%;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.5);border:clamp(3.5px,0.75vmin,5px) solid #FF8C00;cursor:pointer;user-select:none;touch-action:manipulation;background-color:#00BB77;background-size:cover;background-position:center;flex-shrink:0;';
+                    const _BTN_STYLE_DROPDOWN = 'box-sizing:border-box;width:clamp(37px,10.6vmin,54px);height:clamp(37px,10.6vmin,54px);border-radius:50%;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.5);border:clamp(3.5px,0.75vmin,5px) solid #FF8C00;cursor:pointer;user-select:none;touch-action:manipulation;background-color:#00BB77;flex-shrink:0;';
                     // Borde naranja añadido para coherencia visual con el resto de botones,
                     // aunque mapa-cambio-modo.png ya trae su anillo azul integrado.
                     const _BTN_STYLE_MAIN = 'box-sizing:border-box;width:clamp(46.92px,12.852vmin,68.34px);height:clamp(46.92px,12.852vmin,68.34px);border-radius:50%;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.5);border:clamp(3.5px,0.75vmin,5px) solid #FF8C00;cursor:pointer;user-select:none;touch-action:manipulation;background-color:#00BB77;background-size:cover;background-position:center;flex-shrink:0;';
@@ -3390,7 +3428,16 @@
 
                     _MODOS_MAPA.forEach(modo => {
                         const btn = document.createElement('div');
-                        btn.style.cssText = _BTN_STYLE_DROPDOWN + `background-image:url('${modo.thumb}');`;
+                        btn.style.cssText = _BTN_STYLE_DROPDOWN;
+                        // La miniatura, una imagen dentro del círculo: su filtro (el del satélite, el de su capa) no toca el borde ni la
+                        // sombra del botón, y si no llega se vuelve a pedir, como una tesela (vigilarTesela, js/utils.js; spec 253).
+                        const foto = document.createElement('img');
+                        foto.alt = '';
+                        foto.draggable = false;
+                        foto.style.cssText = `display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;${modo.filtro ? `filter:${modo.filtro};` : ''}`;
+                        foto.src = modo.thumb;
+                        vigilarTesela(foto, modo.thumb, { alRendirse: (img) => globalThis.ponerHuecoDeImagen(img) });
+                        btn.appendChild(foto);
                         btn.title = modo.nombre;
                         btn.addEventListener('click', (e) => { e.stopPropagation(); _cambiarModo(modo.id); _cerrarDropdown(); });
                         _dropdownDiv.appendChild(btn);
@@ -7897,13 +7944,13 @@ await _comprobarReanudacionAventura(logPrefix);
             document.addEventListener('error', function (ev) {
                 try {
                     const tgt = ev && ev.target;
-                    // Una imagen gestionada por _escaleraCargaImagen() tiene dueño: se salta.
+                    // Una imagen con dueño (la de la escalera, _escaleraCargaImagen(), y las teselas que vigila vigilarTesela) se salta.
                     // Este listener corre en fase de CAPTURA, o sea antes que el img.onerror de
                     // la escalera, y sustituir el src por el placeholder haría que la imagen
                     // "cargara" al instante — la escalera lo tomaría por éxito, quitaría el
                     // spinner y no reintentaría nunca. La escalera pone el mismo hueco por su cuenta
                     // cuando se rinde de verdad (§25.18).
-                    if (tgt && tgt.dataset && tgt.dataset.vvEscalera === '1') return;
+                    if (tgt && tgt.dataset && tgt.dataset.vvConDueno === '1') return;
                     if (tgt && tgt.tagName === 'IMG') globalThis.ponerHuecoDeImagen(tgt);
                 } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
             }, true);

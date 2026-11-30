@@ -847,37 +847,77 @@ export function reintentarTesela(img, url, alVolverAPedir) {
     return true;
 }
 
+/** Las imágenes de tesela vigiladas (vigilarTesela): su dirección y su plazo. Sus escuchas se ponen una sola vez. */
+const _teselasVigiladas = new WeakMap();
+
 /**
- * Las teselas de una capa de Leaflet (el mapa completo y el del vídeo de introducción), con la pauta de lo que la app
- * descarga: la que falla (`tileerror`) o no ha llegado en el plazo de una petición (PLAZO_PETICION_MS, como las del mapa
- * del padre en pedirTesela) se vuelve a pedir con reintentarTesela. El plazo corre desde que la capa la pide
- * (`tileloadstart`) y desde cada reintento, y se quita al llegar (`tileload`) o al quitarla el mapa (`tileunload`). Se
- * llama con la capa antes de añadirla al mapa (spec 253).
+ * Una tesela que es un `<img>` (las de los mapas de Leaflet, por vigilarTeselas, y las miniaturas del selector de mapa del
+ * padre), con la pauta de lo que la app descarga: la que falla (`error`) o no ha llegado en el plazo de una petición
+ * (PLAZO_PETICION_MS, como las del mapa del padre en pedirTesela) se vuelve a pedir con reintentarTesela. El plazo corre
+ * desde que se llama y desde cada reintento, y se quita al llegar (`load`) o con dejarDeVigilarTesela. Mientras se vigila,
+ * la imagen tiene dueño (`data-vv-con-dueno`): el hueco de una imagen que no llega del padre no la toca (§25.18). Al
+ * rendirse deja de tener dueño y llama a `alRendirse`, con el hueco que quiera quien la pidió. Se llama justo después de
+ * darle su `src` (spec 253).
+ * @param {HTMLImageElement} img
+ * @param {string} url - la dirección de la tesela
+ * @param {{ alRendirse?: (img: HTMLImageElement) => void }} [opciones]
+ */
+export function vigilarTesela(img, url, { alRendirse } = {}) {
+    let vigilada = _teselasVigiladas.get(img);
+    if (!vigilada) {
+        vigilada = { url, plazo: null, alRendirse: null };
+        _teselasVigiladas.set(img, vigilada);
+        img.addEventListener('load', () => dejarDeVigilarTesela(img));
+        img.addEventListener('error', () => _teselaQueNoLlega(img));
+    }
+    vigilada.url = url;
+    if (alRendirse) vigilada.alRendirse = alRendirse;
+    img.dataset.vvConDueno = '1';
+    _plazoDeTesela(img);
+}
+
+/** Deja de vigilar una tesela (vigilarTesela): ha llegado, o el mapa la ha quitado. Sin plazo y sin dueño. */
+export function dejarDeVigilarTesela(img) {
+    _quitarPlazoDeTesela(img);
+    delete img.dataset.vvConDueno;
+}
+
+function _quitarPlazoDeTesela(img) {
+    const vigilada = _teselasVigiladas.get(img);
+    if (!vigilada) return;
+    clearTimeout(vigilada.plazo);
+    vigilada.plazo = null;
+}
+
+function _plazoDeTesela(img) {
+    const vigilada = _teselasVigiladas.get(img);
+    _quitarPlazoDeTesela(img);
+    vigilada.plazo = setTimeout(() => {
+        vigilada.plazo = null;
+        if (!img.isConnected || _imagenCargada(img)) return;
+        (globalThis.logger || console).info(`[pedir] una tesela del mapa (${vigilada.url}): sin respuesta en ${PLAZO_PETICION_MS} ms`);
+        _teselaQueNoLlega(img);
+    }, PLAZO_PETICION_MS);
+}
+
+function _teselaQueNoLlega(img) {
+    const vigilada = _teselasVigiladas.get(img);
+    _quitarPlazoDeTesela(img);
+    if (reintentarTesela(img, vigilada.url, () => _plazoDeTesela(img))) return;
+    // Se rinde: deja de tener dueño, y el hueco lo pone quien la pidió.
+    delete img.dataset.vvConDueno;
+    vigilada.alRendirse?.(img);
+}
+
+/**
+ * Las teselas de una capa de Leaflet (el mapa completo y el del vídeo de introducción): cada una, vigilada (vigilarTesela)
+ * desde que la capa la pide (`tileloadstart`) hasta que llega o el mapa la quita (`tileunload`). Se llama con la capa
+ * antes de añadirla al mapa (spec 253).
  * @param {{ on: Function, getTileUrl: Function }} capa - Un `L.tileLayer`
  */
 export function vigilarTeselas(capa) {
-    const plazos = new WeakMap();
-    function quitarPlazo(img) {
-        clearTimeout(plazos.get(img));
-        plazos.delete(img);
-    }
-    function ponerPlazo(img, url) {
-        quitarPlazo(img);
-        plazos.set(img, setTimeout(() => {
-            plazos.delete(img);
-            if (!img.isConnected || _imagenCargada(img)) return;
-            (globalThis.logger || console).info(`[pedir] una tesela del mapa (${url}): sin respuesta en ${PLAZO_PETICION_MS} ms`);
-            noLlega(img, url);
-        }, PLAZO_PETICION_MS));
-    }
-    function noLlega(img, url) {
-        quitarPlazo(img);
-        reintentarTesela(img, url, () => ponerPlazo(img, url));
-    }
-    capa.on('tileloadstart', ({ tile, coords }) => ponerPlazo(tile, capa.getTileUrl(coords)));
-    capa.on('tileload', ({ tile }) => quitarPlazo(tile));
-    capa.on('tileunload', ({ tile }) => quitarPlazo(tile));
-    capa.on('tileerror', ({ tile, coords }) => noLlega(tile, capa.getTileUrl(coords)));
+    capa.on('tileloadstart', ({ tile, coords }) => vigilarTesela(tile, capa.getTileUrl(coords)));
+    capa.on('tileunload', ({ tile }) => dejarDeVigilarTesela(tile));
 }
 
 /** Las direcciones cuyo `import()` ha fallado en este documento (importarConReintentos). */

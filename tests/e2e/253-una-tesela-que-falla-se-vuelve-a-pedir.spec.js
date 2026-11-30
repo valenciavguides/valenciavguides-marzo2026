@@ -27,6 +27,8 @@
  *   TS-4  Una tesela que quien la pide cancela mientras llega (pedirTesela con `cancelacion`, como hace MapLibre) deja de
  *         pedirse en el acto, con el reloj parado: sin esperar a ningún reintento. Control: la que no lleva la señal sigue
  *         esperando.
+ *   TS-6  Las miniaturas del selector de mapa del padre (dos son teselas de proveedor), vigiladas como una tesela
+ *         (`vigilarTesela`): la que falla la primera vez se vuelve a pedir, con otra dirección, y carga.
  *   TS-5  Lo dice el código: cada capa de teselas de la app (cada `L.tileLayer(` y cada `new maplibregl.Map(`, en los
  *         frames y en js/) vuelve a pedir la que no llega: la de Leaflet, con vigilarTeselas; la de MapLibre, con su
  *         `transformRequest` al protocolo. Un mapa nuevo sin reintentos hace caer el test.
@@ -40,14 +42,17 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
-const { abrirHijoEnMarco } = require('./helpers/boot');
+const { abrirHijoEnMarco, injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./helpers/boot');
 const { arrancarConMapLibreReal } = require('./helpers/maplibre-real');
 
 const TESELA = fs.readFileSync(path.join(__dirname, '../../imagenes/imagenes-aplicación/logo-splash-192.png'));
 const INICIO = { lat: 39.47876, lng: -0.37626 };
 const OSM = /https:\/\/[abc]\.tile\.openstreetmap\.org\//;
 const PAGINA = '/__spec253.html';
-const deSatelite = (teselas) => [...teselas.pedidas].filter(([url]) => url.includes('arcgisonline'));
+// La miniatura del satélite del selector de mapa (`_THUMB_SAT`) es una tesela de ArcGIS, pero no es del mapa: su reintento
+// (por otra dirección) lo mide TS-6, y aquí no cuenta.
+const MINIATURA_SATELITE = '/tile/13/3115/4088';
+const deSatelite = (teselas) => [...teselas.pedidas].filter(([url]) => url.includes('arcgisonline') && !url.includes(MINIATURA_SATELITE));
 
 /** Una página en blanco del mismo origen, para llamar a js/utils.js sin arrancar ningún marco. */
 async function paginaEnBlanco(page) {
@@ -258,6 +263,37 @@ test.describe('TS — Una tesela que falla se vuelve a pedir, en los tres mapas'
     } finally {
       soltar();
     }
+  });
+
+  test.describe('sin service worker', () => {
+  // El padre registra su service worker, y lo que pasa por él no lo ve page.route: el reintento iría a la red de verdad.
+  // El worker no toca lo que se pide a otro origen (sw.js), así que bloquearlo no cambia lo que se mide.
+  test.use({ serviceWorkers: 'block' });
+  test('TS-6. Las miniaturas del selector de mapa: la que falla la primera vez se vuelve a pedir, con otra dirección, y carga', async ({ page, context }) => {
+    test.setTimeout(120_000);
+    await context.grantPermissions(['geolocation']);
+    await context.setGeolocation({ latitude: INICIO.lat, longitude: INICIO.lng });
+    await page.addInitScript({ path: path.join(__dirname, 'helpers/maplibre-stub.js') });
+    await injectInitSpy(page);
+    await stubCDNResources(page);
+    const pedidas = new Map();
+    const unaVezNo = (route) => {
+      const url = new URL(route.request().url());
+      pedidas.set(url.pathname, [...(pedidas.get(url.pathname) || []), url.search]);
+      if (pedidas.get(url.pathname).length === 1) return route.fulfill({ status: 503, body: 'caído' });
+      return route.fulfill({ contentType: 'image/png', body: TESELA });
+    };
+    await page.route('**/World_Imagery/MapServer/tile/13/3115/4088*', unaVezNo);
+    await page.route('**/a.tile.openstreetmap.org/13/4088/3115.png*', unaVezNo);
+    await gotoAndWaitForFase1(page);
+    await expect.poll(() => page.evaluate(() => {
+      const imgs = [...document.querySelectorAll('#selector-tipo-mapa img')];
+      return imgs.length === 3 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+    }), { timeout: 30_000, message: 'las tres miniaturas, cargadas' }).toBe(true);
+    const vistas = [...pedidas.values()];
+    expect(vistas.length, 'control: las dos miniaturas de proveedor, pedidas').toBe(2);
+    expect(vistas.filter((p) => p.length < 2 || !/_v=/.test(p[1])), 'cada una, otra vez y con otra dirección').toEqual([]);
+  });
   });
 
   test('TS-5. Lo dice el código: cada capa de teselas de la app vuelve a pedir la que falla', () => {
