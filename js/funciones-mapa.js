@@ -16,7 +16,7 @@ import {
 import { CONFIG } from './config.js';
 import { TIPOS_MENSAJE, MODOS, TIPOS_NAVEGABLES, esModoValido } from './constants.js';
 import { validarCoordenadas } from './validacion.js';
-import { ajustarTimeoutPorConexion, calcularDistancia, puntoMasCercanoEnLinea, puntosDelCamino, sleep, pedirPosicionPuntual, consultarPermisoGeolocalizacion } from './utils.js';
+import { ajustarTimeoutPorConexion, calcularDistancia, puntoMasCercanoEnLinea, puntosDelCamino, retryUntilAvailable, pedirPosicionPuntual, consultarPermisoGeolocalizacion } from './utils.js';
 import logger from './logger.js';
 
 /**
@@ -1941,14 +1941,8 @@ async function completarCambioParada() {
             // Si el mapa no está inicializado, esperar a que se inicialice
             if (!_mapaInstance) {
                 logger.info(`${logPrefix} Mapa no inicializado, esperando inicialización...`);
-                const maxWaitTime = 5000;
-                const checkInterval = 100;
-                let waited = 0;
-                while (!_mapaInstance && waited < maxWaitTime) {
-                    await sleep(checkInterval);
-                    waited += checkInterval;
-                }
-                if (!_mapaInstance) {
+                // Con plazo: 50 × 100 ms (5 s), por retryUntilAvailable (js/utils.js).
+                if (!await retryUntilAvailable(() => !!_mapaInstance, { maxIntentos: 50, intervalo: 100 })) {
                     logger.warn(`${logPrefix} Mapa no se inicializó, abortando para parada: ${idPunto}`);
                     return;
                 }

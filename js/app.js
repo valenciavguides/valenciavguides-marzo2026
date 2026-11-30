@@ -42,7 +42,7 @@ mensajeriaReadyPromise.then(_registrarHandlersModo)
 
 import { TIPOS_MENSAJE, MODOS, esModoValido } from './constants.js';
 import logger from './logger.js';
-import { generarIdUnico, retryUntilAvailable, sleep } from './utils.js';
+import { generarIdUnico, retryUntilAvailable } from './utils.js';
 
 
 // Access global mensajeria functions - ahora esperan a que esté lista
@@ -186,25 +186,18 @@ export async function actualizarInterfazModo(estado, modo) {
     }
 }
 
-// Helper: esperar respuestas de todos los hijos con timeout
+// Espera las respuestas de todos los hijos, con plazo: comprueba al empezar y cada 100 ms hasta `timeoutMs`, por
+// retryUntilAvailable (js/utils.js). Agotado el plazo, la consola dice quién no contestó.
 async function esperarRespuestas(mapaRespuestas, hijosEsperados, timeoutMs, tipoRespuesta) {
     const inicio = Date.now();
-    const intervaloChequeo = 100; // Chequear cada 100ms
-
-    while (Date.now() - inicio < timeoutMs) {
-        // Verificar si todos respondieron
-        const todosRespondieron = hijosEsperados.every(hijo => mapaRespuestas.has(hijo));
-        if (todosRespondieron) {
-            logger.info(`[esperarRespuestas] Todos los hijos respondieron ${tipoRespuesta} en ${Date.now() - inicio}ms`);
-            return;
-        }
-
-        // Esperar un poco antes del siguiente chequeo
-        await sleep(intervaloChequeo);
+    const intervalo = 100;
+    const todosRespondieron = await retryUntilAvailable(() => hijosEsperados.every((hijo) => mapaRespuestas.has(hijo)),
+        { maxIntentos: Math.max(1, Math.ceil(timeoutMs / intervalo)), intervalo });
+    if (todosRespondieron) {
+        logger.info(`[esperarRespuestas] Todos los hijos respondieron ${tipoRespuesta} en ${Date.now() - inicio}ms`);
+        return;
     }
-
-    // Timeout: reportar quiénes no respondieron
-    const noRespondieron = hijosEsperados.filter(hijo => !mapaRespuestas.has(hijo));
+    const noRespondieron = hijosEsperados.filter((hijo) => !mapaRespuestas.has(hijo));
     logger.warn(`[esperarRespuestas] Timeout esperando ${tipoRespuesta} de: ${noRespondieron.join(', ')}`);
 }
 

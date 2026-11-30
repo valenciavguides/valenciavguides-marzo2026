@@ -2938,10 +2938,9 @@
             (globalThis.logger || console).debug(`[LOADING] ${message}${details ? ' - ' + details : ''}`);
         };
 
-        import { calcularDistancia, debounce, retryUntilAvailable, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir, mostrarPulsoValoracion } from './js/utils.js';
+        import { calcularDistancia, debounce, retryUntilAvailable, escaparHTML, importarConReintentos, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir, mostrarPulsoValoracion } from './js/utils.js';
         import { TIPOS_NAVEGABLES } from './js/constants.js';
         import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
-        globalThis.retryUntilAvailable = retryUntilAvailable;
         // El número de punto de una fila de la aventura (DATOS_PADRE): su parada_id o su tramo_id, el id de su entrada en la
         // tabla del mapa y el que llevan los mensajes. Las filas pre-intro llevan el texto "null" en parada_id: no son un
         // punto. Es el único sitio que lo saca de una fila; Script 2 lo usa por globalThis.
@@ -3019,37 +3018,10 @@
         // antes que este módulo: ESLint prohíbe localStorage y sessionStorage fuera de él.
         const almacen = globalThis.almacen;
 
-        // Initialize map after MapLibre is loaded
-        // Variable para guardar la instancia del mapa y evitar reinicialización
-        let _mapInstance = null;
-        let _mapInitializing = false; // Flag para evitar inicializaciones concurrentes
-
+        // El mapa de la aventura: lo crea una sola vez el arranque, que es su única llamada (waitForMapLibreAndInitialize).
         function initializeMap() {
             return new Promise((resolve, reject) => {
-                // Si ya hay un mapa inicializado, devolverlo
-                if (_mapInstance) {
-                    (globalThis.logger || console).info('Map already initialized, returning existing instance');
-                    resolve(_mapInstance);
-                    return;
-                }
-
-                // Si ya está en proceso de inicialización, esperar
-                if (_mapInitializing) {
-                    (globalThis.logger || console).info('Map initialization already in progress, waiting...');
-                    const waitForMap = setInterval(() => {
-                        if (_mapInstance) {
-                            clearInterval(waitForMap);
-                            resolve(_mapInstance);
-                        }
-                    }, 100);
-                    return;
-                }
-
-                // Marcar ANTES de cualquier operación async para evitar race condition
-                _mapInitializing = true;
-
                 if (globalThis.maplibregl === undefined) {
-                    _mapInitializing = false;
                     reject(new Error('MapLibre GL not loaded'));
                     return;
                 }
@@ -3353,9 +3325,6 @@
                         attributionControl: { compact: true },
                     });
 
-                    // Guardar instancia INMEDIATAMENTE después de crear el mapa
-                    _mapInstance = map;
-
                     const _MODOS_MAPA = [
                         // capaIds (plural): Satélite y Callejero son una sola capa raster, pero
                         // el Nocturno se dibuja con varias capas vectoriales — no existe basemap
@@ -3629,7 +3598,6 @@
                             if (!disponible) {
                                 const err = new Error('inicializarServicioMapa no disponible tras 30s de reintentos');
                                 (globalThis.logger || console).error('Error initializing map:', err);
-                                _mapInitializing = false;
                                 reject(err);
                                 return;
                             }
@@ -3660,7 +3628,6 @@
 
                 } catch (error) {
                     (globalThis.logger || console).error('Error initializing map:', error);
-                    _mapInitializing = false;
                     reject(error);
                 }
             });
@@ -4917,14 +4884,10 @@
         }
         async function _distribuirDatosRest(logPrefix, datosGuardados) {
             try {
-                // Una sola espera, con plazo, como la de la distribución pendiente. Si Script 2 no llega a publicar la función
-                // (se ha cortado a medias o no ha arrancado), el padre no está entero: su vigilante del arranque lo dice y
-                // recarga la página (guía §2.7). Aquí queda el error en la consola, y la reanudación sigue.
-                let _intentos = 0;
-                while (typeof globalThis.distribuirDatosAventura !== 'function' && _intentos++ < 120) {
-                    await sleep(250);
-                }
-                if (typeof globalThis.distribuirDatosAventura !== 'function') {
+                // Una sola espera, con plazo: 120 × 250 ms (30 s), por retryUntilAvailable (js/utils.js). Si Script 2 no llega a
+                // publicar la función (se ha cortado a medias o no ha arrancado), el padre no está entero: su vigilante del
+                // arranque lo dice y recarga la página (guía §2.7). Aquí queda el error en la consola, y la reanudación sigue.
+                if (!await retryUntilAvailable(() => typeof globalThis.distribuirDatosAventura === 'function', { maxIntentos: 120, intervalo: 250 })) {
                     (globalThis.logger || console).error(`${logPrefix} ❌ distribuirDatosAventura no disponible tras 30s — la reanudación sigue sin repartir los datos`);
                     return;
                 }
@@ -6850,9 +6813,9 @@
          * globalThis.mensajeria esté listo, causando que los mensajes se pierdan.
          *
          * SOLUCIÓN:
-         * Esperar bloqueadamente hasta que globalThis.mensajeria.enviarMensaje
-         * sea una función disponible, garantizando que la comunicación
-         * padre↔hijos funcionará correctamente.
+         * Esperar, con plazo (20 × 200 ms, 4 s, por retryUntilAvailable de js/utils.js), a que
+         * globalThis.mensajeria.enviarMensaje sea una función, para que la comunicación
+         * padre↔hijos funcione.
          *
          * @returns {Promise<void>} Resuelve cuando mensajería está validada
          * @throws {Error} Si mensajería no está disponible después de reintentos
@@ -6861,22 +6824,16 @@
             const logPrefix = '[PADRE][FASE1-VALIDACION]';
             const maxReintentos = 20;
             const intervaloPorReintento = 200; // ms
-            let intentos = 0;
 
             (globalThis.logger || console).info(`${logPrefix} 🔄 Iniciando validación de mensajería...`);
 
             // Esperar hasta que globalThis.mensajeria y su método enviarMensaje estén disponibles
-            while (!globalThis.mensajeria || typeof globalThis.mensajeria.enviarMensaje !== 'function') {
-                intentos++;
-
-                if (intentos >= maxReintentos) {
-                    const errorMsg = `globalThis.mensajeria no disponible después de ${maxReintentos} reintentos (${maxReintentos * intervaloPorReintento / 1000}s)`;
-                    (globalThis.logger || console).error(`${logPrefix} ❌ ${errorMsg}`);
-                    throw new Error(errorMsg);
-                }
-
-                (globalThis.logger || console).info(`${logPrefix} ⏳ Esperando mensajería... (intento ${intentos}/${maxReintentos})`);
-                await sleep(intervaloPorReintento);
+            const disponible = await retryUntilAvailable(() => typeof globalThis.mensajeria?.enviarMensaje === 'function',
+                { maxIntentos: maxReintentos, intervalo: intervaloPorReintento, mensaje: `${logPrefix} globalThis.mensajeria` });
+            if (!disponible) {
+                const errorMsg = `globalThis.mensajeria no disponible después de ${maxReintentos} reintentos (${maxReintentos * intervaloPorReintento / 1000}s)`;
+                (globalThis.logger || console).error(`${logPrefix} ❌ ${errorMsg}`);
+                throw new Error(errorMsg);
             }
 
             // Validar también que globalThis.estadoPadre existe
@@ -6889,7 +6846,6 @@
             if (!globalThis.estadoPadre.hijosPreparados) globalThis.estadoPadre.hijosPreparados = new Set();
 
             (globalThis.logger || console).success(`${logPrefix} ✅ Mensajería validada correctamente`);
-            (globalThis.logger || console).info(`${logPrefix} 📊 Validación exitosa en ${intentos} intento(s)`);
             (globalThis.logger || console).info(`${logPrefix} ✅ enviarMensaje: ${typeof globalThis.mensajeria.enviarMensaje}`);
             (globalThis.logger || console).info(`${logPrefix} ✅ registrarControlador: ${typeof globalThis.mensajeria.registrarControlador}`);
 
@@ -7332,12 +7288,11 @@ await _comprobarReanudacionAventura(logPrefix);
         async function _accionesDelCartel({ conAudio = true, lineaAzul = false } = {}) {
             let audio = null;
             if (conAudio) {
-                const limite = Date.now() + _ESPERA_MAX_AUDIO_CARTEL_MS;
-                audio = _controlDeAudioQueSePuedePulsar();
-                while (!audio && Date.now() < limite) {
-                    await sleep(100);
+                // Con plazo: hasta _ESPERA_MAX_AUDIO_CARTEL_MS, comprobando al empezar y cada 100 ms, por retryUntilAvailable (js/utils.js).
+                await retryUntilAvailable(() => {
                     audio = _controlDeAudioQueSePuedePulsar();
-                }
+                    return audio !== null;
+                }, { maxIntentos: _ESPERA_MAX_AUDIO_CARTEL_MS / 100 + 1, intervalo: 100 });
             }
             let avanzar = false;
             if (typeof globalThis._decidirAvanzar === 'function') {
@@ -7975,7 +7930,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // ============================================================
         // Importación de módulos
         const { TIPOS_MENSAJE: TIPOS_MENSAJE_S2, MODOS: MODOS_S2, TIPOS_NAVEGABLES: TIPOS_NAVEGABLES_S2 } = await import('./js/constants.js');
-        const { ajustarTimeoutPorConexion: ajustarTimeoutPorConexion_S2, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, pedirCodigoDev, textoDeUnAviso, puntoMasCercanoEnLinea, puntosDelCamino, ponerEnMarquesina } = await import('./js/utils.js');
+        const { ajustarTimeoutPorConexion: ajustarTimeoutPorConexion_S2, retryUntilAvailable, escaparHTML, importarConReintentos, pedirPosicionPuntual, pedirCodigoDev, textoDeUnAviso, puntoMasCercanoEnLinea, puntosDelCamino, ponerEnMarquesina } = await import('./js/utils.js');
         const { DATOS_PADRE } = await importarConReintentos('./js/aventuras-ID-padre.js');
 
         const loggerScript2 = (await import('./js/logger.js')).default;
@@ -8078,18 +8033,14 @@ await _comprobarReanudacionAventura(logPrefix);
             } catch (e) { logger.error(`[PADRE][SNAPSHOT] Error restaurando ${hijoId}:`, e); }
         };
 
-        // mensajeria.js ya importado en Script 1 - esperar a que esté disponible antes de destructurar
-        // También esperamos estadoPadre: se asigna ~486 líneas después de mensajeria en Script 1,
-        // por lo que sin esta condición Script 2 podría leerlo como undefined.
-        let _waitMs2 = 0;
-        while (!globalThis.mensajeria || typeof globalThis.mensajeria.enviarMensaje !== 'function' || !globalThis.estadoPadre) {
-            if (++_waitMs2 > 200) { (globalThis.logger || console).error('[PADRE Script2] mensajeria/estadoPadre no disponible tras 10s'); break; }
-            await sleep(50);
+        // El bus y estadoPadre los publica Script 1 detrás de sus primeros await, y un bloque no espera al anterior (guía
+        // §26.2): Script 2 los espera antes de destructurar, con plazo: 200 × 50 ms (10 s), por retryUntilAvailable (js/utils.js).
+        if (!await retryUntilAvailable(() => typeof globalThis.mensajeria?.enviarMensaje === 'function' && !!globalThis.estadoPadre, { maxIntentos: 200, intervalo: 50 })) {
+            (globalThis.logger || console).error('[PADRE Script2] mensajeria/estadoPadre no disponible tras 10s');
         }
-        // La espera de arriba puede terminar por agotarse (break a los 10 s). Sin esta
-        // comprobación, la desestructuración de abajo revienta con "Cannot destructure
-        // property ... of undefined" y Script 2 aborta ahí, dejando sin registrar todos
-        // sus controladores, con un error que no dice ni qué script era ni qué se pierde.
+        // La espera de arriba puede agotarse. Sin esta comprobación, la desestructuración de abajo revienta con "Cannot
+        // destructure property ... of undefined" y Script 2 aborta ahí, dejando sin registrar todos sus controladores, con un
+        // error que no dice ni qué script era ni qué se pierde.
         if (!globalThis.mensajeria?.enviarMensaje) {
             throw new Error('[PADRE Script2] mensajeria no disponible tras 10s — Script 2 abortado: sus controladores (reto, audio, parada) no se registran');
         }
@@ -9040,26 +8991,16 @@ await _comprobarReanudacionAventura(logPrefix);
         }
 
         // ============================================================
-        // ADDITIONAL CONTROLLER REGISTRATIONS
-        // These use globalThis.registrarControladorSeguro which is defined
-        // in Script 1's DOMContentLoaded.
-        // Since modules execute deferred (after DOM is ready),
-        // DOMContentLoaded has ALREADY fired - execute immediately
+        // LOS DEMÁS REGISTROS DE SCRIPT 2
+        // Usan globalThis.registrarControladorSeguro, que Script 1 publica en su nivel superior detrás de sus primeros await
+        // (el state-manager, el bus, los imports): Script 2 puede llegar aquí antes, y la espera, con plazo: 200 × 50 ms (10 s),
+        // por retryUntilAvailable (js/utils.js).
         // ============================================================
 
-
         async function _setupRegistrarControladores() {
-            // Wait a tick to ensure Script 1's DOMContentLoaded has run
-            await sleep(0);
-
-            // Double-check registrarControladorSeguro is available
-            let _waitRCS = 0;
-            while (typeof globalThis.registrarControladorSeguro !== 'function') {
-                if (++_waitRCS > 200) { (globalThis.logger || console).error('[SCRIPT2] ❌ registrarControladorSeguro no disponible tras 10s'); break; }
-                (globalThis.logger || console).debug('[SCRIPT2] registrarControladorSeguro no disponible, esperando...');
-                await sleep(50);
+            if (!await retryUntilAvailable(() => typeof globalThis.registrarControladorSeguro === 'function', { maxIntentos: 200, intervalo: 50 })) {
+                (globalThis.logger || console).error('[SCRIPT2] ❌ registrarControladorSeguro no disponible tras 10s');
             }
-
         }
 
         async function _hdl_RETO_OCULTAR(mensaje) {
@@ -11786,7 +11727,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         // Con límite, por retryUntilAvailable() (js/utils.js; guía §11, «Patrón retryUntilAvailable()»): una espera que se
         // reprograma sola sin límite no se rinde nunca.
         const esperarMapaListo = () => {
-            return globalThis.retryUntilAvailable(
+            return retryUntilAvailable(
                 () => !!(globalThis.funcionesMapa && typeof globalThis.funcionesMapa.isMapInitialized === 'function' && globalThis.funcionesMapa.isMapInitialized()),
                 { maxIntentos: 100, intervalo: 100, mensaje: '[Mapa] isMapInitialized (post-arranque)' }
             );
@@ -12425,21 +12366,18 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         // NOTA: inicializarMensajeria ya fue llamada en Script 1
         // ============================================================
 
-        import { sleep } from './js/utils.js';
-        // mensajeria.js ya importado en Script 1 - esperar a que esté disponible antes de destructurar
-        let _waitMs4 = 0;
-        while (!globalThis.mensajeria || typeof globalThis.mensajeria.enviarMensaje !== 'function') {
-            if (++_waitMs4 > 200) { (globalThis.logger || console).error('[PADRE Script4] mensajeria no disponible tras 10s'); break; }
-            await sleep(50);
+        import { retryUntilAvailable } from './js/utils.js';
+        // El bus lo publica Script 1, y un bloque no espera al anterior (guía §26.2): Script 4 lo espera antes de destructurar,
+        // con plazo: 200 × 50 ms (10 s), por retryUntilAvailable (js/utils.js).
+        if (!await retryUntilAvailable(() => typeof globalThis.mensajeria?.enviarMensaje === 'function', { maxIntentos: 200, intervalo: 50 })) {
+            (globalThis.logger || console).error('[PADRE Script4] mensajeria no disponible tras 10s');
         }
         // Script 1 define globalThis.registrarControladorSeguro en su propio nivel superior,
         // pero sus await tempranos (state-manager, imports…) pueden hacer que Script 4 llegue aquí
         // antes de que Script 1 la haya alcanzado — visto en producción como
-        // "Uncaught TypeError: globalThis.registrarControladorSeguro is not a function".
-        let _waitRcs4 = 0;
-        while (typeof globalThis.registrarControladorSeguro !== 'function') {
-            if (++_waitRcs4 > 200) { (globalThis.logger || console).error('[PADRE Script4] registrarControladorSeguro no disponible tras 10s'); break; }
-            await sleep(50);
+        // "Uncaught TypeError: globalThis.registrarControladorSeguro is not a function". La misma espera.
+        if (!await retryUntilAvailable(() => typeof globalThis.registrarControladorSeguro === 'function', { maxIntentos: 200, intervalo: 50 })) {
+            (globalThis.logger || console).error('[PADRE Script4] registrarControladorSeguro no disponible tras 10s');
         }
         // Ver la nota equivalente en Script 2: las dos esperas de arriba pueden agotarse.
         if (!globalThis.mensajeria?.enviarMensaje) {
@@ -12826,15 +12764,12 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
          cada apertura exige el código dev, el mismo de Factor 2 y de P1, antes de mostrar nada. Sin el modo desarrollo
          (la aventura de un usuario) los toques no cuentan. -->
     <script type="module">
-    import { sleep, pedirCodigoDev } from './js/utils.js';
+    import { retryUntilAvailable, pedirCodigoDev } from './js/utils.js';
     (async () => {
         try {
-            let intentos = 0;
-            while (typeof globalThis.__vv_logger === 'undefined' && intentos < 200) {
-                await sleep(50);
-                intentos++;
-            }
-            if (typeof globalThis.__vv_logger === 'undefined') return;
+            // El logger (globalThis.__vv_logger) lo publica js/logger.js al cargarse: el panel lo espera, con plazo: 200 × 50 ms
+            // (10 s), por retryUntilAvailable (js/utils.js). Sin él, el panel no se monta.
+            if (!await retryUntilAvailable(() => typeof globalThis.__vv_logger !== 'undefined', { maxIntentos: 200, intervalo: 50 })) return;
             const vvlogger = globalThis.__vv_logger;
 
             // La ventana del código es la común (pedirCodigoDev, js/utils.js; §24).

@@ -4910,7 +4910,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-dcd544f5f7bc'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-08c34a4d1c69'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -6197,7 +6197,7 @@ El proyecto tiene dos motores de mapa independientes, cada uno resuelto con la h
 
 ### Arranque del mapa: no hay "listo" hasta que el estilo terminó de cargar
 
-`initializeMap()` (`codigo-padre.html`) crea la instancia (`new maplibregl.Map(...)`) y la guarda en `_mapInstance` de inmediato, pero **no resuelve su promesa hasta que el estilo del mapa (tiles/sprite/glyphs, todo vía red) está realmente listo** — comprobado con `map.isStyleLoaded()`, o esperando el evento `map.once('idle', ...)` si aún no lo está: `'idle'` sale cada vez que el mapa queda quieto y con todo cargado, y `'load'` una sola vez en la vida del mapa, así que una espera a `'load'` enganchada después no terminaría nunca. Antes de esa confirmación, cualquier llamada a `addSource`/`addLayer` (lo que hacen internamente `_crearPolyline()`/`_crearCirculoGeografico()` en `js/funciones-mapa.js`) fallaría con «Style is not done loading.»; esas dos funciones lo detectan (`_esEstiloSinCargar()`) y devuelven un proxy (`_crearCapaDiferida()`, §4.6a) que crea la capa real en cuanto el mapa dispara `'idle'`. Con el estilo cargado, crean la capa en el acto aunque falten teselas por llegar (§4.6a).
+`initializeMap()` (`codigo-padre.html`), que el arranque llama una sola vez, crea la instancia (`new maplibregl.Map(...)`), pero **no resuelve su promesa hasta que el estilo del mapa (tiles/sprite/glyphs, todo vía red) está realmente listo** — comprobado con `map.isStyleLoaded()`, o esperando el evento `map.once('idle', ...)` si aún no lo está: `'idle'` sale cada vez que el mapa queda quieto y con todo cargado, y `'load'` una sola vez en la vida del mapa, así que una espera a `'load'` enganchada después no terminaría nunca. Antes de esa confirmación, cualquier llamada a `addSource`/`addLayer` (lo que hacen internamente `_crearPolyline()`/`_crearCirculoGeografico()` en `js/funciones-mapa.js`) fallaría con «Style is not done loading.»; esas dos funciones lo detectan (`_esEstiloSinCargar()`) y devuelven un proxy (`_crearCapaDiferida()`, §4.6a) que crea la capa real en cuanto el mapa dispara `'idle'`. Con el estilo cargado, crean la capa en el acto aunque falten teselas por llegar (§4.6a).
 
 `waitForMapLibreAndInitialize()` (llamada desde `ejecutarInicializacionAutomatica()`) espera primero a que la propia librería MapLibre esté cargada (`globalThis.maplibregl !== undefined`) y después a `initializeMap()` — así que, con el gate anterior, tampoco continúa hasta que el estilo esté listo. Como esta espera es la que determina cuándo `ejecutarInicializacionAutomatica()` puede seguir con el resto del arranque (mensajería, datos, iframes) y, más tarde, ocultar `#loading-overlay`, la garantía de "el mapa está listo" se hereda automáticamente en cualquier punto que dependa de esa cadena — no hace falta ninguna comprobación adicional en la pantalla de carga.
 
@@ -6205,7 +6205,7 @@ No hay ninguna pausa fija (`sleep`) en este punto de la cadena: la única espera
 
 #### Patrón `retryUntilAvailable()` — polling acotado, no `setTimeout` recursivo a mano
 
-`js/utils.js` (`retryUntilAvailable(checkFn, {maxIntentos, intervalo, mensaje})`) es el helper compartido para "reintentar hasta que una condición sea verdadera" —no el único: el padre tiene además nueve bucles `while (…) await sleep(…)` que hacen lo mismo a mano (las esperas de `distribuirDatosAventura` de 40 y 120 vueltas, las de `globalThis.mensajeria` y `registrarControladorSeguro` en Script 1, 2 y 4, la de `sistemaInicializado` en la reanudación y la del logger en Script 5)—: resuelve `true` en cuanto `checkFn()` devuelve verdadero, o `false` tras agotar `maxIntentos` (con un `logger.warn` automático usando `mensaje`). Los cuatro sitios de `codigo-padre.html`, el de `js/app.js` y el de `js/utils.js` que necesitan este patrón lo usan en vez de un `check()`/`setTimeout(check, ms)` autoreprogramado a mano: sin el límite acotado que da este helper, si la condición esperada nunca se cumple (módulo que falla al cargar, hijo que nunca confirma `HIJO_LISTO`), el bucle quedaría corriendo para siempre, sin log de error ni feedback al usuario.
+`js/utils.js` (`retryUntilAvailable(checkFn, {maxIntentos, intervalo, mensaje})`) es la única forma de esperar a que una condición se cumpla —que exista lo que publica otro script, que llegue el mapa, que se pueda pulsar un control, que contesten los hijos—: comprueba al llamarla y cada `intervalo`, resuelve `true` en la comprobación que se cumple, sin hacer ninguna más, y `false` tras `maxIntentos` comprobaciones (con un `logger.warn` que lleva `mensaje`, si lo hay); quien la llama decide qué hace entonces. Cada script que la usa la importa de `js/utils.js` (Script 2, en la importación dinámica de su cabecera); nadie la lee de `globalThis`. Fuera de `js/utils.js` ningún bucle espera con una pausa (`await sleep(…)`) ni ningún `setInterval` resuelve una promesa, y dentro el único bucle con pausa es el de los reintentos de una petición (`pedirConReintentos`, §16.1b); lo vigila el spec 250. Sin el límite que da el helper, una condición que no se cumpliera nunca (un módulo que no carga, un hijo que nunca confirma `HIJO_LISTO`) dejaría la espera corriendo para siempre, sin un error en la consola ni nada que lo dijera.
 
 | Función | Condición esperada | Límite | Efecto si se agota |
 |---|---|---|---|
@@ -6215,6 +6215,15 @@ No hay ninguna pausa fija (`sleep`) en este punto de la cadena: la única espera
 | `esperarMapaListo()` (Script 2, tras el arranque) | `funcionesMapa.isMapInitialized()` | 100×100ms = 10s | no se ajusta el tamaño del mapa ni se lanza su diagnóstico; queda el `logger.warn` del helper |
 | `limpiarRecursosPorModo()` (`js/app.js`) | `funcionesMapa.isMapInitialized()` | 50×100ms = 5s | la limpieza se hace igualmente |
 | `_drenarColaErrores()` (`js/utils.js`, en los hijos) | `globalThis.mensajeria.enviarMensaje` disponible | 40×250ms = 10s | `logger.error` con la cola entera de errores de arranque que no llegaron al padre |
+| `validarMensajeriaFase1()` (Script 1, al final de la FASE 1) | `globalThis.mensajeria.enviarMensaje` es una función | 20×200ms = 4s | `logger.error` y lanza: el arranque automático se para (su `catch` lo apunta), y el vigilante del arranque ve que falta el bus (§2.7c) |
+| La cabecera de Script 2 | `globalThis.mensajeria.enviarMensaje` y `globalThis.estadoPadre` | 200×50ms = 10s | `logger.error`; sin el bus, Script 2 lanza antes de registrar sus controladores, y falta `script2Listo` (§2.7c) |
+| `_setupRegistrarControladores()` (Script 2) | `globalThis.registrarControladorSeguro` (§30.6) | 200×50ms = 10s | `logger.error`; los registros de Script 2 fallan y falta `script2Listo` (§2.7c) |
+| La cabecera de Script 4 | `globalThis.mensajeria.enviarMensaje`, y después `globalThis.registrarControladorSeguro` (§30.6) | 200×50ms = 10s cada una | `logger.error` en cada una; sin el bus, Script 4 lanza y no migra los controladores de `js/app.js` ni monta el diagnóstico GPS |
+| El panel de registros (Script 5, ver §24) | `globalThis.__vv_logger` (lo publica `js/logger.js`) | 200×50ms = 10s | el panel no se monta |
+| `_distribuirDatosRest()` (la reanudación, Script 1) | `globalThis.distribuirDatosAventura` (Script 2) | 120×250ms = 30s | `logger.error` y la reanudación sigue sin repartir los datos (abajo) |
+| `_accionesDelCartel()` (los carteles, Script 1) | que se pueda pulsar el play o el ⏩ del audio | 21×100ms = 2s | el cartel sale sin pedir play ni ⏩ |
+| `esperarRespuestas()` (`js/app.js`, el cambio de modo) | el `ENTENDIDO` y después el `EFECTUADO` de cada hijo | cada 100 ms, 5 s y 10 s | `logger.warn` con quién no contestó, y el cambio sigue |
+| `completarCambioParada()` (`js/funciones-mapa.js`) | la instancia del mapa | 50×100ms = 5s | `logger.warn` y esa parada se queda sin su marcador ni su zoom |
 
 **Si el padre se queda sin terminar.** Los dos fallos de infraestructura que lo dejan a medias escriben su error en la consola y el arranque sigue:
 
@@ -7952,7 +7961,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `03-handler-registration.spec.js` | 6 | Handlers registrados en state-manager (no en el fallback local) |
 | `04-iframe-dom.spec.js` | 17 | Datos diferidos nulos antes de la selección (`__vv_DATOS_AVENTURAS`, `__vv_AUDIOS_AVENTURAS`); `__cargarDatosAventuraDiferidos` expuesta, y una segunda llamada con la misma aventura y el mismo idioma no recarga |
 | `05-queues-draining.spec.js` | 1 | El bus del padre, tras el arranque, está inicializado, se identifica y es el frame de arriba |
-| `06-race-conditions.spec.js` | 10 | 5 condiciones de carrera: doble registro, inicialización concurrente, stub de mapa, estado idempotente |
+| `06-race-conditions.spec.js` | 10 | 5 condiciones de carrera: doble registro, la API del mapa (que se inicializa una sola vez), stub de mapa, estado idempotente |
 | `07-performance-baseline.spec.js` | 4 | Baseline de tiempo de arranque (< umbrales definidos) y conteo de handlers |
 | `08-children-handshake.spec.js` | 11 | Infraestructura del handshake: HIJO_PREPARADO/HIJO_LISTO en registro, estadoPadre, mensajes sintéticos |
 | `09-mode-change.spec.js` | 14 | Protocolo CAMBIO_MODO↔ENTENDIDO↔EFECTUADO, sin un cuarto paso (MC-10); los handlers de ENTENDIDO y EFECTUADO, en el bus del padre (MC-6); el latido está encendido desde el arranque, sin modo decidido (MC-7a), y el padre atiende `HEARTBEAT_RESPONSE` sin registrar `HEARTBEAT` (MC-7b) |
@@ -8186,6 +8195,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `247-el-banner-de-hijo3-acaba-con-el-ultimo-rotulo.spec.js` | 3 | El banner de hijo3 acaba con el último rótulo que le llega («Elementos UI y botones», §7.4): con dos rótulos en la misma tarea, por el controlador real de `NAVEGACION.CAMBIO_PARADA` —uno corto y uno largo—, el banner dice el último justo después y dos fotogramas después, corriendo con su copia y sin rastro del primero (BH-1; control: el corto con su copia cabe en el banner y el largo no); un rótulo largo solo corre, con su copia oculta a los lectores de pantalla (BH-2); y uno corto, quieto y sin copia (BH-3); con la marquesina común (§4.3a) |
 | `248-un-texto-que-no-cabe-corre-en-marquesina.spec.js` | 5 | Un texto de una línea que no cabe nunca se corta: corre en marquesina, con `ponerEnMarquesina` y `css/marquesina.css` (§4.3a). Ningún `text-overflow` en la PWA, la única medida de si un texto cabe (`scrollWidth`) en `js/utils.js`, ninguna vuelta propia en una hoja y la única, la de `ponerEnMarquesina`; los cinco ficheros que enseñan esos textos la usan, los cuatro marcos enlazan su hoja y el service worker la guarda (MQ-1; control: más de veinte ficheros); la función: un texto largo corre con su copia, oculta a los lectores y sin estilo en línea, y devuelve lo que dura la vuelta, la de su animación; uno el doble de largo tarda el doble; uno corto, quieto y sin copia; de dos seguidos manda el último; y al cambiar la caja de tamaño vuelve a medir (MQ-2); en un móvil (390 × 844), cada fila del listado de paradas de la Aventura1 se lee entera o corre (MQ-3; control: alguna corre); en P7, la línea de datos que no cabe corre con su texto entero y la que cabe se queda quieta (MQ-4); y en las frases de carga, con el reloj simulado, la que no cabe espera su vuelta entera y la que cabe cambia a los 5 s (MQ-5; control: la vuelta de la larga dura más de 6 s) |
 | `249-la-tarjeta-de-valoracion-es-una-sola.spec.js` | 5 | La tarjeta de valoración es una sola en la selección y en el padre (§25.5b): solo la monta `mostrarPulsoValoracion` (`js/utils.js`), su aspecto solo está en `css/valoracion.css`, los dos marcos enlazan esa hoja y usan la función, y el service worker la guarda (TV-1; control: más de veinte ficheros); en el padre, al 33 %, la pregunta del idioma y cinco estrellas en la capa `1900000`, y una estrella manda una sola valoración, con sus estrellas y el momento, aunque se toque otra durante el fundido de salida (TV-2); en la selección, en P12, la pregunta en la capa `2147483000` y la valoración de P12, y al volver a P12 no sale otra vez (TV-3); las dos tarjetas se ven igual: colores, borde, sombra, colocación y tamaños, medidos en el navegador (TV-4); y sin tocarla se cierra sola a los 7 s sin enviar nada, con el reloj simulado (TV-5). Ninguna valoración sale: `navigator.sendBeacon` se sustituye por uno que las apunta |
+| `250-esperar-a-que-algo-exista-tiene-una-sola-forma.spec.js` | 3 | Esperar a que algo exista tiene una sola forma, `retryUntilAvailable` (§11, «Patrón `retryUntilAvailable()`»): en el código de la aplicación, leído con un parser (`tools/lib/analisis-js.js`), ningún bucle espera con una pausa fuera de `js/utils.js`, ningún `setInterval` resuelve una promesa, y cada script que la llama la importa, sin leerla de `globalThis` (EP-1; control: más de veinte bucles y más de veinte `setInterval`, ningún bloque sin parsear, y en `js/utils.js` el único bucle con pausa, el de `pedirConReintentos`); su contrato, con el reloj simulado: comprueba al llamarla y cada `intervalo`, `true` en la comprobación que se cumple sin hacer ninguna más, y `false` tras `maxIntentos`, con el aviso de su `mensaje` (EP-2); y un sitio conserva su plazo: el cartel de transición espera hasta 2 s al control de audio, y pide play si se puede pulsar a tiempo y no si no (EP-3) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8727,7 +8737,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 239 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 240 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9246,7 +9256,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-dcd544f5f7bc';
+const CACHE_VERSION = 'v-08c34a4d1c69';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11147,7 +11157,7 @@ Nota de arquitectura: el audio está centralizado en el padre; `audio-hijo3.html
 
 > **El orden de los scripts y `estadoPadre`**
 >
-> `globalThis.estadoPadre` se inicializa en Script 1 (`globalThis.estadoPadre = { … }`). Los 5 bloques `<script type="module">` de `codigo-padre.html` no tienen atributo `async`, así que empiezan en orden de documento; pero ninguno espera a que el anterior termine: en cuanto un bloque llega a un `await` de nivel superior (Script 1 tiene varios, sus `import()` de la FASE 1), el navegador pasa al siguiente. Script 2 puede ejecutar líneas antes de que Script 1 haya asignado `estadoPadre`, y por eso espera a que exista antes de seguir (su `while` inicial, junto a la espera de `globalThis.mensajeria`); Script 4 hace lo mismo con lo que necesita del Script 1 (§30.6). El estado tiene un solo nombre global, `globalThis.estadoPadre`; el Script 1 y el Script 2 lo leen además por un nombre local, `estado` (`var` en el Script 1, `const` en el Script 2), que es el mismo objeto.
+> `globalThis.estadoPadre` se inicializa en Script 1 (`globalThis.estadoPadre = { … }`). Los 5 bloques `<script type="module">` de `codigo-padre.html` no tienen atributo `async`, así que empiezan en orden de documento; pero ninguno espera a que el anterior termine: en cuanto un bloque llega a un `await` de nivel superior (Script 1 tiene varios, sus `import()` de la FASE 1), el navegador pasa al siguiente. Script 2 puede ejecutar líneas antes de que Script 1 haya asignado `estadoPadre`, y por eso espera a que exista antes de seguir (su espera inicial, con `retryUntilAvailable`, junto a la de `globalThis.mensajeria`); Script 4 hace lo mismo con lo que necesita del Script 1 (§30.6). El estado tiene un solo nombre global, `globalThis.estadoPadre`; el Script 1 y el Script 2 lo leen además por un nombre local, `estado` (`var` en el Script 1, `const` en el Script 2), que es el mismo objeto.
 
 ~400 ms  Script 1 de codigo-padre.html ejecuta:
          await globalThis.mensajeria.inicializarMensajeria({
@@ -12650,7 +12660,7 @@ Puntos de uso representativos:
 
 **Archivo:** `js/utils.js` (`export function sleep(ms)`)
 
-`sleep(ms)` vive en `js/utils.js`, y cada script del padre que la usa la importa de ahí: Script 1, Script 4 y Script 5 con un `import` estático, y Script 2 en la importación dinámica de `js/utils.js` de su cabecera. Ningún script del padre la define ni la publica en `globalThis`.
+`sleep(ms)` vive en `js/utils.js`, y nadie más la define (spec 155) ni la publica en `globalThis`: es la pausa entre los reintentos de una petición (`pedirConReintentos`, §16.1b). Una espera a que algo exista no se escribe con `sleep` en un bucle: va por `retryUntilAvailable()` (§11, «Patrón `retryUntilAvailable()`»; spec 250).
 
 ### 30.3 Espera de HIJO_LISTO sin plazo
 
@@ -12663,7 +12673,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-dcd544f5f7bc';
+const CACHE_VERSION = 'v-08c34a4d1c69';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -12685,9 +12695,9 @@ await globalThis.__vv_stateManager.crearPromiseHijoListo(iframe.id);
 
 **Efecto en cascada si no se espera:** un `TypeError` no capturado en esa línea abortaría el resto del bloque `<script>` de Script 4 — `registrarControladoresApp()` (importado de `js/app.js`, que llama a `registrarControladorSeguro`) no llegaría a ejecutarse, y esos controladores se quedarían sin registrar.
 
-**Guardas activas:** Script 4 espera explícitamente a `globalThis.registrarControladorSeguro` con el mismo patrón que usa para `globalThis.mensajeria` (`while (typeof globalThis.registrarControladorSeguro !== 'function') { ... await sleep(50) ... }`, límite de 200×50ms) antes de llamarlo.
+**Guardas activas:** Script 4 espera explícitamente a `globalThis.registrarControladorSeguro` igual que a `globalThis.mensajeria`, con `retryUntilAvailable()` (200×50ms), antes de llamarlo; Script 2 la espera igual en `_setupRegistrarControladores()`.
 
-**Regla general:** cada dependencia cross-script (una función expuesta por Script 1 en `globalThis` y usada desde Script 2/3/4) necesita su propio `while(typeof globalThis.fn !== 'function')` — no basta con que exista un wait cercano para OTRA dependencia. El orden de los `<script type="module">` en el documento no garantiza que Script 1 haya terminado de ejecutar todo su top-level cuando Script 4 empieza el suyo, porque los `await` tempranos de Script 1 dejan huecos donde scripts posteriores pueden avanzar antes.
+**Regla general:** cada dependencia cross-script (una función expuesta por Script 1 en `globalThis` y usada desde Script 2/3/4) necesita su propia espera (`retryUntilAvailable(() => typeof globalThis.fn === 'function', …)`) — no basta con que exista una espera cercana para OTRA dependencia. El orden de los `<script type="module">` en el documento no garantiza que Script 1 haya terminado de ejecutar todo su top-level cuando Script 4 empieza el suyo, porque los `await` tempranos de Script 1 dejan huecos donde scripts posteriores pueden avanzar antes.
 
 ---
 
@@ -13679,7 +13689,7 @@ Esto no es un paso más del protocolo — es lo que se recorre en la cabeza, en 
 1. Para cada función llamada en Script 1 que no está definida en Script 1: verifica que el acceso usa `globalThis.fn(...)`. Una bare call sin `globalThis.` lanza `ReferenceError` en runtime (aunque puede quedar silenciada en un `catch`).
 2. Para cada `globalThis.fn = fn` al final de un script: verifica que `fn` está efectivamente definida en ese mismo script y no viene de otro módulo sin re-exposición explícita.
 3. Verifica que Scripts 3 y 4 acceden a funciones de Scripts 1/2 exclusivamente via `globalThis.`.
-4. Detecta bucles `while(!globalThis.fn) { await sleep(x); }` sin límite de iteraciones — pueden colgar la app indefinidamente si el módulo que define `fn` falla al cargar. Todos deben tener un contador máximo y un `logger.error` de fallback.
+4. Detecta esperas escritas a mano —un bucle con `await sleep(x)` o un `setInterval` que resuelve una promesa— en vez de `retryUntilAvailable()` (§11): una sin límite cuelga la app si el módulo que define `fn` falla al cargar. Toda espera va por el helper, con su plazo, y quien la llama hace algo al agotarse (spec 250).
 
 ---
 
@@ -13724,7 +13734,7 @@ Para cada constante definida en `js/constants.js` dentro de `TIPOS_MENSAJE`:
 
 1. Traza la secuencia completa de carga del padre: imports de módulos → init Script 1 → exposiciones `globalThis` de Script 1 → init Script 2 → exposiciones `globalThis` de Script 2 → Scripts 3/4 → carga de iframes.
 2. Para cada `globalThis.fn` usada en un script: ¿cuándo se define (en qué script, en qué línea) vs. cuándo se llama por primera vez? ¿Hay garantía de orden?
-3. Todos los `while(!globalThis.fn) await sleep(x)` deben tener un límite de iteraciones con log de error al superarlo.
+3. Toda espera a `globalThis.fn` va por `retryUntilAvailable()`, con un plazo y un log de error al agotarse.
 4. Verifica que los iframes no reciben mensajes `postMessage` antes de que `contentWindow` esté disponible (el evento `load` del iframe debe haberse disparado).
 5. Detecta dependencias circulares: Módulo A espera a Módulo B, que espera a Módulo A.
 6. **Cada frame inicializa su bus antes de su primer envío.** `globalThis.mensajeria` existe desde que se importa `js/mensajeria.js`, pero el nombre del frame (`componenteId`) solo existe cuando termina `inicializarMensajeria`: un envío en ese hueco sale sin nombre y el receptor lo descarta. En los once frames se localiza la línea de `inicializarMensajeria` y se sigue cada envío escrito antes de ella hasta saber cuándo se ejecuta; y se mide en ejecución: cada frame apunta cuándo queda inicializado y ningún mensaje suyo llega antes.
@@ -13762,7 +13772,7 @@ El modo actual se gestiona en múltiples capas. Las fuentes de verdad son `estad
 
 ### 36.8 EJE 8 — Async y blocking
 
-1. Lista todos los `while(!condition) { await sleep(x); }`. Verifica que cada uno tiene un contador máximo con `if (++n > MAX) { logger.error(...); break; }`.
+1. Lista todas las esperas a una condición. Verifica que cada una va por `retryUntilAvailable()` (§11), con su plazo, y que quien la llama hace algo al agotarse (`logger.error`, lanzar, o seguir con un aviso).
 2. Lista todos los `await fn()` en flujos críticos sin timeout. Verifica que se usa `withTimeout` donde corresponde. Advertencia: `withTimeout` en `js/app.js` resuelve `null` (no rechaza) al agotar el tiempo — todos los callers deben verificar `result !== null`. Su temporizador se cancela (`clearTimeout` en el `.finally()` del `Promise.race`) en cuanto la promesa envuelta se resuelve o se rechaza, así que **un `[withTimeout] … timed out after Nms` en el log significa un vencimiento real**. Sin esa cancelación el `setTimeout` seguiría vivo tras ganar la promesa y escribiría ese mismo aviso pasados los N ms en TODAS las llamadas, incluidas las que terminan en milisegundos — un cambio de modo de 113 ms dejaría igualmente tres avisos de "timed out after 15000ms". No afecta al valor devuelto (la carrera ya se resolvió con el bueno), pero convierte el log en una fuente de alarmas inventadas justo en el sitio donde se mira para diagnosticar cualquier otra cosa.
 3. Detecta condiciones de carrera: dos handlers que modifican el mismo estado compartido de forma no coordinada.
 4. Detecta `Promise.all([...])` donde un fallo individual puede silenciarse si cada elemento tiene `.catch` interno propio.
@@ -14528,10 +14538,10 @@ Los 6 hijos y `En-busca-del-tesoro.html` nunca comparten `globalThis` con el pad
 
 ### 37.2 `globalThis` compartido entre bloques `<script>` inline (todos los archivos)
 
-Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **123 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
+Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **122 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
 
 <details>
-<summary><code>codigo-padre.html</code> — 103 identificadores cruzados, de 147 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
+<summary><code>codigo-padre.html</code> — 102 identificadores cruzados, de 146 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
@@ -14540,7 +14550,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `mostrarImagenOverlay` | clásico 10 (L1752) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2153) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1788) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L7944) | clásico 10 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L7899) | clásico 10 | función/objeto |
 | `avisoConImagen` | clásico 4 (L75) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L220) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L294) | módulo 1 | función/objeto |
@@ -14551,93 +14561,92 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `actualizarVisibilidadSelectorMapa` | clásico 9 (L1544) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
 | `cerrarChatSoporte` | clásico 9 (L1659) | módulo 1, módulo 2 | función/objeto |
 | `construirEstadoChat` | clásico 9 (L1662) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3874) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5074) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L3982) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5537) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3809) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3808) | módulo 2 | función/objeto |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3792) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3810) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3694) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4888) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4874) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4845) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6499) | módulo 2 | función/objeto |
-| `_coordenadasDelInicio` | módulo 1 (L3922) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L7650) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L7824) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7750) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L4080) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3909) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L7719) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L7882) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7800) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7725) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7890) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7620) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7268) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5907) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5927) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6171) | clásico 4 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L3968) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L5010) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7086) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7085) | módulo 2 | función/objeto |
-| `claveDe` | módulo 1 (L2967) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L3998) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L3962) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L3963) | módulo 2 | función/objeto |
-| `escaparHTML` | módulo 1 (L2992) | clásico 10, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L4085) | clásico 9, módulo 2 | función/objeto |
-| `filaPorPunto` | módulo 1 (L2968) | módulo 2 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3841) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5037) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L3949) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5500) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3776) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3775) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3759) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3777) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3661) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4855) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4841) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4812) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6462) | módulo 2 | función/objeto |
+| `_coordenadasDelInicio` | módulo 1 (L3889) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L7605) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L7779) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7705) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L4047) | módulo 2, módulo 5 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3876) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L7674) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L7837) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7755) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7680) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7845) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7575) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7224) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5870) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5890) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6134) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L3935) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L4973) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L7042) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7041) | módulo 2 | función/objeto |
+| `claveDe` | módulo 1 (L2966) | módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L3965) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L3929) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L3930) | módulo 2 | función/objeto |
+| `escaparHTML` | módulo 1 (L2991) | clásico 10, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L4052) | clásico 9, módulo 2 | función/objeto |
+| `filaPorPunto` | módulo 1 (L2967) | módulo 2 | función/objeto |
 | `hideParentLoadingOverlay` | módulo 1 (L2912) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L5011) | clásico 7, clásico 9, módulo 2 | estado |
-| `idPuntoDe` | módulo 1 (L2966) | módulo 2 | función/objeto |
-| `limpiarDatosAventura` | módulo 1 (L2997) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L3961) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4711) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7458) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L7500) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7412) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7240) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7251) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4268) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5102) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5129) | módulo 2 | función/objeto |
-| `reproducirVideoConBuffer` | módulo 1 (L3010) | clásico 10 | función/objeto |
-| `retryUntilAvailable` | módulo 1 (L2944) | módulo 2 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L5999) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L5989) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L5980) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6015) | módulo 2 | función/objeto |
+| `idiomaSeleccionado` | módulo 1 (L4974) | clásico 7, clásico 9, módulo 2 | estado |
+| `idPuntoDe` | módulo 1 (L2965) | módulo 2 | función/objeto |
+| `limpiarDatosAventura` | módulo 1 (L2996) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L3928) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4678) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7413) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L7455) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7367) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7196) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7207) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4235) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L5065) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L5092) | módulo 2 | función/objeto |
+| `reproducirVideoConBuffer` | módulo 1 (L3009) | clásico 10 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L5962) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L5952) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L5943) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L5978) | módulo 2 | función/objeto |
 | `showParentLoadingOverlay` | módulo 1 (L2900) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L3960) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L4059) | clásico 10, módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L3927) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L4026) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2928) | módulo 2 | función/objeto |
-| `volverAPedir` | módulo 1 (L2993) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12325) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8792) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11375) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L9948) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12307) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11451) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L10482) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11116) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L9999) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L11543) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L8731) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L10009) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L9821) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L9998) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L9967) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L9892) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L9854) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8026) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8173) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11327) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L8596) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12341) | módulo 2 | función/objeto |
+| `volverAPedir` | módulo 1 (L2992) | clásico 10 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12266) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8743) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11316) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L9889) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12248) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11392) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10423) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11057) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L9940) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L11484) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L8682) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L9950) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L9762) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L9939) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L9908) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L9833) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L9795) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L7981) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8124) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11268) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L8547) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12282) | módulo 2 | función/objeto |
 
 </details>
 

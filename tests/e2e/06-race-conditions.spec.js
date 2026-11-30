@@ -7,8 +7,8 @@
  *
  * Race conditions testeadas aquí:
  *
- *   Race #1 — Map init concurrente: `_mapInitializing` evita que dos llamadas
- *             simultáneas a inicializarServicioMapa() creen dos instancias de mapa.
+ *   Race #1 — Map init: initializeMap() tiene una sola llamada, la del arranque
+ *             (waitForMapLibreAndInitialize): no hay dos inicializaciones a la vez.
  *
  *   Race #3 — Doble registro de handlers de modo: `registrarControladorSeguro`
  *             con el Set `__CONTROLADOR_REGISTRADOS` impide que el mismo tipo
@@ -49,11 +49,10 @@ test.describe('Race conditions documentadas — DT-1 Opción B', () => {
     await gotoAndWaitForFase1(page);
   });
 
-  // ── Race #1: Map init concurrente ─────────────────────────────────────
+  // ── Race #1: Map init ──────────────────────────────────────────────────
   //
-  // El flag `_mapInitializing` (local en Script 1) impide que dos llamadas
-  // concurrentes a initializeMap() creen dos instancias de mapa.
-  // No podemos acceder a _mapInitializing (es local), pero sí podemos verificar:
+  // initializeMap() tiene una sola llamada, la del arranque (waitForMapLibreAndInitialize):
+  // no hay dos inicializaciones a la vez. Desde fuera se verifica:
   //   a) que globalThis.funcionesMapa expone la API de mapa
   //   b) que llamar a isMapInitialized() (ahora síncrona) no lanza error
   //   c) que la API es idempotente: llamar operaciones de solo-lectura dos veces

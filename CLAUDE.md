@@ -34,7 +34,7 @@ PWA de audioguía con arquitectura iframe + postMessage.
 
 ## Funciones en scope separado
 
-`codigo-padre.html` tiene 5 bloques `<script type="module">` (las líneas se desplazan con cada edición del archivo, tratar como aproximadas): Script 1 (~2876–8706), Script 2 (~8738–13284, "Lógica post-carga y funciones auxiliares"), Script 3 (~13293–13327, visibilidad de hijo4), Script 4 (~13379–13474, "Migración de controladores y diagnóstico GPS"), Script 5 (~13791–fin, panel de logs en pantalla). Una función definida en un script es **invisible** en cualquier otro a menos que se exponga via `globalThis.nombreFuncion = nombreFuncion` — la misma regla aplica a los 5 entre sí, no solo a Script 1↔Script 2.
+`codigo-padre.html` tiene 5 bloques `<script type="module">` (las líneas se desplazan con cada edición del archivo, tratar como aproximadas): Script 1 (~2830–7893), Script 2 (~7925–12268, "Lógica post-carga y funciones auxiliares"), Script 3 (~12277–12311, visibilidad de hijo4), Script 4 (~12363–12455, "Migración de controladores y diagnóstico GPS"), Script 5 (~12766–fin, panel de logs en pantalla). Una función definida en un script es **invisible** en cualquier otro a menos que se exponga via `globalThis.nombreFuncion = nombreFuncion` — la misma regla aplica a los 5 entre sí, no solo a Script 1↔Script 2.
 
 Antes de añadir cualquier función nueva en código padre, comprueba que no existe ya en otro script del mismo archivo.
 
@@ -136,6 +136,7 @@ Cada decisión de código tiene una sola forma. Esta lista recoge las ya decidid
 - **Herramientas que leen datos (`tools/`):** un módulo de `js/` se carga con `importarModulo` (`tools/lib/importar-texto.js`), desde su texto y con sus imports relativos resueltos, y un JSON, con `JSON.parse` de su texto; `npm run verificar-lecturas` lo exige.
 - **Lo que se monta igual varias veces:** sale de un solo constructor, con lo propio de cada uno como dato: el tamaño del texto del mapa, de `_tamanoDeTextoDelMapa` (`codigo-padre.html`), sobre la escala de pantalla de `escalaDePantalla()` (`js/funciones-mapa.js`), la única que la calcula (spec 243); el «leído hasta abajo» de la selección, de `comprobarLeidoHastaAbajo` (`En-busca-del-tesoro.html`, spec 244); la caja de los diez carteles del padre, de `_montarCartel` (`codigo-padre.html`, spec 245); las seis pantallas de distancia del GPS, de `_montarPantallaDistancia`, que se sacan y se quitan con `_mostrarPantallaDistancia` y `_quitarPantallaDistancia` (`codigo-padre.html`, spec 246); y la tarjeta de valoración de la selección y del padre, de `mostrarPulsoValoracion` (`js/utils.js`, con su hoja `css/valoracion.css`; cada marco pone su capa, spec 249).
 - **Un texto de una línea que no cabe:** nunca se corta (`text-overflow` no se usa): corre en marquesina con `ponerEnMarquesina` (`js/utils.js`) y `css/marquesina.css`; lo que rota solo con un reloj espera su vuelta entera (la duración que devuelve `ponerEnMarquesina`, como en `rotarFrasesDeCarga`). El spec 248 lo exige.
+- **Esperar a que algo exista:** con `retryUntilAvailable` (`js/utils.js`), con su plazo (`maxIntentos` × `intervalo`), importada en cada script que la usa; quien la llama decide qué hace al agotarse. Fuera de `js/utils.js`, ningún bucle con pausa (`await sleep(…)`) ni ningún `setInterval` que resuelva una promesa. El spec 250 lo exige.
 
 ## Documentación de autoridad
 
