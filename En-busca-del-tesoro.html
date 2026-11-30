@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="css/mapa-vintage-zoom.css">
   <link rel="stylesheet" href="css/boton-cerrar.css">
   <link rel="stylesheet" href="css/marquesina.css">
+  <link rel="stylesheet" href="css/valoracion.css">
   <link rel="stylesheet" href="css/numero-mapa.css">
   <script src="js/mapa-vintage-zoom.js"></script>
   <script>
@@ -239,23 +240,8 @@
     .btn.success { border-color: #28a745; }
     .btn.error { border-color: #dc3545; }
     .free-demo { position: absolute; top: 0.625rem; left: 0.625rem; background-color: red; color: #000; padding: 0.3125rem 0.625rem; font-weight: bold; font-size: 0.875rem; border-radius: 0.3125rem; z-index: 2147483647; pointer-events: none; }
-    /* ── Pulso ligero de valoración (P12) ── */
-    .pulso-valoracion {
-      position: fixed; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%); z-index: 2147483000;
-      background: #fff8e7; border: 0.2rem solid #F28500; border-radius: 1rem;
-      box-shadow: 0 0.375rem 1.5rem rgba(0,0,0,0.4);
-      padding: 0.9rem 1.2rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
-      max-width: 90vw; opacity: 0; transition: opacity 0.3s ease;
-    }
-    .pulso-valoracion.visible { opacity: 1; }
-    .pulso-valoracion-texto { font-size: clamp(13px, 3.5vmin, 16px); color: #333; text-align: center; }
-    .pulso-valoracion-estrellas { display: flex; gap: 0.3rem; }
-    .pulso-valoracion-estrella {
-      background: none; border: none; cursor: pointer; touch-action: manipulation;
-      font-size: clamp(1.6rem, 6vmin, 2.2rem); line-height: 1; color: #ccc; padding: 0.1rem;
-    }
-    .pulso-valoracion-estrella:active { transform: scale(0.9); }
+    /* ── La tarjeta de valoración (css/valoracion.css), en P12: su capa, por encima de las pantallas (debajo del mapa antiguo y de FREE DEMO) ── */
+    .pulso-valoracion { z-index: 2147483000; }
     .texto-box { max-height: 18.75rem; overflow-y: auto; border: 0.125rem solid #aaa; padding: 1.25rem; margin-top: 1.25rem; background-color: #fff8e7; color: #111; border-radius: 0.625rem; text-align: left; width: 80%; }
     .borde-azul { border: 0.25rem solid #0074d9; }
     /* Pantalla 2 — selección de idioma: 12 banderas en grid adaptativo sin scroll */
@@ -1415,62 +1401,29 @@
         if (!textoCargado) { void cargarTextoIntro(); }
         if (audioCargado) _iniciarGuantePlayHint();
       },
-      12: () => mostrarPulsoValoracion('P12'),
+      12: () => _valorarEnP12(),
       13: () => globalThis._pintarTarjetasDeAventura(),
       15: () => _accionNormativa(),
       16: () => { if (!retoCargadoR2) void cargarRetoR2(); },
       18: () => _accionAgradecimientos(),
     };
 
-    // ============================================================
-    // PULSO LIGERO DE VALORACIÓN — 1-5 estrellas, sin comentario.
-    // Se usa en P12 (antes de pago); las otras dos apariciones (33%/66%
-    // de progreso durante la aventura) viven en codigo-padre.html, que
-    // no comparte scope con este archivo — misma UI, implementada aparte.
-    // ============================================================
+    // La valoración de P12, una sola vez. La tarjeta es la de toda la PWA (mostrarPulsoValoracion, js/utils.js), la misma
+    // que el padre enseña al 33 % y al 66 % de la aventura; este es el script clásico, y la función llega con el import de
+    // js/utils.js. Sin js/feedback-forms.js, la estrella no envía nada: la consola ya lo dijo al no poder cargarlo.
     let _pulsoValoracionMostrado12 = false;
-    function mostrarPulsoValoracion(momento) {
-      if (momento === 'P12' && _pulsoValoracionMostrado12) return;
-      if (momento === 'P12') _pulsoValoracionMostrado12 = true;
-
-      const t = globalThis.TEXTOS_VALORACION[idiomaSeleccionado];
-
-      document.getElementById('pulso-valoracion')?.remove();
-      const card = document.createElement('div');
-      card.id = 'pulso-valoracion';
-      card.className = 'pulso-valoracion';
-      card.innerHTML = `
-        <div class="pulso-valoracion-texto">${t.preguntaLigera}</div>
-        <div class="pulso-valoracion-estrellas">
-          ${[1,2,3,4,5].map(n => `<button type="button" class="pulso-valoracion-estrella" data-n="${n}">★</button>`).join('')}
-        </div>
-      `;
-      document.body.appendChild(card);
-      requestAnimationFrame(() => card.classList.add('visible'));
-
-      let cerrado = false;
-      const cerrar = () => {
-        if (cerrado) return;
-        cerrado = true;
-        card.classList.remove('visible');
-        setTimeout(() => card.remove(), 350);
-      };
-
-      card.querySelectorAll('.pulso-valoracion-estrella').forEach(btn => {
-        btn.addEventListener('click', () => {
-          // cerrado ya cubre el fundido de salida (~350ms) en el que la tarjeta
-          // sigue siendo clicable: sin este guard, un segundo tap sobre otra
-          // estrella durante ese margen dispara un envío duplicado.
-          if (cerrado) return;
-          const n = Number(btn.dataset.n);
-          if (typeof globalThis.enviarValoracion === 'function') {
-            void globalThis.enviarValoracion({ estrellas: n, momento });
-          }
-          cerrar();
-        });
-      });
-
-      setTimeout(cerrar, 7000); // se descarta sola si el usuario la ignora
+    function _valorarEnP12() {
+      if (_pulsoValoracionMostrado12) return;
+      _pulsoValoracionMostrado12 = true;
+      const pregunta = globalThis.TEXTOS_VALORACION[idiomaSeleccionado].preguntaLigera;
+      import('./js/utils.js')
+        .then(({ mostrarPulsoValoracion }) => mostrarPulsoValoracion({
+          pregunta,
+          alElegir: (estrellas) => {
+            if (typeof globalThis.enviarValoracion === 'function') void globalThis.enviarValoracion({ estrellas, momento: 'P12' });
+          },
+        }))
+        .catch((e) => _log.error('[SELECCION] La valoración de P12 no se ha podido enseñar:', e));
     }
 
     async function mostrar(id) {

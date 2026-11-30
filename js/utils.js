@@ -249,6 +249,51 @@ export function rotarFrasesDeCarga(elemento, frases) {
 }
 
 /**
+ * La tarjeta de valoración: la única forma de pedir una valoración ligera, de una a cinco estrellas y sin comentario
+ * (css/valoracion.css). La enseñan la selección, en P12, y el padre, al 33 % y al 66 % de la aventura; la capa la pone
+ * cada uno en su hoja. Sale abajo en el centro, con un fundido, y una tarjeta nueva quita la que hubiera. Tocar una
+ * estrella llama a `alElegir` con su número y la cierra; durante el fundido de salida (350 ms) la tarjeta aún se ve y se
+ * puede tocar, y ese segundo toque no hace nada. Sin tocarla, se cierra sola a los 7 s (spec 249).
+ * @param {{ pregunta: string, alElegir: (estrellas: number) => void }} datos - la pregunta, en el idioma elegido, y qué
+ *   hacer con la valoración (enviarla, con `enviarValoracion` de js/feedback-forms.js)
+ */
+export function mostrarPulsoValoracion({ pregunta, alElegir }) {
+    document.getElementById('pulso-valoracion')?.remove();
+    const tarjeta = document.createElement('div');
+    tarjeta.id = 'pulso-valoracion';
+    tarjeta.className = 'pulso-valoracion';
+    let cerrada = false;
+    const cerrar = () => {
+        if (cerrada) return;
+        cerrada = true;
+        tarjeta.classList.remove('visible');
+        setTimeout(() => tarjeta.remove(), 350);
+    };
+    const texto = document.createElement('div');
+    texto.className = 'pulso-valoracion-texto';
+    texto.textContent = pregunta;
+    const estrellas = document.createElement('div');
+    estrellas.className = 'pulso-valoracion-estrellas';
+    for (let n = 1; n <= 5; n++) {
+        const estrella = document.createElement('button');
+        estrella.type = 'button';
+        estrella.className = 'pulso-valoracion-estrella';
+        estrella.dataset.n = String(n);
+        estrella.textContent = '★';
+        estrella.addEventListener('click', () => {
+            if (cerrada) return;
+            alElegir(n);
+            cerrar();
+        });
+        estrellas.append(estrella);
+    }
+    tarjeta.append(texto, estrellas);
+    document.body.append(tarjeta);
+    requestAnimationFrame(() => tarjeta.classList.add('visible'));
+    setTimeout(cerrar, 7000);
+}
+
+/**
  * Oculta la interfaz de un hijo (su `body`) hasta que el padre confirma el apretón de manos, y devuelve con qué
  * enseñarla: le devuelve al `body` su display propio, o `displayPorDefecto` si no tenía ninguno. La llaman hijo1 a
  * hijo5 en la parte síncrona de su módulo, antes de cualquier `await`: con `await` de nivel superior, el `load` del

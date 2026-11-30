@@ -42,6 +42,7 @@
     <link rel="stylesheet" href="css/mapa-vintage-zoom.css" />
     <link rel="stylesheet" href="css/boton-cerrar.css" />
     <link rel="stylesheet" href="css/marquesina.css" />
+    <link rel="stylesheet" href="css/valoracion.css" />
     <link rel="stylesheet" href="css/boton-mundo-verde.css" />
     <link rel="stylesheet" href="css/numero-mapa.css" />
     <script src="js/mapa-vintage-zoom.js"></script>
@@ -2665,29 +2666,14 @@
         white-space: nowrap;
     }
 
-    /* ── Pulso ligero de valoración (33%/66% de progreso) ──
+    /* ── La tarjeta de valoración (css/valoracion.css), al 33 % y al 66 % de la aventura: su capa ──
        z-index por debajo de .ventana-temporizador-padre/.ventana-listado-paradas-padre
        (2000000, "máximo, por encima de todo") a propósito: si el usuario tiene alguna
        de esas dos ventanas abierta justo cuando se completa la parada que cruza el
        umbral, el pulso queda oculto detrás en vez de interrumpir esa ventana — se
        pierde ese aviso puntual (el guard ya lo marca como mostrado, no reintenta),
        preferible a romper el techo visual que esas ventanas declaran explícitamente. */
-    .pulso-valoracion-padre {
-        position: fixed; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
-        transform: translateX(-50%); z-index: 1900000;
-        background: #fff8e7; border: 0.2rem solid #F28500; border-radius: 1rem;
-        box-shadow: 0 0.375rem 1.5rem rgba(0,0,0,0.4);
-        padding: 0.9rem 1.2rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
-        max-width: 90vw; opacity: 0; transition: opacity 0.3s ease;
-    }
-    .pulso-valoracion-padre.visible { opacity: 1; }
-    .pulso-valoracion-padre-texto { font-size: clamp(13px, 3.5vmin, 16px); color: #333; text-align: center; }
-    .pulso-valoracion-padre-estrellas { display: flex; gap: 0.3rem; }
-    .pulso-valoracion-padre-estrella {
-        background: none; border: none; cursor: pointer; touch-action: manipulation;
-        font-size: clamp(1.6rem, 6vmin, 2.2rem); line-height: 1; color: #ccc; padding: 0.1rem;
-    }
-    .pulso-valoracion-padre-estrella:active { transform: scale(0.9); }
+    .pulso-valoracion { z-index: 1900000; }
     </style>
 </head>
 <body class="loading">
@@ -2952,7 +2938,7 @@
             (globalThis.logger || console).debug(`[LOADING] ${message}${details ? ' - ' + details : ''}`);
         };
 
-        import { calcularDistancia, debounce, retryUntilAvailable, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir } from './js/utils.js';
+        import { calcularDistancia, debounce, retryUntilAvailable, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir, mostrarPulsoValoracion } from './js/utils.js';
         import { TIPOS_NAVEGABLES } from './js/constants.js';
         import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
         globalThis.retryUntilAvailable = retryUntilAvailable;
@@ -7253,46 +7239,14 @@ await _comprobarReanudacionAventura(logPrefix);
 
         globalThis.mostrarModalFinalizacion = mostrarModalFinalizacion;
 
-        // Pulso ligero de valoración (33%/66% de progreso) — 1-5 estrellas, sin comentario.
-        // Se expone en globalThis porque quien lo dispara (marcarParadaCompletada) vive en
-        // otro script — mismo motivo que mostrarCartelTransicion, justo abajo.
+        // La tarjeta de valoración al 33 % y al 66 % de la aventura: la de toda la PWA (mostrarPulsoValoracion, js/utils.js),
+        // la misma que la selección enseña en P12. Se expone en globalThis porque quien la pide (marcarParadaCompletada) vive
+        // en otro script, como mostrarCartelTransicion, más abajo.
         function mostrarPulsoValoracionPadre(momento) {
-            const idioma = globalThis.idiomaSeleccionado;
-            const t = TEXTOS_VALORACION[idioma];
-
-            document.getElementById('pulso-valoracion-padre')?.remove();
-            const card = document.createElement('div');
-            card.id = 'pulso-valoracion-padre';
-            card.className = 'pulso-valoracion-padre';
-            card.innerHTML = `
-                <div class="pulso-valoracion-padre-texto">${t.preguntaLigera}</div>
-                <div class="pulso-valoracion-padre-estrellas">
-                    ${[1,2,3,4,5].map(n => `<button type="button" class="pulso-valoracion-padre-estrella" data-n="${n}">★</button>`).join('')}
-                </div>
-            `;
-            document.body.appendChild(card);
-            requestAnimationFrame(() => card.classList.add('visible'));
-
-            let cerrado = false;
-            const cerrar = () => {
-                if (cerrado) return;
-                cerrado = true;
-                card.classList.remove('visible');
-                setTimeout(() => card.remove(), 350);
-            };
-
-            card.querySelectorAll('.pulso-valoracion-padre-estrella').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    // cerrado cubre también el fundido de salida (~350ms) en el que la
-                    // tarjeta sigue siendo clicable: sin este guard, un segundo tap sobre
-                    // otra estrella durante ese margen dispara un envío duplicado.
-                    if (cerrado) return;
-                    void enviarValoracion({ estrellas: Number(btn.dataset.n), momento });
-                    cerrar();
-                });
+            mostrarPulsoValoracion({
+                pregunta: TEXTOS_VALORACION[globalThis.idiomaSeleccionado].preguntaLigera,
+                alElegir: (estrellas) => void enviarValoracion({ estrellas, momento }),
             });
-
-            setTimeout(cerrar, 7000);
         }
         globalThis.mostrarPulsoValoracionPadre = mostrarPulsoValoracionPadre;
 
@@ -11955,7 +11909,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         // z-index 2000000 no es una capa nueva: es el techo que ya declaran
         // .ventana-temporizador-padre y .ventana-listado-paradas-padre ("máximo, por encima
         // de todo"). El pulso de valoración vive en 1900000 justo por debajo de ese techo y
-        // a propósito —ver el comentario de .pulso-valoracion-padre—, así que queda detrás
+        // a propósito —ver el comentario de su capa, .pulso-valoracion—, así que queda detrás
         // solo, sin tener que tocarlo.
         //
         // Todas las pantallas llevan botones explícitos y no hay aspa ni cierre por el
