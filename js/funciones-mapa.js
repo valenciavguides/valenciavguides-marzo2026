@@ -792,6 +792,17 @@ let _escalaCacheIcono = {
 };
 
 /**
+ * La escala de pantalla: el lado corto de la pantalla entre la de referencia (ESCALA_BASE.PANTALLA_REF). La única que
+ * la calcula: la usan las dos curvas de aquí (_calcularEscala) y el tamaño del texto del mapa del padre
+ * (_tamanoDeTextoDelMapa, codigo-padre.html), por globalThis.funcionesMapa.
+ * @returns {number} Factor de pantalla (1.0 = la pantalla de referencia)
+ */
+function escalaDePantalla() {
+    const vmin = Math.min(globalThis.innerWidth || 400, globalThis.innerHeight || 400);
+    return vmin / ESCALA_BASE.PANTALLA_REF;
+}
+
+/**
  * Calcula un factor de escala combinando pantalla + zoom, con caché y límites propios.
  * Función interna compartida por getEscalaTerreno() y getEscalaIcono() — cada una le pasa
  * su propio factor de crecimiento, tope y objeto de caché, así que un zoom idéntico puede dar
@@ -813,8 +824,7 @@ function _calcularEscala(mapaInstance, factorZoom, tope, cache, suelo) {
     }
 
     // Factor 1: Tamaño de pantalla
-    const vmin = Math.min(globalThis.innerWidth || 400, globalThis.innerHeight || 400);
-    const escalaPantalla = vmin / ESCALA_BASE.PANTALLA_REF;
+    const escalaPantalla = escalaDePantalla();
 
     // Factor 2: Nivel de zoom del mapa
     const escalaZoom = Math.pow(factorZoom, zoomActual - ESCALA_BASE.ZOOM_REF);
@@ -2845,6 +2855,7 @@ globalThis.funcionesMapa = {
     activarSeguimientoRumbo,
     desactivarSeguimientoRumbo,
     brujulaEstaActiva,
+    escalaDePantalla,
     // Exponer la API pública centralizada para cambiar la vista
     setMapView
     // Note: GPS warmup helpers removed

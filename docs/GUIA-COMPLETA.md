@@ -1032,7 +1032,7 @@ La app dibuja exactamente **dos** polylines, y comparten grosor a propósito: lo
 | **Tramo normal** | `#3388ff` (azul claro) | 5 px | 0.7 | Sólido | Al seleccionar un tramo específico entre dos paradas |
 | **Línea de navegación manual** | `#3eff3f` (verde) | 5 px | 0.8 | Discontinuo (segmento 0, hueco 2 — el `0, 2` del patrón `dashArray` es el propio dibujo del trazo punteado, no el grosor de la línea) | Solo al pulsar `btn-ubicacion`. Nunca se dibuja sola |
 
-**Escalado dinámico: dos familias con curvas de sentido OPUESTO.** Todo lo que se dibuja sobre el mapa se multiplica por un factor que combina tamaño de pantalla (`vmin` del dispositivo entre 400, la pantalla de referencia) × nivel de zoom del mapa. La división no es estética: responde a qué **es** cada cosa, y de ahí sale si debe crecer o encoger al acercar el zoom.
+**Escalado dinámico: dos familias con curvas de sentido OPUESTO.** Todo lo que se dibuja sobre el mapa se multiplica por un factor que combina tamaño de pantalla (`vmin` del dispositivo entre 400, la pantalla de referencia: `escalaDePantalla()`) × nivel de zoom del mapa. La división no es estética: responde a qué **es** cada cosa, y de ahí sale si debe crecer o encoger al acercar el zoom.
 
 | | **TERRENO** — las polylines | **PANTALLA** — los 5 iconos |
 |---|---|---|
@@ -1047,9 +1047,9 @@ La app dibuja exactamente **dos** polylines, y comparten grosor a propósito: lo
 
 **Los cinco iconos comparten una única curva**, de modo que la proporción entre ellos es la misma a cualquier zoom (la flecha mide siempre ~2,2× la diana) en vez de deslizarse según cuánto zoom tenga puesto el usuario.
 
-**El círculo naranja de 15 m no pertenece a ninguna de las dos familias** y no pasa por ninguna de estas escalas: es geografía pura, un polígono de radio constante en **metros** (`_crearCirculoGeografico()`, §4.5) que crece ×2 por nivel igual que el propio mapa. Es correcto que sea así — con una curva de icono dejaría de marcar 15 metros reales y pasaría a ser un adorno. El texto de nombres de calle (`_calcularTextSizeCalles()`, `codigo-padre.html`) sigue el criterio de TERRENO por el mismo motivo: es mobiliario del mapa, no un indicador.
+**El círculo naranja de 15 m no pertenece a ninguna de las dos familias** y no pasa por ninguna de estas escalas: es geografía pura, un polígono de radio constante en **metros** (`_crearCirculoGeografico()`, §4.5) que crece ×2 por nivel igual que el propio mapa. Es correcto que sea así — con una curva de icono dejaría de marcar 15 metros reales y pasaría a ser un adorno. El texto del mapa —los nombres de calle y los de los monumentos— (`_tamanoDeTextoDelMapa()`, `codigo-padre.html`) sigue el criterio de TERRENO por el mismo motivo: es mobiliario del mapa, no un indicador.
 
-Las dos curvas usan la misma fórmula — `factor_pantalla × factor_zoom^(zoom_actual − 15)`, acotada entre su propio suelo y su propio techo — implementada una sola vez en `_calcularEscala()`, con cada familia leyendo de su propio objeto de caché (`_escalaCacheTerreno` / `_escalaCacheIcono`): ambas se calculan en el mismo instante y compartir caché haría que la segunda leyera el valor de la primera.
+Las dos curvas usan la misma fórmula — `factor_pantalla × factor_zoom^(zoom_actual − 15)`, acotada entre su propio suelo y su propio techo — implementada una sola vez en `_calcularEscala()`, con cada familia leyendo de su propio objeto de caché (`_escalaCacheTerreno` / `_escalaCacheIcono`): ambas se calculan en el mismo instante y compartir caché haría que la segunda leyera el valor de la primera. El factor de pantalla lo da `escalaDePantalla()` (`js/funciones-mapa.js`, publicada en `globalThis.funcionesMapa`), la única función de la app que lo calcula: la usan `_calcularEscala()` y el tamaño del texto del mapa del padre (`_tamanoDeTextoDelMapa()`, «Nombres de calle — solo Satélite y Nocturno», §11), que lo acota entre 0,8 y 1,6 y deja el zoom a MapLibre. Lo vigila el spec 243.
 
 **Los cinco iconos se reescalan en los mismos dos momentos.** `registrarListenerZoom()` engancha los recálculos a los dos eventos del mapa: `zoom` (dispara en cada frame del gesto de pinch/scroll/botones, acotado a una llamada por frame vía `requestAnimationFrame`) y `zoomend` (pasada final con el zoom ya asentado). En los dos se llama a `reescalarMarcadoresEmoji()` **y** a `reescalarMarcadorUsuario()`, en ese orden y dentro del mismo frame: comparten curva y deben moverse a la vez, o la proporción entre la flecha y las dianas daría saltos a mitad del gesto. Las polylines se reescalan en `zoomend` (`setStyle({weight})` sobre `polylineNavegacion` y `rutasActivas`). El invariante de que las dos familias van en sentidos opuestos está fijado en `tests/e2e/47-reescalado-marcador-usuario-y-chat.spec.js` (MU-3).
 
@@ -4892,7 +4892,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-f6b2b78607ce'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-18ce21fc684d'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -6539,7 +6539,7 @@ El **borde amarillo apagado de los edificios** (`fill-outline-color`) es lo que 
 
 > Los datos son de OpenStreetMap y su etiquetado no siempre es correcto: algún local comercial aparece marcado como `museum` y por tanto pasa el filtro. No es un fallo de la lista blanca — corregirlo caso por caso exigiría una excepción por nombre.
 
-El tamaño del texto de monumento lo calcula `_calcularTextSizeMonumentos()`, con el mismo patrón responsivo que `_calcularTextSizeCalles()` pero más pequeño (10 px en el zoom 15 y 13 px en el 19, × escala, frente a los 11→18 px de las calles): el nombre de un monumento compite con el de la calle que lo rodea y no debe ganarle. Se recalcula en `resize` junto con el de las calles.
+El tamaño del texto de monumento sale del mismo constructor que el de las calles, `_tamanoDeTextoDelMapa()` («Nombres de calle — solo Satélite y Nocturno», abajo), con sus propias paradas, más pequeñas (`_TAMANO_TEXTO_MONUMENTOS`: 10 px en el zoom 15 y 13 px en el 19, × escala, frente a los 11→18 px de las calles): el nombre de un monumento compite con el de la calle que lo rodea y no debe ganarle. Se recalcula en `resize` junto con el de las calles.
 
 ##### Nombres de calle — solo Satélite y Nocturno
 
@@ -6554,7 +6554,7 @@ Tres capas `symbol` sobre `source-layer: 'transportation_name'` (`calles-texto-m
 
 **Idioma de los nombres (`_TEXT_FIELD_CALLE`):** se usa el nombre **local** (`name`, con `name:latin` de reserva para los POI que no traen `name`), no la traducción inglesa. Es lo que el usuario va a leer en la placa de la esquina del edificio, que en Valencia está en valenciano: si el mapa dijera "Valencia Cathedral" y la placa "Carrer del Micalet", el mapa dejaría de servir para orientarse. Aplica igual a los tres modos — el Callejero ya lo cumple de serie porque sus nombres vienen en el propio tile de OSM.
 
-El tamaño del texto se calcula en JavaScript (`_calcularTextSizeCalles()`) con el mismo espíritu que el resto de la app (`clamp()` + vmin de pantalla), como una expresión `interpolate` por zoom: 11 px en el zoom 13, 14 px en el 16 y 18 px en el 19 —el tope de zoom del propio mapa, que actúa como techo de crecimiento del texto: más allá de 18 px el texto con `symbol-placement:'line'` deja de encajar bien siguiendo la curva de la calle—, todo multiplicado por una escala de 0,8 a 1,6 según el lado corto de la pantalla (`vmin / 400`). Se recalcula en cada evento `resize` de la ventana.
+El tamaño del texto lo monta en JavaScript un solo constructor para todo el texto del mapa, `_tamanoDeTextoDelMapa(paradas)`, con el mismo espíritu que el resto de la app (`clamp()` + vmin de pantalla): una expresión `interpolate` por zoom con las paradas `[zoom, px]` de cada capa, todas multiplicadas por la escala de pantalla de los iconos y las polylines (`escalaDePantalla()`, §4: el lado corto de la pantalla entre 400), acotada entre 0,8 y 1,6. Las de las calles (`_TAMANO_TEXTO_CALLES`) son 11 px en el zoom 13, 14 px en el 16 y 18 px en el 19 —el tope de zoom del propio mapa, que actúa como techo de crecimiento del texto: más allá de 18 px el texto con `symbol-placement:'line'` deja de encajar bien siguiendo la curva de la calle—; las de los monumentos, más pequeñas («Modo Nocturno», arriba). Se recalcula en cada evento `resize` de la ventana, con las paradas de cada capa. Lo vigila el spec 243.
 
 ##### Líneas de calle — solo Nocturno
 
@@ -8161,6 +8161,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `240-los-datos-de-las-aventuras-pasan-sus-comprobaciones.spec.js` | 2 | `tools/verificar-datos-aventuras.js` con la suite, por su `revisar()` (§18.2): las comprobaciones de los datos pasan todas y corren las veinte (DA-1); y el instrumento ve lo que dice ver: en una copia de `js/` con cuatro roturas —el id de un audio, un párrafo del inglés, un «null» en el audio de una fila que no es pre-intro y un puzzle sin imagen— los cruces cantan sus tres y los puzzles la suya, nada más, con las otras dieciocho en verde (DA-2) |
 | `241-la-tabla-de-los-puzzles-es-una-lista.spec.js` | 2 | La tabla de los puzzles es la lista de `{ id, imagen }` de `js/puzzles-aventuras.js`, sin grupos ni claves con el nombre de un fichero, y sin ids repetidos (PZ-1); y cada reto de puzzle de la Aventura1, preparado para enseñarse (`cargarRetoParaMostrar`), lleva la imagen de su puzzle y su página lo pide por su id (PZ-2; control: los seis de la Aventura1 en español) |
 | `242-las-herramientas-leen-los-datos-de-una-sola-forma.spec.js` | 3 | Cada herramienta de `tools/` lee los datos de `js/` de una sola forma (§18.2): `tools/verificar-lecturas.js` no encuentra ningún `import()`, ningún `import` de `js/`, ningún `require()` de un fichero de `js/` que no sea un JSON, ni `new Function` ni `vm` fuera de `tools/lib/importar-texto.js`, y lee todos los ficheros (HE-1; control: más de ochenta); `importarModulo` carga un módulo con imports relativos, `js/config.js` con su `js/constants.js` (HE-2; control: su nivel de log es el `LOG_LEVELS.DEBUG` de las constantes); y el instrumento ve lo que dice ver: contra el commit `7f13f8d` encuentra sus dieciséis lecturas de otra forma, en once ficheros (HE-3) |
+| `243-el-tamano-del-texto-del-mapa-sale-de-un-solo-constructor.spec.js` | 3 | El tamaño del texto del mapa —las tres capas de nombres de calle y la de los monumentos— sale de un solo constructor, `_tamanoDeTextoDelMapa`, con las paradas de cada capa, sobre la escala de pantalla de los iconos («Nombres de calle — solo Satélite y Nocturno», §11; escalado, §4): la escala de pantalla se calcula en un solo sitio de la app, `escalaDePantalla()` de `js/funciones-mapa.js`, en `codigo-padre.html` su cota está una vez y toda línea que da un `'text-size'` lo toma del constructor (TM-1; control: más de veinte ficheros de la app, y seis líneas con `'text-size'`, las cuatro capas y las dos del cambio de tamaño); el mapa nace con las paradas de cada capa y la escala de la pantalla (TM-2); y al cambiar el tamaño de la ventana cada capa recibe su tamaño con la escala nueva (TM-3; control: con la ventana nueva, la escala es otra) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8700,7 +8701,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 232 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 233 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9219,7 +9220,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-f6b2b78607ce';
+const CACHE_VERSION = 'v-18ce21fc684d';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12627,7 +12628,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-f6b2b78607ce';
+const CACHE_VERSION = 'v-18ce21fc684d';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14502,7 +14503,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `mostrarImagenOverlay` | clásico 10 (L1750) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2151) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1786) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L8477) | clásico 10 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L8465) | clásico 10 | función/objeto |
 | `avisoConImagen` | clásico 4 (L73) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L218) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L292) | módulo 1 | función/objeto |
@@ -14513,93 +14514,93 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `actualizarVisibilidadSelectorMapa` | clásico 9 (L1542) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
 | `cerrarChatSoporte` | clásico 9 (L1657) | módulo 1, módulo 2 | función/objeto |
 | `construirEstadoChat` | clásico 9 (L1660) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3905) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5105) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L4013) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5568) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3840) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3839) | módulo 2 | función/objeto |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3823) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3841) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3725) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4919) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4905) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4876) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6776) | módulo 2 | función/objeto |
-| `_coordenadasDelInicio` | módulo 1 (L3953) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L8079) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8305) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8205) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L4111) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3940) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8174) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8389) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8281) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8180) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8397) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8049) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7577) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5885) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5905) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6448) | clásico 4 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L3999) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L5041) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7363) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7362) | módulo 2 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3893) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5093) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L4001) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5556) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3828) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3827) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3811) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3829) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3713) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4907) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4893) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4864) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6764) | módulo 2 | función/objeto |
+| `_coordenadasDelInicio` | módulo 1 (L3941) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L8067) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L8293) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8193) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L4099) | módulo 2, módulo 5 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3928) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L8162) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L8377) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8269) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8168) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8385) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8037) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7565) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5873) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5893) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6436) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L3987) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L5029) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L7351) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7350) | módulo 2 | función/objeto |
 | `claveDe` | módulo 1 (L2986) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L4029) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L3993) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L3994) | módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L4017) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L3981) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L3982) | módulo 2 | función/objeto |
 | `escaparHTML` | módulo 1 (L3011) | clásico 10, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L4116) | clásico 9, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L4104) | clásico 9, módulo 2 | función/objeto |
 | `filaPorPunto` | módulo 1 (L2987) | módulo 2 | función/objeto |
 | `hideParentLoadingOverlay` | módulo 1 (L2931) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L5042) | clásico 7, clásico 9, módulo 2 | estado |
+| `idiomaSeleccionado` | módulo 1 (L5030) | clásico 7, clásico 9, módulo 2 | estado |
 | `idPuntoDe` | módulo 1 (L2985) | módulo 2 | función/objeto |
 | `limpiarDatosAventura` | módulo 1 (L3016) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L3992) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4742) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7780) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L7849) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7707) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7517) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7560) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4299) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5133) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5160) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L3980) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4730) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7768) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L7837) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7695) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7505) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7548) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4287) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L5121) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L5148) | módulo 2 | función/objeto |
 | `reproducirVideoConBuffer` | módulo 1 (L3029) | clásico 10 | función/objeto |
 | `retryUntilAvailable` | módulo 1 (L2963) | módulo 2 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L6158) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L6086) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L6016) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6235) | módulo 2 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L6146) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L6074) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L6004) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L6223) | módulo 2 | función/objeto |
 | `showParentLoadingOverlay` | módulo 1 (L2919) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L3991) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L4090) | clásico 10, módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L3979) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L4078) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2947) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L3012) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12856) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9325) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11908) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10481) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12838) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11984) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11015) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11649) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L10532) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12076) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9264) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L10542) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10354) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L10531) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10500) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10425) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10387) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8559) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8706) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11860) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9129) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12872) | módulo 2 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12844) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9313) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11896) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10469) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12826) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11972) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L11003) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11637) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L10520) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L12064) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9252) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L10530) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10342) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L10519) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10488) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10413) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10375) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8547) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8694) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11848) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L9117) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12860) | módulo 2 | función/objeto |
 
 </details>
 

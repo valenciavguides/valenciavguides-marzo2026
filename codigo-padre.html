@@ -3091,23 +3091,20 @@
                     // integrados en su propio tile OSM estándar (duplicarlos ahí sería ruido).
                     const _CAPAS_TEXTO_CALLES = ['calles-texto-mayor', 'calles-texto-menor', 'calles-texto-sendero'];
 
-                    // Tamaño responsivo: mismo espíritu que el clamp()+vmin del resto de la app
-                    // (ver getEscalaTerreno()/getEscalaIcono() en funciones-mapa.js — PANTALLA_REF=400
-                    // igual que aquí). El texto de calles pertenece al mapa, como las polylines:
-                    // crece al acercar, no encoge como los iconos.
-                    // 19 es el zoom máximo del mapa (CONFIG.MAPA.ZOOM_MAX): al no haber parada de zoom
+                    // Tamaño responsivo del texto del mapa: mismo espíritu que el clamp()+vmin del resto de la app. La escala de
+                    // pantalla es la de los iconos y las polylines (escalaDePantalla() de funciones-mapa.js), acotada aquí entre
+                    // 0,8 y 1,6; el zoom lo pone MapLibre, con las paradas [zoom, px] de cada capa. El texto pertenece al mapa,
+                    // como las polylines: crece al acercar, no encoge como los iconos. Un solo constructor para todas las capas de
+                    // texto (calles y monumentos), al crear el mapa y al cambiar el tamaño de la ventana (spec 243).
+                    function _tamanoDeTextoDelMapa(paradas) {
+                        const escala = Math.max(0.8, Math.min(globalThis.funcionesMapa.escalaDePantalla(), 1.6));
+                        return ['interpolate', ['linear'], ['zoom'], ...paradas.flatMap(([zoom, px]) => [zoom, px * escala])];
+                    }
+                    // Las paradas de las calles. 19 es el zoom máximo del mapa (CONFIG.MAPA.ZOOM_MAX): al no haber parada de zoom
                     // más allá, el texto deja de crecer ahí — ese es el tope de crecimiento.
                     // 18px de techo porque en pruebas anteriores con symbol-placement:'line' el
                     // texto dejaba de dibujarse bien (colisionaba consigo mismo) pasado ese tamaño.
-                    function _calcularTextSizeCalles() {
-                        const vmin = Math.min(globalThis.innerWidth || 400, globalThis.innerHeight || 400);
-                        const escala = Math.max(0.8, Math.min(vmin / 400, 1.6));
-                        return ['interpolate', ['linear'], ['zoom'],
-                            13, 11 * escala,
-                            16, 14 * escala,
-                            19, 18 * escala,
-                        ];
-                    }
+                    const _TAMANO_TEXTO_CALLES = [[13, 11], [16, 14], [19, 18]];
 
                     // Texto compartido por las 3 capas — misma expresión que usa OpenFreeMap:
                     // nombre en escritura local, con el nombre latino añadido si el original no lo es.
@@ -3156,17 +3153,9 @@
                     ];
                     const _CAPAS_BASE_NOCTURNO = ['nocturno-fondo', 'nocturno-verde', 'nocturno-agua', 'nocturno-edificios', 'nocturno-monumentos'];
 
-                    // Mismo patrón responsivo que _calcularTextSizeCalles (ver arriba), pero más
-                    // pequeño: el nombre de un monumento compite con el de la calle que lo rodea y
-                    // no debe ganarle.
-                    function _calcularTextSizeMonumentos() {
-                        const vmin = Math.min(globalThis.innerWidth || 400, globalThis.innerHeight || 400);
-                        const escala = Math.max(0.8, Math.min(vmin / 400, 1.6));
-                        return ['interpolate', ['linear'], ['zoom'],
-                            15, 10 * escala,
-                            19, 13 * escala,
-                        ];
-                    }
+                    // Las paradas de los monumentos (el constructor, _tamanoDeTextoDelMapa, arriba): más pequeñas que las de las
+                    // calles, porque el nombre de un monumento compite con el de la calle que lo rodea y no debe ganarle.
+                    const _TAMANO_TEXTO_MONUMENTOS = [[15, 10], [19, 13]];
 
                     const _ESTILO_MAPA = {
                         version: 8,
@@ -3306,7 +3295,7 @@
                                     'text-field': _TEXT_FIELD_CALLE,
                                     'text-font': ['Noto Sans Regular'],
                                     'text-rotation-alignment': 'map',
-                                    'text-size': _calcularTextSizeCalles(),
+                                    'text-size': _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLES),
                                 },
                                 paint: _PAINT_TEXTO_CALLE,
                             },
@@ -3324,7 +3313,7 @@
                                     'text-field': _TEXT_FIELD_CALLE,
                                     'text-font': ['Noto Sans Regular'],
                                     'text-rotation-alignment': 'map',
-                                    'text-size': _calcularTextSizeCalles(),
+                                    'text-size': _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLES),
                                 },
                                 paint: _PAINT_TEXTO_CALLE,
                             },
@@ -3339,7 +3328,7 @@
                                     'text-field': _TEXT_FIELD_CALLE,
                                     'text-font': ['Noto Sans Regular'],
                                     'text-rotation-alignment': 'map',
-                                    'text-size': _calcularTextSizeCalles(),
+                                    'text-size': _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLES),
                                 },
                                 paint: _PAINT_TEXTO_CALLE,
                             },
@@ -3353,7 +3342,7 @@
                                     visibility: 'none',
                                     'text-field': _TEXT_FIELD_CALLE,
                                     'text-font': ['Noto Sans Regular'],
-                                    'text-size': _calcularTextSizeMonumentos(),
+                                    'text-size': _tamanoDeTextoDelMapa(_TAMANO_TEXTO_MONUMENTOS),
                                     'text-max-width': 9,
                                     'text-padding': 4,
                                 },
@@ -3511,15 +3500,14 @@
 
                     document.body.appendChild(_selectorDiv);
 
-                    // Recalcular tamaño del texto de calles al cambiar el tamaño de ventana/pantalla
-                    // (mismo espíritu responsivo que el resto de la app — ver _calcularTextSizeCalles).
+                    // Recalcular el tamaño del texto del mapa (calles y monumentos) al cambiar el tamaño de ventana/pantalla: la
+                    // escala depende del lado corto de la pantalla (ver _tamanoDeTextoDelMapa).
                     globalThis.addEventListener('resize', debounce(() => {
-                        const expr = _calcularTextSizeCalles();
                         _CAPAS_TEXTO_CALLES.forEach(id => {
-                            if (map.getLayer(id)) map.setLayoutProperty(id, 'text-size', expr);
+                            if (map.getLayer(id)) map.setLayoutProperty(id, 'text-size', _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLES));
                         });
                         if (map.getLayer('nocturno-monumentos')) {
-                            map.setLayoutProperty('nocturno-monumentos', 'text-size', _calcularTextSizeMonumentos());
+                            map.setLayoutProperty('nocturno-monumentos', 'text-size', _tamanoDeTextoDelMapa(_TAMANO_TEXTO_MONUMENTOS));
                         }
                     }, 250));
 
