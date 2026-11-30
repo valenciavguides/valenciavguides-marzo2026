@@ -917,7 +917,12 @@ const MC = {
   init(){
     this.map=L.map('map',{attributionControl:false,zoomControl:false,dragging:false,
       touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false});
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(this.map);
+    // Una tesela que falla o no llega en su plazo se vuelve a pedir, como en los otros dos mapas: vigilarTeselas
+    // (js/utils.js; spec 253). La capa entra en el mapa con la vigilancia ya puesta, o con el error dicho si no llega.
+    const capa=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19});
+    import('./js/utils.js').then(({ vigilarTeselas }) => vigilarTeselas(capa))
+      .catch((e) => (globalThis.logger || console).error('[video-intro] Las teselas del mapa, sin reintentos:', e?.message || e))
+      .finally(() => capa.addTo(this.map));
   },
   show(r=RA){
     $('map').classList.add('on');

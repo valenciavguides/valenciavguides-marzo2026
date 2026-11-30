@@ -91,13 +91,13 @@ test.describe('PD — una sola forma de pedir un dato', () => {
       if (nCon) conReintentos[rel] = nCon;
     }
     expect(sinParsear, 'cada bloque de script se ha leído').toEqual([]);
-    // Cada fetch que queda, con su motivo: el núcleo (pedirJson), la pregunta a nuestra propia web cuando nadie contesta
-    // (clasificarFalloConSonda) y la petición pequeña que da el número de un fichero que no llega (errorDeUnFichero), los
-    // tres en js/utils.js; el de la API (fetchWithRetry), la pregunta de si hay servidor (K-179, por decidir con el
-    // backend), la versión desplegada (el aviso de versión nueva, §19) y el envío a Google Forms (otro origen; se queda
-    // hasta que haya backend).
+    // Cada fetch que queda, con su motivo: el núcleo (pedirJson), la tesela de un mapa (pedirTesela, con el mismo núcleo,
+    // que devuelve sus bytes), la pregunta a nuestra propia web cuando nadie contesta (clasificarFalloConSonda) y la
+    // petición pequeña que da el número de un fichero que no llega (errorDeUnFichero), los cuatro en js/utils.js; el de la
+    // API (fetchWithRetry), la pregunta de si hay servidor (K-179, por decidir con el backend), la versión desplegada (el
+    // aviso de versión nueva, §19) y el envío a Google Forms (otro origen; se queda hasta que haya backend).
     expect(fetchs, 'los fetch( del código de la app').toEqual({
-      'codigo-padre.html': 1, 'js/api-client.js': 1, 'js/data-loader.js': 1, 'js/feedback-forms.js': 1, 'js/utils.js': 3,
+      'codigo-padre.html': 1, 'js/api-client.js': 1, 'js/data-loader.js': 1, 'js/feedback-forms.js': 1, 'js/utils.js': 4,
     });
     expect(importsDirectos, 'import() de un módulo de datos que no pasa por importarConReintentos').toEqual([]);
     // data-loader.js la llama desde un solo sitio, su importarDatos(), por el que pasan sus seis módulos de datos. El padre,

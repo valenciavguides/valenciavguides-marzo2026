@@ -139,6 +139,7 @@ Cada decisión de código tiene una sola forma. Esta lista recoge las ya decidid
 - **Esperar a que algo exista:** con `retryUntilAvailable` (`js/utils.js`), con su plazo (`maxIntentos` × `intervalo`), importada en cada script que la usa; quien la llama decide qué hace al agotarse. Fuera de `js/utils.js`, ningún bucle con pausa (`await sleep(…)`) ni ningún `setInterval` que resuelva una promesa. El spec 250 lo exige.
 - **Lo que viaja en un mensaje:** solo lo que lee el marco que lo recibe (o lo escribe entero en su registro); las claves preparadas para el backend, nombradas en el spec 251, que lo exige con el extractor de cargas (`tools/auditoria/extract-payload.cjs`, por destino).
 - **La posición del GPS:** la última lectura es del padre (`estadoPadre.gps.posicionUsuario`, que escribe él al recibirla); el mapa guarda su copia para dibujar y al padre solo le copia lo que decide él (`visualActivo`, `proximidadReal`). El spec 252 lo exige.
+- **Una tesela que no llega:** se vuelve a pedir, con el plazo y los reintentos de todo lo que la app descarga: la de MapLibre, por el protocolo `reintento://` al que la manda su `transformRequest`, con `pedirTesela`; la de Leaflet, con `vigilarTeselas(capa)` antes de añadir la capa al mapa (`js/utils.js`). El spec 253 lo exige.
 
 ## Documentación de autoridad
 

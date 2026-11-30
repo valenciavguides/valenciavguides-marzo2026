@@ -728,16 +728,47 @@ export async function pedirConReintentos(pedir, opciones = {}) {
  */
 export function pedirJson(url, opciones = {}) {
     return pedirConReintentos(async (_intento, senal) => {
-        const respuesta = await fetch(url, { signal: senal });
-        if (esRespuestaSinConexion(respuesta)) throw errorSinConexion(String(url));
-        if (!respuesta.ok) {
-            const error = new Error(`${url}: HTTP ${respuesta.status}`);
-            error.status = respuesta.status;
-            error.reintentarTrasMs = msDeRetryAfter(respuesta.headers.get('Retry-After'));
-            throw error;
-        }
+        const respuesta = _comprobarRespuesta(await fetch(url, { signal: senal }), url);
         return respuesta.json();
     }, { descripcion: String(url), ...opciones });
+}
+
+/**
+ * Una tesela de un mapa (el protocolo `reintento://` del mapa del padre, MapLibre): con el plazo y los reintentos de
+ * pedirConReintentos, en segundo plano (los mapas no enseñan la imagen de aviso de lo que no llega), y como la pide quien
+ * la usa: sus bytes, su JSON o su texto. Con `cancelacion`, la señal de quien la pide (MapLibre, cuando la tesela ya no
+ * hace falta), deja de pedirla: una cancelación no se reintenta (spec 253).
+ * @param {string} url
+ * @param {{ tipo?: 'arrayBuffer'|'json'|'string', cancelacion?: AbortSignal }} [opciones]
+ * @returns {Promise<ArrayBuffer|object|string>}
+ */
+export function pedirTesela(url, { tipo = 'arrayBuffer', cancelacion } = {}) {
+    return pedirConReintentos(async (_intento, senal) => {
+        if (cancelacion?.aborted) throw new DOMException('La tesela ya no hace falta', 'AbortError');
+        const juntas = new AbortController();
+        const cortar = () => juntas.abort();
+        senal.addEventListener('abort', cortar, { once: true });
+        cancelacion?.addEventListener('abort', cortar, { once: true });
+        const respuesta = _comprobarRespuesta(await fetch(url, { signal: juntas.signal }), url);
+        if (tipo === 'json') return respuesta.json();
+        if (tipo === 'string') return respuesta.text();
+        return respuesta.arrayBuffer();
+    }, { descripcion: `una tesela del mapa (${url})`, deFondo: true });
+}
+
+/**
+ * La respuesta de un fetch, si es buena; si no, el error que la describe: «sin red» la que se inventa el service worker, y
+ * su número HTTP (con lo que diga su Retry-After) la que no es 2xx. La usan pedirJson y pedirTesela.
+ */
+function _comprobarRespuesta(respuesta, url) {
+    if (esRespuestaSinConexion(respuesta)) throw errorSinConexion(String(url));
+    if (!respuesta.ok) {
+        const error = new Error(`${url}: HTTP ${respuesta.status}`);
+        error.status = respuesta.status;
+        error.reintentarTrasMs = msDeRetryAfter(respuesta.headers.get('Retry-After'));
+        throw error;
+    }
+    return respuesta;
 }
 
 let _direccionesNuevas = 0;
@@ -773,6 +804,80 @@ export function volverAPedir(elemento, url) {
         return;
     }
     elemento.src = direccionNueva(direccion);
+}
+
+/** Las imágenes con un reintento de tesela programado (reintentarTesela): no se les programa otro. */
+const _teselasConReintentoPendiente = new WeakSet();
+
+/** Si una imagen ha llegado entera: cargada y no rota. */
+function _imagenCargada(img) {
+    return img.complete && img.naturalWidth > 0;
+}
+
+/**
+ * Una tesela de un mapa que no ha llegado, la de un `<img>` (los dos mapas de Leaflet, por vigilarTeselas): la vuelve a
+ * pedir con volverAPedir, con la pauta de pedirConReintentos (la espera base, doblada en cada intento, hasta
+ * REINTENTOS_PETICION veces), y al rendirse lo dice en la consola. Los intentos se cuentan en la propia imagen, y la que ya
+ * tiene uno programado no programa otro. Si cuando le toca la imagen ya ha llegado (la petición que se daba por perdida
+ * contesta al fin) o el mapa ya la ha quitado, no la vuelve a pedir: ya no hace falta, como la que cancela MapLibre en
+ * pedirTesela (spec 253).
+ * @param {HTMLImageElement} img
+ * @param {string} url - la dirección de la tesela
+ * @param {() => void} [alVolverAPedir] - lo que se hace cada vez que la vuelve a pedir (vigilarTeselas: ponerle su plazo)
+ * @returns {boolean} true si tiene otro intento programado; false si se rinde
+ */
+export function reintentarTesela(img, url, alVolverAPedir) {
+    if (_teselasConReintentoPendiente.has(img)) return true;
+    const logger = globalThis.logger || console;
+    const intento = Number(img.dataset.reintentos || 0);
+    if (intento >= REINTENTOS_PETICION) {
+        logger.warn(`[pedir] una tesela del mapa (${url}): se rinde tras ${intento + 1} intentos`);
+        return false;
+    }
+    img.dataset.reintentos = String(intento + 1);
+    const espera = ESPERA_BASE_REINTENTO_MS * 2 ** intento;
+    logger.info(`[pedir] una tesela del mapa (${url}): intento ${intento + 1} fallido; otro en ${espera} ms`);
+    _teselasConReintentoPendiente.add(img);
+    setTimeout(() => {
+        _teselasConReintentoPendiente.delete(img);
+        if (!img.isConnected || _imagenCargada(img)) return;
+        volverAPedir(img, url);
+        alVolverAPedir?.();
+    }, espera);
+    return true;
+}
+
+/**
+ * Las teselas de una capa de Leaflet (el mapa completo y el del vídeo de introducción), con la pauta de lo que la app
+ * descarga: la que falla (`tileerror`) o no ha llegado en el plazo de una petición (PLAZO_PETICION_MS, como las del mapa
+ * del padre en pedirTesela) se vuelve a pedir con reintentarTesela. El plazo corre desde que la capa la pide
+ * (`tileloadstart`) y desde cada reintento, y se quita al llegar (`tileload`) o al quitarla el mapa (`tileunload`). Se
+ * llama con la capa antes de añadirla al mapa (spec 253).
+ * @param {{ on: Function, getTileUrl: Function }} capa - Un `L.tileLayer`
+ */
+export function vigilarTeselas(capa) {
+    const plazos = new WeakMap();
+    function quitarPlazo(img) {
+        clearTimeout(plazos.get(img));
+        plazos.delete(img);
+    }
+    function ponerPlazo(img, url) {
+        quitarPlazo(img);
+        plazos.set(img, setTimeout(() => {
+            plazos.delete(img);
+            if (!img.isConnected || _imagenCargada(img)) return;
+            (globalThis.logger || console).info(`[pedir] una tesela del mapa (${url}): sin respuesta en ${PLAZO_PETICION_MS} ms`);
+            noLlega(img, url);
+        }, PLAZO_PETICION_MS));
+    }
+    function noLlega(img, url) {
+        quitarPlazo(img);
+        reintentarTesela(img, url, () => ponerPlazo(img, url));
+    }
+    capa.on('tileloadstart', ({ tile, coords }) => ponerPlazo(tile, capa.getTileUrl(coords)));
+    capa.on('tileload', ({ tile }) => quitarPlazo(tile));
+    capa.on('tileunload', ({ tile }) => quitarPlazo(tile));
+    capa.on('tileerror', ({ tile, coords }) => noLlega(tile, capa.getTileUrl(coords)));
 }
 
 /** Las direcciones cuyo `import()` ha fallado en este documento (importarConReintentos). */

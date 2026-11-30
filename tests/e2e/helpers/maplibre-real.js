@@ -14,11 +14,20 @@ const { injectInitSpy, gotoAndWaitForFase1 } = require('./boot');
 
 const PNG_1x1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 
-/** Las teselas de los tres modos del mapa, servidas aquí con el retraso que diga `ctl.retrasoMs`. */
-async function teselasControladas(context) {
-  const ctl = { retrasoMs: 0 };
+/**
+ * Las teselas de los tres modos del mapa, servidas aquí con el retraso que diga `ctl.retrasoMs`. Las primeras `ctl.fallos`
+ * peticiones de cada tesela de imagen contestan un 503, y `ctl.pedidas` cuenta las de cada una (por su dirección).
+ */
+async function teselasControladas(context, { fallos = 0 } = {}) {
+  const ctl = { retrasoMs: 0, fallos, pedidas: new Map() };
   const esperar = () => new Promise((r) => setTimeout(r, ctl.retrasoMs));
-  const imagen = async (route) => { await esperar(); await route.fulfill({ status: 200, contentType: 'image/png', body: PNG_1x1 }).catch(() => {}); };
+  const imagen = async (route) => {
+    const url = route.request().url();
+    ctl.pedidas.set(url, (ctl.pedidas.get(url) || 0) + 1);
+    await esperar();
+    if (ctl.pedidas.get(url) <= ctl.fallos) return route.fulfill({ status: 503, body: 'caído' }).catch(() => {});
+    return route.fulfill({ status: 200, contentType: 'image/png', body: PNG_1x1 }).catch(() => {});
+  };
   await context.route('https://server.arcgisonline.com/**', imagen);
   await context.route(/^https:\/\/[abc]\.tile\.openstreetmap\.org\//, imagen);
   await context.route('https://tiles.openfreemap.org/**', async (route) => {
@@ -33,15 +42,16 @@ async function teselasControladas(context) {
 
 /**
  * Arranca el padre con el MapLibre de verdad y el GPS del contexto en `inicio`, y espera a tener el mapa quieto y
- * localizado en `globalThis.__e2eMapa`. Devuelve el control de las teselas.
+ * localizado en `globalThis.__e2eMapa`. Devuelve el control de las teselas (con `fallos`, las primeras peticiones de cada una fallan).
  * @param {import('@playwright/test').Page} page
  * @param {import('@playwright/test').BrowserContext} context
  * @param {{lat:number, lng:number}} inicio
+ * @param {{fallos?: number}} [opciones]
  */
-async function arrancarConMapLibreReal(page, context, inicio) {
+async function arrancarConMapLibreReal(page, context, inicio, { fallos = 0 } = {}) {
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: inicio.lat, longitude: inicio.lng, accuracy: 8 });
-  const teselas = await teselasControladas(context);
+  const teselas = await teselasControladas(context, { fallos });
   for (const patron of ['**/unpkg.com/**', '**/cdnjs.cloudflare.com/**']) {
     await page.route(patron, (r) => r.fulfill({ contentType: /\.css(\?|$)/.test(r.request().url()) ? 'text/css' : 'text/javascript', body: '/* stub */' }));
   }

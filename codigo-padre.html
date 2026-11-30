@@ -2938,7 +2938,7 @@
             (globalThis.logger || console).debug(`[LOADING] ${message}${details ? ' - ' + details : ''}`);
         };
 
-        import { calcularDistancia, debounce, retryUntilAvailable, escaparHTML, importarConReintentos, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir, mostrarPulsoValoracion } from './js/utils.js';
+        import { calcularDistancia, debounce, retryUntilAvailable, escaparHTML, importarConReintentos, pedirTesela, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir, mostrarPulsoValoracion } from './js/utils.js';
         import { TIPOS_NAVEGABLES } from './js/constants.js';
         import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
         // El número de punto de una fila de la aventura (DATOS_PADRE): su parada_id o su tramo_id, el id de su entrada en la
@@ -3306,6 +3306,16 @@
                         ],
                     };
 
+                    // Las teselas, con reintentos: una que falla se vuelve a pedir en vez de quedarse sin pintar. MapLibre las pide
+                    // por un protocolo propio, `reintento://`, al que las manda transformRequest, y ese protocolo las pide con
+                    // pedirTesela (js/utils.js; spec 253). Sin addProtocol (el mapa falso de los tests), van tal cual.
+                    const _teselasConReintentos = typeof maplibregl.addProtocol === 'function';
+                    if (_teselasConReintentos) {
+                        maplibregl.addProtocol('reintento', (peticion, cancelacion) => pedirTesela(peticion.url.slice('reintento://'.length), {
+                            tipo: peticion.type === 'json' || peticion.type === 'string' ? peticion.type : 'arrayBuffer',
+                            cancelacion: cancelacion.signal,
+                        }).then((data) => ({ data })));
+                    }
                     const map = new maplibregl.Map({
                         container: 'mapa',
                         style: _ESTILO_MAPA,
@@ -3323,6 +3333,7 @@
                         pitchWithRotate: false,
                         maxPitch: 0,
                         attributionControl: { compact: true },
+                        transformRequest: (url, tipo) => ({ url: _teselasConReintentos && tipo === 'Tile' ? `reintento://${url}` : url }),
                     });
 
                     const _MODOS_MAPA = [

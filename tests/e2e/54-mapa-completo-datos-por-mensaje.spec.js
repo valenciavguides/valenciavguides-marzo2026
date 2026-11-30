@@ -319,7 +319,7 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
 
   test('MC-10. El camino de cada tramo, con puntosDelCamino: la definición del mapa principal', () => {
     const fuente = fs.readFileSync(path.join(__dirname, '..', '..', 'mapa-completo.html'), 'utf8');
-    expect(fuente, 'importa puntosDelCamino de js/utils.js').toContain("import { puntosDelCamino } from './js/utils.js';");
+    expect(fuente, 'importa puntosDelCamino de js/utils.js').toMatch(/import \{[^}]*\bpuntosDelCamino\b[^}]*\} from '\.\/js\/utils\.js';/);
     expect((fuente.match(/puntosDelCamino\(entry\)/g) || []).length, 'y la usa con cada tramo').toBe(1);
     expect(fuente, 'sin recorrer a mano sus waypoints').not.toMatch(/\.waypoints\.forEach/);
   });

@@ -142,7 +142,7 @@
     import { TIPOS_MENSAJE } from './js/constants.js';
     import logger from './js/logger.js';
     import { capaQueSeCierraConAtras } from './js/capa-con-atras.js';
-    import { puntosDelCamino } from './js/utils.js';
+    import { puntosDelCamino, vigilarTeselas } from './js/utils.js';
 
     // Publica el logger en el globalThis de ESTA ventana. Cada iframe tiene el suyo, y el
     // `globalThis.logger = ...` de codigo-padre.html solo alcanza al del padre: sin esta
@@ -168,10 +168,14 @@
     const map = L.map('map', { center: [39.476, -0.375], zoom: 15, maxZoom: 19, zoomControl: false });
     let _bounds = null;
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // Una tesela que falla o no llega en su plazo se vuelve a pedir, en vez de quedarse sin pintar: vigilarTeselas
+    // (js/utils.js), con la pauta de lo que la app descarga (spec 253).
+    const capa = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
+    });
+    vigilarTeselas(capa);
+    capa.addTo(map);
 
     function _reajustarVista() {
       map.invalidateSize();
