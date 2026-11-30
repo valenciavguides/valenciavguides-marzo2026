@@ -7564,6 +7564,50 @@ await _comprobarReanudacionAventura(logPrefix);
         // ha llegado, y el cartel que haya a la vista se cierra (docs/estudio-caminos.md, K-118).
         globalThis._ocultarCualquierCartel = _ocultarCualquierCartel;
 
+        // Los diez carteles de esta familia comparten su caja, y la monta una sola función: arriba, justo por debajo de
+        // #fondo-blanco (top:0, height:calc(10.7vh + 10px)) —no de --gap-superior, el del notch: el cuadro blanco del logo es
+        // más alto y el cartel lo taparía—, en su capa (§4.7g-m), con el borde naranja, la X de cerrar y una vibración al
+        // salir, y se cierra sola a su plazo. Cada cartel le da su id (uno de _TODOS_LOS_CARTELES_IDS), su
+        // contenido (el HTML de dentro, sin la X), su plazo, si antes aparta a cualquier otro cartel —los de «algo acaba de
+        // pasar» y el de rescate, que siempre ganan— o solo a otro igual que él —los recordatorios y el aviso de progreso, que
+        // nunca fuerzan nada y antes de salir miran _hayCartelEnPantalla()—, y los estilos que le son propios (el de rescate,
+        // que lleva botón: alto máximo y scroll). Devuelve el cartel y su cierre. La sangría del innerHTML es la del contenido
+        // que recibe, para que el cartel salga con el mismo HTML que cada uno escribía.
+        const _ESTILO_DE_CARTEL = [
+            'position:fixed',
+            'top:calc(10.7vh + 10px + 0.5rem)',
+            'left:50%',
+            'transform:translateX(-50%)',
+            'width:min(92vw, 30rem)',
+            'max-width:92vw',
+            'z-index:1000060',
+            'background:#fff8e7',
+            'border:clamp(2.5px,0.6vmin,4px) solid #FF8C00',
+            'border-radius:0.75rem',
+            'box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.35)',
+            'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem',
+            'box-sizing:border-box',
+            'font-family:Verdana,sans-serif',
+        ];
+        function _montarCartel({ id, contenido, cierreMs, ganaATodos, estilosPropios = [] }) {
+            if (ganaATodos) _ocultarCualquierCartel();
+            else document.getElementById(id)?.remove();
+            const cartel = document.createElement('div');
+            cartel.id = id;
+            cartel.style.cssText = [..._ESTILO_DE_CARTEL, ...estilosPropios].join(';');
+            cartel.innerHTML = `
+                    <button type="button" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
+                    ${contenido}
+                `;
+            document.body.appendChild(cartel);
+            vibrar();
+            let cerrado = false;
+            const cerrar = () => { if (cerrado) return; cerrado = true; cartel.remove(); };
+            cartel.querySelector('.btn-cerrar-overlay').onclick = cerrar;
+            setTimeout(cerrar, cierreMs);
+            return { cartel, cerrar };
+        }
+
         // Lo que pide hacer un cartel: solo lo que el usuario puede pulsar en ese momento, la misma regla que siguen los
         // recordatorios (docs/estudio-caminos.md, K-188). Una sola función para los cinco carteles de «algo acaba de pasar»:
         //   · «avanzar», si lo enciende el sitio único que lo decide (_decidirAvanzar, Script 2);
@@ -7647,45 +7691,15 @@ await _comprobarReanudacionAventura(logPrefix);
                 // Sin elemento siguiente no viene ningún audio más: el cartel no pide play ni ⏩.
                 const acciones = await _accionesDelCartel({ conAudio: !!(tipo2 && nombre2) });
 
-                _ocultarCualquierCartel();
-                const cartel = document.createElement('div');
-                cartel.id = 'cartel-transicion';
-                cartel.style.cssText = [
-                    'position:fixed',
-                    // Justo por debajo de #fondo-blanco (top:0, height:calc(10.7vh + 10px)) —
-                    // antes solo tenía en cuenta --gap-superior (notch), nunca la altura real
-                    // del cuadro blanco tras el logo, así que el cartel lo tapaba.
-                    'top:calc(10.7vh + 10px + 0.5rem)',
-                    'left:50%',
-                    'transform:translateX(-50%)',
-                    'width:min(92vw, 30rem)',
-                    'max-width:92vw',
-                    'z-index:1000060',
-                    'background:#fff8e7',
-                    'border:clamp(2.5px,0.6vmin,4px) solid #FF8C00',
-                    'border-radius:0.75rem',
-                    'box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.35)',
-                    'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem',
-                    'box-sizing:border-box',
-                    'font-family:Verdana,sans-serif',
-                ].join(';');
-
-                cartel.innerHTML = `
-                    <button type="button" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
-                    <p style="margin:0 0 0.2rem 0;font-size:clamp(0.75rem,3vmin,0.85rem);font-weight:bold;color:#8b5e1a;text-transform:uppercase;letter-spacing:0.03em;">${escaparHTML(nombreAventura)}</p>
+                _montarCartel({
+                    id: 'cartel-transicion', cierreMs: 10000, ganaATodos: true,
+                    contenido: `<p style="margin:0 0 0.2rem 0;font-size:clamp(0.75rem,3vmin,0.85rem);font-weight:bold;color:#8b5e1a;text-transform:uppercase;letter-spacing:0.03em;">${escaparHTML(nombreAventura)}</p>
                     <p style="margin:0;font-size:clamp(0.85rem,3.5vmin,1rem);color:#333;line-height:1.4;">${cuerpo}</p>
                     ${acciones.frase ? `<div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;">
                         ${acciones.iconos}
                         <p style="margin:0;font-size:clamp(0.8rem,3.2vmin,0.95rem);color:#333;line-height:1.4;">${escaparHTML(acciones.frase)}</p>
-                    </div>` : ''}
-                `;
-                document.body.appendChild(cartel);
-                vibrar();
-
-                let cerrado = false;
-                const cerrar = () => { if (cerrado) return; cerrado = true; cartel.remove(); };
-                cartel.querySelector('.btn-cerrar-overlay').onclick = cerrar;
-                setTimeout(cerrar, 10000);
+                    </div>` : ''}`,
+                });
 
                 (globalThis.logger || console).info('[PADRE][CARTEL_TRANSICION] Mostrado:', { tipo1, nombre1, tipo2, nombre2 });
             } catch (error) {
@@ -7724,41 +7738,14 @@ await _comprobarReanudacionAventura(logPrefix);
                 const acciones = await _accionesDelCartel({ lineaAzul: true });
                 const cuerpo = [titular, acciones.frase].filter(Boolean).join(' ');
 
-                _ocultarCualquierCartel();
-                const cartel = document.createElement('div');
-                cartel.id = 'cartel-inicio-tramo';
-                cartel.style.cssText = [
-                    'position:fixed',
-                    'top:calc(10.7vh + 10px + 0.5rem)',
-                    'left:50%',
-                    'transform:translateX(-50%)',
-                    'width:min(92vw, 30rem)',
-                    'max-width:92vw',
-                    'z-index:1000060',
-                    'background:#fff8e7',
-                    'border:clamp(2.5px,0.6vmin,4px) solid #FF8C00',
-                    'border-radius:0.75rem',
-                    'box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.35)',
-                    'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem',
-                    'box-sizing:border-box',
-                    'font-family:Verdana,sans-serif',
-                ].join(';');
-
-                cartel.innerHTML = `
-                    <button type="button" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
-                    <p style="margin:0 0 0.2rem 0;font-size:clamp(0.75rem,3vmin,0.85rem);font-weight:bold;color:#8b5e1a;text-transform:uppercase;letter-spacing:0.03em;">${escaparHTML(nombreAventura)}</p>
+                _montarCartel({
+                    id: 'cartel-inicio-tramo', cierreMs: 10000, ganaATodos: true,
+                    contenido: `<p style="margin:0 0 0.2rem 0;font-size:clamp(0.75rem,3vmin,0.85rem);font-weight:bold;color:#8b5e1a;text-transform:uppercase;letter-spacing:0.03em;">${escaparHTML(nombreAventura)}</p>
                     <div style="display:flex;align-items:center;gap:0.5rem;">
                         ${acciones.iconos}
                         <p style="margin:0;font-size:clamp(0.85rem,3.5vmin,1rem);color:#333;line-height:1.4;">${escaparHTML(cuerpo)}</p>
-                    </div>
-                `;
-                document.body.appendChild(cartel);
-                vibrar();
-
-                let cerrado = false;
-                const cerrar = () => { if (cerrado) return; cerrado = true; cartel.remove(); };
-                cartel.querySelector('.btn-cerrar-overlay').onclick = cerrar;
-                setTimeout(cerrar, 10000);
+                    </div>`,
+                });
 
                 (globalThis.logger || console).info('[PADRE][CARTEL_INICIO_TRAMO] Mostrado:', { tipoAnterior: tipoAnterior || null, nombreAnterior: nombreAnterior || null, nombreTramoNuevo: nombreTramoNuevo || null });
             } catch (error) {
@@ -7793,41 +7780,14 @@ await _comprobarReanudacionAventura(logPrefix);
                 const acciones = await _accionesDelCartel();
                 const cuerpo = [titular, escaparHTML(acciones.frase)].filter(Boolean).join(' ');
 
-                _ocultarCualquierCartel();
-                const cartel = document.createElement('div');
-                cartel.id = 'cartel-llegada-parada';
-                cartel.style.cssText = [
-                    'position:fixed',
-                    'top:calc(10.7vh + 10px + 0.5rem)',
-                    'left:50%',
-                    'transform:translateX(-50%)',
-                    'width:min(92vw, 30rem)',
-                    'max-width:92vw',
-                    'z-index:1000060',
-                    'background:#fff8e7',
-                    'border:clamp(2.5px,0.6vmin,4px) solid #FF8C00',
-                    'border-radius:0.75rem',
-                    'box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.35)',
-                    'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem',
-                    'box-sizing:border-box',
-                    'font-family:Verdana,sans-serif',
-                ].join(';');
-
-                cartel.innerHTML = `
-                    <button type="button" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
-                    <p style="margin:0 0 0.2rem 0;font-size:clamp(0.75rem,3vmin,0.85rem);font-weight:bold;color:#8b5e1a;text-transform:uppercase;letter-spacing:0.03em;">${escaparHTML(nombreAventura)}</p>
+                _montarCartel({
+                    id: 'cartel-llegada-parada', cierreMs: 10000, ganaATodos: true,
+                    contenido: `<p style="margin:0 0 0.2rem 0;font-size:clamp(0.75rem,3vmin,0.85rem);font-weight:bold;color:#8b5e1a;text-transform:uppercase;letter-spacing:0.03em;">${escaparHTML(nombreAventura)}</p>
                     <div style="display:flex;align-items:center;gap:0.5rem;">
                         ${acciones.iconos}
                         <p style="margin:0;font-size:clamp(0.85rem,3.5vmin,1rem);color:#333;line-height:1.4;">${cuerpo}</p>
-                    </div>
-                `;
-                document.body.appendChild(cartel);
-                vibrar();
-
-                let cerrado = false;
-                const cerrar = () => { if (cerrado) return; cerrado = true; cartel.remove(); };
-                cartel.querySelector('.btn-cerrar-overlay').onclick = cerrar;
-                setTimeout(cerrar, 10000);
+                    </div>`,
+                });
 
                 (globalThis.logger || console).info('[PADRE][CARTEL_LLEGADA_PARADA] Mostrado:', { nombreParada });
             } catch (error) {
@@ -7856,41 +7816,14 @@ await _comprobarReanudacionAventura(logPrefix);
                 const acciones = await _accionesDelCartel({ lineaAzul: true });
                 const cuerpo = [t.mensaje, acciones.frase].filter(Boolean).join(' ');
 
-                _ocultarCualquierCartel();
-                const cartel = document.createElement('div');
-                cartel.id = 'cartel-bienvenida-tramo';
-                cartel.style.cssText = [
-                    'position:fixed',
-                    'top:calc(10.7vh + 10px + 0.5rem)',
-                    'left:50%',
-                    'transform:translateX(-50%)',
-                    'width:min(92vw, 30rem)',
-                    'max-width:92vw',
-                    'z-index:1000060',
-                    'background:#fff8e7',
-                    'border:clamp(2.5px,0.6vmin,4px) solid #FF8C00',
-                    'border-radius:0.75rem',
-                    'box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.35)',
-                    'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem',
-                    'box-sizing:border-box',
-                    'font-family:Verdana,sans-serif',
-                ].join(';');
-
-                cartel.innerHTML = `
-                    <button type="button" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
-                    <p style="margin:0 0 0.2rem 0;font-size:clamp(0.75rem,3vmin,0.85rem);font-weight:bold;color:#8b5e1a;text-transform:uppercase;letter-spacing:0.03em;">${escaparHTML(nombreAventura)}</p>
+                _montarCartel({
+                    id: 'cartel-bienvenida-tramo', cierreMs: 10000, ganaATodos: true,
+                    contenido: `<p style="margin:0 0 0.2rem 0;font-size:clamp(0.75rem,3vmin,0.85rem);font-weight:bold;color:#8b5e1a;text-transform:uppercase;letter-spacing:0.03em;">${escaparHTML(nombreAventura)}</p>
                     <div style="display:flex;align-items:center;gap:0.5rem;">
                         ${acciones.iconos}
                         <p style="margin:0;font-size:clamp(0.85rem,3.5vmin,1rem);color:#333;line-height:1.4;">${escaparHTML(cuerpo)}</p>
-                    </div>
-                `;
-                document.body.appendChild(cartel);
-                vibrar();
-
-                let cerrado = false;
-                const cerrar = () => { if (cerrado) return; cerrado = true; cartel.remove(); };
-                cartel.querySelector('.btn-cerrar-overlay').onclick = cerrar;
-                setTimeout(cerrar, 10000);
+                    </div>`,
+                });
 
                 (globalThis.logger || console).info('[PADRE][CARTEL_BIENVENIDA_TRAMO] Mostrado');
             } catch (error) {
@@ -7917,41 +7850,14 @@ await _comprobarReanudacionAventura(logPrefix);
                 const acciones = await _accionesDelCartel();
                 const cuerpo = [t.mensaje, acciones.frase].filter(Boolean).join(' ');
 
-                _ocultarCualquierCartel();
-                const cartel = document.createElement('div');
-                cartel.id = 'cartel-bienvenida-parada';
-                cartel.style.cssText = [
-                    'position:fixed',
-                    'top:calc(10.7vh + 10px + 0.5rem)',
-                    'left:50%',
-                    'transform:translateX(-50%)',
-                    'width:min(92vw, 30rem)',
-                    'max-width:92vw',
-                    'z-index:1000060',
-                    'background:#fff8e7',
-                    'border:clamp(2.5px,0.6vmin,4px) solid #FF8C00',
-                    'border-radius:0.75rem',
-                    'box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.35)',
-                    'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem',
-                    'box-sizing:border-box',
-                    'font-family:Verdana,sans-serif',
-                ].join(';');
-
-                cartel.innerHTML = `
-                    <button type="button" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
-                    <p style="margin:0 0 0.2rem 0;font-size:clamp(0.75rem,3vmin,0.85rem);font-weight:bold;color:#8b5e1a;text-transform:uppercase;letter-spacing:0.03em;">${escaparHTML(nombreAventura)}</p>
+                _montarCartel({
+                    id: 'cartel-bienvenida-parada', cierreMs: 10000, ganaATodos: true,
+                    contenido: `<p style="margin:0 0 0.2rem 0;font-size:clamp(0.75rem,3vmin,0.85rem);font-weight:bold;color:#8b5e1a;text-transform:uppercase;letter-spacing:0.03em;">${escaparHTML(nombreAventura)}</p>
                     <div style="display:flex;align-items:center;gap:0.5rem;">
                         ${acciones.iconos}
                         <p style="margin:0;font-size:clamp(0.85rem,3.5vmin,1rem);color:#333;line-height:1.4;">${escaparHTML(cuerpo)}</p>
-                    </div>
-                `;
-                document.body.appendChild(cartel);
-                vibrar();
-
-                let cerrado = false;
-                const cerrar = () => { if (cerrado) return; cerrado = true; cartel.remove(); };
-                cartel.querySelector('.btn-cerrar-overlay').onclick = cerrar;
-                setTimeout(cerrar, 10000);
+                    </div>`,
+                });
 
                 (globalThis.logger || console).info('[PADRE][CARTEL_BIENVENIDA_PARADA] Mostrado');
             } catch (error) {
@@ -7988,38 +7894,13 @@ await _comprobarReanudacionAventura(logPrefix);
                     return;
                 }
 
-                _ocultarCualquierCartel();
-                const cartel = document.createElement('div');
-                cartel.id = 'cartel-recordatorio-rescate';
-                cartel.style.cssText = [
-                    'position:fixed',
-                    'top:calc(10.7vh + 10px + 0.5rem)',
-                    'left:50%',
-                    'transform:translateX(-50%)',
-                    'width:min(92vw, 30rem)',
-                    'max-width:92vw',
-                    'max-height:calc(100vh - 10.7vh - 10px - 0.5rem - var(--gap-inferior))',
-                    'overflow-y:auto',
-                    'z-index:1000060',
-                    'background:#fff8e7',
-                    'border:clamp(2.5px,0.6vmin,4px) solid #FF8C00',
-                    'border-radius:0.75rem',
-                    'box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.35)',
-                    'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem',
-                    'box-sizing:border-box',
-                    'font-family:Verdana,sans-serif',
-                ].join(';');
-                cartel.innerHTML = `
-                    <button type="button" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
-                    <p style="margin:0 0 0.35rem 0;font-size:clamp(0.85rem,3.5vmin,1rem);color:#333;line-height:1.4;font-weight:bold;">${escaparHTML(t.titulo)}</p>
+                const { cartel, cerrar } = _montarCartel({
+                    id: 'cartel-recordatorio-rescate', cierreMs: 10000, ganaATodos: true,
+                    estilosPropios: ['max-height:calc(100vh - 10.7vh - 10px - 0.5rem - var(--gap-inferior))', 'overflow-y:auto'],
+                    contenido: `<p style="margin:0 0 0.35rem 0;font-size:clamp(0.85rem,3.5vmin,1rem);color:#333;line-height:1.4;font-weight:bold;">${escaparHTML(t.titulo)}</p>
                     <p style="margin:0 0 0.7rem 0;font-size:clamp(0.8rem,3.2vmin,0.95rem);color:#333;line-height:1.4;">${escaparHTML(t.cuerpo)}</p>
-                    <button type="button" id="btn-recordatorio-rescate" style="display:block;width:100%;padding:0.7rem;background:#2e7d32;color:#fff;border:none;border-radius:0.6rem;cursor:pointer;font-family:inherit;font-size:clamp(0.85rem,3.5vmin,1rem);font-weight:bold;touch-action:manipulation;">${escaparHTML(t.boton)}</button>
-                `;
-                document.body.appendChild(cartel);
-                vibrar();
-
-                const cerrar = () => cartel.remove();
-                cartel.querySelector('.btn-cerrar-overlay').onclick = cerrar;
+                    <button type="button" id="btn-recordatorio-rescate" style="display:block;width:100%;padding:0.7rem;background:#2e7d32;color:#fff;border:none;border-radius:0.6rem;cursor:pointer;font-family:inherit;font-size:clamp(0.85rem,3.5vmin,1rem);font-weight:bold;touch-action:manipulation;">${escaparHTML(t.boton)}</button>`,
+                });
                 // Abre el asistente pulsando su propio botón, que es el único camino que
                 // existe para abrirlo. Inventar aquí una segunda forma de abrirlo sería una
                 // ruta paralela que podría quedarse atrás el día que la primera cambie.
@@ -8027,7 +7908,6 @@ await _comprobarReanudacionAventura(logPrefix);
                     cerrar();
                     document.getElementById('btn-chat-soporte')?.click();
                 };
-                setTimeout(cerrar, 10000);
 
                 (globalThis.logger || console).info('[PADRE][CARTEL_RECORDATORIO_RESCATE] Mostrado');
             } catch (error) {
@@ -8076,39 +7956,13 @@ await _comprobarReanudacionAventura(logPrefix);
                     return;
                 }
 
-                document.getElementById('cartel-recordatorio-audio')?.remove();
-                const cartel = document.createElement('div');
-                cartel.id = 'cartel-recordatorio-audio';
-                cartel.style.cssText = [
-                    'position:fixed',
-                    'top:calc(10.7vh + 10px + 0.5rem)',
-                    'left:50%',
-                    'transform:translateX(-50%)',
-                    'width:min(92vw, 30rem)',
-                    'max-width:92vw',
-                    'z-index:1000060',
-                    'background:#fff8e7',
-                    'border:clamp(2.5px,0.6vmin,4px) solid #FF8C00',
-                    'border-radius:0.75rem',
-                    'box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.35)',
-                    'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem',
-                    'box-sizing:border-box',
-                    'font-family:Verdana,sans-serif',
-                ].join(';');
-
-                cartel.innerHTML = `
-                    <button type="button" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
-                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                _montarCartel({
+                    id: 'cartel-recordatorio-audio', cierreMs: 7000, ganaATodos: false,
+                    contenido: `<div style="display:flex;align-items:center;gap:0.5rem;">
                         <img src="imagenes/imagenes-aplicación/boton-audio-central.png" alt="" style="width:1.75rem;height:1.75rem;flex-shrink:0;object-fit:contain;">
                         <p style="margin:0;font-size:clamp(0.85rem,3.5vmin,1rem);color:#333;line-height:1.4;font-weight:bold;">${t.mensaje}</p>
-                    </div>
-                `;
-                document.body.appendChild(cartel);
-                vibrar();
-
-                const cerrar = () => cartel.remove();
-                cartel.querySelector('.btn-cerrar-overlay').onclick = cerrar;
-                setTimeout(cerrar, 7000);
+                    </div>`,
+                });
 
                 (globalThis.logger || console).info('[PADRE][CARTEL_RECORDATORIO_AUDIO] Mostrado');
             } catch (error) {
@@ -8202,39 +8056,13 @@ await _comprobarReanudacionAventura(logPrefix);
                     return;
                 }
 
-                document.getElementById('cartel-recordatorio-saltar-audio')?.remove();
-                const cartel = document.createElement('div');
-                cartel.id = 'cartel-recordatorio-saltar-audio';
-                cartel.style.cssText = [
-                    'position:fixed',
-                    'top:calc(10.7vh + 10px + 0.5rem)',
-                    'left:50%',
-                    'transform:translateX(-50%)',
-                    'width:min(92vw, 30rem)',
-                    'max-width:92vw',
-                    'z-index:1000060',
-                    'background:#fff8e7',
-                    'border:clamp(2.5px,0.6vmin,4px) solid #FF8C00',
-                    'border-radius:0.75rem',
-                    'box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.35)',
-                    'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem',
-                    'box-sizing:border-box',
-                    'font-family:Verdana,sans-serif',
-                ].join(';');
-
-                cartel.innerHTML = `
-                    <button type="button" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
-                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                _montarCartel({
+                    id: 'cartel-recordatorio-saltar-audio', cierreMs: 7000, ganaATodos: false,
+                    contenido: `<div style="display:flex;align-items:center;gap:0.5rem;">
                         <img src="imagenes/imagenes-aplicación/boton-audio-avanzar.png" alt="" style="width:1.75rem;height:1.75rem;flex-shrink:0;object-fit:contain;">
                         <p style="margin:0;font-size:clamp(0.85rem,3.5vmin,1rem);color:#333;line-height:1.4;font-weight:bold;">${t.mensaje}</p>
-                    </div>
-                `;
-                document.body.appendChild(cartel);
-                vibrar();
-
-                const cerrar = () => cartel.remove();
-                cartel.querySelector('.btn-cerrar-overlay').onclick = cerrar;
-                setTimeout(cerrar, 7000);
+                    </div>`,
+                });
 
                 (globalThis.logger || console).info('[PADRE][CARTEL_RECORDATORIO_SALTAR_AUDIO] Mostrado');
             } catch (error) {
@@ -8302,39 +8130,13 @@ await _comprobarReanudacionAventura(logPrefix);
                     return;
                 }
 
-                document.getElementById('cartel-recordatorio-reto')?.remove();
-                const cartel = document.createElement('div');
-                cartel.id = 'cartel-recordatorio-reto';
-                cartel.style.cssText = [
-                    'position:fixed',
-                    'top:calc(10.7vh + 10px + 0.5rem)',
-                    'left:50%',
-                    'transform:translateX(-50%)',
-                    'width:min(92vw, 30rem)',
-                    'max-width:92vw',
-                    'z-index:1000060',
-                    'background:#fff8e7',
-                    'border:clamp(2.5px,0.6vmin,4px) solid #FF8C00',
-                    'border-radius:0.75rem',
-                    'box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.35)',
-                    'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem',
-                    'box-sizing:border-box',
-                    'font-family:Verdana,sans-serif',
-                ].join(';');
-
-                cartel.innerHTML = `
-                    <button type="button" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
-                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                _montarCartel({
+                    id: 'cartel-recordatorio-reto', cierreMs: 7000, ganaATodos: false,
+                    contenido: `<div style="display:flex;align-items:center;gap:0.5rem;">
                         <img src="imagenes/imagenes-aplicación/H4-fotoretos.png" alt="" style="width:1.75rem;height:1.75rem;flex-shrink:0;object-fit:contain;">
                         <p style="margin:0;font-size:clamp(0.85rem,3.5vmin,1rem);color:#333;line-height:1.4;font-weight:bold;">${t.mensaje}</p>
-                    </div>
-                `;
-                document.body.appendChild(cartel);
-                vibrar();
-
-                const cerrar = () => cartel.remove();
-                cartel.querySelector('.btn-cerrar-overlay').onclick = cerrar;
-                setTimeout(cerrar, 7000);
+                    </div>`,
+                });
 
                 (globalThis.logger || console).info('[PADRE][CARTEL_RECORDATORIO_RETO] Mostrado');
             } catch (error) {
@@ -8404,39 +8206,13 @@ await _comprobarReanudacionAventura(logPrefix);
                     return;
                 }
 
-                document.getElementById('cartel-aviso-progreso')?.remove();
-                const cartel = document.createElement('div');
-                cartel.id = 'cartel-aviso-progreso';
-                cartel.style.cssText = [
-                    'position:fixed',
-                    'top:calc(10.7vh + 10px + 0.5rem)',
-                    'left:50%',
-                    'transform:translateX(-50%)',
-                    'width:min(92vw, 30rem)',
-                    'max-width:92vw',
-                    'z-index:1000060',
-                    'background:#fff8e7',
-                    'border:clamp(2.5px,0.6vmin,4px) solid #FF8C00',
-                    'border-radius:0.75rem',
-                    'box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.35)',
-                    'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem',
-                    'box-sizing:border-box',
-                    'font-family:Verdana,sans-serif',
-                ].join(';');
-
-                cartel.innerHTML = `
-                    <button type="button" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
-                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                _montarCartel({
+                    id: 'cartel-aviso-progreso', cierreMs: 7000, ganaATodos: false,
+                    contenido: `<div style="display:flex;align-items:center;gap:0.5rem;">
                         <span style="font-size:1.5rem;line-height:1;flex-shrink:0;" aria-hidden="true">⚠️</span>
                         <p style="margin:0;font-size:clamp(0.85rem,3.5vmin,1rem);color:#333;line-height:1.4;font-weight:bold;">${mensaje}</p>
-                    </div>
-                `;
-                document.body.appendChild(cartel);
-                vibrar();
-
-                const cerrar = () => cartel.remove();
-                cartel.querySelector('.btn-cerrar-overlay').onclick = cerrar;
-                setTimeout(cerrar, 7000);
+                    </div>`,
+                });
 
                 (globalThis.logger || console).info('[PADRE][CARTEL_AVISO_PROGRESO] Mostrado');
             } catch (error) {

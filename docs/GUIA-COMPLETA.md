@@ -1363,9 +1363,9 @@ Cubierto por `tests/e2e/22-carteles-informativos.spec.js`, prueba CI-6: dispara 
 - Línea 1 (eyebrow, mayúsculas, `#8b5e1a`): el nombre de la aventura, de `_nombreDeAventura(aventuraSeleccionada)` (Script 1). Es la única función que lo lee de `INDICE_AVENTURAS[…].nombre`, para los cinco carteles, el modal de fin y el diálogo de reanudación (que saca el del idioma de `MAPEO_IDIOMAS` con `_nombreDeIdioma()`); si el índice no lo trae, enseña el id y lo dice con un error en el log.
 - Línea 2 (`#333`): el mensaje combinado, construido a partir de `TRADUCCIONES_CARTEL_TRANSICION` (`js/traducciones-ui.js`, 12 idiomas) — plantilla `terminaParada`/`terminaTramo` según `tipo1`, con `{nombre}` sustituido por `nombre1` —el nombre del elemento terminado en el idioma elegido, que `marcarParadaCompletada()` le pide al compositor de los nombres en pantalla (§10.1, «Nombres en pantalla»; sin él, el de su fila de `DATOS_PADRE`, en español)— (escapado con `escaparHTML()` de `js/utils.js`, previene inyección HTML si un nombre de parada llegara a contener caracteres especiales); si hay elemento siguiente, se concatena ` — ` + plantilla `empiezaParada`/`empiezaTramo` según `tipo2` con `nombre2`. En español: *"Ha terminado la parada Torres de Serranos — va a empezar la parada Portal de la Mar"*. Si las dos son paradas con el mismo nombre en pantalla (dos paradas seguidas en el mismo sitio, como las de la Lonja de la Aventura1, que en sus filas de `DATOS_PADRE` llevan cada una el suyo), la segunda mitad es la plantilla `empiezaParadaMismoLugar`, que no repite el nombre: *"Ha terminado la parada Plaza de la Virgen — va a empezar la siguiente, en el mismo lugar"*. Todas las plantillas usan registro formal ("usted"/equivalente por idioma — mismo criterio que `TRADUCCIONES_FINALIZACION`, ver más abajo) y frases naturales por idioma, no traducciones literales palabra por palabra (p. ej. polaco usa una construcción impersonal — "następny przystanek: {nombre}" — en vez de un pronombre de género que no se puede inferir).
 
-**Cierre:** la ✗ común (§4.3, esquina superior derecha; el cartel reserva a su derecha el ancho de la ✗ más 0,5rem, `padding-right: calc(var(--vv-equis) + 0.5rem)`, para que no pise el texto) y cierre automático a los 10 segundos (`setTimeout`) si el usuario no interactúa. Un flag `cerrado` local evita que ambos disparadores intenten eliminar el nodo dos veces. `document.getElementById('cartel-transicion')?.remove()` al principio de la función asegura que un segundo cartel (dos completados seguidos muy rápido) reemplaza al anterior en vez de apilarse.
+**Cierre:** la ✗ común (§4.3, esquina superior derecha; el cartel reserva a su derecha el ancho de la ✗ más 0,5rem, `padding-right: calc(var(--vv-equis) + 0.5rem)`, para que no pise el texto) y cierre automático a los 10 segundos (`setTimeout`) si el usuario no interactúa. Un flag `cerrado` local evita que ambos disparadores intenten eliminar el nodo dos veces. Al salir, el cartel quita cualquier otro de su familia, también uno igual que él (`_ocultarCualquierCartel()`, §25.5e): un segundo cartel (dos completados seguidos muy rápido) reemplaza al anterior en vez de apilarse.
 
-**Posición y capa:** `position:fixed`, centrado horizontalmente, `top: calc(10.7vh + 10px + 0.5rem)` — justo por debajo del borde inferior de `#fondo-blanco` (`top:0`, `height:calc(10.7vh + 10px)`, el cuadro blanco tras el logo), más un margen de 0.5rem. `z-index:1000060` — por encima de la UI normal de la app pero sin bloquear ninguna interacción (no tiene backdrop ni captura clics fuera de sí mismo; el mapa y los botones de hijo2 siguen operativos mientras el cartel está en pantalla). Los cinco carteles comparten exactamente esta misma tarjeta, posición y capa — solo cambia el contenido de cada uno.
+**Posición y capa:** `position:fixed`, centrado horizontalmente, `top: calc(10.7vh + 10px + 0.5rem)` — justo por debajo del borde inferior de `#fondo-blanco` (`top:0`, `height:calc(10.7vh + 10px)`, el cuadro blanco tras el logo), más un margen de 0.5rem. `z-index:1000060` — por encima de la UI normal de la app pero sin bloquear ninguna interacción (no tiene backdrop ni captura clics fuera de sí mismo; el mapa y los botones de hijo2 siguen operativos mientras el cartel está en pantalla). Los diez carteles de la familia —estos cinco, los tres recordatorios, el aviso de progreso y el recordatorio de rescate (§25.5e)— comparten esta misma tarjeta, posición y capa, y la monta una sola función, `_montarCartel()` (Script 1): los estilos de `_ESTILO_DE_CARTEL`, la ✗ delante, una vibración al salir (`vibrar()`) y el cierre a su plazo. Cada cartel le da su id, su contenido, su plazo (10 s los que siempre ganan, 7 s los recordatorios y el aviso de progreso), si al salir quita a cualquier otro cartel o solo a otro igual que él (`ganaATodos`) y sus estilos propios (el de rescate: alto máximo y scroll). Lo vigila el spec 245.
 
 **Lo que pide hacer:** bajo la línea 2, una fila con `display:flex` junta los iconos y la frase de lo que el usuario puede pulsar en ese momento, y nada más; la decide `_accionesDelCartel()`, la misma para los cinco carteles de esta familia (ver «Lo que pide un cartel», justo debajo). Sin elemento siguiente —el último de la aventura— no viene ningún audio más, y el cartel no pide play ni ⏩. Si no hay nada que se pueda pulsar, no hay fila.
 
@@ -4892,7 +4892,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-80811c04116d'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-42cbed8d2a7e'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8163,6 +8163,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `242-las-herramientas-leen-los-datos-de-una-sola-forma.spec.js` | 3 | Cada herramienta de `tools/` lee los datos de `js/` de una sola forma (§18.2): `tools/verificar-lecturas.js` no encuentra ningún `import()`, ningún `import` de `js/`, ningún `require()` de un fichero de `js/` que no sea un JSON, ni `new Function` ni `vm` fuera de `tools/lib/importar-texto.js`, y lee todos los ficheros (HE-1; control: más de ochenta); `importarModulo` carga un módulo con imports relativos, `js/config.js` con su `js/constants.js` (HE-2; control: su nivel de log es el `LOG_LEVELS.DEBUG` de las constantes); y el instrumento ve lo que dice ver: contra el commit `7f13f8d` encuentra sus dieciséis lecturas de otra forma, en once ficheros (HE-3) |
 | `243-el-tamano-del-texto-del-mapa-sale-de-un-solo-constructor.spec.js` | 3 | El tamaño del texto del mapa —las tres capas de nombres de calle y la de los monumentos— sale de un solo constructor, `_tamanoDeTextoDelMapa`, con las paradas de cada capa, sobre la escala de pantalla de los iconos («Nombres de calle — solo Satélite y Nocturno», §11; escalado, §4): la escala de pantalla se calcula en un solo sitio de la app, `escalaDePantalla()` de `js/funciones-mapa.js`, en `codigo-padre.html` su cota está una vez y toda línea que da un `'text-size'` lo toma del constructor (TM-1; control: más de veinte ficheros de la app, y seis líneas con `'text-size'`, las cuatro capas y las dos del cambio de tamaño); el mapa nace con las paradas de cada capa y la escala de la pantalla (TM-2); y al cambiar el tamaño de la ventana cada capa recibe su tamaño con la escala nueva (TM-3; control: con la ventana nueva, la escala es otra) |
 | `244-el-leido-hasta-abajo-sale-de-una-sola-comprobacion.spec.js` | 4 | El «leído hasta abajo» de la selección sale de una sola comprobación, `comprobarLeidoHastaAbajo` («Botones con scroll-gate», §7.1): la condición está en un solo sitio de `En-busca-del-tesoro.html` y los tres cuadros la llaman al moverse (LA-1; control: tres cuadros con `onscroll`); en P10, P15 y P18, con un texto largo, el botón está apagado mientras el texto no llega y hasta leerlo, se enciende abajo y se apaga al subir (LA-2; control: el texto desborda su cuadro); al volver a cada pantalla con su texto ya leído, el texto empieza desde arriba con el botón apagado (LA-3); y con un texto que cabe entero, el botón se enciende en cuanto llega (LA-4) |
+| `245-los-diez-carteles-salen-de-un-solo-constructor.spec.js` | 3 | Los diez carteles del padre salen de un solo constructor, `_montarCartel` (§4.7h, §25.5e): su capa está escrita una vez en `codigo-padre.html`, ningún cartel pone su id a mano y el constructor monta los diez de `_TODOS_LOS_CARTELES_IDS`, cada uno una vez (CA-1; control: la familia son diez); los seis que siempre ganan, abiertos con su abridor, quitan el cartel que hubiera, salen con la caja de siempre —el de rescate, con su alto máximo y su scroll—, con la ✗ delante, vibran una vez y se cierran solos a los 10 s (CA-2); y los tres recordatorios y el aviso de progreso, por su camino, salen con la misma caja y la ✗, vibran una vez y se cierran solos a los 7 s (CA-3). Los plazos, con el reloj simulado; la caja, declaración por declaración contra un elemento de referencia |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8702,7 +8703,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 234 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 235 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9221,7 +9222,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-80811c04116d';
+const CACHE_VERSION = 'v-42cbed8d2a7e';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -10136,9 +10137,9 @@ Cubierto por `tests/e2e/34-recordatorio-reto.spec.js` (RR-1..RR-4, mismo patrón
 
 **Por qué existe:** con los tres recordatorios periódicos (§25.5c/d/g) y el aviso acotado de progreso (§25.5h) sumados a los cinco carteles de "algo acaba de pasar" (§4.7g), dos carteles podrían coincidir en pantalla — un recordatorio apareciendo justo cuando se completa una parada, por ejemplo.
 
-**Regla — cuatro categorías:** los 5 carteles de uso único siempre ganan — cada uno de sus `mostrarCartelXXX()` empieza llamando a `_ocultarCualquierCartel()`, que quita cualquiera de los otros 9 que hubiera en pantalla antes de mostrarse. El recordatorio de rescate (§25.19) también se impone: empieza igual, con `_ocultarCualquierCartel()`. Los 3 recordatorios periódicos respetan a cualquier otro: su condición de mostrado incluye `&& !_hayCartelEnPantalla()`, así que si hay uno visible, esperan al siguiente tick (máximo 2s de retraso) en vez de solaparse — como no dejan de reevaluar nunca mientras el elemento activo siga sin resolverse, no hace falta que cuenten intentos. El aviso de progreso (§25.5h) respeta igual a cualquier otro cartel, pero al ser un evento de una sola vez por sesión (no un chequeo periódico que vuelve a evaluar solo) sí necesita su propio reintento acotado (`_mostrarCartelAvisoProgresoConReintento`, 5 intentos × 3s) para no perderse en silencio si el único momento en que ocurre el fallo coincide con otro cartel ya visible. Pulsar el botón de retos (el de hijo3 o el de hijo4, que llegan al padre como `RETO.SOLICITAR_RETO`) o el del audio (`#audio-main-toggle-btn`) también quita el cartel que haya a la vista: quien pulsa ya sabe que ha llegado, y el cartel taparía la parte alta de la ventana del reto y se quedaría el primer toque. Lo hace la misma `_ocultarCualquierCartel()`, publicada en `globalThis` para Script 2, donde viven esos dos botones.
+**Regla — cuatro categorías:** los 5 carteles de uso único siempre ganan: `_montarCartel()` los monta con `ganaATodos: true`, que llama a `_ocultarCualquierCartel()` y quita cualquiera de los otros 9 que hubiera en pantalla antes de mostrarse. El recordatorio de rescate (§25.19) también se impone: se monta igual, con `ganaATodos: true`. Los 3 recordatorios periódicos respetan a cualquier otro: su condición de mostrado incluye `&& !_hayCartelEnPantalla()`, así que si hay uno visible, esperan al siguiente tick (máximo 2s de retraso) en vez de solaparse — como no dejan de reevaluar nunca mientras el elemento activo siga sin resolverse, no hace falta que cuenten intentos. El aviso de progreso (§25.5h) respeta igual a cualquier otro cartel, pero al ser un evento de una sola vez por sesión (no un chequeo periódico que vuelve a evaluar solo) sí necesita su propio reintento acotado (`_mostrarCartelAvisoProgresoConReintento`, 5 intentos × 3s) para no perderse en silencio si el único momento en que ocurre el fallo coincide con otro cartel ya visible. Pulsar el botón de retos (el de hijo3 o el de hijo4, que llegan al padre como `RETO.SOLICITAR_RETO`) o el del audio (`#audio-main-toggle-btn`) también quita el cartel que haya a la vista: quien pulsa ya sabe que ha llegado, y el cartel taparía la parte alta de la ventana del reto y se quedaría el primer toque. Lo hace la misma `_ocultarCualquierCartel()`, publicada en `globalThis` para Script 2, donde viven esos dos botones.
 
-**Dónde vive:** `codigo-padre.html` — `_TODOS_LOS_CARTELES_IDS` (lista los 10 ids), `_ocultarCualquierCartel()`, `_hayCartelEnPantalla()`.
+**Dónde vive:** `codigo-padre.html` — `_TODOS_LOS_CARTELES_IDS` (lista los 10 ids), `_ocultarCualquierCartel()`, `_hayCartelEnPantalla()` y `_montarCartel()`, la caja de los diez: los recordatorios y el aviso de progreso se montan con `ganaATodos: false`, que al salir solo quita otro igual que ellos.
 
 Cubierto por `tests/e2e/35-guardian-anti-solape-carteles.spec.js` (GS-1..GS-3 para la interacción entre "algo acaba de pasar" y recordatorio; AP-1/AP-2 para el aviso de progreso: aparece con el mensaje correcto y solo una vez por sesión (AP-1), y si otro cartel ya está en pantalla no lo fuerza — espera y aparece en su primer reintento en cuanto queda libre (AP-2)).
 
@@ -10205,7 +10206,7 @@ Cubierto por `tests/e2e/44-boton-saltar-audio.spec.js` (grupo BSA-G: aparece a l
 
 **`_mostrarCartelAvisoProgresoConReintento(intento = 0)`:** si `_hayCartelEnPantalla()` es `true`, reprograma con `setTimeout` cada 3.000ms hasta `MAX_INTENTOS_AVISO_PROGRESO` (5, es decir hasta 15s de espera total); agotados los 5 intentos sin hueco libre, registra un `logger.warn` y desiste — el aviso no se muestra esta sesión. En cuanto encuentra hueco libre, llama a `_mostrarCartelAvisoProgreso()`.
 
-**`_mostrarCartelAvisoProgreso()`:** mismo estilo visual que el resto de la familia (fondo `#fff8e7`, borde naranja `#FF8C00`, `z-index:1000060`, misma posición `top:calc(10.7vh + 10px + 0.5rem)`) — icono `⚠️` (emoji, no imagen — es el único cartel de la familia sin un icono de archivo propio, al no estar ligado a un botón/acción concreta de la app) y el texto de `MSG_PROGRESO_NO_GUARDADO[idioma]` (`js/traducciones-ui.js`, 12 idiomas; en español: *"No se ha podido guardar el progreso en este dispositivo. Si cierra la aplicación, podría perderse."*). Botón ✗ y autocierre a los 7s, igual que el resto. Vibra con `vibrar()` (`js/utils.js`, §4.7m), como el resto de la familia.
+**`_mostrarCartelAvisoProgreso()`:** la misma caja que el resto de la familia, la de `_montarCartel()` (fondo `#fff8e7`, borde naranja `#FF8C00`, `z-index:1000060`, misma posición `top:calc(10.7vh + 10px + 0.5rem)`) — icono `⚠️` (emoji, no imagen — es el único cartel de la familia sin un icono de archivo propio, al no estar ligado a un botón/acción concreta de la app) y el texto de `MSG_PROGRESO_NO_GUARDADO[idioma]` (`js/traducciones-ui.js`, 12 idiomas; en español: *"No se ha podido guardar el progreso en este dispositivo. Si cierra la aplicación, podría perderse."*). Botón ✗ y autocierre a los 7s, igual que el resto. Vibra con `vibrar()` (`js/utils.js`, §4.7m), como el resto de la familia.
 
 **Participa en el guardián anti-solape como un 9º id** (`_TODOS_LOS_CARTELES_IDS`, §25.5e) — un cartel de "algo acaba de pasar" que aparezca mientras este está visible lo cierra igual que a cualquier otro (nunca se le da trato especial de prioridad).
 
@@ -12629,7 +12630,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-80811c04116d';
+const CACHE_VERSION = 'v-42cbed8d2a7e';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14504,7 +14505,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `mostrarImagenOverlay` | clásico 10 (L1750) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2151) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1786) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L8465) | clásico 10 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L8241) | clásico 10 | función/objeto |
 | `avisoConImagen` | clásico 4 (L73) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L218) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L292) | módulo 1 | función/objeto |
@@ -14529,17 +14530,17 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `_cerrarDesplegablesDelPadre` | módulo 1 (L4864) | módulo 2 | función/objeto |
 | `_codigoValidadoP14` | módulo 1 (L6764) | módulo 2 | función/objeto |
 | `_coordenadasDelInicio` | módulo 1 (L3941) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L8067) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8293) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8193) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L7947) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L8121) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8047) | módulo 2 | función/objeto |
 | `_devModeActivo` | módulo 1 (L4099) | módulo 2, módulo 5 | estado |
 | `_entradaDeCoordenadas` | módulo 1 (L3928) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8162) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8377) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8269) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8168) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8385) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L8037) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L8016) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L8179) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8097) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8022) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8187) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7917) | módulo 2 | función/objeto |
 | `_ocultarCualquierCartel` | módulo 1 (L7565) | módulo 2 | función/objeto |
 | `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5873) | módulo 2 | función/objeto |
 | `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5893) | módulo 2 | función/objeto |
@@ -14561,9 +14562,9 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `limpiarDatosAventura` | módulo 1 (L3016) | módulo 2 | función/objeto |
 | `MODOS` | módulo 1 (L3980) | módulo 2 | función/objeto |
 | `mostrarAvisosDelDispositivo` | módulo 1 (L4730) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7768) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L7837) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7695) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7755) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L7797) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7709) | módulo 2 | función/objeto |
 | `mostrarModalFinalizacion` | módulo 1 (L7505) | módulo 2 | función/objeto |
 | `mostrarPulsoValoracionPadre` | módulo 1 (L7548) | módulo 2 | función/objeto |
 | `persistProgressState` | módulo 1 (L4287) | módulo 2 | función/objeto |
@@ -14580,28 +14581,28 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `toggleRotationMessage` | módulo 1 (L4078) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2947) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L3012) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12844) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9313) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11896) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10469) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12826) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11972) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L11003) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11637) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L10520) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L12064) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9252) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L10530) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10342) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L10519) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10488) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10413) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10375) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8547) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8694) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11848) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L9117) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12860) | módulo 2 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12620) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9089) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11672) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L10245) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12602) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11748) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10779) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11413) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L10296) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L11840) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L9028) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L10306) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L10118) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L10295) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10264) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L10189) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L10151) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8323) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8470) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11624) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L8893) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12636) | módulo 2 | función/objeto |
 
 </details>
 
