@@ -71,25 +71,25 @@ test.describe('CM — El modo llega a cada frame por un solo camino', () => {
         globalThis.__acks = [];
         globalThis.addEventListener('message', (e) => {
           if (e.data?.origen !== id) return;
-          globalThis.__acks.push({ tipo: e.data.tipo, modo: e.data.datos?.modo });
+          globalThis.__acks.push({ tipo: e.data.tipo, mensajeId: e.data.datos?.mensajeId });
         });
       }, ID);
 
       await page.evaluate((id) => globalThis.mensajeria.enviarMensaje({
         tipo: globalThis.TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO,
         destino: id,
-        datos: { modo: 'aventura' },
+        datos: { modo: 'aventura', mensajeId: 'cm-84' },
       }), ID);
 
       const efectuados = () => page.evaluate(() => globalThis.__acks.filter(
-        (m) => m.tipo === 'SISTEMA.CAMBIO_MODO_EFECTUADO' && m.modo === 'aventura',
+        (m) => m.tipo === 'SISTEMA.CAMBIO_MODO_EFECTUADO' && m.mensajeId === 'cm-84',
       ).length);
       await expect.poll(efectuados, { timeout: 15_000 }).toBeGreaterThanOrEqual(1);
       // VENTANA-OBSERVACION: un segundo acuse del mismo cambio no tiene condicion a la que esperar
       await page.waitForTimeout(1500);
 
       const acks = await page.evaluate(() => globalThis.__acks);
-      const cuenta = (tipo) => acks.filter((m) => m.tipo === tipo && (tipo === 'SISTEMA.NACK' || m.modo === 'aventura')).length;
+      const cuenta = (tipo) => acks.filter((m) => m.tipo === tipo && (tipo === 'SISTEMA.NACK' || m.mensajeId === 'cm-84')).length;
       expect(cuenta('SISTEMA.NACK'), `ningun NACK. Acuses: ${JSON.stringify(acks)}`).toBe(0);
       expect(cuenta('SISTEMA.CAMBIO_MODO_ENTENDIDO'), `un ENTENDIDO. Acuses: ${JSON.stringify(acks)}`).toBe(1);
       expect(cuenta('SISTEMA.CAMBIO_MODO_EFECTUADO'), `un EFECTUADO. Acuses: ${JSON.stringify(acks)}`).toBe(1);

@@ -574,7 +574,7 @@
 
                 const { modo } = mensaje.datos;
                 // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajeria (GUIA-COMPLETA.md §26.8).
-                await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO, datos: { modo, timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id } });
+                await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO, datos: { timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id } });
 
                 logger.info(`${logPrefix} Cambiando modo a: ${modo}`);
                 const modoAnterior = estado.modo;
@@ -586,7 +586,7 @@
                 _actualizarUIParaModo(modo, logPrefix);
                 logger.info(`${logPrefix} Modo cambiado exitosamente: ${modoAnterior} → ${modo}`);
 
-                await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO, datos: { modo, exito: true, timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id } });
+                await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO, datos: { timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id } });
 
             } catch (error) {
                 logger.error(`${logPrefix} Error:`, error);

@@ -355,7 +355,7 @@ test.describe('RT-S — retos-hijo4.html: cada efecto en su momento', () => {
     await hijo.click('#btnSaltarReto');
     await expect.poll(() => reproducidos(page)).toEqual(['reto_completado']);
     const antes = await pausas(page, 'reto_completado');
-    await enviarAlHijo(page, { tipo: 'RETO.LIMPIAR_ESTADO', origen: 'padre', destino: 'hijo4', datos: { retoId: RETO_OPCION.id, retoSigueActivo: true } });
+    await enviarAlHijo(page, { tipo: 'RETO.LIMPIAR_ESTADO', origen: 'padre', destino: 'hijo4', datos: { retoSigueActivo: true } });
     await expect.poll(() => pausas(page, 'reto_completado')).toBeGreaterThan(antes);
   });
 

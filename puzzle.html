@@ -201,8 +201,7 @@ if (!puzzleConfigValido) {
 
 // Botón de saltar (⏩): la única vía de rescate real cuando el puzzle está roto/no
 // encontrado, así que su listener y el aviso al padre no pueden depender de que
-// puzzleConfigValido sea true — de ahí que notificarPuzzleAlPadre() solo necesite
-// puzzleId (ya resuelto arriba, válido o no) y viva fuera del bloque de abajo.
+// puzzleConfigValido sea true — de ahí que notificarPuzzleAlPadre() viva fuera del bloque de abajo.
 let saltarPuzzleResuelto = null; // se rellena más abajo solo si el puzzle carga con éxito
 function notificarPuzzleAlPadre(success) {
     // `enviarMensaje` no lanza: devuelve false y lo dice en el log si no hay a quien
@@ -210,7 +209,7 @@ function notificarPuzzleAlPadre(success) {
     void bus.enviarMensaje({
         tipo: success ? TIPOS_MENSAJE.PUZZLE.COMPLETADO : TIPOS_MENSAJE.PUZZLE.TIMEOUT,
         destino: 'padre',
-        datos: { puzzleId, exito: success, timestamp: Date.now() },
+        datos: { timestamp: Date.now() },
     });
 }
 const skipBtn = document.getElementById("skipBtn");

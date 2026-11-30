@@ -71,8 +71,6 @@ test.describe('PZ — puzzle.html: botón de saltar (⏩)', () => {
 
     const [aviso] = await avisosDelPuzzle(page);
     expect(aviso.tipo).toBe('PUZZLE.COMPLETADO');
-    expect(aviso.datos.exito).toBe(true);
-    expect(aviso.datos.puzzleId).toBe('PZ-intro');
 
     const borderColor = await puzzle.locator('#puzzleWrapper').evaluate((el) => getComputedStyle(el).borderColor);
     expect(borderColor).toBe('rgb(0, 128, 0)');
@@ -101,7 +99,6 @@ test.describe('PZ — puzzle.html: botón de saltar (⏩)', () => {
 
     const [aviso] = await avisosDelPuzzle(page);
     expect(aviso.tipo).toBe('PUZZLE.COMPLETADO');
-    expect(aviso.datos.puzzleId).toBe('PZ-NO-EXISTE');
     expect(errores.length, `no debe haber excepciones no capturadas: ${errores.join(' | ')}`).toBe(0);
   });
 });

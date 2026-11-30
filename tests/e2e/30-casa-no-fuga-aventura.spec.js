@@ -308,8 +308,7 @@ test.describe('CM — padre: defensa en profundidad en los handlers de GPS', () 
       globalThis.estadoPadre.pendingCompleciones = {};
 
       await globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.LLEGADA_DETECTADA', datos: {
-        idPunto: 'P-1', tipoParada: 'parada',
-        coordenadas: { lat: 39.47959, lng: -0.37583 }, distancia: 3, timestamp: Date.now(),
+        idPunto: 'P-1', distancia: 3, timestamp: Date.now(),
       } });
       await new Promise(r => setTimeout(r, 100));
 

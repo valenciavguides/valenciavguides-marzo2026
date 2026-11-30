@@ -70,7 +70,7 @@ async function prepararParada(page) {
   const cambio = await page.evaluate((id) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: id } }), PARADA.id);
   expect(cambio?.exito, `la parada ${PARADA.id} tiene que activarse: ${JSON.stringify(cambio)}`).toBe(true);
   // Y la llegada, la que da hijo2: el audio de una parada espera a ella (K-185).
-  await desdeHijo(page, 'hijo2', 'NAVEGACION.LLEGADA_DETECTADA', { idPunto: PARADA.id, distancia: 3, tipoParada: 'parada', timestamp: Date.now() });
+  await desdeHijo(page, 'hijo2', 'NAVEGACION.LLEGADA_DETECTADA', { idPunto: PARADA.id, distancia: 3, timestamp: Date.now() });
   await expect.poll(() => page.evaluate((c) => globalThis.estadoPadre.pendingCompleciones?.[c]?.llegada, PARADA.clave), { timeout: 10_000, message: 'precondición: la llegada consta en la ficha' }).toBe(true);
 }
 

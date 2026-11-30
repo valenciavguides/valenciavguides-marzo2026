@@ -185,7 +185,7 @@ test.describe('AV — «Avanzar» lo decide un solo sitio del padre', () => {
     // Control: completado el tramo (llegada y audio terminado), el mismo registro ve encenderse «avanzar».
     const audio = await page.evaluate((id) => globalThis.DATOS_PADRE?.Aventura1?.en?.elementosIDpadre?.find((e) => e.tramo_id === id)?.audio_id ?? null, TRAMO.id);
     expect(typeof audio, `el tramo ${TRAMO.id} tiene audio en inglés`).toBe('string');
-    await desdeHijo(page, 'hijo2', 'NAVEGACION.LLEGADA_DETECTADA', { idPunto: TRAMO.id, tipoParada: 'tramo', distancia: 3, timestamp: Date.now() });
+    await desdeHijo(page, 'hijo2', 'NAVEGACION.LLEGADA_DETECTADA', { idPunto: TRAMO.id, distancia: 3, timestamp: Date.now() });
     await desdeHijo(page, 'hijo3', 'AUDIO.FIN_REPRODUCCION', { audioId: audio, duracion: 1, timestamp: Date.now() });
     await expect.poll(() => encendidos(page), { timeout: 15_000, message: 'completado el tramo, «avanzar» se enciende' }).toBeGreaterThan(antes);
     await esperarAvanzar(page, false, 'y queda encendido');

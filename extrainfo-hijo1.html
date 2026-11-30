@@ -264,7 +264,6 @@
                         destino: 'padre',
                         tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
                         datos: {
-                            modo,
                             timestamp: Date.now(),
                             mensajeId: mensaje.datos?.mensajeId || mensaje.id
                         }
@@ -276,8 +275,6 @@
                         destino: 'padre',
                         tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO,
                         datos: {
-                            modo,
-                            exito: true,
                             timestamp: Date.now(),
                             mensajeId: mensaje.datos?.mensajeId || mensaje.id
                         }
@@ -639,7 +636,6 @@
                                         tipo: TIPOS_MENSAJE.UI.NAVEGACION_EXTERNA,
                                         datos: {
                                             url: icono.url,
-                                            icono: icono.id,
                                             timestamp: Date.now()
                                         }
                                     });
@@ -901,8 +897,6 @@
                 destino: 'padre',
                 tipo: TIPOS_MENSAJE.AVENTURA.TIEMPO_AGOTADO,
                 datos: {
-                    mensaje: '¡Se acabó el tiempo!',
-                    redirigir: 'En-busca-del-tesoro.html',
                     timestamp: Date.now()
                 }
             });

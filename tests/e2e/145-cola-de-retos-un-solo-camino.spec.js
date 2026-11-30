@@ -50,7 +50,7 @@ function pedirRetoConCola(page, colaDeLaPrimera) {
     // Sin esperar al despacho entero: acaba mandando el reto a hijo4, que aquí no está cargado. La cola se decide antes.
     void globalThis.mensajeria.despacharLocal({
       tipo: globalThis.TIPOS_MENSAJE.RETO.SOLICITAR_RETO,
-      datos: { contexto: 'manual' },
+      datos: {},
     }).catch(() => {});
     await new Promise((r) => setTimeout(r, 500));
     return { cola: [...est.retoActual.cola], deLaActual: retosDe(b), deLaOtra: retosDe(a) };

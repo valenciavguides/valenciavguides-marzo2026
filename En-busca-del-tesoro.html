@@ -2896,9 +2896,9 @@
                 return { exito: false, error: 'Modo inválido' };
             }
             logger.info(`${logPrefix} Cambio de modo a "${modo}" entendido (componente de selección)`);
-            await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO, datos: { modo, timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id } });
+            await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO, datos: { timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id } });
             logger.info(`${logPrefix} Cambio de modo a "${modo}" efectuado (componente de selección)`);
-            await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO, datos: { modo, exito: true, timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id } });
+            await enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO, datos: { timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id } });
             return { exito: true };
         } catch (error) {
             logger.error(`${logPrefix} Error:`, error);

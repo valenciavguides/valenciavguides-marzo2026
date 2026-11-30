@@ -52,14 +52,15 @@ async function abrirConHandlerDeModo(page, fichero) {
   return hijo;
 }
 
-const efectuados = (page, origen, modo) => recibidosPorElMarco(page)
-  .then((r) => r.filter((m) => m.tipo === 'SISTEMA.CAMBIO_MODO_EFECTUADO' && m.origen === origen && m.datos?.modo === modo).length);
+// La respuesta de un hijo a un cambio de modo lleva el mensajeId de ese cambio: es lo que mira el padre (js/app.js).
+const efectuados = (page, origen, mensajeId) => recibidosPorElMarco(page)
+  .then((r) => r.filter((m) => m.tipo === 'SISTEMA.CAMBIO_MODO_EFECTUADO' && m.origen === origen && m.datos?.mensajeId === mensajeId).length);
 
-/** Manda el cambio de modo y espera a que el hijo diga que lo ha aplicado (su EFECTUADO). */
+/** Manda el cambio de modo y espera a que el hijo diga que lo ha aplicado (su EFECTUADO, con el mensajeId de ese cambio). */
 async function cambiarModo(page, destino, modo) {
-  const antes = await efectuados(page, destino, modo);
-  await enviarAlHijo(page, { tipo: 'SISTEMA.CAMBIO_MODO', origen: 'padre', destino, datos: { modo, timestamp: Date.now(), mensajeId: `md-${modo}-${Date.now()}` } });
-  await expect.poll(() => efectuados(page, destino, modo), { timeout: 5000, message: `${destino} aplica ${modo}` }).toBeGreaterThan(antes);
+  const mensajeId = `md-${modo}-${Date.now()}`;
+  await enviarAlHijo(page, { tipo: 'SISTEMA.CAMBIO_MODO', origen: 'padre', destino, datos: { modo, timestamp: Date.now(), mensajeId } });
+  await expect.poll(() => efectuados(page, destino, mensajeId), { timeout: 5000, message: `${destino} aplica ${modo}` }).toBe(1);
 }
 
 const clasesDeModo = (hijo) => hijo.evaluate(() => [...document.body.classList].filter((c) => c.startsWith('modo-')));
@@ -79,7 +80,7 @@ test.describe('MD — sincronizarEstadoModo (hijo4) en ambas direcciones', () =>
   test('MD-1. Tras CAMBIO_MODO→casa, RETO.LIMPIAR_ESTADO con el reto activo hace reaparecer botonRetos-wrapper', async ({ page }) => {
     const hijo = await abrirHijo4(page);
     await cambiarModo(page, 'hijo4', 'casa');
-    await enviarLimpiarEstado(page, { retoId: 'reto-actual', retoSigueActivo: true });
+    await enviarLimpiarEstado(page, { retoSigueActivo: true });
     await expect.poll(() => displayDelWrapper(hijo), { timeout: 5000, message: 'en CASA, el wrapper vuelve' }).toBe('');
   });
 
@@ -88,7 +89,7 @@ test.describe('MD — sincronizarEstadoModo (hijo4) en ambas direcciones', () =>
     await cambiarModo(page, 'hijo4', 'casa');
     await cambiarModo(page, 'hijo4', 'aventura');
     expect(await displayDelWrapper(hijo), 'control: el wrapper arranca oculto').toBe('none');
-    await enviarLimpiarEstado(page, { retoId: 'reto-actual', retoSigueActivo: true });
+    await enviarLimpiarEstado(page, { retoSigueActivo: true });
     // VENTANA-OBSERVACION: MD-2 demuestra que el wrapper NO reaparece; no hay condición que esperar
     await page.waitForTimeout(300);
     expect(await displayDelWrapper(hijo), 'en AVENTURA, el wrapper sigue oculto').toBe('none');
@@ -101,7 +102,7 @@ test.describe('MD — sincronizarEstadoModo (hijo4) en ambas direcciones', () =>
     // Punto de partida conocido: oculto (el HTML estático ya arranca así).
     expect(await displayDelWrapper(hijo)).toBe('none');
 
-    await enviarLimpiarEstado(page, { retoId: 'reto-viejo', retoSigueActivo: false });
+    await enviarLimpiarEstado(page, { retoSigueActivo: false });
     // VENTANA-OBSERVACION: MD-3 demuestra que el wrapper NO reaparece; no hay condición que esperar
     await page.waitForTimeout(300);
     expect(await displayDelWrapper(hijo), 'retoSigueActivo:false debe dejar el wrapper oculto').toBe('none');
@@ -111,7 +112,7 @@ test.describe('MD — sincronizarEstadoModo (hijo4) en ambas direcciones', () =>
     const hijo = await abrirHijo4(page);
     await cambiarModo(page, 'hijo4', 'casa');
 
-    await enviarLimpiarEstado(page, { retoId: 'reto-actual', retoSigueActivo: true });
+    await enviarLimpiarEstado(page, { retoSigueActivo: true });
     await expect.poll(() => displayDelWrapper(hijo), {
       timeout: 5000,
       message: 'retoSigueActivo:true debe volver a mostrar el wrapper',
@@ -122,7 +123,7 @@ test.describe('MD — sincronizarEstadoModo (hijo4) en ambas direcciones', () =>
     const hijo = await abrirHijo4(page);
     await cambiarModo(page, 'hijo4', 'casa');
 
-    await enviarLimpiarEstado(page, { retoId: 'reto-sin-campo' });
+    await enviarLimpiarEstado(page, {});
     await expect.poll(() => displayDelWrapper(hijo), {
       timeout: 5000,
       message: 'Sin el campo retoSigueActivo, el valor por defecto (!== false) debe mostrar el wrapper — no romper el caso normal',

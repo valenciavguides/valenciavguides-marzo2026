@@ -39,7 +39,7 @@ test.describe('CA — Pulsar el reto o el audio cierra el cartel', () => {
     await arrancarConCartel(page);
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({
       tipo: globalThis.TIPOS_MENSAJE.RETO.SOLICITAR_RETO,
-      datos: { contexto: 'manual' },
+      datos: {},
     }).catch(() => {}));
     // Con un plazo corto: el cartel se cierra solo a los 10 s, y una espera larga lo daría por cerrado sin el botón.
     await expect(page.locator('#cartel-llegada-parada')).toHaveCount(0, { timeout: 1000 });

@@ -712,12 +712,12 @@
     await enviarMensaje({
       destino: 'padre',
       tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
-      datos: { modo, timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id }
+      datos: { timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id }
     });
     await enviarMensaje({
       destino: 'padre',
       tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO,
-      datos: { modo, exito: true, timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id }
+      datos: { timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId || mensaje.id }
     });
   });
 

@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { importarModulo } = require('../lib/importar-texto.js');
-const { ROOT, salida } = require('./lib.cjs');
+const { ROOT, salida, ficherosDelFrame } = require('./lib.cjs');
 const acorn = require(path.join(ROOT, 'node_modules/acorn'));
 const DATOS_FICHEROS = new Set(['js/aventuras-ID-padre.js','js/coordenadas-aventuras.js','js/retos-aventuras.js','js/textos-aventuras.js','js/audios-aventuras.js','js/traducciones-ui.js','js/puzzles-aventuras.js','js/terminos-aventuras.js','js/agradecimientos-aventuras.js','js/mapa-vintage-aventuras.js','js/indice-aventuras.js']);
 function listFiles() { const out = []; for (const f of fs.readdirSync(ROOT)) if (f.endsWith('.html') || f === 'sw.js') out.push(f); for (const f of fs.readdirSync(path.join(ROOT, 'js'))) if (f.endsWith('.js') && !DATOS_FICHEROS.has('js/' + f)) out.push('js/' + f); return out; }
@@ -112,7 +112,7 @@ function objectsOf(n, localDecl) {
           let keys = new Set(), spread = false, opaque = false;
           if (!datosProp) { /* sin datos: no emite claves */ }
           else { const objs = objectsOf(datosProp.value, localDecl); if (!objs) opaque = true; else for (const o of objs) { const r = keysOfObject(o); r.keys.forEach(k => keys.add(k)); if (r.spread) spread = true; } }
-          for (const c of cands) { if (!c) { noResueltos.push({ rel, line }); continue; } (emisores[c] ||= []).push({ rel, line, keys: [...keys], spread, opaque, sinDatos: !datosProp }); }
+          for (const c of cands) { if (!c) { noResueltos.push({ rel, line }); continue; } (emisores[c] ||= []).push({ rel, line, keys: [...keys], spread, opaque, sinDatos: !datosProp, destino: (destProp && destProp.value.type === 'Literal' && typeof destProp.value.value === 'string') ? destProp.value.value : null }); }
         }
         if (n.type === 'CallExpression') {
           const ct = calleeText(n.callee);
@@ -125,6 +125,8 @@ function objectsOf(n, localDecl) {
             const u = unwrap(a1);
             if (u.type === 'Identifier') { hname = u.name; fn = funcs[u.name] || null; }
             else if (/Function/.test(u.type)) fn = u;
+            // Un handler fabricado, `fabrica(…)`: una fábrica cuyo cuerpo es la función que devuelve (js/app.js, `apuntar`).
+            else if (u.type === 'CallExpression' && u.callee.type === 'Identifier' && /Function/.test(funcs[u.callee.name]?.body?.type || '')) { hname = `${u.callee.name}(…)`; fn = funcs[u.callee.name].body; }
             if (!fn) { (lectores[canon] ||= []).push({ rel, line, keys: [], dyn: true, handler: hname, noResuelto: true }); return; }
             const r = leerClaves(fn);
             (lectores[canon] ||= []).push({ rel, line, keys: [...r.keys], dyn: r.dyn, handler: hname, sinParam: !!r.sinParam });
@@ -133,7 +135,30 @@ function objectsOf(n, localDecl) {
       }, []);
     }
   }
-  fs.writeFileSync(salida('payload.json'), JSON.stringify({ emisores, lectores }, null, 1));
+  // Por destino. Un tipo puede ir en varias direcciones (el padre reenvía a hijo3 lo que le llega de hijo1), y una clave que
+  // lee un destino puede no leerla otro: el recuento por tipo de abajo lo junta todo. Para cada envío con un destino literal,
+  // las claves que no lee ningún lector del marco que lo recibe (la página y lo que carga, con el bus); sin destino literal
+  // (la respuesta a `mensaje.origen`, un destino en una variable), contra todos los lectores del tipo.
+  const PAGINA_DEL_DESTINO = { padre: 'codigo-padre.html', 'hijo1-opciones': 'extrainfo-hijo1.html', hijo2: 'coordenadas-hijo2.html', hijo3: 'audio-hijo3.html', hijo4: 'retos-hijo4.html', hijo5: 'boton-casa-hijo5.html', 'hijo6-chat': 'chat-hijo6.html', seleccion: 'En-busca-del-tesoro.html', 'mapa-completo': 'mapa-completo.html' };
+  // El `padre` de una página que carga un marco que no es el padre de todos: el puzzle (P6 de la selección y los retos de
+  // hijo4) y el vídeo de introducción (la selección).
+  const CONTENEDORES = { 'puzzle.html': ['En-busca-del-tesoro.html', 'retos-hijo4.html'], 'video-intro.html': ['En-busca-del-tesoro.html'] };
+  const marcos = new Map();
+  const deMarco = (pagina) => { if (!marcos.has(pagina)) marcos.set(pagina, new Set([pagina, ...ficherosDelFrame(pagina, { conBus: true }).ficheros])); return marcos.get(pagina); };
+  const porDestino = [];
+  for (const [tipo, E] of Object.entries(emisores)) {
+    const L = lectores[tipo] || [];
+    for (const e of E) {
+      if (e.opaque || e.spread || !e.keys.length) continue;
+      const paginas = e.destino == null ? null : e.destino === 'padre' && CONTENEDORES[e.rel] ? CONTENEDORES[e.rel] : PAGINA_DEL_DESTINO[e.destino] ? [PAGINA_DEL_DESTINO[e.destino]] : null;
+      const enDestino = paginas ? L.filter((l) => paginas.some((p) => deMarco(p).has(l.rel))) : L;
+      const leidas = new Set(enDestino.flatMap((l) => l.keys));
+      const sinLeer = e.keys.filter((k) => !leidas.has(k));
+      if (!sinLeer.length && enDestino.length) continue;
+      porDestino.push({ tipo, rel: e.rel, line: e.line, destino: e.destino, paginas, sinLeer, sinLector: !enDestino.length, incierto: enDestino.some((l) => l.dyn) });
+    }
+  }
+  fs.writeFileSync(salida('payload.json'), JSON.stringify({ emisores, lectores, porDestino }, null, 1));
   const lineas = [];
   const tipos = [...validos].sort();
   let nLeidasSinEmitir = 0, nCierto = 0;
@@ -149,6 +174,13 @@ function objectsOf(n, localDecl) {
     if (leidasSinEmitir.length && !opacoE) { nLeidasSinEmitir++; }
     lineas.push(`${t}  E=${E.length}${opacoE ? '(opaco)' : ''} L=${L.length}${dynL ? '(dinámico)' : ''}  envía[${[...sent].join(',')}]  lee[${[...read].join(',')}]  ${tag}${leidasSinEmitir.length ? ' → ' + leidasSinEmitir.join(',') : ''}${!dynL && emitidasSinLeer.length && L.length ? '  EMITIDAS-SIN-LEER: ' + emitidasSinLeer.join(',') : ''}`);
   }
+  const nTipos = lineas.length;
+  lineas.push('', 'POR DESTINO: claves que el marco que recibe el envío no lee (sin contar timestamp: el bus pone también el suyo en el sobre)');
+  for (const p of porDestino) {
+    const k = p.sinLeer.filter((x) => x !== 'timestamp');
+    if (!k.length && !p.sinLector) continue;
+    lineas.push(`${p.sinLector ? 'SIN-LECTOR' : p.incierto ? 'INCIERTO(lector dinámico)' : 'SIN-LEER'}  ${p.tipo}  ${p.rel}:${p.line} → ${p.destino ?? '(destino no literal: todos los lectores del tipo)'}  ${k.join(',')}`);
+  }
   fs.writeFileSync(salida('payload.txt'), lineas.join('\n'));
-  console.log('tipos analizados:', lineas.length, ' con claves leídas y nunca emitidas (emisores literales):', nLeidasSinEmitir, ' emisores sin tipo resuelto:', noResueltos.length);
+  console.log('tipos analizados:', nTipos, ' con claves leídas y nunca emitidas (emisores literales):', nLeidasSinEmitir, ' emisores sin tipo resuelto:', noResueltos.length, ' envíos con claves que su destino no lee:', porDestino.filter((p) => !p.incierto && p.sinLeer.some((k) => k !== 'timestamp')).length);
 })();

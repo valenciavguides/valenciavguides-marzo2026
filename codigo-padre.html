@@ -6702,7 +6702,7 @@
                     await enviarMensaje_S1({
                         destino: 'hijo3',
                         tipo: TIPOS_MENSAJE_S1.UI.ACCION_USUARIO,
-                        datos: { accion: 'audio_control', comando, contexto, reenviadoDe: mensaje.origen }
+                        datos: { accion: 'audio_control', comando }
                     });
                 } else {
                     (globalThis.logger || console).debug(`${logPrefix} Acción no manejada: ${accion}`);
@@ -7990,7 +7990,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 // esta rama no se cumplía nunca y, aunque se hubiera cumplido, el destino no
                 // existía: la restauración del temporizador no llegaba a ninguna parte.
                 if (hijoId === 'hijo1-opciones' && estado.tiempoRestante !== undefined && estado.tiempoRestante !== null) {
-                    await enviarMensaje_S2({ tipo: TIPOS_MENSAJE.AVENTURA.INICIADA, destino: 'hijo1-opciones', datos: { tiempoEstimado: estado.tiempoRestante, pausado: false, timestamp: Date.now() } });
+                    await enviarMensaje_S2({ tipo: TIPOS_MENSAJE.AVENTURA.INICIADA, destino: 'hijo1-opciones', datos: { tiempoEstimado: estado.tiempoRestante, timestamp: Date.now() } });
                     logger.info(`[PADRE][SNAPSHOT] ✅ Temporizador restaurado para hijo1: ${estado.tiempoRestante}s`);
                 }
                 if (hijoId === 'hijo2') {
@@ -8303,7 +8303,7 @@ await _comprobarReanudacionAventura(logPrefix);
                 (globalThis.logger || console).info(`${logPrefix} 🎉 Fin de la aventura alcanzado (MODO AVENTURA) - mostrando modal de finalización`);
                 const iframeOpciones = document.getElementById('hijo1-opciones');
                 if (iframeOpciones) {
-                    enviarMensaje_S2({ tipo: TIPOS_MENSAJE.AVENTURA.FINALIZADA, destino: 'hijo1-opciones', datos: { aventuraId: globalThis.aventuraSeleccionada, idioma: globalThis.idiomaSeleccionado, motivo: 'completada', timestamp: Date.now() } });
+                    enviarMensaje_S2({ tipo: TIPOS_MENSAJE.AVENTURA.FINALIZADA, destino: 'hijo1-opciones', datos: { timestamp: Date.now() } });
                     (globalThis.logger || console).info(`${logPrefix} Mensaje AVENTURA.FINALIZADA enviado al temporizador — modal se mostrará tras recibir ESTADISTICAS_TIEMPO`);
                 }
             } else {
@@ -8587,7 +8587,6 @@ await _comprobarReanudacionAventura(logPrefix);
                         accion: 'audio_control',
                         comando,
                         audioId,
-                        contexto: 'audio_dropdown_padre',
                         timestamp: Date.now()
                     }
                 });
@@ -8972,7 +8971,6 @@ await _comprobarReanudacionAventura(logPrefix);
                         destino: 'hijo2',
                         datos: {
                             retoActivo: true,
-                            retoId: retoIdToUsar,
                             timestamp: Date.now()
                         }
                     });
@@ -9059,7 +9057,7 @@ await _comprobarReanudacionAventura(logPrefix);
                     enviarMensaje_S2({
                         tipo: TIPOS_MENSAJE.RETO.LIMPIAR_ESTADO,
                         destino: 'hijo4',
-                        datos: { retoId, retoSigueActivo: _retoSigueActivo }
+                        datos: { retoSigueActivo: _retoSigueActivo }
                     });
                 } else {
                     (globalThis.logger || console).warn(`${logPrefix} No se encontraron elementos hijo4 o backdrop para ocultar`);
@@ -9155,7 +9153,6 @@ await _comprobarReanudacionAventura(logPrefix);
                         destino: 'hijo2',
                         datos: {
                             retoActivo: false,
-                            retoId,
                             timestamp: Date.now()
                         }
                     });
@@ -9825,7 +9822,7 @@ await _comprobarReanudacionAventura(logPrefix);
             await enviarMensaje_S2({
                 tipo: decision.habilitar ? TIPOS_MENSAJE.CONTROL.HABILITAR : TIPOS_MENSAJE.CONTROL.DESHABILITAR,
                 destino: 'hijo3',
-                datos: { control: 'retosBtn', razon: decision.razon, retoId: estado.retoActual?.id ?? null }
+                datos: { control: 'retosBtn', razon: decision.razon }
             });
             return decision;
         }
@@ -10730,7 +10727,7 @@ await _comprobarReanudacionAventura(logPrefix);
             const logPrefix = `${CONFIG_PADRE.LOG_PREFIX}[SELECCION.IDIOMA_CONFIRMADO]`;
             (globalThis.logger || console).info(`${logPrefix} «Sí» de P3 desde ${mensaje?.origen}: las pantallas del dispositivo antes del vídeo`);
             void globalThis.mostrarAvisosDelDispositivo()
-                .then((enseñadas) => enviarMensaje_S2({ tipo: TIPOS_MENSAJE.SELECCION.AVISOS_DISPOSITIVO_CERRADOS, destino: 'seleccion', datos: { enseñadas } }))
+                .then(() => enviarMensaje_S2({ tipo: TIPOS_MENSAJE.SELECCION.AVISOS_DISPOSITIVO_CERRADOS, destino: 'seleccion', datos: {} }))
                 .then((enviado) => {
                     if (!enviado) (globalThis.logger || console).error(`${logPrefix} La selección no ha recibido el cierre de las pantallas: se queda en P3`);
                 });

@@ -517,7 +517,7 @@
                 await enviarMensaje({
                     tipo: TIPOS_MENSAJE.DATOS.SOLICITAR_AUDIOS,
                     destino: 'padre',
-                    datos: { audioId, motivo: 'cache_miss', timestamp: Date.now() }
+                    datos: { audioId, timestamp: Date.now() }
                 });
             } catch (err) {
                 logger.error('[hijo3] Error solicitando audio faltante al padre:', err);
@@ -615,10 +615,7 @@
             await enviarMensaje({
                 tipo: TIPOS_MENSAJE.RETO.SOLICITAR_RETO,
                 destino: 'padre',
-                datos: {
-                    contexto: 'manual',
-                    audioId: currentAudioId
-                }
+                datos: {}
             });
 
             logger.debug(`[hijo3] Solicitud de reto enviada exitosamente`);
@@ -892,7 +889,7 @@
             await enviarMensaje({
                 tipo: TIPOS_MENSAJE.AUDIO.FIN_REPRODUCCION,
                 destino: 'padre',
-                datos: { audioId: currentAudioId, estado: 'finalizado' }
+                datos: { audioId: currentAudioId }
             });
         }
     });
@@ -1202,7 +1199,6 @@
                     destino: 'padre',
                     tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
                     datos: {
-                        modo,
                         timestamp: Date.now(),
                         mensajeId: mensaje.datos?.mensajeId || mensaje.id
                     }
@@ -1230,8 +1226,6 @@
                     destino: 'padre',
                     tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO,
                     datos: {
-                        modo,
-                        exito: true,
                         timestamp: Date.now(),
                         mensajeId: mensaje.datos?.mensajeId || mensaje.id
                     }
@@ -1257,8 +1251,8 @@
          */
         registrarControladorSeguro(TIPOS_MENSAJE.CONTROL.HABILITAR, async (mensaje) => {
             try {
-                const { control } = mensaje.datos;
-                logger.info(`[hijo3] CONTROL.HABILITAR recibido para: ${control}`);
+                const { control, razon } = mensaje.datos;
+                logger.info(`[hijo3] CONTROL.HABILITAR recibido para: ${control}${razon ? ` (${razon})` : ''}`);
 
                 // retosBtn se controla en ambos modos (aventura y casa)
                 if (control === 'retosBtn') {
@@ -1287,8 +1281,8 @@
          */
         registrarControladorSeguro(TIPOS_MENSAJE.CONTROL.DESHABILITAR, async (mensaje) => {
             try {
-                const { control } = mensaje.datos;
-                logger.info(`[hijo3] CONTROL.DESHABILITAR recibido para: ${control}`);
+                const { control, razon } = mensaje.datos;
+                logger.info(`[hijo3] CONTROL.DESHABILITAR recibido para: ${control}${razon ? ` (${razon})` : ''}`);
 
                 // retosBtn se controla en ambos modos (aventura y casa)
                 if (control === 'retosBtn') {
@@ -1330,7 +1324,7 @@
             }
         });
 
-        async function _manejarAudioControl(comando, audioId, msg, logPrefix) {
+        async function _manejarAudioControl(comando, audioId, logPrefix) {
             logger.info(`${logPrefix} Ejecutando comando de audio: ${comando}`);
             try {
                 if (comando === 'play') {
@@ -1373,7 +1367,7 @@
             try {
                 const { accion, comando, audioId } = mensaje?.datos || {};
                 if (accion === 'audio_control') {
-                    await _manejarAudioControl(comando, audioId, mensaje, logPrefix);
+                    await _manejarAudioControl(comando, audioId, logPrefix);
                 } else {
                     logger.warn(`${logPrefix} Acción no reconocida:`, { accion });
                 }

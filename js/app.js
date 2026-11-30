@@ -16,11 +16,11 @@
 // Esperar a que mensajeria esté lista antes de ejecutar lógica crítica
 let mensajeriaReady = false;
 
-// Las respuestas de los hijos al cambio de modo en curso: los handlers de CAMBIO_MODO_ENTENDIDO/EFECTUADO, registrados una
-// sola vez, apuntan aquí la de cada hijo si lleva el mensajeId de ese cambio (_mensajeIdModoEnCurso); una que llega tarde
-// de un cambio anterior no cuenta para este. Se limpian al empezar y al acabar cada actualizarInterfazModo().
-const _respuestasEntendidoActual = new Map();
-const _respuestasEfectuadoActual = new Map();
+// Los hijos que han contestado al cambio de modo en curso: los handlers de CAMBIO_MODO_ENTENDIDO/EFECTUADO, registrados
+// una sola vez, apuntan aquí a cada hijo cuya respuesta lleva el mensajeId de ese cambio (_mensajeIdModoEnCurso); una que
+// llega tarde de un cambio anterior no cuenta para este. Se vacían al empezar y al acabar cada actualizarInterfazModo().
+const _respuestasEntendidoActual = new Set();
+const _respuestasEfectuadoActual = new Set();
 let _mensajeIdModoEnCurso = null;
 
 const mensajeriaReadyPromise = new Promise(resolve => {
@@ -62,7 +62,7 @@ async function _registrarHandlersModo() {
             logger.debug(`[actualizarInterfazModo] ${tipo} de ${msg.origen} para otro cambio de modo (${msg.datos?.mensajeId}): no cuenta`);
             return;
         }
-        respuestas.set(msg.origen, { timestamp: Date.now(), datos: msg.datos });
+        respuestas.add(msg.origen);
         logger.debug(`[actualizarInterfazModo] ${tipo} recibido de ${msg.origen}`);
     };
     await globalThis.mensajeria.registrarControlador(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO, apuntar(_respuestasEntendidoActual, 'ENTENDIDO'), { permanente: true });
@@ -188,16 +188,16 @@ export async function actualizarInterfazModo(estado, modo) {
 
 // Espera las respuestas de todos los hijos, con plazo: comprueba al empezar y cada 100 ms hasta `timeoutMs`, por
 // retryUntilAvailable (js/utils.js). Agotado el plazo, la consola dice quién no contestó.
-async function esperarRespuestas(mapaRespuestas, hijosEsperados, timeoutMs, tipoRespuesta) {
+async function esperarRespuestas(respondieron, hijosEsperados, timeoutMs, tipoRespuesta) {
     const inicio = Date.now();
     const intervalo = 100;
-    const todosRespondieron = await retryUntilAvailable(() => hijosEsperados.every((hijo) => mapaRespuestas.has(hijo)),
+    const todosRespondieron = await retryUntilAvailable(() => hijosEsperados.every((hijo) => respondieron.has(hijo)),
         { maxIntentos: Math.max(1, Math.ceil(timeoutMs / intervalo)), intervalo });
     if (todosRespondieron) {
         logger.info(`[esperarRespuestas] Todos los hijos respondieron ${tipoRespuesta} en ${Date.now() - inicio}ms`);
         return;
     }
-    const noRespondieron = hijosEsperados.filter((hijo) => !mapaRespuestas.has(hijo));
+    const noRespondieron = hijosEsperados.filter((hijo) => !respondieron.has(hijo));
     logger.warn(`[esperarRespuestas] Timeout esperando ${tipoRespuesta} de: ${noRespondieron.join(', ')}`);
 }
 

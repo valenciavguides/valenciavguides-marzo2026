@@ -222,7 +222,7 @@ test.describe('EC — Un elemento completado sigue completado', () => {
   // Un elemento ya completado no tiene nada pendiente: nada le vuelve a crear ficha mientras espera la pulsación de «avanzar»
   // (K-73). Cada aviso se manda con acuse: cuando vuelve, el handler del padre ha terminado.
   for (const caso of [
-    { id: 'EC-6', que: 'otra llegada de hijo2', hijo: 'hijo2', tipo: 'NAVEGACION.LLEGADA_DETECTADA', datos: { idPunto: PARADA.id, tipoParada: 'parada', distancia: 3 } },
+    { id: 'EC-6', que: 'otra llegada de hijo2', hijo: 'hijo2', tipo: 'NAVEGACION.LLEGADA_DETECTADA', datos: { idPunto: PARADA.id, distancia: 3 } },
     { id: 'EC-7', que: 'el audio escuchado otra vez', hijo: 'hijo3', tipo: 'AUDIO.FIN_REPRODUCCION', datos: { audioId: PARADA.audio, duracion: 10 } },
     { id: 'EC-8', que: 'el reto resuelto otra vez', hijo: 'hijo4', tipo: 'RETO.COMPLETADO', datos: { retoId: PARADA.reto, correcto: true } },
   ]) {

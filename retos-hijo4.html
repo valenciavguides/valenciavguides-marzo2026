@@ -687,7 +687,7 @@
                     await enviarMensaje({
                         tipo: TIPOS_MENSAJE.RETO.SOLICITAR_RETO,
                         destino: 'padre',
-                        datos: { contexto: 'hijo4-botonRetos' }
+                        datos: {}
                     });
                 } catch(e) {
                     logger.error('[hijo4] Error enviando RETO.SOLICITAR_RETO desde botonRetos:', e);
@@ -736,7 +736,7 @@
                     await enviarMensaje({
                         tipo: TIPOS_MENSAJE.DATOS.SOLICITAR_RETOS,
                         destino: 'padre',
-                        datos: { retoId, motivo: 'cache_miss', timestamp: Date.now() }
+                        datos: { retoId, timestamp: Date.now() }
                     });
                 } catch (err) {
                     logger.error('[hijo4] Error solicitando reto faltante al padre:', err);
@@ -1288,7 +1288,6 @@
                         destino: 'padre',
                         tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
                         datos: {
-                            modo,
                             timestamp: Date.now(),
                             mensajeId: mensaje.datos?.mensajeId || mensaje.id
                         }
@@ -1314,8 +1313,6 @@
                         destino: 'padre',
                         tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO,
                         datos: {
-                            modo,
-                            exito: true,
                             timestamp: Date.now(),
                             mensajeId: mensaje.datos?.mensajeId || mensaje.id
                         }

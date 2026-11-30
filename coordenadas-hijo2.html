@@ -960,7 +960,7 @@ async function _detectarLlegadaTramo(distanciaAlDestino, radioLlegada, recorrido
             await enviarMensaje({
                 tipo: TIPOS_MENSAJE.NAVEGACION.LLEGADA_DETECTADA,
                 destino: 'padre',
-                datos: { idPunto, distancia: distanciaAlDestino, tipoParada: 'tramo', timestamp: Date.now() }
+                datos: { idPunto, distancia: distanciaAlDestino, timestamp: Date.now() }
             }).catch(e => logger.warn(`${logPrefix} Error notificando llegada a tramo:`, e.message));
         }
     } else if (!dentroDeRadio && estadoComponente._llegadaNotificada === idPunto && distanciaAlDestino > radioLlegada * CONFIG.GPS.MARGEN_SALIDA) {
@@ -979,7 +979,7 @@ async function _detectarLlegadaParada(distanciaAlDestino, idPunto, logPrefix) {
             await enviarMensaje({
                 tipo: TIPOS_MENSAJE.NAVEGACION.LLEGADA_DETECTADA,
                 destino: 'padre',
-                datos: { idPunto, distancia: distanciaAlDestino, tipoParada: 'parada', timestamp: Date.now() }
+                datos: { idPunto, distancia: distanciaAlDestino, timestamp: Date.now() }
             }).catch(e => logger.warn(`${logPrefix} Error notificando llegada a parada:`, e.message));
         }
     } else if (!dentroDeRadio && estadoComponente._llegadaNotificada === idPunto && distanciaAlDestino > CONFIG.GPS.RADIO_LLEGADA_M * CONFIG.GPS.MARGEN_SALIDA) {
@@ -1255,7 +1255,6 @@ try {
                 destino: 'padre',
                 tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
                 datos: {
-                    modo,
                     timestamp: Date.now(),
                     mensajeId: mensaje.datos?.mensajeId || mensaje.id
                 }
@@ -1271,8 +1270,6 @@ try {
                 destino: 'padre',
                 tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO,
                 datos: {
-                    modo,
-                    exito: true,
                     timestamp: Date.now(),
                     mensajeId: mensaje.datos?.mensajeId || mensaje.id
                 }
