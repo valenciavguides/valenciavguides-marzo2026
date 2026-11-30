@@ -24,6 +24,7 @@
   <script src="js/suppress-warnings.js"></script>
   <link rel="stylesheet" href="css/mapa-vintage-zoom.css">
   <link rel="stylesheet" href="css/boton-cerrar.css">
+  <link rel="stylesheet" href="css/marquesina.css">
   <link rel="stylesheet" href="css/numero-mapa.css">
   <script src="js/mapa-vintage-zoom.js"></script>
   <script>
@@ -147,9 +148,6 @@
     }
     .carga-progreso-frase {
       font-size: clamp(0.95rem, 3.7vmin, 1.2rem);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       font-style: italic;
       color: #fff;
       text-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.2);
@@ -319,9 +317,6 @@
       opacity: 0.75;
       width: 100%;
       text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       line-height: 1.05;
       font-size: 0.86em;
     }
@@ -2311,10 +2306,10 @@
       const stats = `${vehiculo}${distancia} <span class="aventura-stat-emoji">🏛️</span>${aventura.totalMonumentos || 0} <span class="aventura-stat-emoji">📍</span>${aventura.totalParadas || 0} <span class="aventura-stat-emoji">🧩</span>${aventura.totalRetos || 0} <span class="aventura-stat-emoji">⏳</span>max${tiempoHoras}h`;
       if (estaDisponible) {
         boton.onclick = () => { void seleccionarAventura(aventura.id); };
-        boton.innerHTML = `<span class="aventura-titulo">${aventura.nombre}</span><span class="aventura-stats">${stats}</span>`;
+        boton.innerHTML = `<span class="aventura-titulo">${aventura.nombre}</span><span class="aventura-stats"></span>`;
       } else {
         boton.disabled = true;
-        boton.innerHTML = `<span class="aventura-titulo" style="opacity:0.5;">${aventura.nombre}</span><span class="aventura-stats">${stats}</span>`;
+        boton.innerHTML = `<span class="aventura-titulo" style="opacity:0.5;">${aventura.nombre}</span><span class="aventura-stats"></span>`;
       }
       boton.style.flexDirection = 'column';
       boton.style.alignItems = 'center';
@@ -2327,6 +2322,11 @@
         boton.style.backgroundPosition = 'center';
       }
       contenedor.appendChild(boton);
+      // Los datos, en su marquesina: si no caben en el botón, corren (ponerEnMarquesina, js/utils.js; spec 248). Este es el
+      // script clásico: la función llega con el import de js/utils.js.
+      import('./js/utils.js')
+        .then(({ ponerEnMarquesina }) => ponerEnMarquesina(boton.querySelector('.aventura-stats'), stats, { html: true }))
+        .catch((e) => _log.error('[SELECCION] Los datos de la aventura no se han podido poner:', e));
     }
 
 

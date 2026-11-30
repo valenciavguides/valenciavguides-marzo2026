@@ -117,8 +117,103 @@ export function vibrar() {
 }
 
 /**
+ * La marquesina: la única forma de enseñar un texto de una línea que no cabe en su sitio, para que nunca se corte
+ * (css/marquesina.css). Pone `contenido` —texto, o HTML ya preparado con `html: true`— en el texto de la caja (su hijo
+ * `.marquesina-texto`, que crea si no lo tiene) y, en el fotograma siguiente, mide si cabe: si no, le añade detrás una
+ * copia (`.marquesina-copia`, oculta a los lectores de pantalla) y la caja pasa a `.corre`, que lo hace correr en bucle,
+ * con una vuelta que dura lo que tarda en pasar el texto entero a VELOCIDAD_MARQUESINA_EM_S (un texto más largo tarda
+ * más, y se lee igual). Mide solo el último contenido que llegó a esa caja (su turno): con dos en el mismo fotograma, la
+ * medida del primero ya no toca nada (spec 247). Y vuelve a medir cada vez que la caja cambia de tamaño: al enseñarse,
+ * al girar el móvil. La usan el banner de hijo3, los botones de hijo5, el listado de paradas del padre, la línea de
+ * datos de P7 y las frases de carga (rotarFrasesDeCarga), que con una frase que corre esperan su vuelta (spec 248).
+ * @param {HTMLElement} caja - la que recorta
+ * @param {string} contenido - lo que enseña; vacío, la deja vacía y quieta
+ * @param {{ html?: boolean }} [opciones]
+ * @returns {Promise<number>} lo que dura una vuelta, en ms, si corre; 0 si cabe, si está vacía o si antes de medirse
+ *   le llegó a la caja otro contenido
+ */
+export function ponerEnMarquesina(caja, contenido, { html = false } = {}) {
+    const texto = _textoDeMarquesina(caja);
+    if (html) texto.innerHTML = contenido || '';
+    else texto.textContent = contenido || '';
+    caja.classList.remove('corre');
+    _vueltasDeMarquesina.get(texto)?.cancel();
+    const turno = (_turnosDeMarquesina.get(caja) || 0) + 1;
+    _turnosDeMarquesina.set(caja, turno);
+    _observarMarquesina(caja);
+    if (!contenido) return Promise.resolve(0);
+    return new Promise((resolver) => {
+        requestAnimationFrame(() => resolver(_turnosDeMarquesina.get(caja) === turno ? _decidirMarquesina(caja) : 0));
+    });
+}
+
+/** La velocidad a la que corre un texto en marquesina, en anchos de letra (em) por segundo: la de leerlo cómodo. */
+const VELOCIDAD_MARQUESINA_EM_S = 4;
+/** El turno de cada caja: el número del último contenido que le llegó (ponerEnMarquesina). */
+const _turnosDeMarquesina = new WeakMap();
+/** La vuelta de cada texto que corre (una animación de la página: el texto no lleva estilo en línea). */
+const _vueltasDeMarquesina = new WeakMap();
+/** Las cajas que ya se miran al cambiar de tamaño, y quien las mira. */
+const _marquesinasObservadas = new WeakSet();
+let _observadorDeMarquesinas = null;
+
+/** El texto de la caja, su hijo `.marquesina-texto`; si no lo tiene, lo crea en lugar de lo que hubiera. */
+function _textoDeMarquesina(caja) {
+    caja.classList.add('marquesina');
+    let texto = caja.querySelector(':scope > .marquesina-texto');
+    if (!texto) {
+        texto = document.createElement('span');
+        texto.className = 'marquesina-texto';
+        caja.replaceChildren(texto);
+    }
+    return texto;
+}
+
+/** Mide si el texto cabe en la caja: si no, le pone su copia y lo pone a correr. Lo que dura una vuelta, en ms, o 0. */
+function _decidirMarquesina(caja) {
+    const texto = caja.querySelector(':scope > .marquesina-texto');
+    if (!texto) return 0;
+    _vueltasDeMarquesina.get(texto)?.cancel();
+    _vueltasDeMarquesina.delete(texto);
+    texto.querySelector(':scope > .marquesina-copia')?.remove();
+    caja.classList.remove('corre');
+    if (!texto.textContent || caja.scrollWidth <= caja.clientWidth) return 0;
+    const copia = document.createElement('span');
+    copia.className = 'marquesina-copia';
+    copia.setAttribute('aria-hidden', 'true');
+    copia.append(...[...texto.childNodes].map((nodo) => nodo.cloneNode(true)));
+    texto.append(copia);
+    caja.classList.add('corre');
+    // Una vuelta mueve el texto la mitad de su ancho con la copia: así la copia queda donde empezaba el original, y como
+    // el hueco (2rem) va detrás del original y delante de la copia, la vuelta no da saltos.
+    const em = Number.parseFloat(getComputedStyle(texto).fontSize) || 16;
+    const vuelta = Math.round((texto.offsetWidth / 2) / (VELOCIDAD_MARQUESINA_EM_S * em) * 1000);
+    _vueltasDeMarquesina.set(texto, texto.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], {
+        duration: vuelta, iterations: Infinity, easing: 'linear',
+    }));
+    return vuelta;
+}
+
+/** Al cambiar la caja de tamaño (al enseñarse, al girar el móvil) se vuelve a medir; una caja que ya no está, se suelta. */
+function _observarMarquesina(caja) {
+    if (typeof ResizeObserver !== 'function' || _marquesinasObservadas.has(caja)) return;
+    _marquesinasObservadas.add(caja);
+    _observadorDeMarquesinas ??= new ResizeObserver((entradas) => {
+        for (const { target } of entradas) {
+            if (target.isConnected) _decidirMarquesina(target);
+            else {
+                _observadorDeMarquesinas.unobserve(target);
+                _marquesinasObservadas.delete(target);
+            }
+        }
+    });
+    _observadorDeMarquesinas.observe(caja);
+}
+
+/**
  * Las frases que rotan en las pantallas de carga (la del padre y la de arrancar una aventura en la selección): una al
- * azar cada 5 s, sin repetir la anterior, con un fundido de 400 ms (docs/estudio-caminos.md, K-28).
+ * azar cada 5 s —o, si no cabe y corre en marquesina, cuando ha dado su vuelta entera—, sin repetir la anterior, con un
+ * fundido de 400 ms (docs/estudio-caminos.md, K-28).
  * @param {HTMLElement} elemento - donde se pintan
  * @param {string[]} frases - el banco de frases del idioma (`TRADUCCIONES_REANUDACION[idioma].frasesCarga`)
  * @returns {() => void} la que las para: cancela también el fundido pendiente, para que ninguna frase vuelva a
@@ -127,6 +222,8 @@ export function vibrar() {
 export function rotarFrasesDeCarga(elemento, frases) {
     let ultima = -1;
     let fundido = null;
+    let siguiente = null;
+    let parada = false;
     const mostrar = () => {
         let idx = Math.floor(Math.random() * frases.length);
         if (frases.length > 1 && idx === ultima) idx = (idx + 1) % frases.length;
@@ -134,17 +231,20 @@ export function rotarFrasesDeCarga(elemento, frases) {
         elemento.style.opacity = '0';
         clearTimeout(fundido);
         fundido = setTimeout(() => {
-            elemento.textContent = frases[idx];
             elemento.style.opacity = '1';
+            // La siguiente, a los 5 s de esta; si esta corre en marquesina, cuando ha dado su vuelta entera.
+            void ponerEnMarquesina(elemento, frases[idx]).then((vuelta) => {
+                if (!parada) siguiente = setTimeout(mostrar, Math.max(4600, vuelta));
+            });
         }, 400);
     };
     mostrar();
-    const rotacion = setInterval(mostrar, 5000);
     return () => {
-        clearInterval(rotacion);
+        parada = true;
+        clearTimeout(siguiente);
         clearTimeout(fundido);
         elemento.style.opacity = '0';
-        elemento.textContent = '';
+        void ponerEnMarquesina(elemento, '');
     };
 }
 

@@ -19,6 +19,7 @@
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     <meta name="description" content="Panel de control de GPS para la ruta turística">
     <title>Boton-casa (hijo5)</title>
+    <link rel="stylesheet" href="css/marquesina.css">
     <script src="js/almacenamiento.js"></script>
     <script src="js/proteccion.js"></script>
     <script src="js/suppress-warnings.js"></script>
@@ -205,7 +206,7 @@
             flex-shrink: 0;
         }
 
-        /* Nombre de la parada/tramo con scroll automático si no cabe */
+        /* Nombre de la parada/tramo: si no cabe, corre en marquesina (css/marquesina.css, ponerEnMarquesina) */
         .btn-nombre-wrap {
             width: 100%;
             overflow: hidden;
@@ -217,16 +218,9 @@
             opacity: 0.92;
             white-space: nowrap;
         }
-        .btn-nombre-wrap.marquee .btn-nombre {
-            animation: btn-marquee 8s linear infinite;
-        }
-        @keyframes btn-marquee {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
     </style>
     <script type="module">
-    import { escaparHTML, ocultarInterfazHastaConfirmar, textoDeUnAviso } from './js/utils.js';
+    import { ponerEnMarquesina, ocultarInterfazHastaConfirmar, textoDeUnAviso } from './js/utils.js';
     import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
     import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
     import logger from './js/logger.js';
@@ -284,17 +278,6 @@
         inicio: { clase: 'inicio-btn', emoji: '📌' },
     };
 
-    function _activarMarquee(btn, nombre) {
-        requestAnimationFrame(() => {
-            const wrap = btn.querySelector('.btn-nombre-wrap');
-            const span = btn.querySelector('.btn-nombre');
-            if (wrap && span && span.scrollWidth > wrap.clientWidth) {
-                span.textContent = nombre + '     ' + nombre;
-                wrap.classList.add('marquee');
-            }
-        });
-    }
-
     function _crearOnclickHandler(punto, titulo, logPrefix) {
         return async () => {
             const clickPrefix = `${logPrefix}[click-${titulo}]`;
@@ -344,10 +327,10 @@
                             <span class="btn-title">${titulo}</span>
                         </div>
                         <div class="btn-nombre-wrap">
-                            <span class="btn-nombre">${escaparHTML(nombre)}</span>
+                            <span class="btn-nombre marquesina-texto"></span>
                         </div>
                     `;
-            if (nombre) _activarMarquee(btn, nombre);
+            void ponerEnMarquesina(btn.querySelector('.btn-nombre-wrap'), nombre || '');
             btn.dataset.idPunto = punto.idPunto;
             btn.onclick = _crearOnclickHandler(punto, titulo, logPrefix);
             lista.appendChild(btn);

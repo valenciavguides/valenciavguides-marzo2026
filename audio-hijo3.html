@@ -18,6 +18,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     <title>audio-hijo3</title>
+    <link rel="stylesheet" href="css/marquesina.css">
     <script src="js/almacenamiento.js"></script>
     <script src="js/proteccion.js"></script>
     <script src="js/suppress-warnings.js"></script>
@@ -114,7 +115,7 @@
             box-shadow: inset 0 0.0625rem 0.1875rem rgba(0,0,0,0.1);
         }
 
-        /* Título con efecto marquee si no cabe */
+        /* El rótulo del elemento: si no cabe, corre en marquesina (css/marquesina.css, ponerEnMarquesina) */
         .titulo-parada {
             height: 100%;
             font-size: calc((50vh - 10px) * 0.55);  /* fila inferior ≈ 50vh, letra reducida */
@@ -128,20 +129,6 @@
             box-sizing: border-box;
             padding-left: 1px;
             padding-right: 1px;
-        }
-
-        .titulo-parada span {
-            display: inline-block;
-            padding-right: 2rem;
-        }
-
-        .titulo-parada.marquee span {
-            animation: marquee-scroll 10s linear infinite;
-        }
-
-        @keyframes marquee-scroll {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
         }
 
         /* Derecha de la fila inferior: botones */
@@ -373,7 +360,7 @@
         <div class="bottom-row">
             <div class="content-left">
                 <div id="titulo-parada" class="titulo-parada">
-                    <span id="titulo-parada-text"></span>
+                    <span id="titulo-parada-text" class="marquesina-texto"></span>
                 </div>
             </div>
             <div class="buttons-right">
@@ -393,7 +380,7 @@
     // Importado por su efecto: al cargarse instala la captura de `error` y `unhandledrejection`
     // de este frame. El bus ya lo arrastra, pero de ahí no se deduce leyendo este fichero.
     import './js/utils.js';
-    import { ocultarInterfazHastaConfirmar, errorDeUnFichero, volverAPedir, textoDeUnAviso } from './js/utils.js';
+    import { ocultarInterfazHastaConfirmar, errorDeUnFichero, volverAPedir, textoDeUnAviso, ponerEnMarquesina } from './js/utils.js';
     import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
     import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
     import logger from './js/logger.js';
@@ -1321,28 +1308,11 @@
             }
         });
 
-        // El banner con el rótulo del elemento (lo compone el padre: js/nombres-en-pantalla.js), con efecto marquee si no cabe.
-        // Si cabe se mide en el fotograma siguiente, y solo para el último rótulo que llegó (su turno): con dos en el mismo
-        // fotograma —al entrar en AVENTURA el padre pone el inicio, y otro elemento puede llegar enseguida—, la medida del
-        // primero mediría el texto del segundo y, si ese no cabe, escribiría encima el primero duplicado (spec 247).
-        let _turnoDelTitulo = 0;
+        // El banner con el rótulo del elemento (lo compone el padre: js/nombres-en-pantalla.js): si no cabe, corre en
+        // marquesina, con la común (ponerEnMarquesina, js/utils.js), que mide solo el último rótulo que llegó (spec 247).
         function _ponerTituloParada(titulo) {
             const tituloEl = document.getElementById('titulo-parada');
-            const tituloSpan = document.getElementById('titulo-parada-text');
-            if (!tituloEl || !tituloSpan) return;
-            const turno = ++_turnoDelTitulo;
-            tituloSpan.textContent = titulo || '';
-            tituloEl.classList.remove('marquee');
-            if (!titulo) return;
-            // Activar marquee si el texto es más ancho que el contenedor
-            requestAnimationFrame(() => {
-                if (turno !== _turnoDelTitulo) return;
-                if (tituloSpan.scrollWidth > tituloEl.clientWidth) {
-                    // Duplicar texto para efecto continuo
-                    tituloSpan.textContent = titulo + '\u00A0\u00A0\u00A0\u00A0\u00A0' + titulo;
-                    tituloEl.classList.add('marquee');
-                }
-            });
+            if (tituloEl) void ponerEnMarquesina(tituloEl, titulo || '');
         }
 
         // Controlador: NAVEGACION.CAMBIO_PARADA (acepta cambio, pone el rótulo del elemento en el banner y confirma)

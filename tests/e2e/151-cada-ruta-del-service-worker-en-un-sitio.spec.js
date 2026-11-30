@@ -72,14 +72,13 @@ test.describe('SW — cada ruta de media en un solo sitio del service worker', (
     }
   });
   test('SW-5. Las imágenes de las pantallas del GPS están en la precarga: salen andando, donde puede no haber red', () => {
-    const padre = fs.readFileSync(path.join(RAIZ, 'codigo-padre.html'), 'utf8').replace(/\r\n/g, '\n').split('\n');
-    const marcas = padre.map((l, i) => (l.trim() === "img.className = 'gps-overlay-img';" ? i : -1)).filter((i) => i >= 0);
-    const imagenes = []; const sinCasar = [];
-    for (const i of marcas) {
-      const src = /^\s*img\.src = '([^']+)';$/.exec(padre[i + 1] || '')?.[1];
-      if (src) imagenes.push(src); else sinCasar.push(`codigo-padre.html:${i + 2}: ${(padre[i + 1] || '').trim()}`);
-    }
-    expect(sinCasar, 'cada gps-overlay-img lleva su src en la línea siguiente').toEqual([]);
+    // Las seis las monta _montarPantallaDistancia con su fila de _PANTALLAS_DISTANCIA (spec 246): la imagen, en `imagen`.
+    const padre = fs.readFileSync(path.join(RAIZ, 'codigo-padre.html'), 'utf8').replace(/\r\n/g, '\n');
+    const tabla = /const _PANTALLAS_DISTANCIA = \{([\s\S]*?)\n {8}\};/.exec(padre)?.[1] ?? '';
+    const filas = tabla.split('\n').filter((l) => /^\s*'[a-z-]+-overlay': \{/.test(l));
+    const imagenes = filas.map((l) => /imagen: '([^']+)'/.exec(l)?.[1]).filter(Boolean);
+    const sinCasar = filas.filter((l) => !/imagen: '([^']+)'/.test(l)).map((l) => l.trim().slice(0, 80));
+    expect(sinCasar, 'cada pantalla de la tabla lleva su imagen').toEqual([]);
     expect(imagenes.length, 'las pantallas del GPS, leídas: distancia (fuera, desviado, lejos, perdido, a más de 5 km) y precisión').toBe(6);
     const faltan = imagenes.filter((src) => !precargaDelServiceWorker().includes(`/${src}`));
     expect(faltan, 'imágenes de las pantallas del GPS que no están en APP_SHELL').toEqual([]);

@@ -4,20 +4,20 @@
  * POR QUE EXISTE
  *
  * El banner de hijo3 enseña el rótulo del elemento que le llega con cada NAVEGACION.CAMBIO_PARADA (`_ponerTituloParada`,
- * audio-hijo3.html). Si no cabe, en el fotograma siguiente lo escribe dos veces seguidas y le pone la clase `marquee`, que lo
- * hace correr en bucle. Esa medida la hace solo el último rótulo que llegó: con dos en el mismo fotograma —al entrar en
- * AVENTURA, el padre pone el inicio, y otro elemento puede llegar enseguida—, la del primero ya no vale y no toca el banner.
- * Si la hiciera, mediría el texto del segundo y, si ese no cabe, escribiría encima el primero duplicado; con el primero
- * duplicado cabiendo, la del segundo no haría nada y el banner se quedaría con el rótulo viejo.
+ * audio-hijo3.html), con la marquesina común (`ponerEnMarquesina`, js/utils.js; spec 248): si no cabe, en el fotograma
+ * siguiente le pone detrás una copia, oculta a los lectores de pantalla, y lo hace correr en bucle (`.corre`). Esa medida
+ * la hace solo el último rótulo que llegó: con dos en el mismo fotograma —al entrar en AVENTURA, el padre pone el inicio, y
+ * otro elemento puede llegar enseguida—, la del primero ya no toca el banner. Si la hiciera, mediría el texto del segundo y,
+ * si ese no cabe, escribiría encima el primero, con su copia.
  *
  *   BH-1  Dos rótulos en la misma tarea, por el controlador real de hijo3 (uno corto y uno largo): justo después, el banner
- *         dice el último, y dos fotogramas después también, en su marquesina, sin rastro del primero. Control: el corto
- *         duplicado cabe en el banner y el largo no, que es lo que deja al banner con el rótulo viejo.
- *   BH-2  Un rótulo largo solo: dos fotogramas después, escrito dos veces con sus cinco espacios duros y con `marquee`.
- *   BH-3  Un rótulo corto solo: dos fotogramas después, una vez y sin `marquee`.
+ *         dice el último, y dos fotogramas después también, corriendo con su copia, sin rastro del primero. Control: el
+ *         corto con su copia cabe en el banner y el largo no.
+ *   BH-2  Un rótulo largo solo: dos fotogramas después, corre, con su copia (el mismo rótulo, oculta a los lectores).
+ *   BH-3  Un rótulo corto solo: dos fotogramas después, quieto y sin copia.
  *
  * ROJO ANTES QUE VERDE: con la medida de cada llamada actuando sobre el banner cae BH-1 (el banner acaba con el corto
- * duplicado). BH-2 y BH-3 pasan con los dos: vigilan que la marquesina siga como estaba.
+ * duplicado). BH-2 y BH-3 vigilan que la marquesina siga funcionando.
  */
 'use strict';
 
@@ -28,16 +28,29 @@ const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, cargarHijosDelPadr
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const CORTO = '📌0: A 🧭';
 const LARGO = '📌1: Torres de Serranos → 🎯: Plaza de la Crida (Puente de Serranos) — Torres de Serranos → Plaza de la Crida 🧭';
-const SEPARADOR = ' '.repeat(5);
 
-/** Los rótulos, en la misma tarea, por el controlador de CAMBIO_PARADA de hijo3; lo que dice el banner justo después y dos fotogramas después. */
+/**
+ * Los rótulos, en la misma tarea, por el controlador de CAMBIO_PARADA de hijo3; lo que dice el banner (su texto, sin la
+ * copia) justo después y dos fotogramas después, si corre y su copia.
+ */
 const darRotulos = (hijo3, rotulos) => hijo3.evaluate(async (lista) => {
   const span = document.getElementById('titulo-parada-text');
   const caja = document.getElementById('titulo-parada');
+  const sinCopia = () => {
+    const c = span.cloneNode(true);
+    c.querySelector('.marquesina-copia')?.remove();
+    return c.textContent;
+  };
   await Promise.all(lista.map((titulo, i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: `Av1-P-${i}`, titulo } })));
-  const justoDespues = span.textContent;
+  const justoDespues = sinCopia();
   await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
-  return { justoDespues, alFinal: span.textContent, marquee: caja.classList.contains('marquee') };
+  const copia = span.querySelector('.marquesina-copia');
+  return {
+    justoDespues,
+    alFinal: sinCopia(),
+    corre: caja.classList.contains('corre'),
+    copia: copia ? { texto: copia.textContent, oculta: copia.getAttribute('aria-hidden') } : null,
+  };
 }, rotulos);
 
 test.describe('BH — El banner de hijo3 acaba con el último rótulo que le llega', () => {
@@ -59,26 +72,32 @@ test.describe('BH — El banner de hijo3 acaba con el último rótulo que le lle
   });
 
   test('BH-1. Dos rótulos en la misma tarea: el banner acaba con el último', async () => {
-    const cabe = await hijo3.evaluate(({ corto, largo, sep }) => {
+    const cabe = await hijo3.evaluate(({ corto, largo }) => {
       const span = document.getElementById('titulo-parada-text');
       const caja = document.getElementById('titulo-parada');
-      const mide = (texto) => { span.textContent = texto; return !(span.scrollWidth > caja.clientWidth); };
-      return { cortoDoble: mide(`${corto}${sep}${corto}`), largo: mide(largo) };
-    }, { corto: CORTO, largo: LARGO, sep: SEPARADOR });
-    expect(cabe, 'control: el corto duplicado cabe y el largo no').toEqual({ cortoDoble: true, largo: false });
+      const mide = (texto, hueco) => {
+        span.textContent = texto;
+        span.style.paddingRight = hueco;
+        const r = !(caja.scrollWidth > caja.clientWidth);
+        span.style.paddingRight = '';
+        return r;
+      };
+      return { cortoConCopia: mide(`${corto}${corto}`, '4rem'), largo: mide(largo, '') };
+    }, { corto: CORTO, largo: LARGO });
+    expect(cabe, 'control: el corto con su copia cabe y el largo no').toEqual({ cortoConCopia: true, largo: false });
     const r = await darRotulos(hijo3, [CORTO, LARGO]);
-    expect(r.justoDespues, 'justo después, el último').toBe(LARGO);
-    expect(r.alFinal, 'dos fotogramas después, el último en su marquesina, sin el primero').toBe(`${LARGO}${SEPARADOR}${LARGO}`);
-    expect(r.marquee, 'con su marquesina').toBe(true);
+    expect(r, 'el último, corriendo con su copia, sin rastro del primero').toEqual({
+      justoDespues: LARGO, alFinal: LARGO, corre: true, copia: { texto: LARGO, oculta: 'true' },
+    });
   });
 
-  test('BH-2. Un rótulo largo solo: dos veces y en marquesina', async () => {
+  test('BH-2. Un rótulo largo solo: corre, con su copia', async () => {
     const r = await darRotulos(hijo3, [LARGO]);
-    expect(r).toEqual({ justoDespues: LARGO, alFinal: `${LARGO}${SEPARADOR}${LARGO}`, marquee: true });
+    expect(r).toEqual({ justoDespues: LARGO, alFinal: LARGO, corre: true, copia: { texto: LARGO, oculta: 'true' } });
   });
 
-  test('BH-3. Un rótulo corto solo: una vez y quieto', async () => {
+  test('BH-3. Un rótulo corto solo: quieto y sin copia', async () => {
     const r = await darRotulos(hijo3, [CORTO]);
-    expect(r).toEqual({ justoDespues: CORTO, alFinal: CORTO, marquee: false });
+    expect(r).toEqual({ justoDespues: CORTO, alFinal: CORTO, corre: false, copia: null });
   });
 });

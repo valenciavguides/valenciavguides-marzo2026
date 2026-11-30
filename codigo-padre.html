@@ -41,6 +41,7 @@
     <link rel="stylesheet" href="js/vendor/maplibre-gl.css" />
     <link rel="stylesheet" href="css/mapa-vintage-zoom.css" />
     <link rel="stylesheet" href="css/boton-cerrar.css" />
+    <link rel="stylesheet" href="css/marquesina.css" />
     <link rel="stylesheet" href="css/boton-mundo-verde.css" />
     <link rel="stylesheet" href="css/numero-mapa.css" />
     <script src="js/mapa-vintage-zoom.js"></script>
@@ -2441,9 +2442,6 @@
 
     #loading-frase-carga {
         font-size: clamp(0.95rem, 3.7vmin, 1.2rem);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
         font-style: italic;
         color: #fff;
         text-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
@@ -2657,9 +2655,6 @@
     .listado-parada-texto {
         flex: 1 1 auto;
         min-width: 0;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
         font-size: clamp(14px, 3.2vmin, 18px);
         color: #111;
     }
@@ -8026,7 +8021,7 @@ await _comprobarReanudacionAventura(logPrefix);
         // ============================================================
         // Importación de módulos
         const { TIPOS_MENSAJE: TIPOS_MENSAJE_S2, MODOS: MODOS_S2, TIPOS_NAVEGABLES: TIPOS_NAVEGABLES_S2 } = await import('./js/constants.js');
-        const { ajustarTimeoutPorConexion: ajustarTimeoutPorConexion_S2, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, pedirCodigoDev, textoDeUnAviso, puntoMasCercanoEnLinea, puntosDelCamino } = await import('./js/utils.js');
+        const { ajustarTimeoutPorConexion: ajustarTimeoutPorConexion_S2, sleep, escaparHTML, importarConReintentos, pedirPosicionPuntual, pedirCodigoDev, textoDeUnAviso, puntoMasCercanoEnLinea, puntosDelCamino, ponerEnMarquesina } = await import('./js/utils.js');
         const { DATOS_PADRE } = await importarConReintentos('./js/aventuras-ID-padre.js');
 
         const loggerScript2 = (await import('./js/logger.js')).default;
@@ -11601,7 +11596,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             return `
                 <div class="listado-parada-fila">
                     <div class="listado-parada-circulo${f.completada ? ' completada' : ''}"></div>
-                    <div class="listado-parada-texto">${f.fila}. ${escaparHTML(nombre)}</div>
+                    <div class="listado-parada-texto"><span class="marquesina-texto">${f.fila}. ${escaparHTML(nombre)}</span></div>
                     <div class="listado-parada-pin">${escaparHTML(pin)}</div>
                 </div>
             `;
@@ -11624,6 +11619,8 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                 ${carpeta ? `<img class="listado-paradas-en-busca" src="imagenes/imagenes-aplicación/en-busca-${carpeta}.png" alt="En busca del tesoro">` : ''}
                 <div class="listado-paradas-filas">${filas.map(_renderizarFilaListadoParadas).join('')}</div>
             `;
+            // Cada nombre, en su marquesina: si no cabe en su fila, corre (ponerEnMarquesina, js/utils.js; spec 248).
+            for (const caja of scroll.querySelectorAll('.listado-parada-texto')) void ponerEnMarquesina(caja, caja.textContent);
         }
 
         async function _hdl_PARADAS_LISTADO_TOGGLE(_mensaje) {

@@ -36,8 +36,14 @@ const filasDelListado = (page, { cambiarTextoDeP1 }) => page.evaluate(async (cam
   if (!ventana || getComputedStyle(ventana).display === 'none') {
     await globalThis.mensajeria.despacharLocal({ tipo: globalThis.TIPOS_MENSAJE.PARADAS.LISTADO_TOGGLE, datos: {} });
   }
+  // El texto de la fila, sin la copia que la marquesina le pone detrás si no cabe (spec 248).
+  const sinCopia = (caja) => {
+    const c = caja.cloneNode(true);
+    c.querySelector('.marquesina-copia')?.remove();
+    return c.textContent;
+  };
   const leer = () => [...document.querySelectorAll('#ventana-listado-paradas-padre .listado-parada-fila')].map((f) => ({
-    texto: f.querySelector('.listado-parada-texto').textContent.replace(/^\d+\.\s*/, ''),
+    texto: sinCopia(f.querySelector('.listado-parada-texto')).replace(/^\d+\.\s*/, ''),
     numero: f.querySelector('.listado-parada-pin').textContent.replace(/^📍/, ''),
   }));
   for (let i = 0; i < 50 && leer().length === 0; i++) await new Promise((r) => setTimeout(r, 100));

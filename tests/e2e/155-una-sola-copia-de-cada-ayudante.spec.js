@@ -125,18 +125,24 @@ test.describe('UC — las frases de carga, en las dos pantallas', () => {
 
   /** El banco de frases de carga en español. */
   const banco = (page) => page.evaluate(async () => (await import('/js/traducciones-ui.js')).TRADUCCIONES_REANUDACION.es.frasesCarga);
+  /** La frase que se ve: el texto de la caja sin la copia que la marquesina le pone detrás si no cabe (spec 248). */
+  const fraseVista = (frase) => frase.evaluate((caja) => {
+    const c = caja.cloneNode(true);
+    c.querySelector('.marquesina-copia')?.remove();
+    return c.textContent;
+  });
 
   test('UC-8. La del padre: rota con las frases del idioma y, al parar, no vuelve ninguna', async ({ page }) => {
     const frases = await banco(page);
     const frase = page.locator('#loading-frase-carga');
     await page.evaluate(() => globalThis.showParentLoadingOverlay('', '', 8, 'es'));
-    await expect.poll(() => frase.textContent()).not.toBe('');
-    expect(frases).toContain(await frase.textContent());
+    await expect.poll(() => fraseVista(frase)).not.toBe('');
+    expect(frases).toContain(await fraseVista(frase));
     // Parar justo después de pedir otra: el fundido pendiente (400 ms) no puede volver a pintarla.
     await page.evaluate(() => { globalThis.showParentLoadingOverlay('', '', 8, 'es'); globalThis.hideParentLoadingOverlay(); });
     // VENTANA-OBSERVACION: comprobar que ninguna frase vuelve a pintarse después de parar no admite poll.
     await page.waitForTimeout(700);
-    expect(await frase.textContent()).toBe('');
+    expect(await fraseVista(frase)).toBe('');
   });
 
   test('UC-9. La de arrancar una aventura (la selección): rota con las frases del idioma y, al parar, no vuelve ninguna', async ({ page }) => {
@@ -146,12 +152,12 @@ test.describe('UC — las frases de carga, en las dos pantallas', () => {
     await sel.waitForFunction(() => typeof mostrarOverlayCargaAventura === 'function' && !!globalThis.TRADUCCIONES_REANUDACION);
     const frase = sel.locator('#carga-progreso-frase');
     await sel.evaluate(() => { idiomaSeleccionado = 'es'; mostrarOverlayCargaAventura(); });
-    await expect.poll(() => frase.textContent()).not.toBe('');
-    expect(frases).toContain(await frase.textContent());
+    await expect.poll(() => fraseVista(frase)).not.toBe('');
+    expect(frases).toContain(await fraseVista(frase));
     await sel.evaluate(() => { mostrarOverlayCargaAventura(); ocultarOverlayCargaAventura(); });
     // VENTANA-OBSERVACION: comprobar que ninguna frase vuelve a pintarse después de parar no admite poll.
     await page.waitForTimeout(700);
-    expect(await frase.textContent()).toBe('');
+    expect(await fraseVista(frase)).toBe('');
   });
 });
 
