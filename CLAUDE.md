@@ -134,7 +134,7 @@ Cada decisión de código tiene una sola forma. Esta lista recoge las ya decidid
 - **Audios, carpeta y nombre:** cada audio va en `audios-aventuras/<carpeta del idioma>/`, con la carpeta de `LANG_ARCHIVO_PARRAFOS` (`js/data-loader.js`: `espanol`, `ingles`…), y su fichero en minúsculas, sin espacios ni tildes; `npm run verificar-datos` lo exige.
 - **Herramientas que escriben (`tools/`):** un flag que no conocen las para con error, sin hacer nada (`tools/lib/argumentos.js`); «solo comprobar» se dice `--comprobar` en todas.
 - **Herramientas que leen datos (`tools/`):** un módulo de `js/` se carga con `importarModulo` (`tools/lib/importar-texto.js`), desde su texto y con sus imports relativos resueltos, y un JSON, con `JSON.parse` de su texto; `npm run verificar-lecturas` lo exige.
-- **Lo que se monta igual varias veces:** sale de un solo constructor, con lo propio de cada uno como dato: el tamaño del texto del mapa, de `_tamanoDeTextoDelMapa` (`codigo-padre.html`), sobre la escala de pantalla de `escalaDePantalla()` (`js/funciones-mapa.js`), la única que la calcula (spec 243).
+- **Lo que se monta igual varias veces:** sale de un solo constructor, con lo propio de cada uno como dato: el tamaño del texto del mapa, de `_tamanoDeTextoDelMapa` (`codigo-padre.html`), sobre la escala de pantalla de `escalaDePantalla()` (`js/funciones-mapa.js`), la única que la calcula (spec 243); y el «leído hasta abajo» de la selección, de `comprobarLeidoHastaAbajo` (`En-busca-del-tesoro.html`, spec 244).
 
 ## Documentación de autoridad
 

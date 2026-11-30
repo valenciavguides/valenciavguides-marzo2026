@@ -2327,7 +2327,7 @@ Cubierto por `tests/e2e/45-texto-intro-fallback-idioma.spec.js` (grupo AI: sin f
 
 **La imagen de P5** (`imagenes/imagenes-aplicación/en-busca-<carpeta>.png`) se llama como la carpeta del idioma en `LANG_ARCHIVO_PARRAFOS` (`js/data-loader.js`): `en-busca-espanol.png`, `en-busca-ingles.png` … `en-busca-ucraniano.png`. Es la misma forma de nombrar un idioma en una ruta que la de los audios, la carpeta pública y las imágenes por idioma, y el listado de paradas del padre la enseña con la misma regla. `confirmarIdioma()` la pone en `#en-busca-imagen` (antes de mostrar P4), con la carpeta que da `_carpetaIdioma()`; un idioma sin carpeta se queda sin imagen, con un `error` en el registro. Que las doce existan con esa grafía lo comprueba `npm run verificar-rutas`.
 
-**Botones con scroll-gate**: `#btn-siguiente-agradecimientos` (P18), `#btn-aceptar-terminos` (P10), `#btn-siguiente-normativa` (P15) nacen con `disabled = true`. Se habilitan cuando el evento `scroll` del contenedor detecta `scrollTop + clientHeight ≥ scrollHeight - 5px`. No hay timeout: el usuario debe leer o hacer scroll manual.
+**Botones con scroll-gate**: `#btn-siguiente-agradecimientos` (P18), `#btn-aceptar-terminos` (P10), `#btn-siguiente-normativa` (P15) nacen con `disabled = true`. Los decide una sola función para los tres, `comprobarLeidoHastaAbajo(idCuadro)`, con el botón de cada cuadro en `_BOTON_DEL_TEXTO_A_LEER`: encendido solo con el texto en su cuadro —sin el logo girando de la espera— y leído hasta abajo (`scrollTop + clientHeight ≥ scrollHeight - 5px`); apagado y atenuado (`opacity: 0.3`) mientras no. La llaman el `onscroll` de cada cuadro (`comprobarLeidoHastaAbajo(this.id)`) y `_empezarALeer(idCuadro)`, que sube el cuadro arriba del todo antes de decidir: al poner el logo girando, al llegar el texto y al volver a la pantalla con el texto ya cargado (`_accionTerminos()`, `_accionNormativa()`, `_accionAgradecimientos()`), igual en las tres. Un texto que cabe entero en su cuadro enciende el botón en cuanto llega. No hay timeout: el usuario debe leer o hacer scroll manual. Lo vigila el spec 244.
 
 **Spinner inline durante carga de contenido dinámico**: las 5 cajas que cargan contenido por `import()` (términos P10, normativa P15, agradecimientos P18, reto R-1 P8, reto R-2 P16) muestran un spinner — el mismo logo giratorio naranja de `#overlay-carga-aventura` pero en tamaño reducido (`3.2rem`) — en vez de un texto "Cargando...". Reutiliza la animación `@keyframes logo-carga-spin` ya definida para el overlay grande; no se duplica.
 
@@ -4892,7 +4892,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-18ce21fc684d'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-80811c04116d'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8162,6 +8162,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `241-la-tabla-de-los-puzzles-es-una-lista.spec.js` | 2 | La tabla de los puzzles es la lista de `{ id, imagen }` de `js/puzzles-aventuras.js`, sin grupos ni claves con el nombre de un fichero, y sin ids repetidos (PZ-1); y cada reto de puzzle de la Aventura1, preparado para enseñarse (`cargarRetoParaMostrar`), lleva la imagen de su puzzle y su página lo pide por su id (PZ-2; control: los seis de la Aventura1 en español) |
 | `242-las-herramientas-leen-los-datos-de-una-sola-forma.spec.js` | 3 | Cada herramienta de `tools/` lee los datos de `js/` de una sola forma (§18.2): `tools/verificar-lecturas.js` no encuentra ningún `import()`, ningún `import` de `js/`, ningún `require()` de un fichero de `js/` que no sea un JSON, ni `new Function` ni `vm` fuera de `tools/lib/importar-texto.js`, y lee todos los ficheros (HE-1; control: más de ochenta); `importarModulo` carga un módulo con imports relativos, `js/config.js` con su `js/constants.js` (HE-2; control: su nivel de log es el `LOG_LEVELS.DEBUG` de las constantes); y el instrumento ve lo que dice ver: contra el commit `7f13f8d` encuentra sus dieciséis lecturas de otra forma, en once ficheros (HE-3) |
 | `243-el-tamano-del-texto-del-mapa-sale-de-un-solo-constructor.spec.js` | 3 | El tamaño del texto del mapa —las tres capas de nombres de calle y la de los monumentos— sale de un solo constructor, `_tamanoDeTextoDelMapa`, con las paradas de cada capa, sobre la escala de pantalla de los iconos («Nombres de calle — solo Satélite y Nocturno», §11; escalado, §4): la escala de pantalla se calcula en un solo sitio de la app, `escalaDePantalla()` de `js/funciones-mapa.js`, en `codigo-padre.html` su cota está una vez y toda línea que da un `'text-size'` lo toma del constructor (TM-1; control: más de veinte ficheros de la app, y seis líneas con `'text-size'`, las cuatro capas y las dos del cambio de tamaño); el mapa nace con las paradas de cada capa y la escala de la pantalla (TM-2); y al cambiar el tamaño de la ventana cada capa recibe su tamaño con la escala nueva (TM-3; control: con la ventana nueva, la escala es otra) |
+| `244-el-leido-hasta-abajo-sale-de-una-sola-comprobacion.spec.js` | 4 | El «leído hasta abajo» de la selección sale de una sola comprobación, `comprobarLeidoHastaAbajo` («Botones con scroll-gate», §7.1): la condición está en un solo sitio de `En-busca-del-tesoro.html` y los tres cuadros la llaman al moverse (LA-1; control: tres cuadros con `onscroll`); en P10, P15 y P18, con un texto largo, el botón está apagado mientras el texto no llega y hasta leerlo, se enciende abajo y se apaga al subir (LA-2; control: el texto desborda su cuadro); al volver a cada pantalla con su texto ya leído, el texto empieza desde arriba con el botón apagado (LA-3); y con un texto que cabe entero, el botón se enciende en cuanto llega (LA-4) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8701,7 +8702,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 233 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 234 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9220,7 +9221,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-18ce21fc684d';
+const CACHE_VERSION = 'v-80811c04116d';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12628,7 +12629,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-18ce21fc684d';
+const CACHE_VERSION = 'v-80811c04116d';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14609,7 +14610,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
-| `_adelantarTextosDeLaDemo` | clásico 3 (L1213) | módulo 1 | función/objeto |
+| `_adelantarTextosDeLaDemo` | clásico 3 (L1236) | módulo 1 | función/objeto |
 | `_devModeActivo` | clásico 3 (L1134) | módulo 1 | estado |
 | `_resetearFlagsContenido` | clásico 3 (L2689) | módulo 1 | función/objeto |
 | `continuarTrasElegirAventura` | clásico 3 (L2710) | módulo 1 | función/objeto |

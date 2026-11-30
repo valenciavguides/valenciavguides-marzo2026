@@ -857,7 +857,7 @@
   <!-- P10: Términos y Condiciones (carga dinámica desde publico/textos/<idioma>/terminos.json) -->
   <div class="pantalla" id="pantalla10">
     <div class="free-demo">FREE DEMO</div>
-    <div id="terminos-contenido" class="texto-box borde-azul" style="overflow-y:auto;" onscroll="checkTerminosScroll()">
+    <div id="terminos-contenido" class="texto-box borde-azul" style="overflow-y:auto;" onscroll="comprobarLeidoHastaAbajo(this.id)">
       <!-- Contenido cargado dinámicamente según idioma seleccionado -->
       <div class="spinner-inline-wrap"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div>
     </div>
@@ -970,7 +970,7 @@
   <!-- P15: Normativa y Cumplimiento / Seguridad vial -->
   <div class="pantalla" id="pantalla15">
     <div class="free-demo">FREE DEMO</div>
-    <div id="normativa-contenido" class="texto-box borde-azul" style="overflow-y:auto;" onscroll="checkNormativaScroll()">
+    <div id="normativa-contenido" class="texto-box borde-azul" style="overflow-y:auto;" onscroll="comprobarLeidoHastaAbajo(this.id)">
       <div class="spinner-inline-wrap"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div>
     </div>
     <div style="display:flex; gap:1.25rem; justify-content:center; margin-top:0.5rem;">
@@ -1011,7 +1011,7 @@
   <!-- P18: Agradecimientos y Fuentes (solo ?despedida=1) -->
   <div class="pantalla" id="pantalla18">
     <div class="free-demo">FREE DEMO</div>
-    <div id="agradecimientos-contenido" class="texto-box borde-azul" style="overflow-y:auto;" onscroll="checkAgradecimientosScroll()">
+    <div id="agradecimientos-contenido" class="texto-box borde-azul" style="overflow-y:auto;" onscroll="comprobarLeidoHastaAbajo(this.id)">
       <div class="spinner-inline-wrap"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div>
     </div>
     <div style="display:flex; gap:1.25rem; justify-content:center; margin-top:0.5rem;">
@@ -1146,16 +1146,39 @@
     };
 
     // ============================================================
-    // FUNCIÓN: VERIFICAR SCROLL EN TÉRMINOS
+    // LOS TEXTOS QUE HAY QUE LEER HASTA ABAJO: TÉRMINOS (P10), NORMATIVA (P15) Y AGRADECIMIENTOS (P18)
     // ============================================================
-    function checkTerminosScroll() {
-      const contenedor = document.getElementById('terminos-contenido');
-      const boton = document.getElementById('btn-aceptar-terminos');
+    // El botón de seguir de cada uno, por su cuadro.
+    const _BOTON_DEL_TEXTO_A_LEER = {
+      'terminos-contenido': 'btn-aceptar-terminos',
+      'normativa-contenido': 'btn-siguiente-normativa',
+      'agradecimientos-contenido': 'btn-siguiente-agradecimientos',
+    };
+
+    /**
+     * El botón de seguir de un texto que hay que leer entero: encendido solo con el texto en su cuadro y leído hasta abajo
+     * (con 5 px de margen); apagado y atenuado mientras no, también mientras el texto no ha llegado (el logo girando). La
+     * única que lo decide, para los tres: la llaman el `onscroll` de su cuadro y _empezarALeer.
+     */
+    function comprobarLeidoHastaAbajo(idCuadro) {
+      const contenedor = document.getElementById(idCuadro);
+      const boton = document.getElementById(_BOTON_DEL_TEXTO_A_LEER[idCuadro]);
       if (contenedor && boton) {
-        const scrolledToBottom = contenedor.scrollTop + contenedor.clientHeight >= contenedor.scrollHeight - 5;
-        boton.disabled = !scrolledToBottom;
-        boton.style.opacity = scrolledToBottom ? '1' : '0.3';
+        const leido = !contenedor.querySelector('.spinner-inline-spin')
+          && contenedor.scrollTop + contenedor.clientHeight >= contenedor.scrollHeight - 5;
+        boton.disabled = !leido;
+        boton.style.opacity = leido ? '1' : '0.3';
       }
+    }
+
+    /**
+     * Un texto que hay que leer empieza desde arriba, con su botón decidido otra vez: al poner el logo girando, al llegar el
+     * texto y al volver a su pantalla con él ya cargado. Igual en las tres pantallas.
+     */
+    function _empezarALeer(idCuadro) {
+      const contenedor = document.getElementById(idCuadro);
+      if (contenedor) contenedor.scrollTop = 0;
+      comprobarLeidoHastaAbajo(idCuadro);
     }
 
     // ============================================================
@@ -1246,11 +1269,14 @@
       };
     }
 
+    function _accionTerminos() {
+      if (!terminosCargados) { void cargarTerminos(); return; }
+      _empezarALeer('terminos-contenido');
+    }
+
     function _accionAgradecimientos() {
       if (!agradecimientosCargados) { void cargarAgradecimientosOverlay(); return; }
-      const cont = document.getElementById('agradecimientos-contenido');
-      if (cont) cont.scrollTop = 0;
-      checkAgradecimientosScroll();
+      _empezarALeer('agradecimientos-contenido');
     }
 
     // pantalla11: recuerda periódicamente al usuario pulsar play con el guante
@@ -1331,9 +1357,7 @@
         });
       }
       if (!normativaCargada) { void cargarNormativaOverlay(); return; }
-      const cont = document.getElementById('normativa-contenido');
-      if (cont) cont.scrollTop = 0;
-      checkNormativaScroll();
+      _empezarALeer('normativa-contenido');
     }
 
     // ============================================================
@@ -1385,7 +1409,7 @@
       7:  () => void cargarAventurasDinamicamente(),
       8:  () => { if (!retoCargadoR1) void cargarRetoR1(); },
       9:  () => globalThis._pintarTarjetasDeAventura(),
-      10: () => { if (!terminosCargados) void cargarTerminos(); },
+      10: () => _accionTerminos(),
       // async porque _iniciarGuantePlayHint() necesita esperar a que cargarAudioIntro()
       // decida si hay botón real que señalar (o lo oculta, sin audio) antes de animar el
       // guante — llamarlos en paralelo (como antes) dejaba una carrera real: el guante
@@ -1483,9 +1507,8 @@
     async function cargarTerminos() {
       const contenedor = document.getElementById('terminos-contenido');
       const idioma = idiomaSeleccionado;
-      const boton = document.getElementById('btn-aceptar-terminos');
-      if (boton) { boton.disabled = true; boton.style.opacity = '0.3'; }
       contenedor.innerHTML = _ESPERANDO_HTML;
+      _empezarALeer('terminos-contenido');
       let terminos;
       try {
         terminos = await _conseguir(`P10-${idioma}`, () => _textoPublico('terminos', idioma), () => { if (!terminosCargados) void cargarTerminos(); });
@@ -1501,6 +1524,7 @@
       } else {
         contenedor.innerHTML = '<p>Los términos para este idioma no están disponibles aún.</p>';
       }
+      _empezarALeer('terminos-contenido');
     }
 
     // ============================================================
@@ -1975,10 +1999,9 @@
 
     async function cargarAgradecimientosOverlay() {
       const contenedor = document.getElementById('agradecimientos-contenido');
-      const boton = document.getElementById('btn-siguiente-agradecimientos');
-      if (boton) { boton.disabled = true; boton.style.opacity = '0.3'; }
       const idioma = idiomaSeleccionado;
       contenedor.innerHTML = _ESPERANDO_HTML;
+      _empezarALeer('agradecimientos-contenido');
       let contenido;
       try {
         contenido = await _conseguir(`P18-${idioma}`, () => _textoPublico('agradecimientos', idioma), () => { if (!agradecimientosCargados) void cargarAgradecimientosOverlay(); });
@@ -1993,18 +2016,7 @@
       } else {
         contenedor.innerHTML = '<p>Agradecimientos no disponibles para este idioma.</p>';
       }
-      contenedor.scrollTop = 0;
-      checkAgradecimientosScroll();
-    }
-
-    function checkAgradecimientosScroll() {
-      const contenedor = document.getElementById('agradecimientos-contenido');
-      const boton = document.getElementById('btn-siguiente-agradecimientos');
-      if (contenedor && boton) {
-        const scrolledToBottom = contenedor.scrollTop + contenedor.clientHeight >= contenedor.scrollHeight - 5;
-        boton.disabled = !scrolledToBottom;
-        boton.style.opacity = scrolledToBottom ? '1' : '0.3';
-      }
+      _empezarALeer('agradecimientos-contenido');
     }
 
     function aceptarAgradecimientos() {
@@ -2057,10 +2069,9 @@
 
     async function cargarNormativaOverlay() {
       const contenedor = document.getElementById('normativa-contenido');
-      const boton = document.getElementById('btn-siguiente-normativa');
-      if (boton) { boton.disabled = true; boton.style.opacity = '0.3'; }
       const idioma = idiomaSeleccionado;
       contenedor.innerHTML = _ESPERANDO_HTML;
+      _empezarALeer('normativa-contenido');
       let contenido;
       try {
         contenido = await _conseguir(`P15-${idioma}`, () => _textoPublico('normativa', idioma), () => { if (!normativaCargada) void cargarNormativaOverlay(); });
@@ -2075,18 +2086,7 @@
       } else {
         contenedor.innerHTML = '<p>Normativa no disponible para este idioma.</p>';
       }
-      contenedor.scrollTop = 0;
-      checkNormativaScroll();
-    }
-
-    function checkNormativaScroll() {
-      const contenedor = document.getElementById('normativa-contenido');
-      const boton = document.getElementById('btn-siguiente-normativa');
-      if (contenedor && boton) {
-        const scrolledToBottom = contenedor.scrollTop + contenedor.clientHeight >= contenedor.scrollHeight - 5;
-        boton.disabled = !scrolledToBottom;
-        boton.style.opacity = scrolledToBottom ? '1' : '0.3';
-      }
+      _empezarALeer('normativa-contenido');
     }
 
     function aceptarNormativa() {
@@ -2697,7 +2697,7 @@
     };
 
     // Exponer funciones llamadas desde atributos HTML onclick/oninput/onscroll
-    globalThis.checkTerminosScroll = checkTerminosScroll;
+    globalThis.comprobarLeidoHastaAbajo = comprobarLeidoHastaAbajo;
     globalThis.validarCodigo = validarCodigo;
     globalThis.confirmarIdioma = confirmarIdioma;
     globalThis.aceptarAgradecimientos = aceptarAgradecimientos;
