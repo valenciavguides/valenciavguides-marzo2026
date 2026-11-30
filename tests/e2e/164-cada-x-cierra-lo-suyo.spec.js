@@ -47,6 +47,7 @@
 const { test, expect } = require('@playwright/test');
 const path = require('path');
 const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, abrirHijoEnMarco } = require('./helpers/boot');
+const { arrancarAventura, seleccion, seVe } = require('./helpers/aventura');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 /** Donde está el usuario: el punto de inicio de la Aventura1 (Torres de Serranos). */
@@ -55,19 +56,6 @@ const MADRID = { lat: 40.41678, lng: -3.70379 };
 const IMAGEN = 'imagenes/imagenes-aplicación/imagen-no-internet.png';
 const VIDEO = 'publico/videos/video_intro_ejemplo.mp4';
 const X = '.btn-cerrar-overlay';
-
-/** ¿Se ve? Caja con tamaño y ni él ni ningún antepasado oculto. */
-const seVe = (frame, sel) => frame.evaluate((s) => {
-  const el = document.querySelector(s);
-  if (!el) return false;
-  const r = el.getBoundingClientRect();
-  if (r.width < 2 || r.height < 2) return false;
-  for (let e = el; e; e = e.parentElement) {
-    const cs = getComputedStyle(e);
-    if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) return false;
-  }
-  return true;
-}, sel);
 
 /**
  * El cierre con el reloj de la página. Antes de pulsar, apunta en la página cuándo llega el clic a la ✗ de la capa y
@@ -114,8 +102,6 @@ async function esperarCierre(page, nombre) {
   expect(cerrada - clic, `${nombre}: la ✗ tarda más de 5 s en cerrarla`).toBeLessThan(5_000);
 }
 
-const seleccion = (page) => page.frames().find((f) => f.name() === 'seleccion');
-
 async function prepararPagina(page, context, posicion = INICIO) {
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation(posicion);
@@ -130,40 +116,6 @@ async function arrancarPadre(page) {
   await page.waitForFunction(() => globalThis.sistemaInicializado === true, null, { timeout: 45_000 });
   await page.waitForFunction(() => !document.body.classList.contains('loading'), null, { timeout: 30_000 });
   await page.waitForFunction(() => getComputedStyle(document.getElementById('loading-overlay')).display === 'none', null, { timeout: 30_000 });
-}
-
-/** El recorrido real desde elegir hasta la aventura en marcha (el mismo que los specs 128 y 131). */
-async function arrancarAventura(page) {
-  await page.waitForFunction(
-    () => document.getElementById('seleccion')?.contentWindow?.mensajeria?.tieneControlador?.('SISTEMA.PADRE_CONFIRMA_HIJO_LISTO') === true,
-    null, { timeout: 30_000 },
-  );
-  const f = seleccion(page);
-  await f.evaluate(() => globalThis.seleccionarIdioma('es'));
-  await f.evaluate(() => mostrar(7));
-  await f.waitForFunction(() => document.querySelectorAll('#aventuras-dinamicas button:not([disabled])').length >= 2, null, { timeout: 20_000 });
-  await f.evaluate(() => globalThis.seleccionarAventura('Aventura1'));
-  await f.evaluate(() => { if (getComputedStyle(document.getElementById('mapa-vintage-overlay')).display !== 'none') cerrarMapaVintage(); });
-  await f.evaluate(() => mostrar(15));
-  await page.waitForFunction(() => globalThis._iframesPreCargadosP15 === true, null, { timeout: 90_000 });
-  await f.evaluate(() => mostrar(17));
-  await f.evaluate(() => document.querySelector('#pantalla17 .btn-mundo-verde').click());
-  await page.waitForFunction(
-    () => globalThis.estadoPadre?.modo?.actual === 'aventura' && globalThis.aventuraSeleccionada === 'Aventura1'
-      && getComputedStyle(document.getElementById('seleccion')).display === 'none'
-      && !document.body.classList.contains('loading') && !!globalThis.estadoPadre?.elementoActual
-      && getComputedStyle(document.getElementById('loading-overlay')).display === 'none',
-    null, { timeout: 60_000 },
-  );
-  // Las dos lecturas siguientes del GPS confirman la llegada y sacan el cartel de llegada al inicio (spec 131): se cierra
-  // antes de empezar.
-  for (let i = 0; i < 2; i++) {
-    await page.evaluate((c) => globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { ...c, accuracy: 8 } }), INICIO);
-  }
-  const cartel = page.locator('#cartel-llegada-parada');
-  await expect(cartel).toHaveCount(1);
-  await cartel.locator(X).click();
-  await expect(cartel).toHaveCount(0);
 }
 
 for (const gesto of ['ratón', 'dedo']) {

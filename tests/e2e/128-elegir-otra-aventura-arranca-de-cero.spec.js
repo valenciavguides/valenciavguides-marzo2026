@@ -32,10 +32,9 @@
 const { test, expect } = require('@playwright/test');
 const path = require('path');
 const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./helpers/boot');
+const { arrancarAventura, seleccion } = require('./helpers/aventura');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
-
-const seleccion = (page) => page.frames().find((f) => f.name() === 'seleccion');
 
 /** El arranque entero: sistema inicializado, pantalla de carga del padre retirada y el bus de la selección montado. */
 async function arranqueTerminado(page) {
@@ -64,28 +63,6 @@ const estadoDelPadre = (page) => page.evaluate(() => ({
   aventuraGuardada: localStorage.getItem('vv_aventura_iniciada'),
 }));
 
-/** El recorrido real desde elegir hasta la aventura en marcha: elegir, normativa (el padre carga los hijos), logos y su botón. */
-async function arrancarAventura(page, aventura) {
-  const f = seleccion(page);
-  await f.evaluate(() => globalThis.seleccionarIdioma('es'));
-  await f.evaluate(() => mostrar(7));
-  await f.waitForFunction(() => document.querySelectorAll('#aventuras-dinamicas button:not([disabled])').length >= 2, null, { timeout: 20_000 });
-  await f.evaluate((a) => globalThis.seleccionarAventura(a), aventura);
-  await f.evaluate(() => { if (getComputedStyle(document.getElementById('mapa-vintage-overlay')).display !== 'none') cerrarMapaVintage(); });
-  await f.evaluate(() => mostrar(15));
-  await page.waitForFunction(() => globalThis._iframesPreCargadosP15 === true, null, { timeout: 90_000 });
-  await f.evaluate(() => mostrar(17));
-  await f.evaluate(() => document.querySelector('#pantalla17 .btn-mundo-verde').click());
-  // En marcha: modo aventura, la selección oculta, hijo2 a la vista, la pantalla de carga del padre retirada y una parada fijada.
-  await page.waitForFunction(
-    (a) => globalThis.estadoPadre?.modo?.actual === 'aventura' && globalThis.aventuraSeleccionada === a
-      && getComputedStyle(document.getElementById('seleccion')).display === 'none'
-      && getComputedStyle(document.getElementById('hijo2')).display !== 'none'
-      && !document.body.classList.contains('loading') && !!globalThis.estadoPadre?.elementoActual,
-    aventura, { timeout: 60_000 },
-  );
-}
-
 test.describe('EO — «Elegir otra aventura» arranca de cero', () => {
   test.beforeEach(async ({ page, context }) => {
     // La normativa enciende el GPS: el permiso y la posición se dan ANTES de abrir la página.
@@ -102,7 +79,7 @@ test.describe('EO — «Elegir otra aventura» arranca de cero', () => {
     test.setTimeout(180_000);
 
     // Control: la primera arranca con estos mismos pasos.
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1', cerrarLlegada: false });
     const primera = await estadoDelPadre(page);
     expect(primera.aventuraGuardada, 'la primera aventura queda guardada como iniciada').toContain('Aventura1');
     expect((await estadoDeLaSeleccion(page)).arrancando, 'y la selección la ha dado por arrancada').toBe(true);
@@ -122,7 +99,7 @@ test.describe('EO — «Elegir otra aventura» arranca de cero', () => {
       .toEqual({ pantalla: ['pantalla1'], arrancando: false, pantallaDeCargaALaVista: false });
     expect(await page.evaluate(() => !!document.getElementById('btn-continuar-aventura')), 'sin oferta de reanudar').toBe(false);
 
-    await arrancarAventura(page, 'Aventura2');
+    await arrancarAventura(page, { aventura: 'Aventura2', cerrarLlegada: false });
     const segunda = await estadoDelPadre(page);
     expect(segunda.aventura).toBe('Aventura2');
     expect(segunda.parada, 'la parada es de la segunda aventura, no la que dejó la primera').not.toBe(primera.parada);

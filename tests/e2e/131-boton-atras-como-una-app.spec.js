@@ -53,9 +53,9 @@
 const { test, expect } = require('@playwright/test');
 const path = require('path');
 const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./helpers/boot');
+const { arrancarAventura, seleccion } = require('./helpers/aventura');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
-const seleccion = (page) => page.frames().find((f) => f.name() === 'seleccion');
 /** Donde está el usuario: el punto de inicio de la Aventura1 (Torres de Serranos). */
 const INICIO = { latitude: 39.47876, longitude: -0.37626 };
 
@@ -66,40 +66,6 @@ async function arranqueTerminado(page) {
     () => document.getElementById('seleccion')?.contentWindow?.mensajeria?.tieneControlador?.('SISTEMA.PADRE_CONFIRMA_HIJO_LISTO') === true,
     null, { timeout: 30_000 },
   );
-}
-
-/** El recorrido real desde elegir hasta la aventura en marcha (el mismo que el spec 128). */
-async function arrancarAventura(page, aventura) {
-  const f = seleccion(page);
-  await f.evaluate(() => globalThis.seleccionarIdioma('es'));
-  await f.evaluate(() => mostrar(7));
-  await f.waitForFunction(() => document.querySelectorAll('#aventuras-dinamicas button:not([disabled])').length >= 2, null, { timeout: 20_000 });
-  await f.evaluate((a) => globalThis.seleccionarAventura(a), aventura);
-  await f.evaluate(() => { if (getComputedStyle(document.getElementById('mapa-vintage-overlay')).display !== 'none') cerrarMapaVintage(); });
-  await f.evaluate(() => mostrar(15));
-  await page.waitForFunction(() => globalThis._iframesPreCargadosP15 === true, null, { timeout: 90_000 });
-  await f.evaluate(() => mostrar(17));
-  await f.evaluate(() => document.querySelector('#pantalla17 .btn-mundo-verde').click());
-  // En marcha y a la vista: la pantalla de carga del padre se desvanece en 0,5 s después de quitar `body.loading`,
-  // y mientras tanto sigue encima de todo (spinner incluido); hasta que desaparece, el usuario no puede tocar nada.
-  await page.waitForFunction(
-    (a) => globalThis.estadoPadre?.modo?.actual === 'aventura' && globalThis.aventuraSeleccionada === a
-      && getComputedStyle(document.getElementById('seleccion')).display === 'none'
-      && !document.body.classList.contains('loading') && !!globalThis.estadoPadre?.elementoActual
-      && getComputedStyle(document.getElementById('loading-overlay')).display === 'none',
-    aventura, { timeout: 60_000 },
-  );
-  // En el punto de inicio sale el cartel de llegada, con la ✕ común: una capa más, y «atrás» la cierra antes que nada.
-  // Sale con la llegada confirmada (dos de las cuatro últimas lecturas dentro del radio) ya en AVENTURA. El GPS real da
-  // lecturas cada poco; el emulado da una sola, al encenderse en P15. Aquí se dan las dos que daría el GPS real (como el
-  // spec 32), y el cartel se cierra con su ✕, como lo cerraría el usuario: cada caso empieza sin nada delante.
-  for (let i = 0; i < 2; i++) {
-    await page.evaluate((c) => globalThis.funcionesMapa.procesarPosicionGPSParaAventura({ coords: { ...c, accuracy: 8 } }), INICIO);
-  }
-  const cartel = page.locator('#cartel-llegada-parada');
-  await expect(cartel, 'el cartel de llegada al inicio').toHaveCount(1);
-  await cartel.locator('.btn-cerrar-overlay').click();
-  await expect(cartel).toHaveCount(0);
 }
 
 const hayDialogo = (page) => page.evaluate(() => !!document.getElementById('btn-vuelta-continuar'));
@@ -135,7 +101,7 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
 
   test('BA-1. Sesión recién abierta: atrás enseña el diálogo, el siguiente lo cierra y el otro lo vuelve a enseñar', async ({ page }) => {
     test.setTimeout(180_000);
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1' });
 
     await atras(page);
     await expect.poll(() => hayDialogo(page), { timeout: 5_000 }).toBe(true);
@@ -152,7 +118,7 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
 
   test('BA-2. Primero lo que hay delante: el listado de paradas y el asistente, uno por pulsación', async ({ page }) => {
     test.setTimeout(180_000);
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1' });
 
     // El listado de paradas (✕ común) y, encima o al lado, el asistente.
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: globalThis.TIPOS_MENSAJE.PARADAS.LISTADO_TOGGLE, datos: {} }));
@@ -180,7 +146,7 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
 
   test('BA-3. Un desplegable abierto se cierra con atrás, sin diálogo', async ({ page }) => {
     test.setTimeout(180_000);
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1' });
     // El desplegable del tipo de mapa, abierto como lo abre el usuario: su botón principal.
     const abierto = () => page.evaluate(() => {
       const d = document.querySelector('#selector-tipo-mapa > div:nth-child(2)');
@@ -196,7 +162,7 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
 
   test('BA-4. La ventana del reto no se cierra: el diálogo sale encima y al continuar sigue a la vista', async ({ page }) => {
     test.setTimeout(180_000);
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1' });
     // La ventana del reto a la vista, como la deja el padre al mostrar un reto (z-index por encima del diálogo).
     await page.evaluate(() => document.getElementById('hijo4').classList.add('visible'));
     await expect(page.locator('#hijo4')).toBeVisible();
@@ -218,7 +184,7 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
 
   test('BA-5. Con el modal de fin de aventura, atrás no hace nada', async ({ page }) => {
     test.setTimeout(180_000);
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1' });
     // Basta su presencia, como en el spec 72 (CR-6): el escucha mira si está.
     await page.evaluate(() => {
       const modal = document.createElement('div');
@@ -234,7 +200,7 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
 
   test('BA-6. Sin aventura en marcha, con otra aventura elegida en la selección, atrás no enseña el diálogo', async ({ page }) => {
     test.setTimeout(240_000);
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1' });
     // «Elegir otra aventura» del diálogo de vuelta: recarga la página.
     await atras(page);
     await expect.poll(() => hayDialogo(page), { timeout: 5_000 }).toBe(true);
@@ -259,7 +225,7 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
 
   test('BA-7. El menú de hijo1 se cierra con atrás, después de lo que tiene encima', async ({ page }) => {
     test.setTimeout(180_000);
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1' });
     await abrirMenuDeHijo1(page);
     // Encima del menú, el listado de paradas, que es del padre y lleva la ✕ común.
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: globalThis.TIPOS_MENSAJE.PARADAS.LISTADO_TOGGLE, datos: {} }));
@@ -280,7 +246,7 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
 
   test('BA-8. El modal interno del asistente se cierra antes que el asistente', async ({ page }) => {
     test.setTimeout(180_000);
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1' });
     await page.evaluate(() => document.getElementById('btn-chat-soporte').click());
     await expect(page.locator('#hijo6-chat')).toBeVisible();
     const chat = page.frames().find((f) => f.name() === 'hijo6-chat');
@@ -309,7 +275,7 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
     // El mapa completo pinta con Leaflet, que el arnés sustituye por un fichero vacío: aquí se deja pasar el de
     // verdad, como en el spec 54 (MC-3). La ruta registrada después es la que se aplica.
     await page.route('**/cdnjs.cloudflare.com/ajax/libs/leaflet/**', (route) => route.continue());
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1' });
     // El mismo mensaje que manda el botón del mapa completo de hijo2.
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({
       tipo: globalThis.TIPOS_MENSAJE.NAVEGACION.MOSTRAR_MAPA_COMPLETO,
@@ -339,7 +305,7 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
 
   test('BA-10. La ventana del temporizador se cierra con atrás, sin diálogo', async ({ page }) => {
     test.setTimeout(180_000);
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1' });
     // El mismo mensaje que manda el icono del temporizador de hijo1.
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: globalThis.TIPOS_MENSAJE.TEMPORIZADOR.TOGGLE, datos: {} }));
     await expect(page.locator('#ventana-temporizador-padre')).toBeVisible();
@@ -354,7 +320,7 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
 
   test('BA-12. La ventana del vídeo mientras se precarga (presente e invisible) no cuenta: atrás enseña el diálogo', async ({ page }) => {
     test.setTimeout(180_000);
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1' });
     // La ventana del vídeo como la deja la precarga del vídeo del tramo siguiente (_precargarVideoParada): creada con el
     // marcado de _crearVideoOverlayEl, sin abrir (sin la clase `visible`). Su CSS la deja presente e imperceptible
     // (1 px, opacidad 0) para que el navegador no pare la descarga.
@@ -375,7 +341,7 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
 
   test('BA-11. Con la ventana del reto encima del menú de hijo1, atrás enseña el diálogo y no toca el menú', async ({ page }) => {
     test.setTimeout(180_000);
-    await arrancarAventura(page, 'Aventura1');
+    await arrancarAventura(page, { aventura: 'Aventura1' });
     await abrirMenuDeHijo1(page);
     // La ventana del reto a la vista, como en BA-4.
     await page.evaluate(() => document.getElementById('hijo4').classList.add('visible'));
