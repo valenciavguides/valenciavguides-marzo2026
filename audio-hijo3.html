@@ -1322,15 +1322,21 @@
         });
 
         // El banner con el rótulo del elemento (lo compone el padre: js/nombres-en-pantalla.js), con efecto marquee si no cabe.
+        // Si cabe se mide en el fotograma siguiente, y solo para el último rótulo que llegó (su turno): con dos en el mismo
+        // fotograma —al entrar en AVENTURA el padre pone el inicio, y otro elemento puede llegar enseguida—, la medida del
+        // primero mediría el texto del segundo y, si ese no cabe, escribiría encima el primero duplicado (spec 247).
+        let _turnoDelTitulo = 0;
         function _ponerTituloParada(titulo) {
             const tituloEl = document.getElementById('titulo-parada');
             const tituloSpan = document.getElementById('titulo-parada-text');
             if (!tituloEl || !tituloSpan) return;
+            const turno = ++_turnoDelTitulo;
             tituloSpan.textContent = titulo || '';
             tituloEl.classList.remove('marquee');
             if (!titulo) return;
             // Activar marquee si el texto es más ancho que el contenedor
             requestAnimationFrame(() => {
+                if (turno !== _turnoDelTitulo) return;
                 if (tituloSpan.scrollWidth > tituloEl.clientWidth) {
                     // Duplicar texto para efecto continuo
                     tituloSpan.textContent = titulo + '\u00A0\u00A0\u00A0\u00A0\u00A0' + titulo;

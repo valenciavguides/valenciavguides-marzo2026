@@ -2791,7 +2791,7 @@ sequenceDiagram
 |----------|-----------|-----------|----|
 | Elemento audio | (interno, sin ID público) | `src = ""`, sin reproducir | Al recibir `AUDIO.REPRODUCIR_REQUEST` → se asigna `src`, se actualiza el título, la barra de progreso se resetea a 0 (`_resetearProgresoVisual()`); `.play()` solo si `autoplay===true` (el padre siempre envía `autoplay:false`) |
 | Barra de progreso | `#progressContainer` (contenedor, no un `<input>`) / `#progressBar` (relleno `#0BDA51`) | Valor 0, clase `deshabilitado` (thumb rojo `#ED2100`, sin interacción) | El relleno se actualiza con evento `timeupdate` del audio cada ~250 ms. Vuelve a 0 en tres momentos: al cargar un audio nuevo (arriba), al terminar de reproducirse (evento `ended`, antes de notificar `AUDIO.FIN_REPRODUCCION`), y al recibir el comando `stop` del overlay de audio del padre (`_manejarAudioControl('stop', ...)`) — nunca se queda con el progreso del audio anterior mientras el padre resuelve cuál toca a continuación, ni con el de un audio que el usuario detuvo a mano. El thumb (barra vertical, `.progress-container::after`) solo se puede arrastrar (clic/touch/teclado) cuando el padre confirma `#audio-main-toggle-btn` habilitado (`CONTROL.HABILITAR/DESHABILITAR {control:'progressBar'}`) o en modo CASA — clase `deshabilitado` quitada/puesta por `_actualizarSeekHabilitado()` |
-| Título de pista | `#titulo-parada` › `#titulo-parada-text`, dentro de `.content-left` | Texto vacío | El rótulo del elemento («📌N: nombre» o «📌N: inicio → 🎯: fin», con « 🧭» al final), que le llega con su cambio de parada (`titulo`, §10.1, «Nombres en pantalla»); lo pone `_ponerTituloParada()`, con efecto marquee si no cabe |
+| Título de pista | `#titulo-parada` › `#titulo-parada-text`, dentro de `.content-left` | Texto vacío | El rótulo del elemento («📌N: nombre» o «📌N: inicio → 🎯: fin», con « 🧭» al final), que le llega con su cambio de parada (`titulo`, §10.1, «Nombres en pantalla»); lo pone `_ponerTituloParada()`. Si no cabe, en el fotograma siguiente lo escribe dos veces seguidas, separadas por cinco espacios duros, y le pone `.marquee`, que lo hace correr en bucle (`marquee-scroll`, 10 s); esa medida la hace solo el último rótulo que llegó (`_turnoDelTitulo`), así que con dos en el mismo fotograma manda el último (spec 247) |
 | Botón retos | `#retosBtn` | `disabled = true`, `opacity: 0.5`, `pointer-events: none` | Ver tabla de habilitación ↓ |
 
 #### Habilitación y deshabilitación de `#retosBtn`
@@ -4892,7 +4892,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-b12d2849f8eb'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-e29805221c0e'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8165,6 +8165,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `244-el-leido-hasta-abajo-sale-de-una-sola-comprobacion.spec.js` | 4 | El «leído hasta abajo» de la selección sale de una sola comprobación, `comprobarLeidoHastaAbajo` («Botones con scroll-gate», §7.1): la condición está en un solo sitio de `En-busca-del-tesoro.html` y los tres cuadros la llaman al moverse (LA-1; control: tres cuadros con `onscroll`); en P10, P15 y P18, con un texto largo, el botón está apagado mientras el texto no llega y hasta leerlo, se enciende abajo y se apaga al subir (LA-2; control: el texto desborda su cuadro); al volver a cada pantalla con su texto ya leído, el texto empieza desde arriba con el botón apagado (LA-3); y con un texto que cabe entero, el botón se enciende en cuanto llega (LA-4) |
 | `245-los-diez-carteles-salen-de-un-solo-constructor.spec.js` | 3 | Los diez carteles del padre salen de un solo constructor, `_montarCartel` (§4.7h, §25.5e): su capa está escrita una vez en `codigo-padre.html`, ningún cartel pone su id a mano y el constructor monta los diez de `_TODOS_LOS_CARTELES_IDS`, cada uno una vez (CA-1; control: la familia son diez); los seis que siempre ganan, abiertos con su abridor, quitan el cartel que hubiera, salen con la caja de siempre —el de rescate, con su alto máximo y su scroll—, con la ✗ delante, vibran una vez y se cierran solos a los 10 s (CA-2); y los tres recordatorios y el aviso de progreso, por su camino, salen con la misma caja y la ✗, vibran una vez y se cierran solos a los 7 s (CA-3). Los plazos, con el reloj simulado; la caja, declaración por declaración contra un elemento de referencia |
 | `246-las-seis-pantallas-de-distancia-salen-de-un-solo-constructor.spec.js` | 2 | Las seis pantallas de distancia del GPS —el cartel de los 5 km, perdido, lejos, desviado, fuera de rango y precisión— salen de un solo constructor, `_montarPantallaDistancia`, con lo propio de cada una en `_PANTALLAS_DISTANCIA`, y se sacan y se quitan con `_mostrarPantallaDistancia` y `_quitarPantallaDistancia` (§31.4-§31.6): su clase está escrita una vez en `codigo-padre.html`, no queda ningún constructor de una pantalla, la tabla tiene las seis de `_SNOOZE_DURACION_MS`, el constructor se llama desde un solo sitio y cada pantalla se saca y se quita con las comunes, una vez cada una (PD-1; control: son seis); y las seis, abiertas por su camino en AVENTURA, se ven con su forma de siempre, elemento por elemento —la imagen, la fila con lo medido y su máximo, el reintento y la ✗, con sus ids, clases, textos y atributos—, y su ✗ las cierra con su descanso (PD-2) |
+| `247-el-banner-de-hijo3-acaba-con-el-ultimo-rotulo.spec.js` | 3 | El banner de hijo3 acaba con el último rótulo que le llega («Elementos UI y botones», §7.4): con dos rótulos en la misma tarea, por el controlador real de `NAVEGACION.CAMBIO_PARADA` —uno corto y uno largo—, el banner dice el último justo después y dos fotogramas después, en su marquesina y sin rastro del primero (BH-1; control: el corto duplicado cabe en el banner y el largo no); un rótulo largo solo sale dos veces, con sus cinco espacios duros y `.marquee` (BH-2); y uno corto, una vez y sin `.marquee` (BH-3) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8704,7 +8705,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 236 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 237 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9223,7 +9224,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-b12d2849f8eb';
+const CACHE_VERSION = 'v-e29805221c0e';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12631,7 +12632,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-b12d2849f8eb';
+const CACHE_VERSION = 'v-e29805221c0e';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
