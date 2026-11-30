@@ -4892,7 +4892,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-42cbed8d2a7e'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-b12d2849f8eb'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8164,6 +8164,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `243-el-tamano-del-texto-del-mapa-sale-de-un-solo-constructor.spec.js` | 3 | El tamaño del texto del mapa —las tres capas de nombres de calle y la de los monumentos— sale de un solo constructor, `_tamanoDeTextoDelMapa`, con las paradas de cada capa, sobre la escala de pantalla de los iconos («Nombres de calle — solo Satélite y Nocturno», §11; escalado, §4): la escala de pantalla se calcula en un solo sitio de la app, `escalaDePantalla()` de `js/funciones-mapa.js`, en `codigo-padre.html` su cota está una vez y toda línea que da un `'text-size'` lo toma del constructor (TM-1; control: más de veinte ficheros de la app, y seis líneas con `'text-size'`, las cuatro capas y las dos del cambio de tamaño); el mapa nace con las paradas de cada capa y la escala de la pantalla (TM-2); y al cambiar el tamaño de la ventana cada capa recibe su tamaño con la escala nueva (TM-3; control: con la ventana nueva, la escala es otra) |
 | `244-el-leido-hasta-abajo-sale-de-una-sola-comprobacion.spec.js` | 4 | El «leído hasta abajo» de la selección sale de una sola comprobación, `comprobarLeidoHastaAbajo` («Botones con scroll-gate», §7.1): la condición está en un solo sitio de `En-busca-del-tesoro.html` y los tres cuadros la llaman al moverse (LA-1; control: tres cuadros con `onscroll`); en P10, P15 y P18, con un texto largo, el botón está apagado mientras el texto no llega y hasta leerlo, se enciende abajo y se apaga al subir (LA-2; control: el texto desborda su cuadro); al volver a cada pantalla con su texto ya leído, el texto empieza desde arriba con el botón apagado (LA-3); y con un texto que cabe entero, el botón se enciende en cuanto llega (LA-4) |
 | `245-los-diez-carteles-salen-de-un-solo-constructor.spec.js` | 3 | Los diez carteles del padre salen de un solo constructor, `_montarCartel` (§4.7h, §25.5e): su capa está escrita una vez en `codigo-padre.html`, ningún cartel pone su id a mano y el constructor monta los diez de `_TODOS_LOS_CARTELES_IDS`, cada uno una vez (CA-1; control: la familia son diez); los seis que siempre ganan, abiertos con su abridor, quitan el cartel que hubiera, salen con la caja de siempre —el de rescate, con su alto máximo y su scroll—, con la ✗ delante, vibran una vez y se cierran solos a los 10 s (CA-2); y los tres recordatorios y el aviso de progreso, por su camino, salen con la misma caja y la ✗, vibran una vez y se cierran solos a los 7 s (CA-3). Los plazos, con el reloj simulado; la caja, declaración por declaración contra un elemento de referencia |
+| `246-las-seis-pantallas-de-distancia-salen-de-un-solo-constructor.spec.js` | 2 | Las seis pantallas de distancia del GPS —el cartel de los 5 km, perdido, lejos, desviado, fuera de rango y precisión— salen de un solo constructor, `_montarPantallaDistancia`, con lo propio de cada una en `_PANTALLAS_DISTANCIA`, y se sacan y se quitan con `_mostrarPantallaDistancia` y `_quitarPantallaDistancia` (§31.4-§31.6): su clase está escrita una vez en `codigo-padre.html`, no queda ningún constructor de una pantalla, la tabla tiene las seis de `_SNOOZE_DURACION_MS`, el constructor se llama desde un solo sitio y cada pantalla se saca y se quita con las comunes, una vez cada una (PD-1; control: son seis); y las seis, abiertas por su camino en AVENTURA, se ven con su forma de siempre, elemento por elemento —la imagen, la fila con lo medido y su máximo, el reintento y la ✗, con sus ids, clases, textos y atributos—, y su ✗ las cierra con su descanso (PD-2) |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8703,7 +8704,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 235 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 236 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9222,7 +9223,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-42cbed8d2a7e';
+const CACHE_VERSION = 'v-b12d2849f8eb';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12630,7 +12631,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-42cbed8d2a7e';
+const CACHE_VERSION = 'v-b12d2849f8eb';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -12862,9 +12863,11 @@ Pasado ese tiempo, la pantalla vuelve a aparecer una vez como recordatorio (de q
 
 Ese ciclo es el de las 4 pantallas de franja, que hijo2 realimenta en cada posición, y el del cartel del bloqueo de 5 km, que `_check5kmFromRoute()` vuelve a pedir en cada lectura mientras dura el bloqueo (§31.5). El aviso de precisión se pide una sola vez —`precisionDeLaLectura` lo pide una vez por episodio de señal no fiable—: cerrado con ✗, no reaparece hasta un episodio nuevo, y entonces solo si su tiempo de espera ha pasado.
 
-**Qué pantalla sale lo decide un solo sitio:** `_puedeSalirPantallaDistanciaGPS(id)` (Script 1), al principio de cada `show…Overlay()` de la familia, con todo lo que cuenta: el modo (solo en AVENTURA; fuera de él, la pantalla pedida se oculta); el bloqueo de 5 km (`__VV_5KM_BLOCKED`), que manda mientras dura —solo sale su cartel, y al pedirse cualquiera de las seis se ocultan las otras cinco—; y el tiempo de espera de la ✗ de cada una. Sin bloqueo, el cartel del bloqueo no sale. Lo que se pide durante el bloqueo no sale: las pantallas de franja (las pide hijo2) vuelven con la primera lectura que llega sin bloqueo, y el aviso de precisión queda apuntado (`_avisoPrecisionPedido`: lo pide `precisionDeLaLectura`, y lo retiran la primera lectura fiable y su ✗) y sale al levantarse el bloqueo si la precisión no ha vuelto.
+**Qué pantalla sale lo decide un solo sitio:** `_puedeSalirPantallaDistanciaGPS(id)` (Script 1), al principio de `_mostrarPantallaDistancia(id)`, por la que salen las seis, con todo lo que cuenta: el modo (solo en AVENTURA; fuera de él, la pantalla pedida se oculta); el bloqueo de 5 km (`__VV_5KM_BLOCKED`), que manda mientras dura —solo sale su cartel, y al pedirse cualquiera de las seis se ocultan las otras cinco—; y el tiempo de espera de la ✗ de cada una. Sin bloqueo, el cartel del bloqueo no sale. Lo que se pide durante el bloqueo no sale: las pantallas de franja (las pide hijo2) vuelven con la primera lectura que llega sin bloqueo, y el aviso de precisión queda apuntado (`_avisoPrecisionPedido`: lo pide `precisionDeLaLectura`, y lo retiran la primera lectura fiable y su ✗) y sale al levantarse el bloqueo si la precisión no ha vuelto.
 
 **Banda inferior del botón de reintento:** en todas las pantallas de esta familia, la imagen ocupa el espacio flexible superior de `.gps-inner` (`object-fit:contain`, no `position:absolute` cubriendo todo el recuadro) y el botón 🛰️🔄 vive dentro de `.gps-banda-inferior`, una franja de fondo oscuro con altura propia (mín. 5.5rem) debajo de la imagen — así el botón nunca tapa parte de la foto. La píldora de distancia (arriba) y el botón de cierre (esquina superior derecha) siguen posicionados en absoluto sobre la imagen, sin cambios — salvo `gps-precision-overlay` (aviso de precisión), que no tiene píldora de distancia porque no mide una distancia.
+
+**Una sola forma, y una sola manera de sacarlas y quitarlas:** las seis las monta `_montarPantallaDistancia(id)` (Script 1) la primera vez que salen, con lo propio de cada una en la tabla `_PANTALLAS_DISTANCIA`: su imagen y su texto alternativo, el máximo de su fila (solo las cuatro de franja), la etiqueta de su reintento en el registro (todas menos el cartel de los 5 km) y cómo la oculta su ✗. Salen por `_mostrarPantallaDistancia(id, distancia, maximo)` —pregunta si puede salir, la monta, pone en su fila lo medido y su máximo (el de la tabla, o el `rangoMaximo` de la lectura en la de fuera de rango), quita a las otras cinco y la enseña— y se quitan con `_quitarPantallaDistancia(id)`. El `show…` y el `hide…` de cada una (los nombres que usan Script 2 y los specs) llaman a las dos con su id; el del cartel de los 5 km pone además su texto accesible, y los del aviso de precisión apuntan y retiran `_avisoPrecisionPedido`. Lo vigila el spec 246.
 
 **Precisión GPS insuficiente (`precisionDeLaLectura`):** si una lectura es fiable lo decide el mapa, y solo él: `procesarPosicionGPSParaAventura()` compara su `accuracy` contra `CONFIG.GPS.PRECISION_MINIMA` (50 m, `js/config.js`). Si lo supera, ninguna conclusión de distancia es fiable —el punto real podría estar en cualquier lugar dentro de ese círculo de error—: el mapa se la manda a hijo2 con `fiable: false`, y hijo2 no calcula franja ni detecta llegada con ella, ni con el `ACTUALIZAR_ESTADO` del reto que llegue antes de la lectura siguiente. Y en cada lectura en AVENTURA el mapa le dice al padre si es fiable (`globalThis.precisionDeLaLectura(fiable)`, Script 1): el padre muestra `#gps-precision-overlay` (`imagen-no-gps.png`, el mismo icono que usa `showGpsSignalOverlay()` para permiso denegado/sin señal, pero un overlay y un mecanismo propios, porque esa función tiene lógica de reintento específica por código de error 1/2/3 que no encaja aquí) una vez por episodio de señal no fiable, y lo oculta con la primera lectura fiable. Entrar en CASA cierra el episodio, junto con las demás pantallas del GPS (`_hdl_SISTEMA_CAMBIO_MODO`): de vuelta en AVENTURA, la primera lectura no fiable vuelve a pedirlo. No toca `estado.usuarioFueraRango` ni el audio del padre ni el `retosBtn` de hijo3 — es ortogonal a las 4 franjas de distancia, puede aparecer en cualquier momento sea cual sea la franja real. Lo cubre `tests/e2e/185-la-precision-la-decide-el-mapa.spec.js`.
 
@@ -12955,7 +12958,7 @@ En los tres casos el resultado es el mismo: la parada no queda bloqueada, y todo
 | 31.4d | Perdido: >2000m del elemento actual (sin gracia) | `foto-rango-perdido.jpg` | ídem | ✅ implementado |
 | 31.4e | Precisión GPS insuficiente (accuracy > `CONFIG.GPS.PRECISION_MINIMA`) | `imagen-no-gps.png` | el mapa (`lecturaFiable`) → `precisionDeLaLectura` (padre); a hijo2, `fiable` | ✅ implementado |
 | 31.5 | >5km de toda la ruta (anti-piratería) | `fotogpserror.jpg` | `_watchPositionSuccess` → `_check5kmFromRoute()` (la comprobación, cada 3 min; el cartel, en cada lectura mientras dura) → `_puedeSalirPantallaDistanciaGPS()` | ✅ implementado |
-| 31.6 | El cartel del bloqueo de 5 km, sin reintento | `fotogpserror.jpg` | `_ensureGpsOverlay()`: la imagen y la ✗ | ✅ implementado |
+| 31.6 | El cartel del bloqueo de 5 km, sin reintento | `fotogpserror.jpg` | `_montarPantallaDistancia('gps-out-of-range-overlay')`: la imagen y la ✗, sin reintento en su fila de `_PANTALLAS_DISTANCIA` | ✅ implementado |
 | 31.7a | AUDIO.ERROR no desbloquea pending | — | `_hdl_AUDIO_ERROR` → `_marcarAudioNoDisponible` marca `pending.audio = true`, habilita retosBtn y muestra el botón de saltar (§25.5f) | ✅ implementado |
 | 31.7b | Entrega de AUDIO.REPRODUCIR_REQUEST sin garantía / usuario bloqueado sin poder llegar | — | `_enviarAudioRequestConReintento` (confirmación + reintentos, §31.7) para el mensaje; para el bloqueo real, el rescate a petición del usuario (§25.19) — el `setInterval` de 60 s solo recuerda que existe, no completa nada | ✅ implementado |
 | 31.9a | Navegador incompatible (sin ES modules) | `#vv-compat-warning` div | `<script nomodule>` | ✅ implementado |
@@ -14505,7 +14508,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `mostrarImagenOverlay` | clásico 10 (L1750) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2151) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1786) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L8241) | clásico 10 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L7995) | clásico 10 | función/objeto |
 | `avisoConImagen` | clásico 4 (L73) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L218) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L292) | módulo 1 | función/objeto |
@@ -14528,27 +14531,27 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `__vv_salidaEnlaceExterno` | módulo 1 (L4907) | módulo 2 | función/objeto |
 | `_apilarEntradaDeAventura` | módulo 1 (L4893) | módulo 2 | función/objeto |
 | `_cerrarDesplegablesDelPadre` | módulo 1 (L4864) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6764) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6518) | módulo 2 | función/objeto |
 | `_coordenadasDelInicio` | módulo 1 (L3941) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L7947) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L8121) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L8047) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L7701) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L7875) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7801) | módulo 2 | función/objeto |
 | `_devModeActivo` | módulo 1 (L4099) | módulo 2, módulo 5 | estado |
 | `_entradaDeCoordenadas` | módulo 1 (L3928) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L8016) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L8179) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L8097) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L8022) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L8187) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7917) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7565) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5873) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5893) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6436) | clásico 4 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L7770) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L7933) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7851) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7776) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7941) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7671) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7319) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5926) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5946) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6190) | clásico 4 | función/objeto |
 | `ajustarTimeoutPorConexion` | módulo 1 (L3987) | módulo 2 | función/objeto |
 | `aventuraSeleccionada` | módulo 1 (L5029) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7351) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7350) | módulo 2 | función/objeto |
+| `cargarHijoCasa` | módulo 1 (L7105) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7104) | módulo 2 | función/objeto |
 | `claveDe` | módulo 1 (L2986) | módulo 2 | función/objeto |
 | `CONFIG_PADRE` | módulo 1 (L4017) | módulo 2 | función/objeto |
 | `enviarMensaje` | módulo 1 (L3981) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
@@ -14562,47 +14565,47 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `limpiarDatosAventura` | módulo 1 (L3016) | módulo 2 | función/objeto |
 | `MODOS` | módulo 1 (L3980) | módulo 2 | función/objeto |
 | `mostrarAvisosDelDispositivo` | módulo 1 (L4730) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7755) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L7797) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7709) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7505) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7548) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7509) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L7551) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7463) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7259) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7302) | módulo 2 | función/objeto |
 | `persistProgressState` | módulo 1 (L4287) | módulo 2 | función/objeto |
 | `registrarControladorSeguro` | módulo 1 (L5121) | módulo 2, módulo 4 | función/objeto |
 | `registrarEvento` | módulo 1 (L5148) | módulo 2 | función/objeto |
 | `reproducirVideoConBuffer` | módulo 1 (L3029) | clásico 10 | función/objeto |
 | `retryUntilAvailable` | módulo 1 (L2963) | módulo 2 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L6146) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L6074) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L6004) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6223) | módulo 2 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L6018) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L6008) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L5999) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L6034) | módulo 2 | función/objeto |
 | `showParentLoadingOverlay` | módulo 1 (L2919) | módulo 2 | función/objeto |
 | `TIPOS_MENSAJE` | módulo 1 (L3979) | clásico 9, clásico 10, módulo 2 | función/objeto |
 | `toggleRotationMessage` | módulo 1 (L4078) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2947) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L3012) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12620) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L9089) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11672) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L10245) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12602) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11748) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L10779) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11413) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L10296) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L11840) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L9028) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L10306) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L10118) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L10295) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L10264) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L10189) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L10151) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8323) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8470) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11624) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L8893) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12636) | módulo 2 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12374) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8843) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11426) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L9999) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12356) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11502) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10533) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11167) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L10050) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L11594) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L8782) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L10060) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L9872) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L10049) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L10018) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L9943) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L9905) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8077) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8224) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11378) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L8647) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12390) | módulo 2 | función/objeto |
 
 </details>
 

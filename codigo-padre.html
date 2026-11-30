@@ -5473,7 +5473,7 @@
          *     porque minDistM jamás bajaba de Infinity. Resultado: en cada aventura, el botón
          *     de reintentar GPS desaparecía a los pocos segundos y no volvía. Ese botón y el
          *     panel «Próxima parada» que abría ya no existen: el cartel del bloqueo no tiene
-         *     reintento (K-84; ver _ensureGpsOverlay).
+         *     reintento (K-84; ver _PANTALLAS_DISTANCIA).
          *
          *  3. EL AVISO SE BORRABA SOLO. _gpsProcesarPosicion() llamaba a
          *     hideGpsOutOfRangeOverlay() en CADA posición, sin mirar si hay bloqueo — dos
@@ -5743,12 +5743,29 @@
         try { globalThis.__setRealActivarGPS(activarGPS); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
 
         // ============================================================
-        // UI: el cartel del bloqueo de los 5 km (§31.5)
+        // UI: las seis pantallas de distancia del GPS (§31.4 y §31.5)
         // ============================================================
-        function _ensureGpsOverlay() {
-            if (document.getElementById('gps-out-of-range-overlay')) return;
+        // Las seis tienen la misma forma, y la monta una sola función, _montarPantallaDistancia, la primera vez que su show…
+        // la saca: la imagen con su texto alternativo, la fila de la distancia (lo medido y su máximo), el botón de reintentar y
+        // la ✗, que la cierra y le da su descanso (_SNOOZE_DURACION_MS). Lo propio de cada una, en esta tabla: su imagen; el
+        // máximo de su fila, solo en las cuatro de la distancia al elemento (el de fuera de rango lo pone cada lectura, con su
+        // radio); la etiqueta de su reintento en el registro, en todas menos el cartel de los 5 km, que no lleva botón: mientras
+        // dura el bloqueo, una lectura nueva no lo levanta (solo la comprobación de cada 3 minutos), y para volver están la
+        // ubicación y los mapas de hijo2 (docs/estudio-caminos.md, K-84); y cómo se oculta.
+        const _PANTALLAS_DISTANCIA = {
+            'gps-out-of-range-overlay': { imagen: 'imagenes/imagenes-aplicación/fotogpserror.jpg', alt: 'Fuera de la zona de la aventura, a más de 5 km', idImagen: 'gps-error-img', etiquetaCerrar: 'Cerrar overlay GPS', ocultar: () => hideGpsOutOfRangeOverlay() },
+            'foto-perdido-overlay': { imagen: 'imagenes/imagenes-aplicación/foto-rango-perdido.jpg', alt: 'Estás muy lejos de tu objetivo', maxDeLaFila: 2000, reintento: 'PERDIDO', ocultar: () => hideFotoPerdidoOverlay() },
+            'foto-lejos-overlay': { imagen: 'imagenes/imagenes-aplicación/foto-rango-lejos.png', alt: 'Estás lejos de tu objetivo', maxDeLaFila: 150, reintento: 'LEJOS', ocultar: () => hideFotoLejosOverlay() },
+            'foto-desviado-overlay': { imagen: 'imagenes/imagenes-aplicación/foto-rango-desviado.png', alt: 'Te has desviado de la ruta', maxDeLaFila: 50, reintento: 'DESVIADO', ocultar: () => hideFotoDesviadoOverlay() },
+            'foto-fuera-rango-overlay': { imagen: 'imagenes/imagenes-aplicación/foto-rango-fuera.png', alt: 'Estás fuera de rango', maxDeLaFila: 20, reintento: 'FUERA_RANGO', ocultar: () => hideFotoFueraRangoOverlay() },
+            'gps-precision-overlay': { imagen: 'imagenes/imagenes-aplicación/imagen-no-gps.png', alt: 'Señal GPS poco fiable', reintento: 'PRECISION', ocultar: () => hideGpsPrecisionOverlay() },
+        };
+        function _montarPantallaDistancia(id) {
+            if (document.getElementById(id)) return;
+            const { imagen, alt, idImagen = null, maxDeLaFila = null, reintento = null, etiquetaCerrar = 'Cerrar overlay', ocultar } = _PANTALLAS_DISTANCIA[id];
+            const base = id.replace(/-overlay$/, '');
             const el = document.createElement('div');
-            el.id = 'gps-out-of-range-overlay';
+            el.id = id;
             el.className = 'gps-overlay-distancia';
             el.setAttribute('role', 'status');
             el.setAttribute('aria-live', 'polite');
@@ -5757,52 +5774,88 @@
             inner.className = 'gps-inner';
 
             const img = document.createElement('img');
-            img.id = 'gps-error-img';
+            if (idImagen) img.id = idImagen;
             img.className = 'gps-overlay-img';
-            img.src = 'imagenes/imagenes-aplicación/fotogpserror.jpg';
-            img.alt = 'Fuera de la zona de la aventura, a más de 5 km';
-
-            // Close (X) button for overlay principal (use shared media style)
-            const closeBtnMain = document.createElement('button');
-            closeBtnMain.className = 'btn-cerrar-overlay';
-            closeBtnMain.type = 'button';
-            closeBtnMain.setAttribute('aria-label', 'Cerrar overlay GPS');
-            closeBtnMain.title = 'Cerrar';
-            closeBtnMain.innerHTML = '<span class="icono-x-cerrar">✗</span>';
-            closeBtnMain.addEventListener('click', () => {
-                try { _snoozearOverlayDistancia('gps-out-of-range-overlay'); hideGpsOutOfRangeOverlay(); } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
-            });
-
-            // Sin botón de reintento, a diferencia de las otras cinco: mientras dura el bloqueo, una lectura nueva no
-            // lo levanta (solo la comprobación de cada 3 minutos), y para volver están la ubicación y los mapas de
-            // hijo2 (docs/estudio-caminos.md, K-84).
+            img.src = imagen;
+            img.alt = alt;
             inner.appendChild(img);
-            inner.appendChild(closeBtnMain);
+
+            if (maxDeLaFila !== null) {
+                const distanciaRow = document.createElement('div');
+                distanciaRow.className = 'gps-distancia-row';
+                distanciaRow.id = `${base}-distancia-row`;
+                distanciaRow.innerHTML = `<span class="gps-distancia-actual">0</span><span class="gps-distancia-unidad">m</span><span class="gps-distancia-separador">/</span><span class="gps-distancia-max">${maxDeLaFila}</span><span class="gps-distancia-unidad">m</span>`;
+                inner.appendChild(distanciaRow);
+            }
+
+            if (reintento) {
+                const btn = document.createElement('button');
+                btn.id = `${base}-action`;
+                btn.className = 'gps-overlay-retry-btn';
+                btn.type = 'button';
+                btn.setAttribute('aria-label', 'Reintentar ubicación');
+                btn.title = 'Reintentar ubicación';
+                btn.innerHTML = '<span style="font-size:20px;line-height:1">🛰️🔄</span>';
+                btn.addEventListener('click', () => _reintentarPosicionGPS(`[PADRE][GPS][${reintento}]`));
+                const bandaInferior = document.createElement('div');
+                bandaInferior.className = 'gps-banda-inferior';
+                bandaInferior.appendChild(btn);
+                inner.appendChild(bandaInferior);
+            }
+
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'btn-cerrar-overlay';
+            closeBtn.type = 'button';
+            closeBtn.setAttribute('aria-label', etiquetaCerrar);
+            closeBtn.title = 'Cerrar';
+            closeBtn.innerHTML = '<span class="icono-x-cerrar">✗</span>';
+            closeBtn.addEventListener('click', () => { _snoozearOverlayDistancia(id); ocultar(); });
+            inner.appendChild(closeBtn);
+
             el.appendChild(inner);
             document.body.appendChild(el);
         }
 
-        function showGpsOutOfRangeOverlay(motivo) {
+        // Sacar una de las seis y quitarla: lo mismo para todas, y cada una tiene su show… y su hide…, que las llaman con su
+        // id. Sacarla: si puede salir (_puedeSalirPantallaDistanciaGPS), se monta la primera vez, su fila lleva lo medido y su
+        // máximo (en las cuatro de la distancia: el de la tabla, o el radio de la lectura en la de fuera de rango), quita a las
+        // otras cinco y se ve; devuelve la pantalla, o null si no sale. Quitarla: deja de verse.
+        function _idBaseDePantalla(id) {
+            return id.replace(/-overlay$/, '');
+        }
+        function _mostrarPantallaDistancia(id, distancia, maximo = _PANTALLAS_DISTANCIA[id].maxDeLaFila) {
             try {
-                if (!_puedeSalirPantallaDistanciaGPS('gps-out-of-range-overlay')) return;
-                _ensureGpsOverlay();
-                const el = document.getElementById('gps-out-of-range-overlay');
-                if (!el) return;
-                // El texto accesible lleva la distancia medida al declararse el bloqueo; cuando el cartel
-                // vuelve a salir en una lectura, sin `motivo`, conserva el que tenía.
-                if (motivo) el.setAttribute('aria-label', motivo);
-                _ocultarOtrasPantallasDistanciaGPS('gps-out-of-range-overlay');
+                if (!_puedeSalirPantallaDistanciaGPS(id)) return null;
+                _montarPantallaDistancia(id);
+                const el = document.getElementById(id);
+                if (!el) return null;
+                if (_PANTALLAS_DISTANCIA[id].maxDeLaFila !== undefined) _actualizarFilaDistanciaOverlay(`${_idBaseDePantalla(id)}-distancia-row`, distancia, maximo);
+                _ocultarOtrasPantallasDistanciaGPS(id);
                 el.classList.add('show');
+                return el;
             } catch (e) {
-                (globalThis.logger || console).warn('[PADRE][GPS][OVERLAY] Error mostrando overlay:', e && e.message);
+                (globalThis.logger || console).warn(`[PADRE][GPS] Error mostrando ${id}:`, e && e.message);
+                return null;
             }
+        }
+        function _quitarPantallaDistancia(id) {
+            try {
+                document.getElementById(id)?.classList.remove('show');
+            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
+        }
+
+        // ============================================================
+        // UI: el cartel del bloqueo de los 5 km (§31.5)
+        // ============================================================
+        function showGpsOutOfRangeOverlay(motivo) {
+            const el = _mostrarPantallaDistancia('gps-out-of-range-overlay');
+            // El texto accesible lleva la distancia medida al declararse el bloqueo; cuando el cartel
+            // vuelve a salir en una lectura, sin `motivo`, conserva el que tenía.
+            if (el && motivo) el.setAttribute('aria-label', motivo);
         }
 
         function hideGpsOutOfRangeOverlay() {
-            try {
-                const el = document.getElementById('gps-out-of-range-overlay');
-                if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
+            _quitarPantallaDistancia('gps-out-of-range-overlay');
         }
 
         // ──────────────────────────────────────────────────────────────
@@ -5901,7 +5954,7 @@
         // (docs/estudio-caminos.md, K-84), con todo lo que cuenta: el modo (solo en AVENTURA); el
         // bloqueo de los 5 km, que manda mientras dura (solo sale su cartel, y las otras cinco se
         // quitan de en medio); y el descanso que dio la ✗ de cada una. Sin bloqueo, su cartel no
-        // sale. Cada show…Overlay() de la familia empieza preguntando aquí.
+        // sale. Lo pregunta _mostrarPantallaDistancia, por la que salen las seis.
         function _puedeSalirPantallaDistanciaGPS(id) {
             const modoActual = (globalThis.estadoPadre?.modo?.actual) || (typeof estado !== 'undefined' && estado?.modo?.actual);
             if (modoActual !== MODOS.AVENTURA) {
@@ -5940,216 +5993,32 @@
             } catch (gerr) { (globalThis.logger || console).warn(`${logPrefix} Error en el reintento:`, gerr); }
         }
 
-        function _ensureFotoLejosOverlay() {
-            if (document.getElementById('foto-lejos-overlay')) return;
-            const el = document.createElement('div');
-            el.id = 'foto-lejos-overlay';
-            el.className = 'gps-overlay-distancia';
-            el.setAttribute('role', 'status');
-            el.setAttribute('aria-live', 'polite');
-
-            const inner = document.createElement('div');
-            inner.className = 'gps-inner';
-
-            const img = document.createElement('img');
-            img.className = 'gps-overlay-img';
-            img.src = 'imagenes/imagenes-aplicación/foto-rango-lejos.png';
-            img.alt = 'Estás lejos de tu objetivo';
-
-            const distanciaRow = document.createElement('div');
-            distanciaRow.className = 'gps-distancia-row';
-            distanciaRow.id = 'foto-lejos-distancia-row';
-            distanciaRow.innerHTML = '<span class="gps-distancia-actual">0</span><span class="gps-distancia-unidad">m</span><span class="gps-distancia-separador">/</span><span class="gps-distancia-max">150</span><span class="gps-distancia-unidad">m</span>';
-
-            const btn = document.createElement('button');
-            btn.id = 'foto-lejos-action';
-            btn.className = 'gps-overlay-retry-btn';
-            btn.type = 'button';
-            btn.setAttribute('aria-label', 'Reintentar ubicación');
-            btn.title = 'Reintentar ubicación';
-            btn.innerHTML = '<span style="font-size:20px;line-height:1">🛰️🔄</span>';
-            btn.addEventListener('click', () => _reintentarPosicionGPS('[PADRE][GPS][LEJOS]'));
-
-            const closeBtn = document.createElement('button');
-            closeBtn.className = 'btn-cerrar-overlay';
-            closeBtn.type = 'button';
-            closeBtn.setAttribute('aria-label', 'Cerrar overlay');
-            closeBtn.title = 'Cerrar';
-            closeBtn.innerHTML = '<span class="icono-x-cerrar">✗</span>';
-            closeBtn.addEventListener('click', () => { _snoozearOverlayDistancia('foto-lejos-overlay'); hideFotoLejosOverlay(); });
-
-            const bandaInferior = document.createElement('div');
-            bandaInferior.className = 'gps-banda-inferior';
-            bandaInferior.appendChild(btn);
-
-            inner.appendChild(img);
-            inner.appendChild(distanciaRow);
-            inner.appendChild(bandaInferior);
-            inner.appendChild(closeBtn);
-            el.appendChild(inner);
-            document.body.appendChild(el);
-        }
-
         function showFotoLejosOverlay(distancia) {
-            try {
-                if (!_puedeSalirPantallaDistanciaGPS('foto-lejos-overlay')) return;
-                _ensureFotoLejosOverlay();
-                const el = document.getElementById('foto-lejos-overlay');
-                if (!el) return;
-                _actualizarFilaDistanciaOverlay('foto-lejos-distancia-row', distancia, 150);
-                _ocultarOtrasPantallasDistanciaGPS('foto-lejos-overlay');
-                el.classList.add('show');
-            } catch (e) { (globalThis.logger || console).warn('[PADRE][GPS][LEJOS] Error mostrando overlay:', e && e.message); }
+            _mostrarPantallaDistancia('foto-lejos-overlay', distancia);
         }
         globalThis.showFotoLejosOverlay = showFotoLejosOverlay;
 
         function hideFotoLejosOverlay() {
-            try {
-                const el = document.getElementById('foto-lejos-overlay');
-                if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
-        }
-
-        function _ensureFotoFueraRangoOverlay() {
-            if (document.getElementById('foto-fuera-rango-overlay')) return;
-            const el = document.createElement('div');
-            el.id = 'foto-fuera-rango-overlay';
-            el.className = 'gps-overlay-distancia';
-            el.setAttribute('role', 'status');
-            el.setAttribute('aria-live', 'polite');
-
-            const inner = document.createElement('div');
-            inner.className = 'gps-inner';
-
-            const img = document.createElement('img');
-            img.className = 'gps-overlay-img';
-            img.src = 'imagenes/imagenes-aplicación/foto-rango-fuera.png';
-            img.alt = 'Estás fuera de rango';
-
-            const distanciaRow = document.createElement('div');
-            distanciaRow.className = 'gps-distancia-row';
-            distanciaRow.id = 'foto-fuera-rango-distancia-row';
-            distanciaRow.innerHTML = '<span class="gps-distancia-actual">0</span><span class="gps-distancia-unidad">m</span><span class="gps-distancia-separador">/</span><span class="gps-distancia-max">20</span><span class="gps-distancia-unidad">m</span>';
-
-            const btn = document.createElement('button');
-            btn.id = 'foto-fuera-rango-action';
-            btn.className = 'gps-overlay-retry-btn';
-            btn.type = 'button';
-            btn.setAttribute('aria-label', 'Reintentar ubicación');
-            btn.title = 'Reintentar ubicación';
-            btn.innerHTML = '<span style="font-size:20px;line-height:1">🛰️🔄</span>';
-            btn.addEventListener('click', () => _reintentarPosicionGPS('[PADRE][GPS][FUERA_RANGO]'));
-
-            const closeBtn = document.createElement('button');
-            closeBtn.className = 'btn-cerrar-overlay';
-            closeBtn.type = 'button';
-            closeBtn.setAttribute('aria-label', 'Cerrar overlay');
-            closeBtn.title = 'Cerrar';
-            closeBtn.innerHTML = '<span class="icono-x-cerrar">✗</span>';
-            closeBtn.addEventListener('click', () => { _snoozearOverlayDistancia('foto-fuera-rango-overlay'); hideFotoFueraRangoOverlay(); });
-
-            const bandaInferior = document.createElement('div');
-            bandaInferior.className = 'gps-banda-inferior';
-            bandaInferior.appendChild(btn);
-
-            inner.appendChild(img);
-            inner.appendChild(distanciaRow);
-            inner.appendChild(bandaInferior);
-            inner.appendChild(closeBtn);
-            el.appendChild(inner);
-            document.body.appendChild(el);
+            _quitarPantallaDistancia('foto-lejos-overlay');
         }
 
         function showFotoFueraRangoOverlay(distancia, rangoMaximo) {
-            try {
-                if (!_puedeSalirPantallaDistanciaGPS('foto-fuera-rango-overlay')) return;
-                _ensureFotoFueraRangoOverlay();
-                const el = document.getElementById('foto-fuera-rango-overlay');
-                if (!el) return;
-                _actualizarFilaDistanciaOverlay('foto-fuera-rango-distancia-row', distancia, rangoMaximo);
-                _ocultarOtrasPantallasDistanciaGPS('foto-fuera-rango-overlay');
-                el.classList.add('show');
-            } catch (e) { (globalThis.logger || console).warn('[PADRE][GPS][FUERA_RANGO] Error mostrando overlay:', e && e.message); }
+            _mostrarPantallaDistancia('foto-fuera-rango-overlay', distancia, rangoMaximo);
         }
         globalThis.showFotoFueraRangoOverlay = showFotoFueraRangoOverlay;
 
         function hideFotoFueraRangoOverlay() {
-            try {
-                const el = document.getElementById('foto-fuera-rango-overlay');
-                if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
+            _quitarPantallaDistancia('foto-fuera-rango-overlay');
         }
 
-        // Franja "desviado" (50-150m) — nueva, añadida en la ronda 2026-08-16 (gracia por
-        // franjas). Mismo patrón exacto que foto-lejos/foto-fuera-rango.
-        function _ensureFotoDesviadoOverlay() {
-            if (document.getElementById('foto-desviado-overlay')) return;
-            const el = document.createElement('div');
-            el.id = 'foto-desviado-overlay';
-            el.className = 'gps-overlay-distancia';
-            el.setAttribute('role', 'status');
-            el.setAttribute('aria-live', 'polite');
-
-            const inner = document.createElement('div');
-            inner.className = 'gps-inner';
-
-            const img = document.createElement('img');
-            img.className = 'gps-overlay-img';
-            img.src = 'imagenes/imagenes-aplicación/foto-rango-desviado.png';
-            img.alt = 'Te has desviado de la ruta';
-
-            const distanciaRow = document.createElement('div');
-            distanciaRow.className = 'gps-distancia-row';
-            distanciaRow.id = 'foto-desviado-distancia-row';
-            distanciaRow.innerHTML = '<span class="gps-distancia-actual">0</span><span class="gps-distancia-unidad">m</span><span class="gps-distancia-separador">/</span><span class="gps-distancia-max">50</span><span class="gps-distancia-unidad">m</span>';
-
-            const btn = document.createElement('button');
-            btn.id = 'foto-desviado-action';
-            btn.className = 'gps-overlay-retry-btn';
-            btn.type = 'button';
-            btn.setAttribute('aria-label', 'Reintentar ubicación');
-            btn.title = 'Reintentar ubicación';
-            btn.innerHTML = '<span style="font-size:20px;line-height:1">🛰️🔄</span>';
-            btn.addEventListener('click', () => _reintentarPosicionGPS('[PADRE][GPS][DESVIADO]'));
-
-            const closeBtn = document.createElement('button');
-            closeBtn.className = 'btn-cerrar-overlay';
-            closeBtn.type = 'button';
-            closeBtn.setAttribute('aria-label', 'Cerrar overlay');
-            closeBtn.title = 'Cerrar';
-            closeBtn.innerHTML = '<span class="icono-x-cerrar">✗</span>';
-            closeBtn.addEventListener('click', () => { _snoozearOverlayDistancia('foto-desviado-overlay'); hideFotoDesviadoOverlay(); });
-
-            const bandaInferior = document.createElement('div');
-            bandaInferior.className = 'gps-banda-inferior';
-            bandaInferior.appendChild(btn);
-
-            inner.appendChild(img);
-            inner.appendChild(distanciaRow);
-            inner.appendChild(bandaInferior);
-            inner.appendChild(closeBtn);
-            el.appendChild(inner);
-            document.body.appendChild(el);
-        }
-
+        // Franja "desviado" (50-150m), añadida en la ronda de la gracia por franjas (2026-08-16).
         function showFotoDesviadoOverlay(distancia) {
-            try {
-                if (!_puedeSalirPantallaDistanciaGPS('foto-desviado-overlay')) return;
-                _ensureFotoDesviadoOverlay();
-                const el = document.getElementById('foto-desviado-overlay');
-                if (!el) return;
-                _actualizarFilaDistanciaOverlay('foto-desviado-distancia-row', distancia, 50);
-                _ocultarOtrasPantallasDistanciaGPS('foto-desviado-overlay');
-                el.classList.add('show');
-            } catch (e) { (globalThis.logger || console).warn('[PADRE][GPS][DESVIADO] Error mostrando overlay:', e && e.message); }
+            _mostrarPantallaDistancia('foto-desviado-overlay', distancia);
         }
         globalThis.showFotoDesviadoOverlay = showFotoDesviadoOverlay;
 
         function hideFotoDesviadoOverlay() {
-            try {
-                const el = document.getElementById('foto-desviado-overlay');
-                if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
+            _quitarPantallaDistancia('foto-desviado-overlay');
         }
 
         // Franja "perdido" (>2000m del elemento actual) — nueva, añadida en la ronda
@@ -6159,74 +6028,13 @@
         // fija sin que una de las dos quede mal etiquetada. Ahora tiene overlay/imagen
         // propios; gps-out-of-range-overlay/fotogpserror.jpg quedan exclusivos del
         // anti-piratería (ver _check5kmFromRoute).
-        function _ensureFotoPerdidoOverlay() {
-            if (document.getElementById('foto-perdido-overlay')) return;
-            const el = document.createElement('div');
-            el.id = 'foto-perdido-overlay';
-            el.className = 'gps-overlay-distancia';
-            el.setAttribute('role', 'status');
-            el.setAttribute('aria-live', 'polite');
-
-            const inner = document.createElement('div');
-            inner.className = 'gps-inner';
-
-            const img = document.createElement('img');
-            img.className = 'gps-overlay-img';
-            img.src = 'imagenes/imagenes-aplicación/foto-rango-perdido.jpg';
-            img.alt = 'Estás muy lejos de tu objetivo';
-
-            const distanciaRow = document.createElement('div');
-            distanciaRow.className = 'gps-distancia-row';
-            distanciaRow.id = 'foto-perdido-distancia-row';
-            distanciaRow.innerHTML = '<span class="gps-distancia-actual">0</span><span class="gps-distancia-unidad">m</span><span class="gps-distancia-separador">/</span><span class="gps-distancia-max">2000</span><span class="gps-distancia-unidad">m</span>';
-
-            const btn = document.createElement('button');
-            btn.id = 'foto-perdido-action';
-            btn.className = 'gps-overlay-retry-btn';
-            btn.type = 'button';
-            btn.setAttribute('aria-label', 'Reintentar ubicación');
-            btn.title = 'Reintentar ubicación';
-            btn.innerHTML = '<span style="font-size:20px;line-height:1">🛰️🔄</span>';
-            btn.addEventListener('click', () => _reintentarPosicionGPS('[PADRE][GPS][PERDIDO]'));
-
-            const closeBtn = document.createElement('button');
-            closeBtn.className = 'btn-cerrar-overlay';
-            closeBtn.type = 'button';
-            closeBtn.setAttribute('aria-label', 'Cerrar overlay');
-            closeBtn.title = 'Cerrar';
-            closeBtn.innerHTML = '<span class="icono-x-cerrar">✗</span>';
-            closeBtn.addEventListener('click', () => { _snoozearOverlayDistancia('foto-perdido-overlay'); hideFotoPerdidoOverlay(); });
-
-            const bandaInferior = document.createElement('div');
-            bandaInferior.className = 'gps-banda-inferior';
-            bandaInferior.appendChild(btn);
-
-            inner.appendChild(img);
-            inner.appendChild(distanciaRow);
-            inner.appendChild(bandaInferior);
-            inner.appendChild(closeBtn);
-            el.appendChild(inner);
-            document.body.appendChild(el);
-        }
-
         function showFotoPerdidoOverlay(distancia) {
-            try {
-                if (!_puedeSalirPantallaDistanciaGPS('foto-perdido-overlay')) return;
-                _ensureFotoPerdidoOverlay();
-                const el = document.getElementById('foto-perdido-overlay');
-                if (!el) return;
-                _actualizarFilaDistanciaOverlay('foto-perdido-distancia-row', distancia, 2000);
-                _ocultarOtrasPantallasDistanciaGPS('foto-perdido-overlay');
-                el.classList.add('show');
-            } catch (e) { (globalThis.logger || console).warn('[PADRE][GPS][PERDIDO] Error mostrando overlay:', e && e.message); }
+            _mostrarPantallaDistancia('foto-perdido-overlay', distancia);
         }
         globalThis.showFotoPerdidoOverlay = showFotoPerdidoOverlay;
 
         function hideFotoPerdidoOverlay() {
-            try {
-                const el = document.getElementById('foto-perdido-overlay');
-                if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
+            _quitarPantallaDistancia('foto-perdido-overlay');
         }
 
         // Precisión GPS insuficiente (accuracy > CONFIG.GPS.PRECISION_MINIMA). Distinto de las 4
@@ -6238,60 +6046,9 @@
         // para permiso denegado/sin señal) pero es un overlay propio, no ese mismo mecanismo
         // — showGpsSignalOverlay tiene lógica específica de reintento por código de error
         // (1/2/3) que no encaja con "la señal existe pero no es precisa".
-        function _ensureGpsPrecisionOverlay() {
-            if (document.getElementById('gps-precision-overlay')) return;
-            const el = document.createElement('div');
-            el.id = 'gps-precision-overlay';
-            el.className = 'gps-overlay-distancia';
-            el.setAttribute('role', 'status');
-            el.setAttribute('aria-live', 'polite');
-
-            const inner = document.createElement('div');
-            inner.className = 'gps-inner';
-
-            const img = document.createElement('img');
-            img.className = 'gps-overlay-img';
-            img.src = 'imagenes/imagenes-aplicación/imagen-no-gps.png';
-            img.alt = 'Señal GPS poco fiable';
-
-            const btn = document.createElement('button');
-            btn.id = 'gps-precision-action';
-            btn.className = 'gps-overlay-retry-btn';
-            btn.type = 'button';
-            btn.setAttribute('aria-label', 'Reintentar ubicación');
-            btn.title = 'Reintentar ubicación';
-            btn.innerHTML = '<span style="font-size:20px;line-height:1">🛰️🔄</span>';
-            btn.addEventListener('click', () => _reintentarPosicionGPS('[PADRE][GPS][PRECISION]'));
-
-            const closeBtn = document.createElement('button');
-            closeBtn.className = 'btn-cerrar-overlay';
-            closeBtn.type = 'button';
-            closeBtn.setAttribute('aria-label', 'Cerrar overlay');
-            closeBtn.title = 'Cerrar';
-            closeBtn.innerHTML = '<span class="icono-x-cerrar">✗</span>';
-            closeBtn.addEventListener('click', () => { _snoozearOverlayDistancia('gps-precision-overlay'); hideGpsPrecisionOverlay(); });
-
-            const bandaInferior = document.createElement('div');
-            bandaInferior.className = 'gps-banda-inferior';
-            bandaInferior.appendChild(btn);
-
-            inner.appendChild(img);
-            inner.appendChild(bandaInferior);
-            inner.appendChild(closeBtn);
-            el.appendChild(inner);
-            document.body.appendChild(el);
-        }
-
         function showGpsPrecisionOverlay() {
             _avisoPrecisionPedido = true;
-            try {
-                if (!_puedeSalirPantallaDistanciaGPS('gps-precision-overlay')) return;
-                _ensureGpsPrecisionOverlay();
-                const el = document.getElementById('gps-precision-overlay');
-                if (!el) return;
-                _ocultarOtrasPantallasDistanciaGPS('gps-precision-overlay');
-                el.classList.add('show');
-            } catch (e) { (globalThis.logger || console).warn('[PADRE][GPS][PRECISION] Error mostrando overlay:', e && e.message); }
+            _mostrarPantallaDistancia('gps-precision-overlay');
         }
         // Publicada como las otras cuatro pantallas de distancia. En la app la piden precisionDeLaLectura() y el fin del
         // bloqueo de los 5 km, los dos en este script; por el global la abre el spec 164, para probar su ✗.
@@ -6299,10 +6056,7 @@
 
         function hideGpsPrecisionOverlay() {
             _avisoPrecisionPedido = false;
-            try {
-                const el = document.getElementById('gps-precision-overlay');
-                if (el) el.classList.remove('show');
-            } catch (e) { (globalThis.logger || console).debug('[VV]:', e?.message); }
+            _quitarPantallaDistancia('gps-precision-overlay');
         }
 
         // Si cada lectura es fiable lo decide el mapa (js/funciones-mapa.js, con CONFIG.GPS.PRECISION_MINIMA), y se lo dice
