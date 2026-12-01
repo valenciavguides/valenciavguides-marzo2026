@@ -59,7 +59,7 @@ test.describe('PR — Auto-reparación de polyline/círculo cuando el estilo no 
         getLayer(id) { return fakeMap._addLayerCalls.includes(id) ? {} : undefined; },
         removeLayer() {}, removeSource() {}, setPaintProperty() {},
         getZoom() { return 15; },
-        getBearing() { return 0; },
+        getBearing() { return 0; }, getCanvasContainer() { return document.createElement('div'); },
       };
 
       globalThis.funcionesMapa.inicializarServicioMapa(fakeMap);
@@ -105,7 +105,7 @@ test.describe('PR — Auto-reparación de polyline/círculo cuando el estilo no 
         removeLayer() {}, removeSource() {},
         setPaintProperty(id, prop, val) { paintCalls.push({ id, prop, val }); },
         getZoom() { return 15; },
-        getBearing() { return 0; },
+        getBearing() { return 0; }, getCanvasContainer() { return document.createElement('div'); },
       };
 
       globalThis.funcionesMapa.inicializarServicioMapa(fakeMap);
@@ -150,7 +150,7 @@ test.describe('PR — Auto-reparación de polyline/círculo cuando el estilo no 
         getLayer(id) { return fakeMap._addLayerCalls.includes(id) ? {} : undefined; },
         removeLayer() {}, removeSource() {}, setPaintProperty() {},
         getZoom() { return 15; },
-        getBearing() { return 0; },
+        getBearing() { return 0; }, getCanvasContainer() { return document.createElement('div'); },
       };
 
       globalThis.funcionesMapa.inicializarServicioMapa(fakeMap);

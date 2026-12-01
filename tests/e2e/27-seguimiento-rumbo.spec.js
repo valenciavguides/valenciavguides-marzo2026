@@ -59,6 +59,10 @@ test.describe('SR — Seguimiento de rumbo (el mapa rota con la brújula)', () =
         removeLayer() {}, removeSource() {}, setPaintProperty() {},
         getZoom() { return 15; },
         getBearing() { return fakeMap._bearing; },
+        getCanvasContainer() { return document.createElement('div'); },
+        setMaxZoom() { return fakeMap; },
+        touchZoomRotate: { disableRotation() {}, enableRotation() {} },
+        dragRotate: { disable() {}, enable() {} },
         setBearing(b) { fakeMap._bearing = b; fakeMap._setBearingCalls.push(b); },
         easeTo(opts) { fakeMap._easeToCalls.push(opts); if (typeof opts.bearing === 'number') fakeMap._bearing = opts.bearing; },
       };

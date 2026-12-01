@@ -253,6 +253,7 @@ test.describe('FB — Continuidad de la flecha GPS entre recreaciones del marcad
         removeLayer() {}, removeSource() {}, setPaintProperty() {},
         getZoom() { return 15; },
         getBearing() { return fakeMap._bearing; },
+        getCanvasContainer() { return document.createElement('div'); },
         setBearing(b) { fakeMap._bearing = b; },
         easeTo() {},
       };

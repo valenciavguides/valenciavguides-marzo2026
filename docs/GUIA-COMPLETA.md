@@ -1127,6 +1127,7 @@ La cámara del mapa de aventura no se mueve solo con los `flyTo` puntuales de ca
 - **Modo CASA** — el seguimiento **no actúa**. CASA es exploración libre: el usuario recorre las paradas a su aire desde hijo5, y una cámara que volviera a su ubicación en cada lectura GPS impediría mirar otra zona del mapa **y desharía el `flyTo` a la parada recién pulsada** menos de un segundo después de completarse. Es la misma condición `modo !== 'casa'` que gobierna la brújula y el círculo de activación de 15 m en `actualizarMarcadorUsuario()`.
   El marcador 🛸 **sí se sigue dibujando y moviendo en CASA** — sirve para comprobar de un vistazo que el sensor sigue vivo—, y «Centrar mapa en mi ubicación» del menú de cámara sigue funcionando: `reactivarSeguimientoCamara()` hace su propio `easeTo` directo, así que centra una vez a petición del usuario sin quedarse pegado después. Cubierto por `tests/e2e/53-camara-no-sigue-en-casa.spec.js`.
 - **`estadoMapa.zoomEnCurso`** — mientras dura una animación de cámara de la app (`_animarCamara()`: las dos fases de un cambio de parada o tramo, la vuelta a la vista por defecto de un cambio de modo), el seguimiento se salta: cualquier movimiento de cámara de MapLibre corta la animación que esté en marcha.
+- **Un gesto del usuario sobre el mapa** — mientras dura (dedos o ratón apretados sobre el mapa, hasta que se suelta el último, o la rueda, hasta `ANIMACION_ACERCAR_MS` después de su último movimiento; `_gestoSobreElMapa`, que sigue `_registrarGestosSobreElMapa()`), ni el seguimiento ni la brújula mueven la cámara: su `easeTo()` y su `setBearing()` cortarían el gesto en marcha, y no se podría pellizcar.
 - **Arrastre manual del usuario** — `_registrarSeguimientoCamara()` (llamada una vez desde `inicializarServicioMapa()`) escucha el evento nativo `'dragstart'` del mapa; si `event.originalEvent` está presente (el gesto viene de verdad de un ratón/dedo, no de un `easeTo()`/`flyTo()` programático — el propio seguimiento incluido), pone `_camaraSiguiendoUsuario = false` y dejan de aplicarse los `easeTo()` de seguimiento. Así el usuario conserva la libertad de arrastrar el mapa para mirar algo (p. ej. una referencia 🏛️ más adelante) sin que la siguiente lectura GPS deshaga el gesto de golpe.
 
 Retomar el seguimiento de posición es una de las tres opciones del **menú de modo de cámara** (`#brujula-modo`, `codigo-padre.html`): un desplegable de 3 modos, construido en JS puro dentro del cierre de `initializeMap()`, que mirror-ea al detalle el patrón ya usado por `#selector-tipo-mapa` (botón principal circular + contenedor `flex-direction:column-reverse` con `max-height` animado que crece hacia arriba, cerrado por defecto y al pulsar fuera, y con el alto que da la misma función, `_alturaDisponibleParaDesplegable()`). No existe HTML/CSS estático para él — todo el árbol (`_brujulaModoDiv`, `_brujulaModoBtnPrincipal`, `_brujulaModoDropdownDiv` y sus 3 hijos) se crea con `document.createElement`. El botón principal muestra siempre `imagenes/imagenes-aplicación/boton-brujula.png` (icono de brújula fijo, con su propio anillo dorado ya integrado en la imagen) — no refleja qué modo está activo; el estado real (`_brujulaModoActivo`) es interno, solo observable por sus efectos (qué función invoca, qué revierte solo con el tiempo), igual que el botón principal de `#selector-tipo-mapa` (§11) tampoco refleja el modo de mapa activo.
@@ -1136,8 +1137,10 @@ Las 3 opciones, definidas en `_MODOS_BRUJULA` (array de `{id, nombre, imagen}`, 
 | Opción | Icono (`imagenes/imagenes-aplicación/`) | Llama a | Efecto |
 |---|---|---|---|
 | Norte fijo | `brujula-norte.png` | `funcionesMapa.desactivarSeguimientoRumbo()` | Bearing del mapa a 0 de inmediato (`easeTo`); modo persistente |
-| Seguir mi rumbo | `brujula-seguimiento.png` | `funcionesMapa.activarSeguimientoRumbo()` | El mapa rota para mantener el rumbo del usuario "hacia arriba" en pantalla, como la navegación de coche (ver §4.6b); modo persistente |
+| Seguir mi rumbo | `brujula-seguimiento.png` | `funcionesMapa.activarSeguimientoRumbo()` | El mapa rota para mantener el rumbo del usuario "hacia arriba" en pantalla, como la navegación de coche, al zoom 18 y sin acercar más (ver «Seguir mi rumbo», más abajo); modo persistente |
 | Centrar mapa en mi ubicación | `brujula-centrar.png` | `funcionesMapa.reactivarSeguimientoCamara()` | Recentra la cámara sobre la posición GPS actual; acción puntual (no es un modo, es un "vuelve a mirarme ahora") |
+
+**«Seguir mi rumbo»: al 18, sin acercar más, sin girar a mano, y de vuelta tras un gesto.** `activarSeguimientoRumbo()` lleva la cámara al zoom de un elemento (`CONFIG.MAPA.ZOOM_ACERCADO`, 18, el mismo al que acerca la cámara de un cambio de parada) y `_ponerModoRumbo(true)` baja el tope del mapa a ese 18 (`setMaxZoom`) y apaga el giro a mano, con dedos (`touchZoomRotate.disableRotation()`) y con ratón (`dragRotate.disable()`): girar el mapa a mano descalibraría la brújula. Con los dedos o la rueda se puede alejar para ver el tramo: mientras dura el gesto, la brújula no gira el mapa (ver la cámara siguiendo al usuario, arriba). Al acabar el gesto, si ha movido la cámara (un `movestart` con `originalEvent`), `_volverAlRumbo()` la devuelve a la posición del usuario, al 18 y a su rumbo, con la animación de acercar de un cambio de parada (`_animarCamara`, `ANIMACION_ACERCAR_MS`, 1,5 s), y la cámara vuelve a seguirle: con los dedos o el ratón, al soltar; con la rueda, 1,5 s después de su último movimiento. Un toque que no mueve nada no vuelve. «Norte fijo» (`desactivarSeguimientoRumbo()`) y un giro a mano que llegue a pasar (`rotatestart` con `originalEvent`) devuelven el tope del mapa (`ZOOM_MAX`, 19) y el giro, y no hay vuelta. Lo comprueba el spec 268.
 
 Las 3 imágenes tienen fondo transparente — el blanco del botón se ve alrededor del icono. Aplicadas con `background-size:contain` (nunca `cover`, a diferencia de los dos botones principales): cada icono trae su propio margen transparente incorporado, y `contain` lo respeta sin recortar ninguna punta de la forma. A diferencia de las miniaturas del selector de mapa, estas 3 opciones no llevan el verde `#00BB77` estándar (§4.9 "Colores de estado") — fondo `#fff` liso en su lugar, con el mismo borde `clamp(3.5px,0.75vmin,5px) solid #FF8C00` que el selector, para que el icono transparente destaque sin competir con un fondo de color. Elegir cualquier opción cierra el desplegable (`_cerrarBrujulaModoDropdown()`) y, en las dos primeras, reactiva también el seguimiento de posición (`_camaraSiguiendoUsuario = true` dentro de `activarSeguimientoRumbo()`/`desactivarSeguimientoRumbo()`) — elegir un modo del menú es, en sí mismo, un "vuelve a seguirme" explícito, igual que la propia opción de centrar.
 
@@ -4907,7 +4910,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-e64901f2b6d8'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-c0457b1667f0'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8229,6 +8232,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `265-el-guante-cae-sobre-el-play.spec.js` | 3 | El guante del audio de la selección (P11) cae con la punta del dedo en el centro del botón de play, en un móvil (390×844, GU-1), una tableta (820×1180, GU-2) y un ordenador (1366×768, GU-3) (§7.1, «El guante apunta al botón real»). La punta del dedo se mide en la propia imagen del guante, la fila opaca más alta de su canal alfa en un canvas, no con la constante del código. Con el guante apoyado encima del botón caen los tres. |
 | `266-la-x-un-poco-arriba-y-a-la-derecha.spec.js` | 2 | El dibujo de la ✗ común, un poco más arriba y un poco más a la derecha dentro de su círculo, sin px fijos (§4.3, la fila de la ✗). Con la ✗ de un móvil (390×844), la tinta de la ✗ está de 2 a 3 px más arriba y de 2 a 3 px más a la derecha que en la misma ✗ sin desplazar, en un `<button>` y en un `<div>` (EQ-1); con una ✗ más pequeña (320×568), el desplazamiento es la misma fracción de su letra, 0,1 (EQ-2). La tinta se mide en una captura a 3 píxeles por px; el círculo, el mismo en las dos, de control. Con el dibujo sin desplazar caen los dos. |
 | `267-las-ventanas-flotantes-una-medida-y-un-marco.spec.js` | 7 | Las ventanas flotantes, con una sola medida y un solo marco, los de la ventana de la imagen (§13, «Las ventanas flotantes, un solo estilo»). En un móvil (VF-1) y en un ordenador (VF-2), la imagen, el vídeo, el listado de paradas, una pantalla de distancia del GPS, el aviso de lo que no llega, tiempo agotado, fin de aventura y los retos miden y están donde la ventana de la imagen (±1 px), y todas menos los retos con su marco naranja y su grosor; los retos, un solo marco, el de hijo4, naranja, verde al acertar y rojo al fallar, pegado al borde del iframe (VF-3); la ventana del asistente, como la de la imagen (VF-4); la ficha de un monumento, `min(99vw, 99vmin)` y el alto de su página, con el marco naranja (VF-5); los carteles, los avisos del dispositivo y la vuelta rápida, con el mismo naranja (VF-6); y el reloj, con su semáforo en el borde (VF-7). Con cada ventana por su cuenta caen VF-1 a VF-6; VF-7 pasa antes y después. |
+| `268-seguir-mi-rumbo-deja-alejar-y-vuelve.spec.js` | 4 | «Seguir mi rumbo» (§4.6b), con el MapLibre de verdad en un móvil: al elegirlo, el zoom 18, el tope en 18 (la rueda no acerca más) y sin giro con ratón (RU-1); la rueda aleja, durante el gesto una lectura de la brújula no gira el mapa, y al acabar vuelve al 18 y al rumbo de la brújula (RU-2); un arrastre (eventos de puntero y de ratón en la página: en el WebKit de un móvil el ratón de Playwright no arrastra) mueve el mapa y al soltar vuelve a la posición del usuario y al 18 (RU-3); «Norte fijo» devuelve el tope 19 y el giro, y la rueda aleja sin vuelta (RU-4). Con la brújula y la cámara cortando el gesto, sin tope y sin vuelta caen los cuatro. |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8775,7 +8779,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 257 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 258 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9294,7 +9298,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-e64901f2b6d8';
+const CACHE_VERSION = 'v-c0457b1667f0';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12696,7 +12700,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-e64901f2b6d8';
+const CACHE_VERSION = 'v-c0457b1667f0';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

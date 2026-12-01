@@ -338,6 +338,11 @@ let _brujulaEventoActivo = null; // 'deviceorientationabsolute' o 'deviceorienta
 let _mapaInstance = null; // Instancia del mapa MapLibre
 let _camaraSiguiendoUsuario = true; // false tras un arrastre manual del usuario — ver _registrarSeguimientoCamara()
 let _camaraSiguiendoRumbo = false; // true tras elegir "Seguir mi rumbo" en el menú de #brujula-modo — ver _registrarSeguimientoRumbo()
+// Un gesto del usuario sobre el mapa en marcha (dedos o ratón apretados, o la rueda hace menos de ANIMACION_ACERCAR_MS):
+// mientras dura, ni la brújula gira el mapa ni la cámara sigue al GPS, porque cualquier movimiento de cámara de MapLibre
+// corta el gesto. _camaraMovidaEnElGesto: si el gesto ha movido la cámara. Ver _registrarGestosSobreElMapa().
+let _gestoSobreElMapa = false;
+let _camaraMovidaEnElGesto = false;
 
 // Estado del mapa. Este módulo solo lo carga el padre.
 // La posición, la precisión y la última ubicación de aquí son la copia del mapa, para dibujar: la última lectura es del
@@ -403,7 +408,7 @@ function aLngLat(coord) {
  * Mueve la cámara con una animación de la app y devuelve una promesa que se cumple al acabar: con el `moveend` del mapa o,
  * si no llega, pasada su duración y un margen. Si la cámara ya está donde se le pide, o el sistema pide reducir el movimiento
  * (MapLibre salta sin animar), se cumple en el acto. Mientras dura, estadoMapa.zoomEnCurso está encendido (ver estadoMapa).
- * @param {{center:[number,number], zoom:number}} camara  centro en [lng, lat]
+ * @param {{center:[number,number], zoom:number, bearing?:number}} camara  centro en [lng, lat]; el rumbo, si se da
  * @param {number} duracionMs
  * @returns {Promise<void>}
  */
@@ -1061,9 +1066,74 @@ function _registrarSeguimientoRumbo() {
     _mapaInstance.on('rotatestart', (e) => {
         if (e && e.originalEvent) {
             _camaraSiguiendoRumbo = false;
+            _ponerModoRumbo(false);
             logger.debug('[MAPA] Seguimiento de rumbo pausado — giro manual detectado');
         }
     });
+}
+
+/**
+ * Lo que «Seguir mi rumbo» le hace al mapa (decisión del usuario): con el modo, el tope de zoom es el de un elemento
+ * (ZOOM_ACERCADO, 18, el mismo al que acerca la cámara de un cambio de parada) y el giro a mano, con dedos o ratón, está
+ * apagado, porque la brújula se descalibraría; sin él, el tope es el del mapa (ZOOM_MAX) y el giro vuelve.
+ * @param {boolean} activo
+ */
+function _ponerModoRumbo(activo) {
+    if (!_mapaInstance) return;
+    _mapaInstance.setMaxZoom(activo ? CONFIG.MAPA.ZOOM_ACERCADO : CONFIG.MAPA.ZOOM_MAX);
+    if (activo) {
+        _mapaInstance.touchZoomRotate.disableRotation();
+        _mapaInstance.dragRotate.disable();
+    } else {
+        _mapaInstance.touchZoomRotate.enableRotation();
+        _mapaInstance.dragRotate.enable();
+    }
+}
+
+/**
+ * Vuelta de «Seguir mi rumbo» tras un gesto que ha movido la cámara: a la posición del usuario (o donde esté, sin
+ * posición), al zoom de un elemento y a su rumbo, con la animación de acercar de un cambio de parada
+ * (ANIMACION_ACERCAR_MS); y la cámara vuelve a seguirle.
+ */
+function _volverAlRumbo() {
+    if (!_mapaInstance) return;
+    _camaraSiguiendoUsuario = true;
+    const pos = estadoMapa.posicionUsuario;
+    const c = _mapaInstance.getCenter();
+    const centro = (pos?.lat && pos?.lng) ? aLngLat(pos) : [c.lng, c.lat];
+    const rumbo = (compassActiva && _flechaGpsAnguloAcumulado !== null) ? _flechaGpsAnguloAcumulado : _mapaInstance.getBearing();
+    void _animarCamara({ center: centro, zoom: CONFIG.MAPA.ZOOM_ACERCADO, bearing: rumbo }, CONFIG.MAPA.ANIMACION_ACERCAR_MS);
+}
+
+/**
+ * Sigue los gestos del usuario sobre el mapa: dedos o ratón apretados (pointerdown en el mapa, hasta que se suelta el
+ * último, esté donde esté) y la rueda (hasta ANIMACION_ACERCAR_MS después de su último movimiento). Mientras dura uno,
+ * _gestoSobreElMapa. Al acabar, en «Seguir mi rumbo» y si la cámara se ha movido (un movestart del usuario, con
+ * originalEvent), _volverAlRumbo(): con los dedos, al levantarlos; con la rueda, pasado ese plazo. Un toque que no mueve
+ * nada no vuelve.
+ */
+function _registrarGestosSobreElMapa() {
+    if (!_mapaInstance) return;
+    const contenedor = _mapaInstance.getCanvasContainer();
+    const punteros = new Set();
+    let rueda = null;
+    const acabar = () => {
+        if (punteros.size || rueda) return;
+        if (!_gestoSobreElMapa) return;
+        _gestoSobreElMapa = false;
+        if (_camaraMovidaEnElGesto && _camaraSiguiendoRumbo) _volverAlRumbo();
+        _camaraMovidaEnElGesto = false;
+    };
+    contenedor.addEventListener('pointerdown', (e) => { punteros.add(e.pointerId); _gestoSobreElMapa = true; }, true);
+    const soltar = (e) => { if (punteros.delete(e.pointerId)) acabar(); };
+    globalThis.addEventListener('pointerup', soltar, true);
+    globalThis.addEventListener('pointercancel', soltar, true);
+    contenedor.addEventListener('wheel', () => {
+        _gestoSobreElMapa = true;
+        clearTimeout(rueda);
+        rueda = setTimeout(() => { rueda = null; acabar(); }, CONFIG.MAPA.ANIMACION_ACERCAR_MS);
+    }, { capture: true, passive: true });
+    _mapaInstance.on('movestart', (e) => { if (e?.originalEvent && _gestoSobreElMapa) _camaraMovidaEnElGesto = true; });
 }
 
 /**
@@ -1093,11 +1163,12 @@ export function reactivarSeguimientoCamara() {
 export function activarSeguimientoRumbo() {
     _camaraSiguiendoRumbo = true;
     _camaraSiguiendoUsuario = true;
+    _ponerModoRumbo(true);
     if (_mapaInstance) {
         _trasLaAnimacionDeCamara(() => {
             const pos = estadoMapa.posicionUsuario;
             const rumbo = (compassActiva && _flechaGpsAnguloAcumulado !== null) ? _flechaGpsAnguloAcumulado : 0;
-            const opciones = { bearing: rumbo, duration: 500 };
+            const opciones = { bearing: rumbo, zoom: CONFIG.MAPA.ZOOM_ACERCADO, duration: 500 };
             if (pos?.lat && pos?.lng) opciones.center = aLngLat(pos);
             _mapaInstance.easeTo(opciones);
         });
@@ -1114,6 +1185,7 @@ export function activarSeguimientoRumbo() {
 export function desactivarSeguimientoRumbo() {
     _camaraSiguiendoRumbo = false;
     _camaraSiguiendoUsuario = true;
+    _ponerModoRumbo(false);
     if (_mapaInstance) {
         _trasLaAnimacionDeCamara(() => {
             const pos = estadoMapa.posicionUsuario;
@@ -1173,6 +1245,7 @@ export function inicializarServicioMapa(mapaInstance) {
         registrarListenerZoom(); // Habilitar escalado dinámico según zoom
         _registrarSeguimientoCamara(); // Pausar seguimiento de cámara al arrastrar el mapa a mano
         _registrarSeguimientoRumbo(); // Pausar seguimiento de rumbo al girar el mapa a mano
+        _registrarGestosSobreElMapa(); // Mientras dura un gesto, ni la brújula ni el GPS mueven la cámara; y la vuelta del rumbo
         logger.info('Servicio de mapa inicializado correctamente (instancia recibida)');
         return true;
     }
@@ -1688,7 +1761,7 @@ function actualizarRotacionFlechaGPS(heading) {
     // una segunda capa de easing encima produciría retraso/rebote, no más suavidad.
     // Mientras dura una animación de cámara de la app (estadoMapa.zoomEnCurso) no gira: setBearing() de MapLibre corta
     // cualquier animación en marcha, y el cambio de parada se quedaría a medio camino. Al acabar, la lectura siguiente gira.
-    if (_camaraSiguiendoRumbo && _mapaInstance && !estadoMapa.zoomEnCurso) {
+    if (_camaraSiguiendoRumbo && _mapaInstance && !estadoMapa.zoomEnCurso && !_gestoSobreElMapa) {
         _mapaInstance.setBearing(_flechaGpsAnguloAcumulado);
     }
 }
@@ -3222,7 +3295,7 @@ export function actualizarMarcadorUsuario(lat, lng, accuracy = 0, modo = MODOS.A
         // vistazo que el sensor sigue vivo. Y "Centrar en mi ubicación" del menú de cámara
         // sigue funcionando, porque reactivarSeguimientoCamara() hace su propio easeTo
         // directo — centra una vez, a petición, sin quedarse pegado después.
-        if (modo !== MODOS.CASA && _camaraSiguiendoUsuario && !estadoMapa.zoomEnCurso && _mapaInstance) {
+        if (modo !== MODOS.CASA && _camaraSiguiendoUsuario && !estadoMapa.zoomEnCurso && !_gestoSobreElMapa && _mapaInstance) {
             _mapaInstance.easeTo({ center: aLngLat({ lat, lng }), duration: 800 });
         }
 

@@ -59,6 +59,7 @@ test.describe('CAM — Cámara siguiendo al usuario', () => {
         removeLayer() {}, removeSource() {}, setPaintProperty() {},
         getZoom() { return 15; },
         getBearing() { return 0; },
+        getCanvasContainer() { return document.createElement('div'); },
         easeTo(opts) { fakeMap._easeToCalls.push(opts); },
       };
 
