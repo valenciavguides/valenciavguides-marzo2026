@@ -41,7 +41,6 @@ const REVISADOS = [
   'RETO.ESTADO_CASA codigo-padre.html → hijo4: tipo', // hijo4 lo escribe entero en su registro
   'SELECCION.AVENTURA_ACTIVADA En-busca-del-tesoro.html → padre: terminosAceptados', // el padre escribe el mensaje entero en su registro
   'SISTEMA.CAMBIO_MODO codigo-padre.html → (todos los lectores): timestampCompra', // _activarAventura (la hora de la compra)
-  'SISTEMA.PADRE_CONFIRMA_HIJO_LISTO codigo-padre.html → (todos los lectores): mensaje', // el apretón de manos (§10.24): la selección lo escribe entero en su registro
   'TEMPORIZADOR.TOGGLE extrainfo-hijo1.html → padre: tiempoRestante, estado', // _pintarReloj
 ].sort();
 

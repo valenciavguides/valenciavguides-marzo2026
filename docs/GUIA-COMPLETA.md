@@ -459,7 +459,7 @@ La llegada la decide hijo2, y solo él, con la distancia y el id que funciones-m
 
 ### 2.7. Heartbeat: supervisión de hijos
 
-El latido es el **supervisor de los hijos** y está siempre encendido, en cualquier modo (CASA, AVENTURA o sin modo decidido). El padre lo enciende una sola vez, al cargar (Script 1 de `codigo-padre.html`, justo después de marcar `__MENSAJERIA_INICIADA`), con `globalThis.mensajeria.iniciarHeartbeat(ajustarTimeoutPorConexion_S1(5000))`. `iniciarHeartbeat()` es idempotente y el bus no ofrece ninguna forma de pausarlo ni de adelantarlo: ni el cambio de modo ni el `visibilitychange` lo tocan. Detecta hijos colgados y hijos que no llegan a arrancar, y les recarga el iframe.
+El latido es el **supervisor de los hijos** y está siempre encendido, en cualquier modo (CASA, AVENTURA o sin modo decidido). El padre lo enciende una sola vez, al cargar (Script 1 de `codigo-padre.html`, justo después de marcar `__MENSAJERIA_INICIADA`), con `globalThis.mensajeria.iniciarHeartbeat(ajustarTimeoutPorConexion_S1(5000))`. `iniciarHeartbeat()` es idempotente y el bus no ofrece ninguna forma de pausarlo ni de adelantarlo: ni el cambio de modo ni el `visibilitychange` lo tocan. Detecta hijos colgados y hijos que no llegan a arrancar, y les recarga el iframe. Cada frame que contiene nietos (la selección, hijo4 y hijo6) enciende el suyo para ellos, con el mismo supervisor del bus (`vigilarMisIframes`, abajo).
 
 **Configuración** (`js/mensajeria.js`):
 
@@ -467,7 +467,7 @@ El latido es el **supervisor de los hijos** y está siempre encendido, en cualqu
 - Latidos seguidos sin respuesta antes de dar por caído a un iframe que ya completó el apretón de manos: **3** — constante `MAX_LATIDOS_SIN_RESPUESTA`.
 - Gracia de arranque de un iframe que todavía no completó el apretón de manos: **6 latidos** (`LATIDOS_DE_GRACIA`) desde que empieza a cargar, es decir 30 s con el intervalo de 5 s. Se multiplica por 2 por cada recarga seguida hasta **4×** (`MULTIPLO_MAX_GRACIA`): 30 s, 60 s, 120 s, 120 s…
 
-**A quién supervisa:** a los iframes registrados con `{ supervisado: true }`: los hijos que hacen el apretón de manos (`HIJO_PREPARADO` → `HIJO_LISTO`) y contestan al latido — `seleccion`, `hijo1-opciones`, `hijo2`, `hijo3`, `hijo4`, `hijo5` y `hijo6-chat`, todos por igual. Los iframes que no hacen ese apretón (`mapa-completo`, `puzzle` y `video-intro`) se registran sin supervisar: no tienen nada que contestar y vigilarlos los daría por caídos siempre. Los hijos se registran por un único punto (§2.7a).
+**A quién supervisa:** a los iframes registrados con `{ supervisado: true }`, que hacen el apretón de manos (`HIJO_PREPARADO` → `HIJO_LISTO`) y contestan al latido: todos los de la aplicación, por igual. El padre, a sus siete hijos —`seleccion`, `hijo1-opciones`, `hijo2`, `hijo3`, `hijo4`, `hijo5` y `hijo6-chat`— y al mapa completo mientras está abierto (`mapa-completo`, que se da de baja al cerrarse); cada frame que contiene nietos, a los suyos: la selección, al puzzle de P6 y al vídeo de introducción de P4; hijo4, al puzzle de cada reto; hijo6, al vídeo que se vuelve a ver. Los hijos y el mapa completo se registran por un único punto (§2.7a); los nietos, en su frame, con `{ supervisado: true }`.
 
 **Dos reglas, una por cada punto de la vida de un hijo** (`supervisarHijos()`, una vuelta por cada tick del `setInterval`; para cada iframe supervisado, según `hijoEstaListo(id)` del state-manager):
 
@@ -488,7 +488,7 @@ No hay tope de recargas: un hijo que no llega a arrancar se reintenta indefinida
 
 **La página del hijo, con la red mal:** la recarga pide el HTML del hijo y sus módulos al service worker, que con la red cortada o con un error sirve la copia guardada al momento, y con la red colgada a los 5 s (§19, «El plazo de la red, la copia guardada y la página «sin internet»»). Si no tiene copia, el iframe enseña la página «sin internet», que no completa el apretón de manos: el supervisor lo sigue recargando con su gracia hasta que el hijo vuelve.
 
-El estado del reloj (`activo`, `intervalo`) vive en el state-manager (`getHeartbeat()`); los contadores de cada iframe (`latidosSinRespuesta`, `recargas`, `cargaDesde`) viven en su registro dentro de `js/mensajeria.js` (`getIframesRegistrados()` devuelve los registros vivos).
+El estado del reloj (`activo`, `intervalo`) y la lista de listos viven, en el padre, en su state-manager (`getHeartbeat()`, `hijoEstaListo()`…, §5); en un frame sin gestor de estado, en su propio bus, con la misma forma (`_supervisionLocal`, `js/mensajeria.js`). Los contadores de cada iframe (`latidosSinRespuesta`, `recargas`, `cargaDesde`) viven en su registro dentro de `js/mensajeria.js` (`getIframesRegistrados()` devuelve los registros vivos).
 
 **Mensajes del heartbeat** (`js/constants.js`):
 
@@ -497,7 +497,7 @@ El estado del reloj (`activo`, `intervalo`) vive en el state-manager (`getHeartb
 | `SISTEMA.HEARTBEAT` | padre → hijo | Latido — "¿sigues vivo?" |
 | `SISTEMA.HEARTBEAT_RESPONSE` | hijo → padre | "Sigo vivo, y estoy entero (o esto me falta)": `{ latido, timestamp, sano, problemas }`. La contesta el bus del hijo (`contestarLatido`); ningún frame registra un handler para `SISTEMA.HEARTBEAT`, y el bus rechaza en voz alta el que lo intente (`registrarControlador` devuelve `false` y la consola lo dice) |
 
-El ciclo lo enciende el padre una vez al cargar (`iniciarHeartbeat()`, llamada directa: no hay mensaje que lo active ni que lo pause).
+El ciclo lo enciende el padre una vez al cargar (`iniciarHeartbeat()`, llamada directa: no hay mensaje que lo active ni que lo pause). Un frame que contiene nietos lo enciende con `vigilarMisIframes({ intervalo })` (`js/mensajeria.js`), que además contesta el apretón de manos de sus iframes con el mismo núcleo que el padre (`contestarHijoPreparado`, `confirmarHijoListo`, §26.13) y procesa sus respuestas al latido (`procesarHeartbeatResponse`).
 
 **Flujo del heartbeat**:
 
@@ -538,8 +538,11 @@ El bus supervisa y recarga a **todos los hijos por igual**: ninguno está exento
 | `hijo3` | `AUDIO.REPRODUCIR_REQUEST` con el último audio que el padre le pidió reproducir, el del elemento actual (lo pide cada cambio de parada). Aparte, en cualquier modo y también en su primera carga, el estado de sus dos controles: el botón de retos (`_sincronizarRetoBtn`, §7.4) y la barra de progreso (`_reenviarProgressBarAHijo3`) |
 | `hijo4` | `RETO.MOSTRAR` con el reto que está a la vista; si no hay ninguno abierto, nada |
 | `seleccion`, `hijo5`, `hijo6-chat` | Nada: vuelven a su primera pantalla (la selección a P1) |
+| `mapa-completo` (lo vigila el padre) | Nada: al volver pide sus datos (`MAPA_COMPLETO.SOLICITAR_DATOS`), que llegan con los números completados de ese momento |
+| `puzzle` (la selección o hijo4) | Nada: vuelve a empezar, con su tiempo entero (su imagen va en su dirección) |
+| `video-intro` (la selección o hijo6) | Nada: vuelve a su primera escena |
 
-**Un solo punto de registro.** El cargador de iframes del padre, `cargarHijo` (el único), llama a `globalThis.registrarIframeHijo(id, elemento)` (Script 1 de `codigo-padre.html`), que registra con `{ supervisado: true }`. Ningún cargador decide por su cuenta.
+**Un solo punto de registro.** El cargador de iframes del padre, `cargarHijo` (el único), llama a `globalThis.registrarIframeHijo(id, elemento)` (Script 1 de `codigo-padre.html`), que registra con `{ supervisado: true }`. Ningún cargador decide por su cuenta. El mapa completo pasa por el mismo punto al abrirse (`mostrarIframeOverlay`); al cerrarse se da de baja, y la baja (`desregistrarIframe`) le quita también el «listo». El puzzle y el vídeo los registra su frame con `{ supervisado: true }` y los vigila con `vigilarMisIframes` (spec 256).
 
 **Antes de recargar**, `recargarIframe()` llama a `globalThis._vv_beforeHijoReload(hijoId)`, que apunta que ese hijo se recarga y lo dice en consola con el estado de ese momento (`[PADRE][SNAPSHOT] <id> se recarga (modo: …, parada: …, tiempoRestante: …); al volver recibe lo suyo como esté entonces`). Lo suyo se lo devuelve el padre cuando el hijo recargado vuelve a mandar su `HIJO_LISTO`, con lo que hay entonces: si, mientras vuelve, la aplicación entra en AVENTURA o cambia el elemento, recibe lo de ese momento (spec 236).
 
@@ -572,8 +575,11 @@ Las piezas que declara cada hijo:
 | `hijo4` | la ventana del reto, el botón de retos, la ayuda (🆘❓), saltar el reto (⏩) y seguir (➣🎯) |
 | `hijo5` | el botón del GPS, la ventana de las paradas y su lista |
 | `hijo6-chat` | la lista de preguntas, el botón de cerrar, el buzón, la ventana de los textos y su cierre |
+| `mapa-completo` | el mapa, la ficha de un monumento y su ✗ |
+| `puzzle` | el tablero, reiniciar, la pausa, saltar y el reloj |
+| `video-intro` | el escenario, saltar la intro, los botones del final y el mapa |
 
-Los nietos (`puzzle`, `video-intro`) y el mapa completo no hacen el apretón de manos y no declaran montaje. Lo fijan el spec 188 (un hijo vivo pero roto por dentro) y BC-12f a BC-12l del 79.
+Los nietos hacen lo mismo con el frame que los contiene: su apretón de manos, su montaje y su respuesta al latido (spec 256). Lo de los hijos lo fijan el spec 188 (un hijo vivo pero roto por dentro) y BC-12f a BC-12l del 79.
 
 ---
 
@@ -3718,12 +3724,15 @@ La comunicación entre `codigo-padre.html` y todos sus iframes usa la API nativa
 | `enviarMensaje({ tipo, datos?, destino })` | Envío estándar — solo acepta formato objeto, sin formato posicional (ver nota más abajo). `destino` es obligatorio: `'padre'`, el nombre de un iframe registrado, o `'broadcast'` para todos los del propio frame; sin él (o con cualquier otro valor) no se envía. Devuelve `Promise<boolean>` — `false` si `tipo` falta, si no hay `destino`, o si el destino no existe; nunca lanza de forma síncrona |
 | `enviarMensajeConConfirmacion(tipoOrMensaje, datos?, opciones?)` | Envío con espera de `SISTEMA.CONFIRMACION`; a diferencia de `enviarMensaje`, sigue aceptando formato dual — objeto `({tipo, datos, destino, ...})` o posicional `(tipo, datos, opciones)` — implementación independiente, no delega en `enviarMensaje`; timeout configurable; añade campo `id` al mensaje para rastrear la confirmación |
 | `registrarControlador(tipo, handler, opciones={})` | Registra un handler para un tipo de mensaje entrante; delega al state-manager si está disponible, o cae en `__vv_manejadoresLocales` |
-| `registrarIframe(id, elemento, opciones={})` | Registra un iframe por su ID para que `enviarMensaje` lo resuelva. `opciones.supervisado === true` lo pone bajo el supervisor del latido (§2.7): se vigila y, si no está sano, se recarga; los iframes que no hacen el apretón de manos (mapa completo, puzzle, vídeo) se registran sin ello. El registro guarda `{ id, elemento, supervisado, cargaDesde, latidosSinRespuesta, recargas }`. No guarda el `contentWindow`: lo lee del elemento en cada envío, porque recargar un iframe lo sustituye |
-| `desregistrarIframe(id)` | Da de baja un iframe: deja de recibírsele y sus mensajes dejan de aceptarse. Para los que van y vienen (el puzzle de cada reto, el mapa completo) |
+| `registrarIframe(id, elemento, opciones={})` | Registra un iframe por su ID para que `enviarMensaje` lo resuelva. `opciones.supervisado === true` lo pone bajo el supervisor del latido (§2.7): se vigila y, si no está sano, se recarga; lo están todos los de la aplicación, hijos y nietos. El registro guarda `{ id, elemento, supervisado, cargaDesde, latidosSinRespuesta, recargas }`. No guarda el `contentWindow`: lo lee del elemento en cada envío, porque recargar un iframe lo sustituye |
+| `desregistrarIframe(id)` | Da de baja un iframe: deja de recibírsele, sus mensajes dejan de aceptarse y deja de estar listo. Para los que van y vienen (el puzzle de cada reto, el mapa completo) |
 | `despacharLocal(mensaje)` | Entrega un mensaje a los handlers de **este mismo frame**, por la misma fila que los que llegan de fuera. Es la única forma correcta de que un frame se mande algo a sí mismo: `enviarMensaje` no puede, porque uno no está entre sus propios iframes registrados |
 | `iniciarHeartbeat(intervalo=5000)` | Enciende el reloj del supervisor, una vez por sesión (idempotente; el padre lo llama al cargar y no se apaga). Cada `intervalo` ms, `supervisarHijos()` recorre los iframes registrados con `supervisado: true`: al que `hijoEstaListo` da por listo le envía `SISTEMA.HEARTBEAT` y cuenta un latido sin respuesta; al que no, le deja su gracia de arranque (`LATIDOS_DE_GRACIA` × intervalo × 2^recargas, con un máximo de 4×). Si un listo suma `MAX_LATIDOS_SIN_RESPUESTA` (3) latidos seguidos sin una `HEARTBEAT_RESPONSE` sana (la que dice que le falta algo cuenta como no contestar), o a un no listo se le agota la gracia, `recuperarHijo()` lo dice por consola (`logger.error`) y `recargarIframe()` olvida su apretón de manos (`olvidarHijoListo`), avisa a `globalThis._vv_beforeHijoReload(hijoId)` para que el padre tome un snapshot del estado y recarga el iframe por self-assign (`elemento.src = elemento.src`). El estado del reloj (`activo`, `intervalo`) vive en el state-manager |
 | `procesarHeartbeatResponse(mensaje)` | Pone a 0 los `latidosSinRespuesta` del iframe que responde y, si ya completó el apretón de manos (`hijoEstaListo`), también sus `recargas` seguidas |
 | `esperarHijosListos(plazoMs)` | Espera, como mucho `plazoMs`, a que los iframes supervisados de este frame hayan completado el apretón de manos (`crearPromiseHijoListo` de cada uno) y contesta `{ listos: true, faltan: [] }` o, si vence el plazo, `{ listos: false, faltan: [{ id, cargandoDesdeMs, recargas }] }`: quién falta, desde cuándo carga y cuántas recargas seguidas lleva. Los marcos sin supervisar no se esperan. La llama el padre al entrar en AVENTURA (§2.5) |
+| `contestarHijoPreparado(mensaje, datos)` | El lado de arriba del apretón de manos, a un `HIJO_PREPARADO`: contesta `PADRE_DATOS` a quien lo manda, con su `timestamp` y lo que añada `datos`. Un solo núcleo para el padre (sus controladores, §26.13) y para los frames que contienen nietos |
+| `confirmarHijoListo(mensaje, datos)` | A un `HIJO_LISTO`: lo apunta en la lista de listos del supervisor de este frame y le contesta `PADRE_CONFIRMA_HIJO_LISTO`, con su `timestamp` y lo que añada `datos` |
+| `vigilarMisIframes({ intervalo })` | En un frame que contiene nietos (la selección, hijo4, hijo6): contesta su apretón de manos con las dos de arriba, procesa sus respuestas al latido y enciende su reloj (§2.7) |
 
 **Los hijos** envían siempre con `globalThis.parent.postMessage(mensaje, location.origin)`.
 **El padre** envía con `iframe.contentWindow.postMessage(mensaje, location.origin)` para destinos concretos — siempre con `destino: 'hijoX'` explícito (ver §10.17).
@@ -4910,7 +4919,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-7d9966dfe6b5'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-39851b6b9889'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -4999,7 +5008,7 @@ padre → hijo   SISTEMA.PADRE_CONFIRMA_HIJO_LISTO
 |-------|-------|
 | Emitido por | Padre (tras HIJO_LISTO) |
 | Destino | El hijo confirmado |
-| Payload | `{ timestamp, mensaje: 'Hijo confirmado como listo', modoInicial: 'casa'/'aventura' }` — `modoInicial` va a TODOS los hijos; hijo5 lo usa para sincronizar `#gps-casa-btn` |
+| Payload | `{ timestamp, modoInicial: 'casa'/'aventura' }` — `modoInicial` va a TODOS los hijos; hijo5 lo usa para sincronizar `#gps-casa-btn` |
 | Handler en hijos | pantalla de selección, hijo1, hijo2, hijo3, hijo4, hijo5, hijo6 |
 | Acción | Hijo cancela reintentos, muestra UI definitiva. Hijo5 además llama `_sincronizarBotonConModo(modoInicial)` |
 
@@ -5007,7 +5016,7 @@ padre → hijo   SISTEMA.PADRE_CONFIRMA_HIJO_LISTO
 
 #### FASE 3 — Heartbeat
 
-El padre enciende un ciclo de heartbeat al cargar, para supervisar que los hijos siguen activos y recargar al que no lo está (§2.7).
+El padre enciende un ciclo de heartbeat al cargar, para supervisar que los hijos siguen activos y recargar al que no lo está (§2.7); cada frame que contiene nietos enciende el suyo para ellos (`vigilarMisIframes`).
 
 **SISTEMA.HEARTBEAT** (padre → hijos)
 
@@ -5614,6 +5623,7 @@ hijo1 envía `UI.CLOSE_MENUS` en cada pulsación de «más opciones», al abrir 
 | PADRE_CONFIRMA_HIJO_LISTO | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ (+ pone `gps-casa-btn` según el modo) | ✅ |
 | CAMBIO_MODO | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ (muestra/oculta #paradas-window) | ✅ |
 | HEARTBEAT | bus | bus | bus | bus | bus | bus | bus |
+| HIJO_PREPARADO, HIJO_LISTO, HEARTBEAT_RESPONSE (de sus nietos, `vigilarMisIframes`) | ✅ | — | — | — | ✅ | — | ✅ |
 | VOLVER_A_PEDIR | bus | bus | bus | bus | bus | bus | bus |
 | SISTEMA.ERROR | — | — | ✅ | — | ✅ | ✅ | — |
 | SISTEMA.NACK | — | — | — | ✅ | ✅ | — | — |
@@ -8231,6 +8241,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `253-una-tesela-que-falla-se-vuelve-a-pedir.spec.js` | 11 | Una tesela que no llega se vuelve a pedir, en los tres mapas (§16.1b, «Una tesela que no llega se vuelve a pedir, en los tres mapas»): con el MapLibre de verdad, cada tesela de satélite que falla la primera vez se pide otra vez (TS-1), y sin fallos, una sola (TS-1b); con el Leaflet de verdad, cada tesela que falla se pide otra vez con otra dirección y todas cargan, en el mapa completo (TS-2) y en el del vídeo (TS-2b), y la que no contesta se vuelve a pedir al vencer su plazo, no antes de 15 s (TS-2c); `reintentarTesela()` vuelve a pedir a los 1, 2, 4 y 8 s y al quinto fallo se rinde y lo dice (TS-3), no vuelve a pedir la que el mapa ya ha quitado (TS-3b) ni la que llega mientras espera, y no programa un segundo reintento sobre uno pendiente (TS-3c); `pedirTesela()` deja de pedir en el acto la que se cancela, sin reintento (TS-4); las miniaturas del selector de mapa del padre, vigiladas como una tesela, se vuelven a pedir con otra dirección y cargan (TS-6); y en el código, cada capa de teselas de la app lleva su reintento: cada `L.tileLayer(`, `vigilarTeselas()`, y cada `new maplibregl.Map(`, su `transformRequest` al protocolo (TS-5). |
 | `254-cada-control-se-pulsa-con-raton-y-con-dedo.spec.js` | 8 | Cada control principal, pulsado de verdad con ratón y con dedo (§36.29), hace lo suyo: con la aventura en marcha en la salida, el botón central del audio abre su desplegable y reproducir, pausar, parar y volver a escuchar mandan su orden a hijo3, más opciones abre el menú de hijo1 y su icono el listado de paradas, y «Enviar» del buzón del asistente manda la sugerencia (CP-1); sin el audio grabado, saltar el audio enciende `retosBtn` de hijo3 y ese botón abre la ventana del reto (CP-2); en la selección, aceptar los términos lleva a P11 y seguir tras la normativa, a P16 (CP-3); y el botón del GPS de hijo5 pide el cambio de modo (CP-4). Cada control sin puntero hace caer su caso. |
 | `255-el-satelite-mas-vivo.spec.js` | 2 | El satélite, más vivo (§11, «Capas de mapa y selector de estilo»): con el MapLibre de verdad, la capa del satélite lleva la pintura `_SATELITE_VIVO` (SV-1); y su miniatura del selector, servida de un solo color, pinta lo que daría el shader de MapLibre con esa pintura, medido en el píxel, mientras la del callejero, sin filtro, pinta el color tal cual (SV-2). |
+| `256-los-nietos-vigilados-como-los-hijos.spec.js` | 5 | Los nietos, vigilados como los hijos (§2.7, §26.12.10): el mapa completo, abierto desde la aventura, vigilado y listo para el padre, y al cerrarlo dado de baja y sin «listo» (NV-1); roto por dentro, el padre lo recarga a los tres latidos, lo dice y vuelve entero (NV-2); el puzzle de P6, vigilado y listo para la selección, y roto por dentro, recargado con su tiempo entero (NV-3); el vídeo de P4, vigilado y listo para la selección (NV-4); y en el código, cada iframe registrado, vigilado, y cada frame con nietos, con `vigilarMisIframes` (NV-5). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8774,7 +8785,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 245 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 246 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9293,7 +9304,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-7d9966dfe6b5';
+const CACHE_VERSION = 'v-39851b6b9889';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12048,9 +12059,9 @@ Panel FAQ de acordeón de dos niveles. No tiene lógica de aventura: salvo el ha
 
 #### 26.12.10 Los tres nietos — mapa-completo.html, puzzle.html y video-intro.html
 
-Las tres páginas se cargan dentro de otro frame, que las registra en el bus antes de darles `src`: `mapa-completo.html` dentro de un overlay del padre, `puzzle.html` dentro de la pantalla de selección (P6) o de hijo4 (retos de puzzle) y `video-intro.html` dentro de la pantalla de selección (P4) o del modal de hijo6. Su «padre» en el bus (`destino: 'padre'`) es el frame que las contiene.
+Las tres páginas se cargan dentro de otro frame, que las registra en el bus antes de darles `src`: `mapa-completo.html` dentro de un overlay del padre, `puzzle.html` dentro de la pantalla de selección (P6) o de hijo4 (retos de puzzle) y `video-intro.html` dentro de la pantalla de selección (P4) o del modal de hijo6. Su «padre» en el bus (`destino: 'padre'`) es el frame que las contiene, que las registra vigiladas (`{ supervisado: true }`; el padre, por `registrarIframeHijo`) y las vigila como el padre a sus hijos (§2.7): su apretón de manos, su autocomprobación y su latido.
 
-**Handlers de mapa-completo.html** (los únicos de los tres: `puzzle.html` y `video-intro.html` no registran ninguno):
+**Handlers de los tres nietos.** Los dos del apretón de manos, como cada hijo (§26.13): `SISTEMA.PADRE_DATOS` (empieza la serie de `HIJO_LISTO`, `enviarHijoListoConReintento`) y `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` (la para). El latido lo contesta su bus (`contestarLatido`). Además, los de mapa-completo.html:
 
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
@@ -12067,6 +12078,9 @@ Las tres páginas se cargan dentro de otro frame, que las registra en el bus ant
 | `PUZZLE.COMPLETADO` | puzzle | Su contenedor (selección o hijo4) | Al resolver el puzzle y al pulsar el botón de saltar ⏩, también con un puzzle roto (`{ timestamp }`) | Avisar de que el puzzle terminó bien |
 | `PUZZLE.TIMEOUT` | puzzle | Su contenedor (selección o hijo4) | Cuando se agota el tiempo (`{ timestamp }`) | Avisar de que el puzzle terminó sin resolverse |
 | `SELECCION.VIDEO_INTRO_TERMINADO` | video-intro | Su contenedor (selección o hijo6) | Al pulsar el botón verde de continuar, tras las escenas (sin datos) | Avisar de que el vídeo de introducción terminó |
+| `SISTEMA.HIJO_PREPARADO` | los tres | Su contenedor | Con el montaje entero (`anunciarPreparado`), al acabar de montarse | El apretón de manos |
+| `SISTEMA.HIJO_LISTO` | los tres | Su contenedor | Tras `PADRE_DATOS`, cada segundo hasta la confirmación (30 veces como mucho) | El apretón de manos |
+| `SISTEMA.HEARTBEAT_RESPONSE` | los tres | Su contenedor | Al recibir el latido; la contesta el bus (`contestarLatido`) | Que su contenedor sepa que sigue vivo y entero (§2.7) |
 
 Los handlers de estos mensajes están en la pantalla de selección (§26.12.3), en hijo4 (§26.12.7, `PUZZLE.*`) y en hijo6 (§26.12.9, `SELECCION.VIDEO_INTRO_TERMINADO`).
 
@@ -12213,7 +12227,7 @@ recargarIframe(registro)             [js/mensajeria.js]
 ... el iframe se recarga y hace handshake normal ...
 
 _hdl_SISTEMA_HIJO_LISTO(mensaje)     [codigo-padre.html Script 1]
-  ↓ await _hijoListo_confirmarAlHijo(hijoId)
+  ↓ await _hijoListo_confirmarAlHijo(mensaje)   (confirmarHijoListo del bus: a la lista de listos y PADRE_CONFIRMA_HIJO_LISTO)
   ↓ llama globalThis._vv_afterHijoListo(hijoId)
       → si el id está en _reloadsPendientes, lo quita
       → si el modo de ESE momento es 'aventura': le devuelve lo suyo como está entonces
@@ -12711,7 +12725,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-7d9966dfe6b5';
+const CACHE_VERSION = 'v-39851b6b9889';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -13502,7 +13516,7 @@ codigo-padre.html
 
 `_ACCION_PANTALLA[4]` (`En-busca-del-tesoro.html`) llama a `cargarVideoIntroIframe()`, que crea el `<iframe src="video-intro.html?lang=...">` dentro de `#video-intro-container` (`#pantalla4`) la primera vez que se muestra P4 — no se recrea en visitas posteriores a P4 dentro de la misma sesión.
 
-`video-intro.html` no participa en el handshake padre-hijo ni en el ciclo de heartbeat. Solo envía un mensaje al terminar.
+`video-intro.html` hace con su contenedor el apretón de manos de cada hijo y contesta a su latido (§26.12.10): su contenedor lo recarga si deja de estar sano, y entonces vuelve a su primera escena. Al terminar, avisa a su contenedor (`SELECCION.VIDEO_INTRO_TERMINADO`).
 
 ### 35.3 Flujo de video-intro
 
@@ -14579,10 +14593,10 @@ Los 6 hijos y `En-busca-del-tesoro.html` nunca comparten `globalThis` con el pad
 
 ### 37.2 `globalThis` compartido entre bloques `<script>` inline (todos los archivos)
 
-Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **122 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
+Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **123 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
 
 <details>
-<summary><code>codigo-padre.html</code> — 102 identificadores cruzados, de 146 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
+<summary><code>codigo-padre.html</code> — 103 identificadores cruzados, de 146 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
@@ -14591,7 +14605,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `mostrarImagenOverlay` | clásico 10 (L1752) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2153) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1788) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L7939) | clásico 10, módulo 1 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L7943) | clásico 10, módulo 1 | función/objeto |
 | `avisoConImagen` | clásico 4 (L75) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L220) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L294) | módulo 1 | función/objeto |
@@ -14602,92 +14616,93 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `actualizarVisibilidadSelectorMapa` | clásico 9 (L1544) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
 | `cerrarChatSoporte` | clásico 9 (L1659) | módulo 1, módulo 2 | función/objeto |
 | `construirEstadoChat` | clásico 9 (L1662) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3899) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5093) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L4007) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5540) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3834) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3833) | módulo 2 | función/objeto |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3817) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3835) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3719) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4911) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4897) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4868) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6502) | módulo 2 | función/objeto |
-| `_coordenadasDelInicio` | módulo 1 (L3947) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L7645) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L7819) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7745) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L4105) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3934) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L7714) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L7877) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7795) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7720) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7885) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7615) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7264) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5910) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5930) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6174) | clásico 4 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L3993) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L5029) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7082) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7081) | módulo 2 | función/objeto |
-| `claveDe` | módulo 1 (L2966) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L4023) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L3987) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L3988) | módulo 2 | función/objeto |
-| `escaparHTML` | módulo 1 (L2991) | clásico 10, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L4110) | clásico 9, módulo 2 | función/objeto |
-| `filaPorPunto` | módulo 1 (L2967) | módulo 2 | función/objeto |
-| `hideParentLoadingOverlay` | módulo 1 (L2912) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L5030) | clásico 7, clásico 9, módulo 2 | estado |
-| `idPuntoDe` | módulo 1 (L2965) | módulo 2 | función/objeto |
-| `limpiarDatosAventura` | módulo 1 (L2996) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L3986) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4734) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7453) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L7495) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7407) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7236) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7247) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4291) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5121) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5148) | módulo 2 | función/objeto |
-| `reproducirVideoConBuffer` | módulo 1 (L3009) | clásico 10 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L6002) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L5992) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L5983) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6018) | módulo 2 | función/objeto |
-| `showParentLoadingOverlay` | módulo 1 (L2900) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L3985) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L4084) | clásico 10, módulo 2 | función/objeto |
-| `updateLoadingStatus` | módulo 1 (L2928) | módulo 2 | función/objeto |
-| `volverAPedir` | módulo 1 (L2992) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12303) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8782) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11353) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L9926) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12285) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11429) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L10460) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11094) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L9977) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L11521) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L8721) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L9987) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L9799) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L9976) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L9945) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L9870) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L9832) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8021) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8164) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11305) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L8587) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12319) | módulo 2 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3906) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5100) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L4014) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5547) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3841) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3840) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3824) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3842) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3723) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4918) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4904) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4875) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6506) | módulo 2 | función/objeto |
+| `_coordenadasDelInicio` | módulo 1 (L3954) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L7649) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L7823) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7749) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L4112) | módulo 2, módulo 5 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3941) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L7718) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L7881) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7799) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7724) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7889) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7619) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7268) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5917) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5937) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6181) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L4000) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L5036) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L7086) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7085) | módulo 2 | función/objeto |
+| `claveDe` | módulo 1 (L2970) | módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L4030) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L3994) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L3995) | módulo 2 | función/objeto |
+| `escaparHTML` | módulo 1 (L2995) | clásico 10, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L4117) | clásico 9, módulo 2 | función/objeto |
+| `filaPorPunto` | módulo 1 (L2971) | módulo 2 | función/objeto |
+| `hideParentLoadingOverlay` | módulo 1 (L2916) | módulo 2 | función/objeto |
+| `idiomaSeleccionado` | módulo 1 (L5037) | clásico 7, clásico 9, módulo 2 | estado |
+| `idPuntoDe` | módulo 1 (L2969) | módulo 2 | función/objeto |
+| `limpiarDatosAventura` | módulo 1 (L3000) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L3993) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4741) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7457) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L7499) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7411) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7240) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7251) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4298) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L5128) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L5155) | módulo 2 | función/objeto |
+| `registrarIframeHijo` | módulo 1 (L3760) | clásico 10 | función/objeto |
+| `reproducirVideoConBuffer` | módulo 1 (L3013) | clásico 10 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L6009) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L5999) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L5990) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L6025) | módulo 2 | función/objeto |
+| `showParentLoadingOverlay` | módulo 1 (L2904) | módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L3992) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L4091) | clásico 10, módulo 2 | función/objeto |
+| `updateLoadingStatus` | módulo 1 (L2932) | módulo 2 | función/objeto |
+| `volverAPedir` | módulo 1 (L2996) | clásico 10 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12307) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8786) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11357) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L9930) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12289) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11433) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10464) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11098) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L9981) | módulo 1 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L11525) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L8725) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L9991) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L9803) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L9980) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L9949) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L9874) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L9836) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8025) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8168) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11309) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L8591) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12323) | módulo 2 | función/objeto |
 
 </details>
 
@@ -14698,16 +14713,16 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 |---|---|---|---|
 | `_adelantarTextosDeLaDemo` | clásico 3 (L1217) | módulo 1 | función/objeto |
 | `_devModeActivo` | clásico 3 (L1115) | módulo 1 | estado |
-| `_resetearFlagsContenido` | clásico 3 (L2642) | módulo 1 | función/objeto |
-| `continuarTrasElegirAventura` | clásico 3 (L2663) | módulo 1 | función/objeto |
-| `_pintarTarjetasDeAventura` | módulo 1 (L2992) | clásico 3 | función/objeto |
-| `enviarValoracion` | módulo 1 (L2688) | clásico 3 | estado |
-| `seleccionarAventura` | módulo 1 (L3018) | clásico 3 | función/objeto |
-| `TEXTOS_VALORACION` | módulo 1 (L2692) | clásico 3 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L2732) | clásico 3 | función/objeto |
-| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2691) | clásico 3 | función/objeto |
-| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2690) | clásico 3 | función/objeto |
-| `TRADUCCIONES_REANUDACION` | módulo 1 (L2693) | clásico 3 | función/objeto |
+| `_resetearFlagsContenido` | clásico 3 (L2644) | módulo 1 | función/objeto |
+| `continuarTrasElegirAventura` | clásico 3 (L2665) | módulo 1 | función/objeto |
+| `_pintarTarjetasDeAventura` | módulo 1 (L2997) | clásico 3 | función/objeto |
+| `enviarValoracion` | módulo 1 (L2690) | clásico 3 | estado |
+| `seleccionarAventura` | módulo 1 (L3023) | clásico 3 | función/objeto |
+| `TEXTOS_VALORACION` | módulo 1 (L2694) | clásico 3 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L2737) | clásico 3 | función/objeto |
+| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2693) | clásico 3 | función/objeto |
+| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2692) | clásico 3 | función/objeto |
+| `TRADUCCIONES_REANUDACION` | módulo 1 (L2695) | clásico 3 | función/objeto |
 
 **El estado que el módulo escribe y el clásico lee.** Un `let` de nivel superior del `<script>` clásico es visible y asignable desde los módulos del mismo documento: el módulo de la selección escribe `idiomaSeleccionado`, `aventuraSeleccionada`, `aventuraIniciando`, `timerProgresoCarga` o `modoDespedida` por su nombre, y el clásico lee el valor nuevo. `globalThis.x = v` no sirve: crea una propiedad aparte que el clásico, que lee el `let`, no ve. Si la elección no llegara a su variable, nada la sustituye: la selección no encuentra datos de ninguna aventura, y la activación lleva la aventura vacía, que el padre rechaza en voz alta. Lo cubren `tests/e2e/82-seleccion-usa-la-aventura-elegida.spec.js` y `tests/e2e/135-la-eleccion-se-sabe-siempre.spec.js`.
 
@@ -14720,7 +14735,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 
 | Archivo | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|---|
-| `video-intro.html` | `__entregarTextosJaime` | clásico 1 (L595) | módulo 1 | función/objeto |
+| `video-intro.html` | `__entregarTextosJaime` | clásico 1 (L610) | módulo 1 | función/objeto |
 | `video-intro.html` | `lanzarFuegosArtificiales` | módulo 1 (L558) | clásico 1 | función/objeto |
 | `video-intro.html` | `reproducirVideoConBuffer` | módulo 1 (L551) | clásico 1 | función/objeto |
 | `video-intro.html` | `TIPOS_MENSAJE` | módulo 1 (L573) | clásico 1 | función/objeto |
@@ -14802,12 +14817,12 @@ Generado con `node tools/verificar-mensajeria.js --todos`. 75 tipos de mensaje. 
 | `SISTEMA.ERROR` | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, codigo-padre.html, coordenadas-hijo2.html, extrainfo-hijo1.html, js/app.js, js/funciones-mapa.js, js/mensajeria.js, js/utils.js, retos-hijo4.html | boton-casa-hijo5.html, codigo-padre.html, coordenadas-hijo2.html, js/mensajeria.js, retos-hijo4.html |
 | `SISTEMA.HEARTBEAT` | js/mensajeria.js | js/mensajeria.js |
 | `SISTEMA.HEARTBEAT_RESPONSE` | js/mensajeria.js | codigo-padre.html, js/mensajeria.js |
-| `SISTEMA.HIJO_LISTO` | js/mensajeria.js | codigo-padre.html |
-| `SISTEMA.HIJO_PREPARADO` | js/mensajeria.js | codigo-padre.html |
+| `SISTEMA.HIJO_LISTO` | js/mensajeria.js | codigo-padre.html, js/mensajeria.js |
+| `SISTEMA.HIJO_PREPARADO` | js/mensajeria.js | codigo-padre.html, js/mensajeria.js |
 | `SISTEMA.LO_QUE_FALTA` | js/mensajeria.js | js/mensajeria.js |
 | `SISTEMA.NACK` | codigo-padre.html | audio-hijo3.html, retos-hijo4.html |
-| `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | codigo-padre.html | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, chat-hijo6.html, coordenadas-hijo2.html, extrainfo-hijo1.html, retos-hijo4.html |
-| `SISTEMA.PADRE_DATOS` | codigo-padre.html | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, chat-hijo6.html, coordenadas-hijo2.html, extrainfo-hijo1.html, retos-hijo4.html |
+| `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | js/mensajeria.js | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, chat-hijo6.html, coordenadas-hijo2.html, extrainfo-hijo1.html, mapa-completo.html, puzzle.html, retos-hijo4.html, video-intro.html |
+| `SISTEMA.PADRE_DATOS` | js/mensajeria.js | En-busca-del-tesoro.html, audio-hijo3.html, boton-casa-hijo5.html, chat-hijo6.html, coordenadas-hijo2.html, extrainfo-hijo1.html, mapa-completo.html, puzzle.html, retos-hijo4.html, video-intro.html |
 | `SISTEMA.VOLVER_A_PEDIR` | js/mensajeria.js | js/mensajeria.js |
 | `TEMPORIZADOR.TOGGLE` | extrainfo-hijo1.html | codigo-padre.html |
 | `UI.ACCION_USUARIO` | codigo-padre.html, coordenadas-hijo2.html, extrainfo-hijo1.html | audio-hijo3.html, codigo-padre.html |

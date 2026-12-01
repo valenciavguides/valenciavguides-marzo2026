@@ -572,6 +572,21 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff;font-family:-ap
   // mismo patron que reproducirVideoConBuffer aqui arriba y que el de seleccion y el puzzle.
   globalThis.TIPOS_MENSAJE = TIPOS_MENSAJE;
   await bus.inicializarMensajeria({ id: 'video-intro' });
+  // El apretón de manos con el frame que lo contiene (la selección o hijo6), como el de cada hijo con el padre (§26.13): a PADRE_DATOS contesta con la serie de
+  // HIJO_LISTO, que para PADRE_CONFIRMA_HIJO_LISTO, y el «preparado» sale con el montaje entero (§2.7b). Así lo vigila:
+  // sus latidos y su recarga si deja de estar sano (§2.7); recargado, el vídeo empieza desde su primera escena.
+  let _hijoListo = null;
+  await bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, () => {
+    _hijoListo ??= bus.enviarHijoListoConReintento({ datos: { componenteId: 'video-intro' }, prefijoLog: '[video-intro]' });
+  });
+  await bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, () => { _hijoListo?.parar(); });
+  bus.declararMontaje({ piezas: {
+    'el escenario': document.getElementById('stage'),
+    'saltar la intro': document.getElementById('btn-skip'),
+    'los botones del final': document.getElementById('end-btns'),
+    'el mapa': document.getElementById('map'),
+  } });
+  await bus.anunciarPreparado({ componenteId: 'video-intro' });
 </script>
 <script>
 'use strict';

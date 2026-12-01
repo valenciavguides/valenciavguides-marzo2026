@@ -430,7 +430,7 @@
     import * as bus from './js/mensajeria.js';
     // Importado por su efecto —al cargarse instala la captura de `error` y `unhandledrejection`
     // de este frame; el bus ya lo arrastra, pero de ahí no se deduce leyendo este fichero— y por vibrar, la de toda la app.
-    import { vibrar, ocultarInterfazHastaConfirmar, textoDeUnAviso } from './js/utils.js';
+    import { vibrar, ocultarInterfazHastaConfirmar, textoDeUnAviso, ajustarTimeoutPorConexion } from './js/utils.js';
     import { PLACEHOLDER_RESPUESTA_TEXTO, MSG_RETO_NO_DISPONIBLE } from './js/traducciones-ui.js';
 
     // Ocultar la interfaz AQUI, antes del primer `await` de este modulo, y no mas abajo.
@@ -447,6 +447,9 @@
     // de codigo-padre.html). Si no coinciden, el padre le escribe a un sitio y este frame se
     // presenta como otro, y ninguno de los dos se entera.
     await bus.inicializarMensajeria({ id: 'hijo4' });
+    // Sus nietos (el puzzle de cada reto de puzzle), vigilados como el padre vigila a sus hijos: su apretón de manos, sus latidos y su recarga
+    // si dejan de estar sanos (vigilarMisIframes, js/mensajeria.js; §2.7).
+    await bus.vigilarMisIframes({ intervalo: ajustarTimeoutPorConexion(5000) });
 
     const { enviarMensaje, enviarMensajeConConfirmacion } = bus;
 
@@ -851,7 +854,7 @@
                 // que puzzle.html ya no necesita importar puzzles-aventuras.js.
                 // Registrar ANTES del `src`: el bus solo acepta mensajes de un iframe que este
                 // frame haya registrado, y el puzzle avisa en cuanto el usuario termina.
-                globalThis.mensajeria.registrarIframe('puzzle', puzzleIframe);
+                globalThis.mensajeria.registrarIframe('puzzle', puzzleIframe, { supervisado: true });
                 puzzleIframe.src = reto.imagenPuzzle
                     ? `${reto.src}${reto.src.includes('?') ? '&' : '?'}imagen=${encodeURIComponent(reto.imagenPuzzle)}`
                     : reto.src;

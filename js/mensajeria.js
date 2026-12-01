@@ -208,6 +208,9 @@ function exponerAPIGlobal() {
         // Funciones de heartbeat
         iniciarHeartbeat,
         procesarHeartbeatResponse,
+        contestarHijoPreparado,
+        confirmarHijoListo,
+        vigilarMisIframes,
         esperarHijosListos,
         graciaDeArranque,
 
@@ -229,7 +232,7 @@ function exponerAPIGlobal() {
         estaInicializado: () => inicializado,
         getComponenteId: () => componenteId,
 
-        // Funciones de iframe (solo padre)
+        // Funciones de iframe
         registrarIframe,
         desregistrarIframe,
         getIframesRegistrados: () => new Map(iframesRegistrados),
@@ -254,6 +257,45 @@ function obtenerStateManager() {
         return globalThis.__vv_stateManager;
     }
     return null;
+}
+
+/**
+ * Lo que el supervisor guarda de este frame: su reloj (`getHeartbeat`, `updateHeartbeat`) y la lista de sus iframes listos
+ * (`marcarHijoListo`, `olvidarHijoListo`, `hijoEstaListo`, `crearPromiseHijoListo`). En el padre, su gestor de estado, la
+ * única lista del padre (§5); en un frame sin gestor (uno que contiene nietos: la selección, hijo4, hijo6), esta, con la
+ * misma forma y la misma espera sin plazo (§2.7).
+ */
+const _supervisionLocal = (() => {
+    const listos = new Set();
+    const esperas = new Map();
+    let reloj = { activo: false, intervalo: null };
+    return {
+        getHeartbeat: async () => ({ ...reloj }),
+        updateHeartbeat: async (cambios) => { reloj = { ...reloj, ...cambios }; },
+        crearPromiseHijoListo(id) {
+            if (listos.has(id)) return Promise.resolve();
+            if (!esperas.has(id)) {
+                const espera = {};
+                espera.promesa = new Promise((resolver) => { espera.resolver = resolver; });
+                esperas.set(id, espera);
+            }
+            return esperas.get(id).promesa;
+        },
+        marcarHijoListo(id) {
+            listos.add(id);
+            const espera = esperas.get(id);
+            if (espera) {
+                esperas.delete(id);
+                espera.resolver();
+            }
+        },
+        olvidarHijoListo: (id) => { listos.delete(id); },
+        hijoEstaListo: (id) => listos.has(id),
+    };
+})();
+
+function _supervision() {
+    return obtenerStateManager() ?? _supervisionLocal;
 }
 
 /**
@@ -905,15 +947,16 @@ function enviarConfirmacion(mensajeOriginal, contenido, destino) {
 }
 
 // =====================================================
-// GESTIÓN DE IFRAMES (SOLO PADRE)
+// GESTIÓN DE IFRAMES
 // =====================================================
 
 /**
  * Registra un iframe
  *
  * `supervisado: true` es para el iframe que hace el apretón de manos (HIJO_PREPARADO → HIJO_LISTO) y contesta al
- * latido: el reloj lo vigila y, si deja de estar sano, lo recarga. El que no hace ese apretón (mapa completo,
- * puzzle, vídeo) se registra sin supervisar: no tiene nada que contestar y vigilarlo lo daría por caído siempre.
+ * latido: el reloj de este frame lo vigila y, si deja de estar sano, lo recarga. Lo son todos los de la aplicación: los
+ * hijos del padre y los nietos (el mapa completo, en el padre; el puzzle y el vídeo de introducción, en el frame que los
+ * contiene, que los vigila con vigilarMisIframes). Uno sin supervisar ni recibe latidos ni se recarga.
  * @param {string} id - ID del iframe
  * @param {HTMLIFrameElement} iframe - Elemento iframe
  * @param {{supervisado?: boolean}} [opciones]
@@ -947,14 +990,15 @@ export function registrarIframe(id, iframe, opciones = {}) {
 }
 
 /**
- * Da de baja un iframe: deja de recibir mensajes de este frame y los suyos dejan de aceptarse.
- * Hace falta porque hay iframes que van y vienen — el puzzle se crea y se destruye en cada reto,
- * y el mapa completo cambia de página en cada apertura.
+ * Da de baja un iframe: deja de recibir mensajes de este frame, los suyos dejan de aceptarse y deja de estar listo
+ * (el que vuelva a registrarse con ese nombre empieza de cero). Hace falta porque hay iframes que van y vienen — el
+ * puzzle se crea y se destruye en cada reto, y el mapa completo cambia de página en cada apertura.
  * @param {string} id
  * @returns {boolean} true si estaba registrado
  */
 export function desregistrarIframe(id) {
     const estaba = iframesRegistrados.delete(id);
+    _supervision().olvidarHijoListo(id);
     if (_deMisIframes.delete(id)) _cambioEnLoQueFalta();
     if (estaba) logger.info(`[mensajeria] Iframe dado de baja: ${id}`);
     return estaba;
@@ -1125,12 +1169,7 @@ export async function iniciarHeartbeat(intervalo = 5000) {
     }
     _heartbeatIniciando = true;
 
-    const sm = obtenerStateManager();
-    if (!sm) {
-        _heartbeatIniciando = false;
-        logger.warn('[mensajeria] State-manager no disponible para iniciar heartbeat');
-        return false;
-    }
+    const sm = _supervision();
 
     try {
         const estado = await sm.getHeartbeat();
@@ -1218,7 +1257,7 @@ export function enviarHijoListoConReintento({ datos = {}, prefijoLog = `[${compo
 // espera nadie más: lo sigue recuperando el supervisor, sin tope, y al conectarse recibe el modo vigente en la confirmación de
 // su apretón de manos.
 export async function esperarHijosListos(plazoMs) {
-    const sm = obtenerStateManager();
+    const sm = _supervision();
     const supervisados = [...iframesRegistrados.values()].filter((registro) => registro.supervisado);
     let plazo = null;
     await Promise.race([
@@ -1246,8 +1285,7 @@ export async function esperarHijosListos(plazoMs) {
  * que no estuviera en ella podía colgarse sin que nadie lo notara, y uno que ya no existiera se seguía vigilando.
  */
 async function supervisarHijos() {
-    const sm = obtenerStateManager();
-    if (!sm) return;
+    const sm = _supervision();
 
     try {
         const estado = await sm.getHeartbeat();
@@ -1330,7 +1368,7 @@ function recuperarHijo(registro, motivo) {
  * parte de cero.
  */
 function recargarIframe(registro) {
-    obtenerStateManager()?.olvidarHijoListo?.(registro.id);
+    _supervision().olvidarHijoListo(registro.id);
     registro.cargaDesde = Date.now();
     if (_deMisIframes.delete(registro.id)) _cambioEnLoQueFalta();
     registro.problemas = null;
@@ -1352,8 +1390,7 @@ function recargarIframe(registro) {
  * recarga seguida, porque no es un fallo suyo. Solo actúa con el reloj ya encendido.
  */
 function reintentarArranquesPorRed() {
-    const sm = obtenerStateManager();
-    if (!sm) return;
+    const sm = _supervision();
     sm.getHeartbeat()
         .then((estado) => {
             if (!estado?.activo) return;
@@ -1367,6 +1404,43 @@ function reintentarArranquesPorRed() {
 }
 
 if (globalThis.window !== undefined) globalThis.addEventListener('online', reintentarArranquesPorRed);
+
+/**
+ * El lado de arriba del apretón de manos, a un `HIJO_PREPARADO`: contesta `PADRE_DATOS` a quien lo manda, con lo que
+ * añada el frame que lo contiene (`datos`). Un solo núcleo para el padre (sus controladores, con lo de cada hijo) y para
+ * los frames que contienen nietos (vigilarMisIframes) (§26.13).
+ * @param {Object} mensaje - El HIJO_PREPARADO
+ * @param {Object} [datos]
+ */
+export function contestarHijoPreparado(mensaje, datos = {}) {
+    return enviarMensaje({ destino: mensaje.origen, tipo: TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, datos: { timestamp: Date.now(), ...datos } });
+}
+
+/**
+ * El lado de arriba del apretón de manos, a un `HIJO_LISTO`: apunta a quien lo manda en la lista de listos de este frame
+ * (la del supervisor) y le contesta `PADRE_CONFIRMA_HIJO_LISTO`, con lo que añada el frame que lo contiene (`datos`).
+ * @param {Object} mensaje - El HIJO_LISTO
+ * @param {Object} [datos]
+ */
+export async function confirmarHijoListo(mensaje, datos = {}) {
+    await _supervision().marcarHijoListo(mensaje.origen);
+    return enviarMensaje({ destino: mensaje.origen, tipo: TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, datos: { timestamp: Date.now(), ...datos } });
+}
+
+/**
+ * Un frame que contiene iframes supervisados sin ser el padre (la selección, hijo4 y hijo6, con sus nietos: el puzzle y
+ * el vídeo de introducción) los vigila como el padre a sus hijos (§2.7): contesta su apretón de manos
+ * (contestarHijoPreparado, confirmarHijoListo), procesa sus respuestas al latido (procesarHeartbeatResponse) y enciende su
+ * reloj (iniciarHeartbeat). Una vez por frame, con su bus ya arrancado.
+ * @param {{ intervalo?: number }} [opciones] - El intervalo del latido, en ms
+ * @returns {Promise<boolean>} Lo que devuelve iniciarHeartbeat
+ */
+export async function vigilarMisIframes({ intervalo = 5000 } = {}) {
+    await registrarControlador(TIPOS_MENSAJE.SISTEMA.HIJO_PREPARADO, (mensaje) => contestarHijoPreparado(mensaje), { permanente: true });
+    await registrarControlador(TIPOS_MENSAJE.SISTEMA.HIJO_LISTO, (mensaje) => confirmarHijoListo(mensaje), { permanente: true });
+    await registrarControlador(TIPOS_MENSAJE.SISTEMA.HEARTBEAT_RESPONSE, (mensaje) => procesarHeartbeatResponse(mensaje), { permanente: true });
+    return iniciarHeartbeat(intervalo);
+}
 
 /**
  * Procesa la respuesta al latido de un hijo (`{ latido, timestamp, sano, problemas }`, la del bus: contestarLatido).

@@ -2266,7 +2266,10 @@
                     // El overlay se reutiliza y el iframe cambia de pagina en cada apertura:
                     // hay que volver a registrarlo, porque el bus guarda el elemento y lee su
                     // ventana en cada envio.
-                    globalThis.mensajeria?.registrarIframe?.('mapa-completo', iframe);
+                    // Una página nueva en el mismo iframe: empieza de cero (la baja le quita el «listo»), y vigilado como un
+                    // hijo (registrarIframeHijo), que hace el apretón de manos y contesta al latido.
+                    globalThis.mensajeria?.desregistrarIframe?.('mapa-completo');
+                    globalThis.registrarIframeHijo('mapa-completo', iframe);
                     iframe.src = urlIframe;
                 }
             } else {
@@ -2282,8 +2285,9 @@
                 document.body.appendChild(overlay);
                 // Registrar ANTES de darle `src`: el bus solo acepta mensajes de un iframe
                 // registrado, y el mapa pide sus datos nada mas arrancar. Al reves, su
-                // peticion llegaria de un desconocido y se descartaria.
-                globalThis.mensajeria?.registrarIframe?.('mapa-completo', overlay.querySelector('iframe'));
+                // peticion llegaria de un desconocido y se descartaria. Vigilado como un hijo (registrarIframeHijo): hace el
+                // apretón de manos y contesta al latido.
+                globalThis.registrarIframeHijo('mapa-completo', overlay.querySelector('iframe'));
                 overlay.querySelector('iframe').src = urlIframe;
                 const ibtn = overlay.querySelector('.btn-cerrar-overlay');
                 if (ibtn) {
@@ -3743,13 +3747,16 @@
             registrarControlador: registrarControlador_S1,
             enviarMensaje: enviarMensaje_S1,
             enviarMensajeConConfirmacion: enviarMensajeConConfirmacion_S1,
-            registrarIframe: registrarIframe_S1
+            registrarIframe: registrarIframe_S1,
+            contestarHijoPreparado: contestarHijoPreparado_S1,
+            confirmarHijoListo: confirmarHijoListo_S1
         } = mensajeriaModule;
 
         // Único punto de registro de iframes hijo: los cargadores pasan por aquí, para que la supervisión se decida en un
         // solo sitio y no en cada llamada. Un hijo hace el apretón de manos (HIJO_PREPARADO → HIJO_LISTO) y contesta al
-        // latido, así que el reloj del bus lo vigila y lo recarga si deja de estar sano; todos por igual. Los iframes que
-        // no hacen ese apretón (mapa completo, puzzle, vídeo) se registran sin pasar por aquí.
+        // latido, así que el reloj del bus lo vigila y lo recarga si deja de estar sano; todos por igual. El mapa completo, un
+        // nieto que hace lo mismo, pasa por aquí al abrirse; el puzzle y el vídeo de introducción los vigila el frame que
+        // los contiene (vigilarMisIframes, js/mensajeria.js).
         globalThis.registrarIframeHijo = function (id, elemento) {
             return registrarIframe_S1(id, elemento, { supervisado: true });
         };
@@ -6217,19 +6224,16 @@
 
                 // Enviar PADRE_DATOS para completar el handshake (sigue siendo necesario)
                 try {
-                    // Sin modo: el de cada hijo le llega en el modoInicial de PADRE_CONFIRMA_HIJO_LISTO (decisión 11).
-                    const datosPadreDatos = { timestamp: Date.now() };
+                    // Sin modo: el de cada hijo le llega en el modoInicial de PADRE_CONFIRMA_HIJO_LISTO (decisión 11). La respuesta la
+                    // manda el núcleo del bus, el mismo de los frames que contienen nietos (§26.13).
+                    const datosPadreDatos = {};
                     // hijo6-chat construye su FAQ con el idioma de este mismo mensaje — sin esto
                     // renderiza siempre en español en su primera apertura (construirEstadoChat()
                     // solo se usaba antes al reabrir el chat, vía CHAT.ESTADO_PADRE).
                     if (hijoId === 'hijo6-chat' && typeof globalThis.construirEstadoChat === 'function') {
                         Object.assign(datosPadreDatos, globalThis.construirEstadoChat());
                     }
-                    await enviarMensaje_S1({
-                        destino: hijoId,
-                        tipo: TIPOS_MENSAJE_S1.SISTEMA.PADRE_DATOS,
-                        datos: datosPadreDatos
-                    });
+                    await contestarHijoPreparado_S1(mensaje, datosPadreDatos);
                     (globalThis.logger || console).info(`${logPrefix} PADRE_DATOS enviado a ${hijoId}`);
                 } catch (error) {
                     (globalThis.logger || console).error(`${logPrefix} Error enviando PADRE_DATOS a ${hijoId}:`, error);
@@ -6246,11 +6250,13 @@
         // ============================================================
         // IMPORTANTE: Se registra AQUÍ (Script 1) ANTES de cargar iframes
         // para garantizar que esté activo cuando los hijos envíen sus mensajes
-        async function _hijoListo_confirmarAlHijo(hijoId, logPrefix) {
+        // A la lista de hijos listos (la del estado del padre; quien lo espera sigue, crearPromiseHijoListo) y la confirmación,
+        // con el modo de ahora: el núcleo del bus, el mismo de los frames que contienen nietos (§26.13).
+        async function _hijoListo_confirmarAlHijo(mensaje, logPrefix) {
             try {
-                await enviarMensaje_S1({ destino: hijoId, tipo: TIPOS_MENSAJE_S1.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, datos: { timestamp: Date.now(), mensaje: 'Hijo confirmado como listo', modoInicial: estado?.modo?.actual || MODOS.CASA } });
-                (globalThis.logger || console).info(`${logPrefix} PADRE_CONFIRMA_HIJO_LISTO enviado a ${hijoId}`);
-            } catch (error) { (globalThis.logger || console).error(`${logPrefix} Error enviando PADRE_CONFIRMA_HIJO_LISTO a ${hijoId}:`, error); }
+                await confirmarHijoListo_S1(mensaje, { modoInicial: estado?.modo?.actual || MODOS.CASA });
+                (globalThis.logger || console).info(`${logPrefix} PADRE_CONFIRMA_HIJO_LISTO enviado a ${mensaje.origen}`);
+            } catch (error) { (globalThis.logger || console).error(`${logPrefix} Error enviando PADRE_CONFIRMA_HIJO_LISTO a ${mensaje.origen}:`, error); }
         }
 
         async function _hijoListo_onTodosListos(logPrefix, timestamp) {
@@ -6267,12 +6273,10 @@
             (globalThis.logger || console).info(`Padre recibió HIJO_LISTO de ${mensaje?.origen}`);
             try {
                 const hijoId = mensaje.origen;
-                // A la lista de hijos listos (la del estado del padre); quien lo espera sigue (crearPromiseHijoListo).
-                await globalThis.__vv_stateManager.marcarHijoListo(hijoId);
                 const { version = '1.0.0', capacidades = [], tiempoInicializacion = 0 } = mensaje.datos || {};
                 (globalThis.logger || console).info(`${logPrefix} Hijo listo: ${hijoId}`, { version, capacidades: capacidades.length, tiempoInicializacion });
                 (globalThis.logger || console).info(`${logPrefix} ✅ ${hijoId} listo.`);
-                await _hijoListo_confirmarAlHijo(hijoId, logPrefix);
+                await _hijoListo_confirmarAlHijo(mensaje, logPrefix);
                 // Hook de recuperación: si el hijo fue recargado por heartbeat, restaurar su estado
                 if (typeof globalThis._vv_afterHijoListo === 'function') {
                     try { await globalThis._vv_afterHijoListo(hijoId); } catch (_snapErr) { /* non-critical */ }

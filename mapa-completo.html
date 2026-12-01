@@ -290,6 +290,21 @@
         destino: 'padre',
         datos: {},
       });
+
+      // El apretón de manos con el padre, como el de cada hijo con el padre (§26.13): a PADRE_DATOS contesta con la serie de
+      // HIJO_LISTO, que para PADRE_CONFIRMA_HIJO_LISTO, y el «preparado» sale con el montaje entero (§2.7b). Así lo vigila:
+      // sus latidos y su recarga si deja de estar sano (§2.7); recargado, vuelve a pedir sus datos.
+      let _hijoListo = null;
+      await bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, () => {
+        _hijoListo ??= bus.enviarHijoListoConReintento({ datos: { componenteId: 'mapa-completo' }, prefijoLog: '[mapa-completo]' });
+      });
+      await bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, () => { _hijoListo?.parar(); });
+      bus.declararMontaje({ piezas: {
+        'el mapa': document.getElementById('map'),
+        'la ficha de un monumento': document.getElementById('monumento-overlay'),
+        'su ✗': document.getElementById('monumento-cerrar'),
+      } });
+      await bus.anunciarPreparado({ componenteId: 'mapa-completo' });
     } else {
       document.getElementById('map').innerHTML =
         `<p style="padding:2rem;font-size:1.25rem;text-align:center;">Este mapa forma parte de la aventura y necesita abrirse desde ella.</p>`;

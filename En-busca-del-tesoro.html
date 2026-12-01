@@ -1722,8 +1722,10 @@
       const imagenPuzzle = puzzleIntro.imagen || 'imagenes/imagenes-aplicación/logo-luna.png';
       // La imagen se pasa por URL: puzzle.html ya no importa puzzles-aventuras.js.
       // Registrar ANTES del `src`: el bus solo acepta mensajes de un iframe registrado,
-      // y el puzzle avisa en cuanto el usuario termina.
-      globalThis.mensajeria.registrarIframe('puzzle', iframe);
+      // y el puzzle avisa en cuanto el usuario termina. Vigilado por esta pantalla (vigilarMisIframes), y desde cero:
+      // la baja le quita el «listo» de una carga anterior.
+      globalThis.mensajeria.desregistrarIframe('puzzle');
+      globalThis.mensajeria.registrarIframe('puzzle', iframe, { supervisado: true });
       iframe.src = `puzzle.html?id=${puzzleIntro.id}&imagen=${encodeURIComponent(imagenPuzzle)}`;
       _log.info('[SELECCION] Puzzle cargado:', puzzleIntro.id, imagenPuzzle);
       // Los tipos salen del puente `globalThis.TIPOS_MENSAJE` que publica el
@@ -2453,8 +2455,8 @@
       if (!container.querySelector('iframe')) {
         const iframe = document.createElement('iframe');
         // Registrar ANTES del `src`: el bus solo acepta mensajes de un iframe que esta
-        // pantalla haya registrado, y el video avisa al terminar.
-        globalThis.mensajeria.registrarIframe('video-intro', iframe);
+        // pantalla haya registrado, y el video avisa al terminar. Vigilado por esta pantalla (vigilarMisIframes).
+        globalThis.mensajeria.registrarIframe('video-intro', iframe, { supervisado: true });
         iframe.src = 'video-intro.html?lang=' + encodeURIComponent(idiomaSeleccionado);
         iframe.style.cssText = 'width:100%;height:100%;border:none;';
         iframe.title = 'Video intro';
@@ -2680,7 +2682,7 @@
     // Importado por su efecto —al cargarse instala la captura de `error` y `unhandledrejection`
     // de este frame, que es la que avisa al padre; el bus ya lo arrastra, pero de ahí no se
     // deduce leyendo este fichero— y por pedirCodigoDev, la ventana del código de desarrollador.
-    import { pedirCodigoDev } from './js/utils.js';
+    import { pedirCodigoDev, ajustarTimeoutPorConexion } from './js/utils.js';
     import { TRADUCCIONES_DESPEDIDA, TRADUCCIONES_ACCESO_ERRONEO, TEXTOS_VALORACION, TRADUCCIONES_REANUDACION } from './js/traducciones-ui.js';
     // La valoración no hace falta para arrancar (estudio K-53): con import() sin esperar, si js/feedback-forms.js no llega la
     // selección arranca igual, sin enviar la valoración (quien la envía mira que la función exista), y la consola lo dice.
@@ -2710,6 +2712,9 @@
     // El MISMO id con el que el padre registra este iframe. Si no coinciden, el padre le escribe
     // a un sitio y este frame se presenta como otro, y ninguno de los dos se entera.
     await bus.inicializarMensajeria({ id: 'seleccion' });
+    // Sus nietos (el puzzle de P6 y el vídeo de introducción de P4), vigilados como el padre vigila a sus hijos: su apretón de manos, sus latidos y su recarga
+    // si dejan de estar sanos (vigilarMisIframes, js/mensajeria.js; §2.7).
+    await bus.vigilarMisIframes({ intervalo: ajustarTimeoutPorConexion(5000) });
 
     const { enviarMensaje, enviarMensajeConConfirmacion } = bus;
 

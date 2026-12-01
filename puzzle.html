@@ -637,6 +637,23 @@ saltarPuzzleResuelto = () => {
 
 } // fin if (puzzleConfigValido) — cierra el bloque abierto antes de "Obtener la configuración"
 
+// El apretón de manos con el frame que lo contiene (hijo4 o la selección), como el de cada hijo con el padre (§26.13): a PADRE_DATOS contesta con la serie de
+// HIJO_LISTO, que para PADRE_CONFIRMA_HIJO_LISTO, y el «preparado» sale con el montaje entero (§2.7b). Así lo vigila:
+// sus latidos y su recarga si deja de estar sano (§2.7); recargado, el puzzle empieza de nuevo, con su tiempo entero.
+let _hijoListo = null;
+await bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, () => {
+  _hijoListo ??= bus.enviarHijoListoConReintento({ datos: { componenteId: 'puzzle' }, prefijoLog: '[puzzle]' });
+});
+await bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, () => { _hijoListo?.parar(); });
+bus.declararMontaje({ piezas: {
+  'el tablero': document.getElementById('puzzleCanvas'),
+  'reiniciar': document.getElementById('restartBtn'),
+  'la pausa': document.getElementById('pauseBtn'),
+  'saltar': document.getElementById('skipBtn'),
+  'el reloj': document.getElementById('timer'),
+} });
+await bus.anunciarPreparado({ componenteId: 'puzzle' });
+
 </script>
 </body>
 </html>

@@ -57,7 +57,7 @@ test.describe('PZ — puzzle.html: botón de saltar (⏩)', () => {
     abrirHijoEnMarco(page, `puzzle.html?${query}`, { esperarPreparado: false });
 
   const avisosDelPuzzle = async (page) =>
-    (await recibidosPorElMarco(page)).filter((m) => m.origen === 'puzzle');
+    (await recibidosPorElMarco(page)).filter((m) => m.origen === 'puzzle' && m.tipo?.startsWith('PUZZLE.'));
 
   test('PZ-1. Puzzle válido: saltar monta las piezas y avisa al padre', async ({ page }) => {
     // La imagen va en la URL: puzzle.html ya no importa puzzles-aventuras.js. Quien abre el

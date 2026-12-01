@@ -384,6 +384,9 @@
 
   // El MISMO id con el que el padre registra este iframe (`abrirChat()` en codigo-padre.html).
   await bus.inicializarMensajeria({ id: 'hijo6-chat' });
+  // Sus nietos (el vídeo de introducción, al verlo de nuevo), vigilados como el padre vigila a sus hijos: su apretón de manos, sus latidos y su recarga
+  // si dejan de estar sanos (vigilarMisIframes, js/mensajeria.js; §2.7).
+  await bus.vigilarMisIframes({ intervalo: ajustarTimeoutPorConexion(5000) });
 
   const { enviarMensaje, enviarMensajeConConfirmacion } = bus;
   /**
@@ -592,7 +595,7 @@
     const iframeVideo = document.createElement('iframe');
     // Registrar ANTES del `src`: el bus solo acepta mensajes de un iframe registrado.
     // El modal se crea y se destruye cada vez, asi que se da de baja al cerrarlo.
-    globalThis.mensajeria.registrarIframe('video-intro', iframeVideo);
+    globalThis.mensajeria.registrarIframe('video-intro', iframeVideo, { supervisado: true });
     iframeVideo.src = 'video-intro.html?lang=' + encodeURIComponent(idioma) + '&replay=1';
     iframeVideo.title = 'Video intro';
     modalContenidoEl.appendChild(iframeVideo);
