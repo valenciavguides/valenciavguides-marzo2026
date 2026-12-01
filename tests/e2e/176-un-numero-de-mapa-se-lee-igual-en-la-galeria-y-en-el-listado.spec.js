@@ -5,11 +5,11 @@
  *
  * El número de mapa de una parada es uno o varios números («17», «22/23»), y el de un tramo, una cadena: de dónde sale,
  * por dónde pasa y adónde llega («7→4→8»); un «-» es un sitio sin número propio. Lo enseñan dos sitios del padre: el
- * listado de paradas (el pin 📍 de cada fila) y la galería (la etiqueta de una parada; la de debajo de 📌 en la primera
- * imagen de un tramo y la de debajo de 🎯 en la última). Los dos lo leen con la misma regla (guía §7.2 y §4.7f): un «-»
- * no es un número y no se enseña, y dos números se escriben con «/», que es como los escribe la mayoría de los datos.
+ * listado de paradas (el pin 📍 de cada fila) y la galería (en su fila de controles, el número de una parada; el de la salida
+ * de un tramo, con 📌, y el de su llegada, con 🎯). Los dos lo leen con la misma regla (guía §7.2 y §4.7f): un «-»
+ * no es un número y no se enseña (ni su círculo), y dos números se escriben con «/», que es como los escribe la mayoría de los datos.
  *
- *   NM-1  Galería, tramo «-→21»: 📌 sin número; 🎯 «21».
+ *   NM-1  Galería, tramo «-→21»: sin círculo de salida; 🎯 «21».
  *   NM-2  Galería, tramo «17→-»: 📌 «17»; 🎯 sin número.
  *   NM-3  Galería, dos números en un extremo: «21→22/23», 🎯 «22/23»; «v7-v8→v11», 📌 «v7/v8».
  *   NM-4  Galería, paradas: «5,7» dice «5/7»; «-», sin número; de control, «17» dice «17».
@@ -34,20 +34,18 @@ const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const IMAGEN = 'imagenes/imagenes-aplicación/imagen-no-internet.png';
 
 /**
- * Abre la galería con dos imágenes y devuelve lo que dicen sus etiquetas de número: la de una parada, o la de salida (en
- * la primera imagen) y la de llegada (en la última) de un tramo. `null` es que no hay etiqueta. Las emojis 📌 y 🎯 se
- * devuelven también, para saber que la imagen que se lee es la que toca.
+ * Abre la galería con dos imágenes y devuelve lo que dicen sus números: el de una parada, o el de salida y el de llegada de un
+ * tramo (con su emoji: 📌 y 🎯). `null` es que no hay círculo.
  */
 async function etiquetas(page, tipo, mapaNumero) {
   return page.evaluate(({ img, tipo, mapaNumero }) => {
     globalThis.mostrarImagenOverlay('', 'prueba', null, null, { imagenes: [img, img], tipo, mapa_numero: mapaNumero });
     const leer = (sel) => document.querySelector(`#imagen-overlay ${sel}`)?.textContent ?? null;
-    if (tipo !== 'tramo') return { parada: leer('.galeria-badge-mapa.parada-pos') };
-    const conChincheta = leer('.galeria-badge-emoji.inicio-pos') === '📌';
-    const salida = leer('.galeria-badge-mapa.tramo-inicio-pos');
-    document.querySelector('#imagen-overlay .galeria-flecha-der')?.click();
-    const conDiana = leer('.galeria-badge-emoji.fin-pos') === '🎯';
-    const llegada = leer('.galeria-badge-mapa.tramo-fin-pos');
+    if (tipo !== 'tramo') return { parada: leer('.galeria-numero-parada .galeria-numero-texto') };
+    const conChincheta = leer('.galeria-numero-salida .galeria-numero-emoji') === '📌';
+    const salida = leer('.galeria-numero-salida .galeria-numero-texto');
+    const conDiana = leer('.galeria-numero-llegada .galeria-numero-emoji') === '🎯';
+    const llegada = leer('.galeria-numero-llegada .galeria-numero-texto');
     return { conChincheta, salida, conDiana, llegada };
   }, { img: IMAGEN, tipo, mapaNumero });
 }
@@ -86,19 +84,19 @@ test.describe('NM — Un número de mapa se lee igual en la galería y en el lis
     await gotoAndWaitForFase1(page);
   });
 
-  test('NM-1. Galería, tramo «-→21»: 📌 sin número; 🎯 «21»', async ({ page }) => {
+  test('NM-1. Galería, tramo «-→21»: sin círculo de salida; 🎯 «21»', async ({ page }) => {
     const e = await etiquetas(page, 'tramo', '-→21');
-    expect(e.conChincheta, 'la primera imagen lleva 📌').toBe(true);
-    expect(e.salida, 'un «-» no es un número: sin etiqueta').toBeNull();
-    expect(e.conDiana, 'la última imagen lleva 🎯').toBe(true);
+    expect(e.conChincheta, 'un «-» no es un número: sin círculo de salida').toBe(false);
+    expect(e.salida).toBeNull();
+    expect(e.conDiana, 'la llegada lleva 🎯').toBe(true);
     expect(e.llegada).toBe('21');
   });
 
   test('NM-2. Galería, tramo «17→-»: 📌 «17»; 🎯 sin número', async ({ page }) => {
     const e = await etiquetas(page, 'tramo', '17→-');
     expect(e.salida).toBe('17');
-    expect(e.conDiana, 'la última imagen lleva 🎯').toBe(true);
-    expect(e.llegada, 'un «-» no es un número: sin etiqueta').toBeNull();
+    expect(e.conDiana, 'la llegada, sin número: sin círculo').toBe(false);
+    expect(e.llegada).toBeNull();
   });
 
   test('NM-3. Galería, dos números en un extremo: con «/»', async ({ page }) => {

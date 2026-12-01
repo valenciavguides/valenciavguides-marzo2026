@@ -863,6 +863,7 @@
         /* La ✗ común (.btn-cerrar-overlay e .icono-x-cerrar) vive en css/boton-cerrar.css. */
         /* Estilos específicos para imagen */
         #imagen-overlay .imagen-contenedor {
+            --galeria-fila-alto: calc(var(--vv-equis) + 1rem);
             position: relative;
             overflow: hidden;
             display: flex;
@@ -879,8 +880,8 @@
             position: relative;
             container-type: size;  /* la marca de agua se mide en cqmin: el lado corto de la foto que se ve */
             width: 100%;
-            flex: 0 0 65%;
-            height: 65%;
+            flex: 0 0 calc(65% - var(--galeria-fila-alto));
+            height: calc(65% - var(--galeria-fila-alto));
             overflow: hidden;
             box-sizing: border-box;
         }
@@ -935,14 +936,26 @@
             z-index: 2;
         }
 
-        /* Flechas — ancladas al fondo de cada columna lateral */
+        /* La fila de controles, entre la imagen y el texto (_galeriaRenderizarControles): las flechas, el número o los
+           números del elemento y la ✗, todos círculos del diámetro de la ✗ (--vv-equis, css/boton-cerrar.css), repartidos
+           a lo ancho sin solaparse. La imagen pierde la altura de la fila (--galeria-fila-alto). */
+        .galeria-controles {
+            flex: 0 0 var(--galeria-fila-alto);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            padding: 0.5rem;
+            box-sizing: border-box;
+            background: #fff8e7;
+        }
+
         .galeria-flecha {
-            position: absolute;
-            bottom: 0.75rem;
-            top: auto;
-            transform: none;
-            width: 3.5rem;
-            height: 3.5rem;
+            width: var(--vv-equis);
+            height: var(--vv-equis);
+            flex-shrink: 0;
+            box-sizing: border-box;
+            padding: 0;
             border: 0.25rem solid #007bff;
             border-radius: 50%;
             background: white;
@@ -950,7 +963,6 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            z-index: 10;
             box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,0.3);
             transition: all 0.2s ease;
             touch-action: manipulation;
@@ -960,11 +972,8 @@
             transform: scale(1.1);
             box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.4);
         }
-        .galeria-flecha-izq { left: 0.5rem; }
-        .galeria-flecha-der { right: 0.5rem; }
-
         .galeria-flecha-icono {
-            font-size: 2rem;
+            font-size: calc(var(--vv-equis) * 0.5);
             font-weight: bold;
             line-height: 1;
         }
@@ -986,52 +995,31 @@
             pointer-events: none;
         }
 
-        /* Badge número de mapa */
-        .galeria-badge-mapa {
-            position: absolute;
-            width: 3.4rem;
-            height: 3.4rem;
+        /* El número de mapa del elemento, con su emoji dentro: 📌 el de una parada y la salida de un tramo, 🎯 su llegada.
+           Varios números («22/23») van más pequeños, para caber en el círculo. */
+        .galeria-numero {
+            width: var(--vv-equis);
+            height: var(--vv-equis);
+            flex-shrink: 0;
+            box-sizing: border-box;
             background: white;
             border: 0.25rem solid #ff8c00;
             border-radius: 50%;
-            font-size: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,0.3);
+            user-select: none;
+        }
+        .galeria-numero-emoji { font-size: calc(var(--vv-equis) * 0.3); }
+        .galeria-numero-texto {
+            font-size: calc(var(--vv-equis) * 0.3);
             font-weight: bold;
             color: #b35200;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 11;
-            box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,0.3);
-            user-select: none;
-            pointer-events: none;
         }
-        /* Badges siempre a top:4rem en ambos lados — simétrico con el botón X (3.75rem alto) */
-        .galeria-badge-mapa.parada-pos { top: 4rem; right: 0.5rem; }
-        .galeria-badge-mapa.tramo-inicio-pos { top: 4rem; left: 0.5rem; }
-        .galeria-badge-mapa.tramo-inicio-pos.debajo-emoji { top: 8rem; }
-        .galeria-badge-mapa.tramo-fin-pos { top: 4rem; right: 0.5rem; }
-        .galeria-badge-mapa.tramo-fin-pos.debajo-emoji { top: 8rem; }
-
-        /* Badge emoji (chincheta/diana) */
-        .galeria-badge-emoji {
-            position: absolute;
-            width: 3.4rem;
-            height: 3.4rem;
-            background: white;
-            border: 0.25rem solid #ff8c00;
-            border-radius: 50%;
-            font-size: 1.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 12;
-            box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,0.3);
-            user-select: none;
-            pointer-events: none;
-        }
-        /* Emojis simétricos: mismo top que badges, izquierda y derecha */
-        .galeria-badge-emoji.inicio-pos { top: 4rem; left: 0.5rem; }
-        .galeria-badge-emoji.fin-pos { top: 4rem; right: 0.5rem; }
+        .galeria-numero-texto.largo { font-size: calc(var(--vv-equis) * 0.2); }
 
         /* Texto parada debajo de la galería con scroll vertical */
         .texto-parada-overlay {
@@ -1132,27 +1120,6 @@
             }
 
 
-            .galeria-flecha {
-                width: 3rem;
-                height: 3rem;
-            }
-            .galeria-flecha-icono { font-size: 1.6rem; }
-            .galeria-badge-mapa {
-                width: 3rem;
-                height: 3rem;
-                font-size: 1.3rem;
-            }
-            .galeria-badge-emoji {
-                width: 3rem;
-                height: 3rem;
-                font-size: 1.5rem;
-            }
-            .galeria-badge-mapa.parada-pos { top: 4rem; right: 0.4rem; }
-            .galeria-badge-mapa.tramo-inicio-pos { top: 4rem; left: 0.4rem; }
-            .galeria-badge-mapa.tramo-fin-pos { top: 4rem; right: 0.4rem; }
-            .galeria-badge-emoji.inicio-pos { top: 4rem; left: 0.4rem; }
-            .galeria-badge-emoji.fin-pos { top: 4rem; right: 0.4rem; }
-            .galeria-badge-mapa.debajo-emoji { top: 8rem; }
             .texto-parada-overlay { font-size: clamp(14px, 4vmin, 16px); }
         }
 
@@ -1733,11 +1700,12 @@
             overlay.className = 'media-overlay';
             overlay.innerHTML = `
                 <div class="media-contenedor imagen-contenedor${fullHeight ? ' mapa-a-pantalla-completa' : ''}">
-                    <button type="button" class="btn-cerrar-overlay" title="Cerrar imagen"><span class="icono-x-cerrar">✗</span></button>
+                    ${fullHeight ? '<button type="button" class="btn-cerrar-overlay" title="Cerrar imagen"><span class="icono-x-cerrar">✗</span></button>' : ''}
                     <div class="galeria-imagen-wrapper" id="galeria-wrapper">
                         <img id="galeria-img" alt="${globalThis.escaparHTML(titulo || 'Imagen de la parada')}">
                         <div class="galeria-marca-agua" aria-hidden="true" hidden></div>
                     </div>
+                    ${fullHeight ? '' : '<div class="galeria-controles" id="galeria-controles"><button type="button" class="btn-cerrar-overlay btn-cerrar-en-linea" title="Cerrar imagen"><span class="icono-x-cerrar">✗</span></button></div>'}
                     ${textoHTML}
                 </div>
             `;
@@ -1846,59 +1814,47 @@
             _galeriaRenderizar();
         }
 
-        function _galeriaRenderizarFlechas(wrapper, esPrimera, esUltima) {
-            const flechaIzq = document.createElement('button');
-            flechaIzq.className = 'galeria-flecha galeria-flecha-izq' + (esPrimera ? ' disabled' : '');
-            flechaIzq.innerHTML = `<span class="galeria-flecha-icono ${esPrimera ? 'inactiva' : 'activa'}">◀</span>`;
-            flechaIzq.title = esPrimera ? 'Primera imagen' : 'Imagen anterior';
-            if (!esPrimera) flechaIzq.addEventListener('click', (e) => { e.stopPropagation(); _galeriaNavegar(-1); });
-            wrapper.appendChild(flechaIzq);
-
-            const flechaDer = document.createElement('button');
-            flechaDer.className = 'galeria-flecha galeria-flecha-der' + (esUltima ? ' disabled' : '');
-            flechaDer.innerHTML = `<span class="galeria-flecha-icono ${esUltima ? 'inactiva' : 'activa'}">▶</span>`;
-            flechaDer.title = esUltima ? 'Última imagen' : 'Imagen siguiente';
-            if (!esUltima) flechaDer.addEventListener('click', (e) => { e.stopPropagation(); _galeriaNavegar(1); });
-            wrapper.appendChild(flechaDer);
-        }
-
-        // Las etiquetas de número de mapa de la galería las da la lectura del listado de paradas: _etiquetasNumeroDeMapa
-        // (Script 2, que la publica para este script clásico) devuelve los números de una parada y, de un tramo, el primer
-        // trozo de su cadena (la salida, debajo de 📌 en la primera imagen) y el último (la llegada, debajo de 🎯 en la
-        // última), escritos con «/». Un sitio sin número («-») no lleva etiqueta. Así un número se lee igual aquí y en el
+        // La fila de controles de la galería, entre la imagen y el texto (decisión del usuario): ◀, el número, la ✗ y ▶ en
+        // una parada (o el punto de salida); ◀, la salida, la ✗, la llegada y ▶ en un tramo, en todas sus imágenes. Todos
+        // círculos del diámetro de la ✗, repartidos a lo ancho; 📌 y 🎯 van dentro del círculo de su número, y un sitio sin
+        // número no lleva círculo. Las flechas están siempre, apagadas en los extremos: la fila no cambia de forma al pasar de
+        // imagen. Los números los da la lectura del listado de paradas: _etiquetasNumeroDeMapa (Script 2, que la publica para
+        // este script clásico) devuelve los de una parada y, de un tramo, el primer trozo de su cadena (la salida) y el último
+        // (la llegada), escritos con «/». Un sitio sin número («-») no lleva etiqueta. Así un número se lee igual aquí y en el
         // listado (spec 176).
-        function _galeriaRenderizarBadges(wrapper, tipo, total, esPrimera, esUltima, hayMapa, mapa_numero) {
+        function _galeriaRenderizarControles(fila, tipo, esPrimera, esUltima, hayMapa, mapa_numero) {
+            const cerrar = fila.querySelector('.btn-cerrar-overlay');
             let etiquetas = { salida: null, llegada: null };
             if (hayMapa) {
                 if (typeof globalThis._etiquetasNumeroDeMapa === 'function') etiquetas = globalThis._etiquetasNumeroDeMapa(tipo, mapa_numero);
                 else (globalThis.logger || console).error('[Galería] Falta _etiquetasNumeroDeMapa (Script 2): la imagen sale sin su número de mapa');
             }
-            const ponerNumero = (clase, texto) => {
-                if (!texto) return;
-                const badge = document.createElement('div');
-                badge.className = `galeria-badge-mapa ${clase}`;
-                badge.textContent = texto;
-                wrapper.appendChild(badge);
+            const numero = (clase, emoji, texto) => {
+                if (!texto) return null;
+                const circulo = document.createElement('div');
+                circulo.className = `galeria-numero ${clase}`;
+                const marca = document.createElement('span');
+                marca.className = 'galeria-numero-emoji';
+                marca.textContent = emoji;
+                const cifra = document.createElement('span');
+                cifra.className = 'galeria-numero-texto' + (texto.length > 3 ? ' largo' : '');
+                cifra.textContent = texto;
+                circulo.append(marca, cifra);
+                return circulo;
             };
-            // Una parada, o un tramo de una sola imagen: una etiqueta, la de la llegada (en una parada, la salida y la
-            // llegada son sus números).
-            if (tipo === 'parada' || total === 1) {
-                ponerNumero('parada-pos', etiquetas.llegada);
-                return;
-            }
-            if (esPrimera) {
-                const emojiInicio = document.createElement('div');
-                emojiInicio.className = 'galeria-badge-emoji inicio-pos';
-                emojiInicio.textContent = '📌';
-                wrapper.appendChild(emojiInicio);
-                ponerNumero('tramo-inicio-pos debajo-emoji', etiquetas.salida);
-            } else if (esUltima) {
-                const emojiFin = document.createElement('div');
-                emojiFin.className = 'galeria-badge-emoji fin-pos';
-                emojiFin.textContent = '🎯';
-                wrapper.appendChild(emojiFin);
-                ponerNumero('tramo-fin-pos debajo-emoji', etiquetas.llegada);
-            }
+            const flecha = (izquierda, apagada) => {
+                const boton = document.createElement('button');
+                boton.type = 'button';
+                boton.className = `galeria-flecha galeria-flecha-${izquierda ? 'izq' : 'der'}` + (apagada ? ' disabled' : '');
+                boton.innerHTML = `<span class="galeria-flecha-icono ${apagada ? 'inactiva' : 'activa'}">${izquierda ? '◀' : '▶'}</span>`;
+                boton.title = izquierda ? (apagada ? 'Primera imagen' : 'Imagen anterior') : (apagada ? 'Última imagen' : 'Imagen siguiente');
+                if (!apagada) boton.addEventListener('click', (e) => { e.stopPropagation(); _galeriaNavegar(izquierda ? -1 : 1); });
+                return boton;
+            };
+            const piezas = tipo === 'tramo'
+                ? [flecha(true, esPrimera), numero('galeria-numero-salida', '📌', etiquetas.salida), cerrar, numero('galeria-numero-llegada', '🎯', etiquetas.llegada), flecha(false, esUltima)]
+                : [flecha(true, esPrimera), numero('galeria-numero-parada', '📌', etiquetas.llegada), cerrar, flecha(false, esUltima)];
+            fila.replaceChildren(...piezas.filter(Boolean));
         }
 
         // Escalera de espera para la carga de una imagen de galería (§25.18). Tres escalones,
@@ -2047,7 +2003,6 @@
             const img = document.getElementById('galeria-img');
             if (!wrapper || !img) return;
 
-            wrapper.querySelectorAll('.galeria-flecha, .galeria-badge-mapa, .galeria-badge-emoji').forEach(el => el.remove());
             img.style.objectFit = objectFit || 'fill';
             if (fullHeight) { wrapper.style.flex = '1 1 100%'; wrapper.style.height = '100%'; }
             if (zoomable) globalThis.configurarZoomMapaVintage?.(wrapper, img);
@@ -2061,8 +2016,8 @@
             const esUltima = indice === total - 1;
             const hayMapa = mapa_numero !== null;
 
-            if (total > 1) _galeriaRenderizarFlechas(wrapper, esPrimera, esUltima);
-            _galeriaRenderizarBadges(wrapper, tipo, total, esPrimera, esUltima, hayMapa, mapa_numero);
+            const fila = document.getElementById('galeria-controles');
+            if (fila) _galeriaRenderizarControles(fila, tipo, esPrimera, esUltima, hayMapa, mapa_numero);
 
             (globalThis.logger || console).info(`[Galería] Imagen ${indice + 1}/${total} - tipo: ${tipo}`);
         }
