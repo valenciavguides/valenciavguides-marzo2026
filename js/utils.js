@@ -9,6 +9,7 @@
 // frames. La copia `globalThis.TIPOS_MENSAJE` no sirve aquí: solo la publican el padre, la selección
 // y video-intro, y en los seis hijos no existe.
 import { TIPOS_MENSAJE } from './constants.js';
+import logger from './logger.js';
 
 /**
  * Genera un ID único
@@ -1089,46 +1090,62 @@ export function puntoMasCercanoEnLinea(punto, puntosLinea) {
     return mejor;
 }
 
-/* ─── Reporte automático de errores no controlados (hijo → padre) ─────────────
+/* ─── Reporte automático de errores (hijo → padre) ─────────────────────────────
  *
- * Un error no capturado dentro de un iframe hijo se quedaba solo en su propia consola:
- * el padre no se enteraba de que a un hijo le había explotado algo.
+ * Los errores de un iframe suben al padre, que los escribe en su registro: es donde se miran, también en el panel de
+ * registros en pantalla. Van por el canal que ya existe, `SISTEMA.ERROR`, cada clase con su código, no por un tipo de
+ * mensaje nuevo ni un handler nuevo:
+ *  - `ERROR_NO_CONTROLADO`: un error no capturado o una promesa rechazada sin capturar (las escuchas `error` y
+ *    `unhandledrejection`).
+ *  - `ERROR_REGISTRADO`: un error que el propio frame escribe con su logger (`logger.error`), que si no solo se vería en
+ *    su consola.
+ * `_hdl_SISTEMA_ERROR` en codigo-padre.html despacha por `codigo`: registra siempre, y actúa solo en los códigos que
+ * tienen acción asociada; estos dos no la tienen a propósito (un fallo interno no es accionable por el usuario, no se le
+ * saca cartel). El error de un nieto lo sube su contenedor: el bus reenvía al padre todo SISTEMA.ERROR que le llega de
+ * abajo, con `reenviadoDe`.
  *
- * Esto lo conecta al canal que YA existe y funciona, `SISTEMA.ERROR`, con un código
- * más — no un tipo de mensaje nuevo ni un handler nuevo. `_hdl_SISTEMA_ERROR` en
- * codigo-padre.html es un despachador por `codigo`: registra siempre, y actúa solo en
- * los códigos que tienen acción asociada. `ERROR_NO_CONTROLADO` no la tiene a
- * propósito: un fallo interno no es accionable por el usuario, no se le saca cartel.
+ * Vive aquí, en utils.js, porque lo carga todo frame que tiene el bus (js/mensajeria.js lo importa). Se instala solo al
+ * cargarse el módulo: si dependiera de que alguien se acuerde en cada fichero, bastaría un olvido para dejarlo mudo.
  *
- * Vive aquí, en utils.js, porque es el único módulo que cargan los SEIS hijos:
- * ponerlo en uno que solo cargan dos cubriría 2 de 6 pareciendo que cubre todo.
- *
- * Se instala solo al cargarse el módulo. No hace falta llamar a nada: si dependiera de
- * que alguien se acuerde en seis ficheros, bastaría un olvido para dejarlo mudo.
+ * Contra la inundación y el bucle: cada código tiene su cupo de errores distintos (los escritos no gastan el de los no
+ * capturados, que son los graves), la misma firma sube una sola vez, y lo que se escribe mientras se sube un error (el bus
+ * que se queja al enviarlo, o esta misma captura) no se sube: daría otro, y otro.
  */
 
 const _ERRORES_MAX_DISTINTOS = 20;
 const _ERRORES_COLA_MAX = 10;
-const _erroresEnviados = new Set();
+/** Lo más largo que sube el texto de un error escrito. */
+const _LARGO_MAX_ERROR_ESCRITO = 500;
+/** El cupo de cada código: las firmas ya subidas, si el tope ya se anunció, y cómo se dice en el anuncio. */
+const _cupos = {
+    ERROR_NO_CONTROLADO: { enviados: new Set(), topeAvisado: false, que: 'errores distintos' },
+    ERROR_REGISTRADO: { enviados: new Set(), topeAvisado: false, que: 'errores escritos distintos' },
+};
 const _erroresEnCola = [];
-let _topeYaAvisado = false;
 let _capturaInstalada = false;
 let _drenajePedido = false;
+/** Mientras se sube un error, o mientras esta captura escribe lo suyo: lo que se escriba entonces no se sube. */
+let _subiendo = false;
+
+/** Lo que se hace sin que un error escrito por el camino se suba: el envío de un error y lo que escribe esta captura. */
+function _sinSubir(hacer) {
+    const antes = _subiendo;
+    _subiendo = true;
+    try { return hacer(); } finally { _subiendo = antes; }
+}
 
 /** Manda un SISTEMA.ERROR ya formado. Devuelve false si la mensajería aún no existe. */
-function _mandarErrorAlPadre(mensajeTexto) {
+function _mandarErrorAlPadre({ codigo, mensaje }) {
     const enviar = globalThis.mensajeria?.enviarMensaje;
     if (typeof enviar !== 'function') return false;
-    try {
-        enviar({
-            tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
-            destino: 'padre',
-            datos: { codigo: 'ERROR_NO_CONTROLADO', mensaje: mensajeTexto }
-        });
-        return true;
-    } catch {
-        return false;
-    }
+    return _sinSubir(() => {
+        try {
+            enviar({ tipo: TIPOS_MENSAJE.SISTEMA.ERROR, destino: 'padre', datos: { codigo, mensaje } });
+            return true;
+        } catch {
+            return false;
+        }
+    });
 }
 
 /**
@@ -1147,43 +1164,69 @@ function _drenarColaErrores() {
         if (listo) {
             while (_erroresEnCola.length) _mandarErrorAlPadre(_erroresEnCola.shift());
         } else {
-            (globalThis.logger || console).error(
-                `[utils][ERROR_NO_CONTROLADO] La mensajería nunca estuvo disponible: ${_erroresEnCola.length} error(es) de arranque no llegaron al padre`,
+            _sinSubir(() => (globalThis.logger || console).error(
+                `[utils][reporte de errores] La mensajería nunca estuvo disponible: ${_erroresEnCola.length} error(es) de arranque no llegaron al padre`,
                 _erroresEnCola.slice()
-            );
+            ));
             _erroresEnCola.length = 0;
         }
         _drenajePedido = false;
     });
 }
 
-/** Encola o manda un error, aplicando deduplicación y tope. */
-function _reportarErrorNoControlado(clase, texto, fichero, linea) {
-    const ubicacion = fichero ? ` (${fichero}${linea ? ':' + linea : ''})` : '';
-    const firma = `${clase}|${texto}|${fichero}|${linea}`;
+/** Lo manda; sin mensajería todavía (un error durante el arranque), a la cola. */
+function _mandarOEncolar(error) {
+    if (_mandarErrorAlPadre(error)) return;
+    if (_erroresEnCola.length < _ERRORES_COLA_MAX) _erroresEnCola.push(error);
+    _drenarColaErrores();
+}
 
+/** Sube un error con su código: una vez por firma y dentro del cupo de su código. */
+function _subirError(codigo, firma, mensaje) {
+    const cupo = _cupos[codigo];
     // Deduplicación: la misma firma se manda UNA vez por sesión. Un error dentro de un
     // bucle, o en un render que se repite, inundaría el bus del padre.
-    if (_erroresEnviados.has(firma)) return;
+    if (cupo.enviados.has(firma)) return;
 
-    if (_erroresEnviados.size >= _ERRORES_MAX_DISTINTOS) {
-        (globalThis.logger || console).warn(`[utils][ERROR_NO_CONTROLADO] suprimido (tope alcanzado): ${texto}${ubicacion}`);
+    if (cupo.enviados.size >= _ERRORES_MAX_DISTINTOS) {
+        _sinSubir(() => (globalThis.logger || console).warn(`[utils][${codigo}] suprimido (tope alcanzado): ${mensaje}`));
         // El tope se anuncia UNA vez: callarse sin avisar haría el silencio
         // indistinguible de "no ha vuelto a pasar nada".
-        if (!_topeYaAvisado) {
-            _topeYaAvisado = true;
-            _mandarErrorAlPadre(`Tope de ${_ERRORES_MAX_DISTINTOS} errores distintos alcanzado; los siguientes solo se registran en la consola del hijo`);
+        if (!cupo.topeAvisado) {
+            cupo.topeAvisado = true;
+            _mandarErrorAlPadre({ codigo, mensaje: `Tope de ${_ERRORES_MAX_DISTINTOS} ${cupo.que} alcanzado; los siguientes solo se registran en la consola del hijo` });
         }
         return;
     }
 
-    _erroresEnviados.add(firma);
-    const mensajeTexto = `${clase}: ${texto}${ubicacion}`;
-    if (_mandarErrorAlPadre(mensajeTexto)) return;
+    cupo.enviados.add(firma);
+    _mandarOEncolar({ codigo, mensaje });
+}
 
-    // Todavía no hay mensajería (error durante el arranque): a la cola.
-    if (_erroresEnCola.length < _ERRORES_COLA_MAX) _erroresEnCola.push(mensajeTexto);
-    _drenarColaErrores();
+/** Un error no capturado: sube como ERROR_NO_CONTROLADO, con su clase y su ubicación en el texto. */
+function _reportarErrorNoControlado(clase, texto, fichero, linea) {
+    const ubicacion = fichero ? ` (${fichero}${linea ? ':' + linea : ''})` : '';
+    _subirError('ERROR_NO_CONTROLADO', `${clase}|${texto}|${fichero}|${linea}`, `${clase}: ${texto}${ubicacion}`);
+}
+
+/** El texto de un dato de un error escrito: de un error, su nombre y su mensaje; de lo demás, su JSON, corto. */
+function _textoDeUnDato(dato) {
+    if (typeof dato === 'string') return dato;
+    if (dato && typeof dato === 'object' && typeof dato.message === 'string') return `${dato.name || 'Error'}: ${dato.message}`;
+    try { return (JSON.stringify(dato) ?? String(dato)).slice(0, 200); } catch { return String(dato); }
+}
+
+/**
+ * Un error que este frame escribe con su logger (logger.escucharErrores): sube como ERROR_REGISTRADO, con su texto y el
+ * de sus datos. Lo que se escribe mientras se sube otro error no se sube (_subiendo).
+ * @param {{contexto: string, mensaje: *, args?: Array}} entrada - La del búfer del logger
+ */
+function _subirErrorEscrito(entrada) {
+    if (_subiendo) return;
+    const contexto = entrada.contexto && entrada.contexto !== 'GLOBAL' ? `[${entrada.contexto}] ` : '';
+    const datos = (entrada.args || []).map(_textoDeUnDato).join(' ');
+    const mensaje = `${contexto}${String(entrada.mensaje)}${datos ? ` ${datos}` : ''}`.slice(0, _LARGO_MAX_ERROR_ESCRITO);
+    _subirError('ERROR_REGISTRADO', mensaje, mensaje);
 }
 
 /**
@@ -1204,7 +1247,7 @@ export function textoDeUnAviso(datos) {
 }
 
 /**
- * Instala la captura. Solo dentro de un iframe: en el padre, un `enviarMensaje` con
+ * Instala la captura, la de los errores no capturados y la de los escritos. Solo dentro de un iframe: en el padre, un `enviarMensaje` con
  * destino a sí mismo no encuentra su id en `iframesRegistrados` y se descarta en
  * silencio — y sus errores ya están en su propia consola.
  *
@@ -1233,6 +1276,8 @@ export function instalarReporteErroresAlPadre() {
             null
         );
     });
+    // Los errores que este frame escribe con su logger, también (ERROR_REGISTRADO).
+    logger.escucharErrores(_subirErrorEscrito);
     return true;
 }
 

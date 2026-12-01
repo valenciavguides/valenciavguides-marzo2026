@@ -34,6 +34,20 @@ const bufferLogs = [];
 const MAX_BUFFER_SIZE = 500;
 
 /**
+ * Quien escucha los errores que escribe este frame (logger.escucharErrores): la captura de js/utils.js, que en un
+ * iframe los sube al padre para que salgan en su panel de registros. Un oyente que falla se dice por la consola, no
+ * con el logger: con él, su fallo volvería a pasar por aquí.
+ * @type {Set<function(Object): void>}
+ */
+const _oyentesDeErrores = new Set();
+
+function _avisarError(entrada) {
+    for (const oyente of _oyentesDeErrores) {
+        try { oyente(entrada); } catch (e) { console.warn('[logger] Quien escucha los errores ha fallado:', e); }
+    }
+}
+
+/**
  * Contexto actual para los logs (identificador del módulo)
  * @type {string}
  */
@@ -155,6 +169,7 @@ function log(nivel, mensaje, ...args) {
     };
 
     almacenarEnBuffer(entrada);
+    if (nivel === LOG_LEVELS.ERROR) _avisarError(entrada);
 
     // Construir mensaje para consola
     const mensajeFormateado = `${prefijo} [${timestamp}] [${contexto}] ${mensaje}`;
@@ -282,6 +297,17 @@ const logger = {
             return bufferLogs.slice(-cantidad);
         }
         return [...bufferLogs];
+    },
+
+    /**
+     * Escucha cada error que escribe este frame (los de nivel ERROR que pasan el nivel configurado), con su entrada
+     * del búfer: `{ timestamp, nivel, contexto, mensaje, args }`.
+     * @param {function(Object): void} oyente
+     * @returns {function(): void} Con qué dejar de escuchar
+     */
+    escucharErrores(oyente) {
+        _oyentesDeErrores.add(oyente);
+        return () => _oyentesDeErrores.delete(oyente);
     },
 
     /**
