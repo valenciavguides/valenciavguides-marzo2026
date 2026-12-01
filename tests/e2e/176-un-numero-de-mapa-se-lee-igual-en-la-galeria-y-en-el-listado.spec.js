@@ -17,7 +17,7 @@
  *         «-», ni un «📍» sin número; una fila sin número no lleva pin), y salen «📍5/7» (Aventura1), «📍22/23»
  *         (Aventura3), «📍v7/v8» (Aventura4) y «📍16/17» (Aventura34km).
  *   NM-6  El Puente de Monteolivete va con los números de la parada del Museo Príncipe Felipe («19/20» en la Aventura3,
- *         «13/14» en la de 34 km): su galería y su fila del listado lo dicen, y el número se pone en verde al completar el
+ *         «13/14» en la de 34 km): su galería y su fila del listado lo dicen, y el número se da por completado al completar el
  *         Museo, no antes (con todo hasta la Ópera completado, no está; con el Museo, sí).
  *
  * ROJO ANTES QUE VERDE: con la galería leyendo la cadena por su cuenta (el texto tal cual de cada trozo) caen NM-1 («-»),
@@ -122,7 +122,7 @@ test.describe('NM — Un número de mapa se lee igual en la galería y en el lis
     }
   });
 
-  test('NM-6. El Puente de Monteolivete va con el Museo y se pone en verde al completarlo', async ({ page }) => {
+  test('NM-6. El Puente de Monteolivete va con el Museo y se da por completado al completarlo', async ({ page }) => {
     test.setTimeout(120_000);
     for (const [aventura, opera, museo, puente, delMuseo] of [
       ['Aventura3', 'Av3-P-14', 'Av3-P-15', '19', '19/20'],
@@ -133,17 +133,17 @@ test.describe('NM — Un número de mapa se lee igual en la galería y en el lis
         .find((e) => e.id === museo)?.mapa_numero, { aventura, museo });
       expect((await etiquetas(page, 'parada', valor)).parada, `${aventura}: la galería del Museo`).toBe(delMuseo);
       expect(await pinesDelListado(page), `${aventura}: la fila del Museo en el listado`).toContain(`📍${delMuseo}`);
-      const verdes = (hastaMuseo) => page.evaluate(({ aventura, ultima }) => {
+      const completados = (hastaMuseo) => page.evaluate(({ aventura, ultima }) => {
         const puntos = globalThis.__vv_DATOS_AVENTURAS[aventura].coordenadas
           .filter((e) => e.tipo === 'inicio' || e.tipo === 'parada').map((e) => e.id);
         const hechos = puntos.slice(0, puntos.indexOf(ultima) + 1);
         globalThis.estadoPadre.paradasCompletadas = new Map(hechos.map((id) => [id, { completada: true }]));
         return globalThis._numerosDeMapaCompletados();
       }, { aventura, ultima: hastaMuseo });
-      const conLaOpera = await verdes(opera);
-      expect(conLaOpera.length, `${aventura}: con todo hasta la Ópera, hay números en verde (control)`).toBeGreaterThan(3);
+      const conLaOpera = await completados(opera);
+      expect(conLaOpera.length, `${aventura}: con todo hasta la Ópera, hay números completados (control)`).toBeGreaterThan(3);
       expect(conLaOpera, `${aventura}: el ${puente}, todavía no`).not.toContain(puente);
-      expect(await verdes(museo), `${aventura}: el ${puente}, al completar el Museo`).toContain(puente);
+      expect(await completados(museo), `${aventura}: el ${puente}, al completar el Museo`).toContain(puente);
     }
   });
 });

@@ -37,11 +37,21 @@
       gap: 3px;
     }
 
-    /* Un número de mapa completado, en verde: verde significa completado. El mismo verde que el listado de paradas. */
-    .monumento-marker.completado {
-      background: #1e7e34;
-      border-color: #1e7e34;
+    /* Un número de mapa completado, en rojo translúcido, y el de la parada actual (la última completada; en CASA, la
+       elegida), en verde translúcido: los colores de los botones del mundo, con el número en blanco y bien visible
+       (decisión del usuario). Los mismos que el listado de paradas. */
+    .monumento-marker.completado,
+    .monumento-marker.actual {
       color: #fff;
+      text-shadow: 0 0 3px #000, 0 1px 2px #000;
+    }
+    .monumento-marker.completado {
+      background: radial-gradient(circle at 35% 35%, rgba(255, 77, 77, 0.85), rgba(48, 16, 16, 0.85));
+      border-color: #4d1b1b;
+    }
+    .monumento-marker.actual {
+      background: radial-gradient(circle at 35% 35%, rgba(76, 175, 80, 0.85), rgba(13, 43, 13, 0.85));
+      border-color: #1b4d1b;
     }
 
     /* Overlay popup de monumento */
@@ -263,16 +273,21 @@
       _reajustarVista();
     }
 
-    // ── Números completados: en verde ───────────────────────────────────────
+    // ── Números completados, en rojo, y los de la parada actual, en verde ───────
     //
-    // Qué número de mapa está completado lo decide el padre, con la misma regla que su listado de paradas (guía, §7.2),
-    // y lo manda en MAPA_COMPLETO.DATOS y MAPA_COMPLETO.VISIBLE: aquí solo se pinta. Sin lista, los números se quedan
-    // como estén.
-    function marcarCompletados(numeros) {
-      if (!Array.isArray(numeros)) return;
-      const hechos = new Set(numeros.map(String));
+    // Qué número de mapa está completado y cuál es el de la parada actual lo decide el padre, con la misma regla que su
+    // listado de paradas (guía, §7.2), y lo manda en MAPA_COMPLETO.DATOS y MAPA_COMPLETO.VISIBLE: aquí solo se pinta. Un
+    // número actual va en verde aunque esté completado. Sin lista de completados, los números se quedan como estén.
+    function marcarNumeros(completados, actuales) {
+      if (!Array.isArray(completados)) return;
+      const hechos = new Set(completados.map(String));
+      const enCurso = new Set((Array.isArray(actuales) ? actuales : []).map(String));
       for (const { numero, marcador } of _marcadores) {
-        marcador.getElement()?.querySelector('.monumento-marker')?.classList.toggle('completado', hechos.has(String(numero)));
+        const pastilla = marcador.getElement()?.querySelector('.monumento-marker');
+        if (!pastilla) continue;
+        const actual = enCurso.has(String(numero));
+        pastilla.classList.toggle('actual', actual);
+        pastilla.classList.toggle('completado', !actual && hechos.has(String(numero)));
       }
     }
 
@@ -286,7 +301,7 @@
       bus.registrarControlador(TIPOS_MENSAJE.MAPA_COMPLETO.DATOS, (mensaje) => {
         void mapaListo.then(() => {
           pintarRuta(mensaje.datos?.coordenadas);
-          marcarCompletados(mensaje.datos?.numerosCompletados);
+          marcarNumeros(mensaje.datos?.numerosCompletados, mensaje.datos?.numerosActuales);
         });
       });
 
@@ -294,7 +309,7 @@
       // medir era inutil. El segundo intento cubre la animacion de apertura.
       bus.registrarControlador(TIPOS_MENSAJE.MAPA_COMPLETO.VISIBLE, (mensaje) => {
         void mapaListo.then(() => {
-          marcarCompletados(mensaje?.datos?.numerosCompletados);
+          marcarNumeros(mensaje?.datos?.numerosCompletados, mensaje?.datos?.numerosActuales);
           _reajustarVista();
           setTimeout(_reajustarVista, 300);
         });

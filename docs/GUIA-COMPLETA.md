@@ -2626,16 +2626,18 @@ Ventana flotante gestionada íntegramente por el padre (mismo patrón que la ven
 
 **Ventana** (`.ventana-listado-paradas-padre`): `position:fixed`, centrada (`top:50%;left:50%;transform:translate(-50%,-50%)`), `width:85vw;height:85vh`, fondo `#fff8e7` (el mismo crema que usa `.texto-parada-overlay` — el texto de la ventana de la imagen de hijo2, ver §14, «Estilo visual del cuadro de texto»), borde `0.3rem solid #F28500` (el mismo naranja de `.btn-cerrar-overlay`), botón de cierre reutilizando literalmente la clase `.btn-cerrar-overlay` ya existente en el padre. Contenido, de arriba a abajo, dentro de un único contenedor con scroll vertical (`overflow-y:auto; overflow-x:hidden` — nunca scroll horizontal): `logo-alargado.png` centrado, la imagen `en-busca-<idioma>.png` correspondiente al idioma activo (con la regla de P5 de la selección: se llama como la carpeta del idioma en `LANG_ARCHIVO_PARRAFOS`; un idioma sin carpeta deja el listado sin ella, con un `error` en el registro), y la lista de filas.
 
-**Cada fila** (`.listado-parada-fila`): un círculo (`clamp(20px,4.5vmin,26px)` — deliberadamente más grande que el texto de la fila, `clamp(14px,3.2vmin,18px)`) que se rellena de verde (`#1e7e34`) cuando la parada está completada y queda hueco en caso contrario; el número de orden + nombre de la parada (una sola línea: si no cabe, corre en marquesina, §4.3a; nunca fuerza scroll horizontal); y, a la derecha, `📍` + el/los número(s) de mapa asociados, escritos con `/` entre ellos por `_textoNumerosDeMapa()`, la misma forma que las etiquetas de la galería (§4.7f): `📍22/23`. Una fila sin número de mapa (una parada con `"-"`) no lleva pin.
+**Cada fila** (`.listado-parada-fila`): un círculo (`clamp(20px,4.5vmin,26px)` — deliberadamente más grande que el texto de la fila, `clamp(14px,3.2vmin,18px)`) que va en rojo translúcido cuando la parada está completada (clase `completada`), en verde translúcido cuando es la actual (clase `actual`, la regla más abajo) y hueco en los demás casos —los colores de los botones del mundo (§13), los mismos que los números del mapa completo (§11): degradado radial `rgba(255, 77, 77, 0.85)` → `rgba(48, 16, 16, 0.85)` con borde `#4d1b1b`, y degradado radial `rgba(76, 175, 80, 0.85)` → `rgba(13, 43, 13, 0.85)` con borde `#1b4d1b`—; el número de orden + nombre de la parada (una sola línea: si no cabe, corre en marquesina, §4.3a; nunca fuerza scroll horizontal); y, a la derecha, `📍` + el/los número(s) de mapa asociados, escritos con `/` entre ellos por `_textoNumerosDeMapa()`, la misma forma que las etiquetas de la galería (§4.7f): `📍22/23`. Una fila sin número de mapa (una parada con `"-"`) no lleva pin.
 
-**Construcción de la lista — `_filasDelRecorrido(aventura)`** (`codigo-padre.html`, Script 2): recorre `globalThis.__vv_DATOS_AVENTURAS[aventura].coordenadas` en orden de fichero (que es orden real de recorrido) y genera dos tipos de fila. `_construirFilasListadoParadas(aventura)` les pone sus nombres en pantalla, del compositor (§10.1, «Nombres en pantalla»), y lo que enseña el listado son esas filas. Las mismas filas deciden los números en verde del mapa moderno («El mapa completo», §11): es la única regla de «completado» de un número de mapa.
+**Construcción de la lista — `_filasDelRecorrido(aventura)`** (`codigo-padre.html`, Script 2): recorre `globalThis.__vv_DATOS_AVENTURAS[aventura].coordenadas` en orden de fichero (que es orden real de recorrido) y genera dos tipos de fila. `_construirFilasListadoParadas(aventura)` les pone sus nombres en pantalla, del compositor (§10.1, «Nombres en pantalla»), y lo que enseña el listado son esas filas. Las mismas filas deciden los números en rojo y en verde del mapa completo («El mapa completo», §11): es la única regla de «completado» y de «actual» de un número de mapa.
 
 1. **Fila `parada`** — una por cada entrada `tipo:'inicio'|'parada'`. El nombre mostrado es el rótulo de la parada en el idioma elegido, «📌N: nombre» (`_rotuloDe(id)`), el mismo que encabeza el texto de su ventana de la imagen; sin rótulo, el `nombre` de los datos, en español. Lo comprueba el spec 154 (LT-1, LT-2). Completada si `estado.paradasCompletadas.has(el.id)` — mismo Map, misma clave (`parada_id` sin prefijo `padre-`), que usa `marcarParadaCompletada()`.
 2. **Fila `puente`** — un número de mapa que la ruta pasa pero donde **nunca hay parada propia** (p. ej. Aventura1 pasa por el punto 4 sin detenerse — ver el resumen por aventura más abajo). Se detecta parseando el campo `mapa_numero` de cada `tipo:'tramo'`: los tramos usan notación de flechas (`"7→4→8"`, `"-→2"`, `"21→22"`) con hops que a veces llevan dos números: con barra (`"22/23"`) o, en la numeración de los Jardines del Real, con guion (`"v7-v8"`), distinguible del sentinela de "sin número" `"-"` porque ese es un hop *completo* de un solo carácter, nunca parte de un token más largo. `_expandeHopMapaNumero()` acepta además la coma, que lleva una parada (`"5,7"`, la Av1-P-10). Cualquier número mencionado en un hop que **no** tenga ya una parada real en toda la aventura se acumula como candidato puente; al llegar a la siguiente parada real se vuelcan los candidatos pendientes (deduplicados **dentro del mismo hueco entre dos paradas reales** — dos tramos consecutivos que comparten límite, p. ej. `"3→4"` seguido de `"4→5"`, mencionan el mismo punto físico dos veces y cuentan como un solo paso, no como dos visitas). El nombre de una fila puente es el de la `referencia` (`tipo:'referencia'`) que comparte ese mismo `mapa_numero`, en el idioma elegido (`_nombreDe` con el id de la referencia, `REF-n`); sin él, el `nombre` de los datos. Lo comprueba el spec 154 (LT-3).
 
 **Regla de relleno de los puentes**: una fila puente se marca completada cuando se completa la **siguiente parada real de la secuencia** (`completaConId`, calculado recorriendo las filas de atrás hacia adelante) — si el usuario ha llegado a esa parada, necesariamente ya pasó por el punto intermedio. No tiene marcador de finalización propio.
 
-**Verificado, las 7 aventuras** (análisis exhaustivo aventura por aventura, no una muestra): ninguna referencia queda sin resolver. Puentes encontrados: Aventura1 → 2, 4, 22; Aventura2 → 4 (visitado dos veces, en dos huecos distintos de la ruta); Aventura3 → 3, 4, 5, 8, 14, 16 y 27 (este, dos veces); Aventura4 → 7, 8, 10, 20, 21, 22, 23, `v1`, `v5`; AventuraFallas → 9, 20; Aventura34km → 3, 9, 20, 45 (dos veces), 67, `v1`, `v5`. Aventura5 no tiene ningún puente. Los prefijos `v1..v13` son la numeración propia del tramo "Viveros" (compartida entre Aventura4 y Aventura34km, que reutiliza literalmente esos mismos tramos) — independiente de la numeración principal 1-N de cada aventura. Un monumento (una `referencia`) por el que la ruta pasa sin nombrarlo va en la cadena del tramo que llega al siguiente número que la ruta nombra (en la Aventura4, `"6→7→8→9"`): así sale en el listado como puente y se pone en verde al llegar al punto siguiente. Cuando el número siguiente es una parada a la que no llega ningún tramo, el monumento va con los números de esa parada: el Puente de Monteolivete (el 19 de la Aventura3 y el 13 de la de 34 km) queda entre la Ópera y el Museo Príncipe Felipe, dos paradas seguidas del mismo mirador, y el Museo lleva `"19/20"` y `"13/14"`, así que se pone en verde al completarla. Un monumento que no lleva ninguna parada ni nombra ningún tramo no tiene fila: no sale en el listado ni se pone en verde en el mapa moderno. Es la numeración interior de los Jardines del Real de la Aventura4 que no nombra ningún tramo (`v4`, `v6`, `v9` y `v13`), que no se pinta en verde.
+**La fila actual** (`actual`): una sola fila de parada, la de donde va el usuario. En AVENTURA, la última parada completada del recorrido; en CASA, la elegida en hijo5, la de `estado.elementoActual` (su número, `idPuntoDe`). Sin ninguna completada, o en CASA sin elemento elegido, no hay fila actual. El listado la pinta en verde, y las demás completadas en rojo; `_numerosDeMapaActuales()` saca de ella los números en verde del mapa completo (§11). Lo comprueba el spec 263 (CO-1 a CO-3).
+
+**Verificado, las 7 aventuras** (análisis exhaustivo aventura por aventura, no una muestra): ninguna referencia queda sin resolver. Puentes encontrados: Aventura1 → 2, 4, 22; Aventura2 → 4 (visitado dos veces, en dos huecos distintos de la ruta); Aventura3 → 3, 4, 5, 8, 14, 16 y 27 (este, dos veces); Aventura4 → 7, 8, 10, 20, 21, 22, 23, `v1`, `v5`; AventuraFallas → 9, 20; Aventura34km → 3, 9, 20, 45 (dos veces), 67, `v1`, `v5`. Aventura5 no tiene ningún puente. Los prefijos `v1..v13` son la numeración propia del tramo "Viveros" (compartida entre Aventura4 y Aventura34km, que reutiliza literalmente esos mismos tramos) — independiente de la numeración principal 1-N de cada aventura. Un monumento (una `referencia`) por el que la ruta pasa sin nombrarlo va en la cadena del tramo que llega al siguiente número que la ruta nombra (en la Aventura4, `"6→7→8→9"`): así sale en el listado como puente y se da por completado al llegar al punto siguiente. Cuando el número siguiente es una parada a la que no llega ningún tramo, el monumento va con los números de esa parada: el Puente de Monteolivete (el 19 de la Aventura3 y el 13 de la de 34 km) queda entre la Ópera y el Museo Príncipe Felipe, dos paradas seguidas del mismo mirador, y el Museo lleva `"19/20"` y `"13/14"`, así que se da por completado al completarla. Un monumento que no lleva ninguna parada ni nombra ningún tramo no tiene fila: no sale en el listado ni se pinta en el mapa completo. Es la numeración interior de los Jardines del Real de la Aventura4 que no nombra ningún tramo (`v4`, `v6`, `v9` y `v13`), que no se pinta en verde.
 
 **Actualización en vivo**: si la ventana está abierta cuando `marcarParadaCompletada()` registra una parada nueva, se vuelve a llamar a `_renderizarListadoParadas()` para refrescar el contenido sin que el usuario tenga que cerrar y reabrir la ventana.
 
@@ -3899,8 +3901,8 @@ Todos los tipos están definidos en `js/constants.js` como `TIPOS_MENSAJE.*`:
 | | `CHAT.RESCATE_SOLICITADO` | Hijo6 → Padre | El usuario pide un rescate desde el asistente; se envía con acuse y el padre devuelve en él el estado del rescate (ver §25.19) |
 | **PARADAS** | `PARADAS.LISTADO_TOGGLE` | Hijo1 → Padre | Usuario abre/cierra la ventana de listado de paradas |
 | **MAPA_COMPLETO** | `MAPA_COMPLETO.SOLICITAR_DATOS` | mapa-completo → Padre | El mapa pide las coordenadas nada más cargarse (`{}`: la aventura la decide el padre) |
-| | `MAPA_COMPLETO.DATOS` | Padre → mapa-completo | Lo que pinta el mapa de la aventura elegida —de cada punto de la ruta, su sitio —el punto de salida y cada parada, su punto; cada tramo, su camino—, y de cada referencia, su sitio, su número, su nombre en el idioma elegido y su foto— y sus números de mapa completados (`{ coordenadas, numerosCompletados }`); el mapa pinta la ruta y pone en verde los números de mapa ya hechos |
-| | `MAPA_COMPLETO.VISIBLE` | Padre → mapa-completo | El overlay del mapa ya es visible, con los números de mapa completados al día (`{ numerosCompletados }`): el mapa repinta los números en verde y recalcula su vista, al momento y a los 300 ms |
+| | `MAPA_COMPLETO.DATOS` | Padre → mapa-completo | Lo que pinta el mapa de la aventura elegida —de cada punto de la ruta, su sitio —el punto de salida y cada parada, su punto; cada tramo, su camino—, y de cada referencia, su sitio, su número, su nombre en el idioma elegido y su foto— y sus números de mapa completados y los de la parada actual (`{ coordenadas, numerosCompletados, numerosActuales }`); el mapa pinta la ruta, con los números completados en rojo y los actuales en verde |
+| | `MAPA_COMPLETO.VISIBLE` | Padre → mapa-completo | El overlay del mapa ya es visible, con los números de mapa completados y los actuales al día (`{ numerosCompletados, numerosActuales }`): el mapa repinta los números en rojo y en verde y recalcula su vista, al momento y a los 300 ms |
 | **PUZZLE** | `PUZZLE.COMPLETADO` | Iframe puzzle → su contenedor (Hijo4 o Selección) | Puzzle resuelto o saltado con ⏩ |
 | | `PUZZLE.TIMEOUT` | Iframe puzzle → su contenedor (Hijo4 o Selección) | Puzzle sin resolver por tiempo |
 
@@ -4901,7 +4903,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-ccb6624529ce'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-e1a1f1f41b43'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5659,9 +5661,9 @@ Todos van por `js/mensajeria.js`, como el resto (§10.4): ninguno tiene escucha 
 | Tipo | `TIPOS_MENSAJE.MAPA_COMPLETO.VISIBLE` |
 | Canal | Por el bus, con `destino: 'mapa-completo'`, una sola vez por apertura del overlay |
 | Destino | El iframe dinámico que carga `mapa-completo.html` |
-| Payload | `{ numerosCompletados }`: los números de mapa completados de la aventura elegida, que da `globalThis._numerosDeMapaCompletados()` (Script 2; la regla del listado de paradas, §7.2). Si esa llamada lanza, el mensaje sale sin el campo y el log se queda con un `error` (`[PADRE][MAPA_COMPLETO] Sin los números completados:`): el mapa deja los números como estén, porque una lista vacía diría «ninguno completado» |
-| Acción | Al recibirlo, `mapa-completo.html` llama `marcarCompletados(numerosCompletados)` —pone en verde esos números y quita el verde a los demás, o no toca nada si el campo no viene— y `_reajustarVista()` —que hace `map.invalidateSize()` + `map.fitBounds(_bounds, {padding:[24,24]})` si `_bounds` está definido—, y `setTimeout(_reajustarVista, 300)` como reintento de seguridad. |
-| Secuencia | Al cargarse pide Leaflet (`conseguir('leaflet', …)`, §11) y sus datos (`MAPA_COMPLETO.SOLICITAR_DATOS`), y hace su apretón de manos sin esperar a Leaflet: sin él, el frame sigue sano. Con Leaflet se crea el mapa (`crearMapa()`), con la vista por defecto y su capa de teselas, que pide las de esa vista (y vuelve a pedir la que no llega, `vigilarTeselas()`, §16.1b); lo que llega del padre se pinta con el mapa creado (`mapaListo`). Al llegar `MAPA_COMPLETO.DATOS`: polyline + marcadores de referencia → `_reajustarVista()` (invalidateSize + fitBounds), y Leaflet pide las teselas que le falten para la vista de la ruta; después, los números completados (§32.4). |
+| Payload | `{ numerosCompletados, numerosActuales }`: los números de mapa completados de la aventura elegida, que da `globalThis._numerosDeMapaCompletados()`, y los de la parada actual, que da `globalThis._numerosDeMapaActuales()` (Script 2; la regla del listado de paradas, §7.2, y «El mapa completo», §11). Si la primera llamada lanza, el mensaje sale sin los dos campos, y si lanza la segunda, sin el de los actuales; el log se queda con un `error` (`[PADRE][MAPA_COMPLETO] Sin los números completados:`). Sin la lista de completados el mapa deja los números como estén, porque una lista vacía diría «ninguno completado»; sin la de actuales, no pone ninguno en verde |
+| Acción | Al recibirlo, `mapa-completo.html` llama `marcarNumeros(numerosCompletados, numerosActuales)` —pone en verde los actuales y en rojo los demás completados, y les quita el color a los demás, o no toca nada si no viene la lista de completados— y `_reajustarVista()` —que hace `map.invalidateSize()` + `map.fitBounds(_bounds, {padding:[24,24]})` si `_bounds` está definido—, y `setTimeout(_reajustarVista, 300)` como reintento de seguridad. |
+| Secuencia | Al cargarse pide Leaflet (`conseguir('leaflet', …)`, §11) y sus datos (`MAPA_COMPLETO.SOLICITAR_DATOS`), y hace su apretón de manos sin esperar a Leaflet: sin él, el frame sigue sano. Con Leaflet se crea el mapa (`crearMapa()`), con la vista por defecto y su capa de teselas, que pide las de esa vista (y vuelve a pedir la que no llega, `vigilarTeselas()`, §16.1b); lo que llega del padre se pinta con el mapa creado (`mapaListo`). Al llegar `MAPA_COMPLETO.DATOS`: polyline + marcadores de referencia → `_reajustarVista()` (invalidateSize + fitBounds), y Leaflet pide las teselas que le falten para la vista de la ruta; después, los números completados y los actuales (§32.4). |
 | Por qué overlay visible en init | `mostrarIframeOverlay` es síncrona: añade `.visible` al overlay (display:flex) antes de terminar su tarea actual. El módulo de `mapa-completo.html` solo puede ejecutar después de que esa tarea termine — el overlay ya es visible cuando el script corre, y `L.map()` mide el contenedor con sus dimensiones reales. |
 | Timing de envío | Se envía **una sola vez** por apertura del overlay, siempre vía `load` listener + `requestAnimationFrame`. Fallback cancelable a 1500 ms por si `load` no dispara. El reintento a 300 ms es interno a `mapa-completo.html` (en su propio handler). |
 | Por qué una sola vez | Cada uno dispara un `fitBounds()`. Enviarlo varias veces (un escalonado de temporizadores, o un fallback que no se cancela cuando `load` sí dispara) llama a `fitBounds()` con tiles ya en vuelo, y cada llamada abre una ronda nueva de peticiones en paralelo: el mapa se pinta a trozos de distintos niveles de zoom. Por eso el escalonado vive **dentro** de `mapa-completo.html` —un único reintento a 300 ms sobre el mapa ya construido— y no en el emisor. |
@@ -6725,8 +6727,8 @@ Página independiente que muestra la ruta de la aventura —una línea por el pu
 **Marcadores de referencia:**  
 Se crean con `L.divIcon` usando `iconSize: null` para que Leaflet no restrinja el tamaño a los 12×12 px por defecto (sin ese ajuste el número queda recortado). El marcador muestra `🏛️ N` donde N es `mapa_numero` del objeto.
 
-**Números completados, en verde:**  
-Qué número de mapa está completado lo decide el padre, con la regla del listado de paradas (§7.2): `_numerosDeMapaCompletados()` (Script 2) recorre las filas de `_filasDelRecorrido(aventura)` —las del listado, sin títulos— y da por completado un número cuando lo están todas sus filas: las de las paradas y del punto de salida que lo llevan o, si no lo lleva ninguna, las de puente que lo nombran. Solo los números de la ruta principal: la numeración interior de los Jardines del Real (`v1`…`v13`) no se pinta. La lista viaja en `MAPA_COMPLETO.DATOS` (`{ coordenadas, numerosCompletados }`) y en el `MAPA_COMPLETO.VISIBLE` de cada apertura (`{ numerosCompletados }`, al día). El mapa solo la pinta: `marcarCompletados(numeros)` pone la clase `completado` a esos marcadores —la píldora en verde, el del listado: fondo y borde `#1e7e34`, texto blanco— y se la quita a los demás; si el mensaje llega sin lista, los números se quedan como estén. Un monumento que no lleva ninguna parada ni nombra ningún tramo no tiene filas, así que no se pone en verde (§7.2). El `parada_id` de cada parada del padre es el `id` de su punto en las coordenadas del mapa: lo vigila `npm run verificar-datos` (§18.2).
+**Números completados, en rojo, y los de la parada actual, en verde:**  
+Qué número de mapa está completado y cuáles son los de la parada actual lo decide el padre, con la regla del listado de paradas (§7.2): `_numerosDeMapaCompletados()` (Script 2) recorre las filas de `_filasDelRecorrido(aventura)` —las del listado, sin títulos— y da por completado un número cuando lo están todas sus filas: las de las paradas y del punto de salida que lo llevan o, si no lo lleva ninguna, las de puente que lo nombran. `_numerosDeMapaActuales()` (Script 2) da los de la parada actual, la fila `actual` (§7.2): como el mapa completo solo pinta las referencias de la aventura (`tipo: 'referencia'`), son los números de esa fila que llevan referencia y, si no lleva ninguno —una parada sin número, o una del interior de los Jardines del Real—, los de la última fila anterior que lo lleve, la última referencia por la que ha pasado el usuario: en «Calle Muro de Santa Ana» (Aventura1, sin número), el 1; dentro de los Jardines del Real de la de 34 km, el 77, su referencia. Solo los números de la ruta principal: la numeración interior de los Jardines del Real (`v1`…`v13`) no se pinta. Las dos listas viajan en `MAPA_COMPLETO.DATOS` (`{ coordenadas, numerosCompletados, numerosActuales }`) y en el `MAPA_COMPLETO.VISIBLE` de cada apertura (`{ numerosCompletados, numerosActuales }`, al día). El mapa solo las pinta: `marcarNumeros(completados, actuales)` pone la clase `actual` a los marcadores de los actuales —la píldora en verde translúcido— y la clase `completado` a los demás completados —en rojo translúcido—, y se las quita al resto. Son los colores del listado de paradas, los de los botones del mundo (§13): degradado radial `rgba(76, 175, 80, 0.85)` → `rgba(13, 43, 13, 0.85)` con borde `#1b4d1b`, y degradado radial `rgba(255, 77, 77, 0.85)` → `rgba(48, 16, 16, 0.85)` con borde `#4d1b1b`, con el número en blanco y una sombra negra (`text-shadow: 0 0 3px #000, 0 1px 2px #000`) para que se lea. Si el mensaje llega sin lista de completados, los números se quedan como estén. Un monumento que no lleva ninguna parada ni nombra ningún tramo no tiene filas, así que no se pinta (§7.2). Lo comprueban los specs 54 (MC-6 a MC-8, MC-12) y 263 (CO-4). El `parada_id` de cada parada del padre es el `id` de su punto en las coordenadas del mapa: lo vigila `npm run verificar-datos` (§18.2).
 
 **Ficha al pulsar un marcador:**  
 `mostrarMonumento(ref)` abre `#monumento-overlay` con la imagen del monumento si `ref.imagen` está definida (si no, un emoji 🏛️ de relleno; si apunta a un fichero que no existe, el `<img>` sale roto, sin respaldo: que todas existan con su grafía exacta lo vigila `npm run verificar-rutas`, §18.2) y compone el número y el nombre en `#monumento-numero` (`Nº {mapa_numero} · {nombre}`, con el nombre que le manda el padre: el de la tabla de los nombres en el idioma elegido, §10.1; `#monumento-nombre` se queda oculto con `display:none`). La cierra `cerrarOverlay()`, que llaman su ✕ (`#monumento-cerrar`), un toque fuera de la ficha y el botón atrás del dispositivo: la ficha es la capa del mapa completo que «atrás» cierra antes que el propio mapa (`js/capa-con-atras.js`, §34.3; solo con padre, porque sin él no hay marcadores). `mostrarMonumento` y `cerrarOverlay` avisan al padre con `UI.CAPA_ABIERTA { abierta }`.
@@ -8012,7 +8014,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `51-mapa-id-parada-resuelto.spec.js` | 3 | El mapa encuentra el elemento por el número de punto que le da el evento `vv-parada-cambiada` (§10.5): una parada (`Av1-P-2`, MI-1) y un tramo (`Av1-TR-1`, MI-2) se encuentran y se dibujan sin el error de "no encontrada en datos base"; el control (MI-3) es un elemento sin entrada en la tabla del mapa (la intro), que sí deja el error. |
 | `52-gps-no-se-apaga-al-cambiar-modo.spec.js` | 3 | `watchPosition()` se enciende una vez y **no se detiene** al cambiar de modo (§2.6). `limpiarPorEstado()` resetea parada, tramo, posición y seguimiento, pero el estado del sensor no entra ahí (es del padre): el modo decide si las posiciones fuerzan avance, no si el sensor corre. |
 | `53-camara-no-sigue-en-casa.spec.js` | 1 | En CASA el GPS no manda sobre el mapa: el marcador 🛸 se sigue dibujando y moviendo —sirve para ver que el sensor está vivo— pero la cámara no se recentra sola en cada posición. |
-| `54-mapa-completo-datos-por-mensaje.spec.js` | 11 | `mapa-completo.html` recibe las coordenadas por mensaje del padre en vez de importar `DATOS_AVENTURAS` por su cuenta, que sería uno de los caminos que se saltan `data-loader.js` (§22.12, pendiente 13). La aventura del mapa la decide el padre: un `NAVEGACION.MOSTRAR_MAPA_COMPLETO` que traiga otra aventura y otra URL abre `mapa-completo.html`, sin parámetros, con la aventura elegida (MC-5). Los números que el padre da por completados salen en verde, el del listado de paradas, y los demás no (MC-6); el `MAPA_COMPLETO.VISIBLE` de cada apertura repinta los números con la lista al día, también para quitar un verde (MC-7); con el padre de verdad, el mapa y el listado de paradas dicen lo mismo —un número sale verde cuando lo están todas sus filas del listado, también las de un puente— y la numeración interior de los Jardines del Real no se pinta (MC-8); si el padre no puede calcular los números, `VISIBLE` sale sin lista y el error queda en el log (MC-9); y el camino de cada tramo lo dibuja con `puntosDelCamino`, la definición del mapa principal (MC-10). Con el padre de verdad, al mapa le llega solo lo que pinta —de cada punto de la ruta, su sitio —el punto de salida y cada parada, su punto; cada tramo, su camino—, y de cada referencia, su sitio, su número, su nombre en el idioma elegido y su foto—, todos los puntos de la ruta y todas las referencias, y lo pinta: la línea de la ruta y un marcador por referencia (MC-11). |
+| `54-mapa-completo-datos-por-mensaje.spec.js` | 12 | `mapa-completo.html` recibe las coordenadas por mensaje del padre en vez de importar `DATOS_AVENTURAS` por su cuenta, que sería uno de los caminos que se saltan `data-loader.js` (§22.12, pendiente 13). La aventura del mapa la decide el padre: un `NAVEGACION.MOSTRAR_MAPA_COMPLETO` que traiga otra aventura y otra URL abre `mapa-completo.html`, sin parámetros, con la aventura elegida (MC-5). Los números que el padre da por completados salen en rojo, el del listado de paradas, y los demás no (MC-6); el `MAPA_COMPLETO.VISIBLE` de cada apertura repinta los números con la lista al día, también para quitar un rojo (MC-7); con el padre de verdad, el mapa y el listado de paradas dicen lo mismo —un número sale pintado cuando lo están todas sus filas del listado, también las de un puente, y en verde los de la parada actual del listado— y la numeración interior de los Jardines del Real no sale entre los completados (MC-8); si el padre no puede calcular los números, `VISIBLE` sale sin lista y el error queda en el log (MC-9); y el camino de cada tramo lo dibuja con `puntosDelCamino`, la definición del mapa principal (MC-10). Con el padre de verdad, al mapa le llega solo lo que pinta —de cada punto de la ruta, su sitio —el punto de salida y cada parada, su punto; cada tramo, su camino—, y de cada referencia, su sitio, su número, su nombre en el idioma elegido y su foto—, todos los puntos de la ruta y todas las referencias, y lo pinta: la línea de la ruta y un marcador por referencia (MC-11). Los números de la parada actual salen en verde, el del listado, aunque estén también completados, y los demás completados, en rojo (MC-12). |
 | `55-mapa-vintage-resuelto-por-el-padre.spec.js` | 6 | El mapa vintage lo resuelve el padre, no el hijo: hijo2 suelto no descarga `mapa-vintage-aventuras.js` (MV-1); el padre resuelve la URL de una aventura con mapa (MV-2); Aventura34km obtiene su mapa (`Av34km_Mapa.jpg`) y activa zoom (MV-3); el padre ignora una URL que llegue en el mensaje y usa su propia fuente (MV-4); el mapa vintage suprime el aviso de girar el móvil y al cerrarlo lo devuelve (MV-5); y el padre ignora también la aventura que llegue en el mensaje: el mapa es el de la aventura elegida (MV-6) |
 | `56-distancia-a-la-ruta.spec.js` | 5 | `_check5kmFromRoute()` (§31.5), que corta la aventura si el GPS sitúa al usuario a más de 5 km de TODA la ruta: dentro de la ruta no bloquea ni enseña el cartel del bloqueo (DR-1); sin coordenadas no bloquea —la ausencia de dato no es veredicto—, no enseña el cartel y deja error (DR-2); lejos pero con precisión mala ignora la lectura (DR-3); lejos con buena precisión hacen falta 3 lecturas seguidas para bloquear (DR-4); volver dentro desbloquea y quita el cartel (DR-5). |
 | `57-llegada-tramo-recorrido.spec.js` | 9 | `_acumularDistanciaRecorrida()` y el 40 % de recorrido real que exige la llegada a un tramo (la da hijo2, por el camino real), ejercitado **a paso humano** (1,4 m/s, lecturas a 1 Hz, ruido determinista) — un régimen que no cubre ningún otro test, ver §36.27.6 — más que estar quieto no completa y que un corte de GPS no deja el contador clavado; cada lectura lleva su hora, como la de un GPS, porque el contador juzga cada salto por su velocidad. |
@@ -8127,7 +8129,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `173-el-fuera-de-rango-es-de-un-elemento.spec.js` | 4 | El fuera de rango es de un elemento (§31.4): fuera de rango del inicio, al pasar a la parada 1 el padre lo olvida, quita la pantalla de distancia y «avanzar» espera a la parada y no al rango (FR-1); una lectura medida contra el elemento anterior, llegada después del cambio, no pone a hijo2 fuera de rango (FR-2); el padre no apunta el fuera de rango ni enseña la distancia de un elemento que no es el actual, y sí los del actual (FR-3); y, de control, reactivar el mismo elemento no olvida su fuera de rango (FR-4). Sin la regla caen FR-1, FR-2 y FR-3. |
 | `174-las-pantallas-del-dispositivo.spec.js` | 6 | Las pantallas del dispositivo (§4.7n): la de la brújula con su título, su texto y el logo en línea, y el botón, pulsado de verdad, pasa a la de los ajustes y luego cierra la ventana (AD-1); los 12 idiomas con sus cinco textos y el logo una vez en cada texto, y los del español, los del usuario (AD-2); tras el «Sí» de P3, pulsado de verdad, salen en el idioma elegido, encima de la selección, con los botones de P3 sin aceptar pulsaciones y escondidos y el vídeo esperando, y al cerrarlas, el vídeo (AD-3); por debajo de lo que se abre después, encima de la selección y ocultas con `body.loading` (AD-4); la ayuda de hijo6 pinta sus imágenes en línea con la misma `renderTextoConImagenes()`, sin marcas a la vista (AD-5); y al empezar la aventura no salen, y al continuarla tras recargar, sí, en el idioma guardado (AD-6). «Se ve» es el estilo calculado y, además, que lo que hay en el centro de la ventana sea ella. Con las pantallas al activar la aventura caen AD-3 y AD-6; con la función rota (el texto tal cual, sin imágenes), AD-1 y AD-5. |
 | `175-la-galeria-de-un-tramo-marca-su-llegada.spec.js` | 2 | En la galería de un tramo, el número de salida de su fila es el primer número de su cadena y el de llegada, el último: en `"7→4→8"`, el 7 y el 8 (GL-1); de control, `"6→9"`, el 6 y el 9 (GL-2) (§4.7f). Con la llegada en el segundo número cae GL-1 (dice 4). |
-| `176-un-numero-de-mapa-se-lee-igual-en-la-galeria-y-en-el-listado.spec.js` | 6 | Un número de mapa se lee igual en la galería y en el listado (§4.7f, §7.2). En la galería: un tramo `"-→21"` va sin círculo de salida y con 🎯 «21» (NM-1); `"17→-"`, 📌 «17» y sin círculo de llegada (NM-2); dos números en un extremo van con `/`: `"21→22/23"` da «22/23» y `"v7-v8→v11"`, «v7/v8» (NM-3); una parada `"5,7"` dice «5/7», una `"-"` va sin círculo y, de control, `17` dice «17» (NM-4). En el listado de cuatro aventuras, con sus datos, cada pin escribe sus números con `/` y salen «📍5/7», «📍22/23», «📍v7/v8» y «📍16/17» (NM-5). El Puente de Monteolivete va con los números del Museo Príncipe Felipe (`"19/20"` en la Aventura3, `"13/14"` en la de 34 km): su galería y su fila del listado lo dicen, y el número está en verde con el Museo completado y no con todo hasta la Ópera (NM-6). Con la galería leyendo cada trozo tal cual caen NM-1 a NM-4 (pasa su control); con el pin unido por comas, NM-5; con el Museo en `20` y `14`, NM-6. |
+| `176-un-numero-de-mapa-se-lee-igual-en-la-galeria-y-en-el-listado.spec.js` | 6 | Un número de mapa se lee igual en la galería y en el listado (§4.7f, §7.2). En la galería: un tramo `"-→21"` va sin círculo de salida y con 🎯 «21» (NM-1); `"17→-"`, 📌 «17» y sin círculo de llegada (NM-2); dos números en un extremo van con `/`: `"21→22/23"` da «22/23» y `"v7-v8→v11"`, «v7/v8» (NM-3); una parada `"5,7"` dice «5/7», una `"-"` va sin círculo y, de control, `17` dice «17» (NM-4). En el listado de cuatro aventuras, con sus datos, cada pin escribe sus números con `/` y salen «📍5/7», «📍22/23», «📍v7/v8» y «📍16/17» (NM-5). El Puente de Monteolivete va con los números del Museo Príncipe Felipe (`"19/20"` en la Aventura3, `"13/14"` en la de 34 km): su galería y su fila del listado lo dicen, y el número se da por completado con el Museo completado y no con todo hasta la Ópera (NM-6). Con la galería leyendo cada trozo tal cual caen NM-1 a NM-4 (pasa su control); con el pin unido por comas, NM-5; con el Museo en `20` y `14`, NM-6. |
 | `177-la-marca-de-los-retos-de-la-seleccion-con-el-color-de-su-caja.spec.js` | 3 | La ✓ y la ✗ de los retos de la selección llevan el color de su caja: en el R-1, una opción equivocada enseña la ✗ en el rojo de la caja, `#dc3545` (MR-1), y la correcta la ✓ en su verde, `#28a745` (MR-2); en el R-2, la opción elegida enseña la ✓ en el verde de la caja (MR-3). En los tres, de control, el borde de la caja tiene el color esperado. Con el color en las reglas de unas clases que nadie pone (`.tick.correcto`, `.x.incorrecto`), la ✓ y la ✗ salen en el negro del texto y caen los tres. |
 | `178-el-bloqueo-de-5-km-se-levanta-con-la-primera-lectura-dentro.spec.js` | 4 | El bloqueo de los 5 km se levanta con la primera lectura precisa dentro de la zona, sin esperar los 3 minutos entre comprobaciones, y en esa misma lectura sale la pantalla de la zona (§31.5). Contra el padre real con sus hijos: bloqueado, una lectura en la Ciudad de las Artes (a 2,5 km de la ruta de la Aventura1 y a 3,4 km de su parada) lo levanta y sale «muy lejos» (BK-1), también con el cartel cerrado con su ✗ (BK-2); de control, una lectura a 300 km no lo levanta (BK-3) y una dentro con ±150 m no cuenta (BK-4). Con el desbloqueo detrás de la espera de 3 minutos caen BK-1 y BK-2. |
 | `179-el-mapa-mide-contra-el-elemento-actual-del-padre.spec.js` | 2 | El mapa mide cada lectura del GPS contra el elemento actual del padre, no contra su copia (`estadoMapa.paradaActual`), que cambia después (§11, «Cómo decide cuál es el elemento a buscar»). Contra el padre real con sus hijos: con la copia del mapa dejada en el elemento anterior (`funcionesMapa.limpiarPorEstado`, con el modo actual), la lectura que llega a hijo2 en `NAVEGACION.ACTUALIZAR_ESTADO` lleva el elemento actual del padre (MA-1); de control, con la copia al día, también (MA-2). Midiendo contra la copia del mapa cae MA-1 (llega el elemento anterior). |
@@ -8214,6 +8216,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `260-la-ventana-de-la-imagen-con-su-fila-de-controles.spec.js` | 5 | La ventana de la imagen, con su fila de controles debajo de la imagen (§4.7f): una parada, ◀, el número con 📌, la ✗ y ▶ (VI-1); un tramo, ◀, la salida con 📌, la ✗, la llegada con 🎯 y ▶, en la primera imagen y en la última (VI-2); la fila, justo entre la imagen y el texto, con sus círculos del diámetro de la ✗, repartidos y sin solaparse, y la imagen arriba del todo (VI-3); con una sola imagen, las dos flechas, apagadas (VI-4); el mapa a pantalla completa, sin fila y con su ✗ (VI-5). |
 | `261-el-pellizco-agranda-solo-el-texto.spec.js` | 3 | En la ventana de la imagen, el pellizco y Ctrl+rueda agrandan solo el texto, y se queda así (§4.7f): Ctrl+rueda sobre el texto agranda su letra y la de su título, y la imagen y la ventana no cambian (ZT-1); el pellizco con dos dedos lo agranda y el contrario lo achica (ZT-2); la escala tiene sus topes, 0,8 y 3, y la ventana que se vuelve a abrir la conserva (ZT-3). |
 | `262-los-emojis-de-la-ruta-el-doble-que-su-linea.spec.js` | 1 | En el mapa, con el MapLibre de verdad y un tramo dibujado, el 📌 y el 🎯 miden en los zooms 15, 17, 18 y 19 al menos el doble del grosor de la línea del tramo (ED-1), y en el 15, donde la curva ya da más, manda la curva (ED-2) (§4.6, «Escalado dinámico»). |
+| `263-completadas-en-rojo-la-actual-en-verde.spec.js` | 4 | En el listado de paradas y en el mapa completo, las paradas completadas en rojo y la actual en verde (§7.2, §11, «El mapa completo»). En AVENTURA, con las paradas completadas hasta una con número de mapa, el listado la pone en verde y las anteriores en rojo, también las filas de puente, y los números actuales son los suyos (CO-1); en CASA, la elegida en hijo5, sola y en verde (CO-2); al completar la siguiente, el verde pasa a ella y la anterior se pone en rojo (CO-3). Con la parada actual sin referencia propia, el verde del mapa va en la última referencia por la que se ha pasado: en «Calle Muro de Santa Ana» (Aventura1, sin número), el 1; en «Iglesia de San Lorenzo», tras un tramo que pasa por el 2, el 2; y dentro de los Jardines del Real de la de 34 km, el 77, la referencia de los Jardines (CO-4). Con las completadas en verde y sin fila actual caen los cuatro; con el verde solo en los números de la parada actual, CO-4. |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8759,7 +8762,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 252 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 253 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9278,7 +9281,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-ccb6624529ce';
+const CACHE_VERSION = 'v-e1a1f1f41b43';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11674,7 +11677,7 @@ Una referencia visual es el marcador numerado que se dibuja para **cada punto nu
 // ... y después la entrada `inicio`, las paradas y los tramos
 ```
 
-El marcador es una píldora blanca (clase CSS `.monumento-marker` en `mapa-completo.html`) con borde de 2px `#8B6914` (dorado oscuro/marrón; el naranja `#ff8c00` de §4.5 es del círculo de activación del mapa de aventura y no aparece en `mapa-completo.html`), texto del mismo color `#8B6914`, emoji 🏛️ y número de `mapa_numero` en la misma línea. Lleva `zIndexOffset: 400` (opción de Leaflet, que ordena marcadores entre sí); como son los únicos marcadores del mapa completo, no ordena nada: Leaflet ya pinta los marcadores por encima de las líneas de la ruta. Con su número completado, la píldora es verde (clase `completado`: fondo y borde `#1e7e34`, el verde del listado de paradas, y texto blanco; la regla, en «El mapa completo» de §11).
+El marcador es una píldora blanca (clase CSS `.monumento-marker` en `mapa-completo.html`) con borde de 2px `#8B6914` (dorado oscuro/marrón; el naranja `#ff8c00` de §4.5 es del círculo de activación del mapa de aventura y no aparece en `mapa-completo.html`), texto del mismo color `#8B6914`, emoji 🏛️ y número de `mapa_numero` en la misma línea. Lleva `zIndexOffset: 400` (opción de Leaflet, que ordena marcadores entre sí); como son los únicos marcadores del mapa completo, no ordena nada: Leaflet ya pinta los marcadores por encima de las líneas de la ruta. Con su número completado, la píldora es roja (clase `completado`), y con el de la parada actual, verde (clase `actual`): los degradados del listado de paradas, con el número en blanco y sombreado; la regla, en «El mapa completo» de §11.
 
 ---
 
@@ -11780,7 +11783,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `AVENTURA.DETENER` | Hijo 1 | Al arrancar el temporizador, si en `vv_aventura_iniciada` hay otra aventura distinta guardada (`{ motivo: 'nueva_aventura_adquirida', aventuraAnterior, aventuraNueva, timestamp }`) | Cancelar el temporizador de la aventura anterior |
 | `AVENTURA.FINALIZADA` | Hijo 1 | Al terminar el último elemento en modo AVENTURA (`_handleFinDeAventura`: `{ timestamp }`) | Que hijo1 detenga el temporizador y conteste con `AVENTURA.ESTADISTICAS_TIEMPO`, tras lo cual el padre muestra el modal de finalización |
 | `CHAT.ESTADO_PADRE` | Hijo 6 | Cada vez que el usuario abre el asistente, ya listo (al cargarse, el estado de entonces viaja dentro de `PADRE_DATOS`): `{ idioma, aventura, paradaActualNombre, rescate }` | Que hijo6 reconstruya su acordeón con el idioma recibido (en cada apertura) y conozca el contexto para el buzón de sugerencias y el botón de rescate |
-| `MAPA_COMPLETO.VISIBLE` | mapa-completo | Una vez, al hacerse visible el overlay del mapa: tras el `load` de su iframe (en el siguiente fotograma) o, si no llega, a los 1500 ms; con `{ numerosCompletados }` al día (sin el campo si no se pueden calcular, §10.8) | Que el mapa recalcule su vista cuando su contenedor ya tiene tamaño, y repinte los números completados |
+| `MAPA_COMPLETO.VISIBLE` | mapa-completo | Una vez, al hacerse visible el overlay del mapa: tras el `load` de su iframe (en el siguiente fotograma) o, si no llega, a los 1500 ms; con `{ numerosCompletados, numerosActuales }` al día (sin los campos que no se pueden calcular, §10.8) | Que el mapa recalcule su vista cuando su contenedor ya tiene tamaño, y repinte los números completados y los actuales |
 | `NAVEGACION.ACTUALIZAR_ESTADO` | Hijo 2 | En cada posición GPS en modo AVENTURA, con la distancia real (`{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idPunto, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, … }`, `js/funciones-mapa.js`); y puntualmente al abrir un reto (`{ retoActivo: true, retoId }`) y al completarlo (`{ retoActivo: false, retoId }`) | Que hijo2 decida el estado de sus botones y la llegada con la distancia real |
 | `NAVEGACION.GPS.ESTADO_ACTUALIZADO` | Hijo 2 | Cuando el GPS queda activo (`_finalizarActivacionGPS`: `{ activo: true, permisos: true, precision: null, error: null }`) | Que hijo2 refleje el estado del GPS |
 | `UI.ACCION_USUARIO` | Hijo 3 | Cuando el usuario pulsa una acción del desplegable de audio del padre (`{ accion: 'audio_control', comando, audioId, timestamp }`); además, el reenvío de la pausa que pide hijo1 | Dar a hijo3 las órdenes de reproducción |
@@ -12033,8 +12036,8 @@ Las tres páginas se cargan dentro de otro frame, que las registra en el bus ant
 
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
-| `MAPA_COMPLETO.DATOS` | Padre (respuesta a `MAPA_COMPLETO.SOLICITAR_DATOS`; `{ coordenadas, numerosCompletados }`) | `pintarRuta(coordenadas)`: dibuja la ruta con paradas, tramos y referencias; solo la primera vez (`_pintado`) y solo si recibe un array no vacío. Después, `marcarCompletados(numerosCompletados)` | Nada: le llega sin acuse | — | Pintar la aventura con lo que el padre entrega, con los números completados en verde |
-| `MAPA_COMPLETO.VISIBLE` | Padre (una vez, al hacerse visible el overlay; `{ numerosCompletados }`) | `marcarCompletados(numerosCompletados)`, y `_reajustarVista()` al momento y a los 300 ms | Nada: le llega sin acuse | — | Repintar los números completados con la lista al día y recalcular la vista cuando el contenedor ya tiene tamaño |
+| `MAPA_COMPLETO.DATOS` | Padre (respuesta a `MAPA_COMPLETO.SOLICITAR_DATOS`; `{ coordenadas, numerosCompletados, numerosActuales }`) | `pintarRuta(coordenadas)`: dibuja la ruta con paradas, tramos y referencias; solo la primera vez (`_pintado`) y solo si recibe un array no vacío. Después, `marcarNumeros(numerosCompletados, numerosActuales)` | Nada: le llega sin acuse | — | Pintar la aventura con lo que el padre entrega, con los números completados en rojo y los actuales en verde |
+| `MAPA_COMPLETO.VISIBLE` | Padre (una vez, al hacerse visible el overlay; `{ numerosCompletados, numerosActuales }`) | `marcarNumeros(numerosCompletados, numerosActuales)`, y `_reajustarVista()` al momento y a los 300 ms | Nada: le llega sin acuse | — | Repintar los números completados y los actuales con las listas al día y recalcular la vista cuando el contenedor ya tiene tamaño |
 | `UI.CERRAR_CAPA` | Padre (botón atrás, con la ficha de un monumento abierta y encima de todo) | Lo registra `js/capa-con-atras.js`, solo con frame contenedor: cierra la ficha con `cerrarOverlay()` y devuelve `true` | `UI.CAPA_ABIERTA { abierta: false }` (lo manda el propio cierre) | Padre | Que «atrás» cierre la ficha antes que el mapa (§34.3) |
 
 **Mensajes salientes de los tres nietos:**
@@ -12680,7 +12683,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-ccb6624529ce';
+const CACHE_VERSION = 'v-e1a1f1f41b43';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -13210,7 +13213,7 @@ Al llegar `MAPA_COMPLETO.DATOS`, `pintarRuta(coordenadas)` —solo la primera ve
 2. Marcadores de referencia (`tipo === 'referencia'`), cada uno guardado con su número en `_marcadores`.
 3. `_reajustarVista()` — `map.invalidateSize()` + `map.fitBounds(_bounds, {padding:[24,24]})` —: la vista pasa a la de la ruta, y Leaflet pide las teselas que le falten para ella.
 
-Y el mismo controlador llama después a `marcarCompletados(numerosCompletados)`, que pone en verde los números completados («El mapa completo», §11).
+Y el mismo controlador llama después a `marcarNumeros(numerosCompletados, numerosActuales)`, que pone en rojo los números completados y en verde los de la parada actual («El mapa completo», §11).
 
 La variable `_bounds` tiene scope de módulo para que el handler de `MAPA_COMPLETO.VISIBLE` pueda llamar `fitBounds` sin necesidad de parámetros.
 
@@ -13239,7 +13242,7 @@ _reajustarVista();
 
 // El handler de MAPA_COMPLETO.VISIBLE, registrado en el bus:
 bus.registrarControlador(TIPOS_MENSAJE.MAPA_COMPLETO.VISIBLE, (mensaje) => {
-    marcarCompletados(mensaje?.datos?.numerosCompletados);
+    marcarNumeros(mensaje?.datos?.numerosCompletados, mensaje?.datos?.numerosActuales);
     _reajustarVista();
     setTimeout(_reajustarVista, 300);
     return true;
@@ -14546,10 +14549,10 @@ Los 6 hijos y `En-busca-del-tesoro.html` nunca comparten `globalThis` con el pad
 
 ### 37.2 `globalThis` compartido entre bloques `<script>` inline (todos los archivos)
 
-Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **124 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
+Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **125 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
 
 <details>
-<summary><code>codigo-padre.html</code> — 103 identificadores cruzados, de 146 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
+<summary><code>codigo-padre.html</code> — 104 identificadores cruzados, de 147 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
@@ -14558,7 +14561,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `mostrarImagenOverlay` | clásico 10 (L1730) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2119) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1766) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L7909) | clásico 10, módulo 1 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L7919) | clásico 10, módulo 1 | función/objeto |
 | `avisoConImagen` | clásico 4 (L75) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L220) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L294) | módulo 1 | función/objeto |
@@ -14569,93 +14572,94 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `actualizarVisibilidadSelectorMapa` | clásico 9 (L1514) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
 | `cerrarChatSoporte` | clásico 9 (L1629) | módulo 1, módulo 2 | función/objeto |
 | `construirEstadoChat` | clásico 9 (L1632) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3872) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5066) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L3980) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5513) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3807) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3806) | módulo 2 | función/objeto |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3790) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3808) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3689) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4884) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4870) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4841) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6472) | módulo 2 | función/objeto |
-| `_coordenadasDelInicio` | módulo 1 (L3920) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L7615) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L7789) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7715) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L4078) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3907) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L7684) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L7847) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7765) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7690) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7855) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7585) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7234) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5883) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5903) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6147) | clásico 4 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L3966) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L5002) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7052) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7051) | módulo 2 | función/objeto |
-| `claveDe` | módulo 1 (L2936) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L3996) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L3960) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L3961) | módulo 2 | función/objeto |
-| `escaparHTML` | módulo 1 (L2961) | clásico 10, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L4083) | clásico 9, módulo 2 | función/objeto |
-| `filaPorPunto` | módulo 1 (L2937) | módulo 2 | función/objeto |
-| `hideParentLoadingOverlay` | módulo 1 (L2882) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L5003) | clásico 7, clásico 9, módulo 2 | estado |
-| `idPuntoDe` | módulo 1 (L2935) | módulo 2 | función/objeto |
-| `limpiarDatosAventura` | módulo 1 (L2966) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L3959) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4707) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7423) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L7465) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7377) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7206) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7217) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4264) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5094) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5121) | módulo 2 | función/objeto |
-| `registrarIframeHijo` | módulo 1 (L3726) | clásico 10 | función/objeto |
-| `reproducirVideoConBuffer` | módulo 1 (L2979) | clásico 10 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L5975) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L5965) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L5956) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L5991) | módulo 2 | función/objeto |
-| `showParentLoadingOverlay` | módulo 1 (L2870) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L3958) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L4057) | clásico 10, módulo 2 | función/objeto |
-| `updateLoadingStatus` | módulo 1 (L2898) | módulo 2 | función/objeto |
-| `volverAPedir` | módulo 1 (L2962) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12231) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8752) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11281) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L9890) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12213) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11357) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L10397) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11022) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L9941) | módulo 1 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L11449) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L8691) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L9951) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L9763) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L9940) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L9909) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L9834) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L9796) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L7991) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8134) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11233) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L8557) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12247) | módulo 2 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3882) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5076) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L3990) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5523) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3817) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3816) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3800) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3818) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3699) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4894) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4880) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4851) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6482) | módulo 2 | función/objeto |
+| `_coordenadasDelInicio` | módulo 1 (L3930) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L7625) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L7799) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7725) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L4088) | módulo 2, módulo 5 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3917) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L7694) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L7857) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7775) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7700) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7865) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7595) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7244) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5893) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5913) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6157) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L3976) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L5012) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L7062) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L7061) | módulo 2 | función/objeto |
+| `claveDe` | módulo 1 (L2946) | módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L4006) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L3970) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L3971) | módulo 2 | función/objeto |
+| `escaparHTML` | módulo 1 (L2971) | clásico 10, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L4093) | clásico 9, módulo 2 | función/objeto |
+| `filaPorPunto` | módulo 1 (L2947) | módulo 2 | función/objeto |
+| `hideParentLoadingOverlay` | módulo 1 (L2892) | módulo 2 | función/objeto |
+| `idiomaSeleccionado` | módulo 1 (L5013) | clásico 7, clásico 9, módulo 2 | estado |
+| `idPuntoDe` | módulo 1 (L2945) | módulo 2 | función/objeto |
+| `limpiarDatosAventura` | módulo 1 (L2976) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L3969) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4717) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7433) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L7475) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7387) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7216) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7227) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4274) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L5104) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L5131) | módulo 2 | función/objeto |
+| `registrarIframeHijo` | módulo 1 (L3736) | clásico 10 | función/objeto |
+| `reproducirVideoConBuffer` | módulo 1 (L2989) | clásico 10 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L5985) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L5975) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L5966) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L6001) | módulo 2 | función/objeto |
+| `showParentLoadingOverlay` | módulo 1 (L2880) | módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L3968) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L4067) | clásico 10, módulo 2 | función/objeto |
+| `updateLoadingStatus` | módulo 1 (L2908) | módulo 2 | función/objeto |
+| `volverAPedir` | módulo 1 (L2972) | clásico 10 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12266) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8762) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11291) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L9900) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12248) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11367) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10407) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L11032) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L9951) | módulo 1 | función/objeto |
+| `_numerosDeMapaActuales` | módulo 2 (L11484) | clásico 10 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L11466) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L8701) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L9961) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L9773) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L9950) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L9919) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L9844) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L9806) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L8001) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8144) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11243) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L8567) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12282) | módulo 2 | función/objeto |
 
 </details>
 

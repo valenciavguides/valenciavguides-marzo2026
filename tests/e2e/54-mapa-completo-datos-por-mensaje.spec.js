@@ -20,14 +20,15 @@
  *   MC-5  La aventura del mapa la decide el padre, la elegida: aunque el mensaje de hijo2 traiga otra aventura y
  *         otra URL, se abre `mapa-completo.html` con la elegida (docs/estudio-caminos.md, K-107). Rojo antes que
  *         verde: el padre anterior abría la URL del mensaje.
- *   MC-6  Los números que el padre da por completados salen en verde, con el verde del listado de paradas; los demás no.
- *   MC-7  Cada MAPA_COMPLETO.VISIBLE repinta los números con la lista al día: los que entran salen verdes, y los que
+ *   MC-6  Los números que el padre da por completados salen en rojo, con el rojo del listado de paradas; los demás no.
+ *   MC-7  Cada MAPA_COMPLETO.VISIBLE repinta los números con la lista al día: los que entran salen rojos, y los que
  *         dejan de estar, no.
- *   MC-8  Con el padre de verdad, el mapa y el listado de paradas dicen lo mismo: un número sale verde en el mapa cuando
- *         todas sus filas del listado están completadas, también las de un puente; la numeración interior de los
- *         Jardines del Real (v…) no se pinta (docs/estudio-caminos.md, K-190).
+ *   MC-8  Con el padre de verdad, el mapa y el listado de paradas dicen lo mismo: un número sale pintado en el mapa
+ *         cuando todas sus filas del listado están completadas, también las de un puente, y en verde los de la parada
+ *         actual del listado. Y la numeración interior de los Jardines del Real (v…) no sale entre los completados
+ *         (docs/estudio-caminos.md, K-190).
  *   MC-9  Si el padre no puede calcular los números completados, MAPA_COMPLETO.VISIBLE sale sin lista —una vacía diría
- *         «ninguno completado» y el mapa quitaría los verdes— y el error queda en el log.
+ *         «ninguno completado» y el mapa quitaría los colores— y el error queda en el log.
  *   MC-10 El mapa completo dibuja el camino de cada tramo con puntosDelCamino (js/utils.js), la misma definición del camino
  *         que el mapa principal: el inicio, sus waypoints y el fin.
  *   MC-11 Con el padre de verdad, al mapa completo le llega solo lo que pinta (lo que nadie lee no viaja): de cada punto de
@@ -35,6 +36,8 @@
  *         sitio, su número, su nombre y su foto; todos los puntos de la ruta y todas las referencias. Control: el mapa pinta
  *         la línea de la ruta y un marcador por referencia. Rojo antes que verde: el padre anterior mandaba cada entrada
  *         entera (su id, los nombres de las paradas, sus fotos, los nombres de sus imágenes por idioma…).
+ *   MC-12 Los números de la parada actual salen en verde, con el verde del listado de paradas, aunque estén también
+ *         completados; los demás completados, en rojo. Rojo antes que verde: el mapa anterior no conocía los actuales.
  */
 
 const { test, expect } = require('@playwright/test');
@@ -191,7 +194,8 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
 
   /**
    * Un contenedor que contesta como el padre: a MAPA_COMPLETO.SOLICITAR_DATOS, las coordenadas de la Aventura1 con su
-   * primer número de monumento como completado; y deja `globalThis.__visible(numeros)` para mandar MAPA_COMPLETO.VISIBLE.
+   * primer número de monumento como completado; y deja `globalThis.__visible(completados, actuales)` para mandar
+   * MAPA_COMPLETO.VISIBLE.
    */
   const contenedorConCompletados = (page) => page.route('**/__contenedor-verde.html', (route) => route.fulfill({
     contentType: 'text/html',
@@ -203,7 +207,7 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
         const numeros = [...new Set(c.filter((e) => e.tipo === 'referencia').map((e) => String(e.mapa_numero)))];
         globalThis.__caso = { a: numeros[0], b: numeros[1] };
         const mandar = (tipo, datos) => document.getElementById('f').contentWindow.postMessage({ tipo, origen: 'padre', destino: 'mapa-completo', datos }, globalThis.location.origin);
-        globalThis.__visible = (numerosCompletados) => mandar(TIPOS_MENSAJE.MAPA_COMPLETO.VISIBLE, { numerosCompletados });
+        globalThis.__visible = (numerosCompletados, numerosActuales) => mandar(TIPOS_MENSAJE.MAPA_COMPLETO.VISIBLE, { numerosCompletados, numerosActuales });
         globalThis.addEventListener('message', (ev) => {
           if (ev.data?.tipo !== TIPOS_MENSAJE.MAPA_COMPLETO.SOLICITAR_DATOS) return;
           mandar(TIPOS_MENSAJE.MAPA_COMPLETO.DATOS, { coordenadas: c, numerosCompletados: [globalThis.__caso.a] });
@@ -216,32 +220,34 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
       <\/script></body></html>`,
   }));
 
-  /** Los números de los círculos en verde, en el iframe del mapa. */
-  const numerosEnVerde = (frame) => frame.evaluate(() => [...document.querySelectorAll('.monumento-marker.completado')]
-    .map((el) => el.textContent.replace('🏛️', '').trim()).sort());
+  /** Los números de los círculos con una clase (completado, en rojo; actual, en verde), en el iframe del mapa. */
+  const numerosCon = (frame, clase) => frame.evaluate((c) => [...document.querySelectorAll(`.monumento-marker.${c}`)]
+    .map((el) => el.textContent.replace('🏛️', '').trim()).sort(), clase);
+  const numerosEnRojo = (frame) => numerosCon(frame, 'completado');
+  const numerosEnVerde = (frame) => numerosCon(frame, 'actual');
 
-  test('MC-6. Los números que el padre da por completados salen en verde; los demás no', async ({ page }) => {
+  test('MC-6. Los números que el padre da por completados salen en rojo; los demás no', async ({ page }) => {
     await contenedorConCompletados(page);
     await page.goto('/__contenedor-verde.html');
     await expect.poll(() => page.evaluate(() => document.getElementById('f')?.contentDocument?.querySelectorAll('.monumento-marker').length || 0), { timeout: 15000 }).toBeGreaterThan(1);
     const caso = await page.evaluate(() => globalThis.__caso);
     const frame = page.frame({ url: /mapa-completo\.html/ });
-    await expect.poll(() => numerosEnVerde(frame)).toEqual([caso.a]);
-    const fondo = await frame.evaluate(() => getComputedStyle(document.querySelector('.monumento-marker.completado')).backgroundColor);
-    expect(fondo, 'el verde de completado, el mismo del listado de paradas').toBe('rgb(30, 126, 52)');
+    await expect.poll(() => numerosEnRojo(frame)).toEqual([caso.a]);
+    const fondo = await frame.evaluate(() => getComputedStyle(document.querySelector('.monumento-marker.completado')).backgroundImage);
+    expect(fondo, 'el rojo de completado, el mismo del listado de paradas').toContain('rgba(255, 77, 77');
   });
 
-  test('MC-7. Cada VISIBLE repinta los números con la lista al día: los que entran, en verde; los que salen, no', async ({ page }) => {
+  test('MC-7. Cada VISIBLE repinta los números con la lista al día: los que entran, en rojo; los que salen, no', async ({ page }) => {
     await contenedorConCompletados(page);
     await page.goto('/__contenedor-verde.html');
     await expect.poll(() => page.evaluate(() => document.getElementById('f')?.contentDocument?.querySelectorAll('.monumento-marker').length || 0), { timeout: 15000 }).toBeGreaterThan(1);
     const frame = page.frame({ url: /mapa-completo\.html/ });
     const caso = await page.evaluate(() => globalThis.__caso);
-    await expect.poll(() => numerosEnVerde(frame)).toEqual([caso.a]);
+    await expect.poll(() => numerosEnRojo(frame)).toEqual([caso.a]);
     await page.evaluate(() => globalThis.__visible([globalThis.__caso.a, globalThis.__caso.b]));
-    await expect.poll(() => numerosEnVerde(frame)).toEqual([caso.a, caso.b].sort());
+    await expect.poll(() => numerosEnRojo(frame)).toEqual([caso.a, caso.b].sort());
     await page.evaluate(() => globalThis.__visible([globalThis.__caso.b]));
-    await expect.poll(() => numerosEnVerde(frame)).toEqual([caso.b]);
+    await expect.poll(() => numerosEnRojo(frame)).toEqual([caso.b]);
   });
 
   test('MC-8. Con el padre de verdad, el mapa y el listado de paradas dicen lo mismo', async ({ page }) => {
@@ -252,8 +258,7 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
     await gotoAndWaitForFase1(page);
     await expect.poll(() => page.evaluate(() => globalThis.mensajeria.tieneControlador('NAVEGACION.MOSTRAR_MAPA_COMPLETO')), { timeout: 20_000 }).toBe(true);
     // La Aventura34km a algo más de media ruta: hechos el punto de salida y el 60 % de las paradas, que pasan por sus
-    // puentes (números sin parada propia), y además todas las de la numeración interior de los Jardines del Real (v…),
-    // que no se pinta. Primero el listado.
+    // puentes (números sin parada propia); la última, la actual. Primero el listado.
     const conParada = await page.evaluate(async () => {
       globalThis.aventuraSeleccionada = 'Aventura34km';
       globalThis.idiomaSeleccionado = 'es';
@@ -261,8 +266,7 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
       const c = globalThis.__vv_DATOS_AVENTURAS.Aventura34km.coordenadas;
       const puntos = c.filter((e) => e.tipo === 'inicio' || e.tipo === 'parada');
       const hechos = puntos.slice(0, Math.ceil(puntos.length * 0.6)).map((e) => e.id);
-      const delJardin = puntos.filter((e) => String(e.mapa_numero).startsWith('v')).map((e) => e.id);
-      globalThis.estadoPadre.paradasCompletadas = new Map([...hechos, ...delJardin].map((id) => [id, { completada: true }]));
+      globalThis.estadoPadre.paradasCompletadas = new Map(hechos.map((id) => [id, { completada: true }]));
       await globalThis.mensajeria.despacharLocal({ tipo: globalThis.TIPOS_MENSAJE.PARADAS.LISTADO_TOGGLE, datos: { timestamp: Date.now() } });
       // Los números que lleva alguna parada (o el punto de salida): un verde que no esté aquí es un puente.
       return [...new Set(puntos.flatMap((e) => String(e.mapa_numero ?? '').split(/[,/]|-(?=v)/)))];
@@ -273,12 +277,18 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
       const completado = new Map();
       for (const fila of document.querySelectorAll('#ventana-listado-paradas-padre .listado-parada-fila')) {
         const numeros = (fila.querySelector('.listado-parada-pin')?.textContent || '').replace('📍', '').split('/').filter(Boolean);
-        const hecha = fila.querySelector('.listado-parada-circulo')?.classList.contains('completada') === true;
+        const circulo = fila.querySelector('.listado-parada-circulo');
+        const hecha = circulo?.classList.contains('completada') === true || circulo?.classList.contains('actual') === true;
         for (const n of numeros) if (!n.startsWith('v')) completado.set(n, (completado.get(n) ?? true) && hecha);
       }
-      return [...completado].filter(([, hecho]) => hecho).map(([n]) => n);
+      // Y los números de la fila actual (la última parada completada), los que van en verde.
+      const actual = document.querySelector('#ventana-listado-paradas-padre .listado-parada-circulo.actual')?.closest('.listado-parada-fila');
+      const actuales = (actual?.querySelector('.listado-parada-pin')?.textContent || '').replace('📍', '').split('/').filter((n) => n && !n.startsWith('v'));
+      return { hechos: [...completado].filter(([, hecho]) => hecho).map(([n]) => n), actuales };
     });
-    // Se cierra el listado y se abre el mapa: sus verdes son esos mismos números, entre los que tienen monumento.
+    expect(delListado.actuales.length, 'control: el listado tiene una parada actual con número').toBe(1);
+    // Se cierra el listado y se abre el mapa: sus pintados (rojos y verdes) son esos mismos números, entre los que tienen
+    // monumento, y sus verdes, los de la parada actual.
     await page.evaluate(async () => {
       await globalThis.mensajeria.despacharLocal({ tipo: globalThis.TIPOS_MENSAJE.PARADAS.LISTADO_TOGGLE, datos: { timestamp: Date.now() } });
       await globalThis.mensajeria.despacharLocal({ tipo: globalThis.TIPOS_MENSAJE.NAVEGACION.MOSTRAR_MAPA_COMPLETO, datos: {} });
@@ -287,12 +297,22 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
     const frame = page.frames().find((f) => f.url().includes('mapa-completo.html'));
     await frame.waitForFunction(() => document.querySelectorAll('.monumento-marker').length > 0, null, { timeout: 30_000 });
     const conMonumento = await frame.evaluate(() => [...document.querySelectorAll('.monumento-marker')].map((el) => el.textContent.replace('🏛️', '').trim()));
-    const esperado = delListado.filter((n) => conMonumento.includes(n)).sort();
+    const esperado = delListado.hechos.filter((n) => conMonumento.includes(n)).sort();
     expect(esperado.length, 'hay números completados que comparar').toBeGreaterThan(5);
-    await expect.poll(() => numerosEnVerde(frame), { timeout: 20_000 }).toEqual(esperado);
-    const verdes = await numerosEnVerde(frame);
-    expect(verdes.some((n) => !conParada.includes(n)), 'entre los verdes, un puente: un número sin parada propia').toBe(true);
-    expect(verdes.some((n) => n.startsWith('v')), 'la numeración interior de los Jardines del Real no se pinta').toBe(false);
+    const pintados = async () => [...await numerosEnRojo(frame), ...await numerosEnVerde(frame)].sort();
+    await expect.poll(pintados, { timeout: 20_000 }).toEqual(esperado);
+    expect(await numerosEnVerde(frame), 'en verde, los de la parada actual, que tiene monumento').toEqual(delListado.actuales);
+    const todos = await pintados();
+    expect(todos.some((n) => !conParada.includes(n)), 'entre los pintados, un puente: un número sin parada propia').toBe(true);
+    // La numeración interior de los Jardines del Real, con todas sus paradas hechas: ni un v entre los completados.
+    const delJardin = await page.evaluate(() => {
+      const puntos = globalThis.__vv_DATOS_AVENTURAS.Aventura34km.coordenadas.filter((e) => e.tipo === 'inicio' || e.tipo === 'parada');
+      const ultima = puntos.findLastIndex((e) => String(e.mapa_numero).startsWith('v'));
+      globalThis.estadoPadre.paradasCompletadas = new Map(puntos.slice(0, ultima + 1).map((e) => [e.id, { completada: true }]));
+      return { completados: globalThis._numerosDeMapaCompletados() };
+    });
+    expect(delJardin.completados.length, 'control: hay completados').toBeGreaterThan(5);
+    expect(delJardin.completados.filter((n) => n.startsWith('v')), 'ni un v entre los completados').toEqual([]);
   });
 
   test('MC-9. Si el padre no puede calcular los números completados, VISIBLE sale sin lista y el error queda en el log', async ({ page }) => {
@@ -364,5 +384,19 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
     const frame = page.frames().find((f) => f.url().includes('mapa-completo.html'));
     await frame.waitForFunction((n) => document.querySelectorAll('.monumento-marker').length === n, enLaTabla.referencias, { timeout: 30_000 });
     expect(await frame.evaluate(() => document.querySelectorAll('.leaflet-overlay-pane path').length), 'control: y la línea de la ruta').toBeGreaterThan(0);
+  });
+
+  test('MC-12. Los números de la parada actual, en verde aunque estén completados; los demás completados, en rojo', async ({ page }) => {
+    await contenedorConCompletados(page);
+    await page.goto('/__contenedor-verde.html');
+    await expect.poll(() => page.evaluate(() => document.getElementById('f')?.contentDocument?.querySelectorAll('.monumento-marker').length || 0), { timeout: 15000 }).toBeGreaterThan(1);
+    const frame = page.frame({ url: /mapa-completo\.html/ });
+    const caso = await page.evaluate(() => globalThis.__caso);
+    await expect.poll(() => numerosEnRojo(frame)).toEqual([caso.a]);
+    await page.evaluate(() => globalThis.__visible([globalThis.__caso.a, globalThis.__caso.b], [globalThis.__caso.b]));
+    await expect.poll(() => numerosEnVerde(frame), 'el actual, en verde').toEqual([caso.b]);
+    expect(await numerosEnRojo(frame), 'el otro completado, en rojo; el actual, no').toEqual([caso.a]);
+    const fondo = await frame.evaluate(() => getComputedStyle(document.querySelector('.monumento-marker.actual')).backgroundImage);
+    expect(fondo, 'el verde de la actual, el mismo del listado de paradas').toContain('rgba(76, 175, 80');
   });
 });

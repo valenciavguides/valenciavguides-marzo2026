@@ -2270,16 +2270,19 @@
                 let _mapaVisibleFallback;
                 const _sendMapaVisible = () => {
                     clearTimeout(_mapaVisibleFallback);
-                    // Con los números de mapa completados al día, para que el mapa los pinte en verde (la función la
-                    // publica Script 2; el mapa solo se abre con la aventura en marcha). Si no se pueden saber, no va
-                    // lista: el mapa deja los números como estén. Una vacía diría «ninguno completado».
+                    // Con los números de mapa completados y los de la parada actual al día, para que el mapa los pinte en
+                    // rojo y en verde (las funciones las publica Script 2; el mapa solo se abre con la aventura en marcha).
+                    // Si no se pueden saber, no va lista: el mapa deja los números como estén. Una vacía diría «ninguno».
                     let numerosCompletados;
-                    try { numerosCompletados = globalThis._numerosDeMapaCompletados(); }
-                    catch (e) { (globalThis.logger || console).error('[PADRE][MAPA_COMPLETO] Sin los números completados:', e?.message || e); }
+                    let numerosActuales;
+                    try {
+                        numerosCompletados = globalThis._numerosDeMapaCompletados();
+                        numerosActuales = globalThis._numerosDeMapaActuales();
+                    } catch (e) { (globalThis.logger || console).error('[PADRE][MAPA_COMPLETO] Sin los números completados:', e?.message || e); }
                     void globalThis.mensajeria?.enviarMensaje?.({
                         tipo: globalThis.TIPOS_MENSAJE.MAPA_COMPLETO.VISIBLE,
                         destino: 'mapa-completo',
-                        datos: { numerosCompletados },
+                        datos: { numerosCompletados, numerosActuales },
                     });
                 };
                 _iframeEl.addEventListener('load', () => requestAnimationFrame(_sendMapaVisible), { once: true });
@@ -2620,8 +2623,15 @@
         box-sizing: border-box;
         transition: background-color 0.3s ease;
     }
+    /* Las paradas completadas, en rojo translúcido, y la actual (la última completada; en CASA, la elegida), en verde
+       translúcido: los colores de los botones del mundo (decisión del usuario). Los mismos que el mapa completo. */
     .listado-parada-circulo.completada {
-        background: #1e7e34;
+        background: radial-gradient(circle at 35% 35%, rgba(255, 77, 77, 0.85), rgba(48, 16, 16, 0.85));
+        border-color: #4d1b1b;
+    }
+    .listado-parada-circulo.actual {
+        background: radial-gradient(circle at 35% 35%, rgba(76, 175, 80, 0.85), rgba(13, 43, 13, 0.85));
+        border-color: #1b4d1b;
     }
     .listado-parada-texto {
         flex: 1 1 auto;
@@ -11406,7 +11416,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             }
             flushPuentes();
 
-            // Cada puente se rellena de verde cuando se completa la siguiente parada real
+            // Cada puente se da por completado cuando se completa la siguiente parada real
             // de la ruta (el usuario necesariamente ya pasó por ahí para llegar a esa parada).
             let siguienteParadaId = null;
             for (let i = filas.length - 1; i >= 0; i--) {
@@ -11414,6 +11424,13 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
                 filas[i].completaConId = siguienteParadaId;
                 filas[i].completada = siguienteParadaId ? (estado.paradasCompletadas?.has(siguienteParadaId) || false) : false;
             }
+
+            // La fila actual, en verde (decisión del usuario): en CASA, la parada elegida en hijo5 (el elemento actual); en
+            // AVENTURA, la última parada completada del recorrido, donde va el usuario. Las demás completadas, en rojo.
+            const enCasa = estado.modo?.actual === MODOS.CASA;
+            const idElegido = enCasa && estado.elementoActual ? globalThis.idPuntoDe(estado.elementoActual) : null;
+            const ultimaCompletada = enCasa ? null : [...filas].reverse().find((f) => f.tipo === 'parada' && f.completada);
+            for (const f of filas) f.actual = f.tipo === 'parada' && (enCasa ? f.id === idElegido : f === ultimaCompletada);
 
             filas.forEach((f, i) => { f.fila = i + 1; });
             return filas;
@@ -11431,7 +11448,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             return filas;
         }
 
-        // Los números de mapa completados de la aventura elegida, para pintarlos en verde en el mapa moderno: un número
+        // Los números de mapa completados de la aventura elegida, para pintarlos en rojo en el mapa completo: un número
         // está completado cuando lo están todas sus filas del recorrido (_filasDelRecorrido, la regla del listado de
         // paradas). Solo los de la ruta principal: la numeración interior de los Jardines del Real (v1…v13) no se pinta
         // (decisión del usuario: «el único número importante es el 25»). La mandan MAPA_COMPLETO.DATOS y
@@ -11448,6 +11465,24 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
         }
         globalThis._numerosDeMapaCompletados = _numerosDeMapaCompletados;
 
+        // Los números de mapa de la parada actual, para pintarlos en verde en el mapa completo; los completados que no lo
+        // son, en rojo. El mapa completo solo pinta las referencias de la aventura (decisión del usuario: el verde, en una
+        // referencia): las de la fila actual de _filasDelRecorrido y, si no lleva ninguna —una parada sin número, o una del
+        // interior de los Jardines del Real, cuya numeración (v…) no se pinta—, las de la última fila de antes que la lleve,
+        // la última referencia por la que ha pasado el usuario (dentro de los Jardines, la de los Jardines).
+        function _numerosDeMapaActuales() {
+            const aventura = globalThis.aventuraSeleccionada;
+            const enElMapa = new Set((globalThis.__vv_DATOS_AVENTURAS?.[aventura]?.coordenadas || [])
+                .filter((c) => c.tipo === 'referencia').map((c) => String(c.mapa_numero)).filter((n) => !n.startsWith('v')));
+            const filas = _filasDelRecorrido(aventura);
+            for (let i = filas.findIndex((f) => f.actual); i >= 0; i--) {
+                const numeros = (filas[i].tipo === 'parada' ? filas[i].numeros : [filas[i].numero]).filter((n) => enElMapa.has(n));
+                if (numeros.length) return numeros;
+            }
+            return [];
+        }
+        globalThis._numerosDeMapaActuales = _numerosDeMapaActuales;
+
         function _renderizarFilaListadoParadas(f) {
             const numeros = f.tipo === 'parada' ? (f.numeros || []) : [f.numero];
             const texto = _textoNumerosDeMapa(numeros);
@@ -11455,7 +11490,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             const nombre = f.nombre || (f.tipo === 'puente' ? `(sin nombre) ${pin}` : '');
             return `
                 <div class="listado-parada-fila">
-                    <div class="listado-parada-circulo${f.completada ? ' completada' : ''}"></div>
+                    <div class="listado-parada-circulo${f.actual ? ' actual' : f.completada ? ' completada' : ''}"></div>
                     <div class="listado-parada-texto"><span class="marquesina-texto">${f.fila}. ${escaparHTML(nombre)}</span></div>
                     <div class="listado-parada-pin">${escaparHTML(pin)}</div>
                 </div>
@@ -11566,7 +11601,7 @@ async function _hdl_SELECCION_TERMINOS_ACEPTADOS(mensaje) {
             const salio = await globalThis.mensajeria.enviarMensaje({
                 tipo: TIPOS_MENSAJE_S2.MAPA_COMPLETO.DATOS,
                 destino: 'mapa-completo',
-                datos: { coordenadas: paraElMapa, numerosCompletados: _numerosDeMapaCompletados() },
+                datos: { coordenadas: paraElMapa, numerosCompletados: _numerosDeMapaCompletados(), numerosActuales: _numerosDeMapaActuales() },
             });
             const prefijo = `${CONFIG_PADRE.LOG_PREFIX}[MAPA_COMPLETO]`;
             if (!salio) {
