@@ -35,14 +35,15 @@ const LEAFLET_STUB = path.join(__dirname, 'helpers/leaflet-stub.js');
 const PAGINAS = ['En-busca-del-tesoro.html', 'codigo-padre.html', 'video-intro.html', 'retos-hijo4.html'];
 const leer = (rel) => fs.readFileSync(path.join(RAIZ, rel), 'utf8');
 
-/** La primera flecha del botón: su distancia a lo alto del botón y su alto, frente al del botón. */
+/**
+ * La primera flecha del botón: su distancia a lo alto del botón y su alto, frente al del botón. Por su sitio
+ * (offsetTop, offsetHeight), no por su caja en pantalla: la órbita la escala entre 0,65 y 1,1.
+ */
 const flechaDe = (frameOPagina, selectorBoton) => frameOPagina.evaluate((sel) => {
   const boton = document.querySelector(sel);
   const flecha = boton?.querySelector('.contenedor-flecha');
   if (!flecha) return null;
-  const b = boton.getBoundingClientRect();
-  const f = flecha.getBoundingClientRect();
-  return { arriba: Math.round(f.top - b.top), alto: Math.round(f.height), altoBoton: Math.round(b.height) };
+  return { arriba: flecha.offsetTop, alto: flecha.offsetHeight, altoBoton: boton.clientHeight };
 }, selectorBoton);
 
 test.describe('BM — Los botones del mundo, un solo estilo', () => {
@@ -97,9 +98,14 @@ test.describe('BM — Los botones del mundo, un solo estilo', () => {
   });
 
   test('BM-3. La selección (P1) y el vídeo de introducción: la flecha ocupa el botón desde arriba', async ({ page }) => {
-    await page.goto('/En-busca-del-tesoro.html');
-    await expect(page.locator('#pantalla1 .btn-mundo-verde')).toBeVisible({ timeout: 15_000 });
-    const sel = await flechaDe(page, '#pantalla1 .btn-mundo-verde');
+    // La selección, dentro del padre: abierta sola se va a codigo-padre.html.
+    await page.addInitScript({ path: MAPLIBRE_STUB });
+    await injectInitSpy(page);
+    await stubCDNResources(page);
+    await gotoAndWaitForFase1(page);
+    const seleccion = page.frameLocator('#seleccion');
+    await expect(seleccion.locator('#pantalla1 .btn-mundo-verde')).toBeVisible({ timeout: 15_000 });
+    const sel = await flechaDe(page.frames().find((f) => f.name() === 'seleccion'), '#pantalla1 .btn-mundo-verde');
     expect(sel, 'la selección').toEqual({ arriba: 0, alto: sel.altoBoton, altoBoton: sel.altoBoton });
 
     await page.addInitScript({ path: LEAFLET_STUB });

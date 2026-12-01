@@ -75,7 +75,9 @@ test.describe('VI — La ventana de la imagen, con su fila de controles', () => 
     await expect.poll(() => page.evaluate(() => document.querySelectorAll('#galeria-controles > *').length), { timeout: 10_000 }).toBe(5);
     const m = await page.evaluate(() => {
       const r = (el) => el.getBoundingClientRect();
-      const contenedor = r(document.querySelector('#imagen-overlay .imagen-contenedor'));
+      const caja = document.querySelector('#imagen-overlay .imagen-contenedor');
+      // Contra el borde de dentro de la ventana (su marco verde es un borde).
+      const contenedor = { top: r(caja).top + caja.clientTop };
       const imagen = r(document.getElementById('galeria-wrapper'));
       const f = r(document.getElementById('galeria-controles'));
       const texto = r(document.getElementById('texto-parada-overlay'));
