@@ -746,6 +746,8 @@ const ESCALA_BASE = {
 
     // Marcadores (familia PANTALLA). 📌 y 🎯 miden lo mismo: son dos señales del mismo
     // rango, y su símbolo ya dice cuál es cuál sin necesidad de una diferencia de tamaño.
+    // Los de la ruta (📌, 🎯 y el 🎯 de destino) miden además, como mínimo, el doble que la
+    // línea sobre la que van (getIconoEscalado).
     ICONO_PARADA: 20,           // Tamaño emoji parada 🎯
     ICONO_INICIO: 20,           // Tamaño emoji inicio de tramo 📌
     ICONO_DESTINO: 26,          // Tamaño emoji destino 🎯 (el del botón de ubicación)
@@ -891,10 +893,16 @@ function getPolylineEscalado() {
  */
 function getIconoEscalado() {
     const escala = getEscalaIcono();
+    // Un emoji de la ruta mide al menos el doble que la línea sobre la que va (decisión del usuario: «sería lo justo»).
+    // Las dos curvas van en sentidos opuestos (ver ESCALA_BASE), y sin este suelo, al acercar, la línea acababa más
+    // gruesa que el 📌 y el 🎯: en el zoom 19 de un móvil, 17 px de línea y 13 de emoji. Donde la curva ya da más, manda
+    // la curva.
+    const linea = getPolylineEscalado();
+    const deRuta = (base, grosor) => Math.max(Math.round(base * escala), 2 * grosor);
     return {
-        parada: Math.round(ESCALA_BASE.ICONO_PARADA * escala),
-        inicio: Math.round(ESCALA_BASE.ICONO_INICIO * escala),
-        destino: Math.round(ESCALA_BASE.ICONO_DESTINO * escala),
+        parada: deRuta(ESCALA_BASE.ICONO_PARADA, linea.tramo),
+        inicio: deRuta(ESCALA_BASE.ICONO_INICIO, linea.tramo),
+        destino: deRuta(ESCALA_BASE.ICONO_DESTINO, linea.navegacion),
         usuarioCasa: Math.round(ESCALA_BASE.ICONO_USUARIO_CASA * escala),
         usuarioAventura: Math.round(ESCALA_BASE.ICONO_USUARIO_AVENTURA * escala)
     };

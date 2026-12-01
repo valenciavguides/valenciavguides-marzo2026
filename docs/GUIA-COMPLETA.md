@@ -1073,7 +1073,7 @@ La app dibuja exactamente **dos** polylines, y comparten grosor a propósito: lo
 | Red de seguridad | El **techo** (`ZOOM_TOPE_TERRENO = 3.5`): limita cuánto engorda al acercar | El **techo** (`ZOOM_TOPE_ICONO = 2.2`): limita cuánto crece al ALEJAR, que es donde dos iconos del mismo elemento pueden taparse entre sí — a zoom 14, 50 m reales son unos 7 px en pantalla, así que la 📌 y la 🎯 de un tramo corto se solaparían sin este límite |
 | Suelo | `ZOOM_SUELO_TERRENO = 0.5` | `ZOOM_SUELO_ICONO = 0.45` |
 
-**Los cinco iconos comparten una única curva**, de modo que la proporción entre ellos es la misma a cualquier zoom (la flecha mide siempre ~2,2× la diana) en vez de deslizarse según cuánto zoom tenga puesto el usuario.
+**Los cinco iconos comparten una única curva**, de modo que la proporción entre ellos es la misma a cualquier zoom (la flecha mide siempre ~2,2× la diana) en vez de deslizarse según cuánto zoom tenga puesto el usuario. **Con un suelo para los de la ruta:** el 📌, el 🎯 de parada y el 🎯 de destino miden, como mínimo, el doble que la línea sobre la que van (`getIconoEscalado()`: el mayor entre su curva y `2 ×` el grosor de `getPolylineEscalado()`, la del tramo o la de navegación; decisión del usuario). Las curvas van en sentidos opuestos, y sin el suelo, al acercar, la línea acabaría más gruesa que el emoji (en el zoom 19 de un móvil, 17 px de línea y 13 de emoji); donde la curva ya da más que el doble (el zoom 15, 20 px frente a 5), manda la curva. Spec 262.
 
 **El círculo naranja de 15 m no pertenece a ninguna de las dos familias** y no pasa por ninguna de estas escalas: es geografía pura, un polígono de radio constante en **metros** (`_crearCirculoGeografico()`, §4.5) que crece ×2 por nivel igual que el propio mapa. Es correcto que sea así — con una curva de icono dejaría de marcar 15 metros reales y pasaría a ser un adorno. El texto del mapa —los nombres de calle y los de los monumentos— (`_tamanoDeTextoDelMapa()`, `codigo-padre.html`) sigue el criterio de TERRENO por el mismo motivo: es mobiliario del mapa, no un indicador.
 
@@ -4901,7 +4901,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-a1ed6e076027'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-ccb6624529ce'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8213,6 +8213,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `259-los-botones-del-mundo-un-solo-estilo.spec.js` | 3 | Los botones del mundo, un solo estilo (§13, «Los botones del mundo, un solo estilo»): la hoja común la enlazan las cuatro páginas, ninguna copia la caja ni la órbita y la pausa al pasar por encima va dentro de `@media (hover: hover)` (BM-1); en el padre, la flecha de las pantallas del dispositivo ocupa el botón desde arriba; con ratón, pasar por encima la pausa, y sin «hover» (los móviles), tocado el botón sigue moviéndose (BM-2); y en la selección y el vídeo de introducción, la flecha también desde arriba (BM-3). |
 | `260-la-ventana-de-la-imagen-con-su-fila-de-controles.spec.js` | 5 | La ventana de la imagen, con su fila de controles debajo de la imagen (§4.7f): una parada, ◀, el número con 📌, la ✗ y ▶ (VI-1); un tramo, ◀, la salida con 📌, la ✗, la llegada con 🎯 y ▶, en la primera imagen y en la última (VI-2); la fila, justo entre la imagen y el texto, con sus círculos del diámetro de la ✗, repartidos y sin solaparse, y la imagen arriba del todo (VI-3); con una sola imagen, las dos flechas, apagadas (VI-4); el mapa a pantalla completa, sin fila y con su ✗ (VI-5). |
 | `261-el-pellizco-agranda-solo-el-texto.spec.js` | 3 | En la ventana de la imagen, el pellizco y Ctrl+rueda agrandan solo el texto, y se queda así (§4.7f): Ctrl+rueda sobre el texto agranda su letra y la de su título, y la imagen y la ventana no cambian (ZT-1); el pellizco con dos dedos lo agranda y el contrario lo achica (ZT-2); la escala tiene sus topes, 0,8 y 3, y la ventana que se vuelve a abrir la conserva (ZT-3). |
+| `262-los-emojis-de-la-ruta-el-doble-que-su-linea.spec.js` | 1 | En el mapa, con el MapLibre de verdad y un tramo dibujado, el 📌 y el 🎯 miden en los zooms 15, 17, 18 y 19 al menos el doble del grosor de la línea del tramo (ED-1), y en el 15, donde la curva ya da más, manda la curva (ED-2) (§4.6, «Escalado dinámico»). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8758,7 +8759,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 251 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 252 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9277,7 +9278,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-a1ed6e076027';
+const CACHE_VERSION = 'v-ccb6624529ce';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12679,7 +12680,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-a1ed6e076027';
+const CACHE_VERSION = 'v-ccb6624529ce';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
