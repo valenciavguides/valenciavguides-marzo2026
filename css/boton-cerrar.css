@@ -50,9 +50,12 @@
     user-select: none;
 }
 
+/* El dibujo de la ✗, un poco más arriba y un poco más a la derecha dentro de su círculo (decisión del usuario: «el
+   equivalente a 2 o 3 px» cada uno, sin px fijos): 0,1 de su letra, que en un móvil son de 2,4 a 2,7 px y en cualquier
+   pantalla la misma fracción de la ✗. */
 .icono-x-cerrar {
     display: inline-block;
-    transform: scaleY(1.4);
+    transform: translate(0.1em, -0.1em) scaleY(1.4);
     text-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
     -webkit-text-stroke: 1px #0F0616;
 }

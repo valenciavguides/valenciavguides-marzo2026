@@ -909,7 +909,7 @@ Una vez en modo AVENTURA, estos emojis aparecen en la interfaz:
 
 | Emoji | Componente | Para qué sirve |
 |-------|------------|-----------------|
-| ✗ | Toda capa que se cierra, en todos los frames | Botón de cerrar. Siempre el mismo marcado, `<button class="btn-cerrar-overlay"><span class="icono-x-cerrar">✗</span></button>`, y el mismo aspecto, que vive en una sola hoja, `css/boton-cerrar.css`: círculo naranja `#F28500` con borde verde `#50C878` de 5 px, glifo `#0F0616` estirado en vertical (`scaleY(1.4)`), sombra, y al pasar el ratón se oscurece (`#d97400`, borde `#3ea862`) y crece un 10 %. El tamaño es `--vv-equis`, `clamp(52px, 16.25vmin, 58.5px)`, en píxeles y no en `rem`, porque cada documento tiene su propio tamaño de letra raíz: así mide lo mismo en todos. Lo enlazan el padre (26 ✗: la galería, la ventana sin imágenes, las dos del vídeo, la de error, la del mapa completo, las seis pantallas de distancia, la de señal GPS, la de sin internet, los diez carteles, el modal de tiempo agotado y el listado de paradas), la selección (el mapa vintage), hijo6 (la cabecera del asistente, con `.btn-cerrar-en-linea`, que la pone dentro de su fila y sin el `z-index` de la esquina —a un elemento flex el `z-index` le cuenta aunque sea `static`—, de modo que el modal del asistente la tapa; y la de ese modal), mapa-completo (la ficha de un monumento), video-intro (las ✗ del tutorial, cada una en su sitio de la escena) y las cuatro páginas que abre hijo1 (con `.btn-cerrar-pagina`). Ningún documento lleva una copia del estilo; solo su posición dentro de la capa |
+| ✗ | Toda capa que se cierra, en todos los frames | Botón de cerrar. Siempre el mismo marcado, `<button class="btn-cerrar-overlay"><span class="icono-x-cerrar">✗</span></button>`, y el mismo aspecto, que vive en una sola hoja, `css/boton-cerrar.css`: círculo naranja `#F28500` con borde verde `#50C878` de 5 px, glifo `#0F0616` estirado en vertical (`scaleY(1.4)`) y desplazado dentro de su círculo 0,1 de su letra hacia arriba y 0,1 hacia la derecha (`translate(0.1em, -0.1em)`: en un móvil, de 2,4 a 2,7 px, y en cualquier pantalla la misma fracción de la ✗; spec 266), sombra, y al pasar el ratón se oscurece (`#d97400`, borde `#3ea862`) y crece un 10 %. El tamaño es `--vv-equis`, `clamp(52px, 16.25vmin, 58.5px)`, en píxeles y no en `rem`, porque cada documento tiene su propio tamaño de letra raíz: así mide lo mismo en todos. Lo enlazan el padre (26 ✗: la galería, la ventana sin imágenes, las dos del vídeo, la de error, la del mapa completo, las seis pantallas de distancia, la de señal GPS, la de sin internet, los diez carteles, el modal de tiempo agotado y el listado de paradas), la selección (el mapa vintage), hijo6 (la cabecera del asistente, con `.btn-cerrar-en-linea`, que la pone dentro de su fila y sin el `z-index` de la esquina —a un elemento flex el `z-index` le cuenta aunque sea `static`—, de modo que el modal del asistente la tapa; y la de ese modal), mapa-completo (la ficha de un monumento), video-intro (las ✗ del tutorial, cada una en su sitio de la escena) y las cuatro páginas que abre hijo1 (con `.btn-cerrar-pagina`). Ningún documento lleva una copia del estilo; solo su posición dentro de la capa |
 | 🔄 | Puzzle (puzzle.html) | Reiniciar el puzzle |
 | ⏸️ / ▶️ | Puzzle (puzzle.html) | Pausar / reanudar el puzzle |
 | ⏩ | Puzzle (puzzle.html) y Retos (retos-hijo4.html) | Saltar el reto/puzzle sin resolverlo — se da por aprobado igualmente (§13, "Saltar un reto o puzzle roto") |
@@ -4905,7 +4905,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-6f2156434062'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-88e047338c1e'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8221,6 +8221,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `263-completadas-en-rojo-la-actual-en-verde.spec.js` | 4 | En el listado de paradas y en el mapa completo, las paradas completadas en rojo y la actual en verde (§7.2, §11, «El mapa completo»). En AVENTURA, con las paradas completadas hasta una con número de mapa, el listado la pone en verde y las anteriores en rojo, también las filas de puente, y los números actuales son los suyos (CO-1); en CASA, la elegida en hijo5, sola y en verde (CO-2); al completar la siguiente, el verde pasa a ella y la anterior se pone en rojo (CO-3). Con la parada actual sin referencia propia, el verde del mapa va en la última referencia por la que se ha pasado: en «Calle Muro de Santa Ana» (Aventura1, sin número), el 1; en «Iglesia de San Lorenzo», tras un tramo que pasa por el 2, el 2; y dentro de los Jardines del Real de la de 34 km, el 77, la referencia de los Jardines (CO-4). Con las completadas en verde y sin fila actual caen los cuatro; con el verde solo en los números de la parada actual, CO-4. |
 | `264-las-opciones-de-los-retos-en-columna.spec.js` | 3 | Las opciones de los retos, alineadas a la izquierda y con los círculos en columna (§7.5, «4 tipos de reto»; §14, «Texto del reto»): en hijo4, un reto de opciones con textos de largo distinto, cada fila empieza en el borde izquierdo de la caja del reto y los círculos quedan en columna (RO-1); lo mismo en los retos R-1 (RO-2) y R-2 (RO-3) de la selección. Control en los tres: alguna fila ocupa menos que su caja. Con las filas centradas caen los tres. |
 | `265-el-guante-cae-sobre-el-play.spec.js` | 3 | El guante del audio de la selección (P11) cae con la punta del dedo en el centro del botón de play, en un móvil (390×844, GU-1), una tableta (820×1180, GU-2) y un ordenador (1366×768, GU-3) (§7.1, «El guante apunta al botón real»). La punta del dedo se mide en la propia imagen del guante, la fila opaca más alta de su canal alfa en un canvas, no con la constante del código. Con el guante apoyado encima del botón caen los tres. |
+| `266-la-x-un-poco-arriba-y-a-la-derecha.spec.js` | 2 | El dibujo de la ✗ común, un poco más arriba y un poco más a la derecha dentro de su círculo, sin px fijos (§4.3, la fila de la ✗). Con la ✗ de un móvil (390×844), la tinta de la ✗ está de 2 a 3 px más arriba y de 2 a 3 px más a la derecha que en la misma ✗ sin desplazar, en un `<button>` y en un `<div>` (EQ-1); con una ✗ más pequeña (320×568), el desplazamiento es la misma fracción de su letra, 0,1 (EQ-2). La tinta se mide en una captura a 3 píxeles por px; el círculo, el mismo en las dos, de control. Con el dibujo sin desplazar caen los dos. |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8766,7 +8767,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 255 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 256 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9285,7 +9286,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-6f2156434062';
+const CACHE_VERSION = 'v-88e047338c1e';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12687,7 +12688,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-6f2156434062';
+const CACHE_VERSION = 'v-88e047338c1e';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
