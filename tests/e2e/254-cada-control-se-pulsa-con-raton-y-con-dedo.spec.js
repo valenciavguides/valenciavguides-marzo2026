@@ -24,9 +24,6 @@
  * ROJO ANTES QUE VERDE, con un control sin puntero cada vez: los botones del audio tumban CP-1 y CP-2; más opciones, CP-1;
  * el botón de retos de hijo3 encendido (hijo3 le pone su `pointerEvents` al encenderlo: la prueba va ahí, no en el HTML),
  * CP-2; aceptar los términos, CP-3; el botón de hijo5, CP-4. Cada uno cae en la acción, a los 20 s, con el motivo del motor.
- *
- * Fuera, porque nadie puede pulsarlo: el `#botonRetos` de hijo4. Medido: cuando se enseña su envoltorio (`RETO.HABILITAR`),
- * el marco de hijo4 está oculto; cuando el marco se ve (la ventana del reto abierta), el envoltorio está oculto.
  */
 'use strict';
 

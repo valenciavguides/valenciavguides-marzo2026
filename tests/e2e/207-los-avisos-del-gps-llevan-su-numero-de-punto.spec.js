@@ -1,11 +1,11 @@
 /**
- * 207 — Los avisos del GPS y el del botón de retos llevan el número de punto del elemento en `idPunto`
+ * 207 — Los avisos del GPS llevan el número de punto del elemento en `idPunto`
  *
  * POR QUE EXISTE
  *
  * El número del elemento que se mide viajaba con un nombre distinto en cada aviso: `idParada` en la lectura del mapa a
  * hijo2 y en la distancia de hijo2 al padre, `elementoMasCercano` en el fuera de rango (y no es el más cercano: es el que
- * hijo2 mide), `paradaId` y `parada_id` a la vez en la llegada, y `paradaId` en el aviso del botón de retos a hijo4. Es el
+ * hijo2 mide), `paradaId` y `parada_id` a la vez en la llegada. Es el
  * mismo número que el cambio de parada lleva en `idPunto` (spec 206), y cada aviso lo lleva igual, en una sola casilla.
  *
  *   GN-1  La lectura que el mapa le manda a hijo2 lleva `idPunto` (el elemento contra el que mide), sin `idParada`.
@@ -13,15 +13,13 @@
  *         `elementoMasCercano`; el padre apunta el fuera de rango (control de que lo lee).
  *   GN-3  La llegada, que da hijo2, lleva `idPunto`, sin `paradaId` ni `parada_id`; el padre la
  *         apunta en la ficha del elemento (control de que la lee).
- *   GN-4  Con el audio escuchado, el aviso del botón de retos a hijo4 lleva `{ idPunto, razon }`, sin `paradaId`.
- *   GN-5  Ningún envío de la aplicación (las páginas y js/) lleva el número de un elemento con otro nombre: lo lee con el
+ *   GN-4  Ningún envío de la aplicación (las páginas y js/) lleva el número de un elemento con otro nombre: lo lee con el
  *         parser (helpers/claves-de-los-envios.js), y los envíos cuyo `datos` no puede resolver tienen que ser los que
  *         ya se han mirado. No abre la aplicación.
  *
- * Por los caminos reales: el padre con sus hijos en AVENTURA, las lecturas por el mapa (como el spec 183) y el fin del
- * audio por el bus de hijo3 (como el spec 123).
+ * Por los caminos reales: el padre con sus hijos en AVENTURA y las lecturas por el mapa (como el spec 183).
  *
- * ROJO ANTES QUE VERDE: con los nombres anteriores caen los cuatro, por el nombre de la casilla. GN-5, sobre el código de antes del paso 3, encuentra 20 envíos con nombres viejos, y 8 sobre el de antes de este.
+ * ROJO ANTES QUE VERDE: con los nombres anteriores caen los tres, por el nombre de la casilla. GN-4, sobre el código de antes del paso 3, encuentra 20 envíos con nombres viejos, y 8 sobre el de antes de este.
  */
 'use strict';
 
@@ -41,7 +39,7 @@ const lectura = (page, p) => page.evaluate((x) => globalThis.funcionesMapa.proce
 const activar = (page, id) => page.evaluate((i) => globalThis.mensajeria.despacharLocal({ tipo: 'NAVEGACION.CAMBIO_PARADA', datos: { idPunto: i } }), id);
 const sinNombresViejos = (datos) => NOMBRES_VIEJOS.filter((k) => datos && k in datos);
 
-/** Lo que oye cada uno: hijo2 del padre, el padre de hijo2 e hijo4 del padre. */
+/** Lo que oye cada uno: hijo2 del padre y el padre de hijo2. */
 async function ponerOidos(page) {
   await page.evaluate(() => {
     const apuntar = (w, nombre, filtro) => {
@@ -49,20 +47,16 @@ async function ponerOidos(page) {
       w.addEventListener('message', (e) => { if (filtro(e)) w[nombre].push({ tipo: e.data.tipo, datos: e.data.datos ?? null }); });
     };
     const h2 = document.getElementById('hijo2').contentWindow;
-    const h4 = document.getElementById('hijo4').contentWindow;
     apuntar(h2, '__delPadre', (e) => e.source === h2.parent && e.data?.tipo === 'NAVEGACION.ACTUALIZAR_ESTADO');
-    apuntar(h4, '__delPadre', (e) => e.source === h4.parent && e.data?.tipo === 'RETO.HABILITAR');
     apuntar(globalThis, '__deHijo2', (e) => e.data?.origen === 'hijo2' && /^NAVEGACION\.(USUARIO_FUERA_RANGO|GPS\.RESTRINGIDO|LLEGADA_DETECTADA)$/.test(e.data?.tipo));
   });
 }
 const oido = (page, quien, tipo) => page.evaluate(({ q, t }) => {
-  const w = q === 'hijo2' ? document.getElementById('hijo2').contentWindow.__delPadre
-    : q === 'hijo4' ? document.getElementById('hijo4').contentWindow.__delPadre
-      : globalThis.__deHijo2;
+  const w = q === 'hijo2' ? document.getElementById('hijo2').contentWindow.__delPadre : globalThis.__deHijo2;
   return (w || []).filter((m) => m.tipo === t).map((m) => m.datos);
 }, { q: quien, t: tipo });
 
-test.describe('GN — Los avisos del GPS y del botón de retos llevan `idPunto`', () => {
+test.describe('GN — Los avisos del GPS llevan `idPunto`', () => {
   test.beforeEach(async ({ page, context }) => {
     await context.grantPermissions(['geolocation']);
     await context.setGeolocation({ latitude: PARADA.lat, longitude: PARADA.lng });
@@ -80,7 +74,7 @@ test.describe('GN — Los avisos del GPS y del botón de retos llevan `idPunto`'
       }
     });
     await cargarHijosDelPadre(page);
-    await page.waitForFunction(() => ['hijo2', 'hijo3', 'hijo4'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
+    await page.waitForFunction(() => ['hijo2', 'hijo3'].every((h) => globalThis.estadoPadre?.hijosInicializados?.has(h)), null, { timeout: 90_000 });
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({ tipo: 'SISTEMA.CAMBIO_MODO', datos: { modo: 'aventura' } }));
     await expect.poll(() => page.evaluate(() => globalThis.estadoPadre.modo?.actual), { timeout: 15_000 }).toBe('aventura');
     await ponerOidos(page);
@@ -120,18 +114,10 @@ test.describe('GN — Los avisos del GPS y del botón de retos llevan `idPunto`'
     await expect.poll(() => page.evaluate((c) => globalThis.estadoPadre.pendingCompleciones?.[c]?.llegada === true, PARADA.clave),
       { timeout: 10_000, message: 'el padre apunta la llegada' }).toBe(true);
   });
-
-  test('GN-4. Con el audio escuchado, el aviso del botón de retos a hijo4 lleva idPunto', async ({ page }) => {
-    const enviado = await page.evaluate((a) => document.getElementById('hijo3').contentWindow.mensajeria.enviarMensaje({ tipo: 'AUDIO.FIN_REPRODUCCION', destino: 'padre', datos: { audioId: a, duracion: 10 } }), PARADA.audio);
-    expect(enviado, 'hijo3 manda el fin del audio').toBe(true);
-    await expect.poll(async () => (await oido(page, 'hijo4', 'RETO.HABILITAR')).length, { timeout: 15_000, message: 'hijo4 recibe el aviso' }).toBeGreaterThan(0);
-    const d = (await oido(page, 'hijo4', 'RETO.HABILITAR')).at(-1);
-    expect(d).toEqual({ idPunto: PARADA.id, razon: 'audio_escuchado_1vez' });
-  });
 });
 
 test.describe('GN — Ningún envío lleva el número de un elemento con otro nombre', () => {
-  test('GN-5. En las páginas y en js/, ningún envío lleva idParada, paradaId, parada_id, padreId, padreid ni elementoMasCercano', () => {
+  test('GN-4. En las páginas y en js/, ningún envío lleva idParada, paradaId, parada_id, padreId, padreid ni elementoMasCercano', () => {
     const NOMBRES = [...NOMBRES_VIEJOS, 'padreId', 'padreid'];
     const { envios, sinCasar } = clavesDeLosEnvios();
     expect(envios.length, 'el censo ve los envíos de la aplicación').toBeGreaterThan(100);

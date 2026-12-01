@@ -281,20 +281,6 @@
         body.puzzle-mode #button-container { display: none; }
         body.puzzle-mode #respuestaCorrectaTexto { display: none !important; }
 
-        /* ===== BOTÓN ACCESO RETO (botonRetos) ===== */
-        #botonRetos-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 2em 1em;
-            flex-shrink: 0;
-        }
-        #botonRetos {
-            font-size: clamp(18px, 5vmin, 22px);
-            padding: 0.8em 1.6em;
-            min-width: 10em;
-        }
-
         /* ===== BOTÓN GLOBO VERDE (btn-mundo-verde) ===== */
         .btn-mundo-verde {
             position: relative;
@@ -457,7 +443,7 @@
     // sobra la capa de deduplicación que había aquí.
     const registrarControladorSeguro = bus.registrarControlador;
 
-    import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
+    import { TIPOS_MENSAJE, esModoValido } from './js/constants.js';
     import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
     import logger from './js/logger.js';
     // Los efectos de sonido no son esenciales: si el módulo no carga, este frame sigue sin ellos y lo dice en el log.
@@ -498,8 +484,7 @@
     }
 
     const estado = {
-        retoActualId: null,
-        modo: MODOS.AVENTURA
+        retoActualId: null
         ,hijoListoEnviado: false  // Flag para evitar envío duplicado de HIJO_LISTO
     };
 
@@ -541,7 +526,6 @@
     let divRespuestaCorrecta;
     let btnNext;
     let fuegosDiv;
-    let botonRetos;
 
     let retoActual = null; // Objeto del reto actual
 
@@ -683,20 +667,6 @@
         divRespuestaCorrecta = document.getElementById("respuestaCorrectaTexto");
         btnNext = document.getElementById("btnNextAfterReto");
         fuegosDiv = document.getElementById("fuegos");
-        botonRetos = document.getElementById('botonRetos');
-        if (botonRetos) {
-            botonRetos.addEventListener('click', async () => {
-                try {
-                    await enviarMensaje({
-                        tipo: TIPOS_MENSAJE.RETO.SOLICITAR_RETO,
-                        destino: 'padre',
-                        datos: {}
-                    });
-                } catch(e) {
-                    logger.error('[hijo4] Error enviando RETO.SOLICITAR_RETO desde botonRetos:', e);
-                }
-            });
-        }
 
         // Verificar que todos los elementos necesarios se encontraron
         if (!retoDiv || !btnMostrarRespuesta || !btnSaltarReto || !divRespuestaCorrecta || !btnNext || !fuegosDiv) {
@@ -754,8 +724,6 @@
 
             // Ocultar todos los botones y mensajes al inicio de un nuevo reto
             ocultarControles();
-            const _bRWrapper = document.getElementById('botonRetos-wrapper');
-            if (_bRWrapper) _bRWrapper.style.display = 'none';
 
             // Un reto nuevo puede llegar mientras el timer de "respuesta incorrecta" del
             // reto anterior seguía pendiente (p. ej. avance por GPS antes de los 3s) — sin
@@ -1164,15 +1132,6 @@
         registrarControladorSeguro(TIPOS_MENSAJE.PUZZLE.COMPLETADO, async () => _cerrarPuzzleConResultado(true));
         registrarControladorSeguro(TIPOS_MENSAJE.PUZZLE.TIMEOUT, async () => _cerrarPuzzleConResultado(false));
 
-        /* Función: sincronizarEstadoModo(modo)
-           Reacción local a un modo recibido del padre (nunca difunde nada): lo guarda en estado.modo, como texto, que
-           consume RETO.LIMPIAR_ESTADO para decidir si reaparece botonRetos-wrapper (solo en CASA).
-        */
-        function sincronizarEstadoModo(modo) {
-            estado.modo = modo;
-            logger.info(`[RETOS] Modo: ${modo}${estado.retoActualId ? ` (con el reto ${estado.retoActualId} abierto)` : ''}`);
-        }
-
         // Inicializar mensajería y controladores
         try {
             // Ya oculto al principio del modulo, antes de los awaits: ver alli el porque. La enseñan solo la confirmación del
@@ -1211,17 +1170,8 @@
                 // Parar los reintentos de HIJO_LISTO: el padre lo ha confirmado.
                 _hijoListo?.parar();
 
-                // El modo llega por `modoInicial` al conectarse y por CAMBIO_MODO después; aquí no se aparca nada (un solo camino, decisión 11 — ver GUIA-COMPLETA.md §10.11).
-
-                // 🔥 NUEVO: Procesar modo inicial si viene en datos
-                const { modoInicial } = mensaje.datos || {};
-                if (modoInicial) {
-                    logger.info(`[hijo4] Modo inicial recibido: ${modoInicial}`);
-                    sincronizarEstadoModo(modoInicial);
-                    logger.debug(`[hijo4] Interfaz actualizada según modo inicial`);
-                }
-
                 // Mostrar UI ahora que el padre confirmó
+
                 try { mostrarUI(); } catch (_e) { /* ignore */ }
 
             });
@@ -1308,7 +1258,6 @@
                         ocultarControles();
                         logger.debug(`${logPrefix} Estado de retos reseteado`);
                     }
-                    sincronizarEstadoModo(modo);
 
                     // Enviar EFECTUADO
                     logger.info(`${logPrefix} Cambio de modo a "${modo}" efectuado`);
@@ -1338,7 +1287,7 @@
 
             // Controlador para limpiar el estado tras cerrar el reto (el padre lo envía después
             // de recibir RETO.OCULTAR de este mismo hijo4 — direcciones distintas, tipos distintos)
-            registrarControladorSeguro(TIPOS_MENSAJE.RETO.LIMPIAR_ESTADO, async (mensaje) => {
+            registrarControladorSeguro(TIPOS_MENSAJE.RETO.LIMPIAR_ESTADO, async () => {
                 logger.info(`[hijo4] RETO.LIMPIAR_ESTADO recibido - limpiando estado`);
 
                 // Cualquier cierre de la ventana del reto acaba aquí: ningún efecto sigue sonando sin ella.
@@ -1363,67 +1312,7 @@
                     fuegosDiv.style.display = "none";
                 }
 
-                // retoSigueActivo (lo calcula el padre: si el reto cerrado es del elemento
-                // actual) evita que un RETO.LIMPIAR_ESTADO que llega tarde —
-                // el usuario cerró el reto de una parada y ya cambió a otra sin reto antes
-                // de que este mensaje aterrizara — vuelva a mostrar botonRetos-wrapper como
-                // si la parada actual tuviera reto. Por defecto true (!== false) para no
-                // romper el caso normal si el campo faltara.
-                if (estado.modo === MODOS.CASA && mensaje?.datos?.retoSigueActivo !== false) {
-                    const wrapper = document.getElementById('botonRetos-wrapper');
-                    if (wrapper) wrapper.style.display = '';
-                }
                 logger.info(`[hijo4] Estado y interfaz limpiados tras RETO.LIMPIAR_ESTADO`);
-            });
-
-            // Controlador para habilitar retos en modo AVENTURA (después de audio 1 vez)
-            registrarControladorSeguro(TIPOS_MENSAJE.RETO.HABILITAR, async (mensaje) => {
-                const logPrefix = `[hijo4][RETO.HABILITAR]`;
-                logger.info(`${logPrefix} recibido de ${mensaje?.origen}`, mensaje?.datos);
-
-                try {
-                    const { idPunto, razon } = mensaje?.datos || {};
-
-                    if (razon === 'audio_escuchado_1vez' || razon === 'sin_audio') {
-                        logger.info(`${logPrefix} Habilitando retos (razon: ${razon}) para el punto ${idPunto}`);
-                        const wrapper = document.getElementById('botonRetos-wrapper');
-                        if (wrapper) wrapper.style.display = '';
-                        // Habilitar botón de retos
-                        if (botonRetos) {
-                            botonRetos.disabled = false;
-                            logger.info(`${logPrefix} Botón retos habilitado`);
-                        }
-                    }
-                } catch (error) {
-                    logger.error(`${logPrefix} Error procesando RETO.HABILITAR:`, error);
-                }
-            });
-
-            // Controlador para estado de retos en modo CASA
-            registrarControladorSeguro(TIPOS_MENSAJE.RETO.ESTADO_CASA, async (mensaje) => {
-                const logPrefix = `[hijo4][RETO.ESTADO_CASA]`;
-                logger.info(`${logPrefix} recibido de ${mensaje?.origen}`, mensaje?.datos);
-
-                try {
-                    const { habilitado } = mensaje?.datos || {};
-
-                    const wrapperCasa = document.getElementById('botonRetos-wrapper');
-                    if (habilitado) {
-                        logger.info(`${logPrefix} Habilitando retos (modo CASA)`);
-                        if (wrapperCasa) wrapperCasa.style.display = '';
-                        if (botonRetos) {
-                            botonRetos.disabled = false;
-                        }
-                    } else {
-                        logger.info(`${logPrefix} Ocultando retos (modo CASA — tramo o parada sin reto)`);
-                        if (wrapperCasa) wrapperCasa.style.display = 'none';
-                        if (botonRetos) {
-                            botonRetos.disabled = true;
-                        }
-                    }
-                } catch (error) {
-                    logger.error(`${logPrefix} Error procesando RETO.ESTADO_CASA:`, error);
-                }
             });
 
             // NAVEGACION.CAMBIO_PARADA no llega aquí: el padre no se lo manda (specs 133 y 182). El reto abierto
@@ -1453,13 +1342,12 @@
                 }
             });
 
-            // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): la ventana del reto, su botón y los
+            // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): la ventana del reto y los
             // tres de abajo. Si falta alguno no se dice «preparado», y el padre lo recarga; el bus lo vuelve a mirar en cada
             // latido.
             bus.declararMontaje({
                 piezas: {
                     'la ventana del reto': retoDiv,
-                    'el botón de retos': botonRetos,
                     'el botón de ayuda (🆘❓)': btnMostrarRespuesta,
                     'el botón de saltar el reto (⏩)': btnSaltarReto,
                     'el botón de seguir (➣🎯)': btnNext,
@@ -1485,9 +1373,6 @@
 </head>
 <body>
 
-<div id="botonRetos-wrapper" style="display:none">
-    <button id="botonRetos" class="btn" disabled>🧩 Iniciar reto</button>
-</div>
 <div id="reto" tabindex="0"></div>
 <button id="btn-puzzle-continuar" class="btn-mundo-verde">
     <div class="elemento-orbita retraso-1"><span class="flecha-v">➣</span></div>

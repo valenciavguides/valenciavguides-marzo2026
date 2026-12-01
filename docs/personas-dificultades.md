@@ -78,7 +78,6 @@ aplicación en cualquiera de los otros 11 idiomas los lee en español.
   «Por favor, seleccione al menos una opción.» salen al pulsar Enviar sin elegir, en el flujo normal; «Error en la
   validación: …», solo si la validación lanza.
 - El botón de ayuda 🆘❓ escribe «Respuesta correcta: …» o «No hay respuesta correcta disponible para este tipo de reto.».
-- La etiqueta del botón de retos de hijo4, «🧩 Iniciar reto» (`#botonRetos`, escrita en el HTML).
 
 ### 4.2 Textos de respaldo para datos que faltan
 

@@ -38,7 +38,6 @@ const REVISADOS = [
   'NAVEGACION.ACTUALIZAR_ESTADO codigo-padre.html → hijo2: retoActivo', // _aplicarDatosEstado
   'NAVEGACION.ACTUALIZAR_ESTADO js/funciones-mapa.js → hijo2: distanciaAlCamino, fiable', // _aplicarDatosEstado
   'NAVEGACION.GPS.ESTADO_ACTUALIZADO codigo-padre.html → hijo2: activo, permisos, precision, error', // hijo2 lo escribe entero en su registro
-  'RETO.ESTADO_CASA codigo-padre.html → hijo4: tipo', // hijo4 lo escribe entero en su registro
   'SELECCION.AVENTURA_ACTIVADA En-busca-del-tesoro.html → padre: terminosAceptados', // el padre escribe el mensaje entero en su registro
   'SISTEMA.CAMBIO_MODO codigo-padre.html → (todos los lectores): timestampCompra', // _activarAventura (la hora de la compra)
   'TEMPORIZADOR.TOGGLE extrainfo-hijo1.html → padre: tiempoRestante, estado', // _pintarReloj

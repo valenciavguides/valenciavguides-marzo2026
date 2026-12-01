@@ -9091,17 +9091,11 @@ await _comprobarReanudacionAventura(logPrefix);
                     // y nada más lo impide (_sincronizarAvanzar).
                     _sincronizarAvanzar(logPrefix).catch(e => (globalThis.logger || console).warn(`${logPrefix} Error sincronizando btnAvanzar al cerrar el reto:`, e && e.message));
 
-                    // Notificar a hijo4 para limpiar estado interno y restaurar botonRetos en modo CASA.
-                    // retoSigueActivo dice si el reto cerrado es del elemento actual: si el usuario ya
-                    // cambió de parada antes de que este mensaje llegue, hijo4 debe limpiar su estado
-                    // interno igualmente, pero NO debe volver a mostrar botonRetos-wrapper como si la
-                    // parada actual tuviera reto — ver guard en su propio handler.
-                    const _colaCurrent = estado.retoActual?.cola || [];
-                    const _retoSigueActivo = !retoId || retoId === estado.retoActual?.id || _colaCurrent.includes(retoId);
+                    // Hijo4 vacía el reto cerrado: su estado, su ventana y sus efectos.
                     enviarMensaje_S2({
                         tipo: TIPOS_MENSAJE.RETO.LIMPIAR_ESTADO,
                         destino: 'hijo4',
-                        datos: { retoSigueActivo: _retoSigueActivo }
+                        datos: {}
                     });
                 } else {
                     (globalThis.logger || console).warn(`${logPrefix} No se encontraron elementos hijo4 o backdrop para ocultar`);
@@ -10032,8 +10026,7 @@ await _comprobarReanudacionAventura(logPrefix);
                     return null;
                 })
             );
-            // hijo4 no recibe el cambio de parada: no lo usa. El reto le llega con RETO.MOSTRAR, y su botón, con RETO.HABILITAR
-            // y RETO.ESTADO_CASA (spec 182).
+            // hijo4 no recibe el cambio de parada: no lo usa. El reto le llega con RETO.MOSTRAR (spec 182).
             await Promise.all(notificaciones);
         }
 
@@ -10148,14 +10141,6 @@ await _comprobarReanudacionAventura(logPrefix);
                 const retosDeParada = obtenerRetosIds(parada);
                 _asegurarRetoActualDe(_elementoDelRetoBtn());
                 await _sincronizarRetoBtn(logPrefix);
-                // El botón propio de hijo4, para un reto sin audio que esperar.
-                if (estado.modo?.actual === MODOS.AVENTURA && retosDeParada.length > 0 && !parada.audio_id) {
-                    await enviarMensaje_S2({
-                        tipo: TIPOS_MENSAJE.RETO.HABILITAR,
-                        destino: 'hijo4',
-                        datos: { idPunto, razon: 'sin_audio' }
-                    });
-                }
 
                 // «Avanzar»: un elemento ya completado queda listo para avanzar, igual que lo dejó
                 // marcarParadaCompletada(); uno sin completar, a la espera. Cómo queda el botón lo decide
@@ -10170,24 +10155,6 @@ await _comprobarReanudacionAventura(logPrefix);
                     await _sincronizarAvanzar(logPrefix);
                 } catch (e) {
                     (globalThis.logger || console).warn(`${logPrefix} Error sincronizando btnAvanzar al activar el elemento:`, e);
-                }
-
-                // Lógica de retos en modo CASA: habilitado solo en paradas que tienen reto
-                if (estado.modo?.actual === MODOS.CASA) {
-                    const habilitadoCasa = !esTramo && retosDeParada.length > 0;
-                    try {
-                        await enviarMensaje_S2({
-                            tipo: TIPOS_MENSAJE.RETO.ESTADO_CASA,
-                            destino: 'hijo4',
-                            datos: {
-                                tipo: esTramo ? 'tramo' : 'parada',
-                                habilitado: habilitadoCasa
-                            }
-                        });
-                        (globalThis.logger || console).info(`${logPrefix} RETO.ESTADO_CASA enviado a hijo4 (tipo: ${esTramo ? 'tramo' : 'parada'}, habilitado: ${habilitadoCasa})`);
-                    } catch (e) {
-                        (globalThis.logger || console).warn(`${logPrefix} Error enviando RETO.ESTADO_CASA:`, e);
-                    }
                 }
 
                 // Disparar CustomEvent para que funciones-mapa.js dibuje marcadores/polylines/zoom
@@ -10526,15 +10493,6 @@ await _comprobarReanudacionAventura(logPrefix);
             // todo lo demás (reto abierto, fuera de rango, modo).
             await _sincronizarRetoBtn(logPrefix);
             if (!modoAventura) return;
-
-            // El botón propio de hijo4.
-            if (estado.hijosInicializados?.has('hijo4')) {
-                await enviarMensaje_S2({
-                    tipo: TIPOS_MENSAJE.RETO.HABILITAR,
-                    destino: 'hijo4',
-                    datos: { idPunto: _idDelElementoActual(), razon: 'audio_escuchado_1vez' }
-                });
-            }
 
             // Recordatorio "pulse retos" — mismo criterio que el de audio (§25.5c). Solo si queda
             // algún reto por hacer: volver a escuchar el audio de una parada con sus retos ya

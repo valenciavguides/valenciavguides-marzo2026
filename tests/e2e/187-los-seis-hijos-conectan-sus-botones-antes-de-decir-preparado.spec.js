@@ -9,14 +9,14 @@
  * padre, la red o un arranque del bus que un día tenga que esperar al servidor.
  *
  * Aquí, en el mismo instante en que cada hijo manda su HIJO_PREPARADO, se pulsa uno de sus botones desde el código, sin
- * esperar a nada más, y tiene que salir el mensaje de ese botón. Un caso por hijo. Los botones de retos de hijo3 y de hijo4
- * vienen apagados de fábrica y se encienden para pulsarlos: lo que se mide es que su handler ya esté puesto. Cada hijo va
+ * esperar a nada más, y tiene que salir el mensaje de ese botón. Un caso por hijo. El botón de retos de hijo3 viene apagado
+ * de fábrica y se enciende para pulsarlo: lo que se mide es que su handler ya esté puesto. Cada hijo va
  * solo en el marco vacío (helpers/marco-vacio.html), que apunta lo que le manda.
  *
  *   HP-1  hijo1, «Más opciones» → UI.CLOSE_MENUS
  *   HP-2  hijo2, el mapa completo → NAVEGACION.MOSTRAR_MAPA_COMPLETO
  *   HP-3  hijo3, el botón de retos → RETO.SOLICITAR_RETO
- *   HP-4  hijo4, el botón de retos → RETO.SOLICITAR_RETO
+ *   HP-4  hijo4, el botón de seguir (➣🎯) → RETO.OCULTAR
  *   HP-5  hijo5, el botón GPS → SISTEMA.CAMBIO_MODO
  *   HP-6  hijo6, la ✗ → CHAT.CERRAR
  *
@@ -33,7 +33,7 @@ const CASOS = [
   { hijo: 'hijo1', fichero: 'extrainfo-hijo1.html', boton: '#mas-opciones', encender: false, mensaje: 'UI.CLOSE_MENUS' },
   { hijo: 'hijo2', fichero: 'coordenadas-hijo2.html', boton: '#btn-mapa-completo', encender: false, mensaje: 'NAVEGACION.MOSTRAR_MAPA_COMPLETO' },
   { hijo: 'hijo3', fichero: 'audio-hijo3.html', boton: '#retosBtn', encender: true, mensaje: 'RETO.SOLICITAR_RETO' },
-  { hijo: 'hijo4', fichero: 'retos-hijo4.html', boton: '#botonRetos', encender: true, mensaje: 'RETO.SOLICITAR_RETO' },
+  { hijo: 'hijo4', fichero: 'retos-hijo4.html', boton: '#btnNextAfterReto', encender: false, mensaje: 'RETO.OCULTAR' },
   { hijo: 'hijo5', fichero: 'boton-casa-hijo5.html', boton: '#gps-casa-btn', encender: false, mensaje: 'SISTEMA.CAMBIO_MODO' },
   { hijo: 'hijo6', fichero: 'chat-hijo6.html', boton: '#btn-cerrar', encender: false, mensaje: 'CHAT.CERRAR' },
 ];
