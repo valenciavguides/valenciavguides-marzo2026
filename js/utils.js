@@ -981,6 +981,48 @@ export function cargarScriptConReintentos(url, { global, ...opciones }) {
     }, { descripcion: `script ${direccion.pathname}`, ...opciones });
 }
 
+/** La escala de cada texto que se agranda con los dedos, por su clave: la ventana que se vuelve a abrir la conserva. */
+const _escalasDeTexto = new Map();
+
+/**
+ * Agranda o achica la letra de un texto con los gestos de acercar —el pellizco con dos dedos, o Ctrl+rueda (y el pellizco
+ * del panel táctil del ordenador, que llega como Ctrl+rueda)—, y la deja así: el texto, no la página ni su ventana
+ * (decisión del usuario). Pone la escala en la variable CSS `--escala-texto` del elemento, que su CSS multiplica por su
+ * tamaño de letra; la guarda por `clave` mientras la app está abierta, y la ventana que se vuelve a abrir la conserva.
+ * En la pantalla principal estos gestos no acercan la página (js/sin-zoom-de-pagina.js): aquí solo se leen.
+ * @param {HTMLElement} elemento - El texto (su caja con scroll)
+ * @param {string} clave - Qué texto es: la escala se recuerda por ella
+ * @param {{minimo?: number, maximo?: number}} [opciones] - Los topes de la escala
+ */
+export function zoomDelTexto(elemento, clave, { minimo = 0.8, maximo = 3 } = {}) {
+    const poner = (escala) => {
+        const acotada = Math.min(maximo, Math.max(minimo, escala));
+        _escalasDeTexto.set(clave, acotada);
+        elemento.style.setProperty('--escala-texto', String(acotada));
+    };
+    const actual = () => _escalasDeTexto.get(clave) ?? 1;
+    poner(actual());
+    const distancia = (toques) => Math.hypot(toques[0].clientX - toques[1].clientX, toques[0].clientY - toques[1].clientY);
+    let pellizco = null;
+    elemento.addEventListener('touchstart', (evento) => {
+        if (evento.touches.length !== 2) return;
+        const d = distancia(evento.touches);
+        pellizco = d > 0 ? { distancia: d, escala: actual() } : null;
+    }, { passive: true });
+    elemento.addEventListener('touchmove', (evento) => {
+        if (!pellizco || evento.touches.length !== 2) return;
+        evento.preventDefault();
+        poner(pellizco.escala * distancia(evento.touches) / pellizco.distancia);
+    }, { passive: false });
+    elemento.addEventListener('touchend', (evento) => { if (evento.touches.length < 2) pellizco = null; });
+    elemento.addEventListener('touchcancel', () => { pellizco = null; });
+    elemento.addEventListener('wheel', (evento) => {
+        if (!evento.ctrlKey) return;
+        evento.preventDefault();
+        poner(actual() * Math.exp(-evento.deltaY * 0.002));
+    }, { passive: false });
+}
+
 /**
  * Escapa un valor para pintarlo en HTML, como texto o como valor de un atributo entre comillas
  * @param {*} valor - Lo que se va a pintar (se convierte a cadena)

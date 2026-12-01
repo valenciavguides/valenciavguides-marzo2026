@@ -1033,14 +1033,17 @@
             padding: 0.6rem 0.8rem;
             box-sizing: border-box;
             border-top: 1px solid rgba(255, 255, 255, 0.2);
-            font-size: clamp(14px, 4vmin, 16px);
+            /* --escala-texto: la que el usuario le da con los dedos o con Ctrl+rueda (zoomDelTexto, js/utils.js). */
+            font-size: calc(clamp(14px, 4vmin, 16px) * var(--escala-texto, 1));
             line-height: 1.4;
             cursor: default;
+            /* Un dedo desplaza el texto; dos, lo agrandan (zoomDelTexto): el navegador no hace nada más con ellos. */
+            touch-action: pan-y;
         }
 
         .texto-parada-titulo {
             margin: 0 0 0.3rem 0;
-            font-size: 1rem;
+            font-size: calc(1rem * var(--escala-texto, 1));
             font-weight: 600;
             color: #003366 !important;
         }
@@ -1120,7 +1123,7 @@
             }
 
 
-            .texto-parada-overlay { font-size: clamp(14px, 4vmin, 16px); }
+            .texto-parada-overlay { font-size: calc(clamp(14px, 4vmin, 16px) * var(--escala-texto, 1)); }
         }
 
         /* Responsive para móvil horizontal */
@@ -1714,6 +1717,13 @@
             overlay.classList.add('visible');
             globalThis.actualizarVisibilidadSelectorMapa();
             _galeriaRenderizar();
+            // El texto se agranda y se achica con los dedos, o con Ctrl+rueda, y se queda así: el texto, no la ventana (decisión
+            // del usuario; zoomDelTexto, js/utils.js). Este script es clásico: el módulo, con import().
+            const panelTexto = overlay.querySelector('#texto-parada-overlay');
+            if (panelTexto) {
+                import('./js/utils.js').then(({ zoomDelTexto }) => zoomDelTexto(panelTexto, 'ventana-de-la-imagen'))
+                    .catch((e) => (globalThis.logger || console).error('[Galería] El texto no se podrá agrandar con los dedos:', e?.message || e));
+            }
             (globalThis.logger || console).info('Galería mostrada:', imagenes.length, 'imágenes, tipo:', tipo, 'mapa:', mapa_numero);
         }
 
