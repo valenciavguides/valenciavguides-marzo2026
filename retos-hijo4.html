@@ -76,11 +76,14 @@
             align-items: center;
             justify-content: space-evenly;
         }
-            .respuesta {
+        /* Cada opción, a todo el ancho de la caja del reto y alineada a la izquierda: los círculos de las opciones quedan
+           en columna (decisión del usuario). La misma regla que los retos de la selección (En-busca-del-tesoro.html). */
+        .respuesta {
             margin: 0.85em 0;
             font-size: clamp(18px, 5.5vmin, 22px);
             display: flex;
             align-items: center;
+            align-self: stretch;
         }
         .respuesta input[type="radio"],
         .respuesta input[type="checkbox"] {

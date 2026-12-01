@@ -2997,6 +2997,8 @@ click 2: classList.remove('mostrado') // #respuestaCorrectaTexto oculto
 | `texto` | `<input type="text" id="respuestaTexto">` | **Ninguna: siempre correcta** (`esCorrecto = true` en `verificar()`) — pregunta de reflexión libre, ver §13 | Borde del input |
 | `puzzle` | `<iframe id="puzzleIframe">` (en `body.puzzle-mode` ocupa todo el alto disponible: `flex:1; height:100%`) | `PUZZLE.COMPLETADO` o `PUZZLE.TIMEOUT` recibido por el bus: los dos cuentan como reto cumplido | Borde verde al resolverlo, rojo y vibración al agotarse el tiempo |
 
+**Las opciones, en columna a la izquierda.** En `opcion` y `opcion-multiple`, cada fila (`.respuesta`: su casilla y su texto) va a todo el ancho de la caja del reto (`align-self: stretch`, dentro de `#reto`, que centra lo demás) y alineada a la izquierda, así que las casillas quedan en columna, sea cual sea lo largo de cada texto. Es la misma regla que las opciones de los retos R-1 y R-2 de la selección (§14, «Texto del reto»). Lo comprueba el spec 264 (RO-1).
+
 #### Sonidos del reto
 
 `retos-hijo4.html` precarga `ELECCION_RESPUESTA`, `RETO_COMPLETADO` y `TIEMPO_ACABADO` al arrancar (`precargarEfectos`, §12, «Efectos de sonido»); el primer gesto en la página los desbloquea para iOS (§12, punto 6):
@@ -4903,7 +4905,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-e1a1f1f41b43'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-221c8d44a7c1'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -7211,7 +7213,7 @@ Todas las ventanas flotantes con texto (`.reto-box`, cuadro P6, P12, P14, mapa v
 
 - **Fondo:** `#fff8e7` (crema cálido, contraste legible sin el blanco puro).
 - **Texto general (`html`, `body`):** `font-size: clamp(16px, 5vmin, 18px)` — escala entre 16 px (móvil pequeño) y 18 px (PC). El tope de 18 px evita texto desproporcionado en pantallas grandes. **Excepción en `retos-hijo4.html`:** los títulos (`h3`) usan `clamp(20px, 6vmin, 26px)` y las opciones de respuesta (`.respuesta`) usan `clamp(18px, 5.5vmin, 22px)`, ya que necesitan ser algo más grandes para que los controles táctiles (radio/checkbox) sean cómodamente pulsables.
-- **Texto del reto (`.reto-box`):** el cuadro de reto ocupa `flex: 1; min-height: 0; overflow-y: auto` para llenar toda la pantalla disponible (excepto el logo y el safe-area inferior). Al tener más espacio, el texto usa tamaños más legibles: título `clamp(16px, 4.5vmin, 20px)` y cuerpo `clamp(14px, 4vmin, 17px)`. La pantalla P7 usa `justify-content: flex-start` explícitamente (`#pantalla7 { justify-content: flex-start }`). P8 y P16 (las pantallas de reto R-1 y R-2) logran el mismo efecto visual mediante `.reto-box { flex: 1 }`, que hace que el cuadro de reto crezca para llenar todo el espacio disponible bajo el logo — sin necesitar `flex-start` en el padre.
+- **Texto del reto (`.reto-box`):** el cuadro de reto ocupa `flex: 1; min-height: 0; overflow-y: auto` para llenar toda la pantalla disponible (excepto el logo y el safe-area inferior). Al tener más espacio, el texto usa tamaños más legibles: título `clamp(16px, 4.5vmin, 20px)` y cuerpo `clamp(14px, 4vmin, 17px)`. La pantalla P7 usa `justify-content: flex-start` explícitamente (`#pantalla7 { justify-content: flex-start }`). P8 y P16 (las pantallas de reto R-1 y R-2) logran el mismo efecto visual mediante `.reto-box { flex: 1 }`, que hace que el cuadro de reto crezca para llenar todo el espacio disponible bajo el logo — sin necesitar `flex-start` en el padre. Las opciones de R-1 y R-2 (`.respuesta`, en `#reto-r1-opciones` y `#reto-r2-opciones`) van a todo el ancho de su caja (`align-self: stretch`) y alineadas a la izquierda, con los círculos en columna: la misma regla que las opciones de los retos de hijo4 (§7.5, «4 tipos de reto»). Lo comprueba el spec 264 (RO-2, RO-3).
 - **Safe area inferior — cobertura completa:** la variable `--gap-inferior` (definida como `calc(1.5rem + env(safe-area-inset-bottom, 0px))` en `En-busca-del-tesoro.html` y en `codigo-padre.html`) está aplicada en **todos** los elementos que llegan al borde inferior: `.pantalla` base (cubre las 18 pantallas de una vez), `#pantalla11 .audio-overlay`, `#mapa-vintage-overlay`, `#audio-warning-overlay`, `.gps-overlay-distancia` (`codigo-padre.html` — clase compartida por los seis carteles de distancia y precisión: `#gps-out-of-range-overlay`, `#foto-fuera-rango-overlay`, `#foto-desviado-overlay`, `#foto-lejos-overlay`, `#foto-perdido-overlay` y `#gps-precision-overlay`, §31.4), `#monumento-overlay` (`mapa-completo.html`) y el botón de continuar del puzzle P6.
 - **Ancho de botones/pestañas de selección de aventura:** `width: 95vw; max-width: 95vw` para aprovechar toda la pantalla del móvil.
 
@@ -8217,6 +8219,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `261-el-pellizco-agranda-solo-el-texto.spec.js` | 3 | En la ventana de la imagen, el pellizco y Ctrl+rueda agrandan solo el texto, y se queda así (§4.7f): Ctrl+rueda sobre el texto agranda su letra y la de su título, y la imagen y la ventana no cambian (ZT-1); el pellizco con dos dedos lo agranda y el contrario lo achica (ZT-2); la escala tiene sus topes, 0,8 y 3, y la ventana que se vuelve a abrir la conserva (ZT-3). |
 | `262-los-emojis-de-la-ruta-el-doble-que-su-linea.spec.js` | 1 | En el mapa, con el MapLibre de verdad y un tramo dibujado, el 📌 y el 🎯 miden en los zooms 15, 17, 18 y 19 al menos el doble del grosor de la línea del tramo (ED-1), y en el 15, donde la curva ya da más, manda la curva (ED-2) (§4.6, «Escalado dinámico»). |
 | `263-completadas-en-rojo-la-actual-en-verde.spec.js` | 4 | En el listado de paradas y en el mapa completo, las paradas completadas en rojo y la actual en verde (§7.2, §11, «El mapa completo»). En AVENTURA, con las paradas completadas hasta una con número de mapa, el listado la pone en verde y las anteriores en rojo, también las filas de puente, y los números actuales son los suyos (CO-1); en CASA, la elegida en hijo5, sola y en verde (CO-2); al completar la siguiente, el verde pasa a ella y la anterior se pone en rojo (CO-3). Con la parada actual sin referencia propia, el verde del mapa va en la última referencia por la que se ha pasado: en «Calle Muro de Santa Ana» (Aventura1, sin número), el 1; en «Iglesia de San Lorenzo», tras un tramo que pasa por el 2, el 2; y dentro de los Jardines del Real de la de 34 km, el 77, la referencia de los Jardines (CO-4). Con las completadas en verde y sin fila actual caen los cuatro; con el verde solo en los números de la parada actual, CO-4. |
+| `264-las-opciones-de-los-retos-en-columna.spec.js` | 3 | Las opciones de los retos, alineadas a la izquierda y con los círculos en columna (§7.5, «4 tipos de reto»; §14, «Texto del reto»): en hijo4, un reto de opciones con textos de largo distinto, cada fila empieza en el borde izquierdo de la caja del reto y los círculos quedan en columna (RO-1); lo mismo en los retos R-1 (RO-2) y R-2 (RO-3) de la selección. Control en los tres: alguna fila ocupa menos que su caja. Con las filas centradas caen los tres. |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8762,7 +8765,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 253 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 254 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9281,7 +9284,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-e1a1f1f41b43';
+const CACHE_VERSION = 'v-221c8d44a7c1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12683,7 +12686,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-e1a1f1f41b43';
+const CACHE_VERSION = 'v-221c8d44a7c1';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14668,18 +14671,18 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
-| `_adelantarTextosDeLaDemo` | clásico 3 (L1084) | módulo 1 | función/objeto |
-| `_devModeActivo` | clásico 3 (L982) | módulo 1 | estado |
-| `_resetearFlagsContenido` | clásico 3 (L2511) | módulo 1 | función/objeto |
-| `continuarTrasElegirAventura` | clásico 3 (L2532) | módulo 1 | función/objeto |
-| `_pintarTarjetasDeAventura` | módulo 1 (L2864) | clásico 3 | función/objeto |
-| `enviarValoracion` | módulo 1 (L2557) | clásico 3 | estado |
-| `seleccionarAventura` | módulo 1 (L2890) | clásico 3 | función/objeto |
-| `TEXTOS_VALORACION` | módulo 1 (L2561) | clásico 3 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L2604) | clásico 3 | función/objeto |
-| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2560) | clásico 3 | función/objeto |
-| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2559) | clásico 3 | función/objeto |
-| `TRADUCCIONES_REANUDACION` | módulo 1 (L2562) | clásico 3 | función/objeto |
+| `_adelantarTextosDeLaDemo` | clásico 3 (L1086) | módulo 1 | función/objeto |
+| `_devModeActivo` | clásico 3 (L984) | módulo 1 | estado |
+| `_resetearFlagsContenido` | clásico 3 (L2513) | módulo 1 | función/objeto |
+| `continuarTrasElegirAventura` | clásico 3 (L2534) | módulo 1 | función/objeto |
+| `_pintarTarjetasDeAventura` | módulo 1 (L2866) | clásico 3 | función/objeto |
+| `enviarValoracion` | módulo 1 (L2559) | clásico 3 | estado |
+| `seleccionarAventura` | módulo 1 (L2892) | clásico 3 | función/objeto |
+| `TEXTOS_VALORACION` | módulo 1 (L2563) | clásico 3 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L2606) | clásico 3 | función/objeto |
+| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2562) | clásico 3 | función/objeto |
+| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2561) | clásico 3 | función/objeto |
+| `TRADUCCIONES_REANUDACION` | módulo 1 (L2564) | clásico 3 | función/objeto |
 
 **El estado que el módulo escribe y el clásico lee.** Un `let` de nivel superior del `<script>` clásico es visible y asignable desde los módulos del mismo documento: el módulo de la selección escribe `idiomaSeleccionado`, `aventuraSeleccionada`, `aventuraIniciando`, `timerProgresoCarga` o `modoDespedida` por su nombre, y el clásico lee el valor nuevo. `globalThis.x = v` no sirve: crea una propiedad aparte que el clásico, que lee el `let`, no ve. Si la elección no llegara a su variable, nada la sustituye: la selección no encuentra datos de ninguna aventura, y la activación lleva la aventura vacía, que el padre rechaza en voz alta. Lo cubren `tests/e2e/82-seleccion-usa-la-aventura-elegida.spec.js` y `tests/e2e/135-la-eleccion-se-sabe-siempre.spec.js`.
 

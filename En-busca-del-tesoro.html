@@ -285,7 +285,9 @@
       }
     }
     .reto-box { background: #fff8e7; color: black; border-radius: 1.25rem; padding: clamp(0.5rem, 2vmin, 1rem); border: 0.3125rem solid blue; width: min(95vw, 92vmin); max-width: none; flex: 1; min-height: 0; display: flex; flex-direction: column; }
-    .respuesta { margin: clamp(0.15rem, 0.6vmin, 0.35rem) 0; font-size: clamp(16px, 4.5vmin, 22px); display: flex; align-items: center; }
+    /* Cada opción, a todo el ancho de su caja y alineada a la izquierda: los círculos de las opciones quedan en columna
+       (decisión del usuario). La misma regla que los retos de hijo4 (retos-hijo4.html). */
+    .respuesta { margin: clamp(0.15rem, 0.6vmin, 0.35rem) 0; font-size: clamp(16px, 4.5vmin, 22px); display: flex; align-items: center; align-self: stretch; }
     .reto-box input[type="radio"], .reto-box input[type="checkbox"] { width: clamp(28px, 6.5vmin, 38px); height: clamp(28px, 6.5vmin, 38px); min-width: clamp(28px, 6.5vmin, 38px); flex-shrink: 0; margin-right: 0.8rem; cursor: pointer; accent-color: #0074d9; }
     .reto-box p { font-size: 1.4rem; margin: 0; }
     #reto-r1-opciones, #reto-r2-opciones { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: clamp(0.5rem, 2.5vmin, 1.5rem); width: 100%; flex: 1; min-height: 0; }
