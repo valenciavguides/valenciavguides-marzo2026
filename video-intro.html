@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Valencia VGuides — Intro</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="js/vendor/leaflet.css"/>
 <link rel="stylesheet" href="css/boton-cerrar.css"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -518,13 +518,12 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff;font-family:-ap
 </div>
 <button id="restart" onclick="location.reload()">↺</button>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="js/vendor/page-flip.browser.js"></script>
 <script type="module">
   import * as bus from './js/mensajeria.js';
   import { TIPOS_MENSAJE } from './js/constants.js';
   import { LANG_ARCHIVO_PARRAFOS } from './js/data-loader.js';
-  import { pedirJson, lanzarFuegosArtificiales } from './js/utils.js';
+  import { cargarScriptConReintentos, pedirJson, lanzarFuegosArtificiales } from './js/utils.js';
   import logger from './js/logger.js';
   // Los textos de Jaime: la copia pública del idioma (publico/textos/<idioma>/jaime.json, la hace tools/build-demo.js), por
   // pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga. Sin ellos no se sigue (estudio
@@ -546,6 +545,15 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff;font-family:-ap
     logger.error(`[video-intro] Sin los textos de Jaime: ${_idiomaJaime ? `sin carpeta pública para el idioma ${_idiomaJaime}` : 'Sin ?lang=: quien abre el vídeo tiene que decir el idioma'}`);
     globalThis.__entregarTextosJaime(null);
   }
+  // Leaflet (js/vendor/leaflet.js, que el service worker guarda al instalarse), como los textos de Jaime: se pide como lo que
+  // pide el usuario (conseguir), y el <script> clásico de abajo lo espera (_leafletListo) antes de montar el mapa y de la
+  // primera escena. Si no llega, sale el aviso de lo que no llega, y con su 🌐🔄 llega más tarde.
+  bus.conseguir('leaflet', () => cargarScriptConReintentos('js/vendor/leaflet.js', { global: 'L' }), {
+    alLlegarTarde: () => globalThis.__entregarLeaflet(),
+  }).then(
+    () => globalThis.__entregarLeaflet(),
+    (error) => logger.error('[video-intro] Leaflet no ha llegado; el vídeo lo espera:', error?.message),
+  );
   // La espera del vídeo no hace falta para arrancar (estudio K-53): con import() sin esperar, si js/video-playback-utils.js
   // no llega el vídeo arranca igual, sin esperar a que cargue, y la consola lo dice.
   globalThis.reproducirVideoConBuffer = (video) => {
@@ -609,6 +617,8 @@ let _textosJaime = null;
 const _textosJaimeListos = new Promise((entregados) => {
   globalThis.__entregarTextosJaime = (escenas) => { _textosJaime = escenas; entregados(); };
 });
+// Leaflet lo pide el módulo de arriba y lo entrega por __entregarLeaflet; run() lo espera con los textos de Jaime.
+const _leafletListo = new Promise((entregado) => { globalThis.__entregarLeaflet = entregado; });
 
 /* ── ASSETS ──────────────────────────────────── */
 const K = {
@@ -1964,10 +1974,10 @@ globalThis._skipVideoIntro = function() {
 };
 
 async function run(){
+  // La primera escena ya lleva bocadillo, y sin los textos no se sigue (estudio K-178); y sin Leaflet no hay mapa (MC.init):
+  // espera a los dos, sin plazo. Mientras no llegan, sale el aviso de lo que no llega del padre (los pide el módulo de arriba).
+  await Promise.all([wait(350), _textosJaimeListos, _leafletListo]);
   MC.init();
-  // La primera escena ya lleva bocadillo, y sin los textos no se sigue (estudio K-178): espera a que lleguen, sin plazo.
-  // Mientras no llegan, sale el aviso de lo que no llega del padre (los pide el módulo de arriba).
-  await Promise.all([wait(350), _textosJaimeListos]);
   if (_replay) $('btn-skip').classList.add('on');
   // Precarga en segundo plano desde el arranque de la intro: sceneVid (P10) es
   // la escena 10 de 20, así que el vídeo tiene 9 escenas de animación (varios

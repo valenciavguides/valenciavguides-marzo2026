@@ -55,8 +55,6 @@ test.describe('NV — Los nietos, vigilados como los hijos', () => {
     test.beforeEach(async ({ page, context }) => {
       test.setTimeout(150_000);
       await arrancarPadre(page, context);
-      // El mapa completo pinta con Leaflet, que el arnés sustituye por un fichero vacío: aquí, el de verdad (spec 54).
-      await page.route('**/cdnjs.cloudflare.com/ajax/libs/leaflet/**', (route) => route.continue());
       await page.evaluate(async () => {
         globalThis.aventuraSeleccionada = 'Aventura1';
         globalThis.idiomaSeleccionado = 'es';

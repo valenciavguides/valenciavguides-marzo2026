@@ -45,8 +45,8 @@ async function videoDeIntroduccion(page, context) {
   await page.addInitScript({ path: MAPLIBRE_STUB });
   await injectInitSpy(page);
   await stubCDNResources(page);
-  // El vídeo corre sus escenas con un Leaflet de mentira: el de unpkg, stubCDNResources lo sirve vacío.
-  await page.route('**/unpkg.com/leaflet@*/dist/leaflet.js', (route) => route.fulfill({ contentType: 'text/javascript', path: LEAFLET_STUB }));
+  // El vídeo corre sus escenas con un Leaflet de mentira, sin pedir teselas (helpers/leaflet-stub.js).
+  await page.addInitScript({ path: LEAFLET_STUB });
   await gotoAndWaitForFase1(page);
   await page.waitForFunction(() => document.getElementById('seleccion')?.contentWindow?.mensajeria?.tieneControlador?.('SISTEMA.PADRE_CONFIRMA_HIJO_LISTO') === true, null, { timeout: 30_000 });
   await marco(page, 'seleccion').evaluate(() => { idiomaSeleccionado = 'es'; void mostrar(4); });

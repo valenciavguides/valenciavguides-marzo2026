@@ -49,41 +49,16 @@ async function injectInitSpy(page) {
 }
 
 /**
- * Intercepta los recursos CDN (unpkg.com, cdnjs.cloudflare.com) y el motor de
- * mapas vendorizado localmente, y los reemplaza con stubs vacíos para que los
- * tests no dependan de internet ni de un contexto WebGL real.
- *
- * MapLibre GL JS real es reemplazado por el stub de maplibre-stub.js inyectado
- * con addInitScript — pero a diferencia de los recursos CDN de arriba,
- * `codigo-padre.html` carga MapLibre desde un <script> local
- * (js/vendor/maplibre-gl-csp.js), que no pasa por unpkg/cdnjs. Por eso esta
- * función intercepta también esa ruta local: si el script real llegara a
- * ejecutarse, sobrescribiría globalThis.maplibregl y anularía el stub.
- * Los CSS se retornan vacíos (no son necesarios para los tests).
+ * Sustituye el motor de mapas del padre, vendorizado en local (js/vendor/maplibre-gl-csp.js y su CSS), por un fichero
+ * vacío, para que los tests no dependan de un contexto WebGL real: el MapLibre de mentira (maplibre-stub.js) se inyecta
+ * con addInitScript, y si el script real llegara a ejecutarse, sobrescribiría globalThis.maplibregl y anularía el stub.
+ * Leaflet (js/vendor/leaflet.js) no se sustituye: el mapa completo y el vídeo de introducción corren con el de verdad.
+ * Quien quiere el de mentira (helpers/leaflet-stub.js) lo pone con addInitScript: la petición de un frame que ya
+ * controla el service worker no la ve page.route.
  *
  * DEBE llamarse ANTES de page.goto().
  */
 async function stubCDNResources(page) {
-  // unpkg.com — histórico (plugins servidos por CDN)
-  await page.route('**/unpkg.com/**', async route => {
-    const url = route.request().url();
-    if (url.match(/\.(css)(\?|$)/)) {
-      await route.fulfill({ contentType: 'text/css', body: '/* stubbed by E2E */' });
-    } else {
-      await route.fulfill({ contentType: 'text/javascript', body: '/* stubbed by E2E */' });
-    }
-  });
-
-  // cdnjs.cloudflare.com — preconnect, posibles fuentes adicionales
-  await page.route('**/cdnjs.cloudflare.com/**', async route => {
-    const url = route.request().url();
-    if (url.match(/\.css(\?|$)/)) {
-      await route.fulfill({ contentType: 'text/css', body: '/* stubbed */' });
-    } else {
-      await route.fulfill({ contentType: 'text/javascript', body: '/* stubbed */' });
-    }
-  });
-
   // js/vendor/maplibre-gl-csp.js — vendorizado localmente (no CDN). Sin esta
   // intercepción se ejecutaría de verdad y sobrescribiría globalThis.maplibregl
   // ya definido por maplibre-stub.js; nunca se solicita el worker porque el

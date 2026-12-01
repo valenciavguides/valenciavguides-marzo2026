@@ -87,7 +87,6 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
     await page.route('**/__contenedor-mc.html', (route) => route.fulfill({
       contentType: 'text/html',
       body: `<!DOCTYPE html><html><body>
-        <iframe id="f" src="/mapa-completo.html" style="width:100vw;height:100vh;border:0"></iframe>
         <script type="module">
           const m = await import('/js/coordenadas-aventuras.js');
           const { TIPOS_MENSAJE } = await import('/js/constants.js');
@@ -102,6 +101,11 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
               datos: { coordenadas: c },
             }, globalThis.location.origin);
           });
+          // El mapa, con la escucha ya puesta: pide sus datos en cuanto arranca, y una petición sin nadie que la escuche se
+          // pierde (el padre de verdad escucha desde su arranque).
+          const f = document.createElement('iframe');
+          f.id = 'f'; f.src = '/mapa-completo.html'; f.style.cssText = 'width:100vw;height:100vh;border:0';
+          document.body.appendChild(f);
         <\/script></body></html>`,
     }));
 
@@ -192,7 +196,6 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
   const contenedorConCompletados = (page) => page.route('**/__contenedor-verde.html', (route) => route.fulfill({
     contentType: 'text/html',
     body: `<!DOCTYPE html><html><body>
-      <iframe id="f" src="/mapa-completo.html" style="width:100vw;height:100vh;border:0"></iframe>
       <script type="module">
         const m = await import('/js/coordenadas-aventuras.js');
         const { TIPOS_MENSAJE } = await import('/js/constants.js');
@@ -205,6 +208,11 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
           if (ev.data?.tipo !== TIPOS_MENSAJE.MAPA_COMPLETO.SOLICITAR_DATOS) return;
           mandar(TIPOS_MENSAJE.MAPA_COMPLETO.DATOS, { coordenadas: c, numerosCompletados: [globalThis.__caso.a] });
         });
+        // El mapa, con la escucha ya puesta: pide sus datos en cuanto arranca, y una petición sin nadie que la escuche se
+        // pierde (el padre de verdad escucha desde su arranque).
+        const f = document.createElement('iframe');
+        f.id = 'f'; f.src = '/mapa-completo.html'; f.style.cssText = 'width:100vw;height:100vh;border:0';
+        document.body.appendChild(f);
       <\/script></body></html>`,
   }));
 
@@ -226,9 +234,10 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
   test('MC-7. Cada VISIBLE repinta los números con la lista al día: los que entran, en verde; los que salen, no', async ({ page }) => {
     await contenedorConCompletados(page);
     await page.goto('/__contenedor-verde.html');
+    await expect.poll(() => page.evaluate(() => document.getElementById('f')?.contentDocument?.querySelectorAll('.monumento-marker').length || 0), { timeout: 15000 }).toBeGreaterThan(1);
     const frame = page.frame({ url: /mapa-completo\.html/ });
     const caso = await page.evaluate(() => globalThis.__caso);
-    await expect.poll(() => numerosEnVerde(frame), { timeout: 15000 }).toEqual([caso.a]);
+    await expect.poll(() => numerosEnVerde(frame)).toEqual([caso.a]);
     await page.evaluate(() => globalThis.__visible([globalThis.__caso.a, globalThis.__caso.b]));
     await expect.poll(() => numerosEnVerde(frame)).toEqual([caso.a, caso.b].sort());
     await page.evaluate(() => globalThis.__visible([globalThis.__caso.b]));
@@ -240,9 +249,6 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
     await page.addInitScript({ path: MAPLIBRE_STUB });
     await injectInitSpy(page);
     await stubCDNResources(page);
-    // El mapa completo pinta con Leaflet, que el arnés sustituye por un fichero vacío: aquí se deja pasar el de verdad, como
-    // en el spec 131 (BA-9). La ruta registrada después es la que se aplica.
-    await page.route('**/cdnjs.cloudflare.com/ajax/libs/leaflet/**', (route) => route.continue());
     await gotoAndWaitForFase1(page);
     await expect.poll(() => page.evaluate(() => globalThis.mensajeria.tieneControlador('NAVEGACION.MOSTRAR_MAPA_COMPLETO')), { timeout: 20_000 }).toBe(true);
     // La Aventura34km a algo más de media ruta: hechos el punto de salida y el 60 % de las paradas, que pasan por sus
@@ -329,8 +335,6 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
     await page.addInitScript({ path: MAPLIBRE_STUB });
     await injectInitSpy(page);
     await stubCDNResources(page);
-    // Leaflet de verdad, como en el MC-8: el mapa tiene que pintar lo que recibe.
-    await page.route('**/cdnjs.cloudflare.com/ajax/libs/leaflet/**', (route) => route.continue());
     await gotoAndWaitForFase1(page);
     await expect.poll(() => page.evaluate(() => globalThis.mensajeria.tieneControlador('NAVEGACION.MOSTRAR_MAPA_COMPLETO')), { timeout: 20_000 }).toBe(true);
     const enLaTabla = await page.evaluate(async () => {

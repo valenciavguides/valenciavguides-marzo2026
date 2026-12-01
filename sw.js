@@ -85,11 +85,14 @@ const APP_SHELL = [
   '/css/marquesina.css',
   // La tarjeta de valoración (la cargan el padre y la selección):
   '/css/valoracion.css',
-  // Librerías de terceros que el shell carga como código (<script>/<link>):
-  // MapLibre desde codigo-padre.html, page-flip desde video-intro.html.
+  // Librerías de terceros, una copia de cada una en js/vendor/ y ninguna de otro sitio (este worker no guarda nada de otro
+  // origen): MapLibre desde codigo-padre.html, Leaflet desde mapa-completo.html y video-intro.html, page-flip desde
+  // video-intro.html.
   '/js/vendor/maplibre-gl-csp.js',
   '/js/vendor/maplibre-gl-csp-worker.js',
   '/js/vendor/maplibre-gl.css',
+  '/js/vendor/leaflet.js',
+  '/js/vendor/leaflet.css',
   '/js/vendor/page-flip.browser.js',
   // Datos de las aventuras que el servidor no protege (se actualizan con Network First en runtime). Los de pago —los de
   // PROTECTED_FILES en js/server.js— no se precargan: se descargan cuando la app los importa, tras el pago (spec 151,
@@ -140,7 +143,7 @@ const APP_SHELL = [
 // Así, cualquier cambio real de shell actualiza la versión de caché
 // automáticamente en pre-commit y en dev:watch.
 // El navegador detecta el cambio byte-a-byte y re-registra el SW automáticamente.
-const CACHE_VERSION = 'v-b02239c030a7';
+const CACHE_VERSION = 'v-c11a2e57749a';
 const IS_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = 'vvguides-media-v1';

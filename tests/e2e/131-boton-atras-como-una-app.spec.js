@@ -272,9 +272,6 @@ test.describe('BA — el botón atrás, como en una app nativa', () => {
 
   test('BA-9. La ficha de un monumento se cierra antes que el mapa completo', async ({ page }) => {
     test.setTimeout(180_000);
-    // El mapa completo pinta con Leaflet, que el arnés sustituye por un fichero vacío: aquí se deja pasar el de
-    // verdad, como en el spec 54 (MC-3). La ruta registrada después es la que se aplica.
-    await page.route('**/cdnjs.cloudflare.com/ajax/libs/leaflet/**', (route) => route.continue());
     await arrancarAventura(page, { aventura: 'Aventura1' });
     // El mismo mensaje que manda el botón del mapa completo de hijo2.
     await page.evaluate(() => globalThis.mensajeria.despacharLocal({

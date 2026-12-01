@@ -1,0 +1,158 @@
+/**
+ * 257 — Leaflet: una sola copia, en js/vendor/, guardada por el service worker; y si no llega, lo que falta
+ *
+ * POR QUE EXISTE
+ *
+ * El mapa completo cargaba Leaflet de cdnjs y el vídeo de introducción de unpkg: dos copias de dos sitios, y el service
+ * worker no guarda nada de otro origen, así que sin red los dos mapas se quedaban sin él. Y si no llegaba, el mapa completo
+ * se paraba antes de decir «preparado», y el padre lo recargaba una y otra vez, sin aviso. Leaflet es js/vendor/leaflet.js
+ * (la copia oficial de npm 1.9.4), está en lo que precarga el worker, y cada mapa lo pide como lo que pide el usuario
+ * (conseguir, js/mensajeria.js, con cargarScriptConReintentos, js/utils.js): con el aviso de lo que falta y su 🌐🔄.
+ *
+ *   LF-1  En el código: ninguna página pide código ni estilos a otro origen; los dos mapas piden js/vendor/leaflet.js con
+ *         cargarScriptConReintentos y enlazan js/vendor/leaflet.css; los dos ficheros están en el APP_SHELL de sw.js; y
+ *         son la copia oficial (sus huellas sha512, las del paquete de npm).
+ *   LF-2  El mapa completo sin Leaflet: sale el aviso del padre, el frame está vigilado y listo y no se recarga, y no hay
+ *         mapa; el 🌐🔄 lo trae, el mapa se monta y pinta la ruta, y el aviso se quita.
+ *   LF-3  El vídeo de introducción sin Leaflet: no empieza (ni bocadillo ni caballero), con el aviso; el 🌐🔄 lo trae y el
+ *         vídeo empieza con su primer bocadillo.
+ *
+ * La red cortada la pone page.route, así que el service worker va bloqueado: una petición que hace él no la ve page.route.
+ *
+ * ROJO ANTES QUE VERDE: con los mapas anteriores (Leaflet de cdnjs y de unpkg) caen los tres: LF-1 por los dos CDN; LF-2,
+ * sin aviso y sin «preparado» (el mapa se para en su primer L.map); LF-3, sin aviso.
+ */
+'use strict';
+
+const { test, expect } = require('@playwright/test');
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./helpers/boot');
+const { INICIO_AVENTURA1 } = require('./helpers/aventura');
+
+const RAIZ = path.join(__dirname, '..', '..');
+const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
+// Las del paquete leaflet@1.9.4 de npm (dist/), las mismas que publicaba cdnjs como SRI.
+const HUELLAS = {
+  'js/vendor/leaflet.js': 'sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==',
+  'js/vendor/leaflet.css': 'sha512-Zcn6bjR/8RZbLEpLIeOwNtzREBAJnUKESxces60Mpoj+2okopSAcSUIUOseddDm0cxnGQzxIR7vJgsLZbdLE3w==',
+};
+
+const leer = (rel) => fs.readFileSync(path.join(RAIZ, rel), 'utf8');
+const cuantas = (texto, trozo) => texto.split(trozo).length - 1;
+
+const aviso = (page) => page.evaluate(() => document.getElementById('internet-overlay')?.classList.contains('show') === true);
+const marcoPorDireccion = (page, trozo) => page.frames().find((f) => f.url().includes(trozo));
+
+/** Corta lo que case con `patron` hasta abrir(). */
+async function cortar(page, patron) {
+  const estado = { red: 'cortada' };
+  await page.route(patron, (route) => (estado.red === 'cortada' ? route.abort('failed') : route.continue()));
+  return { abrir() { estado.red = 'buena'; } };
+}
+
+async function arrancarPadre(page, context) {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation(INICIO_AVENTURA1);
+  await page.addInitScript({ path: MAPLIBRE_STUB });
+  await injectInitSpy(page);
+  await stubCDNResources(page);
+  await gotoAndWaitForFase1(page);
+}
+
+/** El iframe `id` del padre: ¿vigilado y listo? (la lista de listos del supervisor). */
+const vigiladoYListo = (page, id) => page.evaluate(async (hijo) => {
+  const registro = globalThis.mensajeria.getIframesRegistrados().get(hijo);
+  const { faltan } = await globalThis.mensajeria.esperarHijosListos(0);
+  return registro?.supervisado === true && !faltan.some((f) => f.id === hijo);
+}, id);
+
+test.describe('LF — Leaflet, una sola copia', () => {
+  test('LF-1. En el código: nada de otro origen; los dos mapas, de js/vendor/; en el APP_SHELL; la copia oficial', () => {
+    const paginas = fs.readdirSync(RAIZ).filter((f) => f.endsWith('.html'));
+    const externos = [];
+    let locales = 0;
+    for (const f of paginas) {
+      const texto = leer(f);
+      for (const m of texto.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)) (/^(https?:)?\/\//i.test(m[1]) ? externos.push(`${f}: ${m[1]}`) : locales++);
+      for (const m of texto.matchAll(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*>/gi)) {
+        if (/^(https?:)?\/\//i.test(m[1]) && /rel=["'](stylesheet|preload|modulepreload)["']/i.test(m[0])) externos.push(`${f}: ${m[1]}`);
+      }
+    }
+    expect(locales, 'control: el lector ve los <script src> de las páginas').toBeGreaterThan(5);
+    expect(externos, 'ninguna página pide código ni estilos a otro origen').toEqual([]);
+
+    for (const pagina of ['mapa-completo.html', 'video-intro.html']) {
+      const texto = leer(pagina);
+      expect({
+        cargador: cuantas(texto, "cargarScriptConReintentos('js/vendor/leaflet.js', { global: 'L' })"),
+        estilos: cuantas(texto, 'href="js/vendor/leaflet.css"'),
+        conseguir: cuantas(texto, "bus.conseguir('leaflet', "),
+      }, `${pagina}: Leaflet de js/vendor/, pedido como lo que pide el usuario`).toEqual({ cargador: 1, estilos: 1, conseguir: 1 });
+    }
+
+    const sw = leer('sw.js');
+    const shell = sw.slice(sw.indexOf('const APP_SHELL = ['), sw.indexOf('];', sw.indexOf('const APP_SHELL = [')));
+    expect(['/js/vendor/leaflet.js', '/js/vendor/leaflet.css'].filter((f) => !shell.includes(`'${f}'`)), 'los dos, en el APP_SHELL').toEqual([]);
+
+    for (const [rel, huella] of Object.entries(HUELLAS)) {
+      const real = 'sha512-' + crypto.createHash('sha512').update(fs.readFileSync(path.join(RAIZ, rel))).digest('base64');
+      expect(real, `${rel}: la copia oficial`).toBe(huella);
+    }
+  });
+});
+
+test.describe('LF — Leaflet que no llega', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  test('LF-2. El mapa completo sin Leaflet: el aviso, sano y sin recargarse; el 🌐🔄 lo trae y el mapa pinta la ruta', async ({ page, context }) => {
+    test.setTimeout(150_000);
+    const corte = await cortar(page, '**/js/vendor/leaflet.js*');
+    await arrancarPadre(page, context);
+    await page.evaluate(async () => {
+      globalThis.aventuraSeleccionada = 'Aventura1';
+      globalThis.idiomaSeleccionado = 'es';
+      await globalThis.__cargarDatosAventuraDiferidos();
+      await globalThis.mensajeria.despacharLocal({ tipo: globalThis.TIPOS_MENSAJE.NAVEGACION.MOSTRAR_MAPA_COMPLETO, datos: {} });
+    });
+    await expect.poll(() => aviso(page), { timeout: 15_000, message: 'con el primer intento fallido, el aviso del padre' }).toBe(true);
+    await expect.poll(() => vigiladoYListo(page, 'mapa-completo'), { timeout: 30_000, message: 'sin Leaflet, el frame está sano: vigilado y listo' }).toBe(true);
+    const mapa = () => marcoPorDireccion(page, 'mapa-completo.html');
+    await mapa().evaluate(() => { globalThis.__sinRecargar = true; });
+    await expect.poll(() => mapa().evaluate(() => globalThis.mensajeria.estadoDe('leaflet')), { timeout: 40_000, message: 'se rinde' }).toBe('falta');
+    expect(await mapa().evaluate(() => ({
+      sinRecargar: globalThis.__sinRecargar === true,
+      mapa: document.querySelector('#map.leaflet-container') !== null,
+    })), 'rendido: el mismo frame, sin recargarse, y sin mapa').toEqual({ sinRecargar: true, mapa: false });
+
+    corte.abrir();
+    await page.locator('#internet-action').click();
+    await expect.poll(() => mapa().evaluate(() => document.querySelectorAll('.leaflet-overlay-pane path').length), {
+      timeout: 20_000, message: 'el 🌐🔄 lo trae: el mapa se monta y pinta la ruta',
+    }).toBeGreaterThan(0);
+    await expect.poll(() => aviso(page), { timeout: 10_000, message: 'y el aviso se quita' }).toBe(false);
+  });
+
+  test('LF-3. El vídeo sin Leaflet: no empieza, con el aviso; el 🌐🔄 lo trae y empieza con su bocadillo', async ({ page, context }) => {
+    test.setTimeout(150_000);
+    const corte = await cortar(page, '**/js/vendor/leaflet.js*');
+    await arrancarPadre(page, context);
+    await page.waitForFunction(() => document.getElementById('seleccion')?.contentWindow?.mensajeria?.tieneControlador?.('SISTEMA.PADRE_CONFIRMA_HIJO_LISTO') === true, null, { timeout: 30_000 });
+    await page.frames().find((f) => f.name() === 'seleccion').evaluate(() => { idiomaSeleccionado = 'es'; void mostrar(4); });
+    await expect.poll(() => Boolean(marcoPorDireccion(page, 'video-intro.html')), { timeout: 10_000, message: 'el vídeo, en P4' }).toBe(true);
+    const vi = () => marcoPorDireccion(page, 'video-intro.html');
+    const empezado = () => vi().evaluate(() => ({
+      bocadillo: document.getElementById('jaime-band')?.classList.contains('on') === true,
+      caballero: document.getElementById('knight')?.classList.contains('show') === true,
+    }));
+    await expect.poll(() => aviso(page), { timeout: 15_000, message: 'con el primer intento fallido, el aviso del padre' }).toBe(true);
+    await expect.poll(() => vi().evaluate(() => globalThis.mensajeria?.estadoDe?.('leaflet') ?? null), { timeout: 40_000, message: 'se rinde' }).toBe('falta');
+    expect(await empezado(), 'sin Leaflet, el vídeo no empieza').toEqual({ bocadillo: false, caballero: false });
+
+    corte.abrir();
+    await page.locator('#internet-action').click();
+    await expect.poll(() => empezado().then((e) => e.bocadillo), { timeout: 20_000, message: 'el 🌐🔄 lo trae: el vídeo empieza con su primer bocadillo' }).toBe(true);
+    await expect.poll(() => aviso(page), { timeout: 10_000, message: 'y el aviso se quita' }).toBe(false);
+  });
+});

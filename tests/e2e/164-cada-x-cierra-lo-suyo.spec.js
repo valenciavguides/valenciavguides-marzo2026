@@ -285,9 +285,6 @@ for (const gesto of ['ratón', 'dedo']) {
     test(`EQ-5 (${gesto}). Saltar la intro`, async ({ page, context }) => {
       test.setTimeout(60_000);
       await prepararPagina(page, context);
-      // La intro pinta su mapa con Leaflet, que el arnés sustituye por un fichero vacío: sin él, `run()` se corta al
-      // empezar y el botón no llega a activarse. Se deja pasar el de verdad (la ruta registrada después es la que vale).
-      await page.route('**/unpkg.com/leaflet@1.9.4/**', (route) => route.continue());
       // Con `replay=1` (como la abre el asistente) el botón está activo desde el principio.
       const vi = await abrirHijoEnMarco(page, 'video-intro.html?lang=es&replay=1', { esperarPreparado: false });
       await vi.waitForFunction(() => document.getElementById('btn-skip').classList.contains('on'), null, { timeout: 15_000 });
@@ -300,10 +297,7 @@ for (const gesto of ['ratón', 'dedo']) {
 
     test(`EQ-6 (${gesto}). Con la aventura en marcha`, async ({ page, context }) => {
       test.setTimeout(300_000);
-      // El mapa completo pinta con Leaflet, que el arnés sustituye por un fichero vacío: aquí se deja pasar el de verdad
-      // (spec 54, MC-3). La ruta registrada después es la que se aplica.
       await prepararPagina(page, context);
-      await page.route('**/cdnjs.cloudflare.com/ajax/libs/leaflet/**', (route) => route.continue());
       await arrancarPadre(page);
       await arrancarAventura(page);
       // Los recordatorios salen solos por tiempo real (§4.7: diez segundos en la parada y cada veinte después) y se pintan

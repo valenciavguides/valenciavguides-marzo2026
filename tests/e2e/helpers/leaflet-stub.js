@@ -1,10 +1,9 @@
 /**
- * Un Leaflet de mentira para los specs que necesitan que el vídeo de introducción (video-intro.html) corra sus escenas:
- * video-intro carga Leaflet de unpkg, y stubCDNResources (helpers/boot.js) lo sirve vacío, así que sin `L` su run() se para
- * en el primer `L.map(…)`. Aquí `L` es una función encadenable: cualquier propiedad y cualquier llamada devuelven otra igual
+ * Un Leaflet de mentira, para los specs que hacen correr las escenas del vídeo de introducción (video-intro.html) sin
+ * pedir teselas a la red. `L` es una función encadenable: cualquier propiedad y cualquier llamada devuelven otra igual
  * (L.map(…).fitBounds(…), L.tileLayer(…).addTo(…), L.marker(…)…), y no es una promesa (`then` no existe). No pinta nada.
- * Se sirve en lugar del script de unpkg: `page.route('**\/unpkg.com/leaflet@*\/dist/leaflet.js', …)` después de
- * stubCDNResources.
+ * Se pone con `page.addInitScript({ path })`: con `L` ya puesto, cargarScriptConReintentos (js/utils.js) lo devuelve
+ * sin pedir js/vendor/leaflet.js.
  */
 (function () {
   'use strict';

@@ -950,6 +950,37 @@ export function importarConReintentos(url, opciones = {}) {
 }
 
 /**
+ * Una librería de terceros que es un script clásico (js/vendor/), por pedirConReintentos: la gemela de importarConReintentos
+ * para lo que no es un módulo. Cada intento pone un `<script>` nuevo en la cabecera; los reintentos, con una dirección nueva
+ * (direccionNueva). El evento `error` de un script no dice por qué no llega: errorDeUnFichero lo averigua (el corte de red,
+ * el plazo o el número de la respuesta), y con eso pedirConReintentos decide si reintenta, y el aviso de lo que falta, qué
+ * imagen enseña. Un script que llega y no define su global llega roto, y no se reintenta. Si el global ya está (lo dejó un
+ * intento anterior que llegó pasado su plazo), se devuelve sin pedir nada más.
+ * @param {string|URL} url - Relativa a la página
+ * @param {object} opciones - `global`: el nombre que el script define en globalThis (`L`, Leaflet); y las de pedirConReintentos
+ * @returns {Promise<*>} Lo que el script deja en globalThis[global]
+ */
+export function cargarScriptConReintentos(url, { global, ...opciones }) {
+    const direccion = new URL(url, globalThis.location?.href);
+    return pedirConReintentos(async (intento) => {
+        if (globalThis[global] !== undefined) return globalThis[global];
+        const src = intento === 0 ? direccion.href : direccionNueva(direccion.href);
+        await new Promise((resolver, rechazar) => {
+            const script = document.createElement('script');
+            script.src = src;
+            script.addEventListener('load', () => resolver(), { once: true });
+            script.addEventListener('error', () => {
+                script.remove();
+                void errorDeUnFichero(src).then(rechazar);
+            }, { once: true });
+            document.head.appendChild(script);
+        });
+        if (globalThis[global] === undefined) throw new Error(`${direccion.pathname}: llega y no define ${global}`);
+        return globalThis[global];
+    }, { descripcion: `script ${direccion.pathname}`, ...opciones });
+}
+
+/**
  * Escapa un valor para pintarlo en HTML, como texto o como valor de un atributo entre comillas
  * @param {*} valor - Lo que se va a pintar (se convierte a cadena)
  * @returns {string}

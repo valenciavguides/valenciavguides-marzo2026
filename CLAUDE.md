@@ -140,6 +140,7 @@ Cada decisión de código tiene una sola forma. Esta lista recoge las ya decidid
 - **Lo que viaja en un mensaje:** solo lo que lee el marco que lo recibe (o lo escribe entero en su registro); las claves preparadas para el backend, nombradas en el spec 251, que lo exige con el extractor de cargas (`tools/auditoria/extract-payload.cjs`, por destino).
 - **La posición del GPS:** la última lectura es del padre (`estadoPadre.gps.posicionUsuario`, que escribe él al recibirla); el mapa guarda su copia para dibujar y al padre solo le copia lo que decide él (`visualActivo`, `proximidadReal`). El spec 252 lo exige.
 - **Una tesela que no llega:** se vuelve a pedir, con el plazo y los reintentos de todo lo que la app descarga: la de MapLibre, por el protocolo `reintento://` al que la manda su `transformRequest`, con `pedirTesela`; la que es un `<img>`, con `vigilarTesela(img, url)` (la de una capa de Leaflet, con `vigilarTeselas(capa)` antes de añadir la capa al mapa; `js/utils.js`). El spec 253 lo exige.
+- **Librerías de terceros:** una copia de cada una en `js/vendor/`, en el `APP_SHELL` del service worker; ninguna página pide código ni estilos a otro origen. La que el usuario necesita y no está en la cabecera se pide con `conseguir` del bus y `cargarScriptConReintentos` (`js/utils.js`), como Leaflet en los dos mapas. El spec 257 lo exige.
 
 ## Documentación de autoridad
 

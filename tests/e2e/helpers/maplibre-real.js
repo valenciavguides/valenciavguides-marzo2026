@@ -52,9 +52,6 @@ async function arrancarConMapLibreReal(page, context, inicio, { fallos = 0 } = {
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: inicio.lat, longitude: inicio.lng, accuracy: 8 });
   const teselas = await teselasControladas(context, { fallos });
-  for (const patron of ['**/unpkg.com/**', '**/cdnjs.cloudflare.com/**']) {
-    await page.route(patron, (r) => r.fulfill({ contentType: /\.css(\?|$)/.test(r.request().url()) ? 'text/css' : 'text/javascript', body: '/* stub */' }));
-  }
   await injectInitSpy(page);
   await gotoAndWaitForFase1(page);
   expect(await page.evaluate(() => typeof globalThis.maplibregl?.Map?.prototype?.isStyleLoaded), 'el MapLibre de verdad').toBe('function');

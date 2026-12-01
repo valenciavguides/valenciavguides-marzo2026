@@ -101,7 +101,7 @@
     }
   </style>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha512-Zcn6bjR/8RZbLEpLIeOwNtzREBAJnUKESxces60Mpoj+2okopSAcSUIUOseddDm0cxnGQzxIR7vJgsLZbdLE3w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="js/vendor/leaflet.css" />
 </head>
 <body>
 
@@ -118,8 +118,6 @@
       </div>
     </div>
   </div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <script type="module">
     /*
@@ -142,7 +140,7 @@
     import { TIPOS_MENSAJE } from './js/constants.js';
     import logger from './js/logger.js';
     import { capaQueSeCierraConAtras } from './js/capa-con-atras.js';
-    import { puntosDelCamino, vigilarTeselas } from './js/utils.js';
+    import { cargarScriptConReintentos, puntosDelCamino, vigilarTeselas } from './js/utils.js';
 
     // Publica el logger en el globalThis de ESTA ventana. Cada iframe tiene el suyo, y el
     // `globalThis.logger = ...` de codigo-padre.html solo alcanza al del padre: sin esta
@@ -160,22 +158,38 @@
     const tienePadre = globalThis.parent && globalThis.parent !== globalThis;
     if (tienePadre) await bus.inicializarMensajeria({ id: 'mapa-completo' });
 
-    // maxZoom 19: el último nivel de sus teselas (la capa de OpenStreetMap, abajo, llega al 19 y Leaflet no la dibuja por
-    // encima). Con más, el mapa seguía acercándose y se quedaba gris, sin calles. Es el mismo tope que el mapa moderno
-    // del padre (CONFIG.MAPA.ZOOM_MAX), por lo mismo (guía §32.4; spec 181).
-    // Sin botones de zoom, como el mapa moderno y el antiguo (decisión del usuario): se acerca con los dedos en una pantalla
-    // táctil y con la rueda del ratón (o Ctrl + rueda) en el PC.
-    const map = L.map('map', { center: [39.476, -0.375], zoom: 15, maxZoom: 19, zoomControl: false });
+    // Leaflet (js/vendor/leaflet.js, que el service worker guarda al instalarse) se pide como lo que pide el usuario: con
+    // plazo y reintentos, y si no llega, con el aviso de lo que falta y su 🌐🔄 (conseguir, js/mensajeria.js). El mapa se
+    // monta cuando llega, a la primera o más tarde (alLlegarTarde). Los mensajes del padre, el apretón de manos y el montaje
+    // no lo esperan: sin Leaflet este frame sigue sano y no se recarga, y lo que se pinta espera a mapaListo. Sin padre no
+    // se pide: no hay nada que pintar.
+    let map = null;
     let _bounds = null;
-
-    // Una tesela que falla o no llega en su plazo se vuelve a pedir, en vez de quedarse sin pintar: vigilarTeselas
-    // (js/utils.js), con la pauta de lo que la app descarga (spec 253).
-    const capa = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap contributors'
+    const mapaListo = new Promise((montado) => {
+      if (!tienePadre) return;
+      const montar = () => { map ??= crearMapa(); montado(map); };
+      bus.conseguir('leaflet', () => cargarScriptConReintentos('js/vendor/leaflet.js', { global: 'L' }), { alLlegarTarde: montar })
+        .then(montar, (error) => logger.error('[mapa-completo] Leaflet no ha llegado; el mapa lo espera:', error?.message));
     });
-    vigilarTeselas(capa);
-    capa.addTo(map);
+
+    function crearMapa() {
+      // maxZoom 19: el último nivel de sus teselas (la capa de OpenStreetMap, abajo, llega al 19 y Leaflet no la dibuja por
+      // encima). Con más, el mapa seguía acercándose y se quedaba gris, sin calles. Es el mismo tope que el mapa moderno
+      // del padre (CONFIG.MAPA.ZOOM_MAX), por lo mismo (guía §32.4; spec 181).
+      // Sin botones de zoom, como el mapa moderno y el antiguo (decisión del usuario): se acerca con los dedos en una pantalla
+      // táctil y con la rueda del ratón (o Ctrl + rueda) en el PC.
+      const nuevo = L.map('map', { center: [39.476, -0.375], zoom: 15, maxZoom: 19, zoomControl: false });
+      // Una tesela que falla o no llega en su plazo se vuelve a pedir, en vez de quedarse sin pintar: vigilarTeselas
+      // (js/utils.js), con la pauta de lo que la app descarga (spec 253).
+      const capa = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      });
+      vigilarTeselas(capa);
+      capa.addTo(nuevo);
+      globalThis.addEventListener('resize', () => nuevo.invalidateSize());
+      return nuevo;
+    }
 
     function _reajustarVista() {
       map.invalidateSize();
@@ -209,8 +223,6 @@
     // Sin padre no hay a quién avisar ni quién lo pida: la ficha se abre desde un marcador, y los marcadores salen de
     // los datos que manda el padre.
     const avisarFicha = tienePadre ? capaQueSeCierraConAtras(cerrarOverlay) : null;
-
-    globalThis.addEventListener('resize', () => map.invalidateSize());
 
     // ── Pintado: se ejecuta cuando llegan las coordenadas del padre ───────
     let _pintado = false;
@@ -270,17 +282,22 @@
     // entera al padre. Ese tipo no lo enviaba nadie, en ningun fichero del proyecto: era un
     // camino muerto que mantenia viva `rutaCompleta` solo para alimentarlo.
     if (tienePadre) {
+      // Lo que llega se pinta con el mapa montado (mapaListo, arriba).
       bus.registrarControlador(TIPOS_MENSAJE.MAPA_COMPLETO.DATOS, (mensaje) => {
-        pintarRuta(mensaje.datos?.coordenadas);
-        marcarCompletados(mensaje.datos?.numerosCompletados);
+        void mapaListo.then(() => {
+          pintarRuta(mensaje.datos?.coordenadas);
+          marcarCompletados(mensaje.datos?.numerosCompletados);
+        });
       });
 
       // El overlay acaba de hacerse visible: hasta ahora el contenedor no tenia tamaño y
       // medir era inutil. El segundo intento cubre la animacion de apertura.
       bus.registrarControlador(TIPOS_MENSAJE.MAPA_COMPLETO.VISIBLE, (mensaje) => {
-        marcarCompletados(mensaje?.datos?.numerosCompletados);
-        _reajustarVista();
-        setTimeout(_reajustarVista, 300);
+        void mapaListo.then(() => {
+          marcarCompletados(mensaje?.datos?.numerosCompletados);
+          _reajustarVista();
+          setTimeout(_reajustarVista, 300);
+        });
       });
 
       // Pedir los datos, sin decir de que aventura: la decide el padre, la que eligio el usuario
