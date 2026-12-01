@@ -13,16 +13,18 @@
  *
  *   BM-1  En el código: la hoja común la enlazan la selección, el padre, el vídeo y hijo4; ninguna página copia la caja de
  *         los botones ni la animación de la órbita; y la pausa al pasar por encima va dentro de `@media (hover: hover)`.
- *   BM-2  En el padre, en un móvil (Pixel 5, sin «hover»): la flecha de las pantallas del dispositivo ocupa el botón desde
- *         arriba, y tocado el botón, sigue moviéndose.
+ *   BM-2  En el padre, la flecha de las pantallas del dispositivo ocupa el botón desde arriba; con un puntero que pasa por
+ *         encima (los proyectos de escritorio), pasar por encima la pausa; sin «hover» (pixel5 e iphone12), tocado el
+ *         botón, sigue moviéndose. Cada proyecto prueba lo que le toca: la emulación de móvil (`isMobile`) no existe en
+ *         Firefox.
  *   BM-3  En la selección (P1) y en el vídeo de introducción, la flecha ocupa también el botón desde arriba.
  *
- * ROJO ANTES QUE VERDE: con las copias y la hoja anterior caen BM-1 (las copias) y BM-2 (la flecha a media altura, y
- * parada tras tocar); BM-3 pasa antes y después (la selección y el vídeo la centraban con flex).
+ * ROJO ANTES QUE VERDE: con las copias y la hoja anterior caen BM-1 (las copias) y BM-2 (la flecha a media altura; en
+ * pixel5 e iphone12, además, parada tras tocar); BM-3 pasa antes y después (la selección y el vídeo la centraban con flex).
  */
 'use strict';
 
-const { test, expect, devices } = require('@playwright/test');
+const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./helpers/boot');
@@ -63,30 +65,35 @@ test.describe('BM — Los botones del mundo, un solo estilo', () => {
     expect(hoja, 'control: la pausa existe, dentro de su media').toMatch(/@media\s*\(hover:\s*hover\)\s*\{[^@]*animation-play-state:\s*paused/);
   });
 
-  test.describe('en un móvil', () => {
-    test.use({ ...devices['Pixel 5'] });
+  test('BM-2. Las pantallas del dispositivo del padre: la flecha desde arriba; con ratón se pausa encima, sin «hover» tocar no', async ({ page, context }) => {
+    test.setTimeout(90_000);
+    await context.grantPermissions(['geolocation']);
+    await context.setGeolocation({ latitude: 39.47876, longitude: -0.37626 });
+    await page.addInitScript({ path: MAPLIBRE_STUB });
+    await injectInitSpy(page);
+    await stubCDNResources(page);
+    await gotoAndWaitForFase1(page);
+    await page.evaluate(() => { globalThis.idiomaSeleccionado = 'es'; void globalThis.mostrarAvisosDelDispositivo(); });
+    const boton = page.locator('#avisos-dispositivo .btn-mundo-verde');
+    await expect(boton).toBeVisible({ timeout: 10_000 });
+    const f = await flechaDe(page, '#avisos-dispositivo .btn-mundo-verde');
+    expect(f, 'la flecha ocupa el botón desde arriba').toEqual({ arriba: 0, alto: f.altoBoton, altoBoton: f.altoBoton });
 
-    test('BM-2. Las pantallas del dispositivo del padre: la flecha desde arriba, y tocado el botón, sigue moviéndose', async ({ page, context }) => {
-      test.setTimeout(90_000);
-      await context.grantPermissions(['geolocation']);
-      await context.setGeolocation({ latitude: 39.47876, longitude: -0.37626 });
-      await page.addInitScript({ path: MAPLIBRE_STUB });
-      await injectInitSpy(page);
-      await stubCDNResources(page);
-      await gotoAndWaitForFase1(page);
-      expect(await page.evaluate(() => globalThis.matchMedia('(hover: hover)').matches), 'precondición: un móvil, sin «hover»').toBe(false);
-      await page.evaluate(() => { globalThis.idiomaSeleccionado = 'es'; void globalThis.mostrarAvisosDelDispositivo(); });
-      const boton = page.locator('#avisos-dispositivo .btn-mundo-verde');
-      await expect(boton).toBeVisible({ timeout: 10_000 });
-      const f = await flechaDe(page, '#avisos-dispositivo .btn-mundo-verde');
-      expect(f, 'la flecha ocupa el botón desde arriba').toEqual({ arriba: 0, alto: f.altoBoton, altoBoton: f.altoBoton });
-
+    const tiempo = () => page.evaluate(() => document.querySelector('#avisos-dispositivo .contenedor-flecha').getAnimations()[0]?.currentTime ?? null);
+    const conHover = await page.evaluate(() => globalThis.matchMedia('(hover: hover)').matches);
+    if (conHover) {
+      await boton.hover();
+      const parada = await tiempo();
+      // VENTANA-OBSERVACION: BM-2 comprueba que con el ratón encima la flecha NO avanza; no hay condición que esperar
+      await page.waitForTimeout(600);
+      expect((await tiempo()) - parada, 'con el ratón encima, la flecha se para').toBeLessThan(50);
+      await page.mouse.move(0, 0);
+    } else {
       await boton.tap();
       await expect.poll(() => page.evaluate(() => document.getElementById('avisos-dispositivo')?.dataset.pantalla), { timeout: 5_000 }).toBe('ajustes');
-      const tiempo = () => page.evaluate(() => document.querySelector('#avisos-dispositivo .contenedor-flecha').getAnimations()[0]?.currentTime ?? null);
-      const antes = await tiempo();
-      await expect.poll(async () => (await tiempo()) - antes, { timeout: 3_000, message: 'tocado el botón, la flecha sigue moviéndose' }).toBeGreaterThan(500);
-    });
+    }
+    const antes = await tiempo();
+    await expect.poll(async () => (await tiempo()) - antes, { timeout: 3_000, message: conHover ? 'el ratón fuera, la flecha sigue' : 'tocado el botón, la flecha sigue moviéndose' }).toBeGreaterThan(500);
   });
 
   test('BM-3. La selección (P1) y el vídeo de introducción: la flecha ocupa el botón desde arriba', async ({ page }) => {
