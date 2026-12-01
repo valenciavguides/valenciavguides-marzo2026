@@ -2346,9 +2346,9 @@ El `file` de `audios.json` nombra ya la copia (`publico/audios/espanol/01-intro-
 - `#audio-intro-progreso-barra`/`#audio-intro-progreso-relleno` — barra de progreso que se actualiza en cada `timeupdate` (`currentTime/duration`); `#audio-intro-tiempo` — etiqueta `m:ss / m:ss` (`_formatearTiempoAudioIntro()`), actualizada en `timeupdate` y `loadedmetadata` (para el total, no disponible hasta que el navegador conoce la duración real).
 - `.audio-player-container` (el marco con fondo crema/borde azul) es 100% CSS responsivo (`clamp()`/`vw`, nunca un píxel fijo) — define la posición y el tamaño visibles; el contenido de dentro es lo único que cambia según haya audio real o no.
 
-**El guante apunta al botón real, calculado, no a una coordenada adivinada:** `_posicionarGuanteSobreBoton(guante, boton)` calcula `left`/`top` con `getBoundingClientRect()` del botón propio y de `#pantalla11` (su contenedor `position:relative`) — centrado horizontal sobre el botón, apoyado justo encima. Se recalcula en cada ciclo del guante (cada 5s mientras siga sin pulsarse), así que también se adapta si el layout cambia entre medias (rotación de pantalla, etc.). `.guante-play-hint` anima `left` (no `right`) con el valor que calcula esta función. Cuando no hay audio real, `_audioIntroYaReproducido` se marca `true` directamente en `cargarAudioIntro()` — el guante nunca llega a animarse hacia un botón oculto. El dispatcher de P11 (`_ACCION_PANTALLA[11]`) es `async` y espera (`await`) a `cargarAudioIntro()` antes de arrancar el guante, para que la decisión de si hay botón real que señalar esté resuelta antes de animar nada.
+**El guante apunta al botón real, calculado, no a una coordenada adivinada:** `_posicionarGuanteSobreBoton(guante, boton)` calcula `left`/`top` con `getBoundingClientRect()` del botón propio y de `#pantalla11` (su contenedor `position:relative`) y del guante, con la punta del dedo en el centro del botón: `PUNTA_DEL_GUANTE` (`{ x: 166 / 369, y: 164 / 677 }`) es la punta del índice en fracciones del ancho y del alto de su imagen, `guantelete_mira_arriba.png` (369×677, la fila opaca más alta), así que el guante cae exacto sobre el play en cualquier pantalla. Se recalcula en cada ciclo del guante (cada 5s mientras siga sin pulsarse), así que también se adapta si el layout cambia entre medias (rotación de pantalla, etc.). `.guante-play-hint` anima `left` (no `right`) con el valor que calcula esta función. Cuando no hay audio real, `_audioIntroYaReproducido` se marca `true` directamente en `cargarAudioIntro()` — el guante nunca llega a animarse hacia un botón oculto. El dispatcher de P11 (`_ACCION_PANTALLA[11]`) es `async` y espera (`await`) a `cargarAudioIntro()` antes de arrancar el guante, para que la decisión de si hay botón real que señalar esté resuelta antes de animar nada.
 
-Cubierto por `tests/e2e/45-texto-intro-fallback-idioma.spec.js` (grupo AI: sin fichero real, el botón se habilita directamente y el reproductor se oculta entero — AI-1; con fichero real (español), el botón sigue exigiendo el evento `play` real y el reproductor se muestra — AI-2; pulsar el botón propio reproduce el `<audio>` real, cambia el icono a pausa, y habilita "siguiente" — AI-3; `_posicionarGuanteSobreBoton()` calcula `left`/`top` correctamente a partir de rects sintéticos conocidos — AI-4, con `getBoundingClientRect()` sustituido en el test porque `#pantalla11` usa `height:100dvh`, que en el arnés de iframe anidado de este archivo resuelve a 0, sin layout real que medir).
+Cubierto por `tests/e2e/45-texto-intro-fallback-idioma.spec.js` (grupo AI: sin fichero real, el botón se habilita directamente y el reproductor se oculta entero — AI-1; con fichero real (español), el botón sigue exigiendo el evento `play` real y el reproductor se muestra — AI-2; pulsar el botón propio reproduce el `<audio>` real, cambia el icono a pausa, y habilita "siguiente" — AI-3; `_posicionarGuanteSobreBoton()` pone la punta del dedo en el centro del botón con rects sintéticos conocidos — AI-4, con `getBoundingClientRect()` sustituido en el test porque `#pantalla11` usa `height:100dvh`, que en el arnés de iframe anidado de este archivo resuelve a 0, sin layout real que medir). Con el layout real, dentro del padre, `265-el-guante-cae-sobre-el-play.spec.js` mide en un móvil, una tableta y un ordenador que la punta del dedo —sacada de la propia imagen, de su canal alfa— cae en el centro del botón de play.
 
 **La imagen de P5** (`imagenes/imagenes-aplicación/en-busca-<carpeta>.png`) se llama como la carpeta del idioma en `LANG_ARCHIVO_PARRAFOS` (`js/data-loader.js`): `en-busca-espanol.png`, `en-busca-ingles.png` … `en-busca-ucraniano.png`. Es la misma forma de nombrar un idioma en una ruta que la de los audios, la carpeta pública y las imágenes por idioma, y el listado de paradas del padre la enseña con la misma regla. `confirmarIdioma()` la pone en `#en-busca-imagen` (antes de mostrar P4), con la carpeta que da `_carpetaIdioma()`; un idioma sin carpeta se queda sin imagen, con un `error` en el registro. Que las doce existan con esa grafía lo comprueba `npm run verificar-rutas`.
 
@@ -4905,7 +4905,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-221c8d44a7c1'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-6f2156434062'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -8220,6 +8220,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `262-los-emojis-de-la-ruta-el-doble-que-su-linea.spec.js` | 1 | En el mapa, con el MapLibre de verdad y un tramo dibujado, el 📌 y el 🎯 miden en los zooms 15, 17, 18 y 19 al menos el doble del grosor de la línea del tramo (ED-1), y en el 15, donde la curva ya da más, manda la curva (ED-2) (§4.6, «Escalado dinámico»). |
 | `263-completadas-en-rojo-la-actual-en-verde.spec.js` | 4 | En el listado de paradas y en el mapa completo, las paradas completadas en rojo y la actual en verde (§7.2, §11, «El mapa completo»). En AVENTURA, con las paradas completadas hasta una con número de mapa, el listado la pone en verde y las anteriores en rojo, también las filas de puente, y los números actuales son los suyos (CO-1); en CASA, la elegida en hijo5, sola y en verde (CO-2); al completar la siguiente, el verde pasa a ella y la anterior se pone en rojo (CO-3). Con la parada actual sin referencia propia, el verde del mapa va en la última referencia por la que se ha pasado: en «Calle Muro de Santa Ana» (Aventura1, sin número), el 1; en «Iglesia de San Lorenzo», tras un tramo que pasa por el 2, el 2; y dentro de los Jardines del Real de la de 34 km, el 77, la referencia de los Jardines (CO-4). Con las completadas en verde y sin fila actual caen los cuatro; con el verde solo en los números de la parada actual, CO-4. |
 | `264-las-opciones-de-los-retos-en-columna.spec.js` | 3 | Las opciones de los retos, alineadas a la izquierda y con los círculos en columna (§7.5, «4 tipos de reto»; §14, «Texto del reto»): en hijo4, un reto de opciones con textos de largo distinto, cada fila empieza en el borde izquierdo de la caja del reto y los círculos quedan en columna (RO-1); lo mismo en los retos R-1 (RO-2) y R-2 (RO-3) de la selección. Control en los tres: alguna fila ocupa menos que su caja. Con las filas centradas caen los tres. |
+| `265-el-guante-cae-sobre-el-play.spec.js` | 3 | El guante del audio de la selección (P11) cae con la punta del dedo en el centro del botón de play, en un móvil (390×844, GU-1), una tableta (820×1180, GU-2) y un ordenador (1366×768, GU-3) (§7.1, «El guante apunta al botón real»). La punta del dedo se mide en la propia imagen del guante, la fila opaca más alta de su canal alfa en un canvas, no con la constante del código. Con el guante apoyado encima del botón caen los tres. |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8765,7 +8766,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 254 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 255 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9284,7 +9285,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-221c8d44a7c1';
+const CACHE_VERSION = 'v-6f2156434062';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12686,7 +12687,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-221c8d44a7c1';
+const CACHE_VERSION = 'v-6f2156434062';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14673,16 +14674,16 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 |---|---|---|---|
 | `_adelantarTextosDeLaDemo` | clásico 3 (L1086) | módulo 1 | función/objeto |
 | `_devModeActivo` | clásico 3 (L984) | módulo 1 | estado |
-| `_resetearFlagsContenido` | clásico 3 (L2513) | módulo 1 | función/objeto |
-| `continuarTrasElegirAventura` | clásico 3 (L2534) | módulo 1 | función/objeto |
-| `_pintarTarjetasDeAventura` | módulo 1 (L2866) | clásico 3 | función/objeto |
-| `enviarValoracion` | módulo 1 (L2559) | clásico 3 | estado |
-| `seleccionarAventura` | módulo 1 (L2892) | clásico 3 | función/objeto |
-| `TEXTOS_VALORACION` | módulo 1 (L2563) | clásico 3 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L2606) | clásico 3 | función/objeto |
-| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2562) | clásico 3 | función/objeto |
-| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2561) | clásico 3 | función/objeto |
-| `TRADUCCIONES_REANUDACION` | módulo 1 (L2564) | clásico 3 | función/objeto |
+| `_resetearFlagsContenido` | clásico 3 (L2516) | módulo 1 | función/objeto |
+| `continuarTrasElegirAventura` | clásico 3 (L2537) | módulo 1 | función/objeto |
+| `_pintarTarjetasDeAventura` | módulo 1 (L2869) | clásico 3 | función/objeto |
+| `enviarValoracion` | módulo 1 (L2562) | clásico 3 | estado |
+| `seleccionarAventura` | módulo 1 (L2895) | clásico 3 | función/objeto |
+| `TEXTOS_VALORACION` | módulo 1 (L2566) | clásico 3 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L2609) | clásico 3 | función/objeto |
+| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2565) | clásico 3 | función/objeto |
+| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2564) | clásico 3 | función/objeto |
+| `TRADUCCIONES_REANUDACION` | módulo 1 (L2567) | clásico 3 | función/objeto |
 
 **El estado que el módulo escribe y el clásico lee.** Un `let` de nivel superior del `<script>` clásico es visible y asignable desde los módulos del mismo documento: el módulo de la selección escribe `idiomaSeleccionado`, `aventuraSeleccionada`, `aventuraIniciando`, `timerProgresoCarga` o `modoDespedida` por su nombre, y el clásico lee el valor nuevo. `globalThis.x = v` no sirve: crea una propiedad aparte que el clásico, que lee el `let`, no ve. Si la elección no llegara a su variable, nada la sustituye: la selección no encuentra datos de ninguna aventura, y la activación lleva la aventura vacía, que el padre rechaza en voz alta. Lo cubren `tests/e2e/82-seleccion-usa-la-aventura-elegida.spec.js` y `tests/e2e/135-la-eleccion-se-sabe-siempre.spec.js`.
 

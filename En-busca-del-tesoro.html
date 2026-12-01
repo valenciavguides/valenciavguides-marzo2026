@@ -1137,20 +1137,23 @@
     let _audioIntroYaReproducido = false;
     let _guanteHintIntervalId = null;
 
-    // Calcula la posición real del botón de play propio (getBoundingClientRect, relativo
-    // a #pantalla11, que es el bloque position:relative que contiene al guante) — antes
-    // se usaba un right:80vw fijo "a ojo", que solo acertaba en una pantalla/navegador
-    // concretos porque el reproductor nativo se dibuja distinto en cada uno (2026-08-19).
-    // Con el botón propio, sabemos su posición exacta en cualquier pantalla.
+    // La punta del índice del guantelete, en fracciones del ancho y del alto de su imagen: medida en
+    // guantelete_mira_arriba.png (369×677), la fila opaca más alta, en x 166 e y 164.
+    const PUNTA_DEL_GUANTE = { x: 166 / 369, y: 164 / 677 };
+
+    // Pone la punta del dedo del guante en el centro del botón de play propio, en cualquier pantalla (decisión del
+    // usuario: «que caiga exacto sobre el play»). Con la posición real del botón (getBoundingClientRect, relativa a
+    // #pantalla11, el bloque position:relative que contiene al guante) y el tamaño con que se pinta el guante. Con el
+    // guante apoyado encima del botón (su borde de arriba un 70 % de su alto por encima), la punta caía casi media
+    // imagen por encima del play.
     function _posicionarGuanteSobreBoton(guante, boton) {
       const pantalla = document.getElementById('pantalla11');
       if (!pantalla) return;
       const rPantalla = pantalla.getBoundingClientRect();
       const rBoton = boton.getBoundingClientRect();
       const rGuante = guante.getBoundingClientRect();
-      // Centrado horizontalmente sobre el botón, apoyado justo encima de él.
-      const left = (rBoton.left - rPantalla.left) + (rBoton.width / 2) - (rGuante.width / 2);
-      const top = (rBoton.top - rPantalla.top) - rGuante.height * 0.7;
+      const left = (rBoton.left - rPantalla.left) + rBoton.width / 2 - rGuante.width * PUNTA_DEL_GUANTE.x;
+      const top = (rBoton.top - rPantalla.top) + rBoton.height / 2 - rGuante.height * PUNTA_DEL_GUANTE.y;
       guante.style.left = `${left}px`;
       guante.style.top = `${top}px`;
     }

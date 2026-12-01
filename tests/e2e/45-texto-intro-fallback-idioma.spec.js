@@ -212,10 +212,10 @@ test.describe('AI — cargarAudioIntro(): #btn-siguiente-audio-intro no se queda
       return { left: guante.style.left, top: guante.style.top };
     });
 
-    // Botón sintético: left=120..180 (ancho 60, centro en 150), top=300. Guante: ancho 90.
-    // left esperado = centro del botón (150) - mitad del guante (45) = 105.
-    // top esperado = top del botón (300) - 70% de la altura del guante (0.7*90=63) = 237.
-    expect(resultado.left, 'El guante debe centrarse horizontalmente sobre el centro real del botón').toBe('105px');
-    expect(resultado.top, 'El guante debe apoyarse justo encima del botón real').toBe('237px');
+    // Botón sintético: 120..180 × 300..360 (centro en 150, 330). Guante: 90×90. La punta del dedo, en las fracciones
+    // PUNTA_DEL_GUANTE de su imagen, tiene que caer en el centro del botón. Con medidas reales, el spec 265.
+    const punta = await frame.evaluate(() => PUNTA_DEL_GUANTE);
+    expect(parseFloat(resultado.left) + 90 * punta.x, 'la punta del dedo, en el centro del botón (x)').toBeCloseTo(150, 3);
+    expect(parseFloat(resultado.top) + 90 * punta.y, 'la punta del dedo, en el centro del botón (y)').toBeCloseTo(330, 3);
   });
 });
