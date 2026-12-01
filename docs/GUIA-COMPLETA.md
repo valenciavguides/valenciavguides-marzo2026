@@ -1387,7 +1387,7 @@ Cubierto por `tests/e2e/22-carteles-informativos.spec.js`, prueba CI-6: dispara 
 - Cada script del padre llama a `enviarMensaje` por su alias local (`enviarMensaje_S1`, `enviarMensaje_S2`…), sin ningún envoltorio intermedio.
 - Quien necesita disparar un `SISTEMA.CAMBIO_MODO` desde dentro del padre lo despacha con `globalThis.mensajeria.despacharLocal({ tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO, datos: { modo } })`, que siempre devuelve una Promise.
 
-**Contenido:** dos líneas de texto sobre fondo `#fff8e7` (mismo celeste-crema que el panel de texto en `btn-imagen` de hijo2), borde `clamp(2.5px,0.6vmin,4px)` sólido `#FF8C00` (el naranja estándar de toda la app — badges, selector de mapa, círculo de activación de 15m), esquinas redondeadas `0.75rem`:
+**Contenido:** dos líneas de texto sobre fondo `#fff8e7` (mismo celeste-crema que el panel de texto en `btn-imagen` de hijo2), borde `clamp(2.5px,0.6vmin,4px)` sólido `var(--vv-naranja)`, `#F28500`, el naranja de las ventanas flotantes y de la ✗ (§13, «Las ventanas flotantes, un solo estilo»), esquinas redondeadas `0.75rem`:
 
 - Línea 1 (eyebrow, mayúsculas, `#8b5e1a`): el nombre de la aventura, de `_nombreDeAventura(aventuraSeleccionada)` (Script 1). Es la única función que lo lee de `INDICE_AVENTURAS[…].nombre`, para los cinco carteles, el modal de fin y el diálogo de reanudación (que saca el del idioma de `MAPEO_IDIOMAS` con `_nombreDeIdioma()`); si el índice no lo trae, enseña el id y lo dice con un error en el log.
 - Línea 2 (`#333`): el mensaje combinado, construido a partir de `TRADUCCIONES_CARTEL_TRANSICION` (`js/traducciones-ui.js`, 12 idiomas) — plantilla `terminaParada`/`terminaTramo` según `tipo1`, con `{nombre}` sustituido por `nombre1` —el nombre del elemento terminado en el idioma elegido, que `marcarParadaCompletada()` le pide al compositor de los nombres en pantalla (§10.1, «Nombres en pantalla»; sin él, el de su fila de `DATOS_PADRE`, en español)— (escapado con `escaparHTML()` de `js/utils.js`, previene inyección HTML si un nombre de parada llegara a contener caracteres especiales); si hay elemento siguiente, se concatena ` — ` + plantilla `empiezaParada`/`empiezaTramo` según `tipo2` con `nombre2`. En español: *"Ha terminado la parada Torres de Serranos — va a empezar la parada Portal de la Mar"*. Si las dos son paradas con el mismo nombre en pantalla (dos paradas seguidas en el mismo sitio, como las de la Lonja de la Aventura1, que en sus filas de `DATOS_PADRE` llevan cada una el suyo), la segunda mitad es la plantilla `empiezaParadaMismoLugar`, que no repite el nombre: *"Ha terminado la parada Plaza de la Virgen — va a empezar la siguiente, en el mismo lugar"*. Todas las plantillas usan registro formal ("usted"/equivalente por idioma — mismo criterio que `TRADUCCIONES_FINALIZACION`, ver más abajo) y frases naturales por idioma, no traducciones literales palabra por palabra (p. ej. polaco usa una construcción impersonal — "następny przystanek: {nombre}" — en vez de un pronombre de género que no se puede inferir).
@@ -1461,7 +1461,7 @@ Con «avanzar» y play pulsables, dos iconos: avanzar (`fotoruta-A-B.png`) y aud
 
 Tras confirmar el idioma en la selección —el «Sí» de P3, antes del vídeo de introducción— y al continuar una aventura guardada, el padre enseña dos pantallas seguidas con `mostrarAvisosDelDispositivo()` (Script 1, publicada en `globalThis`): «Calibración de la brújula» (mover el dispositivo en el aire dibujando un ocho) y «Ajustes de su dispositivo» (quitar el giro automático de la pantalla y el ahorro de batería). La llaman dos sitios: `_hdl_SELECCION_IDIOMA_CONFIRMADO` (Script 2), al recibir el «Sí» de P3; y `ejecutarReanudacion()` (§25.10), con la aventura ya restaurada y la pantalla de espera quitada. Al empezar la aventura (P17) no salen.
 
-- **Aspecto:** una ventana flotante con el de los carteles (§4.7h): fondo `#fff8e7`, borde `clamp(2.5px,0.6vmin,4px) solid #FF8C00`, esquinas de `0.75rem`, sombra y Verdana. Centrada (`top:50%; left:50%; transform:translate(-50%,-50%)`), de `min(calc(100vw - 2 * (var(--franja-lateral) + 12px)), 30rem)` de ancho —cabe entre las dos franjas laterales, así que en un móvil no tapa el botón del chat, el selector de mapa ni la brújula— y como mucho `80vh` de alto, con desplazamiento si el texto no cabe. Arriba el título (`<h2>`, `#8b5e1a`), debajo el texto y abajo el botón del mundo verde con la flecha (`.btn-mundo-verde`, de `css/botones-mundo.css`, el mismo de toda la PWA). No lleva ✗: se sale con ese botón.
+- **Aspecto:** una ventana flotante con el de los carteles (§4.7h): fondo `#fff8e7`, borde `clamp(2.5px,0.6vmin,4px) solid var(--vv-naranja)`, esquinas de `0.75rem`, sombra y Verdana. Centrada (`top:50%; left:50%; transform:translate(-50%,-50%)`), de `min(calc(100vw - 2 * (var(--franja-lateral) + 12px)), 30rem)` de ancho —cabe entre las dos franjas laterales, así que en un móvil no tapa el botón del chat, el selector de mapa ni la brújula— y como mucho `80vh` de alto, con desplazamiento si el texto no cabe. Arriba el título (`<h2>`, `#8b5e1a`), debajo el texto y abajo el botón del mundo verde con la flecha (`.btn-mundo-verde`, de `css/botones-mundo.css`, el mismo de toda la PWA). No lleva ✗: se sale con ese botón.
 - **El botón:** en la primera pantalla pasa a la segunda; en la segunda cierra la ventana. Su `title` y su `aria-label` son el `siguiente` del idioma. La pantalla que se ve va en `data-pantalla` (`brujula` o `ajustes`). La promesa que devuelve `mostrarAvisosDelDispositivo()` se cumple con `true` al cerrarse la ventana, o en seguida con `false` si no hay textos para el idioma, y entonces lo dice con `logger.error`.
 - **Textos:** `TRADUCCIONES_AVISOS_DISPOSITIVO` (`js/traducciones-ui.js`), en los 12 idiomas y de usted, en el idioma elegido (`globalThis.idiomaSeleccionado`: el confirmado en P3, o el de la aventura guardada al continuar): `brujulaTitulo`, `brujulaTexto`, `ajustesTitulo`, `ajustesTexto` y `siguiente`. Los dos textos llevan el logo de València be Guides en línea, con la marca `{{IMG:logo_alargado_3}}` en el sitio que le toca en cada idioma; lo pinta `renderTextoConImagenes()` (§7.7) con la clase `texto-imagen-inline` (a la altura del texto, `1.4em`) y el texto alternativo «València be Guides».
 - **En la selección:** el «Sí» de P3 (`confirmarIdioma()`) esconde los dos botones de P3 —y desde el primer instante dejan de aceptar pulsaciones, porque `.btn` tiene un fundido de 0,2 s— y manda `SELECCION.IDIOMA_CONFIRMADO { timestamp }` al padre, con acuse. El padre contesta en seguida y enseña la ventana encima de la selección (`#seleccion` va en el z-index 2000). Al cerrarla, manda a la selección `SELECCION.AVISOS_DISPOSITIVO_CERRADOS { enseñadas }`, y la selección pasa a P4, el vídeo. El cierre va en un mensaje aparte porque la fila de un tipo no puede quedarse esperando al usuario (§10.24, BC-14). Sin el acuse del padre, los botones de P3 vuelven y el «Sí» se puede repetir; sin textos para el idioma, la ventana no sale (lo dice el log) y la selección pasa igual al vídeo. Los dos botones vuelven cada vez que se llega a P3 (`_ACCION_PANTALLA[3]`).
@@ -2624,7 +2624,7 @@ Ventana flotante gestionada íntegramente por el padre (mismo patrón que la ven
 
 **Disparo**: click en `#icono-listado-paradas` → hijo1 envía `PARADAS.LISTADO_TOGGLE { timestamp }` al padre → `_hdl_PARADAS_LISTADO_TOGGLE` (`codigo-padre.html`, mismo bloque que `_hdl_TEMPORIZADOR_TOGGLE`) crea (la primera vez) o alterna la visibilidad de `#ventana-listado-paradas-padre`.
 
-**Ventana** (`.ventana-listado-paradas-padre`): `position:fixed`, centrada (`top:50%;left:50%;transform:translate(-50%,-50%)`), `width:85vw;height:85vh`, fondo `#fff8e7` (el mismo crema que usa `.texto-parada-overlay` — el texto de la ventana de la imagen de hijo2, ver §14, «Estilo visual del cuadro de texto»), borde `0.3rem solid #F28500` (el mismo naranja de `.btn-cerrar-overlay`), botón de cierre reutilizando literalmente la clase `.btn-cerrar-overlay` ya existente en el padre. Contenido, de arriba a abajo, dentro de un único contenedor con scroll vertical (`overflow-y:auto; overflow-x:hidden` — nunca scroll horizontal): `logo-alargado.png` centrado, la imagen `en-busca-<idioma>.png` correspondiente al idioma activo (con la regla de P5 de la selección: se llama como la carpeta del idioma en `LANG_ARCHIVO_PARRAFOS`; un idioma sin carpeta deja el listado sin ella, con un `error` en el registro), y la lista de filas.
+**Ventana** (`.ventana-listado-paradas-padre`): la ventana flotante común, fija (`.ventana-flotante.ventana-fija`, §13, «Las ventanas flotantes, un solo estilo»): las medidas y el marco naranja de la ventana de la imagen, arriba bajo la muesca y centrada a lo ancho; y la ✗ común (`.btn-cerrar-overlay`). Contenido, de arriba a abajo, dentro de un único contenedor con scroll vertical (`overflow-y:auto; overflow-x:hidden` — nunca scroll horizontal): `logo-alargado.png` centrado, la imagen `en-busca-<idioma>.png` correspondiente al idioma activo (con la regla de P5 de la selección: se llama como la carpeta del idioma en `LANG_ARCHIVO_PARRAFOS`; un idioma sin carpeta deja el listado sin ella, con un `error` en el registro), y la lista de filas.
 
 **Cada fila** (`.listado-parada-fila`): un círculo (`clamp(20px,4.5vmin,26px)` — deliberadamente más grande que el texto de la fila, `clamp(14px,3.2vmin,18px)`) que va en rojo translúcido cuando la parada está completada (clase `completada`), en verde translúcido cuando es la actual (clase `actual`, la regla más abajo) y hueco en los demás casos —los colores de los botones del mundo (§13), los mismos que los números del mapa completo (§11): degradado radial `rgba(255, 77, 77, 0.85)` → `rgba(48, 16, 16, 0.85)` con borde `#4d1b1b`, y degradado radial `rgba(76, 175, 80, 0.85)` → `rgba(13, 43, 13, 0.85)` con borde `#1b4d1b`—; el número de orden + nombre de la parada (una sola línea: si no cabe, corre en marquesina, §4.3a; nunca fuerza scroll horizontal); y, a la derecha, `📍` + el/los número(s) de mapa asociados, escritos con `/` entre ellos por `_textoNumerosDeMapa()`, la misma forma que las etiquetas de la galería (§4.7f): `📍22/23`. Una fila sin número de mapa (una parada con `"-"`) no lleva pin.
 
@@ -2952,6 +2952,8 @@ sequenceDiagram
 
 **Propósito**: pantalla de retos superpuesta a pantalla completa. Invisible hasta que el padre envía `RETO.MOSTRAR`. Muestra la pregunta, las opciones de respuesta y, tras la respuesta del usuario, comunica el resultado al padre con `RETO.COMPLETADO`. Es el único hijo que puede cubrir completamente la pantalla ocultando el mapa.
 
+**El marco de la ventana.** El padre mide y coloca el iframe con las medidas de la ventana flotante común (§13, «Las ventanas flotantes, un solo estilo»); el marco lo pinta hijo4 en su `body` (`.marco-de-ventana`), pegado al borde del iframe: naranja, verde `#28a745` con el reto acertado y rojo `#c00` con el fallado (`body:has(#reto.correct)` y `body:has(#reto.incorrect)`; las clases `correct` e `incorrect` las pone hijo4 en `#reto` al verificar). `#reto` no lleva marco propio. Lo comprueba el spec 267 (VF-3).
+
 **Inicialización**: pre-cargado por `cargarRestoDeiframes()`, oculto. Su modo, en `estado.modo` (texto), arranca en AVENTURA. El overlay permanece oculto hasta recibir `RETO.MOSTRAR`. En la ruta fallback de `AVENTURA_ACTIVADA` (sin pre-carga en P15) sí forma parte del `Promise.all` de recarga, igual que hijo1/2/3/5 (ver §5/§9.11).
 
 #### Layout interno
@@ -2992,7 +2994,7 @@ click 2: classList.remove('mostrado') // #respuestaCorrectaTexto oculto
 
 | Tipo | HTML generado | Validación | Feedback visual |
 |------|--------------|-----------|-----------------|
-| `opcion` (radio) | `<input type="radio" name="op">` × N | Solo 1 seleccionable | Borde verde/rojo en el label seleccionado |
+| `opcion` (radio) | `<input type="radio" name="op">` × N | Solo 1 seleccionable | El marco de la ventana, verde o rojo (§7.5, «El marco de la ventana») |
 | `opcion-multiple` (checkbox) | `<input type="checkbox" name="op">` × N — el tipo de casilla lo decide el campo `multiple: true` del reto | N seleccionables | Mismo esquema visual |
 | `texto` | `<input type="text" id="respuestaTexto">` | **Ninguna: siempre correcta** (`esCorrecto = true` en `verificar()`) — pregunta de reflexión libre, ver §13 | Borde del input |
 | `puzzle` | `<iframe id="puzzleIframe">` (en `body.puzzle-mode` ocupa todo el alto disponible: `flex:1; height:100%`) | `PUZZLE.COMPLETADO` o `PUZZLE.TIMEOUT` recibido por el bus: los dos cuentan como reto cumplido | Borde verde al resolverlo, rojo y vibración al agotarse el tiempo |
@@ -3360,7 +3362,7 @@ function abrirChat() {
                tiene enlace interno)
 
 #chat-modal-overlay (fuera de #faq, oculto por defecto)
-└── .chat-modal-contenedor
+└── .chat-modal-contenedor (la ventana flotante común, .ventana-flotante, §13)
      ├── .chat-modal-cerrar (✗, mismo estilo que .btn-cerrar-overlay del padre)
      └── #chat-modal-contenido  (HTML de términos/agradecimientos, o <iframe> de video-intro.html)
 ```
@@ -3621,7 +3623,7 @@ Las cuatro llevan la ✗ común de la PWA (§4.3), fija en la esquina superior d
 | **hijo1** (`hijo1-opciones`) | `left: 1.5px`, `bottom: var(--gap-inferior)` | `--franja-lateral` | `7×F + 26 px` | `transparent` |
 | **hijo2** | `right: 1.5px`, `bottom: var(--gap-inferior)` | `--franja-lateral` | `6×F + 26 px` | `transparent` |
 | **hijo3** | `left: calc(var(--franja-lateral) + 3.5px)`, `bottom: var(--gap-inferior)` | `100vw - 2×franja-lateral - 5px - var(--audio-btn-central-size)` | `2×--franja-inferior` | `transparent` |
-| **hijo4** | modal centrado `position:fixed; top:50%; left:50%; transform:translate(-50%,-50%)` | `min(90vw, 85vmin)` | `90dvh` | blanco, borde azul |
+| **hijo4** | la ventana flotante común, fija (`.ventana-fija`: arriba, bajo la muesca, y centrada a lo ancho) | `--vv-ventana-ancho` | `--vv-ventana-alto` | crema `#fff8e7`; el marco lo pinta hijo4 (§7.5) |
 | **hijo5** | `top: 3px; left: 50%; transform: translateX(-50%)` | `99vw` | `22vh` | `transparent` |
 
 > **F** = valor de `--franja-lateral` en ese dispositivo: `clamp(44px, 7.2vh, 80px)`, entre 44 y 80 px.
@@ -4905,7 +4907,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-88e047338c1e'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-e64901f2b6d8'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -6733,7 +6735,7 @@ Se crean con `L.divIcon` usando `iconSize: null` para que Leaflet no restrinja e
 Qué número de mapa está completado y cuáles son los de la parada actual lo decide el padre, con la regla del listado de paradas (§7.2): `_numerosDeMapaCompletados()` (Script 2) recorre las filas de `_filasDelRecorrido(aventura)` —las del listado, sin títulos— y da por completado un número cuando lo están todas sus filas: las de las paradas y del punto de salida que lo llevan o, si no lo lleva ninguna, las de puente que lo nombran. `_numerosDeMapaActuales()` (Script 2) da los de la parada actual, la fila `actual` (§7.2): como el mapa completo solo pinta las referencias de la aventura (`tipo: 'referencia'`), son los números de esa fila que llevan referencia y, si no lleva ninguno —una parada sin número, o una del interior de los Jardines del Real—, los de la última fila anterior que lo lleve, la última referencia por la que ha pasado el usuario: en «Calle Muro de Santa Ana» (Aventura1, sin número), el 1; dentro de los Jardines del Real de la de 34 km, el 77, su referencia. Solo los números de la ruta principal: la numeración interior de los Jardines del Real (`v1`…`v13`) no se pinta. Las dos listas viajan en `MAPA_COMPLETO.DATOS` (`{ coordenadas, numerosCompletados, numerosActuales }`) y en el `MAPA_COMPLETO.VISIBLE` de cada apertura (`{ numerosCompletados, numerosActuales }`, al día). El mapa solo las pinta: `marcarNumeros(completados, actuales)` pone la clase `actual` a los marcadores de los actuales —la píldora en verde translúcido— y la clase `completado` a los demás completados —en rojo translúcido—, y se las quita al resto. Son los colores del listado de paradas, los de los botones del mundo (§13): degradado radial `rgba(76, 175, 80, 0.85)` → `rgba(13, 43, 13, 0.85)` con borde `#1b4d1b`, y degradado radial `rgba(255, 77, 77, 0.85)` → `rgba(48, 16, 16, 0.85)` con borde `#4d1b1b`, con el número en blanco y una sombra negra (`text-shadow: 0 0 3px #000, 0 1px 2px #000`) para que se lea. Si el mensaje llega sin lista de completados, los números se quedan como estén. Un monumento que no lleva ninguna parada ni nombra ningún tramo no tiene filas, así que no se pinta (§7.2). Lo comprueban los specs 54 (MC-6 a MC-8, MC-12) y 263 (CO-4). El `parada_id` de cada parada del padre es el `id` de su punto en las coordenadas del mapa: lo vigila `npm run verificar-datos` (§18.2).
 
 **Ficha al pulsar un marcador:**  
-`mostrarMonumento(ref)` abre `#monumento-overlay` con la imagen del monumento si `ref.imagen` está definida (si no, un emoji 🏛️ de relleno; si apunta a un fichero que no existe, el `<img>` sale roto, sin respaldo: que todas existan con su grafía exacta lo vigila `npm run verificar-rutas`, §18.2) y compone el número y el nombre en `#monumento-numero` (`Nº {mapa_numero} · {nombre}`, con el nombre que le manda el padre: el de la tabla de los nombres en el idioma elegido, §10.1; `#monumento-nombre` se queda oculto con `display:none`). La cierra `cerrarOverlay()`, que llaman su ✕ (`#monumento-cerrar`), un toque fuera de la ficha y el botón atrás del dispositivo: la ficha es la capa del mapa completo que «atrás» cierra antes que el propio mapa (`js/capa-con-atras.js`, §34.3; solo con padre, porque sin él no hay marcadores). `mostrarMonumento` y `cerrarOverlay` avisan al padre con `UI.CAPA_ABIERTA { abierta }`.
+`mostrarMonumento(ref)` abre `#monumento-overlay`, cuya ficha (`#monumento-card`) es la ventana flotante común (§13, «Las ventanas flotantes, un solo estilo») con los dos huecos a 0 —la página ya está dentro de la zona de las ventanas, en su capa del padre—: la imagen del monumento, que llena lo que deja el texto, si `ref.imagen` está definida (si no, un emoji 🏛️ de relleno; si apunta a un fichero que no existe, el `<img>` sale roto, sin respaldo: que todas existan con su grafía exacta lo vigila `npm run verificar-rutas`, §18.2) y compone el número y el nombre en `#monumento-numero` (`Nº {mapa_numero} · {nombre}`, con el nombre que le manda el padre: el de la tabla de los nombres en el idioma elegido, §10.1; `#monumento-nombre` se queda oculto con `display:none`). La cierra `cerrarOverlay()`, que llaman su ✕ (`#monumento-cerrar`), un toque fuera de la ficha y el botón atrás del dispositivo: la ficha es la capa del mapa completo que «atrás» cierra antes que el propio mapa (`js/capa-con-atras.js`, §34.3; solo con padre, porque sin él no hay marcadores). `mostrarMonumento` y `cerrarOverlay` avisan al padre con `UI.CAPA_ABIERTA { abierta }`.
 
 ### Configuración del GPS (`js/config.js` → `CONFIG.GPS`)
 
@@ -7108,6 +7110,10 @@ Todos los botones de avance en `retos-hijo4.html` usan la clase `.btn-mundo-verd
 
 **Los botones del mundo, un solo estilo.** El verde y el rojo (`.btn-mundo-verde`, `.btn-mundo-rojo`) son los mismos en toda la PWA: su caja, sus estados y las dos figuras que orbitan, desfasadas 1,5 s (`.contenedor-flecha` con `.flecha-v`; en el rojo, `.contenedor-x` con `.icono-x` o `.contenedor-replay` con `.icono-replay`), están en `css/botones-mundo.css`, que enlazan la selección, el padre, el vídeo de introducción y hijo4 (spec 259). Cada figura ocupa el botón desde su esquina (`inset: 0`), y la pausa al pasar por encima es solo con un puntero que pasa por encima (`@media (hover: hover)`): en una pantalla táctil el botón se queda «encima» después de tocarlo, y la flecha se quedaría parada. En un móvil (`max-width: 900px` y `pointer: coarse`) crecen a `clamp(56px, 14vmin, 72px)`. En la selección la hoja va detrás de su `<style>`, porque su `.btn` (fondo blanco, borde negro, relleno) tiene la misma especificidad y gana la que va después; en las demás, delante, para que lo propio de cada página mande. hijo4 pone su tamaño y su interior de cuatro elementos:
 
+**Las ventanas flotantes, un solo estilo.** Todas las ventanas flotantes tienen las medidas y el marco de la ventana de la imagen del padre, de una sola hoja, `css/ventana-flotante.css`, que enlazan el padre, hijo4, hijo6 y mapa-completo; ninguna lleva su propio tamaño ni su propio marco. Ancho `--vv-ventana-ancho`, `min(99vw, 99vmin)`; alto `--vv-ventana-alto`, la pantalla (`100dvh`) menos sus dos huecos: `--vv-hueco-arriba`, la muesca (`env(safe-area-inset-top)`), y `--vv-hueco-abajo`, 1,5 letras y la barra del sistema (los mismos que `--gap-superior` y `--gap-inferior` del padre). Marco de `--vv-ventana-borde` en `--vv-naranja` (`#F28500`, el naranja que más se repite en las ventanas y los carteles, el de la ✗, y el que deja ver el verde y el rojo de los retos), esquinas de `--vv-ventana-radio`, fondo `#fff8e7` y sombra `--vv-ventana-sombra`. Nada en px fijos: el ancho y el alto salen de la pantalla, y el grosor, las esquinas y la sombra, de la letra raíz del padre (`--vv-letra-padre`, `clamp(16px, 5vmin, 18px)`), escrita entera para que mida lo mismo en cualquier documento. Tres clases: `.ventana-flotante` (las medidas y el marco; la coloca su capa, centrada entre los dos huecos), `.ventana-fija` (sin capa: fija arriba, bajo la muesca, y centrada a lo ancho) y `.marco-de-ventana` (solo el marco).
+
+Son ventanas flotantes la imagen y el vídeo (`.media-contenedor`), el listado de paradas (§7.2), los retos (el iframe de hijo4, que pinta su marco dentro, §7.5), las seis pantallas de distancia del GPS (`.gps-inner`), los dos avisos con imagen (`.aviso-imagen-marco`), tiempo agotado, fin de aventura, la ventana del asistente (`.chat-modal-contenedor`, hijo6) y la ficha de un monumento (`#monumento-card`, mapa-completo, con los dos huecos a 0: ya está dentro de la zona de las ventanas). El mapa completo, a pantalla completa, lleva el marco sin las medidas (`.marco-de-ventana`). Los carteles, los avisos del dispositivo y los diálogos de reanudación y de vuelta rápida conservan su tamaño y llevan el mismo naranja en su borde. El reloj no: su borde es su semáforo, verde, amarillo y rojo según lo que queda (§7.2, «Temporizador»). Lo comprueba el spec 267.
+
 **Estructura HTML:**
 
 ```html
@@ -7251,13 +7257,13 @@ La posición superior evita el solapamiento con la barra de audio (hijo3), que o
 
 La galería que muestra imágenes de cada parada en el overlay de `codigo-padre.html` usa un layout de columna flexible:
 
-- **Contenedor overlay (`.media-contenedor`):** `width: min(99vw, 99vmin)`, altura `calc(95vh - safe-area-top - safe-area-bottom)`. En portrait da casi todo el ancho; en PC `vmin = vh` evita tamaños desproporcionados. **Seis variantes de `@media` repiten ese mismo `min(99vw, 99vmin)`** para distintos breakpoints.
+- **Contenedor overlay (`.media-contenedor`):** la imagen y el vídeo son la ventana flotante común (`.ventana-flotante`, §13, «Las ventanas flotantes, un solo estilo»): `width: min(99vw, 99vmin)` y el alto de la pantalla menos sus dos huecos, en cualquier tamaño de pantalla. En portrait da casi todo el ancho; en PC `vmin = vh` evita tamaños desproporcionados.
 
 - **El mapa vintage se sale de ese contenedor** (`.mapa-a-pantalla-completa`, se añade cuando `fullHeight` es `true`): `100dvw × 100dvh`, sin borde, sin esquinas redondeadas y sin sombra.
 
   **Qué evita, y por qué no es el `object-fit`.** `vmin` es el lado **corto** de la pantalla. En vertical da igual — el lado corto es el ancho —, pero sin esta regla, **al girar el móvil el contenedor se quedaría con el ancho del lado corto** y sobraría media pantalla a cada lado: en un móvil de 400×800 apaisado, mediría 396 px de los 800 disponibles. Esas serían las franjas negras al girar el móvil sobre un mapa horizontal, y vendrían del contenedor, no de cómo se escala la imagen.
 
-  La regla gana a las seis variantes de `@media` **por especificidad** (un id y dos clases), no por ir después: las media queries no suman especificidad. Sin `!important`.
+  No lleva `.ventana-flotante`, la clase de las medidas de las ventanas, así que nada le disputa el tamaño. Lleva el fondo crema de las ventanas, `#fff8e7`.
 
   **El aspa va contra la pantalla, no contra el contenedor** (`position: fixed`, a `calc(var(--gap-superior) + 12px)` de arriba y a 12 px de la derecha). El contenedor mide `100dvh` dentro de `.media-overlay`, que tiene relleno arriba (`--gap-superior`) y abajo (`--gap-inferior`): no cabe, se centra y empieza unos 13 px por encima de la pantalla (medido, spec 167, MA-2), así que un aspa colocada contra él saldría cortada por arriba. La capa ocupa la pantalla entera y su `transform` la hace bloque contenedor de lo fijo, así que el aspa queda por debajo de la muesca y de la barra de estado. El encaje del propio mapa en esa capa es distinto del de la selección, que lo encaja dentro del relleno (estudio, K-180).
 
@@ -8222,6 +8228,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `264-las-opciones-de-los-retos-en-columna.spec.js` | 3 | Las opciones de los retos, alineadas a la izquierda y con los círculos en columna (§7.5, «4 tipos de reto»; §14, «Texto del reto»): en hijo4, un reto de opciones con textos de largo distinto, cada fila empieza en el borde izquierdo de la caja del reto y los círculos quedan en columna (RO-1); lo mismo en los retos R-1 (RO-2) y R-2 (RO-3) de la selección. Control en los tres: alguna fila ocupa menos que su caja. Con las filas centradas caen los tres. |
 | `265-el-guante-cae-sobre-el-play.spec.js` | 3 | El guante del audio de la selección (P11) cae con la punta del dedo en el centro del botón de play, en un móvil (390×844, GU-1), una tableta (820×1180, GU-2) y un ordenador (1366×768, GU-3) (§7.1, «El guante apunta al botón real»). La punta del dedo se mide en la propia imagen del guante, la fila opaca más alta de su canal alfa en un canvas, no con la constante del código. Con el guante apoyado encima del botón caen los tres. |
 | `266-la-x-un-poco-arriba-y-a-la-derecha.spec.js` | 2 | El dibujo de la ✗ común, un poco más arriba y un poco más a la derecha dentro de su círculo, sin px fijos (§4.3, la fila de la ✗). Con la ✗ de un móvil (390×844), la tinta de la ✗ está de 2 a 3 px más arriba y de 2 a 3 px más a la derecha que en la misma ✗ sin desplazar, en un `<button>` y en un `<div>` (EQ-1); con una ✗ más pequeña (320×568), el desplazamiento es la misma fracción de su letra, 0,1 (EQ-2). La tinta se mide en una captura a 3 píxeles por px; el círculo, el mismo en las dos, de control. Con el dibujo sin desplazar caen los dos. |
+| `267-las-ventanas-flotantes-una-medida-y-un-marco.spec.js` | 7 | Las ventanas flotantes, con una sola medida y un solo marco, los de la ventana de la imagen (§13, «Las ventanas flotantes, un solo estilo»). En un móvil (VF-1) y en un ordenador (VF-2), la imagen, el vídeo, el listado de paradas, una pantalla de distancia del GPS, el aviso de lo que no llega, tiempo agotado, fin de aventura y los retos miden y están donde la ventana de la imagen (±1 px), y todas menos los retos con su marco naranja y su grosor; los retos, un solo marco, el de hijo4, naranja, verde al acertar y rojo al fallar, pegado al borde del iframe (VF-3); la ventana del asistente, como la de la imagen (VF-4); la ficha de un monumento, `min(99vw, 99vmin)` y el alto de su página, con el marco naranja (VF-5); los carteles, los avisos del dispositivo y la vuelta rápida, con el mismo naranja (VF-6); y el reloj, con su semáforo en el borde (VF-7). Con cada ventana por su cuenta caen VF-1 a VF-6; VF-7 pasa antes y después. |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8638,6 +8645,7 @@ proyecto/
 ├── css/
 │   ├── boton-cerrar.css              ← La ✗ común de toda la PWA: la única definición de su aspecto (§4.3)
 │   ├── botones-mundo.css             ← Los botones del mundo, verde y rojo, un solo estilo: lo enlazan el padre (§4.7n), la selección, video-intro y hijo4
+│   ├── ventana-flotante.css          ← Las ventanas flotantes, una medida y un marco: los de la ventana de la imagen (§13, «Las ventanas flotantes, un solo estilo»)
 │   ├── mapa-vintage-zoom.css         ← El zoom del mapa antiguo (`.mapa-vintage-zoomable`, de `js/mapa-vintage-zoom.js`); lo enlazan el padre y la selección
 │   ├── marquesina.css                ← La marquesina: un texto de una línea que no cabe corre en bucle (§4.3a); lo enlazan el padre, la selección, hijo3 y hijo5
 │   ├── numero-mapa.css               ← El número de mapa de los textos (`<mark>`), 1,2 veces el texto que lo rodea; lo enlazan el padre y la selección (§14)
@@ -8767,7 +8775,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 256 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 257 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9286,7 +9294,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-88e047338c1e';
+const CACHE_VERSION = 'v-e64901f2b6d8';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -10178,7 +10186,7 @@ Internamente, un único `setInterval` barato (`RECORDATORIO_AUDIO_CHEQUEO_MS`, c
 
 **Los botones de play viven en el padre, nunca en hijo3** (audio-hijo3.html solo reproduce lo que el padre le manda) — el listener que cierra el cartel está en el mismo sitio que el resto de controles de audio del padre (ver §"Audio control overlay").
 
-**Dónde vive el código:** `codigo-padre.html`, junto a las demás funciones `mostrarCartelXXX` (`_mostrarCartelRecordatorioAudio()`, `_iniciarRecordatorioAudio()`, `_detenerRecordatorioAudio()`, `globalThis._marcarPlayPulsadoRecordatorio`) — mismo estilo visual que `mostrarCartelLlegadaParada` (fondo `#fff8e7`, borde naranja `#FF8C00`, `z-index:1000060`), con el mensaje en negrita y el icono del botón de audio central. Las traducciones de los 12 idiomas viven en `TRADUCCIONES_RECORDATORIO_AUDIO` (`js/traducciones-ui.js`).
+**Dónde vive el código:** `codigo-padre.html`, junto a las demás funciones `mostrarCartelXXX` (`_mostrarCartelRecordatorioAudio()`, `_iniciarRecordatorioAudio()`, `_detenerRecordatorioAudio()`, `globalThis._marcarPlayPulsadoRecordatorio`) — mismo estilo visual que `mostrarCartelLlegadaParada` (fondo `#fff8e7`, borde naranja `var(--vv-naranja)`, `z-index:1000060`), con el mensaje en negrita y el icono del botón de audio central. Las traducciones de los 12 idiomas viven en `TRADUCCIONES_RECORDATORIO_AUDIO` (`js/traducciones-ui.js`).
 
 **Enganches (tres sitios, todos vía `globalThis.` porque cruzan bloques `<script type="module">` distintos — ver la nota de scope de CLAUDE.md):**
 
@@ -10265,7 +10273,7 @@ Cubierto por `tests/e2e/44-boton-saltar-audio.spec.js` (27 tests: `hayFicheroAud
 
 **Mutuamente excluyente con "pulse play":** un mismo elemento activo nunca dispara los dos a la vez — `_hdl_NAVEGACION_CAMBIO_PARADA` decide cuál arranca según `hayFicheroAudioReal()` (fichero real → play; audio_id sin fichero → saltar; sin audio_id en absoluto o fuera de AVENTURA → ninguno de los dos), deteniendo siempre explícitamente el que no aplica.
 
-**Dónde vive el código:** `codigo-padre.html`, junto a las funciones del recordatorio de play (`_mostrarCartelRecordatorioSaltarAudio()`, `_iniciarRecordatorioSaltarAudio()`, `_detenerRecordatorioSaltarAudio()`) — mismo estilo visual (fondo `#fff8e7`, borde naranja `#FF8C00`, `z-index:1000060`), icono `boton-audio-avanzar.png` en vez del icono del botón central. Las traducciones de los 12 idiomas viven en `TRADUCCIONES_RECORDATORIO_SALTAR_AUDIO` (`js/traducciones-ui.js`).
+**Dónde vive el código:** `codigo-padre.html`, junto a las funciones del recordatorio de play (`_mostrarCartelRecordatorioSaltarAudio()`, `_iniciarRecordatorioSaltarAudio()`, `_detenerRecordatorioSaltarAudio()`) — mismo estilo visual (fondo `#fff8e7`, borde naranja `var(--vv-naranja)`, `z-index:1000060`), icono `boton-audio-avanzar.png` en vez del icono del botón central. Las traducciones de los 12 idiomas viven en `TRADUCCIONES_RECORDATORIO_SALTAR_AUDIO` (`js/traducciones-ui.js`).
 
 Cubierto por `tests/e2e/44-boton-saltar-audio.spec.js` (grupo BSA-G: aparece a los 10s con proximidad real, autocierre a los 7s, reaparición a los 20s (G-1); pulsar el botón real de saltar lo apaga para siempre, a diferencia del cierre temporal del propio cartel (G-2); reiniciar cancela el timer anterior en vez de acumularlo (G-3); grupo BSA-H: con fichero real arranca el de play y nunca el de saltar (H-1), sin fichero arranca el de saltar y nunca el de play (H-2)).
 
@@ -10279,7 +10287,7 @@ Cubierto por `tests/e2e/44-boton-saltar-audio.spec.js` (grupo BSA-G: aparece a l
 
 **`_mostrarCartelAvisoProgresoConReintento(intento = 0)`:** si `_hayCartelEnPantalla()` es `true`, reprograma con `setTimeout` cada 3.000ms hasta `MAX_INTENTOS_AVISO_PROGRESO` (5, es decir hasta 15s de espera total); agotados los 5 intentos sin hueco libre, registra un `logger.warn` y desiste — el aviso no se muestra esta sesión. En cuanto encuentra hueco libre, llama a `_mostrarCartelAvisoProgreso()`.
 
-**`_mostrarCartelAvisoProgreso()`:** la misma caja que el resto de la familia, la de `_montarCartel()` (fondo `#fff8e7`, borde naranja `#FF8C00`, `z-index:1000060`, misma posición `top:calc(10.7vh + 10px + 0.5rem)`) — icono `⚠️` (emoji, no imagen — es el único cartel de la familia sin un icono de archivo propio, al no estar ligado a un botón/acción concreta de la app) y el texto de `MSG_PROGRESO_NO_GUARDADO[idioma]` (`js/traducciones-ui.js`, 12 idiomas; en español: *"No se ha podido guardar el progreso en este dispositivo. Si cierra la aplicación, podría perderse."*). Botón ✗ y autocierre a los 7s, igual que el resto. Vibra con `vibrar()` (`js/utils.js`, §4.7m), como el resto de la familia.
+**`_mostrarCartelAvisoProgreso()`:** la misma caja que el resto de la familia, la de `_montarCartel()` (fondo `#fff8e7`, borde naranja `var(--vv-naranja)`, `z-index:1000060`, misma posición `top:calc(10.7vh + 10px + 0.5rem)`) — icono `⚠️` (emoji, no imagen — es el único cartel de la familia sin un icono de archivo propio, al no estar ligado a un botón/acción concreta de la app) y el texto de `MSG_PROGRESO_NO_GUARDADO[idioma]` (`js/traducciones-ui.js`, 12 idiomas; en español: *"No se ha podido guardar el progreso en este dispositivo. Si cierra la aplicación, podría perderse."*). Botón ✗ y autocierre a los 7s, igual que el resto. Vibra con `vibrar()` (`js/utils.js`, §4.7m), como el resto de la familia.
 
 **Participa en el guardián anti-solape como un 9º id** (`_TODOS_LOS_CARTELES_IDS`, §25.5e) — un cartel de "algo acaba de pasar" que aparezca mientras este está visible lo cierra igual que a cualquier otro (nunca se le da trato especial de prioridad).
 
@@ -10397,7 +10405,7 @@ Al volver dentro de rango (`NAVEGACION.GPS.DENTRO_DE_RANGO`), `_hdl_NAVEGACION_G
 
 ### 25.8. Los retos en cada parada
 
-Cuando el usuario pulsa el botón **Retos** del hijo 3 (audio), se abre el **hijo 4** (retos) como una ventana centrada sobre el mapa (`min(90vw, 85vmin)` × `90dvh`, §7.10). Los retos pueden ser de 4 tipos:
+Cuando el usuario pulsa el botón **Retos** del hijo 3 (audio), se abre el **hijo 4** (retos) como una ventana flotante, con las medidas y el marco de la de la imagen (§7.10; §13, «Las ventanas flotantes, un solo estilo»). Los retos pueden ser de 4 tipos:
 
 1. **Opción única** — Una pregunta con varias respuestas tipo radio button.
 2. **Opción múltiple** — Pregunta con checkboxes (varias respuestas correctas).
@@ -10536,7 +10544,7 @@ progresarSiguienteElemento()  ← no hay siguiente elemento
 
 **El modal de finalización (`id="modal-finalizacion-aventura"`):**
 
-- Overlay fijo sobre toda la pantalla, fondo celeste `#c8e6f7`, diseño responsivo, `z-index:1000044` — misma franja que `.rotation-message` (1000043) y `#modal-tiempo-agotado` (1000045), por encima de `#brujula-modo`/`#selector-tipo-mapa`/`#btn-chat-soporte` (1000005-1000030): la aventura acaba de completarse y esos tres siguen visibles en ese instante, así que el modal necesita estar por encima suyo, no solo por encima del mapa.
+- Capa fija sobre toda la pantalla (fondo `rgba(0,0,0,0.75)`); dentro, la ventana flotante común (`.ventana-flotante`, §13, «Las ventanas flotantes, un solo estilo»), con el contenido centrado en alto y con desplazamiento si no cabe, `z-index:1000044` — misma franja que `.rotation-message` (1000043) y `#modal-tiempo-agotado` (1000045), por encima de `#brujula-modo`/`#selector-tipo-mapa`/`#btn-chat-soporte` (1000005-1000030): la aventura acaba de completarse y esos tres siguen visibles en ese instante, así que el modal necesita estar por encima suyo, no solo por encima del mapa.
 - Título de felicitación + nombre de la aventura (`_nombreDeAventura()`, la misma función que los carteles) + dos botones.
 - Multilingüe: 12 idiomas (`es`, `en`, `fr`, `it`, `nl`, `de`, `ja`, `zh`, `pl`, `pt`, `ru`, `uk`) — textos en `TRADUCCIONES_FINALIZACION`, importado desde `js/traducciones-ui.js`.
 - Definido en `mostrarModalFinalizacion()` (`codigo-padre.html`, Script 1) y expuesto como `globalThis.mostrarModalFinalizacion`.
@@ -10617,7 +10625,7 @@ Los disparadores 2 y 3 llaman a la misma función directamente (`await globalThi
 
 **Último recurso si la construcción del modal falla a mitad.** El paso 1 (bloquear iframes) ya se ejecutó antes del paso 2 — si algo dentro de la construcción del modal lanza una excepción real (no "la función no existe", eso ya lo cubre la guarda defensiva de los disparadores 2/3 más arriba — aquí se trata de un fallo de ejecución con Script 2 ya cargado y en marcha desde hace rato), dejar al usuario con la aventura bloqueada e inerte y sin ninguna explicación sería peor que no haber bloqueado nada. El catch de `_hdl_AVENTURA_TIEMPO_AGOTADO()` hace dos cosas, deliberadamente sin reutilizar la misma maquinaria que acaba de fallar: (1) revierte el bloqueo de los cuatro iframes (`pointerEvents`/`opacity` de vuelta a vacío — una asignación de estilo trivial, no la construcción compleja que falló), y (2) muestra un `alert()` nativo del navegador — sin dependencias de DOM/CSS propios que puedan estar rotos por el mismo motivo — con el título y cuerpo ya traducidos de `TRADUCCIONES_TIEMPO_AGOTADO[idioma]` (el mismo objeto que ya se había cargado para el modal, así que sigue en el idioma del usuario), y recarga la página. Sin test dedicado — es una ruta de recuperación de último recurso para un fallo de ejecución que no se puede provocar de forma determinista en un entorno de test.
 
-**El modal (`#modal-tiempo-agotado`):** visualmente es una variante del modal de fin de aventura normal (§25.11) — misma tarjeta celeste `#c8e6f7`, mismo `border-radius:1rem`, mismos dos botones verticales con `gap:0.75rem`, `z-index:1000045` (misma franja que `#modal-finalizacion-aventura`, 1000044, y `.rotation-message`, 1000043 — por encima de `#brujula-modo`/`#selector-tipo-mapa`/`#btn-chat-soporte`, que siguen visibles con la aventura aún en marcha cuando este modal aparece). Las diferencias:
+**El modal (`#modal-tiempo-agotado`):** visualmente es una variante del modal de fin de aventura normal (§25.11) — la misma ventana flotante común (§13, «Las ventanas flotantes, un solo estilo»), mismos dos botones verticales con `gap:0.75rem`, `z-index:1000045` (misma franja que `#modal-finalizacion-aventura`, 1000044, y `.rotation-message`, 1000043 — por encima de `#brujula-modo`/`#selector-tipo-mapa`/`#btn-chat-soporte`, que siguen visibles con la aventura aún en marcha cuando este modal aparece). Las diferencias:
 
 | | Fin de aventura normal (`#modal-finalizacion-aventura`) | Tiempo agotado (`#modal-tiempo-agotado`) |
 |---|---|---|
@@ -12688,7 +12696,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-88e047338c1e';
+const CACHE_VERSION = 'v-e64901f2b6d8';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -12735,7 +12743,7 @@ Los avisos a pantalla completa con imagen del padre son un solo componente, `glo
 
 Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación/`): `'gps'`, `imagen-no-gps.png`; `'sin-red'`, `imagen-no-internet.png`; `'servidor'`, `foto-no-servidor.png`. Las tres están en `APP_SHELL`: salen justo cuando la red, el servidor o el GPS no dan nada, y entonces no se pueden descargar (spec 151, SW-2). Las de las pantallas del GPS (§31.4 y §31.5), también (SW-5).
 
-**Cómo es:** el aviso (`.aviso-imagen`) ocupa la pantalla entera, con el fondo transparente; dentro, el marco (`.aviso-imagen-marco`, color `#fff8e7`, 80vw × 80vh, y 90vw × 55vh por debajo de 600 px de ancho) lleva la imagen (`position:absolute`, cubre el marco, `object-fit:contain`, `z-index` 1000), la línea de arriba (`.aviso-imagen-detalle`: el número de la respuesta del servidor, o el diagnóstico del GPS; vacía, no se ve; `z-index` 1015), la cuenta atrás (`.vv-overlay-countdown`), el botón de reintento abajo en el centro (`.aviso-imagen-boton`, sin texto, `z-index` 1020) y la ✗ (`.btn-cerrar-overlay`). Cada aviso se construye la primera vez que se enseña.
+**Cómo es:** el aviso (`.aviso-imagen`) ocupa la pantalla entera, con el fondo transparente; dentro, el marco (`.aviso-imagen-marco`, la ventana flotante común, `.ventana-flotante`, §13, «Las ventanas flotantes, un solo estilo») lleva la imagen (`position:absolute`, cubre el marco, `object-fit:contain`, `z-index` 1000), la línea de arriba (`.aviso-imagen-detalle`: el número de la respuesta del servidor, o el diagnóstico del GPS; vacía, no se ve; `z-index` 1015), la cuenta atrás (`.vv-overlay-countdown`), el botón de reintento abajo en el centro (`.aviso-imagen-boton`, sin texto, `z-index` 1020) y la ✗ (`.btn-cerrar-overlay`). Cada aviso se construye la primera vez que se enseña.
 
 **Su API:** `mostrar(tipo, { imagen, detalle, boton, etiqueta, alPulsar, alCerrar })` lo enseña con la imagen, la línea de arriba, el contenido del botón con su etiqueta, y lo que hacen el botón (`alPulsar`) y la ✗ (`alCerrar`, después de quitarlo); `ocultar(tipo)`; `visible(tipo)`; `empezarCuentaAtras(tipo, segundos = 15)` apaga el botón y enseña la cuenta atrás (un reintento no se pide dos veces a la vez), y `pararCuentaAtras(tipo)` lo vuelve a encender. Quitar el aviso para su cuenta atrás.
 
@@ -13422,7 +13430,7 @@ Cuando el padre recibe `UI.NAVEGACION_EXTERNA` (enviado por hijo1 al abrir un en
 
 **`mostrarDialogoVueltaRapida(idioma)`:**
 
-Función hermana de `mostrarDialogoReanudacion` que reutiliza `TRADUCCIONES_REANUDACION` (ya disponibles en 12 idiomas) y el mismo estilo visual (`#1a1a2e`, borde `#f5a623`), pero con callbacks simplificados:
+Función hermana de `mostrarDialogoReanudacion` que reutiliza `TRADUCCIONES_REANUDACION` (ya disponibles en 12 idiomas) y el mismo estilo visual (`#1a1a2e`, borde `var(--vv-naranja)`), pero con callbacks simplificados:
 
 - **"Continuar mi aventura"** → cierra el overlay. Audio queda pausado si lo estaba; el usuario lo reanuda manualmente.
 - **"Elegir otra aventura"** → `_elegirOtraAventura()`, la misma salida que el diálogo de reanudación (§25.10): borra de `localStorage` la aventura guardada y su progreso (`vv_aventura_iniciada`, `vv_progreso`, `vv_paradas_completadas` y `vv_idioma`) y recarga la página (`location.reload()`): la app arranca en **P1** como en un arranque normal, igual que con "otra aventura" en el modal de fin (§25.11).
@@ -14562,109 +14570,109 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
 | `__vv_scriptsQueNoLlegaron` | clásico 1 (L21) | clásico 4 | estado |
-| `mostrarIframeOverlay` | clásico 10 (L2221) | módulo 2 | función/objeto |
-| `mostrarImagenOverlay` | clásico 10 (L1730) | módulo 1, módulo 2 | función/objeto |
-| `mostrarVideoOverlay` | clásico 10 (L2119) | módulo 1 | función/objeto |
-| `rotationSuppressed` | clásico 10 (L1766) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L7919) | clásico 10, módulo 1 | función/objeto |
-| `avisoConImagen` | clásico 4 (L75) | módulo 1, clásico 14 | estado |
-| `vigilanteDelArranque` | clásico 4 (L220) | módulo 1 | estado |
-| `__setRealActivarGPS` | clásico 5 (L294) | módulo 1 | función/objeto |
-| `activarGPS` | clásico 5 (L284) | módulo 1, módulo 2 | función/objeto |
-| `idiomaDeLaInterfaz` | clásico 7 (L319) | módulo 1, clásico 15 | función/objeto |
-| `handleIframeError` | clásico 8 (L327) | clásico 11 | función/objeto |
-| `handleIframeLoad` | clásico 8 (L337) | clásico 11 | función/objeto |
-| `actualizarVisibilidadSelectorMapa` | clásico 9 (L1514) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
-| `cerrarChatSoporte` | clásico 9 (L1629) | módulo 1, módulo 2 | función/objeto |
-| `construirEstadoChat` | clásico 9 (L1632) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3882) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L5076) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L3990) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5523) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3817) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3816) | módulo 2 | función/objeto |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3800) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3818) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3699) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4894) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4880) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4851) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6482) | módulo 2 | función/objeto |
-| `_coordenadasDelInicio` | módulo 1 (L3930) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L7625) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L7799) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7725) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L4088) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3917) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L7694) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L7857) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7775) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7700) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7865) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7595) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7244) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5893) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5913) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6157) | clásico 4 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L3976) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L5012) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L7062) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L7061) | módulo 2 | función/objeto |
-| `claveDe` | módulo 1 (L2946) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L4006) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L3970) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L3971) | módulo 2 | función/objeto |
-| `escaparHTML` | módulo 1 (L2971) | clásico 10, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L4093) | clásico 9, módulo 2 | función/objeto |
-| `filaPorPunto` | módulo 1 (L2947) | módulo 2 | función/objeto |
-| `hideParentLoadingOverlay` | módulo 1 (L2892) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L5013) | clásico 7, clásico 9, módulo 2 | estado |
-| `idPuntoDe` | módulo 1 (L2945) | módulo 2 | función/objeto |
-| `limpiarDatosAventura` | módulo 1 (L2976) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L3969) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4717) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7433) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L7475) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7387) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7216) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7227) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4274) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L5104) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L5131) | módulo 2 | función/objeto |
-| `registrarIframeHijo` | módulo 1 (L3736) | clásico 10 | función/objeto |
-| `reproducirVideoConBuffer` | módulo 1 (L2989) | clásico 10 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L5985) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L5975) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L5966) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L6001) | módulo 2 | función/objeto |
-| `showParentLoadingOverlay` | módulo 1 (L2880) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L3968) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L4067) | clásico 10, módulo 2 | función/objeto |
-| `updateLoadingStatus` | módulo 1 (L2908) | módulo 2 | función/objeto |
-| `volverAPedir` | módulo 1 (L2972) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12266) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8762) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11291) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L9900) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12248) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11367) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L10407) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L11032) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L9951) | módulo 1 | función/objeto |
-| `_numerosDeMapaActuales` | módulo 2 (L11484) | clásico 10 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L11466) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L8701) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L9961) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L9773) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L9950) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L9919) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L9844) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L9806) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L8001) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8144) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11243) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L8567) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12282) | módulo 2 | función/objeto |
+| `mostrarIframeOverlay` | clásico 10 (L2094) | módulo 2 | función/objeto |
+| `mostrarImagenOverlay` | clásico 10 (L1603) | módulo 1, módulo 2 | función/objeto |
+| `mostrarVideoOverlay` | clásico 10 (L1992) | módulo 1 | función/objeto |
+| `rotationSuppressed` | clásico 10 (L1639) | módulo 1, módulo 2 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L7783) | clásico 10, módulo 1 | función/objeto |
+| `avisoConImagen` | clásico 4 (L76) | módulo 1, clásico 14 | estado |
+| `vigilanteDelArranque` | clásico 4 (L221) | módulo 1 | estado |
+| `__setRealActivarGPS` | clásico 5 (L295) | módulo 1 | función/objeto |
+| `activarGPS` | clásico 5 (L285) | módulo 1, módulo 2 | función/objeto |
+| `idiomaDeLaInterfaz` | clásico 7 (L320) | módulo 1, clásico 15 | función/objeto |
+| `handleIframeError` | clásico 8 (L328) | clásico 11 | función/objeto |
+| `handleIframeLoad` | clásico 8 (L338) | clásico 11 | función/objeto |
+| `actualizarVisibilidadSelectorMapa` | clásico 9 (L1387) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
+| `cerrarChatSoporte` | clásico 9 (L1502) | módulo 1, módulo 2 | función/objeto |
+| `construirEstadoChat` | clásico 9 (L1505) | módulo 1 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3746) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L4940) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L3854) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5387) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3681) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3680) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3664) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3682) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3563) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4758) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4744) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4715) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6346) | módulo 2 | función/objeto |
+| `_coordenadasDelInicio` | módulo 1 (L3794) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L7489) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L7663) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7589) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L3952) | módulo 2, módulo 5 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3781) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L7558) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L7721) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7639) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7564) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7729) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7459) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7108) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5757) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5777) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6021) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L3840) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L4876) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L6926) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L6925) | módulo 2 | función/objeto |
+| `claveDe` | módulo 1 (L2810) | módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L3870) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L3834) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L3835) | módulo 2 | función/objeto |
+| `escaparHTML` | módulo 1 (L2835) | clásico 10, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L3957) | clásico 9, módulo 2 | función/objeto |
+| `filaPorPunto` | módulo 1 (L2811) | módulo 2 | función/objeto |
+| `hideParentLoadingOverlay` | módulo 1 (L2756) | módulo 2 | función/objeto |
+| `idiomaSeleccionado` | módulo 1 (L4877) | clásico 7, clásico 9, módulo 2 | estado |
+| `idPuntoDe` | módulo 1 (L2809) | módulo 2 | función/objeto |
+| `limpiarDatosAventura` | módulo 1 (L2840) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L3833) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4581) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7297) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L7339) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7251) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7080) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7091) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4138) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L4968) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L4995) | módulo 2 | función/objeto |
+| `registrarIframeHijo` | módulo 1 (L3600) | clásico 10 | función/objeto |
+| `reproducirVideoConBuffer` | módulo 1 (L2853) | clásico 10 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L5849) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L5839) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L5830) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L5865) | módulo 2 | función/objeto |
+| `showParentLoadingOverlay` | módulo 1 (L2744) | módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L3832) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L3931) | clásico 10, módulo 2 | función/objeto |
+| `updateLoadingStatus` | módulo 1 (L2772) | módulo 2 | función/objeto |
+| `volverAPedir` | módulo 1 (L2836) | clásico 10 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12130) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8626) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11155) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L9764) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12112) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11231) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10271) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L10896) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L9815) | módulo 1 | función/objeto |
+| `_numerosDeMapaActuales` | módulo 2 (L11348) | clásico 10 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L11330) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L8565) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L9825) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L9637) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L9814) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L9783) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L9708) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L9670) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L7865) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8008) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11107) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L8431) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12146) | módulo 2 | función/objeto |
 
 </details>
 
@@ -14705,7 +14713,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `audio-hijo3.html` | `_guardarAudioEnCache` | módulo 1 (L333) | módulo 2 | función/objeto |
 | `audio-hijo3.html` | `obtenerAudioFiles` | módulo 1 (L341) | módulo 2 | función/objeto |
 | `retos-hijo4.html` | `ejecutarValidacion` | clásico 2 (L26) | módulo 1 | función/objeto |
-| `chat-hijo6.html` | `cerrarChatVentana` | módulo 1 (L338) | módulo 2 | función/objeto |
+| `chat-hijo6.html` | `cerrarChatVentana` | módulo 1 (L334) | módulo 2 | función/objeto |
 
 </details>
 

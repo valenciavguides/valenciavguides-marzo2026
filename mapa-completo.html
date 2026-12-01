@@ -5,10 +5,15 @@
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
   <title>Mapa completo de aventura</title>
   <link rel="stylesheet" href="css/boton-cerrar.css">
+  <link rel="stylesheet" href="css/ventana-flotante.css">
 
   <style>
     :root {
       --gap-inferior: env(safe-area-inset-bottom, 0px);
+      /* La página ya está dentro de la zona de las ventanas (su capa del padre deja fuera la muesca y el hueco de abajo):
+         la ficha de un monumento, una ventana flotante, sin huecos (css/ventana-flotante.css). */
+      --vv-hueco-arriba: 0px;
+      --vv-hueco-abajo: 0px;
     }
     body, html {
       margin: 0;
@@ -63,30 +68,33 @@
       z-index: 9999;
       align-items: center;
       justify-content: center;
-      padding-bottom: var(--gap-inferior);
       box-sizing: border-box;
     }
     #monumento-overlay.visible {
       display: flex;
     }
+    /* La ficha: sus medidas y su marco, los de la ventana flotante común (.ventana-flotante, css/ventana-flotante.css);
+       la foto (o el 🏛️ de relleno) llena lo que deja el texto. */
     #monumento-card {
-      background: #fff;
-      border-radius: 12px;
-      max-width: 95vw;
-      width: 95vw;
       overflow: hidden;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
       position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    #monumento-imagen-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
     }
     #monumento-card img {
       width: 100%;
-      max-height: min(80vw, 60vh);
+      height: 100%;
       object-fit: cover;
       display: block;
     }
     #monumento-card .sin-imagen {
       width: 100%;
-      height: 140px;
+      height: 100%;
       background: #f0ebe0;
       display: flex;
       align-items: center;
@@ -119,7 +127,7 @@
 
   <!-- Overlay popup monumento -->
   <div id="monumento-overlay">
-    <div id="monumento-card">
+    <div id="monumento-card" class="ventana-flotante">
       <button type="button" id="monumento-cerrar" class="btn-cerrar-overlay" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
       <div id="monumento-imagen-wrap"></div>
       <div class="info">

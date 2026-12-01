@@ -35,6 +35,7 @@
         };
     </script>
     <link rel="stylesheet" href="css/botones-mundo.css">
+    <link rel="stylesheet" href="css/ventana-flotante.css">
     <style>
         /* Escalado proporcional puro: 2.5% del menor lado del viewport */
         html { font-size: clamp(16px, 5vmin, 18px); }
@@ -44,19 +45,23 @@
         }
 
         * { font-family: Verdana, sans-serif !important; }
+        /* La ventana de los retos: el body lleva el marco de la ventana flotante común (.marco-de-ventana,
+           css/ventana-flotante.css), pegado al borde del iframe que el padre mide y coloca. El marco es naranja, verde al
+           acertar y rojo al fallar (decisión del usuario: un solo marco, el de la ventana). */
         body {
             font-family: "Book Antiqua", "Palatino Linotype", "Palatino", Georgia, serif;
-            margin: 1em;
-            background: #fff8e7;
+            margin: 0;
             color: #222;
             font-size: clamp(16px, 5vmin, 18px);
-            padding-bottom: var(--gap-inferior);
+            padding: 1em 1em calc(1em + var(--gap-inferior));
             display: flex;
             flex-direction: column;
-            height: calc(100vh - 2em);
-            height: calc(100dvh - 2em);
+            height: 100vh;
+            height: 100dvh;
             overflow: hidden;
         }
+        body:has(#reto.correct) { border-color: #28a745; }
+        body:has(#reto.incorrect) { border-color: #c00; }
         h2 { display: none; }
         h3 {
             margin-bottom: 0.2em;
@@ -64,8 +69,6 @@
             text-align: center;
         }
         #reto {
-            border: 0.1875rem solid #ccc;
-            border-radius: 0.5rem;
             padding: 0.7em;
             margin-bottom: 0.4em;
             position: relative;
@@ -177,14 +180,6 @@
             z-index: 10;
             overflow: hidden;
             display: none;
-        }
-
-        /* Border colors for correct/incorrect */
-        #reto.correct {
-            border-color: #28a745;
-        }
-        #reto.incorrect {
-            border-color: #c00;
         }
 
         /* Estilos específicos para el iframe del puzzle */
@@ -1330,7 +1325,7 @@
     </script>
 
 </head>
-<body>
+<body class="marco-de-ventana">
 
 <div id="reto" tabindex="0"></div>
 <button id="btn-puzzle-continuar" class="btn-mundo-verde">

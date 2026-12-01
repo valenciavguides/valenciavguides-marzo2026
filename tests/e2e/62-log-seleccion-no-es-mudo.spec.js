@@ -65,14 +65,14 @@ test.describe('LS — El log de la pantalla de seleccion no es mudo', () => {
       const previo = globalThis.logger.getNivel();
       globalThis.logger.setNivel(LOG_LEVELS.DEBUG);      // que nada quede fuera por nivel
 
+      // Solo las líneas de este test, con su marca: un _log.error también se manda al panel por el bus, y el bus deja su
+      // propia línea de debug («Enviando mensaje: SISTEMA.ERROR»).
       const salida = [];
+      const MARCA = 'LS-1-marca';
       const orig = { debug: console.debug, info: console.info, warn: console.warn, error: console.error };
-      console.debug = () => salida.push('debug');
-      console.info = () => salida.push('info');
-      console.warn = () => salida.push('warn');
-      console.error = () => salida.push('error');
+      for (const k of Object.keys(orig)) console[k] = (...a) => { if (a.some((x) => String(x).includes(MARCA))) salida.push(k); };
 
-      _log.debug('x'); _log.info('x'); _log.warn('x'); _log.error('x');
+      _log.debug(MARCA); _log.info(MARCA); _log.warn(MARCA); _log.error(MARCA);
 
       Object.assign(console, orig);
       globalThis.logger.setNivel(previo);

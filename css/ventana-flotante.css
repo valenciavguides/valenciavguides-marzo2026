@@ -1,0 +1,62 @@
+/*
+ * La ventana flotante común de la PWA: las medidas y el marco de la ventana de la imagen del padre, en todas las ventanas
+ * flotantes (decisión del usuario: «todas las ventanas flotantes tal como se ven en la ventana del botón imágenes de
+ * hijo2, mismas dimensiones»; «los estilos forman parte de esa consistencia»). Las enlazan el padre, hijo4, hijo6 y
+ * mapa-completo, y ninguna ventana lleva su propio tamaño ni su propio marco.
+ *
+ * Nada en px fijos: cada pantalla es distinta. El ancho y el alto salen de la pantalla; el grosor, las esquinas y la sombra,
+ * de la letra raíz del padre, `clamp(16px, 5vmin, 18px)`, que aquí se escribe entera para que mida lo mismo en cualquier
+ * documento (cada uno tiene su propia letra raíz).
+ *
+ *   `--vv-naranja`          el naranja de los marcos (y de la ✗ común): el que más se repite en las ventanas y los carteles,
+ *                           y el que deja ver el verde y el rojo de los retos.
+ *   `--vv-ventana-ancho`    `min(99vw, 99vmin)`.
+ *   `--vv-ventana-alto`     la pantalla menos sus dos huecos: arriba, la muesca; abajo, 1,5 letras y la barra del sistema.
+ *                           Un documento que ya está dentro de esa zona (mapa-completo, dentro de su capa del padre) pone
+ *                           los dos huecos a 0.
+ *   `.ventana-flotante`     las medidas y el marco. La coloca su capa (centrada entre los dos huecos), o `.ventana-fija`.
+ *   `.ventana-fija`         la que no tiene capa: fija arriba, bajo la muesca, y centrada a lo ancho.
+ *   `.marco-de-ventana`     solo el marco, para la ventana que se pinta dentro de un iframe (los retos, en hijo4): el padre
+ *                           mide y coloca el iframe (con las medidas, la sombra y las esquinas de aquí), y el documento
+ *                           pinta el marco, que así cambia de color por su cuenta. También el mapa completo a pantalla
+ *                           completa, que lleva el marco sin las medidas.
+ */
+:root {
+    --vv-naranja: #F28500;
+    --vv-letra-padre: clamp(16px, 5vmin, 18px);
+    --vv-ventana-borde: calc(var(--vv-letra-padre) * 0.3125);
+    --vv-ventana-radio: calc(var(--vv-letra-padre) * 0.9375);
+    --vv-ventana-sombra: 0 calc(var(--vv-letra-padre) * 0.9375) calc(var(--vv-letra-padre) * 3.125) rgba(0, 0, 0, 0.7);
+    --vv-hueco-arriba: env(safe-area-inset-top, 0px);
+    --vv-hueco-abajo: calc(var(--vv-letra-padre) * 1.5 + env(safe-area-inset-bottom, 0px));
+    --vv-ventana-ancho: min(99vw, 99vmin);
+    --vv-ventana-alto: calc(100vh - var(--vv-hueco-arriba) - var(--vv-hueco-abajo));
+}
+
+@supports (height: 100dvh) {
+    :root {
+        --vv-ventana-alto: calc(100dvh - var(--vv-hueco-arriba) - var(--vv-hueco-abajo));
+    }
+}
+
+.marco-de-ventana,
+.ventana-flotante {
+    box-sizing: border-box;
+    background: #fff8e7;
+    border: var(--vv-ventana-borde) solid var(--vv-naranja);
+    border-radius: var(--vv-ventana-radio);
+}
+
+.ventana-flotante {
+    width: var(--vv-ventana-ancho);
+    height: var(--vv-ventana-alto);
+    flex-shrink: 0;
+    box-shadow: var(--vv-ventana-sombra);
+}
+
+.ventana-fija {
+    position: fixed;
+    top: var(--vv-hueco-arriba);
+    left: 50%;
+    transform: translateX(-50%);
+}

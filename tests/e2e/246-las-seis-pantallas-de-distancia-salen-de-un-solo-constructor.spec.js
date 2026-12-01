@@ -58,7 +58,7 @@ const equis = (etiqueta) => ({
 });
 const pantalla = (id, hijos) => ({
   etiqueta: 'div', atributos: { id, class: 'gps-overlay-distancia', role: 'status', 'aria-live': 'polite' },
-  dentro: [{ etiqueta: 'div', atributos: { class: 'gps-inner' }, dentro: hijos }],
+  dentro: [{ etiqueta: 'div', atributos: { class: 'gps-inner ventana-flotante' }, dentro: hijos }],
 });
 
 const SEIS = [

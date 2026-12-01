@@ -348,10 +348,11 @@ test.describe('MU — El marcador de posición propia sigue al zoom', () => {
     const alNacer = await leerDiana();
     expect(alNacer, 'la diana de la parada debe haberse dibujado').toBeGreaterThan(0);
 
-    // Cambiar el zoom SIN volver a dibujar nada
+    // Cambiar el zoom SIN volver a dibujar nada. Al 16, donde aún manda la curva de la familia PANTALLA: desde el 17 el
+    // 📌 y el 🎯 miden el doble de su línea (getIconoEscalado, spec 262), que crece al acercar.
     await page.evaluate(() => {
       const m = globalThis.__vv_mapasStub[globalThis.__vv_mapasStub.length - 1];
-      m.getZoom = () => 18;
+      m.getZoom = () => 16;
       m.fire('zoomend');
     });
 

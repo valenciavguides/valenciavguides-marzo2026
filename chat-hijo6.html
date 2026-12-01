@@ -16,6 +16,7 @@
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   <title>Asistente de soporte</title>
   <link rel="stylesheet" href="css/boton-cerrar.css">
+  <link rel="stylesheet" href="css/ventana-flotante.css">
   <style>
     :root {
       --gap-inferior:    env(safe-area-inset-bottom, 0px);
@@ -191,18 +192,13 @@
       display: none;
       justify-content: center;
       align-items: center;
-      padding: var(--gap-inferior) 0 var(--gap-inferior) 0;
+      padding: var(--vv-hueco-arriba) 0 var(--vv-hueco-abajo) 0;
+      box-sizing: border-box;
     }
     #chat-modal-overlay.visible { display: flex; }
+    /* Sus medidas y su marco, los de la ventana flotante común (.ventana-flotante, css/ventana-flotante.css). */
     .chat-modal-contenedor {
       position: relative;
-      width: 95vw;
-      height: 90vh;
-      height: 90dvh;
-      background: #fff8e7;
-      border: 0.3125rem solid #8FE0A8;
-      border-radius: 0.9375rem;
-      box-shadow: 0 0.9375rem 3.125rem rgba(0, 0, 0, 0.7);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -316,7 +312,7 @@
 </div>
 
 <div id="chat-modal-overlay">
-  <div class="chat-modal-contenedor">
+  <div class="chat-modal-contenedor ventana-flotante">
     <button type="button" class="btn-cerrar-overlay" id="chat-modal-cerrar" title="Cerrar"><span class="icono-x-cerrar">✗</span></button>
     <div id="chat-modal-contenido" class="chat-modal-contenido"></div>
   </div>
