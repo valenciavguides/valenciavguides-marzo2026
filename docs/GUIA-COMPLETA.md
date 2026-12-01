@@ -1460,7 +1460,7 @@ Con «avanzar» y play pulsables, dos iconos: avanzar (`fotoruta-A-B.png`) y aud
 
 Tras confirmar el idioma en la selección —el «Sí» de P3, antes del vídeo de introducción— y al continuar una aventura guardada, el padre enseña dos pantallas seguidas con `mostrarAvisosDelDispositivo()` (Script 1, publicada en `globalThis`): «Calibración de la brújula» (mover el dispositivo en el aire dibujando un ocho) y «Ajustes de su dispositivo» (quitar el giro automático de la pantalla y el ahorro de batería). La llaman dos sitios: `_hdl_SELECCION_IDIOMA_CONFIRMADO` (Script 2), al recibir el «Sí» de P3; y `ejecutarReanudacion()` (§25.10), con la aventura ya restaurada y la pantalla de espera quitada. Al empezar la aventura (P17) no salen.
 
-- **Aspecto:** una ventana flotante con el de los carteles (§4.7h): fondo `#fff8e7`, borde `clamp(2.5px,0.6vmin,4px) solid #FF8C00`, esquinas de `0.75rem`, sombra y Verdana. Centrada (`top:50%; left:50%; transform:translate(-50%,-50%)`), de `min(calc(100vw - 2 * (var(--franja-lateral) + 12px)), 30rem)` de ancho —cabe entre las dos franjas laterales, así que en un móvil no tapa el botón del chat, el selector de mapa ni la brújula— y como mucho `80vh` de alto, con desplazamiento si el texto no cabe. Arriba el título (`<h2>`, `#8b5e1a`), debajo el texto y abajo el botón del mundo verde con la flecha (`.btn-mundo-verde`, de `css/boton-mundo-verde.css`). No lleva ✗: se sale con ese botón.
+- **Aspecto:** una ventana flotante con el de los carteles (§4.7h): fondo `#fff8e7`, borde `clamp(2.5px,0.6vmin,4px) solid #FF8C00`, esquinas de `0.75rem`, sombra y Verdana. Centrada (`top:50%; left:50%; transform:translate(-50%,-50%)`), de `min(calc(100vw - 2 * (var(--franja-lateral) + 12px)), 30rem)` de ancho —cabe entre las dos franjas laterales, así que en un móvil no tapa el botón del chat, el selector de mapa ni la brújula— y como mucho `80vh` de alto, con desplazamiento si el texto no cabe. Arriba el título (`<h2>`, `#8b5e1a`), debajo el texto y abajo el botón del mundo verde con la flecha (`.btn-mundo-verde`, de `css/botones-mundo.css`, el mismo de toda la PWA). No lleva ✗: se sale con ese botón.
 - **El botón:** en la primera pantalla pasa a la segunda; en la segunda cierra la ventana. Su `title` y su `aria-label` son el `siguiente` del idioma. La pantalla que se ve va en `data-pantalla` (`brujula` o `ajustes`). La promesa que devuelve `mostrarAvisosDelDispositivo()` se cumple con `true` al cerrarse la ventana, o en seguida con `false` si no hay textos para el idioma, y entonces lo dice con `logger.error`.
 - **Textos:** `TRADUCCIONES_AVISOS_DISPOSITIVO` (`js/traducciones-ui.js`), en los 12 idiomas y de usted, en el idioma elegido (`globalThis.idiomaSeleccionado`: el confirmado en P3, o el de la aventura guardada al continuar): `brujulaTitulo`, `brujulaTexto`, `ajustesTitulo`, `ajustesTexto` y `siguiente`. Los dos textos llevan el logo de València be Guides en línea, con la marca `{{IMG:logo_alargado_3}}` en el sitio que le toca en cada idioma; lo pinta `renderTextoConImagenes()` (§7.7) con la clase `texto-imagen-inline` (a la altura del texto, `1.4em`) y el texto alternativo «València be Guides».
 - **En la selección:** el «Sí» de P3 (`confirmarIdioma()`) esconde los dos botones de P3 —y desde el primer instante dejan de aceptar pulsaciones, porque `.btn` tiene un fundido de 0,2 s— y manda `SELECCION.IDIOMA_CONFIRMADO { timestamp }` al padre, con acuse. El padre contesta en seguida y enseña la ventana encima de la selección (`#seleccion` va en el z-index 2000). Al cerrarla, manda a la selección `SELECCION.AVISOS_DISPOSITIVO_CERRADOS { enseñadas }`, y la selección pasa a P4, el vídeo. El cierre va en un mensaje aparte porque la fila de un tipo no puede quedarse esperando al usuario (§10.24, BC-14). Sin el acuse del padre, los botones de P3 vuelven y el «Sí» se puede repetir; sin textos para el idioma, la ventana no sale (lo dice el log) y la selección pasa igual al vídeo. Los dos botones vuelven cada vez que se llega a P3 (`_ACCION_PANTALLA[3]`).
@@ -4900,7 +4900,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-35d891253c66'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-af3a3a5193fc'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -7101,6 +7101,8 @@ El puzzle ocupa el 100 % de la pantalla en dos puntos:
 
 Todos los botones de avance en `retos-hijo4.html` usan la clase `.btn-mundo-verde`: un botón circular verde con un sistema de elementos orbitando a su alrededor.
 
+**Los botones del mundo, un solo estilo.** El verde y el rojo (`.btn-mundo-verde`, `.btn-mundo-rojo`) son los mismos en toda la PWA: su caja, sus estados y las dos figuras que orbitan, desfasadas 1,5 s (`.contenedor-flecha` con `.flecha-v`; en el rojo, `.contenedor-x` con `.icono-x` o `.contenedor-replay` con `.icono-replay`), están en `css/botones-mundo.css`, que enlazan la selección, el padre, el vídeo de introducción y hijo4 (spec 259). Cada figura ocupa el botón desde su esquina (`inset: 0`), y la pausa al pasar por encima es solo con un puntero que pasa por encima (`@media (hover: hover)`): en una pantalla táctil el botón se queda «encima» después de tocarlo, y la flecha se quedaría parada. En un móvil (`max-width: 900px` y `pointer: coarse`) crecen a `clamp(56px, 14vmin, 72px)`. En la selección la hoja va detrás de su `<style>`, porque su `.btn` (fondo blanco, borde negro, relleno) tiene la misma especificidad y gana la que va después; en las demás, delante, para que lo propio de cada página mande. hijo4 pone su tamaño y su interior de cuatro elementos:
+
 **Estructura HTML:**
 
 ```html
@@ -7114,8 +7116,8 @@ Todos los botones de avance en `retos-hijo4.html` usan la clase `.btn-mundo-verd
 
 **Claves CSS:**
 
-- `.btn-mundo-verde`: `position: relative; border-radius: 50%; width/height: clamp(60px,15vmin,80px)`. Fondo verde glossy con gradiente. Cuando está deshabilitado (`:disabled`): `opacity: 0.35; cursor: not-allowed` — los elementos órbita se detienen con `animation-play-state: paused; opacity: 0`.
-- `.elemento-orbita`: `position: absolute; top: 0; left: 0; width: 100%; height: 100%`. Cada uno tiene la animación `orbitaContinua` con `animation-delay` escalonado (`retraso-1` = 0s, `-2` = 0.75s, `-3` = 1.5s, `-4` = 2.25s). La animación los hace recorrer los bordes del botón en sentido antihorario.
+- `.btn-mundo-verde`: el de `css/botones-mundo.css`, con el tamaño de hijo4, `clamp(60px,15vmin,80px)`. Fondo verde glossy con gradiente. Cuando está deshabilitado (`:disabled`): `opacity: 0.35; cursor: not-allowed` — los elementos órbita se detienen con `animation-play-state: paused; opacity: 0`.
+- `.elemento-orbita`: `position: absolute; inset: 0`. Cada uno tiene la animación `orbitaContinua` con `animation-delay` escalonado (`retraso-1` = 0s, `-2` = 0.75s, `-3` = 1.5s, `-4` = 2.25s). La animación los hace recorrer los bordes del botón en sentido antihorario.
 - `.flecha-v`: `font-size: clamp(24px, 6.5vmin, 34px)`. `.diana`: `font-size: clamp(22px, 6vmin, 30px)`.
 
 **Botones en hijo4:**
@@ -8207,6 +8209,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `256-los-nietos-vigilados-como-los-hijos.spec.js` | 5 | Los nietos, vigilados como los hijos (§2.7, §26.12.10): el mapa completo, abierto desde la aventura, vigilado y listo para el padre, y al cerrarlo dado de baja y sin «listo» (NV-1); roto por dentro, el padre lo recarga a los tres latidos, lo dice y vuelve entero (NV-2); el puzzle de P6, vigilado y listo para la selección, y roto por dentro, recargado con su tiempo entero (NV-3); el vídeo de P4, vigilado y listo para la selección (NV-4); y en el código, cada iframe registrado, vigilado, y cada frame con nietos, con `vigilarMisIframes` (NV-5). |
 | `257-leaflet-una-copia-y-si-no-llega-lo-que-falta.spec.js` | 3 | Leaflet, una sola copia (§11): ninguna página pide código ni estilos a otro origen, los dos mapas lo piden de `js/vendor/` con `cargarScriptConReintentos` y enlazan su CSS, los dos ficheros están en el `APP_SHELL` y son la copia oficial, por sus huellas (LF-1); el mapa completo sin Leaflet enseña el aviso de lo que falta, está vigilado y listo y no se recarga, y el 🌐🔄 lo trae y pinta la ruta (LF-2); el vídeo de introducción sin Leaflet no empieza, con el aviso, y el 🌐🔄 lo trae y empieza con su bocadillo (LF-3). |
 | `258-los-errores-escritos-de-los-hijos-llegan-al-panel.spec.js` | 4 | Los errores que escribe un hijo o un nieto llegan al registro del padre, el que enseña su panel (§10.16, §24): el de hijo3, con el hijo, `ERROR_REGISTRADO`, su texto y el de su error (ER-1); el del puzzle, subido por la selección con `reenviadoDe: 'puzzle'` (ER-2); sin bucle: lo que se escribe al enviarlo no sube, y el mismo error escrito tres veces sube una (ER-3); y los escritos con su cupo: su tope se anuncia una vez y un error no capturado sigue llegando (ER-4). |
+| `259-los-botones-del-mundo-un-solo-estilo.spec.js` | 3 | Los botones del mundo, un solo estilo (§13, «Los botones del mundo, un solo estilo»): la hoja común la enlazan las cuatro páginas, ninguna copia la caja ni la órbita y la pausa al pasar por encima va dentro de `@media (hover: hover)` (BM-1); en el padre, en un móvil sin «hover», la flecha de las pantallas del dispositivo ocupa el botón desde arriba y, tocado el botón, sigue moviéndose (BM-2); y en la selección y el vídeo de introducción, la flecha también desde arriba (BM-3). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8622,7 +8625,7 @@ proyecto/
 ├── sin-conexion.html                 ← Página «sin internet» del service worker (§19): la imagen del aviso y 🌐🔄, sin texto
 ├── css/
 │   ├── boton-cerrar.css              ← La ✗ común de toda la PWA: la única definición de su aspecto (§4.3)
-│   ├── boton-mundo-verde.css         ← El botón del mundo verde con la flecha; lo enlaza el padre (§4.7n): la selección, video-intro y hijo4 llevan su propia copia
+│   ├── botones-mundo.css             ← Los botones del mundo, verde y rojo, un solo estilo: lo enlazan el padre (§4.7n), la selección, video-intro y hijo4
 │   ├── mapa-vintage-zoom.css         ← El zoom del mapa antiguo (`.mapa-vintage-zoomable`, de `js/mapa-vintage-zoom.js`); lo enlazan el padre y la selección
 │   ├── marquesina.css                ← La marquesina: un texto de una línea que no cabe corre en bucle (§4.3a); lo enlazan el padre, la selección, hijo3 y hijo5
 │   ├── numero-mapa.css               ← El número de mapa de los textos (`<mark>`), 1,2 veces el texto que lo rodea; lo enlazan el padre y la selección (§14)
@@ -8752,7 +8755,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 248 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 249 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9271,7 +9274,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-35d891253c66';
+const CACHE_VERSION = 'v-af3a3a5193fc';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12673,7 +12676,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-35d891253c66';
+const CACHE_VERSION = 'v-af3a3a5193fc';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14657,18 +14660,18 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
-| `_adelantarTextosDeLaDemo` | clásico 3 (L1217) | módulo 1 | función/objeto |
-| `_devModeActivo` | clásico 3 (L1115) | módulo 1 | estado |
-| `_resetearFlagsContenido` | clásico 3 (L2644) | módulo 1 | función/objeto |
-| `continuarTrasElegirAventura` | clásico 3 (L2665) | módulo 1 | función/objeto |
-| `_pintarTarjetasDeAventura` | módulo 1 (L2997) | clásico 3 | función/objeto |
-| `enviarValoracion` | módulo 1 (L2690) | clásico 3 | estado |
-| `seleccionarAventura` | módulo 1 (L3023) | clásico 3 | función/objeto |
-| `TEXTOS_VALORACION` | módulo 1 (L2694) | clásico 3 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L2737) | clásico 3 | función/objeto |
-| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2693) | clásico 3 | función/objeto |
-| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2692) | clásico 3 | función/objeto |
-| `TRADUCCIONES_REANUDACION` | módulo 1 (L2695) | clásico 3 | función/objeto |
+| `_adelantarTextosDeLaDemo` | clásico 3 (L1084) | módulo 1 | función/objeto |
+| `_devModeActivo` | clásico 3 (L982) | módulo 1 | estado |
+| `_resetearFlagsContenido` | clásico 3 (L2511) | módulo 1 | función/objeto |
+| `continuarTrasElegirAventura` | clásico 3 (L2532) | módulo 1 | función/objeto |
+| `_pintarTarjetasDeAventura` | módulo 1 (L2864) | clásico 3 | función/objeto |
+| `enviarValoracion` | módulo 1 (L2557) | clásico 3 | estado |
+| `seleccionarAventura` | módulo 1 (L2890) | clásico 3 | función/objeto |
+| `TEXTOS_VALORACION` | módulo 1 (L2561) | clásico 3 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L2604) | clásico 3 | función/objeto |
+| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2560) | clásico 3 | función/objeto |
+| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2559) | clásico 3 | función/objeto |
+| `TRADUCCIONES_REANUDACION` | módulo 1 (L2562) | clásico 3 | función/objeto |
 
 **El estado que el módulo escribe y el clásico lee.** Un `let` de nivel superior del `<script>` clásico es visible y asignable desde los módulos del mismo documento: el módulo de la selección escribe `idiomaSeleccionado`, `aventuraSeleccionada`, `aventuraIniciando`, `timerProgresoCarga` o `modoDespedida` por su nombre, y el clásico lee el valor nuevo. `globalThis.x = v` no sirve: crea una propiedad aparte que el clásico, que lee el `let`, no ve. Si la elección no llegara a su variable, nada la sustituye: la selección no encuentra datos de ninguna aventura, y la activación lleva la aventura vacía, que el padre rechaza en voz alta. Lo cubren `tests/e2e/82-seleccion-usa-la-aventura-elegida.spec.js` y `tests/e2e/135-la-eleccion-se-sabe-siempre.spec.js`.
 
@@ -14681,11 +14684,11 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 
 | Archivo | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|---|
-| `video-intro.html` | `__entregarLeaflet` | clásico 1 (L621) | módulo 1 | función/objeto |
-| `video-intro.html` | `__entregarTextosJaime` | clásico 1 (L618) | módulo 1 | función/objeto |
-| `video-intro.html` | `lanzarFuegosArtificiales` | módulo 1 (L566) | clásico 1 | función/objeto |
-| `video-intro.html` | `reproducirVideoConBuffer` | módulo 1 (L559) | clásico 1 | función/objeto |
-| `video-intro.html` | `TIPOS_MENSAJE` | módulo 1 (L581) | clásico 1 | función/objeto |
+| `video-intro.html` | `__entregarLeaflet` | clásico 1 (L494) | módulo 1 | función/objeto |
+| `video-intro.html` | `__entregarTextosJaime` | clásico 1 (L491) | módulo 1 | función/objeto |
+| `video-intro.html` | `lanzarFuegosArtificiales` | módulo 1 (L439) | clásico 1 | función/objeto |
+| `video-intro.html` | `reproducirVideoConBuffer` | módulo 1 (L432) | clásico 1 | función/objeto |
+| `video-intro.html` | `TIPOS_MENSAJE` | módulo 1 (L454) | clásico 1 | función/objeto |
 | `audio-hijo3.html` | `_guardarAudioEnCache` | módulo 1 (L333) | módulo 2 | función/objeto |
 | `audio-hijo3.html` | `obtenerAudioFiles` | módulo 1 (L341) | módulo 2 | función/objeto |
 | `retos-hijo4.html` | `ejecutarValidacion` | clásico 2 (L26) | módulo 1 | función/objeto |

@@ -1,0 +1,137 @@
+/*
+ * Los botones del mundo: el verde («siguiente», «sí») y el rojo («no», «saltar», «volver a ver»). Un solo estilo en toda
+ * la PWA, el de la pantalla de selección (decisión del usuario: los botones que son el mismo en pantallas distintas, iguales).
+ * Lo enlazan la selección, el padre (sus pantallas del dispositivo, guía §4.7n), el vídeo de introducción y hijo4.
+ *
+ * Aquí, la caja de los dos, sus estados y el interior que comparten: dos figuras que orbitan, desfasadas 1,5 s
+ * (`.contenedor-flecha` con `.flecha-v` en el verde; `.contenedor-x` con `.icono-x`, o `.contenedor-replay` con
+ * `.icono-replay`, en el rojo). hijo4 pone en su <style> su interior de cuatro elementos (➣ 🎯 ➣ 🎯) y su tamaño.
+ *
+ * - Cada figura ocupa el botón entero desde su esquina (`inset: 0`). Sin eso cae donde la deja el botón: en uno sin flex,
+ *   a media altura, y la flecha sale medio cortada por abajo (las pantallas del dispositivo del padre).
+ * - La pausa al pasar por encima, solo con un puntero que pasa por encima (`hover: hover`). En una pantalla táctil, tocar
+ *   deja el botón «encima» hasta el siguiente toque en otro sitio, y la flecha se quedaba parada.
+ * - En la selección, esta hoja va detrás de su <style>: su `.btn` (fondo blanco, borde negro, relleno) tiene la misma
+ *   especificidad que `.btn-mundo-verde`, y gana la que va después. En las demás va delante, para que lo propio de cada
+ *   página (el tamaño de hijo4) mande.
+ *
+ * Marcado:
+ *   <button type="button" class="btn-mundo-verde">
+ *     <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+ *     <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+ *   </button>
+ */
+.btn-mundo-verde,
+.btn-mundo-rojo {
+    position: relative;
+    width: clamp(44px, 11vmin, 56px);
+    height: clamp(44px, 11vmin, 56px);
+    border-radius: 50%;
+    border: none;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.btn-mundo-verde { background: #1b4d1b; }
+.btn-mundo-rojo { background: #4d1b1b; }
+.btn-mundo-verde::before,
+.btn-mundo-rojo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+.btn-mundo-verde::before {
+    background-color: #0d2b0d;
+    background-image: radial-gradient(circle at 35% 35%, #4caf50, #0d2b0d);
+}
+.btn-mundo-rojo::before {
+    background-color: #301010;
+    background-image: radial-gradient(circle at 35% 35%, #ff4d4d, #301010);
+}
+.btn-mundo-verde::after,
+.btn-mundo-rojo::after {
+    content: '';
+    position: absolute;
+    top: 5%;
+    left: 15%;
+    width: 70%;
+    height: 35%;
+    background-color: transparent;
+    border-radius: 50% 50% 45% 45%;
+    z-index: 3;
+    pointer-events: none;
+}
+.btn-mundo-verde::after { background-image: linear-gradient(to bottom, rgba(255,255,255,0.35), transparent); }
+.btn-mundo-rojo::after { background-image: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent); }
+
+/* Las dos figuras que orbitan. */
+.btn-mundo-verde .contenedor-flecha,
+.btn-mundo-rojo .contenedor-x,
+.btn-mundo-rojo .contenedor-replay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    animation: orbitaContinua 3s linear infinite;
+    opacity: 0;
+}
+.btn-mundo-verde .contenedor-flecha.segunda,
+.btn-mundo-rojo .contenedor-x.segunda,
+.btn-mundo-rojo .contenedor-replay.segunda { animation-delay: 1.5s; }
+.btn-mundo-verde .flecha-v {
+    font-size: clamp(18px, 5vmin, 26px);
+    color: white;
+    transform: scaleY(1.8);
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+    display: inline-block;
+    -webkit-text-stroke: 1px white;
+}
+.btn-mundo-rojo .icono-x,
+.btn-mundo-rojo .icono-replay {
+    font-size: clamp(18px, 5vmin, 26px);
+    color: white;
+    transform: scaleY(1.4);
+    text-shadow: 0 0 15px rgba(0,0,0,0.5);
+    display: inline-block;
+    -webkit-text-stroke: 1.5px white;
+    font-weight: bold;
+}
+@keyframes orbitaContinua {
+    0%   { transform: translateX(-73%) translateY(0)   scale(0.65); opacity: 0; }
+    10%  { opacity: 1; }
+    50%  { transform: translateX(0)    translateY(-6%) scale(1.1);  opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateX(73%)  translateY(0)   scale(0.65); opacity: 0; }
+}
+
+/* Los estados. */
+@media (hover: hover) {
+    .btn-mundo-verde:hover .contenedor-flecha,
+    .btn-mundo-rojo:hover .contenedor-x,
+    .btn-mundo-rojo:hover .contenedor-replay { animation-play-state: paused; }
+}
+.btn-mundo-verde:active,
+.btn-mundo-rojo:active { transform: scale(0.93); box-shadow: none; }
+.btn-mundo-verde:disabled .contenedor-flecha { animation-play-state: paused; opacity: 0 !important; }
+.btn-mundo-verde:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Más grandes en un móvil; el escritorio mantiene el tamaño de arriba. */
+@media (max-width: 900px) and (pointer: coarse) {
+    .btn-mundo-verde,
+    .btn-mundo-rojo {
+        width: clamp(56px, 14vmin, 72px);
+        height: clamp(56px, 14vmin, 72px);
+    }
+    .btn-mundo-verde .flecha-v,
+    .btn-mundo-rojo .icono-x,
+    .btn-mundo-rojo .icono-replay {
+        font-size: clamp(22px, 6.5vmin, 34px);
+    }
+}

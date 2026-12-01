@@ -77,8 +77,8 @@ const APP_SHELL = [
   // El zoom de los mapas antiguos (lo cargan el padre y la selección):
   '/js/mapa-vintage-zoom.js',
   '/css/mapa-vintage-zoom.css',
-  // El botón del mundo verde de las pantallas del dispositivo (lo carga el padre):
-  '/css/boton-mundo-verde.css',
+  // Los botones del mundo, verde y rojo (los cargan el padre, la selección, el vídeo de introducción y hijo4):
+  '/css/botones-mundo.css',
   // El número de mapa de los textos (lo cargan el padre y la selección):
   '/css/numero-mapa.css',
   // La marquesina común de los textos que no caben (la cargan el padre, la selección, hijo3 y hijo5):
@@ -143,7 +143,7 @@ const APP_SHELL = [
 // Así, cualquier cambio real de shell actualiza la versión de caché
 // automáticamente en pre-commit y en dev:watch.
 // El navegador detecta el cambio byte-a-byte y re-registra el SW automáticamente.
-const CACHE_VERSION = 'v-35d891253c66';
+const CACHE_VERSION = 'v-af3a3a5193fc';
 const IS_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = 'vvguides-media-v1';

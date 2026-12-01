@@ -6,6 +6,7 @@
 <title>Valencia VGuides — Intro</title>
 <link rel="stylesheet" href="js/vendor/leaflet.css"/>
 <link rel="stylesheet" href="css/boton-cerrar.css"/>
+<link rel="stylesheet" href="css/botones-mundo.css"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow:hidden;width:100%;height:100%;background:#fff;font-family:-apple-system,Verdana,sans-serif}
@@ -335,135 +336,7 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff;font-family:-ap
 #jaime-band.on #band-next-btn{pointer-events:none}
 #jaime-band.on.next-ready #band-next-btn{pointer-events:auto;opacity:1;filter:none}
 
-/* ── BOTONES MUNDO — CSS idéntico a En-busca-del-tesoro.html ── */
-.btn-mundo-verde {
-  position: relative;
-  width: clamp(44px, 11vmin, 56px);
-  height: clamp(44px, 11vmin, 56px);
-  border-radius: 50%;
-  border: none;
-  overflow: hidden;
-  background: #1b4d1b;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-  padding: 0;
-  min-width: 0;
-  min-height: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.btn-mundo-verde::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: #0d2b0d;
-  background-image: radial-gradient(circle at 35% 35%, #4caf50, #0d2b0d);
-  z-index: 1;
-}
-.btn-mundo-verde::after {
-  content: '';
-  position: absolute;
-  top: 5%;
-  left: 15%;
-  width: 70%;
-  height: 35%;
-  background-color: transparent;
-  background-image: linear-gradient(to bottom, rgba(255,255,255,0.35), transparent);
-  border-radius: 50% 50% 45% 45%;
-  z-index: 3;
-  pointer-events: none;
-}
-.contenedor-flecha {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2;
-  animation: orbitaContinua 3s linear infinite;
-  opacity: 0;
-}
-.contenedor-flecha.segunda { animation-delay: 1.5s; }
-.flecha-v {
-  font-size: clamp(18px, 5vmin, 26px);
-  color: white;
-  transform: scaleY(1.8);
-  text-shadow: 0 0 10px rgba(0,0,0,0.5);
-  display: inline-block;
-  -webkit-text-stroke: 1px white;
-}
-@keyframes orbitaContinua {
-  0%   { transform: translateX(-73%) translateY(0)   scale(0.65); opacity: 0; }
-  10%  { opacity: 1; }
-  50%  { transform: translateX(0)    translateY(-6%) scale(1.1);  opacity: 1; }
-  90%  { opacity: 1; }
-  100% { transform: translateX(73%)  translateY(0)   scale(0.65); opacity: 0; }
-}
-.btn-mundo-verde:hover .contenedor-flecha { animation-play-state: paused; }
-.btn-mundo-verde:active { transform: scale(0.93); box-shadow: none; }
-.btn-mundo-rojo {
-  position: relative;
-  width: clamp(44px, 11vmin, 56px);
-  height: clamp(44px, 11vmin, 56px);
-  border-radius: 50%;
-  border: none;
-  overflow: hidden;
-  background: #4d1b1b;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-  padding: 0;
-  min-width: 0;
-  min-height: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.btn-mundo-rojo::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: #301010;
-  background-image: radial-gradient(circle at 35% 35%, #ff4d4d, #301010);
-  z-index: 1;
-}
-.btn-mundo-rojo::after {
-  content: '';
-  position: absolute;
-  top: 5%;
-  left: 15%;
-  width: 70%;
-  height: 35%;
-  background-color: transparent;
-  background-image: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
-  border-radius: 50% 50% 45% 45%;
-  z-index: 3;
-  pointer-events: none;
-}
-.contenedor-replay {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2;
-  animation: orbitaContinua 3s linear infinite;
-  opacity: 0;
-}
-.contenedor-replay.segunda { animation-delay: 1.5s; }
-.icono-replay {
-  font-size: clamp(18px, 5vmin, 26px);
-  color: white;
-  transform: scaleY(1.4);
-  text-shadow: 0 0 15px rgba(0,0,0,0.5);
-  display: inline-block;
-  -webkit-text-stroke: 1.5px white;
-  font-weight: bold;
-}
-.btn-mundo-rojo:hover .contenedor-replay { animation-play-state: paused; }
-.btn-mundo-rojo:active { transform: scale(0.93); box-shadow: none; }
+/* Los botones del mundo (verde y rojo): css/botones-mundo.css. */
 
 /* ── SKIP BUTTON (durante intro, esquina superior izquierda) ── */
 #btn-skip{position:absolute;top:8px;left:8px;z-index:9600;
