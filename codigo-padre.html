@@ -920,7 +920,7 @@
             transition: opacity 0.3s ease;
         }
 
-        /* La marca de agua de las fotos de las aventuras (_mostrarMarcaDeAgua): el logo redondo encima de la foto, abajo a la
+        /* La marca de agua de las fotos de las aventuras y de las imágenes de cada idioma (_mostrarMarcaDeAgua): el logo redondo encima de la foto, abajo a la
            izquierda (el pulgar derecho no la tapa), medido sobre el lado corto de la foto que se ve (cqmin: la caja
            .galeria-imagen-wrapper, que la foto llena): 20 % de lado, a un 5 % de los bordes, a medio transparentar. */
         .galeria-marca-agua {
@@ -1931,11 +1931,12 @@
             _fotoQueFalta = null;
         }
 
-        // La marca de agua (spec 221), cuando la foto ya se ve: solo en las fotos de las aventuras (imagenes/imagenes-aventuras/);
-        // el mapa antiguo y las imágenes de cada idioma no la llevan. Mientras carga una imagen, o si no llega, no se ve.
+        // La marca de agua (spec 221), cuando la foto ya se ve: en las fotos de las aventuras (imagenes/imagenes-aventuras/) y
+        // en las imágenes de cada idioma (imagenes/imagenes-idiomas/; el usuario: «igual»); el mapa antiguo no la lleva.
+        // Mientras carga una imagen, o si no llega, no se ve.
         function _mostrarMarcaDeAgua(wrapper, url) {
             const marca = wrapper?.querySelector('.galeria-marca-agua');
-            if (marca) marca.hidden = !/(^|\/)imagenes\/imagenes-aventuras\//.test(url || '');
+            if (marca) marca.hidden = !/(^|\/)imagenes\/imagenes-(aventuras|idiomas)\//.test(url || '');
         }
 
         function _cancelarEscaleraImagen(wrapper) {

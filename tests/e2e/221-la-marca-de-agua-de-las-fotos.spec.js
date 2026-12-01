@@ -1,18 +1,20 @@
 /**
- * 221 — La marca de agua de las fotos de las aventuras
+ * 221 — La marca de agua de las fotos de las aventuras y de las imágenes de cada idioma
  *
  * POR QUE EXISTE
  *
- * Las fotos de las aventuras (`imagenes/imagenes-aventuras/`) se ven en la ventana de la imagen del padre (la galería,
+ * Las fotos de las aventuras (`imagenes/imagenes-aventuras/`) y las imágenes de cada idioma (`imagenes/imagenes-idiomas/`) se ven en la ventana de la imagen del padre (la galería,
  * `mostrarImagenOverlay`) con el logo redondo encima, abajo a la izquierda (el pulgar derecho no lo tapa), a medio
  * transparentar: decidido con muestras, el logo mide el 20 % del lado corto de la foto que se ve, y está a un 5 % de ese lado
  * de los bordes inferior e izquierdo, con opacidad 0,5. La foto no se toca: el logo lo pone la app encima. Las demás imágenes
- * de esa ventana (el mapa antiguo, las de cada idioma) no lo llevan.
+ * de esa ventana (el mapa antiguo) no lo llevan.
  *
  *   MA-1  Con una foto de las aventuras, cuando la foto se ve, el logo está encima con ese tamaño, esa distancia y esa opacidad.
  *   MA-2  Con otra imagen (el mapa antiguo), no hay logo.
+ *   MA-3  Con una imagen de un idioma, el mismo logo, con las mismas medidas.
  *
- * ROJO ANTES QUE VERDE: sin la marca, cae MA-1. MA-2 pasa con los dos (vigila que la marca no se ponga de más).
+ * ROJO ANTES QUE VERDE: sin la marca, cae MA-1; con la marca solo en las fotos de las aventuras, cae MA-3. MA-2 pasa con
+ * los dos (vigila que la marca no se ponga de más).
  */
 'use strict';
 
@@ -23,6 +25,7 @@ const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./help
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const FOTO = 'imagenes/imagenes-aventuras/plaza_reina.jpg';
 const OTRA = 'imagenes/mapas-vintage/Av1_mapa.jpg';
+const DE_UN_IDIOMA = 'imagenes/imagenes-idiomas/espanol/arcos.jpg';
 
 async function abrirPadre(page) {
   await page.addInitScript({ path: MAPLIBRE_STUB });
@@ -72,5 +75,18 @@ test.describe('MA — la marca de agua de las fotos de las aventuras', () => {
     await abrirPadre(page);
     await abrirImagen(page, '/' + OTRA);
     expect(await medirMarca(page)).toBeNull();
+  });
+
+  test('MA-3. Una imagen de un idioma lleva el mismo logo, con las mismas medidas', async ({ page }) => {
+    await abrirPadre(page);
+    await abrirImagen(page, '/' + DE_UN_IDIOMA);
+    const m = await medirMarca(page);
+    expect(m, 'hay marca sobre la imagen del idioma').not.toBeNull();
+    expect(m.lado).toBeCloseTo(0.20, 2);
+    expect(m.alto).toBeCloseTo(0.20, 2);
+    expect(m.izquierda).toBeCloseTo(0.05, 2);
+    expect(m.abajo).toBeCloseTo(0.05, 2);
+    expect(m.opacidad).toBe('0.5');
+    expect(m.fondo, 'es el logo redondo').toContain('logo-redondo.png');
   });
 });
