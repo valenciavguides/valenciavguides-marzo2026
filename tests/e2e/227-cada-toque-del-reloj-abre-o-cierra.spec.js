@@ -25,7 +25,9 @@
 const { test, expect } = require('@playwright/test');
 const { abrirHijoEnMarco, recibidosPorElMarco } = require('./helpers/boot');
 
-test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+// Los toques, con el dedo (hasTouch). Sin isMobile: Firefox no lo admite (cae al crear el contexto), y lo que se vigila
+// aquí son los toques del reloj, no la emulación de un móvil.
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
 const cuantos = async (page, tipo) => (await recibidosPorElMarco(page)).filter((m) => m.tipo === tipo).length;
 
