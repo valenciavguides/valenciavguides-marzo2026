@@ -30,7 +30,9 @@
         * { font-family: Verdana, sans-serif !important; }
 
         :root {
-            --btn-size: calc(50vh - 4px);
+            /* El botón de retos, del diámetro de los botones de las columnas: el iframe mide dos columnas de alto
+               (2 × --franja-lateral del padre), así que la mitad menos 2 px es la columna menos 2 px. */
+            --btn-size: calc(50vh - 2px);
             --icon-size: 1.5em;
             --progress-thick: 2rem;
         }

@@ -353,8 +353,9 @@
                del tipo de mapa y de la brújula, que crecen hacia arriba desde su botón (en un iPhone 12
                se veían 28 de 130 px con 62 px de mínimo). */
             --franja-lateral: clamp(44px, 7.2vh, 80px);
-            --franja-inferior: clamp(62px, 7.2vh, 80px);
-            --audio-btn-central-size: calc((var(--franja-inferior) - 4px) * 1.03);
+            /* El botón de audio, del diámetro de los botones de las columnas (la columna menos 2 px), como el de retos de
+               hijo3: todos los botones de los hijos, del mismo diámetro (decisión del usuario). */
+            --audio-btn-central-size: calc(var(--franja-lateral) - 2px);
             --gap-inferior: calc(1.5rem + env(safe-area-inset-bottom, 0px));
             --gap-superior: env(safe-area-inset-top, 0px);
         }
@@ -666,7 +667,7 @@
             transform: none;
             right: auto;
             top: auto;
-            height: calc(2 * var(--franja-inferior));
+            height: calc(2 * var(--franja-lateral));
             width: calc(100vw - 2 * var(--franja-lateral) - 5px - var(--audio-btn-central-size));
             z-index: 1500 !important;
             display: block !important;
