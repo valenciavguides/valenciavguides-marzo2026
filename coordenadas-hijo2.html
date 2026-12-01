@@ -290,6 +290,9 @@ const mostrarInterfaz = ocultarInterfazHastaConfirmar('block');
 // presenta como otro, y ninguno de los dos se entera.
 await bus.inicializarMensajeria({ id: 'hijo2' });
 
+// La lupa de los botones: dos dedos o Ctrl+rueda sobre este hijo, y el padre lo agranda mientras dura (js/lupa.js).
+instalarLupaDelHijo();
+
 const { enviarMensaje, enviarMensajeConConfirmacion } = bus;
 
 // El bus rechaza por sí mismo, y en voz alta, un segundo handler para el mismo tipo, así que
@@ -299,6 +302,7 @@ const registrarControladorSeguro = bus.registrarControlador;
 
 import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
 import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
+import { instalarLupaDelHijo } from './js/lupa.js';
 import logger from './js/logger.js';
 // Publica el logger en el globalThis de ESTE iframe. Cada iframe tiene el suyo, y el
 // `globalThis.logger = ...` de codigo-padre.html solo alcanza al del padre: sin esta

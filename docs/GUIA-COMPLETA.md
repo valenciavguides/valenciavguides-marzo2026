@@ -2593,6 +2593,7 @@ Mensajes del temporizador:
 | `SISTEMA.HIJO_PREPARADO` / `HIJO_LISTO` | Handshake estándar | — |
 | `UI.CLOSE_MENUS` | Cada pulsación del botón «más opciones» (`toggleMenu`), al abrir y al cerrar | `{ timestamp }` |
 | `UI.CAPA_ABIERTA` | Al arrancar (`{ abierta: false }`) y cada vez que el menú se abre o se cierra | `{ abierta }` |
+| `UI.LUPA` | Mientras dura un gesto de dos dedos o de Ctrl+rueda sobre sus botones (`js/lupa.js`, §34.5), uno por fotograma como mucho, y al acabar | `{ activa, escala, x, y, dx, dy }`; al acabar, `{ activa: false }` |
 | `UI.ACCION_USUARIO` | Click en cualquier icono con URL, antes de abrirla | `{ accion: 'audio_control', comando: 'pause', contexto: 'enlace_externo' }` |
 | `UI.NAVEGACION_EXTERNA` | Click en cualquier icono con URL | `{ url, timestamp }` |
 | `TEMPORIZADOR.TOGGLE` | Cada toque en `#icono-temporizador`, también los del gesto del código (§24) | `{ tiempoRestante, estado, timestamp }` |
@@ -4014,6 +4015,7 @@ Gestiona los 6 botones de navegación —solo piden: lo que enseñan lo resuelve
 | Mensaje | Payload clave | Cuándo |
 |---------|---------------|--------|
 | `SISTEMA.HIJO_PREPARADO` | `{ componenteId, tipo:'COORDENADAS', capacidades:['navegacion','coordenadas'], timestamp }` | Al arrancar |
+| `UI.LUPA` | `{ activa, escala, x, y, dx, dy }` (`{ activa: false }` al acabar) | Mientras dura un gesto de dos dedos o de Ctrl+rueda sobre sus botones (`js/lupa.js`, §34.5), uno por fotograma como mucho, y al acabar |
 | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | `{ mensajeId }` | Al recibir CAMBIO_MODO |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | `{ mensajeId }` | Tras aplicar modo en UI |
@@ -4054,6 +4056,7 @@ Gestiona la reproducción de audio narrativo por parada y el botón de retos `#r
 | Mensaje | Payload clave | Cuándo |
 |---------|---------------|--------|
 | `SISTEMA.HIJO_PREPARADO` | `{ componenteId, version, tipo:'AUDIO', capacidades:['audio','reproduccion','controles'], timestamp }` | Al arrancar |
+| `UI.LUPA` | `{ activa, escala, x, y, dx, dy }` (`{ activa: false }` al acabar) | Mientras dura un gesto de dos dedos o de Ctrl+rueda sobre sus botones (`js/lupa.js`, §34.5), uno por fotograma como mucho, y al acabar |
 | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | `{ mensajeId }` | Al recibir CAMBIO_MODO |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | `{ mensajeId }` | Tras aplicar modo |
@@ -4911,7 +4914,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-dda093a28fb2'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-1297af10f036'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5410,6 +5413,13 @@ Dirección: hijo → padre. No hay ningún mensaje para desactivar el GPS, ni fu
 |-------|-------|
 | Emitido por | `js/capa-con-atras.js`, en el frame que tiene una capa que el botón atrás cierra antes que nada: hijo1 (su menú), hijo6 (su modal interno) y mapa-completo (la ficha de un monumento, solo con padre). Sale `{ abierta: false }` al crearse la capa, al arrancar el frame, y después solo cuando el estado cambia: el frame llama a `avisar(abierta)` desde las dos funciones que abren y cierran la capa |
 | Handler en padre | `_hdl_UI_CAPA_ABIERTA` (Script 2): busca el iframe registrado con el nombre de `mensaje.origen` y lo apunta en un `WeakSet` (`abierta: true`) o lo quita (`false`). `globalThis._hijosConCapaAbierta()` devuelve los iframes registrados apuntados, `{ id, iframe }`, para el botón atrás (§34.3). Se apunta el iframe y no el nombre: el del mapa completo se destruye al cerrarlo, y su apunte se va con él |
+
+**UI.LUPA** (hijo1, hijo2 y hijo3 → padre)
+
+| Campo | Valor |
+|-------|-------|
+| Emitido por | `instalarLupaDelHijo()` (`js/lupa.js`), en hijo1, hijo2 e hijo3, mientras dura un gesto de dos dedos o de Ctrl+rueda sobre su documento: `{ activa: true, escala, x, y, dx, dy }`, uno por fotograma como mucho (`requestAnimationFrame`), y `{ activa: false }` al acabar, siempre (§34.5) |
+| Handler en padre | `_hdl_UI_LUPA` (Script 2): busca el iframe registrado con el nombre de `mensaje.origen`, lee las seis claves y llama a `_aplicarLupa(origen, gesto, iframe)`, que agranda la pieza de ese hijo o la devuelve a su sitio |
 
 **UI.CERRAR_CAPA** (padre → hijo1, hijo6 y mapa-completo)
 
@@ -8235,6 +8245,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `267-las-ventanas-flotantes-una-medida-y-un-marco.spec.js` | 7 | Las ventanas flotantes, con una sola medida y un solo marco, los de la ventana de la imagen (§13, «Las ventanas flotantes, un solo estilo»). En un móvil (VF-1) y en un ordenador (VF-2), la imagen, el vídeo, el listado de paradas, una pantalla de distancia del GPS, el aviso de lo que no llega, tiempo agotado, fin de aventura y los retos miden y están donde la ventana de la imagen (±1 px), y todas menos los retos con su marco naranja y su grosor; los retos, un solo marco, el de hijo4, naranja, verde al acertar y rojo al fallar, pegado al borde del iframe (VF-3); la ventana del asistente, como la de la imagen (VF-4); la ficha de un monumento, `min(99vw, 99vmin)` y el alto de su página, con el marco naranja (VF-5); los carteles, los avisos del dispositivo y la vuelta rápida, con el mismo naranja (VF-6); y el reloj, con su semáforo en el borde (VF-7). Con cada ventana por su cuenta caen VF-1 a VF-6; VF-7 pasa antes y después. |
 | `268-seguir-mi-rumbo-deja-alejar-y-vuelve.spec.js` | 4 | «Seguir mi rumbo» (§4.6b), con el MapLibre de verdad en un móvil: al elegirlo, el zoom 18, el tope en 18 (la rueda no acerca más) y sin giro con ratón (RU-1); la rueda aleja, durante el gesto una lectura de la brújula no gira el mapa, y al acabar vuelve al 18 y al rumbo de la brújula (RU-2); un arrastre (eventos de puntero y de ratón en la página: en el WebKit de un móvil el ratón de Playwright no arrastra) mueve el mapa y al soltar vuelve a la posición del usuario y al 18 (RU-3); «Norte fijo» devuelve el tope 19 y el giro, y la rueda aleja sin vuelta (RU-4). Con la brújula y la cámara cortando el gesto, sin tope y sin vuelta caen los cuatro. |
 | `269-los-botones-de-los-hijos-del-mismo-diametro.spec.js` | 4 | Los botones de los hijos, del mismo diámetro (§7.10, «Una sola medida para los botones de los hijos»): en un móvil (390×844), un móvil bajo (390×700), un ordenador (1366×768) y una pantalla grande (1920×1080), el botón principal de hijo1, un botón de hijo2, el de retos de hijo3 y el de audio del padre miden lo mismo, el ancho de la columna menos 2 px (±0,5 px: los de las columnas salen del ancho entero de su iframe) (BD-1). Con la fila de abajo con su propia medida cae en los cuatro tamaños. |
+| `270-la-lupa-de-los-botones.spec.js` | 4 | La lupa de los botones de los hijos (§34.5): con dos dedos sobre hijo2, al abrirlos al doble la columna mide el doble, al moverlos 50 px se mueve con ellos y al levantar uno vuelve a su sitio, y mientras dura está por encima de los botones del padre (LU-1); por mucho que se abran, no pasa de 3 veces (LU-2); con Ctrl+rueda sobre hijo3, hijo3 y el botón de audio del padre crecen con la misma escala, el nombre sigue corriendo en su marquesina y 1,5 s después vuelven a su sitio (LU-3); con dos dedos sobre el botón de audio, crece la fila de abajo entera (LU-4). Los toques, como eventos con sus `touches`, en cualquier navegador. Sin la lupa caen los cuatro. |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8694,6 +8705,7 @@ proyecto/
 │   ├── video-playback-utils.js       ← reproducirVideoConBuffer() — espera buffer suficiente antes de reproducir cualquier <video>, sirve para clips de segundos o minutos (ver §15)
 │   ├── efectos-sonido.js             ← Los cuatro efectos de sonido (`audios-efectos/`): un reproductor por efecto y por frame, siempre a volumen 1 (ver §12)
 │   ├── capa-con-atras.js             ← Una capa de dentro de un hijo que el botón atrás cierra antes que nada: el hijo avisa al padre al abrirla y al cerrarla, y la cierra cuando el padre se lo pide (ver §34.3)
+│   ├── lupa.js                       ← La lupa momentánea de los botones de los hijos: sigue el gesto y se lo cuenta al padre (§34.5)
 │   ├── sin-zoom-de-pagina.js         ← Que en la pantalla principal solo se acerque el mapa: deja sin su acción el pellizco, los gestos de Safari y el Ctrl+rueda del documento que lo importa (ver §34.4)
 │   │
 │   ├── ── DATOS ──
@@ -8781,7 +8793,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 259 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 260 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9300,7 +9312,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-dda093a28fb2';
+const CACHE_VERSION = 'v-1297af10f036';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11293,6 +11305,7 @@ Después  Padre recibe HIJO_PREPARADO de cada hijo (independiente, por hijo):
 | `data-loader.js` | Carga datos con doble modo: `'local'` (`importarConReintentos()`, §16.1b) o `'api'` (`ApiClient`, con token) — el modo lo resuelve `asegurarModo()` preguntando a `/api/health`, y se queda en `'local'` mientras `BACKEND_READY=false` (ver §17). Cache interna (`Map`) para evitar peticiones repetidas. | `cargarCoordenadas()`, `cargarTextos()`, `cargarAudios()`, `cargarRetos()`, `cargarPuzzle()`, `cargarIndice()`, `ensamblarTexto()`, `LANG_ARCHIVO_PARRAFOS`, `asegurarModo()`, `getDataMode()`, `hayBackendDisponible()` y `limpiarCacheDatos()` |
 | `nombres-en-pantalla.js` | El único compositor del nombre de un elemento tal como se enseña, en el idioma elegido, con la tabla de `traducciones-nombres.js`; solo lo importa el padre (§10.1, «Nombres en pantalla») | `rotuloDelElemento()`, `nombreDelPunto()` |
 | `capa-con-atras.js` | Una capa de dentro de un hijo que el botón atrás del dispositivo cierra antes que nada (§34.3). `capaQueSeCierraConAtras(cerrar)` registra el handler de `UI.CERRAR_CAPA` —llama a `cerrar`, la misma función que la ✕ o el botón de la capa—, avisa al padre de que la capa está cerrada (`UI.CAPA_ABIERTA { abierta: false }`) y devuelve `avisar(abierta)`, que el frame llama desde las dos funciones que abren y cierran la capa; solo sale el cambio. Una capa por frame, creada con el bus del frame ya inicializado. Lo cargan `extrainfo-hijo1.html` (el menú de «más opciones»), `chat-hijo6.html` (el modal interno) y `mapa-completo.html` (la ficha de un monumento, solo con frame contenedor). | `capaQueSeCierraConAtras(cerrar)` |
+| `lupa.js` | La lupa momentánea de los botones de los hijos (§34.5). `seguirGestoDeLupa(zona, alCambiar, { enPantalla })` sigue el gesto de dos dedos o de Ctrl+rueda sobre una zona y cuenta cada cambio (`{ activa, escala, x, y, dx, dy }`); `instalarLupaDelHijo()`, en hijo1, hijo2 e hijo3, se lo manda al padre con `UI.LUPA`; el padre lo usa para su botón de audio. Exporta también `ESCALA_MAX` (3) |
 | `sin-zoom-de-pagina.js` | Que en la pantalla principal solo se acerque el mapa (§34.4). No exporta nada: en el documento que lo importa deja sin su acción por defecto el movimiento de dos dedos, los gestos de Safari (`gesturestart`, `gesturechange`) y el Ctrl+rueda, y pone `touch-action: manipulation` en su raíz. Lo importan el padre y sus hijos 1 a 5 |
 
 #### Módulos de aplicación
@@ -11765,6 +11778,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `UI.ACCION_USUARIO` | Hijo 2 (botones de imagen y de vídeo, solo con `{ accion }`) o Hijo 1 (pausa del audio antes de abrir un enlace externo) | `_hdl_UI_ACCION_USUARIO`, según `datos.accion`: `'mostrar-imagen'` → abre el overlay de imagen con las imágenes, el nombre y el texto del elemento actual (`estado.elementoActual`: imágenes y nombre de su entrada de coordenadas, `_entradaDeCoordenadas`; el texto, por su `texto_id`); `'reproducir-video'` → abre el reproductor con el vídeo de ese elemento; `'audio_control'` → reenvía a hijo3 el mismo `UI.ACCION_USUARIO` (`comando`, `contexto`, `reenviadoDe`), porque un hijo no escribe a otro hijo; cualquier otra → `debug` | `UI.ACCION_USUARIO` → Hijo 3 (solo `audio_control`) | Hijo 3 (condicional) | El padre gestiona todos los overlays y es quien reenvía entre hijos |
 | `UI.CLOSE_MENUS` | Hijo 1 → Padre | `_hdl_UI_CLOSE_MENUS_PADRE`: cierra los tres desplegables del padre (`_cerrarDesplegablesDelPadre()`) | (ninguna) | — | Evitar solapamiento visual cuando hijo1 abre su panel de opciones |
 | `UI.CAPA_ABIERTA` | Hijo 1, Hijo 6 y mapa-completo (`{ abierta }`, desde `js/capa-con-atras.js`) | `_hdl_UI_CAPA_ABIERTA`: apunta (`abierta: true`) o quita el iframe registrado de quien lo manda en el `WeakSet` de iframes con capa abierta, que lee el botón atrás con `globalThis._hijosConCapaAbierta()` | (ninguna) | — | Que «atrás» cierre lo que se ha abierto dentro de un hijo antes que lo de debajo (§34.3) |
+| `UI.LUPA` | Hijo 1, Hijo 2 y Hijo 3 (`{ activa, escala, x, y, dx, dy }`, desde `js/lupa.js`) | `_hdl_UI_LUPA`: con el iframe registrado de quien lo manda, `_aplicarLupa()` agranda su pieza con el gesto o la devuelve a su sitio | (ninguna) | — | La lupa momentánea de los botones de los hijos (§34.5) |
 | `NAVEGACION.USUARIO_FUERA_RANGO` | Hijo 2, tras la gracia de su franja (§31.4/§25.7); `{ distancia, franja, idPunto, timestamp }` | `_hdl_NAVEGACION_USUARIO_FUERA_RANGO`: solo en modo AVENTURA y si `idPunto` es el elemento actual (el de otro elemento no se apunta); marca `estado.usuarioFueraRango`, refresca los controles de audio del padre (`actualizarEstadoControlesAudioPadre`) y llama a `_sincronizarRetoBtn()`, que apaga `retosBtn` en hijo3 (`CONTROL.DESHABILITAR`; con reto y sin uno abierto, `razon: 'fuera_de_rango'`), y a `_sincronizarAvanzar()`, que apaga «avanzar» en hijo2 (`razon: 'fuera_de_rango'`); con el elemento empezado y sin completar, lo hace empezar de nuevo (`_empezarDeNuevo`, §25.7) | `CONTROL.DESHABILITAR` y, si el elemento vuelve a empezar, los de su activación | Hijo 3 y hijo 2 | Bloquear el audio, el reto y el avance mientras el usuario está confirmado fuera de rango, y repetir el elemento que deja a medias |
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | Hijo 2 (botón de ubicación) | `_hdl_NAVEGACION_MOSTRAR_UBICACION_POLYLINE`: dibuja una línea en el mapa de aventura desde la posición actual del usuario hasta el elemento actual del padre (`estado.elementoActual`: su punto en una parada; en un tramo, el punto de su camino más cercano al usuario) o, sin elemento, hasta el punto de inicio (`_coordenadasDelInicio`) | (ninguna) | — | Feedback visual de dirección al usuario |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | Hijo 2 (botón de mapa completo) | `_hdl_NAVEGACION_MOSTRAR_MAPA_COMPLETO`: abre `mapa-completo.html` en overlay de pantalla completa, con la aventura elegida (`aventuraSeleccionada`) | (ninguna) | — | Vista interactiva del mapa Leaflet con todas las paradas |
@@ -11874,6 +11888,7 @@ Panel lateral izquierdo con un botón "Más opciones" que despliega iconos flota
 | `PARADAS.LISTADO_TOGGLE` | Padre | Al pulsar `#icono-listado-paradas` | El padre muestra/oculta la ventana de listado de paradas (ver §7.2) |
 | `UI.CLOSE_MENUS` | Padre | Cada vez que el usuario pulsa «más opciones» (`toggleMenu`: `{ timestamp }`) | Que el padre cierre sus desplegables para que no se solapen |
 | `UI.CAPA_ABIERTA` | Padre | Al arrancar (`{ abierta: false }`) y cada vez que el menú se abre o se cierra (`{ abierta }`, desde `mostrarIconos()` y `ocultarTodos()`) | Que el padre sepa si el botón atrás tiene que cerrar el menú |
+| `UI.LUPA` | Padre | Mientras dura un gesto de dos dedos o de Ctrl+rueda sobre sus botones, uno por fotograma como mucho (`{ activa: true, escala, x, y, dx, dy }`), y al acabar (`{ activa: false }`), desde `js/lupa.js` | Que el padre agrande su pieza mientras dura (§34.5) |
 | `UI.ACCION_USUARIO` | Padre | Al pulsar un icono con enlace externo, antes de abrirlo (`{ accion: 'audio_control', comando: 'pause', contexto: 'enlace_externo' }`) | Pausar el audio; el padre se lo reenvía a hijo3 (un hijo no escribe a otro) |
 | `UI.NAVEGACION_EXTERNA` | Padre | Al abrir el enlace en otra pestaña (`{ url, icono, timestamp }`) | Que el padre sepa que el usuario sale de la app |
 | `AVENTURA.TIEMPO_ACTUALIZADO` | Padre | Cada segundo mientras corre el temporizador (`{ tiempoRestante, estado, timestamp }`) | Mantener al día el contador del padre |
@@ -11918,6 +11933,7 @@ Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y 
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | Padre | Al pulsar el botón de ubicación (`{ ubicacionUsuario, centrar: true, zoom: 16 }`) | Que el padre dibuje en el mapa la línea desde el usuario hasta el elemento en el que está (lo decide el padre) |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | Padre | Al pulsar el botón de mapa completo (`{}`) | Que el padre abra `mapa-completo.html` en un overlay |
 | `NAVEGACION.MOSTRAR_MAPA_VINTAGE` | Padre | Al pulsar el botón de mapa vintage (`{}`) | Que el padre resuelva y muestre el mapa vintage de la aventura elegida |
+| `UI.LUPA` | Padre | Mientras dura un gesto de dos dedos o de Ctrl+rueda sobre sus botones, uno por fotograma como mucho (`{ activa: true, escala, x, y, dx, dy }`), y al acabar (`{ activa: false }`), desde `js/lupa.js` | Que el padre agrande su pieza mientras dura (§34.5) |
 | `UI.ACCION_USUARIO` | Padre | Al pulsar el botón de imagen (`{ accion: 'mostrar-imagen' }`) o el de vídeo en un tramo (`{ accion: 'reproducir-video' }`), sin más datos | Que el padre abra el overlay correspondiente con lo del elemento actual |
 | `SISTEMA.ERROR` | Padre | Cuando `SISTEMA.CAMBIO_MODO` trae un modo que no es CASA ni AVENTURA (`{ codigo: 'MODO_INVALIDO', mensaje }`) | Avisar de un modo inválido (§10.11) |
 | `SISTEMA.ERROR` | Padre | Si falla el handler de `CAMBIO_MODO` (`{ codigo: 'CAMBIO_MODO_FALLIDO', mensaje }`) | Avisar al padre de un error propio (§10.16) |
@@ -11953,6 +11969,7 @@ Gestiona la reproducción del audio de guía de cada parada. Su interfaz son el 
 | `AUDIO.ESTADO_ACTUALIZADO` | Padre | Cuando el `<audio>` empieza a sonar (`{ audioId, estado: 'reproduciendo' }`) o se pausa (`estado: 'pausado'`), si hay un audio cargado; y cuando llega un audio que no había llegado (`estado: 'listo'`) | Que el padre sepa si suena y ajuste sus controles y recordatorios de audio; con `'listo'`, que olvide el fallo de ese audio y vuelva a encender su ▶ |
 | `AUDIO.ERROR` | Padre | Cuando el audio no se puede reproducir: error nativo del `<audio>` tras agotar los reintentos, o reproducción atascada (`{ audioId, error }`) | Que el padre dé el audio por no disponible y ofrezca saltarlo (§25.5f) |
 | `RETO.SOLICITAR_RETO` | Padre | Al pulsar `#retosBtn` (`{ contexto: 'manual', audioId }`) | Pedir al padre que muestre el reto de la parada actual |
+| `UI.LUPA` | Padre | Mientras dura un gesto de dos dedos o de Ctrl+rueda sobre sus botones, uno por fotograma como mucho (`{ activa: true, escala, x, y, dx, dy }`), y al acabar (`{ activa: false }`), desde `js/lupa.js` | Que el padre agrande su pieza mientras dura (§34.5) |
 | `SISTEMA.ERROR` | Padre | Si falla un comando de audio del desplegable (`{ codigo: 'AUDIO_CONTROL_FALLIDO', mensaje, comando, timestamp }`) o el handler de `CAMBIO_MODO` (`{ codigo: 'CAMBIO_MODO_FALLIDO', mensaje }`) | Avisar al padre de un error propio (§7.4, §10.16) |
 | `SISTEMA.ERROR` | Padre | Cuando `SISTEMA.CAMBIO_MODO` trae un modo que no es CASA ni AVENTURA (`{ codigo: 'MODO_INVALIDO', mensaje }`) | Avisar de un modo inválido (§10.11) |
 
@@ -12702,7 +12719,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-dda093a28fb2';
+const CACHE_VERSION = 'v-1297af10f036';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -13463,11 +13480,22 @@ En la pantalla principal —el mapa, los botones de los hijos, el logo y las bar
 - la rueda con Ctrl (`wheel` con `ctrlKey`, escucha no pasiva), que es también como llega el pellizco del panel táctil del ordenador;
 - el doble toque, con `touch-action: manipulation` en la raíz del documento.
 
-El mapa se sigue acercando con esos mismos gestos: MapLibre los lee en su lienzo y hace su propio zoom, y el mapa antiguo de la ventana de la imagen, también (`configurarZoomMapaVintage`, `js/mapa-vintage-zoom.js`). La franja blanca del logo (`#fondo-blanco`) es un iframe vacío con `pointer-events: none`: sus toques le llegan al padre.
+Tampoco es un zoom de la página la lupa de los botones (§34.5): agranda una pieza mientras dura el gesto, y la devuelve. El mapa se sigue acercando con esos mismos gestos: MapLibre los lee en su lienzo y hace su propio zoom, y el mapa antiguo de la ventana de la imagen, también (`configurarZoomMapaVintage`, `js/mapa-vintage-zoom.js`). La franja blanca del logo (`#fondo-blanco`) es un iframe vacío con `pointer-events: none`: sus toques le llegan al padre.
 
 La selección, el asistente (hijo6), el mapa completo, el puzzle y el vídeo de introducción son páginas aparte y no lo importan: en ellas la página se puede acercar. El módulo está en el esqueleto del service worker (`APP_SHELL`): sin red, su importación no falla.
 
 Cubierto por `tests/e2e/226-solo-el-mapa-se-acerca.spec.js`, que mide el gesto sin su acción por defecto documento por documento (ZP-1) y la selección y el asistente con la suya (ZP-2). El efecto, la página sin acercarse, no lo produce un pellizco sintético en un navegador sin pantalla: se comprueba en el dispositivo.
+
+### 34.5 La lupa de los botones de los hijos
+
+Los iconos de los botones de los hijos se ven pequeños. Con dos dedos o con Ctrl+rueda (y el pellizco del panel táctil del ordenador, que llega como Ctrl+rueda) sobre los botones de un hijo, su pieza se agranda mientras dura el gesto, para verlos, y al acabar vuelve a su sitio: es una lupa momentánea, no un zoom que se queda. Hay tres piezas: la columna de hijo1, la de hijo2 y la fila de abajo entera, que es hijo3 (el botón de retos, la barra de progreso y el nombre de la parada o el tramo, que sigue corriendo en su marquesina) con el botón de audio del padre (`#audio-control-overlay`).
+
+- **Con dos dedos, la lupa sigue a los dedos:** la escala es la separación de los dos dedos entre la del inicio del gesto, de 1 a `ESCALA_MAX` (3), y el desplazamiento, lo que se mueve su punto medio desde el inicio del gesto, así que la pieza agrandada se arrastra para traer a la vista lo que se sale de la pantalla. Se agranda desde el punto medio del inicio del gesto. Las dos cosas se miden en coordenadas de pantalla (`screenX`, `screenY`), que no cambian al agrandarse el iframe que recibe los toques. Al levantar un dedo, se acaba.
+- **Con Ctrl+rueda,** agranda o achica por pasos alrededor del puntero (el punto que tiene debajo se queda donde está), hasta 3, y se acaba 1,5 s después del último movimiento.
+
+El gesto lo sigue `seguirGestoDeLupa()` (`js/lupa.js`). En hijo1, hijo2 e hijo3, `instalarLupaDelHijo()` (llamada una vez, tras `inicializarMensajeria`) se lo cuenta al padre con `UI.LUPA`: el hijo no ve más allá de su iframe. El botón de audio vive en el padre, que sigue su gesto él mismo (con `enPantalla`, porque sus coordenadas ya son de pantalla) y lo aplica a la pieza de hijo3. `_aplicarLupa(pieza, gesto, referencia)` (Script 2) guarda al empezar la caja de cada elemento de la pieza y les pone a todos la misma lupa de pantalla —un punto `q` pasa a `(p + d) + s·(q − p)`, con `transform-origin: 0 0` y `translate(…) scale(s)`— y un `z-index` de `1000031` (con `important`: más que los botones del padre, hasta 1000030, y menos que las capas de aviso, desde 1000035); al acabar se lo quita. La lupa solo sigue el gesto: que el navegador no acerque la página con él lo hace `js/sin-zoom-de-pagina.js` (§34.4).
+
+Lo comprueba `tests/e2e/270-la-lupa-de-los-botones.spec.js`.
 
 ---
 
@@ -14656,29 +14684,29 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `toggleRotationMessage` | módulo 1 (L3932) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2773) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L2837) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12131) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8627) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11156) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L9765) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12113) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11232) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L10272) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L10897) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L9816) | módulo 1 | función/objeto |
-| `_numerosDeMapaActuales` | módulo 2 (L11349) | clásico 10 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L11331) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L8566) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L9826) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L9638) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L9815) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L9784) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L9709) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L9671) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L7866) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8009) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11108) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L8432) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12147) | módulo 2 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12187) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8628) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11212) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L9766) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12169) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11288) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10326) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L10953) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L9817) | módulo 1 | función/objeto |
+| `_numerosDeMapaActuales` | módulo 2 (L11405) | clásico 10 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L11387) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L8567) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L9827) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L9639) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L9816) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L9785) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L9710) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L9672) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L7867) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8010) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11164) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L8433) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12203) | módulo 2 | función/objeto |
 
 </details>
 
@@ -14725,10 +14753,10 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 
 ### 37.3 Mensajes (`TIPOS_MENSAJE`) — emisor(es) → receptor(es)
 
-Generado con `node tools/verificar-mensajeria.js --todos`. 73 tipos de mensaje. La herramienta lee el código con un parser (acorn) y resuelve cada tipo por su valor —alias de import (`TIPOS_MENSAJE_S1`), `globalThis.TIPOS_MENSAJE?.X?.Y`, constantes locales con ámbito de bloque, literales—; cuenta como emisor un objeto con `tipo` que se pasa a un envío o que lleva `destino`/`datos`, y como receptor una llamada a `registrarControlador`, `registrarControladorSeguro`, `registrarSiNoExiste` o al `registrar` local de `js/app.js`. `*(ninguno detectado)*` significa que ningún fichero cumple esa condición. Ninguna fila lo lleva: cada tipo tiene quien lo emite y quien lo escucha. `js/mensajeria.js` aparece como emisor o receptor de los tipos que el propio bus construye o atiende sin handler registrado: el acuse `SISTEMA.CONFIRMACION`, el «preparado» del apretón de manos (`SISTEMA.HIJO_PREPARADO`, que cada hijo dice con `anunciarPreparado`), el latido y su respuesta (`contestarLatido`), la lista de lo que falta (`SISTEMA.LO_QUE_FALTA` y `SISTEMA.VOLVER_A_PEDIR`) y el reenvío de `SISTEMA.ERROR`. Sin `--todos`, la herramienta imprime además los envíos con destino literal que caen en un frame sin handler de ese tipo, los handlers que ninguna emisión alcanza y el residuo (lo que parece emisor o receptor y no resuelve a un tipo).
+Generado con `node tools/verificar-mensajeria.js --todos`. 74 tipos de mensaje. La herramienta lee el código con un parser (acorn) y resuelve cada tipo por su valor —alias de import (`TIPOS_MENSAJE_S1`), `globalThis.TIPOS_MENSAJE?.X?.Y`, constantes locales con ámbito de bloque, literales—; cuenta como emisor un objeto con `tipo` que se pasa a un envío o que lleva `destino`/`datos`, y como receptor una llamada a `registrarControlador`, `registrarControladorSeguro`, `registrarSiNoExiste` o al `registrar` local de `js/app.js`. `*(ninguno detectado)*` significa que ningún fichero cumple esa condición. Ninguna fila lo lleva: cada tipo tiene quien lo emite y quien lo escucha. `js/mensajeria.js` aparece como emisor o receptor de los tipos que el propio bus construye o atiende sin handler registrado: el acuse `SISTEMA.CONFIRMACION`, el «preparado» del apretón de manos (`SISTEMA.HIJO_PREPARADO`, que cada hijo dice con `anunciarPreparado`), el latido y su respuesta (`contestarLatido`), la lista de lo que falta (`SISTEMA.LO_QUE_FALTA` y `SISTEMA.VOLVER_A_PEDIR`) y el reenvío de `SISTEMA.ERROR`. Sin `--todos`, la herramienta imprime además los envíos con destino literal que caen en un frame sin handler de ese tipo, los handlers que ninguna emisión alcanza y el residuo (lo que parece emisor o receptor y no resuelve a un tipo).
 
 <details>
-<summary>Tabla completa (73 filas) — clic para desplegar</summary>
+<summary>Tabla completa (74 filas) — clic para desplegar</summary>
 
 | Tipo | Emisor(es) | Receptor(es) |
 |---|---|---|
@@ -14804,6 +14832,7 @@ Generado con `node tools/verificar-mensajeria.js --todos`. 73 tipos de mensaje. 
 | `UI.CAPA_ABIERTA` | js/capa-con-atras.js | codigo-padre.html |
 | `UI.CERRAR_CAPA` | codigo-padre.html | js/capa-con-atras.js |
 | `UI.CLOSE_MENUS` | extrainfo-hijo1.html | codigo-padre.html |
+| `UI.LUPA` | js/lupa.js | codigo-padre.html |
 | `UI.NAVEGACION_EXTERNA` | extrainfo-hijo1.html | codigo-padre.html |
 
 </details>

@@ -41,6 +41,7 @@
     import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
     import logger from './js/logger.js';
     import { capaQueSeCierraConAtras } from './js/capa-con-atras.js';
+    import { instalarLupaDelHijo } from './js/lupa.js';
 
     // Ocultar la interfaz AQUI, antes del primer `await` de este modulo, y no mas abajo.
     //
@@ -56,6 +57,9 @@
     // de codigo-padre.html). Si no coinciden, el padre le escribe a un sitio y este frame se
     // presenta como otro, y ninguno de los dos se entera.
     await bus.inicializarMensajeria({ id: 'hijo1-opciones' });
+
+    // La lupa de los botones: dos dedos o Ctrl+rueda sobre este hijo, y el padre lo agranda mientras dura (js/lupa.js).
+    instalarLupaDelHijo();
 
     const { enviarMensaje } = bus;
 

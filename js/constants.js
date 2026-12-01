@@ -123,7 +123,10 @@ export const TIPOS_MENSAJE = {
         // Una capa de dentro de un hijo que el botón atrás cierra (js/capa-con-atras.js): el hijo avisa al padre
         // al abrirla y al cerrarla (CAPA_ABIERTA, `{ abierta }`), y el padre le pide que la cierre (CERRAR_CAPA).
         CAPA_ABIERTA: 'UI.CAPA_ABIERTA',
-        CERRAR_CAPA: 'UI.CERRAR_CAPA'
+        CERRAR_CAPA: 'UI.CERRAR_CAPA',
+        // La lupa momentánea de los botones de un hijo (js/lupa.js): el hijo le cuenta al padre el gesto de dos dedos o de
+        // Ctrl+rueda sobre sus botones (`{ activa, escala, x, y, dx, dy }`), y el padre agranda su pieza mientras dura.
+        LUPA: 'UI.LUPA'
     },
     SELECCION: {
         IDIOMA_SELECCIONADO: 'SELECCION.IDIOMA_SELECCIONADO',

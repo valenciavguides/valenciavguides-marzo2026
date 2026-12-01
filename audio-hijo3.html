@@ -385,6 +385,7 @@
     import { ocultarInterfazHastaConfirmar, errorDeUnFichero, volverAPedir, textoDeUnAviso, ponerEnMarquesina } from './js/utils.js';
     import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
     import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
+    import { instalarLupaDelHijo } from './js/lupa.js';
     import logger from './js/logger.js';
     // Publica el logger en el globalThis de ESTE iframe. Cada iframe tiene el suyo, y el
     // `globalThis.logger = ...` de codigo-padre.html solo alcanza al del padre: sin esta
@@ -411,6 +412,9 @@
     // de codigo-padre.html). Si no coinciden, el padre le escribe a un sitio y este frame se
     // presenta como otro, y ninguno de los dos se entera.
     await bus.inicializarMensajeria({ id: 'hijo3' });
+
+    // La lupa de los botones: dos dedos o Ctrl+rueda sobre este hijo, y el padre lo agranda mientras dura (js/lupa.js).
+    instalarLupaDelHijo();
 
     // Solo `enviarMensaje`: hijo3 no manda nada con acuse. Quien se lo pide a él es el padre,
     // con AUDIO.REPRODUCIR_REQUEST, y a eso contesta el bus por su cuenta.

@@ -7822,6 +7822,7 @@ await _comprobarReanudacionAventura(logPrefix);
         await import('./js/config.js');
         const { TRADUCCIONES_TIEMPO_AGOTADO, TRADUCCIONES_FINALIZACION } = await import('./js/traducciones-ui.js');
         const { armarRedDeSeguridad: armarRedDeSeguridad_S2 } = await import('./js/reciclaje-digital.js');
+        const { seguirGestoDeLupa, ESCALA_MAX: ESCALA_MAX_LUPA } = await import('./js/lupa.js');
         // Los efectos de sonido no son esenciales: si el módulo no carga, el padre sigue sin ellos y lo dice en el log.
         // Un `await import()` fuera de `try` detendría Script 2 entero (sin handlers de reto, audio ni parada).
         let EFECTOS_S2 = {};
@@ -10268,6 +10269,59 @@ await _comprobarReanudacionAventura(logPrefix);
             else _iframesConCapaAbierta.delete(iframe);
         }
 
+        // La lupa momentánea de los botones de los hijos (js/lupa.js; decisión del usuario): mientras dura el gesto de dos
+        // dedos o de Ctrl+rueda sobre los botones de un hijo, su pieza se agranda con la escala y el desplazamiento del gesto,
+        // por encima de los demás botones (Z_LUPA: más que los botones del padre, hasta 1000030, y menos que las capas de
+        // aviso, desde 1000035), y al acabar vuelve a su sitio. Las piezas: la columna de hijo1, la de hijo2 y la fila de
+        // abajo entera, hijo3 y el botón de audio del padre (#audio-control-overlay), como una sola. Cada hijo cuenta su
+        // gesto con `UI.LUPA`; el del botón de audio lo sigue el padre aquí mismo.
+        const Z_LUPA = '1000031';
+        const _PIEZAS_DE_LA_LUPA = { 'hijo1-opciones': ['hijo1-opciones'], hijo2: ['hijo2'], hijo3: ['hijo3', 'audio-control-overlay'] };
+        const _lupaEnCurso = new Map(); // pieza → Map(elemento → su caja sin agrandar)
+
+        /**
+         * Agranda la pieza `pieza` con el gesto, o la devuelve a su sitio si el gesto ha acabado. (x, y) es el punto desde el
+         * que se agranda, en las coordenadas de `referencia` sin agrandar (el iframe del hijo que cuenta el gesto) o, sin
+         * ella, de la pantalla; (dx, dy), el desplazamiento.
+         */
+        function _aplicarLupa(pieza, gesto, referencia) {
+            const elementos = (_PIEZAS_DE_LA_LUPA[pieza] || []).map((id) => document.getElementById(id)).filter(Boolean);
+            if (!gesto?.activa) {
+                for (const el of elementos) for (const p of ['transform', 'transform-origin', 'z-index']) el.style.removeProperty(p);
+                _lupaEnCurso.delete(pieza);
+                return;
+            }
+            let cajas = _lupaEnCurso.get(pieza);
+            if (!cajas) {
+                cajas = new Map(elementos.map((el) => [el, el.getBoundingClientRect()]));
+                _lupaEnCurso.set(pieza, cajas);
+            }
+            const base = referencia ? cajas.get(referencia) : { left: 0, top: 0 };
+            if (!base) return;
+            const s = Math.min(ESCALA_MAX_LUPA, Math.max(1, Number(gesto.escala) || 1));
+            const px = base.left + (Number(gesto.x) || 0);
+            const py = base.top + (Number(gesto.y) || 0);
+            for (const [el, caja] of cajas) {
+                // Todos con la misma lupa de pantalla: un punto q pasa a (p + d) + s·(q − p).
+                const tx = (s - 1) * (caja.left - px) + (Number(gesto.dx) || 0);
+                const ty = (s - 1) * (caja.top - py) + (Number(gesto.dy) || 0);
+                el.style.setProperty('transform-origin', '0 0');
+                el.style.setProperty('transform', `translate(${tx}px, ${ty}px) scale(${s})`);
+                el.style.setProperty('z-index', Z_LUPA, 'important');
+            }
+        }
+
+        function _hdl_UI_LUPA(mensaje) {
+            const iframe = globalThis.mensajeria.getIframesRegistrados().get(mensaje.origen)?.elemento;
+            if (!iframe || !_PIEZAS_DE_LA_LUPA[mensaje.origen]) return;
+            const { activa, escala, x, y, dx, dy } = mensaje.datos || {};
+            _aplicarLupa(mensaje.origen, { activa, escala, x, y, dx, dy }, iframe);
+        }
+
+        // El botón de audio vive en el padre: su gesto lo sigue el padre, con la pieza de hijo3.
+        const _overlayDeAudio = document.getElementById('audio-control-overlay');
+        if (_overlayDeAudio) seguirGestoDeLupa(_overlayDeAudio, (gesto) => _aplicarLupa('hijo3', gesto, null), { enPantalla: true });
+
         /** Para el botón atrás (`_capaDeArriba`, Script 1): los iframes registrados cuyo documento tiene ahora una capa abierta. */
         globalThis._hijosConCapaAbierta = () => [...globalThis.mensajeria.getIframesRegistrados().values()]
             .filter((info) => _iframesConCapaAbierta.has(info.elemento))
@@ -10281,6 +10335,8 @@ await _comprobarReanudacionAventura(logPrefix);
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.UI.CLOSE_MENUS, _hdl_UI_CLOSE_MENUS_PADRE, { permanente: true });
 
         globalThis.registrarControladorSeguro(TIPOS_MENSAJE.UI.CAPA_ABIERTA, _hdl_UI_CAPA_ABIERTA, { permanente: true });
+
+        globalThis.registrarControladorSeguro(TIPOS_MENSAJE.UI.LUPA, _hdl_UI_LUPA, { permanente: true });
         }
 
         async function _hdl_AUDIO_ESTADO_ACTUALIZADO(mensaje) {
