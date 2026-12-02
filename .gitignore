@@ -21,6 +21,9 @@ backend/node_modules/
 .cache/
 dist/
 
+# Las fuentes originales de las que tools/build-fuentes.js recorta css/fuentes/ (27 MB; las descarga y las comprueba él).
+fuentes-origen/
+
 # Artefactos de tests generados automáticamente (no trackear).
 # Las dos primeras líneas son las rutas por defecto de Playwright; las dos siguientes son
 # las que este proyecto configura de verdad en playwright.config.js (reporter html ->

@@ -7,6 +7,7 @@
     "build:sw": "node tools/build-sw.js",
     "build:demo": "node tools/build-demo.js",
     "build:guiones": "node tools/build-guiones.js",
+    "build:fuentes": "node tools/build-fuentes.js",
     "dev:watch": "node tools/watch-sw.js",
     "inventory": "node tools/inventory.js",
     "inventory:dupes": "node tools/inventory.js --duplicates",
@@ -38,7 +39,8 @@
     "@playwright/test": "^1.44.0",
     "eslint": "^10.3.0",
     "eslint-plugin-html": "^8.1.4",
-    "eslint-plugin-import-x": "^4.17.1"
+    "eslint-plugin-import-x": "^4.17.1",
+    "subset-font": "2.10.0"
   },
   "overrides": {
     "brace-expansion": "^5.0.7"
