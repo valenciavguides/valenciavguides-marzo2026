@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
   <title>Mapa completo de aventura</title>
+  <link rel="stylesheet" href="css/textos.css">
   <link rel="stylesheet" href="css/boton-cerrar.css">
   <link rel="stylesheet" href="css/ventana-flotante.css">
 
@@ -47,7 +48,7 @@
        (decisión del usuario). Los mismos que el listado de paradas. */
     .monumento-marker.completado,
     .monumento-marker.actual {
-      color: #fff;
+      color: var(--vv-color-sobre-oscuro);
       text-shadow: 0 0 3px #000, 0 1px 2px #000;
     }
     .monumento-marker.completado {
@@ -105,7 +106,7 @@
       padding: 0.9rem 1rem 1rem;
     }
     #monumento-card .info .numero {
-      font-size: 0.75rem;
+      font-size: var(--vv-texto-pequeno);
       color: #8B6914;
       font-weight: bold;
       text-transform: uppercase;
@@ -113,9 +114,9 @@
       margin-bottom: 0.25rem;
     }
     #monumento-card .info .nombre {
-      font-size: clamp(1rem, 3.5vmin, 1.3rem);
+      font-size: var(--vv-texto-titulo);
       font-weight: bold;
-      color: #222;
+      color: var(--vv-color-texto);
     }
   </style>
 
@@ -132,7 +133,7 @@
       <div id="monumento-imagen-wrap"></div>
       <div class="info">
         <div class="numero" id="monumento-numero"></div>
-        <div class="nombre" id="monumento-nombre"></div>
+        <div class="nombre vv-titulo" id="monumento-nombre"></div>
       </div>
     </div>
   </div>
@@ -347,7 +348,7 @@
       await bus.anunciarPreparado({ componenteId: 'mapa-completo' });
     } else {
       document.getElementById('map').innerHTML =
-        `<p style="padding:2rem;font-size:1.25rem;text-align:center;">Este mapa forma parte de la aventura y necesita abrirse desde ella.</p>`;
+        `<p style="padding:2rem;font-size:var(--vv-texto-cuerpo);text-align:center;">Este mapa forma parte de la aventura y necesita abrirse desde ella.</p>`;
     }
   </script>
 </body>

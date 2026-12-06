@@ -10,15 +10,12 @@
     <title>Valencia VGuides - Redirigiendo...</title>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#ff8c00">
+    <link rel="stylesheet" href="css/textos.css">
     <style>
         /* Escalado proporcional puro: 2.5% del menor lado del viewport */
         html { font-size: clamp(16px, 5vmin, 18px); }
 
-        /* Fuente global Verdana */
-        * { font-family: Verdana, sans-serif !important; }
-
         body {
-            font-family: Verdana, sans-serif;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -26,7 +23,7 @@
             height: 100vh;
             margin: 0;
             background: #ff8c00;
-            color: #1a1a1a;
+            color: var(--vv-color-texto);
             padding: max(0.875rem, env(safe-area-inset-top, 0)) 1rem max(0.875rem, env(safe-area-inset-bottom, 0));
             box-sizing: border-box;
         }
@@ -106,7 +103,7 @@
             text-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15);
         }
         a {
-            color: #1a1a1a;
+            color: var(--vv-color-texto);
             font-weight: bold;
             text-decoration: underline;
         }

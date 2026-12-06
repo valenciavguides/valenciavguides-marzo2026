@@ -28,13 +28,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
 <title>Puzzle - Valencia be Guides</title>
+<link rel="stylesheet" href="css/textos.css" />
 <style>
-        /* Escalado proporcional puro: 2.5% del menor lado del viewport */
-        html { font-size: clamp(16px, 5vmin, 18px); }
-
-    /* Fuente global Verdana */
-    * { font-family: Verdana, sans-serif !important; }
-
     body {
         margin: 0;
         overflow: hidden; /* Evita barras de desplazamiento en el body */
@@ -71,17 +66,17 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 0.5em 1em;
+        padding: 0.5rem 1rem;
         background-color: rgba(0,0,0,0.5);
-        color: white;
+        color: var(--vv-color-sobre-oscuro);
         z-index: 20; /* Asegura que esté por encima del canvas */
         box-sizing: border-box;
     }
     #topBar button {
         padding: 0.4em 0.8em;
-        font-size: 0.9em;
+        font-size: 0.9rem;
         background-color: #0069d9;
-        color: white;
+        color: var(--vv-color-sobre-oscuro);
         border: none;
         border-radius: 0.25rem;
         cursor: pointer;
@@ -91,7 +86,7 @@
         background-color: #0056b3;
     }
     #timer {
-        font-size: 1.2em;
+        font-size: 1.2rem;
         font-weight: bold;
     }
     canvas {
@@ -111,7 +106,7 @@
         padding: 2em;
         border-radius: 0.625rem;
         box-shadow: 0 0.3125rem 0.9375rem rgba(0,0,0,0.3);
-        font-size: 1.5em;
+        font-size: var(--vv-texto-cuerpo);
         color: #d32f2f;
         text-align: center;
         z-index: 100;

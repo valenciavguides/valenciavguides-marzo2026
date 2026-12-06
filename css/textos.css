@@ -1,0 +1,128 @@
+/*
+ * Los textos de la PWA: la única definición de sus fuentes, sus tamaños, su interlineado y sus colores (decisión del
+ * usuario: una hoja común, una familia de fuentes, el tamaño «más grande» de la muestra y el interlineado de 1,45). La
+ * enlazan todos los documentos; ninguno declara una fuente ni un tamaño de texto por su cuenta, salvo las excepciones
+ * que nombra la guía (§21.4): los números que cambian sin parar, lo de desarrollo, la ✗, y lo que no es texto (iconos y
+ * emojis). Cada documento pone su letra raíz (mide sus rem), una sola vez y en CSS.
+ *
+ * FUENTES (css/fuentes/, recortadas por tools/build-fuentes.js; todas SIL OFL 1.1)
+ *   Títulos: Lexend, ancha y con aire. Texto: Atkinson Hyperlegible, de letras que no se confunden (I, l, 1; O, 0). Las dos
+ *   solo tienen letras latinas: el ruso y el ucraniano salen de Noto Sans; el japonés y el chino, de Noto Sans JP y Noto
+ *   Sans SC, cada idioma con la suya primero (sus ideogramas tienen dibujos distintos, y el navegador elige por el idioma
+ *   de la página, `lang`); las flechas y los símbolos que no tiene ninguna, de Noto Sans Math. Cada fuente se declara
+ *   solo para su escritura (`unicode-range`): el navegador descarga la de chino o japonés solo si la página los tiene.
+ *   `font-size-adjust: from-font` escala la fuente que sustituye a la primera (otra escritura, otra fuente) a la altura
+ *   de las minúsculas de la primera, para que el ruso o el japonés no salgan más pequeños.
+ *
+ * TAMAÑOS: cinco y ninguno más, en px y vmin, para que midan lo mismo en cualquier documento (cada uno tiene su propia
+ *   letra raíz, y un rem no mediría igual en todos). Son los de la muestra que eligió el usuario, el «más grande»:
+ *   --vv-texto-escala (1,12) por la escala propuesta. Dentro de un iframe pequeño, vmin se mide con el iframe: ahí manda
+ *   el mínimo de cada tamaño.
+ *
+ * COLORES: cuatro, de contraste 4,5:1 o más sobre el crema de las ventanas (#fff8e7).
+ */
+
+@font-face {
+    font-family: 'VV Lexend';
+    src: url('fuentes/lexend.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+    unicode-range: U+0000-024F, U+2000-206F, U+20A0-20BF, U+2100-214F;
+}
+@font-face {
+    font-family: 'VV Atkinson';
+    src: url('fuentes/atkinson-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0000-024F, U+2000-206F, U+20A0-20BF, U+2100-214F;
+}
+@font-face {
+    font-family: 'VV Atkinson';
+    src: url('fuentes/atkinson-negrita.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+    unicode-range: U+0000-024F, U+2000-206F, U+20A0-20BF, U+2100-214F;
+}
+@font-face {
+    font-family: 'VV Noto Sans';
+    src: url('fuentes/noto-sans-cirilico.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+    unicode-range: U+0370-03FF, U+0400-052F;
+}
+@font-face {
+    font-family: 'VV Noto Sans JP';
+    src: url('fuentes/noto-sans-jp.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+    unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+@font-face {
+    font-family: 'VV Noto Sans SC';
+    src: url('fuentes/noto-sans-sc.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+    unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+@font-face {
+    font-family: 'VV Simbolos';
+    src: url('fuentes/noto-sans-simbolos.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+2190-21FF, U+2200-22FF, U+25A0-25FF;
+}
+
+:root {
+    /* Las de chino y japonés, en el orden del idioma de la página (más abajo, :lang). */
+    --vv-fuentes-cjk: 'VV Noto Sans JP', 'VV Noto Sans SC';
+    --vv-fuente-texto: 'VV Atkinson', 'VV Noto Sans', var(--vv-fuentes-cjk), 'VV Simbolos', sans-serif;
+    --vv-fuente-titulos: 'VV Lexend', 'VV Atkinson', 'VV Noto Sans', var(--vv-fuentes-cjk), 'VV Simbolos', sans-serif;
+
+    --vv-texto-escala: 1.12;
+    --vv-texto-pequeno: calc(clamp(15px, 4vmin, 17px) * var(--vv-texto-escala));
+    --vv-texto-cuerpo: calc(clamp(17px, 4.8vmin, 20px) * var(--vv-texto-escala));
+    --vv-texto-destacado: calc(clamp(19px, 5.4vmin, 23px) * var(--vv-texto-escala));
+    --vv-texto-titulo: calc(clamp(22px, 6.4vmin, 30px) * var(--vv-texto-escala));
+    --vv-texto-titular: calc(clamp(26px, 7.6vmin, 38px) * var(--vv-texto-escala));
+
+    --vv-interlineado: 1.45;
+    --vv-interlineado-titulos: 1.2;
+
+    --vv-color-texto: #222;
+    --vv-color-titulos: #1a5276;
+    --vv-color-secundario: #555;
+    --vv-color-sobre-oscuro: #fff;
+}
+
+:root:lang(zh) {
+    --vv-fuentes-cjk: 'VV Noto Sans SC', 'VV Noto Sans JP';
+}
+
+html {
+    font-family: var(--vv-fuente-texto);
+    font-size-adjust: from-font;
+}
+
+/* El texto que no dice otra cosa es «cuerpo». */
+body {
+    font-size: var(--vv-texto-cuerpo);
+    line-height: var(--vv-interlineado);
+    color: var(--vv-color-texto);
+}
+
+/* Los controles de formulario no heredan la fuente por sí solos. */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+.vv-titulo {
+    font-family: var(--vv-fuente-titulos);
+    line-height: var(--vv-interlineado-titulos);
+}

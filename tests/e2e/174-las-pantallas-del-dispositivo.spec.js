@@ -5,7 +5,7 @@
  *
  * Tras el «Sí» de P3 (la confirmación del idioma, antes del vídeo de introducción) y al continuar una aventura guardada, el
  * padre enseña dos pantallas seguidas (mostrarAvisosDelDispositivo): «Calibración de la brújula» y «Ajustes de su
- * dispositivo» (giro automático y ahorro de batería). Una ventana flotante con el aspecto de los carteles, encima de la
+ * dispositivo» (giro automático y ahorro de batería). La ventana flotante común, como la de la imagen, encima de la
  * selección; el botón del mundo verde pasa de la primera a la segunda, y en la segunda la cierra. Textos del usuario, de
  * usted, con el logo en línea, en los 12 idiomas (TRADUCCIONES_AVISOS_DISPOSITIVO), en el idioma elegido. El «Sí» llega al
  * padre en SELECCION.IDIOMA_CONFIRMADO, y el cierre vuelve a la selección en SELECCION.AVISOS_DISPOSITIVO_CERRADOS, que la

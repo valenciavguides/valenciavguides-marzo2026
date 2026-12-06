@@ -3,18 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <script>
-    /* Escalado proporcional PURO: sincronizar con viewport del padre SIN LÍMITES */
+    /* El ancho real del iframe, en --iframe-w: en el móvil es más fiable que vw. */
     (function(){
-        function escalar(){
-            var w, h;
-            w = globalThis.innerWidth; h = globalThis.innerHeight;
-            var f = Math.max(16, Math.min(Math.min(w, h) * 0.025, 18));
-            document.documentElement.style.fontSize = f + "px";
-            // Dimensiones reales del iframe (fiables en móvil, no afectadas por bugs vw/vh)
+        function medirIframe(){
             document.documentElement.style.setProperty('--iframe-w', globalThis.innerWidth + 'px');
         }
-        escalar();
-        globalThis.addEventListener("resize", escalar);
+        medirIframe();
+        globalThis.addEventListener("resize", medirIframe);
     })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -23,21 +18,19 @@
     <script src="js/almacenamiento.js"></script>
     <script src="js/proteccion.js"></script>
     <script src="js/suppress-warnings.js"></script>
+    <link rel="stylesheet" href="css/textos.css">
     <style>
-        /* Escalado proporcional puro: 2.5% del menor lado del viewport */
+        /* La letra raíz (mide los rem): el 2,5 % del lado menor, entre 16 y 18 px. Los tamaños de texto, los de css/textos.css. */
         html {
-            font-size: clamp(16px, 5vmin, 18px);
+            font-size: clamp(16px, 2.5vmin, 18px);
             height: 100%;
             margin: 0;
             padding: 0;
         }
 
-        /* Fuente global Verdana */
-        * { font-family: Verdana, sans-serif !important; }
-
         :root {
             --btn-size: calc(var(--iframe-w, 100vw) - 2px);
-            --icon-size: 1.3em;
+            --icon-size: 1.3rem;
             --trapecio-width: 100%; /* Ocupar todo el ancho del iframe */
             --trapecio-bg: transparent;
         }
@@ -48,7 +41,6 @@
             margin: 0 !important;
             padding: 0 !important;
             background: transparent !important;
-            font-family: Arial, sans-serif;
             overflow: hidden !important;
             max-height: 100% !important;
             max-width: 100% !important;
@@ -59,7 +51,6 @@
             margin: 0;
             padding: 0;
             background: transparent !important;
-            font-family: Arial, sans-serif;
             overflow: hidden;
             display: flex;
             justify-content: center;
@@ -98,7 +89,7 @@
             /* Verde medio #00BB77 por defecto — botones de orientación (mapa completo,
                mapa vintage) que no cambian de estado con la frecuencia de los otros 4. */
             background: linear-gradient(#00BB77, #00BB77);
-            color: white;
+            color: var(--vv-color-sobre-oscuro);
             font-size: var(--icon-size);
             display: flex;
             align-items: center;

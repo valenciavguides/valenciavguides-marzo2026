@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Valencia VGuides — Intro</title>
+<script src="js/idioma-por-direccion.js"></script>
+<link rel="stylesheet" href="css/textos.css"/>
 <link rel="stylesheet" href="js/vendor/leaflet.css"/>
 <link rel="stylesheet" href="css/boton-cerrar.css"/>
 <link rel="stylesheet" href="css/botones-mundo.css"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{overflow:hidden;width:100%;height:100%;background:#fff;font-family:-apple-system,Verdana,sans-serif}
+html,body{overflow:hidden;width:100%;height:100%;background:#fff}
 
 /* ── STAGE — clips all children ── */
 #stage{position:absolute;inset:0;overflow:hidden}
@@ -329,8 +331,8 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff;font-family:-ap
 #jaime-band.on{opacity:1}
 #jaime-band p{
   flex:1;min-width:0;margin:0;
-  font-size:clamp(15px,4.5vmin,19px);
-  color:#1a3a1a;font-weight:500;line-height:1.5;text-align:left;
+  font-size:var(--vv-texto-cuerpo);
+  color:var(--vv-color-texto);font-weight:500;text-align:left;
 }
 #band-next-btn{flex-shrink:0;pointer-events:none;opacity:0.35;filter:grayscale(1);transition:opacity .4s,filter .4s}
 #jaime-band.on #band-next-btn{pointer-events:none}

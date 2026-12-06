@@ -2,19 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <script>
-  (function(){
-    function escalar(){
-      var f = Math.max(14, Math.min(Math.min(globalThis.innerWidth, globalThis.innerHeight) * 0.025, 18));
-      document.documentElement.style.fontSize = f + 'px';
-    }
-    escalar();
-    globalThis.addEventListener('resize', escalar);
-  })();
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   <title>Asistente de soporte</title>
+  <link rel="stylesheet" href="css/textos.css">
   <link rel="stylesheet" href="css/boton-cerrar.css">
   <link rel="stylesheet" href="css/ventana-flotante.css">
   <style>
@@ -30,12 +21,13 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* La letra raíz (mide los rem): el 2,5 % del lado menor, entre 14 y 18 px. Los tamaños de texto, los de css/textos.css. */
+    html { font-size: clamp(14px, 2.5vmin, 18px); }
+
     html, body {
       height: 100%;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: clamp(14px, 3.5vmin, 18px);
       background: transparent;
-      color: #222;
+      color: var(--vv-color-texto);
     }
 
     #contenedor {
@@ -52,11 +44,11 @@
       justify-content: space-between;
       padding: 0.75rem 1rem;
       background: var(--color-header);
-      color: #fff;
+      color: var(--vv-color-sobre-oscuro);
       flex-shrink: 0;
     }
     #header h1 {
-      font-size: clamp(15px, 4vmin, 20px);
+      font-size: var(--vv-texto-titulo);
       font-weight: bold;
       letter-spacing: 0.02em;
     }
@@ -79,15 +71,14 @@
       gap: 0.5rem;
       padding: 0.7rem 1rem;
       background: var(--color-tema);
-      color: #fff;
+      color: var(--vv-color-sobre-oscuro);
       border: none;
       border-radius: var(--radio);
-      font-size: clamp(14px, 3.5vmin, 17px);
+      font-size: var(--vv-texto-destacado);
       font-weight: bold;
       cursor: pointer;
       touch-action: manipulation;
       text-align: left;
-      line-height: 1.3;
       transition: opacity 0.15s;
     }
     .tema-btn:active { opacity: 0.82; }
@@ -116,14 +107,13 @@
       gap: 0.5rem;
       padding: 0.55rem 0.85rem;
       background: var(--color-pregunta);
-      color: #fff;
+      color: var(--vv-color-sobre-oscuro);
       border: none;
       border-radius: calc(var(--radio) * 0.7);
-      font-size: clamp(13px, 3.2vmin, 16px);
+      font-size: var(--vv-texto-cuerpo);
       cursor: pointer;
       touch-action: manipulation;
       text-align: left;
-      line-height: 1.35;
       transition: opacity 0.15s;
     }
     .pregunta-btn:active { opacity: 0.82; }
@@ -146,9 +136,8 @@
     .respuesta-panel.visible { display: block; }
 
     .respuesta-texto {
-      font-size: clamp(13px, 3.2vmin, 16px);
-      line-height: 1.55;
-      color: #222;
+      font-size: var(--vv-texto-cuerpo);
+      color: var(--vv-color-texto);
       white-space: pre-line;
     }
     /* Imagen incrustada en línea con el texto, en el punto exacto marcado por
@@ -171,7 +160,7 @@
       height: 1.6em;
       margin-left: 0.4em;
       background: var(--color-tema);
-      color: #fff;
+      color: var(--vv-color-sobre-oscuro);
       border: none;
       border-radius: 50%;
       font-size: 0.85em;
@@ -207,9 +196,8 @@
       flex: 1;
       overflow-y: auto;
       padding: 2.75rem 1.25rem 1.25rem;
-      font-size: clamp(13px, 3.2vmin, 16px);
-      line-height: 1.55;
-      color: #222;
+      font-size: var(--vv-texto-cuerpo);
+      color: var(--vv-color-texto);
     }
     .chat-modal-contenido.sin-padding { padding: 0; }
     .chat-modal-contenido iframe {
@@ -230,18 +218,17 @@
       gap: 0.5rem;
     }
     #buzon-titulo {
-      font-size: clamp(13px, 3.2vmin, 15px);
+      font-size: var(--vv-texto-destacado);
       font-weight: bold;
-      color: var(--color-header);
+      color: var(--vv-color-titulos);
     }
     #buzon-texto {
       width: 100%;
       resize: vertical;
       min-height: 3.2rem;
       max-height: 8rem;
-      font-family: inherit;
-      font-size: clamp(13px, 3.2vmin, 15px);
-      color: #222;
+      font-size: var(--vv-texto-cuerpo);
+      color: var(--vv-color-texto);
       border: 1px solid #b0cfe0;
       border-radius: calc(var(--radio) * 0.5);
       padding: 0.5rem 0.65rem;
@@ -249,11 +236,11 @@
     #buzon-boton {
       align-self: flex-end;
       background: var(--color-tema);
-      color: #fff;
+      color: var(--vv-color-sobre-oscuro);
       border: none;
       border-radius: calc(var(--radio) * 0.6);
       padding: 0.45rem 1.1rem;
-      font-size: clamp(13px, 3.2vmin, 15px);
+      font-size: var(--vv-texto-cuerpo);
       font-weight: bold;
       cursor: pointer;
       touch-action: manipulation;
@@ -270,11 +257,11 @@
       width: 100%;
       margin-top: 0.7rem;
       background: var(--color-tema);
-      color: #fff;
+      color: var(--vv-color-sobre-oscuro);
       border: none;
       border-radius: calc(var(--radio) * 0.6);
       padding: 0.55rem 1rem;
-      font-size: clamp(13px, 3.2vmin, 15px);
+      font-size: var(--vv-texto-cuerpo);
       font-weight: bold;
       cursor: pointer;
       touch-action: manipulation;
@@ -285,7 +272,7 @@
     #buzon-boton:disabled { opacity: 0.5; cursor: default; }
     #buzon-gracias {
       display: none;
-      font-size: clamp(13px, 3.2vmin, 15px);
+      font-size: var(--vv-texto-cuerpo);
       color: #1e7e34;
       font-weight: bold;
     }
@@ -296,7 +283,7 @@
 
 <div id="contenedor">
   <div id="header">
-    <h1 id="titulo-header">Soporte</h1>
+    <h1><span aria-hidden="true">🛠️</span> <span id="titulo-header">Soporte</span></h1>
     <!-- Sin `onclick` aquí: este mismo botón ya lleva un `addEventListener('click')` más
          abajo, así que cada pulsación disparaba el cierre DOS veces y mandaba dos avisos
          al padre. Un botón, un manejador. -->
@@ -642,7 +629,6 @@
     if (!IDIOMAS_CHAT.includes(nuevoIdioma)) logger.error(`[hijo6] El padre manda un idioma que el asistente no tiene: ${nuevoIdioma}`);
     idioma = nuevoIdioma;
     tituloEl.textContent = TITULOS[idioma];
-    document.documentElement.lang = idioma;
     construirFAQ();
     actualizarTextosBuzon();
   }

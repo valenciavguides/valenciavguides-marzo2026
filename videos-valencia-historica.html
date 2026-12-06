@@ -5,16 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     <title>Videos de la Valencia Histórica</title>
+    <script src="js/idioma-por-direccion.js"></script>
+    <link rel="stylesheet" href="css/textos.css">
     <style>
         /* Escalado proporcional puro: 2.5% del menor lado del viewport */
         html { font-size: clamp(16px, 5vmin, 18px); }
 
-        * { font-family: Verdana, sans-serif !important; }
-
         body {
-            font-family: Arial, sans-serif;
             background-color: #000; /* Fondo negro */
-            color: #fff; /* Letra blanca general */
+            color: var(--vv-color-sobre-oscuro); /* Letra blanca general */
             margin: 0;
             padding: 1.25rem;
             display: flex;
@@ -28,7 +27,6 @@
             max-width: 50rem;
             width: 100%;
             padding: 1.5625rem;
-            line-height: 1.6;
             text-align: center; /* Centra el contenido dentro del contenedor */
             /* Los bordes deben ser siempre de igual grosor. */
             border: 0.1875rem solid #FFA500; /* Borde naranja */
@@ -40,17 +38,17 @@
         }
 
         h1 {
-            color: #fff; /* Letra blanca para el título */
+            color: var(--vv-color-sobre-oscuro); /* Letra blanca para el título */
             font-weight: bold; /* Negrita */
-            font-size: 2.5em; /* Más grande */
+            font-size: var(--vv-texto-titular);
             margin-bottom: 0.625rem;
             text-shadow: 0.125rem 0.125rem 0.25rem rgba(0, 0, 0, 0.5); /* Sombra de texto sutil */
         }
 
         h2 {
-            color: #fff; /* Letra blanca para el subtítulo */
+            color: var(--vv-color-sobre-oscuro); /* Letra blanca para el subtítulo */
             font-weight: bold; /* Negrita */
-            font-size: 1.2em; /* Más grande que el texto normal */
+            font-size: var(--vv-texto-titulo);
             margin-top: 0;
             margin-bottom: 1.875rem;
         }
@@ -68,7 +66,7 @@
         a {
             color: #4CAF50; /* Verde */
             text-decoration: none;
-            font-size: 1.1em; /* Un poco más grande que el texto por defecto, pero más pequeño que h1/h2 */
+            font-size: var(--vv-texto-cuerpo);
             transition: color 0.3s ease;
             display: inline-block; /* Para que el padding y margin funcionen bien */
             padding: 0.5rem 0.9375rem;
@@ -85,7 +83,7 @@
 
         /* Estilo de los enlaces una vez visitados (blanco) */
         a:visited {
-            color: #FFFFFF; /* Blanco */
+            color: var(--vv-color-sobre-oscuro); /* Blanco */
             border-color: #FFFFFF; /* Borde blanco para el enlace visitado */
         }
     </style>

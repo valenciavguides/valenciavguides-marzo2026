@@ -22,34 +22,22 @@
   <script src="js/almacenamiento.js"></script>
   <script src="js/proteccion.js"></script>
   <script src="js/suppress-warnings.js"></script>
+  <link rel="stylesheet" href="css/textos.css">
   <link rel="stylesheet" href="css/mapa-vintage-zoom.css">
   <link rel="stylesheet" href="css/boton-cerrar.css">
   <link rel="stylesheet" href="css/marquesina.css">
   <link rel="stylesheet" href="css/valoracion.css">
   <link rel="stylesheet" href="css/numero-mapa.css">
   <script src="js/mapa-vintage-zoom.js"></script>
-  <script>
-  /* Escalado proporcional PURO: sincronizar con viewport del iframe SIN LÍMITES */
-  (function(){
-    function escalar(){
-      const w = globalThis.innerWidth, h = globalThis.innerHeight;
-      const f = Math.max(16, Math.min(Math.min(w, h) * 0.025, 18));
-      document.documentElement.style.fontSize = f + "px";
-    }
-    escalar();
-    globalThis.addEventListener("resize", escalar);
-  })();
-  </script>
   <style>
     :root {
       --gap-inferior: calc(1.5rem + env(safe-area-inset-bottom, 0px));
       --gap-superior: env(safe-area-inset-top, 0px);
     }
-        /* Escalado proporcional puro: 2.5% del menor lado del viewport */
-        html { font-size: min(2.5vmin, 18px); }
+        /* La letra raíz (mide los rem): el 2,5 % del lado menor, entre 16 y 18 px. Los tamaños de texto, los de css/textos.css. */
+        html { font-size: clamp(16px, 2.5vmin, 18px); }
 
-    body { margin: 0; font-family: Verdana, sans-serif; background-color: #ff8c00; }
-    input, button, select, textarea { font-family: Verdana, sans-serif; }
+    body { margin: 0; background-color: #ff8c00; }
     #overlay-carga-aventura {
       position: fixed;
       inset: 0;
@@ -77,7 +65,7 @@
       max-width: min(92vw, 58rem);
       max-height: calc(100dvh - 2rem);
       width: 100%;
-      color: #1a1a1a;
+      color: var(--vv-color-texto);
       padding-top: min(5dvh, 2rem);
       box-sizing: border-box;
       overflow-y: auto;
@@ -148,9 +136,9 @@
       gap: 0.42rem;
     }
     .carga-progreso-frase {
-      font-size: clamp(0.95rem, 3.7vmin, 1.2rem);
+      font-size: var(--vv-texto-cuerpo);
       font-style: italic;
-      color: #fff;
+      color: var(--vv-color-sobre-oscuro);
       text-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.2);
       text-align: center;
       min-height: 1.4em;
@@ -227,8 +215,8 @@
     .logo-redondo { width: min(55vw, 200px); border-radius: 50%; }
     .logo-alargado { width: min(85vw, 440px); margin-top: 0.9375rem; }
     .btn {
-      margin-top: 1.875rem; padding: 0.9375rem 1.5625rem; font-size: 1.25rem; font-weight: bold;
-      background-color: white; color: black;
+      margin-top: 1.875rem; padding: 0.9375rem 1.5625rem; font-size: var(--vv-texto-destacado); font-weight: bold;
+      background-color: white; color: var(--vv-color-texto);
       border-radius: 1.5625rem; cursor: pointer;
       border: 0.1875rem solid black;
       transition: all 0.2s ease;
@@ -239,10 +227,10 @@
     .btn:disabled { opacity: 0.3; cursor: not-allowed; }
     .btn.success { border-color: #28a745; }
     .btn.error { border-color: #dc3545; }
-    .free-demo { position: absolute; top: 0.625rem; left: 0.625rem; background-color: red; color: #000; padding: 0.3125rem 0.625rem; font-weight: bold; font-size: 0.875rem; border-radius: 0.3125rem; z-index: 2147483647; pointer-events: none; }
+    .free-demo { position: absolute; top: 0.625rem; left: 0.625rem; background-color: red; color: var(--vv-color-texto); padding: 0.3125rem 0.625rem; font-weight: bold; font-size: var(--vv-texto-pequeno); border-radius: 0.3125rem; z-index: 2147483647; pointer-events: none; }
     /* ── La tarjeta de valoración (css/valoracion.css), en P12: su capa, por encima de las pantallas (debajo del mapa antiguo y de FREE DEMO) ── */
     .pulso-valoracion { z-index: 2147483000; }
-    .texto-box { max-height: 18.75rem; overflow-y: auto; border: 0.125rem solid #aaa; padding: 1.25rem; margin-top: 1.25rem; background-color: #fff8e7; color: #111; border-radius: 0.625rem; text-align: left; width: 80%; }
+    .texto-box { max-height: 18.75rem; overflow-y: auto; border: 0.125rem solid #aaa; padding: 1.25rem; margin-top: 1.25rem; background-color: #fff8e7; color: var(--vv-color-texto); border-radius: 0.625rem; text-align: left; width: 80%; }
     .borde-azul { border: 0.25rem solid #0074d9; }
     /* Pantalla 2 — selección de idioma: 12 banderas en grid adaptativo sin scroll */
     #pantalla2 { overflow: hidden; }
@@ -284,12 +272,12 @@
         grid-template-rows: repeat(2, 1fr);
       }
     }
-    .reto-box { background: #fff8e7; color: black; border-radius: 1.25rem; padding: clamp(0.5rem, 2vmin, 1rem); border: 0.3125rem solid blue; width: min(95vw, 92vmin); max-width: none; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .reto-box { background: #fff8e7; color: var(--vv-color-texto); border-radius: 1.25rem; padding: clamp(0.5rem, 2vmin, 1rem); border: 0.3125rem solid blue; width: min(95vw, 92vmin); max-width: none; flex: 1; min-height: 0; display: flex; flex-direction: column; }
     /* Cada opción, a todo el ancho de su caja y alineada a la izquierda: los círculos de las opciones quedan en columna
        (decisión del usuario). La misma regla que los retos de hijo4 (retos-hijo4.html). */
-    .respuesta { margin: clamp(0.15rem, 0.6vmin, 0.35rem) 0; font-size: clamp(16px, 4.5vmin, 22px); display: flex; align-items: center; align-self: stretch; }
+    .respuesta { margin: clamp(0.15rem, 0.6vmin, 0.35rem) 0; font-size: var(--vv-texto-cuerpo); display: flex; align-items: center; align-self: stretch; }
     .reto-box input[type="radio"], .reto-box input[type="checkbox"] { width: clamp(28px, 6.5vmin, 38px); height: clamp(28px, 6.5vmin, 38px); min-width: clamp(28px, 6.5vmin, 38px); flex-shrink: 0; margin-right: 0.8rem; cursor: pointer; accent-color: #0074d9; }
-    .reto-box p { font-size: 1.4rem; margin: 0; }
+    .reto-box p { margin: 0; }
     #reto-r1-opciones, #reto-r2-opciones { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: clamp(0.5rem, 2.5vmin, 1.5rem); width: 100%; flex: 1; min-height: 0; }
     /* La ✓ y la ✗ de los retos R-1 y R-2, en el verde y el rojo con que verificarRetoR1() y verificarRetoR2() pintan el
        borde de la caja del reto al acertar y al fallar; cada una se enseña con su style.display (spec 177). */
@@ -335,13 +323,13 @@
       .texto-box,
       #pantalla11 .audio-overlay,
       #audio-warning-text {
-        font-size: clamp(16px, 5vmin, 18px);
+        font-size: var(--vv-texto-cuerpo);
       }
 
       /* Reto-box — texto escala con vmin (consistente portrait/landscape) */
       .reto-box p,
       #reto-r1-pregunta, #reto-r2-pregunta {
-        font-size: clamp(18px, 5vmin, 26px);
+        font-size: var(--vv-texto-destacado);
         margin: 0;
         flex-shrink: 1;
       }
@@ -445,7 +433,7 @@
       justify-content: center;
       gap: 0.7em;
       padding: 1rem 1.5rem;
-      font-size: clamp(16px, 6vmin, 40px);
+      font-size: var(--vv-texto-destacado);
       overflow: hidden;
     }
     #pantalla9 .btn-mundo-verde, #pantalla9 .btn-mundo-rojo, #pantalla13 .btn-mundo-verde, #pantalla13 .btn-mundo-rojo { margin-top: 0; }
@@ -558,7 +546,7 @@
       border-radius: 1.25rem;
       margin-left: auto;
       margin-right: auto;
-      color: #111;
+      color: var(--vv-color-texto);
       box-shadow: 0 0.25rem 1.25rem rgba(0,0,0,0.08);
       overflow-y: auto;
       overflow-x: hidden;
@@ -752,8 +740,8 @@
     <div class="free-demo">FREE DEMO</div>
     <div style="background:#fff8e7; padding:1.875rem; border-radius:1.25rem; margin:1.25rem; max-width:31.25rem; box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.4); text-align:center;">
       <div style="font-size:3rem; margin-bottom:1rem;">💳</div>
-      <p style="color:#333; font-size:1.2rem; font-weight:bold;">Pantalla de pago</p>
-      <p style="color:#666; font-size:0.9rem;">Próximamente</p>
+      <p style="color:var(--vv-color-texto); font-size:var(--vv-texto-destacado); font-weight:bold;">Pantalla de pago</p>
+      <p style="color:var(--vv-color-secundario); font-size:var(--vv-texto-cuerpo);">Próximamente</p>
     </div>
     <!-- De momento no hay pasarela: el botón da la pantalla de pago por hecha y pasa a P13 -->
     <button class="btn btn-mundo-verde" onclick="void continuarTrasPago()" title="Continuar" style="margin-top:1rem;">
@@ -791,17 +779,17 @@
       </div>
       <div style="margin-bottom:1.25rem;">
         <div style="display:flex; align-items:center; gap:0.75rem;">
-          <span style="font-size:3rem; color:#666;">📧</span>
+          <span style="font-size:3rem; color:var(--vv-color-secundario);">📧</span>
           <div style="flex:1;">
-            <input type="email" id="input-email" placeholder="user@email.com" aria-label="Correo electrónico" oninput="validarCodigo()" style="width:100%; padding:0.75rem; border:0.125rem solid #ddd; border-radius:0.5rem; font-size:1rem; box-sizing:border-box; background:#fff; color:#333;">
+            <input type="email" id="input-email" placeholder="user@email.com" aria-label="Correo electrónico" oninput="validarCodigo()" style="width:100%; padding:0.75rem; border:0.125rem solid #ddd; border-radius:0.5rem; font-size:var(--vv-texto-cuerpo); box-sizing:border-box; background:#fff; color:var(--vv-color-texto);">
           </div>
         </div>
       </div>
       <div style="margin-bottom:1.5625rem;">
         <div style="display:flex; align-items:center; gap:0.75rem;">
-          <span style="font-size:3rem; color:#666; position:relative; top:-1.25rem;">🔐</span>
+          <span style="font-size:3rem; color:var(--vv-color-secundario); position:relative; top:-1.25rem;">🔐</span>
           <div style="flex:1;">
-            <input type="text" id="input-codigo" placeholder="····" maxlength="20" aria-label="Código de acceso" oninput="validarCodigo()" style="width:100%; padding:1.125rem; border:0.125rem solid #ddd; border-radius:0.75rem; font-size:1.75rem; text-align:center; letter-spacing:0.75rem; box-sizing:border-box; font-weight:bold;">
+            <input type="text" id="input-codigo" placeholder="····" maxlength="20" aria-label="Código de acceso" oninput="validarCodigo()" style="width:100%; padding:1.125rem; border:0.125rem solid #ddd; border-radius:0.75rem; font-size:var(--vv-texto-titulo); text-align:center; letter-spacing:0.75rem; box-sizing:border-box; font-weight:bold;">
             <div id="feedback-codigo" style="text-align:center; margin-top:0.5rem; font-size:2rem; height:2.5rem;"></div>
           </div>
         </div>
@@ -895,7 +883,7 @@
   <div id="audio-warning-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100dvh; z-index:9999; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; padding-bottom:var(--gap-inferior);">
     <div style="background:#fff8e7; padding:2rem; border-radius:1.25rem; margin:1.25rem; max-width:90vw; box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.5); text-align:center;">
       <div style="font-size:3rem; margin-bottom:1rem;">🔇</div>
-      <p id="audio-warning-text" style="color:#333; font-size:1.1rem; line-height:1.5; margin:0 0 1.5rem 0;"></p>
+      <p id="audio-warning-text" style="color:var(--vv-color-texto); margin:0 0 1.5rem 0;"></p>
       <div style="display:flex; gap:1.25rem; justify-content:center;">
         <button class="btn success" onclick="aceptarSinAudio()" style="min-width:5rem;">
           <span id="audio-warning-yes" style="font-weight:bold;"></span>
@@ -1313,6 +1301,9 @@
       document.querySelectorAll('audio').forEach(a => { a.pause(); a.currentTime = 0; });
       document.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; });
       document.querySelectorAll(".pantalla").forEach(p => { p.classList.remove("visible"); p.style.display = "none"; });
+      // Cada pantalla, en el idioma elegido (`lang`): con él elige el navegador la variante de cada carácter chino o japonés
+      // (css/textos.css). Antes de elegirlo, el de la interfaz del padre, que pone el bus en el apretón de manos.
+      if (idiomaSeleccionado) document.documentElement.lang = idiomaSeleccionado;
       const pantalla = document.getElementById("pantalla" + id);
       if (!pantalla) return;
       pantalla.classList.add("visible");
@@ -1683,12 +1674,12 @@
       const t = globalThis.TRADUCCIONES_ACCESO_ERRONEO[idiomaSeleccionado];
       const overlay = document.createElement('div');
       overlay.id = '_p14-error-overlay';
-      overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999999;display:flex;align-items:center;justify-content:center;font-family:Arial,Helvetica,sans-serif;padding:1rem;box-sizing:border-box;';
+      overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999999;display:flex;align-items:center;justify-content:center;padding:1rem;box-sizing:border-box;';
       overlay.innerHTML = `<div style="background:#fff8e7;border-radius:1rem;padding:1.75rem 1.5rem;width:min(90vw,24rem);text-align:center;box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.4);">
           <div style="font-size:2.5rem;margin-bottom:0.5rem;">🔒</div>
-          <p style="color:#c0392b;font-size:1.15rem;font-weight:bold;margin:0 0 0.75rem 0;">${t.titulo}</p>
-          <p style="color:#333;font-size:0.95rem;margin:0 0 1.25rem 0;">${t.cuerpo}</p>
-          <button type="button" id="_p14-error-ok" style="padding:0.7rem 2rem;background:#e67e22;color:#fff;border:none;border-radius:0.6rem;cursor:pointer;font-size:1rem;font-weight:bold;">OK</button>
+          <p class="vv-titulo" style="color:#c0392b;font-size:var(--vv-texto-titulo);font-weight:bold;margin:0 0 0.75rem 0;">${t.titulo}</p>
+          <p style="color:var(--vv-color-texto);font-size:var(--vv-texto-cuerpo);margin:0 0 1.25rem 0;">${t.cuerpo}</p>
+          <button type="button" id="_p14-error-ok" style="padding:0.7rem 2rem;background:#e67e22;color:var(--vv-color-sobre-oscuro);border:none;border-radius:0.6rem;cursor:pointer;font-size:var(--vv-texto-destacado);font-weight:bold;">OK</button>
       </div>`;
       document.body.appendChild(overlay);
       const cerrar = () => { try { document.body.removeChild(overlay); } catch (_) {} };
@@ -1865,7 +1856,7 @@
       const contenedor = document.getElementById('agradecimientos-contenido');
       if (contenedor) {
         const div = document.createElement('p');
-        div.style.cssText = 'text-align:center;margin-top:2rem;font-size:clamp(1rem,4vmin,1.25rem);color:#1a5276;font-weight:bold;';
+        div.style.cssText = 'text-align:center;margin-top:2rem;font-size:var(--vv-texto-destacado);color:var(--vv-color-titulos);font-weight:bold;';
         div.textContent = txt;
         contenedor.appendChild(div);
       }
@@ -2875,7 +2866,7 @@
         document.querySelectorAll('.aventura-confirmacion-card').forEach((card) => {
             if (meta) {
                 const { gridRows, nombre } = _calcularMetaStats(meta);
-                card.innerHTML = `<div style="font-weight:bold; font-size:1.15em; text-align:center; width:100%; margin-bottom:0.4em;">${nombre}</div><div style="display:inline-grid; grid-template-columns:auto auto; gap:0.35em 0.7em; align-items:center; overflow:hidden; max-width:100%; text-align:left;">${gridRows}</div>`;
+                card.innerHTML = `<div class="vv-titulo" style="font-weight:bold; font-size:var(--vv-texto-titulo); text-align:center; width:100%; margin-bottom:0.4em;">${nombre}</div><div style="display:inline-grid; grid-template-columns:auto auto; gap:0.35em 0.7em; align-items:center; overflow:hidden; max-width:100%; text-align:left;">${gridRows}</div>`;
             } else {
                 card.innerHTML = `<span style="font-weight:bold;">${aventura}</span>`;
             }

@@ -3,18 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <script>
-    /* Escalado proporcional PURO: sincronizar con viewport del padre SIN LÍMITES */
+    /* El ancho real del iframe, en --iframe-w: en el móvil es más fiable que vw. */
     (function(){
-        function escalar(){
-            var w, h;
-            w = globalThis.innerWidth; h = globalThis.innerHeight;
-            var f = Math.max(16, Math.min(Math.min(w, h) * 0.025, 18));
-            document.documentElement.style.fontSize = f + "px";
-            // Dimensiones reales del iframe (fiables en móvil, no afectadas por bugs vw/vh)
+        function medirIframe(){
             document.documentElement.style.setProperty('--iframe-w', globalThis.innerWidth + 'px');
         }
-        escalar();
-        globalThis.addEventListener("resize", escalar);
+        medirIframe();
+        globalThis.addEventListener("resize", medirIframe);
     })();
     </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -633,7 +628,7 @@
                                         });
                                     } catch (_pe) { /* no bloquear apertura del enlace si la pausa falla */ }
 
-                                    globalThis.open(icono.url, '_blank');
+                                    globalThis.open(`${icono.url}?lang=${encodeURIComponent(document.documentElement.lang)}`, '_blank'); // en su idioma (js/idioma-por-direccion.js)
 
                                     await enviarMensaje({
                                         destino: 'padre',
@@ -991,11 +986,10 @@
     init();
 
   </script>
+  <link rel="stylesheet" href="css/textos.css">
   <style>
-        /* Escalado proporcional puro: 2.5% del menor lado del viewport */
-        html { font-size: clamp(16px, 5vmin, 18px); }
-
-    * { font-family: Verdana, sans-serif !important; }
+        /* La letra raíz (mide los rem): el 2,5 % del lado menor, entre 16 y 18 px. Los tamaños de texto, los de css/textos.css. */
+        html { font-size: clamp(16px, 2.5vmin, 18px); }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%;
       background: transparent;
@@ -1010,7 +1004,7 @@
             transform: none;
             width: calc(var(--iframe-w, 100vw) - 2px);
             height: calc(var(--iframe-w, 100vw) - 2px);
-            background: #00BB77; color: white; border-radius: 50%;
+            background: #00BB77; color: var(--vv-color-sobre-oscuro); border-radius: 50%;
             font-size: 2.5rem; display: flex; align-items: center; justify-content: center;
             border: none; outline: none; box-shadow: none;
             cursor: pointer; z-index: 1300;
@@ -1027,7 +1021,7 @@
       transform: translateX(-50%);
       width: calc(var(--iframe-w, 100vw) - 2px);
       height: calc(var(--iframe-w, 100vw) - 2px);
-      background: #00BB77; color: white; border-radius: 50%;
+      background: #00BB77; color: var(--vv-color-sobre-oscuro); border-radius: 50%;
       font-size: 1.8rem; display: none; align-items: center; justify-content: center;
       border: none; outline: none; box-shadow: none;
     cursor: pointer; z-index: 1300; opacity: 0; transition: opacity 0.3s;

@@ -74,6 +74,8 @@ const APP_SHELL = [
   '/js/efectos-sonido.js',
   '/js/capa-con-atras.js',
   '/js/lupa.js',
+  // El idioma de las páginas que se abren fuera del bus, por su `?lang=` (las cuatro de hijo1 y el vídeo de introducción):
+  '/js/idioma-por-direccion.js',
   // Que en la pantalla principal solo se acerque el mapa (lo importan el padre y sus hijos 1 a 5):
   '/js/sin-zoom-de-pagina.js',
   // El zoom de los mapas antiguos (lo cargan el padre y la selección):
@@ -87,6 +89,14 @@ const APP_SHELL = [
   '/css/marquesina.css',
   // La tarjeta de valoración (la cargan el padre y la selección):
   '/css/valoracion.css',
+  // Los textos: la hoja común (la cargan todos los documentos) y sus fuentes. Las de chino y japonés no se precargan: el
+  // navegador solo las pide si la página tiene esas letras, y entonces este worker las guarda como el resto del shell.
+  '/css/textos.css',
+  '/css/fuentes/lexend.woff2',
+  '/css/fuentes/atkinson-normal.woff2',
+  '/css/fuentes/atkinson-negrita.woff2',
+  '/css/fuentes/noto-sans-cirilico.woff2',
+  '/css/fuentes/noto-sans-simbolos.woff2',
   // Librerías de terceros, una copia de cada una en js/vendor/ y ninguna de otro sitio (este worker no guarda nada de otro
   // origen): MapLibre desde codigo-padre.html, Leaflet desde mapa-completo.html y video-intro.html, page-flip desde
   // video-intro.html.
@@ -145,7 +155,7 @@ const APP_SHELL = [
 // Así, cualquier cambio real de shell actualiza la versión de caché
 // automáticamente en pre-commit y en dev:watch.
 // El navegador detecta el cambio byte-a-byte y re-registra el SW automáticamente.
-const CACHE_VERSION = 'v-1297af10f036';
+const CACHE_VERSION = 'v-e2420ef83610';
 const IS_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = 'vvguides-media-v1';

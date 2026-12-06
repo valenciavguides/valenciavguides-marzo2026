@@ -1392,8 +1392,8 @@ Cubierto por `tests/e2e/22-carteles-informativos.spec.js`, prueba CI-6: dispara 
 
 **Contenido:** dos líneas de texto sobre fondo `#fff8e7` (mismo celeste-crema que el panel de texto en `btn-imagen` de hijo2), borde `clamp(2.5px,0.6vmin,4px)` sólido `var(--vv-naranja)`, `#F28500`, el naranja de las ventanas flotantes y de la ✗ (§13, «Las ventanas flotantes, un solo estilo»), esquinas redondeadas `0.75rem`:
 
-- Línea 1 (eyebrow, mayúsculas, `#8b5e1a`): el nombre de la aventura, de `_nombreDeAventura(aventuraSeleccionada)` (Script 1). Es la única función que lo lee de `INDICE_AVENTURAS[…].nombre`, para los cinco carteles, el modal de fin y el diálogo de reanudación (que saca el del idioma de `MAPEO_IDIOMAS` con `_nombreDeIdioma()`); si el índice no lo trae, enseña el id y lo dice con un error en el log.
-- Línea 2 (`#333`): el mensaje combinado, construido a partir de `TRADUCCIONES_CARTEL_TRANSICION` (`js/traducciones-ui.js`, 12 idiomas) — plantilla `terminaParada`/`terminaTramo` según `tipo1`, con `{nombre}` sustituido por `nombre1` —el nombre del elemento terminado en el idioma elegido, que `marcarParadaCompletada()` le pide al compositor de los nombres en pantalla (§10.1, «Nombres en pantalla»; sin él, el de su fila de `DATOS_PADRE`, en español)— (escapado con `escaparHTML()` de `js/utils.js`, previene inyección HTML si un nombre de parada llegara a contener caracteres especiales); si hay elemento siguiente, se concatena ` — ` + plantilla `empiezaParada`/`empiezaTramo` según `tipo2` con `nombre2`. En español: *"Ha terminado la parada Torres de Serranos — va a empezar la parada Portal de la Mar"*. Si las dos son paradas con el mismo nombre en pantalla (dos paradas seguidas en el mismo sitio, como las de la Lonja de la Aventura1, que en sus filas de `DATOS_PADRE` llevan cada una el suyo), la segunda mitad es la plantilla `empiezaParadaMismoLugar`, que no repite el nombre: *"Ha terminado la parada Plaza de la Virgen — va a empezar la siguiente, en el mismo lugar"*. Todas las plantillas usan registro formal ("usted"/equivalente por idioma — mismo criterio que `TRADUCCIONES_FINALIZACION`, ver más abajo) y frases naturales por idioma, no traducciones literales palabra por palabra (p. ej. polaco usa una construcción impersonal — "następny przystanek: {nombre}" — en vez de un pronombre de género que no se puede inferir).
+- Línea 1 (eyebrow, mayúsculas, el color de los títulos, `--vv-color-titulos`): el nombre de la aventura, de `_nombreDeAventura(aventuraSeleccionada)` (Script 1). Es la única función que lo lee de `INDICE_AVENTURAS[…].nombre`, para los cinco carteles, el modal de fin y el diálogo de reanudación (que saca el del idioma de `MAPEO_IDIOMAS` con `_nombreDeIdioma()`); si el índice no lo trae, enseña el id y lo dice con un error en el log.
+- Línea 2 (el color del texto, `--vv-color-texto`): el mensaje combinado, construido a partir de `TRADUCCIONES_CARTEL_TRANSICION` (`js/traducciones-ui.js`, 12 idiomas) — plantilla `terminaParada`/`terminaTramo` según `tipo1`, con `{nombre}` sustituido por `nombre1` —el nombre del elemento terminado en el idioma elegido, que `marcarParadaCompletada()` le pide al compositor de los nombres en pantalla (§10.1, «Nombres en pantalla»; sin él, el de su fila de `DATOS_PADRE`, en español)— (escapado con `escaparHTML()` de `js/utils.js`, previene inyección HTML si un nombre de parada llegara a contener caracteres especiales); si hay elemento siguiente, se concatena ` — ` + plantilla `empiezaParada`/`empiezaTramo` según `tipo2` con `nombre2`. En español: *"Ha terminado la parada Torres de Serranos — va a empezar la parada Portal de la Mar"*. Si las dos son paradas con el mismo nombre en pantalla (dos paradas seguidas en el mismo sitio, como las de la Lonja de la Aventura1, que en sus filas de `DATOS_PADRE` llevan cada una el suyo), la segunda mitad es la plantilla `empiezaParadaMismoLugar`, que no repite el nombre: *"Ha terminado la parada Plaza de la Virgen — va a empezar la siguiente, en el mismo lugar"*. Todas las plantillas usan registro formal ("usted"/equivalente por idioma — mismo criterio que `TRADUCCIONES_FINALIZACION`, ver más abajo) y frases naturales por idioma, no traducciones literales palabra por palabra (p. ej. polaco usa una construcción impersonal — "następny przystanek: {nombre}" — en vez de un pronombre de género que no se puede inferir).
 
 **Cierre:** la ✗ común (§4.3, esquina superior derecha; el cartel reserva a su derecha el ancho de la ✗ más 0,5rem, `padding-right: calc(var(--vv-equis) + 0.5rem)`, para que no pise el texto) y cierre automático a los 10 segundos (`setTimeout`) si el usuario no interactúa. Un flag `cerrado` local evita que ambos disparadores intenten eliminar el nodo dos veces. Al salir, el cartel quita cualquier otro de su familia, también uno igual que él (`_ocultarCualquierCartel()`, §25.5e): un segundo cartel (dos completados seguidos muy rápido) reemplaza al anterior en vez de apilarse.
 
@@ -1464,7 +1464,7 @@ Con «avanzar» y play pulsables, dos iconos: avanzar (`fotoruta-A-B.png`) y aud
 
 Tras confirmar el idioma en la selección —el «Sí» de P3, antes del vídeo de introducción— y al continuar una aventura guardada, el padre enseña dos pantallas seguidas con `mostrarAvisosDelDispositivo()` (Script 1, publicada en `globalThis`): «Calibración de la brújula» (mover el dispositivo en el aire dibujando un ocho) y «Ajustes de su dispositivo» (quitar el giro automático de la pantalla y el ahorro de batería). La llaman dos sitios: `_hdl_SELECCION_IDIOMA_CONFIRMADO` (Script 2), al recibir el «Sí» de P3; y `ejecutarReanudacion()` (§25.10), con la aventura ya restaurada y la pantalla de espera quitada. Al empezar la aventura (P17) no salen.
 
-- **Aspecto:** una ventana flotante con el de los carteles (§4.7h): fondo `#fff8e7`, borde `clamp(2.5px,0.6vmin,4px) solid var(--vv-naranja)`, esquinas de `0.75rem`, sombra y Verdana. Centrada (`top:50%; left:50%; transform:translate(-50%,-50%)`), de `min(calc(100vw - 2 * (var(--franja-lateral) + 12px)), 30rem)` de ancho —cabe entre las dos franjas laterales, así que en un móvil no tapa el botón del chat, el selector de mapa ni la brújula— y como mucho `80vh` de alto, con desplazamiento si el texto no cabe. Arriba el título (`<h2>`, `#8b5e1a`), debajo el texto y abajo el botón del mundo verde con la flecha (`.btn-mundo-verde`, de `css/botones-mundo.css`, el mismo de toda la PWA). No lleva ✗: se sale con ese botón.
+- **Aspecto:** la ventana flotante común (§13, «Las ventanas flotantes, un solo estilo»), con las medidas y el marco de la de la imagen: `.ventana-flotante.ventana-fija`, sin capa, fija bajo la muesca y centrada a lo ancho (`z-index:1000008`). Dentro, centrados en alto —con margen automático arriba (el título) y abajo (el botón), que no corta el principio si el texto no cabe: se desplaza (`overflow-y:auto`)—, el título (`<h2>`, tamaño «título», `--vv-color-titulos`), el texto (tamaño «cuerpo», `--vv-color-texto`) y el botón del mundo verde con la flecha (`.btn-mundo-verde`, de `css/botones-mundo.css`, el mismo de toda la PWA). No lleva ✗: se sale con ese botón.
 - **El botón:** en la primera pantalla pasa a la segunda; en la segunda cierra la ventana. Su `title` y su `aria-label` son el `siguiente` del idioma. La pantalla que se ve va en `data-pantalla` (`brujula` o `ajustes`). La promesa que devuelve `mostrarAvisosDelDispositivo()` se cumple con `true` al cerrarse la ventana, o en seguida con `false` si no hay textos para el idioma, y entonces lo dice con `logger.error`.
 - **Textos:** `TRADUCCIONES_AVISOS_DISPOSITIVO` (`js/traducciones-ui.js`), en los 12 idiomas y de usted, en el idioma elegido (`globalThis.idiomaSeleccionado`: el confirmado en P3, o el de la aventura guardada al continuar): `brujulaTitulo`, `brujulaTexto`, `ajustesTitulo`, `ajustesTexto` y `siguiente`. Los dos textos llevan el logo de València be Guides en línea, con la marca `{{IMG:logo_alargado_3}}` en el sitio que le toca en cada idioma; lo pinta `renderTextoConImagenes()` (§7.7) con la clase `texto-imagen-inline` (a la altura del texto, `1.4em`) y el texto alternativo «València be Guides».
 - **En la selección:** el «Sí» de P3 (`confirmarIdioma()`) esconde los dos botones de P3 —y desde el primer instante dejan de aceptar pulsaciones, porque `.btn` tiene un fundido de 0,2 s— y manda `SELECCION.IDIOMA_CONFIRMADO { timestamp }` al padre, con acuse. El padre contesta en seguida y enseña la ventana encima de la selección (`#seleccion` va en el z-index 2000). Al cerrarla, manda a la selección `SELECCION.AVISOS_DISPOSITIVO_CERRADOS { enseñadas }`, y la selección pasa a P4, el vídeo. El cierre va en un mensaje aparte porque la fila de un tipo no puede quedarse esperando al usuario (§10.24, BC-14). Sin el acuse del padre, los botones de P3 vuelven y el «Sí» se puede repetir; sin textos para el idioma, la ventana no sale (lo dice el log) y la selección pasa igual al vídeo. Los dos botones vuelven cada vez que se llega a P3 (`_ACCION_PANTALLA[3]`).
@@ -1700,7 +1700,7 @@ Padre                                Hijo
   │<─── HIJO_PREPARADO ───────────────│  { componenteId, version, capacidades[], timestamp }
   │                                    │  "mi HTML está cargado"
   │                                    │
-  │──── PADRE_DATOS ──────────────────>│  { timestamp }
+  │──── PADRE_DATOS ──────────────────>│  { timestamp, idioma }
   │                                    │  "aquí tienes el modo actual"
   │                                    │
   │<─── HIJO_LISTO ───────────────────│  { componenteId, iframeId, timestamp }
@@ -1716,7 +1716,7 @@ Padre                                Hijo
 **Notas de implementación:**
 
 - El padre no contesta `HIJO_PREPARADO` con un mensaje propio: el handshake sigue con `PADRE_DATOS`. El acuse de recepción, si el emisor lo pide, es el del bus (`SISTEMA.CONFIRMACION`, §10.16).
-- `PADRE_DATOS` del handshake lleva `{ timestamp }` para todos los hijos. Los datos completos de la aventura (idioma, coordenadas) **no viajan en este mensaje** — ningún hijo recibe la aventura entera: con el hijo ya listo, hijo5 recibe su lista de paradas con la actual (`NAVEGACION.LISTA_PARADAS`, §10.12) y hijo2 el id y el tipo de su elemento en cada `NAVEGACION.CAMBIO_PARADA`. Audio y retos no se distribuyen en el handshake en absoluto — se resuelven parada a parada (ver §16). **Única excepción: `hijo6-chat`** — su `PADRE_DATOS` añade además `idioma`, `aventura`, `paradaActualNombre` y `rescate` —el estado del rescate, §25.19— (`globalThis.construirEstadoChat()`, expuesto por el IIFE de apertura del chat para que `_hdl_SISTEMA_HIJO_PREPARADO` — otro scope — pueda leerlo). Es la vía por la que el chat conoce el idioma al cargarse: sin ese añadido construiría su FAQ con el `'es'` por defecto en vez del idioma real seleccionado. Que el payload sea correcto no basta — este mensaje solo llega si `hijo6-chat` está registrado en `iframesRegistrados`, cosa que `cargarHijo` hace antes de asignarle `src`; ver §7.7 para el detalle de por qué el registro condiciona la entrega.
+- `PADRE_DATOS` del handshake lleva `{ timestamp, idioma }` para todos los hijos: `idioma` es el `lang` del frame que contesta (`contestarHijoPreparado`, `js/mensajeria.js`), y el bus del hijo lo pone en su documento antes de pasarle el mensaje a su controlador; así sabe cada frame su idioma, de una sola forma (§21.4). Los datos de la aventura (coordenadas, paradas) **no viajan en este mensaje** — ningún hijo recibe la aventura entera: con el hijo ya listo, hijo5 recibe su lista de paradas con la actual (`NAVEGACION.LISTA_PARADAS`, §10.12) y hijo2 el id y el tipo de su elemento en cada `NAVEGACION.CAMBIO_PARADA`. Audio y retos no se distribuyen en el handshake en absoluto — se resuelven parada a parada (ver §16). **Única excepción: `hijo6-chat`** — su `PADRE_DATOS` añade además el idioma elegido, `aventura`, `paradaActualNombre` y `rescate` —el estado del rescate, §25.19— (`globalThis.construirEstadoChat()`, expuesto por el IIFE de apertura del chat para que `_hdl_SISTEMA_HIJO_PREPARADO` — otro scope — pueda leerlo). Es la vía por la que el chat conoce el idioma al cargarse: sin ese añadido construiría su FAQ con el `'es'` por defecto en vez del idioma real seleccionado. Que el payload sea correcto no basta — este mensaje solo llega si `hijo6-chat` está registrado en `iframesRegistrados`, cosa que `cargarHijo` hace antes de asignarle `src`; ver §7.7 para el detalle de por qué el registro condiciona la entrega.
 - El padre registra los handlers `HIJO_PREPARADO` y `HIJO_LISTO` en Script 1 **antes de asignar `src` a ningún iframe** — esto garantiza que los mensajes tempranos nunca se pierdan.
 - Diseño intencional: la espera de `HIJO_LISTO` no tiene plazo: un hijo que se cuelga antes de enviarlo (crash total) no hace fallar a quien espera, porque lo recupera el supervisor del bus (§2.7), que recarga a los hijos que no llegan a enviar `HIJO_LISTO` dentro de su gracia de arranque y a los que dejan de contestar tras arrancar; el `PADRE_CONFIRMA_HIJO_LISTO` de cada `HIJO_LISTO` —también el de un hijo recargado— lleva el modo vigente (`modoInicial`).
 
@@ -1751,7 +1751,7 @@ sequenceDiagram
 
     S1->>SEL: asigna src (En-busca-del-tesoro.html)
     SEL-->>S1: HIJO_PREPARADO { componenteId, version, capacidades[] }
-    S1->>SEL: PADRE_DATOS { timestamp }
+    S1->>SEL: PADRE_DATOS { timestamp, idioma }
     SEL-->>S1: HIJO_LISTO { componenteId, iframeId, timestamp }
     S1->>SEL: PADRE_CONFIRMA_HIJO_LISTO
 
@@ -2191,7 +2191,7 @@ La estructura del estado (`state`):
 
 ## 7. Las páginas hijo y qué hace cada una
 
-> **Handshake estándar** (igual para todos los hijos): el hijo carga → envía `SISTEMA.HIJO_PREPARADO` → el padre responde con `SISTEMA.PADRE_DATOS { timestamp }` → el hijo procesa y envía `SISTEMA.HIJO_LISTO` → el padre confirma con `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` → el hijo hace visible su UI.
+> **Handshake estándar** (igual para todos los hijos): el hijo carga → envía `SISTEMA.HIJO_PREPARADO` → el padre responde con `SISTEMA.PADRE_DATOS { timestamp, idioma }` → el hijo procesa y envía `SISTEMA.HIJO_LISTO` → el padre confirma con `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` → el hijo hace visible su UI.
 
 > **Lo que atiende el bus** (igual en todos los frames, sin controlador propio): el latido, `SISTEMA.HEARTBEAT`, que el bus de cada hijo contesta con `SISTEMA.HEARTBEAT_RESPONSE { latido, timestamp, sano, problemas }` y su autocomprobación (§2.7, §2.7b); y lo que falta, `SISTEMA.LO_QUE_FALTA` hacia arriba y `SISTEMA.VOLVER_A_PEDIR` hacia abajo (§31.1). Registrar un controlador para cualquiera de los tres es un error ruidoso (BC-12j), así que no salen en las tablas de controladores de cada hijo.
 
@@ -2201,7 +2201,7 @@ sequenceDiagram
     participant H as Hijo (cualquiera)
     P->>H: asigna src (iframe carga)
     H-->>P: SISTEMA.HIJO_PREPARADO { componenteId, version, capacidades[] }
-    P->>H: SISTEMA.PADRE_DATOS { timestamp }
+    P->>H: SISTEMA.PADRE_DATOS { timestamp, idioma }
     H-->>P: SISTEMA.HIJO_LISTO { componenteId, iframeId, timestamp }
     P->>H: SISTEMA.PADRE_CONFIRMA_HIJO_LISTO { timestamp, modoInicial }
     Note over H: UI visible — comunicación normal
@@ -2473,7 +2473,7 @@ flowchart TD
 
 | Controlador | Qué hace |
 |---|---|
-| `SISTEMA.PADRE_DATOS` | Recibe `{ timestamp }`; envía `HIJO_LISTO` |
+| `SISTEMA.PADRE_DATOS` | Recibe `{ timestamp, idioma }`; envía `HIJO_LISTO` |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Hace visible la UI (aquí visible desde el inicio) |
 | `SISTEMA.CAMBIO_MODO` | Responde con `CAMBIO_MODO_ENTENDIDO` + `CAMBIO_MODO_EFECTUADO` |
 
@@ -2579,7 +2579,7 @@ Mensajes del temporizador:
 
 | Controlador | Qué hace |
 |---|---|
-| `SISTEMA.PADRE_DATOS` | Recibe `{ timestamp }`; envía `HIJO_LISTO` |
+| `SISTEMA.PADRE_DATOS` | Recibe `{ timestamp, idioma }`; envía `HIJO_LISTO` |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Hace la UI visible |
 | `SISTEMA.CAMBIO_MODO` | En CASA: detiene y resetea el temporizador; responde `CAMBIO_MODO_ENTENDIDO` y `CAMBIO_MODO_EFECTUADO` (un modo que no es `casa` ni `aventura` lo avisa con `SISTEMA.ERROR`, `MODO_INVALIDO`) |
 | `AVENTURA.INICIADA` | Inicia la cuenta atrás con el tiempo recibido |
@@ -2630,7 +2630,7 @@ Ventana flotante gestionada íntegramente por el padre (mismo patrón que la ven
 
 **Ventana** (`.ventana-listado-paradas-padre`): la ventana flotante común, fija (`.ventana-flotante.ventana-fija`, §13, «Las ventanas flotantes, un solo estilo»): las medidas y el marco naranja de la ventana de la imagen, arriba bajo la muesca y centrada a lo ancho; y la ✗ común (`.btn-cerrar-overlay`). Contenido, de arriba a abajo, dentro de un único contenedor con scroll vertical (`overflow-y:auto; overflow-x:hidden` — nunca scroll horizontal): `logo-alargado.png` centrado, la imagen `en-busca-<idioma>.png` correspondiente al idioma activo (con la regla de P5 de la selección: se llama como la carpeta del idioma en `LANG_ARCHIVO_PARRAFOS`; un idioma sin carpeta deja el listado sin ella, con un `error` en el registro), y la lista de filas.
 
-**Cada fila** (`.listado-parada-fila`): un círculo (`clamp(20px,4.5vmin,26px)` — deliberadamente más grande que el texto de la fila, `clamp(14px,3.2vmin,18px)`) que va en rojo translúcido cuando la parada está completada (clase `completada`), en verde translúcido cuando es la actual (clase `actual`, la regla más abajo) y hueco en los demás casos —los colores de los botones del mundo (§13), los mismos que los números del mapa completo (§11): degradado radial `rgba(255, 77, 77, 0.85)` → `rgba(48, 16, 16, 0.85)` con borde `#4d1b1b`, y degradado radial `rgba(76, 175, 80, 0.85)` → `rgba(13, 43, 13, 0.85)` con borde `#1b4d1b`—; el número de orden + nombre de la parada (una sola línea: si no cabe, corre en marquesina, §4.3a; nunca fuerza scroll horizontal); y, a la derecha, `📍` + el/los número(s) de mapa asociados, escritos con `/` entre ellos por `_textoNumerosDeMapa()`, la misma forma que las etiquetas de la galería (§4.7f): `📍22/23`. Una fila sin número de mapa (una parada con `"-"`) no lleva pin.
+**Cada fila** (`.listado-parada-fila`): un círculo (`clamp(20px,4.5vmin,26px)`; el texto de la fila mide «cuerpo», y su número de mapa, «pequeño», §21.4) que va en rojo translúcido cuando la parada está completada (clase `completada`), en verde translúcido cuando es la actual (clase `actual`, la regla más abajo) y hueco en los demás casos —los colores de los botones del mundo (§13), los mismos que los números del mapa completo (§11): degradado radial `rgba(255, 77, 77, 0.85)` → `rgba(48, 16, 16, 0.85)` con borde `#4d1b1b`, y degradado radial `rgba(76, 175, 80, 0.85)` → `rgba(13, 43, 13, 0.85)` con borde `#1b4d1b`—; el número de orden + nombre de la parada (una sola línea: si no cabe, corre en marquesina, §4.3a; nunca fuerza scroll horizontal); y, a la derecha, `📍` + el/los número(s) de mapa asociados, escritos con `/` entre ellos por `_textoNumerosDeMapa()`, la misma forma que las etiquetas de la galería (§4.7f): `📍22/23`. Una fila sin número de mapa (una parada con `"-"`) no lleva pin.
 
 **Construcción de la lista — `_filasDelRecorrido(aventura)`** (`codigo-padre.html`, Script 2): recorre `globalThis.__vv_DATOS_AVENTURAS[aventura].coordenadas` en orden de fichero (que es orden real de recorrido) y genera dos tipos de fila. `_construirFilasListadoParadas(aventura)` les pone sus nombres en pantalla, del compositor (§10.1, «Nombres en pantalla»), y lo que enseña el listado son esas filas. Las mismas filas deciden los números en rojo y en verde del mapa completo («El mapa completo», §11): es la única regla de «completado» y de «actual» de un número de mapa.
 
@@ -2752,7 +2752,7 @@ Las pantallas de aviso (su imagen, su ✗ y, salvo el cartel de los 5 km, un bot
 | Controlador | Qué hace |
 |---|---|
 | `NAVEGACION.ACTUALIZAR_ESTADO` | Recibe `distanciaAlDestino` (ya calculada por `funciones-mapa.js`), `distanciaAlCamino`, `recorridoSuficiente`, `idPunto`, `tipoParada`, `toleranciaGPS` (fuera de rango), `radioLlegada` (15 m, solo para declarar la llegada), `lat`, `lng` y `fiable` (si la lectura es fiable, que lo decide el mapa); del padre, sin lectura, `retoActivo` y `retoId` o, cuando la llegada entra en la ficha del elemento, `{ idPunto, llegada: true }`, que solo guarda en `_llegadaDeLaFicha` (la mira la gracia de la lectura siguiente, §31.4). Una lectura con un `idPunto` que no es su elemento actual (el que le da `CAMBIO_PARADA`, que es lo único que lo cambia) está medida contra otro elemento —el mapa sigue midiendo el anterior hasta un segundo después de cada cambio— y de ella solo guarda la posición. Con una de su elemento, actualiza `estadoComponente.posicionActualUsuario`; **solo si `estadoComponente.modo === 'aventura'` y la última lectura es fiable**, envía `LLEGADA_DETECTADA` si está en el radio de llegada, y llama `verificarDistanciaYActualizarBotones()` para decidir el botón ubicación y notificar al padre la distancia real respecto a la parada que toca (§31.4) — en CASA, `idPunto` puede ser un elemento que el usuario solo está "viendo" con hijo5, no uno visitado de verdad, así que ninguna de estas dos acciones se ejecuta |
-| `SISTEMA.PADRE_DATOS` | Recibe `{ timestamp }`; envía `HIJO_LISTO` |
+| `SISTEMA.PADRE_DATOS` | Recibe `{ timestamp, idioma }`; envía `HIJO_LISTO` |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Hace la UI visible |
 | `SISTEMA.CAMBIO_MODO` | Con un cambio de modo de verdad, reinicia su estado (`_resetarEstadoParaModo`: parada actual, distancia, posición, reto activo, «avanzar», franjas de fuera de rango); con el reenvío del modo en el que ya está, conserva su elemento, como el padre (spec 220). Recalcula los botones; la detección de proximidad solo corre en AVENTURA (guarda de modo en `NAVEGACION.ACTUALIZAR_ESTADO`) |
 | `NAVEGACION.CAMBIO_PARADA` | Actualiza `estadoComponente.idPuntoActual` y `tipoParadaActual` (solo él los cambia); si el elemento es otro, olvida el fuera de rango del anterior (`_olvidarFueraDeRango`, §31.4); resetea `distanciaAlDestino` y `_llegadaNotificada`, guarda en `_llegadaDeLaFicha` la `llegada` que trae (la de la ficha, la que mira su gracia, §31.4) y deja «avanzar» apagado hasta que el padre diga cómo queda; llama `actualizarEstadoBotones()` y `_resetSpinsAventura()` |
@@ -2905,7 +2905,7 @@ hijo3 no contesta un comando ejecutado con éxito: la reproducción se refleja p
 
 | Controlador | Qué hace |
 |---|---|
-| `SISTEMA.PADRE_DATOS` | Recibe `{ timestamp }`; envía `HIJO_LISTO` |
+| `SISTEMA.PADRE_DATOS` | Recibe `{ timestamp, idioma }`; envía `HIJO_LISTO` |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Hace la UI visible |
 | `AUDIO.REPRODUCIR_REQUEST` | Si trae `audioData` en línea, lo añade a la caché acotada (máx. 2 ids); asigna `src`, actualiza título; `.play()` solo si `autoplay===true` (padre siempre envía `autoplay:false`). Si el id no está en caché, pide `DATOS.SOLICITAR_AUDIOS { audioId }` al padre |
 | `CONTROL.HABILITAR` | Si `datos.control === 'retosBtn'`: `disabled = false` |
@@ -3136,7 +3136,7 @@ camino con acuse de uno sin él.
 
 | Controlador | Qué hace |
 |---|---|
-| `SISTEMA.PADRE_DATOS` | Recibe `{ timestamp }`; envía `HIJO_LISTO` |
+| `SISTEMA.PADRE_DATOS` | Recibe `{ timestamp, idioma }`; envía `HIJO_LISTO` |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Hace la UI visible |
 | `RETO.MOSTRAR` | Fija `estado.retoActualId`, el reto que el usuario tiene abierto, antes de llamar a `mostrarReto()`: ningún otro mensaje abre un reto. Toma `idioma` para sus dos textos propios (el marcador del campo de texto y el aviso de reto no disponible) y lo guarda en `globalThis.__vv_idiomaActual`; si trae `retosArray` en línea, añade su(s) reto(s) a la caché acotada (máx. 2 ids); renderiza el reto; muestra el overlay; deshabilita `#btnNextAfterReto`. Si el id no está en caché, pide `DATOS.SOLICITAR_RETOS { retoId }` al padre |
 | `RETO.LIMPIAR_ESTADO` | El padre lo envía justo después de recibir `RETO.OCULTAR` de este mismo hijo4 (direcciones opuestas, tipos distintos a propósito). Corta los efectos de sonido y vacía el reto cerrado: su estado (`estado.retoActualId`, `retoActual`), su ventana, sus controles y los fuegos artificiales |
@@ -3282,7 +3282,7 @@ Distinción de tipos:
 
 | Controlador | Qué hace |
 |---|---|
-| `SISTEMA.PADRE_DATOS` | Recibe `{ timestamp }`; confirma recepción enviando `HIJO_LISTO` |
+| `SISTEMA.PADRE_DATOS` | Recibe `{ timestamp, idioma }`; confirma recepción enviando `HIJO_LISTO` |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Sincroniza el estado visual del `#gps-casa-btn` vía campo `modoInicial` → `_sincronizarBotonConModo()`; hace la UI visible |
 | `SISTEMA.CAMBIO_MODO` | Sincroniza el estado visual del `#gps-casa-btn` (ON/OFF); muestra/oculta `#paradas-window`; un cambio de modo de verdad le quita la marca de la parada (el padre se queda sin elemento actual), y el reenvío del mismo modo no |
 | `NAVEGACION.LISTA_PARADAS` | Guarda la lista del padre tal cual llega (`estado.aventuraParadas`) y la parada actual (`estado.idPuntoActual`), y vuelve a pintar la interfaz con su modo (`_actualizarUIParaModo`): en CASA, los botones con la marca de la actual |
@@ -3303,7 +3303,7 @@ sequenceDiagram
 
     Note over H5: Handshake inicial (estándar, ver §7)
     H5-->>P: SISTEMA.HIJO_PREPARADO { componenteId, version }
-    P->>H5: SISTEMA.PADRE_DATOS { timestamp }
+    P->>H5: SISTEMA.PADRE_DATOS { timestamp, idioma }
     H5-->>P: SISTEMA.HIJO_LISTO { componenteId, iframeId }
     P->>H5: SISTEMA.PADRE_CONFIRMA_HIJO_LISTO { modoInicial }
     H5->>H5: _sincronizarBotonConModo(modoInicial) → #gps-casa-btn visible
@@ -3381,7 +3381,7 @@ El FAQ se construye con `construirFAQ()` en base a los datos de `js/traducciones
 - `IDIOMAS_CHAT` — sustituye a `chat-asistente.js:IDIOMAS_SOPORTADOS`
 - `CHAT_ABRIR_ENLACE[idioma]` — etiqueta accesible (`aria-label`) del botón-flecha
 
-El título de la cabecera del panel (`TITULOS`) se importa como `TITULOS_CHAT` desde el mismo fichero (12 idiomas).
+El título de la cabecera del panel (`TITULOS`) se importa como `TITULOS_CHAT` desde el mismo fichero (12 idiomas); va en `#titulo-header`, dentro del `<h1>`, con 🛠️ delante, fuera de lo que cambia con el idioma.
 
 La pregunta `UBIC_ATASCADO_TRAMO` solo se pinta si el estado del padre trae `rescate`, porque su texto lleva `{total}`. Cuando `rescate` falta, el aviso se escribe a nivel `error`: el FAQ solo se construye con el estado del padre (`SISTEMA.PADRE_DATOS` o `CHAT.ESTADO_PADRE`), así que si falta es que algo se ha roto. El asistente no tiene idioma por defecto: lo pone el padre con ese estado (si manda uno que el asistente no tiene, lo dice con un `error`), y hasta entonces el FAQ y el buzón no se construyen.
 
@@ -3596,10 +3596,10 @@ Estas cuatro páginas son **HTML estático** — no tienen `postMessage`, no reg
 
 | Archivo | Contenido | Idiomas |
 |---------|-----------|---------|
-| `gastronomia.html` | Guía gastronómica de Valencia — platos típicos, restaurantes | Español (`lang="es"`, sin selector de idioma) |
-| `consejos-valencia.html` | Consejos prácticos e información turística | Español (`lang="es"`, sin selector de idioma) |
-| `videos-valencia-historica.html` | Vídeos de historia de Valencia (embeds externos) | Español (`lang="es"`, sin selector de idioma) |
-| `paginas-oficiales-valencia.html` | Páginas oficiales del Ayuntamiento y turismo | Español (`lang="es"`, sin selector de idioma) |
+| `gastronomia.html` | Guía gastronómica de Valencia — platos típicos, restaurantes | Español; su `lang`, el idioma elegido, por el `?lang=` con que la abre hijo1 (§21.4) |
+| `consejos-valencia.html` | Consejos prácticos e información turística | Español; su `lang`, el idioma elegido, por el `?lang=` con que la abre hijo1 (§21.4) |
+| `videos-valencia-historica.html` | Vídeos de historia de Valencia (embeds externos) | Español; su `lang`, el idioma elegido, por el `?lang=` con que la abre hijo1 (§21.4) |
+| `paginas-oficiales-valencia.html` | Páginas oficiales del Ayuntamiento y turismo | Español; su `lang`, el idioma elegido, por el `?lang=` con que la abre hijo1 (§21.4) |
 
 Las cuatro llevan la ✗ común de la PWA (§4.3), fija en la esquina superior derecha: `.btn-cerrar-overlay` con `.icono-x-cerrar`, más `.btn-cerrar-pagina`, que la fija; las tres clases vienen de `css/boton-cerrar.css`. La ✕ cierra la ventana con `window.close()`, que la cierra porque la abrió hijo1 con `window.open`. Spec 134.
 
@@ -3805,7 +3805,7 @@ sequenceDiagram
 
     Note over H: iframe carga, JS inicializa
     H->>P: SISTEMA.HIJO_PREPARADO { componenteId, version, capacidades:[], timestamp }
-    P->>H: SISTEMA.PADRE_DATOS { timestamp }
+    P->>H: SISTEMA.PADRE_DATOS { timestamp, idioma }
     Note over H: hijo procesa datos, prepara su UI
     H->>P: SISTEMA.HIJO_LISTO { componenteId, iframeId, timestamp }
     Note over P: marcarHijoListo(hijoId) → resuelve Promise
@@ -3816,7 +3816,7 @@ sequenceDiagram
 **Detalles del handshake**:
 
 - `HIJO_PREPARADO` — el hijo lo envía nada más terminar su inicialización JS, antes de recibir datos.
-- `PADRE_DATOS` — contiene `{ timestamp }` para todos los hijos; ninguno lee de él el modo, que les llega en el `modoInicial` de `PADRE_CONFIRMA_HIJO_LISTO`; los datos de la aventura llegan después, elemento a elemento, al activarse cada uno (`NAVEGACION.CAMBIO_PARADA`, `AUDIO.REPRODUCIR_REQUEST`, `RETO.MOSTRAR`), y a hijo6 con `CHAT.ESTADO_PADRE`. **Excepción: `hijo6-chat`** recibe además `idioma`/`aventura`/`paradaActualNombre`/`rescate` en este mismo mensaje — ver la nota de `hijo6-chat` en §6 y el detalle completo en §7.7.
+- `PADRE_DATOS` — contiene `{ timestamp, idioma }` para todos los hijos; ninguno lee de él el modo, que les llega en el `modoInicial` de `PADRE_CONFIRMA_HIJO_LISTO`; los datos de la aventura llegan después, elemento a elemento, al activarse cada uno (`NAVEGACION.CAMBIO_PARADA`, `AUDIO.REPRODUCIR_REQUEST`, `RETO.MOSTRAR`), y a hijo6 con `CHAT.ESTADO_PADRE`. **Excepción: `hijo6-chat`** recibe además `aventura`/`paradaActualNombre`/`rescate` en este mismo mensaje — ver la nota de `hijo6-chat` en §6 y el detalle completo en §7.7.
 - `HIJO_LISTO` — el hijo confirma que ha procesado los datos. En el padre desencadena `marcarHijoListo(hijoId)`, que resuelve la Promise de `crearPromiseHijoListo(hijoId)`.
 - `PADRE_CONFIRMA_HIJO_LISTO` — señal para que el hijo muestre su UI. Hasta recibirlo la interfaz permanece oculta.
 - **Fallback de 30 s**: si `PADRE_CONFIRMA_HIJO_LISTO` no llega tras sus 30 reenvíos de `HIJO_LISTO`, hijo1 a hijo5 muestran su UI igualmente, con un aviso en el log; hijo6 solo deja de reenviar (ver §5, «Espera de HIJO_LISTO»).
@@ -3844,7 +3844,7 @@ Todos los tipos están definidos en `js/constants.js` como `TIPOS_MENSAJE.*`:
 | Categoría | Tipo | Dirección habitual | Descripción |
 |-----------|------|--------------------|-------------|
 | **SISTEMA** | `SISTEMA.HIJO_PREPARADO` | Hijo → Padre | "Acabo de inicializar, espero datos" |
-| | `SISTEMA.PADRE_DATOS` | Padre → Hijo | Datos de handshake: `{ timestamp }` |
+| | `SISTEMA.PADRE_DATOS` | Padre → Hijo | Datos de handshake: `{ timestamp, idioma }` |
 | | `SISTEMA.HIJO_LISTO` | Hijo → Padre | "He procesado los datos, estoy listo" |
 | | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre → Hijo | "Confirmado — muestra tu UI" |
 | | `SISTEMA.CAMBIO_MODO` | Bidireccional | Solicitud / ejecución de cambio CASA↔AVENTURA |
@@ -3966,7 +3966,7 @@ sequenceDiagram
 
 | Mensaje | Origen | Qué hace |
 |---------|--------|----------|
-| `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ timestamp }` — handshake estándar |
+| `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ timestamp, idioma }` — handshake estándar |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Completa el handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Responde con `CAMBIO_MODO_ENTENDIDO` + `CAMBIO_MODO_EFECTUADO` |
 | `SELECCION.VIDEO_INTRO_TERMINADO` | video-intro.html (sub-iframe activo de P4, ver §35) | Lo atiende el handler que `En-busca-del-tesoro.html` registra en el bus para ese tipo (`registrarControladorSeguro`), que llama a `mostrar(5)`. No reenvía al padre. |
@@ -3993,7 +3993,7 @@ Panel lateral izquierdo con opciones extra (gastronomía, información, historia
 | **→ padre** | `AVENTURA.TIEMPO_ACTUALIZADO` | `{ tiempoRestante, estado, timestamp }` | Cada segundo mientras el temporizador corre |
 | **→ padre** | `AVENTURA.TIEMPO_AGOTADO` | `{ timestamp }` | Cuando el contador llega a 0 |
 | **→ padre** | `AVENTURA.ESTADISTICAS_TIEMPO` | `{ tiempoTotal, tiempoRestante, tiempoUsado, completado }` | Cuando padre envía `AVENTURA.FINALIZADA` — detiene el temporizador y reporta; `completado:true` si quedaba tiempo |
-| **padre →** | `SISTEMA.PADRE_DATOS` | `{ timestamp }` | Handshake init |
+| **padre →** | `SISTEMA.PADRE_DATOS` | `{ timestamp, idioma }` | Handshake init |
 | **padre →** | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | `{ timestamp, modoInicial }` | Handshake OK — hijo1 muestra su UI |
 | **padre →** | `SISTEMA.CAMBIO_MODO` | `{ modo, mensajeId }` | Cambio CASA↔AVENTURA |
 | **padre →** | `AVENTURA.INICIADA` | `{ tiempoEstimado, timestamp }` | Inicia el temporizador con la duración configurada |
@@ -4033,7 +4033,7 @@ Gestiona los 6 botones de navegación —solo piden: lo que enseñan lo resuelve
 
 | Mensaje | Payload clave | Qué hace hijo2 | CASA | AVENTURA |
 |---------|---------------|----------------|------|----------|
-| `SISTEMA.PADRE_DATOS` | `{ timestamp }` | Init estado y UI | ✓ | ✓ |
+| `SISTEMA.PADRE_DATOS` | `{ timestamp, idioma }` | Init estado y UI | ✓ | ✓ |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | `{ timestamp, modoInicial }` | Muestra UI | ✓ | ✓ |
 | `SISTEMA.CAMBIO_MODO` | `{ modo, mensajeId }` | Con un cambio de modo de verdad, reinicia su estado (`_resetarEstadoParaModo`; con el reenvío del mismo modo conserva su elemento) y recalcula los botones; la detección de proximidad solo corre en AVENTURA | ✓ | ✓ |
 | `SISTEMA.HEARTBEAT` | `{ timestamp }` | Sin handler: lo contesta el bus con `HEARTBEAT_RESPONSE` (§2.7) | ✓ | ✓ |
@@ -4071,7 +4071,7 @@ Gestiona la reproducción de audio narrativo por parada y el botón de retos `#r
 
 | Mensaje | Payload clave | Qué hace hijo3 | CASA | AVENTURA |
 |---------|---------------|----------------|------|----------|
-| `SISTEMA.PADRE_DATOS` | `{ timestamp }` | Init | ✓ | ✓ |
+| `SISTEMA.PADRE_DATOS` | `{ timestamp, idioma }` | Init | ✓ | ✓ |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | `{ timestamp, modoInicial }` | Muestra UI | ✓ | ✓ |
 | `SISTEMA.CAMBIO_MODO` | `{ modo, mensajeId }` | Pausa y resetea el audio en curso y olvida el audio actual; llama a `sincronizarSeekPorModo(modo)` (guarda el modo y recalcula la barra de progreso) | ✓ | ✓ |
 | `SISTEMA.HEARTBEAT` | `{ timestamp }` | Sin handler: lo contesta el bus con `HEARTBEAT_RESPONSE` (§2.7) | ✓ | ✓ |
@@ -4109,7 +4109,7 @@ Renderiza y evalúa los retos (opción múltiple, texto libre, puzzles). Se mues
 
 | Mensaje | Payload clave | Qué hace hijo4 | CASA | AVENTURA |
 |---------|---------------|----------------|------|----------|
-| `SISTEMA.PADRE_DATOS` | `{ timestamp }` | Init | ✓ | ✓ |
+| `SISTEMA.PADRE_DATOS` | `{ timestamp, idioma }` | Init | ✓ | ✓ |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | `{ timestamp, modoInicial }` | Muestra UI | ✓ | ✓ |
 | `SISTEMA.CAMBIO_MODO` | `{ modo, mensajeId }` | Si no hay un reto en curso, limpia el estado del reto y su interfaz | ✓ | ✓ |
 | `SISTEMA.HEARTBEAT` | `{ timestamp }` | Sin handler: lo contesta el bus con `HEARTBEAT_RESPONSE` (§2.7) | ✓ | ✓ |
@@ -4147,7 +4147,7 @@ Renderiza y evalúa los retos (opción múltiple, texto libre, puzzles). Se mues
 
 | Mensaje | Payload clave | Qué hace hijo5 | CASA | AVENTURA |
 |---------|---------------|----------------|------|----------|
-| `SISTEMA.PADRE_DATOS` | `{ timestamp }` | Confirma con `HIJO_LISTO` | ✓ | ✓ |
+| `SISTEMA.PADRE_DATOS` | `{ timestamp, idioma }` | Confirma con `HIJO_LISTO` | ✓ | ✓ |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | `{ timestamp, modoInicial }` | Sincroniza `#gps-casa-btn` vía `modoInicial`; muestra UI | ✓ | ✓ |
 | `SISTEMA.CAMBIO_MODO` | `{ modo, mensajeId }` | Actualiza botón GPS (rojo OFF / verde ON), modo UI; si el modo es otro, quita la marca de la parada | ✓ | ✓ |
 | `SISTEMA.HEARTBEAT` | `{ timestamp }` | Sin handler: lo contesta el bus con `HEARTBEAT_RESPONSE` (§2.7) | ✓ | ✓ |
@@ -4167,7 +4167,7 @@ Panel FAQ de solo lectura. Lo carga `cargarRestoDeiframes` con los demás hijos 
 | **→ padre** | `SISTEMA.HIJO_LISTO` | `{ componenteId, iframeId }` | Tras recibir PADRE_DATOS |
 | **→ padre** | `SISTEMA.HEARTBEAT_RESPONSE` | `{ latido, timestamp, sano, problemas }` | Al recibir HEARTBEAT; la contesta el bus (§2.7) |
 | **→ padre** | `CHAT.CERRAR` | `{ }` | Usuario pulsa el botón de cerrar |
-| **padre →** | `SISTEMA.PADRE_DATOS` | `{ timestamp }` más el resultado de `construirEstadoChat()` (idioma, aventura, parada actual y rescate) | Mezcla los datos en `estadoPadre`, reconstruye el acordeón con el idioma recibido y arranca el handshake `HIJO_LISTO` |
+| **padre →** | `SISTEMA.PADRE_DATOS` | `{ timestamp, idioma }` más el resultado de `construirEstadoChat()` (idioma, aventura, parada actual y rescate) | Mezcla los datos en `estadoPadre`, reconstruye el acordeón con el idioma recibido y arranca el handshake `HIJO_LISTO` |
 | **padre →** | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | `{ timestamp, modoInicial }` | Handshake OK |
 | **padre →** | `SISTEMA.HEARTBEAT` | `{ timestamp }` | hijo6 recibe el pulso cuando está cargado y ha completado su apretón de manos (su cargador lo registra en `iframesRegistrados` antes de asignarle `src`, con los demás hijos); lo contesta su bus (§2.7), y si dejara de contestar, se recarga como cualquier otro hijo (§2.7a) |
 | **padre →** | `SISTEMA.CAMBIO_MODO` | `{ modo }` | Contesta el protocolo (`CAMBIO_MODO_ENTENDIDO` y `CAMBIO_MODO_EFECTUADO`) y nada más: no cambia nada visible |
@@ -4914,7 +4914,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-1297af10f036'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-e2420ef83610'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -6029,7 +6029,8 @@ Los parámetros URL son un canal de comunicación de un solo sentido: el compone
 | `?despedida=1` | `En-busca-del-tesoro.html` | — | Activa `modoDespedida`, salta a P18 (agradecimientos), ejecuta `limpiarDatosAventura` + pausa 2 s + `location.replace('codigo-padre.html')` (P1) al pulsar botón verde. No recarga: la misma dirección con `?despedida=1` volvería a mostrar P18 |
 | `?vv_debug=1` | `js/proteccion.js` | 24 | Flag booleano — `proteccion.js` no instala ninguna capa (§26.8) |
 | `?debug=1` | `js/suppress-warnings.js` | 82 | Flag booleano — activa logging verboso en consola; lo mismo que `vv_debug_verbose` a `'1'` (§10.18), que escribe `globalThis.__vv_debugVerbose(true)` desde la consola |
-| `?lang=` | `video-intro.html` | 535 | Obligatorio: el idioma lo dice siempre quien abre el vídeo (la selección y el asistente); sin él, un `error` en consola y el vídeo sin bocadillos |
+| `?lang=` | `video-intro.html` | 409 | Obligatorio: el idioma lo dice siempre quien abre el vídeo (la selección y el asistente); sin él, un `error` en consola y el vídeo sin bocadillos |
+| `?lang=` | `js/idioma-por-direccion.js` (lo cargan `video-intro.html` y las cuatro páginas de hijo1) | 9 | El idioma del documento (`lang`, §21.4): lo pone quien abre la página (hijo1 abre las suyas con el suyo); sin él, la página se queda con el que trae |
 | `?replay=1` | `video-intro.html` | 589 | Lo pone el asistente al volver a ver el vídeo: el botón de saltar está activo desde el arranque, en vez de esperar al final de la escena 4 |
 
 **Emisores internos** (quién construye estas URLs):
@@ -7223,17 +7224,17 @@ Esto garantiza que el logo escala con el tamaño del texto y se ve correctamente
 
 ### Estilo visual del cuadro de texto
 
-- **En `codigo-padre.html`** (`.texto-parada-overlay`): fondo crema (`#fff8e7`), texto negro (`#111`).
-- **En `En-busca-del-tesoro.html`** (P11 `.audio-overlay`): fondo crema (`#fff8e7`), texto negro (`#111`).
-- **El número de mapa** (`<mark>`, en los dos cuadros): fondo amarillo y texto negro, los del navegador para `<mark>`, y `font-size: 1.2em` con `line-height: 1`: 1,2 veces el texto que lo rodea (de 17 a 19 px en el padre, de 19 a 22 px en P11) sin hacer más alta la línea en la que va. Su única definición es `css/numero-mapa.css`, que enlazan `codigo-padre.html` y `En-busca-del-tesoro.html`. El límite de tiempo de 205 y 206 lleva su propio `font-size:1.4em` en línea, que manda sobre ese tamaño.
+- **En `codigo-padre.html`** (`.texto-parada-overlay`): fondo crema (`#fff8e7`), texto en `--vv-color-texto` y título en `--vv-color-titulos` (§21.4).
+- **En `En-busca-del-tesoro.html`** (P11 `.audio-overlay`): fondo crema (`#fff8e7`), texto en `--vv-color-texto` (§21.4).
+- **El número de mapa** (`<mark>`, en los dos cuadros): fondo amarillo y texto negro, los del navegador para `<mark>`, y `font-size: 1.2em` con `line-height: 1`: 1,2 veces el texto que lo rodea (que mide «cuerpo», §21.4; en el padre, por la escala del pellizco) sin hacer más alta la línea en la que va. Su única definición es `css/numero-mapa.css`, que enlazan `codigo-padre.html` y `En-busca-del-tesoro.html`. El límite de tiempo de 205 y 206 lleva su propio `font-size:1.4em` en línea, que manda sobre ese tamaño.
 
 #### Sistema de diseño unificado para ventanas flotantes y overlays
 
 Todas las ventanas flotantes con texto (`.reto-box`, cuadro P6, P12, P14, mapa vintage, aviso audio, modal de `coordenadas-hijo2.html`, cuadro de retos de `retos-hijo4.html`) usan:
 
 - **Fondo:** `#fff8e7` (crema cálido, contraste legible sin el blanco puro).
-- **Texto general (`html`, `body`):** `font-size: clamp(16px, 5vmin, 18px)` — escala entre 16 px (móvil pequeño) y 18 px (PC). El tope de 18 px evita texto desproporcionado en pantallas grandes. **Excepción en `retos-hijo4.html`:** los títulos (`h3`) usan `clamp(20px, 6vmin, 26px)` y las opciones de respuesta (`.respuesta`) usan `clamp(18px, 5.5vmin, 22px)`, ya que necesitan ser algo más grandes para que los controles táctiles (radio/checkbox) sean cómodamente pulsables.
-- **Texto del reto (`.reto-box`):** el cuadro de reto ocupa `flex: 1; min-height: 0; overflow-y: auto` para llenar toda la pantalla disponible (excepto el logo y el safe-area inferior). Al tener más espacio, el texto usa tamaños más legibles: título `clamp(16px, 4.5vmin, 20px)` y cuerpo `clamp(14px, 4vmin, 17px)`. La pantalla P7 usa `justify-content: flex-start` explícitamente (`#pantalla7 { justify-content: flex-start }`). P8 y P16 (las pantallas de reto R-1 y R-2) logran el mismo efecto visual mediante `.reto-box { flex: 1 }`, que hace que el cuadro de reto crezca para llenar todo el espacio disponible bajo el logo — sin necesitar `flex-start` en el padre. Las opciones de R-1 y R-2 (`.respuesta`, en `#reto-r1-opciones` y `#reto-r2-opciones`) van a todo el ancho de su caja (`align-self: stretch`) y alineadas a la izquierda, con los círculos en columna: la misma regla que las opciones de los retos de hijo4 (§7.5, «4 tipos de reto»). Lo comprueba el spec 264 (RO-2, RO-3).
+- **Texto:** los cinco tamaños de `css/textos.css` (§21.4); el que no dice otro, «cuerpo». En los retos (`retos-hijo4.html` y R-1 y R-2 de la selección), la pregunta mide «destacado» y cada opción, «cuerpo», con los controles táctiles (radio y checkbox) cómodamente pulsables.
+- **Texto del reto (`.reto-box`):** el cuadro de reto ocupa `flex: 1; min-height: 0; overflow-y: auto` para llenar toda la pantalla disponible (excepto el logo y el safe-area inferior). La pantalla P7 usa `justify-content: flex-start` explícitamente (`#pantalla7 { justify-content: flex-start }`). P8 y P16 (las pantallas de reto R-1 y R-2) logran el mismo efecto visual mediante `.reto-box { flex: 1 }`, que hace que el cuadro de reto crezca para llenar todo el espacio disponible bajo el logo — sin necesitar `flex-start` en el padre. Las opciones de R-1 y R-2 (`.respuesta`, en `#reto-r1-opciones` y `#reto-r2-opciones`) van a todo el ancho de su caja (`align-self: stretch`) y alineadas a la izquierda, con los círculos en columna: la misma regla que las opciones de los retos de hijo4 (§7.5, «4 tipos de reto»). Lo comprueba el spec 264 (RO-2, RO-3).
 - **Safe area inferior — cobertura completa:** la variable `--gap-inferior` (definida como `calc(1.5rem + env(safe-area-inset-bottom, 0px))` en `En-busca-del-tesoro.html` y en `codigo-padre.html`) está aplicada en **todos** los elementos que llegan al borde inferior: `.pantalla` base (cubre las 18 pantallas de una vez), `#pantalla11 .audio-overlay`, `#mapa-vintage-overlay`, `#audio-warning-overlay`, `.gps-overlay-distancia` (`codigo-padre.html` — clase compartida por los seis carteles de distancia y precisión: `#gps-out-of-range-overlay`, `#foto-fuera-rango-overlay`, `#foto-desviado-overlay`, `#foto-lejos-overlay`, `#foto-perdido-overlay` y `#gps-precision-overlay`, §31.4), `#monumento-overlay` (`mapa-completo.html`) y el botón de continuar del puzzle P6.
 - **Ancho de botones/pestañas de selección de aventura:** `width: 95vw; max-width: 95vw` para aprovechar toda la pantalla del móvil.
 
@@ -8242,11 +8243,14 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `264-las-opciones-de-los-retos-en-columna.spec.js` | 3 | Las opciones de los retos, alineadas a la izquierda y con los círculos en columna (§7.5, «4 tipos de reto»; §14, «Texto del reto»): en hijo4, un reto de opciones con textos de largo distinto, cada fila empieza en el borde izquierdo de la caja del reto y los círculos quedan en columna (RO-1); lo mismo en los retos R-1 (RO-2) y R-2 (RO-3) de la selección. Control en los tres: alguna fila ocupa menos que su caja. Con las filas centradas caen los tres. |
 | `265-el-guante-cae-sobre-el-play.spec.js` | 3 | El guante del audio de la selección (P11) cae con la punta del dedo en el centro del botón de play, en un móvil (390×844, GU-1), una tableta (820×1180, GU-2) y un ordenador (1366×768, GU-3) (§7.1, «El guante apunta al botón real»). La punta del dedo se mide en la propia imagen del guante, la fila opaca más alta de su canal alfa en un canvas, no con la constante del código. Con el guante apoyado encima del botón caen los tres. |
 | `266-la-x-un-poco-arriba-y-a-la-derecha.spec.js` | 2 | El dibujo de la ✗ común, un poco más arriba y un poco más a la derecha dentro de su círculo, sin px fijos (§4.3, la fila de la ✗). Con la ✗ de un móvil (390×844), la tinta de la ✗ está de 2 a 3 px más arriba y de 2 a 3 px más a la derecha que en la misma ✗ sin desplazar, en un `<button>` y en un `<div>` (EQ-1); con una ✗ más pequeña (320×568), el desplazamiento es la misma fracción de su letra, 0,1 (EQ-2). La tinta se mide en una captura a 3 píxeles por px; el círculo, el mismo en las dos, de control. Con el dibujo sin desplazar caen los dos. |
-| `267-las-ventanas-flotantes-una-medida-y-un-marco.spec.js` | 7 | Las ventanas flotantes, con una sola medida y un solo marco, los de la ventana de la imagen (§13, «Las ventanas flotantes, un solo estilo»). En un móvil (VF-1) y en un ordenador (VF-2), la imagen, el vídeo, el listado de paradas, una pantalla de distancia del GPS, el aviso de lo que no llega, tiempo agotado, fin de aventura y los retos miden y están donde la ventana de la imagen (±1 px), y todas menos los retos con su marco naranja y su grosor; los retos, un solo marco, el de hijo4, naranja, verde al acertar y rojo al fallar, pegado al borde del iframe (VF-3); la ventana del asistente, como la de la imagen (VF-4); la ficha de un monumento, `min(99vw, 99vmin)` y el alto de su página, con el marco naranja (VF-5); los carteles, los avisos del dispositivo y la vuelta rápida, con el mismo naranja (VF-6); y el reloj, con su semáforo en el borde (VF-7). Con cada ventana por su cuenta caen VF-1 a VF-6; VF-7 pasa antes y después. |
+| `267-las-ventanas-flotantes-una-medida-y-un-marco.spec.js` | 7 | Las ventanas flotantes, con una sola medida y un solo marco, los de la ventana de la imagen (§13, «Las ventanas flotantes, un solo estilo»). En un móvil (VF-1) y en un ordenador (VF-2), la imagen, el vídeo, el listado de paradas, una pantalla de distancia del GPS, el aviso de lo que no llega, tiempo agotado, fin de aventura, los avisos del dispositivo y los retos miden y están donde la ventana de la imagen (±1 px), y todas menos los retos con su marco naranja y su grosor; los retos, un solo marco, el de hijo4, naranja, verde al acertar y rojo al fallar, pegado al borde del iframe (VF-3); la ventana del asistente, como la de la imagen (VF-4); la ficha de un monumento, `min(99vw, 99vmin)` y el alto de su página, con el marco naranja (VF-5); los carteles y la vuelta rápida, con el mismo naranja (VF-6); y el reloj, con su semáforo en el borde (VF-7). Con cada ventana por su cuenta caen VF-1 a VF-6; VF-7 pasa antes y después. |
 | `268-seguir-mi-rumbo-deja-alejar-y-vuelve.spec.js` | 4 | «Seguir mi rumbo» (§4.6b), con el MapLibre de verdad en un móvil: al elegirlo, el zoom 18, el tope en 18 (la rueda no acerca más) y sin giro con ratón (RU-1); la rueda aleja, durante el gesto una lectura de la brújula no gira el mapa, y al acabar vuelve al 18 y al rumbo de la brújula (RU-2); un arrastre (eventos de puntero y de ratón en la página: en el WebKit de un móvil el ratón de Playwright no arrastra) mueve el mapa y al soltar vuelve a la posición del usuario y al 18 (RU-3); «Norte fijo» devuelve el tope 19 y el giro, y la rueda aleja sin vuelta (RU-4). Con la brújula y la cámara cortando el gesto, sin tope y sin vuelta caen los cuatro. |
 | `269-los-botones-de-los-hijos-del-mismo-diametro.spec.js` | 4 | Los botones de los hijos, del mismo diámetro (§7.10, «Una sola medida para los botones de los hijos»): en un móvil (390×844), un móvil bajo (390×700), un ordenador (1366×768) y una pantalla grande (1920×1080), el botón principal de hijo1, un botón de hijo2, el de retos de hijo3 y el de audio del padre miden lo mismo, el ancho de la columna menos 2 px (±0,5 px: los de las columnas salen del ancho entero de su iframe) (BD-1). Con la fila de abajo con su propia medida cae en los cuatro tamaños. |
 | `270-la-lupa-de-los-botones.spec.js` | 4 | La lupa de los botones de los hijos (§34.5): con dos dedos sobre hijo2, al abrirlos al doble la columna mide el doble, al moverlos 50 px se mueve con ellos y al levantar uno vuelve a su sitio, y mientras dura está por encima de los botones del padre (LU-1); por mucho que se abran, no pasa de 3 veces (LU-2); con Ctrl+rueda sobre hijo3, hijo3 y el botón de audio del padre crecen con la misma escala, el nombre sigue corriendo en su marquesina y 1,5 s después vuelven a su sitio (LU-3); con dos dedos sobre el botón de audio, crece la fila de abajo entera (LU-4). Los toques, como eventos con sus `touches`, en cualquier navegador. Sin la lupa caen los cuatro. |
 | `271-cada-caracter-de-los-textos-en-su-fuente.spec.js` | 4 | Cada carácter de los textos de la PWA, en la fuente que le toca (§21.3), leída con HarfBuzz y con cada escritura definida por las propiedades de Unicode, no por los rangos de la herramienta: las letras latinas, en Lexend y en Atkinson normal y negrita, y la flecha de los tramos con ▶ ◀ ▲, en Noto Sans Math (FC-1); las cirílicas, en Noto Sans (FC-2); cada carácter chino o japonés, en Noto Sans JP o en Noto Sans SC, y el hiragana y el katakana, en Noto Sans JP (FC-3); y junto a cada fuente, su licencia SIL OFL 1.1 (FC-4). Imprime lo que falta. Sin `css/fuentes/` caen los cuatro. |
+| `272-ningun-texto-fuera-de-la-hoja-comun.spec.js` | 5 | Ningún texto lleva una fuente ni un tamaño fuera de `css/textos.css` (§21.4), leído en los documentos (los `.html` de la raíz, `css/` y `js/`): cada `font-size`, `font-family`, `.fontSize` y `.fontFamily` es uno de los cinco tamaños (en la ventana de la imagen, por `--escala-texto`), la letra raíz de su documento o una excepción con su motivo; imprime lo que no cumple y el residuo, y cada excepción se usa (TX-1). La enlazan todos los documentos menos `debug-brujula.html` y `sin-conexion.html`, como su primer estilo (TX-2). Ningún documento escribe su letra raíz desde JS salvo el puzzle, y cada uno la pone una vez (TX-3). La precarga lleva la hoja y sus fuentes latinas, cirílica y de símbolos, y no las de chino y japonés; cada fuente de la hoja existe (TX-4). Cada color de texto es una de las cuatro variables de la hoja o uno de la lista cerrada de colores con significado, salvo las excepciones de siempre, y cada excepción de color se usa (TX-5). |
+| `273-cada-pagina-dice-su-idioma.spec.js` | 6 | Toda la PWA dice su idioma (`lang`) y, con él, la fuente de chino o japonés que va primero (§21.4): el padre, el de su interfaz al cargar y el de cada escritura de `idiomaSeleccionado` (LG-1); la selección, el de la interfaz del padre antes de elegir y el elegido en la pantalla siguiente (LG-2); los seis hijos que carga el padre, el suyo, por el apretón de manos (LG-3); el puzzle y el mapa completo, el de quien los contiene (LG-4); el vídeo de introducción y las cuatro páginas de hijo1, el de su `?lang=`, y hijo1 abre cada página con el suyo (LG-5). |
+| `274-los-textos-miden-lo-que-dice-la-hoja.spec.js` | 4 | Lo que pinta el navegador (§21.4): en un móvil, los cinco tamaños miden su fórmula, el texto de la ventana de la imagen mide «cuerpo» con un interlineado de 1,45 y su título «destacado», y Atkinson Hyperlegible y Lexend se cargan (MD-1); en un ordenador, los cinco en su máximo (MD-2); cada texto de los avisos del dispositivo, el fin de aventura, el tiempo agotado, la vuelta rápida y un cartel mide uno de los cinco (MD-3); en los retos, la pregunta mide «destacado» y cada opción «cuerpo» (MD-4). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8668,6 +8672,7 @@ proyecto/
 │   ├── mapa-vintage-zoom.css         ← El zoom del mapa antiguo (`.mapa-vintage-zoomable`, de `js/mapa-vintage-zoom.js`); lo enlazan el padre y la selección
 │   ├── marquesina.css                ← La marquesina: un texto de una línea que no cabe corre en bucle (§4.3a); lo enlazan el padre, la selección, hijo3 y hijo5
 │   ├── numero-mapa.css               ← El número de mapa de los textos (`<mark>`), 1,2 veces el texto que lo rodea; lo enlazan el padre y la selección (§14)
+│   ├── textos.css                    ← Los textos de la PWA: sus fuentes, los cinco tamaños, el interlineado y los colores; la enlazan todos los documentos (§21.4)
 │   └── valoracion.css                ← La tarjeta de valoración, una pregunta y cinco estrellas (§25.5b); la enlazan el padre y la selección, y cada uno pone su capa
 │
 ├── manifest.json                     ← Configuración PWA (iconos, shortcuts, categorías)
@@ -8708,6 +8713,7 @@ proyecto/
 │   ├── efectos-sonido.js             ← Los cuatro efectos de sonido (`audios-efectos/`): un reproductor por efecto y por frame, siempre a volumen 1 (ver §12)
 │   ├── capa-con-atras.js             ← Una capa de dentro de un hijo que el botón atrás cierra antes que nada: el hijo avisa al padre al abrirla y al cerrarla, y la cierra cuando el padre se lo pide (ver §34.3)
 │   ├── lupa.js                       ← La lupa momentánea de los botones de los hijos: sigue el gesto y se lo cuenta al padre (§34.5)
+│   ├── idioma-por-direccion.js       ← El idioma (`lang`) de lo que se abre fuera del bus, por su `?lang=`: las páginas de hijo1 y el vídeo (§21.4)
 │   ├── sin-zoom-de-pagina.js         ← Que en la pantalla principal solo se acerque el mapa: deja sin su acción el pellizco, los gestos de Safari y el Ctrl+rueda del documento que lo importa (ver §34.4)
 │   │
 │   ├── ── DATOS ──
@@ -8796,7 +8802,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 261 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 264 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -8940,6 +8946,62 @@ La PWA no pide nada a otros sitios, así que sus fuentes van dentro, en `css/fue
 | `noto-sans-simbolos.woff2` | Noto Sans Math | Las flechas (la de los banners de los tramos), los operadores matemáticos y las formas geométricas (▶ ◀ ▲), que no tienen las anteriores |
 
 Las de chino y japonés completas pesan 9 y 17 MB; recortadas a los caracteres de los textos, 0,7 y 0,8 MB. Por eso son las únicas que dependen de los textos: los caracteres chinos y japoneses de los ficheros `.js`, `.json` y `.html` de la raíz, de `js/` (sin `js/vendor/`) y de `publico/` se apuntan en `css/fuentes/caracteres-cjk.txt`, y esas dos fuentes están al día cuando ese fichero tiene los mismos que los textos. El hook de pre-commit (§21.1) lo comprueba con los textos del índice de git y, si alguno trae un carácter nuevo, las rehace y las añade al commit. Las demás solo se rehacen si faltan. Que cada carácter de los textos está en la fuente que le toca lo comprueba `tests/e2e/271-cada-caracter-de-los-textos-en-su-fuente.spec.js`, con las fuentes leídas por HarfBuzz.
+
+### 21.4 `css/textos.css` — los textos: fuentes, tamaños, interlineado, colores e idioma
+
+La única definición de los textos de la PWA. La enlazan todos los documentos como su primer estilo —lo propio de cada uno va detrás—, menos `debug-brujula.html` (de desarrollo) y `sin-conexion.html` (una imagen y un botón, sin texto). Ningún documento declara una fuente ni un tamaño de texto por su cuenta, salvo las excepciones de abajo; lo vigila `tests/e2e/272-ningun-texto-fuera-de-la-hoja-comun.spec.js`. La hoja y sus fuentes latinas, cirílica y de símbolos van en la precarga del service worker (`APP_SHELL`, §19); las de chino y japonés no: el navegador solo las pide si la página tiene esas letras, y el service worker las guarda como el resto del shell.
+
+**Las fuentes** (§21.3), cada una declarada con `@font-face` solo para su escritura (`unicode-range`): el navegador descarga una fuente solo si la página tiene algún carácter de su rango.
+
+| Familia | Fichero | Escritura | Para qué |
+|---|---|---|---|
+| `VV Lexend` | `lexend.woff2` (del 400 al 700) | Latina | Los títulos: `h1` a `h4` y lo que lleva la clase `vv-titulo`. Ancha y con aire |
+| `VV Atkinson` | `atkinson-normal.woff2` (400) y `atkinson-negrita.woff2` (700) | Latina | El texto. Sus letras no se confunden entre sí (I, l, 1; O, 0) |
+| `VV Noto Sans` | `noto-sans-cirilico.woff2` (del 400 al 700) | Griega y cirílica | El ruso y el ucraniano |
+| `VV Noto Sans JP`, `VV Noto Sans SC` | `noto-sans-jp.woff2`, `noto-sans-sc.woff2` (del 400 al 700) | China y japonesa | El japonés y el chino |
+| `VV Simbolos` | `noto-sans-simbolos.woff2` (400) | Flechas, operadores, formas geométricas | La flecha de los rótulos de los tramos y ▶ ◀ ▲, que no tienen las demás |
+
+`--vv-fuente-texto` es `'VV Atkinson', 'VV Noto Sans', var(--vv-fuentes-cjk), 'VV Simbolos', sans-serif`, la de `html`; `--vv-fuente-titulos`, la misma con `'VV Lexend'` delante. Los caracteres chinos y japoneses comparten código pero no dibujo: `--vv-fuentes-cjk` pone primero la fuente del idioma de la página (`'VV Noto Sans JP', 'VV Noto Sans SC'`, y al revés con `:root:lang(zh)`), y la otra detrás cubre lo que le falta (Noto Sans JP no tiene los ideogramas propios del chino simplificado). `font-size-adjust: from-font`, en `html`, escala la fuente que sustituye a la primera (otra escritura, otra fuente) a la altura de las minúsculas de la primera, para que el ruso o el japonés no salgan más pequeños. Los controles de formulario (`button`, `input`, `select`, `textarea`) heredan la familia; su tamaño lo pone cada uno.
+
+**Los cinco tamaños**, y ninguno más. Van en px y `vmin`, no en `rem`: cada documento tiene su propia letra raíz, y un `rem` no mediría lo mismo en todos. Son el «más grande» de la muestra (decisión del usuario): `--vv-texto-escala`, 1,12, multiplica la escala de cinco. Dentro de un iframe, `vmin` se mide con el iframe: en uno pequeño manda el mínimo de cada tamaño.
+
+| Tamaño | Variable | Fórmula | Móvil (390 × 844) | Ordenador (1366 × 768) | Para qué |
+|---|---|---|---|---|---|
+| pequeño | `--vv-texto-pequeno` | `clamp(15px, 4vmin, 17px) × 1,12` | 17,47 px | 19,04 px | Etiquetas, notas, el dato secundario de una línea |
+| cuerpo | `--vv-texto-cuerpo` | `clamp(17px, 4.8vmin, 20px) × 1,12` | 20,97 px | 22,4 px | El texto que se lee, los botones y los campos; es el de `body`, el de todo lo que no dice otro |
+| destacado | `--vv-texto-destacado` | `clamp(19px, 5.4vmin, 23px) × 1,12` | 23,59 px | 25,76 px | Un nombre resaltado dentro de una ventana, la pregunta de un reto, el botón principal cuando hay otro secundario, los temas del asistente |
+| título | `--vv-texto-titulo` | `clamp(22px, 6.4vmin, 30px) × 1,12` | 27,96 px | 33,6 px | El título de una ventana o de un diálogo |
+| titular | `--vv-texto-titular` | `clamp(26px, 7.6vmin, 38px) × 1,12` | 33,2 px | 42,56 px | La cabecera de una página entera (las cuatro páginas de hijo1) |
+
+El texto de la ventana de la imagen mide «cuerpo», y su título, «destacado», los dos multiplicados por `--escala-texto`, la escala del pellizco (§4.7f). Lo que se pinta lo mide `tests/e2e/274-los-textos-miden-lo-que-dice-la-hoja.spec.js`.
+
+**El interlineado:** 1,45 en el texto (`--vv-interlineado`, el de `body`) y 1,2 en los títulos (`--vv-interlineado-titulos`). Ningún texto declara el suyo; los iconos y los números que van en una sola línea llevan `line-height: 1`.
+
+**Los colores:** cuatro, con un contraste de 4,5:1 o más sobre el crema de las ventanas (`#fff8e7`), y cada texto lleva uno: `--vv-color-texto` (`#222`, el de `body`) para el texto sobre fondo claro; `--vv-color-titulos` (`#1a5276`) para los títulos sobre fondo claro, también la línea con el nombre de la aventura de los carteles; `--vv-color-secundario` (`#555`) para lo secundario sobre fondo claro; y `--vv-color-sobre-oscuro` (`#fff`) para todo lo que va sobre un fondo oscuro o de color (los diálogos oscuros, los botones, las páginas de hijo1 sobre negro). Fuera de los cuatro solo van los colores con significado: los rojos de error y de aviso, los verdes de acierto y de estado (y los de la distancia del GPS), el naranja de la marca (los títulos y los botones de borde de los diálogos oscuros), los enlaces verdes de las páginas de hijo1 y los números del mapa completo y de la galería. Lo exige TX-5 del spec 272, con la lista cerrada de esos colores.
+
+**La letra raíz** mide los `rem` de cada documento (márgenes, rellenos, iconos), no su texto. Cada uno la pone una sola vez, en CSS: `clamp(16px, 2.5vmin, 18px)` la selección y hijo1 a hijo5; `clamp(14px, 2.5vmin, 18px)` hijo6; `clamp(16px, 5vmin, 18px)` el padre, las cuatro páginas de hijo1 e `index.html`; la del navegador, `mapa-completo.html` y `video-intro.html`. El puzzle la calcula en JS (`escalar()`, el 2,5 % del lado menor de la ventana de arriba), porque su CSS solo ve su iframe y la mide con la pantalla del padre.
+
+**El idioma de cada página** (`lang`), del que depende la variante de cada carácter chino o japonés, lo pone cada documento desde el sitio donde ya sabe el idioma (spec 273):
+
+| Documento | De dónde sale | Cuándo |
+|---|---|---|
+| Padre | `idiomaDeLaInterfaz()` | Al cargar, y en cada escritura de `globalThis.idiomaSeleccionado`: una propiedad con su `set`, en el bloque clásico temprano |
+| Selección | Antes de elegir, el del padre, por el apretón de manos (abajo); después, `idiomaSeleccionado` | En cada pantalla que enseña `mostrar()`, desde que hay uno elegido |
+| Cada frame contenido: hijo1 a hijo6, el mapa completo y el puzzle | `datos.idioma` de `SISTEMA.PADRE_DATOS`: el `lang` del frame que lo contiene (`contestarHijoPreparado`, `js/mensajeria.js`) | En el apretón de manos, cada vez que se carga; lo pone el bus, antes de pasarle el mensaje a su controlador |
+| Lo que se abre fuera del bus: `video-intro.html` y las cuatro páginas de hijo1 | Su `?lang=`, que pone quien la abre (la selección y el asistente, el vídeo; hijo1, sus páginas, con el suyo) | Al cargar, con `js/idioma-por-direccion.js`, un script clásico del `<head>`; sin `?lang=`, la página se queda con el suyo |
+
+Basta con ponerlo al cargar: el padre recarga los hijos (`cargarHijo` les reasigna el `src`) cada vez que vuelve a la normativa, que es por donde pasa un cambio de idioma. Solo dicen el suyo, `es`, `index.html` (redirige al padre), `sin-conexion.html` (sin texto) y `debug-brujula.html` (de desarrollo).
+
+**Las excepciones**, que no siguen la hoja (la lista exacta, con el motivo de cada una, es la del spec 272):
+
+- **Los números que cambian sin parar** (decisión del usuario): la cuenta atrás de los avisos, la distancia del GPS, el porcentaje de las dos pantallas de carga y de `index.html`, el reloj de la aventura (monoespaciado), el tiempo del audio de P11 y el de hijo3, y el reloj del puzzle.
+- **Lo de desarrollo:** el panel de registros, la caja de depuración del mapa, el distintivo MODO DEV, el diálogo del código de desarrollo, `debug-brujula.html` y los tamaños de hijo5 (sus botones miden 2,5 rem de alto).
+- **La ✗** (§4.3), a la medida de su círculo.
+- **Lo que no es texto:** iconos, emojis y viñetas, a la medida de su botón o de su sitio (los de los hijos, las flechas y el 📌/🎯 de la galería, las estrellas, los botones del mundo, los emojis de la ruta en el mapa, los emojis grandes de la selección…).
+- **Los textos que miden lo que su caja:** el rótulo de la parada en hijo3 (llena su fila, y corre en marquesina), los botones de las aventuras de P7 (todas caben en la pantalla: `--btn-font-size`), el número dentro del círculo de la galería y los números de los monumentos sobre el mapa completo.
+- **El número de mapa de los textos** (`<mark>`, `css/numero-mapa.css`, §14): 1,2 veces el texto que lo rodea.
+- **La maqueta animada de la app** en `video-intro.html` (el texto de Jaime sí mide «cuerpo»).
+- **El aviso de navegador no compatible** (`#vv-compat-warning`): lo ven los navegadores que no entienden `clamp()`, con el que se escriben los cinco tamaños.
 
 ---
 
@@ -9330,7 +9392,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-1297af10f036';
+const CACHE_VERSION = 'v-e2420ef83610';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -10002,7 +10064,7 @@ Una vez cargado todo, el usuario ve la primera pantalla con el logo de Valencia 
 
 **Pantalla 4 — Vídeo introductorio (`video-intro.html`).** Un vídeo-demostración animado en HTML/CSS que muestra al usuario cómo funciona la aplicación antes de empezar. Se carga perezosamente en un iframe al confirmar el idioma (con `?lang=` para localización). Su contenido:
 
-- **Banda de texto de Jaime I (las 20 escenas):** El caballero (`#knight`) aparece abajo a la izquierda, y el texto de la escena en el idioma seleccionado sale en `#jaime-band` — **una banda a todo el ancho anclada al fondo, no un bocadillo sobre el caballero**: `position:absolute; bottom:0; left:0; width:100%; min-height:20vh`, fondo `#fff8e7`, `z-index:350`, que aparece y desaparece por `opacity` (`.4s`) al poner o quitar la clase `.on`. El texto vive en el `<p>` `#jaime-band-text` (`clamp(15px,4.5vmin,19px)`, color `#1a3a1a`), y a su derecha la banda aloja `#band-next-btn`.
+- **Banda de texto de Jaime I (las 20 escenas):** El caballero (`#knight`) aparece abajo a la izquierda, y el texto de la escena en el idioma seleccionado sale en `#jaime-band` — **una banda a todo el ancho anclada al fondo, no un bocadillo sobre el caballero**: `position:absolute; bottom:0; left:0; width:100%; min-height:20vh`, fondo `#fff8e7`, `z-index:350`, que aparece y desaparece por `opacity` (`.4s`) al poner o quitar la clase `.on`. El texto vive en el `<p>` `#jaime-band-text` (tamaño «cuerpo» y `--vv-color-texto`, §21.4), y a su derecha la banda aloja `#band-next-btn`.
 
   **La banda ocupa sitio de verdad, no se superpone.** Su altura se publica en la variable CSS `--band-h` del `#stage`, y tanto `#scene-layer` como `#overlay-layer` llevan `bottom:var(--band-h,0px)` con `transition:bottom .4s`: la escena se encoge exactamente lo que crece la banda, a la misma velocidad con la que la banda se funde. El propio caballero se apoya en ella (`bottom:max(20vh,var(--band-h,0px))`). Al ocultarse se devuelve `--band-h` a `0px` y se llama a `MC.map.invalidateSize()`, porque el mapa de la escena acaba de cambiar de tamaño. Las 20 escenas llaman a `showBubble(idx)`, así que todas llevan bocadillo. Los textos son los de `JAIME_SCENES` (`js/traducciones-ui.js`, 12 idiomas), y `video-intro.html` lee su copia pública: el `<script type="module">` pide `publico/textos/<idioma>/jaime.json` —el texto de cada bocadillo, ya en el idioma de `?lang=`— y se lo entrega al `<script>` clásico por `globalThis.__entregarTextosJaime`. `run()` los espera antes de la primera escena (`_textosJaimeListos`), sin plazo: se piden como lo que pide el usuario (`conseguir('textos-jaime', …)`, §31.1), así que con el primer intento fallido sale el aviso de lo que no llega del padre, y si se rinden se siguen pidiendo; cuando llegan, el vídeo empieza (spec 196, NA-2). Leaflet (`js/vendor/leaflet.js`, §11) llega igual: lo pide el módulo con `conseguir('leaflet', …)` y se lo entrega por `globalThis.__entregarLeaflet`, y `run()` lo espera con los textos (`_leafletListo`), sin plazo, antes de montar el mapa (`MC.init()`) y de la primera escena (spec 257, LF-3). Sin `?lang=`, o sin carpeta pública para su idioma —un fallo de quien abre el vídeo, no de la red—, no se piden: el módulo lo dice como error («Sin ?lang=…» o «sin carpeta pública para el idioma …») y el vídeo sigue sin bocadillos. El helper `showBubble(idx)` crea el elemento y devuelve `hideBubble()` para eliminarlo al terminar la escena.
 
@@ -10189,7 +10251,7 @@ El porcentaje de progreso **solo cuenta paradas reales** (`tipo === 'parada' || 
 
 **La tarjeta es una sola para los tres.** La monta `mostrarPulsoValoracion({ pregunta, alElegir })` (`js/utils.js`), con su aspecto en `css/valoracion.css`, que enlazan la selección y el padre:
 
-1. Quita la tarjeta que hubiera y monta `#pulso-valoracion` (`.pulso-valoracion`): fija abajo en el centro, a `1.5rem` sobre la zona segura inferior y de como mucho el 90 % del ancho; fondo `#fff8e7`, borde `0.2rem solid #F28500`, esquinas de `1rem` y sombra. Dentro, la pregunta (`.pulso-valoracion-texto`: `TEXTOS_VALORACION[idioma].preguntaLigera` de `js/traducciones-ui.js`, puesta como texto, en `clamp(13px, 3.5vmin, 16px)` y `#333`) y cinco estrellas «★» grises (`button.pulso-valoracion-estrella`, con `data-n` de 1 a 5, en `clamp(1.6rem, 6vmin, 2.2rem)`).
+1. Quita la tarjeta que hubiera y monta `#pulso-valoracion` (`.pulso-valoracion`): fija abajo en el centro, a `1.5rem` sobre la zona segura inferior y de como mucho el 90 % del ancho; fondo `#fff8e7`, borde `0.2rem solid #F28500`, esquinas de `1rem` y sombra. Dentro, la pregunta (`.pulso-valoracion-texto`: `TEXTOS_VALORACION[idioma].preguntaLigera` de `js/traducciones-ui.js`, puesta como texto, en tamaño «cuerpo» y `--vv-color-texto`, §21.4) y cinco estrellas «★» grises (`button.pulso-valoracion-estrella`, con `data-n` de 1 a 5, en `clamp(1.6rem, 6vmin, 2.2rem)`).
 2. Entra con un fundido de 0,3 s (`.visible`, en el fotograma siguiente).
 3. Tocar una estrella llama a `alElegir` con su número y la cierra: se apaga en 0,3 s y sale del documento a los 350 ms. En ese rato aún se ve y se puede tocar, y un segundo toque no hace nada: una sola valoración por tarjeta.
 4. Sin tocarla, se cierra sola a los 7 s, sin enviar nada.
@@ -11622,7 +11684,7 @@ El iframe más complejo. Gestiona las pantallas del flujo de incorporación (sel
 | Dirección | Tipo de mensaje | Cuándo |
 |-----------|----------------|--------|
 | Hijo → Padre | `SISTEMA.HIJO_PREPARADO` | Al cargarse |
-| Padre → Hijo | `SISTEMA.PADRE_DATOS` | Handshake — `{ timestamp }`; el idioma y la aventura salen de la propia pantalla (`SELECCION.IDIOMA_SELECCIONADO`, `SELECCION.AVENTURA_SELECCIONADA`) |
+| Padre → Hijo | `SISTEMA.PADRE_DATOS` | Handshake — `{ timestamp, idioma }`: hasta que se elige uno, el idioma de la página es el de la interfaz del padre, que el bus pone al recibirlo; el idioma elegido y la aventura salen de la propia pantalla (`SELECCION.IDIOMA_SELECCIONADO`, `SELECCION.AVENTURA_SELECCIONADA`) |
 | Hijo → Padre | `SELECCION.IDIOMA_SELECCIONADO` | P2: al tocar una bandera, con acuse (avanza a P3 cuando el padre contesta) |
 | Hijo → Padre | `SELECCION.IDIOMA_CONFIRMADO` | P3: al pulsar «Sí», con acuse; el padre enseña las pantallas del dispositivo (§4.7n) |
 | Padre → Hijo | `SELECCION.AVISOS_DISPOSITIVO_CERRADOS` | Al cerrarse las pantallas del dispositivo: la selección pasa a P4 |
@@ -11640,7 +11702,7 @@ Panel lateral con un botón "Más opciones" que despliega iconos flotantes de ac
 | Dirección | Tipo de mensaje | Cuándo |
 |-----------|----------------|--------|
 | Hijo → Padre | `SISTEMA.HIJO_PREPARADO` | Al cargarse |
-| Padre → Hijo | `SISTEMA.PADRE_DATOS` | Handshake — `{ timestamp }` |
+| Padre → Hijo | `SISTEMA.PADRE_DATOS` | Handshake — `{ timestamp, idioma }` |
 | Padre → Hijo | `SISTEMA.CAMBIO_MODO` | No cambia el panel; en CASA pone el temporizador a cero |
 | Hijo → Padre | `TEMPORIZADOR.TOGGLE` | Al pulsar `#icono-temporizador` |
 | Hijo → Padre | `PARADAS.LISTADO_TOGGLE` | Al pulsar `#icono-listado-paradas` |
@@ -11656,7 +11718,7 @@ Controla la detección de proximidad GPS y los 6 botones de acción (avanzar, im
 | Dirección | Tipo de mensaje | Cuándo |
 |-----------|----------------|--------|
 | Hijo → Padre | `SISTEMA.HIJO_PREPARADO` | Al cargarse |
-| Padre → Hijo | `SISTEMA.PADRE_DATOS` | Handshake — `{ timestamp }` |
+| Padre → Hijo | `SISTEMA.PADRE_DATOS` | Handshake — `{ timestamp, idioma }` |
 | Hijo → Padre | `NAVEGACION.GPS.ACTIVAR` | Al pulsar el botón GPS (`#btn-avanzar`) |
 | Padre → Hijo | `NAVEGACION.CAMBIO_PARADA` | Al cambiar de parada activa: el id y el tipo del elemento |
 | Padre → Hijo | `NAVEGACION.ACTUALIZAR_ESTADO` | En cada posición GPS en AVENTURA: las distancias ya calculadas |
@@ -11698,7 +11760,7 @@ Iframe transparente anclado a la franja superior (`top:3px; height:22vh; width:9
 | Dirección | Tipo de mensaje | Cuándo |
 |-----------|----------------|--------|
 | Hijo → Padre | `SISTEMA.HIJO_PREPARADO` | Al cargarse |
-| Padre → Hijo | `SISTEMA.PADRE_DATOS` | Handshake — `{ timestamp }` |
+| Padre → Hijo | `SISTEMA.PADRE_DATOS` | Handshake — `{ timestamp, idioma }` |
 | Padre → Hijo | `NAVEGACION.LISTA_PARADAS` | Al conectarse: la lista de paradas, con la actual |
 | Hijo → Padre | `NAVEGACION.CAMBIO_PARADA` | Al pulsar una parada en la lista |
 | Hijo → Padre | `SISTEMA.CAMBIO_MODO` | Al pulsar el botón 🛰️ (`#gps-casa-btn`): pide el modo contrario al que tiene, CASA ↔ AVENTURA |
@@ -11763,7 +11825,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta el padre | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
-| `SISTEMA.HIJO_PREPARADO` | Cualquier hijo al cargarse | Registra al hijo en `hijosPreparados`; envía PADRE_DATOS inmediatamente (no espera a los demás hijos) | `SISTEMA.PADRE_DATOS { timestamp }` | El hijo que envió la señal | Arrancar el handshake de inicialización |
+| `SISTEMA.HIJO_PREPARADO` | Cualquier hijo al cargarse | Registra al hijo en `hijosPreparados`; envía PADRE_DATOS inmediatamente (no espera a los demás hijos) | `SISTEMA.PADRE_DATOS { timestamp, idioma }` | El hijo que envió la señal | Arrancar el handshake de inicialización |
 | `SISTEMA.HIJO_LISTO` | Cualquier hijo tras procesar `PADRE_DATOS` | `_hdl_SISTEMA_HIJO_LISTO`: lo apunta en la lista de hijos listos (`marcarHijoListo`, del state-manager); le contesta `PADRE_CONFIRMA_HIJO_LISTO`; si el hijo viene de una recarga del supervisor del latido, `_vv_afterHijoListo` le devuelve su estado (§2.7a); a hijo3 le manda el estado de `retosBtn` (`_sincronizarRetoBtn`) y el de `progressBar` (`_reenviarProgressBarAHijo3`); cuando hijo2, hijo3 e hijo4 están listos llama `_hijoListo_onTodosListos()`, que marca `estado.todosHijosListos` y registra `TODOS_HIJOS_LISTOS` | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` (`{ timestamp, modoInicial }`) | El hijo que envió la señal | Completar la fase de handshake; saber cuándo la app está 100% operativa |
 | `SISTEMA.CAMBIO_MODO_ENTENDIDO` | Cualquier hijo tras recibir `SISTEMA.CAMBIO_MODO` | Si lleva el `mensajeId` del cambio en curso, anota en un `Set` interno (`_respuestasEntendidoActual`, `js/app.js`) que ese hijo recibió el cambio de modo; `actualizarInterfazModo` espera hasta 5 s a los de todos los hijos y sigue aunque falte alguno (lo avisa en el log) | (ninguna) | — | 2.ª fase del protocolo de cambio de modo; confirmar que el mensaje llegó |
 | `SISTEMA.CAMBIO_MODO_EFECTUADO` | Cualquier hijo tras aplicar el modo visualmente | Si lleva el `mensajeId` del cambio en curso, anota en un `Set` interno (`_respuestasEfectuadoActual`, `js/app.js`) que el hijo aplicó el modo; no envía nada: `actualizarInterfazModo` espera hasta 10 s a los de todos los hijos y, aunque falte alguno (lo avisa en el log), termina el cambio de modo | (ninguna) | — | 3.ª y última fase del protocolo: confirmar que cada hijo aplicó el modo |
@@ -11818,7 +11880,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 
 | Mensaje (`TIPOS_MENSAJE.*`) | Va a | Cuándo se envía | Propósito |
 |---|---|---|---|
-| `SISTEMA.PADRE_DATOS` | Hijo específico | En respuesta a `HIJO_PREPARADO` (handshake) | Paso 2 del apretón de manos (`{ timestamp }`; a hijo6, además, su estado); el modo inicial va en `PADRE_CONFIRMA_HIJO_LISTO` (`modoInicial`) |
+| `SISTEMA.PADRE_DATOS` | Hijo específico | En respuesta a `HIJO_PREPARADO` (handshake) | Paso 2 del apretón de manos (`{ timestamp, idioma }`; a hijo6, además, su estado); el modo inicial va en `PADRE_CONFIRMA_HIJO_LISTO` (`modoInicial`) |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Hijo específico | En respuesta a `HIJO_LISTO` | Confirmar que el padre tomó nota de que el hijo está listo |
 | `SISTEMA.CAMBIO_MODO` | Todos los hijos | Cuando el usuario cambia de modo (CASA/AVENTURA — los únicos dos que existen, `MODOS.CASA`/`MODOS.AVENTURA` en `js/constants.js`) | Iniciar el protocolo de cambio de modo; los hijos deben adaptar su interfaz |
 | `SISTEMA.HEARTBEAT` | Cada iframe supervisado que ya completó su apretón de manos | Cada 5 s (valor por defecto de `iniciarHeartbeat()`, ajustado por la conexión), en cualquier modo — el ciclo lo enciende el padre una vez con una llamada directa a `iniciarHeartbeat()`, sin mensaje, y no se pausa | Verificar que todos los hijos siguen vivos y respondiendo |
@@ -11848,7 +11910,7 @@ Primera pantalla visible para el usuario. Cubre toda la ventana (`z-index:2000`)
 
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
-| `SISTEMA.PADRE_DATOS` | Padre (handshake) | Recibe `{ timestamp }` y arranca el saludo del bus, `enviarHijoListoConReintento` (§26.13): `HIJO_LISTO` cada segundo hasta la confirmación, 30 como mucho, sin último recurso (un `PADRE_DATOS` repetido se omite) | `SISTEMA.HIJO_LISTO` | Padre | Handshake — el idioma y la aventura los elige la propia pantalla |
+| `SISTEMA.PADRE_DATOS` | Padre (handshake) | Recibe `{ timestamp, idioma }` y arranca el saludo del bus, `enviarHijoListoConReintento` (§26.13): `HIJO_LISTO` cada segundo hasta la confirmación, 30 como mucho, sin último recurso (un `PADRE_DATOS` repetido se omite) | `SISTEMA.HIJO_LISTO` | Padre | Handshake — el idioma y la aventura los elige la propia pantalla |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | `_onPadreConfirmaHijoListo`: para la serie de `HIJO_LISTO` (`parar()`), anota `modoInicial` en el log y llama a `_activarUI`, que ejecuta `inicializarLogicaSeleccion()` (solo escribe una línea de depuración); devuelve `{ exito: true, estado: 'confirmado', timestamp }`; si falla, manda `SISTEMA.ERROR { codigo: 'CONTROLADOR_FALLIDO', mensaje, controlador }` al padre y devuelve `{ exito: false, error }` | (ninguna; `SISTEMA.ERROR` si falla) | — | Handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | `_onCambioModo`: si `modo` no es `casa` ni `aventura`, manda `SISTEMA.ERROR { codigo: 'MODO_INVALIDO', mensaje }` y devuelve `{ exito: false }`; si lo es, manda `CAMBIO_MODO_ENTENDIDO` y enseguida `CAMBIO_MODO_EFECTUADO` y devuelve `{ exito: true }`. Sin efecto visual: esta pantalla gestiona su propia visibilidad. Si algo falla, manda `SISTEMA.ERROR { codigo: 'CAMBIO_MODO_FALLIDO', mensaje }` | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` (`SISTEMA.NACK` si el modo es inválido) | Padre | Participar en el ciclo de vida del modo aunque no cambie de pantalla internamente |
 | `SELECCION.VIDEO_INTRO_TERMINADO` | video-intro (el iframe de P4, que esta pantalla registra al crearlo) | Pasa a P5 (`mostrar(5)`) y devuelve `true` | (ninguna) | — | Seguir con la incorporación cuando termina el vídeo de introducción |
@@ -11885,7 +11947,7 @@ Panel lateral izquierdo con un botón "Más opciones" que despliega iconos flota
 
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
-| `SISTEMA.PADRE_DATOS` | Padre (handshake) | Recibe `{ timestamp }` y arranca la secuencia de `HIJO_LISTO` (una vez: cada segundo, hasta 30 veces, mientras no llegue `PADRE_CONFIRMA_HIJO_LISTO`; si se agotan, muestra la UI de todos modos) | `SISTEMA.HIJO_LISTO` | Padre | Handshake |
+| `SISTEMA.PADRE_DATOS` | Padre (handshake) | Recibe `{ timestamp, idioma }` y arranca la secuencia de `HIJO_LISTO` (una vez: cada segundo, hasta 30 veces, mientras no llegue `PADRE_CONFIRMA_HIJO_LISTO`; si se agotan, muestra la UI de todos modos) | `SISTEMA.HIJO_LISTO` | Padre | Handshake |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, anota `modoInicial` en el log, muestra la UI (`mostrarUI`) —los botones del menú están conectados desde el arranque (`inicializarLogicaMenu`, en `init()`, §26.13)—; devuelve `{ exito: true, estado: 'confirmado', timestamp }`; si falla, manda `SISTEMA.ERROR { codigo: 'CONTROLADOR_FALLIDO', mensaje, controlador }` | (ninguna; `SISTEMA.ERROR` si falla) | — | Handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Comprueba que `modo` sea `casa` o `aventura` (si no, manda `SISTEMA.ERROR`, `MODO_INVALIDO`); en `casa` resetea el temporizador a 000:00:00 (`resetearTemporizador`); manda `CAMBIO_MODO_ENTENDIDO` y enseguida `CAMBIO_MODO_EFECTUADO` y devuelve `{ exito: true }`. No muestra ni oculta el panel | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Participar en el protocolo de modo; en CASA el temporizador vuelve a cero |
 | `AVENTURA.INICIADA` | Padre (`{ tiempoEstimado, timestamp }`; al restaurar el temporizador, `{ tiempoEstimado, pausado, timestamp }`) | Si trae `tiempoEstimado`, arranca la cuenta atrás (`iniciarTemporizador`: un tick por segundo) y devuelve `{ exito: true }`; si no, devuelve `{ exito: false, error: 'Sin tiempoEstimado' }` | `AVENTURA.TIEMPO_ACTUALIZADO`, cada segundo | Padre | Arrancar el temporizador de la aventura |
@@ -11924,7 +11986,7 @@ Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y 
 
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
-| `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ timestamp }`; envía `HIJO_LISTO` con reintentos | `SISTEMA.HIJO_LISTO` | Padre | Handshake: no lleva datos de la aventura, y hijo2 no guarda ninguna lista |
+| `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ timestamp, idioma }`; envía `HIJO_LISTO` con reintentos | `SISTEMA.HIJO_LISTO` | Padre | Handshake: no lleva datos de la aventura, y hijo2 no guarda ninguna lista |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, aplica `modoInicial` si viene (y refresca los botones) y muestra la UI | (ninguna) | — | Finalizar handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Valida el modo (si es inválido, `SISTEMA.ERROR`, `MODO_INVALIDO`); manda `ENTENDIDO`; si el modo cambia de verdad, reinicia su estado (`_resetarEstadoParaModo`: parada actual, distancia, posición, bloqueos del padre, reto activo, franjas de fuera de rango y avisos de señal; con el reenvío del modo en el que ya está conserva su elemento, como el padre) y, siempre, guarda el modo y recalcula los botones (en CASA, el de ubicación queda rojo y deshabilitado); manda `EFECTUADO`. Si falla, manda `SISTEMA.ERROR { codigo: 'CAMBIO_MODO_FALLIDO', mensaje }` | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Ajustar comportamiento de botones según modo AVENTURA/CASA |
 | `NAVEGACION.CAMBIO_PARADA` | Padre (`{ idPunto, tipo, llegada, fueraDesde }`) | Actualiza `estadoComponente.idPuntoActual` y `tipoParadaActual` (solo él los cambia); si el elemento es otro, olvida el fuera de rango del anterior (`_olvidarFueraDeRango`) y toma `fueraDesde`, si viene, como la hora de la salida; resetea estado de llegada y distancia y guarda la llegada de la ficha (`_llegadaDeLaFicha`); refresca el estado de los 6 botones (`actualizarEstadoBotones`) | (ninguna directa) | — | Actualizar el elemento vigilado por los detectores de proximidad GPS |
@@ -11964,7 +12026,7 @@ Gestiona la reproducción del audio de guía de cada parada. Su interfaz son el 
 
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
-| `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ timestamp }` y envía `HIJO_LISTO` con reintentos | `SISTEMA.HIJO_LISTO` | Padre | Handshake — el audio en sí llega después, parada a parada |
+| `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ timestamp, idioma }` y envía `HIJO_LISTO` con reintentos | `SISTEMA.HIJO_LISTO` | Padre | Handshake — el audio en sí llega después, parada a parada |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, muestra la UI y, si viene `modoInicial`, llama a `sincronizarSeekPorModo(modoInicial)` | (ninguna) | — | Handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Pausa y resetea el audio en curso (`currentTime=0`, barra a 0%) **siempre que hay reproducción activa, sea cual sea el modo destino** — no solo al entrar en CASA; olvida el audio actual (`currentAudioId = null`, también si estaba en pausa); llama a `sincronizarSeekPorModo(modo)` (guarda el modo en `estado.modo` y recalcula si se puede arrastrar la barra de progreso) | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Ningún audio a medias sobrevive un cambio de modo, en cualquier dirección — el usuario siempre lo retoma desde cero |
 | `AUDIO.REPRODUCIR_REQUEST` | Padre (al activar cada parada — inicio, avance o reanudación, vía `_hdl_NAVEGACION_CAMBIO_PARADA`) | Recibe `{ audioId, audioData:{id,title,file}, autoplay:false }`; guarda `audioData` en su caché local acotada (máx. 2 ids: parada actual + 1 anterior); carga el audio pero NO inicia reproducción automáticamente — el usuario arranca el audio con los controles del desplegable del padre. Si `audioData` falta o el id no está en caché, pide `DATOS.SOLICITAR_AUDIOS` | El acuse `{ audioId, exito, reproducido, autoplayBlocked }` (o `{ audioId, exito: false, error }` si falla); al terminar el audio, el evento `ended` del `<audio>` dispara `FIN_REPRODUCCION` | Padre (en el acuse) | Protección pasiva por parada (§16): entregar solo el audio de la parada activa, no la aventura completa |
@@ -11999,7 +12061,7 @@ Muestra el reto interactivo de cada parada. Solo se enseña con la ventana del r
 
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
-| `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ timestamp }` y envía `HIJO_LISTO` con reintentos | `SISTEMA.HIJO_LISTO` | Padre | Handshake — el reto en sí llega después, parada a parada |
+| `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ timestamp, idioma }` y envía `HIJO_LISTO` con reintentos | `SISTEMA.HIJO_LISTO` | Padre | Handshake — el reto en sí llega después, parada a parada |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO` y muestra la UI | (ninguna) | — | Handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Valida el modo (si es inválido, `SISTEMA.ERROR`, `MODO_INVALIDO`); manda `ENTENDIDO`; si no hay reto en curso (`retoActual` y `estado.retoActualId` vacíos; este último lo fija `mostrarReto()` al abrir un reto, no `NAVEGACION.CAMBIO_PARADA`), limpia el estado del reto y su interfaz (`ocultarControles`); si lo hay, no lo toca y lo avisa en el log; manda `EFECTUADO`. Si falla, manda `SISTEMA.ERROR { codigo: 'CAMBIO_MODO_FALLIDO', mensaje }` y `SISTEMA.NACK` | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Que un cambio de modo limpie el reto ya terminado; un reto en curso no se toca |
 | `RETO.MOSTRAR` | Padre (cuando el usuario solicita el reto pulsando el botón, en respuesta a `RETO.SOLICITAR_RETO`; al avanzar al siguiente reto de una cola; al recargarse hijo4, del snapshot; y si hijo4 pide un reto que no tiene, `DATOS.SOLICITAR_RETOS`) — nunca al activar la parada | Recibe `{ retoId, retosArray:[retoData], idioma }` con el objeto reto ya resuelto; toma `idioma` para sus dos textos propios; lo guarda en su caché local acotada (máx. 2 ids: parada actual + 1 anterior); renderiza pregunta y opciones — el reto queda interactivo en este punto. Si `retosArray` llega vacío y el id no está en caché, pide `DATOS.SOLICITAR_RETOS` | (ninguna) | — | Protección pasiva por parada (§16): entregar solo el reto de la parada activa, no la aventura completa |
@@ -12031,7 +12093,7 @@ Herramienta de desarrollo. El iframe arranca oculto (`display:none; visibility:h
 
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
-| `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ timestamp }` y envía `HIJO_LISTO` con reintentos; si se agotan, muestra la UI como último recurso | `SISTEMA.HIJO_LISTO` | Padre | Handshake |
+| `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ timestamp, idioma }` y envía `HIJO_LISTO` con reintentos; si se agotan, muestra la UI como último recurso | `SISTEMA.HIJO_LISTO` | Padre | Handshake |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, sincroniza el botón GPS con `modoInicial` y muestra la UI | (ninguna) | — | Finalizar handshake; la lista llega detrás (`NAVEGACION.LISTA_PARADAS`) |
 | `SISTEMA.CAMBIO_MODO` | Padre | Valida el mensaje (sin `datos` manda `SISTEMA.ERROR`; con un modo inválido manda `SISTEMA.ERROR` (`MODO_INVALIDO`)); manda `ENTENDIDO`; guarda el modo (si es otro, quita la marca de la parada: el padre se queda sin elemento actual) y actualiza su interfaz (`_actualizarUIParaModo`: en `casa` muestra la ventana de paradas `#paradas-window` y regenera los botones, en `aventura` la oculta, y el botón GPS pasa a OFF o a ON); manda `EFECTUADO`. Si falla, manda `SISTEMA.ERROR { codigo: 'CAMBIO_MODO_FALLIDO', mensaje }` | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | La lista de paradas solo se ve en CASA |
 | `NAVEGACION.LISTA_PARADAS` | Padre (al conectarse hijo5) | Guarda la lista y la parada actual tal cual llegan (`estado.aventuraParadas`, `estado.idPuntoActual`) y vuelve a pintar la interfaz con su modo: en CASA, los botones de parada/tramo con emoji, etiqueta y nombre completo (efecto marquee si el nombre no cabe; una fila que no puede pintar se omite con un `logger.error`) y la marca de la actual; si algo falla, manda `SISTEMA.ERROR` | (ninguna) | — | Poblar la barra con los botones navegables de la aventura |
@@ -12218,7 +12280,7 @@ Los seis hijos y la selección: la arrancan en su controlador de `SISTEMA.PADRE_
 
 ```text
 1. HIJO_PREPARADO → padre
-2. PADRE_DATOS → hijo  ({ timestamp }; a hijo6, además, idioma y contexto)
+2. PADRE_DATOS → hijo  ({ timestamp, idioma }; a hijo6, además, su contexto)
 3. Hijo procesa datos
 4. HIJO_LISTO → padre  (intento 1)
    Si no llega PADRE_CONFIRMA_HIJO_LISTO en 1s → reintento 2, 3… hasta 30
@@ -12737,7 +12799,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-1297af10f036';
+const CACHE_VERSION = 'v-e2420ef83610';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14614,7 +14676,7 @@ Los 6 hijos y `En-busca-del-tesoro.html` nunca comparten `globalThis` con el pad
 
 ### 37.2 `globalThis` compartido entre bloques `<script>` inline (todos los archivos)
 
-Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Once archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **125 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
+Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` — cualquier archivo con 2+ bloques `<script>` inline (clásico o `type="module"`, nunca `<script src="...">`, que no tiene cuerpo propio) puede tener este mismo problema. **Diez archivos** cumplen esa condición; en **6** de ellos hay identificadores que efectivamente cruzan de un bloque a otro, **125 en total**. Un nombre citado en un comentario no cuenta como uso: el generador lee cada fichero con los comentarios del HTML y del JavaScript blanqueados, y dice por la salida de errores qué bloques no pudo analizar. Cada bloque se etiqueta como "módulo N" o "clásico N" (numerados dentro de su propio tipo) — "módulo 1" de `codigo-padre.html` es siempre el mismo "Script 1" que usa el resto de esta guía y CLAUDE.md, tenga o no bloques clásicos intercalados entre medias. "Tipo" es una heurística (¿el valor asignado parece una función/objeto, o un dato simple?) — no perfecta, pero orientativa.
 
 <details>
 <summary><code>codigo-padre.html</code> — 104 identificadores cruzados, de 147 expuestos (21 bloques &lt;script&gt; inline: 5 módulo + 16 clásicos) — clic para desplegar</summary>
@@ -14622,129 +14684,129 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
 | `__vv_scriptsQueNoLlegaron` | clásico 1 (L21) | clásico 4 | estado |
-| `mostrarIframeOverlay` | clásico 10 (L2095) | módulo 2 | función/objeto |
-| `mostrarImagenOverlay` | clásico 10 (L1604) | módulo 1, módulo 2 | función/objeto |
-| `mostrarVideoOverlay` | clásico 10 (L1993) | módulo 1 | función/objeto |
-| `rotationSuppressed` | clásico 10 (L1640) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L7784) | clásico 10, módulo 1 | función/objeto |
-| `avisoConImagen` | clásico 4 (L76) | módulo 1, clásico 14 | estado |
-| `vigilanteDelArranque` | clásico 4 (L221) | módulo 1 | estado |
-| `__setRealActivarGPS` | clásico 5 (L295) | módulo 1 | función/objeto |
-| `activarGPS` | clásico 5 (L285) | módulo 1, módulo 2 | función/objeto |
-| `idiomaDeLaInterfaz` | clásico 7 (L320) | módulo 1, clásico 15 | función/objeto |
-| `handleIframeError` | clásico 8 (L328) | clásico 11 | función/objeto |
-| `handleIframeLoad` | clásico 8 (L338) | clásico 11 | función/objeto |
-| `actualizarVisibilidadSelectorMapa` | clásico 9 (L1388) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
-| `cerrarChatSoporte` | clásico 9 (L1503) | módulo 1, módulo 2 | función/objeto |
-| `construirEstadoChat` | clásico 9 (L1506) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3747) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L4941) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L3855) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5388) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3682) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3681) | módulo 2 | función/objeto |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3665) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3683) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3564) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4759) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4745) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4716) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6347) | módulo 2 | función/objeto |
-| `_coordenadasDelInicio` | módulo 1 (L3795) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L7490) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L7664) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7590) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L3953) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3782) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L7559) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L7722) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7640) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7565) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7730) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7460) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7109) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5758) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5778) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6022) | clásico 4 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L3841) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L4877) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L6927) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L6926) | módulo 2 | función/objeto |
-| `claveDe` | módulo 1 (L2811) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L3871) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L3835) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L3836) | módulo 2 | función/objeto |
-| `escaparHTML` | módulo 1 (L2836) | clásico 10, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L3958) | clásico 9, módulo 2 | función/objeto |
-| `filaPorPunto` | módulo 1 (L2812) | módulo 2 | función/objeto |
-| `hideParentLoadingOverlay` | módulo 1 (L2757) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L4878) | clásico 7, clásico 9, módulo 2 | estado |
-| `idPuntoDe` | módulo 1 (L2810) | módulo 2 | función/objeto |
-| `limpiarDatosAventura` | módulo 1 (L2841) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L3834) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4582) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7298) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L7340) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7252) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7081) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7092) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4139) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L4969) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L4996) | módulo 2 | función/objeto |
-| `registrarIframeHijo` | módulo 1 (L3601) | clásico 10 | función/objeto |
-| `reproducirVideoConBuffer` | módulo 1 (L2854) | clásico 10 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L5850) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L5840) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L5831) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L5866) | módulo 2 | función/objeto |
-| `showParentLoadingOverlay` | módulo 1 (L2745) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L3833) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L3932) | clásico 10, módulo 2 | función/objeto |
-| `updateLoadingStatus` | módulo 1 (L2773) | módulo 2 | función/objeto |
-| `volverAPedir` | módulo 1 (L2837) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12187) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8628) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11212) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L9766) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12169) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11288) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L10326) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L10953) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L9817) | módulo 1 | función/objeto |
-| `_numerosDeMapaActuales` | módulo 2 (L11405) | clásico 10 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L11387) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L8567) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L9827) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L9639) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L9816) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L9785) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L9710) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L9672) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L7867) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8010) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11164) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L8433) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12203) | módulo 2 | función/objeto |
+| `mostrarIframeOverlay` | clásico 10 (L2103) | módulo 2 | función/objeto |
+| `mostrarImagenOverlay` | clásico 10 (L1612) | módulo 1, módulo 2 | función/objeto |
+| `mostrarVideoOverlay` | clásico 10 (L2001) | módulo 1 | función/objeto |
+| `rotationSuppressed` | clásico 10 (L1648) | módulo 1, módulo 2 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L7778) | clásico 10, módulo 1 | función/objeto |
+| `avisoConImagen` | clásico 4 (L77) | módulo 1, clásico 14 | estado |
+| `vigilanteDelArranque` | clásico 4 (L222) | módulo 1 | estado |
+| `__setRealActivarGPS` | clásico 5 (L296) | módulo 1 | función/objeto |
+| `activarGPS` | clásico 5 (L286) | módulo 1, módulo 2 | función/objeto |
+| `idiomaDeLaInterfaz` | clásico 7 (L321) | módulo 1, clásico 15 | función/objeto |
+| `handleIframeError` | clásico 8 (L342) | clásico 11 | función/objeto |
+| `handleIframeLoad` | clásico 8 (L352) | clásico 11 | función/objeto |
+| `actualizarVisibilidadSelectorMapa` | clásico 9 (L1396) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
+| `cerrarChatSoporte` | clásico 9 (L1511) | módulo 1, módulo 2 | función/objeto |
+| `construirEstadoChat` | clásico 9 (L1514) | módulo 1 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3753) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L4937) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L3861) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5384) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3688) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3687) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3671) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3689) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3570) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4755) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4741) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4712) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6343) | módulo 2 | función/objeto |
+| `_coordenadasDelInicio` | módulo 1 (L3801) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L7484) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L7658) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7584) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L3959) | módulo 2, módulo 5 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3788) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L7553) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L7716) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7634) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7559) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7724) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7454) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7104) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5754) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5774) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6018) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L3847) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L4873) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L6923) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L6922) | módulo 2 | función/objeto |
+| `claveDe` | módulo 1 (L2817) | módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L3877) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L3841) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L3842) | módulo 2 | función/objeto |
+| `escaparHTML` | módulo 1 (L2842) | clásico 10, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L3964) | clásico 9, módulo 2 | función/objeto |
+| `filaPorPunto` | módulo 1 (L2818) | módulo 2 | función/objeto |
+| `hideParentLoadingOverlay` | módulo 1 (L2763) | módulo 2 | función/objeto |
+| `idiomaSeleccionado` | módulo 1 (L4874) | clásico 7, clásico 9, módulo 2 | estado |
+| `idPuntoDe` | módulo 1 (L2816) | módulo 2 | función/objeto |
+| `limpiarDatosAventura` | módulo 1 (L2847) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L3840) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4578) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7292) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L7334) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7246) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7076) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7087) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4145) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L4965) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L4992) | módulo 2 | función/objeto |
+| `registrarIframeHijo` | módulo 1 (L3607) | clásico 10 | función/objeto |
+| `reproducirVideoConBuffer` | módulo 1 (L2860) | clásico 10 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L5846) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L5836) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L5827) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L5862) | módulo 2 | función/objeto |
+| `showParentLoadingOverlay` | módulo 1 (L2751) | módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L3839) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L3938) | clásico 10, módulo 2 | función/objeto |
+| `updateLoadingStatus` | módulo 1 (L2779) | módulo 2 | función/objeto |
+| `volverAPedir` | módulo 1 (L2843) | clásico 10 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12180) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8622) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11205) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L9760) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12162) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11281) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10320) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L10947) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L9811) | módulo 1 | función/objeto |
+| `_numerosDeMapaActuales` | módulo 2 (L11398) | clásico 10 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L11380) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L8561) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L9821) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L9633) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L9810) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L9779) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L9704) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L9666) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L7861) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8004) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11157) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L8427) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12196) | módulo 2 | función/objeto |
 
 </details>
 
 <details>
-<summary><code>En-busca-del-tesoro.html</code> — 12 identificadores cruzados, de 32 expuestos (4 bloques) — clic para desplegar</summary>
+<summary><code>En-busca-del-tesoro.html</code> — 12 identificadores cruzados, de 32 expuestos (3 bloques) — clic para desplegar</summary>
 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
-| `_adelantarTextosDeLaDemo` | clásico 3 (L1086) | módulo 1 | función/objeto |
-| `_devModeActivo` | clásico 3 (L984) | módulo 1 | estado |
-| `_resetearFlagsContenido` | clásico 3 (L2516) | módulo 1 | función/objeto |
-| `continuarTrasElegirAventura` | clásico 3 (L2537) | módulo 1 | función/objeto |
-| `_pintarTarjetasDeAventura` | módulo 1 (L2869) | clásico 3 | función/objeto |
-| `enviarValoracion` | módulo 1 (L2562) | clásico 3 | estado |
-| `seleccionarAventura` | módulo 1 (L2895) | clásico 3 | función/objeto |
-| `TEXTOS_VALORACION` | módulo 1 (L2566) | clásico 3 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L2609) | clásico 3 | función/objeto |
-| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2565) | clásico 3 | función/objeto |
-| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2564) | clásico 3 | función/objeto |
-| `TRADUCCIONES_REANUDACION` | módulo 1 (L2567) | clásico 3 | función/objeto |
+| `_adelantarTextosDeLaDemo` | clásico 2 (L1074) | módulo 1 | función/objeto |
+| `_devModeActivo` | clásico 2 (L972) | módulo 1 | estado |
+| `_resetearFlagsContenido` | clásico 2 (L2507) | módulo 1 | función/objeto |
+| `continuarTrasElegirAventura` | clásico 2 (L2528) | módulo 1 | función/objeto |
+| `_pintarTarjetasDeAventura` | módulo 1 (L2860) | clásico 2 | función/objeto |
+| `enviarValoracion` | módulo 1 (L2553) | clásico 2 | estado |
+| `seleccionarAventura` | módulo 1 (L2886) | clásico 2 | función/objeto |
+| `TEXTOS_VALORACION` | módulo 1 (L2557) | clásico 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L2600) | clásico 2 | función/objeto |
+| `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2556) | clásico 2 | función/objeto |
+| `TRADUCCIONES_DESPEDIDA` | módulo 1 (L2555) | clásico 2 | función/objeto |
+| `TRADUCCIONES_REANUDACION` | módulo 1 (L2558) | clásico 2 | función/objeto |
 
 **El estado que el módulo escribe y el clásico lee.** Un `let` de nivel superior del `<script>` clásico es visible y asignable desde los módulos del mismo documento: el módulo de la selección escribe `idiomaSeleccionado`, `aventuraSeleccionada`, `aventuraIniciando`, `timerProgresoCarga` o `modoDespedida` por su nombre, y el clásico lee el valor nuevo. `globalThis.x = v` no sirve: crea una propiedad aparte que el clásico, que lee el `let`, no ve. Si la elección no llegara a su variable, nada la sustituye: la selección no encuentra datos de ninguna aventura, y la activación lleva la aventura vacía, que el padre rechaza en voz alta. Lo cubren `tests/e2e/82-seleccion-usa-la-aventura-elegida.spec.js` y `tests/e2e/135-la-eleccion-se-sabe-siempre.spec.js`.
 
@@ -14757,15 +14819,15 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 
 | Archivo | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|---|
-| `video-intro.html` | `__entregarLeaflet` | clásico 1 (L494) | módulo 1 | función/objeto |
-| `video-intro.html` | `__entregarTextosJaime` | clásico 1 (L491) | módulo 1 | función/objeto |
-| `video-intro.html` | `lanzarFuegosArtificiales` | módulo 1 (L439) | clásico 1 | función/objeto |
-| `video-intro.html` | `reproducirVideoConBuffer` | módulo 1 (L432) | clásico 1 | función/objeto |
-| `video-intro.html` | `TIPOS_MENSAJE` | módulo 1 (L454) | clásico 1 | función/objeto |
-| `audio-hijo3.html` | `_guardarAudioEnCache` | módulo 1 (L335) | módulo 2 | función/objeto |
-| `audio-hijo3.html` | `obtenerAudioFiles` | módulo 1 (L343) | módulo 2 | función/objeto |
-| `retos-hijo4.html` | `ejecutarValidacion` | clásico 2 (L26) | módulo 1 | función/objeto |
-| `chat-hijo6.html` | `cerrarChatVentana` | módulo 1 (L334) | módulo 2 | función/objeto |
+| `video-intro.html` | `__entregarLeaflet` | clásico 1 (L496) | módulo 1 | función/objeto |
+| `video-intro.html` | `__entregarTextosJaime` | clásico 1 (L493) | módulo 1 | función/objeto |
+| `video-intro.html` | `lanzarFuegosArtificiales` | módulo 1 (L441) | clásico 1 | función/objeto |
+| `video-intro.html` | `reproducirVideoConBuffer` | módulo 1 (L434) | clásico 1 | función/objeto |
+| `video-intro.html` | `TIPOS_MENSAJE` | módulo 1 (L456) | clásico 1 | función/objeto |
+| `audio-hijo3.html` | `_guardarAudioEnCache` | módulo 1 (L319) | módulo 2 | función/objeto |
+| `audio-hijo3.html` | `obtenerAudioFiles` | módulo 1 (L327) | módulo 2 | función/objeto |
+| `retos-hijo4.html` | `ejecutarValidacion` | clásico 1 (L13) | módulo 1 | función/objeto |
+| `chat-hijo6.html` | `cerrarChatVentana` | módulo 1 (L321) | módulo 2 | función/objeto |
 
 </details>
 

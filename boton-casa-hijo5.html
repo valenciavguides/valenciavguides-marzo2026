@@ -2,33 +2,20 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <script>
-    /* Escalado proporcional PURO: sincronizar con viewport del padre SIN LÍMITES */
-    (function(){
-        function escalar(){
-            var w, h;
-            w = globalThis.innerWidth; h = globalThis.innerHeight;
-            var f = Math.max(16, Math.min(Math.min(w, h) * 0.025, 18));
-            document.documentElement.style.fontSize = f + "px";
-        }
-        escalar();
-        globalThis.addEventListener("resize", escalar);
-    })();
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     <meta name="description" content="Panel de control de GPS para la ruta turística">
     <title>Boton-casa (hijo5)</title>
+    <link rel="stylesheet" href="css/textos.css">
     <link rel="stylesheet" href="css/marquesina.css">
     <script src="js/almacenamiento.js"></script>
     <script src="js/proteccion.js"></script>
     <script src="js/suppress-warnings.js"></script>
     <style>
-        /* Escalado proporcional puro: 2.5% del menor lado del viewport */
-        html { font-size: clamp(16px, 5vmin, 18px); }
+        /* La letra raíz (mide los rem): el 2,5 % del lado menor, entre 16 y 18 px. Los tamaños de texto, los de css/textos.css. */
+        html { font-size: clamp(16px, 2.5vmin, 18px); }
 
         * {
-            font-family: Verdana, sans-serif !important;
             -webkit-tap-highlight-color: rgba(0,0,0,0);
         }
 
@@ -67,7 +54,7 @@
             align-items: center;
             justify-content: center;
             box-sizing: border-box;
-            color: white;
+            color: var(--vv-color-sobre-oscuro);
             box-shadow: 0 0.125rem 0.625rem rgba(0,0,0,0.12);
         }
 
@@ -157,8 +144,8 @@
             border: none;
             background-color: #1e7e34;
             background-image: linear-gradient(135deg, #28a745, #1e7e34);
-            color: white;
-            font-size: 0.9em;
+            color: var(--vv-color-sobre-oscuro);
+            font-size: 0.9rem;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -177,7 +164,7 @@
         .tramo-btn {
             background-color: #e0a800;
             background-image: linear-gradient(135deg, #ffc107, #e0a800);
-            color: #333;
+            color: var(--vv-color-texto);
         }
 
         .inicio-btn {
@@ -438,7 +425,7 @@
 
         if (!estado.aventuraParadas || !Array.isArray(estado.aventuraParadas) || estado.aventuraParadas.length === 0) {
             logger.warn(`${logPrefix} ⏳ Esperando datos del padre... (estado.aventuraParadas vacío)`);
-            lista.innerHTML = '<div style="padding: 20px; text-align: center; color: #999; font-size: 12px;">Esperando datos de la aventura...</div>';
+            lista.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--vv-color-secundario); font-size: 12px;">Esperando datos de la aventura...</div>';
             return;
         }
 

@@ -2,19 +2,6 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <script>
-    /* Escalado proporcional PURO: sincronizar con viewport del padre SIN LÍMITES */
-    (function(){
-        function escalar(){
-            var w, h;
-            w = globalThis.innerWidth; h = globalThis.innerHeight;
-            var f = Math.max(16, Math.min(Math.min(w, h) * 0.025, 18));
-            document.documentElement.style.fontSize = f + "px";
-        }
-        escalar();
-        globalThis.addEventListener("resize", escalar);
-    })();
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     <title>retos-hijo4</title>
@@ -34,25 +21,22 @@
             }
         };
     </script>
+    <link rel="stylesheet" href="css/textos.css">
     <link rel="stylesheet" href="css/botones-mundo.css">
     <link rel="stylesheet" href="css/ventana-flotante.css">
     <style>
-        /* Escalado proporcional puro: 2.5% del menor lado del viewport */
-        html { font-size: clamp(16px, 5vmin, 18px); }
+        /* La letra raíz (mide los rem): el 2,5 % del lado menor, entre 16 y 18 px. Los tamaños de texto, los de css/textos.css. */
+        html { font-size: clamp(16px, 2.5vmin, 18px); }
 
         :root {
             --gap-inferior: calc(1.5rem + env(safe-area-inset-bottom, 0px));
         }
-
-        * { font-family: Verdana, sans-serif !important; }
         /* La ventana de los retos: el body lleva el marco de la ventana flotante común (.marco-de-ventana,
            css/ventana-flotante.css), pegado al borde del iframe que el padre mide y coloca. El marco es naranja, verde al
            acertar y rojo al fallar (decisión del usuario: un solo marco, el de la ventana). */
         body {
-            font-family: "Book Antiqua", "Palatino Linotype", "Palatino", Georgia, serif;
             margin: 0;
-            color: #222;
-            font-size: clamp(16px, 5vmin, 18px);
+            color: var(--vv-color-texto);
             padding: 1em 1em calc(1em + var(--gap-inferior));
             display: flex;
             flex-direction: column;
@@ -65,7 +49,7 @@
         h2 { display: none; }
         h3 {
             margin-bottom: 0.2em;
-            font-size: clamp(20px, 6vmin, 26px);
+            font-size: var(--vv-texto-destacado);
             text-align: center;
         }
         #reto {
@@ -83,7 +67,7 @@
            en columna (decisión del usuario). La misma regla que los retos de la selección (En-busca-del-tesoro.html). */
         .respuesta {
             margin: 0.85em 0;
-            font-size: clamp(18px, 5.5vmin, 22px);
+            font-size: var(--vv-texto-cuerpo);
             display: flex;
             align-items: center;
             align-self: stretch;
@@ -99,7 +83,7 @@
         }
         .respuesta input[type="text"] {
             flex-grow: 1;
-            font-size: 1.3em; /* Aumentado el tamaño del input de texto para respuestas */
+            font-size: var(--vv-texto-cuerpo);
             padding: 0.3em 0.5em;
             border-radius: 0.25rem;
             border: 0.0625rem solid #999;
@@ -117,12 +101,12 @@
 
         button.btn, button#btnMostrarRespuesta {
             padding: 0.6em 1.2em;
-            font-size: 1.1em;
+            font-size: var(--vv-texto-cuerpo);
             border: none;
             border-radius: 0.375rem;
             cursor: pointer;
             background: linear-gradient(180deg, #0069d9 0%, #0056b3 50%, #004090 100%);
-            color: white;
+            color: var(--vv-color-sobre-oscuro);
             user-select: none;
             transition: all 0.2s ease;
             box-shadow: 0 0.375rem 0.875rem rgba(0,0,0,0.3), inset 0 0.15rem 0.3rem rgba(255,255,255,0.35);
@@ -160,8 +144,8 @@
             padding: 0.45em 0.75em;
             border-radius: 0.5rem;
             box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.3);
-            font-size: clamp(14px, 4vmin, 16px);
-            color: #222;
+            font-size: var(--vv-texto-cuerpo);
+            color: var(--vv-color-texto);
             display: none;
             box-sizing: border-box;
             border: 2px solid #28a745;
@@ -199,10 +183,6 @@
             h2 {
                 display: none; /* Oculta el título "Reto Valencia be Guides" */
             }
-            /* Oculta la pregunta del reto, solo si el reto NO es un puzzle */
-            #reto:not(.puzzle-active) h3 {
-                font-size: clamp(17px, 4.5vmin, 22px);
-            }
             /* Oculta la pregunta del reto de puzzle en landscape */
             #reto.puzzle-active h3 {
                 display: none;
@@ -215,11 +195,7 @@
                 padding: 0.8em; /* Reduce el padding del reto */
             }
             button.btn, button#btnMostrarRespuesta {
-                font-size: 1em;
                 padding: 0.5em 1em;
-            }
-            .respuesta {
-                font-size: 1em; /* Reduce el tamaño de fuente de las opciones */
             }
             .respuesta input[type="radio"], .respuesta input[type="checkbox"] {
                 transform: scale(1.1); /* Reduce un poco el tamaño de los radios/checkboxes */
@@ -237,7 +213,7 @@
                 text-align: center; /* Centrar la pregunta */
                 margin-top: 0; /* Subir al máximo */
                 margin-bottom: 0.3em; /* Margen inferior ajustado */
-                font-size: 1em; /* Letra más pequeña (ajustado de 1.1em a 1em) */
+                font-size: var(--vv-texto-cuerpo);
             }
         }
 
@@ -754,7 +730,7 @@
                 inputTexto.autocomplete = "off";
                 inputTexto.spellcheck = false;
                 inputTexto.setAttribute("inputmode", "text");
-                inputTexto.style.fontSize = "1.2em";
+                inputTexto.style.fontSize = "var(--vv-texto-cuerpo)";
                 inputTexto.style.width = "100%";
                 inputTexto.placeholder = PLACEHOLDER_RESPUESTA_TEXTO[globalThis.__vv_idiomaActual];
                 retoDiv.appendChild(inputTexto);

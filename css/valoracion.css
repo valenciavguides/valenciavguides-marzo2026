@@ -20,7 +20,7 @@
     transition: opacity 0.3s ease;
 }
 .pulso-valoracion.visible { opacity: 1; }
-.pulso-valoracion-texto { font-size: clamp(13px, 3.5vmin, 16px); color: #333; text-align: center; }
+.pulso-valoracion-texto { font-size: var(--vv-texto-cuerpo); color: var(--vv-color-texto); text-align: center; }
 .pulso-valoracion-estrellas { display: flex; gap: 0.3rem; }
 .pulso-valoracion-estrella {
     background: none;

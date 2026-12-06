@@ -87,7 +87,7 @@
 .btn-mundo-rojo .contenedor-replay.segunda { animation-delay: 1.5s; }
 .btn-mundo-verde .flecha-v {
     font-size: clamp(18px, 5vmin, 26px);
-    color: white;
+    color: var(--vv-color-sobre-oscuro);
     transform: scaleY(1.8);
     text-shadow: 0 0 10px rgba(0,0,0,0.5);
     display: inline-block;
@@ -96,7 +96,7 @@
 .btn-mundo-rojo .icono-x,
 .btn-mundo-rojo .icono-replay {
     font-size: clamp(18px, 5vmin, 26px);
-    color: white;
+    color: var(--vv-color-sobre-oscuro);
     transform: scaleY(1.4);
     text-shadow: 0 0 15px rgba(0,0,0,0.5);
     display: inline-block;

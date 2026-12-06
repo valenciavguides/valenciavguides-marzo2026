@@ -868,6 +868,13 @@ function manejarMensajeEntrante(event) {
         return;
     }
 
+    // El idioma de este frame es el del frame que lo contiene: llega en el apretón de manos (PADRE_DATOS, que manda
+    // contestarHijoPreparado), y el bus lo pone en el documento (`lang`) antes de pasarle el mensaje a su controlador.
+    // De él depende la variante de cada carácter chino o japonés (css/textos.css) y lo que leen los lectores de pantalla.
+    if (mensaje.tipo === TIPOS_MENSAJE.SISTEMA.PADRE_DATOS && event.source === ventanaPadre && mensaje.datos?.idioma) {
+        document.documentElement.lang = mensaje.datos.idioma;
+    }
+
     // Buscar handler registrado
     const manejadores = obtenerMapaManejadores();
     const handler = manejadores.get(mensaje.tipo);
@@ -1409,11 +1416,13 @@ if (globalThis.window !== undefined) globalThis.addEventListener('online', reint
  * El lado de arriba del apretón de manos, a un `HIJO_PREPARADO`: contesta `PADRE_DATOS` a quien lo manda, con lo que
  * añada el frame que lo contiene (`datos`). Un solo núcleo para el padre (sus controladores, con lo de cada hijo) y para
  * los frames que contienen nietos (vigilarMisIframes) (§26.13).
+ * Lleva siempre el idioma de este frame (`idioma`, el `lang` de su documento), que el bus del que lo recibe pone en el
+ * suyo: así lo sabe cada frame, de una sola forma (§21.4).
  * @param {Object} mensaje - El HIJO_PREPARADO
  * @param {Object} [datos]
  */
 export function contestarHijoPreparado(mensaje, datos = {}) {
-    return enviarMensaje({ destino: mensaje.origen, tipo: TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, datos: { timestamp: Date.now(), ...datos } });
+    return enviarMensaje({ destino: mensaje.origen, tipo: TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, datos: { timestamp: Date.now(), idioma: document.documentElement.lang, ...datos } });
 }
 
 /**

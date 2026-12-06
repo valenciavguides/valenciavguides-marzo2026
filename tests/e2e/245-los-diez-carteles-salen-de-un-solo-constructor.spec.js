@@ -43,7 +43,7 @@ const COMUNES = [
   'position:fixed', 'top:calc(10.7vh + 10px + 0.5rem)', 'left:50%', 'transform:translateX(-50%)', 'width:min(92vw, 30rem)',
   'max-width:92vw', 'z-index:1000060', 'background:#fff8e7', 'border:clamp(2.5px,0.6vmin,4px) solid var(--vv-naranja)',
   'border-radius:0.75rem', 'box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.35)',
-  'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem', 'box-sizing:border-box', 'font-family:Verdana,sans-serif',
+  'padding:0.75rem calc(var(--vv-equis) + 0.5rem) 0.75rem 1rem', 'box-sizing:border-box',
 ];
 const DEL_RESCATE = ['max-height:calc(100vh - 10.7vh - 10px - 0.5rem - var(--gap-inferior))', 'overflow-y:auto'];
 

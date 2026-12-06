@@ -2,38 +2,23 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <script>
-    /* Escalado proporcional PURO: sincronizar con viewport del padre SIN LÍMITES */
-    (function(){
-        function escalar(){
-            var w, h;
-            w = globalThis.innerWidth; h = globalThis.innerHeight;
-            var f = Math.max(16, Math.min(Math.min(w, h) * 0.025, 18));
-            document.documentElement.style.fontSize = f + "px";
-        }
-        escalar();
-        globalThis.addEventListener("resize", escalar);
-    })();
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     <title>audio-hijo3</title>
+    <link rel="stylesheet" href="css/textos.css">
     <link rel="stylesheet" href="css/marquesina.css">
     <script src="js/almacenamiento.js"></script>
     <script src="js/proteccion.js"></script>
     <script src="js/suppress-warnings.js"></script>
     <style>
-        /* Escalado proporcional puro: 2.5% del menor lado del viewport */
-        html { font-size: clamp(16px, 5vmin, 18px); }
-
-        /* Fuente global Verdana */
-        * { font-family: Verdana, sans-serif !important; }
+        /* La letra raíz (mide los rem): el 2,5 % del lado menor, entre 16 y 18 px. Los tamaños de texto, los de css/textos.css. */
+        html { font-size: clamp(16px, 2.5vmin, 18px); }
 
         :root {
             /* El botón de retos, del diámetro de los botones de las columnas: el iframe mide dos columnas de alto
                (2 × --franja-lateral del padre), así que la mitad menos 2 px es la columna menos 2 px. */
             --btn-size: calc(50vh - 2px);
-            --icon-size: 1.5em;
+            --icon-size: 1.5rem;
             --progress-thick: 2rem;
         }
 
@@ -46,7 +31,6 @@
         }
 
         body {
-            font-family: "Book Antiqua", "Palatino Linotype", Palatino, Georgia, serif;
             margin: 0;
             padding: 0;
             background: transparent !important;
@@ -122,7 +106,7 @@
             height: 100%;
             font-size: calc((50vh - 10px) * 0.55);  /* fila inferior ≈ 50vh, letra reducida */
             font-weight: bold;
-            color: #333;
+            color: var(--vv-color-texto);
             white-space: nowrap;
             overflow: hidden;
             width: 100%;
@@ -155,7 +139,7 @@
                un único color, no background-color, para que un bypass inline nunca pueda
                tapar el color real (background-image siempre pinta encima). */
             background: linear-gradient(#00FF00, #00FF00);
-            color: white;
+            color: var(--vv-color-sobre-oscuro);
             font-size: var(--icon-size);
             display: flex;
             align-items: center;

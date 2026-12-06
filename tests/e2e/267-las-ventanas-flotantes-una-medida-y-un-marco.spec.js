@@ -9,13 +9,13 @@
  * que deja ver el verde y el rojo de los retos. Lo pone una sola hoja, `css/ventana-flotante.css`.
  *
  *   VF-1  Un móvil (390×844): la imagen, el vídeo, el listado de paradas, una pantalla de distancia del GPS, el aviso de lo
- *         que no llega, tiempo agotado, fin de aventura y los retos miden y están donde la ventana de la imagen; y todas,
+ *         que no llega, tiempo agotado, fin de aventura, los avisos del dispositivo y los retos miden y están donde la ventana de la imagen; y todas,
  *         menos los retos (VF-3), con el mismo marco naranja.
  *   VF-2  Lo mismo en un ordenador (1366×768).
  *   VF-3  Los retos: un solo marco, el de la ventana (hijo4), naranja; verde al acertar y rojo al fallar.
  *   VF-4  La ventana del asistente (hijo6), con las medidas y el marco de la de la imagen.
  *   VF-5  La ficha de un monumento (mapa-completo), con las medidas de una ventana dentro de su página y el marco naranja.
- *   VF-6  Los carteles, los avisos del dispositivo y el diálogo de vuelta rápida, con el mismo naranja en su borde.
+ *   VF-6  Los carteles y el diálogo de vuelta rápida, con el mismo naranja en su borde.
  *   VF-7  El reloj, con su semáforo en el borde: verde, amarillo y rojo según lo que llega en `estado`.
  *
  * ROJO ANTES QUE VERDE: con cada ventana por su cuenta caen VF-1 a VF-6; VF-7 pasa antes y después.
@@ -88,6 +88,9 @@ async function compararEnElPadre(page, ref) {
       () => document.getElementById('modal-tiempo-agotado')?.remove()],
     ['fin de aventura', () => { globalThis.estadoPadre.modo.actual = 'aventura'; globalThis.mostrarModalFinalizacion(); }, '#modal-finalizacion-aventura > div',
       () => { document.getElementById('modal-finalizacion-aventura')?.remove(); globalThis.estadoPadre.modo.actual = null; }],
+    // Sin capa: la ventana misma, fija bajo la muesca (.ventana-fija). La promesa queda sin cumplir: se cumple al cerrarla con su botón.
+    ['los avisos del dispositivo', () => { void globalThis.mostrarAvisosDelDispositivo(); }, '#avisos-dispositivo',
+      () => document.getElementById('avisos-dispositivo')?.remove()],
   ];
   for (const [nombre, abrir, selector, cerrar] of casos) {
     await page.evaluate(abrir);
@@ -146,15 +149,12 @@ test.describe('VF — Las ventanas flotantes, una medida y un marco', () => {
       expect(m.color, 'marco naranja').toBe(NARANJA);
     });
 
-    test('VF-6. Los carteles, los avisos del dispositivo y la vuelta rápida, con el mismo naranja', async ({ page }) => {
+    test('VF-6. Los carteles y la vuelta rápida, con el mismo naranja', async ({ page }) => {
       await arrancar(page);
       await page.evaluate(() => globalThis.mostrarCartelLlegadaParada('Plaza de la Virgen'));
       await expect.poll(() => caja(page, '#cartel-llegada-parada'), { timeout: 10_000 }).not.toBeNull();
       expect((await caja(page, '#cartel-llegada-parada')).color, 'un cartel').toBe(NARANJA);
-      await page.evaluate(() => { void globalThis.mostrarAvisosDelDispositivo(); });
-      await expect.poll(() => caja(page, '#avisos-dispositivo'), { timeout: 10_000 }).not.toBeNull();
-      expect((await caja(page, '#avisos-dispositivo')).color, 'los avisos del dispositivo').toBe(NARANJA);
-      await page.evaluate(() => { document.getElementById('avisos-dispositivo')?.remove(); void globalThis._mostrarDialogoVueltaRapida('es'); });
+      await page.evaluate(() => { void globalThis._mostrarDialogoVueltaRapida('es'); });
       await expect.poll(() => caja(page, '#dialogo-vuelta-rapida-overlay > div'), { timeout: 10_000 }).not.toBeNull();
       expect((await caja(page, '#dialogo-vuelta-rapida-overlay > div')).color, 'la vuelta rápida').toBe(NARANJA);
     });
