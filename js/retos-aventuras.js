@@ -4270,7 +4270,7 @@ export const RETOS_AVENTURAS = {
                 id: "R9-Av2-it",
                 tipo: "opcion",
                 pregunta: "Perché questi battenti sono stati posti così in alto?",
-                opciones: ["Per persone alte", "Per suonare da cavallo", "Per non essere disturbati durante il pisolino"],
+                opciones: ["Per persone alte", "Per suonare da cavallo", "Per evitare disturbi durante la siesta"],
                 correctas: ["Per suonare da cavallo"],
                 multiple: false
             },
