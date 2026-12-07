@@ -4914,7 +4914,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-908206cf22e8'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-35e5ec9a447d'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -6185,8 +6185,8 @@ no en el bus.
 
 El proyecto tiene dos motores de mapa independientes, cada uno resuelto con la herramienta que encaja con lo que necesita:
 
-- **Mapa de aventura** (`codigo-padre.html` + `js/funciones-mapa.js`): **MapLibre GL JS**, motor de mapas vectoriales por WebGL. Rota nativamente (brújula del dispositivo) y dibuja texto/líneas de calle como geometría vectorial real que escala con el zoom — justo lo que este mapa necesita, porque rota de forma continua mientras el usuario camina.
-- **Mapa completo** (`mapa-completo.html`) y el mapa decorativo de **`video-intro.html`**: **Leaflet 1.9.4**, biblioteca de mapas basada en tiles raster. Ninguno de los dos rota ni tiene snap-to-route — para un mapa estático con tiles fijos, Leaflet es más simple que levantar un motor WebGL.
+- **Mapa de aventura** (`codigo-padre.html` + `js/funciones-mapa.js`): **MapLibre GL JS**, motor de mapas vectoriales por WebGL. Rota nativamente (brújula del dispositivo) y dibuja texto/líneas de calle como geometría vectorial real que escala con el zoom — justo lo que este mapa necesita, porque rota de forma continua mientras el usuario camina. La atribución de sus teselas (satélite de Esri, callejero de OpenStreetMap, nocturno de OpenFreeMap) va en el control de MapLibre con `attributionControl: { compact: true }`: plegada tras su botón «i», que la despliega al pulsarlo.
+- **Mapa completo** (`mapa-completo.html`) y el mapa decorativo de **`video-intro.html`**: **Leaflet 1.9.4**, biblioteca de mapas basada en tiles raster. Ninguno de los dos rota ni tiene snap-to-route — para un mapa estático con tiles fijos, Leaflet es más simple que levantar un motor WebGL. Los dos enseñan la atribución de sus teselas, «© OpenStreetMap contributors» (la `attribution` de su capa), en el control de Leaflet y a la vista, como pide la política de uso de las teselas de OpenStreetMap: el mapa completo, abajo a la derecha; el del vídeo, arriba a la derecha, por debajo de la franja superior de su maqueta (`--alto-franja-superior`), porque abajo, en la escena del mapa, la tapan la barra de audio, el botón de volver a empezar y la columna derecha de la maqueta (spec 276).
 
 > **MapLibre, servido en local (sin CDN):** `codigo-padre.html` carga MapLibre desde `js/vendor/` (`maplibre-gl-csp.js` — build sin `blob:` workers, compatible con la CSP estricta del proyecto — + `maplibre-gl-csp-worker.js` + `maplibre-gl.css`). No hay dependencia de red en tiempo de carga para el mapa de aventura — funciona sin conexión desde el primer render.
 >
@@ -8254,6 +8254,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `273-cada-pagina-dice-su-idioma.spec.js` | 6 | Toda la PWA dice su idioma (`lang`) y, con él, la fuente de chino o japonés que va primero (§21.4): el padre, el de su interfaz al cargar y el de cada escritura de `idiomaSeleccionado` (LG-1); la selección, el de la interfaz del padre antes de elegir y el elegido en la pantalla siguiente (LG-2); los seis hijos que carga el padre, el suyo, por el apretón de manos (LG-3; Firefox no calcula los estilos de un documento cuyo iframe está oculto, y cada marco oculto se enseña un momento para medir su fuente); el puzzle y el mapa completo, el de quien los contiene (LG-4); el vídeo de introducción y las cuatro páginas de hijo1, el de su `?lang=`, y hijo1 abre cada página con el suyo (LG-5). |
 | `274-los-textos-miden-lo-que-dice-la-hoja.spec.js` | 4 | Lo que pinta el navegador (§21.4): en un móvil, los cinco tamaños miden su fórmula, el texto de la ventana de la imagen mide «cuerpo» con un interlineado de 1,45 y su título «destacado», y Atkinson Hyperlegible y Lexend se cargan (MD-1); en un ordenador, los cinco en su máximo (MD-2); cada texto de los avisos del dispositivo, el fin de aventura, el tiempo agotado, la vuelta rápida y un cartel mide uno de los cinco (MD-3); en los retos, la pregunta mide «destacado» y cada opción «cuerpo» (MD-4). |
 | `275-al-empezar-se-pide-que-se-conserve-lo-guardado.spec.js` | 6 | Al empezar la aventura se pide al navegador que conserve lo guardado (§10.18): al pulsar el mundo verde de P17 se pide una vez, desde la selección y con P17 a la vista, y el padre no lo pide (PC-1); sin la función en el navegador, con la petición rechazada o sin respuesta nunca, la aventura empieza igual (PC-2); solo `js/almacenamiento.js` llama a `persist()` y a `persisted()` (PC-3); al arrancar, el padre escribe en su registro si el navegador lo conserva (PC-4). |
+| `276-cada-mapa-dice-de-quien-son-sus-teselas.spec.js` | 2 | Los dos mapas de Leaflet enseñan la atribución de OpenStreetMap a la vista (§11, «Tecnología usada»): el del vídeo de introducción, con la maqueta de la app encima, la tiene dentro del mapa, entera en la ventana, con «OpenStreetMap» y sin nada que pinte encima (AT-1); lo mismo el mapa completo (AT-2). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8808,7 +8809,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 264 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 266 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9398,7 +9399,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-908206cf22e8';
+const CACHE_VERSION = 'v-35e5ec9a447d';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12805,7 +12806,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-908206cf22e8';
+const CACHE_VERSION = 'v-35e5ec9a447d';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).

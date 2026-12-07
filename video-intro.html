@@ -14,11 +14,13 @@
 html,body{overflow:hidden;width:100%;height:100%;background:#fff}
 
 /* ── STAGE — clips all children ── */
-#stage{position:absolute;inset:0;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden;--alto-franja-superior:36px}
 
 /* ── MAP ── */
 #map{position:absolute;top:0;left:0;right:0;bottom:var(--band-h,0px);z-index:1;display:none}
 #map.on{display:block}
+/* La atribución de las teselas, arriba a la derecha y por debajo de la franja superior de la maqueta (spec 276). */
+#map .leaflet-top.leaflet-right{top:calc(var(--alto-franja-superior) + 0.25rem)}
 
 /* ── LAYERS ──
    transition:bottom en sincronía con la opacidad de #jaime-band (.4s): cuando --band-h
@@ -134,7 +136,7 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff}
 .main *{pointer-events:auto}
 
 /* Top strip */
-.top-strip{height:36px;background:rgba(255,255,255,.18);border-bottom:1px solid rgba(0,0,0,.1);display:flex;align-items:center;padding:0 9px;flex-shrink:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top-strip{height:var(--alto-franja-superior);background:rgba(255,255,255,.18);border-bottom:1px solid rgba(0,0,0,.1);display:flex;align-items:center;padding:0 9px;flex-shrink:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .top-name{flex:1;font-size:10px;color:#333;filter:blur(1.5px);letter-spacing:.4px;text-shadow:0 1px 3px rgba(255,255,255,.8)}
 .chat-btn{width:28px;height:28px;border:none;background:none;cursor:pointer;padding:0;flex-shrink:0}
 .chat-btn img{width:100%;height:100%;object-fit:contain}
@@ -815,11 +817,15 @@ async function zoomBtn(btnEl, imgSrc, displayMs=2000){
 const MC = {
   map:null,poly:null,poly2:null,uM:null,dM:null,sM:null,detC:null,
   init(){
-    this.map=L.map('map',{attributionControl:false,zoomControl:false,dragging:false,
+    // La atribución de OpenStreetMap, a la vista: su política de uso la pide en el mapa, ni debajo de otra cosa ni tras
+    // un interruptor (spec 276). Va arriba a la derecha, bajo la franja superior de la maqueta (su CSS): abajo, en la
+    // escena del mapa, la tapan la barra de audio, el botón de volver a empezar y la columna derecha de la maqueta.
+    this.map=L.map('map',{zoomControl:false,dragging:false,
       touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false});
+    this.map.attributionControl.setPosition('topright');
     // Una tesela que falla o no llega en su plazo se vuelve a pedir, como en los otros dos mapas: vigilarTeselas
     // (js/utils.js; spec 253). La capa entra en el mapa con la vigilancia ya puesta, o con el error dicho si no llega.
-    const capa=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19});
+    const capa=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'});
     import('./js/utils.js').then(({ vigilarTeselas }) => vigilarTeselas(capa))
       .catch((e) => (globalThis.logger || console).error('[video-intro] Las teselas del mapa, sin reintentos:', e?.message || e))
       .finally(() => capa.addTo(this.map));
