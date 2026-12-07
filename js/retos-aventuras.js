@@ -5554,7 +5554,7 @@ export const RETOS_AVENTURAS = {
                 id: "R9-Av2-pt",
                 tipo: "opcion",
                 pregunta: "Por que razão estas aldravas foram colocadas tão alto?",
-                opciones: ["Para pessoas altas", "Para bater estando a cavalo", "Para não serem incomodados na hora da sesta"],
+                opciones: ["Para pessoas altas", "Para bater estando a cavalo", "Para não incomodar na hora da sesta"],
                 correctas: ["Para bater estando a cavalo"],
                 multiple: false
             },

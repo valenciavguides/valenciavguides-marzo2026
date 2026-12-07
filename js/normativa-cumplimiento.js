@@ -83,7 +83,7 @@ export const NORMATIVA_CUMPLIMIENTO = {
     `,
     pt: `
 <h2>Aviso de segurança e conformidade</h2>
-<p>Este guia de áudio fornece indicações de carácter orientativo e não substitui de forma alguma o cumprimento da regulamentação de trânsito em vigor. O utilizador é responsável por respeitar em todo o momento a sinalização, as regras de trânsito e as condições reais da via.</p>
+<p>Este guia de áudio fornece indicações de carácter orientativo e não substitui de forma alguma o cumprimento da regulamentação de trânsito em vigor. Quem o utiliza é responsável por respeitar em todo o momento a sinalização, as regras de trânsito e as condições reais da via.</p>
 <p>Em particular, recorda-se que, de acordo com a <strong>Ordenança de Mobilidade do Município de Valência</strong> (por exemplo, o seu artigo 87), não é permitido circular com bicicletas ou veículos de mobilidade pessoal em passeios e zonas pedonais, exceto em espaços expressamente designados.</p>
 <p>Além disso, os sistemas de geolocalização podem apresentar ligeiras imprecisões ou atrasos, pelo que algumas indicações podem não corresponder exatamente aos pontos adequados para circular ou atravessar. Por isso, recomenda-se sempre seguir a sinalização real e utilizar apenas as travessias e vias autorizadas.</p>
 <p>Ao chegar aos pontos indicados, a ativação dos conteúdos pode requerer alguns segundos adicionais devido a possíveis atrasos no sinal GPS.</p>

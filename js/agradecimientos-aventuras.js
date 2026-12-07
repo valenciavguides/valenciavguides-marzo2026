@@ -326,17 +326,39 @@ export const AGRADECIMIENTOS_AVENTURAS = {
 `,
     pt: `<h1>Agradecimentos – <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'></h1>
 
-<p>Da <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> queremos expressar a nossa sincera gratidão a todas as pessoas e organizações que tornaram possível a criação deste guia de áudio de Valencia. Este projeto é o resultado de um esforço coletivo, entusiasmo partilhado e do profundo compromisso daqueles que contribuíram com o seu tempo, conhecimento e dedicação para dar vida a esta experiência sonora.</p>
+<p>Na <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>, queremos expressar o nosso mais sincero agradecimento a todas as pessoas, coletivos e entidades que contribuíram para a criação deste audioguia dedicado à cidade de Valência. Este projeto é fruto de um esforço conjunto para divulgar e valorizar o património histórico, cultural e humano da cidade.</p>
 
-<p>Os nossos agradecimentos especiais vão para as nossas <strong>famílias e amigos</strong>. Obrigado pela vossa paciência infinita, por compreenderem o tempo necessário e por estarem sempre presentes com palavras de encorajamento e gestos silenciosos que nos deram forças. A vossa paixão, apoio constante e fé neste sonho foram essenciais para o tornar realidade. Esta conquista também é vossa.</p>
+<p>Em primeiro lugar, queremos reconhecer o apoio das nossas famílias e amizades, cuja compreensão, paciência e companhia foram fundamentais ao longo de todo o desenvolvimento deste projeto.</p>
 
-<p>Agradecemos também a colaboração de <strong>historiadores, guias locais e especialistas culturais</strong>, cujos conhecimentos enriqueceram o conteúdo com rigor e sensibilidade. Assim como à <strong>equipa técnica e criativa</strong> que deu forma a cada detalhe com profissionalismo e entusiasmo.</p>
+<p>Agradecemos também às pessoas especialistas em história e em património cultural, bem como a quem trabalha como guia local, por terem partilhado o seu conhecimento e aconselhamento, contribuindo para dar aos conteúdos rigor histórico e sensibilidade interpretativa.</p>
 
-<p>A nossa gratidão estende-se às <strong>instituições culturais e agentes locais</strong> que, direta ou indiretamente, apoiaram este projeto facilitando o acesso a recursos, espaços e informações, e promovendo a difusão do património valenciano com uma perspetiva aberta e comprometida.</p>
+<p>Na elaboração deste audioguia foram utilizadas ferramentas de <strong>inteligência artificial</strong> como apoio em determinados processos de criação, documentação e produção. Todos os conteúdos foram, no entanto, cuidadosamente revistos, contrastados e validados pela equipa humana da <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>, com o objetivo de garantir o rigor da informação e o respeito pela história, pela cultura e pela identidade da cidade.</p>
 
-<p>Agradecemos também às <strong>associações de bairro, comerciantes e particulares</strong> que partilharam generosamente as suas histórias, experiências e visão da cidade. E, naturalmente, àqueles que participaram nos <strong>testes de escuta preliminares</strong>, fornecendo sugestões fundamentais para melhorar a experiência final.</p>
+<p>Agradecemos igualmente a dedicação da equipa técnica e criativa, cujo trabalho tornou possível a produção, a edição e o desenvolvimento desta experiência sonora, cuidando de cada detalhe para oferecer uma proposta acessível, rigorosa e de qualidade.</p>
 
-<p>Por fim, os nossos agradecimentos à <strong>equipa da <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> pela dedicação, criatividade e empenho constante. Este guia de áudio reflete um sonho partilhado que hoje, com orgulho e gratidão, oferecemos a todos os que desejam descobrir Valencia com novos olhos — e novos ouvidos.</p>
+<p>O nosso reconhecimento estende-se também às instituições culturais, às entidades locais e às organizações do território que, de uma forma ou de outra, facilitaram o acesso a recursos, informação e espaços, contribuindo para impulsionar iniciativas de divulgação do património valenciano.</p>
+
+<p>Queremos ainda agradecer às associações de bairro, ao comércio local e à população, que partilharam generosamente o seu conhecimento, os seus testemunhos e a sua visão da cidade, enriquecendo assim a narrativa e o valor humano deste audioguia.</p>
+
+<p>Por último, agradecemos à equipa da <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> o seu empenho, profissionalismo e dedicação no desenvolvimento deste projeto, concebido com o propósito de oferecer a quem visita Valência e a quem nela vive uma nova forma de descobrir e compreender a cidade.</p>
+
+<h2>Créditos do projeto</h2>
+
+<p><strong>Fontes consultadas:</strong> jdiezarnal, Wikipedia, Las Provincias, El Mundo, Levante e Visit València.</p>
+
+<p><strong>Edição de textos:</strong> Mari Puig e David Gómez.</p>
+
+<p><strong>Traduções:</strong> David Gómez, Mari Puig, Lyam Deasy e David Peek.</p>
+
+<p><strong>Fotografias:</strong> Alarkkon Productions, David Gómez e <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>.</p>
+
+<h2>Nota editorial</h2>
+
+<p>Os conteúdos deste audioguia foram elaborados a partir de diversas fontes documentais e de divulgação consideradas fiáveis no momento da sua redação. No entanto, a informação histórica e cultural pode estar sujeita a revisão ou atualização à medida que a investigação avança ou que surjam novos dados.</p>
+
+<p>Projeto desenvolvido pela <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>.</p>
+
+<p>© 2018 <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>. Todos os direitos reservados.</p>
 `,
     ru: `<h1>Благодарности – <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'></h1>
 

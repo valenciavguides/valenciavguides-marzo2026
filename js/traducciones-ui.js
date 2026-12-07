@@ -350,7 +350,7 @@ export const TRADUCCIONES_REANUDACION = {
             'A preparar o terreno para a aventura...',
             'A acender as tochas do caminho...',
             'A seguir o fio das lendas...',
-            'A traçar o caminho dos antigos...',
+            'A traçar o caminho de outrora...',
             'A afinar a bússola dos séculos...',
             'A traçar a rota dos enigmas...',
             'A erguer o véu da história...',
@@ -403,7 +403,7 @@ export const TRADUCCIONES_FINALIZACION = {
     ja: { titulo: 'おめでとうございます！', completado: '完了しました', pregunta: '次に何をしますか？', btn_otra: '別の冒険を始める', btn_terminar: 'この体験を終了する' },
     zh: { titulo: '恭喜！', completado: '您已完成', pregunta: '您现在想做什么？', btn_otra: '开始另一个冒险', btn_terminar: '结束此体验' },
     pl: { titulo: 'Gratulacje!', completado: 'Ukończono trasę', pregunta: 'Co dalej?', btn_otra: 'Rozpocząć inną przygodę', btn_terminar: 'Zakończyć to doświadczenie' },
-    pt: { titulo: 'Parabéns!', completado: 'Você completou', pregunta: 'O que deseja fazer agora?', btn_otra: 'Fazer outra aventura', btn_terminar: 'Terminar esta experiência' },
+    pt: { titulo: 'Parabéns!', completado: 'Completou', pregunta: 'O que deseja fazer agora?', btn_otra: 'Fazer outra aventura', btn_terminar: 'Terminar esta experiência' },
     ru: { titulo: 'Поздравляем!', completado: 'Вы завершили', pregunta: 'Что вы хотите сделать сейчас?', btn_otra: 'Начать другое приключение', btn_terminar: 'Завершить приключение' },
     uk: { titulo: 'Вітаємо!', completado: 'Ви завершили', pregunta: 'Що ви хочете зробити тепер?', btn_otra: 'Розпочати іншу пригоду', btn_terminar: 'Завершити пригоду' }
 };
@@ -425,7 +425,7 @@ export const TRADUCCIONES_CARTEL_TRANSICION = {
     ja: { terminaParada: '{nombre}の見学を終えました', terminaTramo: '{nombre}を歩き終えました', empiezaParada: '次は{nombre}です', empiezaTramo: '次は{nombre}を歩きます', empiezaParadaMismoLugar: '次も同じ場所です' },
     zh: { terminaParada: '您已完成站点 {nombre}', terminaTramo: '您已完成路段 {nombre}', empiezaParada: '接下来将前往站点 {nombre}', empiezaTramo: '接下来将开始路段 {nombre}', empiezaParadaMismoLugar: '下一站也在同一地点' },
     pl: { terminaParada: 'Ukończono przystanek {nombre}', terminaTramo: 'Ukończono odcinek {nombre}', empiezaParada: 'następny przystanek: {nombre}', empiezaTramo: 'następny odcinek: {nombre}', empiezaParadaMismoLugar: 'następny przystanek jest w tym samym miejscu' },
-    pt: { terminaParada: 'Você concluiu a parada {nombre}', terminaTramo: 'Você concluiu o trecho {nombre}', empiezaParada: 'você vai começar a parada {nombre}', empiezaTramo: 'você vai começar o trecho {nombre}', empiezaParadaMismoLugar: 'a próxima fica no mesmo lugar' },
+    pt: { terminaParada: 'Concluiu a paragem {nombre}', terminaTramo: 'Concluiu o troço {nombre}', empiezaParada: 'vai começar a paragem {nombre}', empiezaTramo: 'vai começar o troço {nombre}', empiezaParadaMismoLugar: 'a próxima fica no mesmo lugar' },
     ru: { terminaParada: 'Вы завершили остановку {nombre}', terminaTramo: 'Вы завершили участок {nombre}', empiezaParada: 'далее — остановка {nombre}', empiezaTramo: 'далее — участок {nombre}', empiezaParadaMismoLugar: 'следующая находится там же' },
     uk: { terminaParada: 'Ви завершили зупинку {nombre}', terminaTramo: 'Ви завершили ділянку {nombre}', empiezaParada: 'далі — зупинка {nombre}', empiezaTramo: 'далі — ділянка {nombre}', empiezaParadaMismoLugar: 'наступна розташована там само' }
 };
@@ -605,7 +605,7 @@ export const TRADUCCIONES_LLEGADA_PARADA = {
     ja: { mensaje: '{nombre}に到着しました。' },
     zh: { mensaje: '您已到达站点{nombre}。' },
     pl: { mensaje: 'Oto przystanek {nombre}.' },
-    pt: { mensaje: 'Você chegou à parada {nombre}.' },
+    pt: { mensaje: 'Chegou à paragem {nombre}.' },
     ru: { mensaje: 'Вы прибыли на остановку {nombre}.' },
     uk: { mensaje: 'Ви прибули на зупинку {nombre}.' }
 };
@@ -620,7 +620,7 @@ export const TRADUCCIONES_BIENVENIDA_TRAMO = {
     ja: { mensaje: 'ルートに戻りました。' },
     zh: { mensaje: '您已回到路线上。' },
     pl: { mensaje: 'Znów na trasie.' },
-    pt: { mensaje: 'Você voltou ao caminho.' },
+    pt: { mensaje: 'Voltou ao caminho.' },
     ru: { mensaje: 'Вы снова на маршруте.' },
     uk: { mensaje: 'Ви знову на маршруті.' }
 };
@@ -687,7 +687,7 @@ export const TRADUCCIONES_BIENVENIDA_PARADA = {
     ja: { mensaje: '冒険に戻りました。' },
     zh: { mensaje: '您已回到冒险中。' },
     pl: { mensaje: 'Witamy z powrotem w przygodzie.' },
-    pt: { mensaje: 'Você voltou à sua aventura.' },
+    pt: { mensaje: 'Voltou à sua aventura.' },
     ru: { mensaje: 'Вы снова в своём приключении.' },
     uk: { mensaje: 'Ви знову у своїй пригоді.' }
 };
@@ -822,7 +822,7 @@ export const TRADUCCIONES_RESCATE_CONCEDIDO = {
     ja: { titulo: 'レスキューを使用しました。{nombre} はここまでです。', cuerpo: '次の地点はすでに地図でお待ちしています。\n\n{total} 回のうち {usadas} 回を使用しました。\n\nご準備ができましたら、「進む」ボタンを押して旅をお続けください。', cerrar: '了解' },
     zh: { titulo: '已使用一次救援，{nombre} 就此别过。', cuerpo: '您的下一个地点已在地图上等候。\n\n您已使用 {total} 次中的 {usadas} 次。\n\n准备好之后，请按「前进」按钮继续您的旅程。', cerrar: '明白' },
     pl: { titulo: 'Ratunek wykorzystany. {nombre} zostaje w tyle.', cuerpo: 'Kolejny punkt już czeka na mapie.\n\nWykorzystane ratunki: {usadas} z {total}.\n\nW dogodnej chwili proszę nacisnąć przycisk Dalej i ruszyć w drogę.', cerrar: 'Rozumiem' },
-    pt: { titulo: 'Resgate utilizado. {nombre} fica para trás.', cuerpo: 'O seu próximo ponto já o espera no mapa.\n\nUtilizou {usadas} de {total}.\n\nQuando lhe parecer o momento, prima o botão avançar e siga caminho.', cerrar: 'Entendido' },
+    pt: { titulo: 'Resgate utilizado. {nombre} fica para trás.', cuerpo: 'O seu próximo ponto já espera por si no mapa.\n\nUtilizou {usadas} de {total}.\n\nQuando lhe parecer o momento, prima o botão avançar e siga caminho.', cerrar: 'Entendido' },
     ru: { titulo: 'Спасение использовано. {nombre} остаётся позади.', cuerpo: 'Следующая точка уже ждёт вас на карте.\n\nИспользовано {usadas} из {total}.\n\nКогда сочтёте нужным, нажмите кнопку «Далее» и продолжайте путь.', cerrar: 'Понятно' },
     uk: { titulo: 'Порятунок використано. {nombre} залишається позаду.', cuerpo: 'Наступна точка вже чекає на вас на мапі.\n\nВикористано {usadas} з {total}.\n\nКоли вважатимете за потрібне, натисніть кнопку «Далі» й продовжуйте шлях.', cerrar: 'Зрозуміло' },
 };
@@ -838,7 +838,7 @@ export const TRADUCCIONES_TIEMPO_AGOTADO = {
     ja: { titulo: '時間切れです！', cuerpo: 'この冒険を完了するための制限時間が終了しました。ご参加ありがとうございました。' },
     zh: { titulo: '时间到！', cuerpo: '完成此冒险的最长时间已结束。感谢您的参与。' },
     pl: { titulo: 'Czas minął!', cuerpo: 'Maksymalny czas na ukończenie tej przygody dobiegł końca. Dziękujemy za udział.' },
-    pt: { titulo: 'Tempo esgotado!', cuerpo: 'O tempo máximo para completar esta aventura terminou. Obrigado por participar.' },
+    pt: { titulo: 'Tempo esgotado!', cuerpo: 'O tempo máximo para completar esta aventura terminou. Agradecemos a sua participação.' },
     ru: { titulo: 'Время истекло!', cuerpo: 'Максимальное время для прохождения этого приключения истекло. Спасибо за участие.' },
     uk: { titulo: 'Час вийшов!', cuerpo: 'Максимальний час для проходження цієї пригоди закінчився. Дякуємо за участь.' }
 };
@@ -853,7 +853,7 @@ export const TRADUCCIONES_DESPEDIDA = {
     ja: 'またお会いしましょう！バレンシアを一緒に探索してくださってありがとうございました。',
     zh: '再见！感谢您与我们一起探索瓦伦西亚。',
     pl: 'Do zobaczenia! Dziękujemy za odkrywanie Walencji razem z nami.',
-    pt: 'Até logo! Obrigado por explorar Valência connosco.',
+    pt: 'Até logo! Agradecemos que tenha explorado Valência connosco.',
     ru: 'До свидания! Спасибо, что исследовали Валенсию вместе с нами.',
     uk: 'До побачення! Дякуємо, що досліджували Валенсію разом з нами.'
 };
@@ -1775,7 +1775,7 @@ export const RESPUESTAS_CHAT = {
         de: 'Das Abenteuer soll Sie mit Empfehlungen zu Sehenswürdigkeiten, Museen und anderen interessanten Orten begleiten, wobei der Eintritt zu kostenpflichtigen Orten separat organisiert wird. So können Sie frei entscheiden, welche Orte Sie während der Route besuchen möchten, und Ihre Eintrittskarten selbst erwerben.',
         zh: '本次冒险旨在为您推荐纪念建筑、博物馆及其他兴趣景点，而收费场所的门票则独立办理。这样您就可以自由决定在行程中想参观哪些地方，并自行购买门票。',
         pl: 'Przygoda prowadzi przez polecane zabytki, muzea i inne miejsca warte odwiedzenia, natomiast wstęp do miejsc płatnych jest zarządzany osobno. Dzięki temu można samodzielnie zdecydować, które miejsca odwiedzić podczas trasy, i kupić bilety we własnym zakresie.',
-        pt: 'A aventura foi concebida para o guiar através de recomendações de monumentos, museus e outros locais de interesse, sendo as entradas em espaços pagos geridas de forma independente. Assim, poderá decidir livremente que locais deseja visitar durante o percurso e adquirir os seus próprios bilhetes.',
+        pt: 'A aventura foi concebida para lhe servir de guia através de recomendações de monumentos, museus e outros locais de interesse, sendo as entradas em espaços pagos geridas de forma independente. Assim, poderá decidir livremente que locais deseja visitar durante o percurso e adquirir os seus próprios bilhetes.',
         ru: 'Приключение разработано так, чтобы рекомендовать вам памятники, музеи и другие интересные места, при этом вход на платные объекты организуется отдельно. Так вы сможете сами решать, какие места посетить во время маршрута, и приобретать билеты самостоятельно.',
         uk: 'Пригоду розроблено так, щоб рекомендувати вам пам’ятки, музеї та інші цікаві місця, тоді як вхід до платних об’єктів організовується окремо. Таким чином, ви зможете самостійно вирішувати, які місця відвідати під час маршруту, і придбати квитки самостійно.',
     }),
@@ -1971,7 +1971,7 @@ export const RESPUESTAS_CHAT = {
         de: 'Kein Problem! Sie können zur Station zurückkehren, solange das Abenteuer aktiv bleibt. Sobald Sie den Erkennungsbereich erneut betreten, wird der Inhalt automatisch aktiviert.',
         zh: '完全不用担心！只要冒险仍处于进行中，您就可以返回该站点。当您再次进入其检测范围时，内容会自动激活。',
         pl: 'Żaden problem! Do przystanku można wrócić, dopóki przygoda pozostaje aktywna. Po ponownym wejściu w jego strefę wykrywania treść uruchomi się automatycznie.',
-        pt: 'Fique descansado! Pode regressar à paragem enquanto a aventura permanecer ativa. Assim que voltar a entrar na sua área de deteção, o conteúdo será ativado automaticamente.',
+        pt: 'Não há problema! Pode regressar à paragem enquanto a aventura permanecer ativa. Assim que voltar a entrar na sua área de deteção, o conteúdo será ativado automaticamente.',
         ru: 'Совершенно не страшно! Вы можете вернуться к точке маршрута, пока приключение остаётся активным. Как только вы снова окажетесь в зоне её обнаружения, контент активируется автоматически.',
         uk: 'Жодних проблем! Ви можете повернутися до точки маршруту, поки пригода залишається активною. Щойно ви знову опинитеся в зоні її виявлення, контент активується автоматично.',
     }),
@@ -2027,7 +2027,7 @@ export const RESPUESTAS_CHAT = {
         de: 'Orientierungs- und Hilfe-Schaltflächen —wie die vollständige Karte {{IMG:H2-fotomapa-moderno}}, die Vintage-Karte {{IMG:H2-fotomapa-vintage}} und der Support-Chat {{IMG:fotochat-boton}}— hängen weder davon ab, wo Sie sich befinden, noch davon, was Sie bereits abgeschlossen haben: Sie sind dazu da, Ihnen zu jedem Zeitpunkt des Abenteuers zu helfen, und werden daher nie blockiert.',
         zh: '定向和帮助类按钮——例如完整地图{{IMG:H2-fotomapa-moderno}}、复古地图{{IMG:H2-fotomapa-vintage}}和客服聊天{{IMG:fotochat-boton}}——不受您所处位置或完成进度的影响：它们的作用是在冒险的任何时刻为您提供帮助，因此永远不会被禁用。',
         pl: 'Przyciski orientacji i pomocy —takie jak pełna mapa {{IMG:H2-fotomapa-moderno}}, mapa w stylu vintage {{IMG:H2-fotomapa-vintage}} oraz czat wsparcia {{IMG:fotochat-boton}}— nie zależą od miejsca ani od tego, co już ukończono: są po to, by pomagać w każdym momencie przygody, więc nigdy się nie blokują.',
-        pt: 'Os botões de orientação e ajuda —como o mapa completo {{IMG:H2-fotomapa-moderno}}, o mapa vintage {{IMG:H2-fotomapa-vintage}} e o chat de suporte {{IMG:fotochat-boton}}— não dependem de onde se encontra nem do que já completou: estão ali para o ajudar em qualquer momento da aventura, por isso nunca ficam bloqueados.',
+        pt: 'Os botões de orientação e ajuda —como o mapa completo {{IMG:H2-fotomapa-moderno}}, o mapa vintage {{IMG:H2-fotomapa-vintage}} e o chat de suporte {{IMG:fotochat-boton}}— não dependem de onde se encontra nem do que já completou: estão ali para ajudar em qualquer momento da aventura, por isso nunca ficam bloqueados.',
         ru: 'Кнопки для ориентирования и помощи —такие как полная карта {{IMG:H2-fotomapa-moderno}}, винтажная карта {{IMG:H2-fotomapa-vintage}} и чат поддержки {{IMG:fotochat-boton}}— не зависят ни от того, где вы находитесь, ни от того, что вы уже завершили: они предназначены помогать вам в любой момент приключения, поэтому никогда не блокируются.',
         uk: 'Кнопки для орієнтування та допомоги —такі як повна карта {{IMG:H2-fotomapa-moderno}}, вінтажна карта {{IMG:H2-fotomapa-vintage}} і чат підтримки {{IMG:fotochat-boton}}— не залежать ні від того, де ви перебуваєте, ні від того, що вже завершили: вони покликані допомагати вам у будь-який момент пригоди, тому ніколи не блокуються.',
     }),
@@ -2209,7 +2209,7 @@ export const RESPUESTAS_CHAT = {
         de: 'Herzlichen Glückwunsch! Sie haben das Abenteuer abgeschlossen. Wir hoffen, dass Ihnen das Erlebnis gefallen hat und diese Route es Ihnen ermöglicht hat, die Umgebung aus einer anderen Perspektive zu entdecken. Falls Sie Lust auf mehr haben, laden wir Sie ein, neue Abenteuer zu entdecken. Wir würden uns freuen, Sie erneut zu begleiten.',
         zh: '恭喜您！您已完成本次冒险。希望您享受了这次体验，也希望这段旅程让您从全新的视角认识了周边环境。如果您还意犹未尽，欢迎探索更多冒险路线，我们很乐意再次陪伴您。',
         pl: 'Gratulacje! Przygoda została ukończona. Mamy nadzieję, że to doświadczenie było przyjemne i że ta trasa pozwoliła odkryć okolicę z zupełnie innej perspektywy. Jeśli jest ochota na więcej, zapraszamy do poznania nowych przygód. Z przyjemnością znów będziemy towarzyszyć w zwiedzaniu.',
-        pt: 'Parabéns! Concluiu a aventura. Esperamos que tenha desfrutado da experiência e que este percurso lhe tenha permitido descobrir a envolvente sob uma perspetiva diferente. Se ficou com vontade de continuar a explorar, convidamo-lo a descobrir novas aventuras. Teremos todo o gosto em voltar a acompanhá-lo.',
+        pt: 'Parabéns! Concluiu a aventura. Esperamos que tenha desfrutado da experiência e que este percurso lhe tenha permitido descobrir a envolvente sob uma perspetiva diferente. Se ficou com vontade de continuar a explorar, deixamos-lhe o convite para descobrir novas aventuras. Teremos todo o gosto em voltar a fazer-lhe companhia.',
         ru: 'Поздравляем! Вы завершили приключение. Надеемся, вам понравился этот опыт и это путешествие позволило вам открыть для себя окрестности с новой стороны. Если вам захотелось продолжить исследования, приглашаем вас открыть для себя новые приключения. Будем рады снова составить вам компанию.',
         uk: 'Вітаємо! Ви завершили пригоду. Сподіваємося, вам сподобався цей досвід і ця подорож дозволила вам відкрити для себе околиці з нового боку. Якщо вам хочеться продовжити дослідження, запрошуємо вас відкрити для себе нові пригоди. Будемо раді знову скласти вам компанію.',
     }),
@@ -2335,7 +2335,7 @@ export const RESPUESTAS_CHAT = {
         de: 'Falls Sie während des Abenteuers ein Problem bemerken, nutzen Sie bitte das Formular in diesem Fenster. Geben Sie nach Möglichkeit das Abenteuer, die Station, an der Sie sich befinden, und eine kurze Beschreibung des Vorfalls an. Je mehr Informationen Sie uns liefern, desto schneller können wir Ihnen helfen und das Erlebnis weiter verbessern.',
         zh: '如果您在冒险过程中发现问题，请使用此窗口中提供的表单反馈。如可能，请注明冒险名称、您所在的站点以及情况的简要描述。您提供的信息越详细，我们就能越快为您提供帮助，并持续改进体验。',
         pl: 'W razie problemu podczas przygody proszę skorzystać z formularza dostępnego w tym samym oknie. Jeśli to możliwe, warto podać nazwę przygody, przystanek oraz krótki opis zdarzenia. Im więcej informacji, tym szybciej możemy pomóc i dalej ulepszać to doświadczenie.',
-        pt: 'Se detetar algum problema durante a aventura, utilize o formulário disponível nesta mesma janela. Se possível, indique a aventura, a paragem em que se encontra e uma breve descrição do sucedido. Quanta mais informação nos fornecer, mais rapidamente poderemos ajudá-lo e continuar a melhorar a experiência.',
+        pt: 'Se detetar algum problema durante a aventura, utilize o formulário disponível nesta mesma janela. Se possível, indique a aventura, a paragem em que se encontra e uma breve descrição do sucedido. Quanta mais informação nos fornecer, mais rapidamente poderemos ajudar e continuar a melhorar a experiência.',
         ru: 'Если во время приключения вы заметили проблему, воспользуйтесь формой, доступной в этом же окне. По возможности укажите название приключения, точку маршрута, на которой вы находитесь, и краткое описание произошедшего. Чем больше информации вы предоставите, тем быстрее мы сможем вам помочь и продолжать улучшать этот опыт.',
         uk: 'Якщо під час пригоди ви помітили проблему, скористайтеся формою, доступною в цьому ж вікні. За можливості вкажіть назву пригоди, точку маршруту, на якій ви перебуваєте, і короткий опис того, що сталося. Що більше інформації ви нам надасте, то швидше ми зможемо вам допомогти й надалі покращувати цей досвід.',
     }),
@@ -2349,7 +2349,7 @@ export const RESPUESTAS_CHAT = {
         de: 'Ja. Die Nachricht wird zusammen mit der Sprache, dem Abenteuer und der Station, an der Sie sich zu diesem Zeitpunkt befinden, gesendet, damit wir den Kontext besser verstehen können. Sie enthält jedoch weder Ihren Namen noch Ihre E-Mail-Adresse oder andere identifizierende Angaben, es sei denn, Sie geben diese selbst in der Nachricht an.',
         zh: '是的，匿名。消息会附带语言、冒险名称以及您当时所在的站点信息，以便我们更好地了解背景情况，但不会包含您的姓名、邮箱或任何其他可识别身份的信息，除非您自己在消息中填写。',
         pl: 'Tak. Wiadomość jest wysyłana wraz z informacją o języku, przygodzie i przystanku, na którym w danej chwili jest urządzenie, co pozwala nam lepiej zrozumieć kontekst, ale nie zawiera imienia, adresu e-mail ani żadnych innych danych identyfikujących, chyba że zostaną one wpisane w treść wiadomości.',
-        pt: 'Sim. A mensagem é enviada juntamente com o idioma, a aventura e a paragem em que se encontra nesse momento, para que possamos compreender melhor o contexto, mas não inclui o seu nome, e-mail ou qualquer outro dado que o identifique, a menos que o escreva você mesmo na mensagem.',
+        pt: 'Sim. A mensagem é enviada juntamente com o idioma, a aventura e a paragem em que se encontra nesse momento, para que possamos compreender melhor o contexto, mas não inclui o seu nome, e-mail ou qualquer outro dado identificativo, a menos que o inclua na própria mensagem.',
         ru: 'Да. Сообщение отправляется вместе с указанием языка, приключения и точки маршрута, на которой вы находитесь в данный момент, чтобы мы могли лучше понять контекст, но оно не включает ваше имя, адрес электронной почты или любые другие данные, позволяющие вас идентифицировать, если вы сами не укажете их в тексте сообщения.',
         uk: 'Так. Повідомлення надсилається разом із мовою, назвою пригоди та точкою маршруту, на якій ви перебуваєте в цей момент, щоб ми могли краще зрозуміти контекст, але воно не містить вашого імені, електронної пошти чи будь-яких інших ідентифікаційних даних, якщо ви самі не вкажете їх у тексті повідомлення.',
     }),
@@ -2397,7 +2397,7 @@ export const JAIME_SCENES = [
         de: 'Willkommen zu diesem neuen Abenteuer! Wir sind Jakob I. von Aragón und María von Kastilien — und freuen uns sehr, Ihre Guides bei dieser Schatzsuche durch Valencia zu sein.',
         zh: '欢迎来到这场全新的冒险！我们是阿拉贡的哈梅一世和卡斯蒂利亚的玛丽亚——很高兴能在这场贯穿瓦伦西亚的寻宝之旅中担任您的向导。',
         pl: 'Witamy! Serdecznie zapraszamy do tej nowej przygody! Jesteśmy Jakub I Aragoński i Maria Kastylijska. Pozwolą Państwo, że będziemy towarzyszyć w pierwszych krokach tego poszukiwania skarbu.',
-        pt: 'Bem-vindos a esta nova aventura! Somos Jaime I de Aragão e Maria de Castela — encantados por ser os vossos guias nesta caça ao tesouro por Valência.',
+        pt: 'Damos-lhe as boas-vindas a esta nova aventura! Somos Jaime I de Aragão e Maria de Castela — e é um prazer acompanhar a sua caça ao tesouro por Valência.',
         ru: 'Добро пожаловать в это новое приключение! Мы — Хайме I Арагонский и Мария Кастильская, и мы рады быть вашими проводниками в этой охоте за сокровищами через Валенсию.',
         uk: 'Ласкаво просимо до нової пригоди! Ми — Хайме I Арагонський та Марія Кастильська, і нам приємно бути вашими провідниками у цьому пошуку скарбів Валенсією.',
     },
@@ -2487,7 +2487,7 @@ export const JAIME_SCENES = [
         de: 'Dieselbe Karte — aber mit dem Charme einer längst vergangenen Epoche. Ein Vintage-Stil, der Sie Jahrhunderte zurückversetzt. Welche gefällt Ihnen besser?',
         zh: '同一张地图——却带着另一个时代的独特魅力。复古风格让您仿佛穿越数百年。您更喜欢哪一个？',
         pl: 'Ten przycisk pokazuje tę samą mapę, ale z duszą dawnej epoki. Styl vintage, który przenosi o wieki wstecz. Którą mapę Państwo wolą?',
-        pt: 'O mesmo mapa — mas com todo o charme de outra época. Um estilo vintage que o leva de volta séculos no tempo. Qual prefere?',
+        pt: 'O mesmo mapa — mas com todo o charme de outra época. Um estilo vintage que recua séculos no tempo. Qual prefere?',
         ru: 'Та же карта — но с духом другой эпохи. Винтажный стиль, который перенесёт вас на несколько веков назад. Какая вам больше нравится?',
         uk: 'Та сама карта — але з духом іншої епохи. Вінтажний стиль, який перенесе вас на кілька століть у минуле. Яка вам більше до вподоби?',
     },
@@ -2532,7 +2532,7 @@ export const JAIME_SCENES = [
         de: 'Möchten Sie schon wissen, wo es als Nächstes hingeht? Drücken Sie diesen Button für ein kurzes Video, das Sie zur nächsten Haltestelle führt. Schauen Sie es so oft wie nötig, um auf Kurs zu bleiben.',
         zh: '想在到达之前就知道前方是什么？按下此按钮，观看一段引导您前往下一站的短视频。随时可以重看，帮助您保持在正确路线上。',
         pl: 'Dla osób, które wolą wiedzieć wcześniej, dokąd zmierzają: po naciśnięciu tego przycisku krótki film poprowadzi do następnego przystanku, tak by nic nie umknęło. W razie potrzeby można obejrzeć go ponownie, aby nie zboczyć z wyznaczonej trasy.',
-        pt: 'Prefere saber para onde vai antes de lá chegar? Prima este botão para um breve vídeo que o guia até à próxima paragem. Reveja-o sempre que precisar para manter a rota certa.',
+        pt: 'Prefere saber para onde vai antes de lá chegar? Prima este botão para ver um breve vídeo com o caminho até à próxima paragem. Reveja-o sempre que precisar para manter a rota certa.',
         ru: 'Хотите знать заранее, куда идти? Нажмите эту кнопку, и короткое видео проведёт вас к следующей остановке. Пересматривайте его сколько угодно, чтобы не сбиться с маршрута.',
         uk: 'Хочете знати, куди прямуєте, ще до прибуття? Натисніть цю кнопку, і коротке відео проведе вас до наступної зупинки. Переглядайте його скільки потрібно, щоб не збитися з маршруту.',
     },
@@ -2624,7 +2624,7 @@ export const JAIME_SCENES = [
         de: 'Selbst die größten Abenteuer brauchen eine wohlverdiente Pause. Wenn Sie sich ausruhen und später weitermachen möchten, aktiviert sich dieser Button automatisch und zeigt Ihnen, wie Sie genau dort weitermachen können, wo Sie aufgehört haben. Drücken Sie ihn, wenn Sie bereit sind.',
         zh: '再伟大的冒险也需要一次应得的休息。如果您需要暂停并稍后继续，此按钮将自动启动，为您显示如何从离开的确切位置返回冒险旅程。当您准备好时，轻触它即可。',
         pl: 'Wielkie przygody też potrzebują zasłużonej przerwy. Gdy przyda się odpoczynek i powrót później, ten przycisk włączy się automatycznie, żeby pokazać, jak wrócić do przygody dokładnie w miejscu, w którym została przerwana. Wystarczy go nacisnąć w odpowiedniej chwili.',
-        pt: 'Até as maiores aventuras precisam de uma pausa bem merecida. Se precisar de descansar e regressar mais tarde, este botão ativar-se-á automaticamente para mostrar-lhe como voltar à sua aventura exatamente onde a deixou. Prima-o quando sentir que está preparado.',
+        pt: 'Até as maiores aventuras precisam de uma pausa bem merecida. Se precisar de descansar e regressar mais tarde, este botão ativar-se-á automaticamente para mostrar-lhe como voltar à sua aventura exatamente onde a deixou. Prima-o quando sentir que é o momento certo.',
         ru: 'Даже самые великие приключения нуждаются в заслуженном отдыхе. Если вам нужно остановиться и вернуться позже, эта кнопка автоматически активируется и покажет, как вернуться к приключению именно там, где вы остановились. Нажмите её, когда будете готовы.',
         uk: 'Навіть найбільші пригоди потребують заслуженого відпочинку. Якщо вам потрібно зупинитися і повернутися пізніше, ця кнопка автоматично активується і покаже, як повернутися до пригоди саме там, де ви зупинилися. Натисніть її, коли будете готові.',
     },
@@ -2669,7 +2669,7 @@ export const JAIME_SCENES = [
         de: 'Alles bereit. Valencia wartet auf Sie — mit seinen Denkmälern, Geheimnissen und Herausforderungen. Das Abenteuer beginnt!',
         zh: '一切就绪。瓦伦西亚在等待着您——带着它的名胜、秘密与挑战。让冒险开始吧！',
         pl: 'Wszystko gotowe. Walencja czeka ze swoimi zabytkami, tajemnicami i wyzwaniami. Niech przygoda się rozpocznie!',
-        pt: 'Tudo pronto. Valência aguarda-o — com os seus monumentos, os seus segredos e os seus desafios. Que a aventura comece!',
+        pt: 'Tudo pronto. Valência espera por si — com os seus monumentos, os seus segredos e os seus desafios. Que a aventura comece!',
         ru: 'Всё готово. Валенсия ждёт вас — с памятниками, тайнами и испытаниями. Пусть приключение начнётся!',
         uk: 'Все готово. Валенсія чекає на вас — з пам\'ятками, таємницями та випробуваннями. Нехай пригода розпочнеться!',
     },
@@ -2700,7 +2700,7 @@ export const TEXTOS_BUZON_SUGERENCIAS = {
     ja: { titulo: 'ご意見はありますか？', placeholder: '改善点や気になる点があれば教えてください…', boton: '送信', gracias: 'ありがとうございます。メッセージを受け取りました。' },
     zh: { titulo: '有什么建议吗？', placeholder: '请告诉我们可以改进的地方，或者是否有什么不对劲……', boton: '发送', gracias: '谢谢！我们已收到您的留言。' },
     pl: { titulo: 'Jakieś sugestie?', placeholder: 'Prosimy napisać, co warto poprawić albo co się nie zgadza...', boton: 'Wysłać', gracias: 'Dziękujemy! Wiadomość została odebrana.' },
-    pt: { titulo: 'Alguma sugestão?', placeholder: 'Diga-nos o que poderíamos melhorar, ou se algo não bate certo...', boton: 'Enviar', gracias: 'Obrigado! A sua mensagem foi recebida.' },
+    pt: { titulo: 'Alguma sugestão?', placeholder: 'Diga-nos o que poderíamos melhorar, ou se algo não bate certo...', boton: 'Enviar', gracias: 'Agradecemos o seu contributo! A sua mensagem foi recebida.' },
     ru: { titulo: 'Есть пожелания?', placeholder: 'Расскажите, что можно улучшить, или если что-то не сходится...', boton: 'Отправить', gracias: 'Спасибо! Ваше сообщение получено.' },
     uk: { titulo: 'Маєте пропозицію?', placeholder: 'Розкажіть, що можна покращити, або якщо щось не сходиться...', boton: 'Надіслати', gracias: 'Дякуємо! Ваше повідомлення отримано.' },
 };
@@ -2715,7 +2715,7 @@ export const TEXTOS_VALORACION = {
     ja: { preguntaLigera: 'ここまでいかがですか？', preguntaFinal: '冒険はいかがでしたか？', comentario: '詳しく教えてください（任意）', botonFacebook: 'Facebookでシェアする' },
     zh: { preguntaLigera: '目前感觉怎么样？', preguntaFinal: '这次冒险怎么样？', comentario: '请告诉我们更多（可选）', botonFacebook: '在Facebook上分享给大家' },
     pl: { preguntaLigera: 'Jak wrażenia do tej pory?', preguntaFinal: 'Jak podobała się przygoda?', comentario: 'Prosimy napisać więcej (opcjonalnie)', botonFacebook: 'Opowiedzieć o tym na Facebooku' },
-    pt: { preguntaLigera: 'Como está a correr até agora?', preguntaFinal: 'Como foi a aventura?', comentario: 'Conte-nos mais (opcional)', botonFacebook: 'Conte a outros no Facebook' },
+    pt: { preguntaLigera: 'Como está a correr até agora?', preguntaFinal: 'Como foi a aventura?', comentario: 'Conte-nos mais (opcional)', botonFacebook: 'Conte a outras pessoas no Facebook' },
     ru: { preguntaLigera: 'Как вам пока что?', preguntaFinal: 'Как вам приключение?', comentario: 'Расскажите подробнее (необязательно)', botonFacebook: 'Расскажите об этом на Facebook' },
     uk: { preguntaLigera: 'Як вам поки що?', preguntaFinal: 'Як вам пригода?', comentario: 'Розкажіть детальніше (необов\'язково)', botonFacebook: 'Розкажіть про це на Facebook' },
 };
