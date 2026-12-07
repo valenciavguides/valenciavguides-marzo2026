@@ -120,12 +120,16 @@ test.describe('RG — Llegada por ventana deslizante, tolerante a ruido GPS real
   test('RG-3. Ruido 12m/18m alrededor del radio real de 15m SÍ confirma llegada (reporte de campo)', async ({ page }) => {
     // 12 m/18 m caen uno a cada lado del radio de llegada de 15 m — nunca 2 lecturas SEGUIDAS dentro, por construcción.
     // Con "2 seguidas" esto no confirmaba la llegada nunca, por muchas lecturas que pasaran. Lo que este test comprueba
-    // es la ventana deslizante, no el radio (eso es RG-5): los valores tienen que caer uno a cada lado de ese radio.
-    for (let i = 0; i < 12; i++) {
-      const metros = i % 2 === 0 ? 12 : 18;
-      await enviarLectura(page, puntoADistancia(PARADA.lat, PARADA.lng, metros, 90));
-    }
-    await conLlegada(page, 'Ruido oscilando alrededor del radio real debe confirmar llegada con la ventana deslizante');
+    // es la ventana deslizante, no el radio (eso es RG-5): los valores tienen que caer uno a cada lado de ese radio. Una
+    // lectura por vuelta, cada 300 ms como el GPS (spec 229, llegar), hasta que la llegada consta en la ficha: lo que pasa
+    // si la oscilación sigue después de llegar es la salida de rango (spec 229). A unos milisegundos una de otra, la de
+    // 18 m llega a hijo2 antes de que el padre le confirme la llegada, y eso no lo hace ningún GPS.
+    let lecturas = 0;
+    await expect.poll(async () => {
+      await enviarLectura(page, puntoADistancia(PARADA.lat, PARADA.lng, lecturas++ % 2 === 0 ? 12 : 18, 90));
+      return llegadaEnLaFicha(page);
+    }, { timeout: 15_000, intervals: [300], message: 'Ruido oscilando alrededor del radio real debe confirmar llegada con la ventana deslizante' }).toBe(true);
+    expect(lecturas, 'en pocas lecturas').toBeLessThanOrEqual(12);
   });
 
   // RG-3 comprueba la ventana deslizante, no el radio: 12m y 18m caerían los dos dentro de

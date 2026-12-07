@@ -261,15 +261,17 @@ const MARCO_VACIO = '/tests/e2e/helpers/marco-vacio.html';
  *
  * @param {import('@playwright/test').Page} page
  * @param {string} fichero  p.ej. 'retos-hijo4.html'
- * @param {{esperarPreparado?: boolean, confirmar?: boolean}} [opciones]  `esperarPreparado: false` para los
+ * @param {{esperarPreparado?: boolean, confirmar?: boolean, esperarCarga?: boolean}} [opciones]  `esperarPreparado: false` para los
  *        nietos (puzzle, vídeo), que no hacen el saludo de los hijos: no mandan `HIJO_PREPARADO` ni lo tienen
  *        que mandar, porque no participan del arranque de la aplicación. `confirmar: true` le contesta el
  *        apretón de manos como el padre (`PADRE_CONFIRMA_HIJO_LISTO`) y espera a que enseñe su interfaz: sin
- *        confirmación un hijo sigue oculto, como en la aplicación (§26.13, spec 180).
+ *        confirmación un hijo sigue oculto, como en la aplicación (§26.13, spec 180). `esperarCarga: false` no espera
+ *        el `load` del marco, solo a que su documento sea el del fichero: para un marco que retiene a propósito algo que
+ *        pidió al arrancar (spec 253, TS-2c), porque WebKit no da el `load` hasta que llega.
  */
-async function abrirHijoEnMarco(page, fichero, { esperarPreparado = true, confirmar = false } = {}) {
+async function abrirHijoEnMarco(page, fichero, { esperarPreparado = true, confirmar = false, esperarCarga = true } = {}) {
   await page.goto(MARCO_VACIO);
-  await page.evaluate((src) => new Promise((resolve) => {
+  await page.evaluate(({ src, esperarCarga }) => new Promise((resolve) => {
     const el = document.createElement('iframe');
     el.id = 'marco-hijo';
     // Con el tamaño por defecto de un iframe (300x150) la maquetacion de las paginas que
@@ -279,9 +281,18 @@ async function abrirHijoEnMarco(page, fichero, { esperarPreparado = true, confir
     // Ruta ABSOLUTA: el marco vive en /tests/e2e/helpers/, y una relativa cargaria un 404
     // —cuyo body tambien existe— culpando al codigo de un fallo del arnes.
     el.src = `/${src}`;
-    el.addEventListener('load', () => resolve(), { once: true });
+    if (esperarCarga) el.addEventListener('load', () => resolve(), { once: true });
     document.body.appendChild(el);
-  }), fichero);
+    if (!esperarCarga) resolve();
+  }), { src: fichero, esperarCarga });
+
+  if (!esperarCarga) {
+    const hastaQueNavegue = Date.now() + BOOT_TIMEOUT;
+    while (!page.frames().some((f) => f.url().includes(fichero))) {
+      if (Date.now() > hastaQueNavegue) throw new Error(`El marco no llegó a ${fichero} en ${BOOT_TIMEOUT} ms`);
+      await page.waitForTimeout(50); // VENTANA-OBSERVACION: sondeo de la navegación del marco, acotado arriba
+    }
+  }
 
   const url = await page.evaluate(() =>
     document.getElementById('marco-hijo')?.contentDocument?.location?.href || '');

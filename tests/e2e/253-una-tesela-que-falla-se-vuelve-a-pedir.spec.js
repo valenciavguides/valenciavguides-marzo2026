@@ -92,6 +92,10 @@ async function comprobarQueCargan(marco, pedidas, { timeout = 30_000 } = {}) {
   expect(vistas.filter((p) => p.length < 2 || !/_v=/.test(p[1])), 'cada una, otra vez y con otra dirección').toEqual([]);
 }
 
+// Sin el service worker: con él activo, en WebKit `context.route` no atiende las teselas que pide la página (salen a la
+// red de verdad), ni `page.route` una navegación (feedback del proyecto, specs 89, 114, 117 y 200).
+test.use({ serviceWorkers: 'block' });
+
 test.describe('TS — Una tesela que falla se vuelve a pedir, en los tres mapas', () => {
   test('TS-1. El mapa del padre: cada tesela de satélite que falla la primera vez se vuelve a pedir', async ({ page, context }) => {
     test.setTimeout(120_000);
@@ -149,7 +153,9 @@ test.describe('TS — Una tesela que falla se vuelve a pedir, en los tres mapas'
       return route.fulfill({ contentType: 'image/png', body: TESELA });
     });
     try {
-      const marco = await abrirHijoEnMarco(page, 'mapa-completo.html', { esperarPreparado: false });
+      // Sin esperar el `load` del marco: WebKit no lo da hasta que llegan las imágenes que el documento pidió al arrancar,
+      // y las primeras teselas no contestan hasta el final.
+      const marco = await abrirHijoEnMarco(page, 'mapa-completo.html', { esperarPreparado: false, esperarCarga: false });
       await marco.waitForFunction(() => typeof globalThis.L !== 'undefined' && document.querySelector('#map .leaflet-tile-pane'), null, { timeout: 30_000 });
       await comprobarQueCargan(marco, pedidas, { timeout: 60_000 });
       const antesDelPlazo = [...instantes].filter(([, t]) => t[1] - t[0] < 15_000).map(([tesela]) => tesela);

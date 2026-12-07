@@ -72,6 +72,13 @@
         z-index: 20; /* Asegura que esté por encima del canvas */
         box-sizing: border-box;
     }
+    /* Los tres botones, en una fila flexible: la caja mide lo que ellos. Como línea de texto tomaría la letra del cuerpo
+       (css/textos.css), mucho mayor que la escala del puzzle en un teléfono, y la barra crecería hasta tapar la parte de
+       arriba del lienzo, que empieza a 3,125rem. */
+    #leftControls {
+        display: flex;
+        align-items: center;
+    }
     #topBar button {
         padding: 0.4em 0.8em;
         font-size: 0.9rem;

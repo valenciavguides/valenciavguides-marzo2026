@@ -136,7 +136,12 @@ for (const gesto of ['ratón', 'dedo']) {
       await pulsar(page.locator('#btn-chat-soporte'));
       await expect.poll(() => seVe(page.mainFrame(), '#hijo6-chat'), { timeout: 10_000, message: 'el asistente se abre' }).toBe(true);
       const chat = page.frameLocator('#hijo6-chat');
-      await chat.locator('#buzon-texto').fill(`Sugerencia CP-1 ${gesto} ${test.info().project.name}`);
+      // Como una persona: primero toca el cuadro, y después escribe. Firefox pierde lo que se escribe en el cuadro de un
+      // marco recién enseñado si nadie lo ha tocado.
+      const sugerencia = `Sugerencia CP-1 ${gesto} ${test.info().project.name}`;
+      await pulsar(chat.locator('#buzon-texto'));
+      await chat.locator('#buzon-texto').fill(sugerencia);
+      await expect(chat.locator('#buzon-texto'), 'lo escrito, en el cuadro').toHaveValue(sugerencia);
       await pulsar(chat.locator('#buzon-boton'));
       await expect.poll(() => marco(page, 'hijo6-chat').evaluate(() => document.getElementById('buzon-gracias').classList.contains('visible')), {
         timeout: 15_000, message: '«Enviar» manda la sugerencia: las gracias',
@@ -180,9 +185,9 @@ for (const gesto of ['ratón', 'dedo']) {
         await expect.poll(() => sel.evaluate((c) => document.getElementById(c).textContent.trim().length > 200, cuadro), {
           timeout: 15_000, message: `P${pantalla}: su texto llega`,
         }).toBe(true);
-        // Leído hasta abajo (lo mide el spec 244): aquí se mide el botón.
-        await sel.evaluate((c) => { const caja = document.getElementById(c); caja.scrollTop = caja.scrollHeight; }, cuadro);
-        await expect.poll(() => sel.evaluate((b) => document.getElementById(b).disabled, boton), { timeout: 5_000, message: `P${pantalla}: el botón, encendido` }).toBe(false);
+        // Leído hasta abajo (lo mide el spec 244): aquí se mide el botón. Se baja hasta el final en cada vuelta de la espera,
+        // como quien sigue bajando: el texto aún puede crecer un poco después de llegar.
+        await expect.poll(() => sel.evaluate(({ c, b }) => { const caja = document.getElementById(c); caja.scrollTop = caja.scrollHeight; return document.getElementById(b).disabled; }, { c: cuadro, b: boton }), { timeout: 5_000, message: `P${pantalla}: el botón, encendido` }).toBe(false);
         await pulsar(selLoc.locator(`#${boton}`));
         await expect.poll(() => seVe(sel, `#pantalla${siguiente}`), { timeout: 10_000, message: `P${pantalla}: el botón lleva a P${siguiente}` }).toBe(true);
       }

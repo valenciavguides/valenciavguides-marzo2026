@@ -14,6 +14,8 @@
  *         pantalla siguiente.
  *   LG-3  Los hijos que carga el padre (hijo1 a hijo6): el del padre, que viaja en el apretón de manos (PADRE_DATOS, de
  *         contestarHijoPreparado) y que el bus de cada hijo pone en su documento.
+ *         Firefox no calcula los estilos de un documento cuyo iframe está oculto (hijo4, hijo5 y hijo6 hasta que se
+ *         usan): cada marco oculto se enseña un momento para medirlo, como lo enseña la aplicación al usarlo.
  *   LG-4  El puzzle y el mapa completo: el de quien los contiene, por el mismo apretón de manos.
  *   LG-5  Lo que se abre fuera del bus, por su `?lang=` (js/idioma-por-direccion.js): el vídeo de introducción y las cuatro
  *         páginas de hijo1, que hijo1 abre con el suyo; sin `?lang=`, la página se queda con el suyo.
@@ -35,6 +37,33 @@ const idiomaDe = (f) => f.evaluate(() => ({
   lang: document.documentElement.lang,
   cjk: getComputedStyle(document.documentElement).getPropertyValue('--vv-fuentes-cjk').split(',')[0].trim().replace(/["']/g, ''),
 }));
+
+/**
+ * El idioma de un hijo del padre, medido con su marco a la vista: Firefox no calcula los estilos de un documento cuyo
+ * iframe está oculto, y la fuente saldría vacía. Si lo está, se enseña un momento y se deja como estaba.
+ */
+async function idiomaDeHijo(page, nombre) {
+  const antes = await page.evaluate((n) => {
+    const el = document.querySelector(`iframe[name="${n}"]`);
+    if (!el) return null;
+    const estilo = el.getAttribute('style');
+    el.style.setProperty('display', 'block', 'important');
+    el.style.setProperty('visibility', 'visible', 'important');
+    el.getBoundingClientRect(); // el marco, ya en la maqueta del padre: su documento tiene estilos
+    return { estilo };
+  }, nombre);
+  if (!antes) return null;
+  try {
+    const marco = page.frames().find((f) => f.name() === nombre);
+    return marco ? await idiomaDe(marco) : null;
+  } finally {
+    await page.evaluate(({ n, estilo }) => {
+      const el = document.querySelector(`iframe[name="${n}"]`);
+      if (estilo === null) el?.removeAttribute('style');
+      else el?.setAttribute('style', estilo);
+    }, { n: nombre, estilo: antes.estilo });
+  }
+}
 
 async function arrancarPadre(page) {
   await page.addInitScript({ path: MAPLIBRE_STUB });
@@ -77,8 +106,7 @@ test.describe('LG — Cada página dice su idioma', () => {
     await cargarHijosDelPadre(page, { casa: true, idioma: 'ja' });
     const idiomas = {};
     for (const nombre of HIJOS) {
-      const marco = page.frames().find((f) => f.name() === nombre);
-      idiomas[nombre] = marco ? await idiomaDe(marco) : null;
+      idiomas[nombre] = await idiomaDeHijo(page, nombre);
     }
     expect(idiomas, 'cada hijo, en japonés y con Noto Sans JP primero').toEqual(Object.fromEntries(HIJOS.map((h) => [h, { lang: 'ja', cjk: 'VV Noto Sans JP' }])));
   });

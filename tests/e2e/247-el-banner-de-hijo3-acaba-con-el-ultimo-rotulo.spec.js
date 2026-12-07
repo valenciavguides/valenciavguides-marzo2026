@@ -12,7 +12,8 @@
  *
  *   BH-1  Dos rótulos en la misma tarea, por el controlador real de hijo3 (uno corto y uno largo): justo después, el banner
  *         dice el último, y dos fotogramas después también, corriendo con su copia, sin rastro del primero. Control: el
- *         corto con su copia cabe en el banner y el largo no.
+ *         corto con su copia cabe en el banner y el largo no: si no cupiera, la medida del largo escribiría el suyo
+ *         encima y el fallo no se vería. En un teléfono el banner mide unos 160 px: el corto es una letra.
  *   BH-2  Un rótulo largo solo: dos fotogramas después, corre, con su copia (el mismo rótulo, oculta a los lectores).
  *   BH-3  Un rótulo corto solo: dos fotogramas después, quieto y sin copia.
  *
@@ -26,7 +27,7 @@ const path = require('path');
 const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, cargarHijosDelPadre } = require('./helpers/boot');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
-const CORTO = '📌0: A 🧭';
+const CORTO = 'A';
 const LARGO = '📌1: Torres de Serranos → 🎯: Plaza de la Crida (Puente de Serranos) — Torres de Serranos → Plaza de la Crida 🧭';
 
 /**
@@ -69,6 +70,8 @@ test.describe('BH — El banner de hijo3 acaba con el último rótulo que le lle
     await page.waitForFunction(() => globalThis.estadoPadre?.hijosInicializados?.has('hijo3'), null, { timeout: 90_000 });
     hijo3 = page.frames().find((f) => f.url().includes('audio-hijo3.html'));
     expect(hijo3 == null, 'el marco de hijo3').toBe(false);
+    // El banner, ya con su tamaño (hijo3 se enseña al estar listo): sin él, todo «cabe».
+    await hijo3.waitForFunction(() => document.getElementById('titulo-parada')?.clientWidth > 0, null, { timeout: 15_000 });
   });
 
   test('BH-1. Dos rótulos en la misma tarea: el banner acaba con el último', async () => {

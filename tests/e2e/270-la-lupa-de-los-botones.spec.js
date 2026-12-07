@@ -16,7 +16,7 @@
  *         corriendo; y 1,5 s después del último movimiento vuelven a su sitio.
  *   LU-4  Dos dedos sobre el botón de audio (en el padre): crece la fila de abajo entera, hijo3 con él.
  *
- * Los toques se mandan como eventos con sus `touches` (clientX/clientY y screenX/screenY), en cualquier navegador.
+ * Los toques se mandan como eventos con sus dedos (clientX/clientY y screenX/screenY; helpers/toques.js), en cualquier navegador.
  *
  * ROJO ANTES QUE VERDE: sin la lupa caen los cuatro.
  */
@@ -25,17 +25,11 @@
 const { test, expect } = require('@playwright/test');
 const path = require('path');
 const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, cargarHijosDelPadre } = require('./helpers/boot');
+const { tocar } = require('./helpers/toques');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 
 test.use({ viewport: { width: 390, height: 844 } });
-
-/** Un evento de toque con sus dedos, en el documento del frame `f` (o en un elemento suyo). */
-const tocar = (f, tipo, dedos, selector = null) => f.evaluate(({ tipo, dedos, selector }) => {
-  const ev = new Event(tipo, { bubbles: true, cancelable: true });
-  Object.defineProperty(ev, 'touches', { value: dedos.map((d, i) => ({ identifier: i, ...d })) });
-  (selector ? document.querySelector(selector) : document).dispatchEvent(ev);
-}, { tipo, dedos, selector });
 
 /** La caja de una pieza en el padre, y su transformación. */
 const pieza = (page, id) => page.evaluate((i) => {

@@ -12,6 +12,9 @@
  *   ZT-2  El pellizco con dos dedos sobre el texto lo agranda; el contrario, lo achica.
  *   ZT-3  La escala tiene sus topes (0,8 y 3) y se queda: al cerrar la ventana y volverla a abrir, el texto sale igual.
  *
+ * Los dos dedos y el Ctrl+rueda se mandan como eventos sobre el texto (los dedos, con helpers/toques.js; la rueda, un
+ * WheelEvent con ctrlKey), igual en los cuatro navegadores.
+ *
  * ROJO ANTES QUE VERDE: sin zoomDelTexto caen los tres: el gesto no cambia nada.
  */
 'use strict';
@@ -19,6 +22,7 @@
 const { test, expect } = require('@playwright/test');
 const path = require('path');
 const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./helpers/boot');
+const { tocar } = require('./helpers/toques');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const IMAGEN = 'imagenes/imagenes-aplicación/imagen-no-internet.png';
@@ -44,17 +48,17 @@ const medidas = (page) => page.evaluate(() => {
 });
 
 /** Un pellizco de dos dedos sobre el texto, de `desde` a `hasta` píxeles de separación. */
-const pellizcar = (page, desde, hasta) => page.evaluate(({ desde, hasta }) => {
-  const el = document.getElementById('texto-parada-overlay');
-  const r = el.getBoundingClientRect();
-  const cx = r.left + r.width / 2;
-  const cy = r.top + r.height / 2;
-  const toques = (sep) => [0, 1].map((i) => new Touch({ identifier: i, target: el, clientX: cx + (i ? sep / 2 : -sep / 2), clientY: cy }));
-  const lanzar = (tipo, sep) => el.dispatchEvent(new TouchEvent(tipo, { touches: sep === null ? [] : toques(sep), bubbles: true, cancelable: true }));
-  lanzar('touchstart', desde);
-  for (let i = 1; i <= 5; i++) lanzar('touchmove', desde + ((hasta - desde) * i) / 5);
-  lanzar('touchend', null);
-}, { desde, hasta });
+async function pellizcar(page, desde, hasta) {
+  const TEXTO_SEL = '#texto-parada-overlay';
+  const { cx, cy } = await page.evaluate((sel) => {
+    const r = document.querySelector(sel).getBoundingClientRect();
+    return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+  }, TEXTO_SEL);
+  const dedos = (sep) => [{ clientX: cx - sep / 2, clientY: cy }, { clientX: cx + sep / 2, clientY: cy }];
+  await tocar(page, 'touchstart', dedos(desde), TEXTO_SEL);
+  for (let i = 1; i <= 5; i++) await tocar(page, 'touchmove', dedos(desde + ((hasta - desde) * i) / 5), TEXTO_SEL);
+  await tocar(page, 'touchend', [], TEXTO_SEL);
+}
 
 test.describe('ZT — El pellizco agranda solo el texto', () => {
   test.use({ hasTouch: true });
@@ -69,11 +73,11 @@ test.describe('ZT — El pellizco agranda solo el texto', () => {
   test('ZT-1. Ctrl+rueda sobre el texto agranda su letra y la de su título; la imagen y la ventana no cambian', async ({ page }) => {
     await abrir(page);
     const antes = await medidas(page);
-    const caja = await page.locator('#texto-parada-overlay').boundingBox();
-    await page.mouse.move(caja.x + caja.width / 2, caja.y + caja.height / 2);
-    await page.keyboard.down('Control');
-    await page.mouse.wheel(0, -300);
-    await page.keyboard.up('Control');
+    await page.evaluate(() => {
+      const el = document.getElementById('texto-parada-overlay');
+      const r = el.getBoundingClientRect();
+      el.dispatchEvent(new WheelEvent('wheel', { deltaY: -300, deltaMode: 0, ctrlKey: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, bubbles: true, cancelable: true }));
+    });
     await expect.poll(async () => (await medidas(page)).letra, { timeout: 5_000, message: 'la letra del texto crece' }).toBeGreaterThan(antes.letra * 1.3);
     const despues = await medidas(page);
     expect(despues.titulo, 'y la de su título').toBeGreaterThan(antes.titulo * 1.3);

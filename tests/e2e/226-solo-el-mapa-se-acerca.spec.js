@@ -16,6 +16,8 @@
  *         acción por defecto; uno de un dedo y una rueda sin Ctrl la conservan (control).
  *   ZP-2  En la selección y en el asistente (hijo6), los tres la conservan: allí la página se puede acercar.
  *
+ * Los toques se mandan como eventos con sus dedos (helpers/toques.js), igual en los cuatro navegadores.
+ *
  * ROJO ANTES QUE VERDE: sin el módulo cae ZP-1 en los seis documentos; ZP-2 pasa antes y después.
  */
 'use strict';
@@ -23,24 +25,28 @@
 const { test, expect } = require('@playwright/test');
 const path = require('path');
 const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, cargarHijosDelPadre } = require('./helpers/boot');
+const { tocar } = require('./helpers/toques');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 
 test.use({ hasTouch: true });
 
 /** En el documento de `marco`: si cada gesto queda sin su acción por defecto. */
-const gestos = (marco) => marco.evaluate(() => {
-  const objetivo = document.body;
-  const toque = (id, x) => new Touch({ identifier: id, target: objetivo, clientX: x, clientY: 100 });
-  const cancelado = (evento) => { objetivo.dispatchEvent(evento); return evento.defaultPrevented; };
+const gestos = async (marco) => {
+  const otros = await marco.evaluate(() => {
+    const cancelado = (evento) => { document.body.dispatchEvent(evento); return evento.defaultPrevented; };
+    return {
+      gestoSafari: cancelado(new Event('gesturestart', { bubbles: true, cancelable: true })),
+      ctrlRueda: cancelado(new WheelEvent('wheel', { ctrlKey: true, deltaY: -100, bubbles: true, cancelable: true })),
+      rueda: cancelado(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true })),
+    };
+  });
   return {
-    dosDedos: cancelado(new TouchEvent('touchmove', { touches: [toque(1, 50), toque(2, 150)], bubbles: true, cancelable: true })),
-    gestoSafari: cancelado(new Event('gesturestart', { bubbles: true, cancelable: true })),
-    ctrlRueda: cancelado(new WheelEvent('wheel', { ctrlKey: true, deltaY: -100, bubbles: true, cancelable: true })),
-    unDedo: cancelado(new TouchEvent('touchmove', { touches: [toque(1, 50)], bubbles: true, cancelable: true })),
-    rueda: cancelado(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true })),
+    dosDedos: await tocar(marco, 'touchmove', [{ clientX: 50, clientY: 100 }, { clientX: 150, clientY: 100 }], 'body'),
+    unDedo: await tocar(marco, 'touchmove', [{ clientX: 50, clientY: 100 }], 'body'),
+    ...otros,
   };
-});
+};
 
 test.describe('ZP — En la pantalla principal solo se acerca el mapa', () => {
   test.beforeEach(async ({ page, context }) => {

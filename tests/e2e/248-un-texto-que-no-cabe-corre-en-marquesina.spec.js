@@ -17,7 +17,8 @@
  *   MQ-2  La función: un texto largo corre con su copia (oculta a los lectores, con el mismo texto) y devuelve lo que dura
  *         una vuelta, la que lleva puesta; uno el doble de largo tarda el doble (la velocidad de lectura es fija); uno
  *         corto queda quieto, sin copia, y devuelve 0; de dos seguidos manda el último; y al cambiar la caja de tamaño
- *         vuelve a medir (estrecha, corre; ancha otra vez, quieta).
+ *         vuelve a medir (estrecha, corre; ancha otra vez, quieta), con un texto que cabe en la pantalla de un teléfono: la
+ *         caja de la marquesina no pasa del ancho de su contenedor, y las dos medidas salen del ancho del texto.
  *   MQ-3  El listado de paradas de la Aventura1 en un móvil (390 × 844): cada fila se lee entera —su texto, sin «…»— o
  *         corre. Control: alguna fila corre.
  *   MQ-4  P7: la línea de datos de una aventura que no cabe en su botón corre, con su texto entero; la de una que cabe,
@@ -41,6 +42,7 @@ const RAIZ = path.join(__dirname, '..', '..');
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const LARGO = 'Un texto bastante más largo de lo que cabe en doscientos píxeles, para que tenga que correr';
 const CORTO = 'Corto';
+const MEDIO = 'Cabe en la ancha, no en la estrecha';
 
 async function arrancarPadre(page) {
   await page.addInitScript({ path: MAPLIBRE_STUB });
@@ -115,7 +117,7 @@ test.describe('MQ — Un texto que no cabe en su línea nunca se corta: corre en
     });
 
     test('MQ-2. La función: corre si no cabe, quieta si cabe, manda el último, y vuelve a medir al cambiar de tamaño', async ({ page }) => {
-      const r = await page.evaluate(async ({ largo, corto }) => {
+      const r = await page.evaluate(async ({ largo, corto, medio }) => {
         const { ponerEnMarquesina } = await import('/js/utils.js');
         const estado = (caja) => {
           const copia = caja.querySelector('.marquesina-copia');
@@ -136,18 +138,26 @@ test.describe('MQ — Un texto que no cabe en su línea nunca se corta: corre en
         const [vPrimero, vSegundo] = await Promise.all([primero, segundo]);
         await globalThis.__dosFotogramas();
         const dosSeguidos = { vPrimero, vSegundo, ...estado(c) };
-        const d = globalThis.__cajaDePrueba(1200);
-        await ponerEnMarquesina(d, largo);
+        // Al cambiar de tamaño: un texto que cabe en la caja ancha y no en la estrecha, y las dos, del ancho del texto.
+        const muestra = document.body.appendChild(document.createElement('span'));
+        muestra.style.cssText = 'position:fixed;visibility:hidden;white-space:nowrap;font:16px sans-serif;';
+        muestra.textContent = medio;
+        const natural = muestra.getBoundingClientRect().width;
+        muestra.remove();
+        const anchoGrande = Math.ceil(natural) + 40;
+        const anchoPequeno = Math.floor(natural / 2);
+        const d = globalThis.__cajaDePrueba(anchoGrande);
+        await ponerEnMarquesina(d, medio);
         const ancha = estado(d).corre;
-        d.style.width = '200px';
+        d.style.width = `${anchoPequeno}px`;
         await globalThis.__dosFotogramas();
         const estrecha = estado(d).corre;
-        d.style.width = '1200px';
+        d.style.width = `${anchoGrande}px`;
         await globalThis.__dosFotogramas();
         const anchaOtraVez = estado(d).corre;
         for (const x of [a, b, c, d, e]) x.remove();
-        return { largoSolo, vueltaDoble, cortoSolo, dosSeguidos, tamano: { ancha, estrecha, anchaOtraVez } };
-      }, { largo: LARGO, corto: CORTO });
+        return { largoSolo, vueltaDoble, cortoSolo, dosSeguidos, tamano: { ancha, estrecha, anchaOtraVez }, cabeEnPantalla: anchoGrande <= innerWidth };
+      }, { largo: LARGO, corto: CORTO, medio: MEDIO });
       const { vuelta, puesta, ...largo } = r.largoSolo;
       expect(largo, 'un texto largo corre con su copia, oculta, sin estilo en línea').toEqual({ conEstilo: false, corre: true, texto: LARGO, copia: { texto: LARGO, oculta: 'true' } });
       expect(vuelta, 'y dice lo que dura la vuelta').toBeGreaterThan(0);
@@ -156,6 +166,7 @@ test.describe('MQ — Un texto que no cabe en su línea nunca se corta: corre en
       expect(r.vueltaDoble / vuelta, 'uno el doble de largo tarda el doble').toBeLessThan(2.2);
       expect(r.cortoSolo, 'uno corto, quieto y sin copia').toEqual({ vuelta: 0, corre: false, texto: CORTO, copia: null });
       expect(r.dosSeguidos, 'de dos seguidos manda el último').toEqual({ vPrimero: 0, vSegundo: 0, corre: false, texto: CORTO, copia: null });
+      expect(r.cabeEnPantalla, 'control: la caja ancha cabe en la pantalla').toBe(true);
       expect(r.tamano, 'al cambiar la caja de tamaño vuelve a medir').toEqual({ ancha: false, estrecha: true, anchaOtraVez: false });
     });
 

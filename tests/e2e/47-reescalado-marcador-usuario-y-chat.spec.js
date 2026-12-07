@@ -466,9 +466,10 @@ test.describe('CH — El chat es alcanzable desde el padre', () => {
       globalThis.estadoPadre.indiceProgreso = 3;
       return elementos[3].nombre;
     });
-    const asistente = page.frames().find(f => f.url().endsWith('/chat-hijo6.html'));
+    // El asistente, por el nombre de su marco y en cada vuelta de la espera: la espera mira siempre el marco que hay.
+    const asistente = () => page.frames().find((f) => f.name() === 'hijo6-chat');
     await page.evaluate(() => document.getElementById('btn-chat-soporte').click());
-    await expect.poll(() => asistente.evaluate(() => globalThis.__paradaParaElAsistente), { timeout: 10000, message: 'el nombre del elemento en curso' })
+    await expect.poll(() => asistente().evaluate(() => globalThis.__paradaParaElAsistente), { timeout: 10000, message: 'el nombre del elemento en curso' })
       .toBe(esperado);
   });
 });

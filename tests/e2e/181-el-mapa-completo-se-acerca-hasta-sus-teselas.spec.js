@@ -27,9 +27,15 @@ const { abrirHijoEnMarco } = require('./helpers/boot');
 
 const TESELA = fs.readFileSync(path.join(__dirname, '../../imagenes/imagenes-aplicación/logo-splash-192.png'));
 
-/** El fondo tal como está: sus teselas en la página, de qué niveles, y si Leaflet anima. */
+/**
+ * El fondo tal como está: las teselas del nivel en el que está el mapa, de qué nivel, y si Leaflet anima. El nivel es el
+ * de la capa de teselas de arriba (Leaflet le da el mayor z-index): las de otros niveles se quedan debajo mientras
+ * llegan las nuevas, y en WebKit alguna se queda, tapada.
+ */
 const estado = (marco) => marco.evaluate(() => {
-  const imgs = [...document.querySelectorAll('.leaflet-tile-pane img.leaflet-tile')];
+  const capas = [...document.querySelectorAll('.leaflet-tile-pane .leaflet-tile-container')];
+  const arriba = capas.reduce((a, c) => (!a || Number(c.style.zIndex) > Number(a.style.zIndex) ? c : a), null);
+  const imgs = arriba ? [...arriba.querySelectorAll('img.leaflet-tile')] : [];
   const niveles = [...new Set(imgs.map((i) => (i.getAttribute('src') || '').match(/\/(\d+)\/\d+\/\d+\.png/)?.[1]).filter(Boolean))];
   return {
     teselas: imgs.length,

@@ -61,15 +61,23 @@ test.describe('AL — El almacenamiento del dispositivo, por una sola puerta', (
     expect(mensajes.some((t) => t.startsWith('warning') && t.includes("local.leer('vv_debug')") && t.includes('SecurityError')),
       'la lectura fallida se dice').toBe(true);
 
-    // Una vez: en el padre, otras dos lecturas de la misma clave no añaden ningún aviso.
-    const antes = mensajes.length;
-    await page.evaluate(() => {
-      globalThis.almacen.local.leer(globalThis.almacen.CLAVES.DEBUG);
-      globalThis.almacen.local.leer(globalThis.almacen.CLAVES.DEBUG);
+    // Una vez: en el padre, otras dos lecturas de la misma clave no dicen nada. Se cuenta lo que dice su almacén mientras
+    // leen (avisar es síncrono): la consola de la página junta los avisos de todos los marcos y los que el arranque sigue
+    // diciendo de otras claves, y con ellos la cuenta depende de cuándo se toma.
+    const repetidos = await page.evaluate(() => {
+      const destino = globalThis.logger || console;
+      const original = destino.warn;
+      const dichos = [];
+      destino.warn = function (...a) { dichos.push(a.join(' ')); return original.apply(this, a); };
+      try {
+        globalThis.almacen.local.leer(globalThis.almacen.CLAVES.DEBUG);
+        globalThis.almacen.local.leer(globalThis.almacen.CLAVES.DEBUG);
+      } finally {
+        destino.warn = original;
+      }
+      return dichos.filter((t) => t.includes('[ALMACEN]'));
     });
-    // VENTANA-OBSERVACION: las dos lecturas no añaden ningún aviso (algo que NO debe ocurrir).
-    await page.waitForTimeout(300);
-    expect(mensajes.length, 'sin avisos repetidos').toBe(antes);
+    expect(repetidos, 'sin avisos repetidos').toEqual([]);
 
     // Una escritura que falla devuelve false y sale como error.
     expect(await page.evaluate(() => globalThis.almacen.local.escribir(globalThis.almacen.CLAVES.IDIOMA, 'fr'))).toBe(false);

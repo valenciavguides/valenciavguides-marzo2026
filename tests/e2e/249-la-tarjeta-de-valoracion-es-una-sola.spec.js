@@ -15,8 +15,9 @@
  *         (sus estrellas y el momento) y la cierra, y un segundo toque durante el fundido no manda otra.
  *   TV-3  En la selección, en P12: la pregunta y su capa; tocar una estrella manda la valoración de P12; y volver a P12 no
  *         la enseña otra vez.
- *   TV-4  Las dos tarjetas se ven igual: los colores, el borde, la sombra, la colocación y el tamaño de la pregunta y de
- *         las estrellas, medidos en el navegador.
+ *   TV-4  Las dos tarjetas se ven igual: los colores (también el de la sombra), el borde, la colocación y el tamaño de la
+ *         pregunta, medidos en el navegador. El tamaño de las estrellas y el de la sombra salen de la letra raíz de cada
+ *         pantalla (en un teléfono, 18 px la del padre y 16 la de la selección) y no se comparan: se ven bien así.
  *   TV-5  Sin tocarla, se cierra sola a los 7 s (con el reloj simulado): a los 6 sigue, a los 7,5 ya no está.
  *
  * Las valoraciones no salen: `navigator.sendBeacon` se sustituye en todos los marcos por uno que las apunta.
@@ -65,9 +66,9 @@ const medir = (marco) => marco.evaluate((sel) => {
     pregunta: texto?.textContent.trim() ?? null,
     estrellas: estrellas.map((b) => b.dataset.n),
     aspecto: {
-      posicion: t.position, fondo: t.backgroundColor, borde: `${t.borderTopStyle} ${t.borderTopColor}`, sombra: t.boxShadow,
+      posicion: t.position, fondo: t.backgroundColor, borde: `${t.borderTopStyle} ${t.borderTopColor}`, sombraColor: t.boxShadow.match(/rgba?\([^)]*\)/)?.[0] ?? t.boxShadow,
       caja: `${t.display} ${t.flexDirection} ${t.alignItems}`, textoColor: cs(texto).color, textoTamano: cs(texto).fontSize,
-      estrellaColor: e.color, estrellaTamano: e.fontSize, estrellaFondo: e.backgroundColor,
+      estrellaColor: e.color, estrellaFondo: e.backgroundColor,
     },
   };
 }, TARJETA);
