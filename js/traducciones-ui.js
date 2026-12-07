@@ -1110,7 +1110,7 @@ export const PREGUNTAS_CHAT = {
         zh: '如果我不小心拒绝了位置权限，该怎么办？',
         pl: 'Co zrobić, jeśli przez pomyłkę odmówiono zgody na lokalizację?',
         pt: 'O que fazer se recusei a permissão de localização por engano?',
-        ru: 'Что делать, если я случайно отклонил(а) разрешение на геолокацию?',
+        ru: 'Что делать, если разрешение на геолокацию случайно отклонено?',
         uk: 'Що робити, якщо я випадково відхилив(-ла) дозвіл на визначення місцезнаходження?',
     },
     UBIC_NO_DETECTA: {
@@ -2398,7 +2398,7 @@ export const JAIME_SCENES = [
         zh: '欢迎来到这场全新的冒险！我们是阿拉贡的哈梅一世和卡斯蒂利亚的玛丽亚——很高兴能在这场贯穿瓦伦西亚的寻宝之旅中担任您的向导。',
         pl: 'Witamy! Serdecznie zapraszamy do tej nowej przygody! Jesteśmy Jakub I Aragoński i Maria Kastylijska. Pozwolą Państwo, że będziemy towarzyszyć w pierwszych krokach tego poszukiwania skarbu.',
         pt: 'Damos-lhe as boas-vindas a esta nova aventura! Somos Jaime I de Aragão e Maria de Castela — e é um prazer acompanhar a sua caça ao tesouro por Valência.',
-        ru: 'Добро пожаловать в это новое приключение! Мы — Хайме I Арагонский и Мария Кастильская, и мы рады быть вашими проводниками в этой охоте за сокровищами через Валенсию.',
+        ru: 'Добро пожаловать в это новое приключение! Мы — Хайме I Арагонский и Мария Кастильская, и мы рады сопровождать вас в этой охоте за сокровищами по Валенсии.',
         uk: 'Ласкаво просимо до нової пригоди! Ми — Хайме I Арагонський та Марія Кастильська, і нам приємно бути вашими провідниками у цьому пошуку скарбів Валенсією.',
     },
     // 1 — GPS / internet (reubicada como segunda pantalla)
