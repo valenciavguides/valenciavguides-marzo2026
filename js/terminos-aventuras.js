@@ -204,7 +204,7 @@ export const TERMINOS_AVENTURAS = {
 
 <p>用户可随时通过联系 <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>（<a href="mailto:valenciadtours@gmail.com">valenciadtours@gmail.com</a>）行使其访问、更正、删除、处理限制、数据可携带性和异议权利。</p>
 
-<p>本使用条款及适用的隐私和 Cookie 政策受西班牙和欧洲法律管辖。因访问或使用本应用程序而产生的任何争议，受西班牙瓦伦西亚市有管辖权法院的专属管辖。</p>
+<p>本使用条款及适用的隐私和 Cookie 政策受西班牙和欧洲法律管辖。因访问或使用本应用程序而产生的任何争议，受西班牙巴伦西亚市有管辖权法院的专属管辖。</p>
 
 <p><img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> 保留随时修改本使用条款的权利，并保留采取一切必要法律措施保护其权利的权利，包括与知识产权、工业产权及其内容未授权使用相关的权利。</p>
 

@@ -255,7 +255,7 @@ export const AGRADECIMIENTOS_AVENTURAS = {
 `,
     zh: `<h1>致谢 – <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'></h1>
 
-<p><img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>谨向所有为这部瓦伦西亚城市语音导览的创作作出贡献的个人、团体和机构，致以最诚挚的谢意。本项目是众人协作的成果，旨在传播并彰显这座城市的历史、文化与人文遗产。</p>
+<p><img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>谨向所有为这部巴伦西亚城市语音导览的创作作出贡献的个人、团体和机构，致以最诚挚的谢意。本项目是众人协作的成果，旨在传播并彰显这座城市的历史、文化与人文遗产。</p>
 
 <p>首先，我们要感谢家人和朋友的支持：这份理解、耐心与陪伴，在本项目的整个开发过程中都不可或缺。</p>
 
@@ -265,11 +265,11 @@ export const AGRADECIMIENTOS_AVENTURAS = {
 
 <p>同样，我们感谢技术与创意团队的投入：这个团队的工作让这一声音体验的制作、剪辑与开发得以实现，并用心打磨每一个细节，力求呈现一份易于使用、严谨且高质量的作品。</p>
 
-<p>我们还要向文化机构、地方单位以及本地区的相关组织致以谢意，感谢其以各种方式提供资源、信息与场地，助力传播瓦伦西亚遗产的各项计划。</p>
+<p>我们还要向文化机构、地方单位以及本地区的相关组织致以谢意，感谢其以各种方式提供资源、信息与场地，助力传播巴伦西亚遗产的各项计划。</p>
 
 <p>此外，我们要感谢社区协会、商户以及广大市民，感谢大家慷慨分享知识、亲身经历和对这座城市的看法，丰富了本语音导览的叙事与人文价值。</p>
 
-<p>最后，我们感谢<img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>团队在本项目开发过程中的责任感、专业精神与奉献。本项目的初衷，是为来访者和本地居民提供一种发现与理解瓦伦西亚的新方式。</p>
+<p>最后，我们感谢<img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>团队在本项目开发过程中的责任感、专业精神与奉献。本项目的初衷，是为来访者和本地居民提供一种发现与理解巴伦西亚的新方式。</p>
 
 <h2>项目信息</h2>
 
