@@ -4504,7 +4504,8 @@
         // ── Las pantallas del dispositivo ─────────────────────────────────────────────
         // Tras confirmar el idioma en la selección (el «Sí» de P3, antes del vídeo de introducción) y al continuar una
         // aventura guardada (decisión del usuario), dos pantallas seguidas: la calibración de la
-        // brújula y los ajustes del dispositivo (giro automático y ahorro de batería). La ventana flotante común, con
+        // brújula y los ajustes del dispositivo (giro automático y ahorro de batería, y no borrar los datos de navegación ni
+        // usar la navegación privada durante la aventura, en un segundo párrafo). La ventana flotante común, con
         // las medidas y el marco de la de la imagen (css/ventana-flotante.css); el botón del mundo verde (css/botones-mundo.css) pasa de la
         // primera a la segunda, y en la segunda la cierra. No tapa nada que el usuario abra después: queda por debajo de
         // los retos, la imagen, el vídeo, el chat, las pantallas del GPS y los carteles (z-index 1000008), y desaparece
@@ -4541,8 +4542,9 @@
                 const titulo = document.createElement('h2');
                 titulo.id = 'avisos-dispositivo-titulo';
                 titulo.style.cssText = 'margin:auto 0 0;font-size:var(--vv-texto-titulo);font-weight:bold;color:var(--vv-color-titulos);';
-                const texto = document.createElement('p');
-                texto.style.cssText = 'margin:0;font-size:var(--vv-texto-cuerpo);color:var(--vv-color-texto);';
+                // El texto de cada pantalla, en párrafos: uno en la brújula y dos en los ajustes.
+                const textos = document.createElement('div');
+                textos.style.cssText = 'display:flex;flex-direction:column;gap:0.75em;';
                 const boton = document.createElement('button');
                 boton.type = 'button';
                 boton.className = 'btn-mundo-verde';
@@ -4551,15 +4553,20 @@
                 boton.setAttribute('aria-label', t.siguiente);
                 boton.innerHTML = '<div class="contenedor-flecha"><span class="flecha-v">➣</span></div><div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>';
                 const pantallas = [
-                    { nombre: 'brujula', titulo: t.brujulaTitulo, texto: t.brujulaTexto },
-                    { nombre: 'ajustes', titulo: t.ajustesTitulo, texto: t.ajustesTexto },
+                    { nombre: 'brujula', titulo: t.brujulaTitulo, parrafos: [t.brujulaTexto] },
+                    { nombre: 'ajustes', titulo: t.ajustesTitulo, parrafos: [t.ajustesTexto, t.ajustesNavegacion] },
                 ];
                 let actual = 0;
                 const pintar = () => {
                     const p = pantallas[actual];
                     panel.dataset.pantalla = p.nombre;
                     titulo.textContent = p.titulo;
-                    renderTextoConImagenes(texto, p.texto, { claseImagen: 'texto-imagen-inline', altDe: (fichero) => (fichero === 'logo_alargado_3' ? 'València be Guides' : '') });
+                    textos.replaceChildren(...p.parrafos.map((parrafo) => {
+                        const el = document.createElement('p');
+                        el.style.cssText = 'margin:0;font-size:var(--vv-texto-cuerpo);color:var(--vv-color-texto);';
+                        renderTextoConImagenes(el, parrafo, { claseImagen: 'texto-imagen-inline', altDe: (fichero) => (fichero === 'logo_alargado_3' ? 'València be Guides' : '') });
+                        return el;
+                    }));
                 };
                 boton.addEventListener('click', () => {
                     actual++;
@@ -4571,7 +4578,7 @@
                     (globalThis.logger || console).info(`${logPrefix} Cerradas`);
                     resolve(true);
                 });
-                panel.append(titulo, texto, boton);
+                panel.append(titulo, textos, boton);
                 pintar();
                 document.body.appendChild(panel);
                 (globalThis.logger || console).info(`${logPrefix} Enseñadas (${idioma})`);

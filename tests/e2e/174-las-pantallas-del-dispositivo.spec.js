@@ -5,7 +5,8 @@
  *
  * Tras el «Sí» de P3 (la confirmación del idioma, antes del vídeo de introducción) y al continuar una aventura guardada, el
  * padre enseña dos pantallas seguidas (mostrarAvisosDelDispositivo): «Calibración de la brújula» y «Ajustes de su
- * dispositivo» (giro automático y ahorro de batería). La ventana flotante común, como la de la imagen, encima de la
+ * dispositivo» (giro automático y ahorro de batería y, en un segundo párrafo, no borrar los datos de navegación ni usar la
+ * navegación privada durante la aventura). La ventana flotante común, como la de la imagen, encima de la
  * selección; el botón del mundo verde pasa de la primera a la segunda, y en la segunda la cierra. Textos del usuario, de
  * usted, con el logo en línea, en los 12 idiomas (TRADUCCIONES_AVISOS_DISPOSITIVO), en el idioma elegido. El «Sí» llega al
  * padre en SELECCION.IDIOMA_CONFIRMADO, y el cierre vuelve a la selección en SELECCION.AVISOS_DISPOSITIVO_CERRADOS, que la
@@ -14,9 +15,10 @@
  * «Se ve» es su estilo calculado y, además, que lo que hay en el centro de su caja sea ella (EJE 29): una ventana tapada por
  * otra capa no se ve aunque su estilo diga que sí.
  *
- *   AD-1  La primera pantalla, con su título, su texto y el logo; el botón, pulsado de verdad, pasa a la segunda; y otra
- *         vez, la cierra.
- *   AD-2  Los 12 idiomas tienen los cinco textos, con el logo una vez en cada texto; los del español, los del usuario.
+ *   AD-1  La primera pantalla, con su título, su texto y el logo; el botón, pulsado de verdad, pasa a la segunda, con sus
+ *         dos párrafos del mismo tamaño y color; y otra vez, la cierra.
+ *   AD-2  Los 12 idiomas tienen los seis textos, con el logo una vez en cada texto que lo lleva y ninguna marca en la frase
+ *         de los datos de navegación; los del español, los del usuario.
  *   AD-3  Tras el «Sí» de P3 (pulsado de verdad), en el idioma elegido: los botones de P3 se esconden y el vídeo espera; al
  *         cerrarlas, el vídeo.
  *   AD-4  No tapan lo que se abre después ni se ven durante la carga o un diálogo: z-index por debajo de los retos, la
@@ -27,7 +29,8 @@
  *   AD-6  Al empezar la aventura (P17) no salen; al continuarla tras recargar, sí, en el idioma guardado.
  *
  * ROJO ANTES QUE VERDE: con las pantallas al activar la aventura, caen AD-3 (tras el «Sí» se iba directo al vídeo) y AD-6
- * (salían al empezar).
+ * (salían al empezar); sin la frase de los datos de navegación, AD-1 (la segunda pantalla, con un párrafo) y AD-2 (falta
+ * `ajustesNavegacion` en los 12 idiomas).
  */
 'use strict';
 
@@ -44,25 +47,30 @@ const ES = {
   brujulaTexto: `${LOGO} le recomienda mover el dispositivo varias veces en el aire, dibujando un ocho, para calibrar correctamente su brújula y mejorar la precisión de la orientación.`,
   ajustesTitulo: 'Ajustes de su dispositivo',
   ajustesTexto: `${LOGO} recomienda desactivar el giro automático de pantalla y el modo de ahorro de batería para mantener la visualización en formato vertical y garantizar la máxima precisión posible de la señal GPS.`,
+  ajustesNavegacion: 'Le recomendamos no borrar los datos de navegación ni usar la navegación privada durante el transcurso de su aventura.',
 };
 
 const seleccion = (page) => page.frames().find((f) => f.name() === 'seleccion');
 
-/** Lo que enseña la ventana: cuál de las dos, el título, el texto (con el logo por su texto alternativo) y si se ve. */
+/**
+ * Lo que enseña la ventana: cuál de las dos, el título, sus párrafos (con el logo por su texto alternativo), el logo, si se
+ * ve, y el tamaño y el color de la letra de sus párrafos, sin repetir (uno solo si todos miden y se pintan igual).
+ */
 const ventana = (page) => page.evaluate(() => {
   const p = document.getElementById('avisos-dispositivo');
   if (!p) return null;
-  const texto = p.querySelector('p');
-  const logo = texto.querySelector('img');
+  const parrafos = [...p.querySelectorAll('p')];
+  const logo = p.querySelector('p img');
   const cs = getComputedStyle(p);
   const r = p.getBoundingClientRect();
   const enElCentro = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
   return {
     pantalla: p.dataset.pantalla,
     titulo: p.querySelector('h2').textContent,
-    texto: [...texto.childNodes].map((n) => (n.nodeType === 3 ? n.textContent : `[${n.alt}]`)).join(''),
+    textos: parrafos.map((parrafo) => [...parrafo.childNodes].map((n) => (n.nodeType === 3 ? n.textContent : `[${n.alt}]`)).join('')),
     logo: logo ? { src: decodeURIComponent(logo.getAttribute('src')), clase: logo.className } : null,
     seVe: cs.visibility === 'visible' && Number(cs.opacity) > 0 && cs.display !== 'none' && !!enElCentro && p.contains(enElCentro),
+    letra: [...new Set(parrafos.map((parrafo) => `${getComputedStyle(parrafo).fontSize} ${getComputedStyle(parrafo).color}`))].length,
   };
 });
 
@@ -126,13 +134,13 @@ test.describe('AD — Las pantallas del dispositivo', () => {
     await expect.poll(() => ventana(page), { timeout: 10_000 }).not.toBeNull();
     const logo = { src: 'imagenes/imagenes-aplicación/logo_alargado_3.png', clase: 'texto-imagen-inline' };
     expect(await ventana(page)).toEqual({
-      pantalla: 'brujula', titulo: ES.brujulaTitulo, texto: ES.brujulaTexto.replace(LOGO, '[València be Guides]'), logo, seVe: true,
+      pantalla: 'brujula', titulo: ES.brujulaTitulo, textos: [ES.brujulaTexto.replace(LOGO, '[València be Guides]')], logo, seVe: true, letra: 1,
     });
     expect(await page.evaluate(() => document.querySelector('#avisos-dispositivo .btn-mundo-verde').getAttribute('aria-label'))).toBe('Siguiente');
 
     await pulsarSiguiente(page);
-    expect(await ventana(page)).toEqual({
-      pantalla: 'ajustes', titulo: ES.ajustesTitulo, texto: ES.ajustesTexto.replace(LOGO, '[València be Guides]'), logo, seVe: true,
+    expect(await ventana(page), 'los ajustes: el giro y la batería, y los datos de navegación, con la misma letra').toEqual({
+      pantalla: 'ajustes', titulo: ES.ajustesTitulo, textos: [ES.ajustesTexto.replace(LOGO, '[València be Guides]'), ES.ajustesNavegacion], logo, seVe: true, letra: 1,
     });
 
     await pulsarSiguiente(page);
@@ -140,19 +148,20 @@ test.describe('AD — Las pantallas del dispositivo', () => {
     await expect.poll(() => page.evaluate(() => globalThis.__avisosCerrados)).toBe(true);
   });
 
-  test('AD-2. Los 12 idiomas tienen sus cinco textos, con el logo una vez en cada texto; el español, el del usuario', async ({ page }) => {
+  test('AD-2. Los 12 idiomas tienen sus seis textos, con el logo una vez en cada texto que lo lleva; el español, el del usuario', async ({ page }) => {
     await page.goto('/tests/e2e/helpers/marco-vacio.html');
     const textos = await page.evaluate(async () => (await import('/js/traducciones-ui.js')).TRADUCCIONES_AVISOS_DISPOSITIVO);
     expect(Object.keys(textos).sort()).toEqual([...IDIOMAS].sort());
     for (const idioma of IDIOMAS) {
       const t = textos[idioma];
-      for (const campo of ['brujulaTitulo', 'brujulaTexto', 'ajustesTitulo', 'ajustesTexto', 'siguiente']) {
+      for (const campo of ['brujulaTitulo', 'brujulaTexto', 'ajustesTitulo', 'ajustesTexto', 'ajustesNavegacion', 'siguiente']) {
         expect(typeof t[campo] === 'string' && t[campo].trim().length > 0, `${idioma}.${campo}`).toBe(true);
       }
       for (const campo of ['brujulaTexto', 'ajustesTexto']) {
         expect(t[campo].split(LOGO).length - 1, `${idioma}.${campo}: el logo, una vez`).toBe(1);
         expect(t[campo].replace(LOGO, ''), `${idioma}.${campo}: ninguna otra marca`).not.toContain('{{');
       }
+      expect(t.ajustesNavegacion, `${idioma}.ajustesNavegacion: sin logo ni ninguna otra marca`).not.toContain('{{');
     }
     expect({ ...textos.es, siguiente: undefined }).toEqual({ ...ES, siguiente: undefined });
   });
