@@ -845,6 +845,12 @@
             overflow: hidden;
         }
 
+        /* Con una capa abierta dentro de su iframe (la ficha de un monumento del mapa completo), la ✗ de la ventana no se
+           ve: se cierra primero la capa, con su propia ✗. La clase la pone y la quita `_hdl_UI_CAPA_ABIERTA` (Script 2). */
+        .media-overlay.con-capa-dentro > .media-contenedor > .btn-cerrar-overlay {
+            display: none;
+        }
+
         /* La ✗ común (.btn-cerrar-overlay e .icono-x-cerrar) vive en css/boton-cerrar.css. */
         /* Estilos específicos para imagen */
         #imagen-overlay .imagen-contenedor {
@@ -10259,8 +10265,14 @@ await _comprobarReanudacionAventura(logPrefix);
         function _hdl_UI_CAPA_ABIERTA(mensaje) {
             const iframe = globalThis.mensajeria.getIframesRegistrados().get(mensaje.origen)?.elemento;
             if (!iframe) return;
-            if (mensaje.datos?.abierta === true) _iframesConCapaAbierta.add(iframe);
+            const abierta = mensaje.datos?.abierta === true;
+            if (abierta) _iframesConCapaAbierta.add(iframe);
             else _iframesConCapaAbierta.delete(iframe);
+            // La ✗ de la ventana del padre que lleva el iframe (la del mapa completo) no se ve mientras la capa de dentro
+            // está abierta: el mapa se cierra después de la ficha, con la ✗ de la ficha primero (decisión del usuario). En un
+            // teléfono las dos ✗ caen en la misma esquina, y la del padre, que se pinta encima del iframe, se llevaría el
+            // toque de la de la ficha.
+            iframe.closest('.media-overlay')?.classList.toggle('con-capa-dentro', abierta);
         }
 
         // La lupa momentánea de los botones de los hijos (js/lupa.js; decisión del usuario): mientras dura el gesto de dos

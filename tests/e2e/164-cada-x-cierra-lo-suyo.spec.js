@@ -22,8 +22,9 @@
  *   EQ-4  La selección: el mapa antiguo (→ P8), el «no» de P9 y el de P13 (→ P7) y el «no» de P3 (→ P2).
  *   EQ-5  Saltar la intro de video-intro: desaparece el botón y salen los del final.
  *   EQ-6  Con la aventura en marcha: el listado de paradas, el asistente, su modal, la ficha de un monumento del mapa
- *         completo (el mapa sigue abierto), las seis pantallas de distancia (cada una deja su descanso apuntado) y la de
- *         señal GPS, que solo sale en AVENTURA — la capa deja de verse.
+ *         completo (mientras está abierta, la ✗ del mapa completo no se ve; al cerrarla vuelve, y el mapa sigue abierto),
+ *         las seis pantallas de distancia (cada una deja su descanso apuntado) y la de señal GPS, que solo sale en
+ *         AVENTURA — la capa deja de verse.
  *
  * Con gesto real, en otros specs: el modal de tiempo agotado (130), las cuatro páginas de hijo1 (134) y el mapa antiguo
  * también en el 163.
@@ -40,7 +41,9 @@
  * EQ-4 cae con ratón (spec 163). Con la ✗ de la cabecera del asistente con el z-index de la esquina (sin el `z-index:
  * auto` de `.btn-cerrar-en-linea`), EQ-6 cae: se pinta encima del modal, y en iphone12 se lleva el toque de la ✗ del modal.
  * Con `cerrarVideoOverlay` sin hacer nada en la ventana que lleva vídeo, EQ-1 cae con «vídeo: la ✗ no la cierra».
- * Quitarle solo el `classList.remove('visible')` no la hace caer: la ventana se borra igual a los 400 ms.
+ * Quitarle solo el `classList.remove('visible')` no la hace caer: la ventana se borra igual a los 400 ms. Con el padre sin
+ * esconder la ✗ del mapa completo mientras la ficha está abierta (sin la clase `con-capa-dentro`), EQ-6 cae: con la ficha
+ * abierta, esa ✗ se ve, y en un teléfono cae encima de la ✗ de la ficha y se lleva su toque.
  */
 'use strict';
 
@@ -346,9 +349,12 @@ for (const gesto of ['ratón', 'dedo']) {
       await mapa.locator('.monumento-marker').first().click();
       const fichaAbierta = () => mapa.evaluate(() => document.getElementById('monumento-overlay').classList.contains('visible'));
       await expect.poll(fichaAbierta, { timeout: 5_000 }).toBe(true);
+      // Con la ficha abierta, la ✗ del mapa completo no se ve: en un teléfono caería encima de la de la ficha.
+      await expect.poll(() => seVe(page.mainFrame(), `#iframe-overlay ${X}`), { timeout: 5_000, message: 'con la ficha abierta, la ✗ del mapa completo se ve' }).toBe(false);
       await pulsar(page.frameLocator('#iframe-overlay iframe').locator('#monumento-cerrar'));
       await expect.poll(fichaAbierta, { timeout: 5_000, message: 'la ✗ de la ficha no la cierra' }).toBe(false);
       expect(await seVe(page.mainFrame(), '#iframe-overlay'), 'el mapa completo sigue abierto').toBe(true);
+      await expect.poll(() => seVe(page.mainFrame(), `#iframe-overlay ${X}`), { timeout: 5_000, message: 'cerrada la ficha, la ✗ del mapa completo no vuelve' }).toBe(true);
       await pulsar(page.locator(`#iframe-overlay ${X}`));
       await expect.poll(() => seVe(page.mainFrame(), '#iframe-overlay'), { timeout: 5_000, message: 'la ✗ del mapa completo no lo cierra' }).toBe(false);
 

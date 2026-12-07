@@ -909,7 +909,7 @@ Una vez en modo AVENTURA, estos emojis aparecen en la interfaz:
 
 | Emoji | Componente | Para qué sirve |
 |-------|------------|-----------------|
-| ✗ | Toda capa que se cierra, en todos los frames | Botón de cerrar. Siempre el mismo marcado, `<button class="btn-cerrar-overlay"><span class="icono-x-cerrar">✗</span></button>`, y el mismo aspecto, que vive en una sola hoja, `css/boton-cerrar.css`: círculo naranja `#F28500` con borde verde `#50C878` de 5 px, glifo `#0F0616` estirado en vertical (`scaleY(1.4)`) y desplazado dentro de su círculo 0,1 de su letra hacia arriba y 0,1 hacia la derecha (`translate(0.1em, -0.1em)`: en un móvil, de 2,4 a 2,7 px, y en cualquier pantalla la misma fracción de la ✗; spec 266), sombra, y al pasar el ratón se oscurece (`#d97400`, borde `#3ea862`) y crece un 10 %. El tamaño es `--vv-equis`, `clamp(52px, 16.25vmin, 58.5px)`, en píxeles y no en `rem`, porque cada documento tiene su propio tamaño de letra raíz: así mide lo mismo en todos. Lo enlazan el padre (26 ✗: la galería, la ventana sin imágenes, las dos del vídeo, la de error, la del mapa completo, las seis pantallas de distancia, la de señal GPS, la de sin internet, los diez carteles, el modal de tiempo agotado y el listado de paradas), la selección (el mapa vintage), hijo6 (la cabecera del asistente, con `.btn-cerrar-en-linea`, que la pone dentro de su fila y sin el `z-index` de la esquina —a un elemento flex el `z-index` le cuenta aunque sea `static`—, de modo que el modal del asistente la tapa; y la de ese modal), mapa-completo (la ficha de un monumento), video-intro (las ✗ del tutorial, cada una en su sitio de la escena) y las cuatro páginas que abre hijo1 (con `.btn-cerrar-pagina`). Ningún documento lleva una copia del estilo; solo su posición dentro de la capa |
+| ✗ | Toda capa que se cierra, en todos los frames | Botón de cerrar. Siempre el mismo marcado, `<button class="btn-cerrar-overlay"><span class="icono-x-cerrar">✗</span></button>`, y el mismo aspecto, que vive en una sola hoja, `css/boton-cerrar.css`: círculo naranja `#F28500` con borde verde `#50C878` de 5 px, glifo `#0F0616` estirado en vertical (`scaleY(1.4)`) y desplazado dentro de su círculo 0,1 de su letra hacia arriba y 0,1 hacia la derecha (`translate(0.1em, -0.1em)`: en un móvil, de 2,4 a 2,7 px, y en cualquier pantalla la misma fracción de la ✗; spec 266), sombra, y al pasar el ratón se oscurece (`#d97400`, borde `#3ea862`) y crece un 10 %. El tamaño es `--vv-equis`, `clamp(52px, 16.25vmin, 58.5px)`, en píxeles y no en `rem`, porque cada documento tiene su propio tamaño de letra raíz: así mide lo mismo en todos. Lo enlazan el padre (26 ✗: la galería, la ventana sin imágenes, las dos del vídeo, la de error, la del mapa completo, las seis pantallas de distancia, la de señal GPS, la de sin internet, los diez carteles, el modal de tiempo agotado y el listado de paradas), la selección (el mapa vintage), hijo6 (la cabecera del asistente, con `.btn-cerrar-en-linea`, que la pone dentro de su fila y sin el `z-index` de la esquina —a un elemento flex el `z-index` le cuenta aunque sea `static`—, de modo que el modal del asistente la tapa; y la de ese modal), mapa-completo (la ficha de un monumento), video-intro (las ✗ del tutorial, cada una en su sitio de la escena) y las cuatro páginas que abre hijo1 (con `.btn-cerrar-pagina`). Ningún documento lleva una copia del estilo; solo su posición dentro de la capa. La del mapa completo no se ve mientras está abierta la ficha de un monumento: se cierra primero la ficha, con la suya (§11, «El mapa completo») |
 | 🔄 | Puzzle (puzzle.html) | Reiniciar el puzzle |
 | ⏸️ / ▶️ | Puzzle (puzzle.html) | Pausar / reanudar el puzzle |
 | ⏩ | Puzzle (puzzle.html) y Retos (retos-hijo4.html) | Saltar el reto/puzzle sin resolverlo — se da por aprobado igualmente (§13, "Saltar un reto o puzzle roto") |
@@ -4914,7 +4914,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-cfcfe913d5dd'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-0eb6160d549e'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5412,7 +5412,7 @@ Dirección: hijo → padre. No hay ningún mensaje para desactivar el GPS, ni fu
 | Campo | Valor |
 |-------|-------|
 | Emitido por | `js/capa-con-atras.js`, en el frame que tiene una capa que el botón atrás cierra antes que nada: hijo1 (su menú), hijo6 (su modal interno) y mapa-completo (la ficha de un monumento, solo con padre). Sale `{ abierta: false }` al crearse la capa, al arrancar el frame, y después solo cuando el estado cambia: el frame llama a `avisar(abierta)` desde las dos funciones que abren y cierran la capa |
-| Handler en padre | `_hdl_UI_CAPA_ABIERTA` (Script 2): busca el iframe registrado con el nombre de `mensaje.origen` y lo apunta en un `WeakSet` (`abierta: true`) o lo quita (`false`). `globalThis._hijosConCapaAbierta()` devuelve los iframes registrados apuntados, `{ id, iframe }`, para el botón atrás (§34.3). Se apunta el iframe y no el nombre: el del mapa completo se destruye al cerrarlo, y su apunte se va con él |
+| Handler en padre | `_hdl_UI_CAPA_ABIERTA` (Script 2): busca el iframe registrado con el nombre de `mensaje.origen` y lo apunta en un `WeakSet` (`abierta: true`) o lo quita (`false`). `globalThis._hijosConCapaAbierta()` devuelve los iframes registrados apuntados, `{ id, iframe }`, para el botón atrás (§34.3). Se apunta el iframe y no el nombre: el del mapa completo se destruye al cerrarlo, y su apunte se va con él. Si el iframe va dentro de una ventana del padre (`.media-overlay`: la del mapa completo), con la capa abierta le pone a esa ventana la clase `con-capa-dentro`, y con la capa cerrada se la quita: con ella, la ✗ de la ventana no se ve, y la capa se cierra primero, con su propia ✗ |
 
 **UI.LUPA** (hijo1, hijo2 y hijo3 → padre)
 
@@ -6750,7 +6750,7 @@ Se crean con `L.divIcon` usando `iconSize: null` para que Leaflet no restrinja e
 Qué número de mapa está completado y cuáles son los de la parada actual lo decide el padre, con la regla del listado de paradas (§7.2): `_numerosDeMapaCompletados()` (Script 2) recorre las filas de `_filasDelRecorrido(aventura)` —las del listado, sin títulos— y da por completado un número cuando lo están todas sus filas: las de las paradas y del punto de salida que lo llevan o, si no lo lleva ninguna, las de puente que lo nombran. `_numerosDeMapaActuales()` (Script 2) da los de la parada actual, la fila `actual` (§7.2): como el mapa completo solo pinta las referencias de la aventura (`tipo: 'referencia'`), son los números de esa fila que llevan referencia y, si no lleva ninguno —una parada sin número, o una del interior de los Jardines del Real—, los de la última fila anterior que lo lleve, la última referencia por la que ha pasado el usuario: en «Calle Muro de Santa Ana» (Aventura1, sin número), el 1; dentro de los Jardines del Real de la de 34 km, el 77, su referencia. Solo los números de la ruta principal: la numeración interior de los Jardines del Real (`v1`…`v13`) no se pinta. Las dos listas viajan en `MAPA_COMPLETO.DATOS` (`{ coordenadas, numerosCompletados, numerosActuales }`) y en el `MAPA_COMPLETO.VISIBLE` de cada apertura (`{ numerosCompletados, numerosActuales }`, al día). El mapa solo las pinta: `marcarNumeros(completados, actuales)` pone la clase `actual` a los marcadores de los actuales —la píldora en verde translúcido— y la clase `completado` a los demás completados —en rojo translúcido—, y se las quita al resto. Son los colores del listado de paradas, los de los botones del mundo (§13): degradado radial `rgba(76, 175, 80, 0.85)` → `rgba(13, 43, 13, 0.85)` con borde `#1b4d1b`, y degradado radial `rgba(255, 77, 77, 0.85)` → `rgba(48, 16, 16, 0.85)` con borde `#4d1b1b`, con el número en blanco y una sombra negra (`text-shadow: 0 0 3px #000, 0 1px 2px #000`) para que se lea. Si el mensaje llega sin lista de completados, los números se quedan como estén. Un monumento que no lleva ninguna parada ni nombra ningún tramo no tiene filas, así que no se pinta (§7.2). Lo comprueban los specs 54 (MC-6 a MC-8, MC-12) y 263 (CO-4). El `parada_id` de cada parada del padre es el `id` de su punto en las coordenadas del mapa: lo vigila `npm run verificar-datos` (§18.2).
 
 **Ficha al pulsar un marcador:**  
-`mostrarMonumento(ref)` abre `#monumento-overlay`, cuya ficha (`#monumento-card`) es la ventana flotante común (§13, «Las ventanas flotantes, un solo estilo») con los dos huecos a 0 —la página ya está dentro de la zona de las ventanas, en su capa del padre—: la imagen del monumento, que llena lo que deja el texto, si `ref.imagen` está definida (si no, un emoji 🏛️ de relleno; si apunta a un fichero que no existe, el `<img>` sale roto, sin respaldo: que todas existan con su grafía exacta lo vigila `npm run verificar-rutas`, §18.2) y compone el número y el nombre en `#monumento-numero` (`Nº {mapa_numero} · {nombre}`, con el nombre que le manda el padre: el de la tabla de los nombres en el idioma elegido, §10.1; `#monumento-nombre` se queda oculto con `display:none`). La cierra `cerrarOverlay()`, que llaman su ✕ (`#monumento-cerrar`), un toque fuera de la ficha y el botón atrás del dispositivo: la ficha es la capa del mapa completo que «atrás» cierra antes que el propio mapa (`js/capa-con-atras.js`, §34.3; solo con padre, porque sin él no hay marcadores). `mostrarMonumento` y `cerrarOverlay` avisan al padre con `UI.CAPA_ABIERTA { abierta }`.
+`mostrarMonumento(ref)` abre `#monumento-overlay`, cuya ficha (`#monumento-card`) es la ventana flotante común (§13, «Las ventanas flotantes, un solo estilo») con los dos huecos a 0 —la página ya está dentro de la zona de las ventanas, en su capa del padre—: la imagen del monumento, que llena lo que deja el texto, si `ref.imagen` está definida (si no, un emoji 🏛️ de relleno; si apunta a un fichero que no existe, el `<img>` sale roto, sin respaldo: que todas existan con su grafía exacta lo vigila `npm run verificar-rutas`, §18.2) y compone el número y el nombre en `#monumento-numero` (`Nº {mapa_numero} · {nombre}`, con el nombre que le manda el padre: el de la tabla de los nombres en el idioma elegido, §10.1; `#monumento-nombre` se queda oculto con `display:none`). La cierra `cerrarOverlay()`, que llaman su ✕ (`#monumento-cerrar`), un toque fuera de la ficha y el botón atrás del dispositivo: la ficha es la capa del mapa completo que «atrás» cierra antes que el propio mapa (`js/capa-con-atras.js`, §34.3; solo con padre, porque sin él no hay marcadores). `mostrarMonumento` y `cerrarOverlay` avisan al padre con `UI.CAPA_ABIERTA { abierta }`. Con ese aviso, mientras la ficha está abierta, el padre no enseña la ✗ del mapa completo (la clase `con-capa-dentro` de `#iframe-overlay`, §10.5, FASE 11): el mapa se cierra después de la ficha, con la ✗ de la ficha primero. En un teléfono las dos ✗ caen en la misma esquina, y la del padre, que se pinta encima del iframe, se llevaría el toque de la de la ficha.
 
 ### Configuración del GPS (`js/config.js` → `CONFIG.GPS`)
 
@@ -8140,7 +8140,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `161-el-cartel-de-los-5-km-manda-mientras-dura.spec.js` | 7 | El cartel del bloqueo de 5 km manda sobre las otras pantallas de distancia mientras dura el bloqueo (§31.4, §31.5), medido con el padre, los hijos y el bus reales, con lecturas que entran por la comprobación de los 5 km y por hijo2: bloqueado, la franja «muy lejos» que pide la lectura siguiente no lo tapa (CK-1); cerrado con su ✗, durante su tiempo de espera no sale ninguna pantalla de distancia (CK-2); pasado ese tiempo, la lectura siguiente lo vuelve a enseñar (CK-3); su imagen y su texto accesible hablan de la zona de la aventura, también cuando vuelve a salir (CK-4); el aviso de precisión no lo tapa, y sale al levantarse el bloqueo si la precisión sigue mala (CK-5); de control, sin bloqueo sale «muy lejos» (CK-6); y el único botón del cartel es su ✗ (CK-7) |
 | `162-ubicacion-respeta-el-descanso-de-las-pantallas.spec.js` | 3 | El botón de ubicación oculta las pantallas de distancia sin tocar sus tiempos de espera (§31.4), medido con el padre, los hijos, el bus y el botón de ubicación de hijo2 reales: «muy lejos», cerrada con su ✗, conserva su espera tras pulsar ubicación y la lectura siguiente no la trae (UD-1); lo mismo el cartel del bloqueo de 5 km (UD-2); y, de control, volver dentro del rango vacía las esperas y, al salir otra vez, «muy lejos» sale enseguida (UD-3) |
 | `163-la-x-del-mapa-antiguo-se-pulsa.spec.js` | 5 | La ✗ del mapa antiguo de la selección (§7.1, «3 overlays adicionales») se pulsa con pulsaciones de verdad, sin llamar a `cerrarMapaVintage()`: un clic de ratón a 1920×1080 cierra el mapa y lleva a P8 (MX-1), y un toque con el dedo a 390×844 también (MX-2); con FREE DEMO y MODO DEV/CASA a la vista, nada tapa la ✗: en su centro y junto a sus cuatro bordes, lo que se pinta arriba es la ✗ (MX-3; el cartel MODO DEV/CASA, §24, se enseña con `display: block`); de control, al cerrar los dos carteles se siguen viendo en P8 (MX-4), y la rueda acerca el mapa y arrastrar la imagen ampliada la mueve (MX-5) |
-| `164-cada-x-cierra-lo-suyo.spec.js` | 18 | Cada ✗ que el usuario puede pulsar, pulsada de verdad con ratón y con dedo (§36.29), cierra lo que le toca: las capas del padre (galería, sin imágenes, vídeo sin dirección, vídeo abierto justo después de cerrar la de «sin vídeo», mapa completo, que se da de baja en el bus, y el aviso de lo que no llega; EQ-1), los seis carteles con abridor (EQ-2), los recordatorios de audio, de saltar el audio y del reto y el aviso de progreso, con el reloj simulado (EQ-3a-d), la selección —el mapa antiguo y los «no» de P9, P13 y P3— (EQ-4), saltar la intro (EQ-5) y, con la aventura en marcha, el listado, el asistente y su modal —con el modal abierto, la ✗ de la cabecera queda debajo de su fondo—, la ficha de un monumento y el mapa completo, las seis pantallas de distancia, cada una con su descanso apuntado, y la de señal GPS, abierta cuando el vigilante del GPS ya ha dado su primera lectura, porque una lectura buena la quita sola (EQ-6). En EQ-6 apaga los recordatorios, que salen por tiempo real y se pintan encima. El modal de tiempo agotado y las cuatro páginas de hijo1 los pulsan el 130 y el 134 En EQ-1 el cierre se apunta en la página, con su reloj —cuándo llega el clic a la ✗ y cuándo deja de verse la capa—, y se lee sin prisa: con un vídeo sonando, el WebKit de Playwright en Windows puede tardar más de 5 s en contestar aunque la capa ya esté cerrada. Con `cerrarVideoOverlay` sin hacer nada en la ventana que lleva vídeo, EQ-1 cae («vídeo: la ✗ no la cierra»). |
+| `164-cada-x-cierra-lo-suyo.spec.js` | 18 | Cada ✗ que el usuario puede pulsar, pulsada de verdad con ratón y con dedo (§36.29), cierra lo que le toca: las capas del padre (galería, sin imágenes, vídeo sin dirección, vídeo abierto justo después de cerrar la de «sin vídeo», mapa completo, que se da de baja en el bus, y el aviso de lo que no llega; EQ-1), los seis carteles con abridor (EQ-2), los recordatorios de audio, de saltar el audio y del reto y el aviso de progreso, con el reloj simulado (EQ-3a-d), la selección —el mapa antiguo y los «no» de P9, P13 y P3— (EQ-4), saltar la intro (EQ-5) y, con la aventura en marcha, el listado, el asistente y su modal —con el modal abierto, la ✗ de la cabecera queda debajo de su fondo—, la ficha de un monumento —mientras está abierta, la ✗ del mapa completo no se ve, y al cerrarla vuelve— y el mapa completo, las seis pantallas de distancia, cada una con su descanso apuntado, y la de señal GPS, abierta cuando el vigilante del GPS ya ha dado su primera lectura, porque una lectura buena la quita sola (EQ-6). En EQ-6 apaga los recordatorios, que salen por tiempo real y se pintan encima. El modal de tiempo agotado y las cuatro páginas de hijo1 los pulsan el 130 y el 134. En EQ-1 el cierre se apunta en la página, con su reloj —cuándo llega el clic a la ✗ y cuándo deja de verse la capa—, y se lee sin prisa: con un vídeo sonando, el WebKit de Playwright en Windows puede tardar más de 5 s en contestar aunque la capa ya esté cerrada. Con `cerrarVideoOverlay` sin hacer nada en la ventana que lleva vídeo, EQ-1 cae («vídeo: la ✗ no la cierra»). Con el padre sin esconder la ✗ del mapa completo mientras la ficha está abierta (sin la clase `con-capa-dentro`), EQ-6 cae: esa ✗ se ve, y en un teléfono cae encima de la de la ficha y se lleva su toque. |
 | `165-el-service-worker-no-deja-la-app-colgada.spec.js` | 15 | El Network First con plazo de `sw.js` (§19, «El plazo de la red, la copia guardada y la página «sin internet»»), con el worker en modo producción y la red controlada por `helpers/red-controlada.js`, en los cuatro navegadores: con la red cortada, con un 503 o un 404, o colgada, la recarga del padre sale de la copia guardada, la colgada al vencer el plazo de 5 s y no antes (SWR-1 a SWR-3); un hijo que se recarga con la red colgada sale de su copia (SWR-4); sin copia, una navegación con la red cortada, con un 503 o colgada recibe la página «sin internet» —su imagen y el botón 🌐🔄, sin texto— y el botón trae la página con la red de vuelta, también dentro del iframe de un hijo (SWR-5, SWR-6); sin copia, un 404 llega tal cual (SWR-7); la respuesta que llega después del plazo sustituye a la copia (SWR-8); un dato sin copia espera a la red pasado el plazo (SWR-9); la respuesta que se inventa el worker sin red —un dato, la API y una foto sin copia— es un 503 con su marca (`X-VV-Sin-Conexion: 1`, `CABECERA_SIN_CONEXION` de `js/utils.js`), y el 503 de verdad del servidor llega sin ella (SWR-11); y la página «sin internet» y su imagen están en `APP_SHELL` (SWR-10). SWR-0 comprueba el instrumento: el worker controla la página, corre en modo producción y sus peticiones pasan por el proxy. |
 | `166-una-sola-forma-de-pedir-un-dato.spec.js` | 12 | La forma única de pedir un dato (§16.1b, «Una sola forma de pedir un dato»), en los cuatro navegadores. Lo dice el código: los `fetch(` que quedan en la app, cada uno con su motivo; ningún `import()` de un módulo de datos fuera de `importarConReintentos()`, salvo el estático de Script 1; `data-loader.js` sin `import` estático y sin cliente propio; la validación en el servidor, solo en `ApiClient.validarReto()`; `ApiClient.getTextos`; el plazo y los reintentos solo en `js/utils.js` (PD-0). El núcleo reintenta el corte de red, el plazo vencido y un 5xx, no un 4xx ni un error de formato, dobla la espera, espera el `Retry-After` de un 429 y aborta la señal de cada intento vencido (PD-1). `fetchWithRetry()` reintenta el corte de red también en WebKit (PD-2), la petición que no contesta (PD-3), la respuesta cuyo cuerpo se queda a medias (PD-4, con `helpers/red-controlada.js`) y un 503, no un 404, y espera el `Retry-After` de un 429 (PD-5). `data-loader.js` reintenta el `import()` de un módulo con otra dirección (`_v`), y un fallo no queda recordado (PD-6, PD-6b); la selección recibe un reto de la demo al tercer intento (PD-7); y con servidor, `data-loader.js` pide por `ApiClient`, acepta la respuesta sin `exito` y trae los textos por `getTextos` (PD-8). La clase de un fallo y su número (`clasificarFallo`): sin red —el corte, el plazo, un 408 y la respuesta que se inventa el service worker sin red— o el servidor con su número; el 408 se reintenta; `pedirJson` y `fetchWithRetry` leen la respuesta marcada del worker como «sin red»; cada intento fallido se avisa a quien escucha, salvo lo de fondo; y `clasificarFalloConSonda` pregunta a nuestra web cuando nadie contesta (PD-9). El número de un fichero que no llega (`errorDeUnFichero`): una petición `HEAD`, sin descargarlo; un 404 da su número, el corte de red es «sin red», y un fichero que contesta bien, el servidor sin número (PD-10). |
 | `167-el-mapa-antiguo-sin-botones-y-con-su-x-entera.spec.js` | 6 | El mapa antiguo en sus dos sitios —el del padre a pantalla completa, que pide hijo2 (`NAVEGACION.MOSTRAR_MAPA_VINTAGE`), y el de la selección (`#mapa-vintage-overlay`)—, en vertical de móvil (390×844) y en 1920×1080: sin controles de zoom (MA-1), y la ✗ entera y a 8 px o más del borde de arriba de su capa —en el padre, por debajo de la muesca— y del de la derecha (MA-2); de control, la rueda acerca el mapa (MA-3), y la transformación solo desplaza y escala: el mapa no gira (MA-4). La rueda se da con un `WheelEvent` en la página, porque Playwright no la mueve en WebKit móvil. |
@@ -9395,7 +9395,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-cfcfe913d5dd';
+const CACHE_VERSION = 'v-0eb6160d549e';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -11860,7 +11860,7 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `PARADAS.LISTADO_TOGGLE` | Hijo 1 (click en `#icono-listado-paradas`) | `_hdl_PARADAS_LISTADO_TOGGLE`: crea/alterna `#ventana-listado-paradas-padre`; al mostrarla, construye las filas (paradas + puentes) cruzando `coordenadas-aventuras.js` con `estado.paradasCompletadas` | (ninguna) | — | El progreso de la aventura solo vive en el padre (`estado.paradasCompletadas`); hijo1 no necesita conocer el contenido, solo dispara el toggle |
 | `UI.ACCION_USUARIO` | Hijo 2 (botones de imagen y de vídeo, solo con `{ accion }`) o Hijo 1 (pausa del audio antes de abrir un enlace externo) | `_hdl_UI_ACCION_USUARIO`, según `datos.accion`: `'mostrar-imagen'` → abre el overlay de imagen con las imágenes, el nombre y el texto del elemento actual (`estado.elementoActual`: imágenes y nombre de su entrada de coordenadas, `_entradaDeCoordenadas`; el texto, por su `texto_id`); `'reproducir-video'` → abre el reproductor con el vídeo de ese elemento; `'audio_control'` → reenvía a hijo3 el mismo `UI.ACCION_USUARIO` (`comando`, `contexto`, `reenviadoDe`), porque un hijo no escribe a otro hijo; cualquier otra → `debug` | `UI.ACCION_USUARIO` → Hijo 3 (solo `audio_control`) | Hijo 3 (condicional) | El padre gestiona todos los overlays y es quien reenvía entre hijos |
 | `UI.CLOSE_MENUS` | Hijo 1 → Padre | `_hdl_UI_CLOSE_MENUS_PADRE`: cierra los tres desplegables del padre (`_cerrarDesplegablesDelPadre()`) | (ninguna) | — | Evitar solapamiento visual cuando hijo1 abre su panel de opciones |
-| `UI.CAPA_ABIERTA` | Hijo 1, Hijo 6 y mapa-completo (`{ abierta }`, desde `js/capa-con-atras.js`) | `_hdl_UI_CAPA_ABIERTA`: apunta (`abierta: true`) o quita el iframe registrado de quien lo manda en el `WeakSet` de iframes con capa abierta, que lee el botón atrás con `globalThis._hijosConCapaAbierta()` | (ninguna) | — | Que «atrás» cierre lo que se ha abierto dentro de un hijo antes que lo de debajo (§34.3) |
+| `UI.CAPA_ABIERTA` | Hijo 1, Hijo 6 y mapa-completo (`{ abierta }`, desde `js/capa-con-atras.js`) | `_hdl_UI_CAPA_ABIERTA`: apunta (`abierta: true`) o quita el iframe registrado de quien lo manda en el `WeakSet` de iframes con capa abierta, que lee el botón atrás con `globalThis._hijosConCapaAbierta()`; si ese iframe va dentro de una ventana del padre (la del mapa completo), le pone a la ventana la clase `con-capa-dentro` con la capa abierta y se la quita con la capa cerrada, y con ella la ✗ de la ventana no se ve | (ninguna) | — | Que «atrás» cierre lo que se ha abierto dentro de un hijo antes que lo de debajo (§34.3), y que la ✗ del mapa completo no tape la de la ficha de un monumento |
 | `UI.LUPA` | Hijo 1, Hijo 2 y Hijo 3 (`{ activa, escala, x, y, dx, dy }`, desde `js/lupa.js`) | `_hdl_UI_LUPA`: con el iframe registrado de quien lo manda, `_aplicarLupa()` agranda su pieza con el gesto o la devuelve a su sitio | (ninguna) | — | La lupa momentánea de los botones de los hijos (§34.5) |
 | `NAVEGACION.USUARIO_FUERA_RANGO` | Hijo 2, tras la gracia de su franja (§31.4/§25.7); `{ distancia, franja, idPunto, timestamp }` | `_hdl_NAVEGACION_USUARIO_FUERA_RANGO`: solo en modo AVENTURA y si `idPunto` es el elemento actual (el de otro elemento no se apunta); marca `estado.usuarioFueraRango`, refresca los controles de audio del padre (`actualizarEstadoControlesAudioPadre`) y llama a `_sincronizarRetoBtn()`, que apaga `retosBtn` en hijo3 (`CONTROL.DESHABILITAR`; con reto y sin uno abierto, `razon: 'fuera_de_rango'`), y a `_sincronizarAvanzar()`, que apaga «avanzar» en hijo2 (`razon: 'fuera_de_rango'`); con el elemento empezado y sin completar, lo hace empezar de nuevo (`_empezarDeNuevo`, §25.7) | `CONTROL.DESHABILITAR` y, si el elemento vuelve a empezar, los de su activación | Hijo 3 y hijo 2 | Bloquear el audio, el reto y el avance mientras el usuario está confirmado fuera de rango, y repetir el elemento que deja a medias |
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | Hijo 2 (botón de ubicación) | `_hdl_NAVEGACION_MOSTRAR_UBICACION_POLYLINE`: dibuja una línea en el mapa de aventura desde la posición actual del usuario hasta el elemento actual del padre (`estado.elementoActual`: su punto en una parada; en un tramo, el punto de su camino más cercano al usuario) o, sin elemento, hasta el punto de inicio (`_coordenadasDelInicio`) | (ninguna) | — | Feedback visual de dirección al usuario |
@@ -12164,7 +12164,7 @@ Las tres páginas se cargan dentro de otro frame, que las registra en el bus ant
 | Mensaje | De | Va a | Cuándo | Propósito |
 |---|---|---|---|---|
 | `MAPA_COMPLETO.SOLICITAR_DATOS` | mapa-completo | Padre | Nada más cargarse, si tiene frame contenedor (`{}`: la aventura la decide el padre); sin él, el mapa avisa de que debe abrirse desde la aventura | Pedir las coordenadas de la aventura elegida |
-| `UI.CAPA_ABIERTA` | mapa-completo | Padre | Con frame contenedor: al arrancar (`{ abierta: false }`) y cada vez que la ficha de un monumento se abre o se cierra (`{ abierta }`) | Que el padre sepa si el botón atrás tiene que cerrar la ficha |
+| `UI.CAPA_ABIERTA` | mapa-completo | Padre | Con frame contenedor: al arrancar (`{ abierta: false }`) y cada vez que la ficha de un monumento se abre o se cierra (`{ abierta }`) | Que el padre sepa si el botón atrás tiene que cerrar la ficha, y que no enseñe la ✗ del mapa completo mientras la ficha está abierta |
 | `PUZZLE.COMPLETADO` | puzzle | Su contenedor (selección o hijo4) | Al resolver el puzzle y al pulsar el botón de saltar ⏩, también con un puzzle roto (`{ timestamp }`) | Avisar de que el puzzle terminó bien |
 | `PUZZLE.TIMEOUT` | puzzle | Su contenedor (selección o hijo4) | Cuando se agota el tiempo (`{ timestamp }`) | Avisar de que el puzzle terminó sin resolverse |
 | `SELECCION.VIDEO_INTRO_TERMINADO` | video-intro | Su contenedor (selección o hijo6) | Al pulsar el botón verde de continuar, tras las escenas (sin datos) | Avisar de que el vídeo de introducción terminó |
@@ -12802,7 +12802,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-cfcfe913d5dd';
+const CACHE_VERSION = 'v-0eb6160d549e';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -13523,7 +13523,7 @@ Con una aventura en marcha, el escucha de `popstate` vuelve a apilarla en cada �
    - las capas del padre con la ✕ común (`.btn-cerrar-overlay`), que pulsa como lo haría el usuario —imagen, vídeo, mapa completo, avisos de error, carteles, avisos de distancia GPS, listado de paradas y modal de tiempo agotado—. Las ventanas de medios (`.media-overlay`: imagen, vídeo, error y mapa completo) cuentan si llevan la clase `visible`, la de su apertura y su cierre: la del vídeo se queda presente e imperceptible mientras precarga el del tramo siguiente (§15), y no es una capa abierta. Las demás cuentan si se ven;
    - el asistente (hijo6), con `cerrarChatSoporte()`;
    - la ventana del temporizador (`#ventana-temporizador-padre`), que no lleva ✕ porque la abre y la cierra el icono de hijo1 (y se cierra sola a los 4 s), con su mismo cierre, `_cerrarVentanaTemporizador()` (Script 2);
-   - las capas de dentro de un hijo: el menú de «más opciones» de hijo1, el modal interno del asistente y la ficha de un monumento del mapa completo. El padre no ve dentro de un hijo, así que el hijo le avisa al abrir y al cerrar su capa (`UI.CAPA_ABIERTA { abierta }`, desde `js/capa-con-atras.js`), el padre apunta su iframe (`_hdl_UI_CAPA_ABIERTA`, Script 2) y, cuando le toca, le pide que la cierre (`UI.CERRAR_CAPA`); el hijo la cierra con la misma función que su ✕ o su botón. Cuentan medio escalón por encima de su iframe, porque se dibujan encima de él: el modal del asistente se cierra antes que el asistente, y la ficha antes que el mapa completo;
+   - las capas de dentro de un hijo: el menú de «más opciones» de hijo1, el modal interno del asistente y la ficha de un monumento del mapa completo. El padre no ve dentro de un hijo, así que el hijo le avisa al abrir y al cerrar su capa (`UI.CAPA_ABIERTA { abierta }`, desde `js/capa-con-atras.js`), el padre apunta su iframe (`_hdl_UI_CAPA_ABIERTA`, Script 2) y, cuando le toca, le pide que la cierre (`UI.CERRAR_CAPA`); el hijo la cierra con la misma función que su ✕ o su botón. Cuentan medio escalón por encima de su iframe, porque se dibujan encima de él: el modal del asistente se cierra antes que el asistente, y la ficha antes que el mapa completo (mientras la ficha está abierta, la ✗ del mapa completo no se ve: §11, «El mapa completo»);
    - la ventana del reto (`#hijo4` con la clase `visible`), que entra sin cierre: se cierra respondiendo o saltando, nunca con «atrás». Si es la de arriba, se pasa al paso 5 y lo que tapa no se toca.
 4. Si no hay ninguna capa abierta y hay un desplegable abierto —control de audio, tipo de mapa o modo de brújula—, lo cierra: cada uno publica una función (`globalThis._cerrarDesplegableAudioSiAbierto`, `_cerrarDesplegableTipoMapaSiAbierto` y `_cerrarDesplegableBrujulaSiAbierto`) que lo cierra si está abierto y dice si lo estaba.
 5. Si no queda nada que cerrar, o lo de arriba es la ventana del reto, enseña el diálogo de vuelta, y al «Continuar» todo sigue como estaba.
@@ -14687,11 +14687,11 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
 | `__vv_scriptsQueNoLlegaron` | clásico 1 (L21) | clásico 4 | estado |
-| `mostrarIframeOverlay` | clásico 10 (L2103) | módulo 2 | función/objeto |
-| `mostrarImagenOverlay` | clásico 10 (L1612) | módulo 1, módulo 2 | función/objeto |
-| `mostrarVideoOverlay` | clásico 10 (L2001) | módulo 1 | función/objeto |
-| `rotationSuppressed` | clásico 10 (L1648) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L7778) | clásico 10, módulo 1 | función/objeto |
+| `mostrarIframeOverlay` | clásico 10 (L2109) | módulo 2 | función/objeto |
+| `mostrarImagenOverlay` | clásico 10 (L1618) | módulo 1, módulo 2 | función/objeto |
+| `mostrarVideoOverlay` | clásico 10 (L2007) | módulo 1 | función/objeto |
+| `rotationSuppressed` | clásico 10 (L1654) | módulo 1, módulo 2 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L7784) | clásico 10, módulo 1 | función/objeto |
 | `avisoConImagen` | clásico 4 (L77) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L222) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L296) | módulo 1 | función/objeto |
@@ -14699,97 +14699,97 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `idiomaDeLaInterfaz` | clásico 7 (L321) | módulo 1, clásico 15 | función/objeto |
 | `handleIframeError` | clásico 8 (L342) | clásico 11 | función/objeto |
 | `handleIframeLoad` | clásico 8 (L352) | clásico 11 | función/objeto |
-| `actualizarVisibilidadSelectorMapa` | clásico 9 (L1396) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
-| `cerrarChatSoporte` | clásico 9 (L1511) | módulo 1, módulo 2 | función/objeto |
-| `construirEstadoChat` | clásico 9 (L1514) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3753) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L4937) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L3861) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5384) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3688) | módulo 2 | función/objeto |
-| `__vv_DATOS_AVENTURAS` | módulo 1 (L3687) | módulo 2 | función/objeto |
-| `__vv_INDICE_AVENTURAS` | módulo 1 (L3671) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3689) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3570) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4755) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4741) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4712) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6343) | módulo 2 | función/objeto |
-| `_coordenadasDelInicio` | módulo 1 (L3801) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L7484) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L7658) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7584) | módulo 2 | función/objeto |
-| `_devModeActivo` | módulo 1 (L3959) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3788) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L7553) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L7716) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7634) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7559) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7724) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7454) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7104) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5754) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5774) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6018) | clásico 4 | función/objeto |
-| `ajustarTimeoutPorConexion` | módulo 1 (L3847) | módulo 2 | función/objeto |
-| `aventuraSeleccionada` | módulo 1 (L4873) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L6923) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L6922) | módulo 2 | función/objeto |
-| `claveDe` | módulo 1 (L2817) | módulo 2 | función/objeto |
-| `CONFIG_PADRE` | módulo 1 (L3877) | módulo 2 | función/objeto |
-| `enviarMensaje` | módulo 1 (L3841) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
-| `enviarMensajeConConfirmacion` | módulo 1 (L3842) | módulo 2 | función/objeto |
-| `escaparHTML` | módulo 1 (L2842) | clásico 10, módulo 2 | función/objeto |
-| `estadoPadre` | módulo 1 (L3964) | clásico 9, módulo 2 | función/objeto |
-| `filaPorPunto` | módulo 1 (L2818) | módulo 2 | función/objeto |
-| `hideParentLoadingOverlay` | módulo 1 (L2763) | módulo 2 | función/objeto |
-| `idiomaSeleccionado` | módulo 1 (L4874) | clásico 7, clásico 9, módulo 2 | estado |
-| `idPuntoDe` | módulo 1 (L2816) | módulo 2 | función/objeto |
-| `limpiarDatosAventura` | módulo 1 (L2847) | módulo 2 | función/objeto |
-| `MODOS` | módulo 1 (L3840) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4578) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7292) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L7334) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7246) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7076) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7087) | módulo 2 | función/objeto |
-| `persistProgressState` | módulo 1 (L4145) | módulo 2 | función/objeto |
-| `registrarControladorSeguro` | módulo 1 (L4965) | módulo 2, módulo 4 | función/objeto |
-| `registrarEvento` | módulo 1 (L4992) | módulo 2 | función/objeto |
-| `registrarIframeHijo` | módulo 1 (L3607) | clásico 10 | función/objeto |
-| `reproducirVideoConBuffer` | módulo 1 (L2860) | clásico 10 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L5846) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L5836) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L5827) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L5862) | módulo 2 | función/objeto |
-| `showParentLoadingOverlay` | módulo 1 (L2751) | módulo 2 | función/objeto |
-| `TIPOS_MENSAJE` | módulo 1 (L3839) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L3938) | clásico 10, módulo 2 | función/objeto |
-| `updateLoadingStatus` | módulo 1 (L2779) | módulo 2 | función/objeto |
-| `volverAPedir` | módulo 1 (L2843) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12180) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8622) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11205) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L9760) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12162) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11281) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L10320) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L10947) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L9811) | módulo 1 | función/objeto |
-| `_numerosDeMapaActuales` | módulo 2 (L11398) | clásico 10 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L11380) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L8561) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L9821) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L9633) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L9810) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L9779) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L9704) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L9666) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L7861) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8004) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11157) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L8427) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12196) | módulo 2 | función/objeto |
+| `actualizarVisibilidadSelectorMapa` | clásico 9 (L1402) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
+| `cerrarChatSoporte` | clásico 9 (L1517) | módulo 1, módulo 2 | función/objeto |
+| `construirEstadoChat` | clásico 9 (L1520) | módulo 1 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3759) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L4943) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L3867) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5390) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3694) | módulo 2 | función/objeto |
+| `__vv_DATOS_AVENTURAS` | módulo 1 (L3693) | módulo 2 | función/objeto |
+| `__vv_INDICE_AVENTURAS` | módulo 1 (L3677) | módulo 2 | función/objeto |
+| `__vv_MAPAS_VINTAGE` | módulo 1 (L3695) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3576) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4761) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4747) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4718) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6349) | módulo 2 | función/objeto |
+| `_coordenadasDelInicio` | módulo 1 (L3807) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L7490) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L7664) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7590) | módulo 2 | función/objeto |
+| `_devModeActivo` | módulo 1 (L3965) | módulo 2, módulo 5 | estado |
+| `_entradaDeCoordenadas` | módulo 1 (L3794) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L7559) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L7722) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7640) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7565) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7730) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7460) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7110) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5760) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5780) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6024) | clásico 4 | función/objeto |
+| `ajustarTimeoutPorConexion` | módulo 1 (L3853) | módulo 2 | función/objeto |
+| `aventuraSeleccionada` | módulo 1 (L4879) | clásico 9, módulo 2 | estado |
+| `cargarHijoCasa` | módulo 1 (L6929) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L6928) | módulo 2 | función/objeto |
+| `claveDe` | módulo 1 (L2823) | módulo 2 | función/objeto |
+| `CONFIG_PADRE` | módulo 1 (L3883) | módulo 2 | función/objeto |
+| `enviarMensaje` | módulo 1 (L3847) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
+| `enviarMensajeConConfirmacion` | módulo 1 (L3848) | módulo 2 | función/objeto |
+| `escaparHTML` | módulo 1 (L2848) | clásico 10, módulo 2 | función/objeto |
+| `estadoPadre` | módulo 1 (L3970) | clásico 9, módulo 2 | función/objeto |
+| `filaPorPunto` | módulo 1 (L2824) | módulo 2 | función/objeto |
+| `hideParentLoadingOverlay` | módulo 1 (L2769) | módulo 2 | función/objeto |
+| `idiomaSeleccionado` | módulo 1 (L4880) | clásico 7, clásico 9, módulo 2 | estado |
+| `idPuntoDe` | módulo 1 (L2822) | módulo 2 | función/objeto |
+| `limpiarDatosAventura` | módulo 1 (L2853) | módulo 2 | función/objeto |
+| `MODOS` | módulo 1 (L3846) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4584) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7298) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L7340) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7252) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7082) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7093) | módulo 2 | función/objeto |
+| `persistProgressState` | módulo 1 (L4151) | módulo 2 | función/objeto |
+| `registrarControladorSeguro` | módulo 1 (L4971) | módulo 2, módulo 4 | función/objeto |
+| `registrarEvento` | módulo 1 (L4998) | módulo 2 | función/objeto |
+| `registrarIframeHijo` | módulo 1 (L3613) | clásico 10 | función/objeto |
+| `reproducirVideoConBuffer` | módulo 1 (L2866) | clásico 10 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L5852) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L5842) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L5833) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L5868) | módulo 2 | función/objeto |
+| `showParentLoadingOverlay` | módulo 1 (L2757) | módulo 2 | función/objeto |
+| `TIPOS_MENSAJE` | módulo 1 (L3845) | clásico 9, clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L3944) | clásico 10, módulo 2 | función/objeto |
+| `updateLoadingStatus` | módulo 1 (L2785) | módulo 2 | función/objeto |
+| `volverAPedir` | módulo 1 (L2849) | clásico 10 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12192) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8628) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11217) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L9766) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12174) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11293) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10332) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L10959) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L9817) | módulo 1 | función/objeto |
+| `_numerosDeMapaActuales` | módulo 2 (L11410) | clásico 10 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L11392) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L8567) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L9827) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L9639) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L9816) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L9785) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L9710) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L9672) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L7867) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8010) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11169) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L8433) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12208) | módulo 2 | función/objeto |
 
 </details>
 
