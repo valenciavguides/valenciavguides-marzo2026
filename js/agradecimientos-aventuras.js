@@ -181,20 +181,41 @@ export const AGRADECIMIENTOS_AVENTURAS = {
 
 <p>© 2018 <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>. Alle rechten voorbehouden.</p>
 `,
-    ja: `
-<h1>謝辞 – <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'></h1>
+    ja: `<h1>謝辞 – <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'></h1>
 
-<p><img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> から、バレンシアのオーディオガイドの制作に関わってくださったすべての個人および団体に心より感謝申し上げます。本プロジェクトは、共同の努力、共有された熱意、そしてこの音声体験を形作るために時間、知識、思いやりを提供してくださった方々の深い献身の結果です。</p>
+<p><img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>より、バレンシアの街を紹介するこのオーディオガイドの制作に携わってくださったすべての方々、団体、機関に、心より感謝申し上げます。本プロジェクトは、街の歴史的・文化的・人間的な遺産を広く伝え、その価値を高めることを目指した共同の取り組みから生まれました。</p>
 
-<p>特に感謝したいのは、私たちの <strong>家族や友人</strong> です。終わりなき忍耐、時間の理解、そして励ましの言葉や静かな行動で常に支えてくれたことに感謝します。皆さんの情熱、絶え間ないサポート、そしてこの夢への信頼は、実現に不可欠でした。この成果は皆さんのものでもあります。</p>
+<p>まず、私たちの家族と友人の支えに感謝いたします。その理解、忍耐、そして寄り添いは、本プロジェクトの開発を通じて欠かせないものでした。</p>
 
-<p>また、<strong>歴史家、地元ガイド、文化専門家</strong> の協力に感謝します。彼らの知見は、内容を厳密かつ丁寧に豊かにしました。同様に、<strong>技術・クリエイティブチーム</strong> が専門性と熱意をもって細部を形作ってくれたことにも感謝します。</p>
+<p>また、知識と助言を惜しみなく共有し、内容に歴史的な正確さと解説の繊細さをもたらしてくださった歴史の専門家、地元のガイド、文化遺産の専門家の皆様にも感謝申し上げます。</p>
 
-<p><strong>文化機関や地元関係者</strong> にも感謝いたします。直接的・間接的に本プロジェクトを支援し、資源やスペース、情報へのアクセスを提供し、バレンシアの遺産を開かれた視点で広める取り組みを促進してくださいました。</p>
+<p>このオーディオガイドの制作では、創作、資料調査、制作の一部の工程を補助するために<strong>人工知能</strong>のツールを使用しました。ただし、すべての内容は、情報の正確さと、街の歴史・文化・アイデンティティへの敬意を確かなものにするため、<img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>のスタッフが人の目で丁寧に確認・照合・承認しています。</p>
 
-<p>また、<strong>地域団体、商店、個人</strong> にも感謝します。市の歴史や体験、視点を寛大に共有してくださり、さらに <strong>事前リスニングテスト</strong> に参加し、最終体験を改善するための重要な提案をいただきました。</p>
+<p>同様に、技術・クリエイティブチームの献身にも感謝いたします。その仕事によって、この音声体験の制作、編集、開発が可能となりました。細部にまで心を配り、誰もが利用しやすく、正確で質の高いものを届けてくれました。</p>
 
-<p>最後に、<img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>のチーム</strong> に感謝します。その献身、創造性、そして絶え間ない努力によって、このオーディオガイドは共有された夢の反映となり、今日、誇りと感謝の気持ちをもって、バレンシアを新たな目と耳で発見したいすべての方々に提供します。</p>
+<p>さらに、さまざまな形で資料や情報、場所へのアクセスを支え、バレンシアの遺産を広める取り組みを後押ししてくださった文化機関、地域の団体、地元の関係機関の皆様にも謝意を表します。</p>
+
+<p>また、知識や体験談、街への思いを惜しみなく共有し、このオーディオガイドの物語と人間的な価値を豊かにしてくださった町内会、商店、そして市民の皆様に感謝いたします。</p>
+
+<p>最後に、本プロジェクトの開発に責任感と専門性、献身をもって取り組んだ<img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>のチームに感謝します。本プロジェクトは、訪れる方にも暮らす方にも、バレンシアの街を発見し、理解する新しい方法をお届けするために生まれました。</p>
+
+<h2>プロジェクトクレジット</h2>
+
+<p><strong>参考資料：</strong>jdiezarnal、Wikipedia、Las Provincias、El Mundo、Levante、Visit València。</p>
+
+<p><strong>テキスト編集：</strong>Mari Puig、David Gómez。</p>
+
+<p><strong>翻訳：</strong>David Gómez、Mari Puig、Lyam Deasy、David Peek。</p>
+
+<p><strong>写真：</strong>Alarkkon Productions、David Gómez、<img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>。</p>
+
+<h2>編集上の注記</h2>
+
+<p>このオーディオガイドの内容は、執筆時点で信頼できると判断された各種の文献資料や一般向けの資料をもとに作成しています。ただし、歴史的・文化的な情報は、研究の進展や新たな資料の発見に応じて、見直しや更新が行われる場合があります。</p>
+
+<p><img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>によるプロジェクトです。</p>
+
+<p>© 2018 <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>. 無断転載を禁じます。</p>
 `,
     de: `<h1>Danksagungen – <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'></h1>
 
