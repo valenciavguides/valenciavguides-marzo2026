@@ -56,7 +56,7 @@ export const NORMATIVA_CUMPLIMIENTO = {
     `,
     de: `
 <h2>Sicherheits- und Compliance-Hinweis</h2>
-<p>Dieser Audioguide bietet Orientierungshinweise und ersetzt in keinem Fall die Einhaltung der geltenden Verkehrsvorschriften. Der Benutzer ist dafür verantwortlich, jederzeit die Beschilderung, die Verkehrsregeln und die tatsächlichen Straßenbedingungen zu beachten.</p>
+<p>Dieser Audioguide bietet Orientierungshinweise und ersetzt in keinem Fall die Einhaltung der geltenden Verkehrsvorschriften. Wer ihn nutzt, ist dafür verantwortlich, jederzeit die Beschilderung, die Verkehrsregeln und die tatsächlichen Straßenbedingungen zu beachten.</p>
 <p>Insbesondere wird darauf hingewiesen, dass gemäß der <strong>Mobilitätsverordnung der Stadt Valencia</strong> (z. B. Artikel 87) das Fahren mit Fahrrädern oder persönlichen Mobilitätsfahrzeugen auf Gehwegen und Fußgängerzonen nicht gestattet ist, außer in ausdrücklich dafür vorgesehenen Bereichen.</p>
 <p>Darüber hinaus können Geolokalisierungssysteme leichte Ungenauigkeiten oder Verzögerungen aufweisen, sodass einige Hinweise möglicherweise nicht genau mit den geeigneten Punkten zum Fahren oder Überqueren übereinstimmen. Daher wird empfohlen, stets der tatsächlichen Beschilderung zu folgen und nur die zugelassenen Übergänge und Routen zu nutzen.</p>
 <p>Beim Erreichen der angegebenen Punkte kann die Aktivierung der Inhalte einige zusätzliche Sekunden benötigen, da GPS-Signalverzögerungen möglich sind.</p>

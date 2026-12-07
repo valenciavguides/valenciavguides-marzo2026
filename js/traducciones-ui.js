@@ -376,19 +376,19 @@ export const TRADUCCIONES_REANUDACION = {
         volver: 'Zurück zu meinem Abenteuer',
         confirmarOtra: 'Ja, ein anderes Abenteuer wählen',
         frasesCarga: [
-            'Öffne Portale in die Vergangenheit...',
-            'Lade den geheimen Kompass...',
-            'Erwecke die Geschichte...',
-            'Bereite den Boden für das Abenteuer...',
-            'Entzünde die Fackeln entlang des Weges...',
-            'Folge dem Faden der Legenden...',
-            'Zeichne den Pfad der Alten...',
-            'Justiere den Kompass der Jahrhunderte...',
-            'Zeichne die Route der Rätsel...',
-            'Lüfte den Schleier der Geschichte...',
-            'Folge der Spur der Mythen...',
-            'Wecke schlafende Erinnerungen...',
-            'Zeichne Karten einer anderen Epoche...'
+            'Wir öffnen Portale in die Vergangenheit...',
+            'Wir laden den geheimen Kompass...',
+            'Wir erwecken die Geschichte...',
+            'Wir bereiten den Boden für das Abenteuer...',
+            'Wir entzünden die Fackeln entlang des Weges...',
+            'Wir folgen dem Faden der Legenden...',
+            'Wir zeichnen den Pfad der Alten...',
+            'Wir justieren den Kompass der Jahrhunderte...',
+            'Wir zeichnen die Route der Rätsel...',
+            'Wir lüften den Schleier der Geschichte...',
+            'Wir folgen der Spur der Mythen...',
+            'Wir wecken schlafende Erinnerungen...',
+            'Wir zeichnen Karten einer anderen Epoche...'
         ]
     }
 };
