@@ -2394,7 +2394,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-Av1-pl",
                 tipo: "opcion",
-                pregunta: "Oto pierwsze wyzwanie, łatwe. Czy potrafi mi Pan/Pani powiedzieć, jak nazywają się te wieże?",
+                pregunta: "Oto pierwsze wyzwanie, łatwe. Jak nazywają się te wieże?",
                 opciones: ["Torres de Quart", "Torres de Serranos", "Torre del Miguelete", "Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -2412,7 +2412,7 @@ export const RETOS_AVENTURAS = {
                 reto: 5,
                 id: "R5-Av1-pl",
                 tipo: "texto",
-                pregunta: "Czy potrafi mi Pan/Pani powiedzieć nazwę tej ulicy?",
+                pregunta: "Jak nazywa się ta ulica?",
                 correctas: ["Calle Muro de Santa Ana"]
             },
             {
@@ -2497,7 +2497,7 @@ export const RETOS_AVENTURAS = {
                 reto: 16,
                 id: "R16-Av1-pl",
                 tipo: "opcion",
-                pregunta: "Czy potrafi Pan/Pani określić jego geometrię?",
+                pregunta: "Jaką ma geometrię?",
                 opciones: ["Sześciokąt", "Ośmiokąt", "Czworokąt"],
                 correctas: ["Sześciokąt"],
                 multiple: false
@@ -2513,7 +2513,7 @@ export const RETOS_AVENTURAS = {
                 reto: 18,
                 id: "R18-Av1-pl",
                 tipo: "opcion",
-                pregunta: "Czy pamięta Pan/Pani, jakie zwierzę wieńczy herb miejski?",
+                pregunta: "Czy udało się zapamiętać, jakie zwierzę wieńczy herb miejski?",
                 opciones: ["Smok", "Nietoperz", "Koń"],
                 correctas: ["Nietoperz"],
                 multiple: false
@@ -2537,7 +2537,7 @@ export const RETOS_AVENTURAS = {
                 reto: 21,
                 id: "R21-Av1-pl",
                 tipo: "texto",
-                pregunta: "Czy może mi Pan/Pani powiedzieć, jaki rodzaj działalności mieści ten budynek?",
+                pregunta: "Jaki rodzaj działalności mieści ten budynek?",
                 correctas: ["?"]
             },
             {
@@ -2569,7 +2569,7 @@ export const RETOS_AVENTURAS = {
                 reto: 25,
                 id: "R25-Av1-pl",
                 tipo: "opcion",
-                pregunta: "Proszę poszukać na fasadzie budynku witrażu w kolorach walencjańskiej Senyery. Czy potrafi Pan/Pani określić, jaki ma kształt?",
+                pregunta: "Proszę poszukać na fasadzie budynku witrażu w kolorach walencjańskiej Senyery. Jaki ma kształt?",
                 opciones: ["Czworokątny", "Okrągły", "Trójkątny"],
                 correctas: ["Okrągły"],
                 multiple: false
@@ -3628,7 +3628,7 @@ export const RETOS_AVENTURAS = {
                 id: "R9-Av2-es",
                 tipo: "opcion",
                 pregunta: "¿Por qué se pusieron tan altos estos picaportes?",
-                opciones: ["Para personas altas", "Para llamar estando encima del caballo", "Para no ser molestados a la hora de la siesta"],
+                opciones: ["Para personas altas", "Para llamar estando encima del caballo", "Para evitar molestias a la hora de la siesta"],
                 correctas: ["Para llamar estando encima del caballo"],
                 multiple: false
             },
@@ -5288,7 +5288,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-Av2-pl",
                 tipo: "opcion",
-                pregunta: "Oto pierwsze wyzwanie, łatwe. Czy potrafi mi Pan/Pani powiedzieć, jak nazywają się te wieże?",
+                pregunta: "Oto pierwsze wyzwanie, łatwe. Jak nazywają się te wieże?",
                 opciones: ["Torres de Quart", "Torres de Serranos", "Torre del Miguelete", "Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -5306,7 +5306,7 @@ export const RETOS_AVENTURAS = {
                 reto: 5,
                 id: "R5-Av2-pl",
                 tipo: "opcion",
-                pregunta: "Jak Pan/Pani sądzi, która z dwóch wież jest nowsza: ta na placu czy ta, którą ma Pan/Pani teraz przed sobą?",
+                pregunta: "Która z dwóch wież jest nowsza: ta na placu czy ta, która stoi teraz naprzeciwko?",
                 opciones: ["Bliższa", "Dalsza"],
                 correctas: ["Dalsza"],
                 multiple: false
@@ -5340,7 +5340,7 @@ export const RETOS_AVENTURAS = {
                 id: "R9-Av2-pl",
                 tipo: "opcion",
                 pregunta: "Dlaczego te kołatki zostały umieszczone tak wysoko?",
-                opciones: ["Dla wysokich osób", "Aby pukać siedząc na koniu", "Aby nie być niepokojonym podczas sjesty"],
+                opciones: ["Dla wysokich osób", "Aby pukać siedząc na koniu", "Aby nikt nie przeszkadzał podczas sjesty"],
                 correctas: ["Aby pukać siedząc na koniu"],
                 multiple: false
             },
@@ -5397,7 +5397,7 @@ export const RETOS_AVENTURAS = {
                 reto: 16,
                 id: "R16-Av2-pl",
                 tipo: "opcion",
-                pregunta: "Czy potrafi Pan/Pani określić geometrię latarni katedry w Walencji?",
+                pregunta: "Jaką geometrię ma latarnia katedry w Walencji?",
                 opciones: ["Sześciokątne", "Ośmiokątne", "Czworokątne"],
                 correctas: ["Ośmiokątne"],
                 multiple: false
@@ -5406,7 +5406,7 @@ export const RETOS_AVENTURAS = {
                 reto: 17,
                 id: "R17-Av2-pl",
                 tipo: "opcion",
-                pregunta: "Czy potrafi Pan/Pani określić geometrię wieży Miguelete w Walencji?",
+                pregunta: "Jaką geometrię ma wieża Miguelete w Walencji?",
                 opciones: ["Sześciokątne", "Ośmiokątne", "Czworokątne"],
                 correctas: ["Ośmiokątne"],
                 multiple: false
@@ -8074,7 +8074,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-Av3-pl",
                 tipo: "opcion",
-                pregunta: "Oto pierwsze wyzwanie, łatwe. Czy potrafi mi Pan/Pani powiedzieć, jak nazywają się te wieże?",
+                pregunta: "Oto pierwsze wyzwanie, łatwe. Jak nazywają się te wieże?",
                 opciones: ["Torres de Quart", "Torres de Serranos", "Torre del Miguelete", "Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -8092,7 +8092,7 @@ export const RETOS_AVENTURAS = {
                 reto: 5,
                 id: "R5-Av3-pl",
                 tipo: "texto",
-                pregunta: "Czy potrafi mi Pan/Pani powiedzieć nazwę tej starej rzeki?",
+                pregunta: "Jak nazywa się ta dawna rzeka?",
                 correctas: ["Turia"],
                 multiple: false
             },
@@ -8106,7 +8106,7 @@ export const RETOS_AVENTURAS = {
                 reto: 7,
                 id: "R7-Av3-pl",
                 tipo: "opcion",
-                pregunta: "Czy potrafi mi Pan/Pani powiedzieć, jak nazywają się te popularne święta w Walencji?",
+                pregunta: "Jak nazywają się te popularne święta w Walencji?",
                 opciones: ["Las Fallas", "La Tomatina", "Las Hogueras de San Juan"],
                 correctas: ["Las Fallas"],
                 multiple: false
@@ -8124,7 +8124,7 @@ export const RETOS_AVENTURAS = {
                 reto: 9,
                 id: "R9-Av3-pl",
                 tipo: "texto",
-                pregunta: "Czy potrafi Pan/Pani zgadnąć, ile ma stopni?",
+                pregunta: "Ile może mieć stopni?",
                 correctas: ["16"],
                 multiple: false
             },
@@ -8132,7 +8132,7 @@ export const RETOS_AVENTURAS = {
                 reto: 10,
                 id: "R10-Av3-pl",
                 tipo: "opcion",
-                pregunta: "Jakich drzew może Pan/Pani teraz dotknąć?",
+                pregunta: "Jakich drzew można teraz dotknąć?",
                 opciones: ["Drzewa oliwne", "Drzewa pomarańczowe", "Palmy"],
                 correctas: ["Palmy"],
                 multiple: false
@@ -8141,7 +8141,7 @@ export const RETOS_AVENTURAS = {
                 reto: 11,
                 id: "R11-Av3-pl",
                 tipo: "texto",
-                pregunta: "Czy potrafi mi Pan/Pani powiedzieć, ile kosztuje wstęp do tej atrakcji?",
+                pregunta: "Ile kosztuje wstęp do tej atrakcji?",
                 correctas: ["gratis"],
                 multiple: false
             },
@@ -8182,7 +8182,7 @@ export const RETOS_AVENTURAS = {
                 reto: 16,
                 id: "R16-Av3-pl",
                 tipo: "opcion",
-                pregunta: "Czy pamięta Pan/Pani, jakie zwierzę wieńczy herb Walencji?",
+                pregunta: "Czy udało się zapamiętać, jakie zwierzę wieńczy herb Walencji?",
                 opciones: ["Nietoperz", "Smok", "Lew"],
                 correctas: ["Nietoperz"],
                 multiple: false
@@ -10450,7 +10450,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-Av4-pl",
                 tipo: "opcion",
-                pregunta: "Oto pierwsze wyzwanie, łatwe. Czy potrafi mi Pan/Pani powiedzieć, jak nazywają się te wieże?",
+                pregunta: "Oto pierwsze wyzwanie, łatwe. Jak nazywają się te wieże?",
                 opciones: ["Torres de Quart","Torres de Serranos","Torre del Miguelete","Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -10528,7 +10528,7 @@ export const RETOS_AVENTURAS = {
                 reto: 13,
                 id: "R13-Av4-pl",
                 tipo: "opcion",
-                pregunta: "Czy potrafi Pan/Pani powiedzieć mi nazwę tej starej rzeki?",
+                pregunta: "Jak nazywa się ta dawna rzeka?",
                 opciones: ["Turia","Júcar","Segura","Ebro"],
                 correctas: ["Turia"],
                 multiple: false
@@ -13114,7 +13114,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-Av5-pl",
                 tipo: "opcion",
-                pregunta: "Oto pierwsze wyzwanie, łatwe. Czy potrafi mi Pan/Pani powiedzieć, jak nazywają się te wieże?",
+                pregunta: "Oto pierwsze wyzwanie, łatwe. Jak nazywają się te wieże?",
                 opciones: ["Torres de Quart","Torres de Serranos","Torre del Miguelete","Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -13132,7 +13132,7 @@ export const RETOS_AVENTURAS = {
                 reto: 5,
                 id: "R5-Av5-pl",
                 tipo: "texto",
-                pregunta: "Czy potrafi mi Pan/Pani powiedzieć nazwę tej starej rzeki?",
+                pregunta: "Jak nazywa się ta dawna rzeka?",
                 correctas: ["Turia"]
             },
             {
@@ -13145,7 +13145,7 @@ export const RETOS_AVENTURAS = {
                 reto: 7,
                 id: "R7-Av5-pl",
                 tipo: "opcion",
-                pregunta: "Czy potrafi mi Pan/Pani powiedzieć, jak nazywają się te popularne święta w Walencji?",
+                pregunta: "Jak nazywają się te popularne święta w Walencji?",
                 opciones: ["Las Fallas","La Tomatina","Las Hogueras de San Juan"],
                 correctas: ["Las Fallas"],
                 multiple: false
@@ -13220,7 +13220,7 @@ export const RETOS_AVENTURAS = {
                 reto: 16,
                 id: "R16-Av5-pl",
                 tipo: "texto",
-                pregunta: "Czy może Pan/Pani znaleźć swój język?",
+                pregunta: "Czy uda się znaleźć swój język?",
                 correctas: ["¿sí? ¿No?"]
             },
             {
@@ -13243,14 +13243,14 @@ export const RETOS_AVENTURAS = {
                 reto: 19,
                 id: "R19-Av5-pl",
                 tipo: "texto",
-                pregunta: "Czy potrafi Pan/Pani podać rok ostatniej renowacji? Na pewno rzucił się już w oczy!",
+                pregunta: "W którym roku przeprowadzono ostatnią renowację? Ta data na pewno już rzuciła się w oczy!",
                 correctas: ["2012"]
             },
             {
                 reto: 20,
                 id: "R20-Av5-pl",
                 tipo: "texto",
-                pregunta: "W którym roku przeprowadzono te prace? Potrzebuje Pan/Pani wskazówki? Proszę spojrzeć na fasadę budynku.",
+                pregunta: "W którym roku przeprowadzono te prace? Przyda się wskazówka? Proszę spojrzeć na fasadę budynku.",
                 correctas: ["1756"]
             },
             {
@@ -13263,7 +13263,7 @@ export const RETOS_AVENTURAS = {
                 reto: 22,
                 id: "R22-Av5-pl",
                 tipo: "opcion",
-                pregunta: "Proszę poszukać na fasadzie budynku witrażu w kolorach walencjańskiej Senyery. Czy potrafi Pan/Pani określić, jaki ma kształt?",
+                pregunta: "Proszę poszukać na fasadzie budynku witrażu w kolorach walencjańskiej Senyery. Jaki ma kształt?",
                 opciones: ["Czworokątny","Okrągły","Trójkątny"],
                 correctas: ["Okrągły"],
                 multiple: false
@@ -15458,7 +15458,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-AvFallas-pl",
                 tipo: "opcion",
-                pregunta: "Oto pierwsze wyzwanie, łatwe. Czy potrafi mi Pan/Pani powiedzieć, jak nazywają się te wieże?",
+                pregunta: "Oto pierwsze wyzwanie, łatwe. Jak nazywają się te wieże?",
                 opciones: ["Torres de Quart","Torres de Serranos","Torre del Miguelete","Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -15476,7 +15476,7 @@ export const RETOS_AVENTURAS = {
                 reto: 5,
                 id: "R5-AvFallas-pl",
                 tipo: "texto",
-                pregunta: "Czy potrafi mi Pan/Pani powiedzieć nazwę tej ulicy?",
+                pregunta: "Jak nazywa się ta ulica?",
                 correctas: ["Calle Muro de Santa Ana"]
             },
             {
@@ -15507,7 +15507,7 @@ export const RETOS_AVENTURAS = {
                 reto: 9,
                 id: "R9-AvFallas-pl",
                 tipo: "opcion",
-                pregunta: "Czy potrafi Pan/Pani określić geometrię latarni katedry w Walencji?",
+                pregunta: "Jaką geometrię ma latarnia katedry w Walencji?",
                 opciones: ["Sześciokątne", "Ośmiokątne", "Czworokątne"],
                 correctas: ["Ośmiokątne"],
                 multiple: false
@@ -15529,7 +15529,7 @@ export const RETOS_AVENTURAS = {
                 reto: 12,
                 id: "R12-AvFallas-pl",
                 tipo: "opcion",
-                pregunta: "Czy pamięta Pan/Pani, jakie zwierzę wieńczy herb Walencji?",
+                pregunta: "Czy udało się zapamiętać, jakie zwierzę wieńczy herb Walencji?",
                 opciones: ["Nietoperz","Smok","Lew"],
                 correctas: ["Nietoperz"],
                 multiple: false
@@ -15556,7 +15556,7 @@ export const RETOS_AVENTURAS = {
                 reto: 15,
                 id: "R15-AvFallas-pl",
                 tipo: "opcion",
-                pregunta: "Proszę poszukać na fasadzie budynku witrażu w kolorach walencjańskiej Senyery. Czy potrafi Pan/Pani określić, jaki ma kształt?",
+                pregunta: "Proszę poszukać na fasadzie budynku witrażu w kolorach walencjańskiej Senyery. Jaki ma kształt?",
                 opciones: ["Czworokątny","Okrągły","Trójkątny"],
                 correctas: ["Okrągły"],
                 multiple: false
@@ -22093,7 +22093,7 @@ export const RETOS_AVENTURAS = {
                 reto: 3,
                 id: "R3-Av34km-pl",
                 tipo: "opcion",
-                pregunta: "Oto pierwsze wyzwanie, łatwe. Czy potrafi mi Pan/Pani powiedzieć, jak nazywają się te wieże?",
+                pregunta: "Oto pierwsze wyzwanie, łatwe. Jak nazywają się te wieże?",
                 opciones: ["Torres de Quart", "Torres de Serranos", "Torre del Miguelete", "Torre de Santa Catalina"],
                 correctas: ["Torres de Serranos"],
                 multiple: false
@@ -22108,7 +22108,7 @@ export const RETOS_AVENTURAS = {
                 reto: 5,
                 id: "R5-Av34km-pl",
                 tipo: "opcion",
-                pregunta: "Czy potrafi mi Pan/Pani powiedzieć, jak nazywają się te popularne święta w Walencji?",
+                pregunta: "Jak nazywają się te popularne święta w Walencji?",
                 opciones: ["Las Fallas", "La Tomatina", "Las Hogueras de San Juan"],
                 correctas: ["Las Fallas"],
                 multiple: false
@@ -22126,7 +22126,7 @@ export const RETOS_AVENTURAS = {
                 reto: 7,
                 id: "R7-Av34km-pl",
                 tipo: "texto",
-                pregunta: "Czy potrafi Pan/Pani zgadnąć, ile ma stopni?",
+                pregunta: "Ile może mieć stopni?",
                 correctas: ["16"],
                 multiple: false
             },
@@ -22134,7 +22134,7 @@ export const RETOS_AVENTURAS = {
                 reto: 8,
                 id: "R8-Av34km-pl",
                 tipo: "opcion",
-                pregunta: "Jakich drzew może Pan/Pani teraz dotknąć?",
+                pregunta: "Jakich drzew można teraz dotknąć?",
                 opciones: ["Drzewa oliwne", "Drzewa pomarańczowe", "Palmy"],
                 correctas: ["Palmy"],
                 multiple: false
@@ -22143,7 +22143,7 @@ export const RETOS_AVENTURAS = {
                 reto: 9,
                 id: "R9-Av34km-pl",
                 tipo: "texto",
-                pregunta: "Czy potrafi mi Pan/Pani powiedzieć, ile kosztuje wstęp do tej atrakcji?",
+                pregunta: "Ile kosztuje wstęp do tej atrakcji?",
                 correctas: ["gratis"],
                 multiple: false
             },
@@ -22184,7 +22184,7 @@ export const RETOS_AVENTURAS = {
                 reto: 14,
                 id: "R14-Av34km-pl",
                 tipo: "opcion",
-                pregunta: "Czy pamięta Pan/Pani, jakie zwierzę wieńczy herb Walencji?",
+                pregunta: "Czy udało się zapamiętać, jakie zwierzę wieńczy herb Walencji?",
                 opciones: ["Nietoperz", "Smok", "Lew"],
                 correctas: ["Nietoperz"],
                 multiple: false
@@ -22249,14 +22249,14 @@ export const RETOS_AVENTURAS = {
                 reto: 22,
                 id: "R22-Av34km-pl",
                 tipo: "texto",
-                pregunta: "Czy może Pan/Pani znaleźć swój język?",
+                pregunta: "Czy uda się znaleźć swój język?",
                 correctas: ["¿sí? ¿No?"]
             },
 {
                 reto: 23,
                 id: "R23-Av34km-pl",
                 tipo: "opcion",
-                pregunta: "Czy pamięta Pan/Pani, jakie zwierzę wieńczy herb miejski?",
+                pregunta: "Czy udało się zapamiętać, jakie zwierzę wieńczy herb miejski?",
                 opciones: ["Smok", "Nietoperz", "Koń"],
                 correctas: ["Nietoperz"],
                 multiple: false
@@ -22290,7 +22290,7 @@ export const RETOS_AVENTURAS = {
                 reto: 27,
                 id: "R27-Av34km-pl",
                 tipo: "opcion",
-                pregunta: "Proszę poszukać na fasadzie budynku witrażu w kolorach walencjańskiej Senyery. Czy potrafi Pan/Pani określić, jaki ma kształt?",
+                pregunta: "Proszę poszukać na fasadzie budynku witrażu w kolorach walencjańskiej Senyery. Jaki ma kształt?",
                 opciones: ["Czworokątny", "Okrągły", "Trójkątny"],
                 correctas: ["Okrągły"],
                 multiple: false
@@ -22406,7 +22406,7 @@ export const RETOS_AVENTURAS = {
                 reto: 41,
                 id: "R41-Av34km-pl",
                 tipo: "opcion",
-                pregunta: "Czy potrafi Pan/Pani określić geometrię wieży Miguelete w Walencji?",
+                pregunta: "Jaką geometrię ma wieża Miguelete w Walencji?",
                 opciones: ["Sześciokątne", "Ośmiokątne", "Czworokątne"],
                 correctas: ["Ośmiokątne"],
                 multiple: false
@@ -22495,7 +22495,7 @@ export const RETOS_AVENTURAS = {
                 reto: 52,
                 id: "R52-Av34km-pl",
                 tipo: "opcion",
-                pregunta: "Czy potrafi Pan/Pani określić jego geometrię?",
+                pregunta: "Jaką ma geometrię?",
                 opciones: ["Sześciokąt", "Ośmiokąt", "Czworokąt"],
                 correctas: ["Sześciokąt"],
                 multiple: false
@@ -22520,7 +22520,7 @@ export const RETOS_AVENTURAS = {
                 reto: 55,
                 id: "R55-Av34km-pl",
                 tipo: "opcion",
-                pregunta: "Jak Pan/Pani sądzi, która z dwóch wież Pałacu Generalitat jest nowsza: ta na placu czy ta, którą ma Pan/Pani teraz przed sobą?",
+                pregunta: "Która z dwóch wież Pałacu Generalitat jest nowsza: ta na placu czy ta, która stoi teraz naprzeciwko?",
                 opciones: ["Ta na placu", "Ta, którą mam przed sobą"],
                 correctas: ["Ta, którą mam przed sobą"],
                 multiple: false
@@ -22681,14 +22681,14 @@ export const RETOS_AVENTURAS = {
                 reto: 75,
                 id: "R75-Av34km-pl",
                 tipo: "texto",
-                pregunta: "Czy potrafi Pan/Pani podać rok ostatniej renowacji? Na pewno rzucił się już w oczy!",
+                pregunta: "W którym roku przeprowadzono ostatnią renowację? Ta data na pewno już rzuciła się w oczy!",
                 correctas: ["2012"]
             },
 {
                 reto: 76,
                 id: "R76-Av34km-pl",
                 tipo: "texto",
-                pregunta: "W którym roku przeprowadzono te prace? Potrzebuje Pan/Pani wskazówki? Proszę spojrzeć na fasadę budynku.",
+                pregunta: "W którym roku przeprowadzono te prace? Przyda się wskazówka? Proszę spojrzeć na fasadę budynku.",
                 correctas: ["1756"]
             },
 {
@@ -22707,7 +22707,7 @@ export const RETOS_AVENTURAS = {
                 reto: 79,
                 id: "R79-Av34km-pl",
                 tipo: "opcion",
-                pregunta: "Czy potrafi Pan/Pani powiedzieć mi nazwę tej starej rzeki?",
+                pregunta: "Jak nazywa się ta dawna rzeka?",
                 opciones: ["Turia","Júcar","Segura","Ebro"],
                 correctas: ["Turia"],
                 multiple: false

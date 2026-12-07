@@ -74,11 +74,11 @@ export const NORMATIVA_CUMPLIMIENTO = {
     `,
     pl: `
 <h2>Komunikat o bezpieczeństwie i przepisach</h2>
-<p>Ten audioguide dostarcza wskazówek orientacyjnych i w żadnym wypadku nie zastępuje przestrzegania obowiązujących przepisów ruchu drogowego. Użytkownik jest odpowiedzialny za przestrzeganie znaków drogowych, zasad ruchu drogowego i rzeczywistych warunków na drodze przez cały czas.</p>
+<p>Ten audioprzewodnik dostarcza wskazówek orientacyjnych i w żadnym wypadku nie zastępuje przestrzegania obowiązujących przepisów ruchu drogowego. Osoba korzystająca z audioprzewodnika odpowiada za przestrzeganie przez cały czas oznakowania, przepisów ruchu drogowego i rzeczywistych warunków na drodze.</p>
 <p>W szczególności przypomina się, że zgodnie z <strong>Rozporządzeniem o Mobilności Miasta Walencja</strong> (na przykład jego artykułem 87) jazda rowerem lub pojazdami mobilności osobistej po chodnikach i strefach dla pieszych jest niedozwolona, z wyjątkiem miejsc wyraźnie do tego wyznaczonych.</p>
 <p>Ponadto systemy geolokalizacji mogą wykazywać niewielkie niedokładności lub opóźnienia, dlatego niektóre wskazówki mogą nie odpowiadać dokładnie odpowiednim punktom do jazdy lub przekraczania. Dlatego zaleca się zawsze podążać za rzeczywistym oznakowaniem i korzystać wyłącznie z dozwolonych przejść i tras.</p>
 <p>Po dotarciu do wskazanych punktów aktywacja treści może wymagać kilku dodatkowych sekund z powodu możliwych opóźnień sygnału GPS.</p>
-<p>Korzystanie z audioguide'a oznacza akceptację tych warunków, przy czym <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> jest zwolnione z odpowiedzialności w przypadku nieprzestrzegania przepisów lub niewłaściwego korzystania z aplikacji.</p>
+<p>Korzystanie z audioprzewodnika oznacza akceptację tych warunków, przy czym <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> jest zwolnione z odpowiedzialności w przypadku nieprzestrzegania przepisów lub niewłaściwego korzystania z aplikacji.</p>
 <p>© 2018 ValenciaVGuides. Wszelkie prawa zastrzeżone.</p>
     `,
     pt: `

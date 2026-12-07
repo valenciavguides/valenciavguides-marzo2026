@@ -7,7 +7,7 @@ export const AGRADECIMIENTOS_AVENTURAS = {
 
 <p>En primer lugar, deseamos reconocer el apoyo de nuestras familias y amistades, cuya comprensión, paciencia y acompañamiento han sido fundamentales a lo largo del desarrollo de este proyecto.</p>
 
-<p>Expresamos también nuestro agradecimiento a los historiadores, guías locales y especialistas en patrimonio cultural que han compartido su conocimiento y asesoramiento, contribuyendo a dotar a los contenidos de rigor histórico y sensibilidad interpretativa.</p>
+<p>Expresamos también nuestro agradecimiento a las personas expertas en historia, guías locales y especialistas en patrimonio cultural que han compartido su conocimiento y asesoramiento, contribuyendo a dotar a los contenidos de rigor histórico y sensibilidad interpretativa.</p>
 
 <p>Para la elaboración de esta audioguía se han utilizado herramientas de <strong>inteligencia artificial</strong> como apoyo en determinados procesos de creación, documentación y producción. No obstante, todos los contenidos han sido cuidadosamente revisados, contrastados y validados por el equipo humano de <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>, con el objetivo de garantizar la precisión de la información y el respeto hacia la historia, la cultura y la identidad de la ciudad.</p>
 
@@ -15,7 +15,7 @@ export const AGRADECIMIENTOS_AVENTURAS = {
 
 <p>Nuestro reconocimiento se extiende también a las instituciones culturales, entidades locales y agentes del territorio que, de una forma u otra, han facilitado el acceso a recursos, información y espacios, contribuyendo al impulso de iniciativas destinadas a la difusión del patrimonio valenciano.</p>
 
-<p>Asimismo, queremos agradecer a las asociaciones vecinales, comercios y ciudadanos que han compartido generosamente su conocimiento, sus testimonios y su visión de la ciudad, enriqueciendo así la narrativa y el valor humano de esta audioguía.</p>
+<p>Asimismo, queremos agradecer a las asociaciones vecinales, los comercios y la ciudadanía que han compartido generosamente su conocimiento, sus testimonios y su visión de la ciudad, enriqueciendo así la narrativa y el valor humano de esta audioguía.</p>
 
 <p>Por último, expresamos nuestro agradecimiento al equipo de <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> por su compromiso, profesionalidad y dedicación en el desarrollo de este proyecto, concebido con el propósito de ofrecer a visitantes y residentes una nueva forma de descubrir y comprender la ciudad de València.</p>
 
@@ -34,7 +34,7 @@ export const AGRADECIMIENTOS_AVENTURAS = {
 <p>Los contenidos de esta audioguía han sido elaborados a partir de diversas fuentes documentales y divulgativas consideradas fiables en el momento de su redacción. No obstante, la información histórica y cultural puede estar sujeta a revisión o actualización conforme avance la investigación o se disponga de nuevos datos.</p>
 
 <p>Proyecto desarrollado por <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>.</p>
-<p> 2018 <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>. Todos los derechos reservados.</p>
+<p>© 2018 <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>. Todos los derechos reservados.</p>
     `,
     en: `<h1>Acknowledgments – <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'></h1>
 
@@ -138,17 +138,38 @@ export const AGRADECIMIENTOS_AVENTURAS = {
 `,
     pl: `<h1>Podziękowania – <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'></h1>
 
-<p>Z <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> pragniemy wyrazić szczere podziękowania wszystkim osobom i organizacjom, które umożliwiły powstanie tego audioguide'a po Walencji. Projekt ten jest owocem zbiorowego wysiłku, wspólnego entuzjazmu i głębokiego zaangażowania tych, którzy poświęcili swój czas, wiedzę i troskę, aby to doświadczenie dźwiękowe stało się rzeczywistością.</p>
+<p>W imieniu <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> pragniemy wyrazić najszczersze podziękowania wszystkim osobom, grupom i instytucjom, które przyczyniły się do powstania tego audioprzewodnika poświęconego Walencji. Projekt ten jest owocem wspólnej pracy, której celem jest upowszechnianie i docenianie historycznego, kulturowego i ludzkiego dziedzictwa miasta.</p>
 
-<p>Szczególne podziękowania kierujemy do naszych <strong>rodzin i przyjaciół</strong>. Dziękujemy za nieskończoną cierpliwość, za wyrozumiałość dla potrzebnego czasu i za to, że zawsze byliście przy nas ze słowami zachęty i cichymi gestami, które dawały nam siłę. Wasza pasja, nieustające wsparcie i wiara w ten sen były niezbędne, by go zrealizować. To osiągnięcie należy również do was.</p>
+<p>Przede wszystkim dziękujemy za wsparcie naszym rodzinom i bliskim, których zrozumienie, cierpliwość i obecność były nieocenione przez cały czas powstawania tego projektu.</p>
 
-<p>Doceniamy również współpracę <strong>historyków, lokalnych przewodników i ekspertów kulturowych</strong>, których wiedza wzbogaciła treści rygorem i wrażliwością. Dziękujemy też <strong>zespołowi technicznemu i kreatywnemu</strong>, który nadał kształt każdemu szczegółowi z profesjonalizmem i entuzjazmem.</p>
+<p>Dziękujemy również osobom zajmującym się historią, lokalnym oprowadzaniem i dziedzictwem kulturowym, które podzieliły się swoją wiedzą i radą, nadając treściom historyczną rzetelność i wrażliwość interpretacyjną.</p>
 
-<p>Nasze podziękowania kierujemy także do <strong>instytucji kulturalnych i lokalnych podmiotów</strong>, które bezpośrednio lub pośrednio wspierały ten projekt, ułatwiając dostęp do zasobów, przestrzeni i informacji oraz promując dziedzictwo walencjańskie z otwartą i zaangażowaną perspektywą.</p>
+<p>Przy tworzeniu tego audioprzewodnika korzystano z narzędzi <strong>sztucznej inteligencji</strong> jako wsparcia w niektórych procesach tworzenia, dokumentacji i produkcji. Wszystkie treści zostały jednak starannie przejrzane, porównane ze źródłami i zatwierdzone przez ludzi z zespołu <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>, aby zapewnić rzetelność informacji oraz szacunek dla historii, kultury i tożsamości miasta.</p>
 
-<p>Dziękujemy również <strong>stowarzyszeniom sąsiedzkim, przedsiębiorcom i osobom prywatnym</strong>, którzy hojnie dzielili się swoimi historiami, doświadczeniami i spojrzeniem na miasto. I oczywiście tym, którzy uczestniczyli w <strong>wstępnych testach odsłuchowych</strong>, dostarczając kluczowych sugestii do poprawy ostatecznego doświadczenia.</p>
+<p>Dziękujemy także zespołowi technicznemu i twórczemu za zaangażowanie: jego praca umożliwiła produkcję, montaż i rozwój tego dźwiękowego doświadczenia, z dbałością o każdy szczegół, aby powstała propozycja przystępna, rzetelna i wysokiej jakości.</p>
 
-<p>Na koniec, dziękujemy <strong>zespołowi <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> za oddanie, kreatywność i nieustające zaangażowanie. Ten audioguide odzwierciedla wspólne marzenie, które dziś z dumą i wdzięcznością oferujemy wszystkim pragnącym odkryć Walencję nowymi oczami — i uszami.</p>
+<p>Wyrazy uznania kierujemy również do instytucji kultury, podmiotów lokalnych i organizacji z regionu, które w taki czy inny sposób ułatwiły dostęp do zasobów, informacji i miejsc, wspierając inicjatywy służące upowszechnianiu dziedzictwa walencjańskiego.</p>
+
+<p>Dziękujemy też stowarzyszeniom sąsiedzkim, lokalnym sklepom i osobom mieszkającym w mieście, które hojnie dzieliły się swoją wiedzą, wspomnieniami i spojrzeniem na miasto, wzbogacając opowieść i ludzki wymiar tego audioprzewodnika.</p>
+
+<p>Na koniec dziękujemy zespołowi <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> za zaangażowanie, profesjonalizm i oddanie w pracy nad tym projektem, stworzonym po to, by osobom odwiedzającym Walencję i w niej mieszkającym zaproponować nowy sposób odkrywania i rozumienia miasta.</p>
+
+<h2>O projekcie</h2>
+
+<p><strong>Źródła:</strong> jdiezarnal, Wikipedia, Las Provincias, El Mundo, Levante i Visit València.</p>
+
+<p><strong>Redakcja tekstów:</strong> Mari Puig i David Gómez.</p>
+
+<p><strong>Tłumaczenia:</strong> David Gómez, Mari Puig, Lyam Deasy i David Peek.</p>
+
+<p><strong>Zdjęcia:</strong> Alarkkon Productions, David Gómez i <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>.</p>
+
+<h2>Nota redakcyjna</h2>
+
+<p>Treści tego audioprzewodnika powstały na podstawie różnych źródeł dokumentalnych i popularnonaukowych, uznanych za wiarygodne w chwili ich opracowania. Informacje historyczne i kulturowe mogą jednak podlegać weryfikacji lub aktualizacji w miarę postępu badań lub pojawiania się nowych danych.</p>
+
+<p>Projekt zrealizowany przez <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>.</p>
+<p>© 2018 <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>. Wszelkie prawa zastrzeżone.</p>
 `,
     pt: `<h1>Agradecimentos – <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'></h1>
 

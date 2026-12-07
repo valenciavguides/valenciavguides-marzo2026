@@ -4914,7 +4914,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-b45f5d843326'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-dd922de5851a'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -7055,7 +7055,7 @@ RETOS_AVENTURAS.Aventura1.en[...]   // Retos de Aventura1 en inglés
 // … 12 idiomas × aventuras activas
 ```
 
-Un reto es el mismo en los doce idiomas: el mismo número (`reto`), el mismo `id` salvo el sufijo del idioma (`R3-Av1-es`, `R3-Av1-en`…; el padre lo busca por el `reto_id` del elemento en ese idioma), el mismo `tipo` y el mismo número de opciones y de respuestas. Un reto que se repite en varias aventuras (en español, misma pregunta, tipo, opciones y respuestas) tiene una sola redacción en cada idioma. La voz es la de usted y sin marcas de género en todos: *Lei* en italiano, *vous*, *Sie*, *u*, «Pan/Pani» en polaco con «Proszę» + infinitivo en los imperativos, *вы*/*ви*, 您 y las formas en です/ます. Los nombres de las torres y de las fiestas («Torres de Serranos», «Las Fallas»…) van en español en todos los idiomas. Los textos son texto plano, sin marcas HTML: hijo4 pinta la pregunta con `textContent`. Lo comprueba el spec 132 (RH-1 a RH-10).
+Un reto es el mismo en los doce idiomas: el mismo número (`reto`), el mismo `id` salvo el sufijo del idioma (`R3-Av1-es`, `R3-Av1-en`…; el padre lo busca por el `reto_id` del elemento en ese idioma), el mismo `tipo` y el mismo número de opciones y de respuestas. Un reto que se repite en varias aventuras (en español, misma pregunta, tipo, opciones y respuestas) tiene una sola redacción en cada idioma. La voz es la de usted y sin marcas de género en todos: *Lei* en italiano, *vous*, *Sie*, *u*, en polaco formas impersonales, con «Proszę» + infinitivo en los imperativos, *вы*/*ви*, 您 y las formas en です/ます. Los nombres de las torres y de las fiestas («Torres de Serranos», «Las Fallas»…) van en español en todos los idiomas. Los textos son texto plano, sin marcas HTML: hijo4 pinta la pregunta con `textContent`. Lo comprueba el spec 132 (RH-1 a RH-10).
 
 ### Flujo de comunicación de retos
 
@@ -9398,7 +9398,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-b45f5d843326';
+const CACHE_VERSION = 'v-dd922de5851a';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -12805,7 +12805,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-b45f5d843326';
+const CACHE_VERSION = 'v-dd922de5851a';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
