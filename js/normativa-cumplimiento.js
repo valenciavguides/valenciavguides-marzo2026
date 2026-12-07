@@ -20,7 +20,7 @@ export const NORMATIVA_CUMPLIMIENTO = {
     `,
     fr: `
 <h2>Avis de sécurité et réglementation</h2>
-<p>Ce guide audio fournit des indications à titre orientatif et ne remplace en aucun cas le respect de la réglementation en vigueur en matière de circulation. L'utilisateur est responsable du respect de la signalisation, des règles de circulation et des conditions réelles de la voie à tout moment.</p>
+<p>Ce guide audio fournit des indications à titre orientatif et ne remplace en aucun cas le respect de la réglementation en vigueur en matière de circulation. La personne qui utilise ce guide est responsable du respect de la signalisation, des règles de circulation et des conditions réelles de la voie à tout moment.</p>
 <p>En particulier, il est rappelé que, conformément à l'<strong>Ordonnance de Mobilité de la Ville de Valence</strong> (par exemple, son article 87), il n'est pas permis de circuler à vélo ou avec des véhicules de mobilité personnelle sur les trottoirs et les zones piétonnes, sauf dans les espaces expressément prévus à cet effet.</p>
 <p>Par ailleurs, les systèmes de géolocalisation peuvent présenter de légères imprécisions ou des retards, de sorte que certaines indications pourraient ne pas coïncider exactement avec les points appropriés pour circuler ou traverser. Il est donc recommandé de toujours suivre la signalisation réelle et d'utiliser uniquement les passages et voies autorisés.</p>
 <p>En arrivant aux points indiqués, l'activation des contenus peut nécessiter quelques secondes supplémentaires en raison de possibles retards du signal GPS.</p>

@@ -4056,7 +4056,7 @@ export const RETOS_AVENTURAS = {
                 id: "R9-Av2-fr",
                 tipo: "opcion",
                 pregunta: "Pourquoi ces heurtoirs ont-ils été placés si haut ?",
-                opciones: ["Pour les personnes grandes", "Pour frapper en étant à cheval", "Pour ne pas être dérangé pendant la sieste"],
+                opciones: ["Pour les personnes de grande taille", "Pour frapper en étant à cheval", "Pour éviter tout dérangement pendant la sieste"],
                 correctas: ["Pour frapper en étant à cheval"],
                 multiple: false
             },

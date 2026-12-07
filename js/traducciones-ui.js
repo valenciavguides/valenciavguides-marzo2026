@@ -650,7 +650,7 @@ export const TRADUCCIONES_RECORDATORIO_AUDIO = {
 export const TRADUCCIONES_RECORDATORIO_SALTAR_AUDIO = {
     es: { mensaje: '⚠️ Esta parada no tiene audio disponible en este momento. Por favor, pulse ⏩ para continuar, sentimos las molestias.' },
     en: { mensaje: "⚠️ Audio isn't available for this stop right now. Please press ⏩ to continue — sorry for the inconvenience." },
-    fr: { mensaje: "⚠️ L'audio n'est pas disponible pour cet arrêt en ce moment. Veuillez appuyer sur ⏩ pour continuer, nous sommes désolés pour la gêne occasionnée." },
+    fr: { mensaje: "⚠️ L'audio n'est pas disponible pour cet arrêt en ce moment. Veuillez appuyer sur ⏩ pour continuer, et nous excuser pour la gêne occasionnée." },
     it: { mensaje: '⚠️ In questo momento l\'audio non è disponibile per questa tappa. La preghiamo di premere ⏩ per continuare, ci scusiamo per l\'inconveniente.' },
     nl: { mensaje: '⚠️ Audio is op dit moment niet beschikbaar voor deze stop. Druk op ⏩ om verder te gaan, onze excuses voor het ongemak.' },
     de: { mensaje: '⚠️ Für diesen Stopp ist im Moment kein Audio verfügbar. Bitte drücken Sie auf ⏩, um fortzufahren — wir entschuldigen uns für die Unannehmlichkeiten.' },
@@ -2230,7 +2230,7 @@ export const RESPUESTAS_CHAT = {
     RETOS_RESPUESTA_INCORRECTA: _rChat({
         es: 'Si considera que puede tratarse de una discrepancia en el sistema, agradeceremos que nos lo comunique indicando la parada y el reto correspondiente para que podamos revisarlo.',
         en: 'If you think this might be a system discrepancy, please let us know, indicating the stop and the challenge involved, so we can look into it.',
-        fr: 'Si vous pensez qu’il pourrait s’agir d’une erreur du système, nous vous serions reconnaissants de nous le signaler en indiquant l’arrêt et le défi concernés, afin que nous puissions vérifier.',
+        fr: 'Si vous pensez qu’il pourrait s’agir d’une erreur du système, merci de nous le signaler en indiquant l’arrêt et le défi concernés, afin que nous puissions vérifier.',
         it: 'Se pensa che possa trattarsi di un’incongruenza del sistema, le saremmo grati se ce lo comunicasse indicando la tappa e la sfida corrispondenti, così da poterle verificare.',
         nl: 'Als u vermoedt dat het om een systeemfout gaat, stellen we het op prijs als u dit aan ons meldt, met vermelding van de stop en de betreffende uitdaging, zodat we het kunnen nakijken.',
         ja: 'システム側の不一致の可能性があると思われる場合は、該当する地点とチャレンジの内容をお知らせいただければ、確認させていただきます。',
@@ -2390,7 +2390,7 @@ export const JAIME_SCENES = [
     {
         es: '¡Saludos! ¡Le damos la bienvenida a esta nueva aventura! Somos Jaime I y María de Castilla. Permítanos acompañarle durante los primeros pasos de su búsqueda del tesoro.',
         en: 'Welcome to your new adventure! We are James the First of Aragon and María of Castile — delighted to be your guides on this treasure hunt through Valencia.',
-        fr: 'Bienvenue dans cette nouvelle aventure ! Nous sommes Jacques Ier d\'Aragon et Marie de Castille — ravis d\'être vos guides pour cette chasse au trésor à travers Valence.',
+        fr: 'Bonjour et bienvenue dans cette nouvelle aventure ! Nous sommes Jacques Ier d\'Aragon et Marie de Castille. Permettez-nous de vous accompagner dans les premiers pas de votre chasse au trésor.',
         it: 'Salve! Le diamo il benvenuto in questa nuova avventura! Siamo Giacomo I d\'Aragona e María di Castiglia. Ci permetta di accompagnarla nei primi passi della sua caccia al tesoro.',
         nl: 'Welkom bij dit nieuwe avontuur! Wij zijn Jacobus I van Aragón en María van Castilië — verheugd om uw gidsen te zijn op deze schattenjacht door Valencia.',
         ja: 'この新しい冒険へようこそ！私たちはアラゴンのハイメ1世とカスティーリャのマリアです。バレンシアを巡るこの宝探しで、ぜひ皆さんのガイドを務めさせてください。',
@@ -2600,7 +2600,7 @@ export const JAIME_SCENES = [
     {
         es: '¿Se ha despistado? ¿Está lejos de la ruta predefinida? No se preocupe, este botón se activará automáticamente para mostrarle cómo volver a su aventura, simplemente púlselo cuando se active.',
         en: 'Lost your way? Wandered too far from the planned route? Don\'t worry — this button will activate automatically to show you how to get back on track. Just tap it when it lights up.',
-        fr: 'Vous vous êtes égaré ? Trop loin de l\'itinéraire prévu ? Pas d\'inquiétude — ce bouton s\'activera automatiquement pour vous montrer comment rejoindre votre aventure. Il vous suffit d\'appuyer dessus quand il s\'allume.',
+        fr: 'Un moment d\'inattention ? L\'itinéraire prévu est loin ? Pas d\'inquiétude — ce bouton s\'activera automatiquement pour vous montrer comment rejoindre votre aventure. Il vous suffit d\'appuyer dessus quand il s\'allume.',
         it: 'Un attimo di distrazione? Il percorso previsto è rimasto lontano? Non si preoccupi: questo pulsante si attiverà automaticamente per mostrarle come tornare alla sua avventura. Basta premerlo quando si attiva.',
         nl: 'De weg kwijt? Te ver afgedwaald van de geplande route? Geen zorgen — deze knop activeert zich automatisch om u te laten zien hoe u terug kunt keren naar uw avontuur. Druk er gewoon op zodra hij oplicht.',
         ja: '道に迷いましたか？予定ルートから遠く離れてしまいましたか？ご心配なく――このボタンが自動的に有効になり、冒険に戻る道をご案内します。点灯したらタップするだけです。',
@@ -2617,7 +2617,7 @@ export const JAIME_SCENES = [
     {
         es: 'Las grandes aventuras también necesitan una merecida pausa. Si necesita descansar y continuar más tarde, este botón se activará automáticamente para mostrarle cómo volver a su aventura al punto exacto donde lo dejó, simplemente púlselo cuando sienta que es el momento adecuado.',
         en: 'Even the greatest adventures deserve a well-earned rest. If you need to take a break and come back later, this button will activate automatically to show you how to return right where you left off. Tap it whenever you feel ready.',
-        fr: 'Même les plus grandes aventures méritent une bonne pause. Si vous avez besoin de vous reposer et de reprendre plus tard, ce bouton s\'activera automatiquement pour vous montrer comment retrouver votre aventure exactement là où vous l\'avez laissée. Appuyez dessus quand vous vous sentirez prêt.',
+        fr: 'Même les plus grandes aventures méritent une bonne pause. Si vous avez besoin de vous reposer et de reprendre plus tard, ce bouton s\'activera automatiquement pour vous montrer comment retrouver votre aventure exactement là où vous l\'avez laissée. Appuyez dessus quand le moment vous semblera venu.',
         it: 'Anche le grandi avventure hanno bisogno di una pausa meritata. Se ha bisogno di riposare e di continuare più tardi, questo pulsante si attiverà automaticamente per mostrarle come tornare alla sua avventura nel punto esatto in cui l\'ha lasciata. Basta premerlo quando sente che è il momento giusto.',
         nl: 'Zelfs de grootste avonturen verdienen een welverdiende pauze. Als u wilt rusten en later verder wilt gaan, activeert deze knop zich automatisch om u te laten zien hoe u uw avontuur hervat precies waar u was gebleven. Druk er op wanneer het u uitkomt.',
         ja: 'どんな大冒険にも、充分な休憩が必要です。休んで後で再開したいときは、このボタンが自動的に有効になり、やめたその地点から戻る方法をご案内します。準備ができたときにタップしてください。',
@@ -2708,7 +2708,7 @@ export const TEXTOS_BUZON_SUGERENCIAS = {
 export const TEXTOS_VALORACION = {
     es: { preguntaLigera: '¿Qué tal por ahora?', preguntaFinal: '¿Qué tal la aventura?', comentario: 'Cuéntenos más (opcional)', botonFacebook: 'Cuénteselo a otros en Facebook' },
     en: { preguntaLigera: 'How\'s it going so far?', preguntaFinal: 'How was the adventure?', comentario: 'Tell us more (optional)', botonFacebook: 'Tell others on Facebook' },
-    fr: { preguntaLigera: 'Comment ça se passe pour l\'instant ?', preguntaFinal: 'Comment était l\'aventure ?', comentario: 'Dites-nous en plus (facultatif)', botonFacebook: 'Partagez-le sur Facebook' },
+    fr: { preguntaLigera: 'Comment ça se passe pour l\'instant ?', preguntaFinal: 'Comment était l\'aventure ?', comentario: 'Dites-nous-en plus (facultatif)', botonFacebook: 'Partagez-le sur Facebook' },
     it: { preguntaLigera: 'Come sta andando finora?', preguntaFinal: 'Com\'è stata l\'avventura?', comentario: 'Ci dica di più (facoltativo)', botonFacebook: 'Ne parli ad altri su Facebook' },
     nl: { preguntaLigera: 'Hoe gaat het tot nu toe?', preguntaFinal: 'Hoe was het avontuur?', comentario: 'Vertel ons meer (optioneel)', botonFacebook: 'Vertel het anderen op Facebook' },
     de: { preguntaLigera: 'Wie läuft es bisher?', preguntaFinal: 'Wie war das Abenteuer?', comentario: 'Erzählen Sie uns mehr (optional)', botonFacebook: 'Erzählen Sie es anderen auf Facebook' },
