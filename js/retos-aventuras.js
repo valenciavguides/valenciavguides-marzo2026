@@ -5340,7 +5340,7 @@ export const RETOS_AVENTURAS = {
                 id: "R9-Av2-pl",
                 tipo: "opcion",
                 pregunta: "Dlaczego te kołatki zostały umieszczone tak wysoko?",
-                opciones: ["Dla wysokich osób", "Aby pukać siedząc na koniu", "Aby nikt nie przeszkadzał podczas sjesty"],
+                opciones: ["Dla wysokich osób", "Aby pukać siedząc na koniu", "Aby nie zakłócać sjesty"],
                 correctas: ["Aby pukać siedząc na koniu"],
                 multiple: false
             },
