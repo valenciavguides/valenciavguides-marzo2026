@@ -147,17 +147,39 @@ export const AGRADECIMIENTOS_AVENTURAS = {
 `,
     nl: `<h1>Dankwoord – <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'></h1>
 
-<p>Van <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> willen wij onze oprechte dank uitspreken aan alle personen en organisaties die de totstandkoming van deze audiogids van Valencia mogelijk hebben gemaakt. Dit project is het resultaat van een collectieve inspanning, gedeeld enthousiasme en de diepe betrokkenheid van degenen die hun tijd, kennis en zorg hebben bijgedragen om deze geluidservaring vorm te geven.</p>
+<p>Namens <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> willen we onze oprechte dank uitspreken aan alle mensen, groepen en organisaties die hebben bijgedragen aan de totstandkoming van deze audiogids over de stad Valencia. Dit project is het resultaat van een gezamenlijke inspanning om het historische, culturele en menselijke erfgoed van de stad bekend te maken en op waarde te schatten.</p>
 
-<p>Onze speciale dank gaat uit naar onze <strong>families en vrienden</strong>. Dank voor jullie onuitputtelijke geduld, het begrip voor de benodigde tijd en voor altijd aanwezig te zijn met bemoedigende woorden en stille gebaren die ons kracht hebben gegeven. Jullie passie, constante steun en vertrouwen in deze droom waren essentieel om het werkelijkheid te maken. Deze prestatie is ook de julliewe.</p>
+<p>Allereerst willen we onze families en naasten bedanken voor hun steun: hun begrip, geduld en betrokkenheid waren essentieel tijdens de hele ontwikkeling van dit project.</p>
 
-<p>We danken ook de samenwerking van <strong>historici, lokale gidsen en culturele experts</strong>, wiens inzichten de inhoud verrijkten met nauwkeurigheid en gevoeligheid. Evenals het <strong>technische en creatieve team</strong> dat elk detail met professionaliteit en enthousiasme heeft vormgegeven.</p>
+<p>We danken ook de deskundigen in geschiedenis en cultureel erfgoed en de lokale gidsen, die hun kennis en advies hebben gedeeld en zo de inhoud historische nauwkeurigheid en interpretatieve gevoeligheid hebben gegeven.</p>
 
-<p>Onze dank gaat ook uit naar <strong>culturele instellingen en lokale actoren</strong> die, direct of indirect, dit project hebben ondersteund door toegang te bieden tot middelen, ruimtes en informatie en het behoud en de verspreiding van het Valenciaanse erfgoed te bevorderen met een open en betrokken blik.</p>
+<p>Bij het maken van deze audiogids zijn hulpmiddelen op basis van <strong>kunstmatige intelligentie</strong> gebruikt ter ondersteuning van bepaalde creatieve, documentaire en productieprocessen. Alle inhoud is echter zorgvuldig nagekeken, gecontroleerd en goedgekeurd door het menselijke team van <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>, om de juistheid van de informatie en het respect voor de geschiedenis, de cultuur en de identiteit van de stad te waarborgen.</p>
 
-<p>Daarnaast bedanken wij de <strong>wijkverenigingen, bedrijven en individuen</strong> die hun verhaal, ervaringen en kijk op de stad genereus hebben gedeeld. En natuurlijk degenen die deelnamen aan de <strong>pre-listening tests</strong> en waardevolle suggesties deden om de uiteindelijke ervaring te verbeteren.</p>
+<p>Ook danken we het technische en creatieve team voor zijn inzet: dankzij dit werk konden de productie, de montage en de ontwikkeling van deze geluidservaring tot stand komen, met zorg voor elk detail, om een toegankelijk, betrouwbaar en kwalitatief aanbod te bieden.</p>
 
-<p>Tot slot dank aan het <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> team</strong> voor hun inzet, creativiteit en voortdurende betrokkenheid. Deze audiogids weerspiegelt een gedeelde droom die wij vandaag, met trots en dankbaarheid, aanbieden aan iedereen die Valencia met nieuwe ogen —en oren— wil ontdekken.</p>
+<p>Onze erkentelijkheid gaat ook uit naar de culturele instellingen, lokale instanties en organisaties uit de regio die op de een of andere manier de toegang tot middelen, informatie en ruimtes hebben vergemakkelijkt en zo initiatieven voor de verspreiding van het Valenciaanse erfgoed hebben ondersteund.</p>
+
+<p>Verder willen we de buurtverenigingen, de winkels en de inwoners van de stad bedanken, die royaal hun kennis, hun verhalen en hun kijk op de stad hebben gedeeld en zo het verhaal en de menselijke waarde van deze audiogids hebben verrijkt.</p>
+
+<p>Tot slot bedanken we het team van <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'> voor zijn betrokkenheid, professionaliteit en toewijding bij de ontwikkeling van dit project, dat bedoeld is om bezoekers en inwoners een nieuwe manier te bieden om de stad Valencia te ontdekken en te begrijpen.</p>
+
+<h2>Projectcredits</h2>
+
+<p><strong>Geraadpleegde bronnen:</strong> jdiezarnal, Wikipedia, Las Provincias, El Mundo, Levante en Visit València.</p>
+
+<p><strong>Tekstredactie:</strong> Mari Puig en David Gómez.</p>
+
+<p><strong>Vertalingen:</strong> David Gómez, Mari Puig, Lyam Deasy en David Peek.</p>
+
+<p><strong>Foto's:</strong> Alarkkon Productions, David Gómez en <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>.</p>
+
+<h2>Redactionele noot</h2>
+
+<p>De inhoud van deze audiogids is samengesteld op basis van diverse documentaire en populairwetenschappelijke bronnen die op het moment van schrijven als betrouwbaar werden beschouwd. Historische en culturele informatie kan echter worden herzien of bijgewerkt naarmate het onderzoek vordert of er nieuwe gegevens beschikbaar komen.</p>
+
+<p>Een project van <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>.</p>
+
+<p>© 2018 <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'>. Alle rechten voorbehouden.</p>
 `,
     ja: `
 <h1>謝辞 – <img src='imagenes/imagenes-aplicación/logo_alargado_3.png' alt='València be Guides' style='height:1.4em;vertical-align:baseline;position:relative;bottom:-0.2em;'></h1>

@@ -38,7 +38,7 @@ export const NORMATIVA_CUMPLIMIENTO = {
     `,
     nl: `
 <h2>Veiligheids- en nalevingsmededeling</h2>
-<p>Deze audiogids biedt richtinggevende aanwijzingen en vervangt in geen geval de naleving van de geldende verkeersregelgeving. De gebruiker is verantwoordelijk voor het te allen tijde respecteren van de verkeerstekens, verkeersregels en werkelijke wegomstandigheden.</p>
+<p>Deze audiogids biedt richtinggevende aanwijzingen en vervangt in geen geval de naleving van de geldende verkeersregelgeving. Wie deze audiogids gebruikt, is zelf verantwoordelijk voor het te allen tijde respecteren van de verkeerstekens, verkeersregels en werkelijke wegomstandigheden.</p>
 <p>In het bijzonder wordt eraan herinnerd dat, overeenkomstig de <strong>Mobiliteitverordening van de Gemeente Valencia</strong> (bijvoorbeeld artikel 87), het niet is toegestaan met fietsen of persoonlijke mobiliteitsvoertuigen te rijden op trottoirs en voetgangersgebieden, behalve in uitdrukkelijk aangewezen ruimtes.</p>
 <p>Bovendien kunnen geolocatiesystemen lichte onnauwkeurigheden of vertragingen vertonen, waardoor sommige aanwijzingen mogelijk niet exact overeenkomen met de geschikte punten om te rijden of over te steken. Het wordt daarom aanbevolen altijd de werkelijke bebording te volgen en uitsluitend de toegestane oversteken en routes te gebruiken.</p>
 <p>Bij aankomst op de aangegeven punten kan de activering van de inhoud een paar extra seconden vereisen vanwege mogelijke GPS-signaalvertragingen.</p>
