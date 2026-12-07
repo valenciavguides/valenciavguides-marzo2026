@@ -2909,6 +2909,9 @@
     globalThis.iniciarAventura = async function() {
       if (aventuraIniciando) return;
       aventuraIniciando = true;
+      // Al empezar la aventura se pide al navegador que conserve lo guardado (js/almacenamiento.js), desde esta pulsación
+      // —Firefox le pregunta al usuario— y sin esperar la respuesta.
+      globalThis.almacen.pedirQueSeConserve();
 
       const btnNormativa = document.getElementById('btn-siguiente-normativa');
       if (btnNormativa) {

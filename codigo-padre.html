@@ -6803,6 +6803,9 @@
             globalThis.hideParentLoadingOverlay();
             (globalThis.logger || console).info(`${logPrefix} 🎉 Overlay de carga ocultado`);
             (globalThis.logger || console).info(`${logPrefix} 🎉 UI VISIBLE - Sistema completamente inicializado`);
+            // Si el navegador conserva lo guardado (lo pide la selección al empezar la aventura, js/almacenamiento.js): solo se
+            // mira, para que el panel de registros lo enseñe.
+            globalThis.almacen.decirSiSeConserva();
 await _comprobarReanudacionAventura(logPrefix);
         }
 

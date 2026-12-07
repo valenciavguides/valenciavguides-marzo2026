@@ -2286,7 +2286,7 @@ graph TD
 | P14 | `#pantalla14` | `#btn-iniciar-aventura` (deshabilitado hasta código+email con formato válido) | Botón habilitado = solo formato válido, no "correcto" (ver §16.2). Al pulsar, `_irANormativa()` comprueba contra el backend (`getDataMode()`): en modo `'local'` (hoy, siempre) rechaza y muestra la pantalla flotante de error (`_mostrarErrorAccesoP14()`, 12 idiomas); en modo `'api'` llama a `ApiClient.comprobarCodigo()`, que comprueba y no gasta el código (§16.2). Si GPS ya está denegado en el navegador, muestra `#gps-denegado-p14` (icono, sin texto) y no avanza. Si la activación es válida y el permiso es `prompt` o `granted`, envía `SELECCION.CODIGO_VALIDADO` al padre y avanza a P15. **En modo DEV (ver §24)** esta pantalla se salta automáticamente — `mostrar()` intercepta P12, P13 y P14 y redirige directamente a P15 sin código de compra; `SELECCION.CODIGO_VALIDADO` **nunca se envía** en este camino. | `SELECCION.CODIGO_VALIDADO { aventura, idioma, email, timestamp }` (solo prod) |
 | P15 | `#pantalla15` | `#btn-siguiente-normativa` | Scroll hasta el final → `aceptarNormativa()` → `mostrar(16)` | — |
 | P16 | `#pantalla16` | Opciones del reto R-2 | SÍ (`verificarRetoR2()`) → `mostrar(17)` a los 1,5 s; NO → envía `SELECCION.REINICIAR` al padre → `reiniciarSeleccion()` → P1 | NO: `SELECCION.REINICIAR {}` |
-| P17 | `#pantalla17` | `.btn-mundo-verde` (→) | Logos (logo redondo + logo alargado). El botón llama a `iniciarAventura()`, que enseña `#overlay-carga-aventura` y envía la activación al padre | `SELECCION.AVENTURA_ACTIVADA { aventura, idioma, terminosAceptados, timestamp }` |
+| P17 | `#pantalla17` | `.btn-mundo-verde` (→) | Logos (logo redondo + logo alargado). El botón llama a `iniciarAventura()`, que pide al navegador que conserve lo guardado (§10.18), enseña `#overlay-carga-aventura` y envía la activación al padre | `SELECCION.AVENTURA_ACTIVADA { aventura, idioma, terminosAceptados, timestamp }` |
 | P18 *(solo `?despedida=1`)* | `#pantalla18` | `#btn-siguiente-agradecimientos` | Scroll hasta el final del texto → `_ejecutarDespedida()` | — |
 
 **Los retos R-1 (P8) y R-2 (P16), al contestar.** `verificarRetoR1()` pinta el borde de la caja del reto (`#reto-r1-box`) de verde `#28a745` si la respuesta es correcta y de rojo `#dc3545` si no lo es (a los 2 s, el fallo vuelve a `#ccc` y se puede contestar otra vez), y junto a la opción elegida enseña una ✓ o una ✗ con su `style.display`; las dos marcas (`.tick` y `.x`) llevan en su regla el mismo verde y el mismo rojo que la caja. `verificarRetoR2()` pinta la caja (`#reto-r2-box`) de verde y enseña la ✓ de la opción elegida, sea cual sea. Lo comprueba el spec 177.
@@ -4376,7 +4376,7 @@ El iframe `seleccion` carga `En-busca-del-tesoro.html`. La navegación interna u
 | P14 | Código de activación + email (código de compra) | → `_irANormativa()`: comprueba contra el backend (`getDataMode()`) — rechaza siempre en modo `'local'` (hoy), llama a `ApiClient.comprobarCodigo()` en modo `'api'` (comprueba y no gasta el código, §16.2); si falla, pantalla flotante de error (12 idiomas). Si válido, verifica permiso GPS con `navigator.permissions.query`; si 'denied' muestra `#gps-denegado-p14`; si ok envía `CODIGO_VALIDADO` y avanza a P15. **En modo DEV (ver §24)** `mostrar()` intercepta P12 y P14 y redirige a P15 directamente — no se llega aquí | `SELECCION.CODIGO_VALIDADO { aventura, idioma, email, timestamp }` (solo prod) |
 | P15 | Normativa (botón bloqueado hasta final del texto) | `aceptarNormativa()` → `mostrar(16)` | — |
 | P16 | Reto R-2 | `verificarRetoR2()` → SÍ: `mostrar(17)` a los 1,5 s; NO: `SELECCION.REINICIAR` al padre, `reiniciarSeleccion()` → `mostrar(1)` | NO: `SELECCION.REINICIAR` |
-| P17 | Logos (logo redondo + logo alargado) — da paso oficial a la aventura | `iniciarAventura()`: enseña el overlay de carga y envía la activación al padre | `SELECCION.AVENTURA_ACTIVADA { aventura, idioma, terminosAceptados, timestamp }` |
+| P17 | Logos (logo redondo + logo alargado) — da paso oficial a la aventura | `iniciarAventura()`: pide al navegador que conserve lo guardado (§10.18), enseña el overlay de carga y envía la activación al padre | `SELECCION.AVENTURA_ACTIVADA { aventura, idioma, terminosAceptados, timestamp }` |
 | P18 | Agradecimientos y fuentes *(solo vía `?despedida=1`, no en flujo normal de onboarding)* | `_ejecutarDespedida()` → `limpiarDatosAventura('completada')` → pausa 2 s → `location.replace('codigo-padre.html')` → P1 | — |
 
 Los totales de cada aventura (paradas, tramos, retos, monumentos, audios) **vienen precalculados en `js/indice-aventuras.js`**, que son 8 KB y ya se carga de todos modos. `cargarAventurasDinamicamente()` (P7) solo lo importa y lee `meta.totalParadas`, `totalRetos`, `totalMonumentos`… — no abre ningún fichero de datos. Es deliberado: resolverlos en caliente exigiría importar los cuatro grandes (`aventuras-ID-padre` 1,7 MB, `coordenadas` 549 KB, `retos` 952 KB y `audios` 1,7 MB) en la **pantalla de selección**, antes de introducir ningún código, para obtener 35 números enteros. Si el índice se queda sin algún total, la función lo registra con un `error` en consola nombrando la aventura; que los números no se queden obsoletos lo vigila `npm run verificar-totales`, que los recalcula desde la fuente y compara (§21).
@@ -4914,7 +4914,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-0eb6160d549e'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-6975b78fb3d9'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5921,6 +5921,8 @@ Todo lo que la app guarda en el dispositivo pasa por `js/almacenamiento.js`, que
 | `escribirJSON(clave, valor)` | `true` | `false`, y un `error` |
 
 Nunca lanza: con el almacenamiento bloqueado (con las cookies bloqueadas, tocar `localStorage` lanza), lleno (escribir lanza) o con un valor roto, la app sigue. Cada fallo sale en el log una sola vez por almacén, operación, clave y tipo de error, con el prefijo `[ALMACEN]`, para que un almacenamiento bloqueado no inunde la consola. Solo acepta las claves registradas en `almacen.CLAVES` (las de las dos tablas de abajo); una clave que no está ni se escribe ni se lee, y se dice con un `error`. `almacen.AVENTURA_GUARDADA` agrupa las tres claves de una aventura guardada: `vv_aventura_iniciada`, `vv_progreso` y `vv_paradas_completadas`. Las borra `_borrarAventuraGuardada({ conIdioma })` (Script 1 del padre), la única función que borra una aventura guardada sin vaciar el dispositivo entero; con `conIdioma: true` borra también `vv_idioma`. La usan «elegir otra aventura» (`_elegirOtraAventura()`, en sus dos diálogos), con el idioma, y la vuelta a CASA, sin él.
+
+**Que el navegador conserve lo guardado.** El navegador puede vaciar él solo lo que la app guarda si le falta espacio o si la web lleva tiempo sin abrirse; el almacenamiento persistente se lo impide, y entonces lo borra solo el dueño del dispositivo. `almacen.pedirQueSeConserve()` lo pide (`navigator.storage.persist()`) una vez, al pulsar el mundo verde de P17: la llama `iniciarAventura()` (`En-busca-del-tesoro.html`) desde esa pulsación, porque Firefox le pregunta al usuario y los demás navegadores lo conceden o no según el caso (Safari, por ejemplo, con la app en la pantalla de inicio). No espera la respuesta: una pregunta sin contestar no puede parar la aventura. Lo que conteste el navegador queda en el registro de la selección: `[ALMACEN] Que se conserve lo guardado: concedido` (o `no concedido`), un `warn` si la petición falla y un `info` si el navegador no tiene la función. `almacen.decirSiSeConserva()` solo mira (`navigator.storage.persisted()`, sin preguntar nada): el padre la llama al terminar de arrancar (`_finalizarInicializacion`, Script 2) y escribe `[ALMACEN] Lo guardado se conserva: sí` (o `no`), que es lo que enseña el panel de registros, que lee el registro del padre. Ninguna de las dos lanza, y ningún otro fichero de la app llama a `persist()` ni a `persisted()` (spec 275).
 
 El padre usa `localStorage` para restaurar el estado de la aventura entre recargas o reinicios de la app; la tabla dice quién escribe y quién lee cada clave.
 
@@ -8251,6 +8253,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `272-ningun-texto-fuera-de-la-hoja-comun.spec.js` | 5 | Ningún texto lleva una fuente ni un tamaño fuera de `css/textos.css` (§21.4), leído en los documentos (los `.html` de la raíz, `css/` y `js/`): cada `font-size`, `font-family`, `.fontSize` y `.fontFamily` es uno de los cinco tamaños (en la ventana de la imagen, por `--escala-texto`), la letra raíz de su documento o una excepción con su motivo; imprime lo que no cumple y el residuo, y cada excepción se usa (TX-1). La enlazan todos los documentos menos `debug-brujula.html` y `sin-conexion.html`, como su primer estilo (TX-2). Ningún documento escribe su letra raíz desde JS salvo el puzzle, y cada uno la pone una vez (TX-3). La precarga lleva la hoja y sus fuentes latinas, cirílica y de símbolos, y no las de chino y japonés; cada fuente de la hoja existe (TX-4). Cada color de texto es una de las cuatro variables de la hoja o uno de la lista cerrada de colores con significado, salvo las excepciones de siempre, y cada excepción de color se usa (TX-5). |
 | `273-cada-pagina-dice-su-idioma.spec.js` | 6 | Toda la PWA dice su idioma (`lang`) y, con él, la fuente de chino o japonés que va primero (§21.4): el padre, el de su interfaz al cargar y el de cada escritura de `idiomaSeleccionado` (LG-1); la selección, el de la interfaz del padre antes de elegir y el elegido en la pantalla siguiente (LG-2); los seis hijos que carga el padre, el suyo, por el apretón de manos (LG-3; Firefox no calcula los estilos de un documento cuyo iframe está oculto, y cada marco oculto se enseña un momento para medir su fuente); el puzzle y el mapa completo, el de quien los contiene (LG-4); el vídeo de introducción y las cuatro páginas de hijo1, el de su `?lang=`, y hijo1 abre cada página con el suyo (LG-5). |
 | `274-los-textos-miden-lo-que-dice-la-hoja.spec.js` | 4 | Lo que pinta el navegador (§21.4): en un móvil, los cinco tamaños miden su fórmula, el texto de la ventana de la imagen mide «cuerpo» con un interlineado de 1,45 y su título «destacado», y Atkinson Hyperlegible y Lexend se cargan (MD-1); en un ordenador, los cinco en su máximo (MD-2); cada texto de los avisos del dispositivo, el fin de aventura, el tiempo agotado, la vuelta rápida y un cartel mide uno de los cinco (MD-3); en los retos, la pregunta mide «destacado» y cada opción «cuerpo» (MD-4). |
+| `275-al-empezar-se-pide-que-se-conserve-lo-guardado.spec.js` | 6 | Al empezar la aventura se pide al navegador que conserve lo guardado (§10.18): al pulsar el mundo verde de P17 se pide una vez, desde la selección y con P17 a la vista, y el padre no lo pide (PC-1); sin la función en el navegador, con la petición rechazada o sin respuesta nunca, la aventura empieza igual (PC-2); solo `js/almacenamiento.js` llama a `persist()` y a `persisted()` (PC-3); al arrancar, el padre escribe en su registro si el navegador lo conserva (PC-4). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -9395,7 +9398,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-0eb6160d549e';
+const CACHE_VERSION = 'v-6975b78fb3d9';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -10118,7 +10121,7 @@ Todas las aventuras (1, 2, 3, 4, 5, Fallas y 34km) están disponibles. Al tocar 
 
 **Pantalla 16 — Reto R-2 (pregunta de confirmación).** Mientras `cargarRetoR2()` lee la pregunta de su copia pública (`publico/retos/<idioma>/retos.json`), se muestra brevemente un spinner inline en el lugar de la pregunta. Una pregunta SÍ/NO traducida al idioma del usuario. Es la **puerta final**: si elige la respuesta afirmativa, avanza a P17 a los 1,5 s. Si elige la negativa, **todo se reinicia** desde P1.
 
-**Pantalla 17 — Logos.** Pantalla con fondo naranja, logo redondo y logo alargado de Valencia VGuides. Su botón `→` da el paso oficial a la aventura: llama a `iniciarAventura()`, que enseña la pantalla de carga y envía `SELECCION.AVENTURA_ACTIVADA` al padre.
+**Pantalla 17 — Logos.** Pantalla con fondo naranja, logo redondo y logo alargado de Valencia VGuides. Su botón `→` da el paso oficial a la aventura: llama a `iniciarAventura()`, que pide al navegador que conserve lo guardado (§10.18), enseña la pantalla de carga y envía `SELECCION.AVENTURA_ACTIVADA` al padre.
 
 **Pantalla 18 — Agradecimientos y Fuentes** *(solo accesible vía `?despedida=1`, no en el flujo normal de onboarding)*. Pantalla con fondo naranja `#ff8c00`. Mientras `cargarAgradecimientosOverlay()` lee el texto de su copia pública (`publico/textos/<idioma>/agradecimientos.json`), la caja muestra brevemente un spinner inline. El texto de créditos y fuentes (en el idioma seleccionado) aparece en una caja `.texto-box.borde-azul` con scroll. El botón `→` está **deshabilitado** hasta que el usuario haga scroll hasta el final. Al confirmar ejecuta `_ejecutarDespedida()`: muestra el mensaje de despedida en el idioma del usuario, limpia con `limpiarDatosAventura('completada')`, espera 2 s para que el usuario lea el mensaje y va a P1 con `location.replace('codigo-padre.html')` (recargar la dirección actual, que lleva `?despedida=1`, volvería a mostrar P18).
 
@@ -11808,7 +11811,7 @@ El marcador es una píldora blanca (clase CSS `.monumento-marker` en `mapa-compl
 - **Heartbeat**: el padre detecta hijos sin respuesta y recarga su iframe.
 - **Registro de handlers, un camino por frame**: en el padre, `registrarControladorSeguro` registra por `registrarControlador_S1` (el `registrarControlador` del bus), que guarda el handler en el state-manager (`sm.registrarControladorCentral`); si el state-manager falla, el bus escribe un `error` y lo guarda directamente en el mapa de manejadores. Los hijos no tienen state-manager: el bus guarda sus handlers en `__vv_manejadoresLocales`. El `Set` `__CONTROLADOR_REGISTRADOS` evita que el padre registre dos veces un tipo (§33.1).
 - **Logging centralizado y verificado**: toda llamada de log en `js/**/*.js` y en los `<script>` de los HTML de producción pasa por `js/logger.js` (import directo donde el módulo lo permite, o el patrón `(globalThis.logger || console).X(...)` en scripts clásicos/pre-módulo). **`no-console` en verde no prueba que los logs lleguen a ninguna parte**: un envoltorio cuyos métodos sean no-ops (`Function.prototype`, `() => {}`) satisface la regla perfectamente y tira todos los mensajes. Lo que lo prueba es medir salida real en consola — `62-log-seleccion-no-es-mudo.spec.js` lo hace para el envoltorio `_log` de `En-busca-del-tesoro.html`. La regla ESLint `no-console` (en `eslint.config.js`, cubre tanto `js/**/*.js` como `*.html` desde `npm run lint`) impide que se cuele una llamada directa a `console.*` fuera de las excepciones documentadas por archivo (`js/logger.js`, `js/server.js`, `js/vendor/**`, `js/suppress-warnings.js`, y los scripts clásicos pre-módulo de los hijos, cada uno con su comentario explicando por qué el logger no está disponible ahí). `js/suppress-warnings.js` filtra ruido conocido sobrescribiendo `console.warn/error/debug` de forma global y muy temprana (antes de que cargue cualquier módulo) — como `logger.js` llama a esos mismos métodos de `console` internamente, el filtrado aplica también a los logs que pasan por el logger, sin necesidad de duplicar esa lógica.
-- **Almacenamiento por una sola puerta**: todo acceso a `localStorage` y `sessionStorage` pasa por `js/almacenamiento.js` (`globalThis.almacen`, §10.18), que nunca lanza, dice cada fallo una vez y solo acepta las claves registradas en `almacen.CLAVES`; ESLint lo exige (`no-restricted-globals` y `no-restricted-properties`, salvo en ese fichero).
+- **Almacenamiento por una sola puerta**: todo acceso a `localStorage` y `sessionStorage` pasa por `js/almacenamiento.js` (`globalThis.almacen`, §10.18), que nunca lanza, dice cada fallo una vez y solo acepta las claves registradas en `almacen.CLAVES`; ESLint lo exige (`no-restricted-globals` y `no-restricted-properties`, salvo en ese fichero). Al empezar la aventura pide al navegador que conserve lo guardado (`almacen.pedirQueSeConserve`, spec 275).
 - **Verificación automática de emisor/receptor**: `npm run verificar-mensajeria` (`tools/verificar-mensajeria.js`) cruza cada tipo de `TIPOS_MENSAJE` contra quién lo emite y quién lo escucha en todo el proyecto, señalando tipos sin receptor, sin emisor o sin ninguno de los dos, los envíos con destino literal que caen en un frame sin handler de ese tipo y los handlers que ninguna emisión alcanza. Lee el código con un parser (acorn) y resuelve alias, `?.` y constantes locales; los destinos dinámicos se dan por buenos y lo que no logra resolver sale en su residuo. Cada hallazgo debe verificarse leyendo el código antes de actuar, tal como exige la metodología de auditoría (§36).
 - **Verificación automática de documentación desactualizada**: `npm run verificar-docs` (`tools/verificar-docs.js`) calcula qué ficheros HTML/JS/CSS cambiaron (working tree + commits sin empujar, o un rango con `--since=REF`) y señala, agrupadas por sección, las menciones de esos ficheros en esta guía — incluye ficheros borrados que sigan mencionados (p.ej., un fichero eliminado que siga citado en el árbol de carpetas de §20 varias ediciones después de borrarse). Busca por nombre de fichero, no por función/mensaje concreto, y no verifica que el texto sea correcto — solo evita el fallo de no pararse a mirar. Pensado para correr antes de cada `git push` que toque código de producción.
 
@@ -12802,7 +12805,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-0eb6160d549e';
+const CACHE_VERSION = 'v-6975b78fb3d9';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14691,7 +14694,7 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `mostrarImagenOverlay` | clásico 10 (L1618) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2007) | módulo 1 | función/objeto |
 | `rotationSuppressed` | clásico 10 (L1654) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L7784) | clásico 10, módulo 1 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L7787) | clásico 10, módulo 1 | función/objeto |
 | `avisoConImagen` | clásico 4 (L77) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L222) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L296) | módulo 1 | función/objeto |
@@ -14716,25 +14719,25 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `_cerrarDesplegablesDelPadre` | módulo 1 (L4718) | módulo 2 | función/objeto |
 | `_codigoValidadoP14` | módulo 1 (L6349) | módulo 2 | función/objeto |
 | `_coordenadasDelInicio` | módulo 1 (L3807) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L7490) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L7664) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7590) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L7493) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L7667) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7593) | módulo 2 | función/objeto |
 | `_devModeActivo` | módulo 1 (L3965) | módulo 2, módulo 5 | estado |
 | `_entradaDeCoordenadas` | módulo 1 (L3794) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L7559) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L7722) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7640) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7565) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7730) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7460) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7110) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L7562) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L7725) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7643) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7568) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7733) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7463) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7113) | módulo 2 | función/objeto |
 | `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5760) | módulo 2 | función/objeto |
 | `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5780) | módulo 2 | función/objeto |
 | `actualizarAvisoDeLoQueFalta` | módulo 1 (L6024) | clásico 4 | función/objeto |
 | `ajustarTimeoutPorConexion` | módulo 1 (L3853) | módulo 2 | función/objeto |
 | `aventuraSeleccionada` | módulo 1 (L4879) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L6929) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L6928) | módulo 2 | función/objeto |
+| `cargarHijoCasa` | módulo 1 (L6932) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L6931) | módulo 2 | función/objeto |
 | `claveDe` | módulo 1 (L2823) | módulo 2 | función/objeto |
 | `CONFIG_PADRE` | módulo 1 (L3883) | módulo 2 | función/objeto |
 | `enviarMensaje` | módulo 1 (L3847) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
@@ -14748,11 +14751,11 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `limpiarDatosAventura` | módulo 1 (L2853) | módulo 2 | función/objeto |
 | `MODOS` | módulo 1 (L3846) | módulo 2 | función/objeto |
 | `mostrarAvisosDelDispositivo` | módulo 1 (L4584) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7298) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L7340) | módulo 2 | función/objeto |
-| `mostrarCartelTransicion` | módulo 1 (L7252) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7082) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7093) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7301) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L7343) | módulo 2 | función/objeto |
+| `mostrarCartelTransicion` | módulo 1 (L7255) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7085) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7096) | módulo 2 | función/objeto |
 | `persistProgressState` | módulo 1 (L4151) | módulo 2 | función/objeto |
 | `registrarControladorSeguro` | módulo 1 (L4971) | módulo 2, módulo 4 | función/objeto |
 | `registrarEvento` | módulo 1 (L4998) | módulo 2 | función/objeto |
@@ -14767,29 +14770,29 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `toggleRotationMessage` | módulo 1 (L3944) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2785) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L2849) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12192) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8628) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11217) | módulo 1 | función/objeto |
-| `_decidirAvanzar` | módulo 2 (L9766) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12174) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11293) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L10332) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L10959) | módulo 1 | función/objeto |
-| `_nombreDe` | módulo 2 (L9817) | módulo 1 | función/objeto |
-| `_numerosDeMapaActuales` | módulo 2 (L11410) | clásico 10 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L11392) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L8567) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L9827) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L9639) | módulo 1 | función/objeto |
-| `_rotuloDe` | módulo 2 (L9816) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L9785) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L9710) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L9672) | módulo 1 | función/objeto |
-| `_vv_afterHijoListo` | módulo 2 (L7867) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8010) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11169) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L8433) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12208) | módulo 2 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12195) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8631) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11220) | módulo 1 | función/objeto |
+| `_decidirAvanzar` | módulo 2 (L9769) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12177) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11296) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10335) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L10962) | módulo 1 | función/objeto |
+| `_nombreDe` | módulo 2 (L9820) | módulo 1 | función/objeto |
+| `_numerosDeMapaActuales` | módulo 2 (L11413) | clásico 10 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L11395) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L8570) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L9830) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L9642) | módulo 1 | función/objeto |
+| `_rotuloDe` | módulo 2 (L9819) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L9788) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L9713) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L9675) | módulo 1 | función/objeto |
+| `_vv_afterHijoListo` | módulo 2 (L7870) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L8013) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11172) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L8436) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12211) | módulo 2 | función/objeto |
 
 </details>
 

@@ -16,6 +16,8 @@
  *   llegar roto.
  * - Solo acepta las claves de CLAVES: lo que la app guarda en el dispositivo está escrito aquí y en ningún otro sitio. Todo
  *   ello lo puede leer y cambiar el dueño del dispositivo.
+ * - Pide al navegador que conserve lo guardado (pedirQueSeConserve, la selección al empezar la aventura) y dice en el
+ *   registro si lo conserva (decirSiSeConserva, el padre al arrancar).
  */
 (function () {
     'use strict';
@@ -95,10 +97,57 @@
         return Object.freeze(api);
     }
 
+    /**
+     * Pide al navegador que no borre por su cuenta lo que la app guarda: el almacenamiento persistente
+     * (`navigator.storage.persist()`). Sin él, el navegador lo puede vaciar él solo si le falta espacio o si la web lleva
+     * tiempo sin abrirse; con él, lo borra solo el dueño del dispositivo. Se pide una vez, al empezar la aventura (el mundo
+     * verde de P17), desde esa pulsación: Firefox le pregunta al usuario, y los demás navegadores lo conceden o no según el
+     * caso (Safari, por ejemplo, con la app en la pantalla de inicio). No se espera la respuesta: una pregunta sin
+     * contestar no puede parar la aventura. Lo que conteste el navegador se escribe en el registro. Nunca lanza.
+     */
+    function pedirQueSeConserve() {
+        const log = globalThis.logger || console;
+        const storage = globalThis.navigator?.storage;
+        if (typeof storage?.persist !== 'function') {
+            log.info('[ALMACEN] Este navegador no deja pedir que se conserve lo guardado (sin navigator.storage.persist)');
+            return;
+        }
+        const fallo = (e) => log.warn(`[ALMACEN] Pedir que se conserve lo guardado ha fallado: ${e?.name || 'Error'}: ${e?.message || e}`);
+        let respuesta;
+        try { respuesta = storage.persist(); } catch (e) { fallo(e); return; }
+        Promise.resolve(respuesta).then(
+            (concedido) => log.info(`[ALMACEN] Que se conserve lo guardado: ${concedido === true ? 'concedido' : 'no concedido'}`),
+            fallo,
+        );
+    }
+
+    /**
+     * Escribe en el registro si el navegador conserva lo guardado (`navigator.storage.persisted()`): solo lo mira, sin
+     * pedir nada ni preguntar al usuario. Lo llama el padre al arrancar; así el panel de registros, que lee el registro
+     * del padre, enseña si el navegador concedió lo que la selección pidió al empezar la aventura. Nunca lanza.
+     */
+    function decirSiSeConserva() {
+        const log = globalThis.logger || console;
+        const storage = globalThis.navigator?.storage;
+        if (typeof storage?.persisted !== 'function') {
+            log.info('[ALMACEN] Este navegador no deja saber si conserva lo guardado (sin navigator.storage.persisted)');
+            return;
+        }
+        const fallo = (e) => log.warn(`[ALMACEN] Mirar si se conserva lo guardado ha fallado: ${e?.name || 'Error'}: ${e?.message || e}`);
+        let respuesta;
+        try { respuesta = storage.persisted(); } catch (e) { fallo(e); return; }
+        Promise.resolve(respuesta).then(
+            (conservado) => log.info(`[ALMACEN] Lo guardado se conserva: ${conservado === true ? 'sí' : 'no'}`),
+            fallo,
+        );
+    }
+
     globalThis.almacen = Object.freeze({
         CLAVES,
         AVENTURA_GUARDADA,
         local: crear('localStorage'),
         sesion: crear('sessionStorage'),
+        pedirQueSeConserve,
+        decirSiSeConserva,
     });
 })();
