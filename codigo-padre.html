@@ -4027,7 +4027,6 @@
                     // que repetirlos (docs/estudio-caminos.md, K-89).
                     ficha: _fichaParaGuardar(),
                     aventura: globalThis.aventuraSeleccionada || null,
-                    idioma: globalThis.idiomaSeleccionado || null,
                     timestamp: Date.now()
                 };
                 // Si no se puede guardar, lo dice el almacén (una vez por clave), y aquí se avisa al usuario por el mismo
@@ -4114,16 +4113,12 @@
             return true;
         }
 
+        // El progreso de otra aventura no se aplica a esta. El idioma no se mira: el de la aventura vive en un solo sitio, la
+        // aventura guardada (vv_aventura_iniciada), y cambia en ruta; lo hecho va por punto, no por idioma (spec 279).
         function _restoreCheckMismatch(obj, logPrefix) {
             const av = globalThis.aventuraSeleccionada;
-            const lang = globalThis.idiomaSeleccionado;
             if (obj.aventura && av && obj.aventura !== av) {
                 (globalThis.logger || console).info(`${logPrefix} vv_progreso de otra aventura (${obj.aventura} ≠ ${av}), descartando`);
-                almacen.local.borrar(almacen.CLAVES.PROGRESO);
-                return true;
-            }
-            if (obj.idioma && lang && obj.idioma !== lang) {
-                (globalThis.logger || console).info(`${logPrefix} vv_progreso de otro idioma (${obj.idioma} ≠ ${lang}), descartando`);
                 almacen.local.borrar(almacen.CLAVES.PROGRESO);
                 return true;
             }
@@ -7777,6 +7772,13 @@ await _comprobarReanudacionAventura(logPrefix);
             // Por `globalThis.estadoPadre` y no por `estado`: esta función existe antes de la `const estado` de este script.
             const ep = globalThis.estadoPadre;
             logger.warn(`[PADRE][SNAPSHOT] ${hijoId} se recarga (modo: ${ep?.modo?.actual ?? 'sin decidir'}, parada: ${globalThis.idPuntoDe(ep?.elementoActual) ?? 'ninguna'}, tiempoRestante: ${ep?.tiempoRestante}); al volver recibe lo suyo como esté entonces`);
+            // El reproductor se va con el hijo3 que se recarga, y el nuevo vuelve con el audio cargado sin sonar (el snapshot lo
+            // reenvía con autoplay: false) y sin decir nada: sin esto, para el padre el audio seguiría sonando hasta el siguiente
+            // play o pausa, y lo que lo mira (el recordatorio de escuchar el audio) esperaría a un audio que ya no suena (spec 279).
+            if (hijoId === 'hijo3' && ep?.audioActual?.estado === 'reproduciendo') {
+                ep.audioActual.estado = 'pausado';
+                logger.info('[PADRE][SNAPSHOT] hijo3 se recarga con el audio sonando: el padre lo da por pausado');
+            }
         };
 
         globalThis._vv_afterHijoListo = async function(hijoId) {
