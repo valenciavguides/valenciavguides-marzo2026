@@ -30,7 +30,7 @@
  *   8. Los retos tienen pregunta y opciones
  *   9. Lo que el índice marca como disponible existe de verdad en los datos
  *  10. Cada aventura del índice dice si es corta o larga (su categoría de precio)
- *  11. El índice trae el nombre y el tiempo de cada aventura, y el nombre de cada idioma
+ *  11. El índice trae el nombre y el tiempo de cada aventura, y el nombre y la bandera de cada idioma
  *  12. La carpeta pública de la demo gratis (publico/) está al día con los originales y no le falta ninguna pieza
  *  13. Cada imagen que depende del idioma (`imagenes_idioma`) se nombra sin carpeta ni extensión
  *  14. El punto de salida, cada parada y cada tramo del padre son el mismo punto del mapa: mismo id, tipo, número de mapa y orden
@@ -250,7 +250,8 @@ async function revisar({ raiz = RAIZ } = {}) {
     // ── 11. El índice trae lo que el padre enseña y cuenta
     // El padre saca de aquí el nombre de la aventura (carteles, modal de fin, diálogo de reanudación), el del idioma (el mismo
     // diálogo) y el tiempo de la aventura (el reloj y la ventana de compra). Si falta uno, enseña el id o el código, o usa 60 h,
-    // y lo dice con un error en el log; aquí se para antes de llegar ahí.
+    // y lo dice con un error en el log; aquí se para antes de llegar ahí. La selección y el vídeo de introducción sacan de aquí
+    // la bandera de cada idioma (que su fichero exista lo comprueba tools/verificar-rutas.js).
     const sinDato = [];
     for (const [aventuraId, info] of Object.entries(INDICE_AVENTURAS)) {
         if (!info || typeof info !== 'object') { sinDato.push(`${aventuraId}: la entrada no es un objeto`); continue; }
@@ -261,8 +262,9 @@ async function revisar({ raiz = RAIZ } = {}) {
     if (!MAPEO_IDIOMAS || typeof MAPEO_IDIOMAS !== 'object') sinDato.push('js/indice-aventuras.js no exporta MAPEO_IDIOMAS');
     else for (const [idioma, info] of Object.entries(MAPEO_IDIOMAS)) {
         if (typeof info?.nombre !== 'string' || !info.nombre.trim()) sinDato.push(`idioma ${idioma}: sin \`nombre\``);
+        if (typeof info?.bandera !== 'string' || !info.bandera.trim()) sinDato.push(`idioma ${idioma}: sin \`bandera\``);
     }
-    check('El índice trae el nombre y el tiempo de cada aventura, y el nombre de cada idioma', sinDato,
+    check('El índice trae el nombre y el tiempo de cada aventura, y el nombre y la bandera de cada idioma', sinDato,
         `${Object.keys(INDICE_AVENTURAS).length} aventuras, ${Object.keys(MAPEO_IDIOMAS || {}).length} idiomas`);
 
     // ── 12. La carpeta pública de la demo gratis está al día con los originales, y completa

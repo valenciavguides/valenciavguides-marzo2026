@@ -8,15 +8,15 @@
  * de los comentarios (P8, P10…) no coincidían con la página que se ve. El usuario: «aprovecharía para renumerarlos de modo
  * que número y página coincidan, y quitar el hueco». Ahora el orden de la lista de run() es lo único que numera las páginas:
  * cada escena recibe su índice y pide con él su texto. La página 13, nueva, enseña el botón de cambio de idioma (segundo de
- * la columna derecha de la maqueta) y, al pulsarlo, la ventana de las 12 banderas de la selección (P2); su texto lleva tres
+ * la columna derecha de la maqueta) y, al pulsarlo, la ventana de las 12 banderas del catálogo de idiomas (spec 210); su texto lleva tres
  * párrafos, el segundo en negrita, y la banda lo pinta como HTML.
  *
  *   VP-1  En el código: tantas páginas en run() como textos en JAIME_SCENES, sin null; run() le pasa a cada escena su
  *         índice; cada escena lo recibe y pide con él su texto; ningún showBubble con un número; y el rótulo P<k> de cada
  *         escena es su página.
  *   VP-2  La página 13 en marcha: el botón, segundo de la columna derecha; la banda con el texto de jaime.json en tres
- *         párrafos, el segundo en negrita; la ventana con las 12 banderas cargadas, entera en el hueco que deja la banda;
- *         y con el botón de seguir, la ventana se cierra y la escena acaba.
+ *         párrafos, el segundo en negrita; la ventana con las 12 banderas del catálogo de idiomas, en su orden y cargadas,
+ *         entera en el hueco que deja la banda; y con el botón de seguir, la ventana se cierra y la escena acaba.
  *   VP-3  Lo mismo en un móvil pequeño (360 × 640) y con el idioma del texto más largo de la página 13: la ventana sigue
  *         cabiendo entera sobre la banda.
  *
@@ -108,6 +108,7 @@ test.describe('278 — El vídeo numera sus páginas por su orden; la página 13
       return {
         columna: [...document.querySelectorAll('#scene-layer .col-wrap > .boton')].map((b) => b.id),
         imagenDelBoton: document.querySelector('#scene-layer #b2 img')?.getAttribute('src') ?? '',
+        banderas: [...document.querySelectorAll('#overlay-layer .banderas-idioma img')].map((img) => img.getAttribute('src')),
         html: texto.innerHTML,
         parrafos: [...texto.children].map((p) => p.tagName),
         negrita: [...texto.children].map((p) => Boolean(p.querySelector('strong'))),
@@ -122,6 +123,8 @@ test.describe('278 — El vídeo numera sus páginas por su orden; la página 13
     const vista = await leer();
     expect(vista.columna.slice(0, 2), 'el botón de idioma, segundo de la columna derecha').toEqual(['b1', 'b2']);
     expect(vista.imagenDelBoton.endsWith('H2-fotoidioma.png'), `la imagen del botón (${vista.imagenDelBoton})`).toBe(true);
+    const { MAPEO_IDIOMAS } = await importarModulo('js/indice-aventuras.js');
+    expect(vista.banderas, 'las banderas del catálogo de idiomas, en su orden').toEqual(Object.values(MAPEO_IDIOMAS).map((i) => i.bandera));
     expect(vista.html, 'el texto de la página 13, de la copia pública del idioma').toBe(textosPublicos(carpeta)[indice]);
     expect(vista.parrafos, 'tres párrafos').toEqual(['P', 'P', 'P']);
     expect(vista.negrita, 'el segundo, en negrita').toEqual([false, true, false]);

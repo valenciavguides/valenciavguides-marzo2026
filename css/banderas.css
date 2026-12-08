@@ -1,0 +1,65 @@
+/*
+ * Las banderas de los idiomas: la rejilla que monta montarBanderas (js/utils.js) con el catálogo de idiomas
+ * (MAPEO_IDIOMAS, js/indice-aventuras.js, la única tabla de banderas). Una bandera por idioma, sin barra de desplazamiento:
+ * la rejilla llena el alto que le dejan, y cada bandera cabe entera en su casilla. La enlaza la selección (P2).
+ *
+ *   `.banderas`           la rejilla: 3 columnas × 4 filas; en pantallas anchas (tablet apaisada, ordenador), 6 × 2.
+ *   `.bandera-container`  la casilla de una bandera.
+ *   `.bandera-btn`        el botón de un idioma, con su código en `data-idioma`.
+ *   `.bandera`            la imagen de la bandera.
+ */
+.banderas {
+    display: grid;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: clamp(0.3rem, 1.2vmin, 0.7rem);
+}
+
+.bandera-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 0;
+    min-width: 0;
+}
+
+.bandera {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    display: block;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bandera-btn {
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bandera:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.25);
+}
+
+@media (min-width: 600px) {
+    .banderas {
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+    }
+}

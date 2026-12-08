@@ -295,6 +295,36 @@ export function mostrarPulsoValoracion({ pregunta, alElegir }) {
 }
 
 /**
+ * Las banderas de los idiomas: la única forma de montarlas, con su hoja (css/banderas.css). Un botón por idioma del
+ * catálogo y en su orden (MAPEO_IDIOMAS, js/indice-aventuras.js, la única tabla de banderas), con su código en
+ * `data-idioma` y su nombre como etiqueta; pulsarlo llama a `alElegir` con el código. Pone las banderas en `contenedor`
+ * en lugar de lo que tuviera (el logo girando mientras llega el catálogo). Las monta P2 de la selección (spec 210).
+ * @param {HTMLElement} contenedor - la rejilla (`.banderas`)
+ * @param {Record<string, { nombre: string, bandera: string }>} catalogo - MAPEO_IDIOMAS
+ * @param {(idioma: string) => void} alElegir - qué hacer con el idioma pulsado
+ */
+export function montarBanderas(contenedor, catalogo, alElegir) {
+    const casillas = Object.entries(catalogo).map(([idioma, { nombre, bandera }]) => {
+        const casilla = document.createElement('div');
+        casilla.className = 'bandera-container';
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'bandera-btn';
+        boton.dataset.idioma = idioma;
+        boton.setAttribute('aria-label', nombre);
+        const imagen = document.createElement('img');
+        imagen.className = 'bandera';
+        imagen.src = bandera;
+        imagen.alt = '';
+        boton.append(imagen);
+        boton.addEventListener('click', () => alElegir(idioma));
+        casilla.append(boton);
+        return casilla;
+    });
+    contenedor.replaceChildren(...casillas);
+}
+
+/**
  * Oculta la interfaz de un hijo (su `body`) hasta que el padre confirma el apretón de manos, y devuelve con qué
  * enseñarla: le devuelve al `body` su display propio, o `displayPorDefecto` si no tenía ninguno. La llaman hijo1 a
  * hijo5 en la parte síncrona de su módulo, antes de cualquier `await`: con `await` de nivel superior, el `load` del

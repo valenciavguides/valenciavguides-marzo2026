@@ -10,21 +10,22 @@
 // depende a qué aventuras puede cambiar quien ya ha hecho la pantalla de pago (solo a las de la categoría que
 // pagó) y para qué aventuras vale un código de compra (docs/GUIA-COMPLETA.md §16.2).
 
-// El nombre de cada idioma (lo enseñan los carteles y el modal de fin). Las banderas son las de los botones de P2 de la
-// selección, la única tabla de banderas.
+// Cada idioma, en el orden de sus banderas en pantalla: su nombre (lo enseñan los carteles, el modal de fin y la etiqueta
+// de su bandera) y su bandera. Es la única tabla de banderas: de aquí salen las de P2 y P3 de la selección (montarBanderas,
+// js/utils.js) y las de la ventana del botón de idioma del vídeo de introducción.
 export const MAPEO_IDIOMAS = {
-    es: { nombre: 'Español' },
-    en: { nombre: 'English' },
-    fr: { nombre: 'Français' },
-    it: { nombre: 'Italiano' },
-    nl: { nombre: 'Nederlands' },
-    ja: { nombre: '日本語' },
-    de: { nombre: 'Deutsch' },
-    zh: { nombre: '中文' },
-    pl: { nombre: 'Polski' },
-    pt: { nombre: 'Português' },
-    ru: { nombre: 'Русский' },
-    uk: { nombre: 'Українська' }
+    es: { nombre: 'Español', bandera: 'imagenes/imagenes-aplicación/bandera_españa.png' },
+    en: { nombre: 'English', bandera: 'imagenes/imagenes-aplicación/bandera_inglesa.png' },
+    fr: { nombre: 'Français', bandera: 'imagenes/imagenes-aplicación/bandera_francia.png' },
+    it: { nombre: 'Italiano', bandera: 'imagenes/imagenes-aplicación/bandera_italia.png' },
+    nl: { nombre: 'Nederlands', bandera: 'imagenes/imagenes-aplicación/bandera_paises_bajos.png' },
+    ja: { nombre: '日本語', bandera: 'imagenes/imagenes-aplicación/bandera_japon.png' },
+    de: { nombre: 'Deutsch', bandera: 'imagenes/imagenes-aplicación/bandera_alemania.png' },
+    zh: { nombre: '中文', bandera: 'imagenes/imagenes-aplicación/bandera_china.png' },
+    pl: { nombre: 'Polski', bandera: 'imagenes/imagenes-aplicación/bandera_polonia.png' },
+    pt: { nombre: 'Português', bandera: 'imagenes/imagenes-aplicación/bandera_portugal.png' },
+    ru: { nombre: 'Русский', bandera: 'imagenes/imagenes-aplicación/bandera_rusia.png' },
+    uk: { nombre: 'Українська', bandera: 'imagenes/imagenes-aplicación/bandera_ucrania.png' }
 };
 
 export const INDICE_AVENTURAS = {

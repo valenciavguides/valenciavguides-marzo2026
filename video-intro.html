@@ -411,6 +411,10 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff}
   import { pedirJson, lanzarFuegosArtificiales } from './js/utils.js';
   import { cargarLeafletConMapLibre, capaDelCallejero, lineaDebajoDeLosNombres, BORDE_DE_LINEA } from './js/estilos-mapa.js';
   import logger from './js/logger.js';
+  import { MAPEO_IDIOMAS } from './js/indice-aventuras.js';
+  // El catálogo de idiomas, la única tabla de banderas: la ventana de la página del botón de idioma (sceneIdioma) está en
+  // el <script> clásico de abajo, que no puede importar.
+  globalThis.__vv_MAPEO_IDIOMAS = MAPEO_IDIOMAS;
   // Los textos de Jaime: la copia pública del idioma (publico/textos/<idioma>/jaime.json, la hace tools/build-demo.js), por
   // pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga. Sin ellos no se sigue (estudio
   // K-178): el <script> clásico de abajo, que corre antes que este módulo, los espera (_textosJaimeListos) sin plazo. Se
@@ -1566,6 +1570,13 @@ async function sceneRetoMCQ(indice){
 }
 
 
+/** Las banderas de la ventana del botón de idioma: las del catálogo de idiomas, en su orden (las pasa el módulo de arriba). */
+function _banderasDelCatalogo(){
+  const catalogo = globalThis.__vv_MAPEO_IDIOMAS;
+  if (!catalogo) { (globalThis.logger || console).error('[video-intro] Sin el catálogo de idiomas: la ventana del idioma sale sin banderas'); return ''; }
+  return Object.values(catalogo).map((i) => `<img src="${i.bandera}" alt="">`).join('');
+}
+
 /* ── P13: Botón cambio de idioma (b2 hijo2) ── */
 async function sceneIdioma(indice){
   setScene(mainHTML('disabled'));
@@ -1577,7 +1588,7 @@ async function sceneIdioma(indice){
   await zoomBtn(b2, B.b2, 5000);
   await Gauntlet.hover(b2,'R',300);
   await Gauntlet.tapEl(b2,'R',()=>{
-    // La ventana de las banderas de la selección (P2), en el orden de allí.
+    // La ventana de las banderas, las del catálogo de idiomas (las mismas de P2 de la selección), en su orden.
     setOv(`<div class="float-win con-banderas">
       <div class="float-card">
         <div style="display:flex;align-items:center;justify-content:center;padding:2.5vw;background:#28a745">
@@ -1585,18 +1596,7 @@ async function sceneIdioma(indice){
         </div>
         <div class="ov-close btn-cerrar-overlay" id="ocidioma" style="pointer-events:auto"><span class="icono-x-cerrar">✗</span></div>
         <div class="banderas-idioma">
-          <img src="${AI}bandera_españa.png" alt="">
-          <img src="${AI}bandera_inglesa.png" alt="">
-          <img src="${AI}bandera_francia.png" alt="">
-          <img src="${AI}bandera_italia.png" alt="">
-          <img src="${AI}bandera_paises_bajos.png" alt="">
-          <img src="${AI}bandera_japon.png" alt="">
-          <img src="${AI}bandera_alemania.png" alt="">
-          <img src="${AI}bandera_china.png" alt="">
-          <img src="${AI}bandera_polonia.png" alt="">
-          <img src="${AI}bandera_portugal.png" alt="">
-          <img src="${AI}bandera_rusia.png" alt="">
-          <img src="${AI}bandera_ucrania.png" alt="">
+          ${_banderasDelCatalogo()}
         </div>
       </div>
     </div>`);

@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="css/boton-cerrar.css">
   <link rel="stylesheet" href="css/marquesina.css">
   <link rel="stylesheet" href="css/valoracion.css">
+  <link rel="stylesheet" href="css/banderas.css">
   <link rel="stylesheet" href="css/numero-mapa.css">
   <script src="js/zoom-de-imagen.js"></script>
   <style>
@@ -103,7 +104,7 @@
       to { transform: rotate(360deg); }
     }
     /* Spinner inline (versión pequeña del logo giratorio) para placeholders de carga
-       dentro de cajas de contenido: términos, normativa, agradecimientos, retos R1/R2 */
+       dentro de cajas de contenido: banderas de P2, términos, texto de introducción, normativa, agradecimientos, retos R1/R2 */
     .spinner-inline-wrap {
       display: flex;
       justify-content: center;
@@ -232,46 +233,8 @@
     .pulso-valoracion { z-index: 2147483000; }
     .texto-box { max-height: 18.75rem; overflow-y: auto; border: 0.125rem solid #aaa; padding: 1.25rem; margin-top: 1.25rem; background-color: #fff8e7; color: var(--vv-color-texto); border-radius: 0.625rem; text-align: left; width: 80%; }
     .borde-azul { border: 0.25rem solid #0074d9; }
-    /* Pantalla 2 — selección de idioma: 12 banderas en grid adaptativo sin scroll */
+    /* Pantalla 2 — selección de idioma: la rejilla de las 12 banderas (css/banderas.css), sin barra de desplazamiento */
     #pantalla2 { overflow: hidden; }
-    .banderas {
-      display: grid;
-      width: 100%;
-      flex: 1;
-      min-height: 0;
-      /* Móvil portrait: 3 columnas × 4 filas */
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(4, 1fr);
-      gap: clamp(0.3rem, 1.2vmin, 0.7rem);
-    }
-    .bandera-container {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      min-height: 0;
-      min-width: 0;
-    }
-    .bandera {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border: none;
-      border-radius: 0.5rem;
-      cursor: pointer;
-      display: block;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .bandera-btn { padding: 0; margin: 0; border: none; background: none; cursor: pointer; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-    .bandera:hover { transform: scale(1.06); box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.25); }
-    /* Pantallas anchas (tablet apaisada, PC): 6 columnas × 2 filas */
-    @media (min-width: 600px) {
-      .banderas {
-        grid-template-columns: repeat(6, 1fr);
-        grid-template-rows: repeat(2, 1fr);
-      }
-    }
     .reto-box { background: #fff8e7; color: var(--vv-color-texto); border-radius: 1.25rem; padding: clamp(0.5rem, 2vmin, 1rem); border: 0.3125rem solid blue; width: min(95vw, 92vmin); max-width: none; flex: 1; min-height: 0; display: flex; flex-direction: column; }
     /* Cada opción, a todo el ancho de su caja y alineada a la izquierda: los círculos de las opciones quedan en columna
        (decisión del usuario). La misma regla que los retos de hijo4 (retos-hijo4.html). */
@@ -588,20 +551,8 @@
 
   <!-- P2: Selección de idioma -->
   <div class="pantalla" id="pantalla2">
-    <div class="banderas">
-      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="es" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Español"><img src="imagenes/imagenes-aplicación/bandera_españa.png"       class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="en" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="English"><img src="imagenes/imagenes-aplicación/bandera_inglesa.png"      class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="fr" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Français"><img src="imagenes/imagenes-aplicación/bandera_francia.png"      class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="it" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Italiano"><img src="imagenes/imagenes-aplicación/bandera_italia.png"       class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="nl" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Nederlands"><img src="imagenes/imagenes-aplicación/bandera_paises_bajos.png" class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="ja" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="日本語"><img src="imagenes/imagenes-aplicación/bandera_japon.png"        class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="de" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Deutsch"><img src="imagenes/imagenes-aplicación/bandera_alemania.png"     class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="zh" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="中文"><img src="imagenes/imagenes-aplicación/bandera_china.png"        class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="pl" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Polski"><img src="imagenes/imagenes-aplicación/bandera_polonia.png"      class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="pt" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Português"><img src="imagenes/imagenes-aplicación/bandera_portugal.png"     class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="ru" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Русский"><img src="imagenes/imagenes-aplicación/bandera_rusia.png"        class="bandera" alt=""></button></div>
-      <div class="bandera-container"><button type="button" class="bandera-btn" data-idioma="uk" onclick="void seleccionarIdioma(this.dataset.idioma)" aria-label="Українська"><img src="imagenes/imagenes-aplicación/bandera_ucrania.png"      class="bandera" alt=""></button></div>
-    </div>
+    <!-- Las doce banderas, del catálogo de idiomas (MAPEO_IDIOMAS, js/indice-aventuras.js): las pinta _pintarBanderasDeP2 al enseñarse P2. -->
+    <div class="banderas"></div>
   </div>
 
   <!-- P3: Confirmación de idioma -->
@@ -1061,6 +1012,39 @@
     const _ESPERANDO_HTML = '<div class="spinner-inline-wrap"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div>';
 
     /**
+     * El catálogo de idiomas (MAPEO_IDIOMAS, js/indice-aventuras.js), la única tabla de banderas: lo piden P2, para pintar
+     * sus banderas, y P3, para la del idioma elegido. Se pide como lo que pide una pantalla (_conseguir), con plazo y
+     * reintentos (importarConReintentos, js/utils.js).
+     */
+    function _catalogoDeIdiomas(alLlegarTarde = undefined) {
+      return _conseguir('P2-idiomas', async () => (await (await import('./js/utils.js')).importarConReintentos('./js/indice-aventuras.js')).MAPEO_IDIOMAS,
+        alLlegarTarde);
+    }
+
+    /**
+     * Las banderas de P2, una vez: con el catálogo de idiomas y montarBanderas (js/utils.js). Mientras llega el catálogo,
+     * el logo girando; si no llega, P2 se queda así, con el aviso de lo que no llega, y al llegar se pintan.
+     */
+    let _banderasDeP2Pintadas = false;
+    async function _pintarBanderasDeP2() {
+      if (_banderasDeP2Pintadas) return;
+      const rejilla = document.querySelector('#pantalla2 .banderas');
+      if (!rejilla.firstElementChild) rejilla.innerHTML = _ESPERANDO_HTML;
+      let catalogo;
+      let montarBanderas;
+      try {
+        catalogo = await _catalogoDeIdiomas(() => { void _pintarBanderasDeP2(); });
+        ({ montarBanderas } = await import('./js/utils.js'));
+      } catch (error) {
+        _log.error('[SELECCION] El catálogo de idiomas no ha llegado: P2 lo espera', error);
+        return;
+      }
+      if (_banderasDeP2Pintadas) return;
+      montarBanderas(rejilla, catalogo, (idioma) => void globalThis.seleccionarIdioma(idioma));
+      _banderasDeP2Pintadas = true;
+    }
+
+    /**
      * Al elegir el idioma, los tres textos de la demo (términos, normativa y agradecimientos) se piden de fondo: llegan
      * antes de su pantalla. Lo de fondo no enseña el aviso; si no llega, se pide al llegar a la pantalla, con la regla de
      * siempre.
@@ -1245,6 +1229,7 @@
       // La P1 abre un recorrido nuevo: el pago deja de darse por hecho. Se vuelve a ella sin recargar esta
       // pantalla al responder «no» en el reto 2.
       1:  () => { categoriaPagada = null; },
+      2:  () => void _pintarBanderasDeP2(),
       3:  () => _mostrarBotonesP3(true),
       4:  () => cargarVideoIntroIframe(),
       6:  () => void cargarPuzzle(),
@@ -2503,7 +2488,7 @@
   <script type="module">
     /* global _ejecutarDespedida, _log, aventuraIniciando,
        mostrarOverlayCargaAventura, actualizarProgresoCargaAventura, timerProgresoCarga,
-       ocultarOverlayCargaAventura, continuarTrasElegirAventura */
+       ocultarOverlayCargaAventura, continuarTrasElegirAventura, _catalogoDeIdiomas */
     // Estos dos van aparte porque este bloque solo los ESCRIBE; quien los lee es el script
     // clasico de mas arriba. Sin declararlos, eslint marcaria no-undef al asignarlos; al
     // declararlos, marca no-unused-vars por no leerlos. Ninguna de las dos cosas es un
@@ -2794,11 +2779,14 @@
 
             logger.debug(`[SELECCION] Mensaje IDIOMA_SELECCIONADO enviado al padre`);
 
-            // La bandera de P3 es la del botón de ese idioma en P2: los doce botones son la única tabla de banderas.
+            // La bandera de P3 es la del idioma elegido en el catálogo de idiomas, la única tabla de banderas.
+            let catalogo = null;
+            try { catalogo = await _catalogoDeIdiomas(); }
+            catch (error) { logger.error('[SELECCION] El catálogo de idiomas no ha llegado: P3 sale sin la bandera', error); }
+            const bandera = catalogo?.[idioma]?.bandera;
             const banderaIdioma = document.getElementById('idioma-bandera-confirmacion');
-            const banderaDeP2 = document.querySelector(`#pantalla2 .bandera-btn[data-idioma="${idioma}"] img`);
-            if (banderaIdioma && banderaDeP2) banderaIdioma.src = banderaDeP2.getAttribute('src');
-            else logger.error(`[SELECCION] P2 no tiene la bandera del idioma ${idioma}: P3 sale sin ella`);
+            if (bandera) banderaIdioma.src = bandera;
+            else if (catalogo) logger.error(`[SELECCION] El catálogo de idiomas no trae la bandera del idioma ${idioma}: P3 sale sin ella`);
 
             // Navegar a confirmación de idioma
             void mostrar(3);
