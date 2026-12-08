@@ -856,7 +856,7 @@ flowchart TD
     P1([P1\nBienvenida\nlogo, pantalla inicial]) -- btn-mundo-verde --> P2
     P2[P2\nSelección de idioma\n12 banderas]
     P2 --> P3{P3\nConfirmar idioma\n➣ / ✗}
-    P3 -- ➣ --> P4[P4\nvideo-intro.html en iframe\n19 escenas, ver §35]
+    P3 -- ➣ --> P4[P4\nvideo-intro.html en iframe\n20 escenas, ver §35]
     P3 -- ✗ --> P2
     P4 --> P5[P5\nImagen En Busca del Tesoro]
     P5 --> P6{P6\nPuzzle interactivo}
@@ -2321,7 +2321,7 @@ publico/                               ← copias hechas por tools/build-demo.js
 │       ├── terminos.json              ← { html } (P10)
 │       ├── normativa.json             ← { html } (P15)
 │       ├── agradecimientos.json       ← { html } (P18)
-│       └── jaime.json                 ← { escenas }: el texto de cada bocadillo de video-intro.html, o null
+│       └── jaime.json                 ← { escenas }: el texto de cada página de video-intro.html, en su orden
 ├── retos/<idioma>/retos.json          ← { aventura: { r1, r2 } }: los retos 1 (P8) y 2 (P16)
 ├── puzzles/puzzles.json               ← { "PZ-intro": { id, imagen } } (P6)
 ├── audios/<idioma>/
@@ -2434,7 +2434,7 @@ flowchart TD
     P1([P1\nBienvenida\npantalla inicial]) -- btn-mundo-verde --> P2
     P2[P2\nIdioma\n12 banderas]
     P2 --> P3{P3\nConfirmar\nidioma}
-    P3 -- Sí\nIDIOMA_SELECCIONADO --> P4[P4\nvideo-intro.html\n19 escenas]
+    P3 -- Sí\nIDIOMA_SELECCIONADO --> P4[P4\nvideo-intro.html\n20 escenas]
     P3 -- No --> P2
     P4 --> P5[P5\nImagen título]
     P5 --> P6{P6\nPuzzle intro}
@@ -4355,7 +4355,7 @@ El iframe `seleccion` carga `En-busca-del-tesoro.html`. La navegación interna u
 | **P1** *(inicial)* | Bienvenida / logo | Botón → `mostrar(2)` | — |
 | P2 | Selección de idioma (12 banderas) | `seleccionarIdioma(codigo)` | `SELECCION.IDIOMA_SELECCIONADO { idioma }` |
 | P3 | Confirmación de idioma | ➣: `confirmarIdioma()` → precarga imagen P5, esconde sus dos botones y avisa al padre; P4 al cerrarse las pantallas del dispositivo (§4.7n); ✗: `volverAElegirIdioma()` → `mostrar(2)` | ➣: `SELECCION.IDIOMA_CONFIRMADO`; ✗: `SELECCION.REINICIAR` |
-| P4 | `video-intro.html` en iframe — 19 escenas animadas (ver §35) | Corre sola; `#btn-skip` la salta; al terminar dispara `SELECCION.VIDEO_INTRO_TERMINADO` → `mostrar(5)` | — (mensaje interno de la pantalla, no llega al padre) |
+| P4 | `video-intro.html` en iframe — 20 escenas animadas (ver §35) | Corre sola; `#btn-skip` la salta; al terminar dispara `SELECCION.VIDEO_INTRO_TERMINADO` → `mostrar(5)` | — (mensaje interno de la pantalla, no llega al padre) |
 | P5 | Splash "En Busca del Tesoro" — imagen localizada según idioma (ver **Mapa de imágenes P5** en §9) | → `mostrar(6)` | — |
 | P6 | Puzzle | `completarPuzzle()` → `mostrar(7)` | — |
 | P7 | Lista de aventuras (carga dinámica); con el pago hecho, las de la otra categoría de precio salen deshabilitadas | clic en tarjeta → `seleccionarAventura(id)` → `continuarTrasElegirAventura()`: `mostrarMapaDeRuta()` → cierre → P8; con el pago hecho para la categoría de la aventura elegida, `mostrar(13)` (§7.1) | `SELECCION.AVENTURA_SELECCIONADA { aventura }` |
@@ -4385,7 +4385,7 @@ sequenceDiagram
     P-->>P: globalThis.idiomaSeleccionado = idioma
 
     Note over S,VI: P4 — cargarVideoIntroIframe() crea el iframe
-    VI->>VI: run() — 19 escenas automáticas (usuario puede saltar con #btn-skip)
+    VI->>VI: run() — 20 escenas automáticas (usuario puede saltar con #btn-skip)
     VI->>S: SELECCION.VIDEO_INTRO_TERMINADO (postMessage directo)
     Note over S: su handler del bus → mostrar(5)
 
@@ -4906,7 +4906,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de las aventuras y de la carpeta pública (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-97afac009d09'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-e0f2b1111bc3'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -7514,7 +7514,7 @@ Esperar a `canplaythrough` resuelve la reproducción, pero no el tiempo de esper
 
 **Por qué `#video-overlay` no puede ser `display:none` mientras precarga:** la clase compartida `.media-overlay` (la usan también el overlay de imagen y el de error) es `display:none` hasta que se le añade `.visible`. Varios navegadores móviles pausan o ralentizan mucho la precarga de un `<video>` cuyo antepasado es `display:none` (lo tratan como "no es real todavía", ahorro de datos) — el mismo problema que tiene el vídeo de precarga de `video-intro.html` (ver más abajo). `#video-overlay` sobrescribe el estado no-`.visible` a "presente pero imperceptible" en vez de `display:none`: `width`/`height:1px`, `padding:0`, `opacity:0`, `pointer-events:none`, `overflow:hidden` — sigue en el árbol de render (el navegador lo trata como contenido real y continúa precargando el `<video>` de dentro) pero no se ve ni se puede tocar. `padding:0` es necesario aparte de `height:1px` porque `.media-overlay` es `box-sizing:border-box` con `padding: var(--gap-superior) 0 var(--gap-inferior) 0` — sin anularlo, el navegador no puede bajar de esa suma de padding aunque se pida `height:1px`. `#video-overlay.visible` restaura el tamaño completo y el padding real.
 
-**En `video-intro.html` — `_vidPreload`:** `sceneVid` es la escena 10 de 20, precedida por 9 escenas con varios segundos de animación deliberada cada una (zoom de botones, el guante recorriendo la pantalla). `run()` crea un `<video muted playsinline preload="auto">` oculto (`opacity:0`, `1×1px` — no `0×0`, ver la nota sobre `#video-overlay` más arriba: varios navegadores móviles ralentizan la precarga de un `<video>` de tamaño realmente cero) con el mismo `src` nada más arrancar, dándole toda la duración de esas 9 escenas para descargarse en segundo plano — en la práctica, para cuando el usuario llega a `sceneVid` suele estar ya bufferizado del todo. `sceneVid` deja un `<div id="vid-slot">` como marcador en su plantilla de overlay en vez de crear un `<video src=...>` nuevo, y tras `setOv(...)` mueve el elemento precargado a ese hueco con `slot.replaceWith(globalThis._vidPreload)` — `replaceWith` mueve el nodo real (no lo clona), así que conserva el buffer y el estado ya conseguidos. Si la precarga no llegó a crearse por algún motivo, crea el `<video>` ahí mismo.
+**En `video-intro.html` — `_vidPreload`:** `sceneVid` es la página 9 de 20, precedida por 8 páginas con varios segundos de animación deliberada cada una (zoom de botones, el guante recorriendo la pantalla). `run()` crea un `<video muted playsinline preload="auto">` oculto (`opacity:0`, `1×1px` — no `0×0`, ver la nota sobre `#video-overlay` más arriba: varios navegadores móviles ralentizan la precarga de un `<video>` de tamaño realmente cero) con el mismo `src` nada más arrancar, dándole toda la duración de esas 8 páginas para descargarse en segundo plano — en la práctica, para cuando el usuario llega a `sceneVid` suele estar ya bufferizado del todo. `sceneVid` deja un `<div id="vid-slot">` como marcador en su plantilla de overlay en vez de crear un `<video src=...>` nuevo, y tras `setOv(...)` mueve el elemento precargado a ese hueco con `slot.replaceWith(globalThis._vidPreload)` — `replaceWith` mueve el nodo real (no lo clona), así que conserva el buffer y el estado ya conseguidos. Si la precarga no llegó a crearse por algún motivo, crea el `<video>` ahí mismo.
 
 Verificado end-to-end con Playwright, no solo por lectura de código: el `<video>` de precarga alcanza `readyState 4` (buffer completo) en ~3s sobre una conexión local normal sin haberse mostrado ni reproducido nunca (`paused:true` durante toda la precarga); mover el elemento con `replaceWith` conserva `readyState`/buffer intactos; y pedir el mismo `src` que ya se estaba precargando no vuelve a disparar el evento `loadstart` (confirmando que no se reinicia la descarga).
 
@@ -8243,6 +8243,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `275-al-empezar-se-pide-que-se-conserve-lo-guardado.spec.js` | 6 | Al empezar la aventura se pide al navegador que conserve lo guardado (§10.18): al pulsar el mundo verde de P17 se pide una vez, desde la selección y con P17 a la vista, y el padre no lo pide (PC-1); sin la función en el navegador, con la petición rechazada o sin respuesta nunca, la aventura empieza igual (PC-2); solo `js/almacenamiento.js` llama a `persist()` y a `persisted()` (PC-3); al arrancar, el padre escribe en su registro si el navegador lo conserva (PC-4). |
 | `276-cada-mapa-dice-de-quien-son-sus-teselas.spec.js` | 3 | Cada mapa dice de quién son sus datos, a la vista (§11, «Tecnología usada»): el mapa del vídeo de introducción, con la maqueta de la app encima, tiene la atribución del callejero del IGN dentro del mapa, entera en la ventana y sin nada que pinte encima (AT-1); lo mismo el mapa completo (AT-2); y el mapa del padre, con el MapLibre de verdad y la interfaz de la aventura a la vista, en sus tres modos, en la pantalla de cada proyecto y en un móvil de 360×740, la tiene desplegada, en una línea, entera en la ventana, con el texto de ese modo y sin nada encima (AT-3). |
 | `277-los-nombres-del-mapa-por-encima-de-sus-lineas.spec.js` | 4 | Los nombres de calle, por encima de las líneas que dibuja la app, en los tres mapas (§4.6, §11): el padre, con el MapLibre de verdad, tiene todas sus capas de nombres al final y debajo las de la app —el tramo, con su borde blanco justo debajo, 4 px más ancho y de opacidad 0.85, en los zooms 15 y 18; la línea de navegación, sin borde; el círculo de llegada—, y en AVENTURA la línea de navegación oculta el tramo y su borde, que vuelven los dos al revelarse (NE-1). El mapa completo tiene una sola línea, la de la ruta, en su fondo de MapLibre, debajo de los nombres, sin borde, en `#2255cc`, de 5 px y 0.85, con todos los puntos de la ruta, y ninguna en Leaflet; su monumento 1 lleva la clase `salida`, morado y con la letra más grande que los demás, y nada lo tapa (NE-2). El mapa del vídeo tiene sus cuatro capas de línea en su fondo, debajo de los nombres —el borde blanco y el tramo, el resto de la aventura de rayas y el camino morado de rayas—, ninguna en Leaflet, y al ocultarse el mapa se van (NE-3). En el código de la app no hay ninguna `L.polyline`, y `addLayer` solo está en `js/estilos-mapa.js` (NE-4). |
+| `278-el-video-cuenta-sus-paginas-por-su-orden.spec.js` | 3 | El vídeo de introducción numera sus páginas por su orden (§35.6, §35.7): tantas escenas en `run()` como textos en `JAIME_SCENES`, sin `null`; `run()` le pasa a cada escena su índice, cada escena pide con él su texto (`showBubble(indice)`, ninguna con un número) y el rótulo `P<k>` de cada escena es su página (VP-1). La página 13 en marcha: el botón de cambio de idioma (`#b2`, `H2-fotoidioma.png`) es el segundo de la columna derecha de la maqueta; la banda lleva el texto de `jaime.json` en tres párrafos, el segundo en negrita; la ventana tiene las 12 banderas cargadas y cabe entera en el hueco sobre la banda; con el botón de seguir se cierra y la escena acaba (VP-2). Lo mismo en un móvil de 360 × 640 con el idioma del texto más largo de la página 13 (VP-3). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8779,7 +8780,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 266 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 267 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -9369,7 +9370,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-97afac009d09';
+const CACHE_VERSION = 'v-e0f2b1111bc3';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -10041,12 +10042,12 @@ Una vez cargado todo, el usuario ve la primera pantalla con el logo de Valencia 
 
 **Pantalla 4 — Vídeo introductorio (`video-intro.html`).** Un vídeo-demostración animado en HTML/CSS que muestra al usuario cómo funciona la aplicación antes de empezar. Se carga perezosamente en un iframe al confirmar el idioma (con `?lang=` para localización). Su contenido:
 
-- **Banda de texto de Jaime I (las 19 escenas):** El caballero (`#knight`) aparece abajo a la izquierda, y el texto de la escena en el idioma seleccionado sale en `#jaime-band` — **una banda a todo el ancho anclada al fondo, no un bocadillo sobre el caballero**: `position:absolute; bottom:0; left:0; width:100%; min-height:20vh`, fondo `#fff8e7`, `z-index:350`, que aparece y desaparece por `opacity` (`.4s`) al poner o quitar la clase `.on`. El texto vive en el `<p>` `#jaime-band-text` (tamaño «cuerpo» y `--vv-color-texto`, §21.4), y a su derecha la banda aloja `#band-next-btn`.
+- **Banda de texto de Jaime I (las 20 escenas):** El caballero (`#knight`) aparece abajo a la izquierda, y el texto de la escena en el idioma seleccionado sale en `#jaime-band` — **una banda a todo el ancho anclada al fondo, no un bocadillo sobre el caballero**: `position:absolute; bottom:0; left:0; width:100%; min-height:20vh`, fondo `#fff8e7`, `z-index:350`, que aparece y desaparece por `opacity` (`.4s`) al poner o quitar la clase `.on`. El texto vive en el `<div>` `#jaime-band-text` (tamaño «cuerpo» y `--vv-color-texto`, §21.4), que lo pinta como HTML: un texto puede llevar párrafos (`<p>`, separados por `.5em`) y negrita (`<strong>`); y a su derecha la banda aloja `#band-next-btn`.
 
-  **La banda ocupa sitio de verdad, no se superpone.** Su altura se publica en la variable CSS `--band-h` del `#stage`, y tanto `#scene-layer` como `#overlay-layer` llevan `bottom:var(--band-h,0px)` con `transition:bottom .4s`: la escena se encoge exactamente lo que crece la banda, a la misma velocidad con la que la banda se funde. El propio caballero se apoya en ella (`bottom:max(20vh,var(--band-h,0px))`). Al ocultarse se devuelve `--band-h` a `0px` y se llama a `MC.map.invalidateSize()`, porque el mapa de la escena acaba de cambiar de tamaño. Las 20 escenas llaman a `showBubble(idx)`, así que todas llevan bocadillo. Los textos son los de `JAIME_SCENES` (`js/traducciones-ui.js`, 12 idiomas), y `video-intro.html` lee su copia pública: el `<script type="module">` pide `publico/textos/<idioma>/jaime.json` —el texto de cada bocadillo, ya en el idioma de `?lang=`— y se lo entrega al `<script>` clásico por `globalThis.__entregarTextosJaime`. `run()` los espera antes de la primera escena (`_textosJaimeListos`), sin plazo: se piden como lo que pide el usuario (`conseguir('textos-jaime', …)`, §31.1), así que con el primer intento fallido sale el aviso de lo que no llega del padre, y si se rinden se siguen pidiendo; cuando llegan, el vídeo empieza (spec 196, NA-2). Las librerías del mapa (Leaflet, MapLibre y su complemento, §11) llegan igual: las pide el módulo con `conseguir('leaflet', cargarLeafletConMapLibre, …)` y entrega por `globalThis.__entregarLeaflet` la capa de fondo del mapa (`capaDelCallejero`), y `run()` las espera con los textos (`_leafletListo`), sin plazo, antes de montar el mapa (`MC.init()`) y de la primera escena (spec 257, LF-3). Sin `?lang=`, o sin carpeta pública para su idioma —un fallo de quien abre el vídeo, no de la red—, no se piden: el módulo lo dice como error («Sin ?lang=…» o «sin carpeta pública para el idioma …») y el vídeo sigue sin bocadillos. El helper `showBubble(idx)` crea el elemento y devuelve `hideBubble()` para eliminarlo al terminar la escena.
+  **La banda ocupa sitio de verdad, no se superpone.** Su altura se publica en la variable CSS `--band-h` del `#stage`, y tanto `#scene-layer` como `#overlay-layer` llevan `bottom:var(--band-h,0px)` con `transition:bottom .4s`: la escena se encoge exactamente lo que crece la banda, a la misma velocidad con la que la banda se funde. El propio caballero se apoya en ella (`bottom:max(20vh,var(--band-h,0px))`). Al ocultarse se devuelve `--band-h` a `0px` y se llama a `MC.map.invalidateSize()`, porque el mapa de la escena acaba de cambiar de tamaño. Las 20 escenas llaman a `showBubble(indice)`, con el índice que les pasa `run()`, así que todas llevan bocadillo. Los textos son los de `JAIME_SCENES` (`js/traducciones-ui.js`, 12 idiomas), y `video-intro.html` lee su copia pública: el `<script type="module">` pide `publico/textos/<idioma>/jaime.json` —el texto de cada bocadillo, ya en el idioma de `?lang=`— y se lo entrega al `<script>` clásico por `globalThis.__entregarTextosJaime`. `run()` los espera antes de la primera escena (`_textosJaimeListos`), sin plazo: se piden como lo que pide el usuario (`conseguir('textos-jaime', …)`, §31.1), así que con el primer intento fallido sale el aviso de lo que no llega del padre, y si se rinden se siguen pidiendo; cuando llegan, el vídeo empieza (spec 196, NA-2). Las librerías del mapa (Leaflet, MapLibre y su complemento, §11) llegan igual: las pide el módulo con `conseguir('leaflet', cargarLeafletConMapLibre, …)` y entrega por `globalThis.__entregarLeaflet` la capa de fondo del mapa (`capaDelCallejero`), y `run()` las espera con los textos (`_leafletListo`), sin plazo, antes de montar el mapa (`MC.init()`) y de la primera escena (spec 257, LF-3). Sin `?lang=`, o sin carpeta pública para su idioma —un fallo de quien abre el vídeo, no de la red—, no se piden: el módulo lo dice como error («Sin ?lang=…» o «sin carpeta pública para el idioma …») y el vídeo sigue sin bocadillos. El helper `showBubble(idx)` pone en `#jaime-band-text` el texto `idx` (con `innerHTML`: los textos son de la casa, de `JAIME_SCENES`), enciende la banda (`.on`) y devuelve `hideBubble()`, que la apaga al pasar a la escena siguiente (§35.6b).
 
-  **El índice no es el número de escena.** `JAIME_SCENES` tiene **20** entradas (0–19) para 19 escenas, y el orden del array no es el orden de reproducción: `scene2` pide el índice 1 pero se reproduce la segunda, `scene8` pide el 5 y se reproduce la sexta, `sceneListadoParadas` pide el 19 y se reproduce la decimosexta. Los índices que sí se usan son 0–13 y 15–19; **el 14 vale `null` y ninguna escena lo pide** — es un hueco del array, no una escena muda.
-- **19 escenas animadas** que muestran el mapa, los botones de hijo2, el audio, los retos, los overlays de error GPS/internet, y el modal de fin de aventura. El guantelete (`guantelete_*.png`) actúa de cursor animado.
+  **El índice es la página.** `run()` recorre su lista `scenes[]` con el índice de cada escena y se lo pasa (`await fn(indice)`), y la escena pide con él su texto (`showBubble(indice)`): la página N enseña `JAIME_SCENES[N − 1]`. `JAIME_SCENES` tiene 20 entradas, una por página, en el orden de las páginas y sin huecos; ninguna escena pide su texto con un número escrito a mano. El orden de `scenes[]` es lo único que numera las páginas: una página nueva se mete en `scenes[]` y su texto en el mismo sitio de `JAIME_SCENES` (spec 278, VP-1).
+- **20 escenas animadas** que muestran el mapa, los botones de hijo2 (con el de cambio de idioma), el audio, los retos, los overlays de error GPS/internet, y el modal de fin de aventura. El guantelete (`guantelete_*.png`) actúa de cursor animado.
 - **Botones al final:** globo rojo ↺ (izquierda, replay) y globo verde ➤ (derecha, continuar). Al pulsar ➤, `_continuarVideo()` avisa por el bus a su contenedor (`enviarMensaje({ tipo: SELECCION.VIDEO_INTRO_TERMINADO, destino: 'padre' })`; ese «padre» es `En-busca-del-tesoro.html`), que ejecuta `mostrar(5)`.
 - **Localización:** el idioma lo pasa siempre quien abre el vídeo (la selección y el asistente), como `?lang=es` (o el código elegido); sin él, `video-intro.html` lo dice con un `error` en consola. Las imágenes del caballero y el guantelete están en `imagenes/imagenes video intro/`.
 
@@ -12771,7 +12772,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-97afac009d09';
+const CACHE_VERSION = 'v-e0f2b1111bc3';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -13551,7 +13552,7 @@ Lo comprueba `tests/e2e/270-la-lupa-de-los-botones.spec.js`.
 
 ### 35.1 Propósito
 
-`video-intro.html` es una animación tutorial de 19 escenas que recorre todas las funciones de la PWA. Está **activo en el flujo actual**: es el contenido real de **P4** de `En-busca-del-tesoro.html`, cargado como sub-iframe justo después de que el usuario confirma su idioma en P3.
+`video-intro.html` es una animación tutorial de 20 escenas que recorre todas las funciones de la PWA. Está **activo en el flujo actual**: es el contenido real de **P4** de `En-busca-del-tesoro.html`, cargado como sub-iframe justo después de que el usuario confirma su idioma en P3.
 
 El vídeo es puramente visual (sin audio): animaciones CSS/JS con Leaflet, caballeros, gauntlet cursor y overlays flotantes. Se auto-ejecuta al cargar — `run()` se llama desde el propio archivo, sin necesidad de señal externa.
 
@@ -13578,7 +13579,7 @@ P3 — Confirmar idioma
   ▼
 pantalla4 — cargarVideoIntroIframe() crea <iframe src="video-intro.html?lang=X">
   │
-  │  run() reproduce las 19 escenas automáticamente
+  │  run() reproduce las 20 escenas automáticamente
   │  (usuario puede pulsar #btn-skip desde la escena 4 en adelante — ver §35.5b)
   │
   ▼
@@ -13609,7 +13610,7 @@ sequenceDiagram
     participant EB as En-busca-del-Tesoro.html
     participant P as codigo-padre.html
 
-    Note over VI: run() completa las 19 escenas (o usuario pulsa skip → globo verde en #end-btns)
+    Note over VI: run() completa las 20 escenas (o usuario pulsa skip → globo verde en #end-btns)
     VI->>EB: SELECCION.VIDEO_INTRO_TERMINADO (sin datos, por el bus)
     Note over EB: handler del bus (registrarControladorSeguro) —<br/>llama mostrar(5) y devuelve true
     Note over P: (no recibe este mensaje)
@@ -13644,7 +13645,7 @@ Al pulsarlo (`_skipVideoIntro`):
 
 Los botones de la pantalla final (`#end-btns`) **no tienen etiqueta debajo** — solo los dos globos sin texto.
 
-### 35.6 Las 19 escenas de video-intro.html
+### 35.6 Las 20 escenas de video-intro.html
 
 | # run() | Función | Contenido | `JAIME_SCENES[i]` |
 |---------|---------|-----------|-------------------|
@@ -13652,23 +13653,26 @@ Los botones de la pantalla final (`#end-btns`) **no tienen etiqueta debajo** —
 | 2 | `scene2` | Error doble: `imagen-no-gps.png` + `imagen-no-internet.png` · caballero llorando + perdido | [1] |
 | 3 | `scene3` | 7 tabs de aventura · gauntlet tap Aventura 1 | [2] |
 | 4 | `scene4` | La ruta de la Aventura 1 (`aventura1.jpg`, de `publico/imagenes/mapas-de-ruta/`) · Knight2 thumbs-up · gauntlet ✕ ← **skip se habilita aquí** | [3] |
-| 5 | `scene5` | Grid 19 botones en 3 grupos (columna hijo1 incluye `bl-listado`) · Knight2 thumbs-up · 10 s | [4] |
+| 5 | `scene5` | Grid 20 botones en 3 grupos (la columna de hijo2 incluye `b2`, la de hijo1 `bl-listado`) · Knight2 thumbs-up · 10 s | [4] |
 | 6 | `scene8` | b1 zoom-showcase + overlay SVG ruta con waypoints | [5] |
-| 7 | `scene10` | b-av activo → polyline → `Knight.walk()` ruta RA (6,5 s) | [6] |
+| 7 | `scene10` | b-av activo → la ruta RA en el mapa (`MC.showFull`) → `Knight.walk()` ruta RA (6,5 s) | [6] |
 | 8 | `sceneImg` | b4 zoom-showcase + ventana flotante imagen Torres de Serranos | [7] |
 | 9 | `sceneVid` | b3 zoom-showcase + overlay vídeo `video_intro_ejemplo.mp4` (17,6 s) · sin `loop` — usuario puede reproducirlo de nuevo con los controles nativos; la escena avanza cuando el vídeo termina (`ended`) o el usuario pulsa el botón siguiente. Requiere `faststart` (§15) para reproducirse sin cuelgues en hosting real | [8] |
 | 10 | `scene11` | amain zoom-showcase → el guantelete pulsa `amain` y despliega `astrip` → pulsa `#aplay` → `animAP` 0→87 % + ecualizador | [9] |
 | 11 | `scene12` | Panel puzzle 2×2 · 2 piezas scattered · drag gauntlet · Knight thumbs-up | [10] |
 | 12 | `sceneRetoMCQ` | Imagen reto 3 s + overlay MCQ · opción 0 errónea → opción 1 correcta | [11] |
-| 13 | `scene13` | Caballero cámara · countdown 5 min (5 s visibles) | [12] |
-| 14 | `scene14` | `foto-rango-fuera.png` 5s → `Knight.walk()` offPt→parada → M.up · botón banda verde | [13] |
-| 15 | `scene16` | `farOff` · caballero durmiendo 3s · `Knight.hide()` → zoomBtn b6 5s → walk 6 waypoints → thumbsup | [15] |
-| 16 | `sceneListadoParadas` | `bl-listado` zoom-showcase (5 s) + gauntlet tipo `'L'` (botón en columna izquierda) → tap → overlay mock (fondo `#fff8e7`, borde `#F28500`, 2 círculos verdes llenos + 2 vacíos) | [19] |
-| 17 | `scene17` | bl-timer zoom-showcase + overlay timer → caballero llorando · Knight completo | [16] |
-| 18 | `scene18` | Panel FAQ lateral → acordeón 2 niveles → cierre ✕ · Knight completo | [17] |
-| 19 | `scene19` | Ruta RB + fuegos artificiales canvas (7 s) + modal fin · fade blanco→negro | [18] |
+| 13 | `sceneIdioma` | `b2` (cambio de idioma) zoom-showcase + ventana flotante con las 12 banderas de la selección (P2) en rejilla 3 × 4 · texto en tres párrafos, el segundo en negrita | [12] |
+| 14 | `scene13` | Caballero cámara · countdown 5 min (5 s visibles) | [13] |
+| 15 | `scene14` | `foto-rango-fuera.png` 5s → `Knight.walk()` offPt→parada → M.up · botón banda verde | [14] |
+| 16 | `scene16` | `farOff` · caballero durmiendo 3s · `Knight.hide()` → zoomBtn b6 5s → walk 6 waypoints → thumbsup | [15] |
+| 17 | `sceneListadoParadas` | `bl-listado` zoom-showcase (5 s) + gauntlet tipo `'L'` (botón en columna izquierda) → tap → overlay mock (fondo `#fff8e7`, borde `#F28500`, 2 círculos verdes llenos + 2 vacíos) | [16] |
+| 18 | `scene17` | bl-timer zoom-showcase + overlay timer → caballero llorando · Knight completo | [17] |
+| 19 | `scene18` | Panel FAQ lateral → acordeón 2 niveles → cierre ✕ · Knight completo | [18] |
+| 20 | `scene19` | Ruta RB + fuegos artificiales canvas (7 s) + modal fin · fade blanco→negro | [19] |
 
-> `sceneListadoParadas` reutiliza `zoomBtn()`, `Gauntlet.hover/tapEl()`, `showBubble()` y `setOv()` sin ninguna modificación — el mismo mecanismo que el resto de escenas. El mock del overlay reproduce deliberadamente la misma paleta que la ventana real del padre (`.ventana-listado-paradas-padre`, ver §7.2), no una paleta inventada para la intro. El texto de `sceneListadoParadas` es `JAIME_SCENES[20]`, la última entrada del array — no el hueco `null` del índice 15, que ninguna escena pide (ver §35.7).
+> `sceneListadoParadas` reutiliza `zoomBtn()`, `Gauntlet.hover/tapEl()`, `showBubble()` y `setOv()` sin ninguna modificación — el mismo mecanismo que el resto de escenas. El mock del overlay reproduce deliberadamente la misma paleta que la ventana real del padre (`.ventana-listado-paradas-padre`, ver §7.2), no una paleta inventada para la intro. Su texto, como el de cada escena, es el de su página: `JAIME_SCENES[16]` (página 17).
+
+> `sceneIdioma` (página 13) sigue el patrón de `sceneImg`: la maqueta de la app con el botón de cambio de idioma (`#b2`, `H2-fotoidioma.png`, segundo de la columna de hijo2, entre `#b1` y `#b3`), su zoom-showcase y, al pulsarlo el guantelete, una ventana flotante (`.float-win.con-banderas`) con la imagen del botón arriba y la rejilla `.banderas-idioma`: las 12 banderas de la selección (P2), en su orden y en 3 × 4. El hueco sobre la banda es un contenedor de tamaño (`container-type:size`) y la rejilla toma el ancho de la tarjeta sin pasar de `48cqh`, así que la ventana cabe entera sobre la banda también con los tres párrafos de su texto en un móvil de 360 × 640 (spec 278, VP-3). Con el botón de seguir, el guantelete pulsa la ✗ (`#ocidioma`) y la ventana se cierra.
 
 ### 35.6b Transición entre escenas — efecto de pasar página (StPageFlip)
 
@@ -13705,13 +13709,12 @@ Cada cambio de escena se ve como una hoja de papel real girando sobre sí misma,
 - `video-intro.html` NUNCA muestra `boton-casa-hijo5.html` — es una herramienta de desarrollo, no aparece en la PWA real.
 - El aviso de fin sale con `globalThis.mensajeria?.enviarMensaje?.(...)`: abierto el archivo suelto, sin frame contenedor, `enviarMensaje` devuelve `false` y lo dice en el log, sin lanzar.
 - El canvas de fuegos artificiales (`scene19`) se apendiza a `#stage`, nunca a `#overlay-layer`, para sobrevivir a `setOv()`.
-- Las escenas `sceneImg` y `sceneVid` (posiciones 9-10) aparecen DESPUÉS de `scene10` (avanzar) en el array `scenes[]` de `run()`.
-- `JAIME_SCENES[15]` es `null` — ninguna escena del array `run()` llama a `showBubble(15)`; documenta un beat visual sin texto dentro de `scene16` (el caballero regresa caminando), no una escena propia.
-- `JAIME_SCENES` tiene 20 entradas (0-19) para 19 escenas, y su índice no es el número de escena: `sceneListadoParadas` pide la `[19]` pero es la decimosexta en reproducirse. El índice 14 vale `null` y ninguna escena lo pide.
+- Las escenas `sceneImg` y `sceneVid` (posiciones 8 y 9) aparecen DESPUÉS de `scene10` (avanzar) en el array `scenes[]` de `run()`.
+- `JAIME_SCENES` tiene una entrada por página de `run()`, en su orden y sin huecos: la escena de la página N recibe de `run()` su índice, N − 1, y pide con él su texto (`showBubble(indice)`); ninguna escena pide su texto con un número, y el rótulo `P<N>` del comentario de cada escena es su página (spec 278, VP-1). `tools/build-demo.js` y el spec 135 cuentan como falta una página sin texto en algún idioma.
 - `showBubble(idx)` debe llamarse desde el `<script>` clásico, no desde el módulo ES, porque `_textosJaime` y `$` son locales al clásico.
 - `scene2` gestiona GPS/internet (el nombre no lo sugiere) y ocupa la posición 2 del array `run()`, consistente con el orden de display.
 - `sceneVid` **no** tiene atributo `loop`: por especificación, con `loop` el evento `ended` nunca se dispara, lo que dejaría `waitForVideoEnd()` muerto y la única salida real dependiendo de tocar la banda inferior. El vídeo dura 17,6 s reales; la escena avanza cuando termina (`ended`) o el usuario pulsa el botón siguiente (`waitForNextBtn`) — lo que ocurra primero (`Promise.race`). Si el usuario quiere volver a verlo, usa los controles nativos del `<video>`.
-- `sceneVid` usa `reproducirVideoConBuffer()` (`js/video-playback-utils.js`, ver §15) para arrancar la reproducción, sobre un `<video>` que no se crea en esta escena: `run()` lo precarga oculto desde el arranque de la intro (`globalThis._vidPreload`, ver §15) y `sceneVid` lo reutiliza moviéndolo a un hueco (`#vid-slot`) dentro de su overlay — para cuando el usuario llega aquí (escena 10 de 20) suele estar ya bufferizado del todo. Spinner (`#vid-loading`) visible mientras `reproducirVideoConBuffer()` resuelve (evento `canplaythrough`, `error` tras agotar reintentos, o timeout de 15s); al resolver se oculta el spinner y se muestra el vídeo ya reproduciéndose. Mismo helper que usa `mostrarVideoOverlay()` en `codigo-padre.html` — no hay descarga completa previa (blob), el mecanismo escala igual a vídeos de segundos que de minutos. El clip que no llega va a lo que falta, como el vídeo de la ventana del padre (`_vigilarClipDeJaime(vid, url)`, §31.1): con su primer `error` —o al entrar en la escena, si la precarga ya ha fallado—, con el número de su respuesta; el 🌐🔄 lo vuelve a pedir con una dirección nueva, y sale de la lista al llegar sus primeros datos o al salir de la escena. La escena no lo espera: el botón de seguir funciona igual (spec 203).
+- `sceneVid` usa `reproducirVideoConBuffer()` (`js/video-playback-utils.js`, ver §15) para arrancar la reproducción, sobre un `<video>` que no se crea en esta escena: `run()` lo precarga oculto desde el arranque de la intro (`globalThis._vidPreload`, ver §15) y `sceneVid` lo reutiliza moviéndolo a un hueco (`#vid-slot`) dentro de su overlay — para cuando el usuario llega aquí (página 9 de 20) suele estar ya bufferizado del todo. Spinner (`#vid-loading`) visible mientras `reproducirVideoConBuffer()` resuelve (evento `canplaythrough`, `error` tras agotar reintentos, o timeout de 15s); al resolver se oculta el spinner y se muestra el vídeo ya reproduciéndose. Mismo helper que usa `mostrarVideoOverlay()` en `codigo-padre.html` — no hay descarga completa previa (blob), el mecanismo escala igual a vídeos de segundos que de minutos. El clip que no llega va a lo que falta, como el vídeo de la ventana del padre (`_vigilarClipDeJaime(vid, url)`, §31.1): con su primer `error` —o al entrar en la escena, si la precarga ya ha fallado—, con el número de su respuesta; el 🌐🔄 lo vuelve a pedir con una dirección nueva, y sale de la lista al llegar sus primeros datos o al salir de la escena. La escena no lo espera: el botón de seguir funciona igual (spec 203).
 - `#btn-skip` tiene dos niveles de activación: existe en DOM desde el inicio (`opacity:0.3 grayscale`) y pasa a `.on` (`opacity:1 sin filtro, pointer-events:auto`) solo al terminar la escena 4 (la ruta de la aventura). Al pulsarlo, muestra `#end-btns` en lugar de llamar a `_continuarVideo()` directamente.
 - Los globos de `#end-btns` (rojo ↺ y verde ›) no tienen etiqueta de texto debajo — el área `.end-col` solo contiene el botón.
 - El fondo del mapa (`MC`, Leaflet) es el callejero del IGN, `capaDelCallejero()` (§11), que el módulo de la página entrega con las librerías (`__entregarLeaflet`, con `lineaDebajoDeLosNombres()` y `BORDE_DE_LINEA`, las piezas de sus líneas) y que pide sus teselas con el protocolo de reintentos (§16.1b). `MC.init()` crea el mapa al empezar el vídeo, con las librerías ya llegadas (`run()`), sin vista: el fondo entra cuando el mapa tiene vista (`whenReady`; la capa le pide a Leaflet su centro al entrar), y pide sus teselas cuando una escena lo enseña. La atribución va sin el prefijo de Leaflet (`setPrefix(false)`).
@@ -14883,63 +14886,54 @@ Generado con `node tools/verificar-mensajeria.js --todos`. 74 tipos de mensaje. 
 
 ### 37.4 Assets compartidos (imágenes usadas en 2+ archivos)
 
-Generado con `npm run inventory:assets`. Barre `*.html` de raíz, `js/**`, `tools/**`, `sw.js` y `manifest.json` (80 archivos); `publico/` no, porque son copias de originales que ya se barren — **80 imágenes compartidas de 360 referenciadas en total**. Muchas de las apariciones en `video-intro.html` son porque esa página reutiliza los mismos iconos de audio/mapa en sus propias escenas, no porque dependa del padre — pero un cambio de nombre de fichero rompe ambos igual. Los pares `js/coordenadas-aventuras.js` ↔ `js/puzzles-aventuras.js` (fotos de parada reutilizadas como imagen de puzzle) son el grupo más numeroso — mover o renombrar una de esas fotos rompe el puzzle de esa parada sin que nada lo avise hasta que se prueba. Las fotos que enseña la demo gratis salen también en `tools/build-demo.js` (`MEDIA_DEMO`, la lista de lo que copia a `publico/imagenes/`): si se renombra el original, el generador dice que falta y la comprobación 12 de `npm run verificar-datos` y el DM-7 del spec 149 se ponen en rojo.
+Generado con `npm run inventory:assets`. Barre `*.html` de raíz, `js/**`, `tools/**`, `sw.js` y `manifest.json` (95 archivos); `publico/` no, porque son copias de originales que ya se barren — **71 imágenes compartidas de 351 referenciadas en total**. Muchas de las apariciones en `video-intro.html` son porque esa página reutiliza los mismos iconos de audio/mapa en sus propias escenas, no porque dependa del padre — pero un cambio de nombre de fichero rompe ambos igual. Los pares `js/coordenadas-aventuras.js` ↔ `js/puzzles-aventuras.js` (fotos de parada reutilizadas como imagen de puzzle) son el grupo más numeroso — mover o renombrar una de esas fotos rompe el puzzle de esa parada sin que nada lo avise hasta que se prueba. Las fotos que enseña la demo gratis salen también en `tools/build-demo.js` (`MEDIA_DEMO`, la lista de lo que copia a `publico/imagenes/`): si se renombra el original, el generador dice que falta y la comprobación 12 de `npm run verificar-datos` y el DM-7 del spec 149 se ponen en rojo.
 
 <details>
-<summary>Tabla completa (80 filas) — clic para desplegar</summary>
+<summary>Tabla completa (71 filas) — clic para desplegar</summary>
 
 | Asset | Usado en |
 |---|---|
 | `logo-redondo.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `index.html`, `manifest.json`, `sw.js`, `video-intro.html` |
-| `logo_alargado_3.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `js/agradecimientos-aventuras.js`, `js/normativa-cumplimiento.js`, `js/terminos-aventuras.js` |
+| `logo_alargado_3.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `js/agradecimientos-aventuras.js`, `js/normativa-cumplimiento.js`, `js/terminos-aventuras.js`, `tools/build-mapas-de-ruta.js` |
+| `imagen-no-gps.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `sw.js`, `video-intro.html` |
 | `imagen-no-internet.png` | `codigo-padre.html`, `sin-conexion.html`, `sw.js`, `video-intro.html` |
 | `plaza_de_la_almoina.jpg` | `En-busca-del-tesoro.html`, `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js`, `tools/build-demo.js` |
 | `plaza_de_la_virgen.jpg` | `En-busca-del-tesoro.html`, `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js`, `tools/build-demo.js` |
 | `00_torres_de_serranos_back.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js`, `tools/build-demo.js`, `video-intro.html` |
 | `H4-fotoretos.png` | `audio-hijo3.html`, `codigo-padre.html`, `video-intro.html` |
-| `imagen-no-gps.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `video-intro.html` |
 | `boton-audio-play.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `video-intro.html` |
 | `boton-audio-pausa.png` | `En-busca-del-tesoro.html`, `codigo-padre.html`, `video-intro.html` |
+| `foto-rango-fuera.png` | `codigo-padre.html`, `sw.js`, `video-intro.html` |
 | `fotoruta-A-B.png` | `codigo-padre.html`, `coordenadas-hijo2.html`, `video-intro.html` |
 | `pano_cac.jpg` | `En-busca-del-tesoro.html`, `js/coordenadas-aventuras.js`, `tools/build-demo.js` |
 | `parque_de_cabecera_lake_side.jpg` | `En-busca-del-tesoro.html`, `js/coordenadas-aventuras.js`, `tools/build-demo.js` |
 | `fallas_castillo.jpg` | `En-busca-del-tesoro.html`, `js/coordenadas-aventuras.js`, `tools/build-demo.js` |
-| `plaza_redonda.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js`, `tools/verificar-datos-aventuras.js` |
 | `foto-no-servidor.png` | `codigo-padre.html`, `sw.js` |
 | `fotochat-boton.png` | `codigo-padre.html`, `video-intro.html` |
 | `boton-audio-central.png` | `codigo-padre.html`, `video-intro.html` |
 | `boton-audio-stop.png` | `codigo-padre.html`, `video-intro.html` |
 | `boton-audio-replay.png` | `codigo-padre.html`, `video-intro.html` |
-| `foto-rango-fuera.png` | `codigo-padre.html`, `video-intro.html` |
+| `fotogpserror.jpg` | `codigo-padre.html`, `sw.js` |
+| `foto-rango-perdido.jpg` | `codigo-padre.html`, `sw.js` |
+| `foto-rango-lejos.png` | `codigo-padre.html`, `sw.js` |
+| `foto-rango-desviado.png` | `codigo-padre.html`, `sw.js` |
 | `caballero_llorando.png` | `codigo-padre.html`, `video-intro.html` |
-| `ol.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
-| `en-busca-ingles.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
-| `en-busca-frances.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
-| `en-busca-italiano.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
-| `en-busca-neerlandes.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
-| `en-busca-japones.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
-| `en-busca-aleman.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
-| `en-busca-chino-simplificado.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
-| `en-busca-polaco.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
-| `en-busca-portugues.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
-| `en-busca-ruso.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
-| `en-busca-ucraniano.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
 | `H2-fotomapa-moderno.png` | `coordenadas-hijo2.html`, `video-intro.html` |
 | `H2-fotodron.png` | `coordenadas-hijo2.html`, `video-intro.html` |
 | `H2-fotoproximo-monumento.png` | `coordenadas-hijo2.html`, `video-intro.html` |
 | `H2-fotodistancia.png` | `coordenadas-hijo2.html`, `video-intro.html` |
-| `a.png` | `En-busca-del-tesoro.html`, `js/indice-aventuras.js` |
-| `bandera_inglesa.png` | `En-busca-del-tesoro.html`, `js/indice-aventuras.js` |
-| `bandera_francia.png` | `En-busca-del-tesoro.html`, `js/indice-aventuras.js` |
-| `bandera_italia.png` | `En-busca-del-tesoro.html`, `js/indice-aventuras.js` |
-| `bandera_paises_bajos.png` | `En-busca-del-tesoro.html`, `js/indice-aventuras.js` |
-| `bandera_japon.png` | `En-busca-del-tesoro.html`, `js/indice-aventuras.js` |
-| `bandera_alemania.png` | `En-busca-del-tesoro.html`, `js/indice-aventuras.js` |
-| `bandera_china.png` | `En-busca-del-tesoro.html`, `js/indice-aventuras.js` |
-| `bandera_polonia.png` | `En-busca-del-tesoro.html`, `js/indice-aventuras.js` |
-| `bandera_portugal.png` | `En-busca-del-tesoro.html`, `js/indice-aventuras.js` |
-| `bandera_rusia.png` | `En-busca-del-tesoro.html`, `js/indice-aventuras.js` |
-| `bandera_ucrania.png` | `En-busca-del-tesoro.html`, `js/indice-aventuras.js` |
+| `bandera_españa.png` | `En-busca-del-tesoro.html`, `video-intro.html` |
+| `bandera_inglesa.png` | `En-busca-del-tesoro.html`, `video-intro.html` |
+| `bandera_francia.png` | `En-busca-del-tesoro.html`, `video-intro.html` |
+| `bandera_italia.png` | `En-busca-del-tesoro.html`, `video-intro.html` |
+| `bandera_paises_bajos.png` | `En-busca-del-tesoro.html`, `video-intro.html` |
+| `bandera_japon.png` | `En-busca-del-tesoro.html`, `video-intro.html` |
+| `bandera_alemania.png` | `En-busca-del-tesoro.html`, `video-intro.html` |
+| `bandera_china.png` | `En-busca-del-tesoro.html`, `video-intro.html` |
+| `bandera_polonia.png` | `En-busca-del-tesoro.html`, `video-intro.html` |
+| `bandera_portugal.png` | `En-busca-del-tesoro.html`, `video-intro.html` |
+| `bandera_rusia.png` | `En-busca-del-tesoro.html`, `video-intro.html` |
+| `bandera_ucrania.png` | `En-busca-del-tesoro.html`, `video-intro.html` |
 | `antiguo_orfanato.jpg` | `En-busca-del-tesoro.html`, `tools/build-demo.js` |
 | `aventura_34km.jpg` | `En-busca-del-tesoro.html`, `tools/build-demo.js` |
 | `logo-luna.png` | `En-busca-del-tesoro.html`, `js/puzzles-aventuras.js` |
@@ -14957,6 +14951,7 @@ Generado con `npm run inventory:assets`. Barre `*.html` de raíz, `js/**`, `tool
 | `plaza_de_toros_y_estacion_del_norte.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
 | `iglesia_san_nicolas_front.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
 | `torre_santa_catalina.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
+| `plaza_redonda.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
 | `ruinas_turia.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
 | `viveros_entrada.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
 | `puente_assut_2.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |

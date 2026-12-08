@@ -181,8 +181,8 @@ test.describe('EL — los datos que se leen sin respaldo', () => {
         }
       }
       if (tablas < 30) fallos.push(`solo ${tablas} tablas por idioma en traducciones-ui.js: el recorrido no las está viendo`);
-      // Las escenas de Jaime: una entrada por idioma en cada escena (la 15 no tiene texto: está fuera del guion).
-      ui.JAIME_SCENES.forEach((e, n) => { if (e !== null) revisarTabla(`JAIME_SCENES[${n}]`, e); });
+      // Los textos de Jaime: los doce idiomas en cada página del vídeo (una página sin texto, aquí, falta en los doce).
+      ui.JAIME_SCENES.forEach((e, n) => revisarTabla(`JAIME_SCENES[${n}]`, e ?? {}));
       // Los textos largos que abren la selección y el asistente.
       for (const [f, exp, campo] of [['terminos-aventuras.js', 'TERMINOS_AVENTURAS', 'terminos_idiomas'],
         ['agradecimientos-aventuras.js', 'AGRADECIMIENTOS_AVENTURAS', 'agradecimientos_idiomas'],

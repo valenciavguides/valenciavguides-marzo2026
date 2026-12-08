@@ -2383,10 +2383,12 @@ export const RESPUESTAS_CHAT = {
     }, 'agradecimientos'),
 };
 
-// Un objeto por pantalla de video-intro.html, en el mismo orden que run().
-// El índice 15 es null (escena visual sin bocadillo).
+// Un texto por página de video-intro.html, en el orden de las páginas: el de la página N es el índice N − 1. run() le
+// pasa a cada escena su índice (su posición en la lista de páginas) y la escena pide con él su texto (showBubble): el
+// orden de esa lista es lo único que numera las páginas. Un texto puede llevar párrafos (<p>) y negrita (<strong>): la
+// banda del vídeo lo pinta como HTML.
 export const JAIME_SCENES = [
-    // 0 — Logos / bienvenida
+    // Página 1 — Logos / bienvenida (scene1)
     {
         es: '¡Saludos! ¡Le damos la bienvenida a esta nueva aventura! Somos Jaime I y María de Castilla. Permítanos acompañarle durante los primeros pasos de su búsqueda del tesoro.',
         en: 'Welcome to your new adventure! We are James the First of Aragon and María of Castile — delighted to be your guides on this treasure hunt through Valencia.',
@@ -2401,7 +2403,7 @@ export const JAIME_SCENES = [
         ru: 'Добро пожаловать в это новое приключение! Мы — Хайме I Арагонский и Мария Кастильская, и мы рады сопровождать вас в этой охоте за сокровищами по Валенсии.',
         uk: 'Ласкаво просимо до нової пригоди! Ми — Хайме I Арагонський та Марія Кастильська, і нам приємно супроводжувати вас у цьому пошуку скарбів Валенсією.',
     },
-    // 1 — GPS / internet (reubicada como segunda pantalla)
+    // Página 2 — GPS / internet (scene2)
     {
         es: 'Una pequeña cosa antes de partir: active el GPS, asegúrese de tener conexión a internet y conceda los permisos que le solicite su dispositivo.',
         en: 'One small thing before you set off: make sure GPS and internet are switched on, and grant any permissions your device asks for.',
@@ -2416,7 +2418,7 @@ export const JAIME_SCENES = [
         ru: 'Перед отправлением — один небольшой момент: убедитесь, что GPS и интернет включены, и разрешите запросы, которые присылает ваше устройство.',
         uk: 'Перед відправленням — невелика річ: переконайтеся, що GPS та інтернет увімкнені, та надайте дозволи, які запитує ваш пристрій.',
     },
-    // 2 — Selección de aventura
+    // Página 3 — Selección de aventura (scene3)
     {
         es: 'Tenemos el gusto de poder ofrecerle varias aventuras. Cada una tiene su distancia y duración determinada y también un tipo de transporte recomendado. Elija la que más le guste o se adapte a sus necesidades.',
         en: 'We have several adventures lined up for you. Each one has its own distance, duration and a suggested way to get around. Pick the one that suits you best.',
@@ -2431,7 +2433,7 @@ export const JAIME_SCENES = [
         ru: 'Для вас подготовлено несколько приключений. У каждого своя дистанция, продолжительность и рекомендуемый транспорт. Выберите то, что подходит вам больше всего.',
         uk: 'Для вас підготовлено кілька пригод. Кожна має свою відстань, тривалість і рекомендований транспорт. Оберіть ту, що найкраще вам підходить.',
     },
-    // 3 — La ruta de la aventura
+    // Página 4 — La ruta de la aventura (scene4)
     {
         es: 'Un vistazo a su aventura al completo: la ruta trazada y sus monumentos. La ciudad entera, esperándole.',
         en: 'Your full adventure at a glance: the mapped-out route and its monuments — and the whole city waiting to be explored.',
@@ -2446,7 +2448,7 @@ export const JAIME_SCENES = [
         ru: 'Ваше приключение с первого взгляда: проложенный маршрут и его достопримечательности — и весь город, который вас ждёт.',
         uk: 'Вся ваша пригода з першого погляду: прокладений маршрут і його визначні місця — і все місто, яке чекає на вас.',
     },
-    // 4 — Grid de todos los botones
+    // Página 5 — Grid de todos los botones (scene5)
     {
         es: 'Estos son los botones que harán posible su aventura. Los iremos descubriendo uno a uno.',
         en: 'Here are the buttons that will power your adventure. Let\'s go through them one by one.',
@@ -2461,7 +2463,7 @@ export const JAIME_SCENES = [
         ru: 'Вот кнопки, которые оживят ваше приключение. Давайте разберём их вместе, одну за другой.',
         uk: 'Ось кнопки, які оживлять вашу пригоду. Розберімо їх разом, одну за одною.',
     },
-    // 5 — Botón mapa digital completo (b1)
+    // Página 6 — Botón mapa digital completo, b1 (scene8)
     {
         es: 'Este botón le mostrará el trazado completo de su aventura, así como los puntos relevantes a visitar.',
         en: 'This button shows you the full route of your adventure and all the key stops along the way.',
@@ -2476,7 +2478,7 @@ export const JAIME_SCENES = [
         ru: 'Эта кнопка показывает полный маршрут вашего приключения и все ключевые точки для посещения.',
         uk: 'Ця кнопка показує повний маршрут вашої пригоди та всі ключові місця для відвідування.',
     },
-    // 6 — Botón avanzar (b-av)
+    // Página 7 — Botón avanzar, b-av (scene10)
     {
         es: 'De parada en parada irá descubriendo maravillosos tesoros que le ofrece la ciudad, la aventura avanza con usted. Este botón se activa o desactiva automáticamente, siempre al ritmo que necesite.',
         en: 'Stop by stop, the city reveals its wonderful treasures as the adventure unfolds around you. This button switches on and off automatically — always keeping pace with you.',
@@ -2491,7 +2493,7 @@ export const JAIME_SCENES = [
         ru: 'Остановка за остановкой город открывает свои удивительные сокровища, пока приключение идёт в вашем темпе. Эта кнопка включается и выключается сама — всегда в нужный момент.',
         uk: 'Зупинка за зупинкою місто відкриває свої чудові скарби, поки пригода рухається у вашому темпі. Ця кнопка вмикається і вимикається сама — завжди саме тоді, коли потрібно.',
     },
-    // 7 — Botón imagen próxima parada (b4)
+    // Página 8 — Botón imagen próxima parada, b4 (sceneImg)
     {
         es: '¿Llegando a una nueva parada? Pulse este botón y un vistazo a la imagen de su próxima parada le ayudará a reconocer el lugar al instante.',
         en: 'Coming up on a new stop? Tap this button for a quick look at the photo so you can spot the place straight away.',
@@ -2506,7 +2508,7 @@ export const JAIME_SCENES = [
         ru: 'Приближаетесь к новой остановке? Нажмите эту кнопку, чтобы взглянуть на фото и сразу узнать место.',
         uk: 'Наближаєтеся до нової зупинки? Натисніть цю кнопку, щоб поглянути на фото і відразу впізнати місце.',
     },
-    // 8 — Botón vídeo / dron (b3)
+    // Página 9 — Botón vídeo / dron, b3 (sceneVid)
     {
         es: 'Para quienes prefieran anticiparse antes de llegar: pulsando este botón, un vídeo le guiará hasta la siguiente parada, sin perderse nada. Puede volver a ver el vídeo si lo necesita para no desviarse de la ruta designada.',
         en: 'Rather see where you\'re heading before you get there? Tap this button for a short video guide to the next stop. You can watch it again any time to stay on track.',
@@ -2521,7 +2523,7 @@ export const JAIME_SCENES = [
         ru: 'Хотите знать заранее, куда идти? Нажмите эту кнопку, и короткое видео проведёт вас к следующей остановке. Пересматривайте его сколько угодно, чтобы не сбиться с маршрута.',
         uk: 'Хочете знати, куди прямуєте, ще до прибуття? Натисніть цю кнопку, і коротке відео проведе вас до наступної зупинки. Переглядайте його скільки потрібно, щоб не збитися з маршруту.',
     },
-    // 9 — Botón audio principal
+    // Página 10 — Botón audio principal (scene11)
     {
         es: 'En Busca del Tesoro es una experiencia audioguiada, interactiva y didáctica, ideal para descubrir la ciudad mientras juega. Este botón le permitirá escuchar las narraciones en el idioma que elija.',
         en: 'En Busca del Tesoro is an audio-guided, interactive experience designed to help you discover the city while you play. Use this button to listen to the commentary in the language of your choice.',
@@ -2536,7 +2538,7 @@ export const JAIME_SCENES = [
         ru: 'En Busca del Tesoro — это интерактивный опыт с аудиогидом, созданный для того, чтобы открывать город в игровой форме. С помощью этой кнопки слушайте комментарии на выбранном языке.',
         uk: 'En Busca del Tesoro — це інтерактивний досвід з аудіогідом, створений для того, щоб відкривати місто в ігровій формі. За допомогою цієї кнопки слухайте коментарі обраною мовою.',
     },
-    // 10 — Reto puzzle
+    // Página 11 — Reto puzzle (scene12)
     {
         es: 'Cuando este botón se habilite, la diversión irá un paso más allá. Puzles, acertijos y pruebas le esperan.',
         en: 'When this button lights up, the fun takes it up a notch. Puzzles, riddles and challenges are waiting for you.',
@@ -2551,7 +2553,7 @@ export const JAIME_SCENES = [
         ru: 'Когда эта кнопка загорится, веселье выйдет на новый уровень. Головоломки, загадки и испытания уже ждут вас.',
         uk: 'Коли ця кнопка засвітиться, розваги виходять на новий рівень. Пазли, загадки та випробування вже чекають на вас.',
     },
-    // 11 — Reto preguntas MCQ
+    // Página 12 — Reto preguntas MCQ (sceneRetoMCQ)
     {
         es: '¿Y si las preguntas no fueran tan simples? Algunas son de opción múltiple y pueden tener más de una respuesta correcta. ¡Lea con atención antes de responder y observe su entorno!',
         en: 'Not all questions are as simple as they look. Some are multiple choice — and more than one answer may be correct. Read carefully, look around you and think before you tap!',
@@ -2566,7 +2568,22 @@ export const JAIME_SCENES = [
         ru: 'Не все вопросы так просты, как кажутся. Некоторые из них — с множественным выбором, и правильных ответов может быть несколько. Читайте внимательно, оглядывайтесь вокруг и думайте, прежде чем отвечать!',
         uk: 'Не всі запитання такі прості, якими здаються. Деякі мають множинний вибір — і правильних відповідей може бути кілька. Читайте уважно, озирайтеся навколо і думайте, перш ніж відповідати!',
     },
-    // 12 — Pausa / cámara / lugar recomendado
+    // Página 13 — Botón cambio de idioma, b2 (sceneIdioma)
+    {
+        es: '<p>Con este botón puede cambiar el idioma seleccionado en cualquier punto de su aventura.</p><p><strong>¡Atrévase a completar nuestros retos en otro idioma y añada un punto más de dificultad a su búsqueda del tesoro!</strong></p><p>Elija entre los idiomas disponibles: puede cambiarlo cuantas veces quiera, siempre que el botón esté en verde.</p>',
+        en: '<p>This button lets you change your chosen language at any point during your adventure.</p><p><strong>Dare to take on our challenges in another language and add an extra touch of difficulty to your treasure hunt!</strong></p><p>Choose from the available languages: you can switch as many times as you like, as long as the button is green.</p>',
+        fr: '<p>Ce bouton vous permet de changer la langue choisie à n\'importe quelle étape de votre aventure.</p><p><strong>Osez relever nos défis dans une autre langue et ajoutez une pointe de difficulté à votre chasse au trésor !</strong></p><p>Choisissez parmi les langues disponibles : vous pouvez en changer autant de fois que vous le souhaitez, tant que le bouton est vert.</p>',
+        it: '<p>Con questo pulsante può cambiare la lingua scelta in qualsiasi momento della sua avventura.</p><p><strong>Osi affrontare le nostre prove in un\'altra lingua e aggiunga un pizzico di difficoltà in più alla sua caccia al tesoro!</strong></p><p>Scelga tra le lingue disponibili: può cambiarla tutte le volte che vuole, purché il pulsante sia verde.</p>',
+        nl: '<p>Met deze knop kunt u de gekozen taal op elk moment van uw avontuur wijzigen.</p><p><strong>Durf onze uitdagingen in een andere taal aan te gaan en maak uw schattenjacht nog een tikje moeilijker!</strong></p><p>Kies uit de beschikbare talen: u kunt zo vaak wisselen als u wilt, zolang de knop groen is.</p>',
+        ja: '<p>このボタンで、冒険の途中いつでも、選んだ言語を切り替えられます。</p><p><strong>別の言語で挑戦に取り組み、宝探しにもうひとつ難しさを加えてみましょう！</strong></p><p>利用できる言語から選べます。ボタンが緑色のときなら、何度でも切り替えられます。</p>',
+        de: '<p>Mit diesem Button können Sie die gewählte Sprache jederzeit während Ihres Abenteuers wechseln.</p><p><strong>Stellen Sie sich unseren Aufgaben in einer anderen Sprache und machen Sie Ihre Schatzsuche noch ein Stück anspruchsvoller!</strong></p><p>Wählen Sie aus den verfügbaren Sprachen: Sie können so oft wechseln, wie Sie möchten, solange der Button grün ist.</p>',
+        zh: '<p>通过此按钮，您可以在冒险途中随时切换所选的语言。</p><p><strong>不妨用另一种语言完成我们的挑战，为您的寻宝之旅再增添一分难度！</strong></p><p>请从可用的语言中选择：只要按钮显示为绿色，您就可以随时切换，次数不限。</p>',
+        pl: '<p>Ten przycisk pozwala zmienić wybrany język w dowolnym momencie przygody.</p><p><strong>Warto zmierzyć się z naszymi wyzwaniami w innym języku i dodać poszukiwaniu skarbu szczyptę trudności!</strong></p><p>Można wybierać spośród dostępnych języków i zmieniać je dowolnie często, o ile przycisk świeci na zielono.</p>',
+        pt: '<p>Com este botão pode mudar o idioma escolhido em qualquer momento da sua aventura.</p><p><strong>Atreva-se a completar os nossos desafios noutro idioma e acrescente um toque extra de dificuldade à sua caça ao tesouro!</strong></p><p>Escolha entre os idiomas disponíveis: pode mudar quantas vezes quiser, desde que o botão esteja verde.</p>',
+        ru: '<p>С помощью этой кнопки вы можете сменить выбранный язык в любой момент приключения.</p><p><strong>Попробуйте пройти наши испытания на другом языке — это добавит вашей охоте за сокровищами ещё немного сложности!</strong></p><p>Выбирайте из доступных языков: менять язык можно сколько угодно раз, пока кнопка горит зелёным.</p>',
+        uk: '<p>За допомогою цієї кнопки ви можете змінити обрану мову в будь-який момент пригоди.</p><p><strong>Спробуйте пройти наші випробування іншою мовою — це додасть вашому пошуку скарбів ще трохи складності!</strong></p><p>Обирайте з доступних мов: змінювати мову можна скільки завгодно разів, поки кнопка світиться зеленим.</p>',
+    },
+    // Página 14 — Pausa / cámara / lugar recomendado (scene13)
     {
         es: 'Valencia merece ser saboreada. Fotografíe, descanse, explore el lugar recomendado… Su aventura no tiene prisa. Tampoco usted. Le invitamos a recorrer sus calles, resolver enigmas y descubrir su patrimonio de una forma amena. Hagamos de la historia una experiencia divertida.',
         en: 'Valencia deserves to be savoured. Stop for a photo, take a rest, explore the recommended spot… There\'s no rush. Wander the streets, unravel the mysteries and discover the city\'s heritage at your own pace. Let\'s make history an experience worth remembering.',
@@ -2581,7 +2598,7 @@ export const JAIME_SCENES = [
         ru: 'Валенсия заслуживает того, чтобы её смаковали. Фотографируйте, отдыхайте, исследуйте рекомендованное место… Никуда не спешите. Прогуляйтесь по улицам, разгадайте загадки и откройте для себя наследие города в собственном темпе. Давайте вместе превратим историю в незабываемое переживание.',
         uk: 'Валенсія заслуговує на те, щоб нею насолоджуватися. Фотографуйте, відпочивайте, досліджуйте рекомендоване місце… Нікуди не поспішайте. Гуляйте вулицями, розгадуйте загадки та відкривайте спадщину міста у власному темпі. Зробімо разом з історії незабутній досвід.',
     },
-    // 13 — Fuera de ruta / botón ubicación (b6)
+    // Página 15 — Fuera de ruta / botón ubicación, b6 (scene14)
     {
         es: '¿Se ha despistado? ¿Está lejos de la ruta predefinida? No se preocupe, este botón se activará automáticamente para mostrarle cómo volver a su aventura, simplemente púlselo cuando se active.',
         en: 'Lost your way? Wandered too far from the planned route? Don\'t worry — this button will activate automatically to show you how to get back on track. Just tap it when it lights up.',
@@ -2596,9 +2613,7 @@ export const JAIME_SCENES = [
         ru: 'Заблудились? Отошли слишком далеко от маршрута? Не беспокойтесь — эта кнопка автоматически активируется и покажет вам, как вернуться к приключению. Просто нажмите её, когда она загорится.',
         uk: 'Загубилися? Відійшли занадто далеко від маршруту? Не хвилюйтеся — ця кнопка автоматично активується і покаже вам, як повернутися до пригоди. Просто натисніть її, коли вона засвітиться.',
     },
-    // 14 — Caballero regresa caminando (escena visual, sin bocadillo)
-    null,
-    // 15 — GPS error / caballero durmiendo / descanso largo
+    // Página 16 — GPS error / caballero durmiendo / descanso largo (scene16)
     {
         es: 'Las grandes aventuras también necesitan una merecida pausa. Si necesita descansar y continuar más tarde, este botón se activará automáticamente para mostrarle cómo volver a su aventura al punto exacto donde lo dejó, simplemente púlselo cuando sienta que es el momento adecuado.',
         en: 'Even the greatest adventures deserve a well-earned rest. If you need to take a break and come back later, this button will activate automatically to show you how to return right where you left off. Tap it whenever you feel ready.',
@@ -2613,7 +2628,22 @@ export const JAIME_SCENES = [
         ru: 'Даже самые великие приключения нуждаются в заслуженном отдыхе. Если вам нужно остановиться и вернуться позже, эта кнопка автоматически активируется и покажет, как вернуться к приключению именно там, где вы остановились. Нажмите её, когда будете готовы.',
         uk: 'Навіть найбільші пригоди потребують заслуженого відпочинку. Якщо вам потрібно зупинитися і повернутися пізніше, ця кнопка автоматично активується і покаже, як повернутися до пригоди саме там, де ви зупинилися. Натисніть її, коли будете готові.',
     },
-    // 16 — Botón temporizador
+    // Página 17 — Botón listado de paradas (sceneListadoParadas)
+    {
+        es: 'Pulsando este botón puede saber el progreso de su aventura, úselo si necesita saber cuántas paradas le quedan para terminar su aventura.',
+        en: 'Tap this button to check your adventure\'s progress — use it whenever you need to know how many stops you have left to finish.',
+        fr: 'En appuyant sur ce bouton, vous pouvez consulter la progression de votre aventure — utilisez-le si vous avez besoin de savoir combien d\'arrêts il vous reste pour la terminer.',
+        it: 'Premendo questo pulsante può conoscere l\'avanzamento della sua avventura: lo usi se ha bisogno di sapere quante tappe le mancano per concluderla.',
+        nl: 'Door op dit knopje te tikken, kunt u de voortgang van uw avontuur bekijken — gebruik het wanneer u wilt weten hoeveel haltes u nog moet afleggen om te eindigen.',
+        ja: 'このボタンを押すと、冒険の進み具合を確認できます。あと何か所停まれば冒険が終わるか知りたいときにお使いください。',
+        de: 'Wenn Sie auf diesen Button tippen, können Sie den Fortschritt Ihres Abenteuers einsehen — nutzen Sie ihn, wenn Sie wissen möchten, wie viele Stopps Ihnen noch bis zum Ende bleiben.',
+        zh: '点击此按钮可以查看您冒险的进度——如果您想知道还剩多少个停靠点才能完成冒险，请使用它。',
+        pl: 'Ten przycisk pokazuje postęp przygody. Przyda się, gdy trzeba sprawdzić, ile przystanków zostało do końca.',
+        pt: 'Ao premir este botão, pode consultar o progresso da sua aventura — utilize-o sempre que precisar de saber quantas paragens lhe faltam para terminar.',
+        ru: 'Нажав эту кнопку, вы можете узнать, как продвигается ваше приключение — используйте её, если хотите знать, сколько остановок осталось до конца приключения.',
+        uk: 'Натиснувши цю кнопку, ви можете дізнатися про прогрес вашої пригоди — користуйтеся нею, якщо хочете знати, скільки зупинок залишилось до завершення пригоди.',
+    },
+    // Página 18 — Botón temporizador (scene17)
     {
         es: 'Cada aventura tiene un tiempo estimado de finalización. Aquí puede controlar el tiempo transcurrido en todo momento.',
         en: 'Every adventure has an estimated finish time. Check how much time has passed here whenever you like.',
@@ -2628,7 +2658,7 @@ export const JAIME_SCENES = [
         ru: 'Каждое приключение имеет расчётную продолжительность. Проверяйте здесь прошедшее время в любой момент.',
         uk: 'Кожна пригода має розрахункову тривалість. Перевіряйте тут час, що минув, коли завгодно.',
     },
-    // 17 — Asistente / preguntas frecuentes
+    // Página 19 — Asistente / preguntas frecuentes (scene18)
     {
         es: 'Si tiene dudas durante su aventura, pulse este botón en cualquier momento para acceder a nuestro listado de preguntas frecuentes, trabajamos duro para que la experiencia le resulte cómoda y fluida.',
         en: 'If you have any questions during your adventure, tap this button at any time to access our frequently asked questions — we work hard to make your experience as comfortable and smooth as possible.',
@@ -2643,7 +2673,7 @@ export const JAIME_SCENES = [
         ru: 'Если во время вашего приключения возникнут вопросы, нажмите на эту кнопку в любой момент, чтобы открыть наш список часто задаваемых вопросов — мы делаем всё возможное, чтобы ваш опыт был максимально комфортным и приятным.',
         uk: 'Якщо під час вашої пригоди виникнуть запитання, натисніть цю кнопку будь-коли, щоб переглянути наш список поширених запитань — ми наполегливо працюємо, щоб ваш досвід був якомога зручнішим і приємнішим.',
     },
-    // 18 — Pantalla final
+    // Página 20 — Pantalla final (scene19)
     {
         es: 'Todo preparado. Valencia le espera con sus monumentos, sus secretos y sus retos. ¡Que comience la aventura!',
         en: 'All set. Valencia is waiting — with its monuments, its secrets and its challenges. Let the adventure begin!',
@@ -2657,21 +2687,6 @@ export const JAIME_SCENES = [
         pt: 'Tudo pronto. Valência espera por si — com os seus monumentos, os seus segredos e os seus desafios. Que a aventura comece!',
         ru: 'Всё готово. Валенсия ждёт вас — с памятниками, тайнами и испытаниями. Пусть приключение начнётся!',
         uk: 'Все готово. Валенсія чекає на вас — з пам\'ятками, таємницями та випробуваннями. Нехай пригода розпочнеться!',
-    },
-    // 19 — Botón listado de paradas
-    {
-        es: 'Pulsando este botón puede saber el progreso de su aventura, úselo si necesita saber cuántas paradas le quedan para terminar su aventura.',
-        en: 'Tap this button to check your adventure\'s progress — use it whenever you need to know how many stops you have left to finish.',
-        fr: 'En appuyant sur ce bouton, vous pouvez consulter la progression de votre aventure — utilisez-le si vous avez besoin de savoir combien d\'arrêts il vous reste pour la terminer.',
-        it: 'Premendo questo pulsante può conoscere l\'avanzamento della sua avventura: lo usi se ha bisogno di sapere quante tappe le mancano per concluderla.',
-        nl: 'Door op dit knopje te tikken, kunt u de voortgang van uw avontuur bekijken — gebruik het wanneer u wilt weten hoeveel haltes u nog moet afleggen om te eindigen.',
-        ja: 'このボタンを押すと、冒険の進み具合を確認できます。あと何か所停まれば冒険が終わるか知りたいときにお使いください。',
-        de: 'Wenn Sie auf diesen Button tippen, können Sie den Fortschritt Ihres Abenteuers einsehen — nutzen Sie ihn, wenn Sie wissen möchten, wie viele Stopps Ihnen noch bis zum Ende bleiben.',
-        zh: '点击此按钮可以查看您冒险的进度——如果您想知道还剩多少个停靠点才能完成冒险，请使用它。',
-        pl: 'Ten przycisk pokazuje postęp przygody. Przyda się, gdy trzeba sprawdzić, ile przystanków zostało do końca.',
-        pt: 'Ao premir este botão, pode consultar o progresso da sua aventura — utilize-o sempre que precisar de saber quantas paragens lhe faltam para terminar.',
-        ru: 'Нажав эту кнопку, вы можете узнать, как продвигается ваше приключение — используйте её, если хотите знать, сколько остановок осталось до конца приключения.',
-        uk: 'Натиснувши цю кнопку, ви можете дізнатися про прогрес вашої пригоди — користуйтеся нею, якщо хочете знати, скільки зупинок залишилось до завершення пригоди.',
     },
 ];
 

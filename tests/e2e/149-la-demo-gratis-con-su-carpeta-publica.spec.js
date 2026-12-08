@@ -211,7 +211,7 @@ test.describe('DM — la demo gratis con su carpeta pública', () => {
         if (terminos.html !== TERMINOS_AVENTURAS.terminos_idiomas[i]) fallos.push(`${i}: los términos`);
         if (normativa.html !== NORMATIVA_CUMPLIMIENTO.normativa_idiomas[i]) fallos.push(`${i}: la normativa`);
         if (agradecimientos.html !== AGRADECIMIENTOS_AVENTURAS.agradecimientos_idiomas[i]) fallos.push(`${i}: los agradecimientos`);
-        if (!igual(jaime.escenas, JAIME_SCENES.map((e) => (e === null ? null : e[i])))) fallos.push(`${i}: los textos de Jaime`);
+        if (!igual(jaime.escenas, JAIME_SCENES.map((e) => e?.[i]))) fallos.push(`${i}: los textos de Jaime`);
         for (const a of Object.keys(INDICE_AVENTURAS)) {
           const originales = RETOS_AVENTURAS[a][i];
           if (!igual(retos[a].r1, originales.find((r) => r.reto === 1))) fallos.push(`${a}/${i}: el reto R-1`);

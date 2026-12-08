@@ -177,10 +177,11 @@ async function generarPublico({ staged = false } = {}) {
         if (!Array.isArray(JAIME_SCENES)) {
             faltas.push('js/traducciones-ui.js no trae JAIME_SCENES');
         } else {
+            // Un texto por página del vídeo y en cada idioma: el de la página N es el índice N − 1 (run(), video-intro.html).
             JAIME_SCENES.forEach((escena, n) => {
-                if (escena !== null && typeof escena?.[idioma] !== 'string') faltas.push(`${idioma}: sin el texto de Jaime de la escena ${n}`);
+                if (typeof escena?.[idioma] !== 'string' || !escena[idioma].trim()) faltas.push(`${idioma}: sin el texto de Jaime de la página ${n + 1}`);
             });
-            textos.set(`${CARPETA}/textos/${carpeta}/jaime.json`, json({ escenas: JAIME_SCENES.map((e) => (e === null ? null : e?.[idioma] ?? null)) }));
+            textos.set(`${CARPETA}/textos/${carpeta}/jaime.json`, json({ escenas: JAIME_SCENES.map((e) => e?.[idioma] ?? null) }));
         }
 
         const retos = {};

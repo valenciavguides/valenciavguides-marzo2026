@@ -305,19 +305,25 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff}
 .gps-cd{position:absolute;bottom:28%;left:8%;right:8%;height:54px;background:#dc3545;display:flex;align-items:center;justify-content:center;border:0.2rem solid #c00;border-radius:.6rem;box-shadow:0 4px 16px rgba(220,53,69,.5)}
 .gps-digits{color:#fff;font-size:clamp(24px,6.5vw,34px);font-family:monospace;font-weight:bold;letter-spacing:4px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
 
-/* Route overview overlay (P8) */
+/* Route overview overlay (P6) */
 .or-panel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(380px,94vw);background:#fff;border-radius:14px;border:3px solid #28a745;box-shadow:0 8px 32px rgba(0,0,0,.50);overflow:hidden;pointer-events:none}
 .or-panel-header{background:#28a745;color:#fff;font-size:11px;font-weight:700;padding:7px 12px;text-align:center;letter-spacing:.4px}
 .or-svg{width:100%;height:auto;display:block;padding:8px 10px}
 
-/* Floating info/video window (P10, P11) */
+/* Floating info/video window (P8, P9, P13) */
 .float-win{position:absolute;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;pointer-events:none}
 .float-card{position:relative;background:#fff;border-radius:14px;overflow:hidden;width:min(320px,84vw);pointer-events:auto;box-shadow:0 8px 32px rgba(0,0,0,.55)}
 .float-img{width:100%;max-height:48vh;object-fit:cover;display:block}
 .float-text{padding:10px 14px 14px;font-size:clamp(11px,2.8vw,13px);color:#444;line-height:1.55;filter:blur(1.5px)}
 .float-video{width:100%;max-height:44vh;background:#111;display:block}
+/* Las banderas de P13: la rejilla de la selección (P2, 3 × 4) dentro de la ventana flotante. El hueco sobre la banda
+   es un contenedor de tamaño y la rejilla toma el ancho de la tarjeta sin pasar de 48cqh: sus cuatro filas y la
+   cabecera caben en el hueco también cuando la banda lleva tres párrafos. */
+.float-win.con-banderas{container-type:size}
+.banderas-idioma{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vmin;padding:2.5vmin;margin:0 auto;width:min(100%,48cqh)}
+.banderas-idioma img{width:100%;height:auto;border-radius:.5rem;display:block}
 
-/* Reto MCQ overlay (P15) */
+/* Reto MCQ overlay (P12) */
 .ch-mcq{position:absolute;inset:0;background:#fff;z-index:200;display:flex;flex-direction:column;align-items:center;padding:16px 14px 0;gap:10px}
 .ch-opts-bot{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);width:min(380px,93vw);display:flex;flex-direction:column;gap:16px}
 .ch-send-center{position:absolute;bottom:14px;left:50%;transform:translateX(-50%)}
@@ -332,11 +338,12 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff}
   opacity:0;transition:opacity .4s ease;
 }
 #jaime-band.on{opacity:1}
-#jaime-band p{
+#jaime-band-text{
   flex:1;min-width:0;margin:0;
   font-size:var(--vv-texto-cuerpo);
   color:var(--vv-color-texto);font-weight:500;text-align:left;
 }
+#jaime-band-text p+p{margin-top:.5em}
 #band-next-btn{flex-shrink:0;pointer-events:none;opacity:0.35;filter:grayscale(1);transition:opacity .4s,filter .4s}
 #jaime-band.on #band-next-btn{pointer-events:none}
 #jaime-band.on.next-ready #band-next-btn{pointer-events:auto;opacity:1;filter:none}
@@ -363,7 +370,7 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff}
   <div id="scene-layer"></div>
   <div id="overlay-layer"></div>
   <div id="jaime-band">
-    <p id="jaime-band-text"></p>
+    <div id="jaime-band-text"></div>
     <button id="band-next-btn" class="btn-mundo-verde" onclick="globalThis._onBandNext()" title="Siguiente">
       <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
       <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
@@ -561,6 +568,7 @@ function _vigilarClipDeJaime(vid, url) {
 
 const B = {
   b1:   AI+'H2-fotomapa-moderno.png',
+  b2:   AI+'H2-fotoidioma.png',
   b3:   AI+'H2-fotodron.png',
   b4:   AI+'H2-fotoproximo-monumento.png',
   bAv:  AI+'fotoruta-A-B.png',
@@ -707,7 +715,9 @@ function showBubble(idx) {
   const band = $('jaime-band');
   const txt  = $('jaime-band-text');
   if (!entry || !band) return () => {};
-  txt.textContent = entry;
+  // El texto es de la casa (JAIME_SCENES, js/traducciones-ui.js, publicado en jaime.json por tools/build-demo.js) y
+  // puede llevar párrafos (<p>) y negrita (<strong>): se pinta como HTML.
+  txt.innerHTML = entry;
   band.classList.add('on');
   requestAnimationFrame(ajustarScena);
   return () => {
@@ -1044,6 +1054,7 @@ function mainHTML(avState='disabled'){
   <!-- hijo2: columna derecha -->
   <div class="col-wrap">
     <button class="boton" id="b1"><img src="${B.b1}" alt=""></button>
+    <button class="boton" id="b2"><img src="${B.b2}" alt=""></button>
     <button class="boton" id="b3"><img src="${B.b3}" alt=""></button>
     <button class="boton" id="b4"><img src="${B.b4}" alt=""></button>
     <button class="boton ${ac}" id="b-av"><img src="${B.bAv}" alt=""></button>
@@ -1085,7 +1096,7 @@ function mainHTML(avState='disabled'){
 ═══════════════════════════════════════ */
 
 /* ── P1: Pantalla de bienvenida ── */
-async function scene1(){
+async function scene1(indice){
   MC.hide();
   Knight.show(K.saluda);
   Knight2.show(M.saluda);
@@ -1096,7 +1107,7 @@ async function scene1(){
     <img class="s1-r" src="${AI}logo-redondo.png" alt="" style="width:min(170px,40vw)">
   </div>`);
   await wait(800);
-  const hideBubble = showBubble(0);
+  const hideBubble = showBubble(indice);
   await waitForNextBtn();
   hideBubble();
   Knight.hide();
@@ -1105,7 +1116,7 @@ async function scene1(){
 
 
 /* ── P3: Selección de aventura (7 tabs, como la app real) ── */
-async function scene3(){
+async function scene3(indice){
   MC.hide();
   Knight2.show(M.up);
   const AVS=[
@@ -1122,7 +1133,7 @@ async function scene3(){
       </div>`).join('')}
     </div>
   </div>`);
-  const hideBubble = showBubble(2);
+  const hideBubble = showBubble(indice);
   await wait(1400);
   const t0=$('at0');
   await Gauntlet.hover(t0,'R',320);
@@ -1133,13 +1144,13 @@ async function scene3(){
 }
 
 /* ── P4: La ruta de la aventura ── */
-async function scene4(){
+async function scene4(indice){
   MC.hide(); Knight2.show(K.up);
   setScene(`<div class="sc" style="gap:0;padding:18px 14px 18px 0;position:relative;align-items:flex-end">
     <div class="ov-close btn-cerrar-overlay" id="oc5" style="position:absolute;top:8px;right:8px"><span class="icono-x-cerrar">✗</span></div>
     <img class="s5-map" src="${MR}aventura1.jpg" alt="">
   </div>`);
-  const hideBubble = showBubble(3);
+  const hideBubble = showBubble(indice);
   await waitForNextBtn();
   await Gauntlet.tapEl($('oc5'),'UR',()=>{});
   await wait(600);
@@ -1147,15 +1158,16 @@ async function scene4(){
   Knight2.hide();
 }
 
-/* ── P5 (NUEVA): Grid de todos los botones (estático 10 s) ── */
-async function scene5(){
+/* ── P5: Grid de todos los botones (estático 10 s) ── */
+async function scene5(indice){
   MC.hide();
   Knight2.show(M.posa);
   setScene(`<div class="sc" style="background:#f8f9fa;padding:0 14px 0 0;align-items:flex-end;justify-content:center">
     <div style="display:flex;flex-direction:row;align-items:flex-start;gap:8px">
-      <!-- columna izquierda (6) -->
+      <!-- columna izquierda (7) -->
       <div style="display:flex;flex-direction:column;gap:8px">
         <div class="btn-main-ico"><img src="${B.b1}" alt=""></div>
+        <div class="btn-main-ico"><img src="${B.b2}" alt=""></div>
         <div class="btn-main-ico"><img src="${B.b3}" alt=""></div>
         <div class="btn-main-ico"><img src="${B.b4}" alt=""></div>
         <div class="btn-main-ico"><img src="${B.bAv}" alt=""></div>
@@ -1183,14 +1195,14 @@ async function scene5(){
       </div>
     </div>
   </div>`);
-  const hideBubble = showBubble(4);
+  const hideBubble = showBubble(indice);
   await waitForNextBtn();
   hideBubble();
   Knight2.hide();
 }
 
 /* ── P2: Sin GPS / Sin internet ── */
-async function scene2(){
+async function scene2(indice){
   MC.hide();
   setScene(`<div class="sc" style="background:#f9f9f9;padding:0">
     <div style="position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;overflow:hidden">
@@ -1205,16 +1217,16 @@ async function scene2(){
       </div>
     </div>
   </div>`);
-  const hideBubble = showBubble(1);
+  const hideBubble = showBubble(indice);
   await waitForNextBtn();
   hideBubble();
 }
 
-/* ── P8: Botón mapa-completo (b1) ── */
-async function scene8(){
+/* ── P6: Botón mapa-completo (b1) ── */
+async function scene8(indice){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
-  const hideBubble = showBubble(5);
+  const hideBubble = showBubble(indice);
   await wait(900);
   const b1=$('b1');
   spin(b1);
@@ -1278,11 +1290,11 @@ async function scene8(){
   hideBubble(); Knight2.hide(); await wait(600);
 }
 
-/* ── P11: Botón imagen próximo monumento (b4 hijo2) ── */
-async function sceneImg(){
+/* ── P8: Botón imagen próximo monumento (b4 hijo2) ── */
+async function sceneImg(indice){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
-  const hideBubble = showBubble(7);
+  const hideBubble = showBubble(indice);
   await wait(900);
   const b4=$('b4');
   spin(b4);
@@ -1316,11 +1328,11 @@ function waitForVideoEnd(videoEl) {
   });
 }
 
-/* ── P10 (dron): Botón dron (b3 hijo2) ── */
-async function sceneVid(){
+/* ── P9: Botón dron (b3 hijo2) ── */
+async function sceneVid(indice){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
-  const hideBubble = showBubble(8);
+  const hideBubble = showBubble(indice);
   await wait(900);
   const b3=$('b3');
   spin(b3);
@@ -1383,11 +1395,11 @@ async function sceneVid(){
   Knight.hide();
 }
 
-/* ── P10: Botón avanzar (b-av) ── */
-async function scene10(){
+/* ── P7: Botón avanzar (b-av) ── */
+async function scene10(indice){
   setScene(mainHTML('disabled'));
   MC.showInset(RA);
-  const hideBubble = showBubble(6);
+  const hideBubble = showBubble(indice);
   await wait(900);
   const bav=$('b-av');
   bav.classList.remove('disabled'); bav.classList.add('activo'); spin(bav);
@@ -1401,15 +1413,15 @@ async function scene10(){
   Knight.hide();
 }
 
-/* ── P13: Botón audio principal (amain) ── */
-async function scene11(){
+/* ── P10: Botón audio principal (amain) ── */
+async function scene11(indice){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
   const amain=$('amain');
   spin(amain);
   await zoomBtn(amain, B.aMain, 5000);
   Knight.show(K.completo);
-  const hideBubble = showBubble(9);
+  const hideBubble = showBubble(indice);
   // Subir caballero por encima de la barra de audio (78px) respetando --band-h
   const kn=$('knight'); if(kn) kn.style.bottom='calc(min(92px,25vw) + var(--band-h,0px))';
   await wait(300);
@@ -1430,12 +1442,12 @@ async function scene11(){
   Knight.hide();
 }
 
-/* ── P14: Reto — puzzle ── */
-async function scene12(){
+/* ── P11: Reto — puzzle ── */
+async function scene12(indice){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
   setAP(87);
-  const hideBubble = showBubble(10);
+  const hideBubble = showBubble(indice);
   const ar=$('ar'); if(ar){ ar.classList.remove('grey'); ar.classList.add('green') }
   await wait(400);
   spin($('ar'));
@@ -1502,12 +1514,12 @@ async function scene12(){
   await waitForNextBtn(); hideBubble(); clearOv(); Knight2.hide();
 }
 
-/* ── P15: Reto — preguntas de opción múltiple ── */
-async function sceneRetoMCQ(){
+/* ── P12: Reto — preguntas de opción múltiple ── */
+async function sceneRetoMCQ(indice){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
   setAP(87);
-  const hideBubble = showBubble(11);
+  const hideBubble = showBubble(indice);
   const ar=$('ar'); if(ar){ ar.classList.remove('grey'); ar.classList.add('green') }
   await wait(400);
   spin($('ar'));
@@ -1554,12 +1566,54 @@ async function sceneRetoMCQ(){
 }
 
 
-/* ── P21: Chat (hijo6) ── */
-async function scene18(){
+/* ── P13: Botón cambio de idioma (b2 hijo2) ── */
+async function sceneIdioma(indice){
+  setScene(mainHTML('disabled'));
+  MC.showInset(RA); MC.showFull(RA);
+  const hideBubble = showBubble(indice);
+  await wait(900);
+  const b2=$('b2');
+  spin(b2);
+  await zoomBtn(b2, B.b2, 5000);
+  await Gauntlet.hover(b2,'R',300);
+  await Gauntlet.tapEl(b2,'R',()=>{
+    // La ventana de las banderas de la selección (P2), en el orden de allí.
+    setOv(`<div class="float-win con-banderas">
+      <div class="float-card">
+        <div style="display:flex;align-items:center;justify-content:center;padding:2.5vw;background:#28a745">
+          <img src="${B.b2}" alt="" style="width:min(14vw,8vh);height:auto;border-radius:1vw">
+        </div>
+        <div class="ov-close btn-cerrar-overlay" id="ocidioma" style="pointer-events:auto"><span class="icono-x-cerrar">✗</span></div>
+        <div class="banderas-idioma">
+          <img src="${AI}bandera_españa.png" alt="">
+          <img src="${AI}bandera_inglesa.png" alt="">
+          <img src="${AI}bandera_francia.png" alt="">
+          <img src="${AI}bandera_italia.png" alt="">
+          <img src="${AI}bandera_paises_bajos.png" alt="">
+          <img src="${AI}bandera_japon.png" alt="">
+          <img src="${AI}bandera_alemania.png" alt="">
+          <img src="${AI}bandera_china.png" alt="">
+          <img src="${AI}bandera_polonia.png" alt="">
+          <img src="${AI}bandera_portugal.png" alt="">
+          <img src="${AI}bandera_rusia.png" alt="">
+          <img src="${AI}bandera_ucrania.png" alt="">
+        </div>
+      </div>
+    </div>`);
+  });
+  await waitForNextBtn();
+  await Gauntlet.tapEl($('ocidioma'),'UR',()=>clearOv());
+  await wait(500);
+  hideBubble();
+  Knight.hide();
+}
+
+/* ── P19: Chat (hijo6) ── */
+async function scene18(indice){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
   Knight.show(K.cerca);
-  const hideBubble = showBubble(17);
+  const hideBubble = showBubble(indice);
   await wait(700);
   await Gauntlet.tapEl($('chat-btn'),'DL',()=>{
     setOv(`<div class="chat-panel" id="cpanel">
@@ -1588,14 +1642,14 @@ async function scene18(){
   Knight.hide();
 }
 
-/* ── P16: Mapa + caballero_camara + cuenta atrás 5 min ── */
-async function scene13(){
+/* ── P14: Mapa + caballero_camara + cuenta atrás 5 min ── */
+async function scene13(indice){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
   const offPt=[39.4748,-0.3815];
   MC.moveUser(offPt);
   Knight2.show(M.pareja);
-  const hideBubble = showBubble(12);
+  const hideBubble = showBubble(indice);
   await wait(900);
   let s=299; const timerRef={iv:null};
   setOv(`<div class="gps-ov" style="background:transparent;pointer-events:none">
@@ -1612,7 +1666,7 @@ async function scene13(){
 }
 
 /* ── P15: Usuario fuera de rango → camina hasta ruta → maria thumbsup ── */
-async function scene14(){
+async function scene14(indice){
   setScene(mainHTML('disabled'));
   const offPt=[39.4748,-0.3815];
   const retPath={path:[offPt,[39.4762,-0.3800],[39.4780,-0.3792],[39.4796,-0.3785],RA.path[0]]};
@@ -1628,7 +1682,7 @@ async function scene14(){
   await wait(60); $('b6').classList.add('disabled');
   // Caballero perdido + banda de texto visible desde el inicio (botón deshabilitado)
   Knight.show(K.perdido);
-  const hideBubble = showBubble(13);
+  const hideBubble = showBubble(indice);
   await wait(600);
   // Overlay foto-rango-fuera (+15% más grande) durante 5 segundos
   setOv(`<div class="gps-ov">
@@ -1647,8 +1701,8 @@ async function scene14(){
   Knight.hide();
 }
 
-/* ── P19: Error GPS + caballero_durmiendo ── */
-async function scene16(){
+/* ── P16: Error GPS + caballero_durmiendo ── */
+async function scene16(indice){
   setScene(mainHTML('disabled'));
   const farOff=[39.4685,-0.3858];  // muy lejos: ~1.8 km al suroeste
   $('map').classList.add('on');
@@ -1660,7 +1714,7 @@ async function scene16(){
   MC._mkM(RA); MC.showFull(RA);
   setTimeout(()=>MC.moveUser(farOff),150);
   Knight.show(K.durmiendo);
-  const hideBubble = showBubble(15);
+  const hideBubble = showBubble(indice);
   await wait(60); $('b6').classList.add('disabled');
   await wait(3000);
   Knight.hide(); await wait(400);
@@ -1684,11 +1738,11 @@ async function scene16(){
 }
 
 
-/* ── P19b: Botón listado de paradas ── */
-async function sceneListadoParadas(){
+/* ── P17: Botón listado de paradas ── */
+async function sceneListadoParadas(indice){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
-  const hideBubble = showBubble(19);
+  const hideBubble = showBubble(indice);
   await wait(700);
   const bl=$('bl-listado');
   spin(bl);
@@ -1722,11 +1776,11 @@ async function sceneListadoParadas(){
   hideBubble(); await wait(600);
 }
 
-/* ── P20: Botón temporizador ── */
-async function scene17(){
+/* ── P18: Botón temporizador ── */
+async function scene17(indice){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
-  const hideBubble = showBubble(16);
+  const hideBubble = showBubble(indice);
   await wait(700);
   const blt=$('bl-timer');
   spin(blt);
@@ -1761,14 +1815,14 @@ async function scene17(){
   hideBubble();
 }
 
-/* ── P22: Pantalla de fin ── */
-async function scene19(){
+/* ── P20: Pantalla de fin ── */
+async function scene19(indice){
   setScene(mainHTML('enabled'));
   MC.showInset(RB); MC.showFull(RB);
   Knight.show(K.completo, true);
   Knight2.show(M.saluda);
   $('knight2').style.left='auto'; $('knight2').style.right='2%';
-  const hideBubble = showBubble(18);
+  const hideBubble = showBubble(indice);
   await wait(1400);
   // Fuegos artificiales (canvas — se añade a #stage para que setOv no lo destruya)
   (function launchFW(){
@@ -1835,8 +1889,8 @@ async function run(){
   const [, , piezasDelMapa] = await Promise.all([wait(350), _textosJaimeListos, _leafletListo]);
   MC.init(piezasDelMapa);
   if (_replay) $('btn-skip').classList.add('on');
-  // Precarga en segundo plano desde el arranque de la intro: sceneVid (P10) es
-  // la escena 10 de 20, así que el vídeo tiene 9 escenas de animación (varios
+  // Precarga en segundo plano desde el arranque de la intro: sceneVid (P9) es
+  // la página 9 de 20, así que el vídeo tiene 8 páginas de animación (varios
   // segundos cada una) para descargarse antes de que el usuario llegue a verlo.
   // Oculto y sin autoplay — preload solo descarga, nunca reproduce por sí solo.
   // width/height:1px (no 0) — con tamaño real cero, varios navegadores móviles
@@ -1854,16 +1908,19 @@ async function run(){
   } catch (e) {
     (globalThis.logger || console).warn('[video-intro] No se pudo precargar el vídeo de sceneVid:', e);
   }
+  // El orden de esta lista es lo único que numera las páginas: la página N es scenes[N − 1]. Cada escena recibe su
+  // índice y pide con él su texto (showBubble(indice) → JAIME_SCENES[N − 1], js/traducciones-ui.js), así que una
+  // página nueva se mete aquí y su texto en el mismo sitio de JAIME_SCENES.
   const scenes=[scene1,scene2,scene3,scene4,scene5,scene8,
     scene10,sceneImg,sceneVid,
-    scene11,scene12,sceneRetoMCQ,
+    scene11,scene12,sceneRetoMCQ,sceneIdioma,
     scene13,scene14,scene16,sceneListadoParadas,scene17,scene18,scene19];
-  for(const fn of scenes){
+  for(const [indice, fn] of scenes.entries()){
     if (_skipRequested) break;
     [$('knight'),$('knight2')].forEach(k=>{
       if(k){ k.classList.remove('show','bounce','walk','knight-fullbody'); k.style.cssText='display:none'; }
     });
-    clearOv(); await fn(); await wait(650);
+    clearOv(); await fn(indice); await wait(650);
     if(fn===scene4) $('btn-skip').classList.add('on');
   }
   if (_skipRequested) return;

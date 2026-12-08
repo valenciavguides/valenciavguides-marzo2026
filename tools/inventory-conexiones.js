@@ -63,7 +63,10 @@ function modoAssets() {
     // suelto tras una plantilla/variable ("${AI}x.png") — el prefijo real no
     // siempre es un literal, así que se agrupa por nombre de fichero, no por
     // ruta completa.
-    const refPattern = /(?:[\w./áéíóúñÁÉÍÓÚÑ -]*\/)?([\w-]+\.(?:png|jpg|jpeg|gif|svg))/g;
+    // El nombre, con cualquier letra o cifra (\p{L}, \p{N}): con \w, que es solo ASCII, un nombre con «ñ» o con tilde
+    // se cortaba en esa letra (la bandera de España salía como una imagen llamada «a»). Este comentario no escribe el
+    // nombre con su extensión: la herramienta barre tools/ y se lo contaría a sí misma como uso.
+    const refPattern = /(?:[\w./áéíóúñÁÉÍÓÚÑ -]*\/)?([\p{L}\p{N}_-]+\.(?:png|jpg|jpeg|gif|svg))/gu;
     const map = new Map(); // filename -> Set(files)
 
     for (const f of files) {
