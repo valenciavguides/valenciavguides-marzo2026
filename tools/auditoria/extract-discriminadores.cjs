@@ -5,7 +5,7 @@ const path = require('path');
 const { importarModulo } = require('../lib/importar-texto.js');
 const { ROOT, salida } = require('./lib.cjs');
 const acorn = require(path.join(ROOT, 'node_modules/acorn'));
-const DATOS_FICHEROS = new Set(['js/aventuras-ID-padre.js','js/coordenadas-aventuras.js','js/retos-aventuras.js','js/textos-aventuras.js','js/audios-aventuras.js','js/traducciones-ui.js','js/puzzles-aventuras.js','js/terminos-aventuras.js','js/agradecimientos-aventuras.js','js/mapa-vintage-aventuras.js','js/indice-aventuras.js']);
+const DATOS_FICHEROS = new Set(['js/aventuras-ID-padre.js','js/coordenadas-aventuras.js','js/retos-aventuras.js','js/textos-aventuras.js','js/audios-aventuras.js','js/traducciones-ui.js','js/puzzles-aventuras.js','js/terminos-aventuras.js','js/agradecimientos-aventuras.js','js/mapas-de-ruta.js','js/indice-aventuras.js']);
 function listFiles() { const out = []; for (const f of fs.readdirSync(ROOT)) if (f.endsWith('.html') || f === 'sw.js') out.push(f); for (const f of fs.readdirSync(path.join(ROOT, 'js'))) if (f.endsWith('.js') && !DATOS_FICHEROS.has('js/' + f)) out.push('js/' + f); return out; }
 function extractBlocks(rel, src) {
   if (!rel.endsWith('.html')) return [{ code: src, lineOffset: 0 }];

@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { ROOT, salida } = require('./lib.cjs');
 const acorn = require(path.join(ROOT, 'node_modules/acorn'));
-const DATOS_FICHEROS = new Set(['js/aventuras-ID-padre.js','js/coordenadas-aventuras.js','js/retos-aventuras.js','js/textos-aventuras.js','js/audios-aventuras.js','js/traducciones-ui.js','js/puzzles-aventuras.js','js/terminos-aventuras.js','js/agradecimientos-aventuras.js','js/mapa-vintage-aventuras.js','js/indice-aventuras.js']);
+const DATOS_FICHEROS = new Set(['js/aventuras-ID-padre.js','js/coordenadas-aventuras.js','js/retos-aventuras.js','js/textos-aventuras.js','js/audios-aventuras.js','js/traducciones-ui.js','js/puzzles-aventuras.js','js/terminos-aventuras.js','js/agradecimientos-aventuras.js','js/mapas-de-ruta.js','js/indice-aventuras.js']);
 function listFiles() {
   const out = [];
   for (const f of fs.readdirSync(ROOT)) if (f.endsWith('.html')) out.push(f);

@@ -114,7 +114,7 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff}
 .adv-tab.sel .adv-tab-km{color:#fff}
 .adv-tab-veh{font-size:14px;margin-left:6px}
 
-/* S5 — vintage map large */
+/* S5 — la imagen de la ruta, grande */
 .s5-map{width:min(340px,86vw);max-height:68vh;object-fit:contain;border-radius:10px;border:6px solid #8b5e1a;box-shadow:0 6px 24px rgba(0,0,0,.4)}
 
 /* S6 — all buttons grid */
@@ -481,10 +481,10 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff}
 'use strict';
 const AI = 'imagenes/imagenes-aplicación/';
 const VI = 'imagenes/imagenes video intro/';
-// Lo que el vídeo enseña de las aventuras —el mapa antiguo de la Aventura 1 (MV), una foto (IM) y el clip de sceneVid—
+// Lo que el vídeo enseña de las aventuras —la imagen de la ruta de la Aventura 1 (MR), una foto (IM) y el clip de sceneVid—
 // lo pide a su copia de la carpeta pública (los originales son del backend): el vídeo se ve en la demo gratis, antes del
 // pago (guía, §22.0 n.º 13 y n.º 29).
-const MV = 'publico/imagenes/mapas-vintage/';
+const MR = 'publico/imagenes/mapas-de-ruta/';
 const IM = 'publico/imagenes/';
 
 // Reapertura desde chat-hijo6.html ("¿puedo ver el video-intro de nuevo?"): el usuario
@@ -559,7 +559,6 @@ function _vigilarClipDeJaime(vid, url) {
 
 const B = {
   b1:   AI+'H2-fotomapa-moderno.png',
-  b2:   AI+'H2-fotomapa-vintage.png',
   b3:   AI+'H2-fotodron.png',
   b4:   AI+'H2-fotoproximo-monumento.png',
   bAv:  AI+'fotoruta-A-B.png',
@@ -1047,7 +1046,6 @@ function mainHTML(avState='disabled'){
   <!-- hijo2: columna derecha -->
   <div class="col-wrap">
     <button class="boton" id="b1"><img src="${B.b1}" alt=""></button>
-    <button class="boton" id="b2"><img src="${B.b2}" alt=""></button>
     <button class="boton" id="b3"><img src="${B.b3}" alt=""></button>
     <button class="boton" id="b4"><img src="${B.b4}" alt=""></button>
     <button class="boton ${ac}" id="b-av"><img src="${B.bAv}" alt=""></button>
@@ -1136,12 +1134,12 @@ async function scene3(){
   Knight2.hide();
 }
 
-/* ── P4: Mapa vintage de la aventura ── */
+/* ── P4: La ruta de la aventura ── */
 async function scene4(){
   MC.hide(); Knight2.show(K.up);
   setScene(`<div class="sc" style="gap:0;padding:18px 14px 18px 0;position:relative;align-items:flex-end">
     <div class="ov-close btn-cerrar-overlay" id="oc5" style="position:absolute;top:8px;right:8px"><span class="icono-x-cerrar">✗</span></div>
-    <img class="s5-map" src="${MV}Av1_mapa.jpg" alt="">
+    <img class="s5-map" src="${MR}aventura1.jpg" alt="">
   </div>`);
   const hideBubble = showBubble(3);
   await waitForNextBtn();
@@ -1176,7 +1174,7 @@ async function scene5(){
         <div class="btn-main-ico"><img src="${B.pages}" alt=""></div>
         <div class="btn-main-ico"><img src="${B.timer}" alt=""></div>
       </div>
-      <!-- columna derecha audio+chat+mapa vintage (7) -->
+      <!-- columna derecha audio+chat (6) -->
       <div style="display:flex;flex-direction:column;gap:8px">
         <div class="btn-main-ico blue"><img src="${B.aMain}" alt=""></div>
         <div class="btn-main-ico"><img src="${B.aPlay}" alt=""></div>
@@ -1184,7 +1182,6 @@ async function scene5(){
         <div class="btn-main-ico"><img src="${B.aStop}" alt=""></div>
         <div class="btn-main-ico"><img src="${B.aRep}" alt=""></div>
         <div class="btn-main-ico"><img src="${B.chat}" alt=""></div>
-        <div class="btn-main-ico"><img src="${B.b2}" alt=""></div>
       </div>
     </div>
   </div>`);
@@ -1283,35 +1280,11 @@ async function scene8(){
   hideBubble(); Knight2.hide(); await wait(600);
 }
 
-/* ── P9: Botón mapa-vintage (b2) ── */
-async function scene9(){
-  setScene(mainHTML('disabled'));
-  MC.showInset(RA); MC.showFull(RA);
-  const hideBubble = showBubble(6);
-  await wait(900);
-  const b2=$('b2');
-  spin(b2);
-  await zoomBtn(b2, B.b2, 5000);
-  await Gauntlet.hover(b2,'R',350);
-  await Gauntlet.tapEl(b2,'R',()=>{ spin(b2);
-    setOv(`<div class="ov-dark" style="justify-content:flex-start">
-      <div style="width:100%;background:#28a745;display:flex;align-items:center;justify-content:center;padding:2vw;flex-shrink:0">
-        <img src="${B.b2}" alt="" style="width:min(14vw,8vh);height:auto;border-radius:1vw">
-      </div>
-      <div class="ov-close btn-cerrar-overlay" id="oc9"><span class="icono-x-cerrar">✗</span></div>
-      <img class="ov-img" src="${MV}Av1_mapa.jpg" alt="" style="margin-top:10px">
-    </div>`);
-  });
-  await waitForNextBtn();
-  await Gauntlet.tapEl($('oc9'),'UR',()=>clearOv());
-  hideBubble(); await wait(600);
-}
-
 /* ── P11: Botón imagen próximo monumento (b4 hijo2) ── */
 async function sceneImg(){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
-  const hideBubble = showBubble(8);
+  const hideBubble = showBubble(7);
   await wait(900);
   const b4=$('b4');
   spin(b4);
@@ -1349,7 +1322,7 @@ function waitForVideoEnd(videoEl) {
 async function sceneVid(){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
-  const hideBubble = showBubble(9);
+  const hideBubble = showBubble(8);
   await wait(900);
   const b3=$('b3');
   spin(b3);
@@ -1416,7 +1389,7 @@ async function sceneVid(){
 async function scene10(){
   setScene(mainHTML('disabled'));
   MC.showInset(RA);
-  const hideBubble = showBubble(7);
+  const hideBubble = showBubble(6);
   await wait(900);
   const bav=$('b-av');
   bav.classList.remove('disabled'); bav.classList.add('activo'); spin(bav);
@@ -1438,7 +1411,7 @@ async function scene11(){
   spin(amain);
   await zoomBtn(amain, B.aMain, 5000);
   Knight.show(K.completo);
-  const hideBubble = showBubble(10);
+  const hideBubble = showBubble(9);
   // Subir caballero por encima de la barra de audio (78px) respetando --band-h
   const kn=$('knight'); if(kn) kn.style.bottom='calc(min(92px,25vw) + var(--band-h,0px))';
   await wait(300);
@@ -1464,7 +1437,7 @@ async function scene12(){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
   setAP(87);
-  const hideBubble = showBubble(11);
+  const hideBubble = showBubble(10);
   const ar=$('ar'); if(ar){ ar.classList.remove('grey'); ar.classList.add('green') }
   await wait(400);
   spin($('ar'));
@@ -1536,7 +1509,7 @@ async function sceneRetoMCQ(){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
   setAP(87);
-  const hideBubble = showBubble(12);
+  const hideBubble = showBubble(11);
   const ar=$('ar'); if(ar){ ar.classList.remove('grey'); ar.classList.add('green') }
   await wait(400);
   spin($('ar'));
@@ -1588,7 +1561,7 @@ async function scene18(){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
   Knight.show(K.cerca);
-  const hideBubble = showBubble(18);
+  const hideBubble = showBubble(17);
   await wait(700);
   await Gauntlet.tapEl($('chat-btn'),'DL',()=>{
     setOv(`<div class="chat-panel" id="cpanel">
@@ -1624,7 +1597,7 @@ async function scene13(){
   const offPt=[39.4748,-0.3815];
   MC.moveUser(offPt);
   Knight2.show(M.pareja);
-  const hideBubble = showBubble(13);
+  const hideBubble = showBubble(12);
   await wait(900);
   let s=299; const timerRef={iv:null};
   setOv(`<div class="gps-ov" style="background:transparent;pointer-events:none">
@@ -1657,7 +1630,7 @@ async function scene14(){
   await wait(60); $('b6').classList.add('disabled');
   // Caballero perdido + banda de texto visible desde el inicio (botón deshabilitado)
   Knight.show(K.perdido);
-  const hideBubble = showBubble(14);
+  const hideBubble = showBubble(13);
   await wait(600);
   // Overlay foto-rango-fuera (+15% más grande) durante 5 segundos
   setOv(`<div class="gps-ov">
@@ -1689,7 +1662,7 @@ async function scene16(){
   MC._mkM(RA); MC.showFull(RA);
   setTimeout(()=>MC.moveUser(farOff),150);
   Knight.show(K.durmiendo);
-  const hideBubble = showBubble(16);
+  const hideBubble = showBubble(15);
   await wait(60); $('b6').classList.add('disabled');
   await wait(3000);
   Knight.hide(); await wait(400);
@@ -1717,7 +1690,7 @@ async function scene16(){
 async function sceneListadoParadas(){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
-  const hideBubble = showBubble(20);
+  const hideBubble = showBubble(19);
   await wait(700);
   const bl=$('bl-listado');
   spin(bl);
@@ -1755,7 +1728,7 @@ async function sceneListadoParadas(){
 async function scene17(){
   setScene(mainHTML('disabled'));
   MC.showInset(RA); MC.showFull(RA);
-  const hideBubble = showBubble(17);
+  const hideBubble = showBubble(16);
   await wait(700);
   const blt=$('bl-timer');
   spin(blt);
@@ -1797,7 +1770,7 @@ async function scene19(){
   Knight.show(K.completo, true);
   Knight2.show(M.saluda);
   $('knight2').style.left='auto'; $('knight2').style.right='2%';
-  const hideBubble = showBubble(19);
+  const hideBubble = showBubble(18);
   await wait(1400);
   // Fuegos artificiales (canvas — se añade a #stage para que setOv no lo destruya)
   (function launchFW(){
@@ -1883,7 +1856,7 @@ async function run(){
   } catch (e) {
     (globalThis.logger || console).warn('[video-intro] No se pudo precargar el vídeo de sceneVid:', e);
   }
-  const scenes=[scene1,scene2,scene3,scene4,scene5,scene8,scene9,
+  const scenes=[scene1,scene2,scene3,scene4,scene5,scene8,
     scene10,sceneImg,sceneVid,
     scene11,scene12,sceneRetoMCQ,
     scene13,scene14,scene16,sceneListadoParadas,scene17,scene18,scene19];

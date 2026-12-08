@@ -25,7 +25,7 @@
  *
  * ROJO ANTES QUE VERDE: con `/audios-aventuras/` y `/videos-aventuras/` en `esMedia()`, SW-1 cae nombrando las dos; sin la
  * imagen en `APP_SHELL`, SW-2 cae nombrándola (y SW-5, con las del GPS); con los ficheros de datos de pago en `APP_SHELL`, SW-3 cae nombrándolos; sin
- * el zoom de los mapas antiguos en `APP_SHELL` (los cargan el padre y la selección), SW-4 cae nombrando sus dos ficheros. Con `js/normativa-cumplimiento.js` en `APP_SHELL`, SW-6 cae nombrándolo.
+ * el zoom de imagen en `APP_SHELL` (lo cargan el padre y la selección), SW-4 cae nombrando sus dos ficheros. Con `js/normativa-cumplimiento.js` en `APP_SHELL`, SW-6 cae nombrándolo.
  */
 'use strict';
 

@@ -7,41 +7,34 @@ const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1, cargarHijosDelPadr
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 
 /**
- * ES — los tres avisos que el padre atendía con una escucha suelta
+ * ES — los dos avisos que el padre atendía con una escucha suelta
  *
- *   ES-1  la selección suprime el aviso de girar, y al cerrar el mapa lo devuelve
- *   ES-2  la selección enciende el modo de desarrollo
- *   ES-3  el asistente pide que se le cierre y el padre lo cierra
- *   ES-4  ninguno de los tres se atiende sin `origen`
+ *   ES-1  la selección enciende el modo de desarrollo
+ *   ES-2  el asistente pide que se le cierre y el padre lo cierra
+ *   ES-3  ninguno de los dos se atiende sin `origen`
  *
  * POR QUÉ EXISTE
  *
- * Los tres viajaban con `parent.postMessage` a pelo y el padre los recogía con un
- * `addEventListener('message')` suelto que solo comprobaba el dominio. Ninguno tenía test:
- * MV-5 (spec 55) cubre la supresión de rotación del botón que vive DENTRO de la aventura,
- * que pone la marca directamente sin pasar mensaje alguno, así que el camino desde la
- * selección no lo tocaba nadie.
+ * Los dos viajaban con `parent.postMessage` a pelo y el padre los recogía con un
+ * `addEventListener('message')` suelto que solo comprobaba el dominio, sin test.
  *
- * Lo que eso permitía, y es la razón de ES-4: cualquier frame del dominio podía encender el
- * modo de desarrollo, cerrarle el asistente al usuario o dejar la app sin aviso de rotación
- * para el resto de la sesión. El bus solo acepta a los iframes que el padre registra.
+ * Lo que eso permitía, y es la razón de ES-3: cualquier frame del dominio podía encender el
+ * modo de desarrollo o cerrarle el asistente al usuario. El bus solo acepta a los iframes que
+ * el padre registra.
  *
- * ROJO ANTES QUE VERDE: los cuatro caen si se quita su `registrarControladorSeguro` de
- * `_regCtrl_UI()`; ES-4 cae además si el bus dejara de exigir `origen`.
+ * ROJO ANTES QUE VERDE: los tres caen si se quita su `registrarControladorSeguro` de
+ * `_regCtrl_UI()`; ES-3 cae además si el bus dejara de exigir `origen`.
  *
- * QUÉ SE MIRA: el efecto en el padre —`rotationSuppressed`, `_devModeActivo`, el iframe del
- * chat oculto—, no que se haya llamado a nada.
+ * QUÉ SE MIRA: el efecto en el padre —`_devModeActivo`, el iframe del chat oculto—, no que se
+ * haya llamado a nada.
  *
  * LO QUE ESTE FICHERO NO CUBRE, Y CONVIENE SABERLO
  *
  * Estos casos mandan el aviso llamando al bus del frame emisor, así que prueban el HANDLER
- * del padre y el viaje, no al emisor. Medido en carne propia: al migrar,
- * `mostrarMapaVintage()` quedó llamando a un `enviarMensaje` que no existe en su ámbito —vive
- * en el `<script>` clásico de la selección, que no ve los bindings del módulo— y ES-1 pasó
- * igual. Quien lo cazó fue SA-2 (spec 82), que sí pulsa el camino del usuario.
- *
- * Quién cubre a cada emisor: SA-2 el del mapa vintage, y el botón de cerrar del asistente
- * está en su propio HTML. El de modo dev no tiene test de emisor (§24 de la guía).
+ * del padre y el viaje, no al emisor: un emisor que llamara a una función que no existe en su
+ * ámbito (un `<script>` clásico no ve los bindings de un módulo) pasaría igual. El botón de
+ * cerrar del asistente está en su propio HTML; el de modo dev no tiene test de emisor (§24 de
+ * la guía).
  */
 
 /** Arranca el padre de verdad, con el mapa apagado para no depender de la red. */
@@ -76,29 +69,7 @@ function avisarDesdeSeleccion(frame, mensaje) {
 }
 
 test.describe('ES — los avisos que el padre atendía con una escucha suelta', () => {
-  test('ES-1. La selección suprime el aviso de girar, y luego lo devuelve', async ({ page }) => {
-    await arrancarPadre(page);
-    const seleccion = await frameSeleccion(page);
-
-    expect(await page.evaluate(() => globalThis.rotationSuppressed === true),
-      'de partida el aviso no está suprimido').toBe(false);
-
-    // `value` viaja DENTRO de `datos`: el bus tira los campos de primer nivel, y este aviso
-    // los llevaba fuera. Es el caso que el §16.2 del estudio marca como el que se rompería.
-    await avisarDesdeSeleccion(seleccion, {
-      tipo: 'NAVEGACION.SUPRIMIR_ROTACION', destino: 'padre', datos: { value: true },
-    });
-    await expect.poll(() => page.evaluate(() => globalThis.rotationSuppressed === true), { timeout: 8_000 })
-      .toBe(true);
-
-    await avisarDesdeSeleccion(seleccion, {
-      tipo: 'NAVEGACION.SUPRIMIR_ROTACION', destino: 'padre', datos: { value: false },
-    });
-    await expect.poll(() => page.evaluate(() => globalThis.rotationSuppressed === true), { timeout: 8_000 })
-      .toBe(false);
-  });
-
-  test('ES-2. La selección enciende el modo de desarrollo', async ({ page }) => {
+  test('ES-1. La selección enciende el modo de desarrollo', async ({ page }) => {
     await arrancarPadre(page);
     const seleccion = await frameSeleccion(page);
 
@@ -109,7 +80,7 @@ test.describe('ES — los avisos que el padre atendía con una escucha suelta', 
       .toBe(true);
   });
 
-  test('ES-3. El asistente pide que se le cierre y el padre lo cierra', async ({ page }) => {
+  test('ES-2. El asistente pide que se le cierre y el padre lo cierra', async ({ page }) => {
     await arrancarPadre(page);
 
     // Los hijos se cargan juntos, el asistente entre ellos (como en P15); su botón solo lo enseña.
@@ -130,13 +101,13 @@ test.describe('ES — los avisos que el padre atendía con una escucha suelta', 
     }), { timeout: 8_000 }).toBe(true);
   });
 
-  test('ES-4. Sin `origen` no se atiende ninguno de los tres', async ({ page }) => {
+  test('ES-3. Sin `origen` no se atiende ninguno de los dos', async ({ page }) => {
     await arrancarPadre(page);
-    await page.evaluate(() => { globalThis._devModeActivo = false; globalThis.rotationSuppressed = false; });
+    await page.evaluate(() => { globalThis._devModeActivo = false; });
 
-    // A pelo y sin remite, que es como llegaban antes: la escucha suelta los aceptaba.
+    // A pelo y sin remite: una escucha suelta los aceptaría.
     await page.evaluate(() => {
-      for (const tipo of ['SELECCION.CODIGO_DEV_VALIDADO', 'NAVEGACION.SUPRIMIR_ROTACION', 'CHAT.CERRAR']) {
+      for (const tipo of ['SELECCION.CODIGO_DEV_VALIDADO', 'CHAT.CERRAR']) {
         globalThis.postMessage({ tipo, datos: { value: true } }, globalThis.location.origin);
       }
     });
@@ -146,7 +117,5 @@ test.describe('ES — los avisos que el padre atendía con una escucha suelta', 
 
     expect(await page.evaluate(() => globalThis._devModeActivo === true),
       'un aviso sin remite no puede encender el modo de desarrollo').toBe(false);
-    expect(await page.evaluate(() => globalThis.rotationSuppressed === true),
-      'ni dejar la app sin aviso de rotación').toBe(false);
   });
 });

@@ -1,5 +1,7 @@
-// Zoom y desplazamiento de los mapas vintage: con pellizco, rueda y doble clic. Sin botones de zoom (decisión del usuario,
-// probado en su Android: el mapa se acerca con los dedos) y sin giro: la transformación solo desplaza y escala (spec 167).
+// Zoom y desplazamiento de una imagen: con pellizco, rueda y doble clic. Lo llevan las fotos de la ventana de la imagen del
+// padre (el texto de esa ventana tiene su propio zoom, zoomDelTexto) y la imagen de la ruta de la selección (P7). Sin
+// botones de zoom (decisión del usuario: se acerca con los dedos) y sin giro: la transformación solo desplaza y escala
+// (spec 167).
 (function () {
   const estados = new WeakMap();
   const ESCALA_MINIMA = 1;
@@ -9,7 +11,7 @@
     return Math.max(minimo, Math.min(maximo, valor));
   }
 
-  function configurarZoomMapaVintage(contenedor, imagen) {
+  function configurarZoomDeImagen(contenedor, imagen) {
     if (!contenedor || !imagen) return;
 
     let estado = estados.get(contenedor);
@@ -23,7 +25,7 @@
         inicioPinza: null,
       };
       estados.set(contenedor, estado);
-      contenedor.classList.add('mapa-vintage-zoomable');
+      contenedor.classList.add('imagen-con-zoom');
       imagen.draggable = false;
 
       const pintar = () => {
@@ -51,9 +53,9 @@
       const puntoMedio = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
       const distancia = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
-      // Lo que se pulsa sobre un botón de dentro del mapa (la ✗ de su esquina) es del botón, no del arrastre. Si el
-      // contenedor capturase ese puntero, el `click` le llegaría a él y no al botón: con ratón, la ✗ del mapa antiguo de
-      // la selección no cerraba nada (spec 163). Es el único sitio que decide qué pulsaciones son del zoom.
+      // Lo que se pulsa sobre un botón de dentro del contenedor (la ✗ de su esquina) es del botón, no del arrastre. Si el
+      // contenedor capturase ese puntero, el `click` le llegaría a él y no al botón: con ratón, la ✗ de la imagen de la ruta
+      // de la selección no cerraría nada (spec 163). Es el único sitio que decide qué pulsaciones son del zoom.
       const esDeUnBoton = (evento) => !!evento.target.closest('button, a');
 
       contenedor.addEventListener('pointerdown', (evento) => {
@@ -135,7 +137,8 @@
     estado.inicioPan = null;
     estado.inicioPinza = null;
     imagen.style.transform = 'translate3d(0, 0, 0) scale(1)';
+    contenedor.dataset.zoom = '100%';
   }
 
-  globalThis.configurarZoomMapaVintage = configurarZoomMapaVintage;
+  globalThis.configurarZoomDeImagen = configurarZoomDeImagen;
 })();

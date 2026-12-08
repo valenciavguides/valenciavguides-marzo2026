@@ -785,18 +785,18 @@ export const TRADUCCIONES_RESCATE_CONFIRMAR_2 = {
  * señala los dos mapas, que SI se le habilitan a proposito cuando esta fuera de rango.
  */
 export const TRADUCCIONES_RESCATE_AGOTADOS = {
-    es: { titulo: 'Ha utilizado sus {total} rescates y ya no queda ninguno.', cuerpo: 'No se preocupe, aún queda mucho por descubrir. Un acceso cerrado suele abrirse al cabo de un rato, y casi siempre hay otra forma de acercarse: tiene el mapa completo y el mapa antiguo a mano para encontrarla.' },
-    en: { titulo: 'You have used all {total} of your rescues.', cuerpo: 'Not to worry — there is still plenty to discover. A closed-off street often opens up after a while, and there is nearly always another way round: the full map and the old map are right there to help you find it.' },
-    fr: { titulo: 'Vous avez utilisé vos {total} sauvetages : il n’en reste aucun.', cuerpo: 'Pas d’inquiétude, il reste beaucoup à découvrir. Un accès fermé finit souvent par rouvrir, et il existe presque toujours un autre chemin : la carte complète et la carte ancienne sont là pour vous aider à le trouver.' },
-    it: { titulo: 'Ha usato tutti i suoi {total} salvataggi e non ne resta nessuno.', cuerpo: 'Non si preoccupi, c’è ancora molto da scoprire. Un accesso chiuso spesso si riapre dopo un po’, e quasi sempre esiste un altro modo per avvicinarsi: ha a disposizione la mappa completa e la mappa antica per trovarlo.' },
-    nl: { titulo: 'U heeft al uw {total} reddingen gebruikt.', cuerpo: 'Geen zorgen, er valt nog genoeg te ontdekken. Een afgesloten doorgang gaat vaak na een tijdje weer open, en er is bijna altijd een andere route: de volledige kaart en de oude kaart helpen u die te vinden.' },
-    de: { titulo: 'Sie haben alle {total} Rettungen verbraucht.', cuerpo: 'Keine Sorge, es gibt noch viel zu entdecken. Ein gesperrter Zugang öffnet sich oft nach einer Weile, und fast immer gibt es einen anderen Weg: Die vollständige Karte und die alte Karte helfen Ihnen, ihn zu finden.' },
-    ja: { titulo: '{total} 回のレスキューをすべて使い切りました。', cuerpo: 'ご心配なく、まだ発見すべきことはたくさんあります。閉ざされた道はしばらくすると通れるようになることが多く、たいていは別の近づき方があります。全体地図と古地図をお使いください。' },
-    zh: { titulo: '您已用完全部 {total} 次救援。', cuerpo: '别担心，还有很多值得探索的地方。封闭的通道过一阵子往往会重新开放，而且几乎总有别的路可走：完整地图和古地图都可以帮您找到。' },
-    pl: { titulo: 'Wykorzystano wszystkie ratunki ({total}); nie został już żaden.', cuerpo: 'Bez obaw, wciąż jest wiele do odkrycia. Zamknięte przejście często po chwili znów się otwiera, a prawie zawsze istnieje inna droga: pełna mapa i mapa dawna pomogą ją znaleźć.' },
-    pt: { titulo: 'Utilizou os seus {total} resgates e já não resta nenhum.', cuerpo: 'Não se preocupe, ainda há muito por descobrir. Um acesso fechado costuma abrir passado algum tempo, e quase sempre há outra forma de se aproximar: tem o mapa completo e o mapa antigo à mão para a encontrar.' },
-    ru: { titulo: 'Вы израсходовали все {total} спасений.', cuerpo: 'Не волнуйтесь, впереди ещё много открытий. Перекрытый проход часто открывается через некоторое время, и почти всегда есть другой путь: полная карта и старинная карта помогут его найти.' },
-    uk: { titulo: 'Ви використали всі {total} порятунків.', cuerpo: 'Не хвилюйтеся, попереду ще багато відкриттів. Перекритий прохід часто відкривається за деякий час, і майже завжди є інший шлях: повна мапа та старовинна мапа допоможуть його знайти.' },
+    es: { titulo: 'Ha utilizado sus {total} rescates y ya no queda ninguno.', cuerpo: 'No se preocupe, aún queda mucho por descubrir. Un acceso cerrado suele abrirse al cabo de un rato, y casi siempre hay otra forma de acercarse: tiene el mapa completo a mano para encontrarla.' },
+    en: { titulo: 'You have used all {total} of your rescues.', cuerpo: 'Not to worry — there is still plenty to discover. A closed-off street often opens up after a while, and there is nearly always another way round: the full map is right there to help you find it.' },
+    fr: { titulo: 'Vous avez utilisé vos {total} sauvetages : il n’en reste aucun.', cuerpo: 'Pas d’inquiétude, il reste beaucoup à découvrir. Un accès fermé finit souvent par rouvrir, et il existe presque toujours un autre chemin : la carte complète est là pour vous aider à le trouver.' },
+    it: { titulo: 'Ha usato tutti i suoi {total} salvataggi e non ne resta nessuno.', cuerpo: 'Non si preoccupi, c’è ancora molto da scoprire. Un accesso chiuso spesso si riapre dopo un po’, e quasi sempre esiste un altro modo per avvicinarsi: ha a disposizione la mappa completa per trovarlo.' },
+    nl: { titulo: 'U heeft al uw {total} reddingen gebruikt.', cuerpo: 'Geen zorgen, er valt nog genoeg te ontdekken. Een afgesloten doorgang gaat vaak na een tijdje weer open, en er is bijna altijd een andere route: de volledige kaart helpt u die te vinden.' },
+    de: { titulo: 'Sie haben alle {total} Rettungen verbraucht.', cuerpo: 'Keine Sorge, es gibt noch viel zu entdecken. Ein gesperrter Zugang öffnet sich oft nach einer Weile, und fast immer gibt es einen anderen Weg: Die vollständige Karte hilft Ihnen, ihn zu finden.' },
+    ja: { titulo: '{total} 回のレスキューをすべて使い切りました。', cuerpo: 'ご心配なく、まだ発見すべきことはたくさんあります。閉ざされた道はしばらくすると通れるようになることが多く、たいていは別の近づき方があります。全体地図をお使いください。' },
+    zh: { titulo: '您已用完全部 {total} 次救援。', cuerpo: '别担心，还有很多值得探索的地方。封闭的通道过一阵子往往会重新开放，而且几乎总有别的路可走：完整地图可以帮您找到。' },
+    pl: { titulo: 'Wykorzystano wszystkie ratunki ({total}); nie został już żaden.', cuerpo: 'Bez obaw, wciąż jest wiele do odkrycia. Zamknięte przejście często po chwili znów się otwiera, a prawie zawsze istnieje inna droga: pełna mapa pomoże ją znaleźć.' },
+    pt: { titulo: 'Utilizou os seus {total} resgates e já não resta nenhum.', cuerpo: 'Não se preocupe, ainda há muito por descobrir. Um acesso fechado costuma abrir passado algum tempo, e quase sempre há outra forma de se aproximar: tem o mapa completo à mão para a encontrar.' },
+    ru: { titulo: 'Вы израсходовали все {total} спасений.', cuerpo: 'Не волнуйтесь, впереди ещё много открытий. Перекрытый проход часто открывается через некоторое время, и почти всегда есть другой путь: полная карта поможет его найти.' },
+    uk: { titulo: 'Ви використали всі {total} порятунків.', cuerpo: 'Не хвилюйтеся, попереду ще багато відкриттів. Перекритий прохід часто відкривається за деякий час, і майже завжди є інший шлях: повна мапа допоможе його знайти.' },
 };
 
 
@@ -1892,18 +1892,18 @@ export const RESPUESTAS_CHAT = {
         uk: 'Геолокація необхідна для визначення моменту вашого прибуття до кожної точки маршруту та активації відповідного контенту. Якщо дозвіл вимкнено, для продовження потрібно буде надати його знову.',
     }),
     UBIC_SIGUIENTE_PARADA: _rChat({
-        es: 'Durante toda la aventura podrá consultar cuál es la siguiente parada y la distancia aproximada hasta ella. Si necesita orientarse, también puede utilizar los botones de mapa {{IMG:H2-fotomapa-moderno}}{{IMG:H2-fotomapa-vintage}} en cualquier momento.',
-        en: 'Throughout the adventure, you can check which is the next stop and its approximate distance. If you need to get your bearings, you can also use the map buttons {{IMG:H2-fotomapa-moderno}}{{IMG:H2-fotomapa-vintage}} at any time.',
-        fr: 'Tout au long de l’aventure, vous pourrez consulter quel est le prochain arrêt et la distance approximative qui vous en sépare. Si vous avez besoin de vous repérer, vous pouvez également utiliser les boutons de carte {{IMG:H2-fotomapa-moderno}}{{IMG:H2-fotomapa-vintage}} à tout moment.',
-        it: 'Durante tutta l’avventura può consultare qual è la prossima tappa e la distanza approssimativa che la separa da essa. Per orientarsi, può anche usare in qualsiasi momento i pulsanti mappa {{IMG:H2-fotomapa-moderno}}{{IMG:H2-fotomapa-vintage}}.',
-        nl: 'Tijdens het hele avontuur kunt u zien wat de volgende stop is en de geschatte afstand ernaartoe. Als u zich wilt oriënteren, kunt u ook op elk moment de kaartknoppen {{IMG:H2-fotomapa-moderno}}{{IMG:H2-fotomapa-vintage}} gebruiken.',
-        ja: 'アドベンチャーの間はいつでも、次の地点とそこまでのおおよその距離を確認できます。現在地を把握したい場合は、地図ボタン{{IMG:H2-fotomapa-moderno}}{{IMG:H2-fotomapa-vintage}}もいつでもご利用いただけます。',
-        de: 'Während des gesamten Abenteuers können Sie jederzeit einsehen, welches die nächste Station ist und wie weit sie ungefähr entfernt ist. Zur Orientierung können Sie außerdem jederzeit die Kartenschaltflächen {{IMG:H2-fotomapa-moderno}}{{IMG:H2-fotomapa-vintage}} verwenden.',
-        zh: '在整个冒险过程中，您可以随时查看下一个站点及其大致距离。如果需要辨别方向，也可以随时使用地图按钮{{IMG:H2-fotomapa-moderno}}{{IMG:H2-fotomapa-vintage}}。',
-        pl: 'Przez całą przygodę można sprawdzić, jaki jest następny przystanek i jaka jest do niego przybliżona odległość. Do orientacji w terenie w dowolnym momencie służą też przyciski mapy {{IMG:H2-fotomapa-moderno}}{{IMG:H2-fotomapa-vintage}}.',
-        pt: 'Ao longo de toda a aventura poderá consultar qual é a próxima paragem e a distância aproximada até ela. Se precisar de se orientar, pode também utilizar os botões de mapa {{IMG:H2-fotomapa-moderno}}{{IMG:H2-fotomapa-vintage}} a qualquer momento.',
-        ru: 'На протяжении всего приключения вы можете узнать, какая точка маршрута следующая, и приблизительное расстояние до неё. Если вам нужно сориентироваться, вы также можете в любой момент воспользоваться кнопками карты {{IMG:H2-fotomapa-moderno}}{{IMG:H2-fotomapa-vintage}}.',
-        uk: 'Протягом усієї пригоди ви можете дізнатися, яка точка маршруту наступна, і приблизну відстань до неї. Якщо вам потрібно зорієнтуватися, ви також можете будь-коли скористатися кнопками карти {{IMG:H2-fotomapa-moderno}}{{IMG:H2-fotomapa-vintage}}.',
+        es: 'Durante toda la aventura podrá consultar cuál es la siguiente parada y la distancia aproximada hasta ella. Si necesita orientarse, también puede utilizar el botón del mapa {{IMG:H2-fotomapa-moderno}} en cualquier momento.',
+        en: 'Throughout the adventure, you can check which is the next stop and its approximate distance. If you need to get your bearings, you can also use the map button {{IMG:H2-fotomapa-moderno}} at any time.',
+        fr: 'Tout au long de l’aventure, vous pourrez consulter quel est le prochain arrêt et la distance approximative qui vous en sépare. Si vous avez besoin de vous repérer, vous pouvez également utiliser le bouton de la carte {{IMG:H2-fotomapa-moderno}} à tout moment.',
+        it: 'Durante tutta l’avventura può consultare qual è la prossima tappa e la distanza approssimativa che la separa da essa. Per orientarsi, può anche usare in qualsiasi momento il pulsante della mappa {{IMG:H2-fotomapa-moderno}}.',
+        nl: 'Tijdens het hele avontuur kunt u zien wat de volgende stop is en de geschatte afstand ernaartoe. Als u zich wilt oriënteren, kunt u ook op elk moment de kaartknop {{IMG:H2-fotomapa-moderno}} gebruiken.',
+        ja: 'アドベンチャーの間はいつでも、次の地点とそこまでのおおよその距離を確認できます。現在地を把握したい場合は、地図ボタン{{IMG:H2-fotomapa-moderno}}もいつでもご利用いただけます。',
+        de: 'Während des gesamten Abenteuers können Sie jederzeit einsehen, welches die nächste Station ist und wie weit sie ungefähr entfernt ist. Zur Orientierung können Sie außerdem jederzeit die Kartenschaltfläche {{IMG:H2-fotomapa-moderno}} verwenden.',
+        zh: '在整个冒险过程中，您可以随时查看下一个站点及其大致距离。如果需要辨别方向，也可以随时使用地图按钮{{IMG:H2-fotomapa-moderno}}。',
+        pl: 'Przez całą przygodę można sprawdzić, jaki jest następny przystanek i jaka jest do niego przybliżona odległość. Do orientacji w terenie w dowolnym momencie służy też przycisk mapy {{IMG:H2-fotomapa-moderno}}.',
+        pt: 'Ao longo de toda a aventura poderá consultar qual é a próxima paragem e a distância aproximada até ela. Se precisar de se orientar, pode também utilizar o botão do mapa {{IMG:H2-fotomapa-moderno}} a qualquer momento.',
+        ru: 'На протяжении всего приключения вы можете узнать, какая точка маршрута следующая, и приблизительное расстояние до неё. Если вам нужно сориентироваться, вы также можете в любой момент воспользоваться кнопкой карты {{IMG:H2-fotomapa-moderno}}.',
+        uk: 'Протягом усієї пригоди ви можете дізнатися, яка точка маршруту наступна, і приблизну відстань до неї. Якщо вам потрібно зорієнтуватися, ви також можете будь-коли скористатися кнопкою карти {{IMG:H2-fotomapa-moderno}}.',
     }),
     UBIC_PARADAS_RESTANTES: _rChat({
         es: 'Utilice el botón correspondiente. Desde allí podrá consultar las paradas completadas y las que todavía quedan por visitar.',
@@ -2018,18 +2018,18 @@ export const RESPUESTAS_CHAT = {
         uk: 'Застосунок підлаштовує кнопки під вашу реальну ситуацію щомиті: чи прослухали ви аудіо повністю, чи перебуваєте достатньо близько до вказаної точки, чи відкрито завдання на екрані. Наприклад, кнопка завдань {{IMG:H4-fotoretos}} залишається неактивною, доки не закінчиться аудіо точки маршруту, а кнопка відео {{IMG:H2-fotodron}} вмикається лише під час пішохідних відрізків, ніколи — на точці маршруту. Так ви можете натиснути лише те, що справді має сенс у цей момент.',
     }),
     UBIC_BOTONES_SIEMPRE_ACTIVOS: _rChat({
-        es: 'Los botones de orientación y ayuda —como el mapa completo {{IMG:H2-fotomapa-moderno}}, el mapa vintage {{IMG:H2-fotomapa-vintage}} y el chat de soporte {{IMG:fotochat-boton}}— no dependen de dónde se encuentre ni de lo que haya completado: están para ayudarle en cualquier momento de la aventura, así que nunca se bloquean.',
-        en: 'Orientation and help buttons —such as the full map {{IMG:H2-fotomapa-moderno}}, the vintage map {{IMG:H2-fotomapa-vintage}}, and the support chat {{IMG:fotochat-boton}}— don’t depend on where you are or what you’ve completed: they’re there to help you at any point in the adventure, so they’re never blocked.',
-        fr: 'Les boutons d’orientation et d’aide —comme la carte complète {{IMG:H2-fotomapa-moderno}}, la carte vintage {{IMG:H2-fotomapa-vintage}} et le chat d’assistance {{IMG:fotochat-boton}}— ne dépendent ni de l’endroit où vous vous trouvez ni de ce que vous avez accompli : ils sont là pour vous aider à tout moment de l’aventure, donc ils ne se bloquent jamais.',
-        it: 'I pulsanti di orientamento e di aiuto —come la mappa completa {{IMG:H2-fotomapa-moderno}}, la mappa vintage {{IMG:H2-fotomapa-vintage}} e la chat di assistenza {{IMG:fotochat-boton}}— non dipendono dal luogo in cui si trova né da ciò che ha completato: sono lì per aiutarla in qualsiasi momento dell’avventura, quindi non si bloccano mai.',
-        nl: 'Oriëntatie- en hulpknoppen —zoals de volledige kaart {{IMG:H2-fotomapa-moderno}}, de vintagekaart {{IMG:H2-fotomapa-vintage}} en de ondersteuningschat {{IMG:fotochat-boton}}— hangen niet af van waar u zich bevindt of wat u heeft voltooid: ze zijn er om u op elk moment van het avontuur te helpen, dus ze worden nooit geblokkeerd.',
-        ja: '現在地マップ{{IMG:H2-fotomapa-moderno}}、ヴィンテージマップ{{IMG:H2-fotomapa-vintage}}、サポートチャット{{IMG:fotochat-boton}}などのガイド・ヘルプ系のボタンは、あなたがどこにいるか、何を完了したかに左右されません。アドベンチャーのどの時点でもあなたを助けるためにあるので、決して無効になりません。',
-        de: 'Orientierungs- und Hilfe-Schaltflächen —wie die vollständige Karte {{IMG:H2-fotomapa-moderno}}, die Vintage-Karte {{IMG:H2-fotomapa-vintage}} und der Support-Chat {{IMG:fotochat-boton}}— hängen weder davon ab, wo Sie sich befinden, noch davon, was Sie bereits abgeschlossen haben: Sie sind dazu da, Ihnen zu jedem Zeitpunkt des Abenteuers zu helfen, und werden daher nie blockiert.',
-        zh: '定向和帮助类按钮——例如完整地图{{IMG:H2-fotomapa-moderno}}、复古地图{{IMG:H2-fotomapa-vintage}}和客服聊天{{IMG:fotochat-boton}}——不受您所处位置或完成进度的影响：它们的作用是在冒险的任何时刻为您提供帮助，因此永远不会被禁用。',
-        pl: 'Przyciski orientacji i pomocy —takie jak pełna mapa {{IMG:H2-fotomapa-moderno}}, mapa w stylu vintage {{IMG:H2-fotomapa-vintage}} oraz czat wsparcia {{IMG:fotochat-boton}}— nie zależą od miejsca ani od tego, co już ukończono: są po to, by pomagać w każdym momencie przygody, więc nigdy się nie blokują.',
-        pt: 'Os botões de orientação e ajuda —como o mapa completo {{IMG:H2-fotomapa-moderno}}, o mapa vintage {{IMG:H2-fotomapa-vintage}} e o chat de suporte {{IMG:fotochat-boton}}— não dependem de onde se encontra nem do que já completou: estão ali para ajudar em qualquer momento da aventura, por isso nunca ficam bloqueados.',
-        ru: 'Кнопки для ориентирования и помощи —такие как полная карта {{IMG:H2-fotomapa-moderno}}, винтажная карта {{IMG:H2-fotomapa-vintage}} и чат поддержки {{IMG:fotochat-boton}}— не зависят ни от того, где вы находитесь, ни от того, что вы уже завершили: они предназначены помогать вам в любой момент приключения, поэтому никогда не блокируются.',
-        uk: 'Кнопки для орієнтування та допомоги —такі як повна карта {{IMG:H2-fotomapa-moderno}}, вінтажна карта {{IMG:H2-fotomapa-vintage}} і чат підтримки {{IMG:fotochat-boton}}— не залежать ні від того, де ви перебуваєте, ні від того, що вже завершили: вони покликані допомагати вам у будь-який момент пригоди, тому ніколи не блокуються.',
+        es: 'Los botones de orientación y ayuda —como el mapa completo {{IMG:H2-fotomapa-moderno}} y el chat de soporte {{IMG:fotochat-boton}}— no dependen de dónde se encuentre ni de lo que haya completado: están para ayudarle en cualquier momento de la aventura, así que nunca se bloquean.',
+        en: 'Orientation and help buttons —such as the full map {{IMG:H2-fotomapa-moderno}} and the support chat {{IMG:fotochat-boton}}— don’t depend on where you are or what you’ve completed: they’re there to help you at any point in the adventure, so they’re never blocked.',
+        fr: 'Les boutons d’orientation et d’aide —comme la carte complète {{IMG:H2-fotomapa-moderno}} et le chat d’assistance {{IMG:fotochat-boton}}— ne dépendent ni de l’endroit où vous vous trouvez ni de ce que vous avez accompli : ils sont là pour vous aider à tout moment de l’aventure, donc ils ne se bloquent jamais.',
+        it: 'I pulsanti di orientamento e di aiuto —come la mappa completa {{IMG:H2-fotomapa-moderno}} e la chat di assistenza {{IMG:fotochat-boton}}— non dipendono dal luogo in cui si trova né da ciò che ha completato: sono lì per aiutarla in qualsiasi momento dell’avventura, quindi non si bloccano mai.',
+        nl: 'Oriëntatie- en hulpknoppen —zoals de volledige kaart {{IMG:H2-fotomapa-moderno}} en de ondersteuningschat {{IMG:fotochat-boton}}— hangen niet af van waar u zich bevindt of wat u heeft voltooid: ze zijn er om u op elk moment van het avontuur te helpen, dus ze worden nooit geblokkeerd.',
+        ja: '現在地マップ{{IMG:H2-fotomapa-moderno}}、サポートチャット{{IMG:fotochat-boton}}などのガイド・ヘルプ系のボタンは、あなたがどこにいるか、何を完了したかに左右されません。アドベンチャーのどの時点でもあなたを助けるためにあるので、決して無効になりません。',
+        de: 'Orientierungs- und Hilfe-Schaltflächen —wie die vollständige Karte {{IMG:H2-fotomapa-moderno}} und der Support-Chat {{IMG:fotochat-boton}}— hängen weder davon ab, wo Sie sich befinden, noch davon, was Sie bereits abgeschlossen haben: Sie sind dazu da, Ihnen zu jedem Zeitpunkt des Abenteuers zu helfen, und werden daher nie blockiert.',
+        zh: '定向和帮助类按钮——例如完整地图{{IMG:H2-fotomapa-moderno}}和客服聊天{{IMG:fotochat-boton}}——不受您所处位置或完成进度的影响：它们的作用是在冒险的任何时刻为您提供帮助，因此永远不会被禁用。',
+        pl: 'Przyciski orientacji i pomocy —takie jak pełna mapa {{IMG:H2-fotomapa-moderno}} oraz czat wsparcia {{IMG:fotochat-boton}}— nie zależą od miejsca ani od tego, co już ukończono: są po to, by pomagać w każdym momencie przygody, więc nigdy się nie blokują.',
+        pt: 'Os botões de orientação e ajuda —como o mapa completo {{IMG:H2-fotomapa-moderno}} e o chat de suporte {{IMG:fotochat-boton}}— não dependem de onde se encontra nem do que já completou: estão ali para ajudar em qualquer momento da aventura, por isso nunca ficam bloqueados.',
+        ru: 'Кнопки для ориентирования и помощи —такие как полная карта {{IMG:H2-fotomapa-moderno}} и чат поддержки {{IMG:fotochat-boton}}— не зависят ни от того, где вы находитесь, ни от того, что вы уже завершили: они предназначены помогать вам в любой момент приключения, поэтому никогда не блокируются.',
+        uk: 'Кнопки для орієнтування та допомоги —такі як повна карта {{IMG:H2-fotomapa-moderno}} і чат підтримки {{IMG:fotochat-boton}}— не залежать ні від того, де ви перебуваєте, ні від того, що вже завершили: вони покликані допомагати вам у будь-який момент пригоди, тому ніколи не блокуються.',
     }),
     AUDIO_NO_ESCUCHO: _rChat({
         es: 'Compruebe que el volumen está activado y que su dispositivo no se encuentra en modo silencio. Si el contratiempo continúa, verifique que dispone de conexión a Internet y vuelva a pulsar Reproducir {{IMG:boton-audio-play}}.',
@@ -2431,20 +2431,20 @@ export const JAIME_SCENES = [
         ru: 'Для вас подготовлено несколько приключений. У каждого своя дистанция, продолжительность и рекомендуемый транспорт. Выберите то, что подходит вам больше всего.',
         uk: 'Для вас підготовлено кілька пригод. Кожна має свою відстань, тривалість і рекомендований транспорт. Оберіть ту, що найкраще вам підходить.',
     },
-    // 3 — Mapa vintage de la aventura
+    // 3 — La ruta de la aventura
     {
-        es: 'Un vistazo a su aventura al completo: paradas numeradas, ruta trazada. La ciudad entera, esperándole.',
-        en: 'Your full adventure at a glance: numbered stops, a mapped-out route — and the whole city waiting to be explored.',
-        fr: 'Votre aventure en un coup d\'œil : arrêts numérotés, itinéraire tracé — et toute la ville qui n\'attend que vous.',
-        it: 'La sua avventura in un colpo d\'occhio: tappe numerate, percorso tracciato. L\'intera città che la aspetta.',
-        nl: 'Uw avontuur in één oogopslag: genummerde haltes, uitgestippelde route — en de hele stad die op u wacht.',
-        ja: 'あなたの冒険を一目で確認：番号付きの停車地、描かれたルート — そして、街全体があなたを待っています。',
-        de: 'Ihr gesamtes Abenteuer auf einen Blick: nummerierte Stopps, eingezeichnete Route — und die ganze Stadt, die auf Sie wartet.',
-        zh: '一览您的完整冒险：编号停靠点、绘制好的路线——整座城市正等待着您的到来。',
-        pl: 'Cała przygoda w jednym spojrzeniu: ponumerowane przystanki, wytyczona trasa. Całe miasto czeka.',
-        pt: 'A sua aventura toda de relance: paragens numeradas, rota traçada — e a cidade inteira à sua espera.',
-        ru: 'Ваше приключение с первого взгляда: пронумерованные остановки, проложенный маршрут — и весь город, который вас ждёт.',
-        uk: 'Вся ваша пригода з першого погляду: пронумеровані зупинки, прокладений маршрут — і все місто, яке чекає на вас.',
+        es: 'Un vistazo a su aventura al completo: la ruta trazada y sus monumentos. La ciudad entera, esperándole.',
+        en: 'Your full adventure at a glance: the mapped-out route and its monuments — and the whole city waiting to be explored.',
+        fr: 'Votre aventure en un coup d\'œil : l\'itinéraire tracé et ses monuments — et toute la ville qui n\'attend que vous.',
+        it: 'La sua avventura in un colpo d\'occhio: il percorso tracciato e i suoi monumenti. L\'intera città che la aspetta.',
+        nl: 'Uw avontuur in één oogopslag: de uitgestippelde route en haar monumenten — en de hele stad die op u wacht.',
+        ja: 'あなたの冒険を一目で確認：描かれたルートとその名所 — そして、街全体があなたを待っています。',
+        de: 'Ihr gesamtes Abenteuer auf einen Blick: die eingezeichnete Route und ihre Sehenswürdigkeiten — und die ganze Stadt, die auf Sie wartet.',
+        zh: '一览您的完整冒险：绘制好的路线及沿途的古迹——整座城市正等待着您的到来。',
+        pl: 'Cała przygoda w jednym spojrzeniu: wytyczona trasa i jej zabytki. Całe miasto czeka.',
+        pt: 'A sua aventura toda de relance: a rota traçada e os seus monumentos — e a cidade inteira à sua espera.',
+        ru: 'Ваше приключение с первого взгляда: проложенный маршрут и его достопримечательности — и весь город, который вас ждёт.',
+        uk: 'Вся ваша пригода з першого погляду: прокладений маршрут і його визначні місця — і все місто, яке чекає на вас.',
     },
     // 4 — Grid de todos los botones
     {
@@ -2476,22 +2476,7 @@ export const JAIME_SCENES = [
         ru: 'Эта кнопка показывает полный маршрут вашего приключения и все ключевые точки для посещения.',
         uk: 'Ця кнопка показує повний маршрут вашої пригоди та всі ключові місця для відвідування.',
     },
-    // 6 — Botón mapa vintage (b2)
-    {
-        es: 'Este botón le mostrará el mismo mapa, pero con alma de época. Un estilo vintage que le transportará siglos atrás. ¿Cuál prefiere?',
-        en: 'The same map — but with a soul all of its own. A vintage style that takes you centuries back in time. Which do you prefer?',
-        fr: 'La même carte — mais avec tout le charme d\'une autre époque. Un style vintage qui vous replonge plusieurs siècles en arrière. Laquelle préférez-vous ?',
-        it: 'Questo pulsante le mostrerà la stessa mappa, ma con l\'anima di un\'altra epoca. Uno stile vintage che la riporterà indietro di secoli. Quale preferisce?',
-        nl: 'Dezelfde kaart — maar met de charme van een ander tijdperk. Een vintage stijl die u eeuwen terugvoert in de tijd. Welke heeft uw voorkeur?',
-        ja: '同じ地図ですが、まるで別の時代のような雰囲気があります。ヴィンテージスタイルで、何世紀も昔へと引き込まれます。どちらがお好みですか？',
-        de: 'Dieselbe Karte — aber mit dem Charme einer längst vergangenen Epoche. Ein Vintage-Stil, der Sie Jahrhunderte zurückversetzt. Welche gefällt Ihnen besser?',
-        zh: '同一张地图——却带着另一个时代的独特魅力。复古风格让您仿佛穿越数百年。您更喜欢哪一个？',
-        pl: 'Ten przycisk pokazuje tę samą mapę, ale z duszą dawnej epoki. Styl vintage, który przenosi o wieki wstecz. Którą mapę Państwo wolą?',
-        pt: 'O mesmo mapa — mas com todo o charme de outra época. Um estilo vintage que recua séculos no tempo. Qual prefere?',
-        ru: 'Та же карта — но с духом другой эпохи. Винтажный стиль, который перенесёт вас на несколько веков назад. Какая вам больше нравится?',
-        uk: 'Та сама карта — але з духом іншої епохи. Вінтажний стиль, який перенесе вас на кілька століть у минуле. Яка вам більше до вподоби?',
-    },
-    // 7 — Botón avanzar (b-av)
+    // 6 — Botón avanzar (b-av)
     {
         es: 'De parada en parada irá descubriendo maravillosos tesoros que le ofrece la ciudad, la aventura avanza con usted. Este botón se activa o desactiva automáticamente, siempre al ritmo que necesite.',
         en: 'Stop by stop, the city reveals its wonderful treasures as the adventure unfolds around you. This button switches on and off automatically — always keeping pace with you.',
@@ -2506,7 +2491,7 @@ export const JAIME_SCENES = [
         ru: 'Остановка за остановкой город открывает свои удивительные сокровища, пока приключение идёт в вашем темпе. Эта кнопка включается и выключается сама — всегда в нужный момент.',
         uk: 'Зупинка за зупинкою місто відкриває свої чудові скарби, поки пригода рухається у вашому темпі. Ця кнопка вмикається і вимикається сама — завжди саме тоді, коли потрібно.',
     },
-    // 8 — Botón imagen próxima parada (b4)
+    // 7 — Botón imagen próxima parada (b4)
     {
         es: '¿Llegando a una nueva parada? Pulse este botón y un vistazo a la imagen de su próxima parada le ayudará a reconocer el lugar al instante.',
         en: 'Coming up on a new stop? Tap this button for a quick look at the photo so you can spot the place straight away.',
@@ -2521,7 +2506,7 @@ export const JAIME_SCENES = [
         ru: 'Приближаетесь к новой остановке? Нажмите эту кнопку, чтобы взглянуть на фото и сразу узнать место.',
         uk: 'Наближаєтеся до нової зупинки? Натисніть цю кнопку, щоб поглянути на фото і відразу впізнати місце.',
     },
-    // 9 — Botón vídeo / dron (b3)
+    // 8 — Botón vídeo / dron (b3)
     {
         es: 'Para quienes prefieran anticiparse antes de llegar: pulsando este botón, un vídeo le guiará hasta la siguiente parada, sin perderse nada. Puede volver a ver el vídeo si lo necesita para no desviarse de la ruta designada.',
         en: 'Rather see where you\'re heading before you get there? Tap this button for a short video guide to the next stop. You can watch it again any time to stay on track.',
@@ -2536,7 +2521,7 @@ export const JAIME_SCENES = [
         ru: 'Хотите знать заранее, куда идти? Нажмите эту кнопку, и короткое видео проведёт вас к следующей остановке. Пересматривайте его сколько угодно, чтобы не сбиться с маршрута.',
         uk: 'Хочете знати, куди прямуєте, ще до прибуття? Натисніть цю кнопку, і коротке відео проведе вас до наступної зупинки. Переглядайте його скільки потрібно, щоб не збитися з маршруту.',
     },
-    // 10 — Botón audio principal
+    // 9 — Botón audio principal
     {
         es: 'En Busca del Tesoro es una experiencia audioguiada, interactiva y didáctica, ideal para descubrir la ciudad mientras juega. Este botón le permitirá escuchar las narraciones en el idioma que elija.',
         en: 'En Busca del Tesoro is an audio-guided, interactive experience designed to help you discover the city while you play. Use this button to listen to the commentary in the language of your choice.',
@@ -2551,7 +2536,7 @@ export const JAIME_SCENES = [
         ru: 'En Busca del Tesoro — это интерактивный опыт с аудиогидом, созданный для того, чтобы открывать город в игровой форме. С помощью этой кнопки слушайте комментарии на выбранном языке.',
         uk: 'En Busca del Tesoro — це інтерактивний досвід з аудіогідом, створений для того, щоб відкривати місто в ігровій формі. За допомогою цієї кнопки слухайте коментарі обраною мовою.',
     },
-    // 11 — Reto puzzle
+    // 10 — Reto puzzle
     {
         es: 'Cuando este botón se habilite, la diversión irá un paso más allá. Puzles, acertijos y pruebas le esperan.',
         en: 'When this button lights up, the fun takes it up a notch. Puzzles, riddles and challenges are waiting for you.',
@@ -2566,7 +2551,7 @@ export const JAIME_SCENES = [
         ru: 'Когда эта кнопка загорится, веселье выйдет на новый уровень. Головоломки, загадки и испытания уже ждут вас.',
         uk: 'Коли ця кнопка засвітиться, розваги виходять на новий рівень. Пазли, загадки та випробування вже чекають на вас.',
     },
-    // 12 — Reto preguntas MCQ
+    // 11 — Reto preguntas MCQ
     {
         es: '¿Y si las preguntas no fueran tan simples? Algunas son de opción múltiple y pueden tener más de una respuesta correcta. ¡Lea con atención antes de responder y observe su entorno!',
         en: 'Not all questions are as simple as they look. Some are multiple choice — and more than one answer may be correct. Read carefully, look around you and think before you tap!',
@@ -2581,7 +2566,7 @@ export const JAIME_SCENES = [
         ru: 'Не все вопросы так просты, как кажутся. Некоторые из них — с множественным выбором, и правильных ответов может быть несколько. Читайте внимательно, оглядывайтесь вокруг и думайте, прежде чем отвечать!',
         uk: 'Не всі запитання такі прості, якими здаються. Деякі мають множинний вибір — і правильних відповідей може бути кілька. Читайте уважно, озирайтеся навколо і думайте, перш ніж відповідати!',
     },
-    // 13 — Pausa / cámara / lugar recomendado
+    // 12 — Pausa / cámara / lugar recomendado
     {
         es: 'Valencia merece ser saboreada. Fotografíe, descanse, explore el lugar recomendado… Su aventura no tiene prisa. Tampoco usted. Le invitamos a recorrer sus calles, resolver enigmas y descubrir su patrimonio de una forma amena. Hagamos de la historia una experiencia divertida.',
         en: 'Valencia deserves to be savoured. Stop for a photo, take a rest, explore the recommended spot… There\'s no rush. Wander the streets, unravel the mysteries and discover the city\'s heritage at your own pace. Let\'s make history an experience worth remembering.',
@@ -2596,7 +2581,7 @@ export const JAIME_SCENES = [
         ru: 'Валенсия заслуживает того, чтобы её смаковали. Фотографируйте, отдыхайте, исследуйте рекомендованное место… Никуда не спешите. Прогуляйтесь по улицам, разгадайте загадки и откройте для себя наследие города в собственном темпе. Давайте вместе превратим историю в незабываемое переживание.',
         uk: 'Валенсія заслуговує на те, щоб нею насолоджуватися. Фотографуйте, відпочивайте, досліджуйте рекомендоване місце… Нікуди не поспішайте. Гуляйте вулицями, розгадуйте загадки та відкривайте спадщину міста у власному темпі. Зробімо разом з історії незабутній досвід.',
     },
-    // 14 — Fuera de ruta / botón ubicación (b6)
+    // 13 — Fuera de ruta / botón ubicación (b6)
     {
         es: '¿Se ha despistado? ¿Está lejos de la ruta predefinida? No se preocupe, este botón se activará automáticamente para mostrarle cómo volver a su aventura, simplemente púlselo cuando se active.',
         en: 'Lost your way? Wandered too far from the planned route? Don\'t worry — this button will activate automatically to show you how to get back on track. Just tap it when it lights up.',
@@ -2611,9 +2596,9 @@ export const JAIME_SCENES = [
         ru: 'Заблудились? Отошли слишком далеко от маршрута? Не беспокойтесь — эта кнопка автоматически активируется и покажет вам, как вернуться к приключению. Просто нажмите её, когда она загорится.',
         uk: 'Загубилися? Відійшли занадто далеко від маршруту? Не хвилюйтеся — ця кнопка автоматично активується і покаже вам, як повернутися до пригоди. Просто натисніть її, коли вона засвітиться.',
     },
-    // 15 — Caballero regresa caminando (escena visual, sin bocadillo)
+    // 14 — Caballero regresa caminando (escena visual, sin bocadillo)
     null,
-    // 16 — GPS error / caballero durmiendo / descanso largo
+    // 15 — GPS error / caballero durmiendo / descanso largo
     {
         es: 'Las grandes aventuras también necesitan una merecida pausa. Si necesita descansar y continuar más tarde, este botón se activará automáticamente para mostrarle cómo volver a su aventura al punto exacto donde lo dejó, simplemente púlselo cuando sienta que es el momento adecuado.',
         en: 'Even the greatest adventures deserve a well-earned rest. If you need to take a break and come back later, this button will activate automatically to show you how to return right where you left off. Tap it whenever you feel ready.',
@@ -2628,7 +2613,7 @@ export const JAIME_SCENES = [
         ru: 'Даже самые великие приключения нуждаются в заслуженном отдыхе. Если вам нужно остановиться и вернуться позже, эта кнопка автоматически активируется и покажет, как вернуться к приключению именно там, где вы остановились. Нажмите её, когда будете готовы.',
         uk: 'Навіть найбільші пригоди потребують заслуженого відпочинку. Якщо вам потрібно зупинитися і повернутися пізніше, ця кнопка автоматично активується і покаже, як повернутися до пригоди саме там, де ви зупинилися. Натисніть її, коли будете готові.',
     },
-    // 17 — Botón temporizador
+    // 16 — Botón temporizador
     {
         es: 'Cada aventura tiene un tiempo estimado de finalización. Aquí puede controlar el tiempo transcurrido en todo momento.',
         en: 'Every adventure has an estimated finish time. Check how much time has passed here whenever you like.',
@@ -2643,7 +2628,7 @@ export const JAIME_SCENES = [
         ru: 'Каждое приключение имеет расчётную продолжительность. Проверяйте здесь прошедшее время в любой момент.',
         uk: 'Кожна пригода має розрахункову тривалість. Перевіряйте тут час, що минув, коли завгодно.',
     },
-    // 18 — Asistente / preguntas frecuentes
+    // 17 — Asistente / preguntas frecuentes
     {
         es: 'Si tiene dudas durante su aventura, pulse este botón en cualquier momento para acceder a nuestro listado de preguntas frecuentes, trabajamos duro para que la experiencia le resulte cómoda y fluida.',
         en: 'If you have any questions during your adventure, tap this button at any time to access our frequently asked questions — we work hard to make your experience as comfortable and smooth as possible.',
@@ -2658,7 +2643,7 @@ export const JAIME_SCENES = [
         ru: 'Если во время вашего приключения возникнут вопросы, нажмите на эту кнопку в любой момент, чтобы открыть наш список часто задаваемых вопросов — мы делаем всё возможное, чтобы ваш опыт был максимально комфортным и приятным.',
         uk: 'Якщо під час вашої пригоди виникнуть запитання, натисніть цю кнопку будь-коли, щоб переглянути наш список поширених запитань — ми наполегливо працюємо, щоб ваш досвід був якомога зручнішим і приємнішим.',
     },
-    // 19 — Pantalla final
+    // 18 — Pantalla final
     {
         es: 'Todo preparado. Valencia le espera con sus monumentos, sus secretos y sus retos. ¡Que comience la aventura!',
         en: 'All set. Valencia is waiting — with its monuments, its secrets and its challenges. Let the adventure begin!',
@@ -2673,7 +2658,7 @@ export const JAIME_SCENES = [
         ru: 'Всё готово. Валенсия ждёт вас — с памятниками, тайнами и испытаниями. Пусть приключение начнётся!',
         uk: 'Все готово. Валенсія чекає на вас — з пам\'ятками, таємницями та випробуваннями. Нехай пригода розпочнеться!',
     },
-    // 20 — Botón listado de paradas
+    // 19 — Botón listado de paradas
     {
         es: 'Pulsando este botón puede saber el progreso de su aventura, úselo si necesita saber cuántas paradas le quedan para terminar su aventura.',
         en: 'Tap this button to check your adventure\'s progress — use it whenever you need to know how many stops you have left to finish.',

@@ -1,14 +1,14 @@
-.mapa-vintage-zoomable {
+.imagen-con-zoom {
     touch-action: none;
     cursor: grab;
     overscroll-behavior: contain;
 }
 
-.mapa-vintage-zoomable:active {
+.imagen-con-zoom:active {
     cursor: grabbing;
 }
 
-.mapa-vintage-zoomable > img {
+.imagen-con-zoom > img {
     transform-origin: center center;
     will-change: transform;
 }

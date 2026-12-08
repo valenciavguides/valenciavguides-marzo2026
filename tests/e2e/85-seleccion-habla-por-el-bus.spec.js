@@ -107,7 +107,7 @@ test.describe('SB — La pantalla de seleccion habla por el bus', () => {
 
   test('SB-4. El script clasico alcanza el bus cuando el usuario puede actuar', async ({ page }) => {
     // Los 7 envios del script clasico se disparan por acciones del usuario (elegir aventura,
-    // validar codigo, abrir el mapa vintage...), nunca al cargar. Lo que hay que garantizar es
+    // validar codigo, abrir la ruta de P7...), nunca al cargar. Lo que hay que garantizar es
     // que para entonces el bus ya esta publicado en ESE frame: si no, cambiarlos de
     // `parent.postMessage` a `globalThis.mensajeria` abriria una carrera en vez de cerrarla.
     const alcanzable = await frameSeleccion(page).evaluate(() => ({

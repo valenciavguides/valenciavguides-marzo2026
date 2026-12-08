@@ -6,18 +6,16 @@
  * En la ventana de la imagen (la galería del padre) las flechas y los números de mapa iban encima de la foto, y la ✗ en
  * la esquina. El usuario: la imagen menos alta y los controles debajo, entre la imagen y el texto, sin hueco arriba,
  * repartidos a lo ancho y sin solaparse; en una parada ◀ número ✗ ▶, en un tramo ◀ salida ✗ llegada ▶; 📌 y 🎯 dentro
- * del círculo de su número, y todos los círculos del mismo diámetro; sin número, sin círculo. El mapa a pantalla completa
- * no lleva fila: su ✗ sigue en la esquina.
+ * del círculo de su número, y todos los círculos del mismo diámetro; sin número, sin círculo.
  *
  *   VI-1  Una parada: la fila, en orden, ◀, el número con 📌, la ✗ y ▶.
  *   VI-2  Un tramo: ◀, la salida con 📌, la ✗, la llegada con 🎯 y ▶, en la primera imagen y en la última.
  *   VI-3  La fila va entre la imagen y el texto, sin pisar ninguno; sus círculos miden lo que la ✗ y están repartidos a lo
  *         ancho, sin solaparse; y la imagen empieza arriba del todo de la ventana.
  *   VI-4  Con una sola imagen, las dos flechas están, apagadas.
- *   VI-5  El mapa a pantalla completa (el mapa antiguo): sin fila, con su ✗.
  *
  * ROJO ANTES QUE VERDE: con la ventana anterior caen VI-1 a VI-4 (sin fila: las flechas y los números encima de la foto, y
- * en un tramo cada número en una sola imagen). VI-5 pasa con las dos.
+ * en un tramo cada número en una sola imagen).
  */
 'use strict';
 
@@ -27,7 +25,6 @@ const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./help
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const IMAGEN = 'imagenes/imagenes-aplicación/imagen-no-internet.png';
-const MAPA_ANTIGUO = 'imagenes/mapas-vintage/Av1_mapa.jpg';
 
 /** La fila, pieza a pieza: qué es cada una (flecha encendida o apagada, número con su emoji, ✗). */
 const fila = (page) => page.evaluate(() => {
@@ -107,15 +104,5 @@ test.describe('VI — La ventana de la imagen, con su fila de controles', () => 
   test('VI-4. Con una sola imagen, las dos flechas están, apagadas', async ({ page }) => {
     await abrir(page, { imagenes: [IMAGEN], tipo: 'parada', mapa_numero: 5 });
     expect(await fila(page)).toEqual(['◀ apagada', '📌5', '✗', '▶ apagada']);
-  });
-
-  test('VI-5. El mapa a pantalla completa: sin fila, con su ✗', async ({ page }) => {
-    // Como lo abre el padre (el mapa antiguo del selector de mapa): a pantalla completa y con su zoom.
-    await page.evaluate((u) => globalThis.mostrarImagenOverlay(u, 'Mapa', null, null, { objectFit: 'fill', fullHeight: true, zoomable: true }), '/' + MAPA_ANTIGUO);
-    await expect.poll(() => page.evaluate(() => !!document.getElementById('imagen-overlay')), { timeout: 10_000 }).toBe(true);
-    expect(await page.evaluate(() => ({
-      fila: !!document.getElementById('galeria-controles'),
-      equis: document.querySelectorAll('#imagen-overlay .btn-cerrar-overlay').length,
-    }))).toEqual({ fila: false, equis: 1 });
   });
 });

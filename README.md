@@ -162,7 +162,7 @@ valenciavguides/
 │
 ├── audios-aventuras/          # MP3 de pago, una carpeta por idioma con audio grabado
 ├── publico/                   # Copias de lo que enseña la demo gratis (textos, retos, audio, fotos, mapas, vídeo); las hace tools/build-demo.js
-├── imagenes/                  # Assets visuales (los de la app y, de pago, las fotos y los mapas antiguos)
+├── imagenes/                  # Assets visuales (los de la app, las fotos de pago y la ruta de cada aventura)
 ├── videos-aventuras/          # Vídeos de pago: el original del clip de la intro y, al grabarlos, los de los tramos
 │
 ├── docs/                      # ⭐ Documentación técnica

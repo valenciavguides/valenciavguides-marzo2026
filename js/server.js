@@ -37,7 +37,6 @@ const PROTECTED_FILES = [
     '/audios-aventuras/',         // MP3 de contenido de pago — acceso solo vía API autenticada
     '/imagenes/imagenes-aventuras/',   // Fotos de contenido de pago — acceso solo vía API autenticada
     '/imagenes/imagenes-idiomas/',     // Imágenes con texto de las paradas, una por idioma: contenido de pago, como las fotos
-    '/imagenes/mapas-vintage/',        // Los mapas antiguos de la aventura; la demo enseña su copia de publico/
     '/videos-aventuras/',              // Vídeos de contenido de pago (dron por tramo) — igual que audio
     '/backend/'
 ];

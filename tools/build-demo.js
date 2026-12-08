@@ -25,7 +25,7 @@
  *   publico/puzzles/puzzles.json                  solo el puzzle de introducción, PZ-intro (P6) ← js/puzzles-aventuras.js
  *   publico/audios/<idioma>/audios.json           { aventura: { intro, tieneAudio } } (P9 y P11) ← js/audios-aventuras.js
  *   publico/audios/<idioma>/<mp3>                 la copia del audio de introducción, si tiene fichero
- *   publico/imagenes/mapas-vintage/<jpg>          la copia de cada mapa de js/mapa-vintage-aventuras.js (P7 y video-intro.html)
+ *   publico/imagenes/mapas-de-ruta/<jpg>          la copia de cada ruta de js/mapas-de-ruta.js (P7 y video-intro.html)
  *   publico/imagenes/<foto> y publico/videos/<mp4> la copia de cada fichero de MEDIA_DEMO, con su mismo nombre
  *
  * Una pieza que falta en los originales no se inventa: se nombra, y la carpeta no se da por buena (--comprobar sale con 1;
@@ -52,12 +52,12 @@ const FUENTES = {
     normativa: 'js/normativa-cumplimiento.js',
     agradecimientos: 'js/agradecimientos-aventuras.js',
     ui: 'js/traducciones-ui.js',
-    mapas: 'js/mapa-vintage-aventuras.js',
+    mapas: 'js/mapas-de-ruta.js',
 };
 
 // La foto de cada tarjeta de aventura (P7, P9 y P13: IMAGENES_AVENTURAS de En-busca-del-tesoro.html nombra estas
 // copias), la de las Torres de Serranos de video-intro.html y su clip. Lo demás que copia la demo sale de los datos: los
-// mapas, de su tabla; el audio, de sus entradas.
+// rutas, de su tabla; el audio, de sus entradas.
 const MEDIA_DEMO = [
     'imagenes/imagenes-aventuras/plaza_de_la_almoina.jpg',
     'imagenes/imagenes-aventuras/plaza_de_la_virgen.jpg',
@@ -129,7 +129,7 @@ async function generarPublico({ staged = false } = {}) {
     const { NORMATIVA_CUMPLIMIENTO } = await mod(FUENTES.normativa);
     const { AGRADECIMIENTOS_AVENTURAS } = await mod(FUENTES.agradecimientos);
     const { JAIME_SCENES } = await mod(FUENTES.ui);
-    const { MAPAS_VINTAGE } = await mod(FUENTES.mapas);
+    const { MAPAS_DE_RUTA } = await mod(FUENTES.mapas);
 
     const textos = new Map();
     const copias = new Map();
@@ -209,7 +209,7 @@ async function generarPublico({ staged = false } = {}) {
         textos.set(`${CARPETA}/audios/${carpeta}/audios.json`, json(audios));
     }
 
-    for (const ruta of Object.values(MAPAS_VINTAGE ?? {})) copias.set(`${CARPETA}/imagenes/mapas-vintage/${path.posix.basename(ruta)}`, ruta);
+    for (const ruta of Object.values(MAPAS_DE_RUTA ?? {})) copias.set(`${CARPETA}/imagenes/mapas-de-ruta/${path.posix.basename(ruta)}`, ruta);
     for (const original of MEDIA_DEMO) copias.set(copiaDeMedia(original), original);
 
     return { textos, copias, faltas };

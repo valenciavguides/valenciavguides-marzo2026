@@ -227,7 +227,7 @@ Al arrancar `codigo-padre.html`:
 4. Cuando `SELECCION.CODIGO_VALIDADO` llega (P14, solo prod): el handler está vacío — solo registra que el código fue validado con un log. GPS, iframes y datos de aventura se activan en P15.
 5. Cuando `SELECCION.P15_MOSTRADA` llega: carga hijo1-4 y hijo6 (`cargarRestoDeiframes`) e hijo5 solo con el modo DEV (`cargarHijoCasa`, §24), y a la vez pide los datos (`_fase2CargarDatos`) sin esperarlos —si no llegan, los vuelve a pedir el bus y la activación espera a que lleguen, §31.1—; marca `_iframesPreCargadosP15 = true` en cuanto terminan los hijos, y **después** activa GPS, en prod y en dev por igual. En prod, el orden garantiza que hijo2 ya está en modo CASA cuando llegan las primeras posiciones GPS — la proximidad no avanza la aventura hasta que el modo cambia a AVENTURA. Cuando `SELECCION.AVENTURA_ACTIVADA` llega (P17): fast-path si `_iframesPreCargadosP15 === true` (salta recarga); si no, carga iframes como fallback.
 
-> **Antes de P15 no se descarga ningún dato de aventura.** En el flujo de incorporación la carga la dispara únicamente `SELECCION.P15_MOSTRADA` (la otra llamada es la reanudación de una aventura ya empezada, que no pasa por P15): ni la secuencia de arranque ni `SELECCION.CODIGO_VALIDADO` la provocan. Con `aventuraSeleccionada` vacía no hay en memoria ni coordenadas, ni audios, ni mapas vintage, ni puzzles — y tampoco GPS ni iframes hijo. El índice de aventuras (`js/indice-aventuras.js`) sí está desde el arranque, porque lo carga la FASE 1: es el catálogo (nombre, plazo, categoría y disponibilidad de cada aventura, y el nombre de cada idioma), no contenido de pago.
+> **Antes de P15 no se descarga ningún dato de aventura.** En el flujo de incorporación la carga la dispara únicamente `SELECCION.P15_MOSTRADA` (la otra llamada es la reanudación de una aventura ya empezada, que no pasa por P15): ni la secuencia de arranque ni `SELECCION.CODIGO_VALIDADO` la provocan. Con `aventuraSeleccionada` vacía no hay en memoria ni coordenadas, ni audios, ni puzzles — y tampoco GPS ni iframes hijo. El índice de aventuras (`js/indice-aventuras.js`) sí está desde el arranque, porque lo carga la FASE 1: es el catálogo (nombre, plazo, categoría y disponibilidad de cada aventura, y el nombre de cada idioma), no contenido de pago.
 >
 > **Lo que sí baja en el arranque, antes de P14, es `aventuras-ID-padre.js`** (1,7 MB), porque `codigo-padre.html` lo importa de forma **estática** — el único import estático de datos que queda (§22.12). **No es una fuga de contenido de pago, y es una decisión tomada:** ese fichero no lleva ni un texto, ni un audio, ni una respuesta de reto. Solo `padreid`, `tipo`, `nombre` de parada, `parada_id`/`tramo_id`, `numero_mapa` y los **ids** de texto, audio y reto — punteros a un contenido que sí está protegido. Lo que revela es el itinerario, y que el itinerario se vea no importa. Queda por tanto **fuera de `PROTECTED_FILES` a propósito**; lo único que sigue en pie de esos 1,7 MB es su coste de descarga en el arranque, que es una cuestión de rendimiento, no de seguridad.
 >
@@ -570,7 +570,7 @@ Las piezas que declara cada hijo:
 |-------|--------|
 | `seleccion` | las dieciocho pantallas (`pantalla1` … `pantalla18`) |
 | `hijo1-opciones` | el botón «más opciones» y sus iconos |
-| `hijo2` | los seis botones de la columna de la derecha: avanzar, la imagen, el vídeo, la ubicación, el mapa completo y el mapa antiguo |
+| `hijo2` | los cinco botones de la columna de la derecha: avanzar, la imagen, el vídeo, la ubicación y el mapa completo |
 | `hijo3` | el reproductor de audio, la barra del audio y el botón de retos |
 | `hijo4` | la ventana del reto, el botón de retos, la ayuda (🆘❓), saltar el reto (⏩) y seguir (➣🎯) |
 | `hijo5` | el botón del GPS, la ventana de las paradas y su lista |
@@ -628,7 +628,7 @@ El padre no tiene a nadie por encima que lo vigile, y si no arranca no hay aplic
 | Hijo | MODO CASA | MODO AVENTURA |
 |------|-----------|---------------|
 | **hijo1** `extrainfo-hijo1.html` | Disponible, sin cambios. | Disponible, sin cambios. No tiene lógica específica de modo. |
-| **hijo2** `coordenadas-hijo2.html` | Sin mapa propio — lo gestiona el padre. 6 botones de navegación activos. Sin pantallas de aviso por distancia (`verificarDistanciaYActualizarBotones()` solo actúa si `modo==='aventura'`). Sin `CAMBIO_PARADA` automático — nunca lo envía en ningún modo (matiz sobre "sin validaciones de distancia" en §2.6). | Sin mapa propio — lo gestiona el padre. Detecta proximidad GPS a paradas/tramos y envía `LLEGADA_DETECTADA` al padre (solo marca `pending.llegada`, nunca `CAMBIO_PARADA`). Notifica al padre la distancia real si el usuario se aleja, y el padre muestra la pantalla de aviso que corresponda (§31.4). |
+| **hijo2** `coordenadas-hijo2.html` | Sin mapa propio — lo gestiona el padre. 5 botones de navegación activos. Sin pantallas de aviso por distancia (`verificarDistanciaYActualizarBotones()` solo actúa si `modo==='aventura'`). Sin `CAMBIO_PARADA` automático — nunca lo envía en ningún modo (matiz sobre "sin validaciones de distancia" en §2.6). | Sin mapa propio — lo gestiona el padre. Detecta proximidad GPS a paradas/tramos y envía `LLEGADA_DETECTADA` al padre (solo marca `pending.llegada`, nunca `CAMBIO_PARADA`). Notifica al padre la distancia real si el usuario se aleja, y el padre muestra la pantalla de aviso que corresponda (§31.4). |
 | **hijo3** `audio-hijo3.html` | Reproducción bajo demanda. `retosBtn` **habilitado inmediatamente** si la parada tiene `reto_id`; deshabilitado en tramos o paradas sin reto. | Audio enviado automáticamente al llegar a cada parada (`AUDIO.REPRODUCIR_REQUEST`). `retosBtn` habilitado tras `FIN_REPRODUCCION` (o inmediatamente si sin audio). |
 | **hijo4** `retos-hijo4.html` | Solo se enseña con la ventana del reto abierta (`mostrarHijo4()`); el reto se pide con `retosBtn` de hijo3. No tiene lógica de modo propia. | Igual que en CASA. Al cambiar de modo sin un reto abierto, vacía la ventana del reto. |
 | **hijo5** `boton-casa-hijo5.html` *(desarrollo)* | Botón GPS en rojo "OFF". Lista de paradas navegable manualmente. | Botón GPS en verde "ON". Ventana de paradas oculta; el resaltado de la parada actual sigue los `NAVEGACION.CAMBIO_PARADA` que manda el padre. |
@@ -842,7 +842,7 @@ Estos emojis aparecen durante las 18 pantallas de demo/selección, antes de que 
 | Emoji | Dónde aparece | Para qué sirve |
 |-------|---------------|-----------------|
 | ➣ | El botón de avanzar de **quince** de las dieciocho pantallas: P1, P3, P5, P6, P8, P9, P10, P11, P12, P13, P14, P15, P16, P17, P18 | Flecha de navegación "ir a la siguiente pantalla". Nunca va suelta: cada botón lleva **dos**, en `<div class="contenedor-flecha">` y `<div class="contenedor-flecha segunda">`, que es lo que produce la animación de flecha doble. Las tres pantallas sin ➣ no tienen botón propio de avanzar: P2 avanza al tocar una bandera, P4 lo cede al iframe de `video-intro.html` y P7 al tocar una tarjeta de aventura |
-| ✗ | Los tres botones rojos de rechazo (P3, P9 y P13), el botón de cerrar del overlay de mapa vintage (la ✗ común, `.btn-cerrar-overlay` con `.icono-x-cerrar`, §4.3) y el feedback de formato de código insuficiente (P14, `<span class="visual-feedback error">`, menos de 4 caracteres) | Cancelar selección, cerrar o indicar formato inválido. **P14 no muestra ✓ de "código correcto"** porque no hay nada que validar localmente (ver §16.2) |
+| ✗ | Los tres botones rojos de rechazo (P3, P9 y P13), el botón de cerrar de la ruta de P7 (la ✗ común, `.btn-cerrar-overlay` con `.icono-x-cerrar`, §4.3) y el feedback de formato de código insuficiente (P14, `<span class="visual-feedback error">`, menos de 4 caracteres) | Cancelar selección, cerrar o indicar formato inválido. **P14 no muestra ✓ de "código correcto"** porque no hay nada que validar localmente (ver §16.2) |
 | ✓ / ✗ | Cada opción de los retos R-1 (P8) y R-2 (P16), como `<span class="tick">` y `<span class="x">` | Nacen con `display:none` y se revelan al responder: acierto y fallo por opción |
 | 💳 | Pantalla de pago (P12) | Icono de la pasarela de pago (aún no implementada) |
 | 🔑 ✒️ ❓ | Pantalla de activación (P14), los tres seguidos a `font-size:3rem` | Se necesita un código de acceso; acompañamiento del campo de entrada; ayuda e instrucciones |
@@ -856,13 +856,13 @@ flowchart TD
     P1([P1\nBienvenida\nlogo, pantalla inicial]) -- btn-mundo-verde --> P2
     P2[P2\nSelección de idioma\n12 banderas]
     P2 --> P3{P3\nConfirmar idioma\n➣ / ✗}
-    P3 -- ➣ --> P4[P4\nvideo-intro.html en iframe\n20 escenas, ver §35]
+    P3 -- ➣ --> P4[P4\nvideo-intro.html en iframe\n19 escenas, ver §35]
     P3 -- ✗ --> P2
     P4 --> P5[P5\nImagen En Busca del Tesoro]
     P5 --> P6{P6\nPuzzle interactivo}
     P6 -- imagen existe --> P6b[Usuario resuelve puzzle\n#btn-continuar-puzzle ➣ aparece] --> P7
     P6 -- no existe --> P7
-    P7[P7\nSelección de aventura\noverlay mapa vintage al elegir]
+    P7[P7\nSelección de aventura\nla ruta al elegir]
     P7 --> P8{P8\nReto R-1\ntipo test}
     P8 -- falla --> P8
     P8 -- acierta → 1.5s --> P9{P9\nConfirmar aventura\n→ / ✗}
@@ -909,7 +909,7 @@ Una vez en modo AVENTURA, estos emojis aparecen en la interfaz:
 
 | Emoji | Componente | Para qué sirve |
 |-------|------------|-----------------|
-| ✗ | Toda capa que se cierra, en todos los frames | Botón de cerrar. Siempre el mismo marcado, `<button class="btn-cerrar-overlay"><span class="icono-x-cerrar">✗</span></button>`, y el mismo aspecto, que vive en una sola hoja, `css/boton-cerrar.css`: círculo naranja `#F28500` con borde verde `#50C878` de 5 px, glifo `#0F0616` estirado en vertical (`scaleY(1.4)`) y desplazado dentro de su círculo 0,1 de su letra hacia arriba y 0,1 hacia la derecha (`translate(0.1em, -0.1em)`: en un móvil, de 2,4 a 2,7 px, y en cualquier pantalla la misma fracción de la ✗; spec 266), sombra, y al pasar el ratón se oscurece (`#d97400`, borde `#3ea862`) y crece un 10 %. El tamaño es `--vv-equis`, `clamp(52px, 16.25vmin, 58.5px)`, en píxeles y no en `rem`, porque cada documento tiene su propio tamaño de letra raíz: así mide lo mismo en todos. Lo enlazan el padre (26 ✗: la galería, la ventana sin imágenes, las dos del vídeo, la de error, la del mapa completo, las seis pantallas de distancia, la de señal GPS, la de sin internet, los diez carteles, el modal de tiempo agotado y el listado de paradas), la selección (el mapa vintage), hijo6 (la cabecera del asistente, con `.btn-cerrar-en-linea`, que la pone dentro de su fila y sin el `z-index` de la esquina —a un elemento flex el `z-index` le cuenta aunque sea `static`—, de modo que el modal del asistente la tapa; y la de ese modal), mapa-completo (la ficha de un monumento), video-intro (las ✗ del tutorial, cada una en su sitio de la escena) y las cuatro páginas que abre hijo1 (con `.btn-cerrar-pagina`). Ningún documento lleva una copia del estilo; solo su posición dentro de la capa. La del mapa completo no se ve mientras está abierta la ficha de un monumento: se cierra primero la ficha, con la suya (§11, «El mapa completo») |
+| ✗ | Toda capa que se cierra, en todos los frames | Botón de cerrar. Siempre el mismo marcado, `<button class="btn-cerrar-overlay"><span class="icono-x-cerrar">✗</span></button>`, y el mismo aspecto, que vive en una sola hoja, `css/boton-cerrar.css`: círculo naranja `#F28500` con borde verde `#50C878` de 5 px, glifo `#0F0616` estirado en vertical (`scaleY(1.4)`) y desplazado dentro de su círculo 0,1 de su letra hacia arriba y 0,1 hacia la derecha (`translate(0.1em, -0.1em)`: en un móvil, de 2,4 a 2,7 px, y en cualquier pantalla la misma fracción de la ✗; spec 266), sombra, y al pasar el ratón se oscurece (`#d97400`, borde `#3ea862`) y crece un 10 %. El tamaño es `--vv-equis`, `clamp(52px, 16.25vmin, 58.5px)`, en píxeles y no en `rem`, porque cada documento tiene su propio tamaño de letra raíz: así mide lo mismo en todos. Lo enlazan el padre (26 ✗: la galería, la ventana sin imágenes, las dos del vídeo, la de error, la del mapa completo, las seis pantallas de distancia, la de señal GPS, la de sin internet, los diez carteles, el modal de tiempo agotado y el listado de paradas), la selección (la ruta de P7), hijo6 (la cabecera del asistente, con `.btn-cerrar-en-linea`, que la pone dentro de su fila y sin el `z-index` de la esquina —a un elemento flex el `z-index` le cuenta aunque sea `static`—, de modo que el modal del asistente la tapa; y la de ese modal), mapa-completo (la ficha de un monumento), video-intro (las ✗ del tutorial, cada una en su sitio de la escena) y las cuatro páginas que abre hijo1 (con `.btn-cerrar-pagina`). Ningún documento lleva una copia del estilo; solo su posición dentro de la capa. La del mapa completo no se ve mientras está abierta la ficha de un monumento: se cierra primero la ficha, con la suya (§11, «El mapa completo») |
 | 🔄 | Puzzle (puzzle.html) | Reiniciar el puzzle |
 | ⏸️ / ▶️ | Puzzle (puzzle.html) | Pausar / reanudar el puzzle |
 | ⏩ | Puzzle (puzzle.html) y Retos (retos-hijo4.html) | Saltar el reto/puzzle sin resolverlo — se da por aprobado igualmente (§13, "Saltar un reto o puzzle roto") |
@@ -1161,12 +1161,11 @@ Cubierto por `tests/e2e/24-camara-sigue-usuario.spec.js` (CAM-1/2/3/4): confirma
 
 ### 4.7. Botones del hijo 2 (coordenadas) — iconos por imagen
 
-Los 6 botones del panel de `coordenadas-hijo2.html` no usan emojis sino imágenes PNG. Orden en el HTML (de arriba a abajo):
+Los 5 botones del panel de `coordenadas-hijo2.html` no usan emojis sino imágenes PNG. Orden en el HTML (de arriba a abajo):
 
 | ID | Imagen PNG | Mensaje enviado al padre | Acción |
 |----|-----------|--------------------------|--------|
 | `btn-mapa-completo` | `H2-fotomapa-moderno.png` | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` `{}` | Abre el mapa interactivo completo de la aventura elegida en overlay; de qué aventura lo decide el padre |
-| `btn-mapa-jpg` | `H2-fotomapa-vintage.png` | `NAVEGACION.MOSTRAR_MAPA_VINTAGE` `{}` | Abre el JPG del mapa vintage de la aventura elegida; la URL y la aventura las decide el padre |
 | `btn-video` | `H2-fotodron.png` | `UI.ACCION_USUARIO` `{ accion: 'reproducir-video' }` | Solo disponible en **tramos**, y no con un reto abierto. Pide el vídeo de dron del tramo; cuál es lo decide el padre con el elemento en el que está el usuario (§10.5, FASE 11). Deshabilitado en paradas |
 | `btn-imagen` | `H2-fotoproximo-monumento.png` | `UI.ACCION_USUARIO` `{ accion: 'mostrar-imagen' }` | Pide la imagen o la galería del monumento del elemento actual, con su texto; qué enseñar lo decide el padre con sus datos (§10.5, FASE 11). Habilitado salvo con un reto abierto: el padre manda `NAVEGACION.ACTUALIZAR_ESTADO { retoActivo: true }` al abrirlo y `{ retoActivo: false }` al completarlo. Fuera de rango no cambia (§31.4 — el usuario necesita ver qué está buscando) |
 | `btn-avanzar` | `fotoruta-A-B.png` | `NAVEGACION.GPS.ACTIVAR`, sin datos | Botón de progresión — **única puerta de confirmación explícita para pasar al siguiente elemento, en paradas y en tramos por igual**. Lo enciende y lo apaga un solo sitio del padre, `_decidirAvanzar()` (§29.4): encendido solo en AVENTURA, sin un reto abierto, sin el bloqueo de 5 km, sin estar el usuario fuera de rango (desde que hijo2 confirma la salida, sin esperar a la gracia) y con el elemento completado (parada: audio + llegada + reto; tramo: audio + llegada — ver §4.7d); hijo2 no lo enciende por su cuenta. Al pulsar, el padre pregunta al mismo sitio: si está encendido, llama `progresarSiguienteElemento()` — el siguiente `CAMBIO_PARADA` revela de inmediato la navegación del nuevo elemento (§4.7d, no depende de ningún flag); si no, no avanza — el trazado del elemento activo ya está visible desde que se activó (§4.7d). El GPS **nunca avanza la aventura por sí solo**: en ningún caso, ni parada ni tramo — la llegada al destino es una de las condiciones del elemento, nunca sustituye la pulsación. El tracking GPS en sí **nunca se detiene** |
@@ -1177,7 +1176,6 @@ flowchart LR
     A([Usuario pulsa\nbotón hijo2]) --> B{¿Qué botón?}
 
     B -- btn-mapa-completo --> C["NAVEGACION.MOSTRAR_MAPA_COMPLETO\n→ overlay mapa-completo.html"]
-    B -- btn-mapa-jpg --> D["NAVEGACION.MOSTRAR_MAPA_VINTAGE\n→ overlay JPG vintage"]
     B -- btn-video --> E{¿Tramo activo?}
     E -- Sí --> F["UI.ACCION_USUARIO\naccion: 'reproducir-video'\n→ vídeo de dron del tramo"]
     E -- No/Parada --> G["Acción bloqueada\n(no disponible en paradas)"]
@@ -1331,17 +1329,17 @@ Vive en un `<script>` clásico propio de `codigo-padre.html` (no un `type="modul
 
 **Sin imágenes:** si `opciones.imagenes` está vacío y `urlImagen` tampoco es una URL usable, `_mostrarOverlaySinImagenes(mensajeError)` muestra un icono 🖼️ atenuado con el texto de aviso.
 
-**Con imágenes — `_mostrarOverlayGaleria()` + `_galeriaEstado`** (`{ imagenes, indice, tipo, mapa_numero, objectFit, fullHeight }`, módulo-scoped, se resetea en cada apertura y al cerrar):
+**Con imágenes — `_mostrarOverlayGaleria()` + `_galeriaEstado`** (`{ imagenes, indice, tipo, mapa_numero }`, módulo-scoped, se resetea en cada apertura y al cerrar):
 
-- **La fila de controles** (`_galeriaRenderizarControles`, `#galeria-controles`), debajo de la imagen, entre la imagen y el texto, sin hueco arriba: la imagen empieza arriba del todo de la ventana y pierde la altura de la fila (`--galeria-fila-alto`, el diámetro de la ✗ más 1rem). En una **parada** (o el punto de salida), `◀`, el número, la ✗ y `▶`; en un **tramo**, `◀`, la salida, la ✗, la llegada y `▶`, en todas sus imágenes. Todo son círculos del diámetro de la ✗ (`--vv-equis`), repartidos a lo ancho (`justify-content: space-evenly`) sin solaparse. La ✗ es la común en su variante de fila (`.btn-cerrar-en-linea`). Las flechas están siempre, apagadas en los extremos (`.disabled`, `.inactiva`, sin escucha): la fila no cambia de forma al pasar de imagen, y con una sola imagen salen las dos apagadas; no dan la vuelta. El mapa a pantalla completa (`fullHeight`) no lleva fila: su ✗ va en la esquina.
+- **La fila de controles** (`_galeriaRenderizarControles`, `#galeria-controles`), debajo de la imagen, entre la imagen y el texto, sin hueco arriba: la imagen empieza arriba del todo de la ventana y pierde la altura de la fila (`--galeria-fila-alto`, el diámetro de la ✗ más 1rem). En una **parada** (o el punto de salida), `◀`, el número, la ✗ y `▶`; en un **tramo**, `◀`, la salida, la ✗, la llegada y `▶`, en todas sus imágenes. Todo son círculos del diámetro de la ✗ (`--vv-equis`), repartidos a lo ancho (`justify-content: space-evenly`) sin solaparse. La ✗ es la común en su variante de fila (`.btn-cerrar-en-linea`). Las flechas están siempre, apagadas en los extremos (`.disabled`, `.inactiva`, sin escucha): la fila no cambia de forma al pasar de imagen, y con una sola imagen salen las dos apagadas; no dan la vuelta.
 - **Los números** (`.galeria-numero`, con `.galeria-numero-emoji` y `.galeria-numero-texto`): el emoji va dentro del círculo de su número, 📌 en el de una parada y en la salida de un tramo, 🎯 en la llegada. La salida es el primer trozo de la cadena del tramo y la llegada, el último (en `"7→4→8"`, el 7 y el 8; los de en medio son los puntos por los que pasa). Lo que dice cada número lo decide la misma lectura que el listado de paradas (§7.2): `_etiquetasNumeroDeMapa(tipo, mapa_numero)` (Script 2, publicada en `globalThis` porque la galería está en el script clásico) devuelve `{ salida, llegada }`, con los números de cada trozo escritos por `_textoNumerosDeMapa()` con `/` entre ellos (`"22/23"`; `"5,7"` y `"v7-v8"` salen `5/7` y `v7/v8`; los de más de tres caracteres, en letra más pequeña, `.largo`); un trozo sin número (`"-"`) da `null`, y ese sitio no lleva círculo, emoji incluido. Si la función publicada falta, la fila sale sin números y lo dice un error en el log. Lo comprueban los specs 175, 176 y 260.
 - **Texto de parada** (`textoParada = {title, content}`, opcional) — se muestra en un panel bajo la imagen, con `title` de encabezado (`h3.texto-parada-titulo`; vacío, sin encabezado). `_handleMostrarImagen()` pone de `title` el rótulo del elemento («📌N: nombre» o «📌N: inicio → 🎯: fin») y de `titulo` —el `alt` de la foto— su nombre, los dos del compositor de los nombres en pantalla (§10.1, «Nombres en pantalla»; `_rotuloDe` y `_nombreDe`, que publica Script 2); sin ellos, el texto sale sin encabezado y la foto con el `alt` «Imagen de la parada», y lo dice un `error`. El título pasa por `escaparHTML()` (`js/utils.js`, la misma con que escapa todo el padre): sale como texto, sin HTML. La galería vive en un script clásico, que no puede importar, y la toma de `globalThis.escaparHTML`, que publica Script 1. El contenido pasa por `_galeriaSanitizarHTML()` — permite un conjunto reducido de etiquetas (`p, br, strong, b, em, i, u, h1-h4, span, ul, ol, li, img, mark`) y solo el atributo `style` en general más `src`/`alt` en `img`; cualquier otra etiqueta se desenvuelve conservando su contenido (no se borra el texto de dentro). Las imágenes inline solo se permiten si `src` empieza por `imagenes/` — cualquier otra ruta se elimina y se sustituye por `alt="[imagen no permitida]"`.
 - **El texto se agranda con los dedos, y se queda así:** el pellizco con dos dedos o Ctrl+rueda (y el pellizco del panel táctil del ordenador, que llega como Ctrl+rueda) sobre el texto (`#texto-parada-overlay`) agranda o achica solo su letra, también la de su título, no la ventana ni la imagen (decisión del usuario). Lo hace `zoomDelTexto(elemento, clave)` (`js/utils.js`, que la galería engancha con `import()`, por ser un script clásico): pone la escala en `--escala-texto`, que el CSS multiplica por el tamaño de su letra, entre 0,8 y 3; la recuerda por su clave (`ventana-de-la-imagen`) mientras la app está abierta, y la ventana que se vuelve a abrir la conserva. Un dedo desplaza el texto (`touch-action: pan-y`). En la pantalla principal esos gestos no acercan la página (`js/sin-zoom-de-pagina.js`): `zoomDelTexto` solo los lee. Spec 261.
 - **Si el elemento no tiene texto con contenido** (`_handleMostrarImagen()` lo busca por el `texto_id` de su fila con `cargarTextos()`, §10.20, "HTTP / fetch — capa de datos"): en vez de dejar el panel vacío y sin explicación, `_handleMostrarImagen()` construye un `textoParada` sintético — `{title:'', content:'<p style="...">📖 [mensaje traducido]</p>'}` — con `MSG_TEXTO_PARADA_NO_DISPONIBLE` (`js/traducciones-ui.js`, 12 idiomas, `globalThis.idiomaSeleccionado`). Sobrevive `_galeriaSanitizarHTML()` sin problema (`p`/`style` están permitidos) y se renderiza exactamente igual que un texto real, solo que con el aviso en vez del contenido de la parada — mismo patrón visual (icono + texto atenuado) que `_mostrarOverlaySinImagenes()`/`_mostrarVideoSinUrl()` para imagen/vídeo.
 - **Imágenes que dependen del idioma** — detrás de las fotos de la entrada (`imagen` a `imagen4`), `_handleMostrarImagen()` añade las que nombra su campo `imagenes_idioma` (`js/coordenadas-aventuras.js`, nombres sin carpeta ni extensión), desde `imagenes/imagenes-idiomas/<carpeta>/<nombre>.jpg`; la carpeta es la que `LANG_ARCHIVO_PARRAFOS` (`js/data-loader.js`) da al idioma elegido (`espanol`, `ingles`…), la misma de sus párrafos. Las llevan 38 paradas: las de las imágenes con texto (arcos, arquitectura gótica e iglesias, puentes, fallas) y las 19 de Torres de Serranos, con sus cuatro de la muralla. Sin carpeta para el idioma elegido, no se añaden y queda un `logger.error`.
-- **`objectFit`/`fullHeight`** (`opciones`, ambos opcionales) — los pasa **solo el mapa vintage** —el completo se abre en un iframe, no en este overlay— (§14, "Mapa vintage (botón H2 y En-busca-del-tesoro)"): `objectFit:'fill'` estira la imagen hasta llenar el hueco sin recortar, y `fullHeight:true` marca el contenedor como mapa para que ocupe la pantalla entera. Las fotos de parada no pasan ninguno de los dos y se quedan en su ventana con marco.
+- **El zoom de la foto** (`configurarZoomDeImagen(wrapper, img)`, `js/zoom-de-imagen.js`, desde `_galeriaRenderizar()`): cada foto se acerca con dos dedos, la rueda o el doble clic, de 1 a 6 veces y sin girar, y ampliada se desplaza arrastrándola; al pasar a otra foto vuelve a su tamaño. El texto de la ventana tiene su propio zoom (`zoomDelTexto`): pellizcar la foto no agranda el texto, ni pellizcar el texto acerca la foto (decisión del usuario: cada uno, el suyo; spec 167). La foto se estira hasta llenar su hueco sin recortar (`object-fit: fill`).
 
-**La ✗ cierra por su `click`**, con ratón y con dedo (lo pulsa de verdad el spec 164), y no lleva escuchas de `touchstart` ni de `pointerdown`: ninguno de sus antepasados escucha esos eventos (las del padre son las del zoom del mapa antiguo, en `#galeria-wrapper`, que no la contiene, y las vacías de los botones de audio, que dan el `:active` en iOS). Lo mismo las ✗ de las dos ventanas del vídeo y la de la ventana del mapa completo.
+**La ✗ cierra por su `click`**, con ratón y con dedo (lo pulsa de verdad el spec 164), y no lleva escuchas de `touchstart` ni de `pointerdown`: ninguno de sus antepasados escucha esos eventos (las del padre son las del zoom de la foto, en `#galeria-wrapper`, que no la contiene, y las vacías de los botones de audio, que dan el `:active` en iOS). Lo mismo las ✗ de las dos ventanas del vídeo y la de la ventana del mapa completo.
 
 **Cierre:** `globalThis.cerrarImagenOverlay()` (también con tecla Escape, ver más abajo) quita `.visible`, elimina el nodo tras 400ms, resetea `_galeriaEstado`, y notifica a hijo2 (`CONTROL.HABILITAR { motivo: 'vista_cerrada' }`) para que reactive los botones que había desactivado al abrir la imagen.
 
@@ -1479,7 +1477,7 @@ Dos verdes, no uno — la distinción es cuánto cambia el estado habilitado/des
 | Color | Hex | Dónde aparece | Cuándo |
 |-------|-----|---------------|--------|
 | 🟢 Verde vivo | `#00FF00` | `#btn-video` (dron), `#btn-imagen`, `#btn-avanzar`, `#btn-ubicacion` en hijo2; `#retosBtn` y el thumb de la barra de progreso (`.progress-container::after`) en hijo3; `#audio-main-toggle-btn`/`.audio-action-btn` en el padre | Estado por defecto de los botones cuyo habilitado/deshabilitado cambia con más frecuencia según el progreso real (imagen, vídeo, avanzar, ubicación, retos, audio, seek) — el verde más saturado, para que ese cambio de estado destaque |
-| 🟢 Verde medio | `#00BB77` | `.boton-flotante`/`.icono-flotante` en hijo1; `#btn-mapa-completo`/`#btn-mapa-jpg` en hijo2; `#btn-chat-soporte`, `#selector-tipo-mapa` y `#brujula-modo` (§4.6b, §11) en el padre | Estado por defecto de los botones de orientación/ayuda — prácticamente siempre habilitados, casi nunca cambian de estado en una sesión real |
+| 🟢 Verde medio | `#00BB77` | `.boton-flotante`/`.icono-flotante` en hijo1; `#btn-mapa-completo` en hijo2; `#btn-chat-soporte`, `#selector-tipo-mapa` y `#brujula-modo` (§4.6b, §11) en el padre | Estado por defecto de los botones de orientación/ayuda — prácticamente siempre habilitados, casi nunca cambian de estado en una sesión real |
 | 🔴 Rojo | `#ED2100` (`opacity: 0.6`) | `.boton.disabled` en hijo2 y en video-intro.html, `#retosBtn:disabled` y `.progress-container.deshabilitado::after` (thumb de la barra de progreso) en hijo3, `#audio-main-toggle-btn:disabled`/`.audio-action-btn:disabled` en codigo-padre.html | Botón bloqueado — GPS deshabilitado o precisión insuficiente. Rojo único y estandarizado en toda la app: cualquier botón que se deshabilite, sea del verde que sea en su estado habilitado, usa este mismo tono — nunca un rojo distinto |
 | 🔵 Azul | `#007bff→#0056b3` | `.boton.activo` en hijo2 | Navegación revelada — `btn-avanzar` pulsado, polyline y marcadores visibles en el mapa |
 | 🔵 Azul | `#0077cc` (inline) | `btnEnviar` en hijo4 (estado inicial/neutro) | Botón de respuesta listo para pulsar |
@@ -1561,7 +1559,7 @@ En ambos modos (CASA y AVENTURA) todos los botones habilitados tienen una animac
 
 **Pendiente:** `spin-ruleta` (`extrainfo-hijo1.html`, `#mas-opciones`) y el propio glow de hijo1 (`glow-suave-h1`) mantienen su color original — el verde unificado de los 6 botones de "acción" (retos, audio, avanzar, ubicación, imagen, dron) no incluye el menú de hijo1.
 
-**`btn-mapa-completo`/`btn-mapa-jpg` no llevan ninguna animación** — quedan con el fondo/borde estático de `.boton`, fuera de la regla `glow-suave` que sí usa `btn-imagen`.
+**`btn-mapa-completo` no lleva ninguna animación** — quedan con el fondo/borde estático de `.boton`, fuera de la regla `glow-suave` que sí usa `btn-imagen`.
 
 #### Qué botón tiene qué animación
 
@@ -1572,7 +1570,6 @@ En ambos modos (CASA y AVENTURA) todos los botones habilitados tienen una animac
 | `#audio-main-toggle-btn` | padre | **Activo** | ✅ | `:not(:disabled):not(.spinning)` |
 | `.audio-action-btn` ×4 | padre | Suave | ❌ | `:not(:disabled)` |
 | `btn-mapa-completo` | hijo2 | ❌ ninguna | ❌ | — |
-| `btn-mapa-jpg` | hijo2 | ❌ ninguna | ❌ | — |
 | `btn-imagen` | hijo2 | Suave | ❌ | `:not(.activo)` |
 | `btn-video` | hijo2 | **Activo** | ✅ | `:not(.disabled):not(.activo)` |
 | `btn-avanzar` | hijo2 | **Activo** | ✅ | `:not(.disabled):not(.activo)` |
@@ -1661,7 +1658,7 @@ El padre nunca usa polling para esperar que un hijo esté listo. **Una sola list
 |--------|----|---------|-----------|--------------|---------|
 | Pantalla selección | `seleccion` | `En-busca-del-tesoro.html` | No | Al arrancar `codigo-padre.html` (único iframe con `src` desde el inicio) | Pantalla de incorporación: selección de idioma, aventura, retos previos y código de activación. Se oculta al iniciar la aventura. |
 | Hijo 1 | `hijo1-opciones` | `extrainfo-hijo1.html` | No | `SELECCION.P15_MOSTRADA` → `cargarRestoDeiframes()` | Panel lateral izquierdo con botón "Más opciones". Despliega iconos de acceso a contenido complementario (temporizador, vídeos, etc.). |
-| Hijo 2 | `hijo2` | `coordenadas-hijo2.html` | **Sí** | `SELECCION.P15_MOSTRADA` → `cargarRestoDeiframes()` | Gestiona 6 botones de navegación. Recibe `distanciaAlDestino` de `funciones-mapa.js` (el Haversine lo hace el padre), compara contra umbral, envía `LLEGADA_DETECTADA` y avisa al padre de que el usuario está fuera de rango (`GPS.RESTRINGIDO`, `USUARIO_FUERA_RANGO`); las pantallas de distancia las enseña el padre (§31.4). Sin mapa propio — lo renderiza `codigo-padre.html` vía `funciones-mapa.js`. |
+| Hijo 2 | `hijo2` | `coordenadas-hijo2.html` | **Sí** | `SELECCION.P15_MOSTRADA` → `cargarRestoDeiframes()` | Gestiona 5 botones de navegación. Recibe `distanciaAlDestino` de `funciones-mapa.js` (el Haversine lo hace el padre), compara contra umbral, envía `LLEGADA_DETECTADA` y avisa al padre de que el usuario está fuera de rango (`GPS.RESTRINGIDO`, `USUARIO_FUERA_RANGO`); las pantallas de distancia las enseña el padre (§31.4). Sin mapa propio — lo renderiza `codigo-padre.html` vía `funciones-mapa.js`. |
 | Hijo 3 | `hijo3` | `audio-hijo3.html` | **Sí** | `SELECCION.P15_MOSTRADA` → `cargarRestoDeiframes()` | Reproductor de audio. Recibe del padre qué audio reproducir y lo controla. |
 | Hijo 4 | `hijo4` | `retos-hijo4.html` | **Sí** | `SELECCION.P15_MOSTRADA` → `cargarRestoDeiframes()`. En la ruta fallback de `AVENTURA_ACTIVADA` (sin pre-carga en P15) lo recarga el mismo `Promise.all([cargarRestoDeiframes(), cargarHijoCasa()])` que a los demás (hijo1-hijo6, ver §9.11) | Muestra retos (preguntas de opción múltiple, texto libre, puzzles) y valida las respuestas. |
 | Hijo 5 | `hijo5` | `boton-casa-hijo5.html` | No | Solo con el modo DEV (§24): `cargarHijoCasa()` —en P15, al final de la reanudación de una sesión de desarrollo y en Factor 2, si aún no tiene página— lo carga con `cargarHijo`: lo registra en la mensajería, le asigna el `src` y espera su `HIJO_LISTO`, sin ocultarlo ni mostrarlo | **Solo desarrollo — no aparece en la PWA final.** Herramienta de prueba para simular el modo CASA desde escritorio. Contiene el botón GPS (🛰️) que envía `SISTEMA.CAMBIO_MODO` al padre para alternar entre modos CASA y AVENTURA. En la aventura de un usuario no se carga. Se ve con el modo DEV encendido y en CASA (`_aplicarVisibilidadHijo5`, ver §24); oculto (`display:none`) en lo demás. |
@@ -1945,19 +1942,17 @@ Es el catálogo (nombre, plazo, categoría, disponibilidad y totales de cada ave
 
 `__cargarDatosAventuraDiferidos({ esperar })` no corre en el arranque. La llaman tres sitios: `_hdl_SELECCION_P15_MOSTRADA`, vía `_fase2CargarDatos()`, a la vez que `cargarRestoDeiframes()` y `cargarHijoCasa()` y sin esperarla; `_hdl_SELECCION_AVENTURA_ACTIVADA`, con `esperar`, antes de repartir los datos; y `ejecutarRestauracionAventura()`, la reanudación, que nunca pasa por P15, escribe la aventura y el idioma guardados y la llama con `esperar` antes de cargar los hijos. Los datos se piden como lo que pide el usuario (`conseguir('datos-de-la-aventura', …)`, §31.1): cada intento pide la aventura y el idioma elegidos en ese momento, y lo que llega de otra elección no se guarda. Con `esperar`, si se rinden, la llamada espera a que el bus los traiga y devuelve `true` al llegar; sin él, devuelve `false`.
 
-Carga **la aventura y el idioma elegidos** (`globalThis.aventuraSeleccionada` y `globalThis.idiomaSeleccionado`) y nada más; sin alguno de los dos no carga nada y lo dice con un error. Si ya tiene esa aventura y ese idioma, no recarga; si cambian —la selección puede volver atrás sin recargar la página (`SELECCION.REINICIAR`)—, vuelve a cargar. Pide los datos de pago a `js/data-loader.js` —en modo `'local'` importan su fichero de `js/`; en modo `'api'`, la API, sin pedir ningún fichero protegido (§16, §22.12)— y la tabla pública de los mapas antiguos con un `import()`, los tres en un solo `Promise.all`, y publica **3 variables globales**, que valen `null` hasta entonces y se asignan las tres en el mismo tick:
+Carga **la aventura y el idioma elegidos** (`globalThis.aventuraSeleccionada` y `globalThis.idiomaSeleccionado`) y nada más; sin alguno de los dos no carga nada y lo dice con un error. Si ya tiene esa aventura y ese idioma, no recarga; si cambian —la selección puede volver atrás sin recargar la página (`SELECCION.REINICIAR`)—, vuelve a cargar. Pide los datos de pago a `js/data-loader.js` —en modo `'local'` importan su fichero de `js/`; en modo `'api'`, la API, sin pedir ningún fichero protegido (§16, §22.12)—, los dos en un solo `Promise.all`, y publica **2 variables globales**, que valen `null` hasta entonces y se asignan las dos en el mismo tick:
 
 ```text
 cargarCoordenadas(aventura)      →  globalThis.__vv_DATOS_AVENTURAS   = { [aventura]: { coordenadas } }
 cargarAudios(aventura, idioma)   →  globalThis.__vv_AUDIOS_AVENTURAS  = { [aventura]: { [idioma]: [ … ] } }
-mapa-vintage-aventuras.js        →  globalThis.__vv_MAPAS_VINTAGE     (la tabla entera: es pública)
 ```
 
-Llevan la forma de los ficheros de `js/` con una sola aventura dentro, y sus lectores las indexan por la aventura elegida: la búsqueda de una entrada (`_entradaDeCoordenadas`), el reparto (`distribuirDatosAventura`, que pospone si no están los datos de la aventura que se le pide), el listado de paradas, el mapa completo, el fallback del GPS, `hayFicheroAudioReal()` y el mapa antiguo (spec 153).
+Llevan la forma de los ficheros de `js/` con una sola aventura dentro, y sus lectores las indexan por la aventura elegida: la búsqueda de una entrada (`_entradaDeCoordenadas`), el reparto (`distribuirDatosAventura`, que pospone si no están los datos de la aventura que se le pide), el listado de paradas, el mapa completo, el fallback del GPS y `hayFicheroAudioReal()` (spec 153).
 
 **Los retos, los textos y los puzzles no están aquí, y es deliberado.** No existe ningún `globalThis.__vv_RETOS_AVENTURAS`, `__vv_TEXTOS_AVENTURAS` ni `__vv_PUZZLES`: el único camino a esos datos es `cargarRetos()`, `cargarTextos()` y `cargarPuzzle()` de `js/data-loader.js`, que se piden bajo demanda y resuelven solo lo que se pide (protección pasiva por parada, §16). El puzzle de un reto lo pide el padre al pedirse ese reto (`_hdl_RETO_SOLICITAR`), y su imagen viaja con él a hijo4 (`reto.imagenPuzzle`).
 
-La tabla de los mapas antiguos sí está en esta fase aunque no sea "dato de parada": de no estar aquí, la importaría `coordenadas-hijo2.html` por su cuenta, saltándose la puerta única de §22.12.
 
 #### FASE 3 — Iframes
 
@@ -1982,7 +1977,7 @@ Las señales `SELECCION.*` llegan **más tarde**, cuando el usuario completa el 
 ```mermaid
 flowchart TD
     F1["FASE 1 — Infraestructura\nstate-manager → mensajeria → validacion+mapa\n→ 7 módulos en Promise.all, el índice entre ellos"]
-    F2["FASE 2 — Datos de la aventura elegida\ndata-loader: coordenadas y audios\n+ mapas antiguos → globalThis.__vv_*"]
+    F2["FASE 2 — Datos de la aventura elegida\ndata-loader: coordenadas y audios\n→ globalThis.__vv_*"]
     F3A["FASE 3.1\ncargarIframeSoloSeleccion()\nseleccion cargado + handshake"]
     FIN["✅ Sistema listo, con Script 2 listo\noverlay oculto — usuario ve seleccion"]
     SEL_A["AVENTURA_SELECCIONADA (P7)\nguarda la aventura elegida\nreset _codigoValidadoP14 y _iframesPreCargadosP15"]
@@ -2219,7 +2214,7 @@ graph TD
 
     SEL["🎫 seleccion\nEn-busca-del-tesoro.html\nonboarding P1→P18"]
     H1["⚙️ hijo1\nextrainfo-hijo1.html\nopciones extra + temporizador"]
-    H2["📍 hijo2\ncoordenadas-hijo2.html\nproximidad GPS + 6 botones navegación"]
+    H2["📍 hijo2\ncoordenadas-hijo2.html\nproximidad GPS + 5 botones navegación"]
     H3["🔊 hijo3\naudio-hijo3.html\nreproductor audio + retosBtn"]
     H4["🧩 hijo4\nretos-hijo4.html\npantalla de retos"]
     H5["🛰️ hijo5\nboton-casa-hijo5.html\nnavegador CASA + toggle GPS"]
@@ -2248,7 +2243,7 @@ graph TD
 |------|------------------|------------------------|
 | `seleccion` | Onboarding: recoge idioma, aventura, código. Dispara el arranque | Solo al inicio (o al reiniciar) |
 | `hijo1` | Contenido extra + temporizador. Sin impacto en la lógica de navegación | Cualquier momento que el usuario lo pida |
-| `hijo2` | Recibe `distanciaAlDestino` de `funciones-mapa.js` y compara contra umbral (el Haversine lo hace el padre). Gestiona 6 botones de navegación, envía `LLEGADA_DETECTADA`. Sin mapa propio — lo renderiza padre vía `funciones-mapa.js` | Continuamente en AVENTURA; visible en CASA |
+| `hijo2` | Recibe `distanciaAlDestino` de `funciones-mapa.js` y compara contra umbral (el Haversine lo hace el padre). Gestiona 5 botones de navegación, envía `LLEGADA_DETECTADA`. Sin mapa propio — lo renderiza padre vía `funciones-mapa.js` | Continuamente en AVENTURA; visible en CASA |
 | `hijo3` | Reproduce los audios. Notifica al padre cuando terminan → desencadena habilitar retos | En cada CAMBIO_PARADA con audio |
 | `hijo4` | Muestra y valida el reto de la parada activa. Notifica resultado | Cuando padre envía RETO.MOSTRAR |
 | `hijo5` | Permite navegar en CASA sin GPS y togglear el modo | Solo en modo CASA o al activar AVENTURA |
@@ -2276,7 +2271,7 @@ graph TD
 | P4 | `#pantalla4` | Ninguno propio — `video-intro.html` en iframe con sus propios botones internos (`#btn-skip`, `#end-btns`, ver §35) | `cargarVideoIntroIframe()` crea el iframe la primera vez; la animación de 20 escenas corre sola y avanza a P5 al terminar o al saltarla | `SELECCION.VIDEO_INTRO_TERMINADO` (de video-intro.html a la pantalla, no al padre) → `mostrar(5)` |
 | P5 | `#pantalla5` | `.btn-mundo-verde` (→) | Imagen localizada según idioma (ver mapa de imágenes abajo) | — |
 | P6 | `#pantalla6` | `#btn-continuar-puzzle` (aparece tras completar puzzle) | Mensaje `PUZZLE.COMPLETADO` (o `PUZZLE.TIMEOUT`) del sub-iframe. P6 no se salta: sin el puzzle, la pantalla espera, sin el botón de continuar (§31.1) | — |
-| P7 | `#pantalla7` | `.btn` aventura (dinámico, 1 por aventura) | Click en tarjeta → `seleccionarAventura(id)`, que avisa al padre y, con su acuse, llama a `continuarTrasElegirAventura()` (sin el acuse se queda en P7). Sin el pago hecho: overlay mapa vintage → cierre → P8. Con el pago hecho para la categoría de esa aventura: P13 directamente. Con el pago hecho, las tarjetas de la otra categoría de precio salen deshabilitadas (ver «Las dos confirmaciones de aventura, el pago hecho y la categoría de precio», más abajo) | `SELECCION.AVENTURA_SELECCIONADA { aventura }` |
+| P7 | `#pantalla7` | `.btn` aventura (dinámico, 1 por aventura) | Click en tarjeta → `seleccionarAventura(id)`, que avisa al padre y, con su acuse, llama a `continuarTrasElegirAventura()` (sin el acuse se queda en P7). Sin el pago hecho: la ruta de la aventura → cierre → P8. Con el pago hecho para la categoría de esa aventura: P13 directamente. Con el pago hecho, las tarjetas de la otra categoría de precio salen deshabilitadas (ver «Las dos confirmaciones de aventura, el pago hecho y la categoría de precio», más abajo) | `SELECCION.AVENTURA_SELECCIONADA { aventura }` |
 | P8 | `#pantalla8` | `#btn-verificar-reto-r1` | Respuesta correcta al Reto R-1 → `mostrar(9)` | — |
 | P9 | `#pantalla9` | `.btn-mundo-verde` (Confirmar) / `.btn-mundo-rojo` (No) | Primera confirmación de la aventura, antes del pago. Al mostrarse, `_pintarTarjetasDeAventura()` pinta la tarjeta `.aventura-confirmacion-card` con la aventura elegida. Click Confirmar → `confirmarAventura()` → P10, o primero el aviso `#audio-warning-overlay` si la aventura no tiene audio en el idioma elegido; No → P7 | — |
 | P10 | `#pantalla10` | `#btn-aceptar-terminos` | Scroll hasta el final (`disabled = false`) → `aceptarTerminos()` → P11 | `SELECCION.TERMINOS_ACEPTADOS { aceptados: true }` |
@@ -2315,7 +2310,7 @@ Todo pasa por un lector, `_leerPublico(ruta, { deFondo })`: pide un JSON de `pub
 
 **P14, con backend.** Lo que no ha llegado (sin red, el servidor caído) no es un código incorrecto: sale el aviso de lo que no llega y la pantalla se queda. Solo la respuesta del servidor que dice que no —un 4xx, salvo el 408 y el 429 (`_esUnaRespuestaQueDiceNo`)— enseña «Código o email incorrectos».
 
-La foto de cada tarjeta (P7, P9 y P13, `IMAGENES_AVENTURAS`) sale de `publico/imagenes/`; el mapa antiguo que se ve al elegir una aventura en P7 (`mostrarMapaVintage()`) es la copia, con el mismo nombre, del que nombra `js/mapa-vintage-aventuras.js` (`publico/imagenes/mapas-vintage/`, §22.0, n.º 13); y `video-intro.html` (P4) lee de `publico/` sus textos de Jaime, su foto, su mapa y su clip (§35). Lo que hay en la carpeta:
+La foto de cada tarjeta (P7, P9 y P13, `IMAGENES_AVENTURAS`) sale de `publico/imagenes/`; la ruta que se ve al elegir una aventura en P7 (`mostrarMapaDeRuta()`) es la copia, con el mismo nombre, de la que nombra `js/mapas-de-ruta.js` (`publico/imagenes/mapas-de-ruta/`, §22.0, n.º 13); y `video-intro.html` (P4) lee de `publico/` sus textos de Jaime, su foto, la ruta de la Aventura 1 y su clip (§35). Lo que hay en la carpeta:
 
 ```text
 publico/                               ← copias hechas por tools/build-demo.js; no se editan a mano
@@ -2333,7 +2328,7 @@ publico/                               ← copias hechas por tools/build-demo.js
 │   ├── audios.json                    ← { aventura: { intro: { id, title, file }, tieneAudio } } (P9 y P11)
 │   └── 01-intro-espanol-1.mp3         ← la copia del audio de introducción (solo en espanol/)
 ├── imagenes/                          ← la copia de cada foto de tarjeta y de la de video-intro.html
-│   └── mapas-vintage/                 ← la copia de cada mapa antiguo
+│   └── mapas-de-ruta/                 ← la copia de la ruta de cada aventura
 └── videos/video_intro_ejemplo.mp4     ← la copia del clip de sceneVid
 ```
 
@@ -2391,7 +2386,7 @@ El spinner es el contenido inicial del elemento, y cada función de carga lo vue
 
 | ID | Cuándo aparece | Elementos clave | Cómo se cierra |
 |----|----------------|-----------------|----------------|
-| `#mapa-vintage-overlay` | Al seleccionar aventura en P7, cuando han llegado la tabla de los mapas y la imagen: si no, P7 se queda, sin saltar a P8, con el aviso de lo que no llega, y la ventana se abre con la pulsación siguiente (§31.1; spec 202) | `#mapa-vintage-img` (imagen del recorrido, con el zoom de `js/mapa-vintage-zoom.js`: pellizco, rueda y doble clic, sin botones) + la ✗ arriba a la derecha, a 12 px de las esquinas del marco (naranja con borde verde, como la ✗ común), las dos dentro de `#mapa-vintage-wrapper`. La capa lleva `z-index: 2147483647`, el mismo que FREE DEMO, y va después de todas las pantallas en el documento: a igual z-index se pinta encima lo que va después, así que la capa tapa FREE DEMO y MODO DEV/CASA (99999, ver §24) mientras está abierta, y la ✗ queda libre | Clic o toque en la ✗ → `cerrarMapaVintage()` (definida en `En-busca-del-tesoro.html`, que es donde vive este overlay) → P8; los dos carteles se vuelven a ver |
+| `#mapa-ruta-overlay` | Al seleccionar aventura en P7, cuando han llegado la tabla de las rutas y la imagen: si no, P7 se queda, sin saltar a P8, con el aviso de lo que no llega, y la ventana se abre con la pulsación siguiente (§31.1; spec 202) | `#mapa-ruta-img` (la imagen de la ruta, vertical, entera y sin deformarse —`object-fit: contain`, lo que sobra en negro—, con el zoom de `js/zoom-de-imagen.js`: pellizco, rueda y doble clic, sin botones) + la ✗ arriba a la derecha, a 12 px de las esquinas del marco (naranja con borde verde, como la ✗ común), las dos dentro de `#mapa-ruta-wrapper`. La capa lleva `z-index: 2147483647`, el mismo que FREE DEMO, y va después de todas las pantallas en el documento: a igual z-index se pinta encima lo que va después, así que la capa tapa FREE DEMO y MODO DEV/CASA (99999, ver §24) mientras está abierta, y la ✗ queda libre | Clic o toque en la ✗ → `cerrarMapaDeRuta()` (definida en `En-busca-del-tesoro.html`, que es donde vive este overlay) → P8; los dos carteles se vuelven a ver |
 | `#audio-warning-overlay` | Al confirmar en P9 una aventura que no tiene ningún audio en el idioma elegido (`tieneAudio` de `publico/audios/<idioma>/audios.json`) | `#audio-warning-text` + `#audio-warning-yes` (verde) / `#audio-warning-no` (rojo) | Click yes (continúa sin audio) / no (`rechazarSinAudio()` → `volverAElegirIdioma()`: `SELECCION.REINICIAR` al padre y P2) |
 | `#overlay-carga-aventura` | Al pulsar el botón de P17 (`iniciarAventura()`, arranque de aventura) | Logo giratorio (`animation: spin 7s linear infinite`) + `#carga-progreso-barra` + `#carga-progreso-porcentaje` + `#carga-progreso-frase` (frase rotativa, mismo banco que `#loading-overlay` del padre, ver "Frases aleatorias durante la espera") | Se oculta automáticamente cuando el padre confirma carga completa |
 
@@ -2422,8 +2417,8 @@ La aventura se confirma dos veces, en dos pantallas distintas con el mismo aspec
 1. En P12, el botón llama a `continuarTrasPago()`: `categoriaPagada = _categoriaDe(aventuraSeleccionada)` y `mostrar(13)`.
 2. En P13, ✗ vuelve a P7. `cargarAventurasDinamicamente()` repinta los botones en el acto con el índice que tiene en memoria (`_pintarBotonesDeAventura()`), sin esperar a la carga nueva del índice, y los repinta otra vez cuando esa carga termina. `_crearBotonAventura()` deja habilitadas las aventuras disponibles en el idioma **y de la categoría pagada**; las de la otra categoría salen deshabilitadas.
 3. Al elegir, `seleccionarAventura(id)` avisa al padre (`SELECCION.AVENTURA_SELECCIONADA`), espera su acuse y llama a `continuarTrasElegirAventura()`, la única función que decide lo que sigue a elegir aventura:
-   - con el pago hecho para la categoría de la aventura elegida (`_pagoHechoParaLaElegida()`): `mostrar(13)`, sin mapa vintage, reto R-1, P9, términos, audio ni pago;
-   - sin pago hecho: `mostrarMapaVintage()` y el recorrido entero;
+   - con el pago hecho para la categoría de la aventura elegida (`_pagoHechoParaLaElegida()`): `mostrar(13)`, sin la ruta, reto R-1, P9, términos, audio ni pago;
+   - sin pago hecho: `mostrarMapaDeRuta()` y el recorrido entero;
    - con el pago hecho para **otra** categoría, estado que P7 no deja alcanzar pulsando: `logger.error`, `categoriaPagada = null` y el recorrido entero.
 4. `mostrar(13)` comprueba lo mismo en la puerta: si `_pagoHechoParaLaElegida()` es falso, registra un `logger.error` y enseña P12 en lugar de P13.
 5. Al mostrarse P1 (`_ACCION_PANTALLA[1]`), `categoriaPagada` pasa a `null`: un recorrido nuevo empieza sin pago hecho. A P1 se llega sin recargar la selección al responder «no» en el reto R-2.
@@ -2439,11 +2434,11 @@ flowchart TD
     P1([P1\nBienvenida\npantalla inicial]) -- btn-mundo-verde --> P2
     P2[P2\nIdioma\n12 banderas]
     P2 --> P3{P3\nConfirmar\nidioma}
-    P3 -- Sí\nIDIOMA_SELECCIONADO --> P4[P4\nvideo-intro.html\n20 escenas]
+    P3 -- Sí\nIDIOMA_SELECCIONADO --> P4[P4\nvideo-intro.html\n19 escenas]
     P3 -- No --> P2
     P4 --> P5[P5\nImagen título]
     P5 --> P6{P6\nPuzzle intro}
-    P6 -- puzzle completado --> P7[P7\nSelección aventura\noverlay mapa vintage]
+    P6 -- puzzle completado --> P7[P7\nSelección aventura\nla ruta]
     P6 -- sin imagen --> P7
     P7 -- AVENTURA_SELECCIONADA\npadre anota la aventura --> P8{P8\nReto R-1}
     P8 -- correcto → 1.5s --> P9{P9\nConfirmar\naventura}
@@ -2675,7 +2670,7 @@ sequenceDiagram
 
 ### 7.3 coordenadas-hijo2.html — botones de la parada y detector de llegada (iframe `id="hijo2"`)
 
-**Propósito**: gestiona los 6 botones de navegación —que solo piden: lo que enseñan (la imagen, el vídeo, la línea de vuelta a la ruta, los mapas) lo resuelve el padre con sus datos; hijo2 no guarda ninguna lista de la aventura y sabe en qué elemento está por `NAVEGACION.CAMBIO_PARADA` (el id y el tipo)—, decide cuándo el usuario está fuera de su rango real y envía `LLEGADA_DETECTADA` cuando recibe confirmación de proximidad. Las pantallas de aviso por distancia (§31.4) viven en el padre, no aquí. **No contiene código de mapa propio** — el mapa con tiles y marcadores vive exclusivamente en `codigo-padre.html` (gestionado por `funciones-mapa.js`).
+**Propósito**: gestiona los 5 botones de navegación —que solo piden: lo que enseñan (la imagen, el vídeo, la línea de vuelta a la ruta, el mapa completo) lo resuelve el padre con sus datos; hijo2 no guarda ninguna lista de la aventura y sabe en qué elemento está por `NAVEGACION.CAMBIO_PARADA` (el id y el tipo)—, decide cuándo el usuario está fuera de su rango real y envía `LLEGADA_DETECTADA` cuando recibe confirmación de proximidad. Las pantallas de aviso por distancia (§31.4) viven en el padre, no aquí. **No contiene código de mapa propio** — el mapa con tiles y marcadores vive exclusivamente en `codigo-padre.html` (gestionado por `funciones-mapa.js`).
 
 **Importante**: hijo2 **no tiene `watchPosition` propio** — cero referencias a `geolocation` en todo el fichero. Los únicos `navigator.geolocation.watchPosition()` de la app están bajo `activarGPS()` en `codigo-padre.html`. Las posiciones GPS van: padre → `funciones-mapa.js` → calcula Haversine → envía `NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, idPunto, tipoParada, toleranciaGPS, lat, lng }` a hijo2. `_aplicarDatosEstado()` almacena `{ lat, lng }` en `estadoComponente.posicionActualUsuario`, lo que activa `verificarDistanciaYActualizarBotones()` para decidir el botón ubicación y notificar al padre qué pantalla de distancia mostrar (§31.4).
 
@@ -2686,7 +2681,6 @@ sequenceDiagram
 | Botón | ID | Función | Habilitado | Deshabilitado |
 |-------|----|---------|-----------|--------------|
 | Mapa completo | `#btn-mapa-completo` | Abre `mapa-completo.html` en modal | Siempre en AVENTURA; siempre en CASA | — |
-| Mapa JPG | `#btn-mapa-jpg` | Muestra imagen vintage del recorrido | Siempre | — |
 | Vídeo | `#btn-video` | Pide al padre el vídeo del tramo activo (`UI.ACCION_USUARIO { accion: 'reproducir-video' }`) | Cuando elemento activo es tramo Y reto no está activo (CASA y AVENTURA) | Si es parada / reto activo / `fueraDeRangoActivo` |
 | Imagen | `#btn-imagen` | Pide al padre la imagen y el texto del elemento activo (`UI.ACCION_USUARIO { accion: 'mostrar-imagen' }`) | Siempre que no haya un reto abierto (con `fueraDeRangoActivo` no se toca — el usuario necesita ver qué busca) | Con un reto abierto (`retoActivo`) |
 | Avanzar / GPS | `#btn-avanzar` | Envía `NAVEGACION.GPS.ACTIVAR`, sin datos, al padre | Cuando el padre lo enciende (`CONTROL.HABILITAR { control: 'btnAvanzar' }`): solo en AVENTURA, con el elemento completado y nada que lo impida (§29.4) | Cuando el padre lo apaga (`CONTROL.DESHABILITAR { control: 'btnAvanzar' }`), y de entrada: al cargar, al cambiar de elemento y al cambiar de modo |
@@ -2701,7 +2695,7 @@ sequenceDiagram
 
 #### Animación de giro (spin) de botones
 
-Los 4 botones "que requieren atención del usuario" (`btn-video`, `btn-avanzar`, `btn-ubicacion`, `btn-imagen` — los mismos que llevan el glow prominente `glow-activo`, no el glow suave de `btn-mapa-completo`/`btn-mapa-jpg`) muestran una animación de giro cada 3 segundos (`@keyframes spin-btn`, clase `.spinning`) hasta que el usuario los pulsa por primera vez. Al cambiar de parada, el ciclo se reinicia en todos los botones. `#audio-main-toggle-btn`, en `codigo-padre.html`, tiene una implementación gemela independiente (`_iniciarSpinAudioMain()`) con el mismo intervalo e idéntico keyframe (`spin-audio-main`) — no comparte código con hijo2 porque vive en otro documento, pero el comportamiento es idéntico.
+Los 4 botones "que requieren atención del usuario" (`btn-video`, `btn-avanzar`, `btn-ubicacion`, `btn-imagen` — los mismos que llevan el glow prominente `glow-activo`, no el glow suave de `btn-mapa-completo`) muestran una animación de giro cada 3 segundos (`@keyframes spin-btn`, clase `.spinning`) hasta que el usuario los pulsa por primera vez. Al cambiar de parada, el ciclo se reinicia en todos los botones. `#audio-main-toggle-btn`, en `codigo-padre.html`, tiene una implementación gemela independiente (`_iniciarSpinAudioMain()`) con el mismo intervalo e idéntico keyframe (`spin-audio-main`) — no comparte código con hijo2 porque vive en otro documento, pero el comportamiento es idéntico.
 
 **Implementación**: tres funciones a nivel de módulo:
 
@@ -2770,7 +2764,6 @@ Las pantallas de aviso (su imagen, su ✗ y, salvo el cartel de los 5 km, un bot
 | `NAVEGACION.USUARIO_FUERA_RANGO` | Tras la gracia de la franja (0-15 min según franja, ver §31.4/§25.7) en cualquiera de las 4 franjas (>15m parada / `toleranciaGPS` tramo — mismo umbral que `GPS.RESTRINGIDO`) | `{ distancia, franja, idPunto, timestamp }` |
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | Click en `#btn-ubicacion`; pide al padre la línea desde la posición actual hasta el elemento actual (o el punto de inicio): el destino lo decide el padre | `{ ubicacionUsuario, centrar:true, zoom:16 }` |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | Click en `#btn-mapa-completo` | `{}` — la aventura la decide el padre |
-| `NAVEGACION.MOSTRAR_MAPA_VINTAGE` | Click en `#btn-mapa-jpg` | `{}` — la aventura y la URL del JPG las decide el padre |
 | `UI.ACCION_USUARIO` | Click en `#btn-imagen` o, en un tramo, en `#btn-video` | `{ accion: 'mostrar-imagen' }` o `{ accion: 'reproducir-video' }`, y nada más: qué enseñar lo decide el padre (§10.5, FASE 11) |
 | Estándar | Handshake + heartbeat + modo | — |
 
@@ -3619,7 +3612,7 @@ Las cuatro llevan la ✗ común de la PWA (§4.3), fija en la esquina superior d
 }
 ```
 
-`clamp(mín, preferido, máx)` — la variable toma el valor `7.2vh` siempre que quede dentro del rango (`[44 px, 80 px]`). En móviles típicos (altura ≈ 800–900 px) `7.2vh` resulta en ~58–65 px. El mínimo de `--franja-lateral` es el de un botón cómodo para el dedo, 44 px: uno mayor alarga, en pantallas bajas, la columna de seis botones laterales y deja sin sitio a los desplegables del tipo de mapa y de la brújula, que crecen hacia arriba desde su botón.
+`clamp(mín, preferido, máx)` — la variable toma el valor `7.2vh` siempre que quede dentro del rango (`[44 px, 80 px]`). En móviles típicos (altura ≈ 800–900 px) `7.2vh` resulta en ~58–65 px. El mínimo de `--franja-lateral` es el de un botón cómodo para el dedo, 44 px: uno mayor alarga, en pantallas bajas, la columna de cinco botones laterales y deja sin sitio a los desplegables del tipo de mapa y de la brújula, que crecen hacia arriba desde su botón.
 
 **Una sola medida para los botones de los hijos.** La fila de abajo (hijo3) mide dos columnas de alto (`2×--franja-lateral`), así que los cuatro botones de los hijos tienen el mismo diámetro, la columna menos 2 px: los de hijo1 e hijo2 (`--iframe-w - 2px`), el de retos de hijo3 (`50vh - 2px` de su iframe) y el de audio del padre, con sus desplegables (`--audio-btn-central-size`). Lo comprueba el spec 269, en cuatro tamaños de pantalla.
 
@@ -3628,14 +3621,14 @@ Las cuatro llevan la ✗ común de la PWA (§4.3), fija en la esquina superior d
 | iframe | Posición | Ancho | Alto | Fondo |
 |--------|----------|-------|------|-------|
 | **hijo1** (`hijo1-opciones`) | `left: 1.5px`, `bottom: var(--gap-inferior)` | `--franja-lateral` | `7×F + 26 px` | `transparent` |
-| **hijo2** | `right: 1.5px`, `bottom: var(--gap-inferior)` | `--franja-lateral` | `6×F + 26 px` | `transparent` |
+| **hijo2** | `right: 1.5px`, `bottom: var(--gap-inferior)` | `--franja-lateral` | `5×F + 26 px` | `transparent` |
 | **hijo3** | `left: calc(var(--franja-lateral) + 3.5px)`, `bottom: var(--gap-inferior)` | `100vw - 2×franja-lateral - 5px - var(--audio-btn-central-size)` | `2×--franja-lateral` | `transparent` |
 | **hijo4** | la ventana flotante común, fija (`.ventana-fija`: arriba, bajo la muesca, y centrada a lo ancho) | `--vv-ventana-ancho` | `--vv-ventana-alto` | crema `#fff8e7`; el marco lo pinta hijo4 (§7.5) |
 | **hijo5** | `top: 3px; left: 50%; transform: translateX(-50%)` | `99vw` | `22vh` | `transparent` |
 
 > **F** = valor de `--franja-lateral` en ese dispositivo: `clamp(44px, 7.2vh, 80px)`, entre 44 y 80 px.
 
-La fórmula `N×F + 26 px` garantiza que quepan exactamente `N` botones de diámetro `F - 2 px` con `gap: 6 px` y `padding-bottom: 3 px` — `N=7` en hijo1 (botón principal + 6 iconos desplegables) y `N=6` en hijo2 (6 botones de navegación).
+La fórmula `N×F + 26 px` garantiza que quepan exactamente `N` botones de diámetro `F - 2 px` con `gap: 6 px` y `padding-bottom: 3 px` — `N=7` en hijo1 (botón principal + 6 iconos desplegables) y `N=5` en hijo2 (5 botones de navegación).
 
 #### Escalado de botones dentro de los iframes
 
@@ -3881,8 +3874,6 @@ Todos los tipos están definidos en `js/constants.js` como `TIPOS_MENSAJE.*`:
 | | `NAVEGACION.ACTUALIZAR_ESTADO` | Padre → Hijo2 | Actualización de estado de navegación |
 | | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | Hijo2 → Padre | Dibujar polyline hasta el usuario |
 | | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | Hijo2 → Padre | Abrir mapa interactivo Leaflet (mapa-completo.html) en overlay |
-| | `NAVEGACION.MOSTRAR_MAPA_VINTAGE` | Hijo2 → Padre | Mostrar imagen JPG del mapa vintage en overlay |
-| | `NAVEGACION.SUPRIMIR_ROTACION` | Tesoro → Padre | Suprimir/restaurar el aviso `#rotation-message` del padre para que no bloquee el mapa vintage cuando el usuario gira el dispositivo |
 | **DATOS** | `DATOS.SOLICITAR_AUDIOS` | Hijo3 → Padre | Cache-miss: pide un `audioId` concreto (no la aventura completa); el padre responde con `AUDIO.REPRODUCIR_REQUEST` |
 | | `DATOS.SOLICITAR_RETOS` | Hijo4 → Padre | Cache-miss: pide un `retoId` concreto; el padre responde con `RETO.MOSTRAR` |
 | **AUDIO** | `AUDIO.REPRODUCIR_REQUEST` | Padre → Hijo3 | Reproduce este audio (`{ audioId, audioData, autoplay }`) — `audioData` resuelto en línea vía `cargarAudios()`, protección pasiva por parada (ver §16); responde por acuse automático, sin mensaje de vuelta explícito |
@@ -4010,7 +4001,7 @@ Panel lateral izquierdo con opciones extra (gastronomía, información, historia
 
 ### 8.6 hijo2 — coordenadas-hijo2.html (GPS + botones)
 
-Gestiona los 6 botones de navegación —solo piden: lo que enseñan lo resuelve el padre— y decide cuándo el usuario está fuera de rango (las pantallas de aviso son del padre, §31.4). Recibe `distanciaAlDestino` (calculada por `funciones-mapa.js`) y la compara contra el umbral para detectar llegada (`LLEGADA_DETECTADA`) o activar la lógica de fuera de rango, en 4 franjas con gracia por franja (§31.4/§25.7). **No calcula Haversine** y **no tiene código de mapa propio** — el mapa vive en `codigo-padre.html` (gestionado por `funciones-mapa.js`).
+Gestiona los 5 botones de navegación —solo piden: lo que enseñan lo resuelve el padre— y decide cuándo el usuario está fuera de rango (las pantallas de aviso son del padre, §31.4). Recibe `distanciaAlDestino` (calculada por `funciones-mapa.js`) y la compara contra el umbral para detectar llegada (`LLEGADA_DETECTADA`) o activar la lógica de fuera de rango, en 4 franjas con gracia por franja (§31.4/§25.7). **No calcula Haversine** y **no tiene código de mapa propio** — el mapa vive en `codigo-padre.html` (gestionado por `funciones-mapa.js`).
 
 #### Mensajes que hijo2 envía al padre
 
@@ -4027,7 +4018,6 @@ Gestiona los 6 botones de navegación —solo piden: lo que enseñan lo resuelve
 | `NAVEGACION.USUARIO_FUERA_RANGO` | `{ distancia, franja, idPunto, timestamp }` | Usuario salió del radio de la parada activa, gracia de su franja ya expirada (§31.4/§25.7) |
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | `{ ubicacionUsuario, centrar:true, zoom:16 }` | Click en `#btn-ubicacion` — pide la línea de vuelta a la ruta; el destino lo decide el padre |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | `{}` | Usuario pulsa `#btn-mapa-completo`; la aventura la decide el padre |
-| `NAVEGACION.MOSTRAR_MAPA_VINTAGE` | `{}` | Usuario pulsa `#btn-mapa-jpg`; la aventura y la URL del JPG las decide el padre |
 | `NAVEGACION.LLEGADA_DETECTADA` | `{ idPunto, distancia, timestamp }` | **Solo AVENTURA** — GPS detecta entrada en radio ≤15 m (`radioLlegada`), el mismo en parada y en tramo |
 | `UI.ACCION_USUARIO` | `{ accion:'mostrar-imagen' }` o, en un tramo, `{ accion:'reproducir-video' }` | Usuario pulsa `#btn-imagen` o `#btn-video`; la imagen, el texto y el vídeo los resuelve el padre |
 
@@ -4365,10 +4355,10 @@ El iframe `seleccion` carga `En-busca-del-tesoro.html`. La navegación interna u
 | **P1** *(inicial)* | Bienvenida / logo | Botón → `mostrar(2)` | — |
 | P2 | Selección de idioma (12 banderas) | `seleccionarIdioma(codigo)` | `SELECCION.IDIOMA_SELECCIONADO { idioma }` |
 | P3 | Confirmación de idioma | ➣: `confirmarIdioma()` → precarga imagen P5, esconde sus dos botones y avisa al padre; P4 al cerrarse las pantallas del dispositivo (§4.7n); ✗: `volverAElegirIdioma()` → `mostrar(2)` | ➣: `SELECCION.IDIOMA_CONFIRMADO`; ✗: `SELECCION.REINICIAR` |
-| P4 | `video-intro.html` en iframe — 20 escenas animadas (ver §35) | Corre sola; `#btn-skip` la salta; al terminar dispara `SELECCION.VIDEO_INTRO_TERMINADO` → `mostrar(5)` | — (mensaje interno de la pantalla, no llega al padre) |
+| P4 | `video-intro.html` en iframe — 19 escenas animadas (ver §35) | Corre sola; `#btn-skip` la salta; al terminar dispara `SELECCION.VIDEO_INTRO_TERMINADO` → `mostrar(5)` | — (mensaje interno de la pantalla, no llega al padre) |
 | P5 | Splash "En Busca del Tesoro" — imagen localizada según idioma (ver **Mapa de imágenes P5** en §9) | → `mostrar(6)` | — |
 | P6 | Puzzle | `completarPuzzle()` → `mostrar(7)` | — |
-| P7 | Lista de aventuras (carga dinámica); con el pago hecho, las de la otra categoría de precio salen deshabilitadas | clic en tarjeta → `seleccionarAventura(id)` → `continuarTrasElegirAventura()`: `mostrarMapaVintage()` → cierre → P8; con el pago hecho para la categoría de la aventura elegida, `mostrar(13)` (§7.1) | `SELECCION.AVENTURA_SELECCIONADA { aventura }` |
+| P7 | Lista de aventuras (carga dinámica); con el pago hecho, las de la otra categoría de precio salen deshabilitadas | clic en tarjeta → `seleccionarAventura(id)` → `continuarTrasElegirAventura()`: `mostrarMapaDeRuta()` → cierre → P8; con el pago hecho para la categoría de la aventura elegida, `mostrar(13)` (§7.1) | `SELECCION.AVENTURA_SELECCIONADA { aventura }` |
 | P8 | Reto R-1 | `verificarRetoR1()` → respuesta correcta → `mostrar(9)` | — |
 | P9 | Confirmación de aventura, antes del pago; la tarjeta se pinta al mostrarse (`_pintarTarjetasDeAventura()`) | ➣: `confirmarAventura()` → `mostrar(10)`; ✗: `mostrar(7)` | — |
 | P10 | Términos y condiciones | `aceptarTerminos()` → `mostrar(11)` | `SELECCION.TERMINOS_ACEPTADOS { aceptados: true, timestamp }` |
@@ -4395,7 +4385,7 @@ sequenceDiagram
     P-->>P: globalThis.idiomaSeleccionado = idioma
 
     Note over S,VI: P4 — cargarVideoIntroIframe() crea el iframe
-    VI->>VI: run() — 20 escenas automáticas (usuario puede saltar con #btn-skip)
+    VI->>VI: run() — 19 escenas automáticas (usuario puede saltar con #btn-skip)
     VI->>S: SELECCION.VIDEO_INTRO_TERMINADO (postMessage directo)
     Note over S: su handler del bus → mostrar(5)
 
@@ -4837,7 +4827,7 @@ Estos ficheros se cargan directamente en el navegador:
 | `puzzles-aventuras.js` | La imagen de cada puzzle, por su id (el de su reto de tipo `puzzle`): la misma lista para todas las aventuras e idiomas | `PUZZLES_AVENTURAS[]` |
 | `indice-aventuras.js` | Índice de aventuras, disponibilidad y metadatos | `INDICE_AVENTURAS.Aventura1` |
 | `aventuras-ID-padre.js` | Secuencia ordenada de elementos (intro → parada → tramo → parada → …) que el padre recorre | `DATOS_PADRE.Aventura1.es.elementosIDpadre[]` |
-| `mapa-vintage-aventuras.js` | Imágenes JPG de mapas artísticos por aventura | `MAPAS_VINTAGE.Aventura1` (string con la ruta de imagen) |
+| `mapas-de-ruta.js` | La imagen de la ruta de cada aventura (P7) | `MAPAS_DE_RUTA.Aventura1` (string con la ruta de la imagen) |
 | `terminos-aventuras.js` | Texto legal de términos y condiciones en 12 idiomas | `TERMINOS_AVENTURAS.terminos_idiomas.es`, `.en`, … |
 | `agradecimientos-aventuras.js` | Texto de créditos/agradecimientos en 12 idiomas | `AGRADECIMIENTOS_AVENTURAS.agradecimientos_idiomas.es`, … |
 | `normativa-cumplimiento.js` | Aviso legal de seguridad vial (requerido antes de iniciar aventura) en 12 idiomas. No lo carga la aplicación: es la fuente de `publico/textos/<idioma>/normativa.json`, que genera `tools/build-demo.js` y es lo que lee la selección (§21.1) | `NORMATIVA_CUMPLIMIENTO.normativa_idiomas.es`, … |
@@ -4885,7 +4875,7 @@ Toda la comunicación entre componentes se canaliza a través de `js/mensajeria.
 |------|---------|------|-----|
 | `padre` | `codigo-padre.html` | Orquestador | Coordina todo el ciclo de aventura |
 | `hijo1` | `extrainfo-hijo1.html` | Iframe | Menú «Más opciones» (listado de paradas, gastronomía, información, historia, páginas oficiales) y el temporizador |
-| `hijo2` | `coordenadas-hijo2.html` | Iframe | Recibe `distanciaAlDestino` del padre (Haversine en `funciones-mapa.js`), 6 botones navegación, avisa al padre de fuera de rango (las pantallas son del padre). Sin mapa propio — mapa en padre |
+| `hijo2` | `coordenadas-hijo2.html` | Iframe | Recibe `distanciaAlDestino` del padre (Haversine en `funciones-mapa.js`), 5 botones navegación, avisa al padre de fuera de rango (las pantallas son del padre). Sin mapa propio — mapa en padre |
 | `hijo3` | `audio-hijo3.html` | Iframe | Reproductor de audio y botón de retos |
 | `hijo4` | `retos-hijo4.html` | Iframe | Retos interactivos |
 | `hijo5` | `boton-casa-hijo5.html` | Iframe | Botón GPS (CASA/AVENTURA) + lista de paradas (scroll horizontal) |
@@ -4915,8 +4905,8 @@ de errores de `js/utils.js`, que en los once llega por `globalThis.mensajeria`.
 El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
-- Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-6e0901bc7766'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- Media: imágenes de las aventuras y de la carpeta pública (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-77740a0b1ea0'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -5270,15 +5260,6 @@ Dirección: hijo → padre. No hay ningún mensaje para desactivar el GPS, ni fu
 | Handler en padre | `_hdl_NAVEGACION_MOSTRAR_MAPA_COMPLETO` |
 | Payload | `{}` |
 | Acción | Toma la aventura de `globalThis.aventuraSeleccionada`, la que eligió el usuario; lo que traiga el mensaje se ignora. Con ella abre `mapa-completo.html`, sin parámetros, en el overlay de iframe (`mostrarIframeOverlay('mapa-completo.html', 'Mapa completo — <aventura>')`) y devuelve `{ exito: true, aventura }`. Sin aventura elegida deja un `error` en el log, devuelve `{ exito: false }` y no abre nada. Las coordenadas que pinta el mapa las pide él después (`MAPA_COMPLETO.SOLICITAR_DATOS`), y el padre le contesta con las de esa misma aventura. |
-
-**NAVEGACION.MOSTRAR_MAPA_VINTAGE** (hijo2 → padre)
-
-| Campo | Valor |
-|-------|-------|
-| Emitido por | `btn-mapa-jpg` en `coordenadas-hijo2.html` |
-| Handler en padre | `_hdl_NAVEGACION_MOSTRAR_MAPA_VINTAGE` |
-| Payload | `{}` |
-| Acción | Resuelve la URL en `__vv_MAPAS_VINTAGE[aventura]`, con `aventura` = `globalThis.aventuraSeleccionada`, la que eligió el usuario (lo que traiga el mensaje —una aventura o una URL— se ignora); sin mapa para esa aventura devuelve `{ exito: false }` y no abre nada; con mapa, suprime el aviso de girar mientras está abierto y llama a `mostrarImagenOverlay`. Sin detección de tipo — este canal es exclusivamente para imágenes. |
 
 ---
 
@@ -5640,16 +5621,6 @@ hijo1 envía `UI.CLOSE_MENUS` en cada pulsación de «más opciones», al abrir 
 ### 10.8 Avisos sueltos, fuera del flujo de la aventura
 
 Todos van por `js/mensajeria.js`, como el resto (§10.4): ninguno tiene escucha propia de `message` ni se construye a mano. Se documentan aparte porque cada uno lleva un detalle —de temporización, de alcance o de dirección— que no se deduce de su tipo.
-
-#### NAVEGACION.SUPRIMIR_ROTACION (seleccion → padre)
-
-| Campo | Valor |
-|-------|-------|
-| Emitido por | `En-busca-del-tesoro.html`, en `mostrarMapaVintage()` al abrir el overlay del mapa vintage y en `cerrarMapaVintage()` al cerrarlo |
-| Tipo | `TIPOS_MENSAJE.NAVEGACION.SUPRIMIR_ROTACION` = `'NAVEGACION.SUPRIMIR_ROTACION'`. `SUPPRESS_ROTATION` no es otro tipo: es un patrón de `js/suppress-warnings.js`, que filtra ese texto del log |
-| Handler en padre | `_hdl_NAVEGACION_SUPRIMIR_ROTACION`, que llama a `toggleRotationMessage()` |
-| Acción | Suprime (`value: true`) o restaura (`value: false`) el aviso `#rotation-message` del padre — el overlay que pide al usuario girar el dispositivo. Se suprime mientras el mapa vintage está visible para no bloquear la imagen |
-| Canal | Por el bus, con `destino: 'padre'` |
 
 #### CHAT.CERRAR (unidireccional — hijo6 → padre)
 
@@ -6367,7 +6338,7 @@ watchPosition (padre)
               con la gracia de su franja agotada (7 min «fuera», 15 en las demás; en una parada, 0 mientras su ficha no tiene la llegada, `_llegadaDeLaFicha`) → _procesarFueraDeRangoConfirmado()
 ```
 
-**Estados de los 6 botones de hijo2 según fase:**
+**Estados de los 5 botones de hijo2 según fase:**
 
 | Botón | En rango real | Fuera de rango confirmado (cualquier franja) |
 |-------|-----------------|-------------|
@@ -6376,7 +6347,6 @@ watchPosition (padre)
 | `#btn-video` | verde en un tramo sin reto activo; rojo en una parada o con un reto activo | ❌ rojo |
 | `#btn-ubicacion` | ❌ rojo (no necesario; `_procesarDentroDeRango` lo apaga en cada lectura) | ✅ **verde** |
 | `#btn-mapa-completo` | verde | ✅ **verde** |
-| `#btn-mapa-jpg` | verde | ✅ **verde** |
 
 `_desactivarBotonesRangoExcedido()` (`coordenadas-hijo2.html`) habilita los mapas junto con el botón de ubicación, con el mismo motivo declarado en su propio comentario: *"los mapas ayudan a un usuario perdido a orientarse"* — mismo grupo funcional que ubicación, no el del vídeo, que sí se deshabilita: no tiene sentido seguir viendo el vídeo del tramo mientras el sistema no confía en la posición real. «Avanzar» se apaga por el mismo motivo, pero lo apaga el padre (§29.4).
 
@@ -6524,7 +6494,7 @@ El sistema de capas y el selector de mapa están en el HTML del padre, y el esti
 - **Estilo de los mapas del IGN**: `js/estilos-mapa.js`, que importan el Script 1 del padre, `mapa-completo.html` y `video-intro.html`: las fuentes (`fuentePNOA()`, `fuenteIGN(atribucion)`), los glifos (`GLIFOS`), la pintura del satélite (`PINTURA_SATELITE`), la de los nombres de calle (`PINTURA_NOMBRES_DE_CALLE`), las capas del callejero (`capasCallejero()`), su tamaño de texto (`TAMANO_TEXTO_CALLEJERO`, con `textoPorZoom()`) y la de los nombres del satélite (`capaNombresSatelite()`), las dos atribuciones, y para los dos mapas de Leaflet, la carga de sus librerías (`cargarLeafletConMapLibre()`) y su fondo (`capaDelCallejero()`).
 - **Mapa completo** y **mapa del vídeo**: su fondo es el callejero de `js/estilos-mapa.js` (`capaDelCallejero()`), sin selector de modos (§32.4, §35.7).
 
-`funciones-mapa.js` **no gestiona las capas de tiles**. Recibe la instancia MapLibre ya configurada y se limita a registrarla. Tampoco `mapa-vintage-aventuras.js` tiene relación con estas capas (ese fichero configura los mapas artísticos JPG que se muestran en overlays).
+`funciones-mapa.js` **no gestiona las capas de tiles**. Recibe la instancia MapLibre ya configurada y se limita a registrarla. Tampoco `mapas-de-ruta.js` tiene relación con estas capas (esa tabla nombra las imágenes de la ruta de P7).
 
 #### Un único estilo MapLibre, tres grupos de capas alternados por visibilidad
 
@@ -7245,12 +7215,12 @@ Esto garantiza que el logo escala con el tamaño del texto y se ve correctamente
 
 #### Sistema de diseño unificado para ventanas flotantes y overlays
 
-Todas las ventanas flotantes con texto (`.reto-box`, cuadro P6, P12, P14, mapa vintage, aviso audio, modal de `coordenadas-hijo2.html`, cuadro de retos de `retos-hijo4.html`) usan:
+Todas las ventanas flotantes con texto (`.reto-box`, cuadro P6, P12, P14, la ruta de P7, aviso audio, modal de `coordenadas-hijo2.html`, cuadro de retos de `retos-hijo4.html`) usan:
 
 - **Fondo:** `#fff8e7` (crema cálido, contraste legible sin el blanco puro).
 - **Texto:** los cinco tamaños de `css/textos.css` (§21.4); el que no dice otro, «cuerpo». En los retos (`retos-hijo4.html` y R-1 y R-2 de la selección), la pregunta mide «destacado» y cada opción, «cuerpo», con los controles táctiles (radio y checkbox) cómodamente pulsables.
 - **Texto del reto (`.reto-box`):** el cuadro de reto ocupa `flex: 1; min-height: 0; overflow-y: auto` para llenar toda la pantalla disponible (excepto el logo y el safe-area inferior). La pantalla P7 usa `justify-content: flex-start` explícitamente (`#pantalla7 { justify-content: flex-start }`). P8 y P16 (las pantallas de reto R-1 y R-2) logran el mismo efecto visual mediante `.reto-box { flex: 1 }`, que hace que el cuadro de reto crezca para llenar todo el espacio disponible bajo el logo — sin necesitar `flex-start` en el padre. Las opciones de R-1 y R-2 (`.respuesta`, en `#reto-r1-opciones` y `#reto-r2-opciones`) van a todo el ancho de su caja (`align-self: stretch`) y alineadas a la izquierda, con los círculos en columna: la misma regla que las opciones de los retos de hijo4 (§7.5, «4 tipos de reto»). Lo comprueba el spec 264 (RO-2, RO-3).
-- **Safe area inferior — cobertura completa:** la variable `--gap-inferior` (definida como `calc(1.5rem + env(safe-area-inset-bottom, 0px))` en `En-busca-del-tesoro.html` y en `codigo-padre.html`) está aplicada en **todos** los elementos que llegan al borde inferior: `.pantalla` base (cubre las 18 pantallas de una vez), `#pantalla11 .audio-overlay`, `#mapa-vintage-overlay`, `#audio-warning-overlay`, `.gps-overlay-distancia` (`codigo-padre.html` — clase compartida por los seis carteles de distancia y precisión: `#gps-out-of-range-overlay`, `#foto-fuera-rango-overlay`, `#foto-desviado-overlay`, `#foto-lejos-overlay`, `#foto-perdido-overlay` y `#gps-precision-overlay`, §31.4), `#monumento-overlay` (`mapa-completo.html`) y el botón de continuar del puzzle P6.
+- **Safe area inferior — cobertura completa:** la variable `--gap-inferior` (definida como `calc(1.5rem + env(safe-area-inset-bottom, 0px))` en `En-busca-del-tesoro.html` y en `codigo-padre.html`) está aplicada en **todos** los elementos que llegan al borde inferior: `.pantalla` base (cubre las 18 pantallas de una vez), `#pantalla11 .audio-overlay`, `#mapa-ruta-overlay`, `#audio-warning-overlay`, `.gps-overlay-distancia` (`codigo-padre.html` — clase compartida por los seis carteles de distancia y precisión: `#gps-out-of-range-overlay`, `#foto-fuera-rango-overlay`, `#foto-desviado-overlay`, `#foto-lejos-overlay`, `#foto-perdido-overlay` y `#gps-precision-overlay`, §31.4), `#monumento-overlay` (`mapa-completo.html`) y el botón de continuar del puzzle P6.
 - **Ancho de botones/pestañas de selección de aventura:** `width: 95vw; max-width: 95vw` para aprovechar toda la pantalla del móvil.
 
 #### Viewport dinámico — `100dvh`/`100dvw` en pantallas de entrada, puzzle y overlays de pantalla completa
@@ -7261,7 +7231,7 @@ iOS Safari calcula `100vh` incluyendo la barra del navegador (dirección + contr
 
 Este patrón (`100vh`+`100dvh`, y donde aplica también `100vw`+`100dvw`) está aplicado en:
 
-- **`En-busca-del-tesoro.html`**: `.pantalla` (cubre las 18 pantallas de entrada), `#pantalla11 .audio-overlay`, `#mapa-vintage-overlay` y `#audio-warning-overlay`.
+- **`En-busca-del-tesoro.html`**: `.pantalla` (cubre las 18 pantallas de entrada), `#pantalla11 .audio-overlay`, `#mapa-ruta-overlay` y `#audio-warning-overlay`.
 - **`puzzle.html`** (`body`): además de la doble declaración de altura, añade `padding-bottom: env(safe-area-inset-bottom, 0px)` y `box-sizing: border-box` para que el puzzle no quede bajo el indicador de inicio de iOS cuando se carga como iframe a pantalla completa desde `retos-hijo4.html`.
 - **`codigo-padre.html`** (ambos ejes, `100dvw` y `100dvh`): `#mapa`, `.gps-overlay-distancia` (los seis carteles de distancia y precisión, §31.4), `#gps-signal-overlay`, `#internet-overlay`, `.backdrop`, `.media-overlay`, `#modal-tiempo-agotado`.
 
@@ -7289,7 +7259,6 @@ La galería que muestra imágenes de cada parada en el overlay de `codigo-padre.
 
 - **Contenedor overlay (`.media-contenedor`):** la imagen y el vídeo son la ventana flotante común (`.ventana-flotante`, §13, «Las ventanas flotantes, un solo estilo»): `width: min(99vw, 99vmin)` y el alto de la pantalla menos sus dos huecos, en cualquier tamaño de pantalla. En portrait da casi todo el ancho; en PC `vmin = vh` evita tamaños desproporcionados.
 
-- **El mapa vintage se sale de ese contenedor** (`.mapa-a-pantalla-completa`, se añade cuando `fullHeight` es `true`): `100dvw × 100dvh`, sin borde, sin esquinas redondeadas y sin sombra.
 
   **Qué evita, y por qué no es el `object-fit`.** `vmin` es el lado **corto** de la pantalla. En vertical da igual — el lado corto es el ancho —, pero sin esta regla, **al girar el móvil el contenedor se quedaría con el ancho del lado corto** y sobraría media pantalla a cada lado: en un móvil de 400×800 apaisado, mediría 396 px de los 800 disponibles. Esas serían las franjas negras al girar el móvil sobre un mapa horizontal, y vendrían del contenedor, no de cómo se escala la imagen.
 
@@ -7299,50 +7268,50 @@ La galería que muestra imágenes de cada parada en el overlay de `codigo-padre.
 
 - **El recuadro interior del overlay de `En-busca-del-tesoro.html` mide `width:100%; height:100%` del overlay**, no `min(95vw, 92vmin)` (que sufriría el mismo problema de `vmin` al girar el móvil). **Al 100 % del overlay y no a `100dvh`** a propósito: ese overlay ya reserva la muesca y la barra inferior con su propio `padding`, y saltárselo metería el mapa debajo de ellas.
 - **Área de imagen:** `flex: 0 0 calc(65% - var(--galeria-fila-alto))` y la misma altura — el 65 % de la ventana flotante, menos la fila de controles, que va justo debajo (§4.7f); el texto, debajo de la fila.
-- **Marca de agua de las fotos de las aventuras y de las imágenes de cada idioma:** cuando la foto ya se ve (al terminar `_escaleraCargaImagen()` sin fallo), `_mostrarMarcaDeAgua()` enseña encima el logo redondo (`.galeria-marca-agua`, un `<div>` con el logo de fondo, sin eventos de puntero) si la imagen es de `imagenes/imagenes-aventuras/` o de `imagenes/imagenes-idiomas/`: las fotos y las imágenes de cada idioma que abre el botón de imagen de hijo2. Va abajo a la izquierda (el pulgar derecho no la tapa), medido sobre el lado corto de la foto que se ve —la caja `.galeria-imagen-wrapper`, que la foto llena, es contenedor de tamaño (`container-type: size`) y la marca se mide en `cqmin`—: 20 % de lado, a un 5 % de los bordes inferior e izquierdo, opacidad 0,5. La foto no se toca: el logo lo pone la app. Mientras carga una imagen, si no llega y en el mapa antiguo no se ve. No la llevan el puzzle, la demo (`publico/`) ni los botones. Lo vigila el spec 221.
+- **Marca de agua de las fotos de las aventuras y de las imágenes de cada idioma:** cuando la foto ya se ve (al terminar `_escaleraCargaImagen()` sin fallo), `_mostrarMarcaDeAgua()` enseña encima el logo redondo (`.galeria-marca-agua`, un `<div>` con el logo de fondo, sin eventos de puntero) si la imagen es de `imagenes/imagenes-aventuras/` o de `imagenes/imagenes-idiomas/`: las fotos y las imágenes de cada idioma que abre el botón de imagen de hijo2. Va abajo a la izquierda (el pulgar derecho no la tapa), medido sobre el lado corto de la foto que se ve —la caja `.galeria-imagen-wrapper`, que la foto llena, es contenedor de tamaño (`container-type: size`) y la marca se mide en `cqmin`—: 20 % de lado, a un 5 % de los bordes inferior e izquierdo, opacidad 0,5. La foto no se toca: el logo lo pone la app. Mientras carga una imagen, o si no llega, no se ve. No la llevan el puzzle, la demo (`publico/`) ni los botones. Lo vigila el spec 221.
 - **Imagen dentro:** `width: 100%; height: 100%; object-fit: fill` — la imagen **se estira para llenar el wrapper exacto** sin recorte ni desbordamiento (acepta distorsión). Este es el valor por defecto para todas las imágenes de parada.
 - **Texto de parada (`.texto-parada-overlay`):** `flex: 1; min-height: 0; overflow-y: auto` — ocupa **todo el espacio restante** después de la imagen. Si el contenido es corto no hay hueco en blanco debajo; si es largo aparece scroll.
-- **El mapa vintage (botón de hijo2):** `mostrarImagenOverlay` acepta `opciones.objectFit` y `opciones.fullHeight`. El controlador `MOSTRAR_MAPA_VINTAGE` pasa `{ objectFit: 'fill', fullHeight: true }`, así que el mapa **cubre la pantalla entera**, sin marco ni franjas, en vertical y en apaisado. El mapa completo no pasa por este overlay: es una página en el overlay de iframe (`mostrarIframeOverlay`). La pantalla de selección enseña su mapa vintage en su propio `#mapa-vintage-overlay`.
 
 - **El título del overlay se ve en pantalla** y va además como texto alternativo de la imagen.
 
-#### Imágenes de mapas vintage (`imagenes/mapas-vintage/`)
+#### Las imágenes de la ruta (`imagenes/mapas-vintage/`)
 
-| Archivo | Dimensiones reales | Orientación | Peso |
+| Archivo | Dimensiones | Giro del mapa | Peso |
 |---|---|---|---|
-| `Av1_mapa.jpg` | 1755×2481 | Vertical | 1,3 MB |
-| `Av2_Mapa.jpg` | 1755×2481 | Vertical | 1,1 MB |
-| `Av3_Mapa.jpg` | 1241×1755 | Vertical, **dibujo horizontal girado** | 0,6 MB |
-| `Av4_Mapa.jpg` | 1755×2481 | Vertical, **dibujo horizontal girado** | 1,2 MB |
-| `Av5_Mapa.jpg` | 1755×2481 | Vertical | 1,2 MB |
-| `AvFallas_Mapa.jpg` | 1755×2481 | Vertical | 1,2 MB |
-| `Av34km_Mapa.jpg` | 1241×1755 | Vertical, **dibujo horizontal girado** | 0,9 MB |
+| `aventura1.jpg` | 1080×1920 | 2° | 0,81 MB |
+| `aventura2.jpg` | 1080×1920 | −16° | 0,84 MB |
+| `aventura3.jpg` | 1080×1920 | −38° | 0,96 MB |
+| `aventura4.jpg` | 1080×1920 | 84° | 0,93 MB |
+| `aventura5.jpg` | 1080×1920 | 0° | 0,89 MB |
+| `aventurafallas.jpg` | 1080×1920 | 6° | 0,76 MB |
+| `aventura34km.jpg` | 1080×1920 | −70° | 0,87 MB |
 
-Son los originales, los que enseña la aventura (protegidos: `PROTECTED_FILES`, §22.4); la demo gratis enseña la copia de cada uno, con el mismo nombre, en `publico/imagenes/mapas-vintage/` (§7.1). Dimensiones medidas del fichero, no supuestas, y sin etiqueta de orientación EXIF: el giro está en los propios píxeles. **Los siete son verticales**, para llenar la pantalla del móvil en vertical sin bandas: `Av1`, `Av2`, `Av5` y `Fallas` están dibujados así, y `Av3`, `Av4` y `Av34km` son dibujos horizontales girados 90° a la izquierda, con los textos de lado; el usuario gira el teléfono para leerlos (§19.7). El overlay llena la ventana y permite acercar y desplazar el mapa con pellizco/arrastre y rueda/doble clic; no hay botones de zoom en pantalla, y el mapa no gira.
+Son la imagen de la ruta de cada aventura que enseña la selección al elegirla, antes de pagar (P7, §7.1), y, la de la Aventura 1, el vídeo de introducción (escena 4, §35). Las hace `tools/build-mapas-de-ruta.js` (`npm run build:mapas-de-ruta`) con los mismos datos que pinta el mapa completo, en el Chromium de Playwright con MapLibre:
 
-**El zoom (`configurarZoomMapaVintage(contenedor, imagen)`, `js/mapa-vintage-zoom.js`)** lo usan los dos sitios que enseñan un mapa vintage: la galería del padre (`#galeria-wrapper`, cuando el mapa llega con `zoomable: true`) y la capa de la selección (`#mapa-vintage-wrapper`). Escucha en el contenedor: al pulsar, el contenedor se queda el puntero (`setPointerCapture`) para arrastrar la imagen —solo la mueve si está ampliada— o, con dos dedos, para el pellizco; la rueda acerca o aleja hacia el puntero, y el doble clic alterna entre 1× y 2×. La escala va de 1× a 6×. **Lo que se pulsa sobre un botón de dentro del contenedor es del botón, no del zoom** (`esDeUnBoton`, el único sitio que lo decide: `button` o `a`): el contenedor no captura ese puntero ni el doble clic, y el `click` le llega al botón. La ✗ de la selección vive dentro del contenedor y depende de esto; la del padre va fuera, en `.media-contenedor`. La transformación solo desplaza y escala (`translate3d` y `scale`): el mapa no gira. Cubierto por `tests/e2e/163-la-x-del-mapa-antiguo-se-pulsa.spec.js` y `tests/e2e/167-el-mapa-antiguo-sin-botones-y-con-su-x-entera.spec.js`.
+- **El fondo:** la ortofoto PNOA del IGN con la pintura del satélite del padre (`fuentePNOA()` y `PINTURA_SATELITE`, `js/estilos-mapa.js`), y abajo, en una línea, su atribución: «Obra derivada de PNOA · CC BY 4.0 scne.es» (§11).
+- **La ruta:** el punto de cada inicio y parada y el camino de cada tramo (`puntosDelCamino`, `js/utils.js`), en orden, como `pintarRuta()` del mapa completo; en su azul, `#2255cc`, de 10 px, sobre un borde blanco de 16 px que la separa de la foto.
+- **Los monumentos:** un 🏛️ de 52 px en cada referencia, **sin número ni nombre**: la imagen dice por dónde va la aventura sin adelantar sus paradas (decisión del usuario). El del inicio —las Torres de Serranos en las siete— mide 66 px y va sobre un círculo violeta (`#8e24aa`) con borde blanco: un color que no sale en la foto ni en la línea, ni es el verde o el rojo de lo actual y lo completado. Una referencia a menos de 40 m del inicio no lleva otro 🏛️ encima.
+- **El logo y la rosa de los vientos:** el logo alargado (`logo_alargado_3.png`, sobre una placa blanca) y una rosa de ocho puntas con N, E, S y O que señala el norte real; los dos van en el hueco que más se aparta de la línea y de los 🏛️, y la herramienta para con error si alguno tapara algo.
+- **La forma:** vertical, 1080×1920, como la pantalla del móvil. Si la ruta es alargada (el eje largo de sus puntos), el mapa se gira para que ese eje vaya de arriba abajo, y la rosa gira con él; el encuadre se mide en la pantalla ya girada.
 
-En el mapa de Aventura34km, las 41 fotos del núcleo más denso van ordenadas por referencia en una cuadrícula abajo a la izquierda: cinco filas de siete y una última de seis tarjetas más anchas. Las imágenes se tocan, sin huecos, y la cuadrícula lleva un marco naranja. Las fotos 25 y 26 quedan completas y visibles, fuera de la cuadrícula, sin que las cubran las imágenes 33 y 34. Un círculo naranja señala el centro urbano y queda por debajo de las tarjetas, los marcadores y la polilínea azul. Las demás fotos quedan junto a su marcador, en el hueco despejado más cercano. Las referencias 27/28 y 58/59 comparten imagen en `coordenadas-aventuras.js` y aparecen una sola vez con los números unidos; así se muestran 87 tarjetas para las 89 referencias. La tabla enlaza `Av34km_Mapa.jpg`.
+Antes de pagar no se descarga ninguna coordenada: solo la imagen. Los originales van en `imagenes/mapas-vintage/` (el usuario guarda ahí su copia); lo que se ve en pantalla es su copia pública, con el mismo nombre, en `publico/imagenes/mapas-de-ruta/` (la hace `tools/build-demo.js`, §22.0 n.º 13 y n.º 29). Cuando cambian los datos de una ruta, su imagen se rehace: la herramienta guarda la huella de lo que dibuja cada una (`tools/mapas-de-ruta-huellas.json`), y `npm run build:mapas-de-ruta -- --comprobar` sale con 1 si falta alguna o sus datos han cambiado desde que se hizo.
 
-#### Una sola tabla decide qué mapa se enseña
+**El zoom (`configurarZoomDeImagen(contenedor, imagen)`, `js/zoom-de-imagen.js`)** lo usan la capa de la ruta de la selección (`#mapa-ruta-wrapper`) y las fotos de la ventana de la imagen del padre (`#galeria-wrapper`, en cada foto; el texto de esa ventana tiene su propio zoom, `zoomDelTexto`). Escucha en el contenedor: al pulsar, el contenedor se queda el puntero (`setPointerCapture`) para arrastrar la imagen —solo la mueve si está ampliada— o, con dos dedos, para el pellizco; la rueda acerca o aleja hacia el puntero, y el doble clic alterna entre 1× y 2×. La escala va de 1× a 6×. **Lo que se pulsa sobre un botón de dentro del contenedor es del botón, no del zoom** (`esDeUnBoton`, el único sitio que lo decide: `button` o `a`): el contenedor no captura ese puntero ni el doble clic, y el `click` le llega al botón. La ✗ de la selección vive dentro del contenedor y depende de esto; la de la ventana de la imagen va fuera, en su fila de controles. La transformación solo desplaza y escala (`translate3d` y `scale`): la imagen no gira. Al configurarlo otra vez (la foto siguiente), vuelve a 1× y su `data-zoom` a `100%`. Cubierto por `tests/e2e/163-la-x-de-la-ruta-de-p7-se-pulsa.spec.js` y `tests/e2e/167-la-ruta-y-las-fotos-cada-una-con-su-zoom.spec.js`.
 
-`js/mapa-vintage-aventuras.js` (`MAPAS_VINTAGE`) es **la única fuente** de la ruta, y la usan los dos sitios donde aparece un mapa vintage:
+#### Una sola tabla decide qué ruta se enseña
 
-| Quién lo enseña | Cómo llega a la ruta |
-|---|---|
-| Botón `btn-mapa-jpg` de hijo2, dentro de la aventura | hijo2 pide, el padre resuelve desde `__vv_MAPAS_VINTAGE` (§22.12) |
-| Overlay de `En-busca-del-tesoro.html`, al elegir aventura en P7 | `mostrarMapaVintage()` importa la tabla y lee la entrada |
+`js/mapas-de-ruta.js` (`MAPAS_DE_RUTA`) es **la única fuente** de la imagen de cada aventura: la lee `mostrarMapaDeRuta()` en la selección, que importa la tabla y lee la entrada, y la escribe en el disco `tools/build-mapas-de-ruta.js`.
 
 **La pantalla de selección no deduce el fichero del nombre de la aventura.** Sacar el número del nombre (`aventura.match(/\d+/)`) y pegarlo a una plantilla acertaría con las cinco numeradas —por eso el fallo pasaría inadvertido— pero rompería con las otras dos, de formas distintas:
 
-- **`AventuraFallas`** no tiene ningún dígito, así que caería en el `'1'` de reserva y enseñaría **el mapa de la Aventura 1 como si fuera el suyo**. Un mapa válido, que carga bien, sin error ni hueco: imposible de notar.
-- **`Aventura34km`** sacaría `34` y pediría un `Av34_Mapa.jpg` inexistente.
+- **`AventuraFallas`** no tiene ningún dígito, así que caería en el `'1'` de reserva y enseñaría **la ruta de la Aventura 1 como si fuera la suya**. Una imagen válida, que carga bien, sin error ni hueco: imposible de notar.
+- **`Aventura34km`** sacaría `34` y pediría un fichero que no existe.
 
-Tampoco hay un `onerror` que reintente con la otra mayúscula (`_mapa` / `_Mapa`): sería un segundo camino silencioso de los que §36.27.1 prohíbe, taparía justo el fallo que hay que ver, y **en GitHub Pages —que SÍ distingue mayúsculas, a diferencia de Windows— es donde ese fallo aparece**.
+Tampoco hay un `onerror` que reintente con otra grafía del nombre: sería un segundo camino silencioso de los que §36.27.1 prohíbe, taparía justo el fallo que hay que ver, y **en GitHub Pages —que SÍ distingue mayúsculas, a diferencia de Windows— es donde ese fallo aparece**.
 
-Una aventura sin entrada en la tabla **no enseña el mapa de otra**: se registra el aviso y se continúa a P8, igual que al cerrar el overlay. Añadir la octava aventura es escribir una línea; no hay ningún patrón de nombres que respetar.
+Una aventura sin entrada en la tabla **no enseña la ruta de otra**: se registra el aviso y se continúa a P8, igual que al cerrar la capa. Añadir la octava aventura es escribir una línea en la tabla y rehacer las imágenes; no hay ningún patrón de nombres que respetar.
 
-Cubierto por `tests/e2e/55-mapa-vintage-resuelto-por-el-padre.spec.js`: MV-3 comprueba que Aventura34km resuelve su mapa (`Av34km_Mapa.jpg`) y solicita zoom.
+Cubierto por los specs 82 (SA-2: la ruta que se enseña es la de la aventura elegida), 149 (DM-4: las siete se ven desde `publico/`; DM-6: cada una tiene su original y su copia) y 202 (P7 espera a la tabla y a la imagen).
 
 ### Traducciones
 
@@ -7613,7 +7582,7 @@ Todo lo que la app descarga a demanda pasa por `pedirConReintentos(pedir, opcion
 | `fetchWithRetry(url, options)` (`js/api-client.js`, privada) | la API, con el token de la sesión (`Authorization: Bearer`) y `Accept: application/json` | cada método de `ApiClient`; `data-loader.js` en modo `'api'` (`getCoordenadas`, `getTextos`, `getRetos`, `getAudios`, `getPuzzle`, `getAventuras`) |
 | `pedirJson(url)` (`js/utils.js`) | un JSON sin token | los párrafos (`cargarMapaParrafos`), la demo de la selección (`_leerPublico`) y los textos de Jaime (`video-intro.html`) |
 | `pedirTesela(url, { tipo, cancelacion })` (`js/utils.js`) | una tesela de un mapa, como la pide quien la usa (sus bytes, su JSON o su texto), de fondo | el mapa del padre (Script 1), por su protocolo `reintento://` («Una tesela que no llega se vuelve a pedir, en los tres mapas», abajo) |
-| `importarConReintentos(url)` (`js/utils.js`) | un módulo de datos con `import()` | `data-loader.js` en modo `'local'` (sus seis módulos, por `importarDatos()`); el índice y los mapas antiguos en el padre (Script 1) y en la selección; el `DATOS_PADRE` y el compositor de los nombres en pantalla, con su tabla, en Script 2; los términos y los agradecimientos en hijo6 |
+| `importarConReintentos(url)` (`js/utils.js`) | un módulo de datos con `import()` | `data-loader.js` en modo `'local'` (sus seis módulos, por `importarDatos()`); el índice en el padre (Script 1); la tabla de las rutas de P7 en la selección; el `DATOS_PADRE` y el compositor de los nombres en pantalla, con su tabla, en Script 2; los términos y los agradecimientos en hijo6 |
 | `cargarScriptConReintentos(url, { global })` (`js/utils.js`) | una librería de terceros que es un script clásico (`js/vendor/`): un `<script>` nuevo en cada intento, con una dirección nueva en los reintentos (`direccionNueva()`); el porqué de un fallo, con `errorDeUnFichero()` (el evento `error` de un script no lo dice); devuelve `globalThis[global]`, y si ya está, lo devuelve sin pedir nada; un script que llega y no lo define llega roto y no se reintenta | Leaflet en el mapa completo y en el vídeo de introducción, por `conseguir('leaflet', …)` del bus (§11, §31.1) |
 
 **El plazo y los reintentos.** Cada intento tiene 15 s (`PLAZO_PETICION_MS`) **hasta la respuesta entera**: el intento recibe una señal (`AbortSignal`) que se aborta al vencer, y quien hace un `fetch` se la pasa, así que corta también un cuerpo que se queda a medias. Un intento que no se puede abortar (un `import()`) se da por perdido igual. Después del primero hay 4 reintentos (`REINTENTOS_PETICION`), con una espera que empieza en 1 s (`ESPERA_BASE_REINTENTO_MS`) y se dobla: 1, 2, 4 y 8 s. Sin respuesta y sin copia en el service worker, son hasta unos 90 s antes de rendirse; con la red cortada, unos 15.
@@ -7871,7 +7840,7 @@ Para la arquitectura completa de `data-loader.js` y su modo dual, ver **§10.20 
 |------|---------|--------|
 | **PostMessage con origen específico** | Todos los `postMessage` entre ventanas (los de `js/mensajeria.js`, el único que los hace) usan `globalThis.location.origin` en vez de `'*'`; los del service worker van por su propio canal (`navigator.serviceWorker`). Todos los receptores verifican `event.origin` antes de procesar. El bus central (`js/mensajeria.js`) exige en `manejarMensajeEntrante` que `event.origin` sea exactamente el propio y nada más —el protocolo `file://` no se contempla, porque los módulos ES no cargan ahí—, y en `_fuenteAutorizada` solo admite como fuente a su padre, a un iframe que él mismo haya registrado, o a sí mismo (auto-mensajes). No hay ninguna escucha de `message` fuera del bus: buscar `addEventListener('message'` en los diez frames deja una sola coincidencia, la de `navigator.serviceWorker` en `codigo-padre.html`, que no es tráfico entre iframes. Sobre esa validación de fuente, el bus comprueba además la identidad declarada: un iframe registrado solo habla con su nombre de registro (§26.8). | `js/mensajeria.js`, `codigo-padre.html`, `En-busca-del-tesoro.html`, `retos-hijo4.html` |
 | **Acuse correlacionado por ID** | Cada mensaje con confirmación lleva un `id` único; el bus guarda su promesa en `confirmacionesPendientes` bajo ese `id` y el acuse la resuelve por `idOriginal`, así que dos mensajes concurrentes del mismo tipo no se cruzan | `js/mensajeria.js` |
-| **Protección de ficheros** | Bloquea acceso directo GET con 403 cuando `PROTECT_DATA=true`. Ficheros protegidos: `coordenadas-aventuras.js`, `textos-aventuras.js`, `retos-aventuras.js`, `puzzles-aventuras.js`, `audios-aventuras.js`, `parrafos-textos/` (JSONs), `audios-aventuras/` (MP3), `imagenes/imagenes-aventuras/` (fotos), `imagenes/mapas-vintage/` (mapas antiguos), `videos-aventuras/` (vídeos), `backend/` — todos son contenido de pago. **`js/aventuras-ID-padre.js` no está en la lista, y es deliberado**: contiene el itinerario y los ids, no el contenido (ver §2.2). Que se vea el orden de las paradas no compromete nada; lo que hay detrás de cada `texto_id`/`audio_id`/`reto_id` sí está protegido. **La carpeta `publico/` tampoco está, también a propósito**: guarda copias de solo lo que la demo gratis enseña de las aventuras —textos, retos, el puzzle de introducción, el audio de introducción, las fotos, los mapas antiguos y el clip—, y sus originales siguen protegidos en sus carpetas (§7.1, §22.4). | `js/server.js` |
+| **Protección de ficheros** | Bloquea acceso directo GET con 403 cuando `PROTECT_DATA=true`. Ficheros protegidos: `coordenadas-aventuras.js`, `textos-aventuras.js`, `retos-aventuras.js`, `puzzles-aventuras.js`, `audios-aventuras.js`, `parrafos-textos/` (JSONs), `audios-aventuras/` (MP3), `imagenes/imagenes-aventuras/` (fotos), `videos-aventuras/` (vídeos), `backend/` — todos son contenido de pago. **`js/aventuras-ID-padre.js` no está en la lista, y es deliberado**: contiene el itinerario y los ids, no el contenido (ver §2.2). Que se vea el orden de las paradas no compromete nada; lo que hay detrás de cada `texto_id`/`audio_id`/`reto_id` sí está protegido. **La carpeta `publico/` tampoco está, también a propósito**: guarda copias de solo lo que la demo gratis enseña de las aventuras —textos, retos, el puzzle de introducción, el audio de introducción, las fotos, la ruta de cada aventura y el clip—, y sus originales siguen protegidos en sus carpetas (§7.1, §22.4). | `js/server.js` |
 | **Path traversal** | Rechaza cualquier URL que intente salir del directorio raíz (p.ej. `../../etc/passwd`) | `js/server.js` |
 | **CORS** | Cabeceras `Access-Control-Allow-Origin: *` en el servidor estático. Deberá restringirse al dominio en producción. | `js/server.js` |
 | **Permissions Policy** | Permite solo geolocalización (`self`); bloquea explícitamente cámara, micrófono, pagos, USB y bluetooth. También se envía la cabecera `Feature-Policy` (alias legacy). | `js/server.js` |
@@ -8018,7 +7987,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `15-arribo-y-progresion.spec.js` | 3 | Pipeline llegada→pending→progresión con mensajes reales: `LLEGADA_DETECTADA` marca `pending.llegada`; `AUDIO.FIN_REPRODUCCION` marca `pending.audio` y completa el tramo — lo deja listo para avanzar y espera confirmación explícita, sin avanzar `indiceProgreso` por sí solo (AP-2, parada y tramo por igual, §4.7d); solo al recibir `NAVEGACION.GPS.ACTIVAR` (btn-avanzar pulsado) `progresarSiguienteElemento()` avanza y limpia el pending anterior antes de fijar el nuevo `elementoActual` (AP-3); `manejarCambiarParada()` encuentra el nuevo elemento en `AVENTURA_PARADAS` sin error |
 | `16-loading-overlay-oculta-ui.spec.js` | 2 | Con `body.loading` activo, `#selector-tipo-mapa`, `#btn-chat-soporte`, `#brujula-modo` y `#audio-control-overlay` permanecen invisibles (opacity/visibility computados) aunque su `style.display` se fuerce a visible; al quitar la clase, los cuatro vuelven a mostrarse |
 | `17-flecha-brujula-continuidad.spec.js` | 4 | La recreación del marcador GPS (una posición nueva) reutiliza el ángulo acumulado de la brújula como rotación inicial de `.gps-arrow-heading` (FB-1); el ápice del triángulo de la flecha, medido con `getBoundingClientRect()` en 0° y 180°, coincide exactamente con el punto GPS real en ambos ángulos — no orbita (GA-1); `alpha=90` (Android) se convierte al rumbo `270` (`360-alpha`), nunca se usa crudo (HD-1); con el mapa girado 180° a mano (bearing≠0), el mismo rumbo real se pinta restando el bearing (`_rumboEnPantalla()`) — 180 en pantalla con bearing 0, 0deg con bearing 180 (RB-1) |
-| `18-boton-deshabilitado-color.spec.js` | 7 | Un `background-color` inline no puede tapar el degradado de la clase `.disabled` (BU-1); los 4 sitios CSS estandarizados (`.boton.disabled` en hijo2 y video-intro.html, `#retosBtn:disabled` en hijo3, `#audio-main-toggle-btn:disabled`/`.audio-action-btn:disabled` en el padre) resuelven al mismo rojo `#ED2100` (BU-2a..d); en hijo2, `#btn-video`/`#btn-imagen`/`#btn-avanzar`/`#btn-ubicacion` resuelven al verde vivo `#00FF00` y `#btn-mapa-completo`/`#btn-mapa-jpg` al verde medio `#00BB77` (BU-3a), y un botón de verde vivo con la clase `.disabled` puesta sigue resolviendo a rojo, no a verde (BU-3b) |
+| `18-boton-deshabilitado-color.spec.js` | 7 | Un `background-color` inline no puede tapar el degradado de la clase `.disabled` (BU-1); los 4 sitios CSS estandarizados (`.boton.disabled` en hijo2 y video-intro.html, `#retosBtn:disabled` en hijo3, `#audio-main-toggle-btn:disabled`/`.audio-action-btn:disabled` en el padre) resuelven al mismo rojo `#ED2100` (BU-2a..d); en hijo2, `#btn-video`/`#btn-imagen`/`#btn-avanzar`/`#btn-ubicacion` resuelven al verde vivo `#00FF00` y `#btn-mapa-completo` al verde medio `#00BB77` (BU-3a), y un botón de verde vivo con la clase `.disabled` puesta sigue resolviendo a rojo, no a verde (BU-3b) |
 | `19-tiempo-restante-reset.spec.js` | 1 | Pulsar "Elegir otra aventura" en `mostrarDialogoVueltaRapida` recarga la página y `estado.tiempoRestante` no conserva ningún número — si no, la siguiente aventura seleccionada heredaría el tiempo restante de la abandonada como override de su propio temporizador |
 | `20-tramo-inicio-y-revelado.spec.js` | 7 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` con un tramo activo dibuja la polyline verde hasta el punto de su camino más cercano al usuario, no hasta P-0/Torres de Serranos (PC-1); `revelarNavegacion()` deja el trazado visible sin depender de ninguna lectura GPS (RV-1) y, una vez revelado, permanece visible aunque el usuario esté lejos de `.inicio` y de todo el camino — no hay ningún ocultado automático por distancia (RV-2); pulsar el botón de ubicación oculta el trazado persistente de inmediato (PL-1); con la línea manual activa, a más de 15 m del camino (junto a un waypoint o junto a `.fin`) no se limpia ni se revela el trazado (PL-2); volver al camino, en su `.inicio`, sí la limpia y revela el trazado de nuevo, en el mismo tick (PL-3) |
 | `21-llegada-ruido-gps.spec.js` | 4 | La ventana deslizante de la llegada de hijo2, con datos reales de Av1-P-1, por el camino real (el padre y sus hijos en AVENTURA, la parada activada por su cambio de parada, cada lectura por `funcionesMapa.procesarPosicionGPSParaAventura()`; se mira la ficha): 2 lecturas exactas en la diana dan la llegada (RG-1); una única lectura dentro del radio rodeada de lecturas lejanas (1 de 4) no la da (RG-2); lecturas alternando 12 m/18 m alrededor del radio de llegada de 15 m —nunca 2 seguidas dentro—, una cada 300 ms como las de un GPS y hasta que la llegada consta en la ficha, la dan con la ventana de 2 de 4, en 12 como mucho (RG-3); a 25 m no se llega y a 14 m sí (RG-5) |
@@ -8053,7 +8022,6 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `52-gps-no-se-apaga-al-cambiar-modo.spec.js` | 3 | `watchPosition()` se enciende una vez y **no se detiene** al cambiar de modo (§2.6). `limpiarPorEstado()` resetea parada, tramo, posición y seguimiento, pero el estado del sensor no entra ahí (es del padre): el modo decide si las posiciones fuerzan avance, no si el sensor corre. |
 | `53-camara-no-sigue-en-casa.spec.js` | 1 | En CASA el GPS no manda sobre el mapa: el marcador 🛸 se sigue dibujando y moviendo —sirve para ver que el sensor está vivo— pero la cámara no se recentra sola en cada posición. |
 | `54-mapa-completo-datos-por-mensaje.spec.js` | 12 | `mapa-completo.html` recibe las coordenadas por mensaje del padre en vez de importar `DATOS_AVENTURAS` por su cuenta, que sería uno de los caminos que se saltan `data-loader.js` (§22.12, pendiente 13). La aventura del mapa la decide el padre: un `NAVEGACION.MOSTRAR_MAPA_COMPLETO` que traiga otra aventura y otra URL abre `mapa-completo.html`, sin parámetros, con la aventura elegida (MC-5). Los números que el padre da por completados salen en rojo, el del listado de paradas, y los demás no (MC-6); el `MAPA_COMPLETO.VISIBLE` de cada apertura repinta los números con la lista al día, también para quitar un rojo (MC-7); con el padre de verdad, el mapa y el listado de paradas dicen lo mismo —un número sale pintado cuando lo están todas sus filas del listado, también las de un puente, y en verde los de la parada actual del listado— y la numeración interior de los Jardines del Real no sale entre los completados (MC-8); si el padre no puede calcular los números, `VISIBLE` sale sin lista y el error queda en el log (MC-9); y el camino de cada tramo lo dibuja con `puntosDelCamino`, la definición del mapa principal (MC-10). Con el padre de verdad, al mapa le llega solo lo que pinta —de cada punto de la ruta, su sitio —el punto de salida y cada parada, su punto; cada tramo, su camino—, y de cada referencia, su sitio, su número, su nombre en el idioma elegido y su foto—, todos los puntos de la ruta y todas las referencias, y lo pinta: la línea de la ruta y un marcador por referencia (MC-11). Los números de la parada actual salen en verde, el del listado, aunque estén también completados, y los demás completados, en rojo (MC-12). |
-| `55-mapa-vintage-resuelto-por-el-padre.spec.js` | 6 | El mapa vintage lo resuelve el padre, no el hijo: hijo2 suelto no descarga `mapa-vintage-aventuras.js` (MV-1); el padre resuelve la URL de una aventura con mapa (MV-2); Aventura34km obtiene su mapa (`Av34km_Mapa.jpg`) y activa zoom (MV-3); el padre ignora una URL que llegue en el mensaje y usa su propia fuente (MV-4); el mapa vintage suprime el aviso de girar el móvil y al cerrarlo lo devuelve (MV-5); y el padre ignora también la aventura que llegue en el mensaje: el mapa es el de la aventura elegida (MV-6) |
 | `56-distancia-a-la-ruta.spec.js` | 5 | `_check5kmFromRoute()` (§31.5), que corta la aventura si el GPS sitúa al usuario a más de 5 km de TODA la ruta: dentro de la ruta no bloquea ni enseña el cartel del bloqueo (DR-1); sin coordenadas no bloquea —la ausencia de dato no es veredicto—, no enseña el cartel y deja error (DR-2); lejos pero con precisión mala ignora la lectura (DR-3); lejos con buena precisión hacen falta 3 lecturas seguidas para bloquear (DR-4); volver dentro desbloquea y quita el cartel (DR-5). |
 | `57-llegada-tramo-recorrido.spec.js` | 9 | `_acumularDistanciaRecorrida()` y el 40 % de recorrido real que exige la llegada a un tramo (la da hijo2, por el camino real), ejercitado **a paso humano** (1,4 m/s, lecturas a 1 Hz, ruido determinista) — un régimen que no cubre ningún otro test, ver §36.27.6 — más que estar quieto no completa y que un corte de GPS no deja el contador clavado; cada lectura lleva su hora, como la de un GPS, porque el contador juzga cada salto por su velocidad. |
 | `58-reporte-errores-no-controlados.spec.js` | 3 | `instalarReporteErroresAlPadre()` (`js/utils.js`, §10.16): los errores no capturados y las promesas rechazadas de un hijo viajan al padre como `SISTEMA.ERROR` con código `ERROR_NO_CONTROLADO`. Cubre la instalación solo en iframe, la deduplicación por firma, el tope de 20 con su aviso, y la cola de los errores anteriores a que exista la mensajería. |
@@ -8079,14 +8047,14 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `79-bus-contrato.spec.js` | 32 | El contrato del bus único `js/mensajeria.js` (§10.24), medido con el bus real y un arnés de padre → hijo → nieto, un iframe intruso sin registrar y tres iframes mudos que no contestan al latido (uno ya listo, uno que nunca hace el apretón de manos y uno sin supervisar). BC-0, control del arnés; BC-1, envío arriba, abajo y «a todos», que no sube ni llega a los nietos; BC-2, un iframe sin registrar no llega a ningún handler; BC-3, un mensaje sin `origen` se descarta y se avisa; BC-4, el acuse resuelve con lo devuelto y rechaza diciendo por qué (`fallo-handler`, `sin-respuesta`, `no-enviado`); BC-5, sin handler no se contesta y el emisor agota su plazo; BC-6, registrar un tipo dos veces es un error ruidoso y se queda el primero; BC-7, un frame sin padre ni iframes no envía y lo avisa una sola vez; BC-8, `desregistrarIframe` corta el envío y la recepción; BC-9, la fila de un tipo sobrevive a un fallo sin objeto de error; BC-10, `despacharLocal` pasa por la misma fila que los mensajes que llegan; BC-11, un error sin capturar en el nieto llega al padre con el nombre del nieto; BC-12a a BC-12l, el latido llega solo a los supervisados que ya hicieron el apretón de manos (a), un listo que no contesta se recarga tras tres latidos y la consola dice cuál y por qué (b), el reloj no se puede parar ni adelantar (c), un iframe sin apretón no recibe latidos y se recarga al agotarse su gracia (d), que se duplica por recarga seguida hasta 4× (e), la respuesta sana lo devuelve a la gracia base y la que contesta a un latido de antes de su recarga no (f), al volver la red se reintenta al momento sin contar como recarga seguida (g), no se reintenta a quien no ha fallado (h), la respuesta tiene la misma forma en todos (`{ latido, timestamp, sano, problemas }`) y quien contesta sin estar entero se recarga a los tres latidos con lo que le falta en la consola (i), el latido y lo que falta los atiende el bus y un handler propio para ellos no se registra y se dice (j), sin el montaje entero no se dice «preparado» (k) y un `onclick="…"` del HTML que llama a una función que no existe deja el frame sin estar entero (l); BC-13 y BC-14, un handler roto no deja una promesa rechazada sin dueño y uno que no termina nunca no deja su tipo parado; BC-15 y BC-16, el `origen` lo pone el bus y se comprueba al recibir (un iframe registrado que dice ser otro se descarta y se avisa); BC-17, con el bus importado pero sin inicializar no se envía nada; BC-18, enviarse algo a uno mismo no sale y avisa, para eso está `despacharLocal`; BC-19, un envío sin `destino` no sale y avisa; BC-20, `destino: 'todos'` no es sinónimo de `'broadcast'` y se descarta como destino desconocido. |
 | `80-recuperacion-hijos-caidos.spec.js` | 10 | El supervisor del bus recupera a un hijo que deja de estar sano (§2.7, §26.14), contra la aplicación real: supervisa a todos los hijos por igual y a ninguno de los iframes que no hacen el apretón de manos. RC-1, control: tras la carga los hijos están registrados en el bus y se puede leer si están supervisados; RC-2, todos los hijos registrados están supervisados y los iframes sin apretón no; RC-3, la restauración de hijo1 llega a hijo1: el snapshot se dirige a `hijo1-opciones`, el id con el que está registrado; RC-4, cada hijo contesta al latido y su respuesta llega a la cuenta del bus; RC-5, con la selección sin apretón de manos la aplicación no arranca (la pantalla de carga sigue y la selección está a la vista debajo de ella, sin `alert`), el supervisor la recarga y la aplicación arranca sola cuando ya puede completarlo; RC-6, sin red, ni el evento `offline` ni la recarga de un hijo enseñan el aviso de lo que no llega; lo que no llega, sí, y al volver la red se pide otra vez y el aviso se va; RC-7, un hijo se muestra al estar listo aunque lo recupere el supervisor pasada la gracia de 30 s: sin apretón de manos no se ve ninguno de los hijos de la aventura y la carga no termina, y al completarlo tras la recarga del supervisor se ven todos, mientras que hijo5 no cambia; RC-8, la recuperación de un hijo es una sola: quién está listo lo dicen `hijosInicializados` y el registro de iframes del bus, y ningún tipo de mensaje avisa del fallo de un hijo; RC-9, el asistente (hijo6) se carga con los demás hijos y se ve al estar listo como cualquier hijo: mientras no lo está no se ve, ni pulsando su botón, y ya listo su botón lo enseña; RC-10, hijo4 recibe el reto cuando está listo: con hijo4 recuperándose la petición espera y hijo4 no se muestra mientras tanto. El spec 79 (BC-12) prueba el mecanismo con un arnés; este lo prueba contra la aplicación real. |
 | `81-hijo1-habla-por-el-bus.spec.js` | 4 | hijo1 habla por el bus del propio frame (`globalThis.mensajeria`) y no por envoltorios propios (§10.16). H1-1, control: un `SISTEMA.ERROR` enviado a mano desde hijo1 llega a la ventana del padre; H1-2, hijo1 tiene el bus montado y se identifica con el id con el que está registrado; H1-3, camino real: un error lanzado dentro de hijo1 llega al padre por la captura automática de `js/utils.js`; H1-4, hijo1 contesta al latido y la respuesta llega al padre (un hijo supervisado cuya respuesta no llega se da por caído a los tres latidos y el bus le recarga el iframe). |
-| `82-seleccion-usa-la-aventura-elegida.spec.js` | 2 | La pantalla de selección usa la aventura que el usuario eligió. `En-busca-del-tesoro.html` tiene dos ámbitos, un `<script>` clásico con la lógica de pantallas y un `<script type="module">` con la mensajería, y la elección llega del módulo al clásico porque el módulo escribe el `let` del script clásico por su nombre (`globalThis.x = v` crearía una propiedad aparte, que el clásico no lee). SA-1, control: la aventura elegida queda en ese `let`, la única fuente (el módulo la escribe y la lee por su nombre); SA-2, el mapa vintage que se muestra es el de la aventura elegida y no el de la primera. |
+| `82-seleccion-usa-la-aventura-elegida.spec.js` | 2 | La pantalla de selección usa la aventura que el usuario eligió. `En-busca-del-tesoro.html` tiene dos ámbitos, un `<script>` clásico con la lógica de pantallas y un `<script type="module">` con la mensajería, y la elección llega del módulo al clásico porque el módulo escribe el `let` del script clásico por su nombre (`globalThis.x = v` crearía una propiedad aparte, que el clásico no lee). SA-1, control: la aventura elegida queda en ese `let`, la única fuente (el módulo la escribe y la lee por su nombre); SA-2, la imagen de la ruta que se muestra es la de la aventura elegida y no la de la primera. |
 | `83-hijo5-habla-por-el-bus.spec.js` | 4 | hijo5 habla por el bus del propio frame (§10.16). H5-1, control: un `SISTEMA.ERROR` enviado a mano desde hijo5 llega a la ventana del padre; H5-2, hijo5 tiene el bus montado y se identifica con el id con el que está registrado; H5-3, hijo5 contesta al latido y la respuesta llega al padre; H5-5, camino real: un error lanzado dentro de hijo5 llega al padre por la captura automática de `js/utils.js`. El modo le llega por un solo camino, que cubre el spec 84 (CM-hijo5). |
 | `84-el-modo-llega-por-un-camino.spec.js` | 7 | El modo llega a cada frame por un solo camino (§26.6): un `CAMBIO_MODO` que el padre manda por el bus se aplica exactamente una vez —un ENTENDIDO, un EFECTUADO y ningún NACK— en los seis frames que tienen modo: la selección, hijo1-opciones, hijo2, hijo3, hijo4 y hijo5 (CM-seleccion, CM-hijo1-opciones, CM-hijo2, CM-hijo3, CM-hijo4, CM-hijo5). Y al quedar listos hijo2, hijo3 y hijo4 el padre no les reenvía el modo: cada uno queda en el modo del padre solo con el `modoInicial` del handshake (CM-arranque; el estado se mide por lo que ve el usuario: la clase del modo en hijo3 y hijo4 y el botón de ubicación de hijo2, que en CASA está siempre apagado). |
 | `85-seleccion-habla-por-el-bus.spec.js` | 4 | La pantalla de selección habla por el bus (§10.16). SB-1, control: un `SISTEMA.ERROR` enviado a mano desde la selección llega a la ventana del padre; SB-2, la selección tiene el bus montado y se identifica con el id con el que está registrada; SB-3, contesta al latido y la respuesta llega al padre; SB-4, el `<script>` clásico alcanza el bus (`globalThis.mensajeria` existe en ese frame cuando el usuario puede actuar), que es lo que permite que sus envíos pasen por el bus y no por `postMessage` crudo. El spec 75 cubre que sus errores llegan al padre. |
 | `86-hijos-no-se-muestran-antes-de-tiempo.spec.js` | 15 | Ningún hijo enseña su interfaz hasta que el padre lo confirma (§26.13). Por cada uno de los cinco hijos con interfaz —`extrainfo-hijo1.html`, `coordenadas-hijo2.html`, `audio-hijo3.html`, `retos-hijo4.html` y `boton-casa-hijo5.html`—, abierto de verdad dentro de un marco que hace de padre y no manda nada (`helpers/marco-vacio.html`): al cargar, su interfaz está oculta (UV-1); `PADRE_CONFIRMA_HIJO_LISTO` con `origen` la muestra (UV-2); el mismo mensaje sin `origen` no la muestra (UV-3). El marco manda la confirmación cuando el hijo avisa con `SISTEMA.HIJO_PREPARADO`, que sale después de registrar su handler, y no al `load` del iframe, que salta antes de que los handlers existan. |
 | `88-avisos-entre-nietos-y-seleccion.spec.js` | 4 | El aviso `SELECCION.VIDEO_INTRO_TERMINADO` —de `video-intro.html` a la pantalla de selección, y el mismo tipo que escucha hijo6 para cerrar su modal— llega y solo se atiende desde el mismo origen (§7.7, §35.3): hace avanzar la selección a P5 (VI-1) y no la mueve desde otro origen (VI-2); cierra el modal de hijo6 (VI-3) y no lo cierra desde otro origen (VI-4). La selección suelta redirige al padre, así que se abre dentro de `helpers/marco-vacio.html`; se mira lo que ve el usuario: `#pantalla5` con la clase `visible` y `#chat-modal-overlay` sin ella. |
 | `89-script2-listo-dice-la-verdad.spec.js` | 5 | Cuando `script2Listo` pasa a `true`, los controladores de Script 1 y de Script 2 están registrados (§6): en el instante del marcado no falta ninguno de los del arranque del padre (S2-1), `SISTEMA.ERROR` tiene handler (S2-2), se marca una sola vez (S2-3) y el marcado espera a Script 1 aunque su último import tarde: con `controladores-padre.js` retrasado 2 s, al marcarse ya están los `DATOS.SOLICITAR_*` (S2-4). Y el arranque espera a Script 2: con `js/efectos-sonido.js` (que solo importa Script 2) retrasado 6 s, al darse el arranque por terminado Script 2 ya está listo, y una sesión caducada enseña el modal de tiempo agotado (S2-5). Se espía `setScript2Listo` en el objeto API del state-manager en cuanto se publica y se lee el mapa de controladores en el mismo instante en que la señal pasa a `true`. |
-| `90-escuchas-sueltas-del-padre.spec.js` | 4 | Los tres avisos que la selección y el asistente mandan al padre pasan por el bus y solo se atienden con `origen` (§26.12.1): la selección suprime el aviso de girar el dispositivo (`NAVEGACION.SUPRIMIR_ROTACION { value: true }`, que pone `rotationSuppressed`) y al cerrar el mapa lo devuelve (ES-1); la selección enciende el modo de desarrollo con `SELECCION.CODIGO_DEV_VALIDADO` (ver §24) (ES-2); el asistente pide con `CHAT.CERRAR` que se le cierre y el padre oculta su iframe (ES-3); sin `origen` no se atiende ninguno de los tres (ES-4). Se mira el efecto en el padre —`rotationSuppressed`, `_devModeActivo`, el iframe del chat oculto— y no que se haya llamado a nada. |
+| `90-escuchas-sueltas-del-padre.spec.js` | 3 | Los dos avisos que la selección y el asistente mandan al padre pasan por el bus y solo se atienden con `origen` (§26.12.1): la selección enciende el modo de desarrollo con `SELECCION.CODIGO_DEV_VALIDADO` (ver §24) (ES-1); el asistente pide con `CHAT.CERRAR` que se le cierre y el padre oculta su iframe (ES-2); sin `origen` no se atiende ninguno de los dos (ES-3). Se mira el efecto en el padre —`_devModeActivo`, el iframe del chat oculto— y no que se haya llamado a nada. |
 | `91-puzzle-cierra-la-parada.spec.js` | 8 | El reto de puzzle cierra la parada igual que los demás retos (§13, §29.5): el padre da una parada por completada leyendo `correcto` de `RETO.COMPLETADO` (`_hdl_RETO_COMPLETADO`), y el puzzle lo manda como el resto. PC-0, control: un reto de opción acertado llega con `correcto: true`; PC-1, un puzzle resuelto manda `RETO.COMPLETADO` con `correcto: true`; PC-2, un puzzle con el tiempo agotado también (cuenta como reto cumplido, igual que resolverlo); PC-3, el botón verde del puzzle manda `RETO.COMPLETADO` con acuse y sigue por la rama de éxito; PC-5, lo mismo con el botón verde del reto de opción única, de varias respuestas y de texto libre; PC-4, si el padre no contesta, el reto se cierra igual (el `catch` no bloquea la ventana). Se mira el campo que lee el padre, no solo que el mensaje llegue. |
 | `92-despedida-vuelve-a-p1.spec.js` | 1 | Tras la despedida (P18 con `?despedida=1`) el usuario vuelve a P1 (§25.11): al pulsar el botón final de los agradecimientos la página sale de `?despedida=1` y carga `codigo-padre.html`, no vuelve a la despedida (DP-1). |
 | `93-nadie-se-hace-pasar-por-otro.spec.js` | 7 | Ningún frame puede hacerse pasar por otro ante el padre (§10.24, BC-15 a BC-18): cada frame que el padre registra —la selección, hijo1-opciones, hijo2, hijo3, hijo4, hijo6-chat y mapa-completo (SU-seleccion, SU-hijo1-opciones, SU-hijo2, SU-hijo3, SU-hijo4, SU-hijo6-chat, SU-mapa-completo)— manda al padre un mensaje firmado como `'hijo5'`: el padre no lo procesa y avisa; el mismo mensaje, por el mismo camino, firmado con el nombre de registro del frame, sí llega (control dentro de cada caso). El mapa completo solo se carga al abrirlo, y el spec lo abre; el asistente se carga con los demás hijos (`cargarRestoDeiframes`). El tipo del mensaje es uno propio del test, registrado en el padre solo en el spec, así que ningún handler de la app actúa y lo único que se mide es si llega. |
@@ -8141,7 +8109,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `146-elegir-otra-aventura-desde-la-reanudacion.spec.js` | 1 | «Elegir otra aventura» en el diálogo de reanudación, al abrir la app con una aventura guardada: borra la aventura guardada y el idioma y recarga la página; la app arranca sin diálogo y el padre sin ninguna aventura en memoria, así que la siguiente empieza de cero (ER-1). La del diálogo de vuelta, con una aventura arrancada de verdad, la cubre el spec 128 |
 | `147-volver-a-elegir-idioma-borra-el-idioma.spec.js` | 3 | Volver a la elección de idioma sin recargar borra el idioma guardado (`vv_idioma`): el «no» del reto R-2 vuelve a P1 (VI-1), y el ✗ de la confirmación del idioma (VI-2) y el «No» del aviso sin audio (VI-3) vuelven a las banderas. Cada test elige primero el idioma con `seleccionarIdioma()` y comprueba que el padre lo ha guardado |
 | `148-reanudar-por-el-identificador.spec.js` | 3 | Al reanudar, el elemento en curso lo decide su identificador guardado (`elementoActualId`), y el índice y la parada salen de él: con el índice y la parada de otro elemento, reanuda en el del identificador (KR-1); con un identificador que no está en los datos, lo dice con un error, sigue desde la parada por defecto y repone los rescates usados (KR-2); con los tres datos de acuerdo, reanuda en ese elemento (KR-3, control). Por el camino real: la sesión guardada en el dispositivo, la recarga y «Continuar» |
-| `149-la-demo-gratis-con-su-carpeta-publica.spec.js` | 8 | La demo gratis lee lo suyo de las copias de `publico/` y el resto de la app, de los originales: la lista de rutas protegidas del spec es la de `PROTECTED_FILES` de `js/server.js` (DM-0); con todo lo protegido contestando 403 y el service worker bloqueado, en español el puzzle de P6, el reto R-1 de P8, el paso a P10 sin aviso, los términos de P10, el audio (de `publico/audios/espanol/`) y el texto de P11, la normativa de P15, el reto R-2 de P16 y los agradecimientos de P18 salen de `publico/`, y no se pide nada protegido (DM-1); en inglés, sin audio, sale el aviso de P9, P11 enseña el texto sin reproductor y sale el R-2 (DM-2); cada copia pública es la de su original —los retos 1 y 2, el audio de introducción, si hay audio, el texto que monta `cargarTextos()`, el puzzle, los términos, la normativa, los agradecimientos y los textos de Jaime— en las siete aventuras y los doce idiomas (DM-3); las siete tarjetas de P7 y la de P9 llevan su foto de `publico/imagenes/` y el mapa que sale al elegir cada aventura en P7 (`mostrarMapaVintage()`) es de `publico/imagenes/mapas-vintage/`, todo carga y no se pide nada protegido (DM-4); `video-intro.html` (P4) no pide ninguna ruta protegida ni importa los textos de Jaime de `js/`, su foto, su mapa y su clip están en `publico/`, y su primer bocadillo es el texto público del idioma (DM-5); fuera de la demo nadie apunta a `publico/`, y cada mapa de `js/mapa-vintage-aventuras.js` está en `imagenes/mapas-vintage/` y tiene su copia (DM-6); y `publico/` está al día: el generador no ve copias desfasadas, ficheros de más ni piezas que falten, y cada medio de `publico/` es idéntico byte a byte a su original (DM-7) |
+| `149-la-demo-gratis-con-su-carpeta-publica.spec.js` | 8 | La demo gratis lee lo suyo de las copias de `publico/` y el resto de la app, de los originales: la lista de rutas protegidas del spec es la de `PROTECTED_FILES` de `js/server.js` (DM-0); con todo lo protegido contestando 403 y el service worker bloqueado, en español el puzzle de P6, el reto R-1 de P8, el paso a P10 sin aviso, los términos de P10, el audio (de `publico/audios/espanol/`) y el texto de P11, la normativa de P15, el reto R-2 de P16 y los agradecimientos de P18 salen de `publico/`, y no se pide nada protegido (DM-1); en inglés, sin audio, sale el aviso de P9, P11 enseña el texto sin reproductor y sale el R-2 (DM-2); cada copia pública es la de su original —los retos 1 y 2, el audio de introducción, si hay audio, el texto que monta `cargarTextos()`, el puzzle, los términos, la normativa, los agradecimientos y los textos de Jaime— en las siete aventuras y los doce idiomas (DM-3); las siete tarjetas de P7 y la de P9 llevan su foto de `publico/imagenes/` y la ruta que sale al elegir cada aventura en P7 (`mostrarMapaDeRuta()`) es de `publico/imagenes/mapas-de-ruta/`, todo carga y no se pide nada protegido (DM-4); `video-intro.html` (P4) no pide ninguna ruta protegida ni importa los textos de Jaime de `js/`, su foto, la ruta de la Aventura 1 y su clip están en `publico/`, y su primer bocadillo es el texto público del idioma (DM-5); fuera de la demo nadie apunta a `publico/`, y cada ruta de `js/mapas-de-ruta.js` está en `imagenes/mapas-vintage/` y tiene su copia en `publico/imagenes/mapas-de-ruta/` (DM-6); y `publico/` está al día: el generador no ve copias desfasadas, ficheros de más ni piezas que falten, y cada medio de `publico/` es idéntico byte a byte a su original (DM-7) |
 | `150-los-desplegables-del-mapa-caben-enteros.spec.js` | 3 | Los dos desplegables del mapa (`#selector-tipo-mapa` y `#brujula-modo`) se abren enteros, sin desplazamiento interno, en tres pantallas: un iPhone con las barras de Safari (390×664), un Android corriente (393×727) y el iPhone con la app instalada (390×844). En cada una, con la banda del logo a la vista como al activarse la aventura, cada desplegable abierto enseña todo su contenido (DE-1) y su borde de arriba queda por debajo de la banda (DE-2) |
 | `151-cada-ruta-del-service-worker-en-un-sitio.spec.js` | 6 | Cada ruta de media la decide un solo sitio de `sw.js`: ninguna carpeta de `esMedia()` es de las que el manejador `fetch` deja ir antes directas a red (audios y vídeos), y las dos listas se leen enteras —cada `startsWith(` de `esMedia()` y cada vuelta temprana del manejador— (SW-1); las imágenes de los avisos con imagen del padre (`avisoConImagen.IMAGENES`: sin GPS, sin red y servidor) están en `APP_SHELL`, porque los avisos salen justo cuando no hay red (SW-2); y `APP_SHELL` no lleva nada de `PROTECTED_FILES` (`js/server.js`): las dos listas se leen enteras y se comparan como las compara el servidor, por prefijo y sin distinguir mayúsculas (SW-3, §22.9); y lo que cargan las páginas de `APP_SHELL` —sus `<script src>`, sus hojas de estilo y los imports estáticos de sus páginas y módulos— está en `APP_SHELL`, con cada etiqueta leída (SW-4); y las imágenes de las pantallas del GPS del padre —las de distancia y la de precisión, leídas de su tabla, `_PANTALLAS_DISTANCIA`, cada fila con su `imagen`— están en `APP_SHELL` (SW-5); y cada módulo `.js` de `APP_SHELL` lo nombra alguna página de la raíz o algún módulo de `js/` (SW-6) |
 | `152-hijo2-pide-y-el-padre-resuelve.spec.js` | 4 | hijo2 no guarda listas: pide, y el padre resuelve con sus datos (§9.6, §10.5): al repartir los datos y activar una parada, hijo2 no recibe ninguna lista ni petición de coordenadas, y no pide ni confirma nada de eso (H2-1); el botón de imagen solo manda la acción y el padre abre su ventana con la imagen, las imágenes, el nombre en pantalla y el texto del elemento actual —el nombre, del compositor (§10.1, «Nombres en pantalla»); el texto, por su `texto_id`— (H2-2); el de vídeo, en un tramo, con el vídeo del tramo (H2-3); y «volver a la ruta» solo manda la posición, sin el elemento ni su id (H2-4) |
@@ -8154,11 +8122,11 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `160-sin-reservas-ni-avances-solos.spec.js` | 3 | Un elemento solo queda listo para avanzar si se completa, y la aventura solo avanza con la pulsación (§29.4), medido con el padre, los hijos y el botón «avanzar» reales: un reto que no es de ningún elemento, sin elemento actual, no deja nada listo para avanzar (KR-1); si algo falla al completar el elemento por la cola de retos, la aventura no avanza sola (KR-2); y, de control, el reto de la parada la completa y enciende «avanzar» sin cambiar de elemento (KR-3) |
 | `161-el-cartel-de-los-5-km-manda-mientras-dura.spec.js` | 7 | El cartel del bloqueo de 5 km manda sobre las otras pantallas de distancia mientras dura el bloqueo (§31.4, §31.5), medido con el padre, los hijos y el bus reales, con lecturas que entran por la comprobación de los 5 km y por hijo2: bloqueado, la franja «muy lejos» que pide la lectura siguiente no lo tapa (CK-1); cerrado con su ✗, durante su tiempo de espera no sale ninguna pantalla de distancia (CK-2); pasado ese tiempo, la lectura siguiente lo vuelve a enseñar (CK-3); su imagen y su texto accesible hablan de la zona de la aventura, también cuando vuelve a salir (CK-4); el aviso de precisión no lo tapa, y sale al levantarse el bloqueo si la precisión sigue mala (CK-5); de control, sin bloqueo sale «muy lejos» (CK-6); y el único botón del cartel es su ✗ (CK-7) |
 | `162-ubicacion-respeta-el-descanso-de-las-pantallas.spec.js` | 3 | El botón de ubicación oculta las pantallas de distancia sin tocar sus tiempos de espera (§31.4), medido con el padre, los hijos, el bus y el botón de ubicación de hijo2 reales: «muy lejos», cerrada con su ✗, conserva su espera tras pulsar ubicación y la lectura siguiente no la trae (UD-1); lo mismo el cartel del bloqueo de 5 km (UD-2); y, de control, volver dentro del rango vacía las esperas y, al salir otra vez, «muy lejos» sale enseguida (UD-3) |
-| `163-la-x-del-mapa-antiguo-se-pulsa.spec.js` | 5 | La ✗ del mapa antiguo de la selección (§7.1, «3 overlays adicionales») se pulsa con pulsaciones de verdad, sin llamar a `cerrarMapaVintage()`: un clic de ratón a 1920×1080 cierra el mapa y lleva a P8 (MX-1), y un toque con el dedo a 390×844 también (MX-2); con FREE DEMO y MODO DEV/CASA a la vista, nada tapa la ✗: en su centro y junto a sus cuatro bordes, lo que se pinta arriba es la ✗ (MX-3; el cartel MODO DEV/CASA, §24, se enseña con `display: block`); de control, al cerrar los dos carteles se siguen viendo en P8 (MX-4), y la rueda acerca el mapa y arrastrar la imagen ampliada la mueve (MX-5) |
-| `164-cada-x-cierra-lo-suyo.spec.js` | 18 | Cada ✗ que el usuario puede pulsar, pulsada de verdad con ratón y con dedo (§36.29), cierra lo que le toca: las capas del padre (galería, sin imágenes, vídeo sin dirección, vídeo abierto justo después de cerrar la de «sin vídeo», mapa completo, que se da de baja en el bus, y el aviso de lo que no llega; EQ-1), los seis carteles con abridor (EQ-2), los recordatorios de audio, de saltar el audio y del reto y el aviso de progreso, con el reloj simulado (EQ-3a-d), la selección —el mapa antiguo y los «no» de P9, P13 y P3— (EQ-4), saltar la intro (EQ-5) y, con la aventura en marcha, el listado, el asistente y su modal —con el modal abierto, la ✗ de la cabecera queda debajo de su fondo—, la ficha de un monumento —mientras está abierta, la ✗ del mapa completo no se ve, y al cerrarla vuelve— y el mapa completo, las seis pantallas de distancia, cada una con su descanso apuntado, y la de señal GPS, abierta cuando el vigilante del GPS ya ha dado su primera lectura, porque una lectura buena la quita sola (EQ-6). En EQ-6 apaga los recordatorios, que salen por tiempo real y se pintan encima. El modal de tiempo agotado y las cuatro páginas de hijo1 los pulsan el 130 y el 134. En EQ-1 el cierre se apunta en la página, con su reloj —cuándo llega el clic a la ✗ y cuándo deja de verse la capa—, y se lee sin prisa: con un vídeo sonando, el WebKit de Playwright en Windows puede tardar más de 5 s en contestar aunque la capa ya esté cerrada. Con `cerrarVideoOverlay` sin hacer nada en la ventana que lleva vídeo, EQ-1 cae («vídeo: la ✗ no la cierra»). Con el padre sin esconder la ✗ del mapa completo mientras la ficha está abierta (sin la clase `con-capa-dentro`), EQ-6 cae: esa ✗ se ve, y en un teléfono cae encima de la de la ficha y se lleva su toque. |
+| `163-la-x-de-la-ruta-de-p7-se-pulsa.spec.js` | 5 | La ✗ de la ruta de P7 (§7.1, «3 overlays adicionales») se pulsa con pulsaciones de verdad, sin llamar a `cerrarMapaDeRuta()`: un clic de ratón a 1920×1080 cierra la ruta y lleva a P8 (MX-1), y un toque con el dedo a 390×844 también (MX-2); con FREE DEMO y MODO DEV/CASA a la vista, nada tapa la ✗: en su centro y junto a sus cuatro bordes, lo que se pinta arriba es la ✗ (MX-3; el cartel MODO DEV/CASA, §24, se enseña con `display: block`); de control, al cerrar los dos carteles se siguen viendo en P8 (MX-4), y la rueda acerca la imagen y arrastrarla ampliada la mueve (MX-5) |
+| `164-cada-x-cierra-lo-suyo.spec.js` | 18 | Cada ✗ que el usuario puede pulsar, pulsada de verdad con ratón y con dedo (§36.29), cierra lo que le toca: las capas del padre (galería, sin imágenes, vídeo sin dirección, vídeo abierto justo después de cerrar la de «sin vídeo», mapa completo, que se da de baja en el bus, y el aviso de lo que no llega; EQ-1), los seis carteles con abridor (EQ-2), los recordatorios de audio, de saltar el audio y del reto y el aviso de progreso, con el reloj simulado (EQ-3a-d), la selección —la ruta de P7 y los «no» de P9, P13 y P3— (EQ-4), saltar la intro (EQ-5) y, con la aventura en marcha, el listado, el asistente y su modal —con el modal abierto, la ✗ de la cabecera queda debajo de su fondo—, la ficha de un monumento —mientras está abierta, la ✗ del mapa completo no se ve, y al cerrarla vuelve— y el mapa completo, las seis pantallas de distancia, cada una con su descanso apuntado, y la de señal GPS, abierta cuando el vigilante del GPS ya ha dado su primera lectura, porque una lectura buena la quita sola (EQ-6). En EQ-6 apaga los recordatorios, que salen por tiempo real y se pintan encima. El modal de tiempo agotado y las cuatro páginas de hijo1 los pulsan el 130 y el 134. En EQ-1 el cierre se apunta en la página, con su reloj —cuándo llega el clic a la ✗ y cuándo deja de verse la capa—, y se lee sin prisa: con un vídeo sonando, el WebKit de Playwright en Windows puede tardar más de 5 s en contestar aunque la capa ya esté cerrada. Con `cerrarVideoOverlay` sin hacer nada en la ventana que lleva vídeo, EQ-1 cae («vídeo: la ✗ no la cierra»). Con el padre sin esconder la ✗ del mapa completo mientras la ficha está abierta (sin la clase `con-capa-dentro`), EQ-6 cae: esa ✗ se ve, y en un teléfono cae encima de la de la ficha y se lleva su toque. |
 | `165-el-service-worker-no-deja-la-app-colgada.spec.js` | 15 | El Network First con plazo de `sw.js` (§19, «El plazo de la red, la copia guardada y la página «sin internet»»), con el worker en modo producción y la red controlada por `helpers/red-controlada.js`, en los cuatro navegadores: con la red cortada, con un 503 o un 404, o colgada, la recarga del padre sale de la copia guardada, la colgada al vencer el plazo de 5 s y no antes (SWR-1 a SWR-3); un hijo que se recarga con la red colgada sale de su copia (SWR-4); sin copia, una navegación con la red cortada, con un 503 o colgada recibe la página «sin internet» —su imagen y el botón 🌐🔄, sin texto— y el botón trae la página con la red de vuelta, también dentro del iframe de un hijo (SWR-5, SWR-6); sin copia, un 404 llega tal cual (SWR-7); la respuesta que llega después del plazo sustituye a la copia (SWR-8); un dato sin copia espera a la red pasado el plazo (SWR-9); la respuesta que se inventa el worker sin red —un dato, la API y una foto sin copia— es un 503 con su marca (`X-VV-Sin-Conexion: 1`, `CABECERA_SIN_CONEXION` de `js/utils.js`), y el 503 de verdad del servidor llega sin ella (SWR-11); y la página «sin internet» y su imagen están en `APP_SHELL` (SWR-10). SWR-0 comprueba el instrumento: el worker controla la página, corre en modo producción y sus peticiones pasan por el proxy. |
 | `166-una-sola-forma-de-pedir-un-dato.spec.js` | 12 | La forma única de pedir un dato (§16.1b, «Una sola forma de pedir un dato»), en los cuatro navegadores. Lo dice el código: los `fetch(` que quedan en la app, cada uno con su motivo; ningún `import()` de un módulo de datos fuera de `importarConReintentos()`, salvo el estático de Script 1; `data-loader.js` sin `import` estático y sin cliente propio; la validación en el servidor, solo en `ApiClient.validarReto()`; `ApiClient.getTextos`; el plazo y los reintentos solo en `js/utils.js` (PD-0). El núcleo reintenta el corte de red, el plazo vencido y un 5xx, no un 4xx ni un error de formato, dobla la espera, espera el `Retry-After` de un 429 y aborta la señal de cada intento vencido (PD-1). `fetchWithRetry()` reintenta el corte de red también en WebKit (PD-2), la petición que no contesta (PD-3), la respuesta cuyo cuerpo se queda a medias (PD-4, con `helpers/red-controlada.js`) y un 503, no un 404, y espera el `Retry-After` de un 429 (PD-5). `data-loader.js` reintenta el `import()` de un módulo con otra dirección (`_v`), y un fallo no queda recordado (PD-6, PD-6b); la selección recibe un reto de la demo al tercer intento (PD-7); y con servidor, `data-loader.js` pide por `ApiClient`, acepta la respuesta sin `exito` y trae los textos por `getTextos` (PD-8). La clase de un fallo y su número (`clasificarFallo`): sin red —el corte, el plazo, un 408 y la respuesta que se inventa el service worker sin red— o el servidor con su número; el 408 se reintenta; `pedirJson` y `fetchWithRetry` leen la respuesta marcada del worker como «sin red»; cada intento fallido se avisa a quien escucha, salvo lo de fondo; y `clasificarFalloConSonda` pregunta a nuestra web cuando nadie contesta (PD-9). El número de un fichero que no llega (`errorDeUnFichero`): una petición `HEAD`, sin descargarlo; un 404 da su número, el corte de red es «sin red», y un fichero que contesta bien, el servidor sin número (PD-10). |
-| `167-el-mapa-antiguo-sin-botones-y-con-su-x-entera.spec.js` | 6 | El mapa antiguo en sus dos sitios —el del padre a pantalla completa, que pide hijo2 (`NAVEGACION.MOSTRAR_MAPA_VINTAGE`), y el de la selección (`#mapa-vintage-overlay`)—, en vertical de móvil (390×844) y en 1920×1080: sin controles de zoom (MA-1), y la ✗ entera y a 8 px o más del borde de arriba de su capa —en el padre, por debajo de la muesca— y del de la derecha (MA-2); de control, la rueda acerca el mapa (MA-3), y la transformación solo desplaza y escala: el mapa no gira (MA-4). La rueda se da con un `WheelEvent` en la página, porque Playwright no la mueve en WebKit móvil. |
+| `167-la-ruta-y-las-fotos-cada-una-con-su-zoom.spec.js` | 5 | La ruta de P7 y las fotos de la ventana de la imagen, cada una con su zoom (`js/zoom-de-imagen.js`): la ruta, en vertical de móvil (390×844) y en 1920×1080, sin controles de zoom y con la ✗ entera, a 8 px o más del borde de arriba de su capa y del de la derecha (IZ-1); en los dos sitios la rueda acerca la imagen, y la transformación solo desplaza y escala: la imagen no gira (IZ-2); en la ventana de la imagen, acercar la foto no cambia la escala del texto, agrandar el texto con Ctrl+rueda no acerca la foto, y la foto siguiente vuelve a su tamaño (IZ-3). La rueda se da con un `WheelEvent` en la página, porque Playwright no la mueve en WebKit móvil. |
 | `168-circulo-y-lineas-con-maplibre-real.spec.js` | 3 | Con el 222 y el 253, uno de los tres specs con el MapLibre de verdad (los demás cargan `helpers/maplibre-stub.js`, cuyo `isStyleLoaded()` dice siempre que sí); los tres lo arrancan con `helpers/maplibre-real.js`, que sirve las teselas por `context.route` con el retraso que pida cada caso (§4.6a): con teselas bajando, `actualizarMarcadorUsuario()` en AVENTURA deja el círculo naranja en el mapa (CR-1) y `dibujarPolylineNavegacion()` deja su línea (CR-2); por el camino real —paso a AVENTURA por su handler, `CAMBIO_PARADA` del inicio con su acercamiento al 18 y la primera lectura—, con el mapa ya quieto, el círculo está (CR-3) |
 | `169-llegada-al-inicio-carteles-y-audio.spec.js` | 12 | Lo que decide la posición al llegar al punto de inicio, por el camino real (la selección hasta P17, como el spec 131, y lecturas por `watchPosition`): «Ha llegado» sale con la llegada confirmada y no con una lectura suelta (LL-1) y una sola vez aunque se vaya a CASA y se vuelva (LL-2) (§4.7j); «Ha vuelto a su aventura» no sale la primera vez que se llega con la línea verde puesta (BV-1), y sí a quien ya estuvo y vuelve (BV-2) (§4.7k-l); el audio de la parada espera a la llegada: con lecturas a 40 m queda apagado (AU-1), una lectura suelta dentro no lo enciende y la llegada confirmada sí (AU-2) (§25.7), y con el audio apagado no sale «Recuerde pulsar play», ni dentro del círculo naranja (AU-3) (§25.5c); y cada cartel pide solo lo que se puede pulsar, con sus iconos (§4.7h): «Ha llegado» pide play y no «avanzar» (AC-1), en un idioma sin audio grabado pide ⏩ (AC-2), «Ha vuelto a su aventura» con todo apagado no pide nada (AC-3), el de inicio de tramo pide «avanzar», play y la línea azul (AC-4), y «Ha vuelto al camino», play y la línea azul (AC-5) |
 | `170-una-sola-forma-de-pedir-una-posicion.spec.js` | 15 | Una sola llamada a `getCurrentPosition` en lo que ejecuta el navegador, la de `pedirPosicionPuntual()` de `js/utils.js`, leído en el fuente (PP-1); el reintento de la pantalla de sin señal pide la posición con 15 s fijos (PP-2, §31.2) y el de las pantallas de distancia con 5 s ajustados a la conexión (PP-3, §31.4); lo que hace cada reintento con la respuesta: sin señal, al acertar la posición entra en el pipeline y la pantalla se quita (PP-4), y al fallar sigue, con el mensaje real del navegador en `#gps-signal-detalle` (PP-5); en una pantalla de distancia, al acertar la posición entra en el pipeline sin pantalla de sin señal (PP-6), y al fallar sale la de sin señal con el mensaje real (PP-7); la vigilancia continua se abre en un solo sitio y se cierra en otro (PP-8, leído en el fuente); con permiso denegado se cierra y `watchId` queda en `null` (PP-9), y con el plazo vencido se cierra y se abre otra sin alta precisión y con 15 s (PP-10); el permiso de geolocalización se consulta en un solo sitio, `consultarPermisoGeolocalizacion()` de `js/utils.js` (PP-11, leído en el fuente), y con él: con el permiso denegado el GPS no se activa (PP-12), tras un «denegado», en todos los teléfonos, iPhone incluido, el GPS se activa solo cuando el permiso vuelve (PP-13, §31.3) y el botón de la pantalla de sin señal lo vuelve a pedir (PP-15) —con las ramas aparte para iPhone, iPad e iPod, caen los dos en iphone12—, y el diagnóstico cuenta el estado (PP-14) |
@@ -8193,7 +8161,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `199-una-imagen-que-no-llega-deja-un-solo-hueco.spec.js` | 2 | Una imagen que no llega deja un solo hueco en todo el padre (§25.18): una imagen sin dueño que da 404, el hueco transparente con su marca `img-fallback` (HU-1); la escalera de la galería, al rendirse, el mismo hueco con la misma marca (HU-2); ninguna guarda su dirección en un atributo |
 | `200-el-buzon-no-da-las-gracias-si-la-sugerencia-no-sale.spec.js` | 3 | El buzón del asistente no da las gracias si la sugerencia no sale (§7.7, §31.1): sin conexión, el texto se queda, sin gracias, la sugerencia entra en la lista de lo que falta con el aviso de «sin internet», y al volver la red se envía sola, el cuadro se vacía y salen las gracias (BZ-1); con el formulario sin contestar, el aviso, y el 🌐🔄 la envía (BZ-2); con red, sale a la primera (BZ-3). `sendBeacon` va de mentira en todos los marcos: ninguna prueba manda nada al formulario de verdad |
 | `201-la-version-cuenta-todo-lo-que-guarda-la-precarga.spec.js` | 2 | `CACHE_VERSION` cuenta todo lo que guarda la precarga (§21.1): cada fichero de `APP_SHELL`, leída entera, es del shell o de lo que la precarga guarda y no es código (CV-1); los bytes de una imagen de la precarga entran en la versión: con otros, el valor sale otro, y con los mismos, el mismo (CV-2) |
-| `202-el-mapa-antiguo-de-p7-espera-lo-suyo.spec.js` | 3 | El mapa antiguo de P7 espera lo suyo (§7.1, §31.1): con la imagen cortada, la ventana no se abre, P7 se queda y la imagen está en lo que falta con el aviso; el 🌐🔄 la trae y no abre la ventana, que se abre al elegir otra vez (MA-1); con la tabla de los mapas cortada, P7 se queda, sin saltar a P8, y con la tabla, al elegir otra vez, se abre (MA-2); con todo llegando, se abre con su imagen (MA-3) |
+| `202-la-ruta-de-p7-espera-lo-suyo.spec.js` | 3 | La ruta de P7 espera lo suyo (§7.1, §31.1): con la imagen cortada, la ventana no se abre, P7 se queda y la imagen está en lo que falta con el aviso; el 🌐🔄 la trae y no abre la ventana, que se abre al elegir otra vez (MA-1); con la tabla de las rutas cortada, P7 se queda, sin saltar a P8, y con la tabla, al elegir otra vez, se abre (MA-2); con todo llegando, se abre con su imagen (MA-3) |
 | `203-el-clip-de-jaime-que-no-llega.spec.js` | 3 | El clip del vídeo de introducción que no llega sale en el aviso (§31.1, §35): con un 404 de verdad (en WebKit, `page.route` no ve la descarga de un `<video>`), el clip vigilado entra en lo que falta, y con el fichero en su sitio el 🌐🔄 lo trae (CJ-1); si ya ha fallado cuando se empieza a vigilar, entra enseguida y sale al dejar de vigilarlo (CJ-2); la escena del dron lo vigila y deja de vigilarlo al salir (CJ-3) |
 | `204-lo-que-nadie-lee-no-viaja.spec.js` | 6 | Lo que nadie lee no viaja ni se guarda (§10.5, §10.18): `AUDIO.REPRODUCIR_REQUEST` no lleva `contexto` por ninguno de los tres caminos que lo mandan, la activación de un elemento, la reanudación y la petición de hijo3 (LN-1); «avanzar» (`NAVEGACION.GPS.ACTIVAR`) llega al padre sin datos (LN-2); el registro de un elemento completado es `{ origen, causa, timestamp }`, en memoria y en `vv_paradas_completadas` (LN-3); el fuera de rango que apunta el padre es `{ activo, distancia, franja, timestamp }`, sin el elemento, que es siempre el actual (LN-4); el cambio de parada contesta `{ exito: true }` (LN-5); `RETO.MOSTRAR` lleva `{ retoId, retosArray, idioma }` y nada más por sus tres caminos, que son una sola función (`_enviarRetoMostrar`): el reto que se pide, la vuelta de hijo4 tras recargarse y el que hijo4 pide cuando no lo tiene (LN-6). Cada uno con su control: llegan los tres audios, la pulsación, el elemento completado con su número de punto de clave, el fuera de rango apuntado y los tres retos. |
 | `205-el-elemento-actual-es-su-fila.spec.js` | 7 | El elemento actual del padre es su fila (§9.2.3, §9.10): tras un toque de hijo5, su elemento es la fila de la parada, con su número de punto y su `padreid`, y es lo único que el padre lleva del elemento (EA-1); al entrar en CASA otra vez, lo congelado (`estado.paradaRealCongelada`) es el número de punto (EA-2); la ficha de un elemento no guarda su tipo (EA-3); el padre publica `idPuntoDe`, `claveDe` y `filaPorPunto`: el texto `"null"` de una pre-intro no es un punto, y un punto que no está no tiene fila (EA-4); lo guardado en el dispositivo se reanuda igual: un tramo rescatado y completado vuelve listo para avanzar, con su rescate (EA-5), y una parada a medias, con su ficha (EA-6); y en el padre, el número de punto de una fila solo lo calcula `idPuntoDe` (EA-7). |
@@ -8212,7 +8180,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `218-el-cambio-de-modo-cuenta-sus-respuestas.spec.js` | 2 | El cambio de modo cuenta solo las respuestas a ese cambio (§26.6): con un marco registrado en el bus del padre y un cambio de modo solo para él, la respuesta con el `mensajeId` recibido lo acaba enseguida, sin avisos (MR-1, control); con el de otro cambio no cuenta: sigue esperando y, al agotarse el plazo, el padre avisa de que ese hijo no contestó (MR-2). |
 | `219-el-modo-inicial-llega-solo-por-modoinicial.spec.js` | 1 | El modo inicial de un hijo llega solo por `modoInicial` (§10.11): con el padre y sus hijos conectados, ningún `SISTEMA.PADRE_DATOS` que les llega lleva `modo` (MI-1); control: cada uno recibe su `PADRE_DATOS` y su confirmación, y la confirmación lleva `modoInicial`. |
 | `220-hijo2-conserva-su-elemento-al-reenviarle-el-modo.spec.js` | 2 | hijo2 conserva su elemento cuando el padre le reenvía el modo en el que ya está (§26.6): en CASA, con un tramo elegido (su botón de vídeo encendido), el reenvío de CASA lo deja encendido, y el padre conserva el suyo (RS-1); control: un cambio de modo de verdad (a AVENTURA y vuelta) lo apaga (RS-2). |
-| `221-la-marca-de-agua-de-las-fotos.spec.js` | 3 | La marca de agua de las fotos de las aventuras y de las imágenes de cada idioma (§ «Galería de imágenes»): con una foto de `imagenes/imagenes-aventuras/`, cuando se ve, el logo redondo está encima, abajo a la izquierda, con el 20 % del lado corto de lado, a un 5 % de los bordes y opacidad 0,5 (MA-1); con el mapa antiguo no hay logo (MA-2); con una imagen de un idioma, el mismo logo con las mismas medidas (MA-3). |
+| `221-la-marca-de-agua-de-las-fotos.spec.js` | 3 | La marca de agua de las fotos de las aventuras y de las imágenes de cada idioma (§ «Galería de imágenes»): con una foto de `imagenes/imagenes-aventuras/`, cuando se ve, el logo redondo está encima, abajo a la izquierda, con el 20 % del lado corto de lado, a un 5 % de los bordes y opacidad 0,5 (MA-1); con una imagen de otra carpeta no hay logo (MA-2); con una imagen de un idioma, el mismo logo con las mismas medidas (MA-3). |
 | `222-la-camara-de-cada-cambio-dura-dos-segundos-y-medio.spec.js` | 1 | La cámara de cada cambio (§11, «La cámara al cambiar de parada o de modo»), con el MapLibre de verdad: el mapa nace en el centro y el zoom por defecto (CZ-1); el primer elemento, un solo acercamiento de 1,5 s al 18 (CZ-2); uno que sale del mismo sitio, alejar 1 s hasta el 15 y acercar 1,5 s (CZ-3); uno a 3,6 km, alejar más allá del 15 con el punto de donde se viene y el de destino en el hueco libre de la «U», y acercar 1,5 s al 18 sobre el destino (CZ-4); con «Seguir mi rumbo» y la brújula leyendo, el cambio llega al 18 sin giros a medias (CZ-5); «Norte fijo» en mitad de un cambio, con el mapa girado, acaba al norte y en el 18 (CZ-6); el cambio de modo, a CASA en 2,5 s y a AVENTURA en 1 s con el acercamiento al primer elemento detrás (CZ-7). |
 | `223-la-aventura-espera-a-sus-datos.spec.js` | 2 | Los datos de la aventura que no llegan siguen la regla de lo que pide el usuario (§31.1), cortados en `js/coordenadas-aventuras.js`: la normativa carga los hijos sin esperarlos y sale el aviso; al aceptar, la aventura no se abre (la selección sigue, sin paradas, sin modo y sin la ruta de emergencia), tampoco rendidos los datos, y con la red de vuelta y el 🌐🔄 se abre sola, con sus paradas y en AVENTURA (KD-1); la reanudación se queda en su pantalla de carga, sin elemento ni paradas, también rendidos los datos, y con el 🌐🔄 sigue sola hasta el elemento (KD-2). |
 | `224-la-llegada-la-decide-hijo2-y-la-ficha-manda.spec.js` | 5 | La llegada la decide hijo2, y la que vale es la de la ficha (§9.2.3, §25.5, §31.4): sin hijo2, las lecturas en la parada no dan la llegada (LH-1); con hijo2, el cambio de parada le dice que la ficha aún no la tiene y, al llegar, el padre se lo dice (LH-2); tras recargar con la llegada en la ficha, una lectura a 30 m no da el fuera de rango ni apaga el audio, porque corre la gracia de «fuera» (LH-3), y sin la llegada, sí (LH-4, control); «Ha llegado» del inicio sale con la primera llegada y, tras recargar con ella en la ficha, no vuelve a salir aunque hijo2 la vuelva a dar (LH-5). |
@@ -8383,7 +8351,7 @@ Gestiona el caché de la aplicación para funcionamiento offline. Usa **dos cach
 | Caché | Nombre | Estrategia | Contenido |
 |-------|--------|-----------|-----------|
 | Shell | `vvguides-shell-{CACHE_VERSION}` | **Network First con plazo (5 s)** | HTML, JS, manifest, iconos y la página «sin internet» (`sin-conexion.html`) — contenido versionado |
-| Media | `vvguides-media-v1` | **Cache First, 100 entradas como mucho** | Imágenes de las aventuras y mapas antiguos: los originales (`imagenes/imagenes-aventuras/`, `imagenes/imagenes-idiomas/` e `imagenes/mapas-vintage/`) y sus copias de la demo (`publico/imagenes/`) — **NI vídeos ni audios** |
+| Media | `vvguides-media-v1` | **Cache First, 100 entradas como mucho** | Imágenes de las aventuras: los originales (`imagenes/imagenes-aventuras/` e `imagenes/imagenes-idiomas/`) y las copias de la demo (`publico/imagenes/`, con la ruta de cada aventura) — **NI vídeos ni audios** |
 | Vídeos y audios (`/videos-aventuras/`, `/audios-aventuras/`, `/publico/audios/`, `/publico/videos/`) | — | **Network Only (sin interceptar)** | El `fetch` handler devuelve sin gestionar la petición (`return` en el listener, antes de llegar a `esMedia()`) para que las peticiones `Range` del `<video>` y del `<audio>` vayan directas a red — cachear respuestas `206 Partial Content` es una fuente conocida de bugs |
 | API | — | **Network Only** | Peticiones a `/api/*` — sin caché, 503 marcado (`X-VV-Sin-Conexion: 1`) si sin conexión |
 | Otro origen | — | **Network Only (sin interceptar)** | Lo que la página pide a otro origen (las teselas de los mapas y el envío a Google Forms): el `fetch` handler lo deja ir a la red antes que ninguna otra regla (`url.origin !== self.location.origin`), sin caché ni respuesta inventada sin red |
@@ -8597,32 +8565,9 @@ La aplicación está diseñada para usarse en **vertical (portrait)** en teléfo
 
 El manifest **no** fija `"orientation"` y el código **no** llama a `screen.orientation.lock()`: un bloqueo a nivel de sistema solo surte efecto en Android con la PWA instalada, y en iPhone no hace nada, así que la decisión "esta app se usa en vertical" se toma en un único sitio y se comporta igual en todos los teléfonos.
 
-**El precio, que conviene saber:** con el overlay como único mecanismo, en Android la pantalla gira y el usuario ve el aviso, en vez de que la rotación quede bloqueada sin explicación. Es un paso más de fricción a cambio de que el comportamiento sea uno y predecible — y de que `NAVEGACION.SUPRIMIR_ROTACION` (el mensaje con el que el mapa vintage pide que se le deje ver en apaisado) suprima algo real en todos los móviles por igual.
+**El precio, que conviene saber:** con el overlay como único mecanismo, en Android la pantalla gira y el usuario ve el aviso, en vez de que la rotación quede bloqueada sin explicación. Es un paso más de fricción a cambio de que el comportamiento sea uno y predecible en todos los móviles.
 
-#### Las dos excepciones: los mapas vintage
-
-Tres de los mapas vintage — `Av3_Mapa.jpg`, `Av4_Mapa.jpg` y `Av34km_Mapa.jpg` — son dibujos
-horizontales girados 90° dentro del fichero para que llenen la pantalla en vertical (§14,
-«Imágenes de mapas vintage»): sus textos quedan de lado, y el usuario gira el teléfono para
-leerlos. Para que el aviso de girar no tape el mapa en ese momento, en los dos sitios donde se
-abre cualquier mapa vintage el aviso se suprime mientras el mapa está en pantalla:
-
-| Dónde | Cómo lo pide |
-|---|---|
-| Pantalla de selección, al elegir aventura | `En-busca-del-tesoro.html` manda `NAVEGACION.SUPRIMIR_ROTACION` con `value: true` al abrir y `false` al cerrar |
-| Botón `btn-mapa-jpg` de hijo2, dentro de la aventura | El padre lo hace él mismo: pone `globalThis.rotationSuppressed` antes de abrir el overlay |
-
-**La restauración vive en `cerrarImagenOverlay()`**, no en el handler del mapa, porque ese es
-el **único** camino de cierre del overlay — por el aspa, por gesto o por código. Ponerla en el
-handler dejaría la supresión pegada si el usuario cerrara por cualquier otra vía, y la app se
-quedaría sin aviso el resto de la sesión **sin que nada lo delatara**. Cerrar una foto de
-monumento entra también por ahí, pero como nunca estuvo suprimido, el guard lo deja pasar.
-
-`toggleRotationMessage()` se expone en `globalThis` justamente por esto: el mapa la suprime
-desde el módulo de handlers y `cerrarImagenOverlay()` la restaura desde un script anterior.
-
-Cubierto por `MV-5` en `tests/e2e/55-mapa-vintage-resuelto-por-el-padre.spec.js`, que
-comprueba las dos mitades — que se pone **y que se quita**.
+**Sin excepciones:** ninguna pantalla pide verse en apaisado. La imagen de la ruta que enseña la selección en P7 es vertical, como la pantalla (§14, «Las imágenes de la ruta»).
 
 **Comportamiento por tipo de dispositivo:**
 
@@ -8638,7 +8583,7 @@ comprueba las dos mitades — que se pone **y que se quita**.
 function toggleRotationMessage() {
     import('./js/device-detection.js').then(({ esTelefonoMovil }) => {
         const isLandscape = globalThis.innerHeight < globalThis.innerWidth;
-        if (esTelefonoMovil() && isLandscape && !globalThis.rotationSuppressed) {
+        if (esTelefonoMovil() && isLandscape) {
             rotationMessage.classList.add('show');
         } else {
             rotationMessage.classList.remove('show');
@@ -8659,7 +8604,6 @@ El overlay muestra la imagen `movil-vertical.png` (un móvil en vertical con fle
 
 `.rotation-message` tiene `z-index:1000043` — misma franja que `#modal-finalizacion-aventura` (1000044) y `#modal-tiempo-agotado` (1000045), por encima de `#brujula-modo`/`#selector-tipo-mapa`/`#btn-chat-soporte` (1000005-1000030). El giro del dispositivo puede ocurrir en cualquier momento, incluida una aventura activa con esos tres botones visibles, así que el aviso necesita estar por encima de ellos, no solo del mapa.
 
-**Excepción — mapa vintage:** cuando el usuario abre el mapa vintage en fullscreen, `En-busca-del-tesoro.html` envía `NAVEGACION.SUPRIMIR_ROTACION` con `value: true` al padre, que activa `globalThis.rotationSuppressed = true` y oculta el overlay. Al cerrar el mapa, `value: false` restaura el comportamiento normal. Esto permite al usuario girar el móvil para leer los textos de lado de los mapas girados sin que el aviso los tape. La app no puede impedir que la pantalla gire con el teléfono (ver arriba): eso lo hace el bloqueo de giro del propio dispositivo.
 
 ---
 
@@ -8689,7 +8633,7 @@ proyecto/
 │   ├── botones-mundo.css             ← Los botones del mundo, verde y rojo, un solo estilo: lo enlazan el padre (§4.7n), la selección, video-intro y hijo4
 │   ├── fuentes/                      ← Las fuentes de la PWA, recortadas, con su licencia SIL OFL 1.1 al lado (§21.3)
 │   ├── ventana-flotante.css          ← Las ventanas flotantes, una medida y un marco: los de la ventana de la imagen (§13, «Las ventanas flotantes, un solo estilo»)
-│   ├── mapa-vintage-zoom.css         ← El zoom del mapa antiguo (`.mapa-vintage-zoomable`, de `js/mapa-vintage-zoom.js`); lo enlazan el padre y la selección
+│   ├── zoom-de-imagen.css            ← El zoom de una imagen (`.imagen-con-zoom`, de `js/zoom-de-imagen.js`); lo enlazan el padre y la selección
 │   ├── marquesina.css                ← La marquesina: un texto de una línea que no cabe corre en bucle (§4.3a); lo enlazan el padre, la selección, hijo3 y hijo5
 │   ├── numero-mapa.css               ← El número de mapa de los textos (`<mark>`), 1,2 veces el texto que lo rodea; lo enlazan el padre y la selección (§14)
 │   ├── textos.css                    ← Los textos de la PWA: sus fuentes, los cinco tamaños, el interlineado y los colores; la enlazan todos los documentos (§21.4)
@@ -8736,6 +8680,7 @@ proyecto/
 │   ├── lupa.js                       ← La lupa momentánea de los botones de los hijos: sigue el gesto y se lo cuenta al padre (§34.5)
 │   ├── idioma-por-direccion.js       ← El idioma (`lang`) de lo que se abre fuera del bus, por su `?lang=`: las páginas de hijo1 y el vídeo (§21.4)
 │   ├── sin-zoom-de-pagina.js         ← Que en la pantalla principal solo se acerque el mapa: deja sin su acción el pellizco, los gestos de Safari y el Ctrl+rueda del documento que lo importa (ver §34.4)
+│   ├── zoom-de-imagen.js             ← El zoom de una imagen —pellizco, rueda y doble clic, sin girar—: las fotos de la ventana de la imagen y la ruta de P7 (§14)
 │   │
 │   ├── ── DATOS ──
 │   ├── data-loader.js                ← Cargador de datos (modo 'local' actual / 'api' futuro)
@@ -8749,7 +8694,7 @@ proyecto/
 │   ├── terminos-aventuras.js         ← Términos y condiciones (12 idiomas)
 │   ├── agradecimientos-aventuras.js  ← Créditos y fuentes (12 idiomas)
 │   ├── normativa-cumplimiento.js     ← Aviso legal de seguridad vial (12 idiomas)
-│   ├── mapa-vintage-aventuras.js     ← URLs de mapas vintage por aventura
+│   ├── mapas-de-ruta.js              ← La imagen de la ruta de cada aventura que enseña P7 (§14)
 │   │
 │   ├── ── BACKEND (pendiente) ──
 │   ├── api-client.js                 ← Cliente HTTP para la API — pendiente de conectar al backend
@@ -8792,13 +8737,13 @@ proyecto/
 │   ├── puzzles/                      ← puzzles.json: solo el puzzle de introducción, PZ-intro (P6)
 │   ├── audios/                       ← Por idioma (con el nombre de su fichero de párrafos), audios.json y la copia del MP3 de introducción, si lo hay: solo `espanol/` (§12)
 │   ├── imagenes/                     ← La copia de la foto de cada tarjeta de aventura (P7, P9 y P13) y de la de `video-intro.html` (P4)
-│   │   └── mapas-vintage/            ← La copia de cada mapa antiguo (P7 y `video-intro.html`)
+│   │   └── mapas-de-ruta/            ← La copia de la ruta de cada aventura (P7 y `video-intro.html`)
 │   └── videos/                       ← La copia del clip de `sceneVid` de `video-intro.html` (§15, §35)
 │
 ├── imagenes/                         ← Imágenes estáticas
 │   ├── imagenes-aplicación/          ← Iconos de botones, logos, UI, banderas, avisos: las imágenes de la propia app, públicas, no van al backend (§22.4)
 │   ├── imagenes-aventuras/           ← Fotos de monumentos por aventura, contenido de pago (protegidas por PROTECT_DATA); la demo enseña su copia de `publico/imagenes/`. Nombres en minúsculas, con guiones bajos, sin tildes ni espacios y una sola extensión, la real de cada fichero (`.jpg` o `.jpeg`); los datos los citan con esa misma grafía (lo vigila `verificar-rutas`, §18.2)
-│   ├── mapas-vintage/                ← Los mapas antiguos, un JPG completo por aventura (no son tiles), los siete de `js/mapa-vintage-aventuras.js`; contenido de pago (protegidos); la demo enseña su copia de `publico/imagenes/mapas-vintage/`
+│   ├── mapas-vintage/                ← La ruta de cada aventura, una imagen vertical por aventura, las siete de `js/mapas-de-ruta.js` (las hace `tools/build-mapas-de-ruta.js`, §14); públicas: la selección enseña su copia de `publico/imagenes/mapas-de-ruta/`
 │   ├── imagenes-idiomas/             ← Las imágenes con texto de las paradas, una carpeta por idioma con el nombre de su fichero de párrafos (`espanol/`, `ingles/`… `chino-simplificado/`, la de `LANG_ARCHIVO_PARRAFOS`) y en las doce los mismos 25 nombres, todos `.jpg`; las pide el campo `imagenes_idioma` de cada punto (§4.7f); contenido de pago (protegidas)
 │   ├── imagenes video intro/         ← Caballeros, guantelete y decorados de `video-intro.html` (§35)
 │   └── ...                           (material de trabajo, sin referencias en el código: `Banderas aplicacion/` y `Botones fondo transparente/`, versionadas)
@@ -8807,6 +8752,7 @@ proyecto/
 │   ├── build-demo.js                 ← Hace la carpeta pública, publico/: copias de lo que enseña la demo gratis (§21.1)
 │   ├── build-guiones.js              ← Rehace los guiones de docs/aventuras_ordenado/ con los dos generadores (§21.2)
 │   ├── build-fuentes.js              ← Recorta las fuentes de css/fuentes/ de sus originales (fuentes-origen/, fuera de git) (§21.3)
+│   ├── build-mapas-de-ruta.js        ← Pinta la imagen de la ruta de cada aventura de P7 con la ortofoto del IGN (§14); su huella, en mapas-de-ruta-huellas.json
 │   ├── build-sw.js                   ← Recalcula CACHE_VERSION en sw.js, version.json y la guía (§21.1)
 │   ├── install-hooks.js              ← Instala el hook de pre-commit que dispara build-demo.js, build-guiones.js, build-fuentes.js y build-sw.js
 │   ├── inventory.js                  ← Inventario de funciones del proyecto (`npm run inventory`)
@@ -8825,7 +8771,7 @@ proyecto/
 │                                      (no hay carpeta `backend/`: se creará al construir la API — §10.2)
 │
 ├── tests/                            ← Tests: unitarios (Jest), E2E (Playwright), HTML manuales
-│   └── e2e/                          ← Tests Playwright — 266 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
+│   └── e2e/                          ← Tests Playwright — 265 specs; §18.3 describe lo que verifica cada uno, `tests/master-test.html` los lista todos (catálogo generado con `npm run sync:master-test`) y `npm run test:e2e:chromium` da el recuento actual de tests
 │
 └── docs/                             ← Esta documentación
     ├── GUIA-COMPLETA.md              ← Este documento
@@ -8902,6 +8848,7 @@ Abre `http://localhost:8080/codigo-padre.html` en el navegador (o simplemente `h
 | `npm run dev:watch` | Vigila `sw.js` y los ficheros del shell y recalcula `CACHE_VERSION` en vivo mientras se desarrolla (`tools/watch-sw.js`) |
 | `npm run build:guiones` | Rehace a mano, desde el working tree, los guiones de `docs/aventuras_ordenado/` que no están al día con los datos (`tools/build-guiones.js`, que lanza los dos generadores: `tools/generar-guiones-aventuras.mjs`, el guion de cada aventura y `parrafos_ordenados.md`, y `tools/generar-tramos-para-videos.mjs`, `tramos-para-videos.md`); con `-- --comprobar` no escribe y sale con código 1 si alguno va por detrás — normalmente no hace falta, el hook de pre-commit ya lo hace solo. Ver §21.2 |
 | `npm run build:fuentes` | Rehace a mano las fuentes de `css/fuentes/` que faltan, y las de chino y japonés si los textos traen un carácter nuevo (`tools/build-fuentes.js`); con `-- --comprobar` no escribe y sale con código 1 si alguna falta o va por detrás de los textos — normalmente no hace falta, el hook de pre-commit ya lo hace solo. Ver §21.3 |
+| `npm run build:mapas-de-ruta` | Rehace a mano la imagen de la ruta de cada aventura (`imagenes/mapas-vintage/`) con los datos de `js/coordenadas-aventuras.js` y la ortofoto del IGN (`tools/build-mapas-de-ruta.js`, §14): necesita internet y el Chromium de Playwright, y levanta el servidor de desarrollo si no hay uno; con `-- --comprobar` no escribe y sale con 1 si falta alguna o los datos de su ruta han cambiado desde que se hizo. No va en el hook de pre-commit: se lanza al cambiar una ruta, y build-demo copia después las imágenes a `publico/` |
 
 > `postinstall` (`tools/install-hooks.js`) instala el hook de pre-commit que mantiene al día automáticamente la carpeta pública `publico/`, los guiones de `docs/aventuras_ordenado/` y `CACHE_VERSION` — se ejecuta solo tras `npm install`, sin acción manual. Ver §21.1 para el sistema completo.
 
@@ -8932,7 +8879,7 @@ Abre `http://localhost:8080/codigo-padre.html` en el navegador (o simplemente `h
 5. `publico/retos/<idioma>/retos.json`: los retos con `reto === 1` (P8) y `reto === 2` (P16) de cada aventura (`js/retos-aventuras.js`), con sus respuestas (la demo las comprueba en el dispositivo).
 6. `publico/puzzles/puzzles.json`: solo el puzzle `PZ-intro` (`js/puzzles-aventuras.js`).
 7. `publico/audios/<idioma>/audios.json`: de cada aventura, la entrada `audio-intro-{idioma}` (`js/audios-aventuras.js`) con `file` apuntando a su copia, o `''`, y `tieneAudio`: si alguna entrada de la aventura tiene fichero en ese idioma (el aviso de P9).
-8. Las copias, idénticas byte a byte y con el mismo nombre: el MP3 de introducción (en `publico/audios/<idioma>/`), cada mapa de `js/mapa-vintage-aventuras.js` (en `publico/imagenes/mapas-vintage/`) y cada fichero de su lista `MEDIA_DEMO` —la foto de cada tarjeta, la de `video-intro.html` y su clip— (en `publico/imagenes/` y `publico/videos/`).
+8. Las copias, idénticas byte a byte y con el mismo nombre: el MP3 de introducción (en `publico/audios/<idioma>/`), cada ruta de `js/mapas-de-ruta.js` (en `publico/imagenes/mapas-de-ruta/`) y cada fichero de su lista `MEDIA_DEMO` —la foto de cada tarjeta, la de `video-intro.html` y su clip— (en `publico/imagenes/` y `publico/videos/`).
 
 Una pieza que falta en los originales no se inventa: se nombra en la lista `faltas`, y la carpeta no se da por buena. Un fichero de `publico/` que no sale de aquí se nombra como «sobra» y no se borra. `revisarPublico()` compara la carpeta con lo que tiene que haber; lee los originales del working tree (`npm run build:demo`) o del índice de git (`--staged`, el modo del hook, que además hace `git add` de lo que escribe), con `leerStaged()`, `leerWorkingTree()` y `normalizarFinalesLinea()` de `tools/build-sw.js`. `--comprobar` no escribe y sale con código 1 si una copia no está al día, sobra un fichero o falta una pieza; `npm run verificar-datos` hace lo mismo en su comprobación 12. `npm run dev:watch` no la rehace: en desarrollo, un cambio de los originales llega a la demo con el commit o con `npm run build:demo`.
 
@@ -9050,7 +8997,7 @@ Los estados son tres: **⏳ pendiente** (por hacer, sin bloqueo conocido), **❌
 | 10 | `CACHE_VERSION` al desplegar | — | §22.10 | ✅ cerrada — el hook de pre-commit la recalcula en cada commit; `npm run build:sw`, si el hook falta |
 | 11 | `BACKEND_READY = true` en `js/data-loader.js` (autoriza a preguntar; el modo `'api'` se activa solo donde `/api/health` conteste) | producción en modo `'api'`, desplegado junto con los n.º 4 y 9 | §22.11 | ⏳ pendiente — necesita el backend |
 | 12 | Validación del código DEV en el backend (ver §24) | ni el código DEV ni su hash están en ningún fichero del cliente: lo comprueba el backend | §22.4, §24 | ⏳ pendiente — necesita el backend |
-| 13 | Qué ficheros de datos van en `PROTECTED_FILES` | — | §22.12 | ✅ cerrada — `puzzles-aventuras.js`, protegido; `mapa-vintage-aventuras.js`, público (es la tabla de los mapas: la demo gratis la lee para saber el nombre de cada uno); los mapas, protegidos en `imagenes/mapas-vintage/`, con su copia pública en `publico/imagenes/mapas-vintage/`, que es la que enseña la demo; `aventuras-ID-padre.js`, público (§2.2) |
+| 13 | Qué ficheros de datos van en `PROTECTED_FILES` | — | §22.12 | ✅ cerrada — `puzzles-aventuras.js`, protegido; `mapas-de-ruta.js`, público (es la tabla de las rutas de P7: la selección la lee antes de pagar para saber el nombre de cada imagen); las imágenes, públicas, en `imagenes/mapas-vintage/`, con su copia en `publico/imagenes/mapas-de-ruta/`, que es la que enseña la selección; `aventuras-ID-padre.js`, público (§2.2) |
 | 14 | Compatibilidad iOS PWA: la cabecera `Permissions-Policy: geolocation=(self)` (las etiquetas de iOS están en `codigo-padre.html`) | la respuesta de producción lleva la cabecera | §22.13 | ⏳ pendiente — necesita el n.º 1 |
 | 15 | Quitar el mensaje de error real del navegador del overlay de GPS sin señal (`#gps-signal-detalle`) | el overlay no enseña ningún mensaje técnico del navegador | §22.14 | ⏳ pendiente — justo antes de publicar: mientras se prueba, sirve para diagnosticar |
 | 16 | Repositorios nuevos y privados, creados a partir de la copia local, y borrar los actuales de GitHub | el código y `docs/` están solo en repositorios privados, y los repositorios actuales están borrados | §22.15 | ⏳ pendiente — necesita el n.º 1: GitHub Pages solo sirve HTTPS gratis a repositorios públicos |
@@ -9066,7 +9013,7 @@ Los estados son tres: **⏳ pendiente** (por hacer, sin bloqueo conocido), **❌
 | 26 | La demo gratis con sus datos propios: copias públicas de solo las piezas que enseña de cada aventura —el puzzle de introducción, los retos R-1 y R-2, el audio y el texto de introducción (con solo los párrafos que usa), si la aventura tiene audio en cada idioma, los términos, la normativa, los agradecimientos y los textos de Jaime—, hechas por script a partir de los originales, con una carpeta por tipo y una por idioma. Los originales siguen completos en sus carpetas. Nombres, carpetas y generación siguen el patrón del resto de la PWA | con `PROTECT_DATA=true`, la demo no pide ningún fichero protegido, y el resto de la app no pide ninguna copia | §22.12 | ✅ cerrada — `publico/textos/`, `publico/retos/`, `publico/puzzles/` y `publico/audios/`, hechas por `tools/build-demo.js` (§7.1, §21.1); lo vigila el spec 149 |
 | 27 | La fase 2 del padre carga sus datos con las funciones de `js/data-loader.js`, no con `import()` directo | con `PROTECT_DATA=true` y la API, la fase 2 no pide ningún fichero protegido | §22.12 | ✅ cerrada — la fase 2 carga solo la aventura y el idioma elegidos, con `cargarCoordenadas()` y `cargarAudios()`, y el reto de puzzle su imagen con `cargarPuzzle()`; con la API simulada y los ficheros protegidos en 403, no pide ninguno (spec 153) |
 | 28 | El servidor de producción publica solo lo que usa la app: ni `docs/`, ni `tests/`, ni `tools/`, ni `debug-brujula.html` | pedir a producción cualquier fichero de esas rutas da 403 o 404 | §22.4 | ⏳ pendiente — va con el n.º 1 |
-| 29 | Las imágenes y el vídeo que enseña la demo gratis, con su copia en la carpeta pública junto a sus datos y su audio: la foto de fondo de cada tarjeta de aventura (P7, P9 y P13; `IMAGENES_AVENTURAS` de `En-busca-del-tesoro.html`), la foto y el vídeo de `video-intro.html` (P4) y el mapa antiguo de cada aventura (P7 y `video-intro.html`) | con `PROTECT_DATA=true`, la demo no pide ninguna imagen ni ningún vídeo protegido, y el resto de la app no pide ninguna copia | §22.12 | ✅ cerrada — una sola carpeta pública, `publico/`, con `imagenes/` (los mapas antiguos, en `mapas-vintage/`) y `videos/` junto a los textos, los retos, el puzzle y el audio de la demo; los originales, en sus carpetas protegidas; lo vigilan el spec 149 y la comprobación 12 de `npm run verificar-datos` |
+| 29 | Las imágenes y el vídeo que enseña la demo gratis, con su copia en la carpeta pública junto a sus datos y su audio: la foto de fondo de cada tarjeta de aventura (P7, P9 y P13; `IMAGENES_AVENTURAS` de `En-busca-del-tesoro.html`), la foto y el vídeo de `video-intro.html` (P4) y la ruta de cada aventura (P7 y `video-intro.html`) | con `PROTECT_DATA=true`, la demo no pide ninguna imagen ni ningún vídeo protegido, y el resto de la app no pide ninguna copia | §22.12 | ✅ cerrada — una sola carpeta pública, `publico/`, con `imagenes/` (las rutas, en `mapas-de-ruta/`) y `videos/` junto a los textos, los retos, el puzzle y el audio de la demo; los originales, en sus carpetas protegidas; lo vigilan el spec 149 y la comprobación 12 de `npm run verificar-datos` |
 
 ---
 
@@ -9184,18 +9131,17 @@ Cuando `PROTECT_DATA=true`, el servidor devuelve `403 Forbidden` ante cualquier 
 /audios-aventuras/              ← MP3 del contenido de pago (directorio completo)
 /imagenes/imagenes-aventuras/   ← fotos del contenido de pago (directorio completo)
 /imagenes/imagenes-idiomas/     ← imágenes con texto de las paradas, una por idioma (directorio completo)
-/imagenes/mapas-vintage/        ← mapas antiguos de la aventura (directorio completo); la demo enseña su copia de publico/
 /videos-aventuras/               ← vídeos del contenido de pago — el dron de cada tramo (directorio completo)
 /backend/                       ← directorio completo (reservado)
 ```
 
-La carpeta pública, `publico/`, no está en la lista: guarda copias de solo lo que la demo gratis enseña de las aventuras —textos, retos, el puzzle de introducción, el audio de introducción, las fotos, los mapas antiguos y el clip— (§7.1; §22.0, n.º 13, 26 y 29). Los originales siguen en sus carpetas, protegidos, y el resto de la app pide solo los originales.
+La carpeta pública, `publico/`, no está en la lista: guarda copias de solo lo que la demo gratis enseña de las aventuras —textos, retos, el puzzle de introducción, el audio de introducción, las fotos, la ruta de cada aventura y el clip— (§7.1; §22.0, n.º 13, 26 y 29). Los originales siguen en sus carpetas, protegidos, y el resto de la app pide solo los originales.
 
 **Qué va al backend y qué no.** Las carpetas del proyecto son de tres clases, y solo una va detrás del backend:
 
 | Clase | Qué es | Carpetas | En producción |
 |---|---|---|---|
-| Contenido de las aventuras | Lo que se paga: datos, párrafos, audios, fotos, mapas antiguos y vídeos | Las de `PROTECTED_FILES` (arriba) | Detrás del backend, solo por la API autenticada |
+| Contenido de las aventuras | Lo que se paga: datos, párrafos, audios, fotos y vídeos | Las de `PROTECTED_FILES` (arriba) | Detrás del backend, solo por la API autenticada |
 | La app | El código y lo que la app enseña de suyo | Las páginas, `js/` (salvo los ficheros de datos de la lista), `css/`, `sw.js`, `manifest.json`, `imagenes/imagenes-aplicación/`, `imagenes/imagenes video intro/` y `audios-efectos/` | Pública, servida tal cual (`docs/`, `tests/` y `tools/` no se sirven: §22.0, n.º 28) |
 | La carpeta pública de la demo | Copias de lo que la demo gratis enseña de las aventuras, hechas por `tools/build-demo.js` | `publico/` | Pública, servida tal cual |
 
@@ -9272,7 +9218,7 @@ El servidor actual **no tiene autenticación**. Para producción habrá que impl
 1. **Las rutas y la forma de cada respuesta**, las de §16: el padre lee los datos de la API con la misma forma que los de sus ficheros de `js/`.
 2. **La activación.** En P14, `ApiClient.comprobarCodigo(codigo, email, aventura)` (`En-busca-del-tesoro.html`) llama a `/auth/comprobar` y guarda el token que devuelve (`TokenManager`, `js/api-client.js`); al arrancar la aventura, `ApiClient.activar(aventura)` (`codigo-padre.html`) llama a `/auth/activar`, y desde entonces cuenta el tiempo del código (§16.2). `js/data-loader.js` manda ese token en cada petición (`Authorization: Bearer`).
 3. **La reanudación, con su token.** El token vive en `sessionStorage` (`almacen.sesion`, clave `TOKEN_SESION`), que se vacía al cerrar la app: la reanudación (§25.10) arranca sin él, y la API le contestaría 401. Cómo se reanuda con la API está por decidir: el token en `localStorage` con su caducidad, o una cookie de sesión del mismo origen.
-4. **Los medios de pago** —audios, fotos, mapas antiguos y vídeos— no pasan por `js/data-loader.js`: los pide el navegador por su URL (el `<audio>` de hijo3, las `<img>` de la ventana de la imagen y del mapa antiguo, el `<video>`, y las precargas de imagen y de vídeo), y esas peticiones no llevan la cabecera `Authorization`. Con `PROTECT_DATA=true` su carpeta da 403, así que el backend tiene que autorizarlas de otra manera, también por decidir: una cookie de sesión del mismo origen que compruebe el proxy, o URLs firmadas que la API devuelva en los campos `file`, `imagen` y `video` de cada dato.
+4. **Los medios de pago** —audios, fotos y vídeos— no pasan por `js/data-loader.js`: los pide el navegador por su URL (el `<audio>` de hijo3, las `<img>` de la ventana de la imagen, el `<video>`, y las precargas de imagen y de vídeo), y esas peticiones no llevan la cabecera `Authorization`. Con `PROTECT_DATA=true` su carpeta da 403, así que el backend tiene que autorizarlas de otra manera, también por decidir: una cookie de sesión del mismo origen que compruebe el proxy, o URLs firmadas que la API devuelva en los campos `file`, `imagen` y `video` de cada dato.
 5. **El orden del cambio.** El backend, desplegado detrás de `/api/`; `BACKEND_READY = true` en `js/data-loader.js`, que decide el modo preguntando a `/api/health` (§22.11); y `PROTECT_DATA=true` en el servidor estático, con la lista de arriba. Después, con el backend real, los specs 113 (la API en el mismo origen), 149 (la demo gratis con lo de pago en 403) y 153 (F2-3, la fase 2 por la API).
 6. **La protección elemento a elemento** (§22.0, n.º 9; la opción que prefiere el usuario). El padre pide a `js/data-loader.js` la aventura entera de cada dato —las coordenadas, los textos, los retos y los audios de la aventura elegida— y reparte a los hijos un elemento cada vez; las rutas por elemento de §16 son las que lo bajan al padre. Lo que necesita cada lector:
 
@@ -9415,7 +9361,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-6e0901bc7766';
+const CACHE_VERSION = 'v-77740a0b1ea0';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -9461,7 +9407,7 @@ Cada fichero de datos de `PROTECTED_FILES` se carga por su función de `js/data-
 | `audios-aventuras.js` | vía `cargarAudios()` (la fase 2, la aventura y el idioma elegidos, y el audio de cada parada) y, para los títulos, `cargarTextos()` | `cargarAudios(aventuraId, idioma)` | ✅ por su función |
 | `indice-aventuras.js` | `await import()` en FASE 1 y en `En-busca-del-tesoro.html` | `cargarIndice()` | no está en `PROTECTED_FILES` (es el catálogo): no rompe |
 | `puzzles-aventuras.js` | solo vía `cargarPuzzle()`, al pedirse un reto de puzzle | `cargarPuzzle(aventuraId, puzzleId)` | ✅ por su función |
-| `mapa-vintage-aventuras.js` | `await import()` en FASE 2 y en `En-busca-del-tesoro.html` | ninguna | público: lo enseña la demo gratis (§22.0, n.º 13) |
+| `mapas-de-ruta.js` | `importarConReintentos()` en `En-busca-del-tesoro.html` (P7) | ninguna | público: la selección enseña sus imágenes antes de pagar (§22.0, n.º 13) |
 | `publico/` (los `.json` de la demo) | `fetch()` en `En-busca-del-tesoro.html` (`_leerPublico()`) y en `video-intro.html` | ninguna | público: copias de lo que enseña la demo gratis, hechas por `tools/build-demo.js` (§22.0, n.º 26) |
 | `retos-aventuras.js` | solo vía `cargarRetos()` | `cargarRetos(aventuraId, idioma)` | ✅ por su función |
 | `textos-aventuras.js` | solo vía `cargarTextos()` | `cargarTextos(aventuraId, idioma)` | ✅ por su función |
@@ -9475,8 +9421,8 @@ Cada fichero de datos de `PROTECTED_FILES` se carga por su función de `js/data-
 **Lo decidido:**
 
 1. **`aventuras-ID-padre.js`: decidido, no se protege** (§2.3). Su `import` estático puede quedarse. Lo único que sigue abierto es si merece la pena cargarlo bajo demanda por sus 1,7 MB en el arranque — decisión de rendimiento, no de seguridad, y sin urgencia.
-2. **`puzzles-aventuras.js`, protegido; `mapa-vintage-aventuras.js`, público** (§22.0, n.º 13). Los puzzles se piden de uno en uno, por el id que lleva el reto de puzzle, con `cargarPuzzle()` (en modo `'api'`, `/puzzles/:id/:puzzleId`, §16). La tabla de los mapas antiguos es pública, como el índice, porque la demo gratis la lee para saber el nombre de cada mapa; los mapas son de la aventura y están protegidos en `imagenes/mapas-vintage/`, y la demo enseña su copia de `publico/imagenes/mapas-vintage/`.
-3. **La fase 2** (`__cargarDatosAventuraDiferidos`) carga la aventura y el idioma elegidos con `cargarCoordenadas()` y `cargarAudios()`, que en modo `'api'` los piden a la API; su único `import()` directo es el de `mapa-vintage-aventuras.js`, que es público (§7.1; §22.0, n.º 27; spec 153).
+2. **`puzzles-aventuras.js`, protegido; `mapas-de-ruta.js`, público** (§22.0, n.º 13). Los puzzles se piden de uno en uno, por el id que lleva el reto de puzzle, con `cargarPuzzle()` (en modo `'api'`, `/puzzles/:id/:puzzleId`, §16). La tabla de las rutas es pública, como el índice, porque la selección la lee antes de pagar para saber el nombre de cada imagen; las imágenes, públicas también, están en `imagenes/mapas-vintage/`, y la selección enseña su copia de `publico/imagenes/mapas-de-ruta/`.
+3. **La fase 2** (`__cargarDatosAventuraDiferidos`) carga la aventura y el idioma elegidos con `cargarCoordenadas()` y `cargarAudios()`, que en modo `'api'` los piden a la API; no importa por su cuenta ningún módulo de datos (§7.1; §22.0, n.º 27; spec 153).
 4. **La demo gratis** (la selección hasta el código, el vídeo de introducción y el puzzle de P6) lee todo lo que enseña de las aventuras de las copias de `publico/` que hace `tools/build-demo.js`: nada protegido (§7.1; §22.0, n.º 26 y 29).
 
 > **Nota:** `mapa-completo.html` recibe hoy las coordenadas del padre por mensaje, no las importa.
@@ -9599,7 +9545,7 @@ El repositorio (`valenciavguides/valenciavguides-marzo2026`) es público en GitH
 | **Padre** | `codigo-padre.html` — orquestador central. Gestiona el estado global, el GPS, el heartbeat, la mensajería entre iframes, la carga de datos y las transiciones entre paradas y modos |
 | **Hijo** | Página cargada dentro de un iframe del padre. Cada hijo tiene una responsabilidad única y se comunica con el padre exclusivamente vía `postMessage` |
 | **Hijo 1** | `extrainfo-hijo1.html` — columna lateral izquierda. Muestra información contextual sobre Valencia, un temporizador de cuenta atrás de la aventura y el listado de progreso de paradas |
-| **Hijo 2** | `coordenadas-hijo2.html` — columna de controles de la derecha con 6 botones (`btn-avanzar`, imagen, vídeo, ubicación, mapa completo, mapa vintage). No lee el GPS: recibe del padre la distancia al elemento y la posición, decide el fuera de rango y avisa al padre cuando el usuario llega |
+| **Hijo 2** | `coordenadas-hijo2.html` — columna de controles de la derecha con 5 botones (`btn-avanzar`, imagen, vídeo, ubicación, mapa completo). No lee el GPS: recibe del padre la distancia al elemento y la posición, decide el fuera de rango y avisa al padre cuando el usuario llega |
 | **Hijo 3** | `audio-hijo3.html` — reproductor de audio. Muestra barra de progreso, título de pista y botón de retos. El padre controla play/pause/stop enviando comandos a este iframe |
 | **Hijo 4** | `retos-hijo4.html` — pantalla de retos. Muestra la pregunta de cada parada, valida la respuesta y notifica al padre cuando el reto se completa |
 | **Hijo 5** | `boton-casa-hijo5.html` — herramienta de desarrollo local únicamente. Botón de cambio de modo y selector de paradas. **No aparece en la PWA final** |
@@ -9877,7 +9823,7 @@ En este momento se encienden dos marcas en memoria, por este orden:
 - `globalThis._devModeActivo = true` — en el padre (`codigo-padre.html`), al recibir `SELECCION.CODIGO_DEV_VALIDADO`; contesta `true`
 - `globalThis._devModeActivo = true` — su copia en la pantalla de selección (`En-busca-del-tesoro.html`), con esa respuesta
 
-Aparece un badge naranja `MODO DEV/CASA` (`#_dev-badge`, `position: fixed`, `z-index: 99999`, `pointer-events: none`) en la esquina superior derecha, y se queda en todas las pantallas de la selección: nada lo vuelve a ocultar. Solo lo tapa la capa del mapa antiguo de P7, que va por encima de él (§7.1). Es el único indicador visual: el usuario final que no conoce el gesto no tiene forma de saber que está activo (el badge no explica por sí solo qué hace ni cómo se activa).
+Aparece un badge naranja `MODO DEV/CASA` (`#_dev-badge`, `position: fixed`, `z-index: 99999`, `pointer-events: none`) en la esquina superior derecha, y se queda en todas las pantallas de la selección: nada lo vuelve a ocultar. Solo lo tapa la capa de la ruta de P7, que va por encima de él (§7.1). Es el único indicador visual: el usuario final que no conoce el gesto no tiene forma de saber que está activo (el badge no explica por sí solo qué hace ni cómo se activa).
 
 ---
 
@@ -10078,7 +10024,7 @@ Si el turista sostiene el móvil en horizontal al abrir la app, lo primero que v
 
 ### 25.2. Las pantallas de demo (gratuitas)
 
-Una vez cargado todo, el usuario ve la primera pantalla con el logo de Valencia VGuides. A partir de aquí recorre **18 pantallas** más **2 overlays** (mapa vintage y aviso de audio) dentro del iframe de selección. Todo es gratuito y forma la experiencia de demo:
+Una vez cargado todo, el usuario ve la primera pantalla con el logo de Valencia VGuides. A partir de aquí recorre **18 pantallas** más **2 overlays** (la ruta de la aventura y el aviso de audio) dentro del iframe de selección. Todo es gratuito y forma la experiencia de demo:
 **Pantalla 1 — Bienvenida.** El logo de la marca sobre fondo naranja. Un botón con una flecha invita a empezar.
 
 **Pantalla 2 — Selección de idioma.** Aparecen **12 banderas**: España, inglés, Francia, Italia, Países Bajos, Japón, Alemania, China, Polonia, Portugal, Rusia y Ucrania. El usuario toca la bandera de su idioma, y la selección se lo envía al padre (`SELECCION.IDIOMA_SELECCIONADO`, con acuse), que lo guarda en `globalThis.idiomaSeleccionado` y en `localStorage` como `vv_idioma`. Todas las vueltas a la elección de idioma lo borran (§7, §25.10, §25.11, §34), y la siguiente bandera lo vuelve a escribir.
@@ -10087,12 +10033,12 @@ Una vez cargado todo, el usuario ve la primera pantalla con el logo de Valencia 
 
 **Pantalla 4 — Vídeo introductorio (`video-intro.html`).** Un vídeo-demostración animado en HTML/CSS que muestra al usuario cómo funciona la aplicación antes de empezar. Se carga perezosamente en un iframe al confirmar el idioma (con `?lang=` para localización). Su contenido:
 
-- **Banda de texto de Jaime I (las 20 escenas):** El caballero (`#knight`) aparece abajo a la izquierda, y el texto de la escena en el idioma seleccionado sale en `#jaime-band` — **una banda a todo el ancho anclada al fondo, no un bocadillo sobre el caballero**: `position:absolute; bottom:0; left:0; width:100%; min-height:20vh`, fondo `#fff8e7`, `z-index:350`, que aparece y desaparece por `opacity` (`.4s`) al poner o quitar la clase `.on`. El texto vive en el `<p>` `#jaime-band-text` (tamaño «cuerpo» y `--vv-color-texto`, §21.4), y a su derecha la banda aloja `#band-next-btn`.
+- **Banda de texto de Jaime I (las 19 escenas):** El caballero (`#knight`) aparece abajo a la izquierda, y el texto de la escena en el idioma seleccionado sale en `#jaime-band` — **una banda a todo el ancho anclada al fondo, no un bocadillo sobre el caballero**: `position:absolute; bottom:0; left:0; width:100%; min-height:20vh`, fondo `#fff8e7`, `z-index:350`, que aparece y desaparece por `opacity` (`.4s`) al poner o quitar la clase `.on`. El texto vive en el `<p>` `#jaime-band-text` (tamaño «cuerpo» y `--vv-color-texto`, §21.4), y a su derecha la banda aloja `#band-next-btn`.
 
   **La banda ocupa sitio de verdad, no se superpone.** Su altura se publica en la variable CSS `--band-h` del `#stage`, y tanto `#scene-layer` como `#overlay-layer` llevan `bottom:var(--band-h,0px)` con `transition:bottom .4s`: la escena se encoge exactamente lo que crece la banda, a la misma velocidad con la que la banda se funde. El propio caballero se apoya en ella (`bottom:max(20vh,var(--band-h,0px))`). Al ocultarse se devuelve `--band-h` a `0px` y se llama a `MC.map.invalidateSize()`, porque el mapa de la escena acaba de cambiar de tamaño. Las 20 escenas llaman a `showBubble(idx)`, así que todas llevan bocadillo. Los textos son los de `JAIME_SCENES` (`js/traducciones-ui.js`, 12 idiomas), y `video-intro.html` lee su copia pública: el `<script type="module">` pide `publico/textos/<idioma>/jaime.json` —el texto de cada bocadillo, ya en el idioma de `?lang=`— y se lo entrega al `<script>` clásico por `globalThis.__entregarTextosJaime`. `run()` los espera antes de la primera escena (`_textosJaimeListos`), sin plazo: se piden como lo que pide el usuario (`conseguir('textos-jaime', …)`, §31.1), así que con el primer intento fallido sale el aviso de lo que no llega del padre, y si se rinden se siguen pidiendo; cuando llegan, el vídeo empieza (spec 196, NA-2). Las librerías del mapa (Leaflet, MapLibre y su complemento, §11) llegan igual: las pide el módulo con `conseguir('leaflet', cargarLeafletConMapLibre, …)` y entrega por `globalThis.__entregarLeaflet` la capa de fondo del mapa (`capaDelCallejero`), y `run()` las espera con los textos (`_leafletListo`), sin plazo, antes de montar el mapa (`MC.init()`) y de la primera escena (spec 257, LF-3). Sin `?lang=`, o sin carpeta pública para su idioma —un fallo de quien abre el vídeo, no de la red—, no se piden: el módulo lo dice como error («Sin ?lang=…» o «sin carpeta pública para el idioma …») y el vídeo sigue sin bocadillos. El helper `showBubble(idx)` crea el elemento y devuelve `hideBubble()` para eliminarlo al terminar la escena.
 
-  **El índice no es el número de escena.** `JAIME_SCENES` tiene **21** entradas (0–20) para 20 escenas, y el orden del array no es el orden de reproducción: `scene2` pide el índice 1 pero se reproduce la segunda, `scene8` pide el 5 y se reproduce la sexta, `sceneListadoParadas` pide el 20 y se reproduce la decimoséptima. Los índices que sí se usan son 0–14 y 16–20; **el 15 vale `null` y ninguna escena lo pide** — es un hueco del array, no una escena muda.
-- **20 escenas animadas** que muestran el mapa, los botones de hijo2, el audio, los retos, los overlays de error GPS/internet, y el modal de fin de aventura. El guantelete (`guantelete_*.png`) actúa de cursor animado.
+  **El índice no es el número de escena.** `JAIME_SCENES` tiene **20** entradas (0–19) para 19 escenas, y el orden del array no es el orden de reproducción: `scene2` pide el índice 1 pero se reproduce la segunda, `scene8` pide el 5 y se reproduce la sexta, `sceneListadoParadas` pide el 19 y se reproduce la decimosexta. Los índices que sí se usan son 0–13 y 15–19; **el 14 vale `null` y ninguna escena lo pide** — es un hueco del array, no una escena muda.
+- **19 escenas animadas** que muestran el mapa, los botones de hijo2, el audio, los retos, los overlays de error GPS/internet, y el modal de fin de aventura. El guantelete (`guantelete_*.png`) actúa de cursor animado.
 - **Botones al final:** globo rojo ↺ (izquierda, replay) y globo verde ➤ (derecha, continuar). Al pulsar ➤, `_continuarVideo()` avisa por el bus a su contenedor (`enviarMensaje({ tipo: SELECCION.VIDEO_INTRO_TERMINADO, destino: 'padre' })`; ese «padre» es `En-busca-del-tesoro.html`), que ejecuta `mostrar(5)`.
 - **Localización:** el idioma lo pasa siempre quien abre el vídeo (la selección y el asistente), como `?lang=es` (o el código elegido); sin él, `video-intro.html` lo dice con un `error` en consola. Las imágenes del caballero y el guantelete están en `imagenes/imagenes video intro/`.
 
@@ -10118,7 +10064,7 @@ Cada botón muestra una **foto de fondo** del recorrido (objeto `IMAGENES_AVENTU
 | `AventuraFallas` | `fallas_castillo.jpg` |
 | `Aventura34km` | `aventura_34km.jpg` |
 
-Todas las aventuras (1, 2, 3, 4, 5, Fallas y 34km) están disponibles. Al tocar una aventura, se muestra un **overlay con el mapa vintage** del recorrido. Al cerrar el mapa vintage → `cerrarMapaVintage()` → avanza a P8. Envía `SELECCION.AVENTURA_SELECCIONADA { aventura, timestamp }` al padre; el idioma viaja solo en `SELECCION.IDIOMA_SELECCIONADO` (P2).
+Todas las aventuras (1, 2, 3, 4, 5, Fallas y 34km) están disponibles. Al tocar una aventura, se muestra un **overlay con la imagen de su ruta**: la línea y un 🏛️ en cada monumento, sin números ni nombres (§14). Al cerrarla → `cerrarMapaDeRuta()` → avanza a P8. Envía `SELECCION.AVENTURA_SELECCIONADA { aventura, timestamp }` al padre; el idioma viaja solo en `SELECCION.IDIOMA_SELECCIONADO` (P2).
 
 **Pantalla 8 — Reto R-1 (prueba de conocimiento previa).** Mientras `cargarRetoR1()` lee la pregunta de su copia pública (`publico/retos/<idioma>/retos.json`), se muestra brevemente un spinner inline (logo giratorio pequeño) en el lugar de la pregunta. Una pregunta con opciones tipo test que el usuario debe superar antes de confirmar la aventura. Si acierta, el borde se pone verde, aparece un ✓ y avanza automáticamente a P9 a los 1,5 segundos. Si falla, puede reintentar.
 
@@ -10184,7 +10130,7 @@ La pantalla de aventura se compone de varios elementos superpuestos:
 
 **El mapa** (fondo completo): Ocupa toda la pantalla. Muestra la posición del usuario, las paradas y la ruta. Por defecto en modo satélite (las ortofotos del PNOA, del IGN); el botón selector naranja, situado justo encima del botón de chat (borde derecho), permite cambiar a Callejero (dibujado por la app con los datos del IGN) o Nocturno. La cámara sigue al usuario mientras camina (§4.6b) — si arrastra el mapa a mano para mirar algo, el seguimiento se pausa; el menú de modo de cámara (`#brujula-modo`, borde izquierdo, misma altura que el selector de tipo de mapa en el borde derecho) permite retomarlo en cualquier momento, esté pausado o no, además de elegir entre norte fijo y seguir el rumbo del usuario.
 
-**Hijo 2 — Coordenadas** (franja lateral derecha, pegada abajo): Contiene **6 botones** apilados en una columna:
+**Hijo 2 — Coordenadas** (franja lateral derecha, pegada abajo): Contiene **5 botones** apilados en una columna:
 
 | Botón | Icono | Función |
 |-------|-------|---------|
@@ -10193,7 +10139,6 @@ La pantalla de aventura se compone de varios elementos superpuestos:
 | Vídeo | Fotograma dron | Reproduce un vídeo aéreo del tramo de A a B |
 | Ubicación | Foto distancia | Pide al padre una línea discontinua hasta el elemento actual. Apagado (rojo) mientras el usuario está en rango; se enciende (verde) en cuanto sale del rango, sin esperar la gracia, y se apaga mientras «avanzar» está encendido (§25.7, §29.6) |
 | Mapa completo | Mapa moderno | Abre `mapa-completo.html` a pantalla completa: todas las paradas, la polyline de la ruta y los marcadores `tipo:"referencia"` de `coordenadas-aventuras.js` |
-| Mapa vintage | Mapa antiguo | Abre el mapa artístico a pantalla completa |
 
 **Hijo 3 — Audio** (borde inferior): Muestra un reproductor de audio con:
 
@@ -10250,7 +10195,7 @@ Mientras el usuario está **dentro de los 15 metros** de la parada actual (o den
 - ⚠️ **Botón Vídeo**: solo se habilita si el elemento actual es un **tramo** — en una parada permanece deshabilitado siempre, por muy cerca que esté el usuario, porque el vídeo aéreo muestra el trayecto de A a B, no un monumento fijo. No depende de la distancia en absoluto, solo del tipo de elemento (y de que no haya un reto abierto en pantalla, que lo deshabilita temporalmente en cualquier caso).
 - ⚠️ **Botón Imagen**: su condición real es que **no haya un reto abierto en ese momento** (`retoActivo`), no la distancia — se deshabilita mientras la ventana del reto está en pantalla y se rehabilita al cerrarla, en cualquier punto de la aventura. Dentro del radio suele coincidir con "habilitado" simplemente porque lo normal es no tener un reto abierto todavía.
 - ✅ **Botón Ubicación**: deshabilitado (rojo) — no necesita ver dónde ir.
-- ✅ **Botones Mapas**: habilitados — puede ver el mapa completo o vintage. No dependen de la distancia: fuera de rango siguen encendidos, porque ayudan a orientarse (§25.7).
+- ✅ **Botón del mapa completo**: habilitado — puede ver el mapa completo. No depende de la distancia: fuera de rango siguen encendidos, porque ayudan a orientarse (§25.7).
 - ✅ **Audio**: habilitado si el elemento actual tiene un audio asignado — puede escucharlo.
 - ⚠️ **Retos**: si la parada tiene reto **y** audio, el botón permanece deshabilitado hasta que **el audio termina de reproducirse** — no hasta que el usuario llega. Un usuario que lleva rato parado junto al monumento pero no ha terminado de escuchar la narración se encuentra el botón de retos todavía en rojo. Solo si la parada tiene reto pero no tiene audio asignado se habilita de inmediato al llegar.
 
@@ -10279,7 +10224,7 @@ El porcentaje de progreso **solo cuenta paradas reales** (`tipo === 'parada' || 
 3. Tocar una estrella llama a `alElegir` con su número y la cierra: se apaga en 0,3 s y sale del documento a los 350 ms. En ese rato aún se ve y se puede tocar, y un segundo toque no hace nada: una sola valoración por tarjeta.
 4. Sin tocarla, se cierra sola a los 7 s, sin enviar nada.
 
-Cada marco pone su capa en su hoja: la selección, `2147483000`, por encima de sus pantallas (debajo solo del mapa antiguo y de la marca FREE DEMO, en `2147483647`); el padre, `1900000`, por debajo de sus ventanas «máximo» (`2000000`: `.ventana-temporizador-padre`, `.ventana-listado-paradas-padre` y `#decision-rescate`), detrás de las que queda si coinciden. La selección no la quita al cambiar de pantalla: la de P12 sigue encima de las siguientes hasta que se toca una estrella o pasan los 7 s. La selección la pide desde su script clásico con `import('./js/utils.js')`; el padre la importa en Script 1. Lo vigila el spec 249.
+Cada marco pone su capa en su hoja: la selección, `2147483000`, por encima de sus pantallas (debajo solo de la ruta de P7 y de la marca FREE DEMO, en `2147483647`); el padre, `1900000`, por debajo de sus ventanas «máximo» (`2000000`: `.ventana-temporizador-padre`, `.ventana-listado-paradas-padre` y `#decision-rescate`), detrás de las que queda si coinciden. La selección no la quita al cambiar de pantalla: la de P12 sigue encima de las siguientes hasta que se toca una estrella o pasan los 7 s. La selección la pide desde su script clásico con `import('./js/utils.js')`; el padre la importa en Script 1. Lo vigila el spec 249.
 
 Cada marco le pasa como `alElegir` el envío de `{estrellas, momento}` con `enviarValoracion()` de `js/feedback-forms.js` (ver §10.20), en cuanto el usuario toca una estrella; no hay paso de confirmación adicional. Si `js/feedback-forms.js` no ha llegado, la estrella no envía nada: la selección lo dice en la consola al no poder cargarlo, y el padre, además, al tocarla (su función de respaldo).
 
@@ -10468,7 +10413,7 @@ A partir de ahí, la distancia se reparte en **4 franjas**, dos de ellas con mar
 | `#btn-avanzar` | ❌ deshabilitado (rojo) desde la salida confirmada — lo apaga el padre (`_decidirAvanzar()`, §29.4): fuera de las coordenadas no se avanza, y para eso no hay gracia |
 | `#btn-video` / `#btn-imagen` | Sin cambio — siguen sus reglas normales, como si no estuviera fuera de rango |
 | `#btn-ubicacion` (ver dónde estoy) | ✅ habilitado (verde) — al instante |
-| `#btn-mapa-completo` / `#btn-mapa-jpg` | ✅ habilitados (verde) — no dependen de la distancia |
+| `#btn-mapa-completo` | ✅ habilitado (verde) — no depende de la distancia |
 
 **Botones de hijo2 una vez la gracia expira** (`_desactivarBotonesRangoExcedido()`, `fueraDeRangoActivo=true`):
 
@@ -10479,7 +10424,6 @@ A partir de ahí, la distancia se reparte en **4 franjas**, dos de ellas con mar
 | `#btn-video` (vídeo aéreo) | ❌ deshabilitado (rojo) |
 | `#btn-ubicacion` (ver dónde estoy) | ✅ habilitado (verde) — ya lo estaba desde el principio de la gracia |
 | `#btn-mapa-completo` (mapa moderno) | ✅ habilitado (verde) |
-| `#btn-mapa-jpg` (mapa vintage) | ✅ habilitado (verde) |
 
 Ubicación y los dos mapas se habilitan juntos, no solo ubicación: los tres ayudan a un usuario perdido a orientarse (ver dónde está, ver el recorrido completo), así que comparten el mismo criterio — a diferencia de vídeo/avanzar, que no tienen sentido sin haber llegado de verdad al monumento.
 
@@ -11031,7 +10975,7 @@ Alejarse de la parada activa (más allá de 15 m, o de la tolerancia del tramo) 
 - **Entre 150 metros y 2 kilómetros**: aparece la imagen de «lejos de tu objetivo» (`foto-rango-lejos.png`).
 - **Más de 2 kilómetros**: aparece la imagen de «muy lejos de tu objetivo» (`foto-rango-perdido.jpg`), una pantalla propia, distinta de la del bloqueo de más de 5 km de la ruta (siguiente apartado).
 
-En todos los casos, el botón de ubicación se habilita para que el usuario pueda pedir una línea en el mapa hacia su destino — pero esa línea nunca aparece sola: solo se dibuja si el usuario pulsa el botón explícitamente. Los botones de vídeo y avanzar se deshabilitan cuando se agota la gracia de la franja (7 minutos en la primera, 15 en la segunda) y al instante en las otras dos; los de mapa completo y mapa vintage se habilitan junto con el de ubicación (los tres ayudan a un usuario perdido a orientarse); el botón de imagen sigue disponible.
+En todos los casos, el botón de ubicación se habilita para que el usuario pueda pedir una línea en el mapa hacia su destino — pero esa línea nunca aparece sola: solo se dibuja si el usuario pulsa el botón explícitamente. Los botones de vídeo y avanzar se deshabilitan cuando se agota la gracia de la franja (7 minutos en la primera, 15 en la segunda) y al instante en las otras dos; el del mapa completo se habilita junto con el de ubicación (los dos ayudan a un usuario perdido a orientarse); el botón de imagen sigue disponible.
 
 Detalle técnico completo en §31.4.
 
@@ -11431,7 +11375,7 @@ Después  Padre recibe HIJO_PREPARADO de cada hijo (independiente, por hijo):
 | `retos-aventuras.js` | Preguntas, opciones y respuestas correctas por aventura e idioma. |
 | `puzzles-aventuras.js` | Cada puzzle con su `id` y su `imagen`; el tamaño (3×3) y el tiempo (180 s) los pone `puzzle.html`. |
 | `aventuras-ID-padre.js` | Arrays `elementosIDpadre`: la secuencia ordenada de elementos que el padre usa para saber en qué punto del recorrido está. |
-| `mapa-vintage-aventuras.js` | Configuración de los mapas artísticos en formato JPG que se muestran en los overlays de `En-busca-del-tesoro.html` y del padre (cuando hijo2 pide el mapa vintage, `NAVEGACION.MOSTRAR_MAPA_VINTAGE`). No gestiona tiles del mapa interactivo — esos los configura directamente `codigo-padre.html`. |
+| `mapas-de-ruta.js` | La tabla de la imagen de la ruta de cada aventura que enseña la selección en P7 (`MAPAS_DE_RUTA`, §14). No gestiona tiles del mapa interactivo — esos los configura directamente `codigo-padre.html`. |
 | `indice-aventuras.js` | Metadatos de cada aventura (`nombre`, `disponible`, `distanciaKm`, `vehiculo`, `categoria`, `tiempoEstimado`, los totales de paradas, tramos, retos, monumentos y audios, `idiomas`) y `MAPEO_IDIOMAS`. |
 
 ---
@@ -11737,7 +11681,7 @@ Panel lateral con un botón "Más opciones" que despliega iconos flotantes de ac
 
 #### Hijo 2 — coordenadas-hijo2.html (controles GPS y botones)
 
-Controla la detección de proximidad GPS y los 6 botones de acción (avanzar, imagen, vídeo, ubicación, mapa completo, mapa vintage), y decide cuándo el usuario está fuera de rango; las pantallas de aviso viven en el padre (§31.4). No guarda ningún dato de la aventura: sabe en qué elemento está y a qué distancia, y sus botones solo piden.
+Controla la detección de proximidad GPS y los 5 botones de acción (avanzar, imagen, vídeo, ubicación, mapa completo), y decide cuándo el usuario está fuera de rango; las pantallas de aviso viven en el padre (§31.4). No guarda ningún dato de la aventura: sabe en qué elemento está y a qué distancia, y sus botones solo piden.
 
 | Dirección | Tipo de mensaje | Cuándo |
 |-----------|----------------|--------|
@@ -11886,13 +11830,11 @@ El padre es el único que conoce el estado global. Todos los mensajes de los hij
 | `NAVEGACION.USUARIO_FUERA_RANGO` | Hijo 2, tras la gracia de su franja (§31.4/§25.7); `{ distancia, franja, idPunto, timestamp }` | `_hdl_NAVEGACION_USUARIO_FUERA_RANGO`: solo en modo AVENTURA y si `idPunto` es el elemento actual (el de otro elemento no se apunta); marca `estado.usuarioFueraRango`, refresca los controles de audio del padre (`actualizarEstadoControlesAudioPadre`) y llama a `_sincronizarRetoBtn()`, que apaga `retosBtn` en hijo3 (`CONTROL.DESHABILITAR`; con reto y sin uno abierto, `razon: 'fuera_de_rango'`), y a `_sincronizarAvanzar()`, que apaga «avanzar» en hijo2 (`razon: 'fuera_de_rango'`); con el elemento empezado y sin completar, lo hace empezar de nuevo (`_empezarDeNuevo`, §25.7) | `CONTROL.DESHABILITAR` y, si el elemento vuelve a empezar, los de su activación | Hijo 3 y hijo 2 | Bloquear el audio, el reto y el avance mientras el usuario está confirmado fuera de rango, y repetir el elemento que deja a medias |
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | Hijo 2 (botón de ubicación) | `_hdl_NAVEGACION_MOSTRAR_UBICACION_POLYLINE`: dibuja una línea en el mapa de aventura desde la posición actual del usuario hasta el elemento actual del padre (`estado.elementoActual`: su punto en una parada; en un tramo, el punto de su camino más cercano al usuario) o, sin elemento, hasta el punto de inicio (`_coordenadasDelInicio`) | (ninguna) | — | Feedback visual de dirección al usuario |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | Hijo 2 (botón de mapa completo) | `_hdl_NAVEGACION_MOSTRAR_MAPA_COMPLETO`: abre `mapa-completo.html` en overlay de pantalla completa, con la aventura elegida (`aventuraSeleccionada`) | (ninguna) | — | Vista interactiva del mapa Leaflet con todas las paradas |
-| `NAVEGACION.MOSTRAR_MAPA_VINTAGE` | Hijo 2 (botón de mapa vintage) | `_hdl_NAVEGACION_MOSTRAR_MAPA_VINTAGE`: muestra imagen JPG del mapa vintage de la aventura elegida (`aventuraSeleccionada`) en overlay | (ninguna) | — | Vista alternativa del mapa con estética histórica |
 | `AUDIO.ESTADO_ACTUALIZADO` | Hijo 3 (cambio de estado play/pause/stop) | `_hdl_AUDIO_ESTADO_ACTUALIZADO`: guarda `{ id, estado }` en `estado.audioActual`, refresca los controles de audio del padre (`actualizarEstadoControlesAudioPadre`) y registra el evento `AUDIO_ESTADO_CAMBIADO`; sin reenvío | (ninguna) | — | Tracking del estado de reproducción para lógica de pending |
 | `AUDIO.ERROR` | Hijo 3 (error durante reproducción) | `_hdl_AUDIO_ERROR`: registra en log y en el evento `AUDIO_ERROR`, marca el audio activo como `'error'` y llama a `_marcarAudioNoDisponible()`: `pending.audio = true`, el reto habilitado si procede y el botón de saltar (§25.5f); sin conexión, el aviso de internet | `CONTROL.HABILITAR { control: 'retosBtn' }` condicional (`_procesarFinAudioElemento`) | Hijo 3 | El error de audio no debe impedir al usuario completar el reto |
 | `SISTEMA.CAMBIO_MODO` | Hijo 5 (botón de cambio de modo), o el propio padre con `despacharLocal` (activación de la aventura, reanudación de sesión con `restaurado: true`, vuelta a CASA) | `_hdl_SISTEMA_CAMBIO_MODO`: único guard de cambio de modo de la app (`estado.sistema.cambiandoModo`: un segundo cambio mientras otro sigue en curso se rechaza con `{ exito: false }`). Al entrar en CASA congela el progreso real (`estado.paradaRealCongelada`), apaga los recordatorios de audio, de saltar el audio y de reto, oculta los carteles de distancia, limpia la polyline de navegación y reinicia `estado.retoActual`. Actualiza el mapa (`manejarCambioModoMapa`; en una reanudación, solo `sincronizarModoMapa`), delega el protocolo con los hijos en `manejarCambioModo` (`js/app.js`, §26.6) y, si sale bien, sincroniza el modo en `vv_aventura_iniciada`, restaura el progreso real congelado al volver a AVENTURA y comprueba el GPS, que no se detiene en ningún modo (§2.4, §2.5) | `SISTEMA.CAMBIO_MODO` a los hijos, que manda `manejarCambioModo`; el handler devuelve `{ exito, modoActual }` o `{ exito: false, error }` | Todos los hijos inicializados | Un solo camino para cambiar de modo (§26.6) |
 | `SISTEMA.ERROR` | Cualquier frame, con la forma `{ codigo, mensaje }` y su `codigo` (§10.16); `ERROR_NO_CONTROLADO` y `ERROR_REGISTRADO` los manda la captura automática de errores de `js/utils.js` | `_hdl_SISTEMA_ERROR`: escribe en el log (`warn`) el `codigo`, el `mensaje` y, si viene, el `comando`; con `AUDIO_CONTROL_FALLIDO` llama además a `_marcarAudioNoDisponible()` para activar el botón de saltar (§25.5f) | (ninguna) | — | Recoger los errores que un frame no puede resolver solo (§10.16) |
 | `NAVEGACION.GPS.DENTRO_DE_RANGO` | Hijo 2 (el usuario vuelve a estar dentro de rango tras haber salido; `{ timestamp }`) | `_hdl_NAVEGACION_GPS_DENTRO_DE_RANGO`: oculta las pantallas de distancia, pone `estado.usuarioFueraRango` a `{ activo: false }` y deja el audio, `retosBtn` y «avanzar» como les toca (`actualizarEstadoControlesAudioPadre`, `_sincronizarRetoBtn`, `_sincronizarAvanzar`) | (ninguna) | — | Contrapartida de `NAVEGACION.USUARIO_FUERA_RANGO` |
-| `NAVEGACION.SUPRIMIR_ROTACION` | Pantalla de selección (al abrir el mapa vintage de la aventura, `{ value: true }`; al cerrarlo, `{ value: false }`) | `_hdl_NAVEGACION_SUPRIMIR_ROTACION`: pone `globalThis.rotationSuppressed` a `!!value`; con `true` oculta `#rotation-message` y con `false` vuelve a decidir con `toggleRotationMessage()`; devuelve `{ suprimido }` | `{ suprimido }`, en el acuse del bus | La pantalla de selección | Que el aviso de girar el dispositivo no estorbe mientras se ve el mapa vintage, que en algunas aventuras es horizontal |
 | `SELECCION.P15_MOSTRADA` | Pantalla de selección (P15, la normativa; `{ timestamp }`) | `_hdl_SELECCION_P15_MOSTRADA`: si `_iframesPreCargadosP15` ya es `true`, ignora el duplicado; si no, pide los datos sin esperarlos (`_fase2CargarDatos`) y carga los iframes (`cargarRestoDeiframes`, `cargarHijoCasa`), marca `_iframesPreCargadosP15` al terminar estos y `_codigoValidadoP14` y después activa el GPS (`activarGPS()`; si se deniega, muestra `showGpsSignalOverlay`) | (ninguna) | — | La carga de iframes, datos y GPS espera a que el usuario llegue a P15 (§2.3) |
 | `SELECCION.REINICIAR` | Pantalla de selección (`_avisarReinicioAlPadre()`: el «no» del reto R-2, P16; el ✗ de P3 y el «No» del aviso sin audio) | `_hdl_SELECCION_REINICIAR`: pone `_codigoValidadoP14` e `_iframesPreCargadosP15` a `false` y borra `vv_idioma` | (ninguna) | — | Que la siguiente activación vuelva a cargar iframes y datos (§2.3), y que el idioma guardado lo escriba la siguiente bandera |
 | `CHAT.RESCATE_SOLICITADO` | Hijo 6 (el usuario pulsa el botón de rescate del asistente; se envía con acuse, `datos: {}`) | `_hdl_CHAT_RESCATE_SOLICITADO`: devuelve en el acto el estado del rescate (`{ puede, motivo, usadas, total, restantes, elemento, nombre, atendida, motivoNoAtendida? }`) y lanza, sin esperarla, la pantalla que corresponde: «agotados» si `motivo` es `'agotados'`, el flujo de rescate (confirmación, concesión y pantalla de resultado) si `puede`; con una pantalla de rescate ya abierta la ignora (`atendida: false`, `motivoNoAtendida: 'ya-abierta'`) y, si no hay pantalla para el motivo, deja un `warn` (`atendida: false`, `motivoNoAtendida: 'sin-pantalla'`) | El estado, en el acuse del bus | Hijo 6 | El padre decide y enseña las pantallas porque sus carteles van por encima del iframe del asistente (§25.19) |
@@ -11959,7 +11901,6 @@ Primera pantalla visible para el usuario. Cubre toda la ventana (`z-index:2000`)
 | `SELECCION.CODIGO_DEV_VALIDADO` | Padre | Modo desarrollador (ver §24) | Modo desarrollador (ver §24) |
 | `SELECCION.P15_MOSTRADA` | Padre | Al mostrarse P15, la normativa (`_accionNormativa`: `{ timestamp }`) | Que el padre cargue iframes, datos y GPS mientras el usuario lee (§2.3) |
 | `SELECCION.REINICIAR` | Padre | Desde `_avisarReinicioAlPadre()`: cuando el usuario responde NO en el reto R-2 (P16; `verificarRetoR2`), justo antes de reiniciar la selección y volver a P1, y al volver a las banderas (`volverAElegirIdioma()`: el ✗ de P3 y el «No» del aviso sin audio) | Que el padre vuelva a poner a `false` `_codigoValidadoP14` e `_iframesPreCargadosP15` y borre el idioma guardado (`vv_idioma`) |
-| `NAVEGACION.SUPRIMIR_ROTACION` | Padre | Al abrir el mapa vintage de la aventura (`{ value: true }`) y al cerrarlo (`{ value: false }`) | Que el aviso de girar el dispositivo no estorbe mientras se ve el mapa vintage, que en algunas aventuras es horizontal |
 | `SISTEMA.ERROR` | Padre | Si falla el handler de `PADRE_CONFIRMA_HIJO_LISTO` (`CONTROLADOR_FALLIDO`, con `controlador`) o el de `CAMBIO_MODO` (`CAMBIO_MODO_FALLIDO`) | Avisar al padre de un error propio (§10.16) |
 | `SISTEMA.ERROR` | Padre | Cuando `SISTEMA.CAMBIO_MODO` trae un modo que no es CASA ni AVENTURA (`{ codigo: 'MODO_INVALIDO', mensaje }`) | Avisar de un modo inválido (§10.11) |
 
@@ -12006,14 +11947,14 @@ Panel lateral izquierdo con un botón "Más opciones" que despliega iconos flota
 
 #### 26.12.5 Handlers del HIJO 2 — coordenadas-hijo2.html (controles GPS y botones)
 
-Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y tramos, gestiona los 6 botones de acción —que solo piden: lo que enseñan lo resuelve el padre— y decide cuándo el usuario está fuera de rango (las pantallas de aviso son del padre). **No tiene mapa propio** — el mapa principal vive en `codigo-padre.html`, gestionado por `funciones-mapa.js`.
+Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y tramos, gestiona los 5 botones de acción —que solo piden: lo que enseñan lo resuelve el padre— y decide cuándo el usuario está fuera de rango (las pantallas de aviso son del padre). **No tiene mapa propio** — el mapa principal vive en `codigo-padre.html`, gestionado por `funciones-mapa.js`.
 
 | Handler (`TIPOS_MENSAJE.*`) | Enviado por | Qué ejecuta | Responde con | Va a | Propósito |
 |---|---|---|---|---|---|
 | `SISTEMA.PADRE_DATOS` | Padre | Recibe `{ timestamp, idioma }`; envía `HIJO_LISTO` con reintentos | `SISTEMA.HIJO_LISTO` | Padre | Handshake: no lleva datos de la aventura, y hijo2 no guarda ninguna lista |
 | `SISTEMA.PADRE_CONFIRMA_HIJO_LISTO` | Padre | Cancela el reintento de `HIJO_LISTO`, aplica `modoInicial` si viene (y refresca los botones) y muestra la UI | (ninguna) | — | Finalizar handshake |
 | `SISTEMA.CAMBIO_MODO` | Padre | Valida el modo (si es inválido, `SISTEMA.ERROR`, `MODO_INVALIDO`); manda `ENTENDIDO`; si el modo cambia de verdad, reinicia su estado (`_resetarEstadoParaModo`: parada actual, distancia, posición, bloqueos del padre, reto activo, franjas de fuera de rango y avisos de señal; con el reenvío del modo en el que ya está conserva su elemento, como el padre) y, siempre, guarda el modo y recalcula los botones (en CASA, el de ubicación queda rojo y deshabilitado); manda `EFECTUADO`. Si falla, manda `SISTEMA.ERROR { codigo: 'CAMBIO_MODO_FALLIDO', mensaje }` | `SISTEMA.CAMBIO_MODO_ENTENDIDO`; `SISTEMA.CAMBIO_MODO_EFECTUADO` | Padre | Ajustar comportamiento de botones según modo AVENTURA/CASA |
-| `NAVEGACION.CAMBIO_PARADA` | Padre (`{ idPunto, tipo, llegada, fueraDesde }`) | Actualiza `estadoComponente.idPuntoActual` y `tipoParadaActual` (solo él los cambia); si el elemento es otro, olvida el fuera de rango del anterior (`_olvidarFueraDeRango`) y toma `fueraDesde`, si viene, como la hora de la salida; resetea estado de llegada y distancia y guarda la llegada de la ficha (`_llegadaDeLaFicha`); refresca el estado de los 6 botones (`actualizarEstadoBotones`) | (ninguna directa) | — | Actualizar el elemento vigilado por los detectores de proximidad GPS |
+| `NAVEGACION.CAMBIO_PARADA` | Padre (`{ idPunto, tipo, llegada, fueraDesde }`) | Actualiza `estadoComponente.idPuntoActual` y `tipoParadaActual` (solo él los cambia); si el elemento es otro, olvida el fuera de rango del anterior (`_olvidarFueraDeRango`) y toma `fueraDesde`, si viene, como la hora de la salida; resetea estado de llegada y distancia y guarda la llegada de la ficha (`_llegadaDeLaFicha`); refresca el estado de los 5 botones (`actualizarEstadoBotones`) | (ninguna directa) | — | Actualizar el elemento vigilado por los detectores de proximidad GPS |
 | `CONTROL.HABILITAR` | Padre | Con `control: 'btnAvanzar'`: enciende «avanzar» (`avanzarHabilitadoPorPadre = true`, §29.6) y recalcula los botones; la `razon` solo viaja para la traza. Sin `control`: con `motivo: 'reto_cerrado'` pone `retoActivo` a `false`; en cualquier caso quita el botón activo y recalcula todos según las reglas GPS | (ninguna) | — | El padre decide cuándo puede avanzar el usuario y cuándo recuperan los botones tras cerrarse una vista o un reto |
 | `CONTROL.DESHABILITAR` | Padre | Con `control: 'btnAvanzar'`: apaga «avanzar» (`avanzarHabilitadoPorPadre = false`) y recalcula los botones; sin `control`, recalcula los botones | (ninguna) | — | El padre bloquea el avance (lo decide `_decidirAvanzar`, §29.4) |
 | `NAVEGACION.ACTUALIZAR_ESTADO` | Padre (el mapa, en cada posición GPS en AVENTURA: `{ distanciaAlDestino, distanciaAlCamino, recorridoSuficiente, idPunto, tipoParada, toleranciaGPS, radioLlegada, lat, lng, fiable, … }`; y puntualmente, sin lectura, `{ retoActivo, retoId }` o `{ idPunto, llegada: true }`) | Si trae un `idPunto` que no es su elemento actual, la lectura está medida contra otro elemento: solo guarda la posición y no sigue. Con `llegada`, la guarda en `_llegadaDeLaFicha` y no sigue. Si no, guarda cada campo que llega (`_aplicarDatosEstado`, que no toca el elemento; `fiable` solo lo traen las lecturas, y vale hasta la siguiente); refresca los botones y, en AVENTURA y con la última lectura fiable, detecta la llegada (`_detectarLlegadaTramo` o `_detectarLlegadaParada`) y comprueba la distancia al rango real (`verificarDistanciaYActualizarBotones`) | `NAVEGACION.LLEGADA_DETECTADA`, `NAVEGACION.GPS.RESTRINGIDO`, `NAVEGACION.USUARIO_FUERA_RANGO` o `NAVEGACION.GPS.DENTRO_DE_RANGO`, según el caso | Padre | La distancia real manda sobre los botones y las pantallas de aviso |
@@ -12036,7 +11977,6 @@ Control GPS y botones de acción. Detecta la proximidad del usuario a paradas y 
 | `NAVEGACION.GPS.DENTRO_DE_RANGO` | Padre | Una vez, cuando el usuario vuelve a estar dentro de rango tras haber salido (`{ timestamp }`) | Que el padre oculte las pantallas de distancia y reaplique las reglas normales |
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | Padre | Al pulsar el botón de ubicación (`{ ubicacionUsuario, centrar: true, zoom: 16 }`) | Que el padre dibuje en el mapa la línea desde el usuario hasta el elemento en el que está (lo decide el padre) |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | Padre | Al pulsar el botón de mapa completo (`{}`) | Que el padre abra `mapa-completo.html` en un overlay |
-| `NAVEGACION.MOSTRAR_MAPA_VINTAGE` | Padre | Al pulsar el botón de mapa vintage (`{}`) | Que el padre resuelva y muestre el mapa vintage de la aventura elegida |
 | `UI.LUPA` | Padre | Mientras dura un gesto de dos dedos o de Ctrl+rueda sobre sus botones, uno por fotograma como mucho (`{ activa: true, escala, x, y, dx, dy }`), y al acabar (`{ activa: false }`), desde `js/lupa.js` | Que el padre agrande su pieza mientras dura (§34.5) |
 | `UI.ACCION_USUARIO` | Padre | Al pulsar el botón de imagen (`{ accion: 'mostrar-imagen' }`) o el de vídeo en un tramo (`{ accion: 'reproducir-video' }`), sin más datos | Que el padre abra el overlay correspondiente con lo del elemento actual |
 | `SISTEMA.ERROR` | Padre | Cuando `SISTEMA.CAMBIO_MODO` trae un modo que no es CASA ni AVENTURA (`{ codigo: 'MODO_INVALIDO', mensaje }`) | Avisar de un modo inválido (§10.11) |
@@ -12478,7 +12418,7 @@ Fuente de verdad: `js/traducciones-ui.js` (`PREGUNTAS_CHAT` / `RESPUESTAS_CHAT`)
 | 📌 Ubicación y navegación | `UBIC_ALTA_PRECISION` | ¿Debo activar la ubicación de alta precisión? | — |
 | 📌 Ubicación y navegación | `UBIC_SENAL_IMPRECISA` | ¿Qué puedo hacer si la señal de ubicación es imprecisa? | — |
 | 📌 Ubicación y navegación | `UBIC_POR_QUE_PERMISO` | ¿Por qué se solicita permiso para acceder a mi ubicación? | — |
-| 📌 Ubicación y navegación | `UBIC_SIGUIENTE_PARADA` | ¿Cómo puedo saber cuál es la siguiente parada? | `H2-fotomapa-moderno`, `H2-fotomapa-vintage` |
+| 📌 Ubicación y navegación | `UBIC_SIGUIENTE_PARADA` | ¿Cómo puedo saber cuál es la siguiente parada? | `H2-fotomapa-moderno` |
 | 📌 Ubicación y navegación | `UBIC_PARADAS_RESTANTES` | ¿Cómo puedo consultar cuántas paradas quedan? | — |
 | 📌 Ubicación y navegación | `UBIC_ORDEN_PARADAS` | ¿Puedo visitar las paradas en cualquier orden? | — |
 | 📌 Ubicación y navegación | `UBIC_CAMINO_DIFERENTE` | ¿Puedo seguir un camino diferente al que aparece en el mapa? | — |
@@ -12487,7 +12427,7 @@ Fuente de verdad: `js/traducciones-ui.js` (`PREGUNTAS_CHAT` / `RESPUESTAS_CHAT`)
 | 📌 Ubicación y navegación | `UBIC_CAMARA_MAPA` | ¿Por qué el mapa ha dejado de seguir mi posición mientras camino? | — (glifo ◎ literal, sin `{{IMG:}}` — el botón no tiene icono en PNG) |
 | 📌 Ubicación y navegación | `UBIC_AVISOS_CARTEL` | ¿Qué son los avisos que aparecen brevemente en la parte superior de la pantalla? | `fotoruta-A-B`, `boton-audio-central` |
 | 📌 Ubicación y navegación | `UBIC_BOTONES_AUTOMATICOS` | ¿Por qué algunos botones se activan y desactivan solos? | `H4-fotoretos`, `H2-fotodron` |
-| 📌 Ubicación y navegación | `UBIC_BOTONES_SIEMPRE_ACTIVOS` | ¿Por qué algunos botones siempre permanecen activados? | `H2-fotomapa-moderno`, `H2-fotomapa-vintage`, `fotochat-boton` |
+| 📌 Ubicación y navegación | `UBIC_BOTONES_SIEMPRE_ACTIVOS` | ¿Por qué algunos botones siempre permanecen activados? | `H2-fotomapa-moderno`, `fotochat-boton` |
 | 🔊 Audio | `AUDIO_NO_ESCUCHO` | No puedo escuchar el audio. ¿Qué puedo hacer? | `boton-audio-play` |
 | 🔊 Audio | `AUDIO_SE_DETIENE` | ¿Por qué se detiene el audio? | `boton-audio-play` |
 | 🔊 Audio | `AUDIO_AUTOMATICO` | ¿El audio se reproduce automáticamente? | `boton-audio-play` |
@@ -12823,7 +12763,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-6e0901bc7766';
+const CACHE_VERSION = 'v-77740a0b1ea0';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -12894,7 +12834,7 @@ Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación
 
 **Lo de fondo no entra.** Lo que se adelanta antes de que el usuario lo pida (`pedirConReintentos(…, { deFondo: true })`: los textos de la demo al elegir idioma; y la precarga de la foto y del vídeo del elemento, que no pasan por la lista) no marca nada ni enseña el aviso. Si el usuario pide lo que no llegó, se pide con la regla de siempre.
 
-**Los datos de la aventura** (la fase 2: sus coordenadas, sus audios y la tabla de los mapas antiguos, `__cargarDatosAventuraDiferidos()`, §6, «Fases de inicialización») se piden con `conseguir('datos-de-la-aventura', …)`: cada intento pide la aventura y el idioma elegidos en ese momento, y lo que llega de otra elección no se guarda. La normativa (P15) los pide sin esperarlos, mientras carga los hijos. La activación y la reanudación los esperan: si no han llegado, la aventura no se abre —la activación se queda en su pantalla de carga, con la selección detrás; la reanudación, en la suya, sin elemento—, con el aviso a la vista desde el primer intento fallido, y cuando el bus los trae (el 🌐🔄, la vuelta de la red o el ritmo lento) siguen solas. Lo vigila el spec 223.
+**Los datos de la aventura** (la fase 2: sus coordenadas y sus audios, `__cargarDatosAventuraDiferidos()`, §6, «Fases de inicialización») se piden con `conseguir('datos-de-la-aventura', …)`: cada intento pide la aventura y el idioma elegidos en ese momento, y lo que llega de otra elección no se guarda. La normativa (P15) los pide sin esperarlos, mientras carga los hijos. La activación y la reanudación los esperan: si no han llegado, la aventura no se abre —la activación se queda en su pantalla de carga, con la selección detrás; la reanudación, en la suya, sin elemento—, con el aviso a la vista desde el primer intento fallido, y cuando el bus los trae (el 🌐🔄, la vuelta de la red o el ritmo lento) siguen solas. Lo vigila el spec 223.
 
 **Qué ve el usuario:** el aviso con imagen `'descarga'` (§31.0), encima de todo, con la clase del fallo más reciente: sin red, `imagen-no-internet.png`; el servidor, `foto-no-servidor.png`, con el número de su respuesta en la línea de arriba. Abajo, el botón 🌐🔄; arriba a la derecha, la ✗. Sale con el primer intento fallido de lo que el usuario ha pedido, y se quita cuando llega todo. Lo enseña `actualizarAvisoDeLoQueFalta(faltan)` (Script 1 de `codigo-padre.html`), que el bus llama con la lista entera cada vez que cambia (`alCambiarLoQueFalta`). La consola dice cuándo sale: `[PADRE][LO_QUE_FALTA] Aviso de lo que no llega (<clase> <número>): <ids>`.
 
@@ -12922,7 +12862,7 @@ Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación
 | Las ventanas de texto del asistente (§7.7) | la ventana no se abre | se abre con la pulsación siguiente |
 | Los textos de Jaime (el vídeo de introducción) | el vídeo no empieza | el vídeo empieza |
 | La imagen del puzzle (§7.8) | el puzzle no se monta, sin texto de error | el puzzle |
-| El mapa antiguo de P7, su tabla y su imagen (§7.1) | la ventana no se abre y P7 se queda, sin saltar a P8 | la ventana se abre con la pulsación siguiente |
+| La ruta de P7, su tabla y su imagen (§7.1) | la ventana no se abre y P7 se queda, sin saltar a P8 | la ventana se abre con la pulsación siguiente |
 | El clip del vídeo de introducción (`sceneVid`, §35) | el reproductor, con los reintentos de `reproducirVideoConBuffer`; se puede seguir sin él | el clip |
 | La sugerencia del buzón del asistente (§7.7) | el texto se queda en el cuadro, sin agradecimiento | sale sola; el cuadro se vacía y sale el agradecimiento |
 
@@ -12936,7 +12876,7 @@ Las tres imágenes (`avisoConImagen.IMAGENES`, en `imagenes/imagenes-aplicación
 
 **Qué queda esperando:** lo que aún no se ha descargado (un audio, una foto, un texto, un reto que no se ha pedido antes) y cualquier llamada a la API del backend. Un audio que no llega no deja la parada bloqueada: hijo3 reintenta y, si se rinde, el padre ofrece saltarlo (§31.7, §25.5f).
 
-**Estado de implementación:** ✅ implementado. Lo fijan los specs 191 (el mecanismo), 192 (el reto), 193 (el audio), 194 (la foto, el vídeo y el texto de la ventana de la imagen), 195 (la selección), 196 (el asistente, el vídeo de introducción y el puzzle), 200 (el buzón), 202 (el mapa antiguo de P7) y 203 (el clip del vídeo de introducción), y RC-6 del 80 (el evento `offline` y la recarga de un hijo no lo enseñan).
+**Estado de implementación:** ✅ implementado. Lo fijan los specs 191 (el mecanismo), 192 (el reto), 193 (el audio), 194 (la foto, el vídeo y el texto de la ventana de la imagen), 195 (la selección), 196 (el asistente, el vídeo de introducción y el puzzle), 200 (el buzón), 202 (la ruta de P7) y 203 (el clip del vídeo de introducción), y RC-6 del 80 (el evento `offline` y la recarga de un hijo no lo enseñan).
 
 ---
 
@@ -13022,7 +12962,7 @@ No hay countdown ni reintento automático por tiempo — es una decisión del us
 
 `foto-rango-perdido.jpg` **no** es la misma imagen que `fotogpserror.jpg`: un solo icono no puede llevar impresa una cifra fija (2KM o 5KM) que sea correcta para dos umbrales reales distintos a la vez. "Perdido" (>2.000m del elemento actual) tiene su propio overlay (`#foto-perdido-overlay`) e imagen; `fotogpserror.jpg`/`#gps-out-of-range-overlay` quedan exclusivos del bloqueo anti-piratería de §31.5 (>5km de TODA la ruta, no del elemento actual).
 
-Ubicación, mapa completo y mapa vintage se agrupan juntos — los tres ayudan a un usuario perdido a orientarse, así que se habilitan a la vez y **al instante en las 4 franjas, sin esperar ninguna gracia** (ver la tabla de botones de hijo2 en §25.7, y `_habilitarAyudaFueraDeRango()`/`_desactivarBotonesRangoExcedido()`).
+Ubicación y mapa completo se agrupan juntos — los dos ayudan a un usuario perdido a orientarse, así que se habilitan a la vez y **al instante en las 4 franjas, sin esperar ninguna gracia** (ver la tabla de botones de hijo2 en §25.7, y `_habilitarAyudaFueraDeRango()`/`_desactivarBotonesRangoExcedido()`).
 
 **La gracia (7 min "fuera", 15 min "desviado"):** un desvío real y corto — recado rápido junto a la parada, rodeo de una calle en obras — no debería sentirse penalizado al instante. Mientras la gracia de la franja no haya expirado, vídeo/avanzar/audio/reto siguen con su comportamiento normal, como si el usuario no estuviera fuera de rango — solo el botón de ubicación se adelanta y se habilita ya. En una parada (y en el inicio), la gracia empieza con la llegada —la de la ficha del elemento, que se guarda—, y hasta entonces no hay ninguna (§25.7). "Lejos"/"perdido" no tienen gracia: a esa distancia no es un desvío del recorrido, es mucho más probable un abandono real o un error, y ahí conviene que la app reaccione al instante. El timer de gracia (`estadoComponente.timestampSalioDeRango`, hijo2) se comparte entre las dos franjas con gracia — si el usuario pasa de "fuera" a "desviado" sin volver dentro de rango entre medias, el tiempo ya transcurrido cuenta para la gracia de "desviado", no se reinicia.
 
@@ -13580,7 +13520,7 @@ En la pantalla principal —el mapa, los botones de los hijos, el logo y las bar
 - la rueda con Ctrl (`wheel` con `ctrlKey`, escucha no pasiva), que es también como llega el pellizco del panel táctil del ordenador;
 - el doble toque, con `touch-action: manipulation` en la raíz del documento.
 
-Tampoco es un zoom de la página la lupa de los botones (§34.5): agranda una pieza mientras dura el gesto, y la devuelve. El mapa se sigue acercando con esos mismos gestos: MapLibre los lee en su lienzo y hace su propio zoom, y el mapa antiguo de la ventana de la imagen, también (`configurarZoomMapaVintage`, `js/mapa-vintage-zoom.js`). La franja blanca del logo (`#fondo-blanco`) es un iframe vacío con `pointer-events: none`: sus toques le llegan al padre.
+Tampoco es un zoom de la página la lupa de los botones (§34.5): agranda una pieza mientras dura el gesto, y la devuelve. El mapa se sigue acercando con esos mismos gestos: MapLibre los lee en su lienzo y hace su propio zoom, y las fotos de la ventana de la imagen, también (`configurarZoomDeImagen`, `js/zoom-de-imagen.js`). La franja blanca del logo (`#fondo-blanco`) es un iframe vacío con `pointer-events: none`: sus toques le llegan al padre.
 
 La selección, el asistente (hijo6), el mapa completo, el puzzle y el vídeo de introducción son páginas aparte y no lo importan: en ellas la página se puede acercar. El módulo está en el esqueleto del service worker (`APP_SHELL`): sin red, su importación no falla.
 
@@ -13603,7 +13543,7 @@ Lo comprueba `tests/e2e/270-la-lupa-de-los-botones.spec.js`.
 
 ### 35.1 Propósito
 
-`video-intro.html` es una animación tutorial de 20 escenas que recorre todas las funciones de la PWA. Está **activo en el flujo actual**: es el contenido real de **P4** de `En-busca-del-tesoro.html`, cargado como sub-iframe justo después de que el usuario confirma su idioma en P3.
+`video-intro.html` es una animación tutorial de 19 escenas que recorre todas las funciones de la PWA. Está **activo en el flujo actual**: es el contenido real de **P4** de `En-busca-del-tesoro.html`, cargado como sub-iframe justo después de que el usuario confirma su idioma en P3.
 
 El vídeo es puramente visual (sin audio): animaciones CSS/JS con Leaflet, caballeros, gauntlet cursor y overlays flotantes. Se auto-ejecuta al cargar — `run()` se llama desde el propio archivo, sin necesidad de señal externa.
 
@@ -13630,7 +13570,7 @@ P3 — Confirmar idioma
   ▼
 pantalla4 — cargarVideoIntroIframe() crea <iframe src="video-intro.html?lang=X">
   │
-  │  run() reproduce las 20 escenas automáticamente
+  │  run() reproduce las 19 escenas automáticamente
   │  (usuario puede pulsar #btn-skip desde la escena 4 en adelante — ver §35.5b)
   │
   ▼
@@ -13661,7 +13601,7 @@ sequenceDiagram
     participant EB as En-busca-del-Tesoro.html
     participant P as codigo-padre.html
 
-    Note over VI: run() completa las 20 escenas (o usuario pulsa skip → globo verde en #end-btns)
+    Note over VI: run() completa las 19 escenas (o usuario pulsa skip → globo verde en #end-btns)
     VI->>EB: SELECCION.VIDEO_INTRO_TERMINADO (sin datos, por el bus)
     Note over EB: handler del bus (registrarControladorSeguro) —<br/>llama mostrar(5) y devuelve true
     Note over P: (no recibe este mensaje)
@@ -13684,7 +13624,7 @@ sequenceDiagram
 | Inicial (escenas 1-4) | `opacity:0.3; filter:grayscale(1)` | `pointer-events:none` |
 | Activo (escena 4 en adelante) | `opacity:1; filter:none` | `pointer-events:auto` |
 
-Se activa al terminar la **escena 4** (mapa vintage) — `run()` hace `$('btn-skip').classList.add('on')` inmediatamente después de `await scene4()`.
+Se activa al terminar la **escena 4** (la ruta de la aventura) — `run()` hace `$('btn-skip').classList.add('on')` inmediatamente después de `await scene4()`.
 
 **Excepción — reapertura desde chat-hijo6.html:** la X de la escena 4 (`oc5`) no cierra nada, es parte del tutorial guiado (la gauntlet la toca como demostración animada, sin esperar un tap real — ver `Gauntlet.tapEl()`), así que reabrir el vídeo desde "¿puedo ver el video-intro de nuevo?" en el chat necesita otra forma de salir durante las 4 primeras escenas. `chat-hijo6.html` carga el iframe con `&replay=1`; `video-intro.html` lee ese flag (`_replay`) y, si está activo, hace `$('btn-skip').classList.add('on')` desde el arranque de `run()` en vez de esperar a que termine la escena 4. La reproducción normal desde `En-busca-del-tesoro.html` (sin `replay=1`) sigue esperando a la escena 4.
 
@@ -13696,30 +13636,29 @@ Al pulsarlo (`_skipVideoIntro`):
 
 Los botones de la pantalla final (`#end-btns`) **no tienen etiqueta debajo** — solo los dos globos sin texto.
 
-### 35.6 Las 20 escenas de video-intro.html
+### 35.6 Las 19 escenas de video-intro.html
 
 | # run() | Función | Contenido | `JAIME_SCENES[i]` |
 |---------|---------|-----------|-------------------|
 | 1 | `scene1` | Logo redondo + logo alargado · Knight completo · bocadillo 8 s | [0] |
 | 2 | `scene2` | Error doble: `imagen-no-gps.png` + `imagen-no-internet.png` · caballero llorando + perdido | [1] |
 | 3 | `scene3` | 7 tabs de aventura · gauntlet tap Aventura 1 | [2] |
-| 4 | `scene4` | Mapa vintage `Av1_mapa.jpg` · Knight2 thumbs-up · gauntlet ✕ ← **skip se habilita aquí** | [3] |
-| 5 | `scene5` | Grid 20 botones en 3 grupos (columna hijo1 incluye `bl-listado`) · Knight2 thumbs-up · 10 s | [4] |
+| 4 | `scene4` | La ruta de la Aventura 1 (`aventura1.jpg`, de `publico/imagenes/mapas-de-ruta/`) · Knight2 thumbs-up · gauntlet ✕ ← **skip se habilita aquí** | [3] |
+| 5 | `scene5` | Grid 19 botones en 3 grupos (columna hijo1 incluye `bl-listado`) · Knight2 thumbs-up · 10 s | [4] |
 | 6 | `scene8` | b1 zoom-showcase + overlay SVG ruta con waypoints | [5] |
-| 7 | `scene9` | b2 zoom-showcase + overlay `Av1_mapa.jpg` fullscreen | [6] |
-| 8 | `scene10` | b-av activo → polyline → `Knight.walk()` ruta RA (6,5 s) | [7] |
-| 9 | `sceneImg` | b4 zoom-showcase + ventana flotante imagen Torres de Serranos | [8] |
-| 10 | `sceneVid` | b3 zoom-showcase + overlay vídeo `video_intro_ejemplo.mp4` (17,6 s) · sin `loop` — usuario puede reproducirlo de nuevo con los controles nativos; la escena avanza cuando el vídeo termina (`ended`) o el usuario pulsa el botón siguiente. Requiere `faststart` (§15) para reproducirse sin cuelgues en hosting real | [9] |
-| 11 | `scene11` | amain zoom-showcase → el guantelete pulsa `amain` y despliega `astrip` → pulsa `#aplay` → `animAP` 0→87 % + ecualizador | [10] |
-| 12 | `scene12` | Panel puzzle 2×2 · 2 piezas scattered · drag gauntlet · Knight thumbs-up | [11] |
-| 13 | `sceneRetoMCQ` | Imagen reto 3 s + overlay MCQ · opción 0 errónea → opción 1 correcta | [12] |
-| 14 | `scene13` | Caballero cámara · countdown 5 min (5 s visibles) | [13] |
-| 15 | `scene14` | `foto-rango-fuera.png` 5s → `Knight.walk()` offPt→parada → M.up · botón banda verde | [14] |
-| 16 | `scene16` | `farOff` · caballero durmiendo 3s · `Knight.hide()` → zoomBtn b6 5s → walk 6 waypoints → thumbsup | [16] |
-| 17 | `sceneListadoParadas` | `bl-listado` zoom-showcase (5 s) + gauntlet tipo `'L'` (botón en columna izquierda) → tap → overlay mock (fondo `#fff8e7`, borde `#F28500`, 2 círculos verdes llenos + 2 vacíos) | [20] |
-| 18 | `scene17` | bl-timer zoom-showcase + overlay timer → caballero llorando · Knight completo | [17] |
-| 19 | `scene18` | Panel FAQ lateral → acordeón 2 niveles → cierre ✕ · Knight completo | [18] |
-| 20 | `scene19` | Ruta RB + fuegos artificiales canvas (7 s) + modal fin · fade blanco→negro | [19] |
+| 7 | `scene10` | b-av activo → polyline → `Knight.walk()` ruta RA (6,5 s) | [6] |
+| 8 | `sceneImg` | b4 zoom-showcase + ventana flotante imagen Torres de Serranos | [7] |
+| 9 | `sceneVid` | b3 zoom-showcase + overlay vídeo `video_intro_ejemplo.mp4` (17,6 s) · sin `loop` — usuario puede reproducirlo de nuevo con los controles nativos; la escena avanza cuando el vídeo termina (`ended`) o el usuario pulsa el botón siguiente. Requiere `faststart` (§15) para reproducirse sin cuelgues en hosting real | [8] |
+| 10 | `scene11` | amain zoom-showcase → el guantelete pulsa `amain` y despliega `astrip` → pulsa `#aplay` → `animAP` 0→87 % + ecualizador | [9] |
+| 11 | `scene12` | Panel puzzle 2×2 · 2 piezas scattered · drag gauntlet · Knight thumbs-up | [10] |
+| 12 | `sceneRetoMCQ` | Imagen reto 3 s + overlay MCQ · opción 0 errónea → opción 1 correcta | [11] |
+| 13 | `scene13` | Caballero cámara · countdown 5 min (5 s visibles) | [12] |
+| 14 | `scene14` | `foto-rango-fuera.png` 5s → `Knight.walk()` offPt→parada → M.up · botón banda verde | [13] |
+| 15 | `scene16` | `farOff` · caballero durmiendo 3s · `Knight.hide()` → zoomBtn b6 5s → walk 6 waypoints → thumbsup | [15] |
+| 16 | `sceneListadoParadas` | `bl-listado` zoom-showcase (5 s) + gauntlet tipo `'L'` (botón en columna izquierda) → tap → overlay mock (fondo `#fff8e7`, borde `#F28500`, 2 círculos verdes llenos + 2 vacíos) | [19] |
+| 17 | `scene17` | bl-timer zoom-showcase + overlay timer → caballero llorando · Knight completo | [16] |
+| 18 | `scene18` | Panel FAQ lateral → acordeón 2 niveles → cierre ✕ · Knight completo | [17] |
+| 19 | `scene19` | Ruta RB + fuegos artificiales canvas (7 s) + modal fin · fade blanco→negro | [18] |
 
 > `sceneListadoParadas` reutiliza `zoomBtn()`, `Gauntlet.hover/tapEl()`, `showBubble()` y `setOv()` sin ninguna modificación — el mismo mecanismo que el resto de escenas. El mock del overlay reproduce deliberadamente la misma paleta que la ventana real del padre (`.ventana-listado-paradas-padre`, ver §7.2), no una paleta inventada para la intro. El texto de `sceneListadoParadas` es `JAIME_SCENES[20]`, la última entrada del array — no el hueco `null` del índice 15, que ninguna escena pide (ver §35.7).
 
@@ -13749,7 +13688,7 @@ Cada cambio de escena se ve como una hoja de papel real girando sobre sí misma,
 
 **Escenas encadenadas sin clic**: algunas escenas avanzan automáticamente (sin esperar a que el usuario pulse el botón de la banda). Si una escena nueva llama a `setScene()` mientras el giro de la escena anterior sigue activo, `_activeFlipCleanup` fuerza la limpieza inmediata del giro anterior antes de montar el nuevo — sin esta guarda, dos hojas girarían a la vez, superpuestas, con contenidos distintos.
 
-**Paleta**: degradado pergamino `#fffdf7 → #f5e6c8` con borde `#8b5e1a` — el mismo marrón de "papel viejo" que llevan en este archivo el borde del mapa vintage (`.s5-map`) y los del puzzle (`.puzzle-board`, `.pz-piece`).
+**Paleta**: degradado pergamino `#fffdf7 → #f5e6c8` con borde `#8b5e1a` — el mismo marrón de "papel viejo" que llevan en este archivo el borde de la ruta de la escena 4 (`.s5-map`) y los del puzzle (`.puzzle-board`, `.pz-piece`).
 
 **Degradación**: todo el cuerpo de `_flipTransition` está envuelto en `try/catch`; cualquier fallo se registra con `(globalThis.logger || console).warn('[INTRO][FLIP] ...')` y no interrumpe nada — el fundido CSS de 220ms de `setScene()` sigue funcionando igual, con o sin la capa decorativa encima.
 
@@ -13760,12 +13699,12 @@ Cada cambio de escena se ve como una hoja de papel real girando sobre sí misma,
 - El canvas de fuegos artificiales (`scene19`) se apendiza a `#stage`, nunca a `#overlay-layer`, para sobrevivir a `setOv()`.
 - Las escenas `sceneImg` y `sceneVid` (posiciones 9-10) aparecen DESPUÉS de `scene10` (avanzar) en el array `scenes[]` de `run()`.
 - `JAIME_SCENES[15]` es `null` — ninguna escena del array `run()` llama a `showBubble(15)`; documenta un beat visual sin texto dentro de `scene16` (el caballero regresa caminando), no una escena propia.
-- `JAIME_SCENES` tiene 21 entradas (0-20) para 20 escenas, y su índice no es el número de escena: `sceneListadoParadas` pide la `[20]` pero es la decimoséptima en reproducirse. El índice 15 vale `null` y ninguna escena lo pide.
+- `JAIME_SCENES` tiene 20 entradas (0-19) para 19 escenas, y su índice no es el número de escena: `sceneListadoParadas` pide la `[19]` pero es la decimosexta en reproducirse. El índice 14 vale `null` y ninguna escena lo pide.
 - `showBubble(idx)` debe llamarse desde el `<script>` clásico, no desde el módulo ES, porque `_textosJaime` y `$` son locales al clásico.
 - `scene2` gestiona GPS/internet (el nombre no lo sugiere) y ocupa la posición 2 del array `run()`, consistente con el orden de display.
 - `sceneVid` **no** tiene atributo `loop`: por especificación, con `loop` el evento `ended` nunca se dispara, lo que dejaría `waitForVideoEnd()` muerto y la única salida real dependiendo de tocar la banda inferior. El vídeo dura 17,6 s reales; la escena avanza cuando termina (`ended`) o el usuario pulsa el botón siguiente (`waitForNextBtn`) — lo que ocurra primero (`Promise.race`). Si el usuario quiere volver a verlo, usa los controles nativos del `<video>`.
 - `sceneVid` usa `reproducirVideoConBuffer()` (`js/video-playback-utils.js`, ver §15) para arrancar la reproducción, sobre un `<video>` que no se crea en esta escena: `run()` lo precarga oculto desde el arranque de la intro (`globalThis._vidPreload`, ver §15) y `sceneVid` lo reutiliza moviéndolo a un hueco (`#vid-slot`) dentro de su overlay — para cuando el usuario llega aquí (escena 10 de 20) suele estar ya bufferizado del todo. Spinner (`#vid-loading`) visible mientras `reproducirVideoConBuffer()` resuelve (evento `canplaythrough`, `error` tras agotar reintentos, o timeout de 15s); al resolver se oculta el spinner y se muestra el vídeo ya reproduciéndose. Mismo helper que usa `mostrarVideoOverlay()` en `codigo-padre.html` — no hay descarga completa previa (blob), el mecanismo escala igual a vídeos de segundos que de minutos. El clip que no llega va a lo que falta, como el vídeo de la ventana del padre (`_vigilarClipDeJaime(vid, url)`, §31.1): con su primer `error` —o al entrar en la escena, si la precarga ya ha fallado—, con el número de su respuesta; el 🌐🔄 lo vuelve a pedir con una dirección nueva, y sale de la lista al llegar sus primeros datos o al salir de la escena. La escena no lo espera: el botón de seguir funciona igual (spec 203).
-- `#btn-skip` tiene dos niveles de activación: existe en DOM desde el inicio (`opacity:0.3 grayscale`) y pasa a `.on` (`opacity:1 sin filtro, pointer-events:auto`) solo al terminar la escena 4 (mapa vintage). Al pulsarlo, muestra `#end-btns` en lugar de llamar a `_continuarVideo()` directamente.
+- `#btn-skip` tiene dos niveles de activación: existe en DOM desde el inicio (`opacity:0.3 grayscale`) y pasa a `.on` (`opacity:1 sin filtro, pointer-events:auto`) solo al terminar la escena 4 (la ruta de la aventura). Al pulsarlo, muestra `#end-btns` en lugar de llamar a `_continuarVideo()` directamente.
 - Los globos de `#end-btns` (rojo ↺ y verde ›) no tienen etiqueta de texto debajo — el área `.end-col` solo contiene el botón.
 - El fondo del mapa (`MC`, Leaflet) es el callejero del IGN, `capaDelCallejero()` (§11), que el módulo de la página entrega con las librerías (`__entregarLeaflet`) y que pide sus teselas con el protocolo de reintentos (§16.1b). `MC.init()` crea el mapa al empezar el vídeo, con las librerías ya llegadas (`run()`), sin vista: el fondo entra cuando el mapa tiene vista (`whenReady`; la capa le pide a Leaflet su centro al entrar), y pide sus teselas cuando una escena lo enseña. La atribución va sin el prefijo de Leaflet (`setPrefix(false)`).
 
@@ -13966,7 +13905,7 @@ El modo actual se gestiona en múltiples capas. Las fuentes de verdad son `estad
 ### 36.11 EJE 11 — Coherencia cross-módulo de aventuras y coordenadas
 
 1. Lista todas las aventuras definidas en `js/indice-aventuras.js`.
-2. Para cada aventura, verifica presencia en: `js/coordenadas-aventuras.js`, `js/audios-aventuras.js`, `js/textos-aventuras.js`, `js/retos-aventuras.js`, `js/puzzles-aventuras.js`, `js/mapa-vintage-aventuras.js` y las copias de `publico/` (generadas: `npm run verificar-datos` comprueba que están al día).
+2. Para cada aventura, verifica presencia en: `js/coordenadas-aventuras.js`, `js/audios-aventuras.js`, `js/textos-aventuras.js`, `js/retos-aventuras.js`, `js/puzzles-aventuras.js`, `js/mapas-de-ruta.js` y las copias de `publico/` (generadas: `npm run verificar-datos` comprueba que están al día).
 3. Para cada parada (ID) en coordenadas: verifica que existe también en audios y textos de la misma aventura.
 4. Detecta paradas en audios/textos **sin coordenadas** → la parada nunca se activaría al aproximarse el usuario.
 5. Verifica que el campo `aventura` dentro de cada objeto de parada coincide exactamente con la clave del objeto padre (sin typos ni variantes de capitalización).
@@ -14055,7 +13994,7 @@ Hay dos rutas de activación del modo dev (ver §24 para el gesto de cada una):
 *Persistencia de `_devModeActivo`:* se resetea a `false` **solo** al recargar la página por completo. El botón GPS que pasa a AVENTURA (`_hdl_SISTEMA_CAMBIO_MODO`, en `codigo-padre.html`) no lo toca, aunque a primera vista parecería inofensivo hacerlo (solo afecta directamente la visibilidad de hijo5): `_transicionarAModoCasa()` usa ese mismo flag para decidir si una vuelta a CASA es abandono real o bootstrap de dev, así que `_devModeActivo` tiene que sobrevivir a cualquier número de vueltas CASA↔AVENTURA dentro de la misma sesión, incluida «elegir otra aventura» en un diálogo de reanudación (vuelta a P1 sin reload) — si se pusiera a `false` en ese punto, la siguiente vuelta a CASA con el mismo botón borraría la sesión guardada en localStorage como si fuera un abandono real. Solo una recarga completa de página lo reinicia.
 
 **Flujo G — GPS→botones, usuario fuera de rango:**
-GPS dispara `_watchPositionSuccess` → `procesarPosicionGPSParaAventura` (funciones-mapa.js) calcula Haversine al elemento activo (`_siguienteIdElementoNavegable`, resuelto a partir del elemento actual del padre, `_idDelElementoActual()` — ver §"Lógica de proximidad y LLEGADA_DETECTADA") → emite `NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, idPunto, lat, lng, toleranciaGPS, radioLlegada }` a hijo2 → handler hijo2: llama `actualizarEstadoBotones()` y, si `modo === 'aventura'` y `distanciaAlDestino !== null`, llama `verificarDistanciaYActualizarBotones()` → si la distancia supera `rangoMaximo` (15m parada / `toleranciaGPS` tramo) en dos de las cuatro últimas lecturas (la salida confirmada, `_ventanaSalida`): fija `timestampSalioDeRango` —o lo toma del padre (`fueraDesde`) en un elemento que todavía no mide— y envía `GPS.RESTRINGIDO` al padre en cada posición (el padre apunta la salida, `estado.salidaDeRango`, apaga «avanzar» y elige la pantalla de aviso según la franja, §31.4) → al instante, en las 4 franjas por igual, `_habilitarAyudaFueraDeRango()` habilita `#btn-ubicacion`, `#btn-mapa-completo` y `#btn-mapa-jpg` (verde, los tres — un usuario perdido puede seguir consultando el mapa para orientarse); `#btn-imagen` **no se toca** → cuando el tiempo fuera alcanza la gracia de la franja (`CONFIG.GPS.GRACIA_MS`: 7 min en «fuera», 15 en las demás), `_procesarFueraDeRangoConfirmado()` deshabilita `#btn-video` (`_desactivarBotonesRangoExcedido()`) y hijo2 emite, una sola vez, `NAVEGACION.USUARIO_FUERA_RANGO` al padre → el padre registra `estado.usuarioFueraRango = { activo: true, ... }` (la polyline guía automática no se toca aquí — sigue su propio umbral de distancia, ver §4.6), **y además** deshabilita su propio control de audio (`actualizarEstadoControlesAudioPadre()`) y envía `CONTROL.DESHABILITAR` a hijo3 (`retosBtn`) y a hijo2 (`btnAvanzar`, §29.4) (ver tabla de botones más arriba), y hace empezar de nuevo el elemento a medias (§25.7) → al volver dentro del rango, hijo2 pone `timestampSalioDeRango` a `null` y envía `NAVEGACION.GPS.DENTRO_DE_RANGO` (el padre olvida la salida: la gracia se corta); `_resetarEstadoParaModo` resetea `timestampSalioDeRango = null` en la siguiente vuelta al modo aventura.
+GPS dispara `_watchPositionSuccess` → `procesarPosicionGPSParaAventura` (funciones-mapa.js) calcula Haversine al elemento activo (`_siguienteIdElementoNavegable`, resuelto a partir del elemento actual del padre, `_idDelElementoActual()` — ver §"Lógica de proximidad y LLEGADA_DETECTADA") → emite `NAVEGACION.ACTUALIZAR_ESTADO { distanciaAlDestino, idPunto, lat, lng, toleranciaGPS, radioLlegada }` a hijo2 → handler hijo2: llama `actualizarEstadoBotones()` y, si `modo === 'aventura'` y `distanciaAlDestino !== null`, llama `verificarDistanciaYActualizarBotones()` → si la distancia supera `rangoMaximo` (15m parada / `toleranciaGPS` tramo) en dos de las cuatro últimas lecturas (la salida confirmada, `_ventanaSalida`): fija `timestampSalioDeRango` —o lo toma del padre (`fueraDesde`) en un elemento que todavía no mide— y envía `GPS.RESTRINGIDO` al padre en cada posición (el padre apunta la salida, `estado.salidaDeRango`, apaga «avanzar» y elige la pantalla de aviso según la franja, §31.4) → al instante, en las 4 franjas por igual, `_habilitarAyudaFueraDeRango()` habilita `#btn-ubicacion` y `#btn-mapa-completo` (verde, los dos — un usuario perdido puede seguir consultando el mapa para orientarse); `#btn-imagen` **no se toca** → cuando el tiempo fuera alcanza la gracia de la franja (`CONFIG.GPS.GRACIA_MS`: 7 min en «fuera», 15 en las demás), `_procesarFueraDeRangoConfirmado()` deshabilita `#btn-video` (`_desactivarBotonesRangoExcedido()`) y hijo2 emite, una sola vez, `NAVEGACION.USUARIO_FUERA_RANGO` al padre → el padre registra `estado.usuarioFueraRango = { activo: true, ... }` (la polyline guía automática no se toca aquí — sigue su propio umbral de distancia, ver §4.6), **y además** deshabilita su propio control de audio (`actualizarEstadoControlesAudioPadre()`) y envía `CONTROL.DESHABILITAR` a hijo3 (`retosBtn`) y a hijo2 (`btnAvanzar`, §29.4) (ver tabla de botones más arriba), y hace empezar de nuevo el elemento a medias (§25.7) → al volver dentro del rango, hijo2 pone `timestampSalioDeRango` a `null` y envía `NAVEGACION.GPS.DENTRO_DE_RANGO` (el padre olvida la salida: la gracia se corta); `_resetarEstadoParaModo` resetea `timestampSalioDeRango = null` en la siguiente vuelta al modo aventura.
 
 ---
 
@@ -14704,11 +14643,10 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | Identificador | Definido en | Usado también en | Tipo |
 |---|---|---|---|
 | `__vv_scriptsQueNoLlegaron` | clásico 1 (L21) | clásico 4 | estado |
-| `mostrarIframeOverlay` | clásico 10 (L2109) | módulo 2 | función/objeto |
-| `mostrarImagenOverlay` | clásico 10 (L1618) | módulo 1, módulo 2 | función/objeto |
+| `mostrarIframeOverlay` | clásico 10 (L2064) | módulo 2 | función/objeto |
+| `mostrarImagenOverlay` | clásico 10 (L1584) | módulo 1, módulo 2 | función/objeto |
 | `mostrarVideoOverlay` | clásico 10 (L2007) | módulo 1 | función/objeto |
-| `rotationSuppressed` | clásico 10 (L1654) | módulo 1, módulo 2 | función/objeto |
-| `ponerHuecoDeImagen` | clásico 12 (L7777) | clásico 10, módulo 1 | función/objeto |
+| `ponerHuecoDeImagen` | clásico 12 (L7714) | clásico 10, módulo 1 | función/objeto |
 | `avisoConImagen` | clásico 4 (L77) | módulo 1, clásico 14 | estado |
 | `vigilanteDelArranque` | clásico 4 (L222) | módulo 1 | estado |
 | `__setRealActivarGPS` | clásico 5 (L296) | módulo 1 | función/objeto |
@@ -14716,97 +14654,96 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `idiomaDeLaInterfaz` | clásico 7 (L321) | módulo 1, clásico 15 | función/objeto |
 | `handleIframeError` | clásico 8 (L342) | clásico 11 | función/objeto |
 | `handleIframeLoad` | clásico 8 (L352) | clásico 11 | función/objeto |
-| `actualizarVisibilidadSelectorMapa` | clásico 9 (L1402) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
+| `actualizarVisibilidadSelectorMapa` | clásico 9 (L1369) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
 | `cerrarChatSoporte` | clásico 9 (L1517) | módulo 1, módulo 2 | función/objeto |
 | `construirEstadoChat` | clásico 9 (L1520) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3733) | módulo 2 | función/objeto |
-| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L4943) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L3841) | clásico 4 | función/objeto |
-| `__VV_5KM_BLOCKED` | módulo 1 (L5380) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3668) | módulo 2 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3683) | módulo 2 | función/objeto |
+| `__CONTROLADOR_REGISTRADOS` | módulo 1 (L4880) | clásico 14 | estado |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L3791) | clásico 4 | función/objeto |
+| `__VV_5KM_BLOCKED` | módulo 1 (L5317) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3622) | módulo 2 | función/objeto |
 | `__vv_DATOS_AVENTURAS` | módulo 1 (L3693) | módulo 2 | función/objeto |
 | `__vv_INDICE_AVENTURAS` | módulo 1 (L3677) | módulo 2 | función/objeto |
-| `__vv_MAPAS_VINTAGE` | módulo 1 (L3695) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3550) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4735) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4721) | módulo 2 | función/objeto |
-| `_cerrarDesplegablesDelPadre` | módulo 1 (L4708) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6323) | módulo 2 | función/objeto |
-| `_coordenadasDelInicio` | módulo 1 (L3781) | módulo 2 | función/objeto |
-| `_detenerRecordatorioAudio` | módulo 1 (L7493) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L7641) | módulo 2 | función/objeto |
-| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7593) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3505) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4672) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4658) | módulo 2 | función/objeto |
+| `_cerrarDesplegablesDelPadre` | módulo 1 (L4645) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6260) | módulo 2 | función/objeto |
+| `_coordenadasDelInicio` | módulo 1 (L3731) | módulo 2 | función/objeto |
+| `_detenerRecordatorioAudio` | módulo 1 (L7430) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L7578) | módulo 2 | función/objeto |
+| `_detenerRecordatorioSaltarAudio` | módulo 1 (L7530) | módulo 2 | función/objeto |
 | `_devModeActivo` | módulo 1 (L3965) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3768) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L7536) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L7699) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7617) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7542) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7707) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7437) | módulo 2 | función/objeto |
-| `_ocultarCualquierCartel` | módulo 1 (L7113) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5734) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5754) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L5998) | clásico 4 | función/objeto |
+| `_entradaDeCoordenadas` | módulo 1 (L3718) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L7473) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L7636) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7554) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7479) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7644) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7374) | módulo 2 | función/objeto |
+| `_ocultarCualquierCartel` | módulo 1 (L7050) | módulo 2 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5671) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5691) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L5935) | clásico 4 | función/objeto |
 | `ajustarTimeoutPorConexion` | módulo 1 (L3853) | módulo 2 | función/objeto |
 | `aventuraSeleccionada` | módulo 1 (L4879) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L6906) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L6905) | módulo 2 | función/objeto |
-| `claveDe` | módulo 1 (L2823) | módulo 2 | función/objeto |
+| `cargarHijoCasa` | módulo 1 (L6843) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L6842) | módulo 2 | función/objeto |
+| `claveDe` | módulo 1 (L2778) | módulo 2 | función/objeto |
 | `CONFIG_PADRE` | módulo 1 (L3883) | módulo 2 | función/objeto |
 | `enviarMensaje` | módulo 1 (L3847) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
 | `enviarMensajeConConfirmacion` | módulo 1 (L3848) | módulo 2 | función/objeto |
 | `escaparHTML` | módulo 1 (L2848) | clásico 10, módulo 2 | función/objeto |
 | `estadoPadre` | módulo 1 (L3970) | clásico 9, módulo 2 | función/objeto |
 | `filaPorPunto` | módulo 1 (L2824) | módulo 2 | función/objeto |
-| `hideParentLoadingOverlay` | módulo 1 (L2769) | módulo 2 | función/objeto |
+| `hideParentLoadingOverlay` | módulo 1 (L2724) | módulo 2 | función/objeto |
 | `idiomaSeleccionado` | módulo 1 (L4880) | clásico 7, clásico 9, módulo 2 | estado |
 | `idPuntoDe` | módulo 1 (L2822) | módulo 2 | función/objeto |
 | `limpiarDatosAventura` | módulo 1 (L2853) | módulo 2 | función/objeto |
 | `MODOS` | módulo 1 (L3846) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4558) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7275) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L7317) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4495) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7212) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L7254) | módulo 2 | función/objeto |
 | `mostrarCartelTransicion` | módulo 1 (L7255) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7059) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7070) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L6996) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7007) | módulo 2 | función/objeto |
 | `persistProgressState` | módulo 1 (L4151) | módulo 2 | función/objeto |
 | `registrarControladorSeguro` | módulo 1 (L4971) | módulo 2, módulo 4 | función/objeto |
 | `registrarEvento` | módulo 1 (L4998) | módulo 2 | función/objeto |
-| `registrarIframeHijo` | módulo 1 (L3587) | clásico 10 | función/objeto |
+| `registrarIframeHijo` | módulo 1 (L3542) | clásico 10 | función/objeto |
 | `reproducirVideoConBuffer` | módulo 1 (L2866) | clásico 10 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L5826) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L5816) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L5807) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L5842) | módulo 2 | función/objeto |
-| `showParentLoadingOverlay` | módulo 1 (L2757) | módulo 2 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L5763) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L5753) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L5744) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L5779) | módulo 2 | función/objeto |
+| `showParentLoadingOverlay` | módulo 1 (L2712) | módulo 2 | función/objeto |
 | `TIPOS_MENSAJE` | módulo 1 (L3845) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L3918) | clásico 10, módulo 2 | función/objeto |
-| `updateLoadingStatus` | módulo 1 (L2785) | módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L3855) | clásico 10, módulo 2 | función/objeto |
+| `updateLoadingStatus` | módulo 1 (L2740) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L2849) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12169) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8605) | módulo 1 | función/objeto |
-| `_cerrarVentanaTemporizador` | módulo 2 (L11220) | módulo 1 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12052) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8542) | módulo 1 | función/objeto |
+| `_cerrarVentanaTemporizador` | módulo 2 (L11123) | módulo 1 | función/objeto |
 | `_decidirAvanzar` | módulo 2 (L9769) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12151) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11270) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L10309) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L10936) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12034) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11173) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10212) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L10839) | módulo 1 | función/objeto |
 | `_nombreDe` | módulo 2 (L9820) | módulo 1 | función/objeto |
-| `_numerosDeMapaActuales` | módulo 2 (L11387) | clásico 10 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L11369) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L8544) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L9804) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L9616) | módulo 1 | función/objeto |
+| `_numerosDeMapaActuales` | módulo 2 (L11290) | clásico 10 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L11272) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L8481) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L9709) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L9521) | módulo 1 | función/objeto |
 | `_rotuloDe` | módulo 2 (L9819) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L9762) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L9687) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L9649) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L9667) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L9592) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L9554) | módulo 1 | función/objeto |
 | `_vv_afterHijoListo` | módulo 2 (L7870) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L7987) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11146) | módulo 1 | función/objeto |
-| `obtenerAudioIdActivoPadre` | módulo 2 (L8436) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12185) | módulo 2 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L7924) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11049) | módulo 1 | función/objeto |
+| `obtenerAudioIdActivoPadre` | módulo 2 (L8373) | módulo 1 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12068) | módulo 2 | función/objeto |
 
 </details>
 
@@ -14817,11 +14754,11 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 |---|---|---|---|
 | `_adelantarTextosDeLaDemo` | clásico 2 (L1074) | módulo 1 | función/objeto |
 | `_devModeActivo` | clásico 2 (L972) | módulo 1 | estado |
-| `_resetearFlagsContenido` | clásico 2 (L2507) | módulo 1 | función/objeto |
-| `continuarTrasElegirAventura` | clásico 2 (L2528) | módulo 1 | función/objeto |
-| `_pintarTarjetasDeAventura` | módulo 1 (L2860) | clásico 2 | función/objeto |
+| `_resetearFlagsContenido` | clásico 2 (L2474) | módulo 1 | función/objeto |
+| `continuarTrasElegirAventura` | clásico 2 (L2495) | módulo 1 | función/objeto |
+| `_pintarTarjetasDeAventura` | módulo 1 (L2827) | clásico 2 | función/objeto |
 | `enviarValoracion` | módulo 1 (L2553) | clásico 2 | estado |
-| `seleccionarAventura` | módulo 1 (L2886) | clásico 2 | función/objeto |
+| `seleccionarAventura` | módulo 1 (L2853) | clásico 2 | función/objeto |
 | `TEXTOS_VALORACION` | módulo 1 (L2557) | clásico 2 | función/objeto |
 | `TIPOS_MENSAJE` | módulo 1 (L2600) | clásico 2 | función/objeto |
 | `TRADUCCIONES_ACCESO_ERRONEO` | módulo 1 (L2556) | clásico 2 | función/objeto |
@@ -14890,9 +14827,7 @@ Generado con `node tools/verificar-mensajeria.js --todos`. 74 tipos de mensaje. 
 | `NAVEGACION.LISTA_PARADAS` | codigo-padre.html | boton-casa-hijo5.html |
 | `NAVEGACION.LLEGADA_DETECTADA` | coordenadas-hijo2.html | codigo-padre.html |
 | `NAVEGACION.MOSTRAR_MAPA_COMPLETO` | coordenadas-hijo2.html | codigo-padre.html |
-| `NAVEGACION.MOSTRAR_MAPA_VINTAGE` | coordenadas-hijo2.html | codigo-padre.html |
 | `NAVEGACION.MOSTRAR_UBICACION_POLYLINE` | coordenadas-hijo2.html | codigo-padre.html |
-| `NAVEGACION.SUPRIMIR_ROTACION` | En-busca-del-tesoro.html | codigo-padre.html |
 | `NAVEGACION.USUARIO_FUERA_RANGO` | coordenadas-hijo2.html | codigo-padre.html |
 | `PARADAS.LISTADO_TOGGLE` | extrainfo-hijo1.html | codigo-padre.html |
 | `PUZZLE.COMPLETADO` | puzzle.html | En-busca-del-tesoro.html, retos-hijo4.html |
@@ -14981,7 +14916,6 @@ Generado con `npm run inventory:assets`. Barre `*.html` de raíz, `js/**`, `tool
 | `en-busca-ruso.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
 | `en-busca-ucraniano.png` | `En-busca-del-tesoro.html`, `codigo-padre.html` |
 | `H2-fotomapa-moderno.png` | `coordenadas-hijo2.html`, `video-intro.html` |
-| `H2-fotomapa-vintage.png` | `coordenadas-hijo2.html`, `video-intro.html` |
 | `H2-fotodron.png` | `coordenadas-hijo2.html`, `video-intro.html` |
 | `H2-fotoproximo-monumento.png` | `coordenadas-hijo2.html`, `video-intro.html` |
 | `H2-fotodistancia.png` | `coordenadas-hijo2.html`, `video-intro.html` |
@@ -15007,7 +14941,7 @@ Generado con `npm run inventory:assets`. Barre `*.html` de raíz, `js/**`, `tool
 | `H1-videohistoriavalencia.png` | `extrainfo-hijo1.html`, `video-intro.html` |
 | `foto-paginas-oficiales.png` | `extrainfo-hijo1.html`, `video-intro.html` |
 | `foto-temporizador.png` | `extrainfo-hijo1.html`, `video-intro.html` |
-| `Av1_mapa.jpg` | `js/mapa-vintage-aventuras.js`, `video-intro.html` |
+| `aventura1.jpg` | `js/mapas-de-ruta.js`, `video-intro.html` |
 | `mercado_central.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
 | `lonja.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |
 | `torres_de_serranos_front.jpg` | `js/coordenadas-aventuras.js`, `js/puzzles-aventuras.js` |

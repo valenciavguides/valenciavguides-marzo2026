@@ -8,6 +8,7 @@
     "build:demo": "node tools/build-demo.js",
     "build:guiones": "node tools/build-guiones.js",
     "build:fuentes": "node tools/build-fuentes.js",
+    "build:mapas-de-ruta": "node tools/build-mapas-de-ruta.js",
     "dev:watch": "node tools/watch-sw.js",
     "inventory": "node tools/inventory.js",
     "inventory:dupes": "node tools/inventory.js --duplicates",

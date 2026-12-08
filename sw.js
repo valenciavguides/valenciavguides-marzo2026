@@ -12,8 +12,8 @@
  * ║  ESTRATEGIAS DE CACHÉ:                                           ║
  * ║  · Shell (HTML/JS/manifest): Network First con plazo (5 s) →     ║
  * ║    copia guardada, o la página «sin internet» (redPrimero)       ║
- * ║  · Imágenes (/imagenes/imagenes-aventuras/, /imagenes/mapas-     ║
- * ║    vintage/ y /publico/imagenes/): Cache First, con 100 entradas ║
+ * ║  · Imágenes (/imagenes/imagenes-aventuras/, /imagenes/imagenes-  ║
+ * ║    idiomas/ y /publico/imagenes/): Cache First, con 100 entradas ║
  * ║    como mucho (salen las guardadas hace más tiempo)              ║
  * ║  · Audios y vídeos (/audios-aventuras/, /videos-aventuras/,      ║
  * ║    /publico/audios/ y /publico/videos/): sin interceptar, van    ║
@@ -79,9 +79,9 @@ const APP_SHELL = [
   '/js/idioma-por-direccion.js',
   // Que en la pantalla principal solo se acerque el mapa (lo importan el padre y sus hijos 1 a 5):
   '/js/sin-zoom-de-pagina.js',
-  // El zoom de los mapas antiguos (lo cargan el padre y la selección):
-  '/js/mapa-vintage-zoom.js',
-  '/css/mapa-vintage-zoom.css',
+  // El zoom de una imagen (lo cargan el padre, para las fotos de su ventana, y la selección, para la ruta de P7):
+  '/js/zoom-de-imagen.js',
+  '/css/zoom-de-imagen.css',
   // Los botones del mundo, verde y rojo (los cargan el padre, la selección, el vídeo de introducción y hijo4):
   '/css/botones-mundo.css',
   // El número de mapa de los textos (lo cargan el padre y la selección):
@@ -116,7 +116,7 @@ const APP_SHELL = [
   '/js/aventuras-ID-padre.js',
   '/js/traducciones-nombres.js',
   '/js/agradecimientos-aventuras.js',
-  '/js/mapa-vintage-aventuras.js',
+  '/js/mapas-de-ruta.js',
   // Iconos
   '/imagenes/imagenes-aplicación/logo-redondo.png',
   '/imagenes/imagenes-aplicación/logo-redondo-fondo-blanco.jpg',
@@ -157,7 +157,7 @@ const APP_SHELL = [
 // Así, cualquier cambio real de shell actualiza la versión de caché
 // automáticamente en pre-commit y en dev:watch.
 // El navegador detecta el cambio byte-a-byte y re-registra el SW automáticamente.
-const CACHE_VERSION = 'v-6e0901bc7766';
+const CACHE_VERSION = 'v-77740a0b1ea0';
 const IS_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = 'vvguides-media-v1';
@@ -171,7 +171,7 @@ const PLAZO_RED_MS = 5000;
 const PLAZO_VENCIDO = Symbol('plazo vencido');
 const SIN_RED = Symbol('sin red');
 
-// ─── Imágenes de las aventuras y mapas antiguos, cacheables con límite ───────
+// ─── Imágenes de las aventuras y de la carpeta pública, cacheables con límite ─
 // Estrategia: Cache First con límite para permitir uso offline
 // y evitar re-descargas innecesarias. Los audios y los vídeos no llegan aquí: el manejador
 // `fetch` los deja ir directos a red antes de mirar esta lista.
@@ -180,7 +180,6 @@ function esMedia(url) {
   return (
     p.startsWith('/imagenes/imagenes-aventuras/') ||
     p.startsWith('/imagenes/imagenes-idiomas/') ||
-    p.startsWith('/imagenes/mapas-vintage/') ||
     p.startsWith('/publico/imagenes/')
   );
 }

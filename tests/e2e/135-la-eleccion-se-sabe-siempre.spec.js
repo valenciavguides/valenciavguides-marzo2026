@@ -32,7 +32,7 @@ const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 
 const seleccion = (page) => page.frames().find((f) => f.name() === 'seleccion');
 const aLaVista = (f) => f.evaluate(() => [...document.querySelectorAll('.pantalla.visible')].map((p) => p.id));
-const mapaALaVista = (f) => f.evaluate(() => getComputedStyle(document.getElementById('mapa-vintage-overlay')).display !== 'none');
+const mapaALaVista = (f) => f.evaluate(() => getComputedStyle(document.getElementById('mapa-ruta-overlay')).display !== 'none');
 
 async function arrancar(page) {
   await page.addInitScript({ path: MAPLIBRE_STUB });

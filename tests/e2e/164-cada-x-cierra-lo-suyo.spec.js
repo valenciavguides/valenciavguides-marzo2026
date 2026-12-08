@@ -19,14 +19,14 @@
  *   EQ-2  Los seis carteles que tienen abridor (transición, inicio de tramo, llegada, bienvenida a un tramo y a una
  *         parada, recordatorio de rescate) — el cartel desaparece.
  *   EQ-3  Los cuatro recordatorios (audio, saltar el audio, reto) y el aviso de progreso no guardado — desaparecen.
- *   EQ-4  La selección: el mapa antiguo (→ P8), el «no» de P9 y el de P13 (→ P7) y el «no» de P3 (→ P2).
+ *   EQ-4  La selección: la ruta de P7 (→ P8), el «no» de P9 y el de P13 (→ P7) y el «no» de P3 (→ P2).
  *   EQ-5  Saltar la intro de video-intro: desaparece el botón y salen los del final.
  *   EQ-6  Con la aventura en marcha: el listado de paradas, el asistente, su modal, la ficha de un monumento del mapa
  *         completo (mientras está abierta, la ✗ del mapa completo no se ve; al cerrarla vuelve, y el mapa sigue abierto),
  *         las seis pantallas de distancia (cada una deja su descanso apuntado) y la de señal GPS, que solo sale en
  *         AVENTURA — la capa deja de verse.
  *
- * Con gesto real, en otros specs: el modal de tiempo agotado (130), las cuatro páginas de hijo1 (134) y el mapa antiguo
+ * Con gesto real, en otros specs: el modal de tiempo agotado (130), las cuatro páginas de hijo1 (134) y la ruta de P7
  * también en el 163.
  *
  * En EQ-1 el cierre se mide con el reloj de la página (`apuntarCierre`): antes de pulsar se apunta en la página cuándo
@@ -176,7 +176,7 @@ for (const gesto of ['ratón', 'dedo']) {
         }
       });
 
-      test(`EQ-4 (${gesto}). La selección: el mapa antiguo y los «no» de P9, P13 y P3`, async ({ page }) => {
+      test(`EQ-4 (${gesto}). La selección: la ruta de P7 y los «no» de P9, P13 y P3`, async ({ page }) => {
         test.setTimeout(120_000);
         const f = seleccion(page);
         const marco = page.frameLocator('#seleccion');
@@ -185,9 +185,9 @@ for (const gesto of ['ratón', 'dedo']) {
         await f.evaluate(() => mostrar(7));
         await f.waitForFunction(() => document.querySelectorAll('#aventuras-dinamicas button:not([disabled])').length >= 2, null, { timeout: 20_000 });
         await f.evaluate(() => globalThis.seleccionarAventura('Aventura1'));
-        await expect.poll(() => seVe(f, '#mapa-vintage-overlay'), { timeout: 15_000 }).toBe(true);
-        await pulsar(marco.locator('#mapa-vintage-wrapper > button[title="Cerrar mapa"]'));
-        await expect.poll(() => seVe(f, '#mapa-vintage-overlay'), { timeout: 5_000, message: 'la ✗ del mapa antiguo no lo cierra' }).toBe(false);
+        await expect.poll(() => seVe(f, '#mapa-ruta-overlay'), { timeout: 15_000 }).toBe(true);
+        await pulsar(marco.locator('#mapa-ruta-wrapper > button[title="Cerrar mapa"]'));
+        await expect.poll(() => seVe(f, '#mapa-ruta-overlay'), { timeout: 5_000, message: 'la ✗ de la ruta no la cierra' }).toBe(false);
         await expect.poll(pantalla, { timeout: 5_000 }).toBe('pantalla8');
         await f.evaluate(() => mostrar(9));
         await expect.poll(pantalla, { timeout: 5_000 }).toBe('pantalla9');

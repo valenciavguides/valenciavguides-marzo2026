@@ -89,7 +89,7 @@ const elegir = (f, aventuraId) => f.evaluate((id) => {
   document.querySelectorAll('#aventuras-dinamicas button')[i].click();
 }, aventuraId);
 
-const mapaALaVista = (f) => f.evaluate(() => getComputedStyle(document.getElementById('mapa-vintage-overlay')).display !== 'none');
+const mapaALaVista = (f) => f.evaluate(() => getComputedStyle(document.getElementById('mapa-ruta-overlay')).display !== 'none');
 
 /** Recorre lo justo para dejar el pago hecho con esa aventura: elegirla, llegar a la P12 y pulsar su ➣. */
 async function hastaLaConfirmacionTrasElPago(page, f, aventuraId) {
@@ -98,7 +98,7 @@ async function hastaLaConfirmacionTrasElPago(page, f, aventuraId) {
   // Elegir termina cuando el padre ha contestado: entonces se enseña el mapa de la aventura, o el reto 1 si no tiene mapa.
   await expect.poll(async () => (await mapaALaVista(f)) || (await aLaVista(f)).join() === 'pantalla8', { timeout: 10_000 }).toBe(true);
   // El mapa se cierra con su botón, como lo cierra el usuario (lleva al reto 1).
-  if (await mapaALaVista(f)) await f.evaluate(() => cerrarMapaVintage());
+  if (await mapaALaVista(f)) await f.evaluate(() => cerrarMapaDeRuta());
   await f.evaluate(() => mostrar(12));
   await expect.poll(() => aLaVista(f), { timeout: 5_000 }).toEqual(['pantalla12']);
   await pulsar(f, 12, 'verde');

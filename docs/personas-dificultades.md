@@ -57,7 +57,6 @@ aparte, porque se compone en ejecución. Una búsqueda por patrón no demuestra 
 
 - Los textos visibles escriben «vídeo», con tilde (`js/traducciones-ui.js`); los que no se ven, «video», sin ella:
   «Cerrar video» (padre), «Reproducir Video» (hijo2), «Video intro» (selección y hijo6).
-- El botón del mapa antiguo, en hijo2, lleva de `title` «Mostrar Mapa JPG» (`coordenadas-hijo2.html`): jerga técnica.
 
 ## 2. Personas con movilidad reducida
 

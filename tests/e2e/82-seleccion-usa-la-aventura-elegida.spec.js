@@ -13,17 +13,17 @@
  * `globalThis._setX(...)` — para el idioma había uno; para la aventura no.
  *
  * El fallo es mudo: cada consumidor del script clásico cae en su reserva (`|| 'Aventura1'`), que
- * carga bien, sin error ni hueco en pantalla. Medido antes del arreglo: eligiendo Fallas, el
- * overlay mostraba `Av1_mapa.jpg`.
+ * carga bien, sin error ni hueco en pantalla: eligiendo Fallas, la ventana de P7 enseñaría la ruta
+ * de la Aventura 1.
  *
  * Afecta a los ocho consumidores del script clásico (audio de intro, texto de intro, retos R1 y
- * R2, aviso al padre, activación y el mapa vintage). Se comprueba el mapa porque es el único con
+ * R2, aviso al padre, activación y la imagen de la ruta). Se comprueba la ruta porque es la única con
  * un efecto observable directo en el DOM.
  *
  *   SA-1  Control: la aventura elegida queda en el `let` del script clásico, que es la única fuente
  *         (el módulo la escribe y la lee por su nombre). Sin esto, un SA-2 en rojo
  *         podría deberse a que la elección ni siquiera llega.
- *   SA-2  El mapa vintage que se muestra es el de la aventura elegida, no el de la primera.
+ *   SA-2  La imagen de la ruta que se muestra es la de la aventura elegida, no la de la primera.
  *
  * ROJO ANTES QUE VERDE: si el módulo escribiera la aventura en `globalThis.aventuraSeleccionada` (una propiedad aparte
  * que el script clásico no lee) en vez de en su variable, SA-1 y SA-2 caen.
@@ -36,7 +36,7 @@ const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./help
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const ELEGIDA = 'AventuraFallas';
-const MAPA_ESPERADO = 'AvFallas_Mapa.jpg';
+const MAPA_ESPERADO = 'aventurafallas.jpg';
 
 test.describe('SA — La selección usa la aventura elegida', () => {
   test.beforeEach(async ({ page }) => {
@@ -66,7 +66,7 @@ test.describe('SA — La selección usa la aventura elegida', () => {
       .toBe(ELEGIDA);
   });
 
-  test('SA-2. El mapa vintage es el de la aventura elegida, no el de la primera', async ({ page }) => {
+  test('SA-2. La imagen de la ruta es la de la aventura elegida, no la de la primera', async ({ page }) => {
     const f = seleccion(page);
     await f.evaluate((a) => globalThis.seleccionarAventura(a), ELEGIDA);
     // Misma condicion que comprueba SA-1: la aventura elegida ya esta guardada.
@@ -75,14 +75,14 @@ test.describe('SA — La selección usa la aventura elegida', () => {
       .toBe(ELEGIDA);
 
     const src = await f.evaluate(async () => {
-      await globalThis.mostrarMapaVintage?.();
-      return document.getElementById('mapa-vintage-img')?.src || '(sin src)';
+      await globalThis.mostrarMapaDeRuta?.();
+      return document.getElementById('mapa-ruta-img')?.src || '(sin src)';
     });
 
     expect(
       src,
       `el script clásico tiene que ver la aventura elegida; si no, cae en su reserva 'Aventura1' y `
-      + `enseña el mapa de otra aventura sin ningún error. Mostrado: ${src}`,
+      + `enseña la ruta de otra aventura sin ningún error. Mostrado: ${src}`,
     ).toContain(MAPA_ESPERADO);
   });
 });

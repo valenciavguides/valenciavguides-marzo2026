@@ -4,8 +4,8 @@
  * Un pellizco o un Ctrl+rueda sobre los botones, el logo o las barras acercaban la página entera, con los botones de los
  * hijos (decisión del usuario: «solo el mapa se acerca; botones, logo y barras nunca»). Este módulo deja sin su acción
  * por defecto, en el documento que lo carga, los gestos que acercan la página. El mapa se sigue acercando con los suyos:
- * MapLibre los lee en su lienzo y hace su propio zoom, y el mapa antiguo de la ventana de la imagen, igual
- * (js/mapa-vintage-zoom.js).
+ * MapLibre los lee en su lienzo y hace su propio zoom, y las fotos de la ventana de la imagen, igual
+ * (js/zoom-de-imagen.js).
  *
  * Lo carga cada documento de la pantalla principal: el padre y sus hijos 1 a 5. La selección, el asistente (hijo6), el
  * mapa completo, el puzzle y el vídeo de introducción no: son páginas aparte, y en ellas la página se puede acercar.

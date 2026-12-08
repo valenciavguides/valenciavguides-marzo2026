@@ -6,7 +6,7 @@ const path = require('path');
 const { ROOT, salida } = require('./lib.cjs');
 const acorn = require(path.join(ROOT, 'node_modules/acorn'));
 const EXT = /\.(html|js|mjs|css|json|png|jpe?g|webp|gif|svg|ico|mp3|mp4|webm|ogg|wav|m4a|woff2?|ttf|otf|txt|xml|pdf|webmanifest)$/i;
-const DATOS = new Set(['aventuras-ID-padre', 'coordenadas-aventuras', 'retos-aventuras', 'textos-aventuras', 'audios-aventuras', 'traducciones-ui', 'puzzles-aventuras', 'terminos-aventuras', 'agradecimientos-aventuras', 'mapa-vintage-aventuras', 'indice-aventuras']);
+const DATOS = new Set(['aventuras-ID-padre', 'coordenadas-aventuras', 'retos-aventuras', 'textos-aventuras', 'audios-aventuras', 'traducciones-ui', 'puzzles-aventuras', 'terminos-aventuras', 'agradecimientos-aventuras', 'mapas-de-ruta', 'indice-aventuras']);
 const files = [];
 for (const f of fs.readdirSync(ROOT)) if (f.endsWith('.html') || f === 'sw.js' || f === 'manifest.json') files.push(f);
 for (const f of fs.readdirSync(path.join(ROOT, 'js'))) if (f.endsWith('.js') && f !== 'server.js') files.push('js/' + f);

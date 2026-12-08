@@ -105,7 +105,7 @@ async function empezarAventura(page, idioma = 'es') {
   await f.evaluate(() => mostrar(7));
   await f.waitForFunction(() => document.querySelectorAll('#aventuras-dinamicas button:not([disabled])').length >= 2, null, { timeout: 20_000 });
   await f.evaluate(() => globalThis.seleccionarAventura('Aventura1'));
-  await f.evaluate(() => { if (getComputedStyle(document.getElementById('mapa-vintage-overlay')).display !== 'none') cerrarMapaVintage(); });
+  await f.evaluate(() => { if (getComputedStyle(document.getElementById('mapa-ruta-overlay')).display !== 'none') cerrarMapaDeRuta(); });
   await f.evaluate(() => mostrar(15));
   await page.waitForFunction(() => globalThis._iframesPreCargadosP15 === true, null, { timeout: 90_000 });
   await f.evaluate(() => mostrar(17));

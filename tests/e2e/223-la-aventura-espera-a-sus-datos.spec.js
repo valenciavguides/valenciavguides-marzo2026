@@ -1,7 +1,7 @@
 /**
  * 223-la-aventura-espera-a-sus-datos.spec.js
  *
- * Los datos de la aventura (la fase 2: sus coordenadas, sus audios y la tabla de los mapas antiguos) que no llegan siguen
+ * Los datos de la aventura (la fase 2: sus coordenadas y sus audios) que no llegan siguen
  * la regla de lo que pide el usuario (guía §31.1; estudio K-207): con el primer intento fallido sale el aviso de lo que no
  * llega con su 🌐🔄, lo que se rinde lo vuelve a pedir el bus, y la aventura no se abre sin ellos: la activación y la
  * reanudación esperan a que lleguen, y siguen solas cuando llegan.

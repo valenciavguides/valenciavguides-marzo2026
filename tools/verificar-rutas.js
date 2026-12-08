@@ -236,8 +236,8 @@ const MONTADAS = [
     { fichero: 'En-busca-del-tesoro.html', plantilla: 'publico/textos/${…}/parrafos.json', rutas: ({ carpetas }) => carpetas.map((c) => `publico/textos/${c}/parrafos.json`) },
     { fichero: 'En-busca-del-tesoro.html', plantilla: 'imagenes/imagenes-aplicación/en-busca-${…}.png',
         rutas: ({ carpetas }) => carpetas.map((c) => `imagenes/imagenes-aplicación/en-busca-${c}.png`) },
-    { fichero: 'En-busca-del-tesoro.html', plantilla: 'publico/imagenes/mapas-vintage/${…}',
-        rutas: ({ t }) => valoresDeObjeto(t('js/mapa-vintage-aventuras.js'), 'MAPAS_VINTAGE').map((r) => `publico/imagenes/mapas-vintage/${r.split('/').pop()}`) },
+    { fichero: 'En-busca-del-tesoro.html', plantilla: 'publico/imagenes/mapas-de-ruta/${…}',
+        rutas: ({ t }) => valoresDeObjeto(t('js/mapas-de-ruta.js'), 'MAPAS_DE_RUTA').map((r) => `publico/imagenes/mapas-de-ruta/${r.split('/').pop()}`) },
     { fichero: 'codigo-padre.html', plantilla: 'imagenes/imagenes-aplicación/${…}',
         // los modos de la brújula (_MODOS_BRUJULA) y los iconos del cartel (_ICONOS_DE_ACCION)
         rutas: ({ t }) => [...propiedadDeLista(t('codigo-padre.html'), '_MODOS_BRUJULA', 'imagen'), ...valoresDeObjeto(t('codigo-padre.html'), '_ICONOS_DE_ACCION')]

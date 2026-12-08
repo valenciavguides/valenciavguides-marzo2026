@@ -48,7 +48,7 @@ const OPCIONES_ACORN = {
 const MODULOS_DE_DATOS = new Set([
     'aventuras-ID-padre.js', 'coordenadas-aventuras.js', 'retos-aventuras.js', 'textos-aventuras.js',
     'audios-aventuras.js', 'traducciones-ui.js', 'puzzles-aventuras.js', 'terminos-aventuras.js',
-    'agradecimientos-aventuras.js', 'mapa-vintage-aventuras.js', 'indice-aventuras.js',
+    'agradecimientos-aventuras.js', 'mapas-de-ruta.js', 'indice-aventuras.js',
 ]);
 
 /** Lee un fichero del repo (ruta relativa con `/`), sin BOM y con saltos de línea LF. */

@@ -10,7 +10,7 @@
  * sola sesión mordió tres veces:
  *
  *   · 31-sincronizar-modo-ambas-direcciones  400 ms  → empate exacto con el expect.poll
- *   · 55-mapa-vintage                        700 ms  → verde en local, rojo en tanda
+ *   · un spec de la selección                700 ms  → verde en local, rojo en tanda
  *   · 04-iframe-dom                          umbral  → test vacuo, pasaba con y sin el fallo
  *
  * Las tres se detectaron DESPUÉS, al ver el rojo. Esta herramienta las detecta al escribirlas.

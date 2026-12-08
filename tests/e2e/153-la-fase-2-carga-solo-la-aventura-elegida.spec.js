@@ -10,7 +10,7 @@
  * atrás sin recargar la página, SELECCION.REINICIAR). El puzzle de un reto llega con `cargarPuzzle()`, al pedirse el reto.
  *
  *   F2-1  Tras la fase 2 de Aventura1 en español, los globales llevan esa aventura y ese idioma y nada más; no hay un
- *         global con todos los puzzles, y la tabla pública de los mapas antiguos está.
+ *         global con todos los puzzles.
  *   F2-2  Si cambian la aventura y el idioma, la fase 2 vuelve a cargar: los globales llevan los nuevos.
  *   F2-3  Con la API (data-loader con BACKEND_READY, /api/health 200 y los ficheros protegidos en 403, como con
  *         PROTECT_DATA=true), la fase 2 y `cargarPuzzle()` sacan sus datos de la API y no piden ningún fichero protegido.
@@ -41,7 +41,6 @@ const cargarFase2 = (page, aventura, idioma) => page.evaluate(async ([a, i]) => 
     audios: Object.fromEntries(Object.entries(audios).map(([av, porIdioma]) => [av, Object.keys(porIdioma)])),
     pistas: audios[a]?.[i]?.length ?? 0,
     puzzles: typeof globalThis.__vv_PUZZLES,
-    mapasAntiguos: Boolean(globalThis.__vv_MAPAS_VINTAGE?.[a]),
   };
 }, [aventura, idioma]);
 
@@ -56,7 +55,7 @@ test.describe('F2 — la fase 2 carga solo la aventura elegida', () => {
 
     test('F2-1. Solo la aventura y el idioma elegidos; sin global de puzzles', async ({ page }) => {
       const r = await cargarFase2(page, 'Aventura1', 'es');
-      expect(r).toMatchObject({ ok: true, coordenadas: ['Aventura1'], audios: { Aventura1: ['es'] }, puzzles: 'undefined', mapasAntiguos: true });
+      expect(r).toMatchObject({ ok: true, coordenadas: ['Aventura1'], audios: { Aventura1: ['es'] }, puzzles: 'undefined' });
       expect(r.entradas, 'las coordenadas de la aventura').toBeGreaterThan(0);
       expect(r.pistas, 'sus audios en español').toBeGreaterThan(0);
     });
@@ -114,7 +113,7 @@ test.describe('F2 — la fase 2 carga solo la aventura elegida', () => {
       await page.route('**/api/puzzles/**', json({ exito: true, puzzle: { id: 'PZ-01', imagen: 'desde-la-api.jpg' } }));
       // Lo protegido (PROTECTED_FILES de js/server.js) da 403, como con PROTECT_DATA=true, y queda apuntado.
       const protegidos = [];
-      await page.route(/\/(js\/(coordenadas|textos|retos|puzzles|audios)-aventuras\.js|js\/parrafos-textos\/|audios-aventuras\/|imagenes\/imagenes-aventuras\/|imagenes\/mapas-vintage\/|videos-aventuras\/)/i, (route) => {
+      await page.route(/\/(js\/(coordenadas|textos|retos|puzzles|audios)-aventuras\.js|js\/parrafos-textos\/|audios-aventuras\/|imagenes\/imagenes-aventuras\/|videos-aventuras\/)/i, (route) => {
         protegidos.push(route.request().url());
         return route.fulfill({ status: 403, body: 'Forbidden' });
       });

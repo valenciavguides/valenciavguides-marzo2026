@@ -30,7 +30,7 @@
  *   BU-3  Los dos verdes de coordenadas-hijo2.html: `#btn-video`/`#btn-imagen`/
  *         `#btn-avanzar`/`#btn-ubicacion` (los botones cuyo estado cambia más a
  *         menudo con el progreso real) resuelven al verde vivo #00FF00; el resto de
- *         `.boton` (`#btn-mapa-completo`/`#btn-mapa-jpg`) al verde medio #00BB77
+ *         `.boton` (`#btn-mapa-completo`) al verde medio #00BB77
  *         (BU-3a). El `:not(.disabled)` de la regla del verde vivo no compite con
  *         `.boton.disabled` — con la clase `disabled` puesta, un botón vivo sigue
  *         resolviendo al rojo estándar, no al verde (BU-3b).
@@ -132,7 +132,7 @@ test.describe('BU — Botón deshabilitado: color estandarizado y mecanismo de l
     // elementos frescos con el id/clase exactos, no el estado inicial de la página real.
     const resultado = await page.evaluate(() => {
       const idsVivos = ['btn-video', 'btn-imagen', 'btn-avanzar', 'btn-ubicacion'];
-      const idsMedios = ['btn-mapa-completo', 'btn-mapa-jpg'];
+      const idsMedios = ['btn-mapa-completo'];
       const leer = (id) => {
         const el = document.createElement('button');
         el.id = id;
@@ -153,7 +153,6 @@ test.describe('BU — Botón deshabilitado: color estandarizado y mecanismo de l
     expect(resultado['btn-avanzar'], `#btn-avanzar computado: ${resultado['btn-avanzar']}`).toContain(VERDE_VIVO);
     expect(resultado['btn-ubicacion'], `#btn-ubicacion computado: ${resultado['btn-ubicacion']}`).toContain(VERDE_VIVO);
     expect(resultado['btn-mapa-completo'], `#btn-mapa-completo computado: ${resultado['btn-mapa-completo']}`).toContain(VERDE_MEDIO);
-    expect(resultado['btn-mapa-jpg'], `#btn-mapa-jpg computado: ${resultado['btn-mapa-jpg']}`).toContain(VERDE_MEDIO);
   });
 
   test('BU-3b. coordenadas-hijo2.html — un botón de verde vivo deshabilitado sigue resolviendo a rojo, no a verde', async ({ page }) => {

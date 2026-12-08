@@ -1,27 +1,27 @@
 /**
- * 163 — La ✗ del mapa antiguo de la selección se pulsa, y queda por encima de los carteles FREE DEMO y MODO DEV/CASA
+ * 163 — La ✗ de la ruta de P7 se pulsa, y queda por encima de los carteles FREE DEMO y MODO DEV/CASA
  *
  * POR QUE EXISTE
  *
- * Al elegir aventura (P7), la selección enseña el mapa antiguo, y su ✗ lo cierra y lleva a P8. El mapa tiene zoom
- * (`js/mapa-vintage-zoom.js`): al pulsar dentro, el contenedor se queda el puntero para arrastrar la imagen. La ✗ está
+ * Al elegir aventura (P7), la selección enseña la imagen de su ruta, y su ✗ la cierra y lleva a P8. La imagen tiene zoom
+ * (`js/zoom-de-imagen.js`): al pulsar dentro, el contenedor se queda el puntero para arrastrar la imagen. La ✗ está
  * dentro de ese contenedor, y un botón de dentro tiene que llevarse su clic: si el zoom le captura el puntero, el clic
- * llega al contenedor y la ✗ no cierra nada. Y la capa del mapa va por encima de los dos carteles de la selección (decisión
- * del usuario): con ellos encima, el de MODO DEV/CASA tapaba la esquina de la ✗ en las pantallas sin muesca. El mapa no
+ * llega al contenedor y la ✗ no cierra nada. Y la capa de la ruta va por encima de los dos carteles de la selección (decisión
+ * del usuario): con ellos encima, el de MODO DEV/CASA tapaba la esquina de la ✗ en las pantallas sin muesca. La imagen no
  * tiene botones de zoom: se acerca con los dedos, la rueda o el doble clic (spec 167).
  *
- * Todo con pulsaciones de verdad (ratón y dedo), nunca llamando a `cerrarMapaVintage()`: los specs que llaman a la
+ * Todo con pulsaciones de verdad (ratón y dedo), nunca llamando a `cerrarMapaDeRuta()`: los specs que llaman a la
  * función no ven lo que se come el clic. El cartel MODO DEV/CASA es del modo de desarrollo (guía §24): aquí se enseña
  * poniéndole `display: block`, como hace la selección al activarlo, y solo se mira dónde se pinta.
  *
- *   MX-1  Ratón, 1920×1080: un clic en la ✗ cierra el mapa y la selección pasa a P8.
+ *   MX-1  Ratón, 1920×1080: un clic en la ✗ cierra la ruta y la selección pasa a P8.
  *   MX-2  Dedo, 390×844: un toque en la ✗ hace lo mismo.
  *   MX-3  Con FREE DEMO y MODO DEV/CASA a la vista, nada tapa la ✗: en su centro y junto a sus cuatro bordes, lo que se
  *         pinta arriba es la ✗.
- *   MX-4  Control: al cerrar el mapa, los dos carteles se siguen viendo en P8.
- *   MX-5  Control: el zoom sigue: la rueda acerca el mapa y arrastrar la imagen ampliada la mueve.
+ *   MX-4  Control: al cerrar la ruta, los dos carteles se siguen viendo en P8.
+ *   MX-5  Control: el zoom sigue: la rueda acerca la imagen y arrastrarla ampliada la mueve.
  *
- * ROJO ANTES QUE VERDE: con el zoom que capturaba el puntero en cualquier punto del mapa cae MX-1 (el clic llega al
+ * ROJO ANTES QUE VERDE: con el zoom que capturaba el puntero en cualquier punto de la imagen cae MX-1 (el clic llega al
  * contenedor y la ✗ no cierra); con la capa por debajo de los carteles cae MX-3. MX-2 pasa también con el zoom que
  * capturaba (medido en Chromium: con el dedo, la ✗ cerraba igual); vigila que el toque siga cerrando. MX-4 y MX-5 pasan
  * con los dos.
@@ -34,10 +34,10 @@ const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./help
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const seleccion = (page) => page.frames().find((f) => f.name() === 'seleccion');
-const EQUIS = '#mapa-vintage-wrapper > button[title="Cerrar mapa"]';
+const EQUIS = '#mapa-ruta-wrapper > button[title="Cerrar mapa"]';
 
-/** Arranca la app, elige idioma y aventura como en la selección, y espera al mapa antiguo a la vista. */
-async function abrirMapaAntiguo(page, { dev = false } = {}) {
+/** Arranca la app, elige idioma y aventura como en la selección, y espera a la ruta a la vista. */
+async function abrirRuta(page, { dev = false } = {}) {
   await gotoAndWaitForFase1(page);
   await page.waitForFunction(() => globalThis.sistemaInicializado === true, null, { timeout: 45_000 });
   await page.waitForFunction(() => !document.body.classList.contains('loading'), null, { timeout: 30_000 });
@@ -50,14 +50,14 @@ async function abrirMapaAntiguo(page, { dev = false } = {}) {
   await f.evaluate(() => mostrar(7));
   await f.waitForFunction(() => document.querySelectorAll('#aventuras-dinamicas button:not([disabled])').length >= 2, null, { timeout: 20_000 });
   await f.evaluate(() => globalThis.seleccionarAventura('Aventura1'));
-  await f.waitForFunction(() => getComputedStyle(document.getElementById('mapa-vintage-overlay')).display !== 'none', null, { timeout: 15_000 });
+  await f.waitForFunction(() => getComputedStyle(document.getElementById('mapa-ruta-overlay')).display !== 'none', null, { timeout: 15_000 });
   return f;
 }
 
-const mapaAbierto = (f) => f.evaluate(() => getComputedStyle(document.getElementById('mapa-vintage-overlay')).display !== 'none');
+const rutaAbierta = (f) => f.evaluate(() => getComputedStyle(document.getElementById('mapa-ruta-overlay')).display !== 'none');
 const pantallaVisible = (f) => f.evaluate(() => document.querySelector('.pantalla.visible')?.id || null);
 
-test.describe('MX — la ✗ del mapa antiguo de la selección', () => {
+test.describe('MX — la ✗ de la ruta de P7', () => {
   test.beforeEach(async ({ page, context }) => {
     // La selección no enciende el GPS hasta la normativa; el permiso se da antes de abrir, por si acaso (Firefox).
     await context.grantPermissions(['geolocation']);
@@ -67,24 +67,24 @@ test.describe('MX — la ✗ del mapa antiguo de la selección', () => {
     await stubCDNResources(page);
   });
 
-  test('MX-1. Ratón, 1920×1080: un clic en la ✗ cierra el mapa y lleva a P8', async ({ page }) => {
+  test('MX-1. Ratón, 1920×1080: un clic en la ✗ cierra la ruta y lleva a P8', async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1920, height: 1080 });
-    const f = await abrirMapaAntiguo(page);
+    const f = await abrirRuta(page);
     await page.frameLocator('#seleccion').locator(EQUIS).click();
-    await expect.poll(() => mapaAbierto(f), { timeout: 5_000, message: 'el mapa antiguo sigue abierto tras el clic en su ✗' }).toBe(false);
+    await expect.poll(() => rutaAbierta(f), { timeout: 5_000, message: 'la ruta sigue abierta tras el clic en su ✗' }).toBe(false);
     await expect.poll(() => pantallaVisible(f), { timeout: 5_000 }).toBe('pantalla8');
   });
 
   test.describe('con pantalla táctil', () => {
     test.use({ hasTouch: true });
 
-    test('MX-2. Dedo, 390×844: un toque en la ✗ cierra el mapa y lleva a P8', async ({ page }) => {
+    test('MX-2. Dedo, 390×844: un toque en la ✗ cierra la ruta y lleva a P8', async ({ page }) => {
       test.setTimeout(120_000);
       await page.setViewportSize({ width: 390, height: 844 });
-      const f = await abrirMapaAntiguo(page);
+      const f = await abrirRuta(page);
       await page.frameLocator('#seleccion').locator(EQUIS).tap();
-      await expect.poll(() => mapaAbierto(f), { timeout: 5_000, message: 'el mapa antiguo sigue abierto tras el toque en su ✗' }).toBe(false);
+      await expect.poll(() => rutaAbierta(f), { timeout: 5_000, message: 'la ruta sigue abierta tras el toque en su ✗' }).toBe(false);
       await expect.poll(() => pantallaVisible(f), { timeout: 5_000 }).toBe('pantalla8');
     });
   });
@@ -92,7 +92,7 @@ test.describe('MX — la ✗ del mapa antiguo de la selección', () => {
   test('MX-3. Con los dos carteles a la vista, nada tapa la ✗', async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1920, height: 1080 });
-    const f = await abrirMapaAntiguo(page, { dev: true });
+    const f = await abrirRuta(page, { dev: true });
     const vista = await f.evaluate((equis) => {
       const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== 'none'; };
       const carteles = [...document.querySelectorAll('.free-demo, #_dev-badge')].filter(visible);
@@ -114,10 +114,10 @@ test.describe('MX — la ✗ del mapa antiguo de la selección', () => {
     expect(vista.encima, 'lo que se pinta encima de la ✗').toEqual([]);
   });
 
-  test('MX-4. Control: al cerrar el mapa, los dos carteles se siguen viendo en P8', async ({ page }) => {
+  test('MX-4. Control: al cerrar la ruta, los dos carteles se siguen viendo en P8', async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1920, height: 1080 });
-    const f = await abrirMapaAntiguo(page, { dev: true });
+    const f = await abrirRuta(page, { dev: true });
     await f.evaluate((equis) => document.querySelector(equis).click(), EQUIS);
     await expect.poll(() => pantallaVisible(f), { timeout: 5_000 }).toBe('pantalla8');
     const vistos = await f.evaluate(() => ({
@@ -127,22 +127,22 @@ test.describe('MX — la ✗ del mapa antiguo de la selección', () => {
     expect(vistos).toEqual({ freeDemo: true, dev: true });
   });
 
-  test('MX-5. Control: la rueda acerca el mapa y arrastrar la imagen ampliada la mueve', async ({ page }) => {
+  test('MX-5. Control: la rueda acerca la imagen y arrastrarla ampliada la mueve', async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1920, height: 1080 });
-    const f = await abrirMapaAntiguo(page);
+    const f = await abrirRuta(page);
     const marco = page.frameLocator('#seleccion');
-    const caja = await marco.locator('#mapa-vintage-img').boundingBox();
+    const caja = await marco.locator('#mapa-ruta-img').boundingBox();
     const cx = caja.x + caja.width / 2, cy = caja.y + caja.height / 2;
     // La rueda, con un WheelEvent en la propia página: Playwright no mueve la rueda en WebKit móvil (iphone12), y el zoom
     // solo lee del evento `deltaY` y el punto.
     await f.evaluate(() => {
-      const img = document.getElementById('mapa-vintage-img');
+      const img = document.getElementById('mapa-ruta-img');
       const r = img.getBoundingClientRect();
       img.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, bubbles: true, cancelable: true }));
     });
-    await expect.poll(() => f.evaluate(() => document.getElementById('mapa-vintage-wrapper').dataset.zoom), { timeout: 5_000 }).toBe('120%');
-    const transformada = () => f.evaluate(() => document.getElementById('mapa-vintage-img').style.transform);
+    await expect.poll(() => f.evaluate(() => document.getElementById('mapa-ruta-wrapper').dataset.zoom), { timeout: 5_000 }).toBe('120%');
+    const transformada = () => f.evaluate(() => document.getElementById('mapa-ruta-img').style.transform);
     const antes = await transformada();
     await page.mouse.move(cx, cy);
     await page.mouse.down();

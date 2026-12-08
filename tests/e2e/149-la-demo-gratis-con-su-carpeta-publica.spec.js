@@ -17,12 +17,12 @@
  *   DM-3  Cada copia pública es la de su original, en las siete aventuras y los doce idiomas: los retos 1 y 2, el audio
  *         de introducción, si hay audio, el texto (el que monta `cargarTextos()` con los originales), el puzzle, los
  *         términos, la normativa, los agradecimientos y los textos de Jaime. Comparado en el navegador, sin el generador.
- *   DM-4  Con todo lo protegido en 403, las siete tarjetas de P7 y la de P9 llevan su foto de `publico/imagenes/`, el mapa
- *         que sale al elegir cada una de las siete aventuras en P7 es el de `publico/imagenes/mapas-vintage/`, y todo carga.
+ *   DM-4  Con todo lo protegido en 403, las siete tarjetas de P7 y la de P9 llevan su foto de `publico/imagenes/`, la ruta
+ *         que sale al elegir cada una de las siete aventuras en P7 es la de `publico/imagenes/mapas-de-ruta/`, y todo carga.
  *   DM-5  `video-intro.html` (P4) no nombra ninguna ruta protegida ni importa los textos de Jaime de `js/`; su foto, su
- *         mapa y su clip están en `publico/`; y su primer bocadillo es el texto público del idioma, con lo protegido en 403.
- *   DM-6  El resto de la app no apunta a `publico/`: ni los datos ni las páginas que no son de la demo. Cada mapa de la
- *         tabla está en su original (`imagenes/mapas-vintage/`) y en su copia pública.
+ *         ruta y su clip están en `publico/`; y su primer bocadillo es el texto público del idioma, con lo protegido en 403.
+ *   DM-6  El resto de la app no apunta a `publico/`: ni los datos ni las páginas que no son de la demo. Cada ruta de la
+ *         tabla está en su original (`imagenes/mapas-vintage/`) y en su copia pública (`publico/imagenes/mapas-de-ruta/`).
  *   DM-7  `publico/` está al día: el generador no ve copias desfasadas, ficheros de más ni piezas que falten; y cada fichero
  *         de medios de `publico/` es idéntico, byte a byte, a su original (comparado aquí, sin el generador).
  *
@@ -43,7 +43,6 @@ const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 // Las rutas protegidas de js/server.js (DM-0 lo comprueba): todas contestan 403 en los recorridos de este spec.
 const PROTEGIDOS = ['/js/coordenadas-aventuras.js', '/js/textos-aventuras.js', '/js/retos-aventuras.js', '/js/puzzles-aventuras.js',
   '/js/audios-aventuras.js', '/js/parrafos-textos/', '/audios-aventuras/', '/imagenes/imagenes-aventuras/', '/imagenes/imagenes-idiomas/',
-  '/imagenes/mapas-vintage/',
   '/videos-aventuras/', '/backend/'];
 
 const seleccion = (page) => page.frames().find((f) => f.name() === 'seleccion');
@@ -250,34 +249,34 @@ test.describe('DM — la demo gratis con su carpeta pública', () => {
     await f.evaluate(() => { aventuraSeleccionada = 'Aventura1'; mostrar(9); });
     await expect.poll(() => fotosDeFondo(f, '#pantalla9 .aventura-confirmacion-card'), { timeout: 10_000, message: 'P9: la tarjeta lleva la foto de la aventura' })
       .toEqual([fotos[0]]);
-    // El mapa que sale al elegir cada aventura en P7, por la función de verdad (`mostrarMapaVintage()`).
+    // La ruta que sale al elegir cada aventura en P7, por la función de verdad (`mostrarMapaDeRuta()`).
     const mapas = await f.evaluate(async () => {
       const rutas = [];
       for (const a of ['Aventura1', 'Aventura2', 'Aventura3', 'Aventura4', 'Aventura5', 'AventuraFallas', 'Aventura34km']) {
         aventuraSeleccionada = a;
-        await mostrarMapaVintage();
-        const src = document.getElementById('mapa-vintage-img').getAttribute('src') || '';
+        await mostrarMapaDeRuta();
+        const src = document.getElementById('mapa-ruta-img').getAttribute('src') || '';
         rutas.push(src ? decodeURIComponent(new URL(src, location.href).pathname) : null);
       }
       return rutas;
     });
-    expect(mapas.filter((r) => !r?.startsWith('/publico/imagenes/mapas-vintage/')), 'P7: mapas fuera de publico/imagenes/mapas-vintage/').toEqual([]);
-    expect(await queNoCargan(f, mapas), 'P7: mapas que no cargan').toEqual([]);
+    expect(mapas.filter((r) => !r?.startsWith('/publico/imagenes/mapas-de-ruta/')), 'P7: rutas fuera de publico/imagenes/mapas-de-ruta/').toEqual([]);
+    expect(await queNoCargan(f, mapas), 'P7: rutas que no cargan').toEqual([]);
     expect(pedidos, 'nada protegido').toEqual([]);
   });
 
   test('DM-5. video-intro.html (P4) lo saca todo de publico/, también el texto de Jaime', async ({ page }) => {
     const html = fs.readFileSync(path.join(RAIZ, 'video-intro.html'), 'utf8');
-    // Una ruta es una cadena entre comillas que empieza por ella (`'publico/imagenes/mapas-vintage/'` no es la protegida).
+    // Una ruta es una cadena entre comillas que empieza por ella (`'publico/imagenes/…'` no es la protegida `/imagenes/…`).
     const pideRuta = (texto, ruta) => new RegExp(`['"\`]/?${ruta.replace(/^\//, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(texto);
     expect(PROTEGIDOS.filter((p) => pideRuta(html, p)), 'rutas protegidas que pide video-intro.html').toEqual([]);
     expect(/import\s*\{[^}]*\bJAIME_SCENES\b/.test(html), 'los textos de Jaime no se importan de js/').toBe(false);
     const carpeta = (nombre) => new RegExp(`^const ${nombre} = '([^']+)';`, 'm').exec(html)?.[1];
     const video = carpeta('VIDEO_INTRO_SRC');
     const fotos = [...html.matchAll(/\$\{IM\}([^"'`]+)/g)].map((m) => carpeta('IM') + m[1]);
-    const mapas = [...html.matchAll(/\$\{MV\}([^"'`]+)/g)].map((m) => carpeta('MV') + m[1]);
+    const mapas = [...html.matchAll(/\$\{MR\}([^"'`]+)/g)].map((m) => carpeta('MR') + m[1]);
     expect(fotos, 'la foto de las Torres de Serranos, la única').toHaveLength(1);
-    expect(mapas.length, 'el mapa de la Aventura 1, en sus dos escenas').toBe(2);
+    expect(mapas.length, 'la ruta de la Aventura 1, en su escena').toBe(1);
     for (const r of [...fotos, ...mapas, video]) {
       expect(r, `${r}: en la carpeta pública`).toMatch(/^publico\/(imagenes|videos)\//);
       expect(fs.existsSync(path.join(RAIZ, r)), `${r}: existe`).toBe(true);
@@ -298,9 +297,9 @@ test.describe('DM — la demo gratis con su carpeta pública', () => {
     expect(pedidos, 'nada protegido').toEqual([]);
   });
 
-  test('DM-6. El resto de la app no apunta a publico/, y cada mapa está en su original y en su copia', () => {
+  test('DM-6. El resto de la app no apunta a publico/, y cada ruta está en su original y en su copia', () => {
     const datos = ['js/coordenadas-aventuras.js', 'js/textos-aventuras.js', 'js/retos-aventuras.js', 'js/puzzles-aventuras.js',
-      'js/audios-aventuras.js', 'js/mapa-vintage-aventuras.js', 'js/terminos-aventuras.js', 'js/normativa-cumplimiento.js',
+      'js/audios-aventuras.js', 'js/mapas-de-ruta.js', 'js/terminos-aventuras.js', 'js/normativa-cumplimiento.js',
       'js/agradecimientos-aventuras.js', 'js/traducciones-ui.js'];
     const paginas = ['codigo-padre.html', 'extrainfo-hijo1.html', 'coordenadas-hijo2.html', 'audio-hijo3.html', 'retos-hijo4.html',
       'boton-casa-hijo5.html', 'chat-hijo6.html', 'mapa-completo.html', 'index.html', 'consejos-valencia.html', 'gastronomia.html',
@@ -309,13 +308,13 @@ test.describe('DM — la demo gratis con su carpeta pública', () => {
     const apuntanAPublico = [...datos, ...paginas].filter((r) => /['"`]\/?publico\//.test(fs.readFileSync(path.join(RAIZ, r), 'utf8')));
     expect(apuntanAPublico, 'fuera de la demo, nadie apunta a publico/').toEqual([]);
 
-    const tabla = fs.readFileSync(path.join(RAIZ, 'js/mapa-vintage-aventuras.js'), 'utf8').replace(/\r\n/g, '\n');
+    const tabla = fs.readFileSync(path.join(RAIZ, 'js/mapas-de-ruta.js'), 'utf8').replace(/\r\n/g, '\n');
     const mapas = tabla.split('\n').filter((l) => /^\s*\w+:\s*'/.test(l)).map((l) => /'([^']+)'/.exec(l)[1]);
-    expect(mapas.length, 'un mapa por aventura, las siete').toBe(7);
+    expect(mapas.length, 'una ruta por aventura, las siete').toBe(7);
     for (const r of mapas) {
       expect(r, `${r}: el original`).toMatch(/^imagenes\/mapas-vintage\//);
       expect(fs.existsSync(path.join(RAIZ, r)), `${r}: existe`).toBe(true);
-      expect(fs.existsSync(path.join(RAIZ, 'publico/imagenes/mapas-vintage', path.basename(r))), `${r}: su copia pública existe`).toBe(true);
+      expect(fs.existsSync(path.join(RAIZ, 'publico/imagenes/mapas-de-ruta', path.basename(r))), `${r}: su copia pública existe`).toBe(true);
     }
   });
 
@@ -327,7 +326,7 @@ test.describe('DM — la demo gratis con su carpeta pública', () => {
 
     // Y sin el generador: cada fichero de medios de publico/ es idéntico a su original, que está en la carpeta de su tipo.
     const ORIGEN = [
-      [/^publico\/imagenes\/mapas-vintage\/([^/]+)$/, 'imagenes/mapas-vintage/'],
+      [/^publico\/imagenes\/mapas-de-ruta\/([^/]+)$/, 'imagenes/mapas-vintage/'],
       [/^publico\/imagenes\/([^/]+)$/, 'imagenes/imagenes-aventuras/'],
       [/^publico\/videos\/([^/]+)$/, 'videos-aventuras/'],
       [/^publico\/audios\/([^/]+\/[^/]+\.mp3)$/, 'audios-aventuras/'],
