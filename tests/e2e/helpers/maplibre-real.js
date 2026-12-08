@@ -13,6 +13,8 @@ const { expect } = require('@playwright/test');
 const { injectInitSpy, gotoAndWaitForFase1 } = require('./boot');
 
 const PNG_1x1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+// La atribución que declara OpenFreeMap en su TileJSON (https://tiles.openfreemap.org/planet).
+const ATRIBUCION_OPENFREEMAP = '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
 
 /**
  * Las teselas de los tres modos del mapa, servidas aquí con el retraso que diga `ctl.retrasoMs`. Las primeras `ctl.fallos`
@@ -28,14 +30,21 @@ async function teselasControladas(context, { fallos = 0 } = {}) {
     if (ctl.pedidas.get(url) <= ctl.fallos) return route.fulfill({ status: 503, body: 'caído' }).catch(() => {});
     return route.fulfill({ status: 200, contentType: 'image/png', body: PNG_1x1 }).catch(() => {});
   };
-  await context.route('https://server.arcgisonline.com/**', imagen);
-  await context.route(/^https:\/\/[abc]\.tile\.openstreetmap\.org\//, imagen);
-  await context.route('https://tiles.openfreemap.org/**', async (route) => {
-    if (/\/planet$/.test(route.request().url())) {
-      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ tilejson: '3.0.0', tiles: ['https://tiles.openfreemap.org/planet/{z}/{x}/{y}.pbf'], minzoom: 0, maxzoom: 14 }) }).catch(() => {});
-    }
+  // El satélite: las ortofotos del PNOA, del IGN.
+  await context.route('https://www.ign.es/**', imagen);
+  // Las teselas vectoriales, sin datos: las del IGN (el callejero y los nombres del satélite) y las de OpenFreeMap (el
+  // nocturno). El TileJSON de OpenFreeMap, con su atribución, la de https://tiles.openfreemap.org/planet.
+  const vectorialSinDatos = async (route) => {
     await esperar();
     return route.fulfill({ status: 404, body: '' }).catch(() => {});
+  };
+  await context.route('https://vt-mapabase.idee.es/**', vectorialSinDatos);
+  await context.route('https://tiles.openfreemap.org/**', (route) => {
+    if (/\/planet$/.test(route.request().url())) {
+      const tilejson = { tilejson: '3.0.0', tiles: ['https://tiles.openfreemap.org/planet/{z}/{x}/{y}.pbf'], minzoom: 0, maxzoom: 14, attribution: ATRIBUCION_OPENFREEMAP };
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(tilejson) }).catch(() => {});
+    }
+    return vectorialSinDatos(route);
   });
   return ctl;
 }

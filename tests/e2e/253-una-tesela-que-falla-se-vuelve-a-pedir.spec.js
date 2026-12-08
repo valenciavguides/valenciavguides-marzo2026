@@ -3,7 +3,7 @@
  *
  * POR QUE EXISTE
  *
- * Los mapas piden sus teselas a servidores de fuera (OpenFreeMap, ArcGIS y OpenStreetMap), y una que falla se quedaría sin
+ * Los mapas piden sus teselas a servidores de fuera (OpenFreeMap, el IGN y OpenStreetMap), y una que falla se quedaría sin
  * pintar para siempre. Las del mapa del padre (MapLibre) van por un protocolo propio, `reintento://`, al que las manda
  * `transformRequest`: las pide `pedirTesela` (js/utils.js), con el plazo y los reintentos de `pedirConReintentos`, en
  * segundo plano (los mapas no enseñan la imagen de aviso de lo que no llega). Las de los dos mapas de Leaflet (el mapa
@@ -27,8 +27,9 @@
  *   TS-4  Una tesela que quien la pide cancela mientras llega (pedirTesela con `cancelacion`, como hace MapLibre) deja de
  *         pedirse en el acto, con el reloj parado: sin esperar a ningún reintento. Control: la que no lleva la señal sigue
  *         esperando.
- *   TS-6  Las miniaturas del selector de mapa del padre (dos son teselas de proveedor), vigiladas como una tesela
- *         (`vigilarTesela`): la que falla la primera vez se vuelve a pedir, con otra dirección, y carga.
+ *   TS-6  Las miniaturas del selector de mapa del padre (la del satélite es una tesela del PNOA; las otras dos, imágenes de
+ *         la app), vigiladas como una tesela (`vigilarTesela`): la que falla la primera vez se vuelve a pedir, con otra
+ *         dirección, y carga.
  *   TS-5  Lo dice el código: cada capa de teselas de la app (cada `L.tileLayer(` y cada `new maplibregl.Map(`, en los
  *         frames y en js/) vuelve a pedir la que no llega: la de Leaflet, con vigilarTeselas; la de MapLibre, con su
  *         `transformRequest` al protocolo. Un mapa nuevo sin reintentos hace caer el test.
@@ -49,10 +50,10 @@ const TESELA = fs.readFileSync(path.join(__dirname, '../../imagenes/imagenes-apl
 const INICIO = { lat: 39.47876, lng: -0.37626 };
 const OSM = /https:\/\/[abc]\.tile\.openstreetmap\.org\//;
 const PAGINA = '/__spec253.html';
-// La miniatura del satélite del selector de mapa (`_THUMB_SAT`) es una tesela de ArcGIS, pero no es del mapa: su reintento
+// La miniatura del satélite del selector de mapa (`_THUMB_SAT`) es una tesela del PNOA, pero no es del mapa: su reintento
 // (por otra dirección) lo mide TS-6, y aquí no cuenta.
-const MINIATURA_SATELITE = '/tile/13/3115/4088';
-const deSatelite = (teselas) => [...teselas.pedidas].filter(([url]) => url.includes('arcgisonline') && !url.includes(MINIATURA_SATELITE));
+const MINIATURA_SATELITE = 'tilematrix=13&tilerow=3115&tilecol=4088';
+const deSatelite = (teselas) => [...teselas.pedidas].filter(([url]) => url.includes('/wmts/pnoa-ma') && !url.includes(MINIATURA_SATELITE));
 
 /** Una página en blanco del mismo origen, para llamar a js/utils.js sin arrancar ningún marco. */
 async function paginaEnBlanco(page) {
@@ -289,15 +290,14 @@ test.describe('TS — Una tesela que falla se vuelve a pedir, en los tres mapas'
       if (pedidas.get(url.pathname).length === 1) return route.fulfill({ status: 503, body: 'caído' });
       return route.fulfill({ contentType: 'image/png', body: TESELA });
     };
-    await page.route('**/World_Imagery/MapServer/tile/13/3115/4088*', unaVezNo);
-    await page.route('**/a.tile.openstreetmap.org/13/4088/3115.png*', unaVezNo);
+    await page.route(/\/wmts\/pnoa-ma\?.*tilematrix=13&tilerow=3115&tilecol=4088/, unaVezNo);
     await gotoAndWaitForFase1(page);
     await expect.poll(() => page.evaluate(() => {
       const imgs = [...document.querySelectorAll('#selector-tipo-mapa img')];
       return imgs.length === 3 && imgs.every((img) => img.complete && img.naturalWidth > 0);
     }), { timeout: 30_000, message: 'las tres miniaturas, cargadas' }).toBe(true);
     const vistas = [...pedidas.values()];
-    expect(vistas.length, 'control: las dos miniaturas de proveedor, pedidas').toBe(2);
+    expect(vistas.length, 'control: la miniatura de proveedor (la del satélite), pedida').toBe(1);
     expect(vistas.filter((p) => p.length < 2 || !/_v=/.test(p[1])), 'cada una, otra vez y con otra dirección').toEqual([]);
   });
   });

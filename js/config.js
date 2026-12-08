@@ -96,9 +96,8 @@ export const CONFIG = {
         /** El zoom al que la cámara acerca cada parada o tramo. */
         ZOOM_ACERCADO: 18,
 
-        /** El tope del mapa: el modo Callejero (OSM estándar) no tiene teselas más allá del 19, y pasado ese nivel su capa
-         *  deja de dibujarse y el mapa se queda en blanco. El Satélite llega más lejos y el Nocturno es vectorial, pero el
-         *  tope lo marca el más corto de los tres. */
+        /** El tope del mapa. El satélite (las ortofotos del PNOA) tiene teselas hasta el 20, y el callejero y el nocturno son
+         *  vectoriales: ninguno se queda en blanco en el 19. */
         ZOOM_MAX: 19,
 
         /** La animación de la cámara en cada cambio de parada o tramo: alejar y acercar, 2,5 s en total; sin elemento

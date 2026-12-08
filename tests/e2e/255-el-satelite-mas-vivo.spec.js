@@ -3,10 +3,10 @@
  *
  * POR QUE EXISTE
  *
- * El satélite se pinta más vivo, con la pintura que eligió el usuario entre cuatro muestras (la C: `raster-saturation` 0,5,
- * `raster-contrast` 0,15 y `raster-brightness-min` 0,1, `_SATELITE_VIVO` en codigo-padre.html). Su miniatura del selector
- * de mapa es una tesela de satélite, y la imita con un filtro SVG hecho con los mismos valores y las mismas fórmulas que
- * aplica MapLibre a una capa raster (`_filtroComoLaPintura`).
+ * El satélite (las ortofotos del PNOA) se pinta más vivo, con la pintura que eligió el usuario entre cinco muestras (la D:
+ * `raster-saturation` 0,65, `raster-contrast` 0,3 y `raster-brightness-min` 0,05, `PINTURA_SATELITE` en js/estilos-mapa.js).
+ * Su miniatura del selector de mapa es una tesela del PNOA, y la imita con un filtro SVG hecho con los mismos valores y las
+ * mismas fórmulas que aplica MapLibre a una capa raster (`_filtroComoLaPintura`, codigo-padre.html).
  *
  *   SV-1  Con el MapLibre de verdad: la capa del satélite lleva esa pintura.
  *   SV-2  La miniatura, con una tesela de un solo color: la del satélite pinta lo que daría el shader de MapLibre con esa
@@ -24,7 +24,7 @@ const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./help
 const { arrancarConMapLibreReal } = require('./helpers/maplibre-real');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
-const PINTURA = { 'raster-saturation': 0.5, 'raster-contrast': 0.15, 'raster-brightness-min': 0.1 };
+const PINTURA = { 'raster-saturation': 0.65, 'raster-contrast': 0.3, 'raster-brightness-min': 0.05 };
 const COLOR = [150, 110, 90];
 
 // ── PNG: uno de un solo color para servir, y la lectura de un píxel de una captura ──
@@ -151,10 +151,10 @@ test.describe('SV — El satélite, más vivo, y su miniatura igual que el mapa'
     await page.addInitScript({ path: MAPLIBRE_STUB });
     await injectInitSpy(page);
     await stubCDNResources(page);
-    // Las dos miniaturas de proveedor, de un solo color.
+    // La miniatura del satélite (una tesela del PNOA) y la del callejero (una imagen de la app), de un solo color.
     const tesela = pngDeUnColor(COLOR);
-    await page.route('**/World_Imagery/MapServer/tile/13/3115/4088*', (route) => route.fulfill({ contentType: 'image/png', body: tesela }));
-    await page.route('**/a.tile.openstreetmap.org/13/4088/3115.png*', (route) => route.fulfill({ contentType: 'image/png', body: tesela }));
+    await page.route(/\/wmts\/pnoa-ma\?.*tilematrix=13&tilerow=3115&tilecol=4088/, (route) => route.fulfill({ contentType: 'image/png', body: tesela }));
+    await page.route('**/mapa-thumb-callejero.png*', (route) => route.fulfill({ contentType: 'image/png', body: tesela }));
     await gotoAndWaitForFase1(page);
     await page.waitForFunction(() => getComputedStyle(document.getElementById('loading-overlay')).display === 'none', null, { timeout: 30_000 });
     // El selector, a la vista y abierto, como lo abre el usuario.

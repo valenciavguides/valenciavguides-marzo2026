@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="VGuides">
     <link rel="apple-touch-icon" sizes="180x180" href="imagenes/imagenes-aplicación/logo-redondo.png">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://tiles.openfreemap.org https://server.arcgisonline.com https://*.tile.openstreetmap.org https://docs.google.com; font-src 'self'; worker-src 'self'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://tiles.openfreemap.org https://www.ign.es https://vt-mapabase.idee.es https://docs.google.com; font-src 'self'; worker-src 'self'; upgrade-insecure-requests" />
     <meta http-equiv="Permissions-Policy" content="geolocation=(self)" />
     <title>Aventura 1 - Padre</title>
 
@@ -2797,6 +2797,7 @@
 
         import { calcularDistancia, debounce, retryUntilAvailable, escaparHTML, importarConReintentos, pedirTesela, vigilarTesela, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir, mostrarPulsoValoracion } from './js/utils.js';
         import { TIPOS_NAVEGABLES } from './js/constants.js';
+        import { URL_TESELAS_PNOA, PINTURA_SATELITE, PINTURA_NOMBRES_DE_CALLE, ATRIBUCION_CALLEJERO, fuentePNOA, fuenteIGN, capasCallejero, capaNombresSatelite } from './js/estilos-mapa.js';
         import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
         // El número de punto de una fila de la aventura (DATOS_PADRE): su parada_id o su tramo_id, el id de su entrada en la
         // tabla del mapa y el que llevan los mensajes. Las filas pre-intro llevan el texto "null" en parada_id: no son un
@@ -2889,15 +2890,14 @@
                     }
 
                     // ── Capas de mapa + selector desplegable ──────────────────
-                    const _THUMB_SAT      = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/13/3115/4088';
-                    const _THUMB_OSM      = 'https://a.tile.openstreetmap.org/13/4088/3115.png';
-                    // Nocturno: miniatura local. Es un render del propio modo nocturno de esta
-                    // app (no un tile de proveedor), así que no depende de red ni de terceros y
-                    // muestra exactamente lo que el usuario va a ver al elegirlo.
+                    // La miniatura del satélite: una tesela del PNOA (zoom 13) del centro de Valencia, con el filtro de su pintura (abajo).
+                    const _THUMB_SAT      = URL_TESELAS_PNOA.replace('{z}', '13').replace('{y}', '3115').replace('{x}', '4088');
+                    // Callejero y Nocturno: miniaturas locales. Son un render del propio modo de esta app (no una tesela de proveedor), así que
+                    // no dependen de la red ni de terceros y muestran exactamente lo que el usuario va a ver al elegirlo.
+                    const _THUMB_CALLEJERO = 'imagenes/imagenes-aplicación/mapa-thumb-callejero.png';
                     const _THUMB_NOCTURNO = 'imagenes/imagenes-aplicación/mapa-thumb-nocturno.png';
-                    // El satélite, más vivo (la muestra C, elegida por el usuario): la pintura de su capa. Su miniatura del selector la
-                    // imita con un filtro hecho con los mismos valores y las mismas fórmulas que aplica MapLibre a una capa raster (spec 255).
-                    const _SATELITE_VIVO = { 'raster-saturation': 0.5, 'raster-contrast': 0.15, 'raster-brightness-min': 0.1 };
+                    // El satélite lleva la pintura de js/estilos-mapa.js (PINTURA_SATELITE). Su miniatura del selector la imita con un filtro
+                    // hecho con los mismos valores y las mismas fórmulas que aplica MapLibre a una capa raster (spec 255).
                     // Un filtro SVG que hace con una imagen lo que `pintura` hace con una capa raster en MapLibre (el shader de
                     // js/vendor/maplibre-gl-csp.js): la saturación contra la media de R, G y B, después el contraste alrededor de 0,5 y al
                     // final el brillo entre su mínimo y su máximo, todo en sRGB. Devuelve el valor de `filter` que lo aplica.
@@ -2934,9 +2934,8 @@
                         return `url(#${id})`;
                     }
 
-                    // ── Nombres de calle (texto vectorial, OpenFreeMap) ────────
-                    // Solo Satélite y Nocturno los necesitan — Callejero ya trae los nombres
-                    // integrados en su propio tile OSM estándar (duplicarlos ahí sería ruido).
+                    // ── Nombres de calle del Nocturno (texto vectorial, OpenFreeMap) ────────
+                    // El satélite lleva los del IGN (capaNombresSatelite) y el callejero los suyos (capasCallejero), los dos de js/estilos-mapa.js.
                     const _CAPAS_TEXTO_CALLES = ['calles-texto-mayor', 'calles-texto-menor', 'calles-texto-sendero'];
 
                     // Tamaño responsivo del texto del mapa: mismo espíritu que el clamp()+vmin del resto de la app. La escala de
@@ -2953,6 +2952,8 @@
                     // 18px de techo porque en pruebas anteriores con symbol-placement:'line' el
                     // texto dejaba de dibujarse bien (colisionaba consigo mismo) pasado ese tamaño.
                     const _TAMANO_TEXTO_CALLES = [[13, 11], [16, 14], [19, 18]];
+                    // Los nombres del callejero, más pequeños y en mayúsculas, como los del callejero del IGN en el que se inspira.
+                    const _TAMANO_TEXTO_CALLEJERO = [[15, 9], [17, 11], [19, 13]];
 
                     // Texto compartido por las 3 capas — misma expresión que usa OpenFreeMap:
                     // nombre en escritura local, con el nombre latino añadido si el original no lo es.
@@ -2961,20 +2962,10 @@
                         ['concat', ['get', 'name:latin'], ' ', ['get', 'name:nonlatin']],
                         ['coalesce', ['get', 'name'], ['get', 'name:latin']],
                     ];
-                    const _PAINT_TEXTO_CALLE = {
-                        // Blanco + halo negro: legible tanto sobre foto de satélite como sobre el
-                        // basemap oscuro de Nocturno — a diferencia del estilo Liberty de OpenFreeMap
-                        // (texto gris + halo claro), pensado para un mapa claro tipo Positron.
-                        'text-color': '#ffffff',
-                        'text-halo-color': '#000000',
-                        'text-halo-width': 1.2,
-                        'text-halo-blur': 0.4,
-                    };
 
                     // ── Líneas de calle vectoriales (solo Nocturno) ─────────────
-                    // Satélite ya muestra las calles en la propia foto — dibujarlas encima
-                    // sería ruido/desalineación. Callejero ya las trae en su tile OSM. Solo
-                    // Nocturno (CARTO Dark Matter sin etiquetas) se beneficia de verdad.
+                    // El satélite ya muestra las calles en la propia foto (dibujarlas encima sería ruido y desalineación) y el callejero
+                    // dibuja las suyas (js/estilos-mapa.js).
                     // Filtros de clase de vía calcados del estilo Liberty de OpenFreeMap
                     // (misma fuente/source-layer que el texto); simplificado a 3 niveles en
                     // vez de sus ~20 capas — no se distinguen puentes/túneles (se dibujan
@@ -3005,29 +2996,25 @@
                     // calles, porque el nombre de un monumento compite con el de la calle que lo rodea y no debe ganarle.
                     const _TAMANO_TEXTO_MONUMENTOS = [[15, 10], [19, 13]];
 
+                    // El callejero: nuestro dibujo sobre las teselas vectoriales del IGN (js/estilos-mapa.js), escondido hasta que se elige.
+                    const _CAPAS_DEL_CALLEJERO = capasCallejero({ fuente: 'ign', tamanoTexto: _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLEJERO), visible: false });
+
                     const _ESTILO_MAPA = {
                         version: 8,
                         glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
                         sources: {
                             'openmaptiles': { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
-                            'satelite-src': {
-                                type: 'raster',
-                                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-                                tileSize: 256,
-                                maxzoom: 19,
-                                attribution: '© Esri, Maxar, Earthstar Geographics',
-                            },
-                            'callejero-src': {
-                                type: 'raster',
-                                tiles: ['https://a.tile.openstreetmap.org/{z}/{x}/{y}.png', 'https://b.tile.openstreetmap.org/{z}/{x}/{y}.png', 'https://c.tile.openstreetmap.org/{z}/{x}/{y}.png'],
-                                tileSize: 256,
-                                maxzoom: 19,
-                                attribution: '© OpenStreetMap contributors',
-                            },
+                            'pnoa': fuentePNOA(),
+                            // Las teselas vectoriales del IGN, dos veces: la del callejero, con su atribución, y la de los nombres del satélite, sin
+                            // ella, porque la del PNOA ya nombra el mapa base. MapLibre solo pide las teselas de una fuente cuando se ve alguna de sus
+                            // capas: cada modo descarga las suyas.
+                            'ign': fuenteIGN(ATRIBUCION_CALLEJERO),
+                            'ign-nombres': fuenteIGN(),
                         },
                         layers: [
-                            { id: 'satelite-layer', type: 'raster', source: 'satelite-src', layout: { visibility: 'visible' }, paint: _SATELITE_VIVO },
-                            { id: 'callejero-layer', type: 'raster', source: 'callejero-src', layout: { visibility: 'none' } },
+                            { id: 'satelite-layer', type: 'raster', source: 'pnoa', layout: { visibility: 'visible' }, paint: PINTURA_SATELITE },
+                            capaNombresSatelite({ fuente: 'ign-nombres', tamanoTexto: _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLES) }),
+                            ..._CAPAS_DEL_CALLEJERO,
                             // ── Base del Nocturno (vectorial, OpenFreeMap) ──────────────
                             // No hay basemap raster oscuro: CARTO dejó de servir sus tiles sin
                             // clave de API (devuelve un PNG con "API KEY REQUIRED" y ningún dato).
@@ -3055,8 +3042,8 @@
                             },
                             // ── Líneas de calle vectoriales (OpenFreeMap, source-layer transportation) ──
                             // Solo Nocturno las usa: Satélite ya muestra las calles en la propia
-                            // foto (dibujarlas encima sería ruido y desalineación) y Callejero las
-                            // trae en su tile OSM. Filtros de clase de vía calcados del estilo
+                            // foto (dibujarlas encima sería ruido y desalineación) y el Callejero
+                            // dibuja las suyas (js/estilos-mapa.js). Filtros de clase de vía calcados del estilo
                             // Liberty de OpenFreeMap (misma fuente que el texto), simplificado a
                             // 3 niveles en vez de sus ~20 capas: no se distinguen puentes/túneles
                             // (se dibujan como vía normal) ni ferrocarril, que no aportan a pie.
@@ -3137,7 +3124,7 @@
                                 minzoom: 12.2,
                                 filter: ['match', ['get', 'class'], ['primary', 'secondary', 'tertiary', 'trunk'], true, false],
                                 layout: {
-                                    visibility: 'visible',
+                                    visibility: 'none',
                                     'symbol-placement': 'line',
                                     'symbol-spacing': 600,
                                     'text-field': _TEXT_FIELD_CALLE,
@@ -3145,7 +3132,7 @@
                                     'text-rotation-alignment': 'map',
                                     'text-size': _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLES),
                                 },
-                                paint: _PAINT_TEXTO_CALLE,
+                                paint: PINTURA_NOMBRES_DE_CALLE,
                             },
                             {
                                 id: 'calles-texto-menor', type: 'symbol', source: 'openmaptiles', 'source-layer': 'transportation_name',
@@ -3155,7 +3142,7 @@
                                     ['match', ['get', 'class'], ['minor', 'service', 'track'], true, false],
                                 ],
                                 layout: {
-                                    visibility: 'visible',
+                                    visibility: 'none',
                                     'symbol-placement': 'line',
                                     'symbol-spacing': 600,
                                     'text-field': _TEXT_FIELD_CALLE,
@@ -3163,14 +3150,14 @@
                                     'text-rotation-alignment': 'map',
                                     'text-size': _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLES),
                                 },
-                                paint: _PAINT_TEXTO_CALLE,
+                                paint: PINTURA_NOMBRES_DE_CALLE,
                             },
                             {
                                 id: 'calles-texto-sendero', type: 'symbol', source: 'openmaptiles', 'source-layer': 'transportation_name',
                                 minzoom: 15.5,
                                 filter: ['==', ['get', 'class'], 'path'],
                                 layout: {
-                                    visibility: 'visible',
+                                    visibility: 'none',
                                     'symbol-placement': 'line',
                                     'symbol-spacing': 600,
                                     'text-field': _TEXT_FIELD_CALLE,
@@ -3178,7 +3165,7 @@
                                     'text-rotation-alignment': 'map',
                                     'text-size': _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLES),
                                 },
-                                paint: _PAINT_TEXTO_CALLE,
+                                paint: PINTURA_NOMBRES_DE_CALLE,
                             },
                             {
                                 // Va la última del array a propósito: MapLibre dibuja en orden, así
@@ -3227,18 +3214,18 @@
                         // que el pitch nunca se mueva de 0 venga de donde venga (táctil, teclado, API).
                         pitchWithRotate: false,
                         maxPitch: 0,
-                        attributionControl: { compact: true },
+                        // La atribución, siempre desplegada en una línea: la licencia del IGN la quiere a la vista junto al mapa, y las pautas de
+                        // OpenStreetMap (los datos del nocturno) no dejan que haga falta pulsar nada para verla (spec 276).
+                        attributionControl: { compact: false },
                         transformRequest: (url, tipo) => ({ url: _teselasConReintentos && tipo === 'Tile' ? `reintento://${url}` : url }),
                     });
 
                     const _MODOS_MAPA = [
-                        // capaIds (plural): Satélite y Callejero son una sola capa raster, pero
-                        // el Nocturno se dibuja con varias capas vectoriales — no existe basemap
-                        // raster oscuro gratuito. Por eso todos declaran una lista, aunque dos de
-                        // ellos solo tengan un elemento.
-                        { id: 'satelite', nombre: 'Satélite',  thumb: _THUMB_SAT,      capaIds: ['satelite-layer'], filtro: _filtroComoLaPintura('vv-satelite-vivo', _SATELITE_VIVO) },
-                        { id: 'osm',      nombre: 'Callejero',  thumb: _THUMB_OSM,      capaIds: ['callejero-layer'] },
-                        { id: 'nocturno', nombre: 'Nocturno',   thumb: _THUMB_NOCTURNO, capaIds: _CAPAS_BASE_NOCTURNO },
+                        // capaIds: todas las capas de cada modo, las que se enseñan al elegirlo y se esconden al dejarlo. El satélite, la foto y
+                        // sus nombres de calle; el callejero, las de su dibujo; el nocturno, su fondo, sus líneas de calle y sus nombres.
+                        { id: 'satelite',  nombre: 'Satélite',  thumb: _THUMB_SAT,       capaIds: ['satelite-layer', 'satelite-nombres'], filtro: _filtroComoLaPintura('vv-satelite-vivo', PINTURA_SATELITE) },
+                        { id: 'callejero', nombre: 'Callejero', thumb: _THUMB_CALLEJERO, capaIds: _CAPAS_DEL_CALLEJERO.map((c) => c.id) },
+                        { id: 'nocturno',  nombre: 'Nocturno',  thumb: _THUMB_NOCTURNO,  capaIds: [..._CAPAS_BASE_NOCTURNO, ..._CAPAS_LINEA_CALLES, ..._CAPAS_TEXTO_CALLES] },
                     ];
 
                     let _modoActivo = 'satelite';
@@ -3345,21 +3332,6 @@
                         _verCapas(actual.capaIds, false);
                         _verCapas(nuevo.capaIds, true);
 
-                        // Nombres de calle vectoriales: solo donde la base no trae texto propio
-                        // (Callejero ya lo tiene integrado en su tile OSM estándar).
-                        const mostrarTextoCalles = nuevoId !== 'osm';
-                        _CAPAS_TEXTO_CALLES.forEach(id => {
-                            if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', mostrarTextoCalles ? 'visible' : 'none');
-                        });
-
-                        // Líneas de calle vectoriales: solo en Nocturno — en Satélite la propia
-                        // foto ya muestra las calles (dibujarlas encima sería ruido/desalineación)
-                        // y Callejero ya las trae en su tile OSM.
-                        const mostrarLineaCalles = nuevoId === 'nocturno';
-                        _CAPAS_LINEA_CALLES.forEach(id => {
-                            if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', mostrarLineaCalles ? 'visible' : 'none');
-                        });
-
                         _modoActivo = nuevoId;
                     }
 
@@ -3371,6 +3343,8 @@
                         _CAPAS_TEXTO_CALLES.forEach(id => {
                             if (map.getLayer(id)) map.setLayoutProperty(id, 'text-size', _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLES));
                         });
+                        if (map.getLayer('satelite-nombres')) map.setLayoutProperty('satelite-nombres', 'text-size', _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLES));
+                        if (map.getLayer('callejero-nombres')) map.setLayoutProperty('callejero-nombres', 'text-size', _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLEJERO));
                         if (map.getLayer('nocturno-monumentos')) {
                             map.setLayoutProperty('nocturno-monumentos', 'text-size', _tamanoDeTextoDelMapa(_TAMANO_TEXTO_MONUMENTOS));
                         }

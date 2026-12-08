@@ -1077,7 +1077,7 @@ La app dibuja exactamente **dos** polylines, y comparten grosor a propósito: lo
 
 **El círculo naranja de 15 m no pertenece a ninguna de las dos familias** y no pasa por ninguna de estas escalas: es geografía pura, un polígono de radio constante en **metros** (`_crearCirculoGeografico()`, §4.5) que crece ×2 por nivel igual que el propio mapa. Es correcto que sea así — con una curva de icono dejaría de marcar 15 metros reales y pasaría a ser un adorno. El texto del mapa —los nombres de calle y los de los monumentos— (`_tamanoDeTextoDelMapa()`, `codigo-padre.html`) sigue el criterio de TERRENO por el mismo motivo: es mobiliario del mapa, no un indicador.
 
-Las dos curvas usan la misma fórmula — `factor_pantalla × factor_zoom^(zoom_actual − 15)`, acotada entre su propio suelo y su propio techo — implementada una sola vez en `_calcularEscala()`, con cada familia leyendo de su propio objeto de caché (`_escalaCacheTerreno` / `_escalaCacheIcono`): ambas se calculan en el mismo instante y compartir caché haría que la segunda leyera el valor de la primera. El factor de pantalla lo da `escalaDePantalla()` (`js/funciones-mapa.js`, publicada en `globalThis.funcionesMapa`), la única función de la app que lo calcula: la usan `_calcularEscala()` y el tamaño del texto del mapa del padre (`_tamanoDeTextoDelMapa()`, «Nombres de calle — solo Satélite y Nocturno», §11), que lo acota entre 0,8 y 1,6 y deja el zoom a MapLibre. Lo vigila el spec 243.
+Las dos curvas usan la misma fórmula — `factor_pantalla × factor_zoom^(zoom_actual − 15)`, acotada entre su propio suelo y su propio techo — implementada una sola vez en `_calcularEscala()`, con cada familia leyendo de su propio objeto de caché (`_escalaCacheTerreno` / `_escalaCacheIcono`): ambas se calculan en el mismo instante y compartir caché haría que la segunda leyera el valor de la primera. El factor de pantalla lo da `escalaDePantalla()` (`js/funciones-mapa.js`, publicada en `globalThis.funcionesMapa`), la única función de la app que lo calcula: la usan `_calcularEscala()` y el tamaño del texto del mapa del padre (`_tamanoDeTextoDelMapa()`, «Nombres de calle del Nocturno», §11), que lo acota entre 0,8 y 1,6 y deja el zoom a MapLibre. Lo vigila el spec 243.
 
 **Los cinco iconos se reescalan en los mismos dos momentos.** `registrarListenerZoom()` engancha los recálculos a los dos eventos del mapa: `zoom` (dispara en cada frame del gesto de pinch/scroll/botones, acotado a una llamada por frame vía `requestAnimationFrame`) y `zoomend` (pasada final con el zoom ya asentado). En los dos se llama a `reescalarMarcadoresEmoji()` **y** a `reescalarMarcadorUsuario()`, en ese orden y dentro del mismo frame: comparten curva y deben moverse a la vez, o la proporción entre la flecha y las dianas daría saltos a mitad del gesto. Las polylines se reescalan en `zoomend` (`setStyle({weight})` sobre `polylineNavegacion` y `rutasActivas`). El invariante de que las dos familias van en sentidos opuestos está fijado en `tests/e2e/47-reescalado-marcador-usuario-y-chat.spec.js` (MU-3).
 
@@ -2720,13 +2720,15 @@ Los 4 botones "que requieren atención del usuario" (`btn-video`, `btn-avanzar`,
 
 | Modo | ID | Capas (`capaIds`) | Base |
 |------|----|-------------------|------|
-| Satélite (por defecto) | `'satelite'` | `['satelite-layer']` | Raster: ArcGIS World Imagery. Los nombres de calle los pone la app con capas de texto vectoriales (ver abajo), no el proveedor. Más vivo que la imagen del proveedor: su capa lleva la pintura `_SATELITE_VIVO` (`raster-saturation` 0,5, `raster-contrast` 0,15, `raster-brightness-min` 0,1; spec 255) |
-| Callejero | `'osm'` | `['callejero-layer']` | Raster: OpenStreetMap estándar (`tile.openstreetmap.org`) — el mismo tile que usa `mapa-completo.html` (botón "mapa moderno" de hijo2). Trae los nombres integrados en la propia imagen, así que la app oculta sus capas de texto en este modo |
-| Nocturno | `'nocturno'` | `_CAPAS_BASE_NOCTURNO` (5 capas) | **Vectorial**, dibujado por la app sobre las mismas teselas de OpenFreeMap que ya alimentan calles y nombres. No hay basemap raster oscuro detrás |
+| Satélite (por defecto) | `'satelite'` | `['satelite-layer', 'satelite-nombres']` | Raster: las ortofotos del PNOA (IGN), con los nombres de calle de las teselas vectoriales del IGN encima (`capaNombresSatelite`, `js/estilos-mapa.js`). Más vivo que la foto tal cual: su capa lleva la pintura `PINTURA_SATELITE` (`raster-saturation` 0,65, `raster-contrast` 0,3, `raster-brightness-min` 0,05; spec 255) |
+| Callejero | `'callejero'` | las 12 capas de `capasCallejero` (`js/estilos-mapa.js`), de `callejero-fondo` a `callejero-nombres` | **Vectorial**, dibujado por la app sobre las teselas vectoriales del mapa base del IGN: manzanas, zonas verdes, agua, edificios, calles y sus nombres en mayúsculas, sin números de portal ni puntos de interés |
+| Nocturno | `'nocturno'` | `_CAPAS_BASE_NOCTURNO` (5 capas), `_CAPAS_LINEA_CALLES` (6) y `_CAPAS_TEXTO_CALLES` (3) | **Vectorial**, dibujado por la app sobre las teselas de OpenFreeMap. No hay basemap raster oscuro detrás |
 
-**Por qué el Nocturno es el único vectorial:** no queda ningún proveedor de teselas raster oscuras gratuito y sin clave. CARTO Dark Matter no sirve teselas anónimas: devuelve un PNG de 2,3 KB con el texto "API KEY REQUIRED" y ningún dato de mapa. Como el aspecto oscuro hay que construirlo de todas formas, se construye con la fuente vectorial que la app ya carga — sin añadir ninguna dependencia de red nueva y sin tope de nitidez al acercar.
+**Por qué el Nocturno se dibuja:** no hay ningún proveedor de teselas raster oscuras gratuito y sin clave. CARTO Dark Matter no sirve teselas anónimas: devuelve un PNG de 2,3 KB con el texto "API KEY REQUIRED" y ningún dato de mapa. El aspecto oscuro se construye con una fuente vectorial, sin tope de nitidez al acercar.
 
-El campo se llama `capaIds` **en plural para los tres**, aunque Satélite y Callejero solo tengan un elemento: así `_cambiarModo()` trata a los tres igual y no necesita saber cuál es de qué tipo.
+**Por qué el Callejero se dibuja:** el callejero del IGN en imagen trae pintados los números de portal, y una tesela de imagen no deja quitar nada. Con las teselas vectoriales la app dibuja solo lo que quiere enseñar, con los colores de ese callejero.
+
+El campo `capaIds` lista todas las capas de cada modo —las que se enseñan al elegirlo y se esconden al dejarlo—, también sus nombres y sus líneas de calle: `_cambiarModo()` trata a los tres igual y no necesita saber cuál es de qué tipo.
 
 Solo hay un modo claro ("Callejero"): un segundo estilo claro resultaría visualmente casi indistinguible como botón separado, así que el selector ofrece uno solo.
 
@@ -4914,7 +4916,7 @@ El SW no interviene en la comunicación postMessage entre componentes. Gestiona:
 
 - Caché Network-First del App Shell (HTML/JS/CSS/manifest)
 - Media: imágenes de aventuras y mapas vintage (Cache First, 100 entradas como mucho: salen las guardadas hace más tiempo); audios y vídeos **nunca cacheados** — siempre desde red
-- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-35e5ec9a447d'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
+- `CACHE_VERSION` se actualiza automáticamente en cada commit que toca algún fichero del shell (valor actual: `'v-babe12c7d50f'`), vía el hook de pre-commit que instala `tools/install-hooks.js` y calcula `tools/build-sw.js` — ver §21.1.
 
 No emite ni recibe mensajes postMessage. No tiene handlers de mensajería del bus.
 
@@ -6185,7 +6187,7 @@ no en el bus.
 
 El proyecto tiene dos motores de mapa independientes, cada uno resuelto con la herramienta que encaja con lo que necesita:
 
-- **Mapa de aventura** (`codigo-padre.html` + `js/funciones-mapa.js`): **MapLibre GL JS**, motor de mapas vectoriales por WebGL. Rota nativamente (brújula del dispositivo) y dibuja texto/líneas de calle como geometría vectorial real que escala con el zoom — justo lo que este mapa necesita, porque rota de forma continua mientras el usuario camina. La atribución de sus teselas (satélite de Esri, callejero de OpenStreetMap, nocturno de OpenFreeMap) va en el control de MapLibre con `attributionControl: { compact: true }`: plegada tras su botón «i», que la despliega al pulsarlo.
+- **Mapa de aventura** (`codigo-padre.html` + `js/funciones-mapa.js`): **MapLibre GL JS**, motor de mapas vectoriales por WebGL. Rota nativamente (brújula del dispositivo) y dibuja texto/líneas de calle como geometría vectorial real que escala con el zoom — justo lo que este mapa necesita, porque rota de forma continua mientras el usuario camina. La atribución de sus datos va en el control de MapLibre siempre desplegada (`attributionControl: { compact: false }`), en una línea por debajo de los botones de los hijos, con el texto de las fuentes del modo que se ve: «Obra derivada de PNOA y Mapa base IGN · CC BY 4.0 scne.es» en el satélite y «Obra derivada de Mapa base IGN · CC BY 4.0 scne.es» en el callejero (`ATRIBUCION_SATELITE` y `ATRIBUCION_CALLEJERO` de `js/estilos-mapa.js`: la licencia CC BY 4.0 del IGN, con «Obra derivada de» porque la app retoca la foto y dibuja los datos con su estilo), y «OpenFreeMap © OpenMapTiles Data from OpenStreetMap» en el nocturno (la del TileJSON de OpenFreeMap). MapLibre junta los textos de las fuentes cuyas capas se ven y descarta el que cabe dentro de otro (spec 276).
 - **Mapa completo** (`mapa-completo.html`) y el mapa decorativo de **`video-intro.html`**: **Leaflet 1.9.4**, biblioteca de mapas basada en tiles raster. Ninguno de los dos rota ni tiene snap-to-route — para un mapa estático con tiles fijos, Leaflet es más simple que levantar un motor WebGL. Los dos enseñan la atribución de sus teselas, «© OpenStreetMap contributors» (la `attribution` de su capa), en el control de Leaflet y a la vista, como pide la política de uso de las teselas de OpenStreetMap: el mapa completo, abajo a la derecha; el del vídeo, arriba a la derecha, por debajo de la franja superior de su maqueta (`--alto-franja-superior`), porque abajo, en la escena del mapa, la tapan la barra de audio, el botón de volver a empezar y la columna derecha de la maqueta (spec 276).
 
 > **MapLibre, servido en local (sin CDN):** `codigo-padre.html` carga MapLibre desde `js/vendor/` (`maplibre-gl-csp.js` — build sin `blob:` workers, compatible con la CSP estricta del proyecto — + `maplibre-gl-csp-worker.js` + `maplibre-gl.css`). No hay dependencia de red en tiempo de carga para el mapa de aventura — funciona sin conexión desde el primer render.
@@ -6516,38 +6518,62 @@ Cubierto por `tests/e2e/13-gps-tramo-fix.spec.js` (TR-1: sin recorrido no confir
 
 #### Dónde está implementado
 
-El sistema de capas y el selector de mapa están implementados **directamente en el HTML**, no en módulos JS externos:
+El sistema de capas y el selector de mapa están en el HTML del padre, y el estilo de los mapas del IGN, en un módulo:
 
 - **Mapa de aventura**: Script 1 de `codigo-padre.html` (`<script type="module">`), dentro de la función `initializeMap()` (buscar el comentario `// ── Capas de mapa + selector desplegable ──`). Las variables llevan prefijo `_` para evitar colisiones con el resto del código del padre (`_ESTILO_MAPA`, `_MODOS_MAPA`, `_CAPAS_TEXTO_CALLES`, `_CAPAS_LINEA_CALLES`, etc.).
+- **Estilo de los mapas del IGN**: `js/estilos-mapa.js`, que importa el Script 1 del padre: las fuentes (`fuentePNOA()`, `fuenteIGN(atribucion)`), la pintura del satélite (`PINTURA_SATELITE`), la de los nombres de calle (`PINTURA_NOMBRES_DE_CALLE`), las capas del callejero (`capasCallejero()`) y la de los nombres del satélite (`capaNombresSatelite()`), y las dos atribuciones.
 - **Mapa completo**: bloque `<script type="module">` de `mapa-completo.html`, justo después de crear la instancia `L.map('map', ...)`. Usa directamente el tile OSM estándar, sin selector de modos.
 
 `funciones-mapa.js` **no gestiona las capas de tiles**. Recibe la instancia MapLibre ya configurada y se limita a registrarla. Tampoco `mapa-vintage-aventuras.js` tiene relación con estas capas (ese fichero configura los mapas artísticos JPG que se muestran en overlays).
 
-#### Un único estilo MapLibre, tres capas base alternadas por visibilidad
+#### Un único estilo MapLibre, tres grupos de capas alternados por visibilidad
 
-El mapa de aventura no cambia de estilo al cambiar de modo — construye **un único objeto `style` de MapLibre** con las tres capas base ya definidas desde el arranque, y alterna cuál está `visible` mediante `map.setLayoutProperty(id, 'visibility', ...)`. Cambiar de estilo completo (`map.setStyle()`) recargaría todas las fuentes y produciría un parpadeo visible; alternar visibilidad dentro del mismo estilo es instantáneo. Todas las fuentes son gratuitas y no requieren clave de API.
+El mapa de aventura no cambia de estilo al cambiar de modo — construye **un único objeto `style` de MapLibre** con las capas de los tres modos ya definidas desde el arranque, y alterna cuál está `visible` mediante `map.setLayoutProperty(id, 'visibility', ...)`. Cambiar de estilo completo (`map.setStyle()`) recargaría todas las fuentes y produciría un parpadeo visible; alternar visibilidad dentro del mismo estilo es instantáneo. Todas las fuentes son gratuitas y no requieren clave de API.
 
 ##### Modo Satélite
 
 ```text
-source 'satelite-src': ESRI World Imagery (Maxar/Earthstar Geographics)
-https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}
-maxzoom: 19
+source 'pnoa': las ortofotos del PNOA (máxima actualidad), del IGN, por su servicio WMTS (fuentePNOA())
+https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&version=1.0.0&layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}&format=image/jpeg
+maxzoom: 20
+attribution: Obra derivada de PNOA y Mapa base IGN · CC BY 4.0 scne.es (con el enlace a www.scne.es)
 ```
+
+Encima, `satelite-nombres` (`capaNombresSatelite()`): los nombres de calle de las teselas vectoriales del IGN (`source-layer: 'via_urbana_lin'`, el campo `nombre` tal como viene), desde el zoom 15, siguiendo el ángulo de la calle, en blanco con halo negro (`PINTURA_NOMBRES_DE_CALLE`) y con el tamaño de las calles (`_TAMANO_TEXTO_CALLES`). Su fuente, `'ign-nombres'`, son las mismas teselas que las del Callejero sin atribución propia: la del PNOA ya nombra el mapa base. MapLibre solo pide las teselas de una fuente cuando se ve alguna de sus capas, así que cada modo descarga las suyas.
 
 ##### Modo Callejero
 
 ```text
-source 'callejero-src': OpenStreetMap estándar — el mismo que usa mapa-completo.html
-https://a.tile.openstreetmap.org/{z}/{x}/{y}.png  (+ b. y c. — MapLibre reparte la carga entre las 3 URLs)
-maxzoom: 19
+source 'ign': las teselas vectoriales del mapa base del IGN (fuenteIGN(ATRIBUCION_CALLEJERO))
+https://vt-mapabase.idee.es/1.0.0/mapabase/{z}/{x}/{y}.pbf
+maxzoom: 17 (MapLibre las amplía más allá)
+attribution: Obra derivada de Mapa base IGN · CC BY 4.0 scne.es (con el enlace a www.scne.es)
 ```
 
-El mapa entero tiene `maxZoom: 19` (`CONFIG.MAPA.ZOOM_MAX`, pasado al constructor `new maplibregl.Map(...)`, no solo a esta fuente) — lo marca el modo Callejero, el único de los tres sin margen de estiramiento por encima de su `maxzoom` nativo. Sin este tope, subir de zoom en Callejero dejaría el mapa en blanco al no existir tiles OSM más allá de ese nivel.
+Las 12 capas de `capasCallejero({ fuente: 'ign', tamanoTexto, visible: false })`, en este orden (los colores, los del callejero del IGN en imagen, con los bordes de edificios y calles algo más marcados):
+
+| Capa | Tipo | `source-layer` | Pintura |
+|------|------|----------------|---------|
+| `callejero-fondo` | `background` | — | `#fcfbf9` |
+| `callejero-manzanas` | `fill` | `manzana_pol` | `#f5f5f5` |
+| `callejero-verde` | `fill` | `zona_verde_pol` | `#c9e4ad` |
+| `callejero-agua` | `fill` | `lamina_agua_pol` | `#a9d3f0` |
+| `callejero-rio` | `fill` | `hidrografia_pol` | `#a9d3f0` |
+| `callejero-edificios` | `fill` | `edificio_pol` (desde z14) | `#fdecd7`; los singulares (`tipo` distinto de `generico`, como la Catedral), `#ffdac1`; borde `#d8ae88` |
+| `callejero-edificios-borde` | `line` | `edificio_pol` (desde z14) | `#d8ae88`, 0,3 / 0,5 / 0,75 px en los zooms 14, 17 y 19 |
+| `callejero-calles-borde` | `line` | `via_urbana_lin` | `#9e9e9e`, 1 / 4 / 10 / 22 px en los zooms 13, 15, 17 y 19 |
+| `callejero-calles` | `line` | `via_urbana_lin` | `#ffffff`, 0,5 / 3 / 8,5 / 20 px en los mismos zooms |
+| `callejero-caminos` | `line` | `camino_lin` | `#ffffff`, 1 / 3 px en los zooms 14 y 17 |
+| `callejero-sendas` | `line` | `senda_lin` | `#ffffff`, 1 / 3 px en los zooms 14 y 17 |
+| `callejero-nombres` | `symbol` | `via_urbana_lin` (desde z15) | el `nombre` en mayúsculas (`upcase`), `#262626` con halo blanco, siguiendo el ángulo de la calle; tamaño `_TAMANO_TEXTO_CALLEJERO` |
+
+No dibuja los números de portal (`portal_pto`) ni puntos de interés, y las teselas vectoriales del IGN no traen el nombre de los monumentos: el Callejero enseña calles, manzanas, edificios, zonas verdes y agua.
+
+El mapa entero tiene `maxZoom: 19` (`CONFIG.MAPA.ZOOM_MAX`, pasado al constructor `new maplibregl.Map(...)`, no solo a una fuente). El Satélite tiene teselas hasta el 20, y el Callejero y el Nocturno son vectoriales: ninguno se queda en blanco en el 19.
 
 ##### Modo Nocturno
 
-No tiene fuente propia: usa la misma `'openmaptiles'` vectorial que las calles y los nombres. Cinco capas, listadas en `_CAPAS_BASE_NOCTURNO`, que se dibujan en este orden (el array `layers` decide qué tapa a qué):
+Usa la fuente vectorial `'openmaptiles'` de OpenFreeMap, la misma de sus líneas y sus nombres de calle. Cinco capas, listadas en `_CAPAS_BASE_NOCTURNO`, que se dibujan en este orden (el array `layers` decide qué tapa a qué):
 
 | Capa | Tipo | `source-layer` | Pintura |
 |------|------|----------------|---------|
@@ -6565,26 +6591,26 @@ El **borde amarillo apagado de los edificios** (`fill-outline-color`) es lo que 
 
 > Los datos son de OpenStreetMap y su etiquetado no siempre es correcto: algún local comercial aparece marcado como `museum` y por tanto pasa el filtro. No es un fallo de la lista blanca — corregirlo caso por caso exigiría una excepción por nombre.
 
-El tamaño del texto de monumento sale del mismo constructor que el de las calles, `_tamanoDeTextoDelMapa()` («Nombres de calle — solo Satélite y Nocturno», abajo), con sus propias paradas, más pequeñas (`_TAMANO_TEXTO_MONUMENTOS`: 10 px en el zoom 15 y 13 px en el 19, × escala, frente a los 11→18 px de las calles): el nombre de un monumento compite con el de la calle que lo rodea y no debe ganarle. Se recalcula en `resize` junto con el de las calles.
+El tamaño del texto de monumento sale del mismo constructor que el de las calles, `_tamanoDeTextoDelMapa()` («Nombres de calle del Nocturno», abajo), con sus propias paradas, más pequeñas (`_TAMANO_TEXTO_MONUMENTOS`: 10 px en el zoom 15 y 13 px en el 19, × escala, frente a los 11→18 px de las calles): el nombre de un monumento compite con el de la calle que lo rodea y no debe ganarle. Se recalcula en `resize` junto con el de las calles.
 
-##### Nombres de calle — solo Satélite y Nocturno
+##### Nombres de calle del Nocturno
 
-Callejero ya trae los nombres de calle integrados en su propio tile OSM; Satélite y Nocturno no tienen ningún texto de serie, así que el mapa añade una fuente vectorial propia:
+El fondo del Nocturno no trae ningún texto, así que el mapa le pone los nombres de calle de la misma fuente vectorial de OpenFreeMap (los del Satélite y los del Callejero salen de las teselas del IGN, arriba):
 
 ```text
 source 'openmaptiles' (vector): https://tiles.openfreemap.org/planet  (OpenFreeMap — gratis, sin clave de API, datos OSM actualizados semanalmente)
 glyphs: https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf
 ```
 
-Tres capas `symbol` sobre `source-layer: 'transportation_name'` (`calles-texto-mayor`/`-menor`/`-sendero`), con `symbol-placement:'line'` y `text-rotation-alignment:'map'` — el texto sigue el ángulo real de la calle y rota junto con el mapa, sin el desajuste que tendría una etiqueta de tile PNG fijo. Los filtros de clase de vía (qué cuenta como "mayor", "menor" o "sendero") y los umbrales de zoom a los que aparece cada nivel están calcados del estilo Liberty oficial de OpenFreeMap, que ya resuelve correctamente esa jerarquía; el color (`#ffffff` con halo negro, legible tanto sobre foto de satélite como sobre el fondo oscuro) y el tamaño son propios de esta app.
+Tres capas `symbol` sobre `source-layer: 'transportation_name'` (`calles-texto-mayor`/`-menor`/`-sendero`), con `symbol-placement:'line'` y `text-rotation-alignment:'map'` — el texto sigue el ángulo real de la calle y rota junto con el mapa, sin el desajuste que tendría una etiqueta de tile PNG fijo. Los filtros de clase de vía (qué cuenta como "mayor", "menor" o "sendero") y los umbrales de zoom a los que aparece cada nivel están calcados del estilo Liberty oficial de OpenFreeMap, que ya resuelve correctamente esa jerarquía; el color (`PINTURA_NOMBRES_DE_CALLE`, de `js/estilos-mapa.js`: `#ffffff` con halo negro, la misma que la de los nombres del Satélite) y el tamaño son propios de esta app.
 
-**Idioma de los nombres (`_TEXT_FIELD_CALLE`):** se usa el nombre **local** (`name`, con `name:latin` de reserva para los POI que no traen `name`), no la traducción inglesa. Es lo que el usuario va a leer en la placa de la esquina del edificio, que en Valencia está en valenciano: si el mapa dijera "Valencia Cathedral" y la placa "Carrer del Micalet", el mapa dejaría de servir para orientarse. Aplica igual a los tres modos — el Callejero ya lo cumple de serie porque sus nombres vienen en el propio tile de OSM.
+**Idioma de los nombres (`_TEXT_FIELD_CALLE`):** se usa el nombre **local** (`name`, con `name:latin` de reserva para los POI que no traen `name`), no la traducción inglesa. Es lo que el usuario va a leer en la placa de la esquina del edificio, que en Valencia está en valenciano: si el mapa dijera "Valencia Cathedral" y la placa "Carrer del Micalet", el mapa dejaría de servir para orientarse. Los nombres del Satélite y del Callejero son los del IGN (el `nombre` de `via_urbana_lin`), con el tipo de vía casi siempre en castellano y el nombre en valenciano («Calle Micalet», «Plaza Reina»).
 
-El tamaño del texto lo monta en JavaScript un solo constructor para todo el texto del mapa, `_tamanoDeTextoDelMapa(paradas)`, con el mismo espíritu que el resto de la app (`clamp()` + vmin de pantalla): una expresión `interpolate` por zoom con las paradas `[zoom, px]` de cada capa, todas multiplicadas por la escala de pantalla de los iconos y las polylines (`escalaDePantalla()`, §4: el lado corto de la pantalla entre 400), acotada entre 0,8 y 1,6. Las de las calles (`_TAMANO_TEXTO_CALLES`) son 11 px en el zoom 13, 14 px en el 16 y 18 px en el 19 —el tope de zoom del propio mapa, que actúa como techo de crecimiento del texto: más allá de 18 px el texto con `symbol-placement:'line'` deja de encajar bien siguiendo la curva de la calle—; las de los monumentos, más pequeñas («Modo Nocturno», arriba). Se recalcula en cada evento `resize` de la ventana, con las paradas de cada capa. Lo vigila el spec 243.
+El tamaño del texto lo monta en JavaScript un solo constructor para todo el texto del mapa, `_tamanoDeTextoDelMapa(paradas)`, con el mismo espíritu que el resto de la app (`clamp()` + vmin de pantalla): una expresión `interpolate` por zoom con las paradas `[zoom, px]` de cada capa, todas multiplicadas por la escala de pantalla de los iconos y las polylines (`escalaDePantalla()`, §4: el lado corto de la pantalla entre 400), acotada entre 0,8 y 1,6. Las de las calles (`_TAMANO_TEXTO_CALLES`) son 11 px en el zoom 13, 14 px en el 16 y 18 px en el 19 —el tope de zoom del propio mapa, que actúa como techo de crecimiento del texto: más allá de 18 px el texto con `symbol-placement:'line'` deja de encajar bien siguiendo la curva de la calle—; las de los nombres del Callejero (`_TAMANO_TEXTO_CALLEJERO`), 9, 11 y 13 px en los zooms 15, 17 y 19; los nombres del Satélite usan las de las calles; las de los monumentos, más pequeñas («Modo Nocturno», arriba). Se recalcula en cada evento `resize` de la ventana, con las paradas de cada capa. Lo vigila el spec 243.
 
 ##### Líneas de calle — solo Nocturno
 
-Satélite ya muestra las calles en la propia fotografía (dibujar líneas encima sería ruido y podría desalinearse); Callejero las trae en su tile. Solo Nocturno se beneficia de verdad, así que estas capas se mantienen ocultas (`visibility:'none'`) en los otros dos modos:
+Satélite ya muestra las calles en la propia fotografía (dibujar líneas encima sería ruido y podría desalinearse), y el Callejero dibuja las suyas («Modo Callejero», arriba). Solo Nocturno se beneficia de verdad, así que estas capas se mantienen ocultas (`visibility:'none'`) en los otros dos modos:
 
 ```text
 misma fuente 'openmaptiles', source-layer: 'transportation'
@@ -6636,9 +6662,9 @@ transformRequest: (url, tipo) => ({ url: _teselasConReintentos && tipo === 'Tile
 
 #### Arquitectura de capas MapLibre
 
-MapLibre no tiene panes ni una propiedad `zIndex` numérica — el orden de renderizado lo decide la posición de cada capa dentro del array `layers` del `style` (las últimas se dibujan encima de las primeras). El estilo del mapa de aventura ordena sus capas así: fondo del Nocturno → 2 capas raster base (Satélite y Callejero) → 3 capas de relleno del Nocturno (verde, agua, edificios) → 6 capas de línea de calle (solo visibles en Nocturno) → 3 capas de texto de calle (visibles en Satélite/Nocturno) → 1 capa de monumentos (solo Nocturno). Cambiar de modo nunca reordena el array — solo alterna qué capas están `visible` vía `layout.visibility`.
+MapLibre no tiene panes ni una propiedad `zIndex` numérica — el orden de renderizado lo decide la posición de cada capa dentro del array `layers` del `style` (las últimas se dibujan encima de las primeras). El estilo del mapa de aventura ordena sus capas así: la foto del Satélite y sus nombres de calle → las 12 capas del Callejero, de su fondo a sus nombres → fondo del Nocturno → 3 capas de relleno del Nocturno (verde, agua, edificios) → 6 capas de línea de calle → 3 capas de texto de calle → 1 capa de monumentos (estas cinco últimas, del Nocturno). Cambiar de modo nunca reordena el array — solo alterna qué capas están `visible` vía `layout.visibility`.
 
-> **Cuidado si algún día se añade un cuarto modo.** `nocturno-fondo` es de tipo `background`, y una capa `background` pinta sobre **todo** lo que tenga por debajo en el array. Está colocada después de `satelite-layer` y `callejero-layer`, así que taparía a las dos si llegaran a estar visibles a la vez que ella. Hoy no puede ocurrir: `_cambiarModo()` apaga el grupo saliente **antes** de encender el entrante, y los tres grupos son mutuamente excluyentes. Pero cualquier modo nuevo que comparta capas con otro, o cualquier cambio que encienda dos grupos a la vez (una transición con fundido, por ejemplo), tiene que colocar `nocturno-fondo` en la posición 0 o dejar de usar `background` para el fondo del Nocturno.
+> **Cuidado si algún día se añade un cuarto modo.** `callejero-fondo` y `nocturno-fondo` son de tipo `background`, y una capa `background` pinta sobre **todo** lo que tenga por debajo en el array: `callejero-fondo` va después de las capas del Satélite, y `nocturno-fondo`, después de las del Satélite y del Callejero, así que cada una taparía a las anteriores si llegaran a estar visibles a la vez que ella. No puede ocurrir: `_cambiarModo()` apaga el grupo saliente **antes** de encender el entrante, y los tres grupos son mutuamente excluyentes. Pero cualquier modo nuevo que comparta capas con otro, o cualquier cambio que encienda dos grupos a la vez (una transición con fundido, por ejemplo), tiene que colocar los fondos en las primeras posiciones o dejar de usar `background` para ellos.
 
 #### El botón selector desplegable
 
@@ -6659,13 +6685,13 @@ La miniatura de cada botón muestra una porción real de Valencia:
 
 | Modo | Miniatura |
 |------|-----------|
-| Satélite | `https://server.arcgisonline.com/.../tile/13/3115/4088` — tile del proveedor, zoom 13 (x=4088, y=3115) |
-| Callejero | `https://a.tile.openstreetmap.org/13/4088/3115.png` — ídem |
+| Satélite | `URL_TESELAS_PNOA` con `tilematrix=13`, `tilerow=3115` y `tilecol=4088` — una tesela del PNOA, zoom 13 |
+| Callejero | `imagenes/imagenes-aplicación/mapa-thumb-callejero.png` — **fichero local** |
 | Nocturno | `imagenes/imagenes-aplicación/mapa-thumb-nocturno.png` — **fichero local** |
 
-El Nocturno no puede usar un tile de proveedor porque su base no es raster: la miniatura es un render del propio modo nocturno de la app (centro de Valencia a zoom 16, sin capas de texto — a tamaño de botón las letras serían ilegibles). Ventaja lateral: no depende de la red ni de terceros para pintarse.
+El Callejero y el Nocturno no usan una tesela de proveedor porque los dibuja la app: su miniatura es un render del propio modo, del centro de Valencia y sin capas de texto (a tamaño de botón las letras serían ilegibles); la del Callejero, a zoom 16,3 y pintada con las capas de `capasCallejero()`; la del Nocturno, a zoom 16. No dependen de la red ni de terceros para pintarse.
 
-**Cada miniatura es una imagen dentro de su círculo** (un `<img>` con `object-fit: cover` y sin puntero; mientras llega se ve el fondo verde del botón). Se vigila como una tesela (`vigilarTesela`, §16.1b): la que no llega se vuelve a pedir, y si se rinde queda el hueco del padre (`ponerHuecoDeImagen`, §25.18). La del satélite lleva además el filtro de su capa, `_filtroComoLaPintura('vv-satelite-vivo', _SATELITE_VIVO)`: un filtro SVG, en sRGB, con las mismas fórmulas que aplica MapLibre a una capa raster —la saturación contra la media de R, G y B, el contraste alrededor de 0,5 y el brillo entre su mínimo y su máximo—, así que la miniatura se ve como el mapa (spec 255).
+**Cada miniatura es una imagen dentro de su círculo** (un `<img>` con `object-fit: cover` y sin puntero; mientras llega se ve el fondo verde del botón). Se vigila como una tesela (`vigilarTesela`, §16.1b): la que no llega se vuelve a pedir, y si se rinde queda el hueco del padre (`ponerHuecoDeImagen`, §25.18). La del satélite lleva además el filtro de su capa, `_filtroComoLaPintura('vv-satelite-vivo', PINTURA_SATELITE)`: un filtro SVG, en sRGB, con las mismas fórmulas que aplica MapLibre a una capa raster —la saturación contra la media de R, G y B, el contraste alrededor de 0,5 y el brillo entre su mínimo y su máximo—, así que la miniatura se ve como el mapa (spec 255).
 
 Propiedades del botón:
 
@@ -6712,24 +6738,11 @@ function _cambiarModo(nuevoId) {
     _verCapas(actual.capaIds, false);
     _verCapas(nuevo.capaIds, true);
 
-    // Nombres de calle vectoriales: solo donde la base no trae texto propio
-    // (Callejero ya lo tiene integrado en su tile OSM estándar).
-    const mostrarTextoCalles = nuevoId !== 'osm';
-    _CAPAS_TEXTO_CALLES.forEach(id => {
-        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', mostrarTextoCalles ? 'visible' : 'none');
-    });
-
-    // Líneas de calle vectoriales: solo en Nocturno.
-    const mostrarLineaCalles = nuevoId === 'nocturno';
-    _CAPAS_LINEA_CALLES.forEach(id => {
-        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', mostrarLineaCalles ? 'visible' : 'none');
-    });
-
     _modoActivo = nuevoId;
 }
 ```
 
-Solo hay un grupo de capas base activo en cada momento; las capas de texto y de línea de calle se activan o desactivan como grupo según el modo destino. El botón principal no se toca aquí: su imagen es fija (ver arriba), así que cambiar de modo no tiene que actualizar nada de la interfaz. En `codigo-padre.html` las variables llevan prefijo `_` (`_cambiarModo`, `_MODOS_MAPA`, etc.) para no contaminar el ámbito global.
+Solo hay un grupo de capas activo en cada momento: cada modo lista en `capaIds` todas las suyas, también sus nombres y sus líneas de calle. El botón principal no se toca aquí: su imagen es fija (ver arriba), así que cambiar de modo no tiene que actualizar nada de la interfaz. En `codigo-padre.html` las variables llevan prefijo `_` (`_cambiarModo`, `_MODOS_MAPA`, etc.) para no contaminar el ámbito global.
 
 ---
 
@@ -6780,7 +6793,7 @@ Los números de la cámara están en `CONFIG.MAPA` (`js/config.js`), y el mapa y
 | --- | --- | --- |
 | `ZOOM_INICIAL` | 15 | El zoom con el que nace el mapa (`initializeMap()`, con `CENTRO_DEFECTO`), al que vuelve la vista en un cambio de modo y el más cercano al que se aleja la cámara en un cambio de parada o tramo. |
 | `ZOOM_ACERCADO` | 18 | El zoom al que la cámara acerca cada parada o tramo. |
-| `ZOOM_MAX` | 19 | El tope del mapa (`maxZoom` del constructor): el modo Callejero no tiene teselas más allá («Capas de mapa y selector de estilo», arriba). |
+| `ZOOM_MAX` | 19 | El tope del mapa (`maxZoom` del constructor). El Satélite tiene teselas hasta el 20, y el Callejero y el Nocturno son vectoriales: ninguno se queda en blanco en el 19 («Capas de mapa y selector de estilo», arriba). |
 | `ANIMACION_ALEJAR_MS`, `ANIMACION_ACERCAR_MS` | 1000, 1500 | Las dos fases de la animación de un cambio: 2,5 s en total. |
 | `CENTRO_DEFECTO` | `{ lat: 39.4699, lng: -0.3763 }` | El centro con el que nace el mapa y al que vuelve la vista en un cambio de modo. |
 
@@ -7619,7 +7632,7 @@ Un `import()` que no llega también es un `TypeError`, y no dice su estado HTTP,
 
 **Volver a pedir un fichero, de una sola forma.** Una foto, un audio o un vídeo que no llegó se vuelve a pedir con `volverAPedir(elemento, url)` (`js/utils.js`): le pone en `src` una dirección nueva (`direccionNueva()`), la forma que lo vuelve a pedir en los cuatro navegadores, con un 404 y con la red colgada (con la misma dirección, WebKit no vuelve a pedir un `<img>` que dio error). Sin `url`, la del elemento. La usan el 🌐🔄 de cada sitio —la foto de la galería, el vídeo del padre (y su precarga fallida), el audio de hijo3 y el de P11, y la imagen del puzzle— y los reintentos automáticos: el escalón de la escalera (§25.18), los de audio de hijo3 (§25.5f), los de `reproducirVideoConBuffer()` (§15) y los de las teselas de los dos mapas de Leaflet (`reintentarTesela()`, abajo). El padre la publica en `globalThis.volverAPedir` para sus scripts clásicos. ESLint no deja llamar a `.load()` fuera de `js/utils.js` (`eslint.config.js`). Spec 198.
 
-**Una tesela que no llega se vuelve a pedir, en los tres mapas.** Las teselas vienen de servidores de fuera (OpenFreeMap, ArcGIS y OpenStreetMap), y el service worker no las atiende: son de otro origen (§19), así que van siempre a la red. Tienen el mismo plazo y los mismos reintentos que todo lo que la app descarga, y ninguna enseña el aviso de lo que no llega (§31.1).
+**Una tesela que no llega se vuelve a pedir, en los tres mapas.** Las teselas vienen de servidores de fuera (el IGN, OpenFreeMap y OpenStreetMap), y el service worker no las atiende: son de otro origen (§19), así que van siempre a la red. Tienen el mismo plazo y los mismos reintentos que todo lo que la app descarga, y ninguna enseña el aviso de lo que no llega (§31.1).
 
 - **El mapa del padre (MapLibre).** `transformRequest` manda cada tesela (el tipo de recurso `'Tile'`) al protocolo propio `reintento://` (`maplibregl.addProtocol`, que registra `initializeMap()`; §11, «Las teselas, con reintentos»), y el protocolo la pide con `pedirTesela(url, { tipo, cancelacion })`: por `pedirConReintentos()`, de fondo (`deFondo`, abajo), con la misma lectura de la respuesta que `pedirJson()`, y devuelve lo que pide MapLibre (sus bytes, su JSON o su texto). Lo que no es una tesela (la descripción de la fuente vectorial, `…/planet`, y los glifos) va tal cual. `cancelacion` es la señal con la que MapLibre retira una tesela que no necesita: corta la petición en curso, y la cancelación (`AbortError`) no se reintenta. Sin `addProtocol` (el mapa falso de los tests, `helpers/maplibre-stub.js`), las teselas van tal cual.
 - **Las teselas que son un `<img>`**: las de los dos mapas de Leaflet (el mapa completo, §32.4, y el del vídeo de introducción, §35.7) y las miniaturas del selector de mapa del padre (§11, «Capas de mapa y selector de estilo»). `vigilarTesela(img, url, { alRendirse })` la vigila: la que falla (`error`) o no contesta en el plazo de una petición (`PLAZO_PETICION_MS`, 15 s, que corre desde que se llama y desde cada reintento, y se quita al llegar, `load`) pasa a `reintentarTesela(img, url)`. Esta la vuelve a pedir con `volverAPedir()` tras la espera de `pedirConReintentos()` (1, 2, 4 y 8 s), cuenta los intentos en la propia imagen (`data-reintentos`), no programa un segundo reintento sobre uno pendiente, y al quinto fallo se rinde y lo dice en la consola (`[pedir] una tesela del mapa (…): se rinde tras 5 intentos`). Si cuando le toca el intento la imagen ya ha llegado (la petición que se daba por perdida contesta al fin) o ha salido del documento (el mapa la ha quitado), no la vuelve a pedir. Mientras se vigila, la imagen tiene dueño (`data-vv-con-dueno`): el hueco de una imagen que no llega del padre no la toca (§25.18); al rendirse deja de tenerlo, y `alRendirse` pone el hueco que quiera quien la pidió (las miniaturas, el del padre: `ponerHuecoDeImagen`). En una capa de Leaflet, `vigilarTeselas(capa)`, llamada con la capa antes de añadirla al mapa, vigila cada tesela desde que la capa la pide (`tileloadstart`) y la suelta cuando el mapa la quita (`tileunload`, `dejarDeVigilarTesela`). El mapa completo la importa; el script clásico del vídeo la pide con `import('./js/utils.js')` y añade la capa al mapa con la vigilancia ya puesta.
@@ -8221,7 +8234,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `240-los-datos-de-las-aventuras-pasan-sus-comprobaciones.spec.js` | 2 | `tools/verificar-datos-aventuras.js` con la suite, por su `revisar()` (§18.2): las comprobaciones de los datos pasan todas y corren las veinte (DA-1); y el instrumento ve lo que dice ver: en una copia de `js/` con cuatro roturas —el id de un audio, un párrafo del inglés, un «null» en el audio de una fila que no es pre-intro y un puzzle sin imagen— los cruces cantan sus tres y los puzzles la suya, nada más, con las otras dieciocho en verde (DA-2) |
 | `241-la-tabla-de-los-puzzles-es-una-lista.spec.js` | 2 | La tabla de los puzzles es la lista de `{ id, imagen }` de `js/puzzles-aventuras.js`, sin grupos ni claves con el nombre de un fichero, y sin ids repetidos (PZ-1); y cada reto de puzzle de la Aventura1, preparado para enseñarse (`cargarRetoParaMostrar`), lleva la imagen de su puzzle y su página lo pide por su id (PZ-2; control: los seis de la Aventura1 en español) |
 | `242-las-herramientas-leen-los-datos-de-una-sola-forma.spec.js` | 3 | Cada herramienta de `tools/` lee los datos de `js/` de una sola forma (§18.2): `tools/verificar-lecturas.js` no encuentra ningún `import()`, ningún `import` de `js/`, ningún `require()` de un fichero de `js/` que no sea un JSON, ni `new Function` ni `vm` fuera de `tools/lib/importar-texto.js`, y lee todos los ficheros (HE-1; control: más de ochenta); `importarModulo` carga un módulo con imports relativos, `js/config.js` con su `js/constants.js` (HE-2; control: su nivel de log es el `LOG_LEVELS.DEBUG` de las constantes); y el instrumento ve lo que dice ver: contra el commit `7f13f8d` encuentra sus dieciséis lecturas de otra forma, en once ficheros (HE-3) |
-| `243-el-tamano-del-texto-del-mapa-sale-de-un-solo-constructor.spec.js` | 3 | El tamaño del texto del mapa —las tres capas de nombres de calle y la de los monumentos— sale de un solo constructor, `_tamanoDeTextoDelMapa`, con las paradas de cada capa, sobre la escala de pantalla de los iconos («Nombres de calle — solo Satélite y Nocturno», §11; escalado, §4): la escala de pantalla se calcula en un solo sitio de la app, `escalaDePantalla()` de `js/funciones-mapa.js`, en `codigo-padre.html` su cota está una vez y toda línea que da un `'text-size'` lo toma del constructor (TM-1; control: más de veinte ficheros de la app, y seis líneas con `'text-size'`, las cuatro capas y las dos del cambio de tamaño); el mapa nace con las paradas de cada capa y la escala de la pantalla (TM-2); y al cambiar el tamaño de la ventana cada capa recibe su tamaño con la escala nueva (TM-3; control: con la ventana nueva, la escala es otra) |
+| `243-el-tamano-del-texto-del-mapa-sale-de-un-solo-constructor.spec.js` | 3 | El tamaño del texto del mapa —las tres capas de nombres de calle del Nocturno, la de los monumentos y las de nombres del Satélite y del Callejero— sale de un solo constructor, `_tamanoDeTextoDelMapa`, con las paradas de cada capa, sobre la escala de pantalla de los iconos («Nombres de calle del Nocturno», §11; escalado, §4): la escala de pantalla se calcula en un solo sitio de la app, `escalaDePantalla()` de `js/funciones-mapa.js`, en `codigo-padre.html` su cota está una vez y toda línea que da un `'text-size'` lo toma del constructor, y en `js/estilos-mapa.js` toda línea que lo da toma el que le pasa el padre (TM-1; control: más de veinte ficheros de la app, ocho líneas con `'text-size'` en el padre —las cuatro capas que escribe él y las cuatro del cambio de tamaño— y dos en `js/estilos-mapa.js`); el mapa nace con las paradas de cada capa y la escala de la pantalla (TM-2); y al cambiar el tamaño de la ventana cada capa recibe su tamaño con la escala nueva (TM-3; control: con la ventana nueva, la escala es otra) |
 | `244-el-leido-hasta-abajo-sale-de-una-sola-comprobacion.spec.js` | 4 | El «leído hasta abajo» de la selección sale de una sola comprobación, `comprobarLeidoHastaAbajo` («Botones con scroll-gate», §7.1): la condición está en un solo sitio de `En-busca-del-tesoro.html` y los tres cuadros la llaman al moverse (LA-1; control: tres cuadros con `onscroll`); en P10, P15 y P18, con un texto largo, el botón está apagado mientras el texto no llega y hasta leerlo, se enciende abajo y se apaga al subir (LA-2; control: el texto desborda su cuadro); al volver a cada pantalla con su texto ya leído, el texto empieza desde arriba con el botón apagado (LA-3); y con un texto que cabe entero, el botón se enciende en cuanto llega (LA-4) |
 | `245-los-diez-carteles-salen-de-un-solo-constructor.spec.js` | 3 | Los diez carteles del padre salen de un solo constructor, `_montarCartel` (§4.7h, §25.5e): su capa está escrita una vez en `codigo-padre.html`, ningún cartel pone su id a mano y el constructor monta los diez de `_TODOS_LOS_CARTELES_IDS`, cada uno una vez (CA-1; control: la familia son diez); los seis que siempre ganan, abiertos con su abridor, quitan el cartel que hubiera, salen con la caja de siempre —el de rescate, con su alto máximo y su scroll—, con la ✗ delante, vibran una vez y se cierran solos a los 10 s (CA-2); y los tres recordatorios y el aviso de progreso, por su camino, salen con la misma caja y la ✗, vibran una vez y se cierran solos a los 7 s (CA-3). Los plazos, con el reloj simulado; la caja, declaración por declaración contra un elemento de referencia |
 | `246-las-seis-pantallas-de-distancia-salen-de-un-solo-constructor.spec.js` | 2 | Las seis pantallas de distancia del GPS —el cartel de los 5 km, perdido, lejos, desviado, fuera de rango y precisión— salen de un solo constructor, `_montarPantallaDistancia`, con lo propio de cada una en `_PANTALLAS_DISTANCIA`, y se sacan y se quitan con `_mostrarPantallaDistancia` y `_quitarPantallaDistancia` (§31.4-§31.6): su clase está escrita una vez en `codigo-padre.html`, no queda ningún constructor de una pantalla, la tabla tiene las seis de `_SNOOZE_DURACION_MS`, el constructor se llama desde un solo sitio y cada pantalla se saca y se quita con las comunes, una vez cada una (PD-1; control: son seis); y las seis, abiertas por su camino en AVENTURA, se ven con su forma de siempre, elemento por elemento —la imagen, la fila con lo medido y su máximo, el reintento y la ✗, con sus ids, clases, textos y atributos—, y su ✗ las cierra con su descanso (PD-2) |
@@ -8231,9 +8244,9 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `250-esperar-a-que-algo-exista-tiene-una-sola-forma.spec.js` | 3 | Esperar a que algo exista tiene una sola forma, `retryUntilAvailable` (§11, «Patrón `retryUntilAvailable()`»): en el código de la aplicación, leído con un parser (`tools/lib/analisis-js.js`), ningún bucle espera con una pausa fuera de `js/utils.js`, ningún `setInterval` resuelve una promesa, y cada script que la llama la importa, sin leerla de `globalThis` (EP-1; control: más de veinte bucles y más de veinte `setInterval`, ningún bloque sin parsear, y en `js/utils.js` el único bucle con pausa, el de `pedirConReintentos`); su contrato, con el reloj simulado: comprueba al llamarla y cada `intervalo`, `true` en la comprobación que se cumple sin hacer ninguna más, y `false` tras `maxIntentos`, con el aviso de su `mensaje` (EP-2); y un sitio conserva su plazo: el cartel de transición espera hasta 2 s al control de audio, y pide play si se puede pulsar a tiempo y no si no (EP-3) |
 | `251-lo-que-se-manda-lo-lee-quien-lo-recibe.spec.js` | 2 | Lo que se manda, lo lee quien lo recibe (§10): con el extractor de cargas (`tools/auditoria/extract-payload.cjs`), que mira cada envío contra los lectores del marco que lo recibe (la página y lo que carga, con el bus; sin destino literal, contra todos los lectores del tipo), ningún envío lleva una clave que su destino no lee, salvo las del código validado (`SELECCION.CODIGO_VALIDADO`: aventura, idioma y email), preparadas para el backend; fuera de la cuenta, `timestamp` (el bus pone también el suyo en el sobre), `SISTEMA.ERROR` y `SISTEMA.NACK` (su detalle es para saber qué ha fallado) y lo que el bus contesta y lee por dentro (QL-1; control: más de cien envíos, y las claves del código validado); y los envíos con un lector que el extractor no puede seguir (pasa el mensaje entero a otra función o lo escribe entero en su registro) son los revisados a mano, cada uno con quién lee la clave (QL-2) |
 | `252-la-posicion-del-gps-es-del-padre.spec.js` | 3 | La posición del GPS tiene un solo dueño, el padre (§11, «Fuente única de verdad del estado GPS»): con el extractor de estado (`tools/auditoria/extract-estado.cjs`), la posición del padre solo la escriben el padre y el cambio de modo (`js/app.js`), el mapa solo escribe en el estado GPS del padre `visualActivo` y `proximidadReal`, el padre no tiene `ultimaUbicacion` ni `precision`, y no copia su estado GPS sobre sí mismo (GP-1; control: el padre escribe la posición en cuatro sitios); una limpieza del mapa no borra la última lectura del padre (GP-2); y una lectura que procesa el mapa no cambia la posición del padre ni su forma (GP-3) |
-| `253-una-tesela-que-falla-se-vuelve-a-pedir.spec.js` | 11 | Una tesela que no llega se vuelve a pedir, en los tres mapas (§16.1b, «Una tesela que no llega se vuelve a pedir, en los tres mapas»): con el MapLibre de verdad, cada tesela de satélite que falla la primera vez se pide otra vez (TS-1), y sin fallos, una sola (TS-1b); con el Leaflet de verdad, cada tesela que falla se pide otra vez con otra dirección y todas cargan, en el mapa completo (TS-2) y en el del vídeo (TS-2b), y la que no contesta se vuelve a pedir al vencer su plazo, no antes de 15 s (TS-2c); `reintentarTesela()` vuelve a pedir a los 1, 2, 4 y 8 s y al quinto fallo se rinde y lo dice (TS-3), no vuelve a pedir la que el mapa ya ha quitado (TS-3b) ni la que llega mientras espera, y no programa un segundo reintento sobre uno pendiente (TS-3c); `pedirTesela()` deja de pedir en el acto la que se cancela, sin reintento (TS-4); las miniaturas del selector de mapa del padre, vigiladas como una tesela, se vuelven a pedir con otra dirección y cargan (TS-6); y en el código, cada capa de teselas de la app lleva su reintento: cada `L.tileLayer(`, `vigilarTeselas()`, y cada `new maplibregl.Map(`, su `transformRequest` al protocolo (TS-5). Sin el service worker (`serviceWorkers: 'block'`): con él activo, en WebKit `context.route` no atiende las teselas que pide la página. TS-2c abre el mapa completo sin esperar el `load` de su marco (`esperarCarga: false`): WebKit no lo da hasta que llegan las imágenes que el documento pidió al arrancar. |
+| `253-una-tesela-que-falla-se-vuelve-a-pedir.spec.js` | 11 | Una tesela que no llega se vuelve a pedir, en los tres mapas (§16.1b, «Una tesela que no llega se vuelve a pedir, en los tres mapas»): con el MapLibre de verdad, cada tesela de satélite que falla la primera vez se pide otra vez (TS-1), y sin fallos, una sola (TS-1b); con el Leaflet de verdad, cada tesela que falla se pide otra vez con otra dirección y todas cargan, en el mapa completo (TS-2) y en el del vídeo (TS-2b), y la que no contesta se vuelve a pedir al vencer su plazo, no antes de 15 s (TS-2c); `reintentarTesela()` vuelve a pedir a los 1, 2, 4 y 8 s y al quinto fallo se rinde y lo dice (TS-3), no vuelve a pedir la que el mapa ya ha quitado (TS-3b) ni la que llega mientras espera, y no programa un segundo reintento sobre uno pendiente (TS-3c); `pedirTesela()` deja de pedir en el acto la que se cancela, sin reintento (TS-4); la miniatura de proveedor del selector de mapa del padre (la del satélite, una tesela del PNOA), vigilada como una tesela, se vuelve a pedir con otra dirección y carga (TS-6); y en el código, cada capa de teselas de la app lleva su reintento: cada `L.tileLayer(`, `vigilarTeselas()`, y cada `new maplibregl.Map(`, su `transformRequest` al protocolo (TS-5). Sin el service worker (`serviceWorkers: 'block'`): con él activo, en WebKit `context.route` no atiende las teselas que pide la página. TS-2c abre el mapa completo sin esperar el `load` de su marco (`esperarCarga: false`): WebKit no lo da hasta que llegan las imágenes que el documento pidió al arrancar. |
 | `254-cada-control-se-pulsa-con-raton-y-con-dedo.spec.js` | 8 | Cada control principal, pulsado de verdad con ratón y con dedo (§36.29), hace lo suyo: con la aventura en marcha en la salida, el botón central del audio abre su desplegable y reproducir, pausar, parar y volver a escuchar mandan su orden a hijo3, más opciones abre el menú de hijo1 y su icono el listado de paradas, y en el buzón del asistente, tocado el cuadro y escrita la sugerencia (comprobada en el cuadro), «Enviar» la manda (CP-1); sin el audio grabado, saltar el audio enciende `retosBtn` de hijo3 y ese botón abre la ventana del reto (CP-2); en la selección, con el texto bajado hasta el final en cada vuelta de la espera, aceptar los términos lleva a P11 y seguir tras la normativa, a P16 (CP-3); y el botón del GPS de hijo5 pide el cambio de modo (CP-4). Cada control sin puntero hace caer su caso. |
-| `255-el-satelite-mas-vivo.spec.js` | 2 | El satélite, más vivo (§11, «Capas de mapa y selector de estilo»): con el MapLibre de verdad, la capa del satélite lleva la pintura `_SATELITE_VIVO` (SV-1); y su miniatura del selector, servida de un solo color, pinta lo que daría el shader de MapLibre con esa pintura, medido en el píxel, mientras la del callejero, sin filtro, pinta el color tal cual (SV-2). |
+| `255-el-satelite-mas-vivo.spec.js` | 2 | El satélite, más vivo (§11, «Capas de mapa y selector de estilo»): con el MapLibre de verdad, la capa del satélite lleva la pintura `PINTURA_SATELITE` de `js/estilos-mapa.js` (SV-1); y su miniatura del selector, servida de un solo color, pinta lo que daría el shader de MapLibre con esa pintura, medido en el píxel, mientras la del callejero, sin filtro, pinta el color tal cual (SV-2). |
 | `256-los-nietos-vigilados-como-los-hijos.spec.js` | 5 | Los nietos, vigilados como los hijos (§2.7, §26.12.10): el mapa completo, abierto desde la aventura, vigilado y listo para el padre, y al cerrarlo dado de baja y sin «listo» (NV-1); roto por dentro, el padre lo recarga a los tres latidos, lo dice y vuelve entero (NV-2); el puzzle de P6, vigilado y listo para la selección, y roto por dentro, recargado con su tiempo entero (NV-3); el vídeo de P4, vigilado y listo para la selección (NV-4); y en el código, cada iframe registrado, vigilado, y cada frame con nietos, con `vigilarMisIframes` (NV-5). |
 | `257-leaflet-una-copia-y-si-no-llega-lo-que-falta.spec.js` | 3 | Leaflet, una sola copia (§11): ninguna página pide código ni estilos a otro origen, los dos mapas lo piden de `js/vendor/` con `cargarScriptConReintentos` y enlazan su CSS, los dos ficheros están en el `APP_SHELL` y son la copia oficial, por sus huellas (LF-1); el mapa completo sin Leaflet enseña el aviso de lo que falta, está vigilado y listo y no se recarga, y el 🌐🔄 lo trae y pinta la ruta (LF-2); el vídeo de introducción sin Leaflet no empieza, con el aviso, y el 🌐🔄 lo trae y empieza con su bocadillo (LF-3). |
 | `258-los-errores-escritos-de-los-hijos-llegan-al-panel.spec.js` | 4 | Los errores que escribe un hijo o un nieto llegan al registro del padre, el que enseña su panel (§10.16, §24): el de hijo3, con el hijo, `ERROR_REGISTRADO`, su texto y el de su error (ER-1); el del puzzle, subido por la selección con `reenviadoDe: 'puzzle'` (ER-2); sin bucle: lo que se escribe al enviarlo no sube, y el mismo error escrito tres veces sube una (ER-3); y los escritos con su cupo: su tope se anuncia una vez y un error no capturado sigue llegando (ER-4). |
@@ -8254,7 +8267,7 @@ npm run test:e2e:report      # Abre el informe HTML del último test
 | `273-cada-pagina-dice-su-idioma.spec.js` | 6 | Toda la PWA dice su idioma (`lang`) y, con él, la fuente de chino o japonés que va primero (§21.4): el padre, el de su interfaz al cargar y el de cada escritura de `idiomaSeleccionado` (LG-1); la selección, el de la interfaz del padre antes de elegir y el elegido en la pantalla siguiente (LG-2); los seis hijos que carga el padre, el suyo, por el apretón de manos (LG-3; Firefox no calcula los estilos de un documento cuyo iframe está oculto, y cada marco oculto se enseña un momento para medir su fuente); el puzzle y el mapa completo, el de quien los contiene (LG-4); el vídeo de introducción y las cuatro páginas de hijo1, el de su `?lang=`, y hijo1 abre cada página con el suyo (LG-5). |
 | `274-los-textos-miden-lo-que-dice-la-hoja.spec.js` | 4 | Lo que pinta el navegador (§21.4): en un móvil, los cinco tamaños miden su fórmula, el texto de la ventana de la imagen mide «cuerpo» con un interlineado de 1,45 y su título «destacado», y Atkinson Hyperlegible y Lexend se cargan (MD-1); en un ordenador, los cinco en su máximo (MD-2); cada texto de los avisos del dispositivo, el fin de aventura, el tiempo agotado, la vuelta rápida y un cartel mide uno de los cinco (MD-3); en los retos, la pregunta mide «destacado» y cada opción «cuerpo» (MD-4). |
 | `275-al-empezar-se-pide-que-se-conserve-lo-guardado.spec.js` | 6 | Al empezar la aventura se pide al navegador que conserve lo guardado (§10.18): al pulsar el mundo verde de P17 se pide una vez, desde la selección y con P17 a la vista, y el padre no lo pide (PC-1); sin la función en el navegador, con la petición rechazada o sin respuesta nunca, la aventura empieza igual (PC-2); solo `js/almacenamiento.js` llama a `persist()` y a `persisted()` (PC-3); al arrancar, el padre escribe en su registro si el navegador lo conserva (PC-4). |
-| `276-cada-mapa-dice-de-quien-son-sus-teselas.spec.js` | 2 | Los dos mapas de Leaflet enseñan la atribución de OpenStreetMap a la vista (§11, «Tecnología usada»): el del vídeo de introducción, con la maqueta de la app encima, la tiene dentro del mapa, entera en la ventana, con «OpenStreetMap» y sin nada que pinte encima (AT-1); lo mismo el mapa completo (AT-2). |
+| `276-cada-mapa-dice-de-quien-son-sus-teselas.spec.js` | 3 | Cada mapa dice de quién son sus datos, a la vista (§11, «Tecnología usada»): el mapa del vídeo de introducción, con la maqueta de la app encima, tiene la atribución de OpenStreetMap dentro del mapa, entera en la ventana y sin nada que pinte encima (AT-1); lo mismo el mapa completo (AT-2); y el mapa del padre, con el MapLibre de verdad y la interfaz de la aventura a la vista, en sus tres modos, en la pantalla de cada proyecto y en un móvil de 360×740, la tiene desplegada, en una línea, entera en la ventana, con el texto de ese modo y sin nada encima (AT-3). |
 
 **Configuración: 4 perfiles de browser** (chromium, firefox, pixel5, iphone12). El recuento de tests depende de los specs de `tests/e2e/` — `npm run test:e2e:chromium` da el número actual en Chromium.
 
@@ -8700,6 +8713,7 @@ proyecto/
 │   ├── mensajeria.js                 ← Sistema postMessage padre↔hijos
 │   ├── controladores-padre.js        ← Handlers de mensajes del padre
 │   ├── funciones-mapa.js             ← Lógica del mapa de aventura — MapLibre GL (rutas, marcadores, GPS visual)
+│   ├── estilos-mapa.js               ← El estilo de los mapas hechos con datos del IGN: satélite PNOA, callejero dibujado y sus atribuciones (§11)
 │   │
 │   ├── ── CONFIGURACIÓN ──
 │   ├── config.js                     ← Parámetros que algún código lee: nivel de log, timeout de confirmación del bus, precisión GPS mínima y vista por defecto del mapa
@@ -9399,7 +9413,7 @@ El spec 151 (SW-3) lo vigila: lee enteras las dos listas, `APP_SHELL` y `PROTECT
 
 ```javascript
 // sw.js — se actualiza sola vía el hook de pre-commit, no editar a mano
-const CACHE_VERSION = 'v-35e5ec9a447d';
+const CACHE_VERSION = 'v-babe12c7d50f';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 ```
 
@@ -10166,7 +10180,7 @@ En el instante en que el sistema pasa a modo AVENTURA (automáticamente para el 
 
 La pantalla de aventura se compone de varios elementos superpuestos:
 
-**El mapa** (fondo completo): Ocupa toda la pantalla. Muestra la posición del usuario, las paradas y la ruta. Por defecto en modo satélite (ESRI); el botón selector naranja, situado justo encima del botón de chat (borde derecho), permite cambiar a Callejero (OSM estándar) o Nocturno. La cámara sigue al usuario mientras camina (§4.6b) — si arrastra el mapa a mano para mirar algo, el seguimiento se pausa; el menú de modo de cámara (`#brujula-modo`, borde izquierdo, misma altura que el selector de tipo de mapa en el borde derecho) permite retomarlo en cualquier momento, esté pausado o no, además de elegir entre norte fijo y seguir el rumbo del usuario.
+**El mapa** (fondo completo): Ocupa toda la pantalla. Muestra la posición del usuario, las paradas y la ruta. Por defecto en modo satélite (las ortofotos del PNOA, del IGN); el botón selector naranja, situado justo encima del botón de chat (borde derecho), permite cambiar a Callejero (dibujado por la app con los datos del IGN) o Nocturno. La cámara sigue al usuario mientras camina (§4.6b) — si arrastra el mapa a mano para mirar algo, el seguimiento se pausa; el menú de modo de cámara (`#brujula-modo`, borde izquierdo, misma altura que el selector de tipo de mapa en el borde derecho) permite retomarlo en cualquier momento, esté pausado o no, además de elegir entre norte fijo y seguir el rumbo del usuario.
 
 **Hijo 2 — Coordenadas** (franja lateral derecha, pegada abajo): Contiene **6 botones** apilados en una columna:
 
@@ -10985,7 +10999,7 @@ Durante la aventura, el padre le da a hijo3 el audio de cada elemento al activar
 
 La aplicación detecta el fallo y muestra un overlay con la imagen de "sin internet" (`imagen-no-internet.png`, guardada desde la instalación para que salga sin red, §19) y un botón 🌐🔄 con una cuenta atrás de 15 segundos. Cuando el tiempo llega a cero, el botón se reactiva y el usuario puede volver a intentarlo. Si el teléfono recupera la conexión por sí solo, el overlay desaparece automáticamente sin que el usuario tenga que hacer nada.
 
-> El texto de las paradas y los retos siguen funcionando sin red una vez cargados: el Service Worker guarda la copia de cada módulo y de cada imagen del propio origen al pedirlos (§19). Las teselas del mapa no: vienen de otros orígenes (ESRI, OpenStreetMap, OpenFreeMap), que el Service Worker no intercepta (`sw.js`, `url.origin !== self.location.origin`), así que sin red solo se ven las que el navegador tenga en su propia caché. Los audios requieren conexión en el momento de reproducirse.
+> El texto de las paradas y los retos siguen funcionando sin red una vez cargados: el Service Worker guarda la copia de cada módulo y de cada imagen del propio origen al pedirlos (§19). Las teselas del mapa no: vienen de otros orígenes (el IGN, OpenFreeMap y OpenStreetMap), que el Service Worker no intercepta (`sw.js`, `url.origin !== self.location.origin`), así que sin red solo se ven las que el navegador tenga en su propia caché. Los audios requieren conexión en el momento de reproducirse.
 
 ---
 
@@ -11401,6 +11415,7 @@ Después  Padre recibe HIJO_PREPARADO de cada hijo (independiente, por hijo):
 |--------|-----|--------|
 | `app.js` | Exporta funciones que `codigo-padre.html` importa. Gestiona el protocolo bidireccional de cambio de modo. La lógica de inicialización principal vive en los Scripts inline del HTML, no aquí. | `registrarControladoresApp()`, `actualizarInterfazModo()`, `manejarCambioModo()` |
 | `funciones-mapa.js` | El módulo más grande. Recibe la instancia MapLibre ya creada en `codigo-padre.html` (con las capas base de los tres modos ya definidas) y la registra mediante `inicializarServicioMapa(mapInstance)`. Gestiona: (1) **marcador GPS del usuario** (`actualizarMarcadorUsuario()`): triángulo azul `#4285F4` estilo Google Maps (sin punto central — el triángulo solo ya representa posición y rumbo) que rota con la brújula en tiempo real vía `DeviceOrientationEvent`; en modo CASA aparece como 🛸. Los 3 triángulos que forman la flecha (sombra, borde blanco, relleno azul) llevan cada uno `transform: translate(-50%,0%)`: con la técnica CSS de bordes (`width:0;height:0;border-*`) el vértice de un triángulo se renderiza en el borde superior de su caja, así que centrar solo el eje horizontal lo deja exactamente sobre el punto GPS real, el pivote sobre el que gira `.gps-arrow-heading`, y la punta no se mueve al rotar (§4.5). El HTML de este marcador lo construye una única función, `_htmlMarcadorUsuario(modo)`, compartida por la creación y por `reescalarMarcadorUsuario()` (el reescalado por zoom, §4.6) para que ambos momentos no puedan divergir. `actualizarMarcadorUsuario()` destruye y recrea el marcador entero en cada posición GPS (hace falta para reposicionarlo — no hay un `setLatLng` barato para un marcador HTML completo), y el ángulo inicial del elemento nuevo sale **siempre** del ángulo acumulado de la brújula (`_flechaGpsAnguloAcumulado`): es la única fuente del rumbo de la flecha (§4.5). La firma `actualizarMarcadorUsuario(lat, lng, accuracy, modo)` no incluye ningún rumbo, precisamente para que no pueda entrar otro por ahí. (2) **Cámara siguiendo al usuario** (§4.6b): `actualizarMarcadorUsuario()` centra la cámara en cada posición GPS real (`_camaraSiguiendoUsuario`), salvo mientras un `flyTo` de cambio de parada/tramo está en curso o tras un arrastre manual del mapa (`_registrarSeguimientoCamara()`, escucha `'dragstart'`) — retomado por `reactivarSeguimientoCamara()`, el botón de recentrar. (3) Brújula en tiempo real (`activarBrujula()`/`desactivarBrujula()`). (4) Polylines de ruta, con auto-reparación si el estilo del mapa aún no cargó (§4.6a). Calcula `calcularToleranciaGPS()`: el radio de llegada (15 m) para paradas e inicios, dinámica con suelo de 35 m para tramos; y `radioLlegada()`, el radio con el que se declara una llegada, que es el del círculo naranja que ve el usuario (§4.5) y el de «cerca» (§4.7d). | `invalidarTamañoMapa()`, `diagnosticarMapa()`, `isMapInitialized()` |
+| `estilos-mapa.js` | El estilo de los mapas de la app hechos con datos del IGN (§11, «Capas de mapa y selector de estilo»): las ortofotos del PNOA, las teselas vectoriales del mapa base, la pintura del satélite, la de los nombres de calle, las capas del callejero y las dos atribuciones. Lo importa el Script 1 de `codigo-padre.html`. | `URL_TESELAS_PNOA`, `URL_TESELAS_IGN`, `ATRIBUCION_SATELITE`, `ATRIBUCION_CALLEJERO`, `PINTURA_SATELITE`, `PINTURA_NOMBRES_DE_CALLE`, `fuentePNOA()`, `fuenteIGN(atribucion)`, `capasCallejero({ fuente, prefijo, tamanoTexto, visible })`, `capaNombresSatelite({ fuente, id, tamanoTexto, visible })` |
 | `proteccion.js` | IIFE que frena la copia casual en la web publicada: sin el menú del clic derecho y sin arrastrar imágenes, audios, vídeos ni enlaces. En local, en las vistas previas y con `vv_debug` no hace nada (§26.8). | — |
 | `efectos-sonido.js` | Los cuatro efectos de sonido de `audios-efectos/`: un reproductor por efecto y por frame, siempre a volumen 1, que el primer gesto del usuario desbloquea para iOS (§12, «Efectos de sonido»). Lo cargan, con un `import()` que captura el fallo, `puzzle.html`, `retos-hijo4.html` y el Script 2 de `codigo-padre.html`. | `EFECTOS`, `precargarEfectos`, `reproducirEfecto`, `detenerEfectos` |
 
@@ -11671,7 +11686,7 @@ Un mensaje de una página externa maliciosa es descartado sin dejar rastro. Cada
 
 - Solo permite scripts de `'self'` (`script-src 'self' 'unsafe-inline'`) — sin orígenes externos
 - Solo permite estilos y fuentes de `'self'` (los estilos en línea, por `'unsafe-inline'`; §22.2) — sin orígenes externos
-- `connect-src` restringido a `'self'` más una lista explícita de destinos concretos: los proveedores de teselas del mapa (`tiles.openfreemap.org`, `server.arcgisonline.com`, `*.tile.openstreetmap.org`; las del mapa de aventura las pide la propia página, `pedirTesela()`, §16.1b) y `docs.google.com` (envíos de §10.20 — buzón de sugerencias y valoraciones; ese destino sale de la lista cuando los envíos pasen al backend propio, §22.0 tarea 21). Nada más está permitido; añadir un nuevo destino de red desde `codigo-padre.html` requiere sumarlo aquí explícitamente o el navegador lo bloquea en silencio.
+- `connect-src` restringido a `'self'` más una lista explícita de destinos concretos: los proveedores de teselas del mapa (`tiles.openfreemap.org`, `www.ign.es` y `vt-mapabase.idee.es`; las del mapa de aventura las pide la propia página, `pedirTesela()`, §16.1b) y `docs.google.com` (envíos de §10.20 — buzón de sugerencias y valoraciones; ese destino sale de la lista cuando los envíos pasen al backend propio, §22.0 tarea 21). Nada más está permitido; añadir un nuevo destino de red desde `codigo-padre.html` requiere sumarlo aquí explícitamente o el navegador lo bloquea en silencio.
 - Convierte HTTP → HTTPS (`upgrade-insecure-requests`)
 
 > **Sin CDN de librerías:** ninguna página pide código ni estilos a otro origen. MapLibre GL (el único motor de mapas que usa `codigo-padre.html`) y Leaflet (`mapa-completo.html` y `video-intro.html`) se sirven desde `js/vendor/` (§11), lo que permite que `script-src` y `style-src` no necesiten `https://unpkg.com` ni `https://cdnjs.cloudflare.com`, reduciendo la superficie de ataque de supply-chain (spec 257). `connect-src` sí necesita destinos externos concretos (teselas de mapa, formularios) — ver punto anterior.
@@ -12806,7 +12821,7 @@ Puntos de uso representativos:
 **Archivo:** `sw.js` (`const CACHE_VERSION`)
 
 ```js
-const CACHE_VERSION = 'v-35e5ec9a447d';
+const CACHE_VERSION = 'v-babe12c7d50f';
 ```
 
 El valor se actualiza solo, vía el hook de pre-commit (`tools/install-hooks.js` + `tools/build-sw.js`) — ver §21.1 para el mecanismo completo (algoritmo SHA-256, por qué lee del índice de git y no del disco, idempotencia).
@@ -14706,39 +14721,39 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `actualizarVisibilidadSelectorMapa` | clásico 9 (L1402) | clásico 10, módulo 1, módulo 2, módulo 3 | función/objeto |
 | `cerrarChatSoporte` | clásico 9 (L1517) | módulo 1, módulo 2 | función/objeto |
 | `construirEstadoChat` | clásico 9 (L1520) | módulo 1 | función/objeto |
-| `__cargarDatosAventuraDiferidos` | módulo 1 (L3759) | módulo 2 | función/objeto |
+| `__cargarDatosAventuraDiferidos` | módulo 1 (L3733) | módulo 2 | función/objeto |
 | `__CONTROLADOR_REGISTRADOS` | módulo 1 (L4943) | clásico 14 | estado |
-| `__MENSAJERIA_INICIADA` | módulo 1 (L3867) | clásico 4 | función/objeto |
+| `__MENSAJERIA_INICIADA` | módulo 1 (L3841) | clásico 4 | función/objeto |
 | `__VV_5KM_BLOCKED` | módulo 1 (L5390) | módulo 2 | función/objeto |
-| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3694) | módulo 2 | función/objeto |
+| `__vv_AUDIOS_AVENTURAS` | módulo 1 (L3668) | módulo 2 | función/objeto |
 | `__vv_DATOS_AVENTURAS` | módulo 1 (L3693) | módulo 2 | función/objeto |
 | `__vv_INDICE_AVENTURAS` | módulo 1 (L3677) | módulo 2 | función/objeto |
 | `__vv_MAPAS_VINTAGE` | módulo 1 (L3695) | módulo 2 | función/objeto |
-| `__vv_registroScript1` | módulo 1 (L3576) | módulo 2 | estado |
-| `__vv_salidaEnlaceExterno` | módulo 1 (L4761) | módulo 2 | función/objeto |
-| `_apilarEntradaDeAventura` | módulo 1 (L4747) | módulo 2 | función/objeto |
+| `__vv_registroScript1` | módulo 1 (L3550) | módulo 2 | estado |
+| `__vv_salidaEnlaceExterno` | módulo 1 (L4735) | módulo 2 | función/objeto |
+| `_apilarEntradaDeAventura` | módulo 1 (L4721) | módulo 2 | función/objeto |
 | `_cerrarDesplegablesDelPadre` | módulo 1 (L4718) | módulo 2 | función/objeto |
-| `_codigoValidadoP14` | módulo 1 (L6349) | módulo 2 | función/objeto |
-| `_coordenadasDelInicio` | módulo 1 (L3807) | módulo 2 | función/objeto |
+| `_codigoValidadoP14` | módulo 1 (L6323) | módulo 2 | función/objeto |
+| `_coordenadasDelInicio` | módulo 1 (L3781) | módulo 2 | función/objeto |
 | `_detenerRecordatorioAudio` | módulo 1 (L7493) | módulo 2 | función/objeto |
-| `_detenerRecordatorioReto` | módulo 1 (L7667) | módulo 2 | función/objeto |
+| `_detenerRecordatorioReto` | módulo 1 (L7641) | módulo 2 | función/objeto |
 | `_detenerRecordatorioSaltarAudio` | módulo 1 (L7593) | módulo 2 | función/objeto |
 | `_devModeActivo` | módulo 1 (L3965) | módulo 2, módulo 5 | estado |
-| `_entradaDeCoordenadas` | módulo 1 (L3794) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioAudio` | módulo 1 (L7562) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioReto` | módulo 1 (L7725) | módulo 2 | función/objeto |
-| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7643) | módulo 2 | función/objeto |
-| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7568) | módulo 2 | función/objeto |
-| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7733) | módulo 2 | función/objeto |
-| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7463) | módulo 2 | función/objeto |
+| `_entradaDeCoordenadas` | módulo 1 (L3768) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioAudio` | módulo 1 (L7536) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioReto` | módulo 1 (L7699) | módulo 2 | función/objeto |
+| `_iniciarRecordatorioSaltarAudio` | módulo 1 (L7617) | módulo 2 | función/objeto |
+| `_marcarPlayPulsadoRecordatorio` | módulo 1 (L7542) | módulo 2 | función/objeto |
+| `_marcarRetoPulsadoRecordatorio` | módulo 1 (L7707) | módulo 2 | función/objeto |
+| `_mostrarCartelRecordatorioRescate` | módulo 1 (L7437) | módulo 2 | función/objeto |
 | `_ocultarCualquierCartel` | módulo 1 (L7113) | módulo 2 | función/objeto |
-| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5760) | módulo 2 | función/objeto |
-| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5780) | módulo 2 | función/objeto |
-| `actualizarAvisoDeLoQueFalta` | módulo 1 (L6024) | clásico 4 | función/objeto |
+| `_ocultarPantallasDistanciaDelElemento` | módulo 1 (L5734) | módulo 2 | función/objeto |
+| `_ocultarTodasPantallasDistanciaGPS` | módulo 1 (L5754) | módulo 2 | función/objeto |
+| `actualizarAvisoDeLoQueFalta` | módulo 1 (L5998) | clásico 4 | función/objeto |
 | `ajustarTimeoutPorConexion` | módulo 1 (L3853) | módulo 2 | función/objeto |
 | `aventuraSeleccionada` | módulo 1 (L4879) | clásico 9, módulo 2 | estado |
-| `cargarHijoCasa` | módulo 1 (L6932) | módulo 2 | función/objeto |
-| `cargarRestoDeiframes` | módulo 1 (L6931) | módulo 2 | función/objeto |
+| `cargarHijoCasa` | módulo 1 (L6906) | módulo 2 | función/objeto |
+| `cargarRestoDeiframes` | módulo 1 (L6905) | módulo 2 | función/objeto |
 | `claveDe` | módulo 1 (L2823) | módulo 2 | función/objeto |
 | `CONFIG_PADRE` | módulo 1 (L3883) | módulo 2 | función/objeto |
 | `enviarMensaje` | módulo 1 (L3847) | clásico 9, clásico 10, módulo 2, módulo 4 | función/objeto |
@@ -14751,49 +14766,49 @@ Generado con `npm run inventory:conexiones`. No se limita a `codigo-padre.html` 
 | `idPuntoDe` | módulo 1 (L2822) | módulo 2 | función/objeto |
 | `limpiarDatosAventura` | módulo 1 (L2853) | módulo 2 | función/objeto |
 | `MODOS` | módulo 1 (L3846) | módulo 2 | función/objeto |
-| `mostrarAvisosDelDispositivo` | módulo 1 (L4584) | módulo 2 | función/objeto |
-| `mostrarCartelInicioTramo` | módulo 1 (L7301) | módulo 2 | función/objeto |
-| `mostrarCartelLlegadaParada` | módulo 1 (L7343) | módulo 2 | función/objeto |
+| `mostrarAvisosDelDispositivo` | módulo 1 (L4558) | módulo 2 | función/objeto |
+| `mostrarCartelInicioTramo` | módulo 1 (L7275) | módulo 2 | función/objeto |
+| `mostrarCartelLlegadaParada` | módulo 1 (L7317) | módulo 2 | función/objeto |
 | `mostrarCartelTransicion` | módulo 1 (L7255) | módulo 2 | función/objeto |
-| `mostrarModalFinalizacion` | módulo 1 (L7085) | módulo 2 | función/objeto |
-| `mostrarPulsoValoracionPadre` | módulo 1 (L7096) | módulo 2 | función/objeto |
+| `mostrarModalFinalizacion` | módulo 1 (L7059) | módulo 2 | función/objeto |
+| `mostrarPulsoValoracionPadre` | módulo 1 (L7070) | módulo 2 | función/objeto |
 | `persistProgressState` | módulo 1 (L4151) | módulo 2 | función/objeto |
 | `registrarControladorSeguro` | módulo 1 (L4971) | módulo 2, módulo 4 | función/objeto |
 | `registrarEvento` | módulo 1 (L4998) | módulo 2 | función/objeto |
-| `registrarIframeHijo` | módulo 1 (L3613) | clásico 10 | función/objeto |
+| `registrarIframeHijo` | módulo 1 (L3587) | clásico 10 | función/objeto |
 | `reproducirVideoConBuffer` | módulo 1 (L2866) | clásico 10 | función/objeto |
-| `showFotoDesviadoOverlay` | módulo 1 (L5852) | módulo 2 | función/objeto |
-| `showFotoFueraRangoOverlay` | módulo 1 (L5842) | módulo 2 | función/objeto |
-| `showFotoLejosOverlay` | módulo 1 (L5833) | módulo 2 | función/objeto |
-| `showFotoPerdidoOverlay` | módulo 1 (L5868) | módulo 2 | función/objeto |
+| `showFotoDesviadoOverlay` | módulo 1 (L5826) | módulo 2 | función/objeto |
+| `showFotoFueraRangoOverlay` | módulo 1 (L5816) | módulo 2 | función/objeto |
+| `showFotoLejosOverlay` | módulo 1 (L5807) | módulo 2 | función/objeto |
+| `showFotoPerdidoOverlay` | módulo 1 (L5842) | módulo 2 | función/objeto |
 | `showParentLoadingOverlay` | módulo 1 (L2757) | módulo 2 | función/objeto |
 | `TIPOS_MENSAJE` | módulo 1 (L3845) | clásico 9, clásico 10, módulo 2 | función/objeto |
-| `toggleRotationMessage` | módulo 1 (L3944) | clásico 10, módulo 2 | función/objeto |
+| `toggleRotationMessage` | módulo 1 (L3918) | clásico 10, módulo 2 | función/objeto |
 | `updateLoadingStatus` | módulo 1 (L2785) | módulo 2 | función/objeto |
 | `volverAPedir` | módulo 1 (L2849) | clásico 10 | función/objeto |
-| `__VV_PENDING_CLEANUP` | módulo 2 (L12195) | clásico 14 | estado |
-| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8631) | módulo 1 | función/objeto |
+| `__VV_PENDING_CLEANUP` | módulo 2 (L12169) | clásico 14 | estado |
+| `_cerrarDesplegableAudioSiAbierto` | módulo 2 (L8605) | módulo 1 | función/objeto |
 | `_cerrarVentanaTemporizador` | módulo 2 (L11220) | módulo 1 | función/objeto |
 | `_decidirAvanzar` | módulo 2 (L9769) | módulo 1 | función/objeto |
-| `_estadoRescate` | módulo 2 (L12177) | clásico 9 | función/objeto |
-| `_etiquetasNumeroDeMapa` | módulo 2 (L11296) | clásico 10 | función/objeto |
-| `_hijosConCapaAbierta` | módulo 2 (L10335) | módulo 1 | función/objeto |
-| `_iniciarTemporizadorAventura` | módulo 2 (L10962) | módulo 1 | función/objeto |
+| `_estadoRescate` | módulo 2 (L12151) | clásico 9 | función/objeto |
+| `_etiquetasNumeroDeMapa` | módulo 2 (L11270) | clásico 10 | función/objeto |
+| `_hijosConCapaAbierta` | módulo 2 (L10309) | módulo 1 | función/objeto |
+| `_iniciarTemporizadorAventura` | módulo 2 (L10936) | módulo 1 | función/objeto |
 | `_nombreDe` | módulo 2 (L9820) | módulo 1 | función/objeto |
-| `_numerosDeMapaActuales` | módulo 2 (L11413) | clásico 10 | función/objeto |
-| `_numerosDeMapaCompletados` | módulo 2 (L11395) | clásico 10 | función/objeto |
-| `_reenviarProgressBarAHijo3` | módulo 2 (L8570) | módulo 1 | función/objeto |
-| `_reenviarTituloAHijo3` | módulo 2 (L9830) | módulo 1 | función/objeto |
-| `_retoBtnEncendido` | módulo 2 (L9642) | módulo 1 | función/objeto |
+| `_numerosDeMapaActuales` | módulo 2 (L11387) | clásico 10 | función/objeto |
+| `_numerosDeMapaCompletados` | módulo 2 (L11369) | clásico 10 | función/objeto |
+| `_reenviarProgressBarAHijo3` | módulo 2 (L8544) | módulo 1 | función/objeto |
+| `_reenviarTituloAHijo3` | módulo 2 (L9804) | módulo 1 | función/objeto |
+| `_retoBtnEncendido` | módulo 2 (L9616) | módulo 1 | función/objeto |
 | `_rotuloDe` | módulo 2 (L9819) | módulo 1 | función/objeto |
-| `_sincronizarAvanzar` | módulo 2 (L9788) | módulo 1 | función/objeto |
-| `_sincronizarRetoBtn` | módulo 2 (L9713) | módulo 1 | función/objeto |
-| `_vaciarRetoActual` | módulo 2 (L9675) | módulo 1 | función/objeto |
+| `_sincronizarAvanzar` | módulo 2 (L9762) | módulo 1 | función/objeto |
+| `_sincronizarRetoBtn` | módulo 2 (L9687) | módulo 1 | función/objeto |
+| `_vaciarRetoActual` | módulo 2 (L9649) | módulo 1 | función/objeto |
 | `_vv_afterHijoListo` | módulo 2 (L7870) | módulo 1 | función/objeto |
-| `distribuirDatosAventura` | módulo 2 (L8013) | módulo 1 | función/objeto |
-| `mostrarModalTiempoAgotado` | módulo 2 (L11172) | módulo 1 | función/objeto |
+| `distribuirDatosAventura` | módulo 2 (L7987) | módulo 1 | función/objeto |
+| `mostrarModalTiempoAgotado` | módulo 2 (L11146) | módulo 1 | función/objeto |
 | `obtenerAudioIdActivoPadre` | módulo 2 (L8436) | módulo 1 | función/objeto |
-| `mostrarHijo4` | módulo 3 (L12211) | módulo 2 | función/objeto |
+| `mostrarHijo4` | módulo 3 (L12185) | módulo 2 | función/objeto |
 
 </details>
 
