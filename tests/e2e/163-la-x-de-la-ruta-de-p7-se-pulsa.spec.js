@@ -14,7 +14,11 @@
  * función no ven lo que se come el clic. El cartel MODO DEV/CASA es del modo de desarrollo (guía §24): aquí se enseña
  * poniéndole `display: block`, como hace la selección al activarlo, y solo se mira dónde se pinta.
  *
- *   MX-1  Ratón, 1920×1080: un clic en la ✗ cierra la ruta y la selección pasa a P8.
+ * La pantalla grande es la de cada proyecto: 1920×1080 en los de ordenador; en los de móvil (pixel5, iphone12), el móvil
+ * en vertical, con su pantalla. Un móvil a 1920×1080 está apaisado, y ahí la app lo tapa todo con el aviso de girar el
+ * dispositivo (guía §19.7), como debe: no hay ✗ que pulsar ni imagen que arrastrar.
+ *
+ *   MX-1  Ratón, en la pantalla grande: un clic en la ✗ cierra la ruta y la selección pasa a P8.
  *   MX-2  Dedo, 390×844: un toque en la ✗ hace lo mismo.
  *   MX-3  Con FREE DEMO y MODO DEV/CASA a la vista, nada tapa la ✗: en su centro y junto a sus cuatro bordes, lo que se
  *         pinta arriba es la ✗.
@@ -35,6 +39,17 @@ const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./help
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 const seleccion = (page) => page.frames().find((f) => f.name() === 'seleccion');
 const EQUIS = '#mapa-ruta-wrapper > button[title="Cerrar mapa"]';
+
+/** La pantalla grande del proyecto: 1920×1080 en los de ordenador; en los de móvil, la suya, en vertical (apaisado, la
+ *  app enseña el aviso de girar el dispositivo, que lo tapa todo). */
+async function pantallaGrande(page) {
+  if (test.info().project.use.isMobile) {
+    const { width, height } = page.viewportSize();
+    expect(height, 'el móvil, en vertical').toBeGreaterThan(width);
+    return;
+  }
+  await page.setViewportSize({ width: 1920, height: 1080 });
+}
 
 /** Arranca la app, elige idioma y aventura como en la selección, y espera a la ruta a la vista. */
 async function abrirRuta(page, { dev = false } = {}) {
@@ -67,9 +82,9 @@ test.describe('MX — la ✗ de la ruta de P7', () => {
     await stubCDNResources(page);
   });
 
-  test('MX-1. Ratón, 1920×1080: un clic en la ✗ cierra la ruta y lleva a P8', async ({ page }) => {
+  test('MX-1. Ratón, en la pantalla grande: un clic en la ✗ cierra la ruta y lleva a P8', async ({ page }) => {
     test.setTimeout(120_000);
-    await page.setViewportSize({ width: 1920, height: 1080 });
+    await pantallaGrande(page);
     const f = await abrirRuta(page);
     await page.frameLocator('#seleccion').locator(EQUIS).click();
     await expect.poll(() => rutaAbierta(f), { timeout: 5_000, message: 'la ruta sigue abierta tras el clic en su ✗' }).toBe(false);
@@ -91,7 +106,7 @@ test.describe('MX — la ✗ de la ruta de P7', () => {
 
   test('MX-3. Con los dos carteles a la vista, nada tapa la ✗', async ({ page }) => {
     test.setTimeout(120_000);
-    await page.setViewportSize({ width: 1920, height: 1080 });
+    await pantallaGrande(page);
     const f = await abrirRuta(page, { dev: true });
     const vista = await f.evaluate((equis) => {
       const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== 'none'; };
@@ -116,7 +131,7 @@ test.describe('MX — la ✗ de la ruta de P7', () => {
 
   test('MX-4. Control: al cerrar la ruta, los dos carteles se siguen viendo en P8', async ({ page }) => {
     test.setTimeout(120_000);
-    await page.setViewportSize({ width: 1920, height: 1080 });
+    await pantallaGrande(page);
     const f = await abrirRuta(page, { dev: true });
     await f.evaluate((equis) => document.querySelector(equis).click(), EQUIS);
     await expect.poll(() => pantallaVisible(f), { timeout: 5_000 }).toBe('pantalla8');
@@ -129,7 +144,7 @@ test.describe('MX — la ✗ de la ruta de P7', () => {
 
   test('MX-5. Control: la rueda acerca la imagen y arrastrarla ampliada la mueve', async ({ page }) => {
     test.setTimeout(120_000);
-    await page.setViewportSize({ width: 1920, height: 1080 });
+    await pantallaGrande(page);
     const f = await abrirRuta(page);
     const marco = page.frameLocator('#seleccion');
     const caja = await marco.locator('#mapa-ruta-img').boundingBox();
