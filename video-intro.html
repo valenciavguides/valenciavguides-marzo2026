@@ -402,7 +402,7 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff}
   import { TIPOS_MENSAJE } from './js/constants.js';
   import { LANG_ARCHIVO_PARRAFOS } from './js/data-loader.js';
   import { pedirJson, lanzarFuegosArtificiales } from './js/utils.js';
-  import { cargarLeafletConMapLibre, capaDelCallejero } from './js/estilos-mapa.js';
+  import { cargarLeafletConMapLibre, capaDelCallejero, lineaDebajoDeLosNombres, BORDE_DE_LINEA } from './js/estilos-mapa.js';
   import logger from './js/logger.js';
   // Los textos de Jaime: la copia pública del idioma (publico/textos/<idioma>/jaime.json, la hace tools/build-demo.js), por
   // pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga. Sin ellos no se sigue (estudio
@@ -427,12 +427,14 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff}
   // Las librerías del mapa —Leaflet, MapLibre y el complemento que pinta con MapLibre el fondo de Leaflet, las tres de
   // js/vendor/, que el service worker guarda al instalarse—, como los textos de Jaime: se piden juntas como lo que pide el
   // usuario (cargarLeafletConMapLibre, js/estilos-mapa.js, por conseguir). Cuando llegan, se entrega al <script> clásico de
-  // abajo la capa de fondo del mapa (capaDelCallejero); él la espera (_leafletListo) antes de montar el mapa y de la primera
-  // escena. Si no llegan, sale el aviso de lo que no llega, y con su 🌐🔄 llegan más tarde.
+  // abajo las piezas del mapa (_piezasDelMapa): su capa de fondo (capaDelCallejero) y sus líneas, debajo de los nombres de
+  // calle (lineaDebajoDeLosNombres, con el borde blanco BORDE_DE_LINEA); él las espera (_leafletListo) antes de montar el
+  // mapa y de la primera escena. Si no llegan, sale el aviso de lo que no llega, y con su 🌐🔄 llegan más tarde.
+  const _piezasDelMapa = { capaDelCallejero, lineaDebajoDeLosNombres, BORDE_DE_LINEA };
   bus.conseguir('leaflet', cargarLeafletConMapLibre, {
-    alLlegarTarde: () => globalThis.__entregarLeaflet(capaDelCallejero),
+    alLlegarTarde: () => globalThis.__entregarLeaflet(_piezasDelMapa),
   }).then(
-    () => globalThis.__entregarLeaflet(capaDelCallejero),
+    () => globalThis.__entregarLeaflet(_piezasDelMapa),
     (error) => logger.error('[video-intro] Las librerías del mapa no han llegado; el vídeo las espera:', error?.message),
   );
   // La espera del vídeo no hace falta para arrancar (estudio K-53): con import() sin esperar, si js/video-playback-utils.js
@@ -498,7 +500,7 @@ let _textosJaime = null;
 const _textosJaimeListos = new Promise((entregados) => {
   globalThis.__entregarTextosJaime = (escenas) => { _textosJaime = escenas; entregados(); };
 });
-// Las librerías del mapa las pide el módulo de arriba, que entrega por __entregarLeaflet la capa de fondo del mapa (capaDelCallejero, js/estilos-mapa.js); run() las espera con los textos de Jaime.
+// Las librerías del mapa las pide el módulo de arriba, que entrega por __entregarLeaflet las piezas del mapa de js/estilos-mapa.js (su capa de fondo y sus líneas); run() las espera con los textos de Jaime y se las da al mapa (MC.init).
 const _leafletListo = new Promise((entregado) => { globalThis.__entregarLeaflet = entregado; });
 
 /* ── ASSETS ──────────────────────────────────── */
@@ -818,8 +820,9 @@ async function zoomBtn(btnEl, imgSrc, displayMs=2000){
 
 /* ── MAP CONTROLLER ──────────────────────────── */
 const MC = {
-  map:null,poly:null,poly2:null,uM:null,dM:null,sM:null,detC:null,
-  init(){
+  map:null,poly:null,poly2:null,polyB:null,uM:null,dM:null,sM:null,piezas:null,
+  init(piezas){
+    this.piezas=piezas;
     // La atribución del callejero del IGN, a la vista: su licencia la pide junto al mapa, sin nada que pulsar (spec 276). Va
     // arriba a la derecha, bajo la franja superior de la maqueta (su CSS): abajo, en la escena del mapa, la tapan la barra de
     // audio, el botón de volver a empezar y la columna derecha de la maqueta.
@@ -831,7 +834,7 @@ const MC = {
     // El fondo: el callejero del IGN, pintado por MapLibre como una capa de Leaflet, con sus teselas con reintentos como en
     // los otros dos mapas (capaDelCallejero, js/estilos-mapa.js, que entrega el módulo de arriba; spec 253). Entra cuando el
     // mapa ya tiene vista (whenReady): la capa le pide a Leaflet su centro al entrar, y este mapa nace sin centro ni zoom.
-    _leafletListo.then((capaDelCallejero) => this.map.whenReady(() => capaDelCallejero().addTo(this.map)));
+    this.map.whenReady(() => piezas.capaDelCallejero().addTo(this.map));
   },
   show(r=RA){
     $('map').classList.add('on');
@@ -859,35 +862,30 @@ const MC = {
     const dh='<div style="font-size:24px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))">🎯</div>';
     this.dM=L.marker(r.dest,{icon:L.divIcon({className:'',html:dh,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(this.map);
   },
-  _clr(){ ['poly','poly2','polyB','uM','dM','sM','detC'].forEach(k=>{ if(this[k]){this.map.removeLayer(this[k]);this[k]=null} }) },
-  async drawPoly(r,ms){
-    if(this.poly) this.map.removeLayer(this.poly);
-    const pts=interp(r.path,70),step=ms/pts.length;
-    this.poly=L.polyline([],{color:'#3388ff',weight:6,opacity:.92}).addTo(this.map);
-    for(let i=1;i<=pts.length;i++){this.poly.setLatLngs(pts.slice(0,i));await wait(step)}
+  // Las líneas, dentro del fondo (_linea); los marcadores, en Leaflet.
+  _clr(){
+    ['poly','poly2','polyB'].forEach(k=>{ if(this[k]){this[k].remove();this[k]=null} });
+    ['uM','dM','sM'].forEach(k=>{ if(this[k]){this.map.removeLayer(this[k]);this[k]=null} });
   },
-  showFull(r){ if(this.poly)this.map.removeLayer(this.poly); this.poly=L.polyline(r.path,{color:'#3388ff',weight:6,opacity:.92}).addTo(this.map) },
+  // Una línea del mapa, dentro de su fondo y debajo de sus nombres de calle, como en los otros dos mapas (lineaDebajoDeLosNombres,
+  // js/estilos-mapa.js): la del tramo, con el borde blanco del padre; las de rayas, sin él, como la línea de navegación del
+  // padre. Las rayas de MapLibre se miden en grosores de la línea: [1.2, .8] con 5 px son rayas de 6 px y huecos de 4.
+  _linea(puntos,pintura,borde=0){ return this.piezas.lineaDebajoDeLosNombres(this.map,puntos,pintura,{borde}) },
+  showFull(r){ if(this.poly)this.poly.remove(); this.poly=this._linea(r.path,{'line-color':'#3388ff','line-width':6,'line-opacity':.92},this.piezas.BORDE_DE_LINEA) },
   // btn-mapa-completo: muestra TODA la aventura (ambas rutas juntas)
   showAll(){
-    if(this.poly2)this.map.removeLayer(this.poly2);
-    if(this.polyB)this.map.removeLayer(this.polyB);
-    this.polyB=L.polyline(RB.path,{color:'#3388ff',weight:5,opacity:.75,dashArray:'6 4'}).addTo(this.map);
+    if(this.poly2)this.poly2.remove();
+    if(this.polyB)this.polyB.remove();
+    this.polyB=this._linea(RB.path,{'line-color':'#3388ff','line-width':5,'line-opacity':.75,'line-dasharray':[1.2,.8]});
     const all=[...RA.path,...RB.path];
     const bandH = parseInt($('stage').style.getPropertyValue('--band-h')) || 0;
     this.map.fitBounds(L.latLngBounds(all),{paddingTopLeft:[62,52],paddingBottomRight:[62, Math.max(96, bandH + 20)]});
   },
-  hideAll(){ if(this.polyB){this.map.removeLayer(this.polyB);this.polyB=null} },
-  showSec(a,b){ if(this.poly2)this.map.removeLayer(this.poly2); this.poly2=L.polyline([a,b],{color:'#9b59b6',weight:5,dashArray:'9 7',opacity:.88}).addTo(this.map) },
-  hideSec(){ if(this.poly2){this.map.removeLayer(this.poly2);this.poly2=null} },
+  hideAll(){ if(this.polyB){this.polyB.remove();this.polyB=null} },
+  showSec(a,b){ if(this.poly2)this.poly2.remove(); this.poly2=this._linea([a,b],{'line-color':'#9b59b6','line-width':5,'line-opacity':.88,'line-dasharray':[1.8,1.4]}) },
   moveUser(ll){ if(this.uM) this.uM.setLatLng(ll) },
   dotOff(){ const el=this.uM?.getElement(); if(el) el.style.opacity='.2' },
   dotOn(){  const el=this.uM?.getElement(); if(el) el.style.opacity='1' },
-  switchRoute(r){
-    this._mkM(r); this.showFull(r);
-    this.map.flyToBounds(L.latLngBounds(r.path),{
-      paddingTopLeft:[58,52],paddingBottomRight:[58,96],duration:1.4
-    });
-  },
 };
 
 /* ── GAUNTLET ────────────────────────────────── */
@@ -1834,8 +1832,8 @@ globalThis._skipVideoIntro = function() {
 async function run(){
   // La primera escena ya lleva bocadillo, y sin los textos no se sigue (estudio K-178); y sin Leaflet no hay mapa (MC.init):
   // espera a los dos, sin plazo. Mientras no llegan, sale el aviso de lo que no llega del padre (los pide el módulo de arriba).
-  await Promise.all([wait(350), _textosJaimeListos, _leafletListo]);
-  MC.init();
+  const [, , piezasDelMapa] = await Promise.all([wait(350), _textosJaimeListos, _leafletListo]);
+  MC.init(piezasDelMapa);
   if (_replay) $('btn-skip').classList.add('on');
   // Precarga en segundo plano desde el arranque de la intro: sceneVid (P10) es
   // la escena 10 de 20, así que el vídeo tiene 9 escenas de animación (varios

@@ -55,7 +55,7 @@ test.describe('SR — Seguimiento de rumbo (el mapa rota con la brújula)', () =
         addSource() { return fakeMap; },
         addLayer() { return fakeMap; },
         getSource() { return { setData() {} }; },
-        getLayer() { return {}; },
+        getLayer() { return {}; }, getLayersOrder() { return []; },
         removeLayer() {}, removeSource() {}, setPaintProperty() {},
         getZoom() { return 15; },
         getBearing() { return fakeMap._bearing; },

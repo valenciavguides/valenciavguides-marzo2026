@@ -13,9 +13,10 @@
  * padre no hay datos y el mapa sale vacío. No hay guard que puentear: sencillamente no
  * tiene nada que pintar.
  *
- *   MC-1  Suelto por URL: ni un marcador, ni polyline, y el aviso al usuario.
+ *   MC-1  Suelto por URL: ni un marcador, ni mapa (donde va la ruta), y el aviso al usuario.
  *   MC-2  Suelto por URL: NO descarga coordenadas-aventuras.js (el import se fue).
- *   MC-3  Con un padre que responde: pinta la ruta y los monumentos.
+ *   MC-3  Con un padre que responde: pinta la ruta y los monumentos. La ruta va dentro del fondo de MapLibre, debajo de
+ *         sus nombres de calle (lineaDebajoDeLosNombres, js/estilos-mapa.js), y se lee ahí (helpers/mapa-leaflet.js).
  *   MC-4  El padre solo responde al iframe del overlay, no a cualquiera del mismo origen.
  *   MC-5  La aventura del mapa la decide el padre, la elegida: aunque el mensaje de hijo2 traiga otra aventura y
  *         otra URL, se abre `mapa-completo.html` con la elegida (docs/estudio-caminos.md, K-107). Rojo antes que
@@ -44,6 +45,7 @@ const { test, expect } = require('@playwright/test');
 const path = require('path');
 const fs = require('fs');
 const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./helpers/boot');
+const { capturarMapaLeaflet, lineasDelFondo } = require('./helpers/mapa-leaflet');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
 
@@ -57,12 +59,12 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
 
     const r = await page.evaluate(() => ({
       marcadores: document.querySelectorAll('.monumento-marker').length,
-      polylines: document.querySelectorAll('.leaflet-overlay-pane path').length,
+      mapa: document.querySelectorAll('#map.leaflet-container').length,
       texto: (document.getElementById('map')?.textContent || '').trim(),
     }));
 
     expect(r.marcadores, 'sin padre no debe pintarse ni un monumento').toBe(0);
-    expect(r.polylines, 'ni la polyline de la ruta').toBe(0);
+    expect(r.mapa, 'ni el mapa, donde va la ruta').toBe(0);
     expect(r.texto, 'debe explicar por qué no hay mapa').toContain('forma parte de la aventura');
   });
 
@@ -118,15 +120,13 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
       document.getElementById('f')?.contentDocument?.querySelectorAll('.monumento-marker').length || 0
     ), { timeout: 15000 }).toBeGreaterThan(0);
 
-    const r = await page.evaluate(() => {
-      const d = document.getElementById('f').contentDocument;
-      return {
-        marcadores: d.querySelectorAll('.monumento-marker').length,
-        polylines: d.querySelectorAll('.leaflet-overlay-pane path').length,
-      };
-    });
-    expect(r.marcadores, 'los monumentos de referencia deben aparecer').toBeGreaterThan(0);
-    expect(r.polylines, 'y la polyline de la ruta').toBeGreaterThan(0);
+    const marcadores = await page.evaluate(() => document.getElementById('f').contentDocument.querySelectorAll('.monumento-marker').length);
+    expect(marcadores, 'los monumentos de referencia deben aparecer').toBeGreaterThan(0);
+    const marco = page.frames().find((f) => f.url().includes('mapa-completo.html'));
+    await capturarMapaLeaflet(marco);
+    await expect.poll(async () => (await lineasDelFondo(marco))?.lineas.length ?? 0, {
+      timeout: 15_000, message: 'y la línea de la ruta, en el fondo del mapa',
+    }).toBeGreaterThan(0);
   });
 
   test('MC-4. Sin mapa abierto, una petición forjada no saca coordenadas de ningún sitio', async ({ page }) => {
@@ -383,7 +383,8 @@ test.describe('MC — mapa-completo recibe los datos por mensaje, no por import'
     await expect.poll(() => page.frames().some((f) => f.url().includes('mapa-completo.html')), { timeout: 10_000 }).toBe(true);
     const frame = page.frames().find((f) => f.url().includes('mapa-completo.html'));
     await frame.waitForFunction((n) => document.querySelectorAll('.monumento-marker').length === n, enLaTabla.referencias, { timeout: 30_000 });
-    expect(await frame.evaluate(() => document.querySelectorAll('.leaflet-overlay-pane path').length), 'control: y la línea de la ruta').toBeGreaterThan(0);
+    await capturarMapaLeaflet(frame);
+    await expect.poll(async () => (await lineasDelFondo(frame))?.lineas.length ?? 0, { timeout: 15_000, message: 'control: y la línea de la ruta' }).toBeGreaterThan(0);
   });
 
   test('MC-12. Los números de la parada actual, en verde aunque estén completados; los demás completados, en rojo', async ({ page }) => {

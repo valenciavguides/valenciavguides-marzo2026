@@ -3,17 +3,22 @@
  *
  * POR QUE EXISTE
  *
- * El satélite (las ortofotos del PNOA) se pinta más vivo, con la pintura que eligió el usuario entre cinco muestras (la D:
- * `raster-saturation` 0,65, `raster-contrast` 0,3 y `raster-brightness-min` 0,05, `PINTURA_SATELITE` en js/estilos-mapa.js).
- * Su miniatura del selector de mapa es una tesela del PNOA, y la imita con un filtro SVG hecho con los mismos valores y las
- * mismas fórmulas que aplica MapLibre a una capa raster (`_filtroComoLaPintura`, codigo-padre.html).
+ * El satélite (las ortofotos del PNOA) se pinta más vivo, con una pintura que cambia con el zoom (`PINTURA_SATELITE` en
+ * js/estilos-mapa.js), la propuesta que eligió el usuario: de lejos, hasta el zoom 15,5, la muestra D (`raster-saturation`
+ * 0,65, `raster-contrast` 0,3 y `raster-brightness-min` 0,05); de cerca, desde el 17,5, la B (0,7, 0,2 y 0,08); entre los
+ * dos, la mezcla lineal. Su miniatura del selector de mapa es una tesela del PNOA de zoom 13, y la imita con un filtro SVG
+ * hecho con la pintura de ese zoom (`pinturaSateliteEnZoom`: la de lejos) y las mismas fórmulas que aplica MapLibre a una
+ * capa raster (`_filtroComoLaPintura`, codigo-padre.html).
  *
- *   SV-1  Con el MapLibre de verdad: la capa del satélite lleva esa pintura.
- *   SV-2  La miniatura, con una tesela de un solo color: la del satélite pinta lo que daría el shader de MapLibre con esa
- *         pintura (la saturación contra la media de R, G y B, el contraste alrededor de 0,5 y el brillo entre su mínimo y
- *         su máximo). Control: la del callejero, sin filtro, pinta el color tal cual.
+ *   SV-1  Con el MapLibre de verdad: la capa del satélite lleva esa pintura, la que va de la D a la B con el zoom.
+ *   SV-2  La miniatura, con una tesela de un solo color: la del satélite pinta lo que daría el shader de MapLibre con la
+ *         pintura de lejos (la saturación contra la media de R, G y B, el contraste alrededor de 0,5 y el brillo entre su
+ *         mínimo y su máximo). Control: la del callejero, sin filtro, pinta el color tal cual.
+ *   SV-3  Con el MapLibre de verdad, en los zooms 15,5, 16,5 y 17,5: la pintura que aplica (la evaluada por MapLibre en ese
+ *         zoom) es la D, la mezcla y la B, y `pinturaSateliteEnZoom` da lo mismo.
  *
- * ROJO ANTES QUE VERDE: sin la pintura cae SV-1; sin el filtro de la miniatura, SV-2 (pinta el color tal cual).
+ * ROJO ANTES QUE VERDE: con la pintura fija de antes caen SV-1 y SV-3; sin el filtro de la miniatura, SV-2 (pinta el color
+ * tal cual).
  */
 'use strict';
 
@@ -24,7 +29,13 @@ const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./help
 const { arrancarConMapLibreReal } = require('./helpers/maplibre-real');
 
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
-const PINTURA = { 'raster-saturation': 0.65, 'raster-contrast': 0.3, 'raster-brightness-min': 0.05 };
+const LEJOS = { 'raster-saturation': 0.65, 'raster-contrast': 0.3, 'raster-brightness-min': 0.05 };
+const CERCA = { 'raster-saturation': 0.7, 'raster-contrast': 0.2, 'raster-brightness-min': 0.08 };
+const ZOOM_LEJOS = 15.5;
+const ZOOM_CERCA = 17.5;
+/** La pintura a una fracción `t` del camino de la de lejos a la de cerca. */
+const mezcla = (t) => Object.fromEntries(Object.keys(LEJOS).map((clave) => [clave, LEJOS[clave] + (CERCA[clave] - LEJOS[clave]) * t]));
+const redondear = (pintura) => Object.fromEntries(Object.entries(pintura).map(([clave, v]) => [clave, Math.round(v * 1e6) / 1e6]));
 const COLOR = [150, 110, 90];
 
 // ── PNG: uno de un solo color para servir, y la lectura de un píxel de una captura ──
@@ -131,13 +142,37 @@ function comoMapLibre([r, g, b], pintura) {
 const cerca = (a, b, margen) => a.every((v, i) => Math.abs(v - b[i]) <= margen);
 
 test.describe('SV — El satélite, más vivo, y su miniatura igual que el mapa', () => {
-  test('SV-1. Con el MapLibre de verdad, la capa del satélite lleva la pintura elegida', async ({ page, context }) => {
+  test('SV-1. Con el MapLibre de verdad, la capa del satélite lleva la pintura elegida, de la D a la B con el zoom', async ({ page, context }) => {
     test.setTimeout(120_000);
     await arrancarConMapLibreReal(page, context, { lat: 39.47876, lng: -0.37626 });
     const pintura = await page.evaluate((claves) => Object.fromEntries(
       claves.map((clave) => [clave, globalThis.__e2eMapa.getPaintProperty('satelite-layer', clave)]),
-    ), Object.keys(PINTURA));
-    expect(pintura).toEqual(PINTURA);
+    ), Object.keys(LEJOS));
+    expect(pintura).toEqual(Object.fromEntries(Object.keys(LEJOS).map((clave) => [clave, ['interpolate', ['linear'], ['zoom'], ZOOM_LEJOS, LEJOS[clave], ZOOM_CERCA, CERCA[clave]]])));
+  });
+
+  test('SV-3. Con el MapLibre de verdad, la pintura que aplica: la D de lejos, la B de cerca y la mezcla entre las dos', async ({ page, context }) => {
+    test.setTimeout(120_000);
+    await arrancarConMapLibreReal(page, context, { lat: 39.47876, lng: -0.37626 });
+    for (const [zoom, esperada] of [[ZOOM_LEJOS, LEJOS], [(ZOOM_LEJOS + ZOOM_CERCA) / 2, mezcla(0.5)], [ZOOM_CERCA, CERCA]]) {
+      const medido = await page.evaluate(async ({ z, claves }) => {
+        const mapa = globalThis.__e2eMapa;
+        const pintado = new Promise((r) => { mapa.once('render', r); });
+        mapa.jumpTo({ zoom: z });
+        await pintado;
+        // Lo que MapLibre evalúa de la pintura en el zoom de ahora, al pintar: lo que llega al shader.
+        const capa = mapa.style.getLayer('satelite-layer');
+        const { pinturaSateliteEnZoom } = await import('/js/estilos-mapa.js');
+        return {
+          zoom: mapa.getZoom(),
+          enElMapa: Object.fromEntries(claves.map((clave) => [clave, capa.paint.get(clave)])),
+          enLaMiniatura: pinturaSateliteEnZoom(z),
+        };
+      }, { z: zoom, claves: Object.keys(LEJOS) });
+      expect(medido.zoom, 'control: el mapa, en ese zoom').toBe(zoom);
+      expect(redondear(medido.enElMapa), `zoom ${zoom}: la pintura que aplica MapLibre`).toEqual(redondear(esperada));
+      expect(redondear(medido.enLaMiniatura), `zoom ${zoom}: y pinturaSateliteEnZoom, la misma`).toEqual(redondear(esperada));
+    }
   });
 
   test.describe('sin service worker', () => {
@@ -169,7 +204,8 @@ test.describe('SV — El satélite, más vivo, y su miniatura igual que el mapa'
     await expect.poll(async () => (await opcion(1).boundingBox())?.height, { timeout: 5_000 }).toBeGreaterThan(20);
     const callejero = pixelDelCentro(await opcion(2).screenshot());
     expect(cerca(callejero, COLOR, 4), `control: la del callejero, tal cual (${callejero} frente a ${COLOR})`).toBe(true);
-    const esperado = comoMapLibre(COLOR, PINTURA);
+    // La miniatura es una tesela del zoom 13, más lejos que el 15,5: la pintura de lejos.
+    const esperado = comoMapLibre(COLOR, LEJOS);
     const satelite = pixelDelCentro(await opcion(1).screenshot());
     expect(cerca(satelite, esperado, 6), `la del satélite, como el mapa (${satelite} frente a ${esperado})`).toBe(true);
   });

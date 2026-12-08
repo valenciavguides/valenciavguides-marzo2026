@@ -17,6 +17,7 @@ import { CONFIG } from './config.js';
 import { TIPOS_MENSAJE, MODOS, TIPOS_NAVEGABLES, esModoValido } from './constants.js';
 import { validarCoordenadas } from './validacion.js';
 import { ajustarTimeoutPorConexion, calcularDistancia, puntoMasCercanoEnLinea, puntosDelCamino, retryUntilAvailable, pedirPosicionPuntual, consultarPermisoGeolocalizacion } from './utils.js';
+import { anadirDebajoDeLosNombres, capasDeLinea, esEstiloSinCargar, pinturaDelBorde, BORDE_DE_LINEA, OPACIDAD_DEL_BORDE } from './estilos-mapa.js';
 import logger from './logger.js';
 
 /**
@@ -498,21 +499,8 @@ function _encuadreAlejado(origen, destino, zoomTope) {
 }
 
 /**
- * True si el error es el que da MapLibre al pedirle una fuente o una capa antes de que su
- * estilo esté cargado («Style is not done loading.»). Es lo único que impide crearlas: las
- * teselas que falten por llegar no lo impiden (medido, docs/estudio-caminos.md, K-181). Por
- * eso las capas se crean en el acto y solo esta respuesta las aplaza. Preguntar antes con
- * isStyleLoaded() no sirve: dice que no mientras a cualquier fuente le queda una tesela por
- * llegar, y en AVENTURA el mapa casi siempre se está moviendo (el vuelo a cada parada, la
- * cámara que sigue al usuario) — así el círculo naranja no llegaba a dibujarse nunca.
- */
-function _esEstiloSinCargar(error) {
-    return /Style is not done loading/.test(String(error?.message || ''));
-}
-
-/**
  * Envoltorio para la capa que MapLibre no deja crear todavía porque su estilo no está
- * cargado (_esEstiloSinCargar). Se engancha al evento 'idle' del mapa —el que sale cada vez
+ * cargado (esEstiloSinCargar, js/estilos-mapa.js). Se engancha al evento 'idle' del mapa —el que sale cada vez
  * que el mapa queda quieto y con todo cargado—, no a 'load': 'load' sale una sola vez en la
  * vida del mapa, y una espera enganchada después no llegaba nunca. En cuanto llega, ejecuta
  * `factory()`, la creación real de la capa. Cualquier setLatLngs/setLatLng/setStyle llamado
@@ -582,15 +570,17 @@ function _crearMarcadorHTML(coords, html, opciones = {}) {
 let _capaSeq = 0;
 
 /**
- * Crea una polilínea MapLibre (fuente GeoJSON + capa 'line') envuelta en un objeto
- * con la pequeña API de L.Polyline que usa este fichero (setLatLngs/setStyle/remove),
- * para minimizar los cambios en el código que la consume.
+ * Crea una polilínea MapLibre (fuente GeoJSON + capa 'line', con su borde blanco debajo si lo lleva) envuelta en un
+ * objeto con la pequeña API de L.Polyline que usa este fichero (setLatLngs/setStyle/remove), para minimizar los cambios
+ * en el código que la consume. Va debajo de los nombres de calle del mapa (anadirDebajoDeLosNombres, js/estilos-mapa.js).
  * @param {Array<{lat:number,lng:number}|[number,number]>} puntos
  * @param {Object} [estilo]
  * @param {string} [estilo.color='#3388ff']
  * @param {number} [estilo.weight=4]
  * @param {number} [estilo.opacity=0.8]
  * @param {string|Array<number>|null} [estilo.dashArray]
+ * @param {number} [estilo.borde] - El borde blanco: cuánto más ancho que la línea, en px (capasDeLinea, js/estilos-mapa.js).
+ *   Sin él, la línea va sin borde.
  */
 function _crearPolyline(puntos, estilo = {}) {
     const id = `vv-polyline-${_capaSeq++}`;
@@ -605,22 +595,18 @@ function _crearPolyline(puntos, estilo = {}) {
             data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: aCoords(puntos) } }
         });
     } catch (error) {
-        if (!_esEstiloSinCargar(error)) throw error;
+        if (!esEstiloSinCargar(error)) throw error;
         logger.warn('[MAPA] _crearPolyline: el estilo del mapa aún no está cargado; la línea se crea cuando el mapa quede quieto');
         return _crearCapaDiferida('polyline', () => _crearPolyline(puntos, estilo));
     }
-    _mapaInstance.addLayer({
-        id: layerId,
-        type: 'line',
-        source: sourceId,
-        layout: { 'line-join': 'round', 'line-cap': 'round' },
-        paint: {
-            'line-color': estilo.color || '#3388ff',
-            'line-width': estilo.weight || 4,
-            'line-opacity': estilo.opacity ?? 0.8,
-            ...(dash ? { 'line-dasharray': dash } : {})
-        }
-    });
+    const capas = capasDeLinea(layerId, sourceId, {
+        'line-color': estilo.color || '#3388ff',
+        'line-width': estilo.weight || 4,
+        'line-opacity': estilo.opacity ?? 0.8,
+        ...(dash ? { 'line-dasharray': dash } : {})
+    }, { borde: estilo.borde });
+    anadirDebajoDeLosNombres(_mapaInstance, capas);
+    const bordeId = estilo.borde ? `${layerId}-borde` : null;
 
     return {
         _tipo: 'polyline',
@@ -635,10 +621,15 @@ function _crearPolyline(puntos, estilo = {}) {
             if (nuevoEstilo.opacity !== undefined) _mapaInstance.setPaintProperty(layerId, 'line-opacity', nuevoEstilo.opacity);
             if (nuevoEstilo.weight !== undefined) _mapaInstance.setPaintProperty(layerId, 'line-width', nuevoEstilo.weight);
             if (nuevoEstilo.color !== undefined) _mapaInstance.setPaintProperty(layerId, 'line-color', nuevoEstilo.color);
+            // El borde sigue a su línea: se ve cuando se ve ella (_ocultarNavegacion y revelarNavegacion cambian su opacidad)
+            // y crece con ella al cambiar de zoom (el 'zoomend' de registrarListenerZoom).
+            if (!bordeId || !_mapaInstance.getLayer(bordeId)) return;
+            if (nuevoEstilo.opacity !== undefined) _mapaInstance.setPaintProperty(bordeId, 'line-opacity', nuevoEstilo.opacity === 0 ? 0 : OPACIDAD_DEL_BORDE);
+            if (nuevoEstilo.weight !== undefined) _mapaInstance.setPaintProperty(bordeId, 'line-width', pinturaDelBorde(nuevoEstilo.weight, estilo.borde)['line-width']);
         },
         remove() {
             if (!_mapaInstance) return;
-            if (_mapaInstance.getLayer(layerId)) _mapaInstance.removeLayer(layerId);
+            for (const capa of capas) if (_mapaInstance.getLayer(capa.id)) _mapaInstance.removeLayer(capa.id);
             if (_mapaInstance.getSource(sourceId)) _mapaInstance.removeSource(sourceId);
         }
     };
@@ -687,18 +678,21 @@ function _crearCirculoGeografico(coords, radioM, estilo = {}) {
     try {
         _mapaInstance.addSource(sourceId, { type: 'geojson', data: build(coords) });
     } catch (error) {
-        if (!_esEstiloSinCargar(error)) throw error;
+        if (!esEstiloSinCargar(error)) throw error;
         logger.warn('[MAPA] _crearCirculoGeografico: el estilo del mapa aún no está cargado; el círculo se crea cuando el mapa quede quieto');
         return _crearCapaDiferida('circulo', () => _crearCirculoGeografico(coords, radioM, estilo));
     }
-    _mapaInstance.addLayer({
-        id: fillId, type: 'fill', source: sourceId,
-        paint: { 'fill-color': estilo.fillColor || estilo.color || '#000', 'fill-opacity': estilo.fillOpacity ?? 0.2 }
-    });
-    _mapaInstance.addLayer({
-        id: lineId, type: 'line', source: sourceId,
-        paint: { 'line-color': estilo.color || '#000', 'line-width': estilo.weight ?? 1 }
-    });
+    // Debajo de los nombres de calle del mapa (js/estilos-mapa.js).
+    anadirDebajoDeLosNombres(_mapaInstance, [
+        {
+            id: fillId, type: 'fill', source: sourceId,
+            paint: { 'fill-color': estilo.fillColor || estilo.color || '#000', 'fill-opacity': estilo.fillOpacity ?? 0.2 }
+        },
+        {
+            id: lineId, type: 'line', source: sourceId,
+            paint: { 'line-color': estilo.color || '#000', 'line-width': estilo.weight ?? 1 }
+        }
+    ]);
 
     return {
         _tipo: 'circulo',
@@ -1515,12 +1509,14 @@ function dibujarTramo(tramo) {
             throw new Error('Mapa no inicializado');
         }
 
-        // Usar valores escalados según pantalla y zoom
+        // Usar valores escalados según pantalla y zoom. Con el borde blanco de la muestra elegida por el usuario (la línea
+        // de navegación, la verde de puntos, va sin él: «sólo los puntos verdes»).
         const peso = getPolylineEscalado();
         return _crearPolyline(puntos, {
             color: '#3388ff',
             weight: peso.tramo,
-            opacity: 0.7
+            opacity: 0.7,
+            borde: BORDE_DE_LINEA
         });
     } catch (error) {
         logger.error('Error al dibujar tramo:', error);

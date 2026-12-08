@@ -248,7 +248,7 @@ test.describe('MU — El marcador de posición propia sigue al zoom', () => {
         addSource() { return fakeMap; },
         addLayer(layer) { capas[layer.id] = layer; return fakeMap; },
         getSource() { return { setData() {} }; },
-        getLayer(id) { return capas[id] ? {} : undefined; },
+        getLayer(id) { return capas[id] ? {} : undefined; }, getLayersOrder() { return Object.keys(capas); },
         removeLayer() {}, removeSource() {}, setPaintProperty() {},
         getZoom() { return z; },
         getCanvasContainer() { return document.createElement('div'); },

@@ -127,6 +127,7 @@ const EXCEPCIONES = [
   { fichero: 'En-busca-del-tesoro.html', linea: "contenedor.style.setProperty('--btn-font-size'", motivo: 'los botones de P7' },
   { fichero: 'codigo-padre.html', bloque: { desde: '.galeria-numero-texto {', hasta: '.galeria-numero-texto.largo' }, motivo: 'el número dentro del círculo de la galería' },
   { fichero: 'mapa-completo.html', linea: 'font-size: clamp(0.7rem, 2.5vmin, 1rem);', motivo: 'los números de los monumentos sobre el mapa' },
+  { fichero: 'mapa-completo.html', linea: 'font-size: clamp(0.91rem, 3.25vmin, 1.3rem);', motivo: 'el número del monumento de salida, más grande que los demás' },
   // El número de mapa de los textos (decisión del usuario: 1,2 veces su texto)
   { fichero: 'css/numero-mapa.css', linea: 'font-size: 1.2em;', motivo: 'el número de mapa de los textos' },
     // La maqueta animada de la app en el vídeo de introducción (el texto de Jaime sí va con los cinco y con el color del texto)
@@ -153,7 +154,6 @@ const EXCEPCIONES = [
   { fichero: 'puzzle.html', linea: 'colors[Math.floor(Math.random() * colors.length)]', que: ['color'], motivo: 'los fuegos artificiales del puzzle' },
   { fichero: 'js/utils.js', linea: 'colores[Math.floor(Math.random() * colores.length)]', que: ['color'], motivo: 'los fuegos artificiales' },
   { fichero: 'js/funciones-mapa.js', todo: true, que: ['color'], motivo: 'los trazos y los círculos del mapa (no son texto)' },
-  { fichero: 'mapa-completo.html', linea: 'L.polyline(rutaPuntos', que: ['color'], motivo: 'el trazo de la ruta' },
   { fichero: 'js/logger.js', todo: true, que: ['color'], motivo: 'los estilos de la consola' },
 ];
 

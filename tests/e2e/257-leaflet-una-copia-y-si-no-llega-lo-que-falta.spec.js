@@ -34,6 +34,7 @@ const fs = require('fs');
 const path = require('path');
 const { injectInitSpy, stubCDNResources, gotoAndWaitForFase1 } = require('./helpers/boot');
 const { INICIO_AVENTURA1 } = require('./helpers/aventura');
+const { capturarMapaLeaflet, lineasDelFondo } = require('./helpers/mapa-leaflet');
 
 const RAIZ = path.join(__dirname, '..', '..');
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
@@ -144,7 +145,9 @@ test.describe('LF — Leaflet que no llega', () => {
 
     corte.abrir();
     await page.locator('#internet-action').click();
-    await expect.poll(() => mapa().evaluate(() => document.querySelectorAll('.leaflet-overlay-pane path').length), {
+    // La ruta va dentro del fondo de MapLibre del mapa, debajo de sus nombres de calle (helpers/mapa-leaflet.js).
+    await capturarMapaLeaflet(mapa());
+    await expect.poll(async () => (await lineasDelFondo(mapa()))?.lineas.length ?? 0, {
       timeout: 20_000, message: 'el 🌐🔄 lo trae: el mapa se monta y pinta la ruta',
     }).toBeGreaterThan(0);
     await expect.poll(() => aviso(page), { timeout: 10_000, message: 'y el aviso se quita' }).toBe(false);

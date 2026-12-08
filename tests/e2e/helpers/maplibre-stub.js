@@ -138,6 +138,7 @@
       addLayer: function (layer) { if (layer && layer.id) m._layers[layer.id] = layer; return m; },
       removeLayer: function (id) { delete m._layers[id]; return m; },
       getLayer: function (id) { return m._layers[id]; },
+      getLayersOrder: function () { return Object.keys(m._layers); },
 
       setLayoutProperty: function () { return m; },
       getLayoutProperty: function () { return undefined; },

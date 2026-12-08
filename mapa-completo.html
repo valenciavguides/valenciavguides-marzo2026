@@ -43,6 +43,18 @@
       gap: 3px;
     }
 
+    /* El monumento de salida (el número 1, esElMonumentoDeSalida en js/estilos-mapa.js), en morado y más grande, para que
+       destaque, como en las imágenes de la ruta de P7 (decisión del usuario). Va antes de los colores de completado y de
+       actual: cuando el 1 ya está hecho o es la parada actual, manda su color, y el tamaño se queda. */
+    .monumento-marker.salida {
+      background: var(--vv-color-salida);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--vv-color-salida-borde), 0 1px 4px rgba(0,0,0,0.45);
+      color: var(--vv-color-sobre-oscuro);
+      font-size: clamp(0.91rem, 3.25vmin, 1.3rem);
+      padding: 3px 10px;
+    }
+
     /* Un número de mapa completado, en rojo translúcido, y el de la parada actual (la última completada; en CASA, la
        elegida), en verde translúcido: los colores de los botones del mundo, con el número en blanco y bien visible
        (decisión del usuario). Los mismos que el listado de paradas. */
@@ -161,7 +173,7 @@
     import logger from './js/logger.js';
     import { capaQueSeCierraConAtras } from './js/capa-con-atras.js';
     import { puntosDelCamino } from './js/utils.js';
-    import { cargarLeafletConMapLibre, capaDelCallejero } from './js/estilos-mapa.js';
+    import { cargarLeafletConMapLibre, capaDelCallejero, lineaDebajoDeLosNombres, esElMonumentoDeSalida } from './js/estilos-mapa.js';
 
     // Publica el logger en el globalThis de ESTA ventana. Cada iframe tiene el suyo, y el
     // `globalThis.logger = ...` de codigo-padre.html solo alcanza al del padre: sin esta
@@ -261,19 +273,22 @@
       });
 
       if (rutaPuntos.length > 0) {
-        const polyline = L.polyline(rutaPuntos, { color: '#2255cc', weight: 5, opacity: 0.85 }).addTo(map);
-        _bounds = polyline.getBounds();
+        // Dentro del callejero, debajo de sus nombres de calle, y sin borde (decisión del usuario; js/estilos-mapa.js).
+        lineaDebajoDeLosNombres(map, rutaPuntos, { 'line-color': '#2255cc', 'line-width': 5, 'line-opacity': 0.85 });
+        _bounds = L.latLngBounds(rutaPuntos);
       }
 
       coordenadas.filter(c => c.tipo === 'referencia').forEach(ref => {
+        // El de salida, en morado, más grande y encima de los demás (esElMonumentoDeSalida, js/estilos-mapa.js).
+        const salida = esElMonumentoDeSalida(ref);
         const icono = L.divIcon({
-          html: `<div class="monumento-marker">🏛️ ${ref.mapa_numero}</div>`,
+          html: `<div class="monumento-marker${salida ? ' salida' : ''}">🏛️ ${ref.mapa_numero}</div>`,
           className: '', iconSize: null, iconAnchor: [0, 0]
         });
         const marcador = L.marker([ref.coordenadas.lat, ref.coordenadas.lng], {
           icon: icono,
           title: ref.nombre || `Monumento ${ref.mapa_numero}`,
-          zIndexOffset: 400
+          zIndexOffset: salida ? 500 : 400
         }).addTo(map).on('click', () => mostrarMonumento(ref));
         _marcadores.push({ numero: ref.mapa_numero, marcador });
       });

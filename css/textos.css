@@ -19,7 +19,8 @@
  *   --vv-texto-escala (1,12) por la escala propuesta. Dentro de un iframe pequeño, vmin se mide con el iframe: ahí manda
  *   el mínimo de cada tamaño.
  *
- * COLORES: cuatro, de contraste 4,5:1 o más sobre el crema de las ventanas (#fff8e7).
+ * COLORES: cuatro, de contraste 4,5:1 o más sobre el crema de las ventanas (#fff8e7). Y uno que no es de texto: el morado
+ *   del monumento de salida, aquí porque esta hoja la enlazan los dos sitios que lo pintan.
  */
 
 @font-face {
@@ -92,6 +93,11 @@
     --vv-color-titulos: #1a5276;
     --vv-color-secundario: #555;
     --vv-color-sobre-oscuro: #fff;
+
+    /* El morado del monumento de salida (el número 1): el fondo de su pastilla en el mapa completo y el de su círculo en
+       las imágenes de la ruta de P7 (tools/build-mapas-de-ruta.js), y su contorno. */
+    --vv-color-salida: #8e24aa;
+    --vv-color-salida-borde: #4a148c;
 }
 
 :root:lang(zh) {

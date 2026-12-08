@@ -16,10 +16,12 @@
  *
  * QUÉ PINTA
  *
- *   - La ortofoto PNOA del IGN, con la pintura del satélite del padre (js/estilos-mapa.js), y su atribución en una línea.
+ *   - La ortofoto PNOA del IGN, con la pintura de lejos del satélite del padre (PINTURA_SATELITE_LEJOS, js/estilos-mapa.js:
+ *     la imagen se ve entera y pequeña), y su atribución en una línea.
  *   - La ruta como la pinta el mapa completo (mapa-completo.html, pintarRuta): el punto de cada inicio y parada y el camino
  *     de cada tramo (puntosDelCamino, js/utils.js), en orden; el mismo azul, con un borde blanco para verse sobre la foto.
- *   - Un 🏛️ en cada referencia, sin número ni nombre, y el del inicio (las Torres de Serranos) más grande y en violeta.
+ *   - Un 🏛️ en cada referencia, sin número ni nombre; el de salida (el número 1, las Torres de Serranos en las siete), en su
+ *     sitio, más grande y en morado, como en el mapa completo (esElMonumentoDeSalida, js/estilos-mapa.js).
  *   - El logo alargado y una rosa de los vientos que señala el norte real, cada uno en el hueco que más se aparta de la
  *     línea y de los 🏛️ (no tapan ninguno).
  *   En vertical, 1080×1920. Si la ruta es alargada, el mapa se gira para que su eje largo vaya de arriba abajo.
@@ -81,17 +83,18 @@ const PAGINA = `<!doctype html><html lang="es"><head><meta charset="utf-8"><link
 #m{position:absolute;inset:0}
 .mon{position:absolute;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid #8B6914;
 box-shadow:0 1px 4px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1}
-.mon.inicio{width:66px;height:66px;font-size:36px;background:#8e24aa;border:4px solid #fff;box-shadow:0 0 0 2px #4a148c,0 2px 8px rgba(0,0,0,.55)}
+.mon.salida{width:66px;height:66px;font-size:36px;background:var(--vv-color-salida);border:4px solid #fff;
+box-shadow:0 0 0 2px var(--vv-color-salida-borde),0 2px 8px rgba(0,0,0,.55)}
 .pie{position:absolute;left:0;right:0;bottom:0;height:46px;background:rgba(255,255,255,.92);font:24px 'VV Atkinson',sans-serif;color:#444;
 display:flex;align-items:center;padding:0 22px}
 .logo{position:absolute;background:rgba(255,255,255,.9);border-radius:22px;padding:14px 22px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .logo img{display:block;width:100%;height:auto}
 .rosa{position:absolute}</style>
 <script type="module">
-import { fuentePNOA, PINTURA_SATELITE } from '/js/estilos-mapa.js';
+import { fuentePNOA, PINTURA_SATELITE_LEJOS, capasDeLinea, esElMonumentoDeSalida } from '/js/estilos-mapa.js';
 import { puntosDelCamino } from '/js/utils.js';
 maplibregl.setWorkerUrl('/js/vendor/maplibre-gl-csp-worker.js');
-globalThis.pintarMapaDeRuta = (entradas) => globalThis.pintar(entradas, { fuentePNOA, PINTURA_SATELITE, puntosDelCamino });
+globalThis.pintarMapaDeRuta = (entradas) => globalThis.pintar(entradas, { fuentePNOA, PINTURA_SATELITE_LEJOS, capasDeLinea, esElMonumentoDeSalida, puntosDelCamino });
 globalThis.__listo = true;
 </script></head><body><div id="lienzo"><div id="m"></div></div></body></html>`;
 
@@ -107,22 +110,21 @@ ${[0, 90, 180, 270].map((a) => `<g transform="rotate(${a})"><polygon points="0,-
 <text x="0" y="-98" fill="#c0392b">N</text><text x="98" y="0">E</text><text x="0" y="98">S</text><text x="-98" y="0">O</text></g></svg>`;
 
 /** Se ejecuta en la página (la pasa Playwright como texto): pinta una aventura y espera a que todo haya llegado. */
-async function pintar(entradas, { fuentePNOA, PINTURA_SATELITE, puntosDelCamino }) {
+async function pintar(entradas, { fuentePNOA, PINTURA_SATELITE_LEJOS, capasDeLinea, esElMonumentoDeSalida, puntosDelCamino }) {
     const { ANCHO, ALTO, ROSA, ATRIBUCION } = globalThis.__constantes;
     const ruta = [];
     for (const e of entradas) {
         if (e.tipo === 'parada' || e.tipo === 'inicio') ruta.push([e.coordenadas.lng, e.coordenadas.lat]);
         else if (e.tipo === 'tramo') for (const p of puntosDelCamino(e)) ruta.push([p.lng, p.lat]);
     }
-    // El inicio de la aventura (las Torres de Serranos en las siete), en violeta: un color que no sale ni en la foto ni en
-    // la línea, ni es el verde o el rojo de lo actual y lo completado. Una referencia en el mismo sitio (a menos de 40 m)
-    // no lleva otro 🏛️ encima.
-    const inicio = entradas.find((e) => e.tipo === 'inicio');
-    const puntoInicio = inicio ? [inicio.coordenadas.lng, inicio.coordenadas.lat] : null;
-    const metros = (a, b) => Math.hypot((a[0] - b[0]) * 111320 * Math.cos(a[1] * Math.PI / 180), (a[1] - b[1]) * 110540);
-    const monumentos = entradas.filter((e) => e.tipo === 'referencia').map((e) => [e.coordenadas.lng, e.coordenadas.lat])
-        .filter((p) => !puntoInicio || metros(p, puntoInicio) >= 40);
-    const todos = [...ruta, ...monumentos, ...(puntoInicio ? [puntoInicio] : [])];
+    // El monumento de salida (el número 1: las Torres de Serranos en las siete), en su sitio y en morado: un color que no
+    // sale ni en la foto ni en la línea, ni es el verde o el rojo de lo actual y lo completado. Uno por aventura.
+    const referencias = entradas.filter((e) => e.tipo === 'referencia');
+    const enElMapa = (e) => [e.coordenadas.lng, e.coordenadas.lat];
+    const monumentos = referencias.filter((e) => !esElMonumentoDeSalida(e)).map(enElMapa);
+    const salida = referencias.filter(esElMonumentoDeSalida).map(enElMapa);
+    if (salida.length !== 1) throw new Error(`${salida.length} monumentos de salida (el número 1 del mapa); tiene que haber uno`);
+    const todos = [...ruta, ...monumentos, ...salida];
     // El giro: el eje largo de los puntos (componentes principales, en metros), de arriba abajo si la ruta es alargada.
     const lat0 = todos.reduce((s, p) => s + p[1], 0) / todos.length;
     const lng0 = todos.reduce((s, p) => s + p[0], 0) / todos.length;
@@ -142,9 +144,9 @@ async function pintar(entradas, { fuentePNOA, PINTURA_SATELITE, puntosDelCamino 
     const map = new maplibregl.Map({
         container: 'm', attributionControl: false, interactive: false, center: [lng0, lat0], zoom: 14, bearing,
         style: { version: 8, sources: { pnoa: fuentePNOA(), ruta: { type: 'geojson', data: linea } }, layers: [
-            { id: 'pnoa', type: 'raster', source: 'pnoa', paint: PINTURA_SATELITE },
-            { id: 'ruta-borde', type: 'line', source: 'ruta', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': 16, 'line-opacity': 0.85 } },
-            { id: 'ruta', type: 'line', source: 'ruta', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#2255cc', 'line-width': 10 } },
+            { id: 'pnoa', type: 'raster', source: 'pnoa', paint: PINTURA_SATELITE_LEJOS },
+            // La línea, con su borde blanco para verse sobre la foto (capasDeLinea, js/estilos-mapa.js).
+            ...capasDeLinea('ruta', 'ruta', { 'line-color': '#2255cc', 'line-width': 10 }, { borde: 6 }),
         ] },
     });
     // El encuadre se mide en la pantalla ya girada: cameraForBounds encajaría la caja de latitud y longitud, que girada es
@@ -182,8 +184,8 @@ async function pintar(entradas, { fuentePNOA, PINTURA_SATELITE, puntosDelCamino 
         lienzo.appendChild(d);
     };
     for (const m of monumentos) ponerMonumento(m, 'mon', 30);
-    // El del inicio, el último: encima de los demás.
-    if (puntoInicio) ponerMonumento(puntoInicio, 'mon inicio', 38);
+    // El de salida, el último: encima de los demás.
+    ponerMonumento(salida[0], 'mon salida', 38);
     const pie = document.createElement('div');
     pie.className = 'pie';
     pie.textContent = ATRIBUCION;
@@ -224,7 +226,7 @@ async function pintar(entradas, { fuentePNOA, PINTURA_SATELITE, puntosDelCamino 
     rosa.innerHTML = ROSA;
     lienzo.appendChild(rosa);
     await document.fonts.ready;
-    return { bearing: Math.round(bearing), holguraLogo: Math.round(sitioLogo.g), holguraRosa: Math.round(sitioRosa.g) };
+    return { bearing: Math.round(bearing), holguraLogo: Math.round(sitioLogo.g), holguraRosa: Math.round(sitioRosa.g), monumentos: monumentos.length + salida.length };
 }
 
 async function main() {
@@ -258,7 +260,7 @@ async function main() {
             const info = await pagina.evaluate((entradas) => globalThis.pintarMapaDeRuta(entradas), DATOS_AVENTURAS[aventura].coordenadas);
             fs.mkdirSync(path.dirname(path.join(RAIZ, ruta)), { recursive: true });
             await pagina.locator('#lienzo').screenshot({ path: path.join(RAIZ, ruta), type: 'jpeg', quality: 85 });
-            console.log(`[build-mapas-de-ruta] ${ruta} (giro ${info.bearing}°, holgura del logo ${info.holguraLogo} px y de la rosa ${info.holguraRosa} px)`);
+            console.log(`[build-mapas-de-ruta] ${ruta} (${info.monumentos} 🏛️, giro ${info.bearing}°, holgura del logo ${info.holguraLogo} px y de la rosa ${info.holguraRosa} px)`);
             if (info.holguraLogo < 0 || info.holguraRosa < 0) throw new Error(`${aventura}: el logo o la rosa tapan la ruta o un 🏛️`);
         }
     } finally {

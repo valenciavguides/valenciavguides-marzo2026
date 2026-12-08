@@ -11,9 +11,8 @@
  * El spec acerca con la tecla «+» del teclado numérico, que Leaflet atiende con el mapa enfocado: llega igual a todos los
  * navegadores (la rueda no se puede mandar en el iPhone del arnés, ni un pellizco en ninguno). Pulsa más veces que niveles
  * hay del 15 al tope; las que sobran, o una que Leaflet no atienda a mitad de un acercamiento, dejan el mapa como estaba.
- * El mapa de Leaflet y el de MapLibre del fondo se leen en la página: el de Leaflet, al cambiar el tamaño de la ventana (la
- * página llama a su `invalidateSize()`, que empieza por `L.Map.prototype.getSize`); el del fondo, en la capa del mapa
- * (`getMaplibreMap()`).
+ * El mapa de Leaflet y el de MapLibre del fondo se leen en la página: el de Leaflet, al cambiar el tamaño de la ventana
+ * (capturarMapaLeaflet, helpers/mapa-leaflet.js); el del fondo, en la capa del mapa (`getMaplibreMap()`).
  *
  *   ZM-1  El mapa se acerca como mucho al 19, y ahí su fondo está pintado: el MapLibre del fondo, en su 18 y cargado.
  *   ZM-2  Control: al abrirse, en el 15, su fondo está pintado: el MapLibre del fondo, en su 14 y cargado.
@@ -26,6 +25,7 @@
 
 const { test, expect } = require('@playwright/test');
 const { abrirHijoEnMarco } = require('./helpers/boot');
+const { capturarMapaLeaflet } = require('./helpers/mapa-leaflet');
 
 /** El mapa tal como está: el zoom de Leaflet, el de su fondo de MapLibre, si el fondo ha cargado, y si Leaflet anima. */
 const estado = (marco) => marco.evaluate(() => {
@@ -47,14 +47,7 @@ async function abrirMapa(page) {
   await page.route('https://tiles.openfreemap.org/**', (route) => route.fulfill({ status: 404, body: '' }));
   const marco = await abrirHijoEnMarco(page, 'mapa-completo.html', { esperarPreparado: false });
   await marco.waitForFunction(() => globalThis.L?.Map && document.querySelector('#map .leaflet-gl-layer canvas'), null, { timeout: 30_000 });
-  // El mapa de Leaflet de la página: al cambiar el tamaño de la ventana, la página llama a su invalidateSize(), que empieza
-  // por getSize().
-  await marco.evaluate(() => {
-    const getSize = globalThis.L.Map.prototype.getSize;
-    globalThis.L.Map.prototype.getSize = function (...argumentos) { globalThis.__leaflet ??= this; return getSize.apply(this, argumentos); };
-    globalThis.dispatchEvent(new Event('resize'));
-  });
-  await marco.waitForFunction(() => globalThis.__leaflet, null, { timeout: 10_000 });
+  await capturarMapaLeaflet(marco);
   await expect.poll(async () => quieto(await estado(marco)), { message: 'al abrirse pinta su fondo', timeout: 15_000 }).toBe(true);
   return marco;
 }
