@@ -6062,19 +6062,19 @@ Hay dos puntos donde un frame lee algo de la ventana de arriba sin pasar por el 
 ```javascript
 // js/indice-aventuras.js
 export const MAPEO_IDIOMAS = {
-    es: { nombre: 'Español' },
-    en: { nombre: 'English' },
-    fr: { nombre: 'Français' },
-    it: { nombre: 'Italiano' },
-    nl: { nombre: 'Nederlands' },
-    ja: { nombre: '日本語' },
-    de: { nombre: 'Deutsch' },
-    zh: { nombre: '中文' },
-    pl: { nombre: 'Polski' },
-    pt: { nombre: 'Português' },
-    ru: { nombre: 'Русский' },
-    uk: { nombre: 'Українська' }
-}
+    es: { nombre: 'Español', bandera: 'imagenes/imagenes-aplicación/bandera_españa.png' },
+    en: { nombre: 'English', bandera: 'imagenes/imagenes-aplicación/bandera_inglesa.png' },
+    fr: { nombre: 'Français', bandera: 'imagenes/imagenes-aplicación/bandera_francia.png' },
+    it: { nombre: 'Italiano', bandera: 'imagenes/imagenes-aplicación/bandera_italia.png' },
+    nl: { nombre: 'Nederlands', bandera: 'imagenes/imagenes-aplicación/bandera_paises_bajos.png' },
+    ja: { nombre: '日本語', bandera: 'imagenes/imagenes-aplicación/bandera_japon.png' },
+    de: { nombre: 'Deutsch', bandera: 'imagenes/imagenes-aplicación/bandera_alemania.png' },
+    zh: { nombre: '中文', bandera: 'imagenes/imagenes-aplicación/bandera_china.png' },
+    pl: { nombre: 'Polski', bandera: 'imagenes/imagenes-aplicación/bandera_polonia.png' },
+    pt: { nombre: 'Português', bandera: 'imagenes/imagenes-aplicación/bandera_portugal.png' },
+    ru: { nombre: 'Русский', bandera: 'imagenes/imagenes-aplicación/bandera_rusia.png' },
+    uk: { nombre: 'Українська', bandera: 'imagenes/imagenes-aplicación/bandera_ucrania.png' }
+};
 ```
 
 ---
@@ -9416,7 +9416,7 @@ Cada fichero de datos de `PROTECTED_FILES` se carga por su función de `js/data-
 | `aventuras-ID-padre.js` | `import` estático en la cabecera del Script 1 de `codigo-padre.html` (más un `await import()` en Script 2, que reaprovecha el módulo ya cargado) | ninguna | público (§2.2; §22.0, n.º 13): no rompe |
 | `coordenadas-aventuras.js` | solo vía `cargarCoordenadas()`: la fase 2, la aventura elegida | `cargarCoordenadas(aventuraId)` | ✅ por su función |
 | `audios-aventuras.js` | vía `cargarAudios()` (la fase 2, la aventura y el idioma elegidos, y el audio de cada parada) y, para los títulos, `cargarTextos()` | `cargarAudios(aventuraId, idioma)` | ✅ por su función |
-| `indice-aventuras.js` | `await import()` en FASE 1 y en `En-busca-del-tesoro.html` | `cargarIndice()` | no está en `PROTECTED_FILES` (es el catálogo): no rompe |
+| `indice-aventuras.js` | `await import()` en FASE 1 y en `En-busca-del-tesoro.html` (P2, P3 y P7), e `import` estático en `video-intro.html` (la ventana de las banderas) | `cargarIndice()` | no está en `PROTECTED_FILES` (es el catálogo): no rompe |
 | `puzzles-aventuras.js` | solo vía `cargarPuzzle()`, al pedirse un reto de puzzle | `cargarPuzzle(aventuraId, puzzleId)` | ✅ por su función |
 | `mapas-de-ruta.js` | `importarConReintentos()` en `En-busca-del-tesoro.html` (P7) | ninguna | público: la selección enseña sus imágenes antes de pagar (§22.0, n.º 13) |
 | `publico/` (los `.json` de la demo) | `fetch()` en `En-busca-del-tesoro.html` (`_leerPublico()`) y en `video-intro.html` | ninguna | público: copias de lo que enseña la demo gratis, hechas por `tools/build-demo.js` (§22.0, n.º 26) |
@@ -11387,7 +11387,7 @@ Después  Padre recibe HIJO_PREPARADO de cada hijo (independiente, por hijo):
 | `puzzles-aventuras.js` | Cada puzzle con su `id` y su `imagen`; el tamaño (3×3) y el tiempo (180 s) los pone `puzzle.html`. |
 | `aventuras-ID-padre.js` | Arrays `elementosIDpadre`: la secuencia ordenada de elementos que el padre usa para saber en qué punto del recorrido está. |
 | `mapas-de-ruta.js` | La tabla de la imagen de la ruta de cada aventura que enseña la selección en P7 (`MAPAS_DE_RUTA`, §14). No gestiona tiles del mapa interactivo — esos los configura directamente `codigo-padre.html`. |
-| `indice-aventuras.js` | Metadatos de cada aventura (`nombre`, `disponible`, `distanciaKm`, `vehiculo`, `categoria`, `tiempoEstimado`, los totales de paradas, tramos, retos, monumentos y audios, `idiomas`) y `MAPEO_IDIOMAS`. |
+| `indice-aventuras.js` | Metadatos de cada aventura (`nombre`, `disponible`, `distanciaKm`, `vehiculo`, `categoria`, `tiempoEstimado`, los totales de paradas, tramos, retos, monumentos y audios, `idiomas`) y `MAPEO_IDIOMAS` (el catálogo de idiomas: el nombre y la bandera de cada uno, §9.2.2). |
 
 ---
 
