@@ -52,7 +52,9 @@ async function injectInitSpy(page) {
  * Sustituye el motor de mapas del padre, vendorizado en local (js/vendor/maplibre-gl-csp.js y su CSS), por un fichero
  * vacío, para que los tests no dependan de un contexto WebGL real: el MapLibre de mentira (maplibre-stub.js) se inyecta
  * con addInitScript, y si el script real llegara a ejecutarse, sobrescribiría globalThis.maplibregl y anularía el stub.
- * Leaflet (js/vendor/leaflet.js) no se sustituye: el mapa completo y el vídeo de introducción corren con el de verdad.
+ * Solo en el documento de arriba, el padre: los marcos (el mapa completo y el vídeo de introducción) reciben el de verdad,
+ * que pinta el fondo de su Leaflet (js/estilos-mapa.js), y el de mentira no se pone en ellos. Leaflet (js/vendor/leaflet.js)
+ * no se sustituye: los dos corren con el de verdad.
  * Quien quiere el de mentira (helpers/leaflet-stub.js) lo pone con addInitScript: la petición de un frame que ya
  * controla el service worker no la ve page.route.
  *
@@ -63,10 +65,19 @@ async function stubCDNResources(page) {
   // intercepción se ejecutaría de verdad y sobrescribiría globalThis.maplibregl
   // ya definido por maplibre-stub.js; nunca se solicita el worker porque el
   // stub no llega a crear un Map real que lo necesite.
+  const deUnMarco = (route) => {
+    try {
+      return route.request().frame() !== page.mainFrame();
+    } catch {
+      return false;
+    }
+  };
   await page.route('**/js/vendor/maplibre-gl-csp.js', async route => {
+    if (deUnMarco(route)) return route.continue();
     await route.fulfill({ contentType: 'text/javascript', body: '/* stubbed by E2E */' });
   });
   await page.route('**/js/vendor/maplibre-gl.css', async route => {
+    if (deUnMarco(route)) return route.continue();
     await route.fulfill({ contentType: 'text/css', body: '/* stubbed by E2E */' });
   });
 }

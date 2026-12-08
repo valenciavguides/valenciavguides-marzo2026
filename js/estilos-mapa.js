@@ -1,8 +1,9 @@
 /**
  * Los mapas de la app hechos con datos del Instituto Geográfico Nacional (IGN): el satélite, con las ortofotos del PNOA, y
  * el callejero, que la app dibuja con las teselas vectoriales del mapa base del IGN. Aquí están sus fuentes, la pintura del
- * satélite, las capas del callejero y sus atribuciones, una sola vez: los mapas que los pintan (el del padre, MapLibre) los
- * montan con estas piezas.
+ * satélite, las capas del callejero y sus atribuciones, una sola vez: los mapas que los pintan los montan con estas piezas.
+ * El del padre es de MapLibre; el mapa completo y el del vídeo de introducción son de Leaflet, con el callejero de fondo
+ * pintado por MapLibre (el complemento oficial maplibre-gl-leaflet, js/vendor/leaflet-maplibre-gl.js: capaDelCallejero).
  *
  * La licencia del IGN (Orden FOM/2807/2015: uso «libre y gratuito», CC BY 4.0) los deja usar también en una app de pago, con
  * la atribución a la vista junto al mapa. Un mapa que retoca la foto o dibuja los datos con un estilo propio es una «obra
@@ -10,11 +11,27 @@
  * monumentos, y los números de portal no se dibujan: el callejero enseña calles, manzanas, edificios, zonas verdes y agua.
  */
 
+import { cargarScriptConReintentos, transformRequestConReintentos } from './utils.js';
+
 /** Las ortofotos del PNOA (máxima actualidad), en el servicio WMTS del IGN, con la rejilla de teselas de la web (z/x/y). */
 export const URL_TESELAS_PNOA = 'https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&version=1.0.0&layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}&format=image/jpeg';
 
 /** Las teselas vectoriales del mapa base del IGN: tienen datos hasta el zoom 17, y MapLibre las amplía más allá. */
 export const URL_TESELAS_IGN = 'https://vt-mapabase.idee.es/1.0.0/mapabase/{z}/{x}/{y}.pbf';
+
+/** Las letras de los textos de los mapas (Noto Sans Regular), las de OpenFreeMap. */
+export const GLIFOS = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
+
+/** El tamaño de los nombres del callejero, [zoom, px]: más pequeños que los de las calles del satélite, como los del IGN. */
+export const TAMANO_TEXTO_CALLEJERO = [[15, 9], [17, 11], [19, 13]];
+
+/**
+ * El `text-size` de un texto del mapa: crece con el zoom entre sus paradas [zoom, px], multiplicadas por `escala` (la de la
+ * pantalla en el padre, `_tamanoDeTextoDelMapa`; 1 en los mapas de Leaflet).
+ */
+export function textoPorZoom(paradas, escala = 1) {
+    return ['interpolate', ['linear'], ['zoom'], ...paradas.flatMap(([zoom, px]) => [zoom, px * escala])];
+}
 
 // La atribución del IGN para un servicio (el <AccessConstraints> de sus capacidades) es «CC BY 4.0 scne.es», con «Obra
 // derivada de» y el producto delante cuando se retoca: el satélite lleva su pintura y nuestros nombres de calle; el
@@ -85,6 +102,35 @@ export function capasCallejero({ fuente, prefijo = 'callejero', tamanoTexto, vis
             paint: { 'text-color': CALLEJERO.texto, 'text-halo-color': CALLEJERO.halo, 'text-halo-width': 1.2 },
         },
     ];
+}
+
+/**
+ * Las librerías de los mapas de Leaflet: Leaflet, MapLibre (con su worker) y el complemento que pinta un mapa de MapLibre
+ * como una capa de Leaflet, las tres de js/vendor/, en ese orden (el complemento las necesita a las dos al cargarse), cada
+ * una con cargarScriptConReintentos. Quien las pide lo hace como lo que pide el usuario (conseguir, js/mensajeria.js).
+ * @returns {Promise<object>} Leaflet (`L`), con `L.maplibreGL`
+ */
+export async function cargarLeafletConMapLibre() {
+    await cargarScriptConReintentos('js/vendor/leaflet.js', { global: 'L' });
+    const maplibregl = await cargarScriptConReintentos('js/vendor/maplibre-gl-csp.js', { global: 'maplibregl' });
+    maplibregl.setWorkerUrl('js/vendor/maplibre-gl-csp-worker.js');
+    await cargarScriptConReintentos('js/vendor/leaflet-maplibre-gl.js', { global: 'MaplibreGLLeaflet' });
+    return globalThis.L;
+}
+
+/**
+ * El callejero como capa de fondo de un mapa de Leaflet (el mapa completo y el del vídeo de introducción): un mapa de
+ * MapLibre con las capas del callejero, sus teselas con reintentos y su atribución, que Leaflet enseña en su control. Con
+ * las librerías ya cargadas (cargarLeafletConMapLibre).
+ */
+export function capaDelCallejero() {
+    return globalThis.L.maplibreGL({
+        style: {
+            version: 8, glyphs: GLIFOS, sources: { ign: fuenteIGN(ATRIBUCION_CALLEJERO) },
+            layers: capasCallejero({ fuente: 'ign', tamanoTexto: textoPorZoom(TAMANO_TEXTO_CALLEJERO) }),
+        },
+        transformRequest: transformRequestConReintentos(globalThis.maplibregl),
+    });
 }
 
 /**

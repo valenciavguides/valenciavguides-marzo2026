@@ -3,19 +3,18 @@
  *
  * POR QUE EXISTE
  *
- * Los datos de los mapas son de otros, y sus licencias piden decirlo a la vista, junto al mapa. Los dos mapas de Leaflet (el
- * mapa completo y el del vídeo de introducción) pintan teselas de los servidores de OpenStreetMap, cuya política pide la
- * atribución a la vista: ni debajo de otra cosa, ni tras un interruptor, ni fuera de la pantalla
- * (https://operations.osmfoundation.org/policies/tiles/). Los dos la llevan en el control de atribución de Leaflet, con
- * «© OpenStreetMap contributors» en la capa: el mapa completo, abajo a la derecha; el vídeo, arriba a la derecha y por
- * debajo de la franja superior de su maqueta, porque abajo, en la escena del mapa, la tapan la barra de audio, el botón de
- * volver a empezar y la columna derecha de la maqueta. El mapa del padre (MapLibre) pinta datos del IGN (el satélite y el
- * callejero, licencia CC BY 4.0) y de OpenStreetMap a través de OpenFreeMap (el nocturno): su atribución va siempre
- * desplegada (`attributionControl: { compact: false }`), en una línea por debajo de los botones, sin nada que pulsar.
+ * Los datos de los mapas son de otros, y sus licencias piden decirlo a la vista, junto al mapa, sin nada que pulsar. Los dos
+ * mapas de Leaflet (el mapa completo y el del vídeo de introducción) tienen de fondo el callejero del IGN (licencia CC BY 4.0),
+ * pintado por MapLibre (capaDelCallejero, js/estilos-mapa.js): su atribución, «Obra derivada de Mapa base IGN · CC BY 4.0
+ * scne.es», va en el control de atribución de Leaflet; en el mapa completo, abajo a la derecha; en el vídeo, arriba a la
+ * derecha y por debajo de la franja superior de su maqueta, porque abajo, en la escena del mapa, la tapan la barra de
+ * audio, el botón de volver a empezar y la columna derecha de la maqueta. El mapa del padre (MapLibre) pinta datos del IGN
+ * (el satélite y el callejero) y de OpenStreetMap a través de OpenFreeMap (el nocturno): su atribución va siempre desplegada
+ * (`attributionControl: { compact: false }`), en una línea por debajo de los botones.
  *
  *   AT-1  El mapa del vídeo de introducción, como en su escena (la maqueta de la app encima, `setScene(mainHTML())`, y
- *         `MC.show()`): la atribución está dentro del mapa, se ve entera en la ventana, dice «OpenStreetMap» y nada
- *         pinta encima de ella.
+ *         `MC.show()`): la atribución está dentro del mapa, se ve entera en la ventana, dice «Obra derivada de Mapa base
+ *         IGN» y nada pinta encima de ella.
  *   AT-2  Lo mismo en el mapa completo.
  *   AT-3  El mapa del padre, con el MapLibre de verdad y la interfaz de la aventura a la vista, en sus tres modos, en la
  *         pantalla de cada proyecto y en un móvil estrecho (360×740): la atribución está desplegada (sin el modo
@@ -29,19 +28,17 @@
 'use strict';
 
 const { test, expect } = require('@playwright/test');
-const fs = require('fs');
-const path = require('path');
 const { abrirHijoEnMarco, cargarHijosDelPadre } = require('./helpers/boot');
 const { arrancarConMapLibreReal } = require('./helpers/maplibre-real');
 
-const TESELA = fs.readFileSync(path.join(__dirname, '../../imagenes/imagenes-aplicación/logo-splash-192.png'));
-// La capa del mapa entra en él al llegar su vigilancia de teselas (en el vídeo, tras importar js/utils.js): hasta
-// entonces el control solo dice «Leaflet». Por eso el texto se espera junto con lo demás.
-const SE_VE = { existe: true, visible: true, dentroDelMapa: true, enLaVentana: true, tapan: [], texto: expect.stringContaining('OpenStreetMap') };
+// La atribución del callejero entra en el control cuando su MapLibre ha cargado el estilo (el complemento la pone en su
+// `load`): hasta entonces el control solo dice «Leaflet». Por eso el texto se espera junto con lo demás.
+const SE_VE = { existe: true, visible: true, dentroDelMapa: true, enLaVentana: true, tapan: [], texto: expect.stringContaining('Obra derivada de Mapa base IGN · CC BY 4.0 scne.es') };
 
-/** Las teselas de OpenStreetMap, servidas en local: el test no sale a la red. */
+/** Las teselas vectoriales del IGN y las letras de OpenFreeMap, servidas en local y vacías: el test no sale a la red. */
 async function teselasEnLocal(page) {
-  await page.route(/https:\/\/[abc]\.tile\.openstreetmap\.org\//, (route) => route.fulfill({ contentType: 'image/png', body: TESELA }));
+  await page.route('https://vt-mapabase.idee.es/**', (route) => route.fulfill({ status: 200, contentType: 'application/x-protobuf', body: Buffer.alloc(0) }));
+  await page.route('https://tiles.openfreemap.org/**', (route) => route.fulfill({ status: 404, body: '' }));
 }
 
 /**
@@ -131,7 +128,7 @@ const MODOS_DEL_PADRE = [
 test.use({ serviceWorkers: 'block' });
 
 test.describe('AT — Cada mapa dice de quién son sus teselas', () => {
-  test('AT-1. El mapa del vídeo de introducción enseña la atribución de OpenStreetMap, sin nada encima', async ({ page }) => {
+  test('AT-1. El mapa del vídeo de introducción enseña la atribución del callejero del IGN, sin nada encima', async ({ page }) => {
     await teselasEnLocal(page);
     await page.goto('/video-intro.html?lang=es');
     await page.waitForFunction(() => typeof globalThis.L?.map === 'function' && document.querySelector('.s1-w'), null, { timeout: 30_000 });
@@ -139,15 +136,15 @@ test.describe('AT — Cada mapa dice de quién son sus teselas', () => {
     // (MC.show()). setScene, mainHTML y MC son del <script> clásico, no propiedades de globalThis: se nombran en una
     // expresión de la página.
     await page.evaluate("setScene(mainHTML('disabled')); MC.show()");
-    await expect.poll(() => atribucion(page), { timeout: 15_000, message: 'la atribución de OpenStreetMap, a la vista y sin nada encima' })
+    await expect.poll(() => atribucion(page), { timeout: 15_000, message: 'la atribución del callejero del IGN, a la vista y sin nada encima' })
       .toEqual(expect.objectContaining(SE_VE));
   });
 
-  test('AT-2. El mapa completo enseña la atribución de OpenStreetMap, sin nada encima', async ({ page }) => {
+  test('AT-2. El mapa completo enseña la atribución del callejero del IGN, sin nada encima', async ({ page }) => {
     await teselasEnLocal(page);
     const marco = await abrirHijoEnMarco(page, 'mapa-completo.html', { esperarPreparado: false });
     await marco.waitForFunction(() => typeof globalThis.L !== 'undefined' && document.querySelector('#map .leaflet-tile-pane'), null, { timeout: 30_000 });
-    await expect.poll(() => atribucion(marco), { timeout: 15_000, message: 'la atribución de OpenStreetMap, a la vista y sin nada encima' })
+    await expect.poll(() => atribucion(marco), { timeout: 15_000, message: 'la atribución del callejero del IGN, a la vista y sin nada encima' })
       .toEqual(expect.objectContaining(SE_VE));
   });
 

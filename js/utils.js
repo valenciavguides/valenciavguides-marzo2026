@@ -735,7 +735,7 @@ export function pedirJson(url, opciones = {}) {
 }
 
 /**
- * Una tesela de un mapa (el protocolo `reintento://` del mapa del padre, MapLibre): con el plazo y los reintentos de
+ * Una tesela de un mapa de MapLibre (el protocolo `reintento://`, transformRequestConReintentos): con el plazo y los reintentos de
  * pedirConReintentos, en segundo plano (los mapas no enseñan la imagen de aviso de lo que no llega), y como la pide quien
  * la usa: sus bytes, su JSON o su texto. Con `cancelacion`, la señal de quien la pide (MapLibre, cuando la tesela ya no
  * hace falta), deja de pedirla: una cancelación no se reintenta (spec 253).
@@ -755,6 +755,30 @@ export function pedirTesela(url, { tipo = 'arrayBuffer', cancelacion } = {}) {
         if (tipo === 'string') return respuesta.text();
         return respuesta.arrayBuffer();
     }, { descripcion: `una tesela del mapa (${url})`, deFondo: true });
+}
+
+/** Los MapLibre de este documento que ya tienen el protocolo `reintento://` (transformRequestConReintentos). */
+const _conProtocoloDeReintentos = new WeakSet();
+
+/**
+ * Las teselas de un mapa de MapLibre, con reintentos: una que falla o no contesta en su plazo se vuelve a pedir, en vez de
+ * quedarse sin pintar. Registra en `maplibregl`, una vez por documento, un protocolo propio, `reintento://`, que pide cada
+ * tesela con pedirTesela, y devuelve el `transformRequest` que manda a él las teselas del mapa. Lo usan los tres mapas: el
+ * del padre y el fondo de los dos de Leaflet (js/estilos-mapa.js). Sin addProtocol (el mapa falso de los tests), las
+ * teselas van tal cual (spec 253).
+ * @param {object} maplibregl - El MapLibre del documento
+ * @returns {(url: string, tipo: string) => {url: string}}
+ */
+export function transformRequestConReintentos(maplibregl) {
+    const conReintentos = typeof maplibregl.addProtocol === 'function';
+    if (conReintentos && !_conProtocoloDeReintentos.has(maplibregl)) {
+        maplibregl.addProtocol('reintento', (peticion, cancelacion) => pedirTesela(peticion.url.slice('reintento://'.length), {
+            tipo: peticion.type === 'json' || peticion.type === 'string' ? peticion.type : 'arrayBuffer',
+            cancelacion: cancelacion.signal,
+        }).then((data) => ({ data })));
+        _conProtocoloDeReintentos.add(maplibregl);
+    }
+    return (url, tipo) => ({ url: conReintentos && tipo === 'Tile' ? `reintento://${url}` : url });
 }
 
 /**
@@ -816,7 +840,7 @@ function _imagenCargada(img) {
 }
 
 /**
- * Una tesela de un mapa que no ha llegado, la de un `<img>` (los dos mapas de Leaflet, por vigilarTeselas): la vuelve a
+ * Una tesela de un mapa que no ha llegado, la de un `<img>` (las miniaturas del selector de mapa del padre, por vigilarTesela): la vuelve a
  * pedir con volverAPedir, con la pauta de pedirConReintentos (la espera base, doblada en cada intento, hasta
  * REINTENTOS_PETICION veces), y al rendirse lo dice en la consola. Los intentos se cuentan en la propia imagen, y la que ya
  * tiene uno programado no programa otro. Si cuando le toca la imagen ya ha llegado (la petición que se daba por perdida
@@ -824,7 +848,7 @@ function _imagenCargada(img) {
  * pedirTesela (spec 253).
  * @param {HTMLImageElement} img
  * @param {string} url - la dirección de la tesela
- * @param {() => void} [alVolverAPedir] - lo que se hace cada vez que la vuelve a pedir (vigilarTeselas: ponerle su plazo)
+ * @param {() => void} [alVolverAPedir] - lo que se hace cada vez que la vuelve a pedir (vigilarTesela: ponerle su plazo)
  * @returns {boolean} true si tiene otro intento programado; false si se rinde
  */
 export function reintentarTesela(img, url, alVolverAPedir) {
@@ -852,7 +876,7 @@ export function reintentarTesela(img, url, alVolverAPedir) {
 const _teselasVigiladas = new WeakMap();
 
 /**
- * Una tesela que es un `<img>` (las de los mapas de Leaflet, por vigilarTeselas, y las miniaturas del selector de mapa del
+ * Una tesela que es un `<img>` (las miniaturas del selector de mapa del
  * padre), con la pauta de lo que la app descarga: la que falla (`error`) o no ha llegado en el plazo de una petición
  * (PLAZO_PETICION_MS, como las del mapa del padre en pedirTesela) se vuelve a pedir con reintentarTesela. El plazo corre
  * desde que se llama y desde cada reintento, y se quita al llegar (`load`) o con dejarDeVigilarTesela. Mientras se vigila,
@@ -908,17 +932,6 @@ function _teselaQueNoLlega(img) {
     // Se rinde: deja de tener dueño, y el hueco lo pone quien la pidió.
     delete img.dataset.vvConDueno;
     vigilada.alRendirse?.(img);
-}
-
-/**
- * Las teselas de una capa de Leaflet (el mapa completo y el del vídeo de introducción): cada una, vigilada (vigilarTesela)
- * desde que la capa la pide (`tileloadstart`) hasta que llega o el mapa la quita (`tileunload`). Se llama con la capa
- * antes de añadirla al mapa (spec 253).
- * @param {{ on: Function, getTileUrl: Function }} capa - Un `L.tileLayer`
- */
-export function vigilarTeselas(capa) {
-    capa.on('tileloadstart', ({ tile, coords }) => vigilarTesela(tile, capa.getTileUrl(coords)));
-    capa.on('tileunload', ({ tile }) => dejarDeVigilarTesela(tile));
 }
 
 /** Las direcciones cuyo `import()` ha fallado en este documento (importarConReintentos). */

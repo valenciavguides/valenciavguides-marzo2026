@@ -7,11 +7,15 @@
  * worker no guarda nada de otro origen, así que sin red los dos mapas se quedaban sin él. Y si no llegaba, el mapa completo
  * se paraba antes de decir «preparado», y el padre lo recargaba una y otra vez, sin aviso. Leaflet es js/vendor/leaflet.js
  * (la copia oficial de npm 1.9.4), está en lo que precarga el worker, y cada mapa lo pide como lo que pide el usuario
- * (conseguir, js/mensajeria.js, con cargarScriptConReintentos, js/utils.js): con el aviso de lo que falta y su 🌐🔄.
+ * (conseguir, js/mensajeria.js, con cargarScriptConReintentos, js/utils.js): con el aviso de lo que falta y su 🌐🔄. Con él
+ * van MapLibre y el complemento oficial que pinta con MapLibre el fondo de un mapa de Leaflet (js/vendor/leaflet-maplibre-gl.js,
+ * de @maplibre/maplibre-gl-leaflet 0.1.4, con su licencia ISC al lado): los tres se piden juntos, en ese orden
+ * (cargarLeafletConMapLibre, js/estilos-mapa.js).
  *
- *   LF-1  En el código: ninguna página pide código ni estilos a otro origen; los dos mapas piden js/vendor/leaflet.js con
- *         cargarScriptConReintentos y enlazan js/vendor/leaflet.css; los dos ficheros están en el APP_SHELL de sw.js; y
- *         son la copia oficial (sus huellas sha512, las del paquete de npm).
+ *   LF-1  En el código: ninguna página pide código ni estilos a otro origen; los dos mapas piden las tres librerías con
+ *         cargarLeafletConMapLibre, que las pide con cargarScriptConReintentos de js/vendor/, y enlazan js/vendor/leaflet.css
+ *         y js/vendor/maplibre-gl.css; los ficheros están en el APP_SHELL de sw.js; Leaflet y el complemento son la copia
+ *         oficial (sus huellas sha512, las de los paquetes de npm), y la licencia del complemento va a su lado.
  *   LF-2  El mapa completo sin Leaflet: sale el aviso del padre, el frame está vigilado y listo y no se recarga, y no hay
  *         mapa; el 🌐🔄 lo trae, el mapa se monta y pinta la ruta, y el aviso se quita.
  *   LF-3  El vídeo de introducción sin Leaflet: no empieza (ni bocadillo ni caballero), con el aviso; el 🌐🔄 lo trae y el
@@ -33,11 +37,15 @@ const { INICIO_AVENTURA1 } = require('./helpers/aventura');
 
 const RAIZ = path.join(__dirname, '..', '..');
 const MAPLIBRE_STUB = path.join(__dirname, 'helpers/maplibre-stub.js');
-// Las del paquete leaflet@1.9.4 de npm (dist/), las mismas que publicaba cdnjs como SRI.
+// Las del paquete leaflet@1.9.4 de npm (dist/), las mismas que publicaba cdnjs como SRI; y la de leaflet-maplibre-gl.js del
+// paquete @maplibre/maplibre-gl-leaflet@0.1.4 de npm.
 const HUELLAS = {
   'js/vendor/leaflet.js': 'sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==',
   'js/vendor/leaflet.css': 'sha512-Zcn6bjR/8RZbLEpLIeOwNtzREBAJnUKESxces60Mpoj+2okopSAcSUIUOseddDm0cxnGQzxIR7vJgsLZbdLE3w==',
+  'js/vendor/leaflet-maplibre-gl.js': 'sha512-YPKqmSND1Yli/sZJnJGnkkG+vt/ZPbxt7iLLHlf/47hyiFZXtH8kP6T9gwUNGSSleb+dwgc6FNb0tQUEyxo7rg==',
 };
+// Las tres librerías de los mapas de Leaflet, en el orden en que se piden (cargarLeafletConMapLibre), con su global.
+const LIBRERIAS = [['js/vendor/leaflet.js', 'L'], ['js/vendor/maplibre-gl-csp.js', 'maplibregl'], ['js/vendor/leaflet-maplibre-gl.js', 'MaplibreGLLeaflet']];
 
 const leer = (rel) => fs.readFileSync(path.join(RAIZ, rel), 'utf8');
 const cuantas = (texto, trozo) => texto.split(trozo).length - 1;
@@ -86,15 +94,23 @@ test.describe('LF — Leaflet, una sola copia', () => {
     for (const pagina of ['mapa-completo.html', 'video-intro.html']) {
       const texto = leer(pagina);
       expect({
-        cargador: cuantas(texto, "cargarScriptConReintentos('js/vendor/leaflet.js', { global: 'L' })"),
-        estilos: cuantas(texto, 'href="js/vendor/leaflet.css"'),
-        conseguir: cuantas(texto, "bus.conseguir('leaflet', "),
-      }, `${pagina}: Leaflet de js/vendor/, pedido como lo que pide el usuario`).toEqual({ cargador: 1, estilos: 1, conseguir: 1 });
+        conseguir: cuantas(texto, "bus.conseguir('leaflet', cargarLeafletConMapLibre, "),
+        estilosLeaflet: cuantas(texto, 'href="js/vendor/leaflet.css"'),
+        estilosMapLibre: cuantas(texto, 'href="js/vendor/maplibre-gl.css"'),
+      }, `${pagina}: las librerías del mapa, pedidas como lo que pide el usuario, y sus estilos`).toEqual({ conseguir: 1, estilosLeaflet: 1, estilosMapLibre: 1 });
     }
+    // Las tres, de js/vendor/, una detrás de otra, en cargarLeafletConMapLibre (js/estilos-mapa.js).
+    const estilos = leer('js/estilos-mapa.js');
+    const cargador = estilos.slice(estilos.indexOf('export async function cargarLeafletConMapLibre()'));
+    const posiciones = LIBRERIAS.map(([f, global]) => cargador.indexOf(`cargarScriptConReintentos('${f}', { global: '${global}' })`));
+    expect(posiciones.every((p) => p >= 0), 'cargarLeafletConMapLibre pide las tres de js/vendor/').toBe(true);
+    expect([...posiciones].sort((a, b) => a - b), 'en ese orden: Leaflet, MapLibre y el complemento').toEqual(posiciones);
 
     const sw = leer('sw.js');
     const shell = sw.slice(sw.indexOf('const APP_SHELL = ['), sw.indexOf('];', sw.indexOf('const APP_SHELL = [')));
-    expect(['/js/vendor/leaflet.js', '/js/vendor/leaflet.css'].filter((f) => !shell.includes(`'${f}'`)), 'los dos, en el APP_SHELL').toEqual([]);
+    const enLaCopia = ['/js/vendor/leaflet.js', '/js/vendor/leaflet.css', '/js/vendor/maplibre-gl-csp.js', '/js/vendor/maplibre-gl-csp-worker.js', '/js/vendor/maplibre-gl.css', '/js/vendor/leaflet-maplibre-gl.js'];
+    expect(enLaCopia.filter((f) => !shell.includes(`'${f}'`)), 'todas, en el APP_SHELL').toEqual([]);
+    expect(fs.existsSync(path.join(RAIZ, 'js/vendor/leaflet-maplibre-gl.LICENSE.txt')), 'la licencia del complemento, a su lado').toBe(true);
 
     for (const [rel, huella] of Object.entries(HUELLAS)) {
       const real = 'sha512-' + crypto.createHash('sha512').update(fs.readFileSync(path.join(RAIZ, rel))).digest('base64');

@@ -7,6 +7,7 @@
 <script src="js/idioma-por-direccion.js"></script>
 <link rel="stylesheet" href="css/textos.css"/>
 <link rel="stylesheet" href="js/vendor/leaflet.css"/>
+<link rel="stylesheet" href="js/vendor/maplibre-gl.css"/>
 <link rel="stylesheet" href="css/boton-cerrar.css"/>
 <link rel="stylesheet" href="css/botones-mundo.css"/>
 <style>
@@ -400,7 +401,8 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff}
   import * as bus from './js/mensajeria.js';
   import { TIPOS_MENSAJE } from './js/constants.js';
   import { LANG_ARCHIVO_PARRAFOS } from './js/data-loader.js';
-  import { cargarScriptConReintentos, pedirJson, lanzarFuegosArtificiales } from './js/utils.js';
+  import { pedirJson, lanzarFuegosArtificiales } from './js/utils.js';
+  import { cargarLeafletConMapLibre, capaDelCallejero } from './js/estilos-mapa.js';
   import logger from './js/logger.js';
   // Los textos de Jaime: la copia pública del idioma (publico/textos/<idioma>/jaime.json, la hace tools/build-demo.js), por
   // pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga. Sin ellos no se sigue (estudio
@@ -422,14 +424,16 @@ html,body{overflow:hidden;width:100%;height:100%;background:#fff}
     logger.error(`[video-intro] Sin los textos de Jaime: ${_idiomaJaime ? `sin carpeta pública para el idioma ${_idiomaJaime}` : 'Sin ?lang=: quien abre el vídeo tiene que decir el idioma'}`);
     globalThis.__entregarTextosJaime(null);
   }
-  // Leaflet (js/vendor/leaflet.js, que el service worker guarda al instalarse), como los textos de Jaime: se pide como lo que
-  // pide el usuario (conseguir), y el <script> clásico de abajo lo espera (_leafletListo) antes de montar el mapa y de la
-  // primera escena. Si no llega, sale el aviso de lo que no llega, y con su 🌐🔄 llega más tarde.
-  bus.conseguir('leaflet', () => cargarScriptConReintentos('js/vendor/leaflet.js', { global: 'L' }), {
-    alLlegarTarde: () => globalThis.__entregarLeaflet(),
+  // Las librerías del mapa —Leaflet, MapLibre y el complemento que pinta con MapLibre el fondo de Leaflet, las tres de
+  // js/vendor/, que el service worker guarda al instalarse—, como los textos de Jaime: se piden juntas como lo que pide el
+  // usuario (cargarLeafletConMapLibre, js/estilos-mapa.js, por conseguir). Cuando llegan, se entrega al <script> clásico de
+  // abajo la capa de fondo del mapa (capaDelCallejero); él la espera (_leafletListo) antes de montar el mapa y de la primera
+  // escena. Si no llegan, sale el aviso de lo que no llega, y con su 🌐🔄 llegan más tarde.
+  bus.conseguir('leaflet', cargarLeafletConMapLibre, {
+    alLlegarTarde: () => globalThis.__entregarLeaflet(capaDelCallejero),
   }).then(
-    () => globalThis.__entregarLeaflet(),
-    (error) => logger.error('[video-intro] Leaflet no ha llegado; el vídeo lo espera:', error?.message),
+    () => globalThis.__entregarLeaflet(capaDelCallejero),
+    (error) => logger.error('[video-intro] Las librerías del mapa no han llegado; el vídeo las espera:', error?.message),
   );
   // La espera del vídeo no hace falta para arrancar (estudio K-53): con import() sin esperar, si js/video-playback-utils.js
   // no llega el vídeo arranca igual, sin esperar a que cargue, y la consola lo dice.
@@ -494,7 +498,7 @@ let _textosJaime = null;
 const _textosJaimeListos = new Promise((entregados) => {
   globalThis.__entregarTextosJaime = (escenas) => { _textosJaime = escenas; entregados(); };
 });
-// Leaflet lo pide el módulo de arriba y lo entrega por __entregarLeaflet; run() lo espera con los textos de Jaime.
+// Las librerías del mapa las pide el módulo de arriba, que entrega por __entregarLeaflet la capa de fondo del mapa (capaDelCallejero, js/estilos-mapa.js); run() las espera con los textos de Jaime.
 const _leafletListo = new Promise((entregado) => { globalThis.__entregarLeaflet = entregado; });
 
 /* ── ASSETS ──────────────────────────────────── */
@@ -817,18 +821,18 @@ async function zoomBtn(btnEl, imgSrc, displayMs=2000){
 const MC = {
   map:null,poly:null,poly2:null,uM:null,dM:null,sM:null,detC:null,
   init(){
-    // La atribución de OpenStreetMap, a la vista: su política de uso la pide en el mapa, ni debajo de otra cosa ni tras
-    // un interruptor (spec 276). Va arriba a la derecha, bajo la franja superior de la maqueta (su CSS): abajo, en la
-    // escena del mapa, la tapan la barra de audio, el botón de volver a empezar y la columna derecha de la maqueta.
+    // La atribución del callejero del IGN, a la vista: su licencia la pide junto al mapa, sin nada que pulsar (spec 276). Va
+    // arriba a la derecha, bajo la franja superior de la maqueta (su CSS): abajo, en la escena del mapa, la tapan la barra de
+    // audio, el botón de volver a empezar y la columna derecha de la maqueta.
     this.map=L.map('map',{zoomControl:false,dragging:false,
       touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false});
     this.map.attributionControl.setPosition('topright');
-    // Una tesela que falla o no llega en su plazo se vuelve a pedir, como en los otros dos mapas: vigilarTeselas
-    // (js/utils.js; spec 253). La capa entra en el mapa con la vigilancia ya puesta, o con el error dicho si no llega.
-    const capa=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'});
-    import('./js/utils.js').then(({ vigilarTeselas }) => vigilarTeselas(capa))
-      .catch((e) => (globalThis.logger || console).error('[video-intro] Las teselas del mapa, sin reintentos:', e?.message || e))
-      .finally(() => capa.addTo(this.map));
+    // Sin el prefijo de Leaflet, como el mapa completo: con él, la línea llega por la izquierda hasta el botón de saltar.
+    this.map.attributionControl.setPrefix(false);
+    // El fondo: el callejero del IGN, pintado por MapLibre como una capa de Leaflet, con sus teselas con reintentos como en
+    // los otros dos mapas (capaDelCallejero, js/estilos-mapa.js, que entrega el módulo de arriba; spec 253). Entra cuando el
+    // mapa ya tiene vista (whenReady): la capa le pide a Leaflet su centro al entrar, y este mapa nace sin centro ni zoom.
+    _leafletListo.then((capaDelCallejero) => this.map.whenReady(() => capaDelCallejero().addTo(this.map)));
   },
   show(r=RA){
     $('map').classList.add('on');

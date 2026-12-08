@@ -106,6 +106,7 @@ const APP_SHELL = [
   '/js/vendor/maplibre-gl.css',
   '/js/vendor/leaflet.js',
   '/js/vendor/leaflet.css',
+  '/js/vendor/leaflet-maplibre-gl.js',
   '/js/vendor/page-flip.browser.js',
   // Datos de las aventuras que el servidor no protege (se actualizan con Network First en runtime). Los de pago —los de
   // PROTECTED_FILES en js/server.js— no se precargan: se descargan cuando la app los importa, tras el pago (spec 151,
@@ -156,7 +157,7 @@ const APP_SHELL = [
 // Así, cualquier cambio real de shell actualiza la versión de caché
 // automáticamente en pre-commit y en dev:watch.
 // El navegador detecta el cambio byte-a-byte y re-registra el SW automáticamente.
-const CACHE_VERSION = 'v-babe12c7d50f';
+const CACHE_VERSION = 'v-6e0901bc7766';
 const IS_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = 'vvguides-media-v1';

@@ -26,6 +26,10 @@
 (function () {
   'use strict';
 
+  // Solo en el documento de arriba, el padre: el mapa completo y el vídeo de introducción, en sus marcos, pintan el fondo
+  // de su Leaflet con el MapLibre de verdad (capaDelCallejero, js/estilos-mapa.js), y boot.js#stubCDNResources se lo sirve.
+  if (globalThis.top !== globalThis) return;
+
   // ── Utilidades internas ────────────────────────────────────────────────
   function ee() {
     var _l = {};

@@ -2795,9 +2795,9 @@
             (globalThis.logger || console).debug(`[LOADING] ${message}${details ? ' - ' + details : ''}`);
         };
 
-        import { calcularDistancia, debounce, retryUntilAvailable, escaparHTML, importarConReintentos, pedirTesela, vigilarTesela, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir, mostrarPulsoValoracion } from './js/utils.js';
+        import { calcularDistancia, debounce, retryUntilAvailable, escaparHTML, importarConReintentos, transformRequestConReintentos, vigilarTesela, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir, mostrarPulsoValoracion } from './js/utils.js';
         import { TIPOS_NAVEGABLES } from './js/constants.js';
-        import { URL_TESELAS_PNOA, PINTURA_SATELITE, PINTURA_NOMBRES_DE_CALLE, ATRIBUCION_CALLEJERO, fuentePNOA, fuenteIGN, capasCallejero, capaNombresSatelite } from './js/estilos-mapa.js';
+        import { URL_TESELAS_PNOA, GLIFOS, PINTURA_SATELITE, PINTURA_NOMBRES_DE_CALLE, ATRIBUCION_CALLEJERO, TAMANO_TEXTO_CALLEJERO, fuentePNOA, fuenteIGN, capasCallejero, capaNombresSatelite, textoPorZoom } from './js/estilos-mapa.js';
         import './js/sin-zoom-de-pagina.js'; // en la pantalla principal solo se acerca el mapa, nunca la página entera
         // El número de punto de una fila de la aventura (DATOS_PADRE): su parada_id o su tramo_id, el id de su entrada en la
         // tabla del mapa y el que llevan los mensajes. Las filas pre-intro llevan el texto "null" en parada_id: no son un
@@ -2945,15 +2945,13 @@
                     // texto (calles y monumentos), al crear el mapa y al cambiar el tamaño de la ventana (spec 243).
                     function _tamanoDeTextoDelMapa(paradas) {
                         const escala = Math.max(0.8, Math.min(globalThis.funcionesMapa.escalaDePantalla(), 1.6));
-                        return ['interpolate', ['linear'], ['zoom'], ...paradas.flatMap(([zoom, px]) => [zoom, px * escala])];
+                        return textoPorZoom(paradas, escala);
                     }
                     // Las paradas de las calles. 19 es el zoom máximo del mapa (CONFIG.MAPA.ZOOM_MAX): al no haber parada de zoom
                     // más allá, el texto deja de crecer ahí — ese es el tope de crecimiento.
                     // 18px de techo porque en pruebas anteriores con symbol-placement:'line' el
                     // texto dejaba de dibujarse bien (colisionaba consigo mismo) pasado ese tamaño.
                     const _TAMANO_TEXTO_CALLES = [[13, 11], [16, 14], [19, 18]];
-                    // Los nombres del callejero, más pequeños y en mayúsculas, como los del callejero del IGN en el que se inspira.
-                    const _TAMANO_TEXTO_CALLEJERO = [[15, 9], [17, 11], [19, 13]];
 
                     // Texto compartido por las 3 capas — misma expresión que usa OpenFreeMap:
                     // nombre en escritura local, con el nombre latino añadido si el original no lo es.
@@ -2997,11 +2995,11 @@
                     const _TAMANO_TEXTO_MONUMENTOS = [[15, 10], [19, 13]];
 
                     // El callejero: nuestro dibujo sobre las teselas vectoriales del IGN (js/estilos-mapa.js), escondido hasta que se elige.
-                    const _CAPAS_DEL_CALLEJERO = capasCallejero({ fuente: 'ign', tamanoTexto: _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLEJERO), visible: false });
+                    const _CAPAS_DEL_CALLEJERO = capasCallejero({ fuente: 'ign', tamanoTexto: _tamanoDeTextoDelMapa(TAMANO_TEXTO_CALLEJERO), visible: false });
 
                     const _ESTILO_MAPA = {
                         version: 8,
-                        glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+                        glyphs: GLIFOS,
                         sources: {
                             'openmaptiles': { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
                             'pnoa': fuentePNOA(),
@@ -3188,16 +3186,8 @@
                         ],
                     };
 
-                    // Las teselas, con reintentos: una que falla se vuelve a pedir en vez de quedarse sin pintar. MapLibre las pide
-                    // por un protocolo propio, `reintento://`, al que las manda transformRequest, y ese protocolo las pide con
-                    // pedirTesela (js/utils.js; spec 253). Sin addProtocol (el mapa falso de los tests), van tal cual.
-                    const _teselasConReintentos = typeof maplibregl.addProtocol === 'function';
-                    if (_teselasConReintentos) {
-                        maplibregl.addProtocol('reintento', (peticion, cancelacion) => pedirTesela(peticion.url.slice('reintento://'.length), {
-                            tipo: peticion.type === 'json' || peticion.type === 'string' ? peticion.type : 'arrayBuffer',
-                            cancelacion: cancelacion.signal,
-                        }).then((data) => ({ data })));
-                    }
+                    // Las teselas, con reintentos: una que falla se vuelve a pedir en vez de quedarse sin pintar. MapLibre las pide por el
+                    // protocolo `reintento://`, al que las manda el transformRequest de transformRequestConReintentos (js/utils.js; spec 253).
                     const map = new maplibregl.Map({
                         container: 'mapa',
                         style: _ESTILO_MAPA,
@@ -3217,7 +3207,7 @@
                         // La atribución, siempre desplegada en una línea: la licencia del IGN la quiere a la vista junto al mapa, y las pautas de
                         // OpenStreetMap (los datos del nocturno) no dejan que haga falta pulsar nada para verla (spec 276).
                         attributionControl: { compact: false },
-                        transformRequest: (url, tipo) => ({ url: _teselasConReintentos && tipo === 'Tile' ? `reintento://${url}` : url }),
+                        transformRequest: transformRequestConReintentos(maplibregl),
                     });
 
                     const _MODOS_MAPA = [
@@ -3344,7 +3334,7 @@
                             if (map.getLayer(id)) map.setLayoutProperty(id, 'text-size', _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLES));
                         });
                         if (map.getLayer('satelite-nombres')) map.setLayoutProperty('satelite-nombres', 'text-size', _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLES));
-                        if (map.getLayer('callejero-nombres')) map.setLayoutProperty('callejero-nombres', 'text-size', _tamanoDeTextoDelMapa(_TAMANO_TEXTO_CALLEJERO));
+                        if (map.getLayer('callejero-nombres')) map.setLayoutProperty('callejero-nombres', 'text-size', _tamanoDeTextoDelMapa(TAMANO_TEXTO_CALLEJERO));
                         if (map.getLayer('nocturno-monumentos')) {
                             map.setLayoutProperty('nocturno-monumentos', 'text-size', _tamanoDeTextoDelMapa(_TAMANO_TEXTO_MONUMENTOS));
                         }
