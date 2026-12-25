@@ -1,0 +1,32 @@
+/* La marquesina: la única forma de enseñar un texto de una línea que no cabe en su sitio, para que nunca se corte
+   (ponerEnMarquesina, js/utils.js). La caja recorta y no crece con el texto. Si el texto no cabe, lleva detrás una copia
+   (.marquesina-copia, oculta a los lectores de pantalla) y corre en bucle, con una animación que pone ponerEnMarquesina:
+   una pausa y una vuelta a una velocidad de lectura fija (un texto más largo tarda más; las de un grupo, juntas). La vuelta
+   mueve el texto la mitad de su ancho, y con el mismo hueco detrás del original y delante de la copia, la copia queda
+   justo donde empezaba el original y la vuelta no da saltos.
+   La cargan el padre, la selección, hijo3 y hijo5. */
+.marquesina {
+    white-space: nowrap;
+    overflow: hidden;
+    min-width: 0;
+    max-width: 100%;
+}
+.marquesina > .marquesina-texto {
+    display: inline-block;
+    white-space: nowrap;
+}
+.marquesina.corre > .marquesina-texto {
+    padding-right: 2rem;
+}
+.marquesina-copia {
+    padding-left: 2rem;
+}
+/* El separador de un texto que corre (ponerEnMarquesina, `separador`; el del banner de hijo3): uno a cada lado de la
+   copia, con un hueco de 2rem hacia ella. Con los 2rem de delante de la copia y de detrás del texto, cada separador
+   queda en medio de su hueco, y las dos mitades del texto miden lo mismo. */
+.marquesina-separador:first-child {
+    padding-right: 2rem;
+}
+.marquesina-separador:last-child {
+    padding-left: 2rem;
+}

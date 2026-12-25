@@ -1,0 +1,625 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="description" content="Panel de control de GPS para la ruta turística">
+    <title>Boton-casa (hijo5)</title>
+    <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+    <script src="js/escala.js"></script>
+    <link rel="stylesheet" href="css/textos.css">
+    <link rel="stylesheet" href="css/marquesina.css">
+    <script src="js/almacenamiento.js"></script>
+    <script src="js/proteccion.js"></script>
+    <script src="js/suppress-warnings.js"></script>
+    <style>
+        /* La letra raíz (mide los rem): 16 px del móvil de referencia, por la regla de tres (js/escala.js). Los tamaños de texto, los de css/textos.css. */
+        html { font-size: calc(16 * var(--vv-px)); }
+
+        * {
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+        }
+
+        /* El documento no tiene fondo: debajo se ve el mapa del padre */
+        html, body { background: transparent; }
+
+        /* La franja de arriba: el botón del modo y, a su derecha, la ventana de las paradas */
+        #zona-boton-casa {
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0.5%;
+            z-index: 1000;
+            width: 99%;
+            min-height: 4.375rem;
+            height: auto;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.625rem;
+            padding: 0.625rem;
+            border-radius: 0.625rem;
+            box-shadow: 0 0.125rem 0.3125rem rgba(0,0,0,0.1);
+        }
+
+        /* El botón del modo: OFF en CASA y ON en AVENTURA (la clase la pone _pintarBotonModo) */
+        #gps-casa-btn {
+            width: 2.65rem;   /* estrecho, para dejar sitio a la ventana de las paradas */
+            height: 5.3125rem;
+            min-width: 2.25rem;
+            min-height: 4.75rem;
+            padding: 0;
+            border-radius: 10%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            color: var(--vv-color-sobre-oscuro);
+            box-shadow: 0 0.125rem 0.625rem rgba(0,0,0,0.12);
+        }
+
+        #gps-casa-btn.on {
+            background: linear-gradient(to right, #27ae60, #2ecc71);
+        }
+
+        #gps-casa-btn.off {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            opacity: 0.95;
+        }
+
+        #gps-casa-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #gps-casa-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Contenido del botón del modo: el satélite encima de ON/OFF */
+        .button-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.125rem;
+        }
+
+        .satellite-emoji {
+            font-size: 1.5em;
+        }
+
+        .gps-label {
+            font-size: 0.7em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Ventana de las paradas, compacta y horizontal: se ve en CASA (la enseña _actualizarUIParaModo) */
+        #paradas-window {
+            background: rgba(255,248,231,0.92);   /* crema (#fff8e7), translúcida */
+            backdrop-filter: blur(0.25rem);
+            -webkit-backdrop-filter: blur(0.25rem);
+            border: 0.125rem solid rgba(0,123,255,0.6);
+            border-radius: 0.625rem;
+            padding: 0.625rem;
+            box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.18);
+            flex: 1;
+            min-width: 0;
+            max-width: none;
+            display: none;
+            position: relative;
+            top: 0;
+            left: 0;
+            z-index: 1000001;
+        }
+
+        /* Scroll horizontal dedicado a los botones */
+        #lista-paradas {
+            display: flex;
+            gap: 0.625rem;
+            overflow-x: auto;
+            padding: 0.3125rem;
+            scrollbar-width: thin;
+            scrollbar-color: #007bff #f0f0f0;
+        }
+        #lista-paradas::-webkit-scrollbar {
+            height: 0.375rem;
+        }
+        #lista-paradas::-webkit-scrollbar-thumb {
+            background: #007bff;
+            border-radius: 0.1875rem;
+        }
+        #lista-paradas::-webkit-scrollbar-track {
+            background: #f0f0f0;
+        }
+
+        /* Botones de parada y tramo */
+        .parada-tramo-btn {
+            position: relative;
+            width: 5rem;
+            min-width: 5rem;          /* la fila corre de lado: los botones no encogen para caber en ella */
+            height: 2.5rem;
+            border-radius: 1.25rem;
+            border: none;
+            background-color: #1e7e34;
+            background-image: linear-gradient(135deg, #28a745, #1e7e34);
+            color: var(--vv-color-sobre-oscuro);
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.1);
+            padding: 0 0.5rem;
+            overflow: hidden;         /* nada sale del botón; el nombre, si no cabe, corre en su marquesina (.btn-nombre-wrap) */
+        }
+
+        .tramo-btn {
+            background-color: #e0a800;
+            background-image: linear-gradient(135deg, #ffc107, #e0a800);
+            color: var(--vv-color-texto);
+        }
+
+        .inicio-btn {
+            background: linear-gradient(135deg, #dc3545, #bd2130);
+        }
+
+        .parada-tramo-btn.actual {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            transform: scale(1.05);
+            box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.2);
+        }
+
+        .btn-row {
+            display: flex;
+            align-items: center;
+            gap: 0.3125rem;
+            width: 100%;
+        }
+        .btn-icon {
+            font-size: 0.8em;
+            flex-shrink: 0;
+        }
+        .btn-title {
+            font-size: 0.8em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Nombre de la parada/tramo: si no cabe, corre en marquesina (css/marquesina.css, ponerEnMarquesina) */
+        .btn-nombre-wrap {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .btn-nombre {
+            display: inline-block;
+            font-size: 0.65em;
+            opacity: 0.92;
+            white-space: nowrap;
+        }
+    </style>
+    <script type="module">
+    import * as bus from './js/mensajeria.js';
+    import logger from './js/logger.js';
+    import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
+    // js/utils.js, además de lo que da, instala al cargarse la captura de `error` y `unhandledrejection` de este frame, la que
+    // avisa al padre.
+    import { ponerEnMarquesina, ocultarInterfazHastaConfirmar, textoDeUnAviso } from './js/utils.js';
+    import './js/sin-zoom-de-pagina.js'; // la página entera no se acerca nunca: solo el mapa y las imágenes con su propio zoom
+
+    // Validar que estamos dentro de un iframe con padre accesible
+    if (!globalThis.parent || globalThis.parent === globalThis) {
+        logger.error('[hijo5] Este componente debe ejecutarse dentro de un iframe');
+        document.body.innerHTML = '<div style="padding: calc(20 * var(--vv-px)); color: red;">Error: Este componente debe cargarse desde la página principal.</div>';
+        throw new Error('Componente debe ejecutarse dentro de un iframe');
+    }
+
+    // Ocultar la interfaz AQUI, antes del primer `await` de este modulo, y no mas abajo.
+    //
+    // Un modulo con await de nivel superior deja saltar el `load` del iframe mientras espera:
+    // si el ocultado va despues del await del bus, la interfaz queda visible todo ese tiempo.
+    // MEDIDO al migrar hijo5 al bus: el ocultado paso de ocurrir antes de `load` a ocurrir
+    // despues (iphone12). Vale para CUALQUIER hijo que se pase al bus: el ocultado va antes.
+    //
+    // ocultarInterfazHastaConfirmar guarda el display propio del body, y mostrarInterfaz() se lo devuelve.
+    const mostrarInterfaz = ocultarInterfazHastaConfirmar('block');
+
+    // ==================== MENSAJERÍA ====================
+    // Este frame habla por el mismo bus que el padre y que todos los demás: un solo camino, con
+    // las mismas garantías en los dos sentidos (orden por tipo, acuse, descarte de fuentes no
+    // autorizadas). Mandar con `parent.postMessage` a pelo desde aquí se salta todas ellas.
+    //
+    // Cargar el bus no es opcional aunque este frame solo enviara: `js/utils.js` instala una
+    // captura de `error` y `unhandledrejection` que avisa al padre a través de
+    // `globalThis.mensajeria`. Sin bus, esos avisos se encolan, se reintentan 10 s y se tiran
+    // (spec 83).
+
+    // El MISMO id con el que el padre registra este iframe. Si no coinciden, el padre le escribe
+    // a un sitio y este frame se presenta como otro, y ninguno de los dos se entera.
+    await bus.inicializarMensajeria({ id: 'hijo5' });
+
+    // ── Helpers para generarBotonesParadas ───────────────────────────────────────
+
+    // El aspecto de cada tipo de botón: su clase y su emoji. Lo que dice —la etiqueta («P5», «P6a», «T3→4», «Inicio») y el nombre—
+    // viene en la lista del padre.
+    const _TIPO_BTN = {
+        parada: { clase: '', emoji: '🎯' }, // el verde, el de .parada-tramo-btn
+        tramo:  { clase: 'tramo-btn',  emoji: '🛣️' },
+        inicio: { clase: 'inicio-btn', emoji: '📌' },
+    };
+
+    function _alPulsarElPunto(punto, titulo, logPrefix) {
+        return async () => {
+            const clickPrefix = `${logPrefix}[click-${titulo}]`;
+            const { idPunto } = punto;
+            // El elemento se pide por su número de punto: su fila la busca el padre. El botón no se marca aquí: lo marca el
+            // NAVEGACION.CAMBIO_PARADA con el que el padre reparte el cambio a los hijos cuando lo aplica, también el que
+            // pide este frame; si no lo aplica, la marca se queda donde estaba.
+            logger.info(`${clickPrefix} Cambio de parada pedido al padre: ${idPunto}`);
+            await bus.enviarMensaje({
+                destino: 'padre',
+                tipo: TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA,
+                datos: { idPunto }
+            });
+        };
+    }
+
+    function _crearBotonParada(punto, lista, logPrefix) {
+        try {
+            // La lista es la del padre (listaDeParadasParaHijo5, codigo-padre.html): una fila { idPunto, tipo, etiqueta, nombre }
+            // por punto del recorrido. Una fila sin número de punto o sin etiqueta, o con un tipo que este frame no sabe pintar,
+            // es un fallo del padre: no se pinta, y se dice.
+            const cfg = _TIPO_BTN[punto?.tipo];
+            if (!cfg || !punto.idPunto || !punto.etiqueta) {
+                logger.error(`${logPrefix} Fila de la lista de paradas que hijo5 no puede pintar, omitida:`, punto);
+                return false;
+            }
+            const titulo = punto.etiqueta;
+            const nombre = punto.nombre || '';
+            const btn = document.createElement('button');
+            btn.className = `parada-tramo-btn ${cfg.clase}`;
+            btn.innerHTML = `
+                        <div class="btn-row">
+                            <span class="btn-icon">${cfg.emoji}</span>
+                            <span class="btn-title">${titulo}</span>
+                        </div>
+                        <div class="btn-nombre-wrap">
+                            <span class="btn-nombre marquesina-texto"></span>
+                        </div>
+                    `;
+            // El nombre, en su marquesina; los de la lista que corren, juntos, con la lista de grupo (ponerEnMarquesina,
+            // js/utils.js; spec 248).
+            void ponerEnMarquesina(btn.querySelector('.btn-nombre-wrap'), nombre, { grupo: lista });
+            btn.dataset.idPunto = punto.idPunto;
+            btn.addEventListener('click', _alPulsarElPunto(punto, titulo, logPrefix));
+            lista.appendChild(btn);
+            return true;
+        } catch (e) {
+            logger.error(`${logPrefix} Error al generar botón para el punto ${punto?.idPunto}:`, e);
+            return false;
+        }
+    }
+
+    // ── Helpers para handlers de mensajes ────────────────────────────────────────
+
+    /** El aspecto del botón de modo (`gps-casa-btn`): ON en AVENTURA, OFF en lo demás. Es el único sitio que lo pinta. */
+    function _pintarBotonModo(modo, logPrefix) {
+        const btn = document.getElementById('gps-casa-btn');
+        const isOn = modo === MODOS.AVENTURA;
+        btn.classList.toggle('on', isOn);
+        btn.classList.toggle('off', !isOn);
+        btn.querySelector('.gps-label').textContent = isOn ? 'ON' : 'OFF';
+        logger.debug(`${logPrefix} Botón de modo: ${isOn ? 'ON' : 'OFF'}`);
+    }
+
+    function _sincronizarBotonConModo(modoInicial, logPrefix) {
+        if (!modoInicial) return;
+        estado.modo = modoInicial;
+        _pintarBotonModo(modoInicial, logPrefix);
+    }
+
+    function _actualizarUIParaModo(modo, logPrefix) {
+        const enCasa = modo === MODOS.CASA;
+        document.getElementById('paradas-window').style.display = enCasa ? 'block' : 'none';
+        logger.debug(`${logPrefix} Ventana de paradas ${enCasa ? 'mostrada' : 'ocultada'}`);
+        if (enCasa) generarBotonesParadas();
+        _pintarBotonModo(modo, logPrefix);
+    }
+
+    async function _validarCambioModo(mensaje, logPrefix) {
+        if (!mensaje.datos || typeof mensaje.datos !== 'object') {
+            logger.error(`${logPrefix} Datos inválidos`, mensaje);
+            await bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { codigo: 'CAMBIO_MODO_INVALIDO', mensaje: 'Datos de mensaje inválidos' } });
+            return 'error';
+        }
+        const { modo } = mensaje.datos;
+        if (!esModoValido(modo)) {
+            logger.error(`${logPrefix} Modo inválido: ${modo}`);
+            await bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { codigo: 'MODO_INVALIDO', mensaje: `Modo inválido: ${modo}` } });
+            return 'error';
+        }
+        return null;
+    }
+
+    // La ÚNICA función que pone la clase `actual`: la llaman la generación de la lista y el cambio de parada del padre. Marca
+    // el botón de ese número de punto (el que lleva en `data-id-punto`) y se lo quita a los demás.
+    function _marcarBotonActual(idPunto) {
+        document.querySelectorAll('.parada-tramo-btn').forEach(b => b.classList.remove('actual'));
+        const btn = document.querySelector(`.parada-tramo-btn[data-id-punto="${idPunto}"]`);
+        if (!btn) return false;
+        btn.classList.add('actual');
+        return true;
+    }
+
+    // Marca el botón de la parada que indica un mensaje del padre y la guarda como la actual, para que una lista que se vuelva
+    // a pintar conserve la marca. Un punto que no está en la lista no se guarda.
+    function _resaltarBotonParada(idPunto, logPrefix) {
+        if (!estado.aventuraParadas.some(p => p.idPunto === idPunto)) return;
+        estado.idPuntoActual = idPunto;
+        if (_marcarBotonActual(idPunto)) logger.debug(`${logPrefix} Botón de parada ${idPunto} resaltado`);
+    }
+
+    function _validarMensajeParadas(mensaje, logPrefix) {
+        if (!mensaje.datos || typeof mensaje.datos !== 'object') { logger.error(`${logPrefix} Mensaje sin datos o datos inválidos`, mensaje); return 'error'; }
+        const { paradas } = mensaje.datos;
+        if (!paradas || !Array.isArray(paradas)) { logger.error(`${logPrefix} Paradas no es un array válido`, typeof paradas); return 'error'; }
+        if (paradas.length === 0) { logger.error(`${logPrefix} La lista de paradas llega vacía`); return 'empty'; }
+        return null;
+    }
+
+    // Estado del componente
+    const estado = {
+        modo: MODOS.CASA,
+        aventuraParadas: [], // La lista del padre: { idPunto, tipo, etiqueta, nombre } por punto del recorrido
+        idPuntoActual: null  // El número de punto del elemento actual del padre (se marca al volver a pintar la lista)
+    };
+
+    function generarBotonesParadas() {
+        const logPrefix = '[hijo5][generarBotonesParadas]';
+        logger.debug(`${logPrefix} Generando botones de paradas...`);
+
+        const lista = document.getElementById('lista-paradas');
+        lista.innerHTML = '';
+
+        if (estado.aventuraParadas.length === 0) {
+            logger.warn(`${logPrefix} ⏳ Esperando datos del padre... (estado.aventuraParadas vacío)`);
+            lista.innerHTML = '<div style="padding: calc(20 * var(--vv-px)); text-align: center; color: var(--vv-color-secundario); font-size: calc(12 * var(--vv-px));">Esperando datos de la aventura...</div>';
+            return;
+        }
+
+        logger.info(`${logPrefix} ✅ Usando ${estado.aventuraParadas.length} paradas dinámicas del padre`);
+        let botonesGenerados = 0;
+
+        estado.aventuraParadas.forEach((punto) => {
+            if (_crearBotonParada(punto, lista, logPrefix)) botonesGenerados++;
+        });
+
+        logger.info(`${logPrefix} ${botonesGenerados} botones generados exitosamente`);
+
+        if (estado.idPuntoActual) _marcarBotonActual(estado.idPuntoActual);
+    }
+
+    async function manejarClickGPS() {
+        const logPrefix = '[hijo5][manejarClickGPS]';
+        logger.debug(`${logPrefix} Click en botón GPS detectado`);
+        // Pide siempre AVENTURA: hijo5 solo se ve en CASA, con el modo DEV, y a CASA se vuelve con Factor 2.
+        const modoNuevo = MODOS.AVENTURA;
+        // Aquí no se tocan estado.modo ni la interfaz: el envío no dice si el padre aplica el cambio, y puede no aplicarlo
+        // (guía §2.5). Los pone el SISTEMA.CAMBIO_MODO que el padre reparte a los hijos cuando lo aplica (más abajo en este
+        // fichero).
+        logger.info(`${logPrefix} Solicitando cambio de modo al padre: ${estado.modo} → ${modoNuevo}`);
+        await bus.enviarMensaje({
+            destino: 'padre',
+            tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO,
+            datos: { modo: modoNuevo }
+        });
+        logger.info(`${logPrefix} Solicitud de cambio de modo enviada`);
+    }
+
+    try {
+        let _uiMostrada = false;
+        // Ya oculto al principio del modulo, antes de los awaits: ver alli el porque. La enseñan solo la confirmación del
+        // padre y el último recurso del apretón de manos (alAgotarse): un solo camino, sin guarda de confirmación.
+        // _uiMostrada la enseña una vez aunque llegue más de una confirmación.
+        function mostrarUI() {
+            if (_uiMostrada) return;
+            _uiMostrada = true;
+            mostrarInterfaz(); logger.info('[hijo5] UI visible tras PADRE_CONFIRMA_HIJO_LISTO');
+        }
+
+        // La serie de HIJO_LISTO en marcha (bus.enviarHijoListoConReintento), una sola: PADRE_CONFIRMA_HIJO_LISTO la para.
+        let _hijoListo = null;
+
+        // NOTA: HIJO_PREPARADO se envía MÁS ABAJO, DESPUÉS de registrar todos los controladores críticos.
+        // Esto garantiza que el padre no envíe PADRE_DATOS antes de que los controladores estén listos.
+        // Ver: «El montaje, entero, y el "preparado"», al final del arranque.
+
+        logger.info(`🏠 [hijo5] REGISTRANDO CONTROLADORES ANTES DE ENVIAR HIJO_PREPARADO`);
+        // Los botones de las paradas se pintan al llegar la lista del padre (NAVEGACION.LISTA_PARADAS), que la manda al
+        // conectarse este frame.
+
+        // ============================================
+        // CONTROLADOR 1: SISTEMA.PADRE_DATOS
+        // ============================================
+        bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, async (mensaje) => {
+            logger.info(`[hijo5][PADRE_DATOS] Datos del padre recibidos desde ${mensaje.origen}`);
+            _hijoListo ??= bus.enviarHijoListoConReintento({ prefijoLog: '[hijo5]', alAgotarse: mostrarUI });
+        });
+
+        // ============================================================
+        // CONTROLADOR: SISTEMA.PADRE_CONFIRMA_HIJO_LISTO
+        // ============================================================
+        // Propósito: Recibir confirmación del padre de que los controladores están listos
+        // Origen esperado: padre
+        // Respuesta: ninguna; detrás, el padre manda la lista de las paradas (NAVEGACION.LISTA_PARADAS)
+        bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, async (mensaje) => {
+            const logPrefix = `[hijo5][PADRE_CONFIRMA_HIJO_LISTO][${mensaje.origen}]`;
+            try {
+                logger.info(`${logPrefix} Confirmación recibida del padre - controladores listos`);
+                _hijoListo?.parar(); // el padre lo ha confirmado: sus reintentos sobran
+
+                const { modoInicial } = mensaje.datos || {};
+                _sincronizarBotonConModo(modoInicial, logPrefix);
+            } catch (error) {
+                logger.error(`${logPrefix} Error procesando confirmación del padre:`, error);
+            }
+            // Una sola vez y fuera del try de lo demás: la interfaz se enseña aunque falle algo de arriba.
+            mostrarUI();
+            // El modo llega por `modoInicial` al conectarse y por CAMBIO_MODO después; aquí no se aparca nada (un solo camino: GUIA-COMPLETA.md §10.11).
+        });
+
+        // ============================================
+        // CONTROLADOR 2: SISTEMA.CAMBIO_MODO
+        // ============================================
+        // Propósito: guardar el modo de este frame (casa/aventura) y adaptar su interfaz
+        // Origen esperado: padre (actualizarInterfazModo, js/app.js)
+        // Datos requeridos: { modo: 'casa'|'aventura' }
+        // Respuesta: CAMBIO_MODO_ENTENDIDO al recibirlo y CAMBIO_MODO_EFECTUADO al aplicarlo
+        bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO, async (mensaje) => {
+            const logPrefix = `[hijo5][CAMBIO_MODO]`;
+            try {
+                const validErr = await _validarCambioModo(mensaje, logPrefix);
+                if (validErr) return;
+
+                const { modo } = mensaje.datos;
+                // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajeria (GUIA-COMPLETA.md §26.8).
+                await bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO, datos: { timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId } });
+
+                logger.info(`${logPrefix} Cambiando modo a: ${modo}`);
+                const modoAnterior = estado.modo;
+                estado.modo = modo;
+                // Un cambio de modo de verdad deja al padre sin elemento actual (limpiarRecursosPorModo, js/app.js), y a este
+                // frame sin marca: el elemento que toque después llega con NAVEGACION.CAMBIO_PARADA. Al reenviar el modo que ya
+                // tenía (manejarCambioModo, la rama «ya estamos»), el padre conserva su elemento, y aquí la marca se queda.
+                if (modo !== modoAnterior) estado.idPuntoActual = null;
+                _actualizarUIParaModo(modo, logPrefix);
+                logger.info(`${logPrefix} Modo cambiado exitosamente: ${modoAnterior} → ${modo}`);
+
+                await bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO, datos: { timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId } });
+
+            } catch (error) {
+                logger.error(`${logPrefix} Error:`, error);
+                await bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { codigo: 'CAMBIO_MODO_FALLIDO', mensaje: error.message } });
+            }
+        });
+
+        // ============================================
+        // CONTROLADOR: NAVEGACION.LISTA_PARADAS
+        // ============================================
+        // La lista de los botones y la parada actual, que el padre manda al conectarse este frame (al cargarse y cada vez
+        // que el supervisor lo recarga) y tras un cambio de idioma en ruta (_enviarEstadoAHijo5, codigo-padre.html).
+        bus.registrarControlador(TIPOS_MENSAJE.NAVEGACION.LISTA_PARADAS, async (mensaje) => {
+            const logPrefix = `[hijo5][NAVEGACION.LISTA_PARADAS][${mensaje.origen}]`;
+            try {
+                const validErr = _validarMensajeParadas(mensaje, logPrefix);
+                if (validErr) return;
+
+                const { paradas, idPuntoActual = null } = mensaje.datos;
+                // La lista ya viene hecha del padre (listaDeParadasParaHijo5): se guarda tal cual, con la parada actual.
+                estado.aventuraParadas = paradas;
+                estado.idPuntoActual = idPuntoActual;
+                logger.info(`${logPrefix} ${paradas.length} paradas del padre; la actual, ${idPuntoActual ?? 'ninguna'}`);
+
+                // En CASA se pintan los botones, con la marca de la actual; en AVENTURA hijo5 está oculto, y se pintan al
+                // volver a CASA.
+                _actualizarUIParaModo(estado.modo, logPrefix);
+            } catch (error) {
+                logger.error(`${logPrefix} Error al procesar la lista de paradas:`, error);
+                await bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { codigo: 'LISTA_PARADAS_FALLIDA', mensaje: error.message, stack: error.stack } });
+            }
+        });
+
+        // ============================================
+        // CONTROLADOR: NAVEGACION.CAMBIO_PARADA
+        // ============================================
+        // El elemento actual del padre: lo manda en cada cambio de parada que aplica, también en los que pide este frame
+        // (_notificarCambioParadaHijos, codigo-padre.html). Datos: { idPunto }. Marca su botón.
+        bus.registrarControlador(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, async (mensaje) => {
+            const logPrefix = `[hijo5][NAVEGACION.CAMBIO_PARADA][${mensaje.origen}]`;
+            try {
+                // Los mensajes propios no llegan hasta aquí: el bus los descarta antes de los handlers (§26.8).
+                if (!mensaje.datos || typeof mensaje.datos !== 'object') { logger.warn(`${logPrefix} Mensaje sin datos`); return; }
+
+                const { idPunto } = mensaje.datos;
+                if (idPunto) {
+                    logger.info(`${logPrefix} Cambio a parada: ${idPunto}`);
+                    _resaltarBotonParada(idPunto, logPrefix);
+                }
+                logger.debug(`${logPrefix} Cambio de parada procesado`);
+            } catch (error) {
+                logger.error(`${logPrefix} Error al procesar cambio de parada:`, error);
+            }
+        });
+
+        // ============================================
+        // CONTROLADOR: SISTEMA.ERROR
+        // ============================================
+        // Propósito: apuntar en el registro lo que el padre no ha podido hacer de lo que le pide este frame
+        // Origen esperado: padre. Le pueden llegar ERROR_CAMBIO_MODO (js/app.js) y ERROR_CAMBIO_MODO_MAPA y
+        // ERROR_CAMBIO_PARADA (js/funciones-mapa.js): un cambio de modo o de parada que pidió este frame y falló
+        // Datos: { codigo, mensaje } (más los detalles de cada caso)
+        // Respuesta: Ninguna (log del error)
+        bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.ERROR, (mensaje) => {
+            logger.error(`[hijo5][SISTEMA.ERROR][${mensaje.origen}] ${textoDeUnAviso(mensaje.datos)}`);
+        });
+
+        logger.debug('[hijo5] Controladores registrados y listos para recibir mensajes');
+
+        // Los botones de hijo5, conectados antes del HIJO_PREPARADO de abajo, que así dice que funcionan (el arranque de
+        // los seis hijos, guía §26.13; spec 187).
+        const btnGPS = document.getElementById('gps-casa-btn');
+        btnGPS?.addEventListener('click', manejarClickGPS); // si falta, lo dice la autocomprobación de abajo
+
+        // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): el botón del GPS y la ventana de las
+        // paradas. Si falta alguno no se dice «preparado», y el padre lo recarga; el bus lo vuelve a mirar en cada latido.
+        bus.declararMontaje({
+            piezas: { 'el botón del GPS': btnGPS, 'la ventana de las paradas': document.getElementById('paradas-window'), 'la lista de las paradas': document.getElementById('lista-paradas') },
+        });
+        if (await bus.anunciarPreparado()) {
+            logger.debug('[hijo5] HIJO_PREPARADO enviado; esperando PADRE_DATOS');
+        }
+
+        logger.info('[hijo5] Inicialización completada');
+
+    } catch (error) {
+        logger.error('[hijo5] Error crítico durante la inicialización:', {
+            message: error.message,
+            stack: error.stack
+        });
+
+        // Y al padre, que lo escribe en su consola (_hdl_SISTEMA_ERROR)
+        await bus.enviarMensaje({
+            destino: 'padre',
+            tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
+            datos: {
+                codigo: 'ARRANQUE_FALLIDO',
+                mensaje: error.message,
+                critico: true
+            }
+        });
+    }
+
+    </script>
+
+</head>
+<body>
+    <div id="zona-boton-casa">
+        <button id="gps-casa-btn" class="off">
+            <div class="button-content">
+                <span class="satellite-emoji">🛰️</span>
+                <span class="gps-label">OFF</span>
+            </div>
+        </button>
+        <div id="paradas-window">
+            <div id="lista-paradas">
+                <!-- Los botones de paradas se generan dinámicamente -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>

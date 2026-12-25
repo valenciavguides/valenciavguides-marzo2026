@@ -1,0 +1,48 @@
+/*
+ * Las cuatro páginas del menú de hijo1 (gastronomia.html, consejos-valencia.html, videos-valencia-historica.html y
+ * paginas-oficiales-valencia.html): su cuerpo y el recuadro con el contenido, la única definición. La enlazan las cuatro,
+ * después de css/textos.css, y cada una pone en su `:root` lo suyo:
+ *
+ *   `--vv-recuadro-color`       el color del borde del recuadro.
+ *   `--vv-recuadro-sombra`      el de su resplandor.
+ *   `--vv-recuadro-alineacion`  la alineación del texto de dentro (left o center).
+ *
+ * Las páginas se ven a tamaño completo (decisión del usuario: «las pantallas deberían ser a tamaño completo»): nada más
+ * ancho que la pantalla, sin alejarlas ni desplazarlas de lado. El recuadro mide su ancho con el relleno y el borde
+ * dentro (`box-sizing: border-box`): ocupa el ancho del cuerpo, la pantalla menos su margen, con un máximo de 50 rem, y
+ * queda centrado. Con el relleno y el borde por fuera, el 100 % de ancho lo haría 3,5 rem más ancho que el cuerpo, y
+ * saldría de la pantalla por los dos lados. Una palabra que no cabe en su línea (un correo largo de las páginas
+ * oficiales) se parte, como en el padre (`word-break: break-word`), en vez de quedar cortada por el borde del recuadro.
+ * El cuerpo ocupa al menos el alto de lo que se ve de la pantalla (`100dvh`, que descuenta las barras del navegador
+ * cuando están a la vista; `100vh` en el navegador que no lo tiene).
+ *
+ * Cada medida, en la letra raíz de la página (`rem`): la del móvil de referencia por la regla de tres (js/escala.js).
+ */
+body {
+    background-color: #000;
+    color: var(--vv-color-sobre-oscuro);
+    margin: 0;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    box-sizing: border-box;
+}
+
+.content-container {
+    box-sizing: border-box;
+    max-width: 50rem;
+    width: 100%;
+    padding: 1.5625rem;
+    text-align: var(--vv-recuadro-alineacion);
+    word-break: break-word;
+    /* Los bordes deben ser siempre de igual grosor. */
+    border: 0.1875rem solid var(--vv-recuadro-color);
+    border-radius: 0.625rem;
+    margin-bottom: 1.25rem;
+    overflow-y: auto;
+    flex-grow: 1;
+    box-shadow: 0 0 0.9375rem var(--vv-recuadro-sombra);
+}

@@ -1,0 +1,519 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <title>extrainfo-hijo1</title>
+  <script src="js/suppress-warnings.js"></script>
+  <script type="module">
+    // ==================== MENSAJERÍA ====================
+    // Este frame habla por el mismo bus que el padre y que todos los demás: un solo camino, con
+    // las mismas garantías en los dos sentidos (orden por tipo, acuse, descarte de fuentes no
+    // autorizadas). Mandar con `parent.postMessage` a pelo desde aquí se salta todas ellas.
+    //
+    // Cargar el bus no es opcional aunque este frame solo enviara: `js/utils.js` instala una
+    // captura de `error` y `unhandledrejection` que avisa al padre a través de
+    // `globalThis.mensajeria`. Sin bus, esos avisos se encolan, se reintentan 10 s y se tiran,
+    // y un fallo aquí dentro no se entera nadie (spec 81).
+    import * as bus from './js/mensajeria.js';
+    import logger from './js/logger.js';
+    import { TIPOS_MENSAJE, esModoValido } from './js/constants.js';
+    // js/utils.js, además de lo que da, instala al cargarse la captura de `error` y `unhandledrejection` de este frame, la que
+    // avisa al padre.
+    import { ocultarInterfazHastaConfirmar } from './js/utils.js';
+    import { instalarLupaDelHijo } from './js/lupa.js';
+    import { instalarHalosDelHijo, girarConHalo } from './js/halos-de-la-u.js';
+    import { capaQueSeCierraConAtras } from './js/capa-con-atras.js';
+    import './js/sin-zoom-de-pagina.js'; // la página entera no se acerca nunca: solo el mapa y las imágenes con su propio zoom
+
+    // Ocultar la interfaz AQUI, antes del primer `await` de este modulo, y no mas abajo.
+    //
+    // Un modulo con await de nivel superior deja saltar el `load` del iframe mientras espera:
+    // si el ocultado va despues del await del bus, la interfaz queda visible todo ese tiempo.
+    // MEDIDO al migrar hijo1 al bus: el ocultado paso de ocurrir antes de `load` a ocurrir
+    // despues (iphone12). Vale para CUALQUIER hijo que se pase al bus: el ocultado va antes.
+    //
+    // ocultarInterfazHastaConfirmar guarda el display propio del body, y mostrarInterfaz() se lo devuelve.
+    const mostrarInterfaz = ocultarInterfazHastaConfirmar('block');
+
+    // El MISMO id con el que el padre registra este iframe (los cargadores
+    // de codigo-padre.html). Si no coinciden, el padre le escribe a un sitio y este frame se
+    // presenta como otro, y ninguno de los dos se entera.
+    await bus.inicializarMensajeria({ id: 'hijo1-opciones' });
+
+    // La lupa de los botones: dos dedos o Ctrl+rueda sobre este hijo, y el padre lo agranda mientras dura (js/lupa.js).
+    instalarLupaDelHijo();
+
+    // El halo de su botón «más opciones», el de su brillo y el de su giro, lo pinta el padre, encima de su marco, que lo cortaría
+    // (js/halos-de-la-u.js).
+    instalarHalosDelHijo();
+
+    // ============================================================
+    // GESTIÓN DE ESTADO DEL MENÚ
+    // ============================================================
+    const estadoMenu = {
+        abierto: false
+    };
+
+    // El botón atrás del dispositivo cierra el menú abierto (js/capa-con-atras.js), con ocultarTodos(): la misma
+    // función con que lo cierran el botón «más opciones» y cada icono. Quien avisa al padre son ocultarTodos() y
+    // mostrarIconos(), que son las dos que cambian estadoMenu.abierto.
+    const avisarMenu = capaQueSeCierraConAtras(ocultarTodos);
+
+    // ============================================================
+    // FUNCIÓN PARA MOSTRAR UI
+    // ============================================================
+    // Ya oculto al principio del modulo, antes de los awaits: ver alli el porque. La enseñan solo la confirmación del
+    // padre y el último recurso del apretón de manos (alAgotarse): un solo camino, sin guarda.
+    function mostrarUI() {
+        mostrarInterfaz();
+        logger.info('[HIJO1-OPCIONES] UI visible tras PADRE_CONFIRMA_HIJO_LISTO');
+    }
+
+    // ============================================================
+    // FUNCIÓN DE INICIALIZACIÓN PRINCIPAL
+    // ============================================================
+    /**
+     * Inicializa el componente hijo1-opciones
+     * @returns {Promise<void>}
+     */
+    async function init() {
+        const logPrefix = '[HIJO1-OPCIONES][init]';
+
+        try {
+            logger.info(`${logPrefix} Iniciando componente...`);
+
+            // 1. La interfaz sigue oculta hasta PADRE_CONFIRMA_HIJO_LISTO. Se oculto al principio
+            //    del modulo, antes del await del bus, y el bus tambien se inicializo alli.
+
+            // 2. Registrar controladores
+            registrarControladores();
+
+            // 3. Los botones del menú, conectados ya: el HIJO_PREPARADO de abajo dice que funcionan (el arranque de los
+            //    seis hijos, guía §26.13; spec 187). Conectarlos no enseña nada: la interfaz sigue oculta hasta la
+            //    confirmación del padre (mostrarUI).
+            inicializarLogicaMenu();
+
+            logger.info(`${logPrefix} Componente inicializado correctamente`);
+
+            // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): el botón «más opciones» y cada icono de su
+            // menú. Si falta alguno no se dice «preparado», y el padre lo recarga; el bus lo vuelve a mirar en cada latido.
+            bus.declararMontaje({
+                piezas: Object.fromEntries([
+                    ['el botón «más opciones»', document.getElementById('mas-opciones')],
+                    ...iconosDelMenu.map((icono) => [`el icono «${icono.nombre}»`, document.getElementById(icono.id)]),
+                ]),
+            });
+            if (await bus.anunciarPreparado()) {
+                logger.info(`${logPrefix} HIJO_PREPARADO enviado al padre`);
+            }
+
+        } catch (error) {
+            // Sin HIJO_PREPARADO el padre no da a este hijo por listo y el supervisor del bus lo recarga.
+            logger.error(`${logPrefix} Error crítico durante inicialización:`, error);
+        }
+    }
+
+    // ============================================================
+    // REGISTRO DE CONTROLADORES
+    // ============================================================
+    /**
+     * Registra todos los controladores de mensajes
+     */
+    function registrarControladores() {
+        const logPrefix = '[HIJO1-OPCIONES][registrarControladores]';
+        // La serie de HIJO_LISTO en marcha (bus.enviarHijoListoConReintento), una sola: PADRE_CONFIRMA_HIJO_LISTO la para.
+        let _hijoListo = null;
+
+        try {
+            logger.debug(`${logPrefix} Registrando controladores...`);
+
+            // ============================================================
+            // CONTROLADOR: SISTEMA.PADRE_DATOS
+            // Este es el controlador principal para la comunicación padre->hijo
+            // ============================================================
+            bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, async (mensaje) => {
+                logger.info(`[HIJO1-OPCIONES][PADRE_DATOS] Datos del padre recibidos desde ${mensaje.origen}`);
+                _hijoListo ??= bus.enviarHijoListoConReintento({ prefijoLog: '[hijo1]', alAgotarse: mostrarUI });
+            });
+
+            // ============================================================
+            // CONTROLADOR: SISTEMA.PADRE_CONFIRMA_HIJO_LISTO
+            // ============================================================
+            bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, async (mensaje) => {
+                const controladorPrefix = '[HIJO1-OPCIONES][PADRE_CONFIRMA_HIJO_LISTO]';
+
+                try {
+                    logger.info(`${controladorPrefix} Confirmación recibida del padre - controladores listos`);
+                    _hijoListo?.parar();
+
+                    // El modo con el que lo conecta el padre: aquí solo queda en el registro (hijo1 no hace nada con el modo).
+                    const { modoInicial } = mensaje.datos || {};
+                    if (modoInicial) {
+                        logger.debug(`${controladorPrefix} Modo inicial recibido: ${modoInicial}`);
+                    }
+
+                    // La interfaz, ahora que el padre confirmó; sus botones están conectados desde el arranque (init).
+                    mostrarUI();
+
+                    return {
+                        exito: true,
+                        estado: 'confirmado',
+                        timestamp: Date.now()
+                    };
+
+                } catch (error) {
+                    logger.error(`${controladorPrefix} Error en controlador:`, error);
+
+                    // Notificar error al padre
+                    await bus.enviarMensaje({
+                        destino: 'padre',
+                        tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
+                        datos: {
+                            codigo: 'CONTROLADOR_FALLIDO',
+                            mensaje: error.message,
+                            controlador: 'PADRE_CONFIRMA_HIJO_LISTO'
+                        }
+                    });
+
+                    return {
+                        exito: false,
+                        error: error.message
+                    };
+                }
+            });
+
+            // Controlador para cambio de modo - componente simple, solo confirma
+            bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO, async (mensaje) => {
+                const logPrefix = '[HIJO1-OPCIONES][CAMBIO_MODO]';
+                try {
+                    const { modo } = mensaje.datos || {};
+                    if (!esModoValido(modo)) {
+                        logger.error(`${logPrefix} Modo inválido: ${modo}`);
+                        await bus.enviarMensaje({
+                            tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
+                            destino: 'padre',
+                            datos: { codigo: 'MODO_INVALIDO', mensaje: `Modo inválido: ${modo}` }
+                        });
+                        return;
+                    }
+
+                    // Enviar ENTENDIDO
+                    logger.info(`${logPrefix} Cambio de modo a "${modo}" entendido`);
+
+                    await bus.enviarMensaje({
+                        destino: 'padre',
+                        tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
+                        datos: {
+                            timestamp: Date.now(),
+                            mensajeId: mensaje.datos?.mensajeId
+                        }
+                    });
+
+                    // hijo1 no hace nada con el modo: EFECTUADO enseguida
+                    logger.info(`${logPrefix} Cambio de modo a "${modo}" efectuado`);
+                    await bus.enviarMensaje({
+                        destino: 'padre',
+                        tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO,
+                        datos: {
+                            timestamp: Date.now(),
+                            mensajeId: mensaje.datos?.mensajeId
+                        }
+                    });
+
+                    return { exito: true };
+                } catch (error) {
+                    logger.error(`${logPrefix} Error:`, error);
+                    await bus.enviarMensaje({
+                        tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
+                        destino: 'padre',
+                        datos: { codigo: 'CAMBIO_MODO_FALLIDO', mensaje: error.message }
+                    });
+                    return { exito: false, error: error.message };
+                }
+            });
+
+            logger.info(`${logPrefix} Controladores registrados exitosamente`);
+
+        } catch (error) {
+            logger.error(`${logPrefix} Error registrando controladores:`, error);
+            throw error;
+        }
+    }
+
+    // ============================================================
+    // CONFIGURACIÓN DE ICONOS Y CONSTANTES UI
+    // ============================================================
+    // Los iconos del menú, del más cercano al botón principal al más lejano: se despliegan hacia arriba en este orden (mostrarIconos).
+    const iconosDelMenu = [
+        { id: 'icono-listado-paradas', url: null, nombre: 'Listado de paradas', accion: 'toggleListadoParadas' },
+        { id: 'icono-gastronomia', url: 'gastronomia.html', nombre: 'Gastronomía' },
+        { id: 'icono-informacion', url: 'consejos-valencia.html', nombre: 'Información' },
+        { id: 'icono-historia', url: 'videos-valencia-historica.html', nombre: 'Historia' },
+        { id: 'icono-paginas-oficiales', url: 'paginas-oficiales-valencia.html', nombre: 'Páginas Oficiales' },
+        { id: 'icono-temporizador', url: null, nombre: 'Temporizador', accion: 'toggleTemporizador' }
+    ];
+
+    // ============================================================
+    // EL MENÚ
+    // ============================================================
+    // Un icono o un botón que no esté no lo dice aquí nadie: lo dice la autocomprobación (declararMontaje, en init), y el padre
+    // recarga este hijo.
+
+    /** Recoge el menú: sus iconos dejan de verse. */
+    function ocultarTodos() {
+        for (const { id } of iconosDelMenu) {
+            const icono = document.getElementById(id);
+            if (icono) icono.style.display = 'none';
+        }
+        estadoMenu.abierto = false;
+        avisarMenu(false);
+        logger.info('[HIJO1-OPCIONES] Menú cerrado');
+    }
+
+    /**
+     * Despliega el menú hacia arriba desde el botón principal. Cada icono recibe aquí su fila (--fila, de 1 a 6, por su orden), y el
+     * CSS de .icono-flotante lo coloca, con el diámetro de los botones de la U (css/la-u.css). Nada se mide: con la ventana
+     * cambiando de tamaño y el menú abierto, siguen en su sitio.
+     */
+    function mostrarIconos() {
+        iconosDelMenu.forEach(({ id }, i) => {
+            const icono = document.getElementById(id);
+            if (!icono) return;
+            icono.style.setProperty('--fila', String(i + 1));
+            icono.style.display = 'flex';
+        });
+        estadoMenu.abierto = true;
+        avisarMenu(true);
+        logger.info('[HIJO1-OPCIONES] Menú abierto');
+    }
+
+    /** «Más opciones»: abre o cierra el menú. El padre, además, cierra sus desplegables. */
+    function toggleMenu() {
+        bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.UI.CLOSE_MENUS, datos: { timestamp: Date.now() } });
+        if (estadoMenu.abierto) ocultarTodos();
+        else mostrarIconos();
+    }
+
+    /** Una página del menú, en el idioma de la app y en otra pestaña. El audio se para antes: el usuario lo retoma al volver. */
+    function abrirPagina(url) {
+        // Al padre, no a hijo3: un hijo no le habla a otro hijo; el padre es quien conoce a todos y quien reenvía (§10.17).
+        bus.enviarMensaje({
+            destino: 'padre',
+            tipo: TIPOS_MENSAJE.UI.ACCION_USUARIO,
+            datos: { accion: 'audio_control', comando: 'pause', contexto: 'enlace_externo' }
+        });
+        globalThis.open(`${url}?lang=${encodeURIComponent(document.documentElement.lang)}`, '_blank'); // en su idioma (js/idioma-por-direccion.js)
+        bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.UI.NAVEGACION_EXTERNA, datos: { url, timestamp: Date.now() } });
+    }
+
+    /** Conecta los botones del menú: el principal, los seis iconos y el gesto del reloj. */
+    function inicializarLogicaMenu() {
+        const masOpcionesBtn = document.getElementById('mas-opciones');
+        masOpcionesBtn?.addEventListener('click', (event) => {
+            logger.info('[HIJO1-OPCIONES] «Más opciones», pulsado');
+            event.preventDefault();
+            event.stopPropagation();
+            girarConHalo(masOpcionesBtn);
+            toggleMenu();
+        });
+
+        for (const icono of iconosDelMenu) {
+            document.getElementById(icono.id)?.addEventListener('click', (event) => {
+                logger.info(`[HIJO1-OPCIONES] Icono «${icono.nombre}», pulsado`);
+                event.preventDefault();
+                event.stopPropagation();
+                // El reloj no cierra el menú: cada toque abre o cierra su ventana, y cinco seguidos son el gesto de más abajo. Los
+                // demás iconos lo cierran.
+                if (icono.accion !== 'toggleTemporizador') ocultarTodos();
+                if (icono.url) abrirPagina(icono.url);
+                else if (icono.accion === 'toggleTemporizador') toggleVentanaTemporizador();
+                else toggleListadoParadas();
+            });
+        }
+
+        // Gesto dev en botón timer: 5 toques en menos de 2 s en total (móvil) o Ctrl+Alt+clic (desktop). Cada toque
+        // llega también como clic y abre o cierra la ventana del reloj: el gesto no se traga ninguno.
+        const btnTimer = document.getElementById('icono-temporizador');
+        if (btnTimer) {
+            const _enviarDevGesto = () => {
+                bus.enviarMensaje({
+                    tipo: TIPOS_MENSAJE.CONTROL.DEV_CINCO_TOQUES,
+                    destino: 'padre',
+                    datos: { timestamp: Date.now() }
+                });
+            };
+            const GESTO_TOQUES = 5;
+            const GESTO_VENTANA_MS = 2000;
+            let _toquesDelGesto = [];
+            btnTimer.addEventListener('touchstart', () => {
+                const ahora = Date.now();
+                _toquesDelGesto = [..._toquesDelGesto.filter((t) => ahora - t < GESTO_VENTANA_MS), ahora];
+                if (_toquesDelGesto.length >= GESTO_TOQUES) {
+                    _toquesDelGesto = [];
+                    _enviarDevGesto();
+                }
+            }, { passive: true });
+            btnTimer.addEventListener('mousedown', e => {
+                if (e.ctrlKey && e.altKey && e.button === 0) { e.preventDefault(); _enviarDevGesto(); }
+            });
+        }
+    }
+
+    // ============================================================
+    // LAS DOS VENTANAS DEL PADRE QUE PIDE EL MENÚ: LA DEL RELOJ Y EL LISTADO DE PARADAS
+    // ============================================================
+
+    /** La ventana del reloj, que es del padre, que lo cuenta y lo pinta (js/reloj-aventura.js): se abre o se cierra. */
+    function toggleVentanaTemporizador() {
+        bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.TEMPORIZADOR.TOGGLE, datos: { timestamp: Date.now() } });
+        logger.info('[TEMPORIZADOR] Ventana del reloj, pedida al padre');
+    }
+
+    /** El listado de paradas, también del padre, que tiene las completadas y los datos de la aventura: se abre o se cierra. */
+    function toggleListadoParadas() {
+        bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.PARADAS.LISTADO_TOGGLE, datos: { timestamp: Date.now() } });
+        logger.info('[LISTADO_PARADAS] Listado de paradas, pedido al padre');
+    }
+
+    // ============================================================
+    // EJECUTAR INICIALIZACIÓN
+    // ============================================================
+    init();
+
+  </script>
+  <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+  <script src="js/escala.js"></script>
+  <link rel="stylesheet" href="css/textos.css">
+  <link rel="stylesheet" href="css/la-u.css">
+  <style>
+        /* La letra raíz (mide los rem): 16 px del móvil de referencia, por la regla de tres (js/escala.js). Los tamaños de texto, los de css/textos.css. */
+        html { font-size: calc(16 * var(--vv-px)); }
+        /* El verde de los botones de este marco, el medio (docs/GUIA-COMPLETA.md §4.8): en reposo y en su brillo (css/la-u.css). */
+        :root { --verde-del-boton: #00BB77; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: transparent;
+      position: relative; overflow: hidden;
+      border-radius: 0 0.75rem 0.75rem 0; /* Bordes derechos redondeados (lado mapa) */
+    }
+        .boton-flotante {
+            position: absolute;
+            left: calc(1 * var(--vv-px));
+            bottom: calc(3 * var(--vv-px));
+            top: auto;
+            transform: none;
+            /* El diámetro de todos los botones de la U (css/la-u.css). */
+            width: var(--boton-de-la-u);
+            height: var(--boton-de-la-u);
+            background: var(--verde-del-boton); color: var(--vv-color-sobre-oscuro); border-radius: 50%;
+            font-size: 2.5rem; display: flex; align-items: center; justify-content: center;
+            border: none; outline: none;
+            cursor: pointer; z-index: 1300;
+            padding: 0;
+            overflow: hidden;
+        }
+        .boton-flotante:active {
+            transform: scale(0.93);
+        }
+    .icono-flotante {
+      position: absolute;
+      left: 50%;
+      /* En su fila encima del botón principal (--fila, que pone mostrarIconos): la base de 3 u y, por cada fila, un
+         botón y el hueco de 6 u, como en la columna de hijo2. Con el diámetro de todos los botones de la U (css/la-u.css). */
+      bottom: calc(3 * var(--vv-px) + var(--fila) * (var(--boton-de-la-u) + 6 * var(--vv-px)));
+      transform: translateX(-50%);
+      width: var(--boton-de-la-u);
+      height: var(--boton-de-la-u);
+      background: var(--verde-del-boton); color: var(--vv-color-sobre-oscuro); border-radius: 50%;
+      font-size: 1.8rem; display: none; align-items: center; justify-content: center;
+      border: none; outline: none;
+      /* Su foto, recortada a su círculo, como la del botón principal y las de hijo2: la foto mide un 3 % más que el
+         botón, y sin recortarla la del icono de más arriba se saldría por arriba de su marco. */
+      overflow: hidden;
+    cursor: pointer; z-index: 1300;
+        }
+        .icono-flotante:active {
+            transform: translateX(-50%) scale(0.93);
+        }
+        /* Ajuste para imágenes dentro de los iconos flotantes */
+        .icono-flotante img {
+            position: absolute;
+            top: -1.5%;
+            left: -1.5%;
+            width: 103%;
+            height: 103%;
+            min-width: 103%;
+            min-height: 103%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 0;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            pointer-events: none;
+        }
+        /* Ajuste para imagen del botón central: ocupa todo el círculo */
+        .boton-flotante img {
+            position: absolute;
+            top: -1.5%;
+            left: -1.5%;
+            width: 103%;
+            height: 103%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            margin: 0;
+            padding: 0;
+            pointer-events: none;
+        }
+
+        /* NOTA: Estilos del temporizador movidos al padre (codigo-padre.html) */
+
+        /* El brillo de #mas-opciones: el suave de los botones de la U (css/la-u.css). Aquí, solo su fondo: su halo lo pinta el
+           padre, encima del marco, que lo cortaría (js/halos-de-la-u.js). Con !important, porque el brillo y el giro lo animan.
+           Los seis iconos del menú no brillan (decisión del usuario: «aceptado que el botón principal se ilumine en azul
+           también, pero los sub botones no, molestan a la vista»): se quedan en su verde, fijo, y sin halo, como el mapa
+           completo y el idioma de hijo2. */
+        #mas-opciones {
+            animation: glow-suave 3s ease-in-out infinite;
+            box-shadow: none !important;
+        }
+
+  </style>
+</head>
+<body>
+    <!-- Botón central de más opciones (ahora con imagen) -->
+    <button id="mas-opciones" class="boton-flotante" title="Más opciones" aria-label="Más opciones">
+            <img src="imagenes/imagenes-aplicación/foto-opciones.png" alt="Más opciones" />
+    </button>
+
+  <!-- ========================================== -->
+  <!-- Los iconos del menú (iconosDelMenu): se despliegan hacia arriba -->
+  <!-- ========================================== -->
+  <button class="icono-flotante" id="icono-listado-paradas" title="Listado de paradas" aria-label="Listado de paradas">
+      <img src="imagenes/imagenes-aplicación/boton_listado_paradas.png" alt="Listado de paradas">
+  </button>
+  <button class="icono-flotante" id="icono-gastronomia" title="Gastronomía" aria-label="Gastronomía">
+      <img src="imagenes/imagenes-aplicación/H1-fotogastronomia.png" alt="Gastronomía">
+  </button>
+  <button class="icono-flotante" id="icono-informacion" title="Información" aria-label="Información">
+      <img src="imagenes/imagenes-aplicación/foto-informacion.png" alt="Información">
+  </button>
+  <button class="icono-flotante" id="icono-historia" title="Historia" aria-label="Historia">
+      <img src="imagenes/imagenes-aplicación/H1-videohistoriavalencia.png" alt="Historia de Valencia">
+  </button>
+  <button class="icono-flotante" id="icono-paginas-oficiales" title="Páginas Oficiales" aria-label="Páginas Oficiales">
+      <img src="imagenes/imagenes-aplicación/foto-paginas-oficiales.png" alt="Páginas Oficiales">
+  </button>
+  <button class="icono-flotante" id="icono-temporizador" title="Temporizador" aria-label="Temporizador">
+      <img src="imagenes/imagenes-aplicación/foto-temporizador.png" alt="Temporizador">
+  </button>
+
+  <!-- NOTA: La ventana del temporizador se muestra en el padre (centrada en pantalla) -->
+</body>
+</html>

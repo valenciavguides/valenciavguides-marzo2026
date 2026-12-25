@@ -1,0 +1,44 @@
+/*
+ * La atribución de los mapas: de quién son los datos que pintan, que sus licencias piden a la vista, junto al mapa y sin
+ * nada que pulsar (spec 276). Una banda blanca semitransparente a todo el ancho del mapa, con el texto centrado, la misma
+ * en los tres mapas (decisión del usuario): el del padre y el mapa completo la llevan abajo, y el del vídeo de
+ * introducción, arriba, por debajo de su botón de saltar (lo pone su página: abajo, en la escena del mapa, la tapa la
+ * maqueta de la app).
+ *
+ * La enlazan el padre, el mapa completo y el vídeo de introducción, detrás de la hoja de MapLibre, con selectores más
+ * específicos que los suyos. Las esquinas de la derecha solo llevan la atribución: los mapas no tienen botones de zoom ni
+ * de girar. La letra, 12 px, y su alto de línea, 20 px, los de MapLibre, del móvil de referencia por la regla de tres
+ * (js/escala.js): la atribución no es un texto de la PWA (spec 272).
+ */
+
+/* La esquina, a todo el ancho del mapa. */
+.maplibregl-ctrl-bottom-right,
+.maplibregl-ctrl-top-right {
+    left: 0;
+}
+
+/* La banda: un bloque que llena la esquina, sin flotar ni márgenes, con el texto centrado. El fondo, la letra y la altura
+   de línea, los de MapLibre, por la regla de tres; el texto y sus enlaces, del color del texto de la
+   hoja común. */
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl.maplibregl-ctrl-attrib,
+.maplibregl-ctrl-top-right .maplibregl-ctrl.maplibregl-ctrl-attrib {
+    float: none;
+    margin: 0;
+    padding: 0 calc(5 * var(--vv-px));
+    background: rgba(255, 255, 255, 0.5);
+    font-size: calc(12 * var(--vv-px));
+    line-height: calc(20 * var(--vv-px));
+    color: var(--vv-color-texto);
+    text-align: center;
+}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib a,
+.maplibregl-ctrl-top-right .maplibregl-ctrl-attrib a {
+    color: var(--vv-color-texto);
+}
+
+/* Abajo, la banda llega al borde de la pantalla y su texto queda por encima de la barra de gestos del móvil (la zona
+   segura): sin eso, en un iPhone, la barra cae en medio del texto centrado. Un mapa que va dentro de una ventana que ya
+   deja fuera la zona segura (el mapa completo) pone --vv-zona-segura-abajo a 0: WebKit le da a cada iframe la de la página. */
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl.maplibregl-ctrl-attrib {
+    padding-bottom: var(--vv-zona-segura-abajo, env(safe-area-inset-bottom, 0px));
+}

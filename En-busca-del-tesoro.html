@@ -1,0 +1,2699 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sin zoom de página (maximum-scale=1): en el final de la aventura, esta página es el documento de arriba y tiene un cuadro para escribir -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <title>València be Guides</title>
+  <link rel="icon" type="image/png" href="imagenes/imagenes-aplicación/logo-redondo.png">
+
+  <!-- 🚨 REDIRECCIÓN: Este archivo debe cargarse como iframe desde codigo-padre.html -->
+  <script>
+    // Detectar si estamos siendo cargados directamente (no como iframe)
+    // Excepción: ?despedida=<cómo ha acabado la aventura> se carga a propósito como página propia: su final (js/pantallas-del-final.js)
+    if (globalThis.parent === globalThis && globalThis.top === globalThis) {
+      const _params = new URLSearchParams(globalThis.location.search);
+      if (!_params.get('despedida')) {
+        console.warn('[SELECCION] ⚠️ Archivo abierto directamente. Redirigiendo a codigo-padre.html...'); // eslint-disable-line no-console -- script clasico pre-modulo: logger.js aun no se ha importado aqui
+        globalThis.location.href = 'codigo-padre.html';
+      }
+    }
+  </script>
+
+  <script src="js/almacenamiento.js"></script>
+  <script src="js/proteccion.js"></script>
+  <script src="js/suppress-warnings.js"></script>
+  <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+  <script src="js/escala.js"></script>
+  <link rel="stylesheet" href="css/textos.css">
+  <link rel="stylesheet" href="css/zoom-de-imagen.css">
+  <link rel="stylesheet" href="css/boton-cerrar.css">
+  <link rel="stylesheet" href="css/ventana-flotante.css">
+  <link rel="stylesheet" href="css/marquesina.css">
+  <link rel="stylesheet" href="css/valoracion.css">
+  <link rel="stylesheet" href="css/banderas.css">
+  <link rel="stylesheet" href="css/boton-de-audio.css">
+  <link rel="stylesheet" href="css/numero-mapa.css">
+  <link rel="stylesheet" href="css/reto.css">
+  <link rel="stylesheet" href="css/boton-con-palabras.css">
+  <script src="js/zoom-de-imagen.js"></script>
+  <style>
+    :root {
+      --gap-inferior: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      --gap-superior: env(safe-area-inset-top, 0px);
+    }
+        /* La letra raíz (mide los rem): 16 px del móvil de referencia, por la regla de tres (js/escala.js). Los tamaños de texto, los de css/textos.css. */
+        html { font-size: calc(16 * var(--vv-px)); }
+
+    body { margin: 0; background-color: #ff8c00; }
+    #overlay-carga-aventura {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #ff8c00;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      padding: max(0.875rem, var(--gap-superior)) 1rem max(0.875rem, env(safe-area-inset-bottom, 0));
+      box-sizing: border-box;
+    }
+    #overlay-carga-aventura.visible {
+      display: flex;
+      opacity: 1;
+    }
+    .carga-aventura-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.25rem;
+      text-align: center;
+      max-width: calc(378.12 * var(--vv-px));
+      max-height: calc(100vh - 2rem);
+      max-height: calc(100dvh - 2rem);
+      width: 100%;
+      color: var(--vv-color-texto);
+      padding-top: 1.25rem;
+      box-sizing: border-box;
+      overflow-y: auto;
+    }
+    /* El círculo del logo: el 58 % del ancho del móvil de referencia, 238,38 px, por la regla de tres. */
+    .logo-carga-circular-bg {
+      width: calc(238.38 * var(--vv-px));
+      height: calc(238.38 * var(--vv-px));
+      background: #ff8c00;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.15rem auto;
+      border: none;
+      box-shadow: none;
+      flex: 0 0 auto;
+    }
+    .logo-carga-spin {
+      width: 90%;
+      max-width: 90%;
+      max-height: 90%;
+      height: auto;
+      margin: 0;
+      border-radius: 0;
+      object-fit: contain;
+      filter: drop-shadow(0 0.25rem 0.9375rem rgba(0,0,0,0.28));
+      display: block;
+      animation: logo-carga-spin 7s linear infinite;
+      transform-origin: center center;
+    }
+    @keyframes logo-carga-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    /* Spinner inline (versión pequeña del logo giratorio) para placeholders de carga
+       dentro de cajas de contenido: banderas de P2, términos, texto de introducción, normativa, agradecimientos, retos R1/R2, aventuras del final */
+    .spinner-inline-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 1.25rem 0;
+    }
+    .spinner-inline-circular-bg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.2rem;
+      height: 3.2rem;
+      background: #ff8c00;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .spinner-inline-spin {
+      width: 85%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      animation: logo-carga-spin 7s linear infinite;
+      transform-origin: center center;
+    }
+    .carga-progreso-wrap {
+      width: 22rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .carga-progreso-frase {
+      font-size: var(--vv-texto-cuerpo);
+      font-style: italic;
+      color: var(--vv-color-sobre-oscuro);
+      text-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.2);
+      text-align: center;
+      min-height: 1.4em;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      max-width: calc(369.9 * var(--vv-px));
+    }
+    .carga-progreso-barra {
+      width: 100%;
+      height: 0.9rem;
+      border-radius: 999px;
+      overflow: hidden;
+      border: none;
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(255,255,255,0.28);
+      box-shadow: inset 0 0 0 calc(1 * var(--vv-px)) rgba(255,255,255,0.25);
+    }
+    .carga-progreso-barra::-webkit-progress-bar {
+      background: rgba(255,255,255,0.28);
+      border-radius: 999px;
+    }
+    .carga-progreso-barra::-webkit-progress-value {
+      background-color: #ffb347;
+      background-image: linear-gradient(90deg, #ffd84d 0%, #ffb347 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .carga-progreso-barra::-moz-progress-bar {
+      background-color: #ffb347;
+      background-image: linear-gradient(90deg, #ffd84d 0%, #ffb347 100%);
+      border-radius: 999px;
+    }
+    .carga-progreso-porcentaje {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.2);
+    }
+    .pantalla { display: none; height: 100vh; height: 100dvh; width: 100vw; flex-direction: column; align-items: center; justify-content: center; position: relative; text-align: center; padding: max(1.25rem, var(--gap-superior)) 1.25rem var(--gap-inferior); box-sizing: border-box; overflow: hidden; }
+    .visible { display: flex; }
+    .logo-alargado { width: calc(349.35 * var(--vv-px)); margin-top: 0.9375rem; }
+    .btn {
+      margin-top: 1.875rem; padding: 0.9375rem 1.5625rem; font-size: var(--vv-texto-destacado); font-weight: bold;
+      background-color: white; color: var(--vv-color-texto);
+      border-radius: 1.5625rem; cursor: pointer;
+      border: 0.1875rem solid black;
+      transition: all 0.2s ease;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-width: 3.75rem; min-height: 3.75rem;
+    }
+    .btn:hover:not(:disabled) { transform: scale(1.05); box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.2); }
+    .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn.success { border-color: #28a745; }
+    .btn.error { border-color: #dc3545; }
+    .free-demo { position: absolute; top: 0.625rem; left: 0.625rem; background-color: red; color: var(--vv-color-texto); padding: 0.3125rem 0.625rem; font-weight: bold; font-size: var(--vv-texto-pequeno); border-radius: 0.3125rem; z-index: 2147483647; pointer-events: none; }
+    /* ── La tarjeta de valoración (css/valoracion.css), en P12: su capa, por encima de las pantallas (debajo de la imagen de la ruta y de FREE DEMO) ── */
+    .pulso-valoracion { z-index: 2147483000; }
+    /* Pantalla 2 — selección de idioma: la rejilla de las 12 banderas (css/banderas.css), sin barra de desplazamiento */
+    #pantalla2 { overflow: hidden; }
+    .reto-box { background: #fff8e7; color: var(--vv-color-texto); border-radius: 1.25rem; padding: calc(8.22 * var(--vv-px)); border: 0.3125rem solid blue; width: min(95vw, 92vmin); max-width: none; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    /* Cada respuesta, de css/reto.css (montarRespuestas, js/utils.js), la misma que en los retos de la aventura; el espacio
+       entre una y otra, el de esta caja. */
+    .reto-box .respuesta { margin: calc(2.466 * var(--vv-px)) 0; }
+    .reto-box p { margin: 0; }
+    #reto-r1-opciones, #reto-r2-opciones { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: calc(10.275 * var(--vv-px)); width: 100%; flex: 1; min-height: 0; }
+    /* La ✓ y la ✗ de los retos R-1 y R-2, en el verde y el rojo con que verificarRetoR1() y verificarRetoR2() pintan el
+       borde de la caja del reto al acertar y al fallar; cada una se enseña con su style.display (spec 177). */
+    .tick, .x { display: none; font-weight: bold; font-size: 3rem; margin-top: -0.125rem; }
+    .tick { color: #28a745; }
+    .x { color: #dc3545; }
+    .visual-feedback { font-size: 2rem; font-weight: bold; }
+    .visual-feedback.error { color: #9b1c1c; }
+    .aventuras-lista { display: flex; flex-direction: column; gap: 0.15rem; width: 98vw; max-width: 98vw; flex: 1; }
+    .aventuras-lista .btn { margin-top: 0; min-height: 0; flex: 1; box-sizing: border-box; padding: 0.15rem 0.3rem; flex-direction: column; align-items: center; font-size: var(--btn-font-size, calc(12.33 * var(--vv-px))); }
+    .aventuras-lista .btn .aventura-titulo { font-weight: bold; width: 100%; text-align: center; }
+    .aventuras-lista .btn .aventura-stats {
+      opacity: 0.75;
+      width: 100%;
+      text-align: center;
+      line-height: 1.05;
+      font-size: 0.78em;
+    }
+    /* La que no se puede elegir: no está en este idioma o, con el pago hecho, es de otra categoría de precio. */
+    .aventuras-lista .no-disponible { opacity: 0.3; }
+    .aventuras-lista .no-disponible .aventura-titulo { opacity: 0.5; }
+    .aventuras-lista .no-disponible .aventura-stats { opacity: 0.3; }
+    .aventuras-lista .btn .aventura-stat-emoji { font-size: 1.05em; }
+    /* De muestra, en la última pantalla del final: a lo ancho de su ventana, y no se pulsa. */
+    .aventuras-lista.de-muestra { justify-content: center; width: 100%; max-width: none; pointer-events: none; }
+    #pantalla7 { justify-content: flex-start; padding-top: 3rem; }
+    #pantalla4, #pantalla12 {
+      justify-content: flex-start;
+      padding-top: 0.4rem;
+    }
+    #pantalla4 .logo-alargado, #pantalla12 .logo-alargado {
+      width: calc(220 * var(--vv-px));
+      margin-top: 0;
+    }
+
+    /* El reproductor de P11 (propio: su <audio> va con display:none). Su relleno y sus márgenes de arriba y abajo van en
+       su estilo en línea; los de los lados, en #pantalla11 .audio-player-container. */
+    .audio-player-container { width: 72vw; border: 0.25rem solid #0074d9; }
+      /* Solo texto legible - mismo tamaño que hijo2, sin afectar UI */
+      .texto-box,
+      #pantalla11 .audio-overlay,
+      #audio-warning-text {
+        font-size: var(--vv-texto-cuerpo);
+      }
+
+      /* La pregunta de los dos retos (P8 y P16), en «destacado» */
+      .reto-box p,
+      #reto-r1-pregunta, #reto-r2-pregunta {
+        font-size: var(--vv-texto-destacado);
+        margin: 0;
+        flex-shrink: 1;
+      }
+
+      /* El 🫵 de los dos retos (css/reto.css), centrado debajo de sus respuestas. */
+      #btn-verificar-reto-r1, #btn-verificar-reto-r2 {
+        margin-top: 0.3rem;
+        align-self: center;
+        flex-shrink: 0;
+      }
+
+      /* Scrollbar unificado para .texto-box y #pantalla11 .audio-overlay */
+      .texto-box,
+      #pantalla11 .audio-overlay {
+        scrollbar-color: #888 #e8d5b0;
+        scrollbar-width: thin;
+      }
+      .texto-box::-webkit-scrollbar,
+      #pantalla11 .audio-overlay::-webkit-scrollbar {
+        width: 0.7rem;
+        background: #e8d5b0;
+      }
+      .texto-box::-webkit-scrollbar-thumb,
+      #pantalla11 .audio-overlay::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 0.5rem;
+      }
+
+    /* P10, P15, P18: sin padding lateral para que la caja ocupe el 95vw limpio */
+    #pantalla18, #pantalla10, #pantalla15 {
+      justify-content: flex-start;
+      padding-top: 2.5rem;
+      padding-bottom: var(--gap-inferior);
+      padding-left: 0;
+      padding-right: 0;
+    }
+    /* P10, P15 y P18: la ventana de texto (los términos, la normativa y los agradecimientos), la misma para las tres, en
+       esta sola regla: su caja, su borde y su fondo, una imagen bajo un velo crema. Lo propio de cada una, la imagen, va en
+       --fondo-de-la-ventana; su letra y su barra de desplazamiento, con las del texto de P11 (.texto-box). Spec 291. */
+    #pantalla18 #agradecimientos-contenido, #pantalla10 #terminos-contenido, #pantalla15 #normativa-contenido {
+      flex: 1;
+      min-height: 0;
+      width: 95vw;
+      max-width: 95vw;
+      max-height: none;
+      overflow-x: hidden;
+      overflow-y: auto;
+      box-sizing: border-box;
+      margin-top: 0;
+      padding: 1.25rem;
+      border: 0.25rem solid #0074d9;
+      border-radius: 0.625rem;
+      color: var(--vv-color-texto);
+      text-align: left;
+      background-color: rgba(255,248,231,0.82);
+      background-image: linear-gradient(rgba(255,248,231,0.82), rgba(255,248,231,0.82)), var(--fondo-de-la-ventana);
+      background-size: auto, contain;
+      background-position: 0 0, center;
+      background-repeat: repeat, no-repeat;
+    }
+    #pantalla18 #agradecimientos-contenido { --fondo-de-la-ventana: url('imagenes/imagenes-aplicación/H1-fotoagradecimientosyfuentes.png'); }
+    #pantalla10 #terminos-contenido { --fondo-de-la-ventana: url('imagenes/imagenes-aplicación/terminos-condiciones.png'); }
+    #pantalla15 #normativa-contenido { --fondo-de-la-ventana: url('imagenes/imagenes-aplicación/imagen-normativa.png'); }
+    .texto-box h2, .texto-box h3 { color: var(--vv-color-titulos); }
+    /* P1, P5, P17: logo alargado al 98% del ancho */
+    #pantalla1 .logo-alargado { width: calc(402.78 * var(--vv-px)); }
+    #pantalla5 .logo-alargado { width: calc(402.78 * var(--vv-px)); }
+    #pantalla17 .logo-alargado { width: calc(402.78 * var(--vv-px)); }
+    /* P10, P15, P18: botones con margen superior reducido */
+    #pantalla18 .btn, #pantalla10 .btn, #pantalla15 .btn { margin-top: 0.5rem; }
+    /* El final de la aventura (js/pantallas-del-final.js): el tiempo agotado, la valoración y las salidas, cada una en la ventana
+       flotante común, la de los retos (css/ventana-flotante.css), entre los dos huecos de la pantalla. Lo de dentro va centrado y, si no
+       cabe (con el teclado abierto, por ejemplo), se desplaza entero. El hueco que sobra se lo reparten ::before y ::after, que están
+       siempre, y no el primero y el último de dentro, que pueden estar escondidos; el margen negativo les quita la separación (gap). */
+    .pantalla-del-final { padding: var(--vv-hueco-arriba) 0 var(--vv-hueco-abajo); }
+    .pantalla-del-final .ventana-flotante { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.5rem 1rem; overflow-y: auto; color: var(--vv-color-texto); font-size: var(--vv-texto-cuerpo); }
+    .pantalla-del-final .ventana-flotante > * { flex-shrink: 0; margin: 0; }
+    .pantalla-del-final .ventana-flotante::before { content: ''; margin: auto 0 -1rem; }
+    .pantalla-del-final .ventana-flotante::after { content: ''; margin: -1rem 0 auto; }
+    .pantalla-del-final h2 { color: var(--vv-color-titulos); }
+    /* Cada frase, en su línea: los textos (js/traducciones-ui.js) llevan sus saltos. */
+    .pantalla-del-final h2, .pantalla-del-final p, .pantalla-del-final label { white-space: pre-line; }
+    .pantalla-del-final h2:empty, .pantalla-del-final p:empty { display: none; }
+    #final-caballero { width: calc(143.85 * var(--vv-px)); height: auto; }
+    #final-estrellas { display: flex; justify-content: center; gap: 0.3rem; }
+    #final-comentario { width: 100%; min-height: 5.5rem; resize: vertical; font-size: var(--vv-texto-cuerpo); border: calc(1 * var(--vv-px)) solid #ccc; border-radius: 0.5rem; padding: 0.4rem 0.6rem; box-sizing: border-box; }
+    #final-facebook { background: #1877F2; color: var(--vv-color-sobre-oscuro); text-decoration: none; border-radius: 0.5rem; padding: 0.6rem 1rem; font-weight: bold; }
+    #final-salidas-botones { display: flex; flex-direction: column; gap: 0.75rem; width: 100%; }
+    /* Sus dos botones, los de toda ventana que pide decidir (css/boton-con-palabras.css): hacer otra, el de seguir, y terminar, la otra salida. */
+    /* P9 y P13: las dos confirmaciones de aventura (antes y después del pago) son la misma pantalla y la misma tarjeta */
+    #pantalla9, #pantalla13 { justify-content: flex-start; padding-top: 2.5rem; padding-left: 0; padding-right: 0; }
+    #pantalla9 .aventura-confirmacion-card, #pantalla13 .aventura-confirmacion-card {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: 95vw;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7em;
+      padding: 1rem 1.5rem;
+      font-size: var(--vv-texto-destacado);
+      overflow: hidden;
+    }
+    #pantalla3 .btn-mundo-verde, #pantalla9 .btn-mundo-verde, #pantalla13 .btn-mundo-verde { margin-top: 0; } /* el de arriba lo pone su fila */
+
+    /* El botón verde del mundo, y el movimiento de las ✗: css/botones-mundo.css, enlazada detrás de este <style>. */
+
+    .logo-circular-bg {
+      width: 20rem;
+      height: 20rem;
+      background: transparent;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      margin: 0 auto 1.5rem auto;
+      border: none;
+    }
+    .logo-circular-bg .logo-redondo {
+      width: 90%;
+      height: 90%;
+      object-fit: contain;
+      border-radius: 0;
+      display: block;
+    }
+    #pantalla11 {
+      justify-content: flex-start;
+      margin-top: 0;
+      padding: calc(10 * var(--vv-px)) 0 0 0;
+      overflow-x: hidden;
+      overflow-y: hidden;
+      position: relative;
+    }
+    /* El botón de play/pausa y el guante que recuerda pulsarlo: css/boton-de-audio.css. */
+    .audio-intro-progreso-wrap { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+    .audio-intro-progreso-barra { width: 100%; height: 0.4rem; background: #e0d8c8; border-radius: 0.25rem; overflow: hidden; }
+    .audio-intro-progreso-relleno { width: 0%; height: 100%; background: #0074d9; border-radius: 0.25rem; transition: width 0.15s linear; }
+    .audio-intro-tiempo { font-size: 0.7rem; color: #555; font-family: Arial, sans-serif; }
+    #pantalla11 .logo-alargado {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    /* La fila del audio de P11: los márgenes de arriba y abajo de la fila, del reproductor y del botón de seguir van en
+       su estilo en línea. */
+    #pantalla11 .audio-player-container {
+      margin-left: 7.5vw;
+      margin-right: 0;
+    }
+    #pantalla11 .audio-btn-row > .btn {
+      margin-left: 0.6rem;
+    }
+    .audio-btn-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+    }
+    #pantalla11 .audio-overlay {
+      margin-top: calc(20 * var(--vv-px));
+      width: 98vw;
+      background: #fff8e7;
+      border: 0.25rem solid #0074d9;
+      border-radius: 1.25rem;
+      margin-left: auto;
+      margin-right: auto;
+      color: var(--vv-color-texto);
+      box-shadow: 0 0.25rem 1.25rem rgba(0,0,0,0.08);
+      overflow-y: auto;
+      overflow-x: hidden;
+      box-sizing: border-box;
+      min-height: 4rem;
+      height: calc(100vh - 50 * var(--vv-px) - 2.5rem);
+      height: calc(100dvh - 50 * var(--vv-px) - 2.5rem);
+      margin-bottom: var(--gap-inferior);
+      padding-bottom: var(--gap-inferior);
+    }
+
+    /* La ✗ de la imagen de la ruta, a 12 px del móvil de referencia de las esquinas de su marco (12 u): en la esquina
+       justa queda pegada al borde, y el marco (`overflow: hidden`) la recorta en cuanto crece al tocarla (spec 167). */
+    #mapa-ruta-wrapper > .btn-cerrar-overlay {
+      top: calc(12 * var(--vv-px));
+      right: calc(12 * var(--vv-px));
+    }
+  </style>
+  <!-- Detrás del <style>: su .btn tiene la misma especificidad que los botones del mundo, y gana la que va después. -->
+  <link rel="stylesheet" href="css/botones-mundo.css">
+</head>
+<body>
+
+  <!-- Badge modo dev — visible solo en modo desarrollador -->
+  <div id="_dev-badge" style="display:none;position:fixed;top:0.6rem;right:0.6rem;z-index:99999;background:#f5a623;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:0.7rem;font-weight:bold;padding:0.25rem 0.55rem;border-radius:0.4rem;letter-spacing:0.04em;pointer-events:none;">MODO DEV/CASA</div>
+
+  <!-- P1: Bienvenida -->
+  <div class="pantalla visible" id="pantalla1">
+    <div class="free-demo">FREE DEMO</div>
+    <div class="logo-circular-bg">
+      <img src="imagenes/imagenes-aplicación/logo-redondo.png" class="logo-redondo" alt="">
+    </div>
+    <img src="imagenes/imagenes-aplicación/logo_alargado_3.png" class="logo-alargado" alt="">
+    <button class="btn btn-mundo-verde" onclick="void mostrar(2)" title="Continuar">
+      <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+      <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+    </button>
+  </div>
+
+  <!-- P2: Selección de idioma -->
+  <div class="pantalla" id="pantalla2">
+    <!-- Las doce banderas, del catálogo de idiomas (MAPEO_IDIOMAS, js/indice-aventuras.js): las pinta _pintarBanderasDeP2 al enseñarse P2. -->
+    <div class="banderas"></div>
+  </div>
+
+  <!-- P3: Confirmación de idioma -->
+  <div class="pantalla" id="pantalla3">
+    <div class="free-demo">FREE DEMO</div>
+    <div style="display: flex; flex-direction: column; align-items: center; margin: 1.25rem 0;">
+      <img id="idioma-bandera-confirmacion" src="" alt="Bandera" style="width: 15rem; height: auto; border: none; border-radius: 0.625rem; margin-bottom: 0.9375rem;">
+    </div>
+    <div style="display:flex; gap:1.25rem; justify-content:center; align-items:center; margin-top:1.875rem;">
+      <button type="button" class="btn-cerrar-overlay btn-cerrar-en-linea" onclick="volverAElegirIdioma()" title="No, cambiar"></button>
+      <button class="btn btn-mundo-verde" onclick="confirmarIdioma()" title="Sí, confirmar">
+        <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+        <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- P4: Video intro — video-intro.html en iframe (postMessage SELECCION.VIDEO_INTRO_TERMINADO → mostrar(5)) -->
+  <div class="pantalla" id="pantalla4" style="padding:0; overflow:hidden;">
+    <div id="video-intro-container" style="width:100%;height:100%;"></div>
+  </div>
+
+  <!-- P5: Imagen "En Busca del Tesoro" según idioma -->
+  <div class="pantalla" id="pantalla5">
+    <div class="free-demo">FREE DEMO</div>
+    <img src="imagenes/imagenes-aplicación/logo_alargado_3.png" class="logo-alargado" alt="">
+    <img id="en-busca-imagen" src="" alt="" style="width:calc(398.67 * var(--vv-px)); margin-top:1rem;">
+    <button class="btn btn-mundo-verde" onclick="void mostrar(6)" title="Continuar">
+      <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+      <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+    </button>
+  </div>
+
+  <!-- P6: Puzzle (carga puzzle.html mediante iframe) -->
+  <div class="pantalla" id="pantalla6" style="padding:0; justify-content:center; align-items:center;">
+    <div class="free-demo">FREE DEMO</div>
+    <!-- P6 va a pantalla completa: la zona segura de arriba y la de abajo las deja el contenedor, con el fondo del puzzle, y no el
+         puzzle, que va también en la ventana de los retos, ya entre los dos huecos. -->
+    <div id="puzzle-container" style="position:relative; width:100%; height:100%; overflow:hidden; box-sizing:border-box;
+         padding:var(--gap-superior) 0 env(safe-area-inset-bottom, 0px); background:#f0f0f0;">
+      <iframe id="puzzle-iframe" src="" style="width:100%; height:100%; border:none;" title="Puzzle"></iframe>
+      <button class="btn btn-mundo-verde" id="btn-continuar-puzzle" onclick="completarPuzzle()"
+        style="display:none; position:absolute; bottom:calc(var(--gap-inferior) + 1rem); right:1rem;
+               width:calc(61.65 * var(--vv-px)); height:calc(61.65 * var(--vv-px)); min-width:0; min-height:0; padding:0;
+               margin:0; box-shadow:0 0.5rem 1.5rem rgba(0,0,0,0.5); z-index:10;"
+        title="Continuar">
+        <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+        <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- P7: Elección de Aventura -->
+  <div class="pantalla" id="pantalla7">
+    <div class="free-demo">FREE DEMO</div>
+    <div class="aventuras-lista" id="aventuras-dinamicas">
+      <!-- Aventuras cargadas dinámicamente según idioma -->
+    </div>
+  </div>
+
+  <!-- P8: Reto R-1 (reto_id dinámico: R1-AvX-xx desde aventuras-ID-padre.js) -->
+  <div class="pantalla" id="pantalla8">
+    <div class="free-demo">FREE DEMO</div>
+    <img src="imagenes/imagenes-aplicación/logo_alargado_3.png" class="logo-alargado" alt="">
+    <div class="reto-box" id="reto-r1-box">
+      <p id="reto-r1-pregunta"><span class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></span></p>
+      <div id="reto-r1-opciones"></div>
+      <button type="button" class="boton-comprobar" id="btn-verificar-reto-r1" onclick="verificarRetoR1()" disabled title="Comprobar" data-cara="comprobar">🫵</button>
+    </div>
+  </div>
+
+  <!-- P9: Confirmación de aventura, antes del pago (➣ → P10, ✗ → P7) -->
+  <div class="pantalla" id="pantalla9">
+    <div class="free-demo">FREE DEMO</div>
+    <div class="aventura-confirmacion-card btn" style="cursor:default; pointer-events:none; margin-top:0;"></div>
+    <div style="display:flex; gap:1.25rem; justify-content:center; align-items:center; margin-top:0.5rem;">
+      <button type="button" class="btn-cerrar-overlay btn-cerrar-en-linea" onclick="void mostrar(7)" title="No, cambiar"></button>
+      <button class="btn btn-mundo-verde" onclick="void confirmarAventura()" title="Sí, confirmar">
+        <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+        <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- P10: Términos y Condiciones (carga dinámica desde publico/textos/<idioma>/terminos.json) -->
+  <div class="pantalla" id="pantalla10">
+    <div class="free-demo">FREE DEMO</div>
+    <div id="terminos-contenido" class="texto-box" onscroll="comprobarLeidoHastaAbajo(this.id)">
+      <!-- Contenido cargado dinámicamente según idioma seleccionado -->
+      <div class="spinner-inline-wrap"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div>
+    </div>
+    <div style="display:flex; gap:1.25rem; justify-content:center; margin-top:0.5rem;">
+      <button class="btn btn-mundo-verde" id="btn-aceptar-terminos" onclick="void aceptarTerminos()" disabled title="Aceptar términos">
+        <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+        <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- P11: Audio intro + texto (padreid: "padre-intro", audio_id: audio-intro-xx, texto_id: txt-intro-xx) -->
+  <div class="pantalla" id="pantalla11">
+    <div class="free-demo">FREE DEMO</div>
+    <img src="imagenes/imagenes-aplicación/logo_alargado_3.png" class="logo-alargado" alt="" style="display:block; margin-left:auto; margin-right:auto; margin-top:0; margin-bottom:0;">
+    <img id="guante-play-hint" class="guante-del-play" src="imagenes/imagenes video intro/guantelete_mira_arriba.png" alt="">
+    <div class="audio-btn-row" style="margin-top:0; margin-bottom:0.7rem;">
+      <div class="audio-player-container" id="audio-player-container" style="background:#fff8e7; border-radius:1.25rem; box-shadow:0 0.375rem 1.25rem rgba(0,0,0,0.3); margin-top:0; margin-bottom:0; display:flex; align-items:center; gap:calc(8.22 * var(--vv-px)); padding: calc(8.22 * var(--vv-px));">
+        <button type="button" id="audio-intro-toggle-btn" class="boton-de-audio" title="Reproducir" aria-label="Reproducir">
+          <img id="audio-intro-toggle-icon" src="imagenes/imagenes-aplicación/boton-audio-play.png" alt="">
+        </button>
+        <div class="audio-intro-progreso-wrap">
+          <div class="audio-intro-progreso-barra"><div id="audio-intro-progreso-relleno" class="audio-intro-progreso-relleno"></div></div>
+          <span id="audio-intro-tiempo" class="audio-intro-tiempo">0:00 / 0:00</span>
+        </div>
+        <audio id="audio-intro-player" controlsList="nodownload" style="display:none;">
+          Tu navegador no soporta el audio.
+        </audio>
+      </div>
+      <button class="btn btn-mundo-verde" id="btn-siguiente-audio-intro" onclick="void mostrar(12)" title="Siguiente" disabled style="align-self:center; flex-shrink:0; margin-right:7.5vw; margin-top:0;">
+        <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+        <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+      </button>
+    </div>
+    <div class="audio-overlay" id="texto-intro-contenido">
+      <div style="padding:1.2rem;"><div class="spinner-inline-wrap"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div></div>
+    </div>
+  </div>
+
+  <!-- P12: Pantalla de pago (desactivada de momento) -->
+  <div class="pantalla" id="pantalla12">
+    <div class="free-demo">FREE DEMO</div>
+    <div style="background:#fff8e7; padding:1.875rem; border-radius:1.25rem; margin:1.25rem; max-width:31.25rem; box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.4); text-align:center;">
+      <div style="font-size:3rem; margin-bottom:1rem;">💳</div>
+      <p style="color:var(--vv-color-texto); font-size:var(--vv-texto-destacado); font-weight:bold;">Pantalla de pago</p>
+      <p style="color:var(--vv-color-secundario); font-size:var(--vv-texto-cuerpo);">Próximamente</p>
+    </div>
+    <!-- De momento no hay pasarela: el botón da la pantalla de pago por hecha y pasa a P13 -->
+    <button class="btn btn-mundo-verde" onclick="void continuarTrasPago()" title="Continuar" style="margin-top:1rem;">
+      <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+      <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+    </button>
+  </div>
+
+  <!-- P13: Confirmación de aventura tras el pago: la misma pantalla que P9 (➣ → P14, ✗ → P7) -->
+  <div class="pantalla" id="pantalla13">
+    <div class="free-demo">FREE DEMO</div>
+    <div class="aventura-confirmacion-card btn" style="cursor:default; pointer-events:none; margin-top:0;"></div>
+    <div style="display:flex; gap:1.25rem; justify-content:center; align-items:center; margin-top:0.5rem;">
+      <button type="button" class="btn-cerrar-overlay btn-cerrar-en-linea" onclick="void mostrar(7)" title="No, cambiar"></button>
+      <button class="btn btn-mundo-verde" onclick="void mostrar(14)" title="Sí, confirmar">
+        <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+        <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- P14: Código de activación y email -->
+  <div class="pantalla" id="pantalla14" style="background-color:orange;">
+    <div class="free-demo">FREE DEMO</div>
+    <div style="background:#fff8e7; padding:1.5rem; border-radius:1.25rem; margin:0.5rem auto; max-width:95vw; width:95vw; box-sizing:border-box; box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.4);">
+      <div style="text-align:center; margin-bottom:1.25rem;">
+        <div style="display:flex; justify-content:center; align-items:flex-start; margin-bottom:0.625rem;">
+          <div style="font-size:3rem; margin-top:-0.125rem;">🔑</div>
+          <div style="font-size:3rem; margin-top:-0.125rem;">✒️</div>
+          <div style="font-size:3rem; margin-top:-0.125rem;">❓</div>
+        </div>
+      </div>
+      <div style="margin-bottom:1.25rem;">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span style="font-size:3rem; color:var(--vv-color-secundario);">📧</span>
+          <div style="flex:1;">
+            <input type="email" id="input-email" placeholder="user@email.com" aria-label="Correo electrónico" oninput="validarCodigo()" style="width:100%; padding:0.75rem; border:0.125rem solid #ddd; border-radius:0.5rem; font-size:var(--vv-texto-cuerpo); box-sizing:border-box; background:#fff; color:var(--vv-color-texto);">
+          </div>
+        </div>
+      </div>
+      <div style="margin-bottom:1.5625rem;">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span style="font-size:3rem; color:var(--vv-color-secundario); position:relative; top:-1.25rem;">🔐</span>
+          <div style="flex:1;">
+            <input type="text" id="input-codigo" placeholder="····" maxlength="20" aria-label="Código de acceso" oninput="validarCodigo()" style="width:100%; padding:1.125rem; border:0.125rem solid #ddd; border-radius:0.75rem; font-size:var(--vv-texto-titulo); text-align:center; letter-spacing:0.75rem; box-sizing:border-box; font-weight:bold;">
+            <div id="feedback-codigo" style="text-align:center; margin-top:0.5rem; font-size:2rem; height:2.5rem;"></div>
+          </div>
+        </div>
+      </div>
+      <button id="btn-iniciar-aventura" class="btn btn-mundo-verde" onclick="void _irANormativa()" disabled title="Iniciar aventura">
+        <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+        <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+      </button>
+      <div id="gps-denegado-p14" style="display:none; text-align:center; margin-top:1rem; padding:0.75rem; background:#fff3cd; border-radius:0.75rem;">
+        <img src="imagenes/imagenes-aplicación/imagen-no-gps.jpg" alt="GPS sin permiso" style="width:4rem; height:auto;">
+        <div style="font-size:1.75rem; margin-top:0.5rem;" title="Active el GPS en los ajustes y vuelva a pulsar ➣">🛰️→🌐→⚙️</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P15: Normativa y Cumplimiento / Seguridad vial -->
+  <div class="pantalla" id="pantalla15">
+    <div class="free-demo">FREE DEMO</div>
+    <div id="normativa-contenido" class="texto-box" onscroll="comprobarLeidoHastaAbajo(this.id)">
+      <div class="spinner-inline-wrap"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div>
+    </div>
+    <div style="display:flex; gap:1.25rem; justify-content:center; margin-top:0.5rem;">
+      <button class="btn btn-mundo-verde" id="btn-siguiente-normativa" onclick="aceptarNormativa()" disabled style="opacity:0.3;" title="Aceptar y continuar">
+        <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+        <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- P16: Reto R-2 — Sí/Yes/Oui/Sì/Ja/はい → aventura | No/NO/Non/Nee/いいえ → P1 -->
+  <div class="pantalla" id="pantalla16">
+    <div class="free-demo">FREE DEMO</div>
+    <img src="imagenes/imagenes-aplicación/logo_alargado_3.png" class="logo-alargado" alt="">
+    <div class="reto-box" id="reto-r2-box">
+      <p id="reto-r2-pregunta"><span class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></span></p>
+      <div id="reto-r2-opciones"></div>
+      <button type="button" class="boton-comprobar" id="btn-verificar-reto-r2" onclick="verificarRetoR2()" disabled title="Comprobar" data-cara="comprobar">🫵</button>
+    </div>
+  </div>
+
+  <!-- P17: Logos — pantalla de transición hacia la aventura -->
+  <div class="pantalla" id="pantalla17">
+    <div class="free-demo">FREE DEMO</div>
+    <div class="logo-circular-bg">
+      <img src="imagenes/imagenes-aplicación/logo-redondo.png" class="logo-redondo" alt="">
+    </div>
+    <img src="imagenes/imagenes-aplicación/logo_alargado_3.png" class="logo-alargado" alt="">
+    <button class="btn btn-mundo-verde" onclick="void iniciarAventura()" title="Comenzar aventura">
+      <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+      <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+    </button>
+  </div>
+
+  <!-- EL FINAL DE LA AVENTURA (solo ?despedida=…; js/pantallas-del-final.js), en su orden: el tiempo agotado, la valoración, los
+       agradecimientos (P18) y las dos salidas. Los textos se los pone ese módulo, en el idioma de la aventura. -->
+  <div class="pantalla pantalla-del-final" id="pantallaTiempo">
+    <div class="ventana-flotante">
+      <img id="final-caballero" alt="">
+      <h2 id="final-tiempo-titulo"></h2>
+      <p id="final-tiempo-cuerpo"></p>
+      <button type="button" class="btn btn-mundo-verde" id="final-tiempo-seguir" title="Siguiente">
+        <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+        <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+      </button>
+    </div>
+  </div>
+  <div class="pantalla pantalla-del-final" id="pantallaValoracion">
+    <div class="ventana-flotante">
+      <h2 id="final-valoracion-titulo"></h2>
+      <p id="final-valoracion-cuerpo"></p>
+      <div id="final-estrellas"></div>
+      <a id="final-facebook" href="https://www.facebook.com/Valenciaguided/reviews" target="_blank" rel="noopener" style="display:none;"></a>
+      <label id="final-comentario-texto" for="final-comentario"></label>
+      <textarea id="final-comentario"></textarea>
+      <button type="button" class="btn btn-mundo-verde" id="final-valoracion-seguir" title="Siguiente">
+        <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+        <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+      </button>
+    </div>
+  </div>
+  <!-- P18: Agradecimientos y Fuentes -->
+  <div class="pantalla" id="pantalla18">
+    <div class="free-demo">FREE DEMO</div>
+    <div id="agradecimientos-contenido" class="texto-box" onscroll="comprobarLeidoHastaAbajo(this.id)">
+      <div class="spinner-inline-wrap"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div>
+    </div>
+    <div style="display:flex; gap:1.25rem; justify-content:center; margin-top:0.5rem;">
+      <button class="btn btn-mundo-verde" id="btn-siguiente-agradecimientos" disabled style="opacity:0.3;" title="Siguiente">
+        <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+        <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+      </button>
+    </div>
+  </div>
+
+  <div class="pantalla pantalla-del-final" id="pantallaSalidas">
+    <div class="ventana-flotante">
+      <!-- Las aventuras de P7, de muestra; mientras llegan, el logo girando -->
+      <div class="aventuras-lista de-muestra" id="final-aventuras">
+        <div class="spinner-inline-wrap"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div>
+      </div>
+      <h2 id="final-salidas-titulo"></h2>
+      <p id="final-salidas-cuerpo"></p>
+      <div id="final-salidas-botones">
+        <button type="button" id="final-otra-aventura" class="boton-con-palabras"></button>
+        <button type="button" id="final-terminar" class="boton-con-palabras la-otra"></button>
+      </div>
+      <div id="final-salidas-espera" style="display:none;"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div>
+    </div>
+  </div>
+
+  <!-- Overlay: la ruta de la aventura (se muestra al seleccionar aventura en P7).
+       Por encima de los dos carteles de la selección, decisión del usuario: con MODO DEV/CASA (z-index 99999) encima, su
+       esquina tapaba la ✗ en las pantallas sin muesca, y FREE DEMO se pintaba sobre los botones del zoom. FREE DEMO lleva
+       el z-index más alto que existe (2147483647): esta capa lleva el mismo, y a igual z-index se pinta encima lo que va
+       después en el documento, y esta capa va después de todas las pantallas. Mientras la ruta está abierta, los carteles
+       quedan tapados; al cerrarlo se vuelven a ver (spec 163). -->
+  <div id="mapa-ruta-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; height:100dvh; z-index:2147483647; background:rgba(0,0,0,0.95); justify-content:center; align-items:center; padding: var(--gap-superior) 0 var(--gap-inferior) 0; box-sizing:border-box;">
+    <!-- Ocupa TODO el overlay, sin marco ni tope de tamaño. Antes medía
+         `min(95vw, 92vmin)`, y `vmin` es el lado CORTO de la pantalla: en vertical daba
+         igual, pero al girar el móvil el recuadro se quedaba con el ancho del lado corto y
+         sobraba media pantalla a cada lado. Esas eran las franjas negras.
+         Va al 100% del overlay y no a 100dvh a propósito: el overlay ya reserva la muesca y
+         la barra inferior con su propio padding, y saltarselo metería la imagen debajo. La imagen, entera y sin
+         deformarse (`contain`): es vertical, como la pantalla, y lo que sobra queda en negro. -->
+    <div id="mapa-ruta-wrapper" style="position:relative; width:100%; height:100%; background:#000; overflow:hidden;">
+      <button type="button" class="btn-cerrar-overlay" onclick="cerrarMapaDeRuta()" title="Cerrar mapa"></button>
+      <img id="mapa-ruta-img" src="" alt="La ruta de la aventura" style="width:100%; height:100%; object-fit:contain;">
+    </div>
+  </div>
+
+  <!-- Overlay: Aviso de audios no disponibles -->
+  <div id="audio-warning-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; height:100dvh; z-index:9999; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; padding-bottom:var(--gap-inferior);">
+    <div style="background:#fff8e7; padding:2rem; border-radius:1.25rem; margin:1.25rem; max-width:90vw; box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.5); text-align:center;">
+      <div style="font-size:3rem; margin-bottom:1rem;">🔇</div>
+      <p id="audio-warning-text" style="color:var(--vv-color-texto); margin:0 0 1.5rem 0;"></p>
+      <!-- Sí o no, con las bolas, como P3: la ✗ que rueda dice que no (vuelve a las banderas) y la bola verde, que sí;
+           lo que dice cada una, en su idioma, va en su title (mostrarAvisoSinAudio). -->
+      <div style="display:flex; gap:1.25rem; justify-content:center; align-items:center;">
+        <button type="button" class="btn-cerrar-overlay btn-cerrar-en-linea" id="audio-warning-no" onclick="rechazarSinAudio()"></button>
+        <button type="button" class="btn btn-mundo-verde" id="audio-warning-yes" onclick="aceptarSinAudio()">
+          <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+          <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay: Carga de aventura al finalizar P17 (logo giratorio + barra de progreso) -->
+  <div id="overlay-carga-aventura" aria-live="polite" aria-busy="true">
+    <div class="carga-aventura-box">
+      <div class="logo-carga-circular-bg">
+        <img src="imagenes/imagenes-aplicación/logo-redondo.png" class="logo-carga-spin" alt="Cargando">
+      </div>
+      <div class="carga-progreso-wrap" aria-label="Progreso de carga">
+        <progress class="carga-progreso-barra" id="carga-progreso-barra" max="100" value="0" aria-label="Carga"></progress>
+        <div class="carga-progreso-porcentaje" id="carga-progreso-porcentaje">0%</div>
+        <div class="carga-progreso-frase" id="carga-progreso-frase"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // ESTADO GLOBAL DE SELECCIÓN
+    // ============================================================
+    let idiomaSeleccionado = "";
+    let aventuraSeleccionada = "";
+    // Los dos retos de la selección, R-1 (P8) y R-2 (P16): el que se ha leído (`actual`) y si ya está montado (`cargado`).
+    const _retos = { r1: { actual: null, cargado: false }, r2: { actual: null, cargado: false } };
+    // Si el texto de cada ventana, los términos (P10), la normativa (P15) y los agradecimientos (P18), ya está en su cuadro.
+    const _textosCargados = { terminos: false, normativa: false, agradecimientos: false };
+    // Categoría de precio ('corta' o 'larga') que se ha pagado en este recorrido; null mientras no se ha hecho
+    // la pantalla de pago. La pone continuarTrasPago() y la apaga la P1: un recorrido nuevo empieza sin pago.
+    let categoriaPagada = null;
+
+    let audioCargado = false;
+    let textoCargado = false;
+    // La demo gratis (la selección hasta el código) lee lo que enseña de las aventuras de la carpeta pública, `publico/`:
+    // copias que hace tools/build-demo.js de los originales —solo de las piezas que enseña—, con una carpeta por tipo y, en
+    // ella, una por idioma (la de su fichero de párrafos). Los originales son del backend y la demo no los pide (guía,
+    // §22.0 n.º 26 y n.º 29). Todo pasa por _leerPublico(): el puzzle (P6), los retos R-1 (P8) y R-2 (P16), el aviso «sin
+    // audio» (P9), los términos (P10), el audio y el texto de introducción (P11), la normativa (P15) y los agradecimientos (P18).
+    const _publicoLeido = new Map();
+    let INDICE_AVENTURAS_DATOS = null;
+    let aventuraIniciando = false; // eslint-disable-line no-unused-vars -- lo usa el <script type="module" de abajo, que lo declara en su /* global */
+    let timerMensajeCarga = null;
+    // La marca del modo desarrollo en la selección, copia de la del padre (§24): se salta P12-P14. Lo apunta la puerta del
+    // logo de P1 cuando el padre confirma que lo ha encendido; lo comparten el script clásico y el módulo por globalThis.
+    globalThis._devModeActivo = globalThis._devModeActivo || false;
+    let timerProgresoCarga = null;
+    // La foto de fondo de cada tarjeta de aventura (P7, P9 y P13). La enseña la demo, antes del código: por eso pide su
+    // copia de la carpeta pública (el original, en imagenes/imagenes-aventuras/, es del backend; guía, §22.0 n.º 29).
+    const IMAGENES_AVENTURAS = {
+      'Aventura1': 'publico/imagenes/plaza_de_la_almoina.jpg',
+      'Aventura2': 'publico/imagenes/plaza_de_la_virgen.jpg',
+      'Aventura3': 'publico/imagenes/pano_cac.jpg',
+      'Aventura4': 'publico/imagenes/parque_de_cabecera_lake_side.jpg',
+      'Aventura5': 'publico/imagenes/antiguo_orfanato.jpg',
+      'AventuraFallas': 'publico/imagenes/fallas_castillo.jpg',
+      'Aventura34km': 'publico/imagenes/aventura_34km.jpg',
+    };
+
+    // ============================================================
+    // LOS TEXTOS QUE HAY QUE LEER HASTA ABAJO: TÉRMINOS (P10), NORMATIVA (P15) Y AGRADECIMIENTOS (P18)
+    // ============================================================
+    // Las tres ventanas de texto y lo propio de cada una: su pantalla, su cuadro, su botón de seguir y lo que dice si su
+    // idioma no tiene texto. Su texto es el de publico/textos/<idioma>/<nombre>.json (_textoPublico), y su marca de «ya
+    // cargado», la de su nombre en _textosCargados.
+    const _VENTANAS_DE_TEXTO = {
+      terminos: { pantalla: 10, cuadro: 'terminos-contenido', boton: 'btn-aceptar-terminos', sinTexto: 'Los términos para este idioma no están disponibles aún.' },
+      normativa: { pantalla: 15, cuadro: 'normativa-contenido', boton: 'btn-siguiente-normativa', sinTexto: 'Normativa no disponible para este idioma.' },
+      agradecimientos: { pantalla: 18, cuadro: 'agradecimientos-contenido', boton: 'btn-siguiente-agradecimientos', sinTexto: 'Agradecimientos no disponibles para este idioma.' },
+    };
+
+    /**
+     * El botón de seguir de un texto que hay que leer entero: encendido solo con el texto en su cuadro y leído hasta abajo
+     * (con 5 px de margen); apagado y atenuado mientras no, también mientras el texto no ha llegado (el logo girando). La
+     * única que lo decide, para los tres: la llaman el `onscroll` de su cuadro y _empezarALeer.
+     */
+    function comprobarLeidoHastaAbajo(idCuadro) {
+      const contenedor = document.getElementById(idCuadro);
+      const ventana = Object.values(_VENTANAS_DE_TEXTO).find((v) => v.cuadro === idCuadro);
+      const boton = ventana ? document.getElementById(ventana.boton) : null;
+      if (contenedor && boton) {
+        const leido = !contenedor.querySelector('.spinner-inline-spin')
+          && contenedor.scrollTop + contenedor.clientHeight >= contenedor.scrollHeight - 5;
+        boton.disabled = !leido;
+        boton.style.opacity = leido ? '1' : '0.3';
+      }
+    }
+
+    /**
+     * Un texto que hay que leer empieza desde arriba, con su botón decidido otra vez: al poner el logo girando, al llegar el
+     * texto y al volver a su pantalla con él ya cargado. Igual en las tres pantallas.
+     */
+    function _empezarALeer(idCuadro) {
+      const contenedor = document.getElementById(idCuadro);
+      if (contenedor) contenedor.scrollTop = 0;
+      comprobarLeidoHastaAbajo(idCuadro);
+    }
+
+    /**
+     * El texto de una ventana ('terminos', 'normativa' o 'agradecimientos'), cargado igual en las tres: el logo girando, su
+     * texto de la copia pública (_textoPublico), pedido como lo que pide una pantalla (_conseguir: con plazo y reintentos, y
+     * lo que llega tarde la vuelve a cargar si sigue sin texto), y el «leído hasta abajo» empezado de nuevo al poner el logo
+     * y al llegar el texto. Un texto vacío deja en el cuadro la frase de su ventana, sin darla por cargada; uno que no llega,
+     * el logo girando.
+     */
+    async function cargarVentanaDeTexto(nombre) {
+      const { pantalla, cuadro, sinTexto } = _VENTANAS_DE_TEXTO[nombre];
+      const contenedor = document.getElementById(cuadro);
+      const idioma = idiomaSeleccionado;
+      contenedor.innerHTML = _ESPERANDO_HTML;
+      _empezarALeer(cuadro);
+      let texto;
+      try {
+        texto = await _conseguir(`P${pantalla}-${idioma}`, () => _textoPublico(nombre, idioma), () => { if (!_textosCargados[nombre]) void cargarVentanaDeTexto(nombre); });
+      } catch (error) {
+        // El botón sigue apagado: solo lo enciende el texto de verdad, leído hasta abajo.
+        (globalThis.logger || console).error(`[SELECCION] El texto «${nombre}» no ha llegado: P${pantalla} lo espera`, error);
+        return;
+      }
+      if (typeof texto === 'string' && texto.trim() !== '') {
+        // El texto ya es HTML.
+        contenedor.innerHTML = texto;
+        _textosCargados[nombre] = true;
+        (globalThis.logger || console).info(`[SELECCION] Texto «${nombre}» cargado para idioma:`, idioma);
+      } else {
+        contenedor.innerHTML = `<p>${sinTexto}</p>`;
+      }
+      _empezarALeer(cuadro);
+    }
+
+    // Al mostrarse P10, P15 o P18: su texto, si no lo tiene todavía; si ya lo tiene, a leerlo desde arriba.
+    function _abrirVentanaDeTexto(nombre) {
+      if (!_textosCargados[nombre]) { void cargarVentanaDeTexto(nombre); return; }
+      _empezarALeer(_VENTANAS_DE_TEXTO[nombre].cuadro);
+    }
+
+    // ============================================================
+    // FUNCIÓN PRINCIPAL: MOSTRAR PANTALLA
+    // ============================================================
+    function actualizarVisibilidadFreeDemo(idPantalla) {
+      // Mostrar FREE DEMO solo en la fase gratuita: de P2 a P11 (el audio de introducción).
+      // Desde la pantalla de pago (P12) en adelante debe permanecer oculto.
+      const mostrarFreeDemo = Number.isFinite(Number(idPantalla)) && Number(idPantalla) >= 2 && Number(idPantalla) <= 11;
+      document.querySelectorAll('.free-demo').forEach((el) => {
+        el.style.display = mostrarFreeDemo ? 'block' : 'none';
+      });
+    }
+
+    /**
+     * Un JSON de la carpeta pública, por su ruta entera (publico/…), una vez por ruta (un fallo no se guarda: se puede volver
+     * a pedir). Por pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga. Con `deFondo`, lo que
+     * se adelanta antes de que el usuario lo pida: sus intentos fallidos no enseñan el aviso. Si el usuario lo pide mientras
+     * va de fondo, le sirve esa misma petición, sin otra, y el aviso sale si se rinde.
+     */
+    function _leerPublico(ruta, { deFondo = false } = {}) {
+      if (!_publicoLeido.has(ruta)) {
+        _publicoLeido.set(ruta, import('./js/utils.js')
+          .then(({ pedirJson }) => pedirJson(ruta, { deFondo }))
+          .catch((error) => { _publicoLeido.delete(ruta); throw error; }));
+      }
+      return _publicoLeido.get(ruta);
+    }
+
+    /**
+     * Lo que pide una pantalla, como lo que pide el usuario (conseguir, js/mensajeria.js): con el primer
+     * intento fallido sale el aviso de lo que no llega del padre, encima de la selección; si se rinde, la pantalla se queda
+     * donde está, sin dejar seguir, y lo que llega más tarde (el 🌐🔄, la vuelta de la red, los reintentos lentos) se le
+     * entrega a `alLlegarTarde` para que la rellene.
+     */
+    function _conseguir(id, pedir, alLlegarTarde = undefined) {
+      return globalThis.mensajeria.conseguir(id, pedir, { alLlegarTarde });
+    }
+
+    /** Lo que enseña una pantalla mientras llega lo que pide: el logo girando. */
+    const _ESPERANDO_HTML = '<div class="spinner-inline-wrap"><div class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></div></div>';
+
+    /**
+     * El índice (js/indice-aventuras.js), con las aventuras y el catálogo de idiomas, con plazo y reintentos
+     * (importarConReintentos, js/utils.js). La primera vez, sin parámetros en la URL: el service worker ya lo pide a la red sin
+     * caché HTTP. Un reintento cambia la dirección con `_v`, que el service worker quita de la clave de su caché, así que no deja
+     * una copia más del índice.
+     */
+    const _pedirElIndice = async () => (await import('./js/utils.js')).importarConReintentos('./js/indice-aventuras.js');
+
+    /**
+     * El catálogo de idiomas (MAPEO_IDIOMAS, js/indice-aventuras.js), la única tabla de banderas: lo piden P2, para pintar
+     * sus banderas, y P3, para la del idioma elegido. Se pide como lo que pide una pantalla (_conseguir).
+     */
+    function _catalogoDeIdiomas(alLlegarTarde = undefined) {
+      return _conseguir('P2-idiomas', async () => (await _pedirElIndice()).MAPEO_IDIOMAS, alLlegarTarde);
+    }
+
+    /**
+     * Las banderas de P2, una vez: con el catálogo de idiomas y montarBanderas (js/utils.js). Mientras llega el catálogo,
+     * el logo girando; si no llega, P2 se queda así, con el aviso de lo que no llega, y al llegar se pintan.
+     */
+    let _banderasDeP2Pintadas = false;
+    async function _pintarBanderasDeP2() {
+      if (_banderasDeP2Pintadas) return;
+      const rejilla = document.querySelector('#pantalla2 .banderas');
+      if (!rejilla.firstElementChild) rejilla.innerHTML = _ESPERANDO_HTML;
+      let catalogo;
+      let montarBanderas;
+      try {
+        catalogo = await _catalogoDeIdiomas(() => { void _pintarBanderasDeP2(); });
+        ({ montarBanderas } = await import('./js/utils.js'));
+      } catch (error) {
+        (globalThis.logger || console).error('[SELECCION] El catálogo de idiomas no ha llegado: P2 lo espera', error);
+        return;
+      }
+      if (_banderasDeP2Pintadas) return;
+      montarBanderas(rejilla, catalogo, (idioma) => void globalThis.seleccionarIdioma(idioma));
+      _banderasDeP2Pintadas = true;
+      if (document.getElementById('pantalla2').classList.contains('visible')) _vigilarImagenesDe(2);
+    }
+
+    /**
+     * Las imágenes que son lo que enseña su pantalla: las banderas de P2, la del idioma elegido en P3 y la de «En busca del
+     * tesoro» en P5. Con la pantalla a la vista, la que no llega va a lo que falta (vigilarImagenes, js/mensajeria.js): sale el
+     * aviso de lo que no llega del padre, y el 🌐🔄 la vuelve a pedir. Se puede seguir sin ellas, y al dejar la pantalla ya no las
+     * mira nadie. La llaman mostrar(), en cada cambio de pantalla, y _pintarBanderasDeP2, si P2 ya está a la vista.
+     */
+    const _IMAGENES_DE_PANTALLA = { 2: '#pantalla2 .bandera', 3: '#idioma-bandera-confirmacion', 5: '#en-busca-imagen' };
+    let _dejarDeVigilarImagenes = null;
+    function _vigilarImagenesDe(pantalla) {
+      _dejarDeVigilarImagenes?.();
+      const selector = _IMAGENES_DE_PANTALLA[pantalla];
+      const imagenes = selector ? document.querySelectorAll(selector) : [];
+      _dejarDeVigilarImagenes = imagenes.length > 0 ? globalThis.mensajeria.vigilarImagenes(`P${pantalla}-imagen`, imagenes) : null;
+    }
+
+    /**
+     * Al elegir el idioma, los tres textos de la demo (términos, normativa y agradecimientos) se piden de fondo: llegan
+     * antes de su pantalla. Lo de fondo no enseña el aviso; si no llega, se pide al llegar a la pantalla, con la regla de
+     * siempre.
+     */
+    function _adelantarTextosDeLaDemo(idioma) {
+      for (const nombre of Object.keys(_VENTANAS_DE_TEXTO)) {
+        _textoPublico(nombre, idioma, { deFondo: true })
+          .catch((error) => (globalThis.logger || console).warn(`[SELECCION] El texto «${nombre}» no se ha adelantado; se pedirá en su pantalla:`, error?.message || error));
+      }
+    }
+    globalThis._adelantarTextosDeLaDemo = _adelantarTextosDeLaDemo;
+
+    /** La carpeta pública de un idioma: la de su fichero de párrafos (LANG_ARCHIVO_PARRAFOS de js/data-loader.js). */
+    async function _carpetaIdioma(idioma) {
+      const { LANG_ARCHIVO_PARRAFOS } = await import('./js/data-loader.js');
+      const carpeta = LANG_ARCHIVO_PARRAFOS[idioma];
+      if (!carpeta) throw new Error(`Sin carpeta pública para el idioma ${idioma}`);
+      return carpeta;
+    }
+
+    /** El texto de una ventana (su nombre en _VENTANAS_DE_TEXTO) en un idioma: su HTML. Con `deFondo`, como en _leerPublico. */
+    async function _textoPublico(nombre, idioma, { deFondo = false } = {}) {
+      return (await _leerPublico(`publico/textos/${await _carpetaIdioma(idioma)}/${nombre}.json`, { deFondo })).html;
+    }
+
+    /**
+     * Lo de la demo de una aventura en un idioma, o null: los retos R-1 y R-2, el audio de introducción (null si no tiene
+     * fichero), si la aventura tiene audio y el texto de introducción, montado por ensamblarTexto() —la función con la que
+     * la aventura monta los suyos— con la copia pública de sus párrafos.
+     */
+    async function _piezasDemo(aventura, idioma) {
+      const carpeta = await _carpetaIdioma(idioma);
+      const [retos, audios, parrafos, intro, { ensamblarTexto }] = await Promise.all([
+        _leerPublico(`publico/retos/${carpeta}/retos.json`), _leerPublico(`publico/audios/${carpeta}/audios.json`),
+        _leerPublico(`publico/textos/${carpeta}/parrafos.json`), _leerPublico('publico/textos/intro.json'),
+        import('./js/data-loader.js'),
+      ]);
+      const audio = audios[aventura];
+      if (!retos[aventura] || !audio || !intro[aventura]) return null;
+      const textoIntro = ensamblarTexto(intro[aventura], idioma, parrafos);
+      return {
+        retoR1: retos[aventura].r1, retoR2: retos[aventura].r2, audioIntro: audio.intro?.file ? audio.intro : null,
+        tieneAudio: audio.tieneAudio === true, textoIntro,
+      };
+    }
+
+    // pantalla11: el guante recuerda pulsar el play hasta que el usuario lo pulsa de verdad (recordarConElGuante, de
+    // js/utils.js: entra volando desde la derecha, porque el play está a la izquierda del reproductor —el usuario: «así
+    // se ve más»—, y deja la punta del dedo en el centro del botón, cada 5 s, con #pantalla11, el bloque
+    // position:relative que lo contiene); btn-siguiente-audio-intro sigue apagado hasta ese mismo instante. El script es
+    // clásico: la pieza llega con import().
+    let _audioIntroYaReproducido = false;
+
+    async function _iniciarGuantePlayHint() {
+      if (_audioIntroYaReproducido) return;
+      const guante = document.getElementById('guante-play-hint');
+      const audioPlayer = document.getElementById('audio-intro-player');
+      const botonToggle = document.getElementById('audio-intro-toggle-btn');
+      if (!guante || !audioPlayer || !botonToggle) return;
+      audioPlayer.addEventListener('play', () => {
+        _audioIntroYaReproducido = true;
+        const btn = document.getElementById('btn-siguiente-audio-intro');
+        if (btn) btn.disabled = false;
+      }, { once: true });
+      const { recordarConElGuante } = await import('./js/utils.js');
+      if (_audioIntroYaReproducido) return;
+      recordarConElGuante({ guante, boton: botonToggle, contenedor: document.getElementById('pantalla11'), audio: audioPlayer, desde: 'derecha' });
+    }
+
+    function _accionNormativa() {
+      // Notificar al padre que P15 es visible → precarga de datos e iframes
+      if (globalThis.parent && globalThis.parent !== globalThis) {
+        // Por el bus y con el tipo de constants.js, aunque este sea el <script> clásico: no puede importar, pero alcanza
+        // `globalThis.mensajeria` y `globalThis.TIPOS_MENSAJE`, que el módulo de abajo publica (spec 85, SB-4).
+        //
+        // El margen está medido: el bus queda publicado en este frame a los ~105 ms (Chromium) /
+        // ~126 ms (iPhone 12) de arrancar, y los tipos en la misma pasada del módulo, sin espera entre
+        // los dos. Los cuatro envíos del script clásico al padre —este de P15, la confirmación del idioma (P3), el
+        // código validado (P14) y el reinicio (el «No, cambiar» de P3, el «No» del aviso sin audio y el «no» del R-2)—
+        // salen de P3 en adelante, así que el usuario no puede alcanzarlos antes. No se pone guard: sería un segundo camino
+        // para un caso que no ocurre, y taparía el fallo si algún día ocurriera de verdad.
+        globalThis.mensajeria.enviarMensaje({
+          tipo: globalThis.TIPOS_MENSAJE.SELECCION.P15_MOSTRADA,
+          destino: 'padre',
+          datos: { timestamp: Date.now() }
+        });
+      }
+      _abrirVentanaDeTexto('normativa');
+    }
+
+    // ============================================================
+    // PAGO HECHO, CATEGORÍA DE PRECIO Y LO QUE SIGUE A ELEGIR AVENTURA
+    // ============================================================
+    // Hay dos categorías de precio, aventuras cortas y largas, con el mismo precio dentro de cada una
+    // (`categoria` en js/indice-aventuras.js). La pantalla de pago se hace una vez por recorrido: quien ya
+    // la ha hecho y vuelve a elegir aventura desde la ✗ de P13 solo puede cambiar a otra de la categoría que
+    // pagó —las demás salen apagadas en P7— y va derecho a confirmarla, sin repetir nada. Así nadie llega a
+    // pagar dos aventuras por cambiar de idea.
+    //
+    // Esta marca solo decide qué pantallas se enseñan. La llave de la aventura es el código con su email,
+    // que comprueba el servidor (docs/GUIA-COMPLETA.md §16.2).
+    function _categoriaDe(aventuraId) {
+      const categoria = INDICE_AVENTURAS_DATOS?.[aventuraId]?.categoria;
+      return categoria === 'corta' || categoria === 'larga' ? categoria : null;
+    }
+
+    function _pagoHechoParaLaElegida() {
+      return categoriaPagada !== null && _categoriaDe(aventuraSeleccionada) === categoriaPagada;
+    }
+
+    // P12: la pantalla de pago queda hecha para la categoría de la aventura elegida, y se pasa a confirmarla.
+    function continuarTrasPago() {
+      categoriaPagada = _categoriaDe(aventuraSeleccionada);
+      void mostrar(13);
+    }
+
+    // Lo que sigue a elegir aventura en P7 lo decide esta función y nadie más: con el pago hecho para su
+    // categoría, la confirmación de P13; si no, el recorrido entero, que empieza por el mapa de la aventura.
+    function continuarTrasElegirAventura() {
+      if (_pagoHechoParaLaElegida()) { void mostrar(13); return; }
+      if (categoriaPagada !== null) {
+        // P7 apaga las aventuras de otra categoría cuando el pago está hecho, así que aquí no se llega
+        // pulsando. Si pasa, ese pago no vale para lo elegido: se dice y se sigue el recorrido entero.
+        (globalThis.logger || console).error('[SELECCION] Con el pago hecho para una aventura', categoriaPagada, 'se ha elegido', aventuraSeleccionada, '— se sigue el recorrido entero');
+        categoriaPagada = null;
+      }
+      void mostrarMapaDeRuta();
+    }
+
+    const _ACCION_PANTALLA = {
+      // La P1 abre un recorrido nuevo: el pago deja de darse por hecho. Se vuelve a ella sin recargar esta
+      // pantalla al responder «no» en el reto 2.
+      1:  () => { categoriaPagada = null; },
+      2:  () => void _pintarBanderasDeP2(),
+      3:  () => _mostrarBotonesP3(true),
+      4:  () => cargarVideoIntroIframe(),
+      6:  () => void cargarPuzzle(),
+      7:  () => void cargarAventurasDinamicamente(),
+      8:  () => { if (!_retos.r1.cargado) void cargarReto('r1'); },
+      9:  () => globalThis._pintarTarjetasDeAventura(),
+      10: () => _abrirVentanaDeTexto('terminos'),
+      // async porque _iniciarGuantePlayHint() necesita esperar a que cargarAudioIntro()
+      // decida si hay botón real que señalar (o lo oculta, sin audio) antes de animar el
+      // guante: llamados en paralelo, el guante podría arrancar contra un botón que un
+      // instante después queda oculto.
+      // No afecta a quien llama mostrar(11) — sigue sin esperar el resultado (fire-and-forget).
+      11: async () => {
+        if (!audioCargado) { await cargarAudioIntro(); }
+        if (!textoCargado) { void cargarTextoIntro(); }
+        if (audioCargado) void _iniciarGuantePlayHint();
+      },
+      12: () => _valorarEnP12(),
+      13: () => globalThis._pintarTarjetasDeAventura(),
+      15: () => _accionNormativa(),
+      16: () => { if (!_retos.r2.cargado) void cargarReto('r2'); },
+      18: () => _abrirVentanaDeTexto('agradecimientos'),
+    };
+
+    // La valoración de P12, una sola vez. La tarjeta es la de toda la PWA (mostrarPulsoValoracion, js/utils.js), la misma
+    // que el padre enseña al 40 % y al 66 % de la aventura; este es el script clásico, y la función llega con el import de
+    // js/utils.js. Sin js/feedback-forms.js, la estrella no envía nada: la consola ya lo dijo al no poder cargarlo.
+    let _pulsoValoracionMostrado12 = false;
+    function _valorarEnP12() {
+      if (_pulsoValoracionMostrado12) return;
+      _pulsoValoracionMostrado12 = true;
+      const pregunta = globalThis.TEXTOS_VALORACION[idiomaSeleccionado].preguntaLigera;
+      import('./js/utils.js')
+        .then(({ mostrarPulsoValoracion }) => mostrarPulsoValoracion({
+          pregunta,
+          alElegir: (estrellas) => {
+            if (typeof globalThis.enviarValoracion === 'function') void globalThis.enviarValoracion({ estrellas, momento: 'P12', idioma: idiomaSeleccionado, aventura: aventuraSeleccionada });
+          },
+        }))
+        .catch((e) => (globalThis.logger || console).error('[SELECCION] La valoración de P12 no se ha podido enseñar:', e));
+    }
+
+    async function mostrar(id) {
+      // Dev mode: saltar P12, P13 y P14, ir directamente a P15
+      if (globalThis._devModeActivo && (id === 12 || id === 13 || id === 14)) {
+        id = 15;
+      }
+      // La confirmación tras el pago (P13) solo se enseña con el pago hecho para la categoría de la aventura
+      // elegida. Sin eso se enseña la pantalla de pago, y se dice en voz alta: es un estado que el recorrido
+      // normal no produce.
+      if (id === 13 && !_pagoHechoParaLaElegida()) {
+        (globalThis.logger || console).error('[SELECCION] P13 pedida sin el pago hecho para', aventuraSeleccionada || '(ninguna aventura)', '— se enseña la pantalla de pago');
+        id = 12;
+      }
+      document.querySelectorAll('audio').forEach(a => { a.pause(); a.currentTime = 0; });
+      document.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; });
+      document.querySelectorAll(".pantalla").forEach(p => { p.classList.remove("visible"); p.style.display = "none"; });
+      // Cada pantalla, en el idioma elegido (`lang`): con él elige el navegador la variante de cada carácter chino o japonés
+      // (css/textos.css). Antes de elegirlo, el de la interfaz del padre, que pone el bus en el apretón de manos.
+      if (idiomaSeleccionado) document.documentElement.lang = idiomaSeleccionado;
+      const pantalla = document.getElementById("pantalla" + id);
+      if (!pantalla) return;
+      pantalla.classList.add("visible");
+      pantalla.style.display = "";
+      actualizarVisibilidadFreeDemo(id);
+      _vigilarImagenesDe(id);
+      if (_ACCION_PANTALLA[id]) _ACCION_PANTALLA[id]();
+    }
+
+    // ============================================================
+    // P11: CARGAR AUDIO INTRO DESDE publico/audios/<idioma>/
+    // (audio_id dinámico: audio-intro-xx según idioma)
+    // ============================================================
+    function _formatearTiempoAudioIntro(segundos) {
+      if (!Number.isFinite(segundos) || segundos < 0) return '0:00';
+      const m = Math.floor(segundos / 60);
+      const s = Math.floor(segundos % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Reproductor propio en vez de <audio controls> nativo: el botón de play/pausa común (montarBotonDeAudio, de
+    // js/utils.js, el mismo que lleva la voz de Jaime en el vídeo de introducción) y la barra de progreso, que es solo de
+    // P11. El control nativo se dibuja distinto en cada navegador/SO, así que ni el guante (_iniciarGuantePlayHint) ni
+    // ningún otro elemento de esta página podrían apuntar de forma fiable a su botón play interno; con un botón propio,
+    // su posición y su tamaño son exactos y conocidos en cualquier pantalla. El script es clásico: la pieza llega con
+    // import().
+    async function _inicializarControlesAudioIntroPropios(audioPlayer) {
+      const btn = document.getElementById('audio-intro-toggle-btn');
+      const relleno = document.getElementById('audio-intro-progreso-relleno');
+      const tiempo = document.getElementById('audio-intro-tiempo');
+      if (!btn || !relleno || !tiempo) return;
+
+      const { montarBotonDeAudio } = await import('./js/utils.js');
+      montarBotonDeAudio(btn, audioPlayer);
+      audioPlayer.addEventListener('loadedmetadata', () => {
+        tiempo.textContent = `${_formatearTiempoAudioIntro(0)} / ${_formatearTiempoAudioIntro(audioPlayer.duration)}`;
+      });
+      audioPlayer.addEventListener('timeupdate', () => {
+        const pct = audioPlayer.duration ? (audioPlayer.currentTime / audioPlayer.duration) * 100 : 0;
+        relleno.style.width = `${pct}%`;
+        tiempo.textContent = `${_formatearTiempoAudioIntro(audioPlayer.currentTime)} / ${_formatearTiempoAudioIntro(audioPlayer.duration)}`;
+      });
+    }
+
+    // Lo que llega tarde de P11 (las piezas de la demo de la aventura): el audio y el texto, cada uno si le faltaba.
+    function _alLlegarP11() {
+      if (!audioCargado) void cargarAudioIntro().then(() => { if (audioCargado) void _iniciarGuantePlayHint(); });
+      if (!textoCargado) void cargarTextoIntro();
+    }
+
+    async function cargarAudioIntro() {
+      const audioPlayer = document.getElementById('audio-intro-player');
+      const container = document.getElementById('audio-player-container');
+      const idioma = idiomaSeleccionado;
+      const aventura = aventuraSeleccionada;
+      let piezas;
+      try {
+        piezas = await _conseguir(`P11-${aventura}-${idioma}`, () => _piezasDemo(aventura, idioma), _alLlegarP11);
+      } catch (error) {
+        // Sin lo de la demo no se sabe si hay audio: ni el reproductor vacío ni «sin audio». El reproductor
+        // se esconde hasta que llegue.
+        (globalThis.logger || console).error('[SELECCION] Lo de la demo no ha llegado: P11 aún no sabe si hay audio', error);
+        if (container) container.style.display = 'none';
+        return;
+      }
+      const audioIntro = piezas?.audioIntro ?? null;
+      if (audioIntro && audioIntro.file) {
+        if (container) container.style.display = 'flex';
+        audioPlayer.src = audioIntro.file;
+        // Si no llega, a lo que falta (vigilarFichero, js/mensajeria.js); volverlo a pedir lo recarga, sin que suene. Detrás de
+        // pedirlo: el fallo del de otro idioma no cuenta para este.
+        globalThis.mensajeria.vigilarFichero('P11-audio', audioPlayer, audioIntro.file);
+        audioCargado = true;
+        await _inicializarControlesAudioIntroPropios(audioPlayer);
+        (globalThis.logger || console).info('[SELECCION] Audio intro cargado:', audioIntro.file);
+      } else {
+        // Sin audio real para este idioma en esta página — P9 ya avisó y el usuario
+        // ya aceptó continuar sin audio (tieneAudiosDisponibles/mostrarAvisoSinAudio).
+        // btn-siguiente-audio-intro se habilita con el primer 'play' real, que nunca llega
+        // sin fichero: aquí se habilita a mano, o se quedaría bloqueado para siempre.
+        // Sin fichero, tampoco tiene sentido mostrar un reproductor inerte ni animar el
+        // guante hacia un botón que nunca podrá reproducir nada.
+        (globalThis.logger || console).warn('[SELECCION] Audio intro no disponible para', aventura, idioma);
+        audioCargado = true;
+        _audioIntroYaReproducido = true;
+        if (container) container.style.display = 'none';
+        const btn = document.getElementById('btn-siguiente-audio-intro');
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // ============================================================
+    // P8 Y P16: LOS DOS RETOS DE LA SELECCIÓN, DESDE publico/retos/<idioma>/retos.json
+    // (reto_id dinámico: R1-AvX-xx y R2-AvX-xx según aventura e idioma)
+    // ============================================================
+    // El R-1 (P8) y el R-2 (P16) se montan igual: la pregunta, una opción por radio con su ✓ y su ✗ escondidas, y el botón,
+    // que se habilita al elegir una. Las mismas funciones montan los dos, con 'r1' o 'r2'; lo propio de cada uno es su
+    // pantalla, su pieza de la demo y su nombre en el registro. Al contestar, cada uno tiene su regla: verificarRetoR1 (hay
+    // que acertar) y verificarRetoR2 (sí o no).
+    const _RETO_SELECCION = {
+      r1: { pantalla: 8, pieza: 'retoR1', nombre: 'R-1' },
+      r2: { pantalla: 16, pieza: 'retoR2', nombre: 'R-2' },
+    };
+
+    // Las respuestas y la cara del 🫵, de js/utils.js (montarRespuestas y ponerCaraDeComprobar, con css/reto.css): las de los
+    // retos de la aventura (retos-hijo4.html). El script es clásico: llegan con import(), al cargar el primer reto (cargarReto).
+    let _piezasDelReto = null;
+
+    function _procesarRetoCargado(cual, reto, pregunta, opciones, caja) {
+      _retos[cual].actual = reto;
+      pregunta.textContent = reto.pregunta;
+      opciones.innerHTML = '';
+      if (reto.opciones && Array.isArray(reto.opciones)) {
+        _piezasDelReto.montarRespuestas(opciones, reto.opciones, {
+          nombre: `reto-${cual}`, id: (i) => `opcion-${cual}-${i}`, marcas: true, alElegir: () => habilitarBotonReto(cual),
+        });
+      }
+      _retos[cual].cargado = true;
+      caja.style.borderColor = '#ccc';
+      (globalThis.logger || console).info(`[SELECCION] Reto ${_RETO_SELECCION[cual].nombre} cargado:`, reto.id, reto.pregunta);
+    }
+
+    async function cargarReto(cual) {
+      const { pantalla, pieza, nombre } = _RETO_SELECCION[cual];
+      const pregunta = document.getElementById(`reto-${cual}-pregunta`);
+      const opciones = document.getElementById(`reto-${cual}-opciones`);
+      const caja = document.getElementById(`reto-${cual}-box`);
+      const idioma = idiomaSeleccionado;
+      const aventura = aventuraSeleccionada;
+      // Mientras llega, el logo girando, ninguna opción, y la caja y el 🫵 como salen en el HTML (el 🫵, apagado hasta elegir
+      // una opción): lo de un reto anterior no se queda a la vista. Un reto se vuelve a montar al elegir otra aventura (el R-1
+      // se vuelve a preguntar) y tras el «no» del R-2, que vuelve a empezar; sin esto, su botón seguiría con el 👍 de la vez
+      // anterior.
+      pregunta.innerHTML = '<span class="spinner-inline-circular-bg"><img class="spinner-inline-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando"></span>';
+      opciones.innerHTML = '';
+      caja.style.borderColor = '';
+      const boton = document.getElementById(`btn-verificar-reto-${cual}`);
+      boton.disabled = true;
+      let piezas;
+      try {
+        if (!_piezasDelReto) _piezasDelReto = await import('./js/utils.js');
+        _piezasDelReto.ponerCaraDeComprobar(boton, 'comprobar');
+        piezas = await _conseguir(`P${pantalla}-${aventura}-${idioma}`, () => _piezasDemo(aventura, idioma), () => { if (!_retos[cual].cargado) void cargarReto(cual); });
+      } catch (error) {
+        (globalThis.logger || console).error(`[SELECCION] El reto ${nombre} no ha llegado: P${pantalla} lo espera`, error);
+        return;
+      }
+      const reto = piezas?.[pieza] ?? null;
+      if (reto) {
+        _procesarRetoCargado(cual, reto, pregunta, opciones, caja);
+      } else {
+        pregunta.textContent = `Reto ${nombre} no encontrado`;
+      }
+    }
+
+    function habilitarBotonReto(cual) {
+      const seleccion = document.querySelector(`input[name="reto-${cual}"]:checked`);
+      const boton = document.getElementById(`btn-verificar-reto-${cual}`);
+      if (boton) {
+        boton.disabled = !seleccion;
+      }
+    }
+
+    // ============================================================
+    // P8: VERIFICAR RESPUESTA DEL RETO R-1
+    // ============================================================
+    // Una respuesta equivocada no bloquea nada: su ✗, la caja en rojo y el 👎 se ven 2 s, y se puede contestar otra vez en el
+    // momento.
+    // La respuesta nueva quita lo de la anterior antes de pintar lo suyo: dejado a su reloj, el final de la anterior se llevaría
+    // el verde del acierto, o el rojo de un segundo fallo (spec 295, RP-5).
+    let _relojDelFalloR1 = 0;
+    function _quitarElFalloDelR1() {
+      clearTimeout(_relojDelFalloR1);
+      document.querySelectorAll('#reto-r1-opciones .x').forEach((x) => { x.style.display = 'none'; });
+      document.getElementById('reto-r1-box').style.borderColor = '#ccc';
+      _piezasDelReto.ponerCaraDeComprobar(document.getElementById('btn-verificar-reto-r1'), 'comprobar');
+    }
+
+    function verificarRetoR1() {
+      const reto = _retos.r1.actual;
+      if (!reto) return;
+
+      const seleccion = document.querySelector('input[name="reto-r1"]:checked');
+      const caja = document.getElementById('reto-r1-box');
+      if (!seleccion) return;
+
+      const esCorrecta = reto.correctas && reto.correctas.includes(seleccion.value);
+      const opcionDiv = seleccion.closest('.respuesta');
+      _quitarElFalloDelR1();
+
+      if (esCorrecta) {
+        caja.style.borderColor = '#28a745';
+        opcionDiv.querySelector('.tick').style.display = 'inline';
+        // El 👍, encendido: con la misma aventura se vuelve a P8 con el reto contestado, y es su botón el que lleva a P9
+        // (spec 295, RP-3).
+        _piezasDelReto.ponerCaraDeComprobar(document.getElementById('btn-verificar-reto-r1'), 'acierto');
+        document.querySelectorAll('input[name="reto-r1"]').forEach(input => { input.disabled = true; });
+        setTimeout(() => { void mostrar(9); }, 1500);
+      } else {
+        caja.style.borderColor = '#dc3545';
+        opcionDiv.querySelector('.x').style.display = 'inline';
+        _piezasDelReto.ponerCaraDeComprobar(document.getElementById('btn-verificar-reto-r1'), 'fallo');
+        import('./js/utils.js').then(({ vibrar }) => vibrar()).catch((e) => (globalThis.logger || console).error('[SELECCION] No se pudo vibrar:', e?.message || e));
+        _relojDelFalloR1 = setTimeout(_quitarElFalloDelR1, 2000);
+      }
+    }
+
+    // ============================================================
+    // PUZZLE DE INTRODUCCIÓN (pantalla6): CARGAR DESDE publico/puzzles/puzzles.json
+    // ============================================================
+    /*
+     * El puzzle avisa por el bus, como todo lo demás.
+     *
+     * Aquí había una escucha cruda que solo comprobaba el origen del dominio, no que el
+     * mensaje viniera de SU puzzle. Y aceptaba además un formato antiguo —el mensaje como
+     * cadena pelada— que no enviaba nadie en ningún fichero: bastaba con que cualquier frame
+     * del dominio mandara esa cadena para dar el puzzle por superado.
+     *
+     * Ahora el bus solo acepta mensajes de un iframe que esta pantalla haya registrado, y el
+     * puzzle se registra en `cargarPuzzle()` antes de darle su `src`.
+     *
+     * Los dos desenlaces —resuelto y tiempo agotado— enseñan el botón de continuar: la
+     * pantalla no puede quedarse sin salida.
+     */
+    function _mostrarContinuarPuzzle() {
+      const btnContinuar = document.getElementById('btn-continuar-puzzle');
+      if (btnContinuar) btnContinuar.style.display = 'flex';
+      return true;
+    }
+
+    async function cargarPuzzle() {
+      const iframe = document.getElementById('puzzle-iframe');
+      const btnContinuar = document.getElementById('btn-continuar-puzzle');
+      let puzzles;
+      try {
+        // Si no llega, la pantalla se queda sin el botón de continuar: el puzzle no se salta.
+        puzzles = await _conseguir('P6-puzzle', () => _leerPublico('publico/puzzles/puzzles.json'), () => { void cargarPuzzle(); });
+      } catch (error) {
+        (globalThis.logger || console).error('[SELECCION] El puzzle no ha llegado: P6 lo espera', error);
+        return;
+      }
+      const puzzleIntro = puzzles['PZ-intro'];
+      // La imagen se pasa por URL: puzzle.html no importa puzzles-aventuras.js.
+      // Registrar ANTES del `src`: el bus solo acepta mensajes de un iframe registrado,
+      // y el puzzle avisa en cuanto el usuario termina. Vigilado por esta pantalla (vigilarMisIframes), y desde cero:
+      // la baja le quita el «listo» de una carga anterior.
+      globalThis.mensajeria.desregistrarIframe('puzzle');
+      globalThis.mensajeria.registrarIframe('puzzle', iframe, { supervisado: true });
+      iframe.src = `puzzle.html?id=${puzzleIntro.id}&imagen=${encodeURIComponent(puzzleIntro.imagen)}`;
+      (globalThis.logger || console).info('[SELECCION] Puzzle cargado:', puzzleIntro.id, puzzleIntro.imagen);
+      // Los tipos salen del puente `globalThis.TIPOS_MENSAJE` que publica el
+      // <script type="module"> de abajo: este bloque es un <script> clásico y no puede
+      // importar. Si el puente no estuviera, registrar con `undefined` dejaría la pantalla
+      // del puzzle sin botón de continuar y sin salida, así que se dice en voz alta.
+      const P = globalThis.TIPOS_MENSAJE?.PUZZLE;
+      if (!P) {
+        (globalThis.logger || console).error('[SELECCION] globalThis.TIPOS_MENSAJE.PUZZLE no disponible: el puzzle no podrá completarse');
+        btnContinuar.style.display = 'flex';
+        return;
+      }
+      // Los handlers se registran UNA vez: el bus rechaza en voz alta un segundo
+      // handler para el mismo tipo, y a esta pantalla se puede volver.
+      if (!globalThis._puzzleEscuchado) {
+        globalThis._puzzleEscuchado = true;
+        globalThis.mensajeria.registrarControlador(P.COMPLETADO, _mostrarContinuarPuzzle);
+        globalThis.mensajeria.registrarControlador(P.TIMEOUT, _mostrarContinuarPuzzle);
+      }
+    }
+
+    // ============================================================
+    // COMPLETAR PUZZLE Y CONTINUAR
+    // ============================================================
+    function completarPuzzle() { // eslint-disable-line no-unused-vars -- lo invoca el onclick de #btn-continuar-puzzle
+      void mostrar(7);
+    }
+
+    // ============================================================
+    // P14: VALIDAR CÓDIGO DE ACTIVACIÓN
+    // ============================================================
+    // IMPORTANTE: esta función solo valida FORMATO (código y email con
+    // pinta razonable) para habilitar el botón — en la app no hay ningún código
+    // de referencia con el que comparar, ni debe haberlo: uno escrito aquí, también
+    // cifrado, valdría para cualquiera que lo supiera. La comprobación real
+    // (¿existe?, ¿coincide con el email?, ¿vale para esta aventura?, ¿le queda tiempo?) la
+    // hace el backend en _irANormativa() → ver docs/GUIA-COMPLETA.md §16.2/§16.3.
+    // El código distingue mayúsculas/minúsculas — nunca usar toUpperCase()/
+    // toLowerCase() sobre inputCodigo.value en ningún punto de este flujo.
+    // ============================================================
+    function validarCodigo() {
+      const inputCodigo = document.getElementById('input-codigo');
+      const inputEmail = document.getElementById('input-email');
+      const btnIniciar = document.getElementById('btn-iniciar-aventura');
+      const feedbackCodigo = document.getElementById('feedback-codigo');
+
+      const codigo = inputCodigo.value.trim();
+      const email = inputEmail ? inputEmail.value.trim() : '';
+      const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (inputEmail) inputEmail.style.borderColor = email ? (emailValido ? '#28a745' : '#dc3545') : '#ddd';
+
+      if (!codigo) {
+        btnIniciar.disabled = true;
+        btnIniciar.style.opacity = '0.3';
+        btnIniciar.classList.remove('success', 'error');
+        inputCodigo.style.borderColor = '#ddd';
+        feedbackCodigo.innerHTML = '';
+        return;
+      }
+
+      const formatoValido = codigo.length >= 4;
+      if (formatoValido) {
+        inputCodigo.style.borderColor = '#ccc';
+        feedbackCodigo.innerHTML = '';
+      } else {
+        inputCodigo.style.borderColor = '#dc3545';
+        feedbackCodigo.innerHTML = '<span class="visual-feedback error">✗</span>';
+      }
+
+      // Código y email son AMBOS obligatorios — ver docs/GUIA-COMPLETA.md §16.2
+      const todoValido = formatoValido && emailValido;
+      btnIniciar.disabled = !todoValido;
+      btnIniciar.style.opacity = todoValido ? '1' : '0.3';
+      btnIniciar.classList.toggle('success', todoValido);
+      btnIniciar.classList.toggle('error', formatoValido && !emailValido);
+    }
+
+    // Pantalla flotante "código o email erróneos" — traducida (TRADUCCIONES_ACCESO_ERRONEO,
+    // js/traducciones-ui.js). Se muestra siempre que la activación falla, tanto en local
+    // (sin backend, ver _irANormativa) como en producción con un código/email que el
+    // backend rechaza.
+    function _mostrarErrorAccesoP14() {
+      if (document.getElementById('_p14-error-overlay')) return;
+      const t = globalThis.TRADUCCIONES_ACCESO_ERRONEO[idiomaSeleccionado];
+      const overlay = document.createElement('div');
+      overlay.id = '_p14-error-overlay';
+      overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999999;display:flex;align-items:center;justify-content:center;padding:1rem;box-sizing:border-box;';
+      overlay.innerHTML = `<div style="background:#fff8e7;border-radius:1rem;padding:1.75rem 1.5rem;width:min(90vw,24rem);text-align:center;box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.4);">
+          <div style="font-size:2.5rem;margin-bottom:0.5rem;">🔒</div>
+          <p class="vv-titulo" style="color:#c0392b;font-size:var(--vv-texto-titulo);font-weight:bold;margin:0 0 0.75rem 0;">${t.titulo}</p>
+          <p style="color:var(--vv-color-texto);font-size:var(--vv-texto-cuerpo);margin:0 0 1.25rem 0;">${t.cuerpo}</p>
+          <div style="display:flex;justify-content:center;"><button type="button" id="_p14-error-ok" class="btn btn-mundo-verde" title="OK"><div class="contenedor-flecha"><span class="flecha-v">➣</span></div><div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div></button></div>
+      </div>`;
+      document.body.appendChild(overlay);
+      const cerrar = () => overlay.remove();
+      overlay.querySelector('#_p14-error-ok').addEventListener('click', cerrar);
+    }
+
+    /** Un 4xx del servidor, salvo el 408 y el 429 (un plazo y una prisa): su respuesta, no un fallo de la red. */
+    function _esUnaRespuestaQueDiceNo(error) {
+      const estado = error?.status ?? error?.statusCode;
+      return Number.isInteger(estado) && estado >= 400 && estado < 500 && estado !== 408 && estado !== 429;
+    }
+
+    async function _irANormativa() {
+      const errorDiv = document.getElementById('gps-denegado-p14');
+      if (errorDiv) errorDiv.style.display = 'none';
+
+      const inputCodigo = document.getElementById('input-codigo');
+      const inputEmail = document.getElementById('input-email');
+      const codigo = inputCodigo ? inputCodigo.value.trim() : ''; // sin transformar mayús/minús
+      const email = inputEmail ? inputEmail.value.trim() : '';
+
+      try {
+        // asegurarModo() antes de getDataMode(): el modo se resuelve preguntando si hay
+        // backend detrás (data-loader.js), no por el nombre del host. Sin esperarla, aquí
+        // se leería el valor de partida ('local') y se rechazaría la activación incluso
+        // con el backend delante.
+        const { getDataMode, asegurarModo } = await import('./js/data-loader.js');
+        await asegurarModo();
+        if (getDataMode() === 'api') {
+          // Con backend: se COMPRUEBA el código con su email para la aventura elegida (§16.2). Aquí no se gasta
+          // nada: el código empieza a contar cuando la aventura arranca (ApiClient.activar, desde el padre). Así
+          // quien dice «no» en el reto 2, cierra la app o se queda sin batería antes de empezar no lo pierde.
+          const { ApiClient } = await import('./js/api-client.js');
+          // Lo que no ha llegado (sin red, el servidor caído) no es un código incorrecto: sale el aviso de lo que no llega y
+          // la pantalla se queda. La respuesta del servidor que dice que no (un 4xx) es el veredicto.
+          let resultado;
+          try {
+            resultado = await _conseguir('P14-codigo', () => ApiClient.comprobarCodigo(codigo, email, aventuraSeleccionada)
+              .catch((error) => { if (_esUnaRespuestaQueDiceNo(error)) return null; throw error; }));
+          } catch (error) {
+            (globalThis.logger || console).error('[SELECCION][P14] La comprobación del código no ha llegado: P14 se queda', error?.message || error);
+            return;
+          }
+          if (!resultado || !resultado.token) {
+            _mostrarErrorAccesoP14();
+            return;
+          }
+        } else {
+          // Local/sin backend: todavía no se ha pagado ni se ha emitido ningún código
+          // real — rechazar siempre, aunque el formato introducido sea plausible.
+          _mostrarErrorAccesoP14();
+          return;
+        }
+      } catch (e) {
+        (globalThis.logger || console).error('[SELECCION][P14] Error validando acceso contra el backend:', e?.message || e);
+        _mostrarErrorAccesoP14();
+        return;
+      }
+
+      let permState = 'prompt';
+      try {
+        // La consulta del permiso es la de js/utils.js; este es un script clásico, así que la toma con import().
+        const { consultarPermisoGeolocalizacion } = await import('./js/utils.js');
+        const perm = await consultarPermisoGeolocalizacion();
+        if (perm) permState = perm.state;
+      } catch (_) { /* la consulta no contestó — watchPosition manejará el prompt */ }
+
+      if (permState === 'denied') {
+        if (errorDiv) errorDiv.style.display = 'block';
+        return;
+      }
+
+      if (globalThis.parent && globalThis.parent !== globalThis) {
+        globalThis.mensajeria.enviarMensaje({
+          tipo: globalThis.TIPOS_MENSAJE.SELECCION.CODIGO_VALIDADO,
+          destino: 'padre',
+          datos: {
+            aventura: aventuraSeleccionada,
+            idioma: idiomaSeleccionado,
+            email,
+            timestamp: Date.now()
+          }
+        });
+      }
+      void mostrar(15);
+    }
+
+    // ============================================================
+    // FUNCIONES DE NAVEGACIÓN (actualizadas)
+    // ============================================================
+    function confirmarIdioma() {
+      // La imagen «En busca del tesoro» de P5 se llama como la carpeta del idioma (LANG_ARCHIVO_PARRAFOS de js/data-loader.js),
+      // la misma forma de nombrar un idioma en una ruta que los audios, la carpeta pública y las imágenes por idioma; el listado
+      // de paradas del padre la enseña con la misma regla. Un idioma sin carpeta se queda sin imagen, y lo dice el registro.
+      const imgEl = document.getElementById('en-busca-imagen');
+      if (imgEl) {
+        _carpetaIdioma(idiomaSeleccionado)
+          .then((carpeta) => { imgEl.src = `imagenes/imagenes-aplicación/en-busca-${carpeta}.png`; })
+          .catch((error) => (globalThis.logger || console).error('[SELECCION] P5 se queda sin la imagen «En busca del tesoro»:', error?.message || error));
+      }
+      // El «Sí»: antes del vídeo de introducción, el padre enseña las dos pantallas del dispositivo (guía §4.7n), y al
+      // cerrarlas avisa (SELECCION.AVISOS_DISPOSITIVO_CERRADOS), que es lo que lleva al vídeo. Mientras, los dos botones de P3
+      // se esconden. Va con acuse: sin el del padre no se sigue, los botones vuelven y al pulsar otra vez se repite.
+      _mostrarBotonesP3(false);
+      globalThis.mensajeria.enviarMensajeConConfirmacion({
+        tipo: globalThis.TIPOS_MENSAJE.SELECCION.IDIOMA_CONFIRMADO,
+        destino: 'padre',
+        datos: { timestamp: Date.now() },
+      }).catch((error) => {
+        (globalThis.logger || console).error('[SELECCION][P3] El padre no ha confirmado el «Sí»; los botones de P3 vuelven:', error);
+        _mostrarBotonesP3(true);
+      });
+    }
+
+    // Los dos botones de P3 («No, cambiar» y «Sí»): el «Sí» los esconde mientras el padre enseña las pantallas del
+    // dispositivo —ya no hacen falta, y en una pantalla ancha quedarían a la vista debajo de la ventana, con un botón verde
+    // igual que el de ella (decisión del usuario)—, y vuelven cada vez que se llega a P3. Con `visibility`, para que nada se
+    // mueva; y sin aceptar pulsaciones desde el primer instante, porque los dos tienen un fundido de 0,2 s (transition: all) y
+    // durante él seguirían a la vista: un segundo toque no vuelve a mandar el «Sí».
+    function _mostrarBotonesP3(visibles) {
+      document.querySelectorAll('#pantalla3 button').forEach((b) => {
+        b.style.visibility = visibles ? '' : 'hidden';
+        b.style.pointerEvents = visibles ? '' : 'none';
+      });
+    }
+
+    function aceptarNormativa() {
+      void mostrar(16);
+    }
+
+    function actualizarProgresoCargaAventura(porcentaje) {
+      const overlay = document.getElementById('overlay-carga-aventura');
+      const porcentajeEl = document.getElementById('carga-progreso-porcentaje');
+      const barra = document.getElementById('carga-progreso-barra');
+      const valor = Math.max(0, Math.min(100, Math.round(Number(porcentaje) || 0)));
+
+      if (overlay) overlay.dataset.progreso = String(valor);
+      if (porcentajeEl) porcentajeEl.textContent = `${valor}%`;
+      if (barra) barra.value = valor;
+    }
+
+    // Las frases que rotan mientras carga la aventura: las mismas de #loading-overlay (codigo-padre.html) y de la
+    // pantalla de reanudación, con rotarFrasesDeCarga de js/utils.js, la misma de las dos pantallas. Este es un script
+    // clásico: la toma con import() dinámico, como pedirJson y vibrar; `_fraseCargaPedida` evita que empiece a rotar
+    // si se para antes de que llegue el módulo.
+    let _pararFraseCarga = null;
+    let _fraseCargaPedida = 0;
+    function _iniciarFraseCargaAventura() {
+      _detenerFraseCargaAventura();
+      const t = globalThis.TRADUCCIONES_REANUDACION[idiomaSeleccionado];
+      const frasesCarga = Array.isArray(t?.frasesCarga) ? t.frasesCarga : [];
+      const fraseEl = document.getElementById('carga-progreso-frase');
+      if (!fraseEl || frasesCarga.length === 0) return;
+      const pedida = ++_fraseCargaPedida;
+      import('./js/utils.js').then(({ rotarFrasesDeCarga }) => {
+        if (pedida !== _fraseCargaPedida) return;
+        _pararFraseCarga = rotarFrasesDeCarga(fraseEl, frasesCarga);
+      }).catch((e) => (globalThis.logger || console).error('[SELECCION] Sin frases de carga:', e?.message || e));
+    }
+    function _detenerFraseCargaAventura() {
+      _fraseCargaPedida++;
+      if (_pararFraseCarga) { _pararFraseCarga(); _pararFraseCarga = null; }
+      const fraseEl = document.getElementById('carga-progreso-frase');
+      if (fraseEl) { fraseEl.style.opacity = '0'; fraseEl.textContent = ''; }
+    }
+
+    function mostrarOverlayCargaAventura() { // eslint-disable-line no-unused-vars -- lo usa el <script type="module" de abajo, que lo declara en su /* global */
+      const overlay = document.getElementById('overlay-carga-aventura');
+      if (!overlay) return;
+      overlay.style.display = 'flex';
+      requestAnimationFrame(() => overlay.classList.add('visible'));
+
+      if (timerMensajeCarga) {
+        clearTimeout(timerMensajeCarga);
+        timerMensajeCarga = null;
+      }
+      if (timerProgresoCarga) {
+        clearInterval(timerProgresoCarga);
+        timerProgresoCarga = null;
+      }
+
+      actualizarProgresoCargaAventura(8);
+      _iniciarFraseCargaAventura();
+
+      // Incremento suave mientras esperamos confirmación del padre.
+      timerProgresoCarga = setInterval(() => {
+        const actual = Number(overlay.dataset.progreso || 0);
+        if (actual >= 92) return;
+        const siguiente = Math.min(actual + 3, 92);
+        actualizarProgresoCargaAventura(siguiente);
+      }, 700);
+
+      // Safety net: si tarda mucho, subimos a 95% y mantenemos espera visual.
+      timerMensajeCarga = setTimeout(() => {
+        actualizarProgresoCargaAventura(95);
+      }, 9000);
+    }
+
+    function ocultarOverlayCargaAventura() { // eslint-disable-line no-unused-vars -- lo usa el <script type="module" de abajo, que lo declara en su /* global */
+      const overlay = document.getElementById('overlay-carga-aventura');
+      if (!overlay) return;
+      overlay.classList.remove('visible');
+      setTimeout(() => { overlay.style.display = 'none'; }, 250);
+
+      if (timerMensajeCarga) {
+        clearTimeout(timerMensajeCarga);
+        timerMensajeCarga = null;
+      }
+      if (timerProgresoCarga) {
+        clearInterval(timerProgresoCarga);
+        timerProgresoCarga = null;
+      }
+      _detenerFraseCargaAventura();
+
+      actualizarProgresoCargaAventura(0);
+    }
+
+    // ============================================================
+    // TEXTOS DEL MODAL DE AVISO DE AUDIOS POR IDIOMA
+    // ============================================================
+    const AUDIO_WARNING_TEXTS = {
+      es: {
+        message: 'Los audios de esta aventura aún no están disponibles en este idioma, estamos trabajando en ello para ofrecerle pronto una experiencia completa. Mientras tanto, puede disfrutar de los textos, imágenes, ubicaciones, retos y localización GPS. ¿Desea continuar?',
+        yes: 'SÍ',
+        no: 'NO'
+      },
+      en: {
+        message: "Audio for this adventure is not yet available in this language — we're working on it to bring you the full experience soon. In the meantime, you can enjoy the texts, images, locations, challenges, and GPS navigation. Would you like to continue?",
+        yes: 'YES',
+        no: 'NO'
+      },
+      fr: {
+        message: 'Les audios de cette aventure ne sont pas encore disponibles dans cette langue : nous y travaillons pour vous offrir bientôt une expérience complète. En attendant, vous pouvez profiter des textes, images, emplacements, défis et de la navigation GPS. Souhaitez-vous continuer ?',
+        yes: 'OUI',
+        no: 'NON'
+      },
+      it: {
+        message: "Gli audio di questa avventura non sono ancora disponibili in questa lingua: ci stiamo lavorando per offrirvi presto un'esperienza completa. Nel frattempo, potete godervi i testi, le immagini, le posizioni, le sfide e la navigazione GPS. Desiderate continuare?",
+        yes: 'SÌ',
+        no: 'NO'
+      },
+      nl: {
+        message: 'De audio van dit avontuur is nog niet beschikbaar in deze taal — we werken eraan om u binnenkort een complete ervaring te bieden. Ondertussen kunt u genieten van de teksten, afbeeldingen, locaties, uitdagingen en GPS-navigatie. Wilt u doorgaan?',
+        yes: 'JA',
+        no: 'NEE'
+      },
+      ja: {
+        message: 'このアドベンチャーの音声はまだこの言語でご利用いただけませんが、より充実した体験を近日中にお届けできるよう取り組んでいます。それまでの間、テキスト、画像、位置情報、チャレンジ、GPSナビゲーションはお楽しみいただけます。続けますか？',
+        yes: 'はい',
+        no: 'いいえ'
+      },
+      ru: {
+        message: 'Аудио для этого приключения пока недоступно на этом языке — мы работаем над этим, чтобы совсем скоро предложить вам полноценный опыт. А пока вы можете пользоваться текстами, изображениями, локациями, заданиями и GPS-навигацией. Хотите продолжить?',
+        yes: 'ДА',
+        no: 'НЕТ'
+      },
+      zh: {
+        message: '此次冒险的音频暂不支持该语言，我们正在努力尽快为您带来完整的体验。与此同时，您仍可享受文字、图片、地点、挑战和GPS导航服务。是否继续？',
+        yes: '是',
+        no: '否'
+      },
+      pl: {
+        message: 'Audio do tej przygody nie jest jeszcze dostępne w tym języku — pracujemy nad tym, aby wkrótce zaoferować Ci pełne doświadczenie. W międzyczasie możesz korzystać z tekstów, zdjęć, lokalizacji, wyzwań i nawigacji GPS. Czy chcesz kontynuować?',
+        yes: 'TAK',
+        no: 'NIE'
+      },
+      uk: {
+        message: 'Аудіо для цієї пригоди ще недоступне цією мовою — ми працюємо над цим, щоб незабаром запропонувати вам повноцінний досвід. А поки що ви можете користуватися текстами, зображеннями, локаціями, завданнями та GPS-навігацією. Бажаєте продовжити?',
+        yes: 'ТАК',
+        no: 'НІ'
+      },
+      pt: {
+        message: 'Os áudios desta aventura ainda não estão disponíveis neste idioma — estamos a trabalhar nisso para lhe oferecer em breve uma experiência completa. Entretanto, pode desfrutar dos textos, imagens, localizações, desafios e navegação GPS. Deseja continuar?',
+        yes: 'SIM',
+        no: 'NÃO'
+      },
+      de: {
+        message: 'Die Audios dieses Abenteuers sind in dieser Sprache noch nicht verfügbar — wir arbeiten daran, Ihnen bald ein vollständiges Erlebnis zu bieten. In der Zwischenzeit können Sie die Texte, Bilder, Standorte, Herausforderungen und GPS-Navigation genießen. Möchten Sie fortfahren?',
+        yes: 'JA',
+        no: 'NEIN'
+      }
+    };
+
+    // ============================================================
+    // DETECCIÓN DE AUDIOS DISPONIBLES
+    // ============================================================
+    /** Si la aventura tiene algún audio con fichero en ese idioma (lo calcula tools/build-demo.js). Si no llega, lanza. */
+    async function tieneAudiosDisponibles(aventura, idioma) {
+      return (await _piezasDemo(aventura, idioma))?.tieneAudio === true;
+    }
+
+    function mostrarAvisoSinAudio(idioma) {
+      const textos = AUDIO_WARNING_TEXTS[idioma];
+      document.getElementById('audio-warning-text').textContent = textos.message;
+      document.getElementById('audio-warning-yes').title = textos.yes;
+      document.getElementById('audio-warning-no').title = textos.no;
+      const overlay = document.getElementById('audio-warning-overlay');
+      overlay.style.display = 'flex';
+    }
+
+    function aceptarSinAudio() {
+      document.getElementById('audio-warning-overlay').style.display = 'none';
+      void mostrar(10);
+    }
+
+    function rechazarSinAudio() {
+      document.getElementById('audio-warning-overlay').style.display = 'none';
+      volverAElegirIdioma();
+    }
+
+    async function confirmarAventura() {
+      const idioma = idiomaSeleccionado;
+      const aventura = aventuraSeleccionada;
+      let hayAudios;
+      try {
+        hayAudios = await _conseguir(`P9-${aventura}-${idioma}`, () => tieneAudiosDisponibles(aventura, idioma));
+      } catch (error) {
+        // Sin la lista no se sabe: ni «sin audio» ni seguir. La pantalla se queda, con el aviso de lo que
+        // no llega, y al llegar se pulsa otra vez.
+        (globalThis.logger || console).error('[SELECCION] No ha llegado si la aventura tiene audio: P9 se queda', error);
+        return;
+      }
+      if (hayAudios) {
+        void mostrar(10);
+      } else {
+        mostrarAvisoSinAudio(idioma);
+      }
+    }
+
+    // ============================================================
+    // LAS AVENTURAS, DESDE js/indice-aventuras.js: PARA ELEGIR (P7) Y, DE MUESTRA, EN LA ÚLTIMA PANTALLA DEL FINAL
+    // ============================================================
+    // Los datos de una aventura, de su entrada en el índice, que las siete traen enteros: cada uno, [emoji, valor]. El botón de
+    // P7 los enseña en una línea y la tarjeta de P9 y P13, en filas.
+    function _datosDeAventura(aventura) {
+      return [
+        [aventura.vehiculo, `±${aventura.distanciaKm}km`],
+        ['🏛️', aventura.totalMonumentos],
+        ['📍', aventura.totalParadas],
+        ['🧩', aventura.totalRetos],
+        ['⏳', `max ${Math.round(aventura.tiempoEstimado / 3600)}h`],
+      ];
+    }
+
+    // Las dos listas de aventuras: las mismas, en el mismo orden (el del índice) y con los mismos datos. Lo propio de cada una: su
+    // contenedor, el alto que tiene y la letra mayor que le cabe a lo ancho (los dos, en píxeles del móvil de referencia), y si es de muestra.
+    //   P7     para elegir. Su alto, el de la pantalla menos los 3 rem de arriba —FREE DEMO— y los 1,25 rem de abajo, con su letra raíz de 16 px.
+    //   final  en la última pantalla del final (js/pantallas-del-final.js), dentro de su ventana y encima de las dos salidas, para que quien
+    //          acaba una aventura vea las demás: no se pulsa, y la que se acaba de hacer va en rojo.
+    const _LISTAS_DE_AVENTURAS = {
+      P7: { contenedor: 'aventuras-dinamicas', alto: globalThis.escala.ALTO - 4.25 * 16, letraMayor: 22, deMuestra: false },
+      final: { contenedor: 'final-aventuras', alto: 550, letraMayor: 19, deMuestra: true },
+    };
+
+    function _crearBotonAventura(aventura, idioma, contenedor, { deMuestra = false, recienHecha = false } = {}) {
+      const disponibleEnIdioma = aventura.idiomas[idioma]?.disponible;
+      // Con el pago hecho solo se puede cambiar a una aventura de la categoría que se pagó. Y una aventura sin
+      // categoría en el índice no se puede elegir: no se sabría qué precio tiene.
+      const categoria = _categoriaDe(aventura.id);
+      const estaDisponible = aventura.disponible && disponibleEnIdioma && categoria !== null && (categoriaPagada === null || categoria === categoriaPagada);
+      const boton = document.createElement(deMuestra ? 'div' : 'button');
+      boton.className = estaDisponible ? 'btn' : 'btn no-disponible';
+      boton.style.width = '100%';
+      const [viaje, ...cuentas] = _datosDeAventura(aventura);
+      const stats = [viaje.join(''), ...cuentas.map(([emoji, valor]) => `<span class="aventura-stat-emoji">${emoji}</span>${valor}`)].join(' ');
+      boton.innerHTML = `<span class="aventura-titulo">${aventura.nombre}</span><span class="aventura-stats"></span>`;
+      if (!deMuestra) {
+        boton.disabled = !estaDisponible;
+        boton.addEventListener('click', () => { void seleccionarAventura(aventura.id); });
+      }
+      boton.style.flexDirection = 'column';
+      boton.style.alignItems = 'center';
+      boton.style.justifyContent = 'center';
+      boton.style.gap = '0.2em';
+      const imgFondo = IMAGENES_AVENTURAS[aventura.id];
+      if (imgFondo) {
+        const veloRojo = recienHecha ? 'linear-gradient(rgba(220,53,69,0.4), rgba(220,53,69,0.4)), ' : '';
+        boton.style.backgroundImage = `${veloRojo}linear-gradient(rgba(255,255,255,0.75), rgba(255,255,255,0.75)), url('${imgFondo}')`;
+        boton.style.backgroundSize = 'cover';
+        boton.style.backgroundPosition = 'center';
+      }
+      contenedor.appendChild(boton);
+      // Los datos, en su marquesina: si no caben en el botón, corren; y los de los botones que corren, juntos, con el
+      // contenedor de grupo (ponerEnMarquesina, js/utils.js; spec 248). Este es el
+      // script clásico: la función llega con el import de js/utils.js.
+      import('./js/utils.js')
+        .then(({ ponerEnMarquesina }) => ponerEnMarquesina(boton.querySelector('.aventura-stats'), stats, { html: true, grupo: contenedor }))
+        .catch((e) => (globalThis.logger || console).error('[SELECCION] Los datos de la aventura no se han podido poner:', e));
+    }
+
+    // Pinta una lista de aventuras con lo que vale AHORA: el idioma y, si el pago está hecho, la categoría pagada.
+    function _pintarBotonesDeAventura(cual, hecha) {
+      const { contenedor: id, alto, letraMayor, deMuestra } = _LISTAS_DE_AVENTURAS[cual];
+      const contenedor = document.getElementById(id);
+      const idioma = idiomaSeleccionado;
+      contenedor.innerHTML = '';  // Limpiar contenido previo
+      const aventurasArray = Object.values(INDICE_AVENTURAS_DATOS);
+
+      // Generar botones para cada aventura
+      aventurasArray.forEach(a => _crearBotonAventura(a, idioma, contenedor, { deMuestra, recienHecha: a.id === hecha }));
+
+      // La letra de los botones: la que deja caber todas las aventuras en el alto de su lista, entre 11 px y la mayor de esa
+      // lista, y en cualquier pantalla eso por u (la regla de tres, js/escala.js): la misma disposición, y lo que sobra de alto,
+      // para los botones.
+      const fontSize = Math.max(11, Math.round(Math.min(alto / aventurasArray.length * 0.28, letraMayor)));
+      contenedor.style.setProperty('--btn-font-size', `calc(${fontSize} * var(--vv-px))`);
+      return aventurasArray.length;
+    }
+
+    /**
+     * Las aventuras, en una de sus dos listas.
+     * @param {'P7' | 'final'} [cual]
+     * @param {string | null} [hecha] - en la del final, la que se acaba de hacer
+     */
+    async function cargarAventurasDinamicamente(cual = 'P7', hecha = null) {
+      // A P7 se puede volver (la ✗ de las dos confirmaciones). Los botones de la visita anterior no se quedan
+      // a la vista mientras llega el índice: se repintan en el acto con lo que vale ahora. Sin esto, quien
+      // vuelve con el pago hecho tendría unos instantes encendidas las aventuras de la otra categoría.
+      if (INDICE_AVENTURAS_DATOS) _pintarBotonesDeAventura(cual, hecha);
+      let modulo;
+      try {
+        // 1. El índice. Si no llega, P7 se queda sin aventuras que elegir, con el aviso de lo que no llega, y la última
+        //    pantalla del final, sin la lista y con sus dos salidas; al llegar, se pintan.
+        modulo = await _conseguir(`${cual}-indice`, _pedirElIndice, () => { void cargarAventurasDinamicamente(cual, hecha); });
+      } catch (error) {
+        (globalThis.logger || console).error(`[SELECCION] El índice de aventuras no ha llegado: lo espera la lista «${cual}»`, error);
+        return;
+      }
+      INDICE_AVENTURAS_DATOS = modulo.INDICE_AVENTURAS;
+
+      // 2. Los totales vienen YA en el índice, precalculados.
+      //
+      // Antes se importaban aqui los CUATRO ficheros de datos —aventuras-ID-padre (1,8 MB),
+      // coordenadas (562 KB), retos (946 KB) y audios— para calcular 35 numeros enteros:
+      // ~2 MB de contenido de pago descargados en la pantalla de seleccion, antes de
+      // introducir ningun codigo (§22.12).
+      //
+      // El indice son 8 KB y ya se carga de todos modos. Que los numeros no se queden
+      // obsoletos lo vigila `npm run verificar-totales`, que los recalcula desde la fuente
+      // y falla si difieren — un dato precalculado sin verificador miente en silencio.
+      const _sinTotales = Object.entries(INDICE_AVENTURAS_DATOS)
+        .filter(([, meta]) => meta.totalParadas === undefined)
+        .map(([id]) => id);
+      if (_sinTotales.length > 0) {
+        (globalThis.logger || console).error(`[SELECCION] Sin totales en el índice para: ${_sinTotales.join(', ')} — regenerar con: npm run verificar-totales -- --escribir`);
+      }
+      const _sinCategoria = Object.keys(INDICE_AVENTURAS_DATOS).filter((id) => _categoriaDe(id) === null);
+      if (_sinCategoria.length > 0) {
+        (globalThis.logger || console).error(`[SELECCION] Sin categoría ('corta' o 'larga') en el índice para: ${_sinCategoria.join(', ')} — no se pueden elegir; lo comprueba npm run verificar-datos`);
+      }
+
+      const total = _pintarBotonesDeAventura(cual, hecha);
+      (globalThis.logger || console).info('[SELECCION] Total aventuras a cargar:', total);
+      (globalThis.logger || console).info('[SELECCION] Aventuras cargadas dinámicamente para idioma:', idiomaSeleccionado);
+    }
+
+    // ============================================================
+    // P7→P8: MOSTRAR/CERRAR LA RUTA DE LA AVENTURA
+    // ============================================================
+    async function mostrarMapaDeRuta() {
+      const overlay = document.getElementById('mapa-ruta-overlay');
+      const img = document.getElementById('mapa-ruta-img');
+      if (!overlay || !img) return;
+
+      const aventura = aventuraSeleccionada;
+      // La imagen sale de la tabla de las rutas (js/mapas-de-ruta.js), por el nombre de la aventura, y no del nombre del
+      // fichero adivinado a partir del de la aventura: `AventuraFallas` no lleva número y `Aventura34km` no sigue la forma de
+      // las demás. La tabla y la imagen se piden como lo que pide el usuario (§31.1): con el primer intento fallido sale el
+      // aviso de lo que no llega del padre, y si no llegan la pantalla se queda en P7, sin saltarse la ruta. La ventana se abre
+      // con la pulsación siguiente, cuando ya han llegado, como las demás ventanas.
+      let tabla;
+      try {
+        tabla = await _conseguir('P7-mapas', async () => (await import('./js/utils.js')).importarConReintentos('./js/mapas-de-ruta.js'));
+      } catch (error) {
+        (globalThis.logger || console).error('[SELECCION] La tabla de las rutas no ha llegado: P7 espera, y se vuelve a pedir:', error?.message || error);
+        return;
+      }
+      // La tabla nombra el original; la selección enseña su copia pública, con el mismo nombre en
+      // publico/imagenes/mapas-de-ruta/ (la hace tools/build-demo.js).
+      const original = tabla.MAPAS_DE_RUTA?.[aventura] || null;
+      const rutaMapa = original ? `publico/imagenes/mapas-de-ruta/${original.split('/').pop()}` : null;
+      if (!rutaMapa) {
+        // Una aventura sin imagen no enseña la de otra: se sigue adelante, como al cerrarla.
+        (globalThis.logger || console).warn('[SELECCION] No hay imagen de la ruta para', aventura, '— se continúa sin mostrarla');
+        void mostrar(8);
+        return;
+      }
+      if (!(await _imagenDelMapa(img, rutaMapa))) return;
+      globalThis.configurarZoomDeImagen?.(document.getElementById('mapa-ruta-wrapper'), img);
+      overlay.style.display = 'flex';
+      (globalThis.logger || console).info('[SELECCION] Ruta mostrada:', rutaMapa);
+    }
+
+    /**
+     * La imagen de la ruta de P7: true cuando ha llegado; false cuando queda en lo que falta (vigilarFichero,
+     * js/mensajeria.js), y la que llega después no abre la ventana sola. La que ya está —también la que ha traído el 🌐🔄, con su
+     * dirección nueva— no se vuelve a pedir. Para pedirla, primero se le quita al <img> la de antes: ni su fallo ni la ruta de
+     * otra aventura, ya cargada, cuentan para esta.
+     */
+    function _imagenDelMapa(img, ruta) {
+      if (img.complete && img.naturalWidth > 0 && new URL(img.src).pathname === new URL(ruta, location.href).pathname) return Promise.resolve(true);
+      img.removeAttribute('src');
+      return new Promise((resolve) => {
+        img.onload = () => resolve(true);
+        globalThis.mensajeria.vigilarFichero('P7-mapa', img, ruta, { alFaltar: () => resolve(false) });
+        img.src = ruta;
+      });
+    }
+
+    function cerrarMapaDeRuta() {
+      const overlay = document.getElementById('mapa-ruta-overlay');
+      if (overlay) overlay.style.display = 'none';
+      void mostrar(8);
+    }
+
+    // ============================================================
+    // P4: CARGAR VIDEO INTRO (video-intro.html en iframe)
+    // ============================================================
+    // El iframe se crea al entrar en P4 y se quita cuando el vídeo acaba (quitarVideoIntroIframe): quien vuelve a P4 —por el
+    // «No» del aviso sin audio, que lleva a elegir otro idioma, o por el «no» del R-2— ve el vídeo desde el principio y en el
+    // idioma que ha elegido, y el resto de la selección no carga con él (su mapa, sus dibujos) en la memoria.
+    function cargarVideoIntroIframe() {
+      const iframe = document.createElement('iframe');
+      // Registrar ANTES del `src`: el bus solo acepta mensajes de un iframe que esta
+      // pantalla haya registrado, y el video avisa al terminar. Vigilado por esta pantalla (vigilarMisIframes).
+      globalThis.mensajeria.registrarIframe('video-intro', iframe, { supervisado: true });
+      iframe.src = 'video-intro.html?lang=' + encodeURIComponent(idiomaSeleccionado);
+      iframe.style.cssText = 'width:100%;height:100%;border:none;';
+      iframe.title = 'Video intro';
+      document.getElementById('video-intro-container').replaceChildren(iframe);
+    }
+
+    function quitarVideoIntroIframe() { // eslint-disable-line no-unused-vars -- lo usa el <script type="module"> de abajo, que lo declara en su /* global */
+      globalThis.mensajeria.desregistrarIframe('video-intro');
+      document.getElementById('video-intro-container').replaceChildren();
+    }
+
+    // ============================================================
+    // P11: CARGAR TEXTO INTRO DESDE publico/textos/ (lo monta ensamblarTexto con la copia pública de sus párrafos)
+    // (texto_id dinámico: txt-intro-xx según idioma)
+    // ============================================================
+    async function cargarTextoIntro() {
+      const contenedor = document.getElementById('texto-intro-contenido');
+      const idioma = idiomaSeleccionado;
+      const aventura = aventuraSeleccionada;
+      // El aviso de cuando la aventura no tiene texto de introducción en este idioma, traducido como los demás avisos de la
+      // app (MSG_TEXTO_INTRO_NO_DISPONIBLE, 12 idiomas). Import dinámico porque este es un <script> clásico, no module.
+      const _mostrarFallbackIntro = async () => {
+        try {
+          const { MSG_TEXTO_INTRO_NO_DISPONIBLE } = await import('./js/traducciones-ui.js');
+          const mensaje = MSG_TEXTO_INTRO_NO_DISPONIBLE[idioma];
+          contenedor.innerHTML = `<div style="padding:1.2rem;"><p>${mensaje}</p></div>`;
+        } catch (e) {
+          (globalThis.logger || console).error('[SELECCION] Error cargando traducción del fallback de texto intro:', e);
+          contenedor.innerHTML = '<div style="padding:1.2rem;"><p>Texto introductorio no disponible aún.</p></div>';
+        }
+      };
+      contenedor.innerHTML = `<div style="padding:1.2rem;">${_ESPERANDO_HTML}</div>`;
+      let piezas;
+      try {
+        piezas = await _conseguir(`P11-${aventura}-${idioma}`, () => _piezasDemo(aventura, idioma), _alLlegarP11);
+      } catch (error) {
+        // Lo que no ha llegado no es un texto que no existe: sigue el logo girando, con el aviso de lo que no llega.
+        (globalThis.logger || console).error('[SELECCION] El texto de introducción no ha llegado: P11 lo espera', error);
+        return;
+      }
+      const textoIntro = piezas?.textoIntro ?? null;
+      if (textoIntro && textoIntro.content) {
+        contenedor.innerHTML = `<div style="padding:1.2rem;">${textoIntro.content}</div>`;
+        textoCargado = true;
+        (globalThis.logger || console).info('[SELECCION] Texto intro cargado para idioma:', idioma);
+      } else {
+        await _mostrarFallbackIntro();
+      }
+    }
+
+    // ============================================================
+    // P16: VERIFICAR RESPUESTA DEL RETO R-2
+    // ============================================================
+    function verificarRetoR2() {
+      const reto = _retos.r2.actual;
+      if (!reto) return;
+      const seleccion = document.querySelector('input[name="reto-r2"]:checked');
+      const caja = document.getElementById('reto-r2-box');
+      const boton = document.getElementById('btn-verificar-reto-r2');
+      if (!seleccion) return;
+      const respuestaUsuario = seleccion.value;
+      const esAfirmativa = reto.opciones && reto.opciones[0] === respuestaUsuario;
+      const opcionDiv = seleccion.closest('.respuesta');
+      const tick = opcionDiv.querySelector('.tick');
+      caja.style.borderColor = '#28a745';
+      tick.style.display = 'inline';
+      _piezasDelReto.ponerCaraDeComprobar(boton, 'acierto');
+      document.querySelectorAll('input[name="reto-r2"]').forEach(input => { input.disabled = true; });
+      if (esAfirmativa) {
+        // El «sí» del R-2 solo lleva a P17. La aventura se activa con el botón de P17 (iniciarAventura, más abajo:
+        // SELECCION.AVENTURA_ACTIVADA), y hasta entonces no hay nada que reanudar: cerrar la app vuelve a P1. El
+        // código de compra empieza a contar al arrancar el reloj de la aventura, en el padre
+        // (_avisarInicioDeAventuraAlServidor).
+        (globalThis.logger || console).info('[SELECCION][P16] ✅ Reto R-2: respuesta afirmativa → P17');
+        setTimeout(() => { void mostrar(17); }, 1500);
+      } else {
+        (globalThis.logger || console).info('[SELECCION] Reto R2: respuesta negativa → reinicio a P1');
+        _avisarReinicioAlPadre();
+        setTimeout(() => {
+          reiniciarSeleccion();
+          void mostrar(1);
+        }, 1500);
+      }
+    }
+
+    // ============================================================
+    // REINICIAR ESTADO DE SELECCIÓN (cuando el usuario dice No en R2)
+    // ============================================================
+    function reiniciarSeleccion() {
+      idiomaSeleccionado = "";
+      aventuraSeleccionada = "";
+      _retos.r1.actual = null;
+      _retos.r2.actual = null;
+      _resetearFlagsContenido();
+      (globalThis.logger || console).info('[SELECCION] Estado reiniciado');
+    }
+
+    // El único envío de SELECCION.REINICIAR: el padre baja sus indicadores de P14/P15 y borra el idioma guardado
+    // (_hdl_SELECCION_REINICIAR). Lo usan el «no» del reto R-2 y la vuelta a las banderas. `destino: 'padre'` es
+    // obligatorio: sin destino, `enviarMensaje` lo manda a los iframes que registra esta pantalla (video-intro, puzzle),
+    // nunca al padre. El `origen` lo pone el bus (`'seleccion'`), y sin él el padre descartaría el aviso y
+    // _hdl_SELECCION_REINICIAR no llegaría a ejecutarse (spec 74).
+    function _avisarReinicioAlPadre() {
+      if (globalThis.parent && globalThis.parent !== globalThis) {
+        globalThis.mensajeria.enviarMensaje({ tipo: globalThis.TIPOS_MENSAJE.SELECCION.REINICIAR, destino: 'padre' });
+      }
+    }
+
+    // Volver a las banderas para cambiar de idioma: «No, cambiar» en la confirmación del idioma (P3) y el «No» del aviso
+    // sin audio. El idioma guardado se borra, como en todas las vueltas a la elección de idioma, y la siguiente bandera lo
+    // vuelve a escribir.
+    function volverAElegirIdioma() {
+      _avisarReinicioAlPadre();
+      void mostrar(2);
+    }
+
+    // Las variables de nivel superior de este <script> clásico (el idioma y la aventura elegidos, `aventuraIniciando`,
+    // `timerProgresoCarga`) las escribe también el módulo de más abajo, por su nombre (`idiomaSeleccionado = v`): un
+    // `let` de nivel superior de un script clásico es visible y asignable desde los módulos del mismo documento.
+    // Escribirlas como propiedad de `globalThis` no sirve: crea una propiedad aparte que este script no lee.
+    //
+    // Las marcas de «ya cargado» de lo que enseña la selección se ponen a false en estas dos funciones y en ningún otro
+    // sitio. Las de lo que depende de la aventura (el audio y el texto de la introducción, P11, y los dos retos, P8 y P16),
+    // en _resetearMarcasDeLaAventura: la llama el módulo al elegir en P7 una aventura distinta de la que había
+    // (seleccionarAventura), y lo de la otra aventura se vuelve a pedir; así el R-1 se vuelve a preguntar. Todas, con las
+    // de los textos del idioma (términos, normativa y agradecimientos), en _resetearFlagsContenido: lo piden el módulo, en
+    // cada bandera de P2 (seleccionarIdioma: el idioma nuevo pide su contenido; P3, y con ella confirmarIdioma, solo se
+    // alcanza desde ahí), y reiniciarSeleccion, con el «no» del R-2.
+    function _resetearMarcasDeLaAventura() {
+      audioCargado = false;
+      textoCargado = false;
+      _retos.r1.cargado = false;
+      _retos.r2.cargado = false;
+    }
+    globalThis._resetearMarcasDeLaAventura = _resetearMarcasDeLaAventura;
+
+    function _resetearFlagsContenido() {
+      _textosCargados.terminos = false;
+      _textosCargados.normativa = false;
+      _textosCargados.agradecimientos = false;
+      _resetearMarcasDeLaAventura();
+    }
+    globalThis._resetearFlagsContenido = _resetearFlagsContenido;
+
+    // Exponer funciones llamadas desde atributos HTML onclick/oninput/onscroll
+    globalThis.comprobarLeidoHastaAbajo = comprobarLeidoHastaAbajo;
+    globalThis.validarCodigo = validarCodigo;
+    globalThis.confirmarIdioma = confirmarIdioma;
+    globalThis.aceptarNormativa = aceptarNormativa;
+    globalThis.aceptarSinAudio = aceptarSinAudio;
+    globalThis.rechazarSinAudio = rechazarSinAudio;
+    globalThis.volverAElegirIdioma = volverAElegirIdioma;
+    globalThis.confirmarAventura = confirmarAventura;
+    globalThis.continuarTrasPago = continuarTrasPago;
+    globalThis.continuarTrasElegirAventura = continuarTrasElegirAventura;
+    globalThis.mostrarMapaDeRuta = mostrarMapaDeRuta;
+    globalThis.cerrarMapaDeRuta = cerrarMapaDeRuta;
+    globalThis.verificarRetoR1 = verificarRetoR1;
+    globalThis.verificarRetoR2 = verificarRetoR2;
+  </script>
+
+  <!-- MÓDULO DE MENSAJERÍA - Comunicación con el Padre -->
+  <script type="module">
+    /* global aventuraIniciando,
+       mostrarOverlayCargaAventura, actualizarProgresoCargaAventura, timerProgresoCarga,
+       ocultarOverlayCargaAventura, continuarTrasElegirAventura, quitarVideoIntroIframe, _catalogoDeIdiomas, _datosDeAventura,
+       cargarAventurasDinamicamente */
+    import * as bus from './js/mensajeria.js';
+    import logger from './js/logger.js';
+    import { TIPOS_MENSAJE, esModoValido } from './js/constants.js';
+    // js/utils.js, además de lo que da, instala al cargarse la captura de `error` y `unhandledrejection` de este frame, la que
+    // avisa al padre.
+    import { pedirCodigoDev } from './js/utils.js';
+    import { abrirElFinal } from './js/pantallas-del-final.js';
+    import { TRADUCCIONES_ACCESO_ERRONEO, TEXTOS_VALORACION, TRADUCCIONES_REANUDACION } from './js/traducciones-ui.js';
+    import './js/sin-zoom-de-pagina.js'; // la página entera no se acerca nunca: solo el mapa y las imágenes con su propio zoom
+    // La valoración no hace falta para arrancar: con import() sin esperar, si js/feedback-forms.js no llega la
+    // selección arranca igual, sin enviar la valoración (quien la envía mira que la función exista), y la consola lo dice.
+    import('./js/feedback-forms.js')
+      .then((modulo) => { globalThis.enviarValoracion = modulo.enviarValoracion; })
+      .catch((e) => logger.error('[SELECCION] No se pudo cargar js/feedback-forms.js: la valoración no se enviará', e));
+    // Las tres tablas las leen funciones del <script> clásico de más arriba (la valoración, el acceso erróneo y la
+    // reanudación), que no puede usar `import`: les llegan por globalThis.
+    globalThis.TRADUCCIONES_ACCESO_ERRONEO = TRADUCCIONES_ACCESO_ERRONEO;
+    globalThis.TEXTOS_VALORACION = TEXTOS_VALORACION;
+    globalThis.TRADUCCIONES_REANUDACION = TRADUCCIONES_REANUDACION;
+
+    // ==================== MENSAJERÍA ====================
+    // Este frame habla por el mismo bus que el padre y que todos los demás: un solo camino, con
+    // las mismas garantías en los dos sentidos (orden por tipo, acuse, descarte de fuentes no
+    // autorizadas).
+    //
+    // Cargar el bus no es opcional aunque este frame solo enviara: `js/utils.js` instala una
+    // captura de `error` y `unhandledrejection` que avisa al padre a través de
+    // `globalThis.mensajeria`. Sin bus, esos avisos se encolan, se reintentan 10 s y se tiran
+    // (spec 75).
+    //
+    // OJO al doble ámbito de este fichero: el `<script>` clásico de más arriba NO puede
+    // importar, así que alcanza el bus por `globalThis.mensajeria`, que se publica aquí abajo.
+    // Por eso este bloque tiene que montarlo antes de que el usuario pueda actuar (spec 85, SB-4).
+
+    // El MISMO id con el que el padre registra este iframe. Si no coinciden, el padre le escribe
+    // a un sitio y este frame se presenta como otro, y ninguno de los dos se entera.
+    await bus.inicializarMensajeria({ id: 'seleccion' });
+    // Sus nietos (el puzzle de P6 y el vídeo de introducción de P4), vigilados como el padre vigila a sus hijos: su apretón de manos, sus latidos y su recarga
+    // si dejan de estar sanos (vigilarMisIframes, js/mensajeria.js; §2.7).
+    await bus.vigilarMisIframes();
+
+    // El <script> clásico de más arriba no puede hacer `import`: sin esta línea tendría que comparar los tipos de mensaje
+    // contra cadenas escritas a mano, y una cadena escrita a mano no sigue a constants.js si el valor cambia. Lo usan
+    // cargarPuzzle() y los cuatro avisos al padre de ese script (P15 mostrada, idioma confirmado, código validado y reiniciar).
+    globalThis.TIPOS_MENSAJE = TIPOS_MENSAJE;
+
+    // ============================================================
+    // GESTIÓN DE ESTADO DEL COMPONENTE
+    // ============================================================
+    const estadoComponente = {
+        terminosAceptados: false
+    };
+
+    // La serie de HIJO_LISTO en marcha (bus.enviarHijoListoConReintento), una sola: PADRE_CONFIRMA_HIJO_LISTO la para.
+    let _hijoListo = null;
+
+    // Los hijos se ocultan al arrancar y no se muestran hasta que el padre confirma. Esta
+    // pantalla NO: es la primera que ve el usuario y tiene que estar visible desde el primer
+    // instante. Por eso aquí no hay ni ocultado ni `mostrarUI()`: sin ocultado previo, mostrar
+    // es devolverle al body el valor que ya tenía.
+
+    // ============================================================
+    // FUNCIÓN DE INICIALIZACIÓN PRINCIPAL
+    // ============================================================
+    // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): sus dieciocho pantallas y las tres del final. Que cada botón de
+    // ellas llame a una función que existe (sus `onclick` del HTML) lo mira el bus por su cuenta. Si falta algo no se dice
+    // «preparado», y el padre la recarga; el bus lo vuelve a mirar en cada latido.
+    async function _anunciarPreparado(logPrefix) {
+        bus.declararMontaje({
+            piezas: Object.fromEntries([...Array.from({ length: 18 }, (_, i) => i + 1), 'Tiempo', 'Valoracion', 'Salidas'].map((id) => [`la pantalla ${id}`, document.getElementById(`pantalla${id}`)])),
+        });
+        if (await bus.anunciarPreparado()) {
+            logger.info(`${logPrefix} HIJO_PREPARADO enviado al padre`);
+        }
+    }
+
+    /**
+     * Inicializa el componente de selección
+     * @returns {Promise<void>}
+     */
+    async function init() {
+        const logPrefix = '[SELECCION][init]';
+        try {
+            logger.info(`${logPrefix} Iniciando componente...`);
+            registrarControladores();
+            logger.info(`${logPrefix} Componente inicializado correctamente`);
+            await _anunciarPreparado(logPrefix);
+            _checkUrlParams(logPrefix);
+        } catch (error) {
+            logger.error(`${logPrefix} Error crítico durante inicialización:`, error);
+            // Sin HIJO_PREPARADO el padre no da a esta pantalla por lista y el supervisor del bus la recarga.
+        }
+    }
+
+    function _checkUrlParams(logPrefix) {
+        const params = new URLSearchParams(globalThis.location.search);
+        const como = params.get('despedida');
+        if (!como) return;
+        // La aventura ha acabado: esta página es su final. El idioma es el que tenía al acabar, el de `vv_idioma` (lo guarda el padre al
+        // elegirlo y cada vez que cambia en ruta), y con él piden su texto los agradecimientos (P18).
+        idiomaSeleccionado = globalThis.almacen.local.leer(globalThis.almacen.CLAVES.IDIOMA);
+        if (!idiomaSeleccionado) {
+            logger.error(`${logPrefix} El final de la aventura, sin su idioma (vv_idioma está vacío): sale en español`);
+            idiomaSeleccionado = 'es';
+        }
+        abrirElFinal({
+            como, idioma: idiomaSeleccionado,
+            mostrar: (pantalla) => { void mostrar(pantalla); },
+            pintarAventuras: (hecha) => { void cargarAventurasDinamicamente('final', hecha); },
+        });
+    }
+
+    // ============================================================
+    // HANDLERS DE CONTROLADORES (funciones nombradas para reducir CC)
+    // ============================================================
+
+    async function _onPadreDatos(mensaje) {
+        const controladorPrefix = '[SELECCION][PADRE_DATOS]';
+        try {
+            logger.info(`${controladorPrefix} Datos del padre recibidos desde ${mensaje.origen}`);
+            // El mismo saludo que los seis hijos: HIJO_LISTO cada segundo hasta PADRE_CONFIRMA_HIJO_LISTO, 30 como mucho. Sin
+            // último recurso: esta pantalla se ve desde el principio y no espera a la confirmación para nada.
+            _hijoListo ??= bus.enviarHijoListoConReintento({
+                prefijoLog: '[SELECCION]'
+            });
+        } catch (error) {
+            logger.error(`${controladorPrefix} Error procesando PADRE_DATOS:`, error);
+        }
+    }
+
+    async function _onPadreConfirmaHijoListo(mensaje) {
+        const controladorPrefix = '[SELECCION][PADRE_CONFIRMA_HIJO_LISTO]';
+        try {
+            logger.debug(`${controladorPrefix} Recibido:`, mensaje);
+            logger.info(`${controladorPrefix} Confirmación recibida del padre - controladores listos`);
+            _hijoListo?.parar();
+            return { exito: true, estado: 'confirmado', timestamp: Date.now() };
+        } catch (error) {
+            logger.error(`${controladorPrefix} Error en controlador:`, error);
+            await bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { codigo: 'CONTROLADOR_FALLIDO', mensaje: error.message, controlador: 'PADRE_CONFIRMA_HIJO_LISTO' } });
+            return { exito: false, error: error.message };
+        }
+    }
+
+    async function _onCambioModo(mensaje) {
+        const logPrefix = '[SELECCION][CAMBIO_MODO]';
+        try {
+            const { modo } = mensaje.datos || {};
+            if (!esModoValido(modo)) {
+                logger.error(`${logPrefix} Modo inválido: ${modo}`);
+                await bus.enviarMensaje({ tipo: TIPOS_MENSAJE.SISTEMA.ERROR, destino: 'padre', datos: { codigo: 'MODO_INVALIDO', mensaje: `Modo inválido: ${modo}` } });
+                return { exito: false, error: 'Modo inválido' };
+            }
+            logger.info(`${logPrefix} Cambio de modo a "${modo}" entendido (componente de selección)`);
+            await bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO, datos: { timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId } });
+            logger.info(`${logPrefix} Cambio de modo a "${modo}" efectuado (componente de selección)`);
+            await bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO, datos: { timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId } });
+            return { exito: true };
+        } catch (error) {
+            logger.error(`${logPrefix} Error:`, error);
+            await bus.enviarMensaje({ tipo: TIPOS_MENSAJE.SISTEMA.ERROR, destino: 'padre', datos: { codigo: 'CAMBIO_MODO_FALLIDO', mensaje: error.message } });
+            return { exito: false, error: error.message };
+        }
+    }
+
+    // ============================================================
+    // REGISTRO DE CONTROLADORES
+    // ============================================================
+    /**
+     * Registra todos los controladores de mensajes
+     */
+    function registrarControladores() {
+        const logPrefix = '[SELECCION][registrarControladores]';
+        try {
+            logger.debug(`${logPrefix} Registrando controladores...`);
+            void bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, _onPadreDatos);
+            void bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, _onPadreConfirmaHijoListo);
+            void bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO, _onCambioModo);
+            logger.info(`${logPrefix} Controladores registrados exitosamente`);
+        } catch (error) {
+            logger.error(`${logPrefix} Error registrando controladores:`, error);
+            throw error;
+        }
+    }
+
+    // ============================================================
+    // FUNCIONES DE SELECCIÓN (MANTENIDAS)
+    // ============================================================
+
+    /**
+     * Selecciona un idioma y notifica al padre
+     */
+    globalThis.seleccionarIdioma = async function(idioma) {
+        try {
+            idiomaSeleccionado = idioma;
+
+            // Restablecer flags de contenido al cambiar de idioma
+            globalThis._resetearFlagsContenido();
+
+            logger.info(`[SELECCION] Idioma seleccionado: ${idioma}`);
+
+            // El padre tiene que saber el idioma antes de seguir: va con acuse, y sin él no se avanza (abajo).
+            await bus.enviarMensajeConConfirmacion({
+                tipo: TIPOS_MENSAJE.SELECCION.IDIOMA_SELECCIONADO,
+                destino: 'padre',
+                datos: {
+                    idioma: idioma,
+                    timestamp: Date.now()
+                }
+            });
+
+            logger.debug(`[SELECCION] Mensaje IDIOMA_SELECCIONADO enviado al padre`);
+
+            // La bandera de P3 es la del idioma elegido en el catálogo de idiomas, la única tabla de banderas.
+            let catalogo = null;
+            try { catalogo = await _catalogoDeIdiomas(); }
+            catch (error) { logger.error('[SELECCION] El catálogo de idiomas no ha llegado: P3 sale sin la bandera', error); }
+            const bandera = catalogo?.[idioma]?.bandera;
+            const banderaIdioma = document.getElementById('idioma-bandera-confirmacion');
+            if (bandera) banderaIdioma.src = bandera;
+            else if (catalogo) logger.error(`[SELECCION] El catálogo de idiomas no trae la bandera del idioma ${idioma}: P3 sale sin ella`);
+
+            // Navegar a confirmación de idioma
+            void mostrar(3);
+            globalThis._adelantarTextosDeLaDemo(idioma);
+        } catch (error) {
+            // Sin el acuse del padre no se sigue: el padre no sabría el idioma elegido. La pantalla se queda en la
+            // elección de idioma, y al volver a pulsar se repite el aviso.
+            logger.error(`[SELECCION] El padre no ha confirmado el idioma ${idioma}; se queda en la elección de idioma:`, error);
+        }
+    };
+
+    // Las dos confirmaciones de aventura (P9, antes del pago, y P13, después) enseñan la misma tarjeta. Se
+    // pinta al mostrarse la pantalla —no al elegir— y la aventura se lee del `let` del script clásico, que es
+    // la variable que usan el código de compra (_irANormativa) y los retos. Así la tarjeta no puede enseñar
+    // una aventura distinta de la que el recorrido tiene elegida, tampoco si el aviso al padre falla o si se
+    // pulsan dos aventuras seguidas. La llama el script clásico desde _ACCION_PANTALLA, por globalThis.
+    globalThis._pintarTarjetasDeAventura = function() {
+        const aventura = aventuraSeleccionada;
+        const meta = INDICE_AVENTURAS_DATOS?.[aventura];
+        // Las siete aventuras traen su entrada en el índice; si falta, la tarjeta enseña el id, y se dice.
+        if (!meta) logger.error(`[SELECCION] La aventura ${aventura} no tiene entrada en el índice: la tarjeta enseña su id`);
+        const imgFondo = IMAGENES_AVENTURAS[aventura];
+        document.querySelectorAll('.aventura-confirmacion-card').forEach((card) => {
+            if (meta) {
+                const filas = _datosDeAventura(meta).flat().map((dato) => `<span>${dato}</span>`).join('');
+                card.innerHTML = `<div class="vv-titulo" style="font-weight:bold; font-size:var(--vv-texto-titulo); text-align:center; width:100%; margin-bottom:0.4em;">${meta.nombre}</div><div style="display:inline-grid; grid-template-columns:auto auto; gap:0.35em 0.7em; align-items:center; overflow:hidden; max-width:100%; text-align:left;">${filas}</div>`;
+            } else {
+                card.innerHTML = `<span style="font-weight:bold;">${aventura}</span>`;
+            }
+            if (imgFondo) {
+                card.style.backgroundImage = `linear-gradient(rgba(255,255,255,0.75), rgba(255,255,255,0.75)), url('${imgFondo}')`;
+                card.style.backgroundSize = 'cover';
+                card.style.backgroundPosition = 'center';
+            } else {
+                card.style.backgroundImage = '';
+            }
+        });
+    };
+
+    /**
+     * Selecciona una aventura y notifica al padre para iniciar
+     */
+    globalThis.seleccionarAventura = async function(aventura) {
+        try {
+            // Otra aventura que la que había (se vuelve a P7 con la ✗ de P9 o la de P13): lo que depende de la aventura se
+            // vuelve a pedir, y el R-1 se vuelve a preguntar. Con la misma, todo sigue como estaba.
+            if (aventura !== aventuraSeleccionada) globalThis._resetearMarcasDeLaAventura();
+            aventuraSeleccionada = aventura;
+            logger.info(`[SELECCION] Aventura seleccionada: ${aventura}`);
+            // El padre tiene que saber la aventura antes de seguir: va con acuse, y sin él no se avanza (abajo). El idioma
+            // no viaja aquí: el padre lo tiene desde IDIOMA_SELECCIONADO, que es el único que lo escribe.
+            await bus.enviarMensajeConConfirmacion({
+                tipo: TIPOS_MENSAJE.SELECCION.AVENTURA_SELECCIONADA,
+                destino: 'padre',
+                datos: { aventura: aventura, timestamp: Date.now() }
+            });
+            logger.debug(`[SELECCION] Mensaje AVENTURA_SELECCIONADA enviado al padre`);
+            continuarTrasElegirAventura();
+        } catch (error) {
+            // Sin el acuse del padre no se sigue: el padre no sabría la aventura elegida. La pantalla se queda en la
+            // lista de aventuras, y al volver a pulsar se repite el aviso.
+            logger.error(`[SELECCION] El padre no ha confirmado la aventura ${aventura}; se queda en la lista de aventuras:`, error);
+        }
+    };
+
+    /**
+     * Inicia la aventura - envía mensaje final al padre
+     */
+    globalThis.iniciarAventura = async function() {
+      if (aventuraIniciando) return;
+      aventuraIniciando = true;
+      // Al empezar la aventura se pide al navegador que conserve lo guardado (js/almacenamiento.js), desde esta pulsación
+      // —Firefox le pregunta al usuario— y sin esperar la respuesta.
+      globalThis.almacen.pedirQueSeConserve();
+
+      mostrarOverlayCargaAventura();
+      actualizarProgresoCargaAventura(12);
+
+        actualizarProgresoCargaAventura(28);
+        logger.debug('🚀 [SELECCION] iniciarAventura() LLAMADA');
+        logger.debug('🚀 [SELECCION] Estado:', JSON.stringify({
+            aventura: aventuraSeleccionada,
+            idioma: idiomaSeleccionado
+        }));
+
+        logger.info(`[SELECCION] Iniciando aventura: ${aventuraSeleccionada} en idioma ${idiomaSeleccionado}`);
+
+        actualizarProgresoCargaAventura(55);
+
+        // Enviar mensaje de activación al padre: registra la aventura y pone el modo de inicio (modoDeInicio:
+        // AVENTURA, o CASA con el modo DEV). Los hijos los ha cargado P15; si no, los carga la activación.
+        const enviado = await bus.enviarMensaje({
+            tipo: TIPOS_MENSAJE.SELECCION.AVENTURA_ACTIVADA,
+            destino: 'padre',
+            datos: {
+                terminosAceptados: estadoComponente.terminosAceptados,
+                timestamp: Date.now()
+            }
+        });
+        if (!enviado) {
+            // Por qué no ha salido lo dice el bus. Sin ese mensaje no hay aventura: se quita la pantalla de carga y el
+            // botón de empezar se puede volver a pulsar.
+            ocultarOverlayCargaAventura();
+            aventuraIniciando = false;
+            return;
+        }
+
+        actualizarProgresoCargaAventura(100);
+        if (timerProgresoCarga) {
+            clearInterval(timerProgresoCarga);
+            timerProgresoCarga = null;
+        }
+        logger.info(`[SELECCION] Mensaje AVENTURA_ACTIVADA enviado al padre (el modo de inicio lo pone el padre)`);
+    };
+
+    /**
+     * Acepta términos y condiciones
+     */
+    globalThis.aceptarTerminos = async function() {
+        estadoComponente.terminosAceptados = true;
+        await bus.enviarMensaje({
+            tipo: TIPOS_MENSAJE.SELECCION.TERMINOS_ACEPTADOS,
+            destino: 'padre',
+            datos: {
+                aceptados: true,
+                timestamp: Date.now()
+            }
+        });
+        void mostrar(11);
+    };
+
+    // ============================================================
+    // INICIALIZACIÓN
+    // ============================================================
+    // Ejecutar inicialización cuando el DOM esté listo
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => { void init(); });
+    } else {
+        void init();
+    }
+
+    // DEV: Ctrl+Alt+clic o 5 toques rápidos en logo P1 → modal código dev
+    function _setupLogoDevGesture() {
+        const logoP1 = document.querySelector('#pantalla1 .logo-circular-bg');
+        if (!logoP1) return;
+
+        // Desktop: Ctrl+Alt+clic izquierdo
+        logoP1.addEventListener('mousedown', e => {
+            if (e.ctrlKey && e.altKey && e.button === 0) {
+                e.preventDefault();
+                _mostrarModalDevP1();
+            }
+        });
+
+        // Móvil: 5 toques seguidos, con menos de 5 s entre uno y el siguiente
+        let _tapCount = 0;
+        let _tapTimer = null;
+        logoP1.addEventListener('touchstart', e => {
+            e.stopPropagation();
+            _tapCount++;
+            clearTimeout(_tapTimer);
+            _tapTimer = setTimeout(() => { _tapCount = 0; }, 5000);
+            if (_tapCount >= 5) {
+                _tapCount = 0;
+                clearTimeout(_tapTimer);
+                _mostrarModalDevP1();
+            }
+        }, { passive: true });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', _setupLogoDevGesture);
+    } else {
+        _setupLogoDevGesture();
+    }
+
+    // La ventana del código es la común (pedirCodigoDev, js/utils.js; §24), la misma del padre. Con el código bueno, la
+    // selección se lo dice al padre, que enciende el modo desarrollo, y apunta el suyo cuando el padre lo confirma: el modo
+    // es del padre, como el modo de la aventura, y la selección lo copia para saltarse P12-P14.
+    function _mostrarModalDevP1() {
+        pedirCodigoDev({
+            titulo: '🔧 Modo desarrollador', prefijoId: '_devp1', zIndex: 9999999, fondo: 0.85, registro: '[DEV]',
+            alAcertar: async () => {
+                try {
+                    const encendido = await bus.enviarMensajeConConfirmacion({ tipo: TIPOS_MENSAJE.SELECCION.CODIGO_DEV_VALIDADO, destino: 'padre' });
+                    if (encendido !== true) throw new Error(`el padre contesta ${JSON.stringify(encendido)}`);
+                } catch (e) {
+                    logger.error('[DEV] El padre no ha encendido el modo desarrollo; la selección sigue sin él:', e?.message || e);
+                    return;
+                }
+                globalThis._devModeActivo = true;
+                const badge = document.getElementById('_dev-badge');
+                if (badge) badge.style.display = 'block';
+                logger.warn('[DEV] Modo dev activado en P1 — se saltarán P12, P13 y P14');
+            },
+        });
+    }
+
+    // El aviso que mueve esta pantalla desde fuera, por el bus: el fin del vídeo de introducción, que llega de su propio
+    // video-intro (el bus solo acepta a su padre y a los iframes que esta pantalla registra).
+    void bus.registrarControlador(TIPOS_MENSAJE.SELECCION.VIDEO_INTRO_TERMINADO, async () => {
+        logger.info('[SELECCION][P4] video-intro terminado → mostrando P5');
+        void mostrar(5);
+        quitarVideoIntroIframe();
+        return true;
+    });
+
+    // El otro aviso que mueve esta pantalla desde fuera: las pantallas del dispositivo, cerradas. Las enseña el padre tras el
+    // «Sí» de P3 (SELECCION.IDIOMA_CONFIRMADO, en confirmarIdioma), antes del vídeo de introducción (guía §4.7n).
+    void bus.registrarControlador(TIPOS_MENSAJE.SELECCION.AVISOS_DISPOSITIVO_CERRADOS, async () => {
+        if (getComputedStyle(document.getElementById('pantalla3')).display === 'none') {
+            logger.error('[SELECCION][P3] Las pantallas del dispositivo se han cerrado y P3 ya no está a la vista: no se va al vídeo');
+            return false;
+        }
+        logger.info('[SELECCION][P3] Pantallas del dispositivo cerradas → mostrando P4 (vídeo)');
+        void mostrar(4);
+        return true;
+    });
+  </script>
+
+</body>
+</html>

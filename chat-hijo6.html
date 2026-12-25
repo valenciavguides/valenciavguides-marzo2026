@@ -1,0 +1,654 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <title>Asistente de soporte</title>
+  <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+  <script src="js/escala.js"></script>
+  <link rel="stylesheet" href="css/textos.css">
+  <link rel="stylesheet" href="css/boton-cerrar.css">
+  <link rel="stylesheet" href="css/botones-mundo.css"> <!-- el movimiento de las dos ✗ de la ✗ (orbitaContinua) -->
+  <link rel="stylesheet" href="css/ventana-flotante.css">
+  <link rel="stylesheet" href="css/boton-con-palabras.css">
+  <style>
+    :root {
+      --gap-inferior:    env(safe-area-inset-bottom, 0px);
+      --color-fondo:     #c8e6f7;
+      --color-header:    #1a6ea8;
+      --color-tema:      #ff8c00;
+      --color-pregunta:  #1a6ea8;
+      --color-resp-bg:   #fff;
+      --radio:           0.75rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* La letra raíz (mide los rem): 14 px del móvil de referencia, por la regla de tres (js/escala.js). Los tamaños de texto, los de css/textos.css. */
+    html { font-size: calc(14 * var(--vv-px)); }
+
+    html, body {
+      height: 100%;
+      background: transparent;
+      color: var(--vv-color-texto);
+    }
+
+    #contenedor {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: var(--color-fondo);
+    }
+
+    /* ── Header ── */
+    #header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background: var(--color-header);
+      color: var(--vv-color-sobre-oscuro);
+      flex-shrink: 0;
+    }
+    #header h1 {
+      font-size: var(--vv-texto-titulo);
+      font-weight: bold;
+      letter-spacing: 0.02em;
+    }
+    /* ── Área FAQ ── */
+    #faq {
+      flex: 1;
+      overflow-y: auto;
+      /* Abajo, sin la zona segura de la pantalla: la deja el buzón de sugerencias, que va debajo. */
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* ── Tema (nivel 1) ── */
+    .tema-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      background: var(--color-tema);
+      color: var(--vv-color-sobre-oscuro);
+      border: none;
+      border-radius: var(--radio);
+      font-size: var(--vv-texto-destacado);
+      font-weight: bold;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: left;
+      transition: opacity 0.15s;
+    }
+    .tema-btn:active { opacity: 0.82; }
+    .tema-flecha {
+      flex-shrink: 0;
+      font-size: 0.8em;
+      transition: transform 0.25s ease;
+    }
+    .tema-btn[aria-expanded="true"] .tema-flecha { transform: rotate(90deg); }
+
+    /* ── Lista de preguntas ── */
+    .preguntas-lista {
+      display: none;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 0.3rem 0 0.1rem 0.6rem;
+    }
+    .preguntas-lista.visible { display: flex; }
+
+    /* ── Pregunta (nivel 2) ── */
+    .pregunta-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.85rem;
+      background: var(--color-pregunta);
+      color: var(--vv-color-sobre-oscuro);
+      border: none;
+      border-radius: calc(var(--radio) * 0.7);
+      font-size: var(--vv-texto-cuerpo);
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: left;
+      transition: opacity 0.15s;
+    }
+    .pregunta-btn:active { opacity: 0.82; }
+    .pregunta-flecha {
+      flex-shrink: 0;
+      font-size: 0.75em;
+      transition: transform 0.25s ease;
+    }
+    .pregunta-btn[aria-expanded="true"] .pregunta-flecha { transform: rotate(90deg); }
+
+    /* ── Respuesta ── */
+    .respuesta-panel {
+      display: none;
+      background: var(--color-resp-bg);
+      border: calc(1 * var(--vv-px)) solid #b0cfe0;
+      border-top: none;
+      border-radius: 0 0 calc(var(--radio) * 0.7) calc(var(--radio) * 0.7);
+      padding: 0.75rem 0.85rem;
+    }
+    .respuesta-panel.visible { display: block; }
+
+    .respuesta-texto {
+      font-size: var(--vv-texto-cuerpo);
+      color: var(--vv-color-texto);
+      white-space: pre-line;
+    }
+    /* Imagen incrustada en línea con el texto, en el punto exacto marcado por
+       {{IMG:nombre-fichero}} — ligeramente más grande que el texto, no más. */
+    .respuesta-imagen-inline {
+      display: inline-block;
+      height: 1.7em;
+      width: auto;
+      vertical-align: middle;
+      margin: 0 0.15em;
+      border-radius: 0.25rem;
+      border: calc(1 * var(--vv-px)) solid #b0cfe0;
+    }
+    /* Botón-flecha al final de una respuesta con enlace interno (RESPUESTAS_CHAT.*.enlace). */
+    .respuesta-enlace-flecha {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.6em;
+      height: 1.6em;
+      margin-left: 0.4em;
+      background: var(--color-tema);
+      color: var(--vv-color-sobre-oscuro);
+      border: none;
+      border-radius: 50%;
+      font-size: 0.85em;
+      line-height: 1;
+      cursor: pointer;
+      vertical-align: middle;
+      touch-action: manipulation;
+      flex-shrink: 0;
+    }
+    .respuesta-enlace-flecha:active { opacity: 0.8; }
+
+    /* ── Modal interno (términos, agradecimientos, vídeo de introducción) ── */
+    #chat-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: var(--vv-hueco-arriba) 0 var(--vv-hueco-abajo) 0;
+      box-sizing: border-box;
+    }
+    #chat-modal-overlay.visible { display: flex; }
+    /* Sus medidas y su marco, los de la ventana flotante común (.ventana-flotante, css/ventana-flotante.css). */
+    .chat-modal-contenedor {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-modal-contenido {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2.75rem 1.25rem 1.25rem;
+      font-size: var(--vv-texto-cuerpo);
+      color: var(--vv-color-texto);
+    }
+    .chat-modal-contenido.sin-padding { padding: 0; }
+    .chat-modal-contenido iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* ── Buzón de sugerencias (fuera del acordeón, siempre visible) ── */
+    #buzon-sugerencias {
+      flex-shrink: 0;
+      background: var(--color-resp-bg);
+      border-top: calc(1 * var(--vv-px)) solid #b0cfe0;
+      padding: 0.75rem 0.75rem calc(0.75rem + var(--gap-inferior));
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    #buzon-titulo {
+      font-size: var(--vv-texto-destacado);
+      font-weight: bold;
+      color: var(--vv-color-titulos);
+    }
+    #buzon-texto {
+      width: 100%;
+      resize: vertical;
+      min-height: 3.2rem;
+      max-height: 8rem;
+      font-size: var(--vv-texto-cuerpo);
+      color: var(--vv-color-texto);
+      border: calc(1 * var(--vv-px)) solid #b0cfe0;
+      border-radius: calc(var(--radio) * 0.5);
+      padding: 0.5rem 0.65rem;
+    }
+    /* El botón de enviar del buzón y el del rescate, al final de la respuesta sobre quedarse atascado: el de seguir de toda
+       ventana que pide decidir (css/boton-con-palabras.css), verde y a todo el ancho. El del rescate, separado de su respuesta. */
+    .boton-rescate { margin-top: 0.7rem; }
+    #buzon-gracias {
+      display: none;
+      font-size: var(--vv-texto-cuerpo);
+      color: #1e7e34;
+      font-weight: bold;
+    }
+    #buzon-gracias.visible { display: block; }
+  </style>
+</head>
+<body>
+
+<div id="contenedor">
+  <div id="header">
+    <h1><span aria-hidden="true">🛠️</span> <span id="titulo-header">Soporte</span></h1>
+    <!-- Sin `onclick` aquí: este mismo botón ya lleva un `addEventListener('click')` más
+         abajo, así que cada pulsación disparaba el cierre DOS veces y mandaba dos avisos
+         al padre. Un botón, un manejador. -->
+    <button type="button" id="btn-cerrar" class="btn-cerrar-overlay btn-cerrar-en-linea" aria-label="Cerrar chat"></button>
+  </div>
+  <div id="faq" role="list" aria-label="Preguntas frecuentes"></div>
+  <div id="buzon-sugerencias">
+    <label id="buzon-titulo" for="buzon-texto">¿Alguna sugerencia?</label>
+    <textarea id="buzon-texto" placeholder=""></textarea>
+    <button id="buzon-boton" class="boton-con-palabras" type="button">Enviar</button>
+    <span id="buzon-gracias" role="status"></span>
+  </div>
+</div>
+
+<div id="chat-modal-overlay">
+  <div class="chat-modal-contenedor ventana-flotante">
+    <button type="button" class="btn-cerrar-overlay" id="chat-modal-cerrar" title="Cerrar"></button>
+    <div id="chat-modal-contenido" class="chat-modal-contenido"></div>
+  </div>
+</div>
+
+<script type="module">
+  import * as bus from './js/mensajeria.js';
+  import logger from './js/logger.js';
+  import { TIPOS_MENSAJE } from './js/constants.js';
+  // js/utils.js, además de lo que da, instala al cargarse la captura de `error` y `unhandledrejection` de este frame, la que
+  // avisa al padre.
+  import { ajustarTimeoutPorConexion, importarConReintentos, renderTextoConImagenes } from './js/utils.js';
+  import {
+    TITULOS_CHAT,
+    TEXTOS_BUZON_SUGERENCIAS,
+    TEMAS_CHAT,
+    ORDEN_TEMAS_CHAT,
+    TEMAS_AGRUPADOS_CHAT,
+    PREGUNTAS_CHAT,
+    RESPUESTAS_CHAT,
+    IDIOMAS_CHAT,
+    CHAT_ABRIR_ENLACE,
+    TRADUCCIONES_RESCATE_BOTON_PEDIR,
+  } from './js/traducciones-ui.js';
+  import { capaQueSeCierraConAtras } from './js/capa-con-atras.js';
+  import './js/sin-zoom-de-pagina.js'; // la página entera no se acerca nunca: solo el mapa y las imágenes con su propio zoom
+
+  // ==================== MENSAJERÍA ====================
+  // Este frame habla por el mismo bus que el padre y que todos los demás: un solo camino, con
+  // las mismas garantías en los dos sentidos (orden por tipo, acuse, descarte de fuentes no
+  // autorizadas).
+  //
+  // A diferencia de hijo1 a hijo5, NO esconde su interfaz hasta la confirmación del padre
+  // (ocultarInterfazHastaConfirmar): su marco no se ve hasta que el usuario pulsa su botón, y el
+  // padre solo lo abre con el apretón de manos hecho (abrirChat, hijoEstaListo).
+
+  // El MISMO id con el que el padre registra este iframe (cargarHijo, en codigo-padre.html).
+  await bus.inicializarMensajeria({ id: 'hijo6-chat' });
+  // Sus nietos (el vídeo de introducción, al verlo de nuevo), vigilados como el padre vigila a sus hijos: su apretón de manos, sus latidos y su recarga
+  // si dejan de estar sanos (vigilarMisIframes, js/mensajeria.js; §2.7).
+  await bus.vigilarMisIframes();
+
+  /**
+   * Pide un rescate al padre. Aquí NO se decide nada ni se muestra nada: el padre comprueba si puede concederse y
+   * es él quien enseña las pantallas —la confirmación, el precio, el resultado— porque
+   * sus carteles se dibujan por encima de este iframe.
+   *
+   * Con acuse: el botón sigue apagado hasta que el padre contesta, y una petición que no le llega queda en el registro.
+   */
+  async function pedirRescate() {
+    try {
+      const respuesta = await bus.enviarMensajeConConfirmacion({
+        tipo: TIPOS_MENSAJE.CHAT.RESCATE_SOLICITADO,
+        timeout: ajustarTimeoutPorConexion(5000), // con más margen en una conexión lenta
+        destino: 'padre',
+        datos: {},
+      });
+      logger.info('[hijo6] Respuesta del padre a la petición de rescate:', respuesta);
+    } catch (error) {
+      logger.warn('[hijo6] La petición de rescate no obtuvo respuesta:', error.message);
+    }
+  }
+
+  // ── Estado ────────────────────────────────────────────────────────────────
+  // El estado lo manda el padre (PADRE_DATOS y CHAT.ESTADO_PADRE); el idioma es el del documento, que pone el bus (guía §21.4).
+  // El FAQ y el buzón se construyen al llegar ese estado, nunca antes: el asistente no se ve hasta que el usuario lo abre, ya con
+  // la aventura en marcha.
+  let idioma      = null;
+  let estadoPadre = {};
+  // La serie de HIJO_LISTO en marcha (bus.enviarHijoListoConReintento), una sola: PADRE_CONFIRMA_HIJO_LISTO la para.
+  let _hijoListo = null;
+
+  const tituloEl  = document.getElementById('titulo-header');
+  const faqEl     = document.getElementById('faq');
+  const btnCerrar = document.getElementById('btn-cerrar');
+  const buzonTituloEl  = document.getElementById('buzon-titulo');
+  const buzonTextoEl   = document.getElementById('buzon-texto');
+  const buzonBotonEl   = document.getElementById('buzon-boton');
+  const buzonGraciasEl = document.getElementById('buzon-gracias');
+  const modalOverlayEl   = document.getElementById('chat-modal-overlay');
+  const modalContenidoEl = document.getElementById('chat-modal-contenido');
+  const modalCerrarEl    = document.getElementById('chat-modal-cerrar');
+
+  // ── Construcción del acordeón ─────────────────────────────────────────────
+  // El texto de cada respuesta lo pinta renderTextoConImagenes (js/utils.js), con sus marcas {{IMG:fichero}} en línea.
+
+  function construirFAQ() {
+    faqEl.innerHTML = '';
+    // Estado del rescate según el padre, refrescado cada vez que se abre el asistente
+    // (construirEstadoChat corre tanto en el saludo PADRE_DATOS como en cada abrirChat).
+    // Es el dato que decide si la pregunta del atasco se pinta, y con qué número.
+    const rescate = estadoPadre.rescate || null;
+    for (const temaKey of ORDEN_TEMAS_CHAT) {
+      const etiqueta  = TEMAS_CHAT[temaKey]?.[idioma] || temaKey;
+      const claves = TEMAS_AGRUPADOS_CHAT[temaKey] || [];
+      const preguntasActivas = claves.filter(k => {
+        const txt = PREGUNTAS_CHAT[k]?.[idioma] || '';
+        return txt.trim() !== '';
+      });
+      const temaBtn = document.createElement('button');
+      temaBtn.className = 'tema-btn';
+      temaBtn.setAttribute('aria-expanded', 'false');
+      temaBtn.innerHTML = `<span>${etiqueta}</span><span class="tema-flecha" aria-hidden="true">▶</span>`;
+      const lista = document.createElement('div');
+      lista.className = 'preguntas-lista';
+      lista.setAttribute('role', 'list');
+      for (const clave of preguntasActivas) {
+        // Sin el estado del rescate, la pregunta del atasco no se pinta: su texto dice
+        // "dispone de {total} rescates" y ese hueco solo lo puede rellenar el padre. Antes
+        // que enseñar la llave en crudo, se retira la pregunta entera y se avisa: el FAQ solo se
+        // construye con el estado del padre, así que si falta es que algo se ha roto.
+        if (clave === 'UBIC_ATASCADO_TRAMO' && !rescate) {
+          logger.error('[hijo6] El padre no ha mandado el estado del rescate: la pregunta del atasco no se muestra');
+          continue;
+        }
+        const textoPregunta = PREGUNTAS_CHAT[clave][idioma];
+        const respuesta = RESPUESTAS_CHAT[clave]?.[idioma] || { texto: '', enlace: null };
+        const pregBtn = document.createElement('button');
+        pregBtn.className = 'pregunta-btn';
+        pregBtn.setAttribute('aria-expanded', 'false');
+        pregBtn.innerHTML = `<span>${textoPregunta}</span><span class="pregunta-flecha" aria-hidden="true">▶</span>`;
+        const panel = document.createElement('div');
+        panel.className = 'respuesta-panel';
+        const pTexto = document.createElement('p');
+        pTexto.className = 'respuesta-texto';
+        const textoRespuesta = (clave === 'UBIC_ATASCADO_TRAMO')
+          ? respuesta.texto.split('{total}').join(rescate.total)
+          : respuesta.texto;
+        renderTextoConImagenes(pTexto, textoRespuesta);
+        if (respuesta.enlace) {
+          const flecha = document.createElement('button');
+          flecha.type = 'button';
+          flecha.className = 'respuesta-enlace-flecha';
+          flecha.setAttribute('aria-label', CHAT_ABRIR_ENLACE[idioma]);
+          flecha.textContent = '➤';
+          flecha.addEventListener('click', (evento) => {
+            evento.stopPropagation();
+            abrirModalEnlace(respuesta.enlace);
+          });
+          pTexto.appendChild(flecha);
+        }
+        panel.appendChild(pTexto);
+
+        // La pregunta de quedarse atascado lleva el botón que PIDE el rescate. Es una
+        // petición, no una confirmación: el precio se lo explicará el padre en su cartel,
+        // y el gasto solo ocurre si el usuario dice que sí allí.
+        //
+        // El botón SOLO se pinta si sirve de algo. Se esconde cuando un rescate no tiene
+        // sentido aquí —fuera de la aventura, sin elemento en curso, en el punto de partida, o
+        // en un elemento ya completado o cuya llegada ya está confirmada (los motivos de
+        // _estadoRescate, codigo-padre.html)— porque un botón que no hace nada es peor que no
+        // tener botón.
+        //
+        // Con los rescates AGOTADOS sí se pinta, y no es una excepción caprichosa: saber que
+        // se han acabado es información real, y es lo único que hace llegar al usuario el
+        // cartel que se lo explica. Escondiéndolo también ahí, ese cartel no lo vería nadie.
+        const rescateOfrecible = rescate?.puede || rescate?.motivo === 'agotados';
+        if (clave === 'UBIC_ATASCADO_TRAMO' && rescateOfrecible) {
+          const btnRescate = document.createElement('button');
+          btnRescate.type = 'button';
+          btnRescate.className = 'boton-con-palabras boton-rescate';
+          btnRescate.textContent = TRADUCCIONES_RESCATE_BOTON_PEDIR[idioma];
+          btnRescate.addEventListener('click', async (evento) => {
+            evento.stopPropagation();
+            btnRescate.disabled = true;            // sin esto, dos toques = dos peticiones
+            try {
+              await pedirRescate();
+            } finally {
+              btnRescate.disabled = false;
+            }
+          });
+          panel.appendChild(btnRescate);
+        }
+        pregBtn.addEventListener('click', () => {
+          const abierta = panel.classList.toggle('visible');
+          pregBtn.setAttribute('aria-expanded', String(abierta));
+        });
+        const item = document.createElement('div');
+        item.setAttribute('role', 'listitem');
+        item.appendChild(pregBtn);
+        item.appendChild(panel);
+        lista.appendChild(item);
+      }
+      temaBtn.addEventListener('click', () => {
+        const abierto = lista.classList.toggle('visible');
+        temaBtn.setAttribute('aria-expanded', String(abierto));
+      });
+      const temaItem = document.createElement('div');
+      temaItem.setAttribute('role', 'listitem');
+      temaItem.appendChild(temaBtn);
+      temaItem.appendChild(lista);
+      faqEl.appendChild(temaItem);
+    }
+  }
+
+  // ── Modal interno (términos, agradecimientos, vídeo de introducción) ──────
+  // La ventana flotante común (css/ventana-flotante.css) con la ✗ común (css/boton-cerrar.css),
+  // dentro de este iframe — ver GUIA-COMPLETA §7.7 y §13 («Las ventanas flotantes, un solo estilo»).
+  const _cacheModuloEnlace = {};
+
+  // La ventana de un texto se abre cuando el texto ha llegado. Se pide como lo que pide el usuario
+  // (conseguir, js/mensajeria.js): con el primer intento fallido sale el aviso de lo que no llega del padre; si se rinde, la
+  // ventana no se abre, y lo que llega más tarde (el 🌐🔄, la vuelta de la red, los reintentos lentos) se guarda: la
+  // ventana se abre al pulsar otra vez.
+  async function abrirModalTexto(tipo, importar, propiedad, subPropiedad) {
+    if (!_cacheModuloEnlace[tipo]) {
+      let modulo;
+      try {
+        modulo = await bus.conseguir(`texto-${tipo}`, importar, {
+          alLlegarTarde: (llegado) => { _cacheModuloEnlace[tipo] = llegado[propiedad][subPropiedad]; },
+        });
+      } catch (error) {
+        logger.error(`[hijo6] El texto «${tipo}» no ha llegado: la ventana no se abre`, error);
+        return;
+      }
+      _cacheModuloEnlace[tipo] = modulo[propiedad][subPropiedad];
+    }
+    const idiomas = _cacheModuloEnlace[tipo];
+    modalContenidoEl.className = 'chat-modal-contenido';
+    modalContenidoEl.innerHTML = idiomas?.[idioma] || '';
+    mostrarModal();
+  }
+
+  function abrirModalVideoIntro() {
+    modalContenidoEl.className = 'chat-modal-contenido sin-padding';
+    modalContenidoEl.innerHTML = '';
+    const iframeVideo = document.createElement('iframe');
+    // Registrar ANTES del `src`: el bus solo acepta mensajes de un iframe registrado.
+    // El modal se crea y se destruye cada vez, asi que se da de baja al cerrarlo.
+    bus.registrarIframe('video-intro', iframeVideo, { supervisado: true });
+    iframeVideo.src = 'video-intro.html?lang=' + encodeURIComponent(idioma) + '&replay=1';
+    iframeVideo.title = 'Video intro';
+    modalContenidoEl.appendChild(iframeVideo);
+    mostrarModal();
+  }
+
+  function abrirModalEnlace(enlace) {
+    if (enlace === 'terminos') {
+      void abrirModalTexto('terminos', () => importarConReintentos('./js/terminos-aventuras.js'), 'TERMINOS_AVENTURAS', 'terminos_idiomas');
+    } else if (enlace === 'agradecimientos') {
+      void abrirModalTexto('agradecimientos', () => importarConReintentos('./js/agradecimientos-aventuras.js'), 'AGRADECIMIENTOS_AVENTURAS', 'agradecimientos_idiomas');
+    } else if (enlace === 'video-intro') {
+      abrirModalVideoIntro();
+    }
+  }
+
+  // Los dos únicos sitios que cambian si el modal se ve: mostrarModal() y cerrarModal(). Cada uno avisa al padre,
+  // que así sabe si el botón atrás tiene que cerrarlo (js/capa-con-atras.js).
+  function mostrarModal() {
+    modalOverlayEl.classList.add('visible');
+    avisarModal(true);
+  }
+
+  function cerrarModal() {
+    modalOverlayEl.classList.remove('visible');
+    avisarModal(false);
+    // De baja antes de vaciar: el iframe del vídeo se va con el HTML, y un registro que
+    // apunta a un elemento que ya no existe se queda ahí para siempre.
+    bus.desregistrarIframe('video-intro');
+    modalContenidoEl.innerHTML = ''; // detiene el vídeo si estaba reproduciéndose
+  }
+  modalCerrarEl.addEventListener('click', cerrarModal);
+  // El botón atrás del dispositivo cierra el modal con cerrarModal(), lo mismo que su ✗.
+  const avisarModal = capaQueSeCierraConAtras(cerrarModal);
+
+  // El vídeo de introducción anidado avisa de su fin exactamente igual que en
+  // En-busca-del-tesoro.html — aquí solo se usa para cerrar el modal.
+  //
+  // Va por el bus, que solo acepta mensajes de un iframe que este frame haya registrado. La
+  // escucha cruda que había aquí aceptaba ese aviso de CUALQUIER frame del dominio: bastaba
+  // con mandarlo para cerrarle el modal al usuario.
+  bus.registrarControlador(TIPOS_MENSAJE.SELECCION.VIDEO_INTRO_TERMINADO, async () => {
+    cerrarModal();
+    return true;
+  });
+
+  // El estado que manda el padre, y todo lo que se pinta con él: el título, el FAQ y el buzón, en el idioma de este documento, que
+  // el bus pone antes de pasar el mensaje a su controlador. Lo mismo al conectarse que en cada apertura: un solo camino.
+  function aplicarEstadoDelPadre(datos) {
+    estadoPadre = { ...estadoPadre, ...datos };
+    idioma = document.documentElement.lang;
+    if (!IDIOMAS_CHAT.includes(idioma)) logger.error(`[hijo6] El idioma de la aplicación no lo tiene el asistente: ${idioma}`);
+    tituloEl.textContent = TITULOS_CHAT[idioma];
+    construirFAQ();
+    actualizarTextosBuzon();
+  }
+
+  // ── Buzón de sugerencias ─────────────────────────────────────────────────
+  function actualizarTextosBuzon() {
+    const t = TEXTOS_BUZON_SUGERENCIAS[idioma];
+    buzonTituloEl.textContent = t.titulo;
+    buzonTextoEl.placeholder  = t.placeholder;
+    buzonBotonEl.textContent  = t.boton;
+    buzonGraciasEl.textContent = t.gracias;
+  }
+
+  // La sugerencia se pide como lo que pide el usuario (conseguir, js/mensajeria.js; guía §31.1): si no sale (sin red, o
+  // el formulario no contesta), el texto se queda en el cuadro, entra en la lista de lo que falta (sale el aviso del padre)
+  // y se envía sola al volver la red, con el 🌐🔄 o con el ritmo de reintentos; las gracias salen cuando ha salido.
+  // js/feedback-forms.js se importa al enviar: no hace falta para arrancar. Una sola sugerencia en marcha: pulsar
+  // otra vez mientras se envía no la manda dos veces, y con la anterior rendida se envía lo que haya en el cuadro.
+  function sugerenciaEnviada(mensaje) {
+    if (buzonTextoEl.value.trim() === mensaje) buzonTextoEl.value = '';
+    buzonGraciasEl.classList.add('visible');
+    setTimeout(() => buzonGraciasEl.classList.remove('visible'), 3000);
+  }
+
+  buzonBotonEl.addEventListener('click', async () => {
+    const mensaje = buzonTextoEl.value.trim();
+    if (!mensaje) return;
+    const contexto = { idioma, aventura: estadoPadre.aventura, parada: estadoPadre.paradaActualNombre };
+    buzonBotonEl.disabled = true;
+    try {
+      await bus.conseguir('sugerencia',
+        async () => (await importarConReintentos('./js/feedback-forms.js')).enviarSugerencia(mensaje, contexto),
+        { alLlegarTarde: () => sugerenciaEnviada(mensaje) });
+      sugerenciaEnviada(mensaje);
+    } catch (error) {
+      logger.warn('[hijo6] La sugerencia no ha salido: se queda en el buzón y se enviará sola', error);
+    } finally {
+      buzonBotonEl.disabled = false;
+    }
+  });
+
+  // ── Eventos UI ────────────────────────────────────────────────────────────
+  // La ✗: un aviso al padre, que es quien cierra el asistente. Ningún frame toca el DOM ni las funciones de otro.
+  btnCerrar.addEventListener('click', () => { void bus.enviarMensaje({ tipo: TIPOS_MENSAJE.CHAT.CERRAR, destino: 'padre' }); });
+
+  // ── Controladores de mensajería ───────────────────────────────────────────
+  bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, async (mensaje) => {
+    logger.info('[hijo6][PADRE_DATOS] Datos del padre recibidos');
+    aplicarEstadoDelPadre(mensaje.datos);
+    _hijoListo ??= bus.enviarHijoListoConReintento({ prefijoLog: '[hijo6]' });
+  });
+
+  bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, async (_mensaje) => {
+    logger.debug('[hijo6] PADRE_CONFIRMA_HIJO_LISTO recibido');
+    _hijoListo?.parar();
+  });
+
+  bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO, async (mensaje) => {
+    const modo = mensaje?.datos?.modo;
+    logger.debug(`[hijo6] CAMBIO_MODO recibido: ${modo}`);
+    await bus.enviarMensaje({
+      destino: 'padre',
+      tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
+      datos: { timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId }
+    });
+    await bus.enviarMensaje({
+      destino: 'padre',
+      tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO,
+      datos: { timestamp: Date.now(), mensajeId: mensaje.datos?.mensajeId }
+    });
+  });
+
+  bus.registrarControlador(TIPOS_MENSAJE.CHAT.ESTADO_PADRE, async (mensaje) => {
+    // En cada apertura, con el estado de ahora: si el botón del rescate se pinta y con qué número, y el elemento del buzón.
+    logger.debug('[hijo6] CHAT.ESTADO_PADRE recibido — actualizando estado');
+    aplicarEstadoDelPadre(mensaje.datos);
+  });
+
+  // ── El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7) ─────────
+  // La ventana del asistente: su lista de preguntas, su botón de cerrar, el del buzón y la ventana de los textos. Si falta
+  // alguno no se dice «preparado», y el padre lo recarga; el bus lo vuelve a mirar en cada latido.
+  bus.declararMontaje({
+    piezas: {
+      'la lista de preguntas': faqEl,
+      'el botón de cerrar': btnCerrar,
+      'el botón del buzón': buzonBotonEl,
+      'la ventana de los textos': modalOverlayEl,
+      'el cierre de la ventana de los textos': modalCerrarEl,
+    },
+  });
+  if (await bus.anunciarPreparado()) {
+    logger.debug('[hijo6] HIJO_PREPARADO enviado; esperando PADRE_DATOS');
+  }
+
+</script>
+
+</body>
+</html>

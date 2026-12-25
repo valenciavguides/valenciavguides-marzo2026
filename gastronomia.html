@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <title>Gastronomía Típica Valenciana</title>
+    <link rel="icon" type="image/png" href="imagenes/imagenes-aplicación/logo-redondo.png">
+    <script src="js/idioma-por-direccion.js"></script>
+    <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+    <script src="js/escala.js"></script>
+    <link rel="stylesheet" href="css/textos.css">
+    <link rel="stylesheet" href="css/pagina-de-contenido.css">
+    <style>
+        /* La letra raíz (mide los rem): 18 px del móvil de referencia, por la regla de tres (js/escala.js). Los tamaños de texto, los de css/textos.css. */
+        html { font-size: calc(18 * var(--vv-px)); }
+
+        /* El cuerpo y el recuadro, los de las cuatro páginas del menú de hijo1 (css/pagina-de-contenido.css); el color y la alineación, los de esta. */
+        :root {
+            --vv-recuadro-color: #FFA500;
+            --vv-recuadro-sombra: rgba(255, 165, 0, 0.5);
+            --vv-recuadro-alineacion: left;
+        }
+
+        h1 {
+            color: var(--vv-color-sobre-oscuro); /* A bright, inviting yellow for the main title */
+            text-align: center;
+            margin-bottom: 1.875rem;
+            /* Los bordes deben ser siempre de igual grosor. */
+            border-bottom: 0.125rem solid #FFC107; /* Underline for the title */
+            padding-bottom: 0.625rem;
+        }
+
+        h2 {
+            color: var(--vv-color-sobre-oscuro); /* Green for subheadings */
+            margin-top: 2.1875rem;
+            margin-bottom: 0.9375rem;
+            display: flex;
+            align-items: center;
+            gap: 0.625rem; /* Space between icon and text */
+        }
+
+        p {
+            margin-bottom: 0.8em;
+        }
+
+        ul {
+            list-style: none; /* Remove default bullet points */
+            padding: 0;
+            margin-left: 0.9375rem;
+        }
+
+        li {
+            margin-bottom: 0.9375rem;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        li::before {
+            content: '•'; /* Custom bullet point */
+            color: #4CAF50; /* Green for bullet points */
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        a {
+            color: #4CAF50; /* Green for links */
+            text-decoration: none; /* No underline by default */
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #66BB6A; /* Lighter green on hover */
+            text-decoration: underline; /* Underline on hover */
+        }
+
+        .dish-title {
+            font-weight: bold;
+            font-size: var(--vv-texto-destacado);
+            color: var(--vv-color-sobre-oscuro); /* Slightly different shade for dish titles */
+        }
+
+        .youtube-link {
+            font-size: var(--vv-texto-pequeno);
+            margin-left: 0.3125rem;
+            vertical-align: middle;
+        }
+    </style>
+    <link rel="stylesheet" href="css/boton-cerrar.css">
+    <link rel="stylesheet" href="css/botones-mundo.css"> <!-- el movimiento de las dos ✗ de la ✗ (orbitaContinua) -->
+    <script type="module">
+        import './js/sin-zoom-de-pagina.js'; // la página entera no se acerca nunca: solo el mapa y las imágenes con su propio zoom
+    </script>
+</head>
+<body>
+    <button type="button" class="btn-cerrar-overlay btn-cerrar-pagina" title="Cerrar" onclick="window.close()"></button>
+    <div class="content-container">
+        <h1>Gastronomía Típica Valenciana</h1>
+
+        <hr> <h2><span aria-hidden="true">🥘</span> PLATOS PRINCIPALES VALENCIANOS</h2>
+        <ul>
+            <li>
+                <span class="dish-title">1. Paella Valenciana</span><br>
+                Receta tradicional con pollo, conejo, garrofó y judía verde.
+                <a href="https://www.youtube.com/watch?v=6YK4DLewG-8" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+            <li>
+                <span class="dish-title">2. Fideuà de Gandía (con mariscos)</span><br>
+                Fideos gruesos cocinados como una paella, con sepia, calamares y gambas.
+                <a href="https://www.youtube.com/watch?v=eWkV0m9H4L0" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+            <li>
+                <span class="dish-title">3. All i Pebre (de anguila)</span><br>
+                Plato típico de la Albufera: anguila, patatas, ajo y pimentón.
+                <a href="https://www.youtube.com/watch?v=Bh6JurURMTE" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+            <li>
+                <span class="dish-title">4. Arroz al Horno (arròs al forn)</span><br>
+                Con costillas, morcilla, garbanzos, tomate, patatas.
+                <a href="https://www.youtube.com/watch?v=VtVf1Zt7k6U" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+            <li>
+                <span class="dish-title">5. Arroz Negro (con tinta de calamar)</span><br>
+                Típico de la costa valenciana.
+                <a href="https://www.youtube.com/watch?v=F3SduOSduGw" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+            <li>
+                <span class="dish-title">6. Arroz a Banda</span><br>
+                Arroz cocido con fumet de pescado, servido aparte del acompañamiento.
+                <a href="https://www.youtube.com/watch?v=W8c3UckHjSE" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+        </ul>
+
+        <hr> <h2><span aria-hidden="true">🍢</span> TAPAS Y PLATOS POPULARES</h2>
+        <ul>
+            <li>
+                <span class="dish-title">1. Esgarraet</span><br>
+                Bacalao desmigado, pimientos rojos asados, ajo y aceite de oliva.
+                <a href="https://www.youtube.com/watch?v=tAHBkU0wy0w" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+            <li>
+                <span class="dish-title">2. Clóchinas Valencianas (mejillones pequeños)</span><br>
+                Cocinadas al vapor con limón, laurel y pimienta.
+                <a href="https://www.youtube.com/watch?v=xIMm5yGwfh4" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+            <li>
+                <span class="dish-title">3. Titaina del Cabanyal</span><br>
+                Guiso de pimiento rojo, atún, tomate y piñones.
+                <a href="https://www.youtube.com/watch?v=RWfa4qRz0AE" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+            <li>
+                <span class="dish-title">4. Figatells</span><br>
+                Hamburguesas valencianas de cerdo con especias.
+                <a href="https://www.youtube.com/watch?v=0ZIB6yU3J4g" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+            <li>
+                <span class="dish-title">5. Cocas Valencianas (saladas)</span><br>
+                Con pimientos, sardinas, longaniza, cebolla, etc.
+                <a href="https://www.youtube.com/watch?v=bkTyHwM4k9Q" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+        </ul>
+
+        <hr> <h2><span aria-hidden="true">🍰</span> POSTRES Y BEBIDAS</h2>
+        <ul>
+            <li>
+                <span class="dish-title">1. Horchata de Chufa</span><br>
+                Típica de Alboraya. Refrescante, dulce, vegetal.
+                <a href="https://www.youtube.com/watch?v=vmNX9PO4EY8" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+            <li>
+                <span class="dish-title">2. Fartons Caseros</span><br>
+                Bollería alargada, suave y esponjosa, para mojar en horchata.
+                <a href="https://www.youtube.com/watch?v=FCtRIIOE0lc" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+            <li>
+                <span class="dish-title">3. Agua de Valencia</span><br>
+                Cóctel con cava, zumo de naranja, ginebra y vodka.
+                <a href="https://www.youtube.com/watch?v=y3_f2cZ9Ycw" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+            <li>
+                <span class="dish-title">4. Arnadí (postre de calabaza o boniato)</span><br>
+                Típico de Semana Santa.
+                <a href="https://www.youtube.com/watch?v=jdhv_0uIvK4" target="_blank" class="youtube-link">📺 Ver Receta</a>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

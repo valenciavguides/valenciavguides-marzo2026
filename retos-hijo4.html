@@ -1,0 +1,840 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <title>retos-hijo4</title>
+    <script src="js/almacenamiento.js"></script>
+    <script src="js/proteccion.js"></script>
+    <script src="js/suppress-warnings.js"></script>
+    <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+    <script src="js/escala.js"></script>
+    <link rel="stylesheet" href="css/textos.css">
+    <link rel="stylesheet" href="css/boton-cerrar.css">
+    <link rel="stylesheet" href="css/botones-mundo.css">
+    <link rel="stylesheet" href="css/ventana-flotante.css">
+    <link rel="stylesheet" href="css/reto.css">
+    <style>
+        /* La letra raíz (mide los rem): 16 px del móvil de referencia, por la regla de tres (js/escala.js). Los tamaños de texto, los de css/textos.css. */
+        html { font-size: calc(16 * var(--vv-px)); }
+
+        :root {
+            /* Sin la zona segura de la pantalla: la ventana de los retos ya va entre los dos huecos que deja el padre
+               (css/ventana-flotante.css), y en un iPhone WebKit le da a cada iframe la zona segura de la página entera: aquí
+               se contaría dos veces. */
+            --gap-inferior: 1.5rem;
+            /* El lado de sus dos botones del mundo: el de seguir y el de seguir tras el puzzle (css/botones-mundo.css). La ✗ de
+               saltar mide lo que todas las ✗ (css/boton-cerrar.css). */
+            --vv-boton-mundo: calc(61 * var(--vv-px));
+        }
+        /* La ventana de los retos: el body lleva el marco de la ventana flotante común (.marco-de-ventana,
+           css/ventana-flotante.css), pegado al borde del iframe que el padre mide y coloca. El marco es naranja, verde al
+           acertar y rojo al fallar (decisión del usuario: un solo marco, el de la ventana). */
+        body {
+            margin: 0;
+            color: var(--vv-color-texto);
+            padding: 1em 1em calc(1em + var(--gap-inferior));
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+        body:has(#reto.correct) { border-color: #28a745; }
+        body:has(#reto.incorrect) { border-color: #c00; }
+        h3 {
+            margin-bottom: 0.2em;
+            text-align: center;
+        }
+        #reto {
+            padding: 0.7em;
+            margin-bottom: 0.4em;
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+        }
+        /* Cada respuesta, de css/reto.css (montarRespuestas, js/utils.js), la misma que en los retos de la selección; el
+           espacio entre una y otra, el de esta caja. */
+        #reto .respuesta {
+            margin: 0.85em 0;
+        }
+        /* El campo de un reto de texto libre, a todo el ancho de la caja del reto. */
+        #respuestaTexto {
+            box-sizing: border-box;
+            width: 100%;
+            font-size: var(--vv-texto-cuerpo);
+            padding: 0.3em 0.5em;
+            border-radius: 0.25rem;
+            border: 0.0625rem solid #999;
+        }
+        /* Contenedor para los botones para que estén en la misma línea */
+        #button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5em;
+            margin-top: 0.4em;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        /* El 🆘❓, verde, con la forma y el relieve del 🫵, su vecino de fila (css/reto.css). Su ancho, fijo, como el del 🫵: cada
+           sistema dibuja los emojis con el suyo, y con el ancho puesto por el dibujo los cuatro botones no cabían en su fila en
+           un iPhone de 411 × 822. */
+        #btnMostrarRespuesta {
+            width: calc(112 * var(--vv-px));
+            padding: 0.6em 0;
+            font-size: var(--vv-texto-cuerpo);
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            color: var(--vv-color-sobre-oscuro);
+            user-select: none;
+            transition: all 0.2s ease;
+            background: linear-gradient(180deg, #43c465 0%, #28a745 50%, #1e8035 100%);
+            box-shadow: 0 0.375rem 0.875rem rgba(0,0,0,0.3), inset 0 0.15rem 0.3rem rgba(255,255,255,0.35);
+        }
+        #btnMostrarRespuesta:hover {
+            background: linear-gradient(180deg, #52d474 0%, #2fbd50 50%, #22913e 100%);
+            box-shadow: 0 0.5rem 1.1rem rgba(0,0,0,0.35), inset 0 0.15rem 0.3rem rgba(255,255,255,0.35);
+        }
+        #btnMostrarRespuesta:active {
+            transform: translateY(calc(3 * var(--vv-px)));
+            box-shadow: 0 0.1rem 0.25rem rgba(0,0,0,0.25), inset 0 0.15rem 0.3rem rgba(0,0,0,0.2);
+        }
+        /* Apagado, atenuado como el botón del mundo, su vecino de fila. */
+        #btnMostrarRespuesta:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        #respuestaCorrectaTexto {
+            font-weight: bold;
+            text-align: center;
+            background-color: #fff8e7;
+            padding: 0.45em 0.75em;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.3);
+            font-size: var(--vv-texto-cuerpo);
+            color: var(--vv-color-texto);
+            display: none;
+            box-sizing: border-box;
+            border: calc(2 * var(--vv-px)) solid #28a745;
+            margin-top: 0.3em;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        /* El canvas de los fuegos artificiales, por encima de todo y sin recibir toques: vacío, no se ve. */
+        #fuegos {
+            pointer-events: none;
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+        }
+
+        /* Estilos específicos para el iframe del puzzle */
+        #puzzleIframe {
+            width: 100%;
+            max-width: 100%;
+            flex: 1;
+            min-height: 0;
+            border: none;
+            border-radius: 0.5rem;
+            display: block;
+            margin: 0;
+        }
+
+        /* Modo puzzle: iframe ocupa pantalla completa */
+        body.puzzle-mode {
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            height: 100dvh;
+        }
+        body.puzzle-mode #reto {
+            flex: 1;
+            height: 100vh;
+            height: 100dvh;
+            padding: 0;
+            margin: 0;
+            border: none;
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+        }
+        body.puzzle-mode #puzzleIframe {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            border: none;
+            border-radius: 0;
+            display: block;
+            margin: 0;
+            max-width: 100%;
+        }
+        body.puzzle-mode #button-container { display: none; }
+        body.puzzle-mode #respuestaCorrectaTexto { display: none !important; }
+
+        /* ===== BOTÓN DEL MUNDO VERDE (css/botones-mundo.css), con lo propio de hijo4: su tamaño (--vv-boton-mundo, arriba) y su
+           interior de cuatro elementos (➣ 🎯 ➣ 🎯), desfasados 0,75 s ===== */
+        .elemento-orbita {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            animation: orbitaContinua 3s linear infinite;
+            opacity: 0;
+        }
+        .retraso-1 { animation-delay: 0s; }
+        .retraso-2 { animation-delay: 0.75s; }
+        .retraso-3 { animation-delay: 1.5s; }
+        .retraso-4 { animation-delay: 2.25s; }
+        .diana {
+            font-size: calc(24.5 * var(--vv-px));
+            filter: drop-shadow(0 0 calc(6 * var(--vv-px)) rgba(0,0,0,0.5));
+            display: inline-block;
+        }
+        @media (hover: hover) {
+            .btn-mundo-verde:hover .elemento-orbita { animation-play-state: paused; }
+        }
+        .btn-mundo-verde:disabled .elemento-orbita { animation-play-state: paused; opacity: 0 !important; }
+
+        /* Botón continuar puzzle: posición fija, solo visible en puzzle-mode */
+        #btn-puzzle-continuar {
+            display: none;
+            position: fixed;
+            bottom: calc(var(--gap-inferior) + 1rem);
+            right: 1rem;
+            z-index: 100;
+            margin: 0;
+        }
+    </style>
+
+    <script type="module">
+    // ==================== MENSAJERÍA ====================
+    // Este frame habla por el mismo bus que el padre y que todos los demás: un solo camino, con
+    // las mismas garantías en los dos sentidos (orden por tipo, acuse, descarte de fuentes no
+    // autorizadas). Mandar con `parent.postMessage` a pelo desde aquí se salta todas ellas.
+    //
+    // Cargar el bus no es opcional aunque este frame solo enviara: `js/utils.js` instala una
+    // captura de `error` y `unhandledrejection` que avisa al padre a través de
+    // `globalThis.mensajeria`. Sin bus, esos avisos se encolan, se reintentan 10 s y se tiran,
+    // y un fallo aquí dentro no se entera nadie (spec 81).
+    import * as bus from './js/mensajeria.js';
+    import logger from './js/logger.js';
+    import { TIPOS_MENSAJE, esModoValido } from './js/constants.js';
+    // js/utils.js, además de lo que da, instala al cargarse la captura de `error` y `unhandledrejection` de este frame, la que
+    // avisa al padre.
+    import { vibrar, ocultarInterfazHastaConfirmar, textoDeUnAviso, lanzarFuegosArtificiales, FUEGOS_DEL_ACIERTO, cacheDeUltimos, montarRespuestas, ponerCaraDeComprobar } from './js/utils.js';
+    import { PLACEHOLDER_RESPUESTA_TEXTO, MSG_RETO_NO_DISPONIBLE } from './js/traducciones-ui.js';
+    import './js/sin-zoom-de-pagina.js'; // la página entera no se acerca nunca: solo el mapa y las imágenes con su propio zoom
+
+    // Ocultar la interfaz AQUI, antes del primer `await` de este modulo, y no mas abajo.
+    //
+    // Un modulo con await de nivel superior deja saltar el `load` del iframe mientras espera:
+    // si el ocultado va despues del await del bus, la interfaz queda visible todo ese tiempo.
+    // MEDIDO al migrar hijo1 al bus: el ocultado paso de ocurrir antes de `load` a ocurrir
+    // despues (iphone12). Vale para CUALQUIER hijo que se pase al bus: el ocultado va antes.
+    //
+    // ocultarInterfazHastaConfirmar guarda el display propio del body, y mostrarInterfaz() se lo devuelve.
+    const mostrarInterfaz = ocultarInterfazHastaConfirmar('flex');
+
+    // El MISMO id con el que el padre registra este iframe (los cargadores
+    // de codigo-padre.html). Si no coinciden, el padre le escribe a un sitio y este frame se
+    // presenta como otro, y ninguno de los dos se entera.
+    await bus.inicializarMensajeria({ id: 'hijo4' });
+    // Sus nietos (el puzzle de cada reto de puzzle), vigilados como el padre vigila a sus hijos: su apretón de manos, sus latidos y su recarga
+    // si dejan de estar sanos (vigilarMisIframes, js/mensajeria.js; §2.7).
+    await bus.vigilarMisIframes();
+
+    // Los efectos de sonido no son esenciales: si el módulo no carga, este frame sigue sin ellos y lo dice en el log.
+    // Un `import` estático impediría ejecutar el módulo entero (sin handshake ni handlers). Y la carga no se espera con
+    // `await`: el montaje de abajo (sus botones, sus handlers y su HIJO_PREPARADO) no espera a la red por unos sonidos
+    // que no son esenciales.
+    let EFECTOS = {};
+    let reproducirEfecto = () => {};
+    let detenerEfectos = () => {};
+    import('./js/efectos-sonido.js').then((modulo) => {
+        ({ EFECTOS, reproducirEfecto, detenerEfectos } = modulo);
+        // Los efectos de este frame, cargados desde el arranque: el primer `play()` tiene que caer
+        // dentro del gesto del usuario (iOS). El sonido de pieza colocada y el de reto completado
+        // del puzzle los reproduce puzzle.html, que es otro frame.
+        modulo.precargarEfectos([EFECTOS.ELECCION_RESPUESTA, EFECTOS.RETO_COMPLETADO, EFECTOS.TIEMPO_ACABADO]);
+    }).catch((e) => {
+        logger.warn('[hijo4] No se pudo cargar js/efectos-sonido.js; este frame sigue sin efectos de sonido', e?.message);
+    });
+
+    const estado = {
+        retoActualId: null
+    };
+
+    // Los retos que entrega el padre en RETO.MOSTRAR (retosArray), los dos últimos: el del elemento en curso y el anterior
+    // (cacheDeUltimos, js/utils.js). Este frame no tiene tabla propia.
+    const _retos = cacheDeUltimos(2);
+
+    // Este frame no guarda estadísticas de los retos (tiempos, intentos, aciertos): decisión del usuario, «no necesito
+    // estadísticas de ningún tipo en esta PWA».
+
+    // Los elementos de la ventana. Los toma montarHijo4, que no monta si falta alguno: de ahí en adelante están todos.
+    let retoDiv;
+    let btnEnviar;
+    let btnMostrarRespuesta;
+    let btnSaltarReto;
+    let divRespuestaCorrecta;
+    let btnNext;
+    let btnPuzzleContinuar;
+    let fuegosCanvas;
+    let _pararFuegos = null; // para los que estén en marcha (lanzarFuegosArtificiales, js/utils.js)
+
+    let retoActual = null; // Objeto del reto actual
+
+    // La vuelta de btnEnviar a 🫵, 3 s después de una respuesta incorrecta (ver verificar()). La cancela ocultarControles(): si
+    // en esos 3 s se salta el reto (✗), llega otro o se cierra la ventana, btnEnviar ya dice otra cosa.
+    let _timeoutResetBtnEnviar = null;
+
+    // Datos de RETO.COMPLETADO pendientes de enviar al padre — se rellena en cuanto la
+    // respuesta es correcta (verificar()), se salta el reto (✗) o el puzzle avisa que terminó
+    // (PUZZLE.COMPLETADO y PUZZLE.TIMEOUT, más abajo), pero el envío espera a que el usuario
+    // pulse el botón verde (btnNext/btnPuzzleContinuar): es su señal de que ha terminado con
+    // este reto. Con el aviso, el padre da por hecho el reto y puede completar el elemento y
+    // sacar su cartel, y la ventana del reto sigue en pantalla hasta esa pulsación.
+    let _pendienteCompletado = null;
+
+    /**
+     * Función: ocultarControles()
+     * Oculta los controles del reto, cancela la vuelta de btnEnviar a 🫵 y para los fuegos artificiales, si los hay.
+     * Se usa al llegar un reto, al darlo por cumplido, al cerrarse la ventana y en el cambio de modo.
+     */
+    function ocultarControles() {
+        clearTimeout(_timeoutResetBtnEnviar);
+        btnEnviar.style.display = 'none';
+        btnEnviar.disabled = true;
+        btnMostrarRespuesta.disabled = true;
+        divRespuestaCorrecta.style.display = 'none';
+        btnPuzzleContinuar.style.display = 'none';
+        _pararFuegos?.();
+        _pararFuegos = null;
+    }
+
+    /* Los fuegos artificiales del acierto, con el motor y los números de toda la app (js/utils.js), a todo el marco. Los del
+       puzzle los lanza él, en su marco. Los para ocultarControles(): otro reto, el cierre de la ventana o el cambio de modo. */
+    function celebrarElAcierto() {
+        fuegosCanvas.width = fuegosCanvas.clientWidth;
+        fuegosCanvas.height = fuegosCanvas.clientHeight;
+        _pararFuegos = lanzarFuegosArtificiales(fuegosCanvas, FUEGOS_DEL_ACIERTO);
+    }
+
+    /* Vacía #reto: lo que hubiera pintado y el color del resultado. Si era un puzzle, su iframe se va con él, así que se da de
+       baja en el bus, que si no seguiría latiéndole y recargándolo, y la página deja de ser la suya (puzzle-mode). Lo hacen el
+       reto siguiente, el cierre de la ventana y el cambio de modo. */
+    function vaciarReto() {
+        bus.desregistrarIframe('puzzle');
+        document.body.classList.remove('puzzle-mode');
+        retoDiv.innerHTML = "";
+        retoDiv.classList.remove("correct", "incorrect");
+    }
+
+    // El montaje de hijo4 —sus elementos, sus botones y sus handlers del bus— y, al final, su HIJO_PREPARADO: corre aquí,
+    // al cargar el módulo, que lo hace con la página ya leída entera, sin esperar a ningún evento (el arranque de los seis
+    // hijos, guía §26.13; spec 187). Va dentro de una función para que sus nombres no salgan al módulo, y para que su
+    // `return` (si faltan elementos clave) siga parando solo el montaje.
+    await (async function montarHijo4() {
+
+        // Asignar los elementos del DOM a las variables globales
+        retoDiv = document.getElementById("reto");
+        btnEnviar = document.createElement("button");
+        btnEnviar.className = 'boton-comprobar'; // el 🫵 de css/reto.css, con su cara (ponerCaraDeComprobar) y el color de cada una
+        ponerCaraDeComprobar(btnEnviar, 'comprobar');
+
+        btnMostrarRespuesta = document.getElementById("btnMostrarRespuesta");
+        btnSaltarReto = document.getElementById("btnSaltarReto");
+        divRespuestaCorrecta = document.getElementById("respuestaCorrectaTexto");
+        btnNext = document.getElementById("btnNextAfterReto");
+        btnPuzzleContinuar = document.getElementById("btn-puzzle-continuar");
+        fuegosCanvas = document.getElementById("fuegos");
+
+        // Verificar que todos los elementos necesarios se encontraron
+        if (!retoDiv || !btnMostrarRespuesta || !btnSaltarReto || !divRespuestaCorrecta || !btnNext || !btnPuzzleContinuar || !fuegosCanvas) {
+            logger.error("ERROR CRÍTICO: No se pudieron encontrar todos los elementos del DOM necesarios. Asegúrate de que los IDs sean correctos en el HTML.");
+            return; // Detener la ejecución si faltan elementos clave
+        }
+
+        // El 🫵 va delante del 🆘❓, oculto hasta un reto que lo lleve (mostrarReto). La respuesta, la primera de la caja de los
+        // botones, queda así encima de los cuatro, que siguen en su fila; con el 🫵 delante de ella, se quedaba solo arriba.
+        btnEnviar.style.display = 'none';
+        btnMostrarRespuesta.before(btnEnviar);
+
+        /* Función: mostrarReto(retoId)
+           Enseña el reto `retoId`, que el padre ha mandado con RETO.MOSTRAR, o el aviso de que no está.
+        */
+        async function mostrarReto(retoId) {
+            logger.info(`[hijo4] mostrarReto("${retoId}") — en la caché:`, _retos.ids());
+            // El reto abierto, por su id: es el que salta la ✗ de saltar, también si el reto no está.
+            estado.retoActualId = retoId;
+            retoActual = _retos.buscar(retoId) ?? null;
+
+            // Del reto anterior no queda nada: ni lo pintado, ni sus botones, con la vuelta de btnEnviar cancelada (un reto nuevo puede
+            // llegar antes de que se cumplan sus 3 s), ni una compleción que el usuario no confirmó con el botón verde: colada aquí, se
+            // mandaría como si fuera de este. La ✗ de saltar queda encendida también con el reto que no está: es la única salida cuando el fallo
+            // es nuestro y no del usuario.
+            vaciarReto();
+            ocultarControles();
+            _pendienteCompletado = null;
+            btnNext.disabled = true;
+            btnSaltarReto.disabled = false;
+
+            if (!retoActual) {
+                logger.warn(`[hijo4] El reto ${retoId} no está en la caché: se le pide al padre`);
+                const avisoNoDisponible = document.createElement("p");
+                avisoNoDisponible.textContent = MSG_RETO_NO_DISPONIBLE[document.documentElement.lang];
+                retoDiv.appendChild(avisoNoDisponible);
+                await bus.enviarMensaje({
+                    tipo: TIPOS_MENSAJE.DATOS.SOLICITAR_RETOS,
+                    destino: 'padre',
+                    datos: { retoId, timestamp: Date.now() }
+                });
+                return;
+            }
+            const reto = retoActual;
+            btnMostrarRespuesta.disabled = false;
+            ponerCaraDeComprobar(btnEnviar, 'comprobar');
+
+            if (reto.tipo !== 'puzzle') {
+                let preguntaElem = document.createElement("h3");
+                preguntaElem.textContent = `${reto.pregunta}`;
+                retoDiv.appendChild(preguntaElem);
+            }
+
+            if (reto.tipo === "opcion" || reto.tipo === "opcion-multiple") {
+                montarRespuestas(retoDiv, reto.opciones, {
+                    nombre: 'op', id: (i) => `opcion${i}`, multiple: Boolean(reto.multiple),
+                    // Un sonido por cada pulsación, también al desmarcar una casilla o repetir una opción ya elegida. La ✗ de
+                    // saltar marca `.checked` sin pulsar nada y no suena.
+                    alElegir: () => reproducirEfecto(EFECTOS.ELECCION_RESPUESTA),
+                });
+                btnEnviar.style.display = "inline-block"; // Mostrar el botón Enviar
+                btnEnviar.disabled = false;
+            }
+            else if (reto.tipo === "texto") {
+                const inputTexto = document.createElement("input");
+                inputTexto.type = "text";
+                inputTexto.id = "respuestaTexto";
+                inputTexto.autocomplete = "off";
+                inputTexto.spellcheck = false;
+                inputTexto.setAttribute("inputmode", "text");
+                inputTexto.placeholder = PLACEHOLDER_RESPUESTA_TEXTO[document.documentElement.lang];
+                retoDiv.appendChild(inputTexto);
+                btnEnviar.style.display = "inline-block"; // Mostrar el botón Enviar
+                btnEnviar.disabled = false;
+                setTimeout(() => inputTexto.focus(), 200);
+            }
+            else if (reto.tipo === "puzzle") {
+                document.body.classList.add('puzzle-mode');
+                const puzzleIframe = document.createElement("iframe");
+                puzzleIframe.id = "puzzleIframe";
+                // La imagen viaja dentro del reto (el padre la añade al resolverlo): puzzle.html no importa puzzles-aventuras.js.
+                // Registrar ANTES del `src`: el bus solo acepta mensajes de un iframe que este
+                // frame haya registrado, y el puzzle avisa en cuanto el usuario termina.
+                bus.registrarIframe('puzzle', puzzleIframe, { supervisado: true });
+                puzzleIframe.src = reto.imagenPuzzle
+                    ? `${reto.src}${reto.src.includes('?') ? '&' : '?'}imagen=${encodeURIComponent(reto.imagenPuzzle)}`
+                    : reto.src;
+                retoDiv.appendChild(puzzleIframe);
+            }
+        }
+
+        /* Función: _marcarRetoComoCompletado(retoId)
+           Deja el reto como aprobado: fuegos artificiales, btnEnviar a 👍, habilita
+           btnNext y guarda _pendienteCompletado para el envío real al pulsar el
+           botón verde. Compartida entre una respuesta correcta real (verificar()) y el
+           botón de saltar — recibe solo el id, no el objeto reto completo, porque en el
+           caso de saltar un reto roto/no encontrado no existe tal objeto (retoActual es
+           null; el id fiable en ese caso es estado.retoActualId, ver mostrarReto()).
+        */
+        function _marcarRetoComoCompletado(retoId) {
+            retoDiv.classList.add("correct");
+            retoDiv.classList.remove("incorrect");
+            reproducirEfecto(EFECTOS.RETO_COMPLETADO); // respuesta correcta o saltar (✗): es la misma función
+
+            ocultarControles(); // antes que los fuegos: los para
+            celebrarElAcierto();
+            ponerCaraDeComprobar(btnEnviar, 'acierto');
+            btnEnviar.style.display = "inline-block"; // apagado sigue: lo ha apagado ocultarControles()
+            // Ya no hace falta seguir ofreciendo saltar un reto que ya está aprobado.
+            btnSaltarReto.disabled = true;
+
+            // btnNext se enciende siempre, también en el último reto: es el único botón que cierra la ventana. Si hay más retos en
+            // la parada lo decide el padre (estado.retoActual.cola, codigo-padre.html), que al confirmarse este manda el siguiente
+            // (RETO.MOSTRAR), y la ventana sigue abierta con él.
+            btnNext.disabled = false;
+
+            logger.info(`[FLUJO-RETO] [HIJO4] Reto completado localmente: ${retoId}. Pendiente de confirmación con el botón verde.`);
+
+            // El envío real a RETO.COMPLETADO ocurre al pulsar btnNext (más abajo) — no
+            // aquí. Guardamos los datos para ese momento.
+            _pendienteCompletado = {
+                retoId,
+                correcto: true
+            };
+        }
+
+        /* Función: verificar()
+           Comprueba si la respuesta del usuario para el reto actual es correcta.
+        */
+        function verificar() {
+            const reto = retoActual;
+            if (!reto) return;
+
+            btnEnviar.disabled = true; // Desactivar el botón Enviar
+            divRespuestaCorrecta.style.display = "none";
+            divRespuestaCorrecta.textContent = "";
+            retoDiv.classList.remove("correct", "incorrect");
+
+            // La respuesta se comprueba aquí, contra las correctas del reto, y en ningún otro sitio (spec 302).
+            let esCorrecto = false;
+
+            if (reto.tipo === "opcion") {
+                const seleccion = document.querySelector('input[name="op"]:checked');
+                if (!seleccion) {
+                    alert("Por favor, seleccione una opción.");
+                    btnEnviar.disabled = false;
+                    return;
+                }
+                esCorrecto = reto.correctas.includes(seleccion.value);
+            } else if (reto.tipo === "opcion-multiple") {
+                const checks = Array.from(document.querySelectorAll('input[name="op"]:checked')).map(i => i.value);
+                if (checks.length === 0) {
+                    alert("Por favor, seleccione al menos una opción.");
+                    btnEnviar.disabled = false;
+                    return;
+                }
+                esCorrecto = reto.correctas.every(c => checks.includes(c)) && checks.every(s => reto.correctas.includes(s));
+            } else if (reto.tipo === "texto") {
+                // Se establece como correcto por defecto para retos de texto libre.
+                esCorrecto = true;
+            }
+
+            if (esCorrecto) {
+                _marcarRetoComoCompletado(reto.id);
+            } else {
+                retoDiv.classList.add("incorrect");
+                vibrar();
+                reproducirEfecto(EFECTOS.TIEMPO_ACABADO); // respuesta incorrecta
+                ponerCaraDeComprobar(btnEnviar, 'fallo');
+                _timeoutResetBtnEnviar = setTimeout(() => {
+                    ponerCaraDeComprobar(btnEnviar, 'comprobar');
+                    btnEnviar.disabled = false;
+                }, 3000);
+            }
+        }
+
+        /* Event Listener: btnSaltarReto
+           Da el reto por aprobado sin responder — rescate visible y decidido por el
+           usuario para cuando no ve/no quiere hacer el reto, cumpliendo igualmente la
+           regla de coordenadas+audio+reto. Si el reto sigue cargado, pinta la respuesta
+           correcta en el propio selector antes de aprobar (bonus); si está roto/no
+           encontrado (retoActual es null, ver mostrarReto()), usa estado.retoActualId
+           — el único id fiable en ese caso.
+        */
+        btnSaltarReto.addEventListener("click", () => {
+            if (!estado.retoActualId) return; // nada activo que saltar
+            const retoParaSaltar = retoActual;
+            if (retoParaSaltar) {
+                if (retoParaSaltar.tipo === "opcion" || retoParaSaltar.tipo === "opcion-multiple") {
+                    document.querySelectorAll('input[name="op"]').forEach(input => {
+                        input.checked = (retoParaSaltar.correctas || []).includes(input.value);
+                    });
+                } else if (retoParaSaltar.tipo === "texto") {
+                    const inputTexto = document.getElementById("respuestaTexto");
+                    if (inputTexto) inputTexto.value = (retoParaSaltar.correctas || [])[0] || '';
+                }
+            }
+            _marcarRetoComoCompletado(estado.retoActualId);
+        });
+
+        /* Event Listener: btnMostrarRespuesta
+           Muestra la respuesta correcta del reto actual.
+        */
+        btnMostrarRespuesta.addEventListener("click", () => {
+            if (divRespuestaCorrecta.style.display === 'block') {
+                divRespuestaCorrecta.style.display = 'none';
+                return;
+            }
+            const reto = retoActual;
+            if (!reto) return;
+            // En un reto de puzzle la fila de los botones está oculta (puzzle-mode): aquí solo llegan los que tienen respuestas.
+            divRespuestaCorrecta.textContent = "Respuesta correcta: " + (reto.correctas || []).join(", ");
+            divRespuestaCorrecta.style.display = "block";
+        });
+
+        /* Los dos botones verdes de la ventana del reto, el de las preguntas (btnNext) y el del puzzle
+           (#btn-puzzle-continuar, solo en puzzle-mode), hacen lo mismo, con una sola función: cortan el efecto en
+           curso (la fanfarria de reto completado dura 7,65 s), confirman al padre la compleción pendiente —la
+           respuesta correcta, o el puzzle resuelto o con el tiempo agotado— con su acuse, y le piden que cierre la
+           ventana. La compleción se confirma al pulsar, no al ganar: el usuario ve antes su resultado, y el cierre
+           real de la ventana llega después del acuse del padre. */
+        async function _confirmarYCerrarReto(deDonde) {
+            // El reto que se cierra es el de ahora: con varios en la cola, el padre manda el siguiente antes de contestar al
+            // acuse, y al volver retoActual ya es ese, que tiene que quedarse a la vista (_hdl_RETO_OCULTAR).
+            const retoId = estado.retoActualId;
+            detenerEfectos();
+            if (_pendienteCompletado) {
+                const datosCompletado = _pendienteCompletado;
+                _pendienteCompletado = null;
+                try {
+                    // Sin rama alternativa: `enviarMensajeConConfirmacion` viene del bus y es siempre una función.
+                    await bus.enviarMensajeConConfirmacion({
+                        tipo: TIPOS_MENSAJE.RETO.COMPLETADO,
+                        destino: 'padre',
+                        datos: datosCompletado
+                    });
+                    logger.info(`[FLUJO-RETO] [HIJO4] ✅ Confirmación recibida del padre para reto ${datosCompletado.retoId} (${deDonde})`);
+                } catch (e) {
+                    logger.error(`[FLUJO-RETO] [HIJO4] ❌ Error enviando/confirmando reto completado (${deDonde}):`, e);
+                    // El cierre de la ventana no se bloquea: el usuario ya ha visto su resultado.
+                }
+            }
+            bus.enviarMensaje({
+                tipo: TIPOS_MENSAJE.RETO.OCULTAR,
+                destino: 'padre',
+                datos: { retoId }
+            });
+        }
+        btnNext.addEventListener("click", () => _confirmarYCerrarReto('pregunta'));
+        btnPuzzleContinuar.addEventListener("click", () => _confirmarYCerrarReto('puzzle'));
+        btnEnviar.addEventListener("click", verificar);
+
+        /*
+         * El puzzle avisa por el bus, como todo lo demás: el bus solo acepta mensajes de un iframe
+         * que este frame haya registrado, y el puzzle se registra al crearlo y se da de baja al
+         * vaciar la ventana (vaciarReto): con el reto siguiente, al cerrarla y al cambiar de modo.
+         *
+         * En los dos casos, acertar y agotar el tiempo, el reto queda PENDIENTE: el envío real
+         * de RETO.COMPLETADO ocurre al pulsar el botón verde, igual que en verificar(). La
+         * ventana del puzzle sigue en pantalla en este instante y el usuario no ha confirmado
+         * nada todavía.
+         */
+        function _cerrarPuzzleConResultado(acertado) {
+            retoDiv.classList.toggle("correct", acertado);
+            retoDiv.classList.toggle("incorrect", !acertado);
+            if (!acertado) vibrar(); // los fuegos artificiales del acierto los lanza el puzzle, en su marco
+            // `correcto: true`, como los retos de opcion, de varias respuestas, de texto libre y el
+            // boton de saltar: el padre lo apunta en su registro (_hdl_RETO_COMPLETADO), y cualquier
+            // RETO.COMPLETADO es un reto cumplido (_procesarResultadoReto). El tiempo agotado cuenta
+            // como reto cumplido, igual que resolverlo. Lo fija el spec 91.
+            _pendienteCompletado = { retoId: retoActual.id, correcto: true };
+            btnPuzzleContinuar.style.display = 'flex';
+        }
+
+        bus.registrarControlador(TIPOS_MENSAJE.PUZZLE.COMPLETADO, async () => _cerrarPuzzleConResultado(true));
+        bus.registrarControlador(TIPOS_MENSAJE.PUZZLE.TIMEOUT, async () => _cerrarPuzzleConResultado(false));
+
+        // Inicializar mensajería y controladores
+        try {
+            // Ya oculto al principio del modulo, antes de los awaits: ver alli el porque. La enseñan solo la confirmación del
+            // padre y el último recurso del apretón de manos (alAgotarse): un solo camino, sin guarda.
+            function mostrarUI() {
+                mostrarInterfaz();
+                logger.info('[hijo4] UI visible tras PADRE_CONFIRMA_HIJO_LISTO');
+            }
+
+            // La serie de HIJO_LISTO en marcha (bus.enviarHijoListoConReintento), una sola: PADRE_CONFIRMA_HIJO_LISTO la para.
+            let _hijoListo = null;
+
+            // HIJO_PREPARADO se envía más abajo, con todos los controladores registrados: así el padre no manda PADRE_DATOS antes de
+            // que haya quien lo reciba.
+
+            // Controlador para inicialización del padre
+            bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, async (mensaje) => {
+                logger.info(`[hijo4] PADRE_DATOS recibido desde ${mensaje.origen}`);
+                _hijoListo ??= bus.enviarHijoListoConReintento({ prefijoLog: '[hijo4]', alAgotarse: mostrarUI });
+            });
+
+            // Controlador para confirmación del padre
+            bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, async (mensaje) => {
+                logger.info(`[hijo4] PADRE_CONFIRMA_HIJO_LISTO recibido desde ${mensaje.origen}`);
+                _hijoListo?.parar(); // el padre lo ha confirmado: sus reintentos sobran
+                mostrarUI();
+            });
+
+            // Controlador para mostrar reto específico
+            bus.registrarControlador(TIPOS_MENSAJE.RETO.MOSTRAR, async (mensaje) => {
+                try {
+                    if (!mensaje?.datos) {
+                        logger.warn('[hijo4] RETO.MOSTRAR recibido sin datos, ignorando');
+                        return;
+                    }
+                    const { retoId, retosArray } = mensaje.datos;
+                    logger.info(`[hijo4] RETO.MOSTRAR recibido: reto ${retoId}, con ${retosArray?.length || 0} en retosArray`);
+
+                    // La interfaz no se enseña aquí: la enseña el apretón de manos, como en los demás hijos. Si la
+                    // confirmación del padre no llegara, la enseña el último recurso de enviarHijoListoConReintento.
+
+                    // El reto viaja dentro del mensaje: entra en la caché de los dos últimos.
+                    if (Array.isArray(retosArray) && retosArray.length > 0) {
+                        for (const r of retosArray) _retos.guardar(r?.id, r);
+                        logger.info(`[hijo4] ✅ ${retosArray.length} reto(s) añadidos a la caché`);
+                    } else {
+                        logger.warn(`[hijo4] RETO.MOSTRAR sin retosArray para ${retoId} — se intentará resolver desde caché local`);
+                    }
+
+                    await mostrarReto(retoId);
+                } catch (e) {
+                    logger.error(`[hijo4] Error procesando RETO.MOSTRAR:`, e?.message || e);
+                }
+            });
+
+            // Controlador para cambio de modo - Protocolo bidireccional
+            bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO, async (mensaje) => {
+                const logPrefix = `[hijo4][CAMBIO_MODO]`;
+
+                try {
+                    // Extraer y validar datos
+                    const { modo } = mensaje.datos || {};
+                    if (!esModoValido(modo)) {
+                        logger.error(`${logPrefix} Modo inválido: ${modo}`);
+                        await bus.enviarMensaje({
+                            tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
+                            destino: 'padre',
+                            datos: { codigo: 'MODO_INVALIDO', mensaje: `Modo inválido: ${modo}` }
+                        });
+                        return;
+                    }
+
+                    // Enviar ENTENDIDO
+                    logger.info(`${logPrefix} Cambio de modo a "${modo}" entendido`);
+
+                    // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajeria (GUIA-COMPLETA.md §26.8).
+                    await bus.enviarMensaje({
+                        destino: 'padre',
+                        tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
+                        datos: {
+                            timestamp: Date.now(),
+                            mensajeId: mensaje.datos?.mensajeId
+                        }
+                    });
+
+                    // Procesar cambio
+                    logger.info(`${logPrefix} Procesando cambio a modo: ${modo}`);
+                    if (retoActual !== null || estado.retoActualId !== null) {
+                        logger.warn(`${logPrefix} CAMBIO_MODO recibido con reto activo (${estado.retoActualId}) — omitiendo limpieza`);
+                    } else {
+                        vaciarReto();
+                        ocultarControles();
+                        logger.debug(`${logPrefix} Estado de retos reseteado`);
+                    }
+
+                    // Enviar EFECTUADO
+                    logger.info(`${logPrefix} Cambio de modo a "${modo}" efectuado`);
+                    await bus.enviarMensaje({
+                        destino: 'padre',
+                        tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO,
+                        datos: {
+                            timestamp: Date.now(),
+                            mensajeId: mensaje.datos?.mensajeId
+                        }
+                    });
+                } catch (error) {
+                    logger.error(`${logPrefix} Error:`, error);
+                    await bus.enviarMensaje({
+                        tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
+                        destino: 'padre',
+                        datos: { codigo: 'CAMBIO_MODO_FALLIDO', mensaje: error.message }
+                    });
+                }
+            });
+
+            // Controlador para limpiar el estado tras cerrar el reto (el padre lo envía después
+            // de recibir RETO.OCULTAR de este mismo hijo4 — direcciones distintas, tipos distintos)
+            bus.registrarControlador(TIPOS_MENSAJE.RETO.LIMPIAR_ESTADO, async () => {
+                logger.info(`[hijo4] RETO.LIMPIAR_ESTADO recibido - limpiando estado`);
+
+                // Cualquier cierre de la ventana del reto acaba aquí: ningún efecto sigue sonando sin ella.
+                detenerEfectos();
+
+                // Limpiar estado local del reto
+                estado.retoActualId = null;
+                retoActual = null;
+
+                vaciarReto();
+                ocultarControles(); // y los fuegos, si siguen
+
+                logger.info(`[hijo4] Estado y interfaz limpiados tras RETO.LIMPIAR_ESTADO`);
+            });
+
+            // NAVEGACION.CAMBIO_PARADA no llega aquí: el padre no se lo manda (specs 133 y 182). El reto abierto
+            // lo fija mostrarReto() al recibir RETO.MOSTRAR.
+
+            // El aviso de error del padre: se lo manda cuando falla su RETO.COMPLETADO (el catch de _hdl_RETO_COMPLETADO,
+            // codigo-padre.html), y aquí queda en el registro. El rechazo de una petición de reto (SISTEMA.NACK) no llega
+            // aquí: el padre lo manda a quien pide el reto, que es hijo3 (RETO.SOLICITAR_RETO, su botón de retos); los retos
+            // que le faltan a este hijo los pide con DATOS.SOLICITAR_RETOS, que contesta con el reto (spec 217, NK-4).
+            bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.ERROR, (mensaje) => {
+                logger.error(`[hijo4][SISTEMA.ERROR][${mensaje.origen}] ${textoDeUnAviso(mensaje.datos)}`);
+            });
+
+            // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): la ventana del reto y sus botones. Si falta
+            // alguno no se dice «preparado», y el padre lo recarga; el bus lo vuelve a mirar en cada latido.
+            bus.declararMontaje({
+                piezas: {
+                    'la ventana del reto': retoDiv,
+                    'el botón de ayuda (🆘❓)': btnMostrarRespuesta,
+                    'el botón de saltar el reto (✗)': btnSaltarReto,
+                    'el botón de seguir (➣🎯)': btnNext,
+                    'el botón de seguir del puzzle (➣🎯)': btnPuzzleContinuar,
+                },
+            });
+            if (await bus.anunciarPreparado()) {
+                logger.debug('[hijo4] HIJO_PREPARADO enviado; esperando PADRE_DATOS');
+            }
+
+            logger.info(`[hijo4] Inicialización completada exitosamente`);
+
+        } catch (error) {
+            logger.error(`[hijo4] Error en inicialización:`, error);
+        }
+    })();
+
+    </script>
+
+</head>
+<body class="marco-de-ventana">
+
+<div id="reto" tabindex="0"></div>
+<button id="btn-puzzle-continuar" class="btn-mundo-verde">
+    <div class="elemento-orbita retraso-1"><span class="flecha-v">➣</span></div>
+    <div class="elemento-orbita retraso-2"><span class="diana">🎯</span></div>
+    <div class="elemento-orbita retraso-3"><span class="flecha-v">➣</span></div>
+    <div class="elemento-orbita retraso-4"><span class="diana">🎯</span></div>
+</button>
+
+<div id="button-container">
+    <div id="respuestaCorrectaTexto"></div>
+    <button id="btnMostrarRespuesta">🆘❓</button>
+    <button type="button" id="btnSaltarReto" class="btn-cerrar-overlay btn-cerrar-en-linea" aria-label="Saltar reto" title="Saltar reto"></button>
+    <button id="btnNextAfterReto" class="btn-mundo-verde">
+        <div class="elemento-orbita retraso-1"><span class="flecha-v">➣</span></div>
+        <div class="elemento-orbita retraso-2"><span class="diana">🎯</span></div>
+        <div class="elemento-orbita retraso-3"><span class="flecha-v">➣</span></div>
+        <div class="elemento-orbita retraso-4"><span class="diana">🎯</span></div>
+    </button>
+</div>
+
+<canvas id="fuegos"></canvas>
+</body>
+</html>

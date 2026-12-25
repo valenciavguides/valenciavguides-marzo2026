@@ -1,0 +1,1031 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <title>audio-hijo3</title>
+    <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+    <script src="js/escala.js"></script>
+    <link rel="stylesheet" href="css/textos.css">
+    <link rel="stylesheet" href="css/la-u.css">
+    <link rel="stylesheet" href="css/marquesina.css">
+    <script src="js/almacenamiento.js"></script>
+    <script src="js/proteccion.js"></script>
+    <script src="js/suppress-warnings.js"></script>
+    <style>
+        /* La letra raíz (mide los rem): 16 px del móvil de referencia, por la regla de tres (js/escala.js). Los tamaños de texto, los de css/textos.css. */
+        html { font-size: calc(16 * var(--vv-px)); }
+
+        :root {
+            --icon-size: 1.5rem;
+            --progress-thick: 2rem;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: transparent !important;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Centrar verticalmente para que el contenedor ocupe el espacio */
+            height: 100%;
+            width: 100%;
+        }
+
+        .audio-player-controls {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border-radius: 0.75rem 0.75rem 0 0;
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: calc(6 * var(--vv-px));
+            z-index: 9999;
+            padding: calc(2 * var(--vv-px)) 0 calc(2 * var(--vv-px)) calc(1 * var(--vv-px));
+            box-sizing: border-box;
+            border: none;
+            margin: 0;
+            position: relative;
+            opacity: 1 !important;
+            visibility: visible !important;
+            background-color: transparent !important;
+        }
+
+        /* Arriba: barra de progreso, recortada por la derecha en un ancho de botón */
+        .progress-top-row {
+            width: 99%;
+            height: calc(50vh - 7 * var(--vv-px));
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            padding: 0;
+        }
+
+        /* Abajo: título izquierda + botones derecha */
+        .bottom-row {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            min-height: 0;
+        }
+
+        /* Izquierda de la fila inferior: nombre de la pista */
+        .content-left {
+            flex: 1;
+            min-width: 0;
+            margin-right: 1%;
+            height: calc(50vh - 7 * var(--vv-px));
+            display: flex;
+            align-items: center;
+            padding: 0 calc(4 * var(--vv-px));
+            box-sizing: border-box;
+            overflow: hidden;
+            background-color: #f0f0f0;
+            border-radius: calc((50vh - 7 * var(--vv-px)) / 2);
+            border: 0.0625rem solid #ddd;
+            box-shadow: inset 0 0.0625rem 0.1875rem rgba(0,0,0,0.1);
+        }
+
+        /* El rótulo del elemento: si no cabe, corre en marquesina (css/marquesina.css, ponerEnMarquesina) */
+        .titulo-parada {
+            height: 100%;
+            font-size: calc((50vh - 10 * var(--vv-px)) * 0.55);  /* fila inferior ≈ 50vh, letra reducida */
+            font-weight: bold;
+            color: var(--vv-color-texto);
+            white-space: nowrap;
+            overflow: hidden;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+            padding-left: calc(1 * var(--vv-px));
+            padding-right: calc(1 * var(--vv-px));
+        }
+
+        /* Derecha de la fila inferior: botones */
+        .buttons-right {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            align-self: center;
+            gap: calc(6 * var(--vv-px));
+            margin-left: auto;
+            margin-right: calc(9 * var(--vv-px));
+            flex-shrink: 0;
+        }
+
+        #retosBtn {
+            /* El botón de retos, del diámetro de todos los botones de la U (css/la-u.css). */
+            width: var(--boton-de-la-u);
+            height: var(--boton-de-la-u);
+            position: relative;
+            border-radius: 50%;
+            border: none;
+            /* Verde vivo #00FF00 — botón de "los que más cambian" (retos). Gradiente de
+               un único color, no background-color, para que un bypass inline nunca pueda
+               tapar el color real (background-image siempre pinta encima). */
+            background: linear-gradient(#00FF00, #00FF00);
+            color: var(--vv-color-sobre-oscuro);
+            font-size: var(--icon-size);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            /* Su halo, el del brillo y el del giro, lo pinta el padre, encima del marco, que lo cortaría (js/halos-de-la-u.js). Con
+               !important, porque el brillo y el giro lo animan. */
+            box-shadow: none !important;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #retosBtn:disabled {
+            background: linear-gradient(#ED2100, #ED2100);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        @media (hover: hover) {
+            #retosBtn:hover:not(:disabled) {
+                transform: scale(1.05);
+            }
+        }
+
+        #retosBtn:active:not(:disabled) {
+            transform: scale(0.93);
+        }
+
+        /* El brillo, glow-activo, de css/la-u.css (su halo, en el padre: arriba); el giro, girarHastaQueSePulse (js/utils.js). */
+        #retosBtn:not(:disabled):not(.activo) {
+            animation: glow-activo 3s ease-in-out infinite;
+        }
+
+        /* Imagen dentro del botón retos: cubrir todo el botón */
+        #retosBtn img {
+            position: absolute;
+            top: -1.5%;
+            left: -1.5%;
+            width: 103%;
+            height: 103%;
+            min-width: 103%;
+            min-height: 103%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 0;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            pointer-events: none;
+        }
+
+        .progress-container {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            background-color: #f0f0f0;
+            border-radius: calc((50vh - 7 * var(--vv-px)) / 2);
+            cursor: pointer;
+            position: relative;
+            margin: 0;
+            min-width: 0;
+            overflow: visible;
+            display: flex;
+            align-items: center;
+            border: 0.0625rem solid #ddd;
+            box-shadow: inset 0 0.0625rem 0.1875rem rgba(0,0,0,0.1);
+            touch-action: pan-y; /* el dedo que va de lado arrastra la barra; el que sube o baja es del navegador */
+        }
+
+        .time-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 2;
+            font-size: calc((50vh - 7 * var(--vv-px)) / 4);
+            font-weight: bold;
+            color: #333;
+            gap: 0.2em;
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(#0BDA51, #0BDA51);
+            border-radius: calc(var(--progress-thick) / 2);
+            transition: width 0.1s linear;
+            position: relative;
+            padding-left: calc(1 * var(--vv-px));
+            padding-right: calc(1 * var(--vv-px));
+            box-sizing: border-box;
+        }
+
+        /* Thumb: barra vertical (no círculo) — la mitad de gruesa que la altura,
+           extremos redondeados en píldora. clamp() la mantiene dentro del propio
+           contenedor en ambos lados (antes solo se protegía el izquierdo con
+           max(), así que al 100% de progreso el círculo se salía por la derecha). */
+        .progress-container::after {
+            content: '';
+            position: absolute;
+            left: clamp(0px, calc(var(--bar-w, 0) * 100% - 0.625rem), calc(100% - 1.25rem));
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.25rem;
+            height: 2.5rem;
+            border-radius: 0.625rem;
+            background: #00FF00;
+            border: 0.1875rem solid white;
+            box-shadow: 0 0 0 0.0625rem rgba(0,0,0,0.1);
+            display: block;
+            opacity: 1;
+            pointer-events: none;
+            z-index: 3;
+            transition: left 0.1s linear, opacity 0.2s ease, background 0.2s ease;
+        }
+
+        /* Deshabilitado: rojo estándar de la app (#ED2100) y sin
+           interacción — arrastrar/clicar/tocar no hace nada mientras esté activo. */
+        .progress-container.deshabilitado {
+            pointer-events: none;
+        }
+
+        .progress-container.deshabilitado::after {
+            background: #ED2100;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="audio-player-controls">
+        <!-- Arriba: barra de progreso (ancho completo) -->
+        <div class="progress-top-row">
+            <div class="progress-container deshabilitado" id="progressContainer" aria-label="Barra de progreso de audio">
+                <div id="progressBar"></div>
+                <div class="time-overlay">
+                    <span id="currentTime">00:00</span>
+                    <span>/</span>
+                    <span id="duration">00:00</span>
+                </div>
+            </div>
+        </div>
+        <!-- Abajo: nombre de pista (izquierda) + botones (derecha) -->
+        <div class="bottom-row">
+            <div class="content-left">
+                <div id="titulo-parada" class="titulo-parada">
+                    <span id="titulo-parada-text" class="marquesina-texto"></span>
+                </div>
+            </div>
+            <div class="buttons-right">
+                <button id="retosBtn" aria-label="Retos" disabled>
+                    <img src="imagenes/imagenes-aplicación/H4-fotoretos.png" alt="Retos">
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" preload="metadata" controlsList="nodownload">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <script type="module">
+    import * as bus from './js/mensajeria.js';
+    import logger from './js/logger.js';
+    import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
+    // js/utils.js, además de lo que da, instala al cargarse la captura de `error` y `unhandledrejection` de este frame, la que
+    // avisa al padre.
+    import { ocultarInterfazHastaConfirmar, errorDeUnFichero, volverAPedir, estaEnMarcha, seguirTrasElCorte, textoDeUnAviso, ponerEnMarquesina, girarHastaQueSePulse, cacheDeUltimos } from './js/utils.js';
+    import { instalarLupaDelHijo } from './js/lupa.js';
+    import { instalarHalosDelHijo, girarConHalo } from './js/halos-de-la-u.js';
+    import './js/sin-zoom-de-pagina.js'; // la página entera no se acerca nunca: solo el mapa y las imágenes con su propio zoom
+
+    // ==================== MENSAJERÍA ====================
+    // Este frame habla por el mismo bus que el padre y que todos los demás: un solo camino, con
+    // las mismas garantías en los dos sentidos (orden por tipo, acuse, descarte de fuentes no
+    // autorizadas). Mandar con `parent.postMessage` a pelo desde aquí se salta todas ellas.
+
+    // Ocultar la interfaz AQUI, antes del primer `await` de este modulo, y no mas abajo.
+    //
+    // Un modulo con await de nivel superior deja saltar el `load` del iframe mientras espera:
+    // si el ocultado va despues del await del bus, la interfaz queda visible todo ese tiempo.
+    // MEDIDO al migrar hijo1 al bus: el ocultado paso de ocurrir antes de `load` a ocurrir
+    // despues (iphone12). Vale para CUALQUIER hijo que se pase al bus: el ocultado va antes.
+    //
+    // ocultarInterfazHastaConfirmar guarda el display propio del body, y mostrarInterfaz() se lo devuelve.
+    const mostrarInterfaz = ocultarInterfazHastaConfirmar('block');
+
+    // El MISMO id con el que el padre registra este iframe (los cargadores
+    // de codigo-padre.html). Si no coinciden, el padre le escribe a un sitio y este frame se
+    // presenta como otro, y ninguno de los dos se entera.
+    await bus.inicializarMensajeria({ id: 'hijo3' });
+
+    // La lupa de los botones: dos dedos o Ctrl+rueda sobre este hijo, y el padre lo agranda mientras dura (js/lupa.js).
+    instalarLupaDelHijo();
+
+    // El halo de su botón de retos lo pinta el padre, encima de su marco, que lo cortaría (js/halos-de-la-u.js).
+    instalarHalosDelHijo();
+
+    // Los audios que entrega el padre en AUDIO.REPRODUCIR_REQUEST (su audioData), los dos últimos: el del elemento en curso y el
+    // anterior (cacheDeUltimos, js/utils.js). Este frame no tiene tabla propia.
+    const _audios = cacheDeUltimos(2);
+    let currentAudioId = null;
+    // Reintentos consecutivos de carga agotados para el audio actual — se resetea
+    // en cada cargarYReproducirAudio() nuevo (ver ahí). No cuenta contra un audio
+    // distinto ni contra una recarga futura del mismo id.
+    let _erroresAudioConsecutivos = 0;
+    const MAX_REINTENTOS_AUDIO = 2;
+    // stalled/waiting consecutivos sin una recuperación real ('playing') entre medias
+    // — mismo reseteo que el contador de arriba, más el propio evento 'playing'.
+    let _stallsConsecutivos = 0;
+    const MAX_STALLS_CONSECUTIVOS = 6;
+
+    // Lo que falta (guía §31.1): el audio que no llega se apunta en la lista del bus con el primer fallo de carga (o al
+    // rendirse por atascos sonando), con el número de su respuesta (errorDeUnFichero, js/utils.js), y sale de ella al
+    // llegar. Volverlo a pedir (el 🌐🔄 del aviso, la vuelta de la red, los reintentos lentos) lo recarga sin que suene:
+    // suena al pulsar ▶. Al llegar, el padre lo sabe (AUDIO.ESTADO_ACTUALIZADO 'listo') y vuelve a encender su ▶, que
+    // había apagado al rendirse este audio. Un audio nuevo deja de pedir el anterior.
+    let _audioQueFalta = null;
+
+    /** Apunta el audio actual en lo que falta, si después de preguntar por su número `sigueFaltando()`. */
+    async function _apuntarAudioQueFalta(sigueFaltando) {
+        const audioId = currentAudioId;
+        const src = audioPlayer.currentSrc || audioPlayer.src;
+        if (!audioId || !src) return;
+        const error = await errorDeUnFichero(src);
+        if (currentAudioId !== audioId || !sigueFaltando()) return;
+        _audioQueFalta = audioId;
+        bus.apuntarFalta(audioId, { reintentar: _volverAPedirAudio, error });
+    }
+
+    function _volverAPedirAudio() {
+        if (!audioPlayer.src) return;
+        _erroresAudioConsecutivos = 0;
+        _stallsConsecutivos = 0;
+        volverAPedir(audioPlayer);
+    }
+
+    /** Saca el audio de lo que falta; true si estaba. */
+    function _olvidarAudioQueFalta() {
+        if (!_audioQueFalta) return false;
+        bus.quitarFalta(_audioQueFalta);
+        _audioQueFalta = null;
+        return true;
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // EL ESTADO Y EL REPRODUCTOR
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    // Estado del componente (homologado con otros hijos)
+    const estado = {
+        modo: MODOS.AVENTURA  // El modo, como texto: lo ponen el modoInicial de la confirmación y cada CAMBIO_MODO
+    };
+
+    // Funciones de reproductor (fusionadas y adaptadas)
+    function formatTime(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // El error del audio que no está en la caché de hijo3: se le pide al padre.
+    const NO_LO_TENGO = 'audio_not_found';
+
+    // Le pide al padre un audio que no está en la caché, y espera a tenerlo: llega como todos, en un AUDIO.REPRODUCIR_REQUEST, que
+    // lo guarda y lo prepara, y el padre contesta a esta petición con él ya entregado. Devuelve si ha llegado.
+    async function _pedirAudioAlPadre(audioId) {
+        logger.warn(`[hijo3] Audio ${audioId} no está en caché local — solicitando al padre`);
+        const acuse = await bus.enviarMensajeConConfirmacion({ tipo: TIPOS_MENSAJE.DATOS.SOLICITAR_AUDIOS, destino: 'padre', datos: { audioId } });
+        return acuse?.exito === true;
+    }
+
+    // Prepara el audio en el reproductor, y con `reproducir` (los mandos ▶ y ↻ del padre) lo pone además a sonar. Devuelve
+    // { exito: true }, o { exito: false, error } si no lo puede preparar; un play() que el navegador no deja, lo lanza.
+    async function cargarYReproducirAudio(audioId, reproducir = false) {
+        // El audio que ya está cargado, otra vez: no se toca, y sigue sonando, o en pausa, donde va. Lo vuelve a pedir el
+        // cambio de parada del mismo elemento (la recuperación de hijo2, el elemento que vuelve a empezar), y volver a
+        // cargarlo lo cortaba y lo ponía al principio. Ponerlo al principio, cuando toca, es la orden ⏹ (stop). Un audio que
+        // no llegó (el que falta, o con error) sí se vuelve a cargar.
+        if (!reproducir && audioId === currentAudioId && audioPlayer.src && !audioPlayer.error && _audioQueFalta !== audioId) {
+            logger.debug(`[hijo3] ${audioId} ya está cargado: no se vuelve a cargar`);
+            return { exito: true };
+        }
+        // Un audio nuevo: el anterior ya no hace falta, y deja de pedirse.
+        _olvidarAudioQueFalta();
+        const audioData = _audios.buscar(audioId);
+        if (!audioData) {
+            return { exito: false, error: NO_LO_TENGO };
+        }
+
+        // Guard: si el archivo de audio no está configurado aún (file vacío), devolver
+        // error controlado en lugar de asignar src vacío y disparar MEDIA_ELEMENT_ERROR
+        if (!audioData.file) {
+            logger.warn(`[hijo3] Audio ${audioId} no tiene archivo configurado (pendiente de producción)`);
+            return { exito: false, error: 'audio_file_not_configured' };
+        }
+
+        // Cambiar `src` a un audio que suena lo para sin el evento `pause`: el algoritmo de carga del <audio> quita los
+        // eventos que tuviera pendientes, también el de un pause() justo antes (medido, spec 228 RE-8). Se le dice al padre
+        // aquí, con el id del que sonaba; sin esto lo daría por sonando y su recordatorio «pulse play» callaría. Pasa al
+        // cambiar de elemento con el audio sonando.
+        if (!audioPlayer.paused) _decirEstadoDelAudio('pausado');
+        // Preparar la fuente siempre (permite que el usuario pulse Play más tarde)
+        audioPlayer.src = audioData.file;
+        currentAudioId = audioId;
+        _erroresAudioConsecutivos = 0;
+        _stallsConsecutivos = 0;
+        // La barra es un <div> propio y la pinta el avance del audio (`timeupdate`), que no empieza hasta que el usuario pulsa ▶: sin
+        // esto enseñaría el porcentaje del audio anterior mientras tanto, sobre todo al llegar a una parada.
+        _resetearProgresoVisual();
+
+        if (reproducir) await audioPlayer.play();
+        return { exito: true };
+    }
+
+    /** La barra del audio en `parte` (de 0 a 1): su relleno, su mando y lo que se anuncia. Es quien la pinta, siempre. */
+    function _pintarBarra(parte) {
+        progressBar.style.width = `${parte * 100}%`;
+        progressContainer.style.setProperty('--bar-w', parte);
+        progressContainer.setAttribute('aria-valuenow', Math.round(parte * 100));
+    }
+
+    /** La barra y el tiempo, a cero: al cargar un audio, al terminar y al pararlo. */
+    function _resetearProgresoVisual() {
+        _pintarBarra(0);
+        currentTimeElement.textContent = '00:00';
+    }
+
+    /** El audio, parado y al principio, con su barra a cero: el mando ⏹ y el cambio de modo. */
+    function _pararElAudio() {
+        audioPlayer.pause();
+        audioPlayer.currentTime = 0;
+        _resetearProgresoVisual();
+    }
+
+    // Elementos DOM
+    const audioPlayer = document.getElementById('audioPlayer');
+    const progressBar = document.getElementById('progressBar');
+    const currentTimeElement = document.getElementById('currentTime');
+    const durationElement = document.getElementById('duration');
+    const retosBtn = document.getElementById('retosBtn');
+    const tituloParada = document.getElementById('titulo-parada');
+
+    // El giro de #retosBtn, con su halo: cada 3 s, encendido, hasta que se pulsa; vuelve a empezar con cada elemento.
+    const _volverAGirarRetos = girarHastaQueSePulse(retosBtn, girarConHalo);
+
+    // Event listener para botón de Retos
+    retosBtn.addEventListener('click', async () => {
+        retosBtn.classList.add('activo');
+        await bus.enviarMensaje({ tipo: TIPOS_MENSAJE.RETO.SOLICITAR_RETO, destino: 'padre', datos: {} });
+        logger.info(`[hijo3] Reto pedido al padre`);
+    });
+
+    // La barra del audio se pulsa (el audio va a donde se pulsa) y se arrastra, con ratón y con dedo: los dos llegan por los
+    // eventos de puntero.
+    const progressContainer = document.getElementById('progressContainer');
+    // Hasta aquí no se sabe si el dedo va de lado (arrastra) o sube o baja (no es para la barra), en px.
+    const UMBRAL_DEL_ARRASTRE = 10;
+    // { puntero, x, y, enMarcha, sonaba, parte }, desde que se toca la barra hasta que se suelta.
+    let arrastre = null;
+
+    const _hayDuracion = () => Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0;
+
+    /** La parte de la barra (de 0 a 1) que cae en `clientX`. */
+    function _parteDeLaBarra(clientX) {
+        const { left, width } = progressContainer.getBoundingClientRect();
+        return Math.max(0, Math.min(1, (clientX - left) / width));
+    }
+
+    /** Lleva el audio, y su barra, a esa parte. Sin un audio cargado no hay a dónde ir, y la barra se queda como está. */
+    function _irALaParte(parte) {
+        if (!_hayDuracion()) {
+            logger.warn('[hijo3] Sin audio cargado: la barra no se mueve');
+            return;
+        }
+        _pintarBarra(parte);
+        audioPlayer.currentTime = parte * audioPlayer.duration;
+    }
+
+    progressContainer.addEventListener('click', (e) => _irALaParte(_parteDeLaBarra(e.clientX)));
+
+    progressContainer.addEventListener('pointerdown', (e) => {
+        if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return; // solo un dedo, o el botón izquierdo del ratón
+        arrastre = { puntero: e.pointerId, x: e.clientX, y: e.clientY, enMarcha: false, sonaba: false, parte: 0 };
+    });
+
+    progressContainer.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== arrastre?.puntero) return;
+        if (!arrastre.enMarcha) {
+            const dx = Math.abs(e.clientX - arrastre.x);
+            const dy = Math.abs(e.clientY - arrastre.y);
+            if (dy > UMBRAL_DEL_ARRASTRE && dy > dx * 1.5) { arrastre = null; return; } // sube o baja
+            if (dx <= UMBRAL_DEL_ARRASTRE || dx <= dy * 1.5 || !_hayDuracion()) return;
+            arrastre.enMarcha = true;
+            // Mientras se arrastra, el audio calla; al soltar, sigue si sonaba.
+            arrastre.sonaba = _hayReproduccionEnCurso();
+            if (arrastre.sonaba) audioPlayer.pause();
+            try { progressContainer.setPointerCapture(e.pointerId); } catch (error) { logger.debug(`[hijo3] Arrastre sin captura del puntero: ${error.message}`); }
+        }
+        arrastre.parte = _parteDeLaBarra(e.clientX);
+        _pintarBarra(arrastre.parte);
+    });
+
+    /** Se suelta la barra, o el navegador se queda con el gesto: el audio va a donde estaba el dedo. Sin arrastre, de la pulsación se encarga su `click`. */
+    function _soltarLaBarra(e) {
+        if (e.pointerId !== arrastre?.puntero) return;
+        const { enMarcha, sonaba, parte } = arrastre;
+        arrastre = null;
+        if (!enMarcha) return;
+        _irALaParte(parte);
+        if (sonaba) audioPlayer.play().catch((err) => logger.warn('[hijo3] El audio no sigue al soltar la barra:', err?.message));
+    }
+    progressContainer.addEventListener('pointerup', _soltarLaBarra);
+    progressContainer.addEventListener('pointercancel', _soltarLaBarra);
+
+    // Lo que dice el reproductor: el avance, a la barra; y su estado, al padre.
+    audioPlayer.addEventListener('timeupdate', () => {
+        // Mientras se arrastra, la barra la lleva el dedo: pausar el audio manda todavía un `timeupdate`.
+        if (_hayDuracion() && !arrastre?.enMarcha) {
+            _pintarBarra(audioPlayer.currentTime / audioPlayer.duration);
+            currentTimeElement.textContent = formatTime(audioPlayer.currentTime);
+        }
+    });
+
+    // El estado del audio actual, al padre (AUDIO.ESTADO_ACTUALIZADO): 'reproduciendo', 'pausado' o 'listo'. Un solo sitio
+    // lo manda: los eventos del reproductor y el cambio de fichero de un audio que suena (cargarYReproducirAudio). Con
+    // `destino`: sin él no llegaría a nadie (hijo3 no tiene iframes propios), y el recordatorio «pulse play» del padre
+    // (codigo-padre.html) creería que el audio sigue sonando.
+    function _decirEstadoDelAudio(estado) {
+        if (!currentAudioId) return;
+        bus.enviarMensaje({ tipo: TIPOS_MENSAJE.AUDIO.ESTADO_ACTUALIZADO, destino: 'padre', datos: { audioId: currentAudioId, estado } });
+    }
+
+    audioPlayer.addEventListener('loadedmetadata', () => {
+        durationElement.textContent = formatTime(audioPlayer.duration);
+        // El audio que no llegaba ha llegado: sale de lo que falta, y el padre vuelve a encender su ▶.
+        if (_olvidarAudioQueFalta()) _decirEstadoDelAudio('listo');
+    });
+
+    audioPlayer.addEventListener('play', () => _decirEstadoDelAudio('reproduciendo'));
+
+    audioPlayer.addEventListener('pause', () => _decirEstadoDelAudio('pausado'));
+
+    audioPlayer.addEventListener('ended', async () => {
+        // La parada/tramo activo no cambia solo porque termine el audio — eso lo decide
+        // el padre (avanzar, o el tramo se completa solo) y llega como un nuevo
+        // AUDIO.REPRODUCIR_REQUEST aparte. Pero visualmente la barra no debe quedarse
+        // clavada al 100% mientras tanto: se resetea aquí para que, si el usuario
+        // reproduce esta misma pista otra vez antes de avanzar, empiece desde 0 — igual
+        // que al cargar una pista nueva (cargarYReproducirAudio → _resetearProgresoVisual).
+        _resetearProgresoVisual();
+        if (currentAudioId) {
+            await bus.enviarMensaje({
+                tipo: TIPOS_MENSAJE.AUDIO.FIN_REPRODUCCION,
+                destino: 'padre',
+                datos: { audioId: currentAudioId }
+            });
+        }
+    });
+
+    // Reutilizado por el error nativo agotado y por el atasco de stalled/waiting sin
+    // recuperar (más abajo): el padre no necesita distinguir el origen técnico, solo
+    // que este audio no se puede reproducir — ya rescata pending.audio (§31.7a).
+    function _avisarFalloAudioAlPadre(motivo) {
+        bus.enviarMensaje({
+            tipo: TIPOS_MENSAJE.AUDIO.ERROR,
+            destino: 'padre',
+            datos: { audioId: currentAudioId, error: motivo }
+        });
+    }
+
+    // Micro-cortes durante la reproducción: el navegador dispara 'stalled' (no llegan
+    // datos nuevos) o 'waiting' (se quedó sin buffer) sin que sea un error real — casi
+    // siempre se recupera solo. Pedirle que siga tras una espera corta (seguirTrasElCorte,
+    // js/utils.js, la misma del vídeo de un tramo) resuelve el hipo sin molestar al padre.
+    // Pero a diferencia de vídeo, aquí no hay ningún timeout de seguridad que lo acote —
+    // sin el contador de abajo, un atasco real (no un hipo) reintentaría en silencio para
+    // siempre.
+    // El guard va ANTES del contador, no solo antes del play(), y es deliberado:
+    // 'stalled' y 'waiting' los dispara el navegador tambien mientras CARGA, no solo
+    // mientras reproduce, y al activarse un elemento su audio se carga sin reproducirlo
+    // (_solicitarAudioParaParada en el padre). Sin el guard pasaban dos cosas:
+    //
+    //   1. El setTimeout arrancaba el audio SIN que nadie pulsara play — el usuario
+    //      llega a la parada, la red hipa al cargar, y 300ms despues suena solo.
+    //   2. Cada hipo de carga sumaba en _stallsConsecutivos y, al pasar de MAX_STALLS_CONSECUTIVOS,
+    //      _avisarFalloAudioAlPadre('reproduccion_atascada') mandaba AUDIO.ERROR ->
+    //      _marcarAudioNoDisponible() -> pending.audio = true. Es decir, el audio
+    //      quedaba dado por escuchado por una carga lenta (§31.7a).
+    //
+    // El criterio es que el audio esté en marcha (estaEnMarcha, js/utils.js): en una reproduccion
+    // real interrumpida por falta de datos el elemento NO esta paused, asi que el micro-corte
+    // legitimo se recupera. Es tambien el del arrastre de la barra, que calla el audio mientras
+    // dura y lo vuelve a poner si sonaba.
+    function _hayReproduccionEnCurso() {
+        return estaEnMarcha(audioPlayer);
+    }
+
+    audioPlayer.addEventListener('stalled', () => {
+        if (!_hayReproduccionEnCurso()) return;
+        if (_registrarStallYComprobarLimite()) return;
+        seguirTrasElCorte(audioPlayer, 300);
+    });
+
+    audioPlayer.addEventListener('waiting', () => {
+        if (!_hayReproduccionEnCurso()) return;
+        if (_registrarStallYComprobarLimite()) return;
+        seguirTrasElCorte(audioPlayer, 500);
+    });
+
+    // 'playing' (no 'play') confirma que de verdad hay datos fluyendo de nuevo, no solo
+    // que se llamó a .play() — es la señal de recuperación real que resetea el contador.
+    audioPlayer.addEventListener('playing', () => {
+        _stallsConsecutivos = 0;
+        _olvidarAudioQueFalta();
+    });
+
+    // Cuenta stalled/waiting consecutivos sin una recuperación real entre medias.
+    // Devuelve true cuando ya se ha agotado el límite (y en ese caso el listener que
+    // llama debe abstenerse de reintentar) — una sola vez se envía el aviso al padre,
+    // las llamadas siguientes siguen devolviendo true sin volver a avisar.
+    function _registrarStallYComprobarLimite() {
+        if (_stallsConsecutivos > MAX_STALLS_CONSECUTIVOS) return true;
+        _stallsConsecutivos++;
+        if (_stallsConsecutivos <= MAX_STALLS_CONSECUTIVOS) return false;
+        logger.warn(`[hijo3] ${_stallsConsecutivos} stalled/waiting consecutivos sin recuperar, se avisa al padre`);
+        _avisarFalloAudioAlPadre('reproduccion_atascada');
+        void _apuntarAudioQueFalta(() => _stallsConsecutivos > MAX_STALLS_CONSECUTIVOS);
+        return true;
+    }
+
+    audioPlayer.addEventListener('error', () => {
+        // A diferencia de stalled/waiting, aqui el reintento de CARGA si es legitimo
+        // con el audio en pausa: un fichero que no existe o un corte de red al
+        // descargarlo es un fallo real que hay que reintentar y, si persiste, avisar al
+        // padre. Un idioma sin grabar no pasa por aquí: su audio llega sin fichero y no se carga (§25.5f).
+        // Lo que no es legitimo es el play() posterior: recargar no autoriza a sonar.
+        // Por eso, al volver a pedirlo, se mira si sigue en marcha: con el fallo puede estar sonando,
+        // y en la espera lo ha podido parar el usuario.
+        // El primer fallo de este audio lo apunta en lo que falta: el aviso sale ya, con los reintentos detrás. Si mientras
+        // se pregunta por su número llega (sus metadatos), no se apunta.
+        if (_erroresAudioConsecutivos === 0) void _apuntarAudioQueFalta(() => audioPlayer.readyState < audioPlayer.HAVE_METADATA);
+        // Fallo real de carga (fallo puntual del servidor para este fichero, corte de
+        // cobertura móvil): un fallo aislado no debe avisar al padre a la primera —
+        // reintentar pidiéndolo otra vez (volverAPedir, js/utils.js) con backoff, igual que
+        // reproducirVideoConBuffer() hace para vídeo (js/video-playback-utils.js). El
+        // listener no es {once:true} a propósito: cada vuelta a pedirlo del reintento
+        // puede volver a disparar 'error', y hace falta seguir escuchando para
+        // reintentar de nuevo hasta agotar MAX_REINTENTOS_AUDIO.
+        if (_erroresAudioConsecutivos < MAX_REINTENTOS_AUDIO) {
+            _erroresAudioConsecutivos++;
+            const intento = _erroresAudioConsecutivos;
+            logger.warn(`[hijo3] Error de audio, reintento ${intento}/${MAX_REINTENTOS_AUDIO}: ${audioPlayer.currentSrc || audioPlayer.src}`);
+            const fallido = audioPlayer.src;
+            setTimeout(() => {
+                if (audioPlayer.src !== fallido) return; // el elemento ya tiene otro audio, o este ya se ha vuelto a pedir
+                // Antes de volver a pedirlo: la dirección nueva lo deja en pausa.
+                const sigueEnMarcha = _hayReproduccionEnCurso();
+                volverAPedir(audioPlayer);
+                if (sigueEnMarcha) audioPlayer.play().catch((e) => logger.debug('[hijo3] El audio que sonaba no ha vuelto a sonar:', e?.message));
+            }, 600 * intento);
+            return;
+        }
+
+        // Reintentos agotados: fallo real, avisar al padre.
+        _avisarFalloAudioAlPadre(audioPlayer.error?.message || 'Error desconocido');
+    });
+
+    // Reacción local a un modo recibido del padre (nunca difunde nada): lo guarda (estado.modo, como texto) y recalcula si
+    // se puede arrastrar la barra de progreso del audio (_actualizarSeekHabilitado: habilitado = _seekHabilitadoPorPadre ||
+    // en CASA), aplicado por CSS (pointer-events).
+    function sincronizarSeekPorModo(modo) {
+        estado.modo = modo;
+        logger.info(`[hijo3] Modo: ${modo}`);
+        _actualizarSeekHabilitado();
+    }
+
+    // El thumb de la barra de progreso se puede arrastrar en 2 casos: el padre ha
+    // confirmado que #audio-main-toggle-btn está habilitado (hay audio real que
+    // controlar), o estamos en modo CASA (sin restricciones de GPS/rango real).
+    // _seekHabilitadoPorPadre llega vía CONTROL.HABILITAR/DESHABILITAR {control:'progressBar'}.
+    let _seekHabilitadoPorPadre = false;
+    function _actualizarSeekHabilitado() {
+        progressContainer.classList.toggle('deshabilitado', !_seekHabilitadoPorPadre && estado.modo !== MODOS.CASA);
+    }
+
+    // Inicialización y controladores (adaptados a mensajería actual)
+    try {
+        // Ya oculto al principio del modulo, antes de los awaits: ver alli el porque. La enseñan solo la confirmación del
+        // padre y el último recurso del apretón de manos (alAgotarse): un solo camino, sin guarda.
+        function mostrarUI() {
+            mostrarInterfaz();
+            logger.info('[hijo3] UI visible tras PADRE_CONFIRMA_HIJO_LISTO');
+        }
+
+        // La serie de HIJO_LISTO en marcha (bus.enviarHijoListoConReintento), una sola: PADRE_CONFIRMA_HIJO_LISTO la para.
+        let _hijoListo = null;
+
+        // NOTA: HIJO_PREPARADO se envía MÁS ABAJO, DESPUÉS de registrar todos los controladores críticos.
+        // Esto garantiza que el padre no envíe PADRE_DATOS antes de que los controladores estén listos.
+
+        // ============================================================
+        // CONTROLADOR 1: SISTEMA.PADRE_DATOS
+        // ============================================================
+        bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, async (mensaje) => {
+            logger.info(`[hijo3][PADRE_DATOS] Datos del padre recibidos desde ${mensaje.origen}`);
+            _hijoListo ??= bus.enviarHijoListoConReintento({ prefijoLog: '[hijo3]', alAgotarse: mostrarUI });
+        });
+
+        /**
+         * Controlador: SISTEMA.PADRE_CONFIRMA_HIJO_LISTO
+         * Descripción: Recibe confirmación del padre de que los controladores están listos
+         * Origen esperado: padre
+         * Respuesta: ninguna
+         */
+        bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, async (mensaje) => {
+            const logPrefix = `[hijo3][PADRE_CONFIRMA_HIJO_LISTO][${mensaje.origen}]`;
+
+            try {
+                logger.info(`${logPrefix} Confirmación recibida del padre - controladores listos`);
+
+                // Parar los reintentos de HIJO_LISTO: el padre lo ha confirmado.
+                _hijoListo?.parar();
+
+                // El modo llega por `modoInicial` al conectarse y por CAMBIO_MODO después; aquí no se aparca nada (un solo camino: GUIA-COMPLETA.md §10.11).
+
+                // Mostrar UI ahora que el padre confirmó
+                mostrarUI();
+
+                // El modo con el que lo conecta el padre: con él, si la barra del audio se puede arrastrar (sincronizarSeekPorModo).
+                const { modoInicial } = mensaje.datos || {};
+                if (modoInicial) {
+                    logger.info(`${logPrefix} Modo inicial recibido: ${modoInicial}`);
+                    sincronizarSeekPorModo(modoInicial);
+                    logger.debug(`${logPrefix} Interfaz actualizada según modo inicial`);
+                }
+            } catch (error) {
+                logger.error(`${logPrefix} Error procesando confirmación del padre:`, error);
+            }
+        });
+
+        // Controlador para reproducir audio (REQUEST del padre)
+        bus.registrarControlador(TIPOS_MENSAJE.AUDIO.REPRODUCIR_REQUEST, async (mensaje) => {
+            try {
+                logger.debug(`[hijo3] REPRODUCIR_REQUEST recibido:`, mensaje.datos);
+
+                const { audioId, audioData } = mensaje.datos || {};
+                if (audioData) {
+                    _audios.guardar(audioId, audioData);
+                } else {
+                    logger.warn(`[hijo3] REPRODUCIR_REQUEST sin audioData para ${audioId}: se busca en la caché y, si no está, se le pide al padre`);
+                }
+
+                if (!audioId) {
+                    throw new Error('audioId no proporcionado');
+                }
+
+                // La respuesta al padre es este valor de retorno, { exito } o { exito: false, error }, que el bus manda como acuse
+                // (enviarMensajeConConfirmacion); no hay otro mensaje de vuelta. Del fallo, el padre lee el error y lo apunta.
+                const resultado = await cargarYReproducirAudio(audioId);
+                // El padre no lo ha encontrado al mandarlo, y la caché tampoco lo tiene: se le pide otra vez, sin esperarlo aquí, porque
+                // llega en otro mensaje de este mismo tipo, que espera a que este termine.
+                if (resultado.error === NO_LO_TENGO) void _pedirAudioAlPadre(audioId).catch((e) => logger.error(`[hijo3] El audio ${audioId}, pedido al padre, no llega: ${e?.message}`));
+                return resultado;
+            } catch (error) {
+                logger.error(`[hijo3] Error procesando REPRODUCIR_REQUEST:`, error);
+                return { exito: false, error: error.message };
+            }
+        });
+
+        // El rechazo de su petición de reto (RETO.SOLICITAR_RETO, su botón de retos): el padre lo manda a quien lo pidió
+        // (_hdl_RETO_SOLICITAR, codigo-padre.html) cuando no hay reto que dar. Queda en el registro.
+        bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.NACK, (mensaje) => {
+            logger.warn(`[hijo3][SISTEMA.NACK][${mensaje.origen}] Petición rechazada, ${textoDeUnAviso(mensaje.datos)}`);
+        });
+
+        /**
+         * Controlador: SISTEMA.CAMBIO_MODO
+         * Descripción: para el audio, lo vuelve al principio y pone su barra a cero (_pararElAudio); guarda el modo y
+         * recalcula si se puede arrastrar la barra (sincronizarSeekPorModo). Contesta ENTENDIDO y EFECTUADO.
+         */
+        bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO, async (mensaje) => {
+            const logPrefix = `[hijo3][CAMBIO_MODO]`;
+
+            try {
+                // Extraer y validar datos
+                const { modo } = mensaje.datos || {};
+                if (!esModoValido(modo)) {
+                    logger.error(`${logPrefix} Modo inválido: ${modo}`);
+                    await bus.enviarMensaje({
+                        tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
+                        destino: 'padre',
+                        datos: { codigo: 'MODO_INVALIDO', mensaje: `Modo inválido: ${modo}` }
+                    });
+                    return;
+                }
+
+                // Enviar ENTENDIDO
+                logger.info(`${logPrefix} Cambio de modo a "${modo}" entendido`);
+
+                // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajeria (GUIA-COMPLETA.md §26.8).
+                await bus.enviarMensaje({
+                    destino: 'padre',
+                    tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
+                    datos: {
+                        timestamp: Date.now(),
+                        mensajeId: mensaje.datos?.mensajeId
+                    }
+                });
+
+                // Procesar cambio
+                logger.info(`${logPrefix} Procesando cambio a modo: ${modo}`);
+                // El audio, parado y al principio, como con ⏹, y hijo3 olvida cuál era. Si sonaba, se le dice al padre aquí, con su id:
+                // el evento `pause` llega cuando ya lo ha olvidado.
+                if (!audioPlayer.paused) _decirEstadoDelAudio('pausado');
+                _pararElAudio();
+                currentAudioId = null;
+                logger.debug(`${logPrefix} Estado de audio reseteado`);
+                sincronizarSeekPorModo(modo);
+
+                // Enviar EFECTUADO
+                logger.info(`${logPrefix} Cambio de modo a "${modo}" efectuado`);
+                await bus.enviarMensaje({
+                    destino: 'padre',
+                    tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO,
+                    datos: {
+                        timestamp: Date.now(),
+                        mensajeId: mensaje.datos?.mensajeId
+                    }
+                });
+
+            } catch (error) {
+                logger.error(`${logPrefix} Error:`, error);
+                await bus.enviarMensaje({
+                    tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
+                    destino: 'padre',
+                    datos: { codigo: 'CAMBIO_MODO_FALLIDO', mensaje: error.message }
+                });
+            }
+        });
+
+        /**
+         * Controlador: CONTROL.HABILITAR
+         * Descripción: Habilita controles específicos según el mensaje del padre
+         */
+        bus.registrarControlador(TIPOS_MENSAJE.CONTROL.HABILITAR, async (mensaje) => {
+            try {
+                const { control, razon } = mensaje.datos;
+                logger.info(`[hijo3] CONTROL.HABILITAR recibido para: ${control}${razon ? ` (${razon})` : ''}`);
+
+                // retosBtn se controla en ambos modos (aventura y casa)
+                if (control === 'retosBtn') {
+                    retosBtn.disabled = false;
+                    retosBtn.classList.remove('activo');
+                    logger.debug(`[hijo3] Botón de retos habilitado`);
+                } else if (control === 'progressBar') {
+                    // progressBar también se controla en ambos modos — _actualizarSeekHabilitado
+                    // decide el resultado real combinando esto con el modo (ver su comentario).
+                    _seekHabilitadoPorPadre = true;
+                    _actualizarSeekHabilitado();
+                    logger.debug(`[hijo3] Barra de progreso: habilitación del padre recibida`);
+                } else {
+                    logger.warn(`[hijo3] CONTROL.HABILITAR para un control que hijo3 no tiene: ${control}`);
+                }
+            } catch (error) {
+                logger.error(`[hijo3] Error en CONTROL.HABILITAR:`, error);
+            }
+        });
+
+        /**
+         * Controlador: CONTROL.DESHABILITAR
+         * Descripción: Deshabilita controles específicos según el mensaje del padre
+         */
+        bus.registrarControlador(TIPOS_MENSAJE.CONTROL.DESHABILITAR, async (mensaje) => {
+            try {
+                const { control, razon } = mensaje.datos;
+                logger.info(`[hijo3] CONTROL.DESHABILITAR recibido para: ${control}${razon ? ` (${razon})` : ''}`);
+
+                // retosBtn se controla en ambos modos (aventura y casa)
+                if (control === 'retosBtn') {
+                    retosBtn.disabled = true;
+                    logger.debug(`[hijo3] Botón de retos deshabilitado`);
+                } else if (control === 'progressBar') {
+                    _seekHabilitadoPorPadre = false;
+                    _actualizarSeekHabilitado();
+                    logger.debug(`[hijo3] Barra de progreso: deshabilitación del padre recibida`);
+                } else {
+                    logger.warn(`[hijo3] CONTROL.DESHABILITAR para un control que hijo3 no tiene: ${control}`);
+                }
+            } catch (error) {
+                logger.error(`[hijo3] Error en CONTROL.DESHABILITAR:`, error);
+            }
+        });
+
+        // El banner con el rótulo del elemento (lo compone el padre: js/nombres-en-pantalla.js): si no cabe, corre en
+        // marquesina, con la común (ponerEnMarquesina, js/utils.js), que mide solo el último rótulo que llegó (spec 247).
+        // Entre vuelta y vuelta, cuatro brújulas: con una sola al final del rótulo, en el móvil no se veía dónde acaba y
+        // dónde vuelve a empezar (decisión del usuario).
+        const SEPARADOR_DEL_BANNER = '🧭 🧭 🧭 🧭';
+        function _ponerTituloParada(titulo) {
+            void ponerEnMarquesina(tituloParada, titulo || '', { separador: SEPARADOR_DEL_BANNER });
+        }
+
+        // Controlador: NAVEGACION.CAMBIO_PARADA (pone el rótulo del elemento en el banner y prepara el botón de retos para él)
+        bus.registrarControlador(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, async (mensaje) => {
+            const logPrefix = `[hijo3][NAVEGACION.CAMBIO_PARADA][${mensaje.origen}]`;
+            try {
+                const { idPunto = null, titulo = null } = mensaje.datos || {};
+                logger.info(`${logPrefix} Cambio de parada recibido: ${idPunto}`);
+                _ponerTituloParada(titulo);
+                // Resetear botón retos al cambiar de parada
+                retosBtn.classList.remove('activo');
+                _volverAGirarRetos();
+            } catch (error) {
+                logger.warn(`${logPrefix} Error procesando CAMBIO_PARADA:`, error);
+            }
+        });
+
+        // ▶ y ↻ con el reproductor vacío, o con otro audio: se prepara el suyo y se pone a sonar. Si hijo3 no lo tiene (el hijo3 que
+        // recarga el supervisor en CASA nace sin audio), se lo pide antes al padre.
+        async function _prepararYPonerASonar(audioId) {
+            let resultado = await cargarYReproducirAudio(audioId, true);
+            if (resultado.error === NO_LO_TENGO && await _pedirAudioAlPadre(audioId)) resultado = await cargarYReproducirAudio(audioId, true);
+            if (!resultado.exito) throw new Error(resultado.error || 'carga_fallida');
+        }
+
+        async function _manejarAudioControl(comando, audioId, logPrefix) {
+            logger.info(`${logPrefix} Ejecutando comando de audio: ${comando}`);
+            try {
+                if (comando === 'play') {
+                    if (!audioPlayer.src && audioId) await _prepararYPonerASonar(audioId);
+                    else await audioPlayer.play();
+                } else if (comando === 'pause') {
+                    audioPlayer.pause();
+                } else if (comando === 'stop') {
+                    _pararElAudio();
+                } else if (comando === 'replay') {
+                    const objetivo = audioId || currentAudioId;
+                    if (objetivo && (!audioPlayer.src || currentAudioId !== objetivo)) {
+                        await _prepararYPonerASonar(objetivo);
+                    } else {
+                        audioPlayer.currentTime = 0;
+                        await audioPlayer.play();
+                    }
+                } else {
+                    throw new Error(`Comando de audio no soportado: ${comando}`);
+                }
+            } catch (error) {
+                // audioPlayer.play() puede rechazar (autoplay bloqueado por el navegador) y el audio puede no prepararse (el padre
+                // tampoco lo tiene, o no tiene fichero): en los dos casos se avisa al padre con SISTEMA.ERROR
+                // (AUDIO_CONTROL_FALLIDO) en vez de perder el fallo en el log.
+                logger.warn(`${logPrefix} Comando de audio '${comando}' falló:`, error && error.message ? error.message : error);
+                await bus.enviarMensaje({ destino: 'padre', tipo: TIPOS_MENSAJE.SISTEMA.ERROR, datos: { codigo: 'AUDIO_CONTROL_FALLIDO', mensaje: error && error.message ? error.message : String(error), comando, timestamp: Date.now() } });
+                return;
+            }
+        }
+
+        // Controlador para acciones de UI del padre (controles de audio del overlay)
+        bus.registrarControlador(TIPOS_MENSAJE.UI.ACCION_USUARIO, async (mensaje) => {
+            const logPrefix = `[hijo3][UI.ACCION_USUARIO][${mensaje.origen}]`;
+            try {
+                const { accion, comando, audioId } = mensaje?.datos || {};
+                if (accion === 'audio_control') {
+                    await _manejarAudioControl(comando, audioId, logPrefix);
+                } else {
+                    logger.warn(`${logPrefix} Acción no reconocida:`, { accion });
+                }
+            } catch (error) {
+                logger.error(`${logPrefix} Error procesando acción UI:`, error);
+            }
+        });
+
+        // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): el reproductor, su barra, el rótulo del elemento y
+        // el botón de retos. Si falta alguno no se dice «preparado», y el padre lo recarga; el bus lo vuelve a mirar en cada latido.
+        bus.declararMontaje({
+            piezas: { 'el reproductor de audio': audioPlayer, 'la barra del audio': progressContainer, 'el rótulo del elemento': tituloParada, 'el botón de retos': retosBtn },
+        });
+        if (await bus.anunciarPreparado()) {
+            logger.debug('[hijo3] HIJO_PREPARADO enviado; esperando PADRE_DATOS');
+        }
+
+        logger.info(`[hijo3] Inicialización completada exitosamente`);
+    } catch (error) {
+        logger.error(`[hijo3] Error durante la inicialización:`, error);
+    }
+    </script>
+</body>
+</html>

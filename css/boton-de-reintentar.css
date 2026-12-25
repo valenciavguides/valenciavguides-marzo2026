@@ -1,0 +1,61 @@
+/*
+ * css/boton-de-reintentar.css — el botón de reintentar, con su franja y su cuenta atrás (js/boton-de-reintentar.js).
+ *
+ * La franja va debajo de la imagen de su ventana, que es una columna: la imagen, flexible, arriba, y la franja, fija, abajo.
+ * Así el botón no tapa la foto. El botón, transparente y con un borde fino; mientras cuenta, apagado y más claro. El número,
+ * encima de la franja. Todo mide lo que mide en el móvil de referencia, por la regla de tres (js/escala.js): igual en el
+ * padre y en la página «sin internet», que tienen letras raíz distintas. La cargan los dos.
+ */
+.reintentar-franja {
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: calc(99 * var(--vv-px));
+    margin-top: calc(9 * var(--vv-px));
+    background: rgba(0, 0, 0, 0.85);
+    border-radius: 0 0 calc(7.2 * var(--vv-px)) calc(7.2 * var(--vv-px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reintentar-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(15.75 * var(--vv-px)) calc(27 * var(--vv-px));
+    background: transparent;
+    color: var(--vv-color-sobre-oscuro);
+    border: calc(2.25 * var(--vv-px)) solid rgba(255, 255, 255, 0.35);
+    border-radius: calc(15.75 * var(--vv-px));
+    /* Lo que se ve en él son emojis, no texto: a la medida del botón. */
+    font-size: calc(20 * var(--vv-px));
+    line-height: 1;
+    cursor: pointer;
+}
+
+.reintentar-boton:active { transform: scale(0.96); }
+
+/* Contando: no responde, y se ve. */
+.reintentar-boton:disabled {
+    opacity: 0.4;
+    cursor: default;
+    transform: none;
+}
+
+/* El número de la cuenta atrás, encima de la franja, con la letra de la hoja común (css/textos.css); vacío, no se ve. */
+.reintentar-cuenta {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 7 * var(--vv-px));
+    transform: translateX(-50%);
+    z-index: 1;
+    min-width: calc(45 * var(--vv-px));
+    font-size: calc(36 * var(--vv-px));
+    font-weight: bold;
+    line-height: 1;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 calc(2 * var(--vv-px)) calc(8 * var(--vv-px)) rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+}

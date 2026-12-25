@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+<title>Puzzle - València be Guides</title>
+<!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+<script src="js/escala.js"></script>
+<link rel="stylesheet" href="css/textos.css" />
+<link rel="stylesheet" href="css/boton-cerrar.css" />
+<link rel="stylesheet" href="css/botones-mundo.css" />
+<style>
+    /* La letra raíz (mide los em y los rem): el 2,5 % del lado corto del móvil de referencia, 10,275 px, por la regla de
+       tres (js/escala.js, que mide con la pantalla del padre también dentro de este iframe). Los tamaños de texto, los de
+       css/textos.css. */
+    html { font-size: calc(10.275 * var(--vv-px)); }
+    body {
+        margin: 0;
+        overflow: hidden; /* Evita barras de desplazamiento en el body */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        height: 100dvh; /* iOS Safari: excluye chrome del navegador */
+        /* Sin la zona segura de la pantalla: el puzzle va siempre dentro de otro marco, y la deja quien lo pone (en P6,
+           #puzzle-container; en los retos, la ventana de hijo4, que ya va entre los dos huecos). */
+        box-sizing: border-box;
+        background: #f0f0f0;
+    }
+    #puzzleWrapper {
+        position: relative;
+        box-sizing: border-box; /* El borde, dentro de la medida: si no, el de arriba y el de abajo se salen de la pantalla */
+        width: 100%;
+        height: 100%;
+        max-width: 61.875rem;
+        background-color: white; /* Color de fondo del contenedor del puzzle */
+        border: 0.25rem solid #007bff; /* Borde de 0.25rem de grosor y color azul */
+        border-radius: 0.5rem;
+        overflow: hidden; /* Oculta cualquier cosa que se salga de este contenedor */
+    }
+    /* El alto de la barra de los botones: el del más alto, la ✗ (css/boton-cerrar.css; la bola, css/botones-mundo.css, mide
+       algo menos), con un margen arriba y abajo. Debajo de ella empieza el tablero. */
+    #puzzleWrapper {
+        --alto-de-la-barra: calc(max(var(--vv-boton-mundo), var(--vv-equis)) + 0.8rem);
+    }
+    #topBar {
+        position: absolute; /* Posiciona la barra de botones absolutamente */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: var(--alto-de-la-barra);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 1rem;
+        background-color: rgba(0,0,0,0.5);
+        color: var(--vv-color-sobre-oscuro);
+        z-index: 20; /* Asegura que esté por encima del canvas */
+        box-sizing: border-box;
+    }
+    /* Los tres botones, en una fila flexible: la caja mide lo que ellos. Como línea de texto tomaría la letra del cuerpo
+       (css/textos.css), mucho mayor que la escala del puzzle en un teléfono, y la barra crecería hasta tapar la parte de
+       arriba del lienzo. Empezar otra vez es la bola roja con ↺ (css/botones-mundo.css), como la del vídeo de
+       introducción; saltar, la ✗ de la app (css/boton-cerrar.css), como el saltar del vídeo y el de un reto. */
+    #leftControls {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+    /* La pausa no tiene pareja en la app: redonda y del tamaño de las bolas, en el azul del puzzle. */
+    #pauseBtn {
+        width: var(--vv-boton-mundo);
+        height: var(--vv-boton-mundo);
+        border-radius: 50%;
+        border: none;
+        padding: 0;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: calc(24.5 * var(--vv-px));
+        background-color: #0069d9;
+        color: var(--vv-color-sobre-oscuro);
+        box-shadow: 0 calc(6 * var(--vv-px)) calc(20 * var(--vv-px)) rgba(0,0,0,0.35);
+        cursor: pointer;
+    }
+    #pauseBtn:hover:not(:disabled) {
+        background-color: #0056b3;
+    }
+    #pauseBtn:active:not(:disabled) {
+        transform: scale(0.93);
+        box-shadow: none;
+    }
+    /* Apagada, atenuada como las bolas apagadas y los botones de los retos (retos-hijo4.html). */
+    #pauseBtn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+    #timer {
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+    /* El tablero y, justo encima, el lienzo de los efectos: los dos, debajo de la barra de los botones. */
+    canvas {
+        display: block;
+        margin-top: var(--alto-de-la-barra); /* Espacio para que los botones queden arriba */
+        width: 100%;
+        height: calc(100% - var(--alto-de-la-barra));
+    }
+    #puzzleCanvas {
+        touch-action: none; /* Previene el scroll/zoom del navegador al tocar el tablero */
+    }
+    #efectos {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 10;
+        pointer-events: none;
+    }
+    #errorMsg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 2em;
+        border-radius: 0.625rem;
+        box-shadow: 0 0.3125rem 0.9375rem rgba(0,0,0,0.3);
+        font-size: var(--vv-texto-cuerpo);
+        color: #d32f2f;
+        text-align: center;
+        z-index: 100;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div id="puzzleWrapper">
+  <div id="topBar">
+    <div id="leftControls">
+      <button type="button" id="restartBtn" class="btn-mundo-rojo" aria-label="Reiniciar" title="Reiniciar" disabled>
+        <div class="contenedor-replay"><span class="icono-replay">↺</span></div>
+        <div class="contenedor-replay segunda"><span class="icono-replay">↺</span></div>
+      </button>
+      <button type="button" id="pauseBtn" aria-label="Pausa" title="Pausa" disabled>⏸️</button>
+      <button type="button" id="skipBtn" class="btn-cerrar-overlay btn-cerrar-en-linea" aria-label="Saltar puzzle" title="Saltar puzzle"></button>
+    </div>
+    <span id="timer">03:00</span>
+  </div>
+  <canvas id="puzzleCanvas"></canvas>
+  <canvas id="efectos"></canvas>
+  <div id="errorMsg">
+    <strong id="errorText"></strong>
+  </div>
+</div>
+<script type="module">
+import * as bus from './js/mensajeria.js';
+import logger from './js/logger.js';
+import { TIPOS_MENSAJE } from './js/constants.js';
+// js/utils.js, además de lo que da, instala al cargarse la captura de `error` y `unhandledrejection` de este frame, la que
+// avisa al padre.
+import { lanzarFuegosArtificiales, FUEGOS_DEL_ACIERTO } from './js/utils.js';
+import './js/sin-zoom-de-pagina.js'; // la página entera no se acerca nunca: solo el mapa y las imágenes con su propio zoom
+// Los efectos de sonido no son esenciales: si el módulo no carga, el puzzle sigue sin ellos y lo dice en el log. Ni un import
+// estático, que impediría ejecutar el módulo entero (sin bus ni botones), ni una espera a la red.
+let EFECTOS = {};
+let reproducirEfecto = () => {};
+let detenerEfectos = () => {};
+import('./js/efectos-sonido.js').then((modulo) => {
+    ({ EFECTOS, reproducirEfecto, detenerEfectos } = modulo);
+    // Los tres efectos que usa el puzzle, cargados desde el arranque: el primer `play()` tiene que caer dentro del gesto del
+    // usuario (iOS). También con la configuración rota: la ✗ de saltar de un puzzle roto también da el reto por cumplido, y suena.
+    modulo.precargarEfectos([EFECTOS.PIEZA_COLOCADA, EFECTOS.RETO_COMPLETADO, EFECTOS.TIEMPO_ACABADO]);
+}).catch((e) => {
+    logger.warn('[puzzle] No se pudo cargar js/efectos-sonido.js; el puzzle sigue sin efectos de sonido', e?.message);
+});
+
+// Este frame es un NIETO: lo incrusta hijo4 (un puzzle por reto) o la pantalla de selección
+// (P6). Su "padre" a efectos del bus es ese frame, no el padre de la aplicación, y es a él a
+// quien avisa. Nada salta por encima de su contenedor.
+await bus.inicializarMensajeria({ id: 'puzzle' });
+
+// La configuración LLEGA POR URL, no se importa: la imagen viaja con quien invoca el puzzle, que ya la tiene, y esta página no
+// busca nada en puzzles-aventuras.js (no es un camino que se salte data-loader.js, §22.12, ni repite la búsqueda del llamante):
+//   · desde hijo4  → el padre la añade al reto (reto.imagenPuzzle) al prepararlo para enseñarlo
+//                    (cargarRetoParaMostrar, js/data-loader.js)
+//   · desde P6     → En-busca-del-tesoro.html la lee de publico/puzzles/puzzles.json (cargarPuzzle)
+//                    y la pasa en la URL
+// Es lo único que hace falta: los 21 puzzles solo definen {id, imagen}.
+const urlParams = new URLSearchParams(globalThis.location.search);
+const puzzleId = urlParams.get('id');
+const imagen = urlParams.get('imagen');
+const puzzleConfigValido = Boolean(puzzleId && imagen);
+
+// El tamaño y el tiempo, los mismos para todos.
+const LADO = 3; // 3 × 3 piezas
+const TIEMPO_S = 180;
+
+const puzzleWrapper = document.getElementById('puzzleWrapper');
+const canvas = document.getElementById('puzzleCanvas');
+const ctx = canvas.getContext('2d');
+const efectos = document.getElementById('efectos');
+const restartBtn = document.getElementById('restartBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+const skipBtn = document.getElementById('skipBtn');
+const timerDisplay = document.getElementById('timer');
+const img = new Image();
+
+// En qué está el puzzle: 'espera' (su imagen no ha llegado), 'juego', 'pausa' o 'fin'.
+let fase = 'espera';
+let timeLeft = TIEMPO_S, timerInterval = null;
+
+// Las piezas, en el orden en que se pintan. Todo va medido en casillas: la de una pieza son su columna y su fila, y el sitio en
+// el que está, dos números entre 0 y 2. Al cambiar el tablero de medida no hay nada que recalcular: cada una sigue donde estaba,
+// en proporción.
+let piezas = [];
+const cogidas = new Map(); // las que lleva el usuario, una por dedo (pointerId): { pieza, x, y }, la pieza y por dónde la cogió
+let latido = null; // la recién encajada, que crece y encoge: { pieza, fotograma }
+const LATIDO_FOTOGRAMAS = 20;
+let quitarFiesta = () => {}; // los fuegos o el confeti del último desenlace, si siguen
+
+/** Cambia de fase: el reloj corre solo en el juego, y las piezas cogidas se sueltan donde están. */
+function pasarA(nueva) {
+    fase = nueva;
+    cogidas.clear();
+    clearInterval(timerInterval);
+    pauseBtn.textContent = fase === 'pausa' ? '▶️' : '⏸️';
+    pauseBtn.disabled = fase === 'fin'; // nada que parar
+    if (fase === 'juego') {
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerDisplay();
+            if (timeLeft <= 0) endPuzzle(false);
+        }, 1000);
+    }
+}
+
+/** Las nueve piezas, por filas, cada una en un sitio al azar del tablero. */
+function repartirPiezas() {
+    piezas = [];
+    for (let fila = 0; fila < LADO; fila++) {
+        for (let col = 0; col < LADO; col++) {
+            piezas.push({ col, fila, x: Math.random() * (LADO - 1), y: Math.random() * (LADO - 1), colocada: false });
+        }
+    }
+}
+
+function colocarTodas() {
+    for (const p of piezas) Object.assign(p, { x: p.col, y: p.fila, colocada: true });
+    pedirDibujo();
+}
+
+/** Empieza, o vuelve a empezar (↺): las piezas revueltas, el reloj entero, y sin nada del desenlace anterior. */
+function init() {
+    quitarFiesta();
+    detenerEfectos();
+    puzzleWrapper.style.borderColor = '';
+    repartirPiezas();
+    timeLeft = TIEMPO_S;
+    updateTimerDisplay();
+    pasarA('juego');
+    pedirDibujo();
+}
+
+/** El lienzo, con los puntos de la pantalla que ocupa su caja: en un móvil son dos o tres por px, y con los px la foto se vería
+ *  borrosa. El de los efectos, encima, va en px, la medida con la que dibujan los fuegos y el confeti. */
+function medirTablero() {
+    const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) return; // su marco está oculto: se mide al volver a verse
+    canvas.width = Math.round(width * globalThis.devicePixelRatio);
+    canvas.height = Math.round(height * globalThis.devicePixelRatio);
+    ctx.imageSmoothingQuality = 'high'; // la foto es mayor que el tablero: con la normal, al encogerla, salen dientes
+    efectos.width = width;
+    efectos.height = height;
+    draw(); // en el acto: cambiar la medida de un lienzo lo vacía
+}
+
+// Se dibuja solo cuando algo cambia, y una vez por fotograma. Un tablero de móvil tiene dos millones de puntos: pintarlo sin
+// parar, sin nada que se mueva, gasta batería en balde, y en un móvil lento no llega a treinta fotogramas por segundo.
+let fotogramaPendiente = null;
+
+function pedirDibujo() {
+    fotogramaPendiente ??= requestAnimationFrame(() => { fotogramaPendiente = null; draw(); });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Las colocadas primero, para que las sueltas se vean encima
+    for (const p of piezas.filter((p) => p.colocada)) drawPiece(p);
+    for (const p of piezas.filter((p) => !p.colocada)) drawPiece(p);
+
+    if (latido) {
+        if (++latido.fotograma === LATIDO_FOTOGRAMAS) latido = null;
+        pedirDibujo();
+    }
+}
+
+function drawPiece(p) {
+    // Los bordes caen en puntos enteros: entre dos piezas colocadas no queda raya.
+    const punto = (casillas, medida) => Math.round(casillas * medida / LADO);
+    const ancho = punto(p.col + 1, canvas.width) - punto(p.col, canvas.width);
+    const alto = punto(p.fila + 1, canvas.height) - punto(p.fila, canvas.height);
+    const x = punto(p.x, canvas.width), y = punto(p.y, canvas.height);
+    const crece = p === latido?.pieza ? 0.05 * Math.min(latido.fotograma, LATIDO_FOTOGRAMAS - latido.fotograma) : 0;
+    ctx.drawImage(img, p.col * img.width / LADO, p.fila * img.height / LADO, img.width / LADO, img.height / LADO,
+        x - ancho * crece / 2, y - alto * crece / 2, ancho * (1 + crece), alto * (1 + crece));
+}
+
+/** Dónde está el puntero, en casillas. */
+function enCasillas(e) {
+    const caja = canvas.getBoundingClientRect();
+    return { x: (e.clientX - caja.left) / caja.width * LADO, y: (e.clientY - caja.top) / caja.height * LADO };
+}
+
+function onPointerDown(e) {
+    if (fase !== 'juego') return;
+    const { x, y } = enCasillas(e);
+    for (let i = piezas.length - 1; i >= 0; i--) {
+        const pieza = piezas[i];
+        if (!pieza.colocada && x >= pieza.x && x <= pieza.x + 1 && y >= pieza.y && y <= pieza.y + 1) {
+            for (const [dedo, cogida] of cogidas) if (cogida.pieza === pieza) cogidas.delete(dedo); // la lleva el último que la toca
+            cogidas.set(e.pointerId, { pieza, x: x - pieza.x, y: y - pieza.y });
+            piezas.push(...piezas.splice(i, 1)); // la última se pinta encima de las demás
+            pedirDibujo();
+            e.preventDefault();
+            break;
+        }
+    }
+}
+
+function onPointerMove(e) {
+    const cogida = cogidas.get(e.pointerId);
+    if (!cogida) return;
+    const { x, y } = enCasillas(e);
+    cogida.pieza.x = Math.min(Math.max(x - cogida.x, 0), LADO - 1);
+    cogida.pieza.y = Math.min(Math.max(y - cogida.y, 0), LADO - 1);
+    pedirDibujo();
+}
+
+function onPointerUp(e) {
+    const pieza = cogidas.get(e.pointerId)?.pieza;
+    cogidas.delete(e.pointerId);
+    if (!pieza) return;
+    // Encaja a menos de un cuarto de casilla de su sitio, en cada sentido.
+    if (Math.abs(pieza.x - pieza.col) >= 0.25 || Math.abs(pieza.y - pieza.fila) >= 0.25) return;
+    Object.assign(pieza, { x: pieza.col, y: pieza.fila, colocada: true });
+    reproducirEfecto(EFECTOS.PIEZA_COLOCADA);
+    latido = { pieza, fotograma: 0 };
+    pedirDibujo();
+    if (piezas.every((p) => p.colocada)) endPuzzle(true);
+}
+
+function updateTimerDisplay() {
+    const m = Math.floor(timeLeft / 60);
+    const s = timeLeft % 60;
+    timerDisplay.textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+}
+
+function notificarPuzzleAlPadre(success) {
+    // `enviarMensaje` no lanza: devuelve false y lo dice en el log si no hay a quien mandárselo.
+    void bus.enviarMensaje({
+        tipo: success ? TIPOS_MENSAJE.PUZZLE.COMPLETADO : TIPOS_MENSAJE.PUZZLE.TIMEOUT,
+        destino: 'padre',
+        datos: { timestamp: Date.now() },
+    });
+}
+
+/** El desenlace: resuelto a tiempo, o saltado con la ✗ (`success`), o el tiempo agotado, que solo lo dice el reloj. */
+function endPuzzle(success) {
+    quitarFiesta();
+    pasarA('fin');
+    notificarPuzzleAlPadre(success);
+    if (success) {
+        reproducirEfecto(EFECTOS.RETO_COMPLETADO);
+        puzzleWrapper.style.borderColor = 'green';
+        quitarFiesta = lanzarFuegosArtificiales(efectos, FUEGOS_DEL_ACIERTO); // los mismos que el acierto de una pregunta (js/utils.js)
+    } else {
+        reproducirEfecto(EFECTOS.TIEMPO_ACABADO);
+        puzzleWrapper.style.borderColor = 'red';
+        quitarFiesta = runConfetti();
+    }
+}
+
+/** El confeti del tiempo agotado, 5 s. Devuelve con qué quitarlo antes de tiempo. */
+function runConfetti() {
+    const efectosCtx = efectos.getContext('2d');
+    const borrar = () => efectosCtx.clearRect(0, 0, efectos.width, efectos.height);
+    const duration = 5000;
+    let startTime = null;
+    let quitado = false;
+    const confettiPieces = [];
+    const colors = ["#ff0","#f0f","#0ff","#0f0","#00f","#f00"];
+    // Lo que mide cada papelito (su tamaño, su caída y la altura de la que sale), en px del móvil de referencia: por u
+    // (la regla de tres, js/escala.js).
+    const u = globalThis.escala.factor();
+
+    function createConfetti() {
+        return {
+            x: Math.random() * efectos.width,
+            y: Math.random() * -20 * u,
+            size: (Math.random() * 8 + 8) * u,
+            speedY: (Math.random() * 3 + 2) * u,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            tilt: Math.random() * 10 - 5,
+            tiltSpeed: Math.random() * 0.1 + 0.05
+        };
+    }
+
+    for(let i = 0; i < 150; i++) {
+        confettiPieces.push(createConfetti());
+    }
+
+    function loop(timestamp) {
+        if (quitado) return;
+        startTime ??= timestamp;
+        borrar();
+        if (timestamp - startTime >= duration) return;
+        confettiPieces.forEach(p => {
+            p.y += p.speedY;
+            p.tilt += p.tiltSpeed;
+            if (p.y > efectos.height) {
+                p.x = Math.random() * efectos.width;
+                p.y = Math.random() * -20 * u;
+            }
+            efectosCtx.save();
+            efectosCtx.translate(p.x, p.y);
+            efectosCtx.rotate(p.tilt);
+            efectosCtx.fillStyle = p.color;
+            efectosCtx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+            efectosCtx.restore();
+        });
+        requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+    return () => { quitado = true; borrar(); };
+}
+
+// Saltar (la ✗) da el reto por cumplido. Con el puzzle roto es la única salida: por eso no depende de la configuración. Con ella, además,
+// el usuario ve el puzzle montado y sus fuegos.
+skipBtn.addEventListener('click', () => {
+    skipBtn.disabled = true;
+    if (puzzleConfigValido) {
+        colocarTodas();
+        endPuzzle(true);
+    } else {
+        reproducirEfecto(EFECTOS.RETO_COMPLETADO);
+        notificarPuzzleAlPadre(true);
+    }
+});
+
+// El contenedor se ha ocultado (hijo4 cierra la ventana del reto, la selección pasa de pantalla): un efecto en curso, como la
+// fanfarria del reto completado, se corta con él. Dos señales, porque ninguna vale en los tres motores. El IntersectionObserver
+// avisa en chromium y webkit, pero firefox deja de dibujar un documento cuyo iframe contenedor tiene `display:none` y, sin
+// dibujar, no avisa nunca; ahí los temporizadores siguen corriendo y el tablero se queda sin layout (`getClientRects()` vacío),
+// cosa que webkit no hace. No se repite el efecto: `detenerEfectos()` pausa y rebobina lo que haya.
+new IntersectionObserver((entradas) => {
+    if (entradas.some((e) => !e.isIntersecting)) detenerEfectos();
+}).observe(puzzleWrapper);
+const OCULTACION_CHEQUEO_MS = 250;
+let tableroConLayout = puzzleWrapper.getClientRects().length > 0;
+setInterval(() => {
+    const conLayout = puzzleWrapper.getClientRects().length > 0;
+    if (tableroConLayout && !conLayout) detenerEfectos();
+    tableroConLayout = conLayout;
+}, OCULTACION_CHEQUEO_MS);
+
+if (puzzleConfigValido) {
+    document.title = `Puzzle ${puzzleId}`;
+
+    restartBtn.addEventListener('click', init);
+    pauseBtn.addEventListener('click', () => pasarA(fase === 'juego' ? 'pausa' : 'juego'));
+
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', onPointerUp);
+    canvas.addEventListener('pointerout', onPointerUp);
+    canvas.addEventListener('pointerleave', onPointerUp);
+
+    // Mide el tablero al verse por primera vez y cada vez que su caja cambia (girar el móvil, las barras del navegador, su
+    // marco, que vuelve a verse).
+    new ResizeObserver(medirTablero).observe(canvas);
+
+    img.onload = () => {
+        restartBtn.disabled = false; // hasta aquí, ↺ y ⏸️ no tienen nada que reiniciar ni que parar
+        if (fase === 'fin') { // saltado antes de que llegara: el reto ya está cumplido, y solo queda enseñar el puzzle montado
+            repartirPiezas();
+            colocarTodas();
+        } else {
+            init();
+        }
+    };
+    // La imagen que no llega va a lo que falta (guía §31.1; vigilarFichero, js/mensajeria.js): sale el aviso de lo que no llega
+    // del padre, y el puzzle espera sin texto de error (lo que no llega no es un puzzle roto).
+    bus.vigilarFichero('puzzle-imagen', img, imagen);
+    img.src = imagen;
+} else {
+    document.getElementById('errorText').textContent = `❌ Error: Puzzle "${puzzleId || 'sin ID'}" no encontrado`;
+    document.getElementById('errorMsg').style.display = 'block';
+    logger.error(`[puzzle] Sin configuracion para ${puzzleId}: falta el parametro 'imagen' en la URL. Lo pone quien abre el puzzle (hijo4 via reto.imagenPuzzle, o P6 en En-busca-del-tesoro.html).`);
+}
+
+// El apretón de manos con el frame que lo contiene (hijo4 o la selección), como el de cada hijo con el padre (§26.13): a PADRE_DATOS contesta con la serie de
+// HIJO_LISTO, que para PADRE_CONFIRMA_HIJO_LISTO, y el «preparado» sale con el montaje entero (§2.7b). Así lo vigila:
+// sus latidos y su recarga si deja de estar sano (§2.7); recargado, el puzzle empieza de nuevo, con su tiempo entero.
+let _hijoListo = null;
+await bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, () => {
+  _hijoListo ??= bus.enviarHijoListoConReintento({ prefijoLog: '[puzzle]' });
+});
+await bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, () => { _hijoListo?.parar(); });
+bus.declararMontaje({ piezas: {
+  'el tablero': canvas,
+  'reiniciar': restartBtn,
+  'la pausa': pauseBtn,
+  'saltar': skipBtn,
+  'el reloj': timerDisplay,
+} });
+await bus.anunciarPreparado();
+
+</script>
+</body>
+</html>

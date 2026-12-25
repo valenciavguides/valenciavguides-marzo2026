@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <!-- El único camino hacia la app. La regla de HTTPS y el registro del service worker los hace codigo-padre.html al cargar;
+         aquí no se repiten. El enlace del cuerpo queda para quien no tiene JavaScript. -->
+    <script>globalThis.location.replace('codigo-padre.html');</script>
+    <title>Valencia VGuides - Redirigiendo...</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ff8c00">
+    <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+    <script src="js/escala.js"></script>
+    <link rel="stylesheet" href="css/textos.css">
+    <style>
+        /* La letra raíz (mide los rem): 18 px del móvil de referencia, por la regla de tres (js/escala.js). Los tamaños de texto, los de css/textos.css. */
+        html { font-size: calc(18 * var(--vv-px)); }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            height: 100dvh;
+            margin: 0;
+            background: #ff8c00;
+            color: var(--vv-color-texto);
+            padding: max(0.875rem, env(safe-area-inset-top, 0)) 1rem max(0.875rem, env(safe-area-inset-bottom, 0));
+            box-sizing: border-box;
+        }
+        /* Sin relleno a los lados: el de body (1rem) es el margen, y el círculo y la barra caben en lo que deja. Su ancho,
+           el del móvil de referencia (375 px, lo que deja body en 411) por la regla de tres: el título y los textos se
+           parten igual en cualquier pantalla. */
+        .container {
+            text-align: center;
+            width: calc(375 * var(--vv-px));
+        }
+        /* Mismo círculo+logo+animación que #loading-overlay (codigo-padre.html) y
+           .logo-carga-circular-bg (En-busca-del-tesoro.html) — mismo lenguaje visual
+           en las tres pantallas de espera de la app. */
+        .logo-carga-circular-bg {
+            width: calc(349.35 * var(--vv-px));
+            height: calc(349.35 * var(--vv-px));
+            background: #ff8c00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem auto;
+            border: none;
+            box-shadow: none;
+            flex: 0 0 auto;
+        }
+        .logo-carga-spin {
+            width: 90%;
+            max-width: 90%;
+            max-height: 90%;
+            height: auto;
+            margin: 0;
+            border-radius: 0;
+            object-fit: contain;
+            filter: drop-shadow(0 0.25rem 0.9375rem rgba(0, 0, 0, 0.28));
+            display: block;
+            animation: logo-carga-spin-index 7s linear infinite;
+            transform-origin: center center;
+        }
+        @keyframes logo-carga-spin-index {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        /* Misma barra+porcentaje que #loading-overlay/.carga-progreso-wrap — esta
+           pantalla casi nunca llega a pintarse (el <script> de <head> ya redirige
+           antes de que el body se parsee), pero si alguna vez se ve, mantiene el
+           mismo lenguaje visual que el resto de pantallas de espera aunque el
+           progreso aquí sea decorativo (no hay nada real que medir en un redirect). */
+        .carga-progreso-wrap {
+            width: calc(369.9 * var(--vv-px));
+            margin: 0.25rem auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .carga-progreso-barra {
+            width: 100%;
+            height: 0.9rem;
+            border-radius: 999px;
+            overflow: hidden;
+            border: none;
+            appearance: none;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.28);
+            box-shadow: inset 0 0 0 calc(1 * var(--vv-px)) rgba(255, 255, 255, 0.25);
+        }
+        .carga-progreso-barra::-webkit-progress-bar { background: rgba(255,255,255,0.28); border-radius: 999px; }
+        .carga-progreso-barra::-webkit-progress-value { background: linear-gradient(90deg,#ffd84d 0%,#ffb347 100%); border-radius: 999px; transition: width 0.35s ease; }
+        .carga-progreso-barra::-moz-progress-bar { background: linear-gradient(90deg,#ffd84d 0%,#ffb347 100%); border-radius: 999px; }
+        .carga-progreso-porcentaje {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
+        }
+        p {
+            text-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15);
+        }
+        a {
+            color: var(--vv-color-texto);
+            font-weight: bold;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗺️ Valencia VGuides</h1>
+        <div class="logo-carga-circular-bg">
+            <img class="logo-carga-spin" src="imagenes/imagenes-aplicación/logo-redondo.png" alt="Cargando">
+        </div>
+        <div class="carga-progreso-wrap" aria-label="Progreso de carga">
+            <progress class="carga-progreso-barra" id="index-progreso-barra" max="100" value="0" aria-label="Carga"></progress>
+            <div class="carga-progreso-porcentaje" id="index-progreso-porcentaje">0%</div>
+        </div>
+        <p>Redirigiendo a la aventura...</p>
+        <p><small>Si no eres redirigido automáticamente, <a href="codigo-padre.html">haz clic aquí</a>.</small></p>
+    </div>
+    <script>
+        // Progreso decorativo (no hay nada real que medir en un redirect) — solo
+        // para mantener el mismo lenguaje visual que el resto de pantallas de
+        // espera en el rarísimo caso de que esta pantalla llegue a verse.
+        (function () {
+            var barra = document.getElementById('index-progreso-barra');
+            var porcentaje = document.getElementById('index-progreso-porcentaje');
+            var valor = 0;
+            var paso = setInterval(function () {
+                valor = Math.min(valor + 18, 100);
+                if (barra) barra.value = valor;
+                if (porcentaje) porcentaje.textContent = valor + '%';
+                if (valor >= 100) clearInterval(paso);
+            }, 60);
+        })();
+    </script>
+</body>
+</html>

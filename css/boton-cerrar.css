@@ -1,0 +1,126 @@
+/*
+ * La ✗ de la PWA (`.btn-cerrar-overlay`), la única definición de su aspecto: la de cerrar de cada ventana, el «No,
+ * cambiar» de la selección (P3, P9 y P13), la de saltar (el vídeo de introducción, un reto y el puzzle) y los dibujos
+ * de la ✗ que salen en el vídeo.
+ * Naranja con aro verde y, dentro, dos ✗ que cruzan el círculo rodando, una detrás de otra (decisiones del usuario: «todas
+ * las x del botón de todos los cierres deben ser iguales», y que se muevan como la del saltar del vídeo, «para que parezca
+ * que rueda», todas naranjas). Las dos ✗ las pone la clase, sin nada escrito dentro del botón: una ventana nueva no puede
+ * hacer la suya distinta (spec 326).
+ *
+ * La enlazan todos los documentos que tienen una ✗ —el padre, la selección, hijo4, hijo6, mapa-completo, el puzzle,
+ * video-intro y las cuatro páginas que abre hijo1—, y ninguno lleva una copia propia. Cada uno enlaza también
+ * css/botones-mundo.css, de donde sale el movimiento: el de las bolas (`orbitaContinua`).
+ *
+ * El tamaño no va en `rem`, porque cada documento tiene su propia letra raíz: `--vv-equis` es lo que mide la ✗ en el
+ * padre del móvil de referencia, 58,5 px (3,25 rem de su letra raíz, 18 px), por la regla de tres (`--vv-px`,
+ * js/escala.js): la misma en cualquier documento, y en cualquier pantalla su medida en el móvil por el mismo número.
+ *
+ * Variantes de posición, no de aspecto:
+ *   `.btn-cerrar-pagina`   fija a la esquina de la ventana, para que siga a la vista al desplazar una página larga.
+ *   `.btn-cerrar-en-linea` dentro de una fila (la cabecera del asistente, la fila de la galería, la del «No» y el «Sí» de
+ *                          la selección, la de los botones de un reto y la barra del puzzle), en vez de en la esquina
+ *                          de su capa.
+ * Cada documento puede colocarla en otro sitio de su capa (`top`, `right`), nunca cambiarle el aspecto.
+ */
+:root {
+    --vv-equis: calc(58.5 * var(--vv-px));
+}
+
+.btn-cerrar-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--vv-equis);
+    height: var(--vv-equis);
+    box-sizing: border-box;
+    background: #F28500; /* Fondo naranja clementine */
+    border: calc(5 * var(--vv-px)) solid #50C878; /* Borde verde esmeralda */
+    border-radius: 50%;
+    font-size: calc(var(--vv-equis) * 0.4615); /* 1.5rem de los 3.25rem */
+    font-weight: bold;
+    color: #0F0616; /* Negro púrpura */
+    cursor: pointer;
+    z-index: 1000020 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    overflow: hidden; /* el círculo recorta las dos ✗ al entrar y al salir */
+    box-shadow: 0 calc(4.5 * var(--vv-px)) calc(13.5 * var(--vv-px)) rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+    -webkit-align-items: center;
+    -webkit-justify-content: center;
+    /* Touch-friendly */
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Las dos ✗ que ruedan: cada una ocupa el círculo entero y lo cruza con el movimiento de las bolas (`orbitaContinua`,
+   css/botones-mundo.css: 3 s, de un lado al otro, creciendo hasta el centro), la segunda a medio camino de la primera.
+   Su dibujo, estirado en alto, y un poco más arriba y un poco más a la derecha (decisión del usuario: «el equivalente a
+   2 o 3 px» cada uno, sin px fijos): 0,1 de su letra, que en el móvil de referencia son 2,7 px y en cualquier pantalla
+   la misma fracción de la ✗. Ese desplazamiento y el estirado van en `translate` y `scale`, que se suman al `transform`
+   del movimiento en vez de pisarlo (Chrome anterior al 104 y Samsung Internet anterior al 20 no los tienen: allí la ✗
+   rueda igual, centrada y sin estirar; guía, «Los navegadores que pueden abrir la app»). El `content` va dos veces: la
+   segunda le quita el texto para el lector de pantalla, y el navegador que no la conoce (Firefox anterior al 128, Safari
+   anterior al 17.4) se queda con la primera, y su lector lee las dos ✗. */
+.btn-cerrar-overlay::before,
+.btn-cerrar-overlay::after {
+    content: '✗';
+    content: '✗' / ''; /* sin texto para el lector de pantalla: el botón se llama por su title o su aria-label */
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    translate: 0.1em -0.1em;
+    scale: 1 1.4;
+    text-shadow: 0 0 calc(15 * var(--vv-px)) rgba(0, 0, 0, 0.5);
+    -webkit-text-stroke: var(--vv-px) #0F0616;
+    animation: orbitaContinua 3s linear infinite;
+    opacity: 0;
+    pointer-events: none;
+}
+.btn-cerrar-overlay::after { animation-delay: 1.5s; }
+
+/* La pausa al pasar por encima, como en las bolas: solo con un puntero que pasa por encima. En una pantalla táctil, tocar
+   deja el botón «encima» hasta el siguiente toque en otro sitio. */
+@media (hover: hover) {
+    .btn-cerrar-overlay:hover::before,
+    .btn-cerrar-overlay:hover::after { animation-play-state: paused; }
+}
+
+.btn-cerrar-overlay:hover {
+    background: #d97400; /* Naranja clementine más oscuro */
+    border-color: #3ea862; /* Verde esmeralda más oscuro */
+    transform: scale(1.1);
+    box-shadow: 0 calc(6.75 * var(--vv-px)) calc(22.5 * var(--vv-px)) rgba(0, 0, 0, 0.4);
+}
+
+/* Apagada (`disabled`): gris y atenuada, sin responder ni crecer al pasar por encima, con sus dos ✗ rodando. Así está el
+   saltar del vídeo hasta que acaba su página 4, el de un reto ya cumplido y el de un puzzle ya saltado. */
+.btn-cerrar-overlay:disabled {
+    opacity: 0.3;
+    filter: grayscale(1);
+    pointer-events: none;
+}
+
+.btn-cerrar-pagina {
+    position: fixed;
+    top: max(0.75rem, env(safe-area-inset-top, 0px));
+    right: 0.75rem;
+}
+
+/* En su sitio de la fila (`relative` sin desplazar: la caja de sus dos ✗) y sin el z-index de la esquina: en una fila es
+   un elemento flex, y a un elemento flex el z-index le cuenta aunque sea `static`. Con el 1000020 de arriba, la ✗ de la
+   cabecera del asistente se pintaba encima del modal de hijo6 —sobre su fondo oscuro y sobre su propia ✗, que en un móvil
+   bajo cae debajo y perdía el toque—. */
+.btn-cerrar-en-linea {
+    position: relative;
+    flex-shrink: 0;
+    z-index: auto !important;
+}

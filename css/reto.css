@@ -1,0 +1,67 @@
+/*
+ * Un reto: sus respuestas y el botón que las comprueba, el 🫵. Los mismos en los dos retos de la selección (P8 y P16,
+ * En-busca-del-tesoro.html) y en los de la aventura (retos-hijo4.html). Las respuestas las monta montarRespuestas, y la
+ * cara del 🫵 la pone ponerCaraDeComprobar (las dos, de js/utils.js): 🫵 para comprobar, 👍 al acertar y 👎 al fallar. El
+ * espacio entre una respuesta y otra lo pone la caja de cada página (spec 328).
+ *
+ *   `.respuesta`          una respuesta: su círculo (o su casilla, si el reto admite varias) y su texto.
+ *   `.boton-comprobar`    el 🫵, con su cara en `data-cara` (`comprobar`, `acierto` o `fallo`).
+ */
+
+/* Cada respuesta, a todo el ancho de su caja y alineada a la izquierda: los círculos quedan en columna (decisión del
+   usuario, spec 264). */
+.respuesta {
+    font-size: var(--vv-texto-cuerpo);
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+}
+.respuesta input[type="radio"],
+.respuesta input[type="checkbox"] {
+    width: calc(24 * var(--vv-px));
+    height: calc(24 * var(--vv-px));
+    margin: calc(3 * var(--vv-px)) calc(16 * var(--vv-px)) 0 calc(5 * var(--vv-px)); /* los del navegador, en px, no siguen a la pantalla */
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: #0077cc;
+}
+
+/* El 🫵, azul y con relieve. Su ancho, fijo: cada sistema dibuja los emojis con el suyo, y con el ancho puesto por el dibujo
+   los botones de la ventana de los retos no cabían en su fila en un iPhone de 411 × 822 (spec 313). */
+.boton-comprobar {
+    width: calc(82 * var(--vv-px));
+    padding: 0.6em 0;
+    font-size: var(--vv-texto-cuerpo);
+    border: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    color: var(--vv-color-sobre-oscuro);
+    user-select: none;
+    transition: all 0.2s ease;
+    background: linear-gradient(180deg, #0069d9 0%, #0056b3 50%, #004090 100%);
+    box-shadow: 0 0.375rem 0.875rem rgba(0,0,0,0.3), inset 0 0.15rem 0.3rem rgba(255,255,255,0.35);
+}
+.boton-comprobar:hover {
+    background: linear-gradient(180deg, #3dadf0 0%, #0086e0 50%, #0068bd 100%);
+    box-shadow: 0 0.5rem 1.1rem rgba(0,0,0,0.35), inset 0 0.15rem 0.3rem rgba(255,255,255,0.35);
+}
+.boton-comprobar:active {
+    transform: translateY(calc(3 * var(--vv-px)));
+    box-shadow: 0 0.1rem 0.25rem rgba(0,0,0,0.25), inset 0 0.15rem 0.3rem rgba(0,0,0,0.2);
+}
+/* Apagado (hasta que se elige una respuesta, o mientras enseña el 👍 o el 👎): gris y sin relieve. */
+.boton-comprobar:disabled {
+    background: #999;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+/* Sus caras de después de contestar, detrás de la regla del apagado, que pintan encima: el 👍, en verde vivo, y el 👎, en
+   rojo. */
+.boton-comprobar[data-cara="acierto"] {
+    background: #00FF00;
+    box-shadow: none;
+}
+.boton-comprobar[data-cara="fallo"] {
+    background: #ED2100;
+    box-shadow: none;
+}

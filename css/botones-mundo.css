@@ -1,0 +1,131 @@
+/*
+ * Los botones del mundo: el verde («siguiente», «sí») y el rojo, con ↺ («empezar otra vez»: el vídeo de introducción, en
+ * su final y en su esquina, y el puzzle). Un solo estilo en toda la PWA, el de la pantalla de selección (decisión del
+ * usuario: los botones que son el mismo en pantallas distintas, iguales). El «no» y el «saltar» son la ✗ de la app
+ * (css/boton-cerrar.css), que toma de aquí su movimiento (`orbitaContinua`). Lo enlazan la selección, el padre (sus
+ * pantallas del dispositivo, guía §4.7n), el vídeo de introducción, hijo4, el puzzle y, por ese movimiento, todo
+ * documento con una ✗: hijo6, mapa-completo y las cuatro páginas de hijo1.
+ *
+ * Aquí, la caja de los dos, sus estados y el interior que comparten: dos figuras que orbitan, desfasadas 1,5 s
+ * (`.contenedor-flecha` con `.flecha-v` en el verde; `.contenedor-replay` con `.icono-replay` en el rojo). hijo4 pone en
+ * su <style> su interior de cuatro elementos (➣ 🎯 ➣ 🎯) y su tamaño.
+ *
+ * - Cada figura ocupa el botón entero desde su esquina (`inset: 0`). Sin eso cae donde la deja el botón: en uno sin flex,
+ *   a media altura, y la flecha sale medio cortada por abajo (las pantallas del dispositivo del padre).
+ * - La pausa al pasar por encima, solo con un puntero que pasa por encima (`hover: hover`). En una pantalla táctil, tocar
+ *   deja el botón «encima» hasta el siguiente toque en otro sitio, y la flecha se quedaba parada.
+ * - En la selección, esta hoja va detrás de su <style>: su `.btn` (fondo blanco, borde negro, relleno) tiene la misma
+ *   especificidad que `.btn-mundo-verde`, y gana la que va después. En las demás va delante, para que lo propio de cada
+ *   página (el tamaño de hijo4) mande.
+ *
+ * Marcado:
+ *   <button type="button" class="btn-mundo-verde">
+ *     <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+ *     <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+ *   </button>
+ */
+/* El lado de los dos botones, con nombre: hijo4 pone el suyo. El del móvil de referencia, por la regla de tres (--vv-px,
+   js/escala.js): la misma disposición en cualquier pantalla, sin otro tamaño para otro aparato. */
+:root {
+    --vv-boton-mundo: calc(57.54 * var(--vv-px));
+}
+.btn-mundo-verde,
+.btn-mundo-rojo {
+    position: relative;
+    width: var(--vv-boton-mundo);
+    height: var(--vv-boton-mundo);
+    border-radius: 50%;
+    border: none;
+    overflow: hidden;
+    box-shadow: 0 calc(6 * var(--vv-px)) calc(20 * var(--vv-px)) rgba(0,0,0,0.35);
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.btn-mundo-verde { background: #1b4d1b; }
+.btn-mundo-rojo { background: #4d1b1b; }
+.btn-mundo-verde::before,
+.btn-mundo-rojo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+.btn-mundo-verde::before {
+    background-color: #0d2b0d;
+    background-image: radial-gradient(circle at 35% 35%, #4caf50, #0d2b0d);
+}
+.btn-mundo-rojo::before {
+    background-color: #301010;
+    background-image: radial-gradient(circle at 35% 35%, #ff4d4d, #301010);
+}
+.btn-mundo-verde::after,
+.btn-mundo-rojo::after {
+    content: '';
+    position: absolute;
+    top: 5%;
+    left: 15%;
+    width: 70%;
+    height: 35%;
+    background-color: transparent;
+    border-radius: 50% 50% 45% 45%;
+    z-index: 3;
+    pointer-events: none;
+}
+.btn-mundo-verde::after { background-image: linear-gradient(to bottom, rgba(255,255,255,0.35), transparent); }
+.btn-mundo-rojo::after { background-image: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent); }
+
+/* Las dos figuras que orbitan. */
+.btn-mundo-verde .contenedor-flecha,
+.btn-mundo-rojo .contenedor-replay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    animation: orbitaContinua 3s linear infinite;
+    opacity: 0;
+}
+.btn-mundo-verde .contenedor-flecha.segunda,
+.btn-mundo-rojo .contenedor-replay.segunda { animation-delay: 1.5s; }
+.btn-mundo-verde .flecha-v {
+    font-size: calc(26.7 * var(--vv-px));
+    color: var(--vv-color-sobre-oscuro);
+    transform: scaleY(1.8);
+    text-shadow: 0 0 calc(10 * var(--vv-px)) rgba(0,0,0,0.5);
+    display: inline-block;
+    -webkit-text-stroke: var(--vv-px) white;
+}
+.btn-mundo-rojo .icono-replay {
+    font-size: calc(26.7 * var(--vv-px));
+    color: var(--vv-color-sobre-oscuro);
+    transform: scaleY(1.4);
+    text-shadow: 0 0 calc(15 * var(--vv-px)) rgba(0,0,0,0.5);
+    display: inline-block;
+    -webkit-text-stroke: calc(1.5 * var(--vv-px)) white;
+    font-weight: bold;
+}
+/* El movimiento de las dos figuras, de un lado al otro del botón: el de las bolas y el de las dos ✗ de la ✗ de la app
+   (css/boton-cerrar.css). */
+@keyframes orbitaContinua {
+    0%   { transform: translateX(-73%) translateY(0)   scale(0.65); opacity: 0; }
+    10%  { opacity: 1; }
+    50%  { transform: translateX(0)    translateY(-6%) scale(1.1);  opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateX(73%)  translateY(0)   scale(0.65); opacity: 0; }
+}
+
+/* Los estados. */
+@media (hover: hover) {
+    .btn-mundo-verde:hover .contenedor-flecha,
+    .btn-mundo-rojo:hover .contenedor-replay { animation-play-state: paused; }
+}
+.btn-mundo-verde:active,
+.btn-mundo-rojo:active { transform: scale(0.93); box-shadow: none; }
+.btn-mundo-verde:disabled .contenedor-flecha,
+.btn-mundo-rojo:disabled .contenedor-replay { animation-play-state: paused; opacity: 0 !important; }
+.btn-mundo-verde:disabled,
+.btn-mundo-rojo:disabled { opacity: 0.35; cursor: not-allowed; }

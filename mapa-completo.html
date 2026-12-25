@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <title>Mapa completo de aventura</title>
+  <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+  <script src="js/escala.js"></script>
+  <link rel="stylesheet" href="css/textos.css">
+  <link rel="stylesheet" href="css/boton-cerrar.css">
+  <link rel="stylesheet" href="css/botones-mundo.css"> <!-- el movimiento de las dos ✗ de la ✗ (orbitaContinua) -->
+  <link rel="stylesheet" href="css/ventana-flotante.css">
+  <link rel="stylesheet" href="css/pildora-del-numero.css"> <!-- el aspecto de la píldora de cada número, el del padre también -->
+
+  <style>
+    :root {
+      /* La página ya está dentro de la zona de las ventanas (su capa del padre deja fuera la muesca y el hueco de abajo):
+         la ficha de un monumento, una ventana flotante, sin huecos (css/ventana-flotante.css). */
+      --vv-hueco-arriba: 0px;
+      --vv-hueco-abajo: 0px;
+      /* Y la atribución de su mapa (css/atribucion.css), sin la zona segura de abajo: también la deja fuera esa capa. */
+      --vv-zona-segura-abajo: 0px;
+    }
+    /* La letra raíz (mide los rem): la del navegador en el móvil de referencia, 16 px, por la regla de tres (js/escala.js). */
+    html { font-size: calc(16 * var(--vv-px)); }
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    #map {
+      width: 100%;
+      height: 100vh;
+    }
+
+    /* Lo que va pintado en el mapa, la ruta en su lienzo y las píldoras, en una capa propia (isolation): los z-index de las
+       píldoras (pintarRuta) solo las ordenan entre ellas, y las esquinas de MapLibre (su z-index, 2), donde va la banda de
+       la atribución, quedan encima de todas. */
+    #map .maplibregl-canvas-container {
+      isolation: isolate;
+    }
+
+    /* La píldora de un monumento: solo su número, centrada en el punto sobre el que va de pie su dibujo (decisión del
+       usuario). Su aspecto, el de la píldora de cada número (css/pildora-del-numero.css): el borde y el número, enteros;
+       el fondo, translúcido —aquí, el blanco, el morado de la salida, el rojo y el verde (--vv-fondo-de-pildora)—, para
+       que el dibujo se vea entero debajo. Crece con el mapa (--vv-pildora, _crecerLasPildoras): cada medida suya, por
+       ese factor. La que no cabe sin pisar otro número se queda en un punto de su color (.sin-numero, _repartirLosNumeros). */
+    .monumento-marker {
+      --vv-px-de-pildora: calc(var(--vv-px) * var(--vv-pildora, 1));
+      --vv-fondo-de-pildora: #fff;
+      border-width: calc(1.5 * var(--vv-px-de-pildora));
+      padding: calc(1 * var(--vv-px-de-pildora)) calc(5 * var(--vv-px-de-pildora));
+      font-size: calc(0.6rem * var(--vv-pildora, 1));
+      /* Su línea, 1,5 veces su letra, que va por la regla de tres: la que pone MapLibre en su mapa (.maplibregl-map) es de
+         20 px en cualquier pantalla. */
+      line-height: 1.5;
+      box-shadow: 0 calc(1 * var(--vv-px-de-pildora)) calc(4 * var(--vv-px-de-pildora)) rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    /* El monumento de salida (el número 1, esElMonumentoDeSalida en js/estilos-mapa.js), en morado y más grande, para que
+       destaque, como en las imágenes de la ruta de P7 (decisión del usuario). Va antes de los colores de completado y de
+       actual: cuando el 1 ya está hecho o es la parada actual, manda su color, y el tamaño se queda. */
+    .monumento-marker.salida {
+      --vv-fondo-de-pildora: var(--vv-color-salida);
+      border: calc(2.5 * var(--vv-px-de-pildora)) solid #fff;
+      box-shadow: 0 0 0 calc(1.5 * var(--vv-px-de-pildora)) var(--vv-color-salida-borde), 0 calc(1 * var(--vv-px-de-pildora)) calc(4 * var(--vv-px-de-pildora)) rgba(0,0,0,0.45);
+      color: var(--vv-color-sobre-oscuro);
+      font-size: calc(0.78rem * var(--vv-pildora, 1));
+      padding: calc(2 * var(--vv-px-de-pildora)) calc(7 * var(--vv-px-de-pildora));
+    }
+
+    /* Un número de mapa completado, en rojo translúcido, y el de la parada actual (la última completada; en CASA, la
+       elegida), en verde translúcido: los colores de los botones del mundo, con el número en blanco y bien visible
+       (decisión del usuario). Los mismos que el listado de paradas. */
+    .monumento-marker.completado,
+    .monumento-marker.actual {
+      color: var(--vv-color-sobre-oscuro);
+      text-shadow: 0 0 calc(3 * var(--vv-px-de-pildora)) #000, 0 calc(1 * var(--vv-px-de-pildora)) calc(2 * var(--vv-px-de-pildora)) #000;
+    }
+    .monumento-marker.completado {
+      --vv-fondo-de-pildora: radial-gradient(circle at 35% 35%, rgba(255, 77, 77, 0.85), rgba(48, 16, 16, 0.85));
+      border-color: #4d1b1b;
+    }
+    .monumento-marker.actual {
+      --vv-fondo-de-pildora: radial-gradient(circle at 35% 35%, rgba(76, 175, 80, 0.85), rgba(13, 43, 13, 0.85));
+      border-color: #1b4d1b;
+    }
+
+    /* Una píldora de Viveros, con la numeración propia de los Jardines del Real: su borde naranja (.viveros,
+       css/pildora-del-numero.css), también hecha o actual: su fondo dice el estado, como en las demás (decisión del
+       usuario). Sale al acercarse, con la ruta de dentro de los Jardines (_mirarViveros). */
+    .monumento-marker.viveros.completado,
+    .monumento-marker.viveros.actual {
+      border-color: var(--vv-naranja);
+    }
+
+    /* La píldora cuyo número no cabe sin pisar otro (_repartirLosNumeros): un punto de su color, sin número, del mismo
+       tamaño a cualquier distancia (decisión del usuario). Su fondo, casi entero: de lejos no lleva dibujo debajo. */
+    .monumento-marker.sin-numero {
+      width: calc(8 * var(--vv-px));
+      height: calc(8 * var(--vv-px));
+      padding: 0;
+      border-width: calc(1.5 * var(--vv-px));
+      color: transparent;
+      text-shadow: none;
+      overflow: hidden;
+      box-shadow: 0 0 calc(2 * var(--vv-px)) rgba(0,0,0,0.45);
+    }
+    .monumento-marker.sin-numero::before {
+      opacity: 0.9;
+    }
+
+    /* Overlay popup de monumento */
+    #monumento-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+    #monumento-overlay.visible {
+      display: flex;
+    }
+    /* La ficha: sus medidas y su marco, los de la ventana flotante común (.ventana-flotante, css/ventana-flotante.css);
+       la foto (o el 🏛️ de relleno) llena lo que deja el texto. */
+    #monumento-card {
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    #monumento-imagen-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+    }
+    #monumento-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    #monumento-card .sin-imagen {
+      width: 100%;
+      height: 100%;
+      background: #f0ebe0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    #monumento-card .info {
+      padding: 0.9rem 1rem 1rem;
+    }
+    #monumento-card .info .numero {
+      font-size: var(--vv-texto-pequeno);
+      color: #8B6914;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+  </style>
+
+  <link rel="stylesheet" href="js/vendor/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/atribucion.css" />
+</head>
+<body>
+
+  <div id="map"></div>
+
+  <!-- Overlay popup monumento -->
+  <div id="monumento-overlay">
+    <div id="monumento-card" class="ventana-flotante">
+      <button type="button" id="monumento-cerrar" class="btn-cerrar-overlay" title="Cerrar"></button>
+      <div id="monumento-imagen-wrap"></div>
+      <div class="info">
+        <div class="numero" id="monumento-numero"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    /*
+     * DATOS POR MENSAJE, NUNCA POR IMPORT.
+     *
+     * Esta pagina importaba `DATOS_AVENTURAS` de coordenadas-aventuras.js, con dos
+     * consecuencias: era el unico camino de datos que se saltaba a data-loader.js
+     * (§22.12), y abriendo la URL a pelo mostraba la ruta COMPLETA de la aventura
+     * —88 paradas con nombre y coordenadas— sin codigo de compra ni GPS. Medido.
+     *
+     * Ahora sigue el mismo patron que hijo1/hijo3/hijo4/hijo5/hijo6: el hijo no
+     * importa datos, los pide a su padre. Sin padre no hay datos y el mapa sale
+     * vacio — no porque se le prohiba, sino porque no tiene nada que pintar. No
+     * hace falta ningun guard, ni por tanto una puerta trasera para los tests.
+     *
+     * Cuando los datos vengan del backend, esta pagina no se entera: el padre los
+     * pedira con token y le mandara lo mismo.
+     */
+    import * as bus from './js/mensajeria.js';
+    import logger from './js/logger.js';
+    import { CONFIG } from './js/config.js';
+    import { TIPOS_MENSAJE, numeroEnPantalla } from './js/constants.js';
+    // js/utils.js, además de lo que da, instala al cargarse la captura de `error` y `unhandledrejection` de este frame, la que
+    // avisa al padre.
+    import { puntosDelCamino } from './js/utils.js';
+    import { cargarMapLibre, mapaDelCallejero, lineaDebajoDeLosNombres, limitesDe, esElMonumentoDeSalida, dibujosDeLosMonumentosEn, subirLosDibujos, margenesDelHuecoLibre, APARECEN_LOS_DIBUJOS_DEL_MAPA_COMPLETO } from './js/estilos-mapa.js';
+    import { capaQueSeCierraConAtras } from './js/capa-con-atras.js';
+    import './js/sin-zoom-de-pagina.js'; // la página entera no se acerca nunca: solo el mapa y las imágenes con su propio zoom
+
+    // Este frame habla por el mismo bus que el padre y que los seis hijos. Es hijo directo
+    // del padre —el overlay cuelga de él—, asi que le basta el papel de hijo: ni registra
+    // iframes ni tiene nietos.
+    //
+    // Sin padre no se inicializa: el bus avisaria una vez y todo envio devolveria false. El
+    // mensaje de "abrelo desde la aventura" se pinta abajo, que es lo que el usuario necesita.
+    const tienePadre = globalThis.parent && globalThis.parent !== globalThis;
+    if (tienePadre) await bus.inicializarMensajeria({ id: 'mapa-completo' });
+
+    // La librería del mapa —MapLibre, de js/vendor/, la del mapa del padre, que el service worker guarda al instalarse— se
+    // pide (cargarMapLibre, js/estilos-mapa.js) como lo que pide el usuario: con plazo y reintentos, y si no llega, con el
+    // aviso de lo que falta y su 🌐🔄 (conseguir, js/mensajeria.js). El mapa se monta cuando llega, a la primera o más tarde
+    // (alLlegarTarde). Los mensajes del padre, el apretón de manos y el montaje no la esperan: sin ella este frame sigue sano
+    // y no se recarga, y lo que se pinta espera a mapaListo. Sin padre no se pide: no hay nada que pintar.
+    let map = null;
+    let _bounds = null;
+    // Si el usuario ha tocado el mapa (crearMapa): a partir de entonces, el mapa no se encuadra solo (_reajustarVista).
+    let _tocadoPorElUsuario = false;
+    // Si el usuario ha arrastrado el mapa desde que apretó un número (crearMapa, pintarRuta): soltarlo entonces no abre su
+    // ficha.
+    let _arrastrado = false;
+    // Los dibujos de la ruta, cuando han llegado (dibujosDeLosMonumentosEn, pintarRuta): el encuadre mira lo que sobresalen.
+    let _dibujos = null;
+    const mapaListo = new Promise((montado) => {
+      if (!tienePadre) return;
+      const montar = () => { map ??= crearMapa(); montado(map); };
+      bus.conseguir('maplibre', cargarMapLibre, { alLlegarTarde: montar })
+        .then(montar, (error) => logger.error('[mapa-completo] La librería del mapa no ha llegado; el mapa la espera:', error?.message));
+    });
+
+    function crearMapa() {
+      // El mapa del callejero (mapaDelCallejero, js/estilos-mapa.js): se aleja y se acerca lo mismo que el mapa del padre
+      // (specs 181 y 282), con sus teselas con reintentos (spec 253) y su atribución abajo, en la banda de los tres mapas
+      // (css/atribucion.css, spec 276). Su zoom se queda donde lo deja el usuario, sin redondear, como el del mapa del padre
+      // (spec 320), y el encuadre en la ruta (_camaraDeLaRuta) tampoco se redondea: la ruta llena la ventana, con su margen. Nace
+      // en el centro de València, y la ruta lo encuadra al llegar.
+      // Sin botones de zoom, como el mapa del padre (decisión del usuario): se acerca con los dedos en una pantalla táctil y
+      // con la rueda del ratón (o Ctrl + rueda) en el PC.
+      // Su estilo lleva las capas de los dibujos de los monumentos (`dibujos`), vacías hasta que la ruta los pone (pintarRuta).
+      const nuevo = mapaDelCallejero('map', { centro: [39.476, -0.375], zoom: 14, dibujos: true });
+      nuevo.on('zoom', _crecerLasPildoras);
+      // Los números de dentro de los Jardines del Real salen y se van con la distancia (_mirarViveros).
+      nuevo.on('zoom', _mirarViveros);
+      // Qué números caben, al acabar cada cambio de zoom y de tamaño del mapa (_repartirLosNumeros).
+      nuevo.on('zoomend', _repartirLosNumeros);
+      nuevo.on('resize', _repartirLosNumeros);
+      // La pantalla cambia de tamaño: las píldoras miden otra cosa (la regla de tres, js/escala.js).
+      globalThis.escala.alCambiar(() => {
+        _medirLasPildoras(true);
+        _repartirLosNumeros();
+        _subirLosDibujos();
+      });
+      nuevo.on('dragstart', () => { _arrastrado = true; });
+      // El usuario toca el mapa: un dedo o un botón del ratón que aprieta en él, o su rueda, los gestos que mira el mapa del
+      // padre (_registrarGestosSobreElMapa, js/funciones-mapa.js). A partir del primero, el mapa no se encuadra solo.
+      const tocado = () => { _tocadoPorElUsuario = true; };
+      nuevo.getContainer().addEventListener('pointerdown', tocado, true);
+      nuevo.getContainer().addEventListener('wheel', tocado, { capture: true, passive: true });
+      // La banda de la atribución (css/atribucion.css) tiene alto cuando el mapa le da su texto, y eso puede llegar después
+      // del último encuadre (medido en el iPhone 12 de las pruebas: el de los dibujos, con la banda aún a 0 px, y la banda,
+      // con 41, después). Cuando cambia de alto, mientras el usuario no lo toque, el mapa vuelve a encuadrarse en la ruta,
+      // en el hueco que ella deja (spec 320). El MapLibre de mentira de las pruebas (helpers/maplibre-stub.js) no la tiene.
+      const banda = nuevo.getContainer().querySelector('.maplibregl-ctrl-bottom-right');
+      if (banda) new ResizeObserver(() => { if (_bounds && !_tocadoPorElUsuario) _reajustarVista(); }).observe(banda);
+      return nuevo;
+    }
+
+    // El mapa se vuelve a medir y, mientras el usuario no lo toque, se encuadra en la ruta. Cuando lo toca, se queda donde él
+    // lo deja (decisión del usuario: «quiero que se quede en el zoom escogido por el usuario pero cuando ese mapa se cierre y
+    // se vuelva a abrir entonces sí, zoom original»): al cerrarse, su marco se destruye (cerrarIframeOverlay, codigo-padre.html),
+    // y abierto otra vez, la página empieza de cero y encuadra la ruta entera (spec 320).
+    function _reajustarVista() {
+      map.resize();
+      const camara = _bounds && !_tocadoPorElUsuario ? _camaraDeLaRuta() : null;
+      // De golpe, sin deslizarse: la ventana se está abriendo.
+      if (camara) map.jumpTo(camara);
+      _crecerLasPildoras();
+      _mirarViveros();
+      _subirLosDibujos();
+      _repartirLosNumeros();
+    }
+
+    /**
+     * Dónde se abre el mapa: la ruta entera —sus puntos y sus números— en el hueco que deja la banda de la atribución, abajo,
+     * con 24 px del móvil de referencia de margen, por u (la regla de tres, js/escala.js), y, si a esa distancia se ven los
+     * dibujos, con lo que sobresalen de su punto (cuantoSobresalen, js/dibujos-del-mapa.js). Nunca a medio camino entre los
+     * planos de pájaro y los dibujos (APARECEN_LOS_DIBUJOS_DEL_MAPA_COMPLETO, js/estilos-mapa.js): entonces, en su principio,
+     * con la ruta entera a la vista. Y nunca más lejos del zoom CONFIG.MAPA.ZOOM_MINIMO_AL_ABRIR_EL_MAPA_COMPLETO (decisión
+     * del usuario): si a ese la ruta no cabe, se ve alejándolo con los dedos.
+     */
+    function _camaraDeLaRuta() {
+      const margen = 24 * globalThis.escala.factor();
+      const contenedor = map.getContainer();
+      const hueco = (sobresalen = { arriba: 0, lados: 0 }) => margenesDelHuecoLibre(contenedor.getBoundingClientRect(),
+        { abajo: [contenedor.querySelector('.maplibregl-ctrl-bottom-right')] },
+        { top: margen + sobresalen.arriba, left: margen + sobresalen.lados, right: margen + sobresalen.lados, bottom: margen });
+      let camara = map.cameraForBounds(_bounds, { padding: hueco() });
+      if (!camara) return null;
+      const { desde, hasta } = APARECEN_LOS_DIBUJOS_DEL_MAPA_COMPLETO;
+      if (camara.zoom >= hasta && _dibujos) camara = map.cameraForBounds(_bounds, { padding: hueco(_dibujos.cuantoSobresalen(camara.zoom)) }) ?? camara;
+      const zoom = camara.zoom > desde && camara.zoom < hasta ? desde : camara.zoom;
+      return { ...camara, zoom: Math.max(zoom, CONFIG.MAPA.ZOOM_MINIMO_AL_ABRIR_EL_MAPA_COMPLETO) };
+    }
+
+    // Las píldoras crecen con el mapa (decisión del usuario), todas igual y más despacio que los dibujos: hasta que aparecen
+    // los dibujos miden lo de siempre, y a la distancia de andar (CONFIG.MAPA.ZOOM_ACERCADO), el doble; entre las dos, lo
+    // mismo con cada nivel de zoom, y más cerca, se quedan. El factor va al mapa (--vv-pildora), y cada medida de la píldora
+    // lo lleva (su regla de CSS).
+    /** Los dos zooms entre los que crece la píldora: en el primero mide lo de siempre, y en el segundo, el doble. */
+    function _crecenEntre() {
+      return { desde: APARECEN_LOS_DIBUJOS_DEL_MAPA_COMPLETO.hasta, hasta: CONFIG.MAPA.ZOOM_ACERCADO };
+    }
+    function _crecerLasPildoras() {
+      if (!map) return;
+      const { desde, hasta } = _crecenEntre();
+      const parte = Math.min(1, Math.max(0, (map.getZoom() - desde) / (hasta - desde)));
+      map.getContainer().style.setProperty('--vv-pildora', (2 ** parte).toFixed(3));
+    }
+
+    // Cada dibujo, de pie sobre su píldora: sube media píldora (decisión del usuario), la de una píldora de número en esta
+    // pantalla (la de la salida es algo mayor), y crece con ella entre los dos zooms de _crecenEntre: una curva exponencial
+    // de base 2^(1 / (hasta − desde)) va de la mitad a lo que mide la píldora entera de siempre, como 2^parte.
+    // Se mide cuando el mapa la admite (subirLosDibujos, js/estilos-mapa.js): la de ese momento.
+    function _subirLosDibujos() {
+      if (!map || !_marcadores.some((marcador) => !marcador.salida)) return;
+      subirLosDibujos(map, () => {
+        _medirLasPildoras();
+        const media = (_marcadores.find((marcador) => !marcador.salida)?.alto ?? 0) / 2;
+        const { desde, hasta } = _crecenEntre();
+        return ['interpolate', ['exponential', 2 ** (1 / (hasta - desde))], ['zoom'],
+          desde, ['literal', [0, -media]], hasta, ['literal', [0, -2 * media]]];
+      });
+    }
+
+    /**
+     * Lo que mide cada píldora con su número, sin el factor con el que crece (--vv-pildora): su ancho y su alto, en px. Una
+     * vez, o con `deNuevo` (la pantalla ha cambiado); con la ventana escondida no mide nada, y se intenta la vez siguiente.
+     */
+    function _medirLasPildoras(deNuevo = false) {
+      const porMedir = _marcadores.filter((marcador) => deNuevo || !marcador.alto);
+      if (!porMedir.length) return;
+      const factor = Number(map.getContainer().style.getPropertyValue('--vv-pildora')) || 1;
+      for (const marcador of porMedir) marcador.pastilla.classList.remove('sin-numero');
+      for (const marcador of porMedir) {
+        marcador.ancho = marcador.pastilla.offsetWidth / factor;
+        marcador.alto = marcador.pastilla.offsetHeight / factor;
+      }
+    }
+
+    // Qué píldoras llevan su número (decisión del usuario): cada número sale cuando cabe, sin pisar ninguno de los que ya
+    // salen; la verde (la parada actual) lo lleva siempre; y en el zoom máximo, todas. Eligen por su orden: la verde, la de
+    // salida y las demás por el suyo en la ruta. La que no cabe se queda en un punto de su color (.sin-numero).
+    // Las de dentro de los Jardines del Real, mientras no se ven (_mirarViveros), ni piden sitio ni lo quitan.
+    const _sePisan = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+    // El z-index de una píldora (pintarRuta, _repartirLosNumeros): la de salida, encima de todas; una con su número, encima
+    // de todos los puntos sin número, para que ninguno tape un número que cabe; y entre dos iguales, la de más al sur, que
+    // es la de más abajo en la pantalla (`deNorte`, su puesto de norte a sur, de 1 a `cuantas`).
+    const _enLaPila = ({ salida, deNorte }, conNumero, cuantas) => String(salida ? 2 * cuantas + 1 : deNorte + (conNumero ? cuantas : 0));
+    function _repartirLosNumeros() {
+      if (!map || !_marcadores.length) return;
+      _medirLasPildoras();
+      const todas = map.getZoom() >= map.getMaxZoom() - 0.01;
+      const sinViveros = _cuantoSeVeViveros() === 0;
+      const factor = Number(map.getContainer().style.getPropertyValue('--vv-pildora')) || 1;
+      const aire = 2 * globalThis.escala.factor();
+      const verde = (marcador) => marcador.pastilla.classList.contains('actual');
+      const enOrden = [..._marcadores].sort((a, b) => verde(b) - verde(a) || b.salida - a.salida || a.orden - b.orden);
+      const puestas = [];
+      for (const marcador of enOrden) {
+        if (marcador.deViveros && sinViveros) continue;
+        const { x, y } = map.project(marcador.lngLat);
+        const medio = [marcador.ancho * factor / 2 + aire, marcador.alto * factor / 2 + aire];
+        const caja = [x - medio[0], y - medio[1], x + medio[0], y + medio[1]];
+        const cabe = todas || verde(marcador) || !puestas.some((otra) => _sePisan(caja, otra));
+        marcador.pastilla.classList.toggle('sin-numero', !cabe);
+        marcador.pastilla.style.zIndex = _enLaPila(marcador, cabe, _marcadores.length);
+        if (cabe) puestas.push(caja);
+      }
+    }
+
+    // Los Jardines del Real por dentro, en las aventuras que entran en ellos (decisión del usuario): de lejos, su plano de
+    // pájaro entero, con el número de la aventura, y ni su ruta de dentro (pintarRuta) ni sus números; al acercarse, con los
+    // dibujos (APARECEN_LOS_DIBUJOS_DEL_MAPA_COMPLETO), salen los dos, de nada a enteros, y el plano se va. Mientras no se
+    // ven, sus números ni se pulsan ni cuentan al repartir los números (_repartirLosNumeros). La opacidad de un marcador la
+    // pone MapLibre en su elemento: se le pide a él (setOpacity).
+    /** Cuánto se ve lo de dentro de los Jardines a la distancia de ahora: de 0, de lejos, a 1. */
+    function _cuantoSeVeViveros() {
+      const { desde, hasta } = APARECEN_LOS_DIBUJOS_DEL_MAPA_COMPLETO;
+      return Math.min(1, Math.max(0, (map.getZoom() - desde) / (hasta - desde)));
+    }
+    function _mirarViveros() {
+      if (!map) return;
+      const parte = _cuantoSeVeViveros();
+      for (const marcador of _marcadores) {
+        if (!marcador.deViveros) continue;
+        marcador.marker.setOpacity(String(parte));
+        marcador.pastilla.style.visibility = parte > 0 ? '' : 'hidden';
+      }
+    }
+
+    // ── Popup de monumento ────────────────────────────────────────────────
+    const overlay   = document.getElementById('monumento-overlay');
+    const imgWrap   = document.getElementById('monumento-imagen-wrap');
+    const numEl     = document.getElementById('monumento-numero');
+    const btnCerrar = document.getElementById('monumento-cerrar');
+
+    // Los números de Viveros llevan la numeración propia de los Jardines del Real (decisión del usuario): en los datos, con
+    // una «v» delante; en la pantalla, sin ella (numeroEnPantalla, js/constants.js), como los nombran los textos, y con el
+    // borde naranja (.viveros).
+    const _esDeViveros = (numero) => /^v/i.test(String(numero ?? ''));
+
+    function mostrarMonumento(ref) {
+      const numStr = ref.mapa_numero != null ? `Nº ${numeroEnPantalla(ref.mapa_numero)} · ` : '';
+      numEl.textContent = `${numStr}${ref.nombre || ''}`;
+      _ponerFoto(ref);
+      overlay.classList.add('visible');
+      avisarFicha?.(true);
+    }
+
+    // La foto del monumento o, si no tiene, el 🏛️ de relleno. La que no llega va a lo que falta (guía §31.1; vigilarFichero,
+    // js/mensajeria.js): sale el aviso de lo que no llega del padre. Deja de faltar al llegar, al abrir otra ficha y al cerrarla: fuera
+    // del documento ya no la mira nadie.
+    let _dejarDeVigilarFoto = null;
+    function _ponerFoto(ref) {
+      _quitarFoto();
+      if (!ref.imagen) {
+        imgWrap.innerHTML = '<div class="sin-imagen">🏛️</div>';
+        return;
+      }
+      const foto = new Image();
+      foto.alt = ref.nombre || '';
+      _dejarDeVigilarFoto = bus.vigilarFichero('monumento-foto', foto, ref.imagen);
+      imgWrap.append(foto);
+      foto.src = ref.imagen;
+    }
+    function _quitarFoto() {
+      imgWrap.replaceChildren();
+      _dejarDeVigilarFoto?.();
+      _dejarDeVigilarFoto = null;
+    }
+
+    function cerrarOverlay() {
+      overlay.classList.remove('visible');
+      _quitarFoto();
+      avisarFicha?.(false);
+    }
+    btnCerrar.addEventListener('click', cerrarOverlay);
+    overlay.addEventListener('click', e => { if (e.target === overlay) cerrarOverlay(); });
+    // El botón atrás del dispositivo cierra la ficha con cerrarOverlay(), lo mismo que su ✗ (js/capa-con-atras.js).
+    // Sin padre no hay a quién avisar ni quién lo pida: la ficha se abre desde un marcador, y los marcadores salen de
+    // los datos que manda el padre.
+    const avisarFicha = tienePadre ? capaQueSeCierraConAtras(cerrarOverlay) : null;
+
+    // ── Pintado: se ejecuta cuando llegan las coordenadas del padre ───────
+    let _pintado = false;
+    // Las pastillas de los monumentos, con su número, para pintar los completados y los de la parada actual (marcarNumeros),
+    // y su marcador de MapLibre, que lleva su opacidad (_mirarViveros).
+    const _marcadores = [];
+    function pintarRuta(coordenadas) {
+      if (_pintado || !Array.isArray(coordenadas) || coordenadas.length === 0) return;
+      _pintado = true;
+
+      // La ruta, en dos partes (decisión del usuario): la de fuera, a cualquier distancia, y la de dentro de los Jardines del
+      // Real (`dentroDeViveros`, que lo dice el padre), que sale al acercarse, con sus números (_mirarViveros). Cada trozo de
+      // dentro empieza en el último punto de fuera de antes y acaba en el primero de después: las dos, juntas, son la ruta
+      // entera.
+      const rutaPuntos = [];
+      const trozosDeViveros = [];
+      let trozo = null;
+      coordenadas.forEach(entry => {
+        // El punto de una parada o de la salida, y el camino de un tramo, con la misma definición que el mapa principal
+        // (puntosDelCamino, js/utils.js).
+        let puntos = [];
+        if (entry.tipo === 'parada' || entry.tipo === 'inicio') puntos = [[entry.coordenadas.lat, entry.coordenadas.lng]];
+        else if (entry.tipo === 'tramo') puntos = puntosDelCamino(entry).map((p) => [p.lat, p.lng]);
+        if (!puntos.length) return;
+        if (entry.dentroDeViveros) {
+          if (!trozo) {
+            trozo = rutaPuntos.slice(-1);
+            trozosDeViveros.push(trozo);
+          }
+          trozo.push(...puntos);
+          return;
+        }
+        if (trozo) trozo.push(puntos[0]);
+        trozo = null;
+        rutaPuntos.push(...puntos);
+      });
+
+      const referencias = coordenadas.filter(c => c.tipo === 'referencia');
+      if (rutaPuntos.length > 0) {
+        // Dentro del callejero, debajo de sus nombres de calle, y sin borde (decisión del usuario; js/estilos-mapa.js).
+        const pintura = { 'line-color': '#2255cc', 'line-width': 5, 'line-opacity': 0.85 };
+        lineaDebajoDeLosNombres(map, rutaPuntos, pintura);
+        // La de dentro de los Jardines, desde que empiezan a salir los dibujos, y con ellos, de nada a entera.
+        const { desde, hasta } = APARECEN_LOS_DIBUJOS_DEL_MAPA_COMPLETO;
+        const aparece = ['interpolate', ['linear'], ['zoom'], desde, 0, hasta, pintura['line-opacity']];
+        for (const puntos of trozosDeViveros) lineaDebajoDeLosNombres(map, puntos, { ...pintura, 'line-opacity': aparece }, { desdeZoom: desde });
+        // Lo que se encuadra al abrir (_camaraDeLaRuta): la ruta y sus números, que alguno queda fuera de ella.
+        _bounds = limitesDe([...rutaPuntos, ...trozosDeViveros.flat(), ...referencias.map((ref) => [ref.coordenadas.lat, ref.coordenadas.lng])]);
+      }
+      // Donde dos píldoras se solapan, encima la de salida; después, las que llevan su número, encima de los puntos sin
+      // número; y entre dos iguales, la de más abajo en la pantalla (_enLaPila), por el puesto de su monumento de norte a sur
+      // (el mapa no gira ni se inclina: es su orden en la pantalla con cualquier zoom). Al nacer, todas llevan su número.
+      const deNorteASur = [...referencias].sort((a, b) => b.coordenadas.lat - a.coordenadas.lat);
+      referencias.forEach((ref, orden) => {
+        // El de salida, en morado, más grande y encima de los demás (esElMonumentoDeSalida, js/estilos-mapa.js).
+        const salida = esElMonumentoDeSalida(ref);
+        const pastilla = document.createElement('div');
+        pastilla.className = `pildora-del-numero monumento-marker${salida ? ' salida' : ''}${_esDeViveros(ref.mapa_numero) ? ' viveros' : ''}`;
+        pastilla.textContent = numeroEnPantalla(ref.mapa_numero);
+        pastilla.title = ref.nombre || `Monumento ${ref.mapa_numero}`;
+        pastilla.setAttribute('aria-label', pastilla.title);
+        pastilla.style.zIndex = _enLaPila({ salida, deNorte: deNorteASur.indexOf(ref) + 1 }, true, referencias.length);
+        // Se pulsa con el dedo o el ratón y, con el teclado, con Intro o con la barra; soltarlo después de arrastrar el mapa
+        // no lo pulsa: el número se mueve con el mapa, y el dedo o el ratón se sueltan encima de él.
+        pastilla.tabIndex = 0;
+        pastilla.addEventListener('pointerdown', () => { _arrastrado = false; });
+        pastilla.addEventListener('click', () => { if (!_arrastrado) mostrarMonumento(ref); });
+        pastilla.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          mostrarMonumento(ref);
+        });
+        // Centrada en el punto del monumento, sobre el que va de pie su dibujo: se mueven con el mapa como un bloque.
+        const marker = new maplibregl.Marker({ element: pastilla, anchor: 'center' }).setLngLat([ref.coordenadas.lng, ref.coordenadas.lat]).addTo(map);
+        _marcadores.push({ numero: ref.mapa_numero, pastilla, marker, deViveros: _esDeViveros(ref.mapa_numero), lngLat: [ref.coordenadas.lng, ref.coordenadas.lat], salida, deNorte: deNorteASur.indexOf(ref) + 1, orden, ancho: 0, alto: 0 });
+      });
+
+      // Los dibujos de los monumentos de la ruta (js/dibujos-del-mapa.js): cada uno de pie sobre su punto, debajo de la línea
+      // y de las píldoras, y sin placa (decisión del usuario). De lejos no sale ninguno: se ven los planos de pájaro de la
+      // zona, y al acercarse los planos se van y aparecen los dibujos (APARECEN_LOS_DIBUJOS_DEL_MAPA_COMPLETO). Adornan el
+      // mapa: se piden de fondo, con la ruta ya pintada, y hasta que llegan (dibujosDeLosMonumentosEn, js/estilos-mapa.js).
+      // Tocar el de un monumento con número abre su ficha, como su píldora; el que va sobre una parada no tiene ficha.
+      void dibujosDeLosMonumentosEn(map, {
+        entradas: coordenadas, soloLosDeLaRuta: true, dePie: true, planosDeLaRuta: true,
+        alTocar: ({ entrada }) => { if (entrada?.tipo === 'referencia') mostrarMonumento(entrada); },
+      }).then((suyos) => {
+        // Con los dibujos puestos, el encuadre sabe lo que sobresalen (_camaraDeLaRuta).
+        _dibujos = suyos;
+        _reajustarVista();
+      });
+
+      _reajustarVista();
+    }
+
+    // ── Números completados, en rojo, y los de la parada actual, en verde ───────
+    //
+    // Qué número de mapa está completado y cuál es el de la parada actual lo decide el padre, con la misma regla que su
+    // listado de paradas (guía, §7.2), y lo manda en MAPA_COMPLETO.DATOS: con la ruta, al abrirse el mapa, y solo, cada vez
+    // que una parada se completa con el mapa abierto. Aquí solo se pinta. Un número actual va en verde aunque esté
+    // completado. Sin lista de completados, los números se quedan como estén.
+    function marcarNumeros(completados, actuales) {
+      if (!Array.isArray(completados)) return;
+      const hechos = new Set(completados.map(String));
+      const enCurso = new Set((Array.isArray(actuales) ? actuales : []).map(String));
+      for (const { numero, pastilla } of _marcadores) {
+        const actual = enCurso.has(String(numero));
+        pastilla.classList.toggle('actual', actual);
+        pastilla.classList.toggle('completado', !actual && hechos.has(String(numero)));
+      }
+      // La verde lleva siempre su número: cambia qué números caben (_repartirLosNumeros).
+      _repartirLosNumeros();
+    }
+
+    // ── Comunicación con el padre ─────────────────────────────────────────
+    //
+    // Aquí había una escucha cruda que además atendía 'solicitar-ruta' devolviendo la ruta
+    // entera al padre. Ese tipo no lo enviaba nadie, en ningún fichero del proyecto: era un
+    // camino muerto que mantenía viva `rutaCompleta` solo para alimentarlo.
+    if (tienePadre) {
+      // Lo que llega se pinta con el mapa montado (mapaListo, arriba): la ruta, la primera vez (pintarRuta), y los números,
+      // cada vez (marcarNumeros), sin mover el mapa.
+      bus.registrarControlador(TIPOS_MENSAJE.MAPA_COMPLETO.DATOS, (mensaje) => {
+        void mapaListo.then(() => {
+          pintarRuta(mensaje.datos?.coordenadas);
+          marcarNumeros(mensaje.datos?.numerosCompletados, mensaje.datos?.numerosActuales);
+        });
+      });
+
+      // La ventana está a la vista: el mapa se vuelve a medir y, mientras el usuario no lo toque, a encuadrar, ahora y 300 ms
+      // después. Los números no van aquí: le llegan en MAPA_COMPLETO.DATOS.
+      bus.registrarControlador(TIPOS_MENSAJE.MAPA_COMPLETO.VISIBLE, () => {
+        void mapaListo.then(() => {
+          _reajustarVista();
+          setTimeout(_reajustarVista, 300);
+        });
+      });
+
+      // Pedir los datos, sin decir de que aventura: la decide el padre, la que eligio el usuario.
+      // Sin padre no hay a quien pedirselos: el mapa queda vacio.
+      void bus.enviarMensaje({
+        tipo: TIPOS_MENSAJE.MAPA_COMPLETO.SOLICITAR_DATOS,
+        destino: 'padre',
+        datos: {},
+      });
+
+      // El apretón de manos con el padre, como el de cada hijo con el padre (§26.13): a PADRE_DATOS contesta con la serie de
+      // HIJO_LISTO, que para PADRE_CONFIRMA_HIJO_LISTO, y el «preparado» sale con el montaje entero (§2.7b). Así lo vigila:
+      // sus latidos y su recarga si deja de estar sano (§2.7); recargado, vuelve a pedir sus datos.
+      let _hijoListo = null;
+      await bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, () => {
+        _hijoListo ??= bus.enviarHijoListoConReintento({ prefijoLog: '[mapa-completo]' });
+      });
+      await bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, () => { _hijoListo?.parar(); });
+      bus.declararMontaje({ piezas: {
+        'el mapa': document.getElementById('map'),
+        'la ficha de un monumento': document.getElementById('monumento-overlay'),
+        'su ✗': document.getElementById('monumento-cerrar'),
+      } });
+      await bus.anunciarPreparado();
+    } else {
+      document.getElementById('map').innerHTML =
+        `<p style="padding:2rem;font-size:var(--vv-texto-cuerpo);text-align:center;">Este mapa forma parte de la aventura y necesita abrirse desde ella.</p>`;
+    }
+  </script>
+</body>
+</html>

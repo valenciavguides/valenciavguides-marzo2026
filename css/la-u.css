@@ -1,0 +1,40 @@
+/*
+ * La U de la pantalla principal —las dos columnas de botones (hijo1 e hijo2), la fila de abajo (hijo3) y el botón de
+ * audio del padre—: el lado de su columna, el diámetro de sus botones y los dos brillos cian de los que se pueden pulsar, la
+ * única definición. La enlazan el padre, que coloca los marcos de los hijos, y los tres hijos, que ponen dentro sus botones:
+ * una variable CSS no cruza la frontera de un iframe, y un número escrito en cada documento acabaría separándose. Y el vídeo de
+ * introducción, que dibuja esos botones (botonDeLaApp, video-intro.html) con su verde y sus brillos.
+ *
+ * Los botones se miden con el mismo número que sus marcos, no con el ancho de su marco leído desde dentro: ese ancho
+ * llega en píxeles enteros, y en la columna de hijo1, con siete botones uno encima de otro, el redondeo se multiplicaría
+ * por siete (hasta 3 px de más o de menos), y el icono de arriba se saldría de su marco o quedaría más abajo.
+ *
+ * Cada medida, la del móvil de referencia por la regla de tres (js/escala.js).
+ */
+:root {
+    /* El lado de la columna de botones: el 7,2 % del alto del móvil de referencia, 59,184 px. Mide el ancho de hijo1 y
+       de hijo2, y la mitad del alto de hijo3. */
+    --franja-lateral: calc(59.184 * var(--vv-px));
+    /* El diámetro de todos los botones de la U (decisión del usuario: todos los de los hijos, del mismo): la columna
+       menos 2 u. */
+    --boton-de-la-u: calc(var(--franja-lateral) - 2 * var(--vv-px));
+    /* El verde con el que un botón encendido brilla: el vivo. hijo1 pone el suyo, el medio (docs/GUIA-COMPLETA.md §4.8). */
+    --verde-del-boton: #00FF00;
+}
+
+/*
+ * Los dos brillos de un botón encendido (docs/GUIA-COMPLETA.md §4.9): un halo y un fondo que van del verde del botón al cian y
+ * vuelven. El activo, en los que piden la atención del usuario; el suave, en los que acompañan. Qué botón lleva cada uno lo
+ * dice su documento, con `animation: … 3s ease-in-out infinite`. El giro (girarBoton, js/utils.js) lleva su propio halo. En los
+ * botones de los hijos, el halo lo pinta el padre, encima de su marco, que lo cortaría (js/halos-de-la-u.js): el botón, su fondo.
+ * El halo va hacia fuera: la foto del botón lo cubre entero, y uno hacia dentro solo se vería por sus zonas no opacas.
+ * El fondo, un linear-gradient de un solo color: pinta por encima de cualquier background-color.
+ */
+@keyframes glow-activo {
+    0%, 100% { box-shadow: 0 0 calc(10 * var(--vv-px)) calc(2 * var(--vv-px)) rgba(0, 240, 255, 0.35); background: linear-gradient(var(--verde-del-boton), var(--verde-del-boton)); }
+    50% { box-shadow: 0 0 calc(26 * var(--vv-px)) calc(5 * var(--vv-px)) rgba(0, 240, 255, 0.85); background: linear-gradient(#00F0FF, #00F0FF); }
+}
+@keyframes glow-suave {
+    0%, 100% { box-shadow: 0 0 calc(8 * var(--vv-px)) calc(2 * var(--vv-px)) rgba(0, 240, 255, 0.25); background: linear-gradient(var(--verde-del-boton), var(--verde-del-boton)); }
+    50% { box-shadow: 0 0 calc(18 * var(--vv-px)) calc(4 * var(--vv-px)) rgba(0, 240, 255, 0.65); background: linear-gradient(#00F0FF, #00F0FF); }
+}

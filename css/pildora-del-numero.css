@@ -1,0 +1,60 @@
+/*
+ * La píldora del número de un punto del mapa, la única definición de su aspecto: la de cada monumento del mapa completo
+ * (.monumento-marker, mapa-completo.html) y la que acompaña al 📌 y la 🎯 del trazado activo del mapa del padre
+ * (.numero-de-ruta, js/funciones-mapa.js), que el usuario pidió «tal como aparece en mapa-completo». La enlazan los dos
+ * documentos.
+ *
+ * Lo común: el borde y el número marrones, en negrita, y el fondo blanco translúcido en su capa propia (::before), para que
+ * se vea lo que hay debajo; en los Jardines del Real, con su numeración propia, el borde naranja —el de los marcos de la
+ * app (--vv-naranja, css/ventana-flotante.css)— (decisión del usuario). Lo que mide cada una, y los estados de la del mapa
+ * completo, van en su sitio.
+ */
+.pildora-del-numero {
+    border-style: solid;
+    border-color: #8B6914;
+    border-radius: 999px;
+    font-weight: bold;
+    color: #8B6914;
+    white-space: nowrap;
+}
+.pildora-del-numero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--vv-fondo-de-pildora, #fff);
+    opacity: 0.55;
+}
+.pildora-del-numero.viveros {
+    border-color: var(--vv-naranja);
+}
+
+/*
+ * El número del 📌 y la 🎯 del mapa del padre: pegado a su emoji, a la derecha (a la izquierda donde ahí pisaría el otro
+ * emoji del tramo o su número: .a-la-izquierda, _ladoDeLosNumeros), centrado en su alto y de su mismo alto, el de su
+ * dibujo (--vv-alto-del-numero, _pintarEmojiDeRuta); el número, 0,6 veces ese alto (decisión del usuario: «el número más
+ * pegado a los emojis, del mismo tamaño que ellos y en negrita»). Su capa propia (isolation) deja su fondo justo detrás
+ * de él. No se pulsa: el mapa, debajo, sí.
+ */
+.numero-de-ruta {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    height: var(--vv-alto-del-numero);
+    display: flex;
+    align-items: center;
+    padding: 0 calc(var(--vv-alto-del-numero) * 0.25);
+    border-width: calc(var(--vv-alto-del-numero) * 0.08);
+    font-size: calc(var(--vv-alto-del-numero) * 0.6);
+    line-height: 1;
+    box-shadow: 0 calc(1 * var(--vv-px)) calc(4 * var(--vv-px)) rgba(0, 0, 0, 0.35);
+    isolation: isolate;
+    pointer-events: none;
+}
+.numero-de-ruta.a-la-izquierda {
+    left: auto;
+    right: 100%;
+}

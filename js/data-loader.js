@@ -1,0 +1,307 @@
+/**
+ * Data Loader - Cargador de datos con protección
+ *
+ * MODO 'local': importa los datos de los ficheros JS locales, con importarConReintentos() (js/utils.js). Funciona sin
+ *   backend ni autenticación.
+ *
+ * MODO 'api': obtiene los datos de la API del backend, que requiere token, por ApiClient (js/api-client.js). Los ficheros
+ *   JS locales están bloqueados por el servidor estático. Sin token válido no hay acceso a coordenadas, textos ni
+ *   respuestas.
+ *
+ * Los dos modos piden por la forma única de pedir un dato (pedirConReintentos, js/utils.js): el mismo plazo y los mismos
+ * reintentos. El cliente de la API se carga con `import()` al usarlo: solo hace falta con el backend en marcha.
+ *
+ * El modo NO se escribe a mano: lo resuelve asegurarModo() preguntando si hay backend detrás
+ * de /api/health. Así el mismo código vale en los tres sitios donde corre el proyecto —local,
+ * GitHub Pages y el VPS— sin tocar nada al desplegar. Ante la duda, 'local'. GitHub Pages
+ * seguirá en local aunque BACKEND_READY sea true: allí /api/health responde 404 porque no hay
+ * ningún proceso Node detrás (medido).
+ *
+ * TRANSICIÓN A PRODUCCIÓN:
+ *   1. Poner BACKEND_READY = true (autoriza a preguntar; no fuerza el modo)
+ *   2. Establecer PROTECT_DATA=true en el servidor estático
+ *   3. Establecer AUTH_ENABLED=true en el backend
+ *   4. Los ficheros JS sensibles quedan inaccesibles directamente
+ */
+import logger from './logger.js';
+import { importarConReintentos, pedirJson } from './utils.js';
+
+// ═══════════════════════════════════════════════════
+// CONFIGURACIÓN — El entorno se detecta solo, detrás de un interruptor explícito
+// ═══════════════════════════════════════════════════
+//
+// BACKEND_READY es el freno de mano: mientras esté en `false` no se pregunta nada y el
+// modo es 'local' siempre. Ponerlo en `true` NO fuerza el modo 'api': solo autoriza a
+// comprobar si hay backend detrás. Ver `hayBackendDisponible()`.
+const BACKEND_READY = false;
+
+// ── El modo se decide por CAPACIDAD, no por el nombre del host ──────────────────────
+//
+// El proyecto vive en tres sitios, y dos de ellos comparten hostname:
+//
+//   | Dónde                  | /api/health        | Modo   |
+//   |------------------------|--------------------|--------|
+//   | local, backend activo  | 200                | api    |
+//   | local, sin backend     | 502 (proxy avisa)  | local  |
+//   | GitHub Pages           | 404 (no hay Node)  | local  |
+//   | VPS con backend        | 200                | api    |
+//
+// Antes se decidía por hostname (`localhost` → local, cualquier otro → api). Pages y el
+// VPS son el MISMO hostname, así que esa regla no podía distinguirlos: el día que
+// BACKEND_READY pasara a `true`, Pages pedía los datos a un `/api` que allí no existe y
+// la app se quedaba sin datos. Medido contra el sitio real: `/api/health` responde 404.
+// Preguntando por la capacidad, cada entorno se identifica solo y no hay que acordarse de
+// nada al desplegar. Ante cualquier duda gana 'local', que es el modo que siempre funciona.
+let _modo = 'local';
+let _deteccionEnCurso = null;
+
+/**
+ * ¿Hay un backend contestando detrás de /api? Exportada porque es el contrato que decide el
+ * modo, y lo que decide algo tiene que poder comprobarse: un test que reimplemente este mismo
+ * fetch estaría probando su propia copia y no se enteraría si esto cambiara (EJE 24, §36.24).
+ */
+export async function hayBackendDisponible() {
+    try {
+        const ctrl = new AbortController();
+        const corte = setTimeout(() => ctrl.abort(), 2500);
+        const resp = await fetch('/api/health', { signal: ctrl.signal, cache: 'no-store' });
+        clearTimeout(corte);
+        return resp.ok;
+    } catch {
+        // Abortado, sin red, o bloqueado: no hay backend utilizable.
+        return false;
+    }
+}
+
+/**
+ * Resuelve el modo una sola vez por sesión y lo deja fijado. Hay que esperarla antes de
+ * leer `getDataMode()`; todas las `cargarX` de este módulo lo hacen por su cuenta.
+ */
+export async function asegurarModo() {
+    if (!BACKEND_READY) return _modo;
+    if (!_deteccionEnCurso) {
+        _deteccionEnCurso = hayBackendDisponible().then((hay) => {
+            _modo = hay ? 'api' : 'local';
+            logger.info(`[DataLoader] Modo de datos: ${_modo}`);
+            return _modo;
+        });
+    }
+    return _deteccionEnCurso;
+}
+
+// ═══════════════════════════════════════════════════
+// CACHE EN MEMORIA
+// ═══════════════════════════════════════════════════
+const dataCache = new Map();
+
+function getCacheKey(...parts) {
+    return parts.join(':');
+}
+
+// ═══════════════════════════════════════════════════
+// CÓMO SE PIDE (los dos modos)
+// ═══════════════════════════════════════════════════
+
+/** Un módulo de datos de js/, en modo 'local', con plazo y reintentos (importarConReintentos, js/utils.js). */
+async function importarDatos(fichero) {
+    return importarConReintentos(new URL(`./${fichero}`, import.meta.url));
+}
+
+/** El cliente de la API, en modo 'api': cada método pide por fetchWithRetry, con el token de la sesión. */
+async function apiClient() {
+    const { ApiClient } = await import('./api-client.js');
+    return ApiClient;
+}
+
+// ═══════════════════════════════════════════════════
+// FUNCIONES PÚBLICAS
+// ═══════════════════════════════════════════════════
+
+/**
+ * Carga las coordenadas de una aventura, con la forma de `DATOS_AVENTURAS[aventuraId]` de coordenadas-aventuras.js:
+ * `{ coordenadas: [ …entradas… ] }`. En modo 'api', `/coordenadas/:aventuraId` responde `{ exito, coordenadas }` con la
+ * lista de sus entradas, como los audios y los retos, y aquí se envuelve: el padre la lee igual en los dos modos.
+ */
+export async function cargarCoordenadas(aventuraId) {
+    const key = getCacheKey('coords', aventuraId);
+    if (dataCache.has(key)) return dataCache.get(key);
+
+    let result;
+    if (await asegurarModo() === 'local') {
+        const { DATOS_AVENTURAS } = await importarDatos('coordenadas-aventuras.js');
+        result = DATOS_AVENTURAS[aventuraId];
+    } else {
+        const data = await (await apiClient()).getCoordenadas(aventuraId);
+        result = { coordenadas: data.coordenadas };
+    }
+
+    dataCache.set(key, result);
+    return result;
+}
+
+// Mapa idioma → nombre de archivo de párrafos. Es también el nombre de la carpeta de cada idioma en la carpeta pública de
+// la demo gratis (publico/<tipo>/<idioma>/): con él escribe tools/build-demo.js las copias y las lee la selección.
+export const LANG_ARCHIVO_PARRAFOS = {
+    es: 'espanol',        en: 'ingles',      fr: 'frances',
+    it: 'italiano',       nl: 'neerlandes',  ja: 'japones',
+    de: 'aleman',         zh: 'chino-simplificado',
+    pl: 'polaco',         pt: 'portugues',   ru: 'ruso',  uk: 'ucraniano'
+};
+
+// Cache de mapas de párrafos por idioma (reutilizado entre aventuras)
+const parrafosCache = new Map();
+
+/** Los párrafos de un idioma. Si no llegan, lanza (y el fallo no se guarda: la siguiente vez se vuelven a pedir). */
+async function cargarMapaParrafos(idioma) {
+    if (parrafosCache.has(idioma)) return parrafosCache.get(idioma);
+    const archivo = LANG_ARCHIVO_PARRAFOS[idioma];
+    if (!archivo) return {};
+    const url = new URL(`./parrafos-textos/parrafos-texto-${archivo}.json`, import.meta.url);
+    const mapa = await pedirJson(url);
+    logger.info(`[DataLoader] Párrafos "${idioma}": ${Object.keys(mapa).length} entradas`);
+    parrafosCache.set(idioma, mapa);
+    return mapa;
+}
+
+/**
+ * Un texto de aventura listo para enseñar: su id con el idioma y el HTML de sus párrafos, en su orden. Es la única
+ * forma de montarlo: la usan cargarTextos() y la demo gratis (En-busca-del-tesoro.html), que monta así el texto de
+ * introducción con la copia pública de sus párrafos. Un texto no lleva título: el nombre de su elemento, tal como se enseña,
+ * lo compone js/nombres-en-pantalla.js.
+ */
+export function ensamblarTexto(entrada, idioma, mapa) {
+    const idLang = entrada.id + '-' + idioma;
+    // Ensamblar HTML desde los números de párrafo
+    const content = (entrada.parrafos ?? [])
+        .map(n => mapa[String(n)] ?? '')
+        .join('');
+    return { id: idLang, content };
+}
+
+/**
+ * Carga los textos de una aventura en un idioma.
+ * Devuelve array [{ id, content }] con el HTML ensamblado desde
+ * el mapa de párrafos del idioma (modo local) o desde la API (producción).
+ * Si algo no llega (también los párrafos), lanza, y no se guarda nada: la siguiente vez se vuelve a pedir.
+ */
+export async function cargarTextos(aventuraId, idioma) {
+    const key = getCacheKey('textos', aventuraId, idioma);
+    if (dataCache.has(key)) {
+        return dataCache.get(key);
+    }
+
+    let result;
+    if (await asegurarModo() === 'local') {
+        const { TEXTOS_AVENTURAS } = await importarDatos('textos-aventuras.js');
+        const entradas = TEXTOS_AVENTURAS[aventuraId] ?? [];
+        const mapa = await cargarMapaParrafos(idioma);
+        result = entradas.map(entrada => ensamblarTexto(entrada, idioma, mapa));
+    } else {
+        // PRODUCCIÓN: el endpoint debe devolver los textos YA ensamblados por
+        // aventura+idioma ({ textos: [{ id, content }] }, mismo contrato que
+        // /audios/:aventuraId/:idioma → data.audios y /retos/:aventuraId/:idioma →
+        // data.retos) — el servidor es quien debe conocer textos-aventuras.js y
+        // el mapa de párrafos para ensamblarlos, no el cliente (evita reexponer
+        // el contenido de pago sin ensamblar). Endpoint aún no implementado
+        // (no hay backend real todavía, ver GUIA-COMPLETA.md §16).
+        const data = await (await apiClient()).getTextos(aventuraId, idioma);
+        result = data.textos;
+    }
+
+    dataCache.set(key, result);
+    return result;
+}
+
+/**
+ * Carga los retos de una aventura en un idioma. En modo 'local' llevan sus respuestas correctas (`correctas`), contra las que
+ * hijo4 comprueba la del usuario; en modo 'api' llegan sin ellas, y la comprueba el servidor (guía §13, «Seguridad de las
+ * respuestas»).
+ */
+export async function cargarRetos(aventuraId, idioma) {
+    const key = getCacheKey('retos', aventuraId, idioma);
+    if (dataCache.has(key)) return dataCache.get(key);
+
+    let result;
+    if (await asegurarModo() === 'local') {
+        const { RETOS_AVENTURAS } = await importarDatos('retos-aventuras.js');
+        result = RETOS_AVENTURAS[aventuraId]?.[idioma];
+    } else {
+        const data = await (await apiClient()).getRetos(aventuraId, idioma);
+        result = data.retos; // ya vienen sin respuestas correctas
+    }
+
+    dataCache.set(key, result);
+    return result;
+}
+
+/**
+ * Lo que hace falta para enseñar un reto: el reto y, si es un puzzle, la imagen de su puzzle en
+ * `imagenPuzzle`: puzzle.html no importa puzzles-aventuras.js, y la imagen viaja con el reto (el reto lleva el id de su
+ * puzzle, y el puzzle se pide solo a él, con cargarPuzzle). Es la única forma de preparar un reto para enseñarlo: el
+ * primero de un elemento, el siguiente de su cola y el que pide hijo4 cuando no lo tiene (codigo-padre.html,
+ * _conseguirReto). Devuelve null si el reto no existe; lanza si algo no llega.
+ */
+export async function cargarRetoParaMostrar(aventuraId, idioma, retoId) {
+    const retos = await cargarRetos(aventuraId, idioma) || [];
+    const reto = retos.find((r) => r && r.id === retoId) || null;
+    if (reto?.tipo === 'puzzle' && !reto.imagenPuzzle) {
+        const puzzle = await cargarPuzzle(aventuraId, reto.id);
+        if (puzzle?.imagen) reto.imagenPuzzle = puzzle.imagen;
+        else logger.error(`[DataLoader] Puzzle ${reto.id} sin imagen: el puzzle no podrá montarse`);
+    }
+    return reto;
+}
+
+/**
+ * Carga los audios de una aventura en un idioma. En modo 'api', `/audios/:aventuraId/:idioma`
+ * responde `{ exito, audios }` con la misma forma que `AUDIOS_AVENTURAS[aventuraId][idioma]` de
+ * audios-aventuras.js: `[{ id, title, file }]`.
+ */
+export async function cargarAudios(aventuraId, idioma) {
+    const key = getCacheKey('audios', aventuraId, idioma);
+    if (dataCache.has(key)) return dataCache.get(key);
+
+    let result;
+    if (await asegurarModo() === 'local') {
+        const { AUDIOS_AVENTURAS } = await importarDatos('audios-aventuras.js');
+        result = AUDIOS_AVENTURAS[aventuraId]?.[idioma];
+    } else {
+        const data = await (await apiClient()).getAudios(aventuraId, idioma);
+        result = data.audios;
+    }
+
+    dataCache.set(key, result);
+    return result;
+}
+
+/**
+ * Un puzzle, por su id: el del reto que lo pide (el reto de tipo puzzle lleva el id de su puzzle).
+ * En modo 'local' se busca en la lista de puzzles-aventuras.js, con todos los puzzles y sus ids
+ * únicos; en modo 'api', `/puzzles/:aventuraId/:puzzleId` responde `{ exito, puzzle }` con la forma de
+ * una entrada de esa lista: `{ id, imagen }`. Devuelve null si no existe.
+ */
+export async function cargarPuzzle(aventuraId, puzzleId) {
+    const key = getCacheKey('puzzle', aventuraId, puzzleId);
+    if (dataCache.has(key)) return dataCache.get(key);
+
+    let result = null;
+    if (await asegurarModo() === 'local') {
+        const { PUZZLES_AVENTURAS } = await importarDatos('puzzles-aventuras.js');
+        result = (PUZZLES_AVENTURAS || []).find((p) => p.id === puzzleId) ?? null;
+    } else {
+        const data = await (await apiClient()).getPuzzle(aventuraId, puzzleId);
+        result = data.puzzle ?? null;
+    }
+
+    dataCache.set(key, result);
+    return result;
+}
+
+/**
+ * Devuelve el modo actual de datos
+ */
+export function getDataMode() {
+    // Síncrona a propósito (sus llamadores lo son). Devuelve lo último resuelto por
+    // `asegurarModo()`; si nadie la ha esperado todavía, devuelve el seguro: 'local'.
+    return _modo;
+}

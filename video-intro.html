@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<title>Valencia VGuides — Intro</title>
+<script src="js/idioma-por-direccion.js"></script>
+<!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+<script src="js/escala.js"></script>
+<link rel="stylesheet" href="css/textos.css"/>
+<link rel="stylesheet" href="js/vendor/maplibre-gl.css"/>
+<link rel="stylesheet" href="css/atribucion.css"/>
+<link rel="stylesheet" href="css/boton-cerrar.css"/>
+<link rel="stylesheet" href="css/botones-mundo.css"/>
+<link rel="stylesheet" href="css/boton-con-palabras.css"/>
+<link rel="stylesheet" href="css/boton-de-audio.css"/>
+<link rel="stylesheet" href="css/la-u.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;width:100%;height:100%;background:#fff}
+/* La letra raíz (mide los rem): la del navegador en el móvil de referencia, 16 px, por la regla de tres (js/escala.js). */
+html { font-size: calc(16 * var(--vv-px)); }
+/* Cada medida de la maqueta, de los personajes y de lo que enseña cada escena: la del móvil de referencia por u, la
+   regla de tres de js/escala.js (en CSS, calc(N * var(--vv-px)); en JavaScript, N * globalThis.escala.factor()). En
+   cualquier pantalla, la misma disposición: lo que va de borde a borde (el escenario, el mapa, las capas de las escenas,
+   el ancho de la banda de texto) se queda con la pantalla. */
+
+/* ── STAGE — clips all children ── */
+#stage{position:absolute;inset:0;overflow:hidden;--alto-franja-superior:calc(36 * var(--vv-px));--margen-del-boton-saltar:calc(8 * var(--vv-px))}
+
+/* ── MAP ── */
+#map{position:absolute;top:0;left:0;right:0;bottom:var(--band-h,0px);z-index:1;display:none}
+#map.on{display:block}
+/* La atribución de las teselas, la banda de los tres mapas (css/atribucion.css): aquí, arriba y por debajo del botón de
+   saltar, que baja de la franja superior de la maqueta (su lado, --vv-equis, es de css/boton-cerrar.css); la
+   marca roja de la maqueta acaba antes. Abajo, en la escena del mapa, la tapan la barra de audio y el botón de volver a
+   empezar de la maqueta, y los caballeros (spec 276). */
+#map .maplibregl-ctrl-top-right{top:calc(var(--margen-del-boton-saltar) + var(--vv-equis) + 0.25rem)}
+
+/* ── LAYERS ──
+   Las dos acaban donde empieza la banda de texto (--band-h). Cuando su alto cambia, #scene-layer la sigue en el acto,
+   y #overlay-layer, en .4s, lo que tarda la banda en fundirse. #scene-layer no lleva transición en la hoja: la suya,
+   la de su fundido, se la pone setScene en línea, y pisaría cualquiera de aquí. */
+#scene-layer{position:absolute;top:0;left:0;right:0;bottom:var(--band-h,0px);z-index:2;pointer-events:none}
+#overlay-layer{position:absolute;top:0;left:0;right:0;bottom:var(--band-h,0px);z-index:300;pointer-events:none;transition:bottom .4s ease}
+#overlay-layer.active{pointer-events:auto}
+
+/* ── FLIP — transición decorativa de pasar página entre escenas (StPageFlip) ──
+   StPageFlip inyecta su propia hoja de estilos con ".stf__parent{position:relative}"
+   sobre el propio contenedor que le pasamos; como empata en especificidad con una
+   regla de clase simple y se inyecta después, ganaría el pulso. #stage > .vv-flip-container
+   sube la especificidad para que el posicionamiento absoluto sea siempre el nuestro.
+   bottom:0 (no var(--band-h)) y z-index por encima de #jaime-band (350): varias escenas
+   llaman a showBubble() justo después de setScene(), sin esperar, así que la banda puede
+   crecer y hacerse visible mientras la hoja todavía está girando. Cubriendo también esa
+   franja y tapando la banda real mientras dura el giro, la banda solo se revela al
+   terminar — llega "con" la página en vez de aparecer a media vuelta. */
+#stage>.vv-flip-container{position:absolute;top:0;left:0;right:0;bottom:0;z-index:355;pointer-events:none}
+.vv-flip-page{background:linear-gradient(160deg,#fffdf7,#f5e6c8);border:calc(1 * var(--vv-px)) solid #8b5e1a;overflow:hidden}
+.vv-flip-page>div{width:100%;height:100%;overflow:hidden}
+
+/* ── Los dos personajes: cada uno abajo a la izquierda, si su escena no lo cambia de sitio ── */
+#knight,#knight2{
+  position:absolute;left:calc(3.288 * var(--vv-px));bottom:max(164.4 * var(--vv-px),var(--band-h,0px));
+  height:calc(200 * var(--vv-px));width:auto;max-width:60%;
+  z-index:400;pointer-events:none;
+  transform:translateY(250%);
+  transition:transform .75s cubic-bezier(.34,1.56,.64,1);
+  filter:drop-shadow(calc(3 * var(--vv-px)) calc(6 * var(--vv-px)) calc(16 * var(--vv-px)) rgba(0,0,0,.6));
+}
+#knight.show,#knight2.show{transform:translateY(0%)}   /* cuerpo completo visible */
+#knight.bounce{animation:bounceK .45s ease-in-out infinite alternate}
+@keyframes bounceK{to{margin-top:calc(-18 * var(--vv-px))}}
+/* Al andar, Knight.walk() pone en línea el alto, el ancho máximo, la posición y la transición de cada paso: de la clase
+   solo cuenta el balanceo. */
+#knight.walk{animation:knightBob .28s ease-in-out infinite alternate}
+@keyframes knightBob{from{margin-left:calc(-2 * var(--vv-px))}to{margin-left:calc(2 * var(--vv-px))}}
+.knight-fullbody{height:calc(250 * var(--vv-px))!important}
+
+/* ── GAUNTLET ── */
+#gauntlet{position:absolute;width:calc(110 * var(--vv-px));height:auto;z-index:1000;opacity:0;pointer-events:none;mix-blend-mode:multiply}
+
+
+/* ── END FADE ── */
+#end-fade{position:absolute;inset:0;z-index:9000;opacity:0;pointer-events:none;transition:opacity 1.2s}
+#end-fade.w{background:#fff}#end-fade.b{background:#000}#end-fade.on{opacity:1}
+
+/* ── HUD ──
+   La ↺ (vuelve a empezar la demo) va siempre 7 u por encima de la banda de texto, que crece con su texto, o de 164,4 u
+   —el 20 % del alto del móvil de referencia— si la banda es más baja o no está: así nunca cae encima del botón verde de
+   la banda (el usuario: «por encima del botón verde siempre»). Es la bola roja con ↺ (css/botones-mundo.css), como la del
+   final. Va dentro de #stage, que publica la altura de la banda
+   (--band-h), y sube y baja con ella en .4s, como #overlay-layer. */
+#restart{position:absolute;bottom:calc(max(164.4 * var(--vv-px),var(--band-h,0px)) + 7 * var(--vv-px));right:calc(9 * var(--vv-px));z-index:5000;transition:bottom .4s ease}
+
+/* ═══════════════════════════════
+   SCREENS 1-4
+═══════════════════════════════ */
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;gap:0}
+
+/* S1 */
+.s1-r{width:calc(115.08 * var(--vv-px));animation:spinOnce 1.7s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes spinOnce{82%{transform:rotate(360deg)}to{transform:rotate(360deg)}}
+.s1-w{width:calc(250 * var(--vv-px));margin-top:calc(18 * var(--vv-px));opacity:0;animation:fadeUp .9s ease 1.7s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(calc(8 * var(--vv-px)))}to{opacity:1;transform:translateY(0)}}
+
+/* S4 — adventure tabs */
+.adv-tabs{width:calc(380 * var(--vv-px));display:flex;flex-direction:column;gap:calc(7 * var(--vv-px));flex:1;justify-content:center}
+.adv-tab{display:flex;align-items:center;justify-content:space-between;padding:calc(10 * var(--vv-px)) calc(14 * var(--vv-px));border-radius:calc(12 * var(--vv-px));border:calc(2 * var(--vv-px)) solid #28a745;background:#f8fff8;cursor:pointer;transition:.2s}
+.adv-tab.sel{background:#28a745;border-color:#155724}
+.adv-tab-name{font-size:calc(9.864 * var(--vv-px));font-weight:600;color:#333;filter:blur(calc(1.5 * var(--vv-px)));flex:1}
+.adv-tab.sel .adv-tab-name{color:#fff;filter:none}
+.adv-tab-km{font-size:calc(9.042 * var(--vv-px));color:#28a745;font-weight:700;white-space:nowrap;margin-left:calc(8 * var(--vv-px))}
+.adv-tab.sel .adv-tab-km{color:#fff}
+.adv-tab-veh{font-size:calc(14 * var(--vv-px));margin-left:calc(6 * var(--vv-px))}
+
+/* S5 — la imagen de la ruta, grande */
+.s5-map{width:calc(340 * var(--vv-px));max-height:calc(558.96 * var(--vv-px));object-fit:contain;border-radius:calc(10 * var(--vv-px));border:calc(6 * var(--vv-px)) solid #8b5e1a;box-shadow:0 calc(6 * var(--vv-px)) calc(24 * var(--vv-px)) rgba(0,0,0,.4)}
+
+/* S4 */
+@keyframes spinA{to{transform:rotate(360deg)}}
+
+/* ═══════════════════════════════
+   MAIN SCREEN (scenes 5-17)
+═══════════════════════════════ */
+.main{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;pointer-events:none}
+.main *{pointer-events:auto}
+
+/* Top strip */
+.top-strip{height:var(--alto-franja-superior);background:rgba(255,255,255,.18);border-bottom:calc(1 * var(--vv-px)) solid rgba(0,0,0,.1);display:flex;align-items:center;padding:0 calc(9 * var(--vv-px));flex-shrink:0;backdrop-filter:blur(calc(10 * var(--vv-px)));-webkit-backdrop-filter:blur(calc(10 * var(--vv-px)))}
+.top-name{flex:1;font-size:calc(10 * var(--vv-px));color:#333;filter:blur(calc(1.5 * var(--vv-px)));letter-spacing:calc(0.4 * var(--vv-px));text-shadow:0 calc(1 * var(--vv-px)) calc(3 * var(--vv-px)) rgba(255,255,255,.8)}
+
+/* Map zone */
+.map-zone{flex:1;position:relative;background:transparent;overflow:hidden}
+
+/* ── RIGHT COLUMN — real hijo2 buttons ── */
+.col-wrap{
+  position:absolute;right:0;top:0;bottom:0;
+  width:calc(49.32 * var(--vv-px));
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;
+  gap:calc(5 * var(--vv-px));padding:calc(3 * var(--vv-px)) calc(2 * var(--vv-px)) calc(3 * var(--vv-px)) 0;z-index:101;
+}
+/* ── LEFT COLUMN — real hijo1 buttons: «Más opciones», abajo, y su menú, hacia arriba ── */
+.col-left{
+  position:absolute;left:0;top:0;bottom:0;
+  width:calc(49.32 * var(--vv-px));
+  display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:flex-start;
+  gap:calc(5 * var(--vv-px));padding:calc(3 * var(--vv-px)) 0 calc(3 * var(--vv-px)) calc(2 * var(--vv-px));z-index:101;
+}
+/* ── LOS BOTONES DE LA APP ──
+   Todos los que dibuja el vídeo (botonDeLaApp), también los de la página 5 y el que se agranda (zoomBtn), con el aspecto de los de
+   verdad (docs/GUIA-COMPLETA.md §4.8 y §4.9): encendidos, en verde, el vivo o el medio, y con su brillo (css/la-u.css), como dice
+   CLASES_DE_BOTON; apagados, en rojo, atenuados y sin brillo. En la maqueta, todos del mismo diámetro, como en la app; el del
+   asistente, en la franja de arriba, y los de la página 5 llevan el suyo. */
+:root{--diametro-del-boton:calc(45.21 * var(--vv-px))}
+.top-strip{--diametro-del-boton:calc(28 * var(--vv-px))}
+.todos-los-botones{--diametro-del-boton:calc(62.472 * var(--vv-px))}
+.boton{
+  width:var(--diametro-del-boton);height:var(--diametro-del-boton);flex-shrink:0;
+  position:relative;border-radius:50%;border:none;
+  background:linear-gradient(var(--verde-del-boton),var(--verde-del-boton));
+  cursor:pointer;overflow:hidden;padding:0;
+}
+.boton img{position:absolute;top:-1.5%;left:-1.5%;width:103%;height:103%;border-radius:50%;object-fit:cover;pointer-events:none}
+.boton.verde-medio{--verde-del-boton:#00BB77}
+.boton.brillo-activo{animation:glow-activo 3s ease-in-out infinite}
+.boton.brillo-suave{animation:glow-suave 3s ease-in-out infinite}
+/* El del asistente enseña un aro de su verde: los 2 u del de la app (#btn-chat-soporte, codigo-padre.html), a su escala. */
+.boton.con-aro img{top:3.38%;left:3.38%;width:93.24%;height:93.24%}
+.boton.disabled{background:linear-gradient(#ED2100,#ED2100);opacity:.6;animation:none}
+.boton.btn-zoom{position:absolute;z-index:500;pointer-events:none}
+
+/* ── AUDIO MAIN — el botón del audio, junto a la columna de hijo2 y en su fila de abajo, como en la app ── */
+.audio-toggle-wrap{position:absolute;right:calc(49.32 * var(--vv-px));bottom:calc(3 * var(--vv-px));width:calc(49.32 * var(--vv-px));display:flex;justify-content:center;z-index:102}
+
+/* Audio action strip — las cuatro acciones, encima del botón del audio y hacia arriba (play, pausa, stop y volver a empezar), fila a
+   fila con la columna de hijo2 (la misma base, 3 u, y el mismo hueco, 5), como en la app */
+.audio-strip{
+  position:absolute;
+  right:calc(49.32 * var(--vv-px));
+  width:calc(49.32 * var(--vv-px));
+  bottom:calc(var(--diametro-del-boton) + 8 * var(--vv-px));
+  display:flex;flex-direction:column-reverse;align-items:center;gap:calc(5 * var(--vv-px));
+  background:none;border:none;padding:0;
+  z-index:200;
+  transform:translateY(calc(18 * var(--vv-px)));opacity:0;
+  transition:transform .32s ease,opacity .32s ease;
+  pointer-events:none;
+}
+.audio-strip.open{transform:translateY(0);opacity:1;pointer-events:auto}
+
+/* Red badge */
+.red-badge{position:absolute;top:calc(5 * var(--vv-px));left:calc(5 * var(--vv-px));width:calc(43.155 * var(--vv-px));height:calc(13.974 * var(--vv-px));background:#dc3545;border-radius:calc(2 * var(--vv-px));z-index:110;pointer-events:none}
+
+/* ── LA BARRA DEL AUDIO — la de hijo3, como en la app (#hijo3, codigo-padre.html, y audio-hijo3.html), a la escala de la
+   maqueta (5/6: sus columnas miden 49,32 u y las de la app, 59,184): abajo, con la base de las columnas, entre la de la
+   izquierda (2 u de hueco, los de la app) y el botón del audio, que va junto a la de la derecha; de alto, dos de sus filas.
+   Dentro, como en la app, dos filas: arriba, la barra en píldora con el tiempo dentro y su pulgar; abajo, el rótulo en su
+   píldora y el botón de retos. Las medidas, las de audio-hijo3.html por 5/6. ── */
+.audio-bar{position:absolute;left:calc(50.987 * var(--vv-px));right:calc(98.64 * var(--vv-px));bottom:0;height:calc(98.64 * var(--vv-px));z-index:101;
+  box-sizing:border-box;padding:calc(1.667 * var(--vv-px)) 0 calc(1.667 * var(--vv-px)) calc(0.833 * var(--vv-px));
+  display:flex;flex-direction:column;gap:calc(5 * var(--vv-px))}
+.audio-progreso,.audio-rotulo{height:calc(43.487 * var(--vv-px));box-sizing:border-box;background:#f0f0f0;border:calc(0.833 * var(--vv-px)) solid #ddd;
+  border-radius:calc(21.743 * var(--vv-px));box-shadow:inset 0 calc(0.833 * var(--vv-px)) calc(2.5 * var(--vv-px)) rgba(0,0,0,.1)}
+.audio-progreso{position:relative;flex-shrink:0;width:99%;display:flex;align-items:center}
+.audio-relleno{height:100%;width:0%;background:linear-gradient(#0BDA51,#0BDA51);border-radius:calc(13.333 * var(--vv-px));transition:width .1s linear}
+/* El pulgar, de 0 al final de la barra con el relleno (--bar-w, de 0 a 1, que pone setAP). */
+.audio-progreso::after{content:'';position:absolute;top:50%;transform:translateY(-50%);left:calc(var(--bar-w,0) * (100% - 16.667 * var(--vv-px)));z-index:3;
+  width:calc(16.667 * var(--vv-px));height:calc(33.333 * var(--vv-px));box-sizing:border-box;border-radius:calc(8.333 * var(--vv-px));background:#00FF00;
+  border:calc(2.5 * var(--vv-px)) solid #fff;box-shadow:0 0 0 calc(0.833 * var(--vv-px)) rgba(0,0,0,.1);transition:left .1s linear}
+.audio-tiempo{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:.2em;pointer-events:none;
+  font-size:calc(10.872 * var(--vv-px));font-weight:bold;color:#333;font-variant-numeric:tabular-nums}
+.audio-abajo{flex:1;display:flex;align-items:center;min-height:0}
+.audio-rotulo{flex:1;min-width:0;margin-right:1%;display:flex;align-items:center;padding:0 calc(3.333 * var(--vv-px));overflow:hidden;
+  font-size:calc(22.54 * var(--vv-px));font-weight:bold;color:var(--vv-color-texto);white-space:nowrap}
+.audio-rotulo span{display:inline-block;animation:marq 14s linear infinite}
+.audio-abajo .boton{margin:0 calc(7.5 * var(--vv-px)) 0 auto}
+@keyframes marq{0%{transform:translateX(100%)}100%{transform:translateX(-200%)}}
+
+/* ═══════════════════════════════
+   OVERLAYS / PANELS / MODALS
+═══════════════════════════════ */
+.ov-dark{position:absolute;inset:0;background:rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:center}
+/* Las ✗ del tutorial llevan la ✗ común (css/boton-cerrar.css); aquí solo su sitio dentro de la escena. */
+.ov-close{top:calc(10 * var(--vv-px));right:calc(10 * var(--vv-px))}
+
+/* Modal */
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.76);display:flex;align-items:center;justify-content:center}
+.modal{background:#fff;color:var(--vv-color-texto);border-radius:calc(16 * var(--vv-px));padding:calc(18 * var(--vv-px));width:calc(280 * var(--vv-px));display:flex;flex-direction:column;gap:calc(10 * var(--vv-px))}
+/* Los de las dos salidas del final de la aventura (#final-otra-aventura y #final-terminar, En-busca-del-tesoro.html), los de toda
+   ventana que pide decidir (css/boton-con-palabras.css): hacer otra, el de seguir, y terminar, la otra salida, con la letra de la
+   ventana (la de la app, arriba); aquí, a la medida del dibujo. */
+.m-btn.boton-con-palabras{height:calc(44 * var(--vv-px));padding:0;border-radius:calc(9 * var(--vv-px));font-size:calc(14 * var(--vv-px));font-weight:600}
+
+/* ── CHALLENGE PANEL + PUZZLE ── */
+.ch-panel{position:absolute;inset:0;background:#fff;border-radius:0;padding:calc(12 * var(--vv-px)) calc(12 * var(--vv-px)) calc(14 * var(--vv-px));display:flex;flex-direction:column;gap:calc(8 * var(--vv-px));z-index:200;overflow:hidden}
+.ch-reto-icon{width:calc(68 * var(--vv-px));height:calc(68 * var(--vv-px));object-fit:contain}
+
+/* PUZZLE BOARD */
+.puzzle-board{
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  gap:calc(4 * var(--vv-px));width:calc(347.706 * var(--vv-px));height:calc(286.056 * var(--vv-px));
+  align-self:center;border:calc(2 * var(--vv-px)) solid #8b5e1a;border-radius:calc(6 * var(--vv-px));overflow:hidden;
+  flex-shrink:0;
+}
+.pz-cell{position:relative;background:#d0d0d0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pz-cell.filled{background:none}
+.pz-cell.filled img{width:100%;height:100%;object-fit:cover;display:block}
+.pz-cell:not(.filled)::after{content:'?';font-size:calc(18.495 * var(--vv-px));color:#aaa;font-weight:bold}
+@keyframes snapIn{0%{transform:scale(1.12);opacity:.7}60%{transform:scale(.96)}100%{transform:scale(1);opacity:1}}
+.pz-cell.snap{animation:snapIn .35s ease forwards}
+
+/* Scattered puzzle pieces (absolute in overlay-layer) */
+.pz-piece{
+  position:absolute;
+  background:#e0c89a;
+  border:calc(2 * var(--vv-px)) solid #8b5e1a;
+  border-radius:calc(5 * var(--vv-px));
+  overflow:hidden;
+  box-shadow:0 calc(3 * var(--vv-px)) calc(10 * var(--vv-px)) rgba(0,0,0,.35);
+  pointer-events:none;
+  z-index:350;
+}
+.pz-piece img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Challenge question & options */
+.ch-q{height:calc(11 * var(--vv-px));background:#444;border-radius:calc(3 * var(--vv-px));filter:blur(calc(2 * var(--vv-px)));width:72%;align-self:center;flex-shrink:0}
+.ch-opt{display:flex;align-items:center;gap:calc(10 * var(--vv-px));flex-shrink:0}
+.ch-radio{width:calc(26 * var(--vv-px));height:calc(26 * var(--vv-px));border-radius:50%;border:calc(2 * var(--vv-px)) solid #ccc;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:border-color .2s}
+/* Marcada, en el azul de las de la app (retos-hijo4.html). */
+.ch-radio.on{border-color:#0077cc}
+.ch-radio.on::after,.ch-radio.wrong::after{content:'';width:calc(13 * var(--vv-px));height:calc(13 * var(--vv-px));border-radius:50%}
+.ch-radio.on::after{background:#0077cc}.ch-radio.wrong::after{background:#dc3545}
+.ch-radio.wrong{border-color:#dc3545}
+.ch-text{flex:1;height:calc(9 * var(--vv-px));background:#ccc;border-radius:calc(3 * var(--vv-px));filter:blur(calc(2 * var(--vv-px)))}
+/* El botón de contestar, el de la ventana de los retos (retos-hijo4.html): el 🫵, azul; contestado, el 👎, en rojo, o el 👍, en verde vivo. */
+.ch-send{padding:.6em 0;width:calc(82 * var(--vv-px));font-size:var(--vv-texto-cuerpo);border:none;border-radius:.375rem;color:var(--vv-color-sobre-oscuro);cursor:pointer;
+  background:linear-gradient(180deg,#0069d9 0%,#0056b3 50%,#004090 100%);
+  box-shadow:0 .375rem .875rem rgba(0,0,0,.3),inset 0 .15rem .3rem rgba(255,255,255,.35)}
+.ch-send.mal{background:#ED2100;box-shadow:none}.ch-send.bien{background:#00FF00;box-shadow:none}
+
+/* Timer */
+.timer-bg{position:absolute;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center}
+.timer-card{background:#111;border-radius:calc(10 * var(--vv-px));padding:calc(14 * var(--vv-px)) calc(24 * var(--vv-px))}
+.timer-digits{font-family:monospace;font-size:calc(22.605 * var(--vv-px));color:#00ff44;letter-spacing:calc(4 * var(--vv-px))}
+
+/* Chat */
+.chat-panel{position:absolute;top:0;right:-100%;bottom:0;width:calc(310 * var(--vv-px));background:#fff;z-index:500;box-shadow:calc(-5 * var(--vv-px)) 0 calc(20 * var(--vv-px)) rgba(0,0,0,.27);transition:right .4s ease;display:flex;flex-direction:column}
+.chat-panel.open{right:0}
+.chat-hdr{background:#1a6ea8;min-height:calc(48 * var(--vv-px));display:flex;align-items:center;justify-content:flex-end;padding:0 calc(11 * var(--vv-px));flex-shrink:0}
+.chat-body{padding:calc(9 * var(--vv-px));display:flex;flex-direction:column;gap:calc(6 * var(--vv-px));overflow-y:auto}
+.acc1{background:#ff8c00;border-radius:calc(6 * var(--vv-px));padding:calc(10 * var(--vv-px)) calc(12 * var(--vv-px));display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.acc1-text{width:53%;height:calc(8 * var(--vv-px));background:rgba(255,255,255,.7);border-radius:calc(3 * var(--vv-px));filter:blur(calc(1.5 * var(--vv-px)))}
+.arr{color:#fff;font-size:calc(10 * var(--vv-px));transition:transform .3s}.arr.open{transform:rotate(90deg)}
+.acc2-wrap{display:none;padding:calc(3 * var(--vv-px)) 0 calc(3 * var(--vv-px)) calc(9 * var(--vv-px));flex-direction:column;gap:calc(4 * var(--vv-px))}
+.acc2-wrap.open{display:flex}
+.acc2{background:#1a6ea8;border-radius:calc(5 * var(--vv-px));padding:calc(8 * var(--vv-px)) calc(10 * var(--vv-px));display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.acc2-text{width:42%;height:calc(7 * var(--vv-px));background:rgba(255,255,255,.7);border-radius:calc(3 * var(--vv-px));filter:blur(calc(1.5 * var(--vv-px)))}
+.acc-content{display:none;padding:calc(6 * var(--vv-px)) calc(10 * var(--vv-px));flex-direction:column;gap:calc(4 * var(--vv-px))}
+.acc-content.open{display:flex}
+.acc-line{height:calc(7 * var(--vv-px));background:#ddd;border-radius:calc(3 * var(--vv-px));filter:blur(calc(1.5 * var(--vv-px)))}
+.acc-line:nth-child(2){width:76%}.acc-line:nth-child(3){width:58%}
+
+/* GPS / error overlays */
+.gps-ov{position:absolute;inset:0;background:rgba(0,0,0,.78);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gps-img{width:calc(238.38 * var(--vv-px));object-fit:contain}
+/* La cuenta atrás de la página 14 (scene13): sus cifras en su caja roja, centrada, con la letra «destacado» de la hoja
+   común; la caja, en em de esa letra, escala con ella. */
+.gps-cd{position:absolute;bottom:28%;left:50%;transform:translateX(-50%);padding:.15em .5em;font-size:var(--vv-texto-destacado);line-height:1.2;background:#dc3545;border:.08em solid #c00;border-radius:.25em;box-shadow:0 .15em .6em rgba(220,53,69,.5)}
+.gps-digits{color:#fff;font-family:monospace;font-weight:bold;letter-spacing:.12em;text-shadow:0 .08em .3em rgba(0,0,0,.35)}
+
+/* Route overview overlay (P6) */
+.or-panel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:calc(380 * var(--vv-px));background:#fff;border-radius:calc(14 * var(--vv-px));border:calc(3 * var(--vv-px)) solid #28a745;box-shadow:0 calc(8 * var(--vv-px)) calc(32 * var(--vv-px)) rgba(0,0,0,.50);overflow:hidden;pointer-events:none}
+.or-panel-header{background:#28a745;color:#fff;font-size:calc(11 * var(--vv-px));font-weight:700;padding:calc(7 * var(--vv-px)) calc(12 * var(--vv-px));text-align:center;letter-spacing:calc(0.4 * var(--vv-px))}
+.or-svg{width:100%;height:auto;display:block;padding:calc(8 * var(--vv-px)) calc(10 * var(--vv-px))}
+
+/* Floating info/video window (P8, P9, P13) */
+.float-win{position:absolute;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.float-card{position:relative;background:#fff;border-radius:calc(14 * var(--vv-px));overflow:hidden;width:calc(320 * var(--vv-px));pointer-events:auto;box-shadow:0 calc(8 * var(--vv-px)) calc(32 * var(--vv-px)) rgba(0,0,0,.55)}
+.float-img{width:100%;max-height:calc(394.56 * var(--vv-px));object-fit:cover;display:block}
+.float-text{padding:calc(10 * var(--vv-px)) calc(14 * var(--vv-px)) calc(14 * var(--vv-px));font-size:calc(11.508 * var(--vv-px));color:#444;line-height:1.55;filter:blur(calc(1.5 * var(--vv-px)))}
+.float-video{width:100%;max-height:calc(361.68 * var(--vv-px));background:#111;display:block}
+/* Las banderas de P13: la rejilla de la selección (P2, 3 × 4) dentro de la ventana flotante. El hueco sobre la banda
+   es un contenedor de tamaño y la rejilla toma el ancho de la tarjeta sin pasar de 48cqh: sus cuatro filas y la
+   cabecera caben en el hueco también cuando la banda lleva tres párrafos. */
+.float-win.con-banderas{container-type:size}
+.banderas-idioma{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(4.932 * var(--vv-px));padding:calc(10.275 * var(--vv-px));margin:0 auto;width:min(100%,48cqh)}
+.banderas-idioma img{width:100%;height:auto;border-radius:.5rem;display:block}
+
+/* Reto MCQ overlay (P12) */
+.ch-mcq{position:absolute;inset:0;background:#fff;z-index:200;display:flex;flex-direction:column;align-items:center;padding:calc(16 * var(--vv-px)) calc(14 * var(--vv-px)) 0;gap:calc(10 * var(--vv-px))}
+.ch-opts-bot{position:absolute;bottom:calc(72 * var(--vv-px));left:50%;transform:translateX(-50%);width:calc(380 * var(--vv-px));display:flex;flex-direction:column;gap:calc(16 * var(--vv-px))}
+.ch-send-center{position:absolute;bottom:calc(14 * var(--vv-px));left:50%;transform:translateX(-50%)}
+
+/* ── TEXT BAND (Jaime, franja inferior adaptativa, caballeros encima) ── */
+#jaime-band{
+  position:absolute;bottom:0;left:0;width:100%;min-height:calc(164.4 * var(--vv-px));height:auto;
+  background:#fff8e7;z-index:350;pointer-events:none;
+  display:flex;align-items:center;
+  padding:calc(14 * var(--vv-px)) calc(5 * var(--vv-px)) calc(14 * var(--vv-px)) calc(3 * var(--vv-px));
+  gap:calc(12 * var(--vv-px));
+  opacity:0;transition:opacity .4s ease;
+}
+#jaime-band.on{opacity:1}
+#jaime-band-text{
+  flex:1;min-width:0;margin:0;
+  font-size:var(--vv-texto-cuerpo);
+  color:var(--vv-color-texto);font-weight:500;text-align:left;
+}
+#jaime-band-text p+p{margin-top:.5em}
+#band-next-btn{flex-shrink:0;pointer-events:none;opacity:0.35;filter:grayscale(1);transition:opacity .4s,filter .4s}
+#jaime-band.on #band-next-btn{pointer-events:none}
+#jaime-band.on.next-ready #band-next-btn{pointer-events:auto;opacity:1;filter:none}
+/* «Siguiente» y, debajo, el play/pausa de la voz de Jaime (el de P11 de la selección, css/boton-de-audio.css): una
+   columna a la derecha de la banda, centrada en su alto, que crece con el texto, así que sube y baja con él. En la
+   página sin voz grabada, el play está apagado (disabled), sin guante. */
+#jaime-band-botones{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:calc(8 * var(--vv-px))}
+#jaime-voz-btn{pointer-events:auto}
+#jaime-voz-btn[hidden]{display:none}
+
+/* Los botones del mundo (verde y rojo): css/botones-mundo.css. */
+
+/* ── SKIP BUTTON (durante intro, esquina superior izquierda) ──
+   La ✗ de la app (css/boton-cerrar.css), con la capa de aquí y no la de las ✗ de las ventanas: encima de los botones
+   del final (9500) y debajo de los fuegos artificiales (9999). Apagada (`disabled`), la ✗ apagada de su hoja; se
+   enciende quitándole el `disabled`, con un fundido más lento que el de la ✗ (0,6 s); lo demás, el de la ✗. */
+#btn-skip{position:absolute;top:var(--margen-del-boton-saltar);left:var(--margen-del-boton-saltar);z-index:9600 !important;
+  transition:all .2s ease,opacity .6s,filter .6s}
+
+/* ── END SCREEN ── */
+#end-btns{position:absolute;inset:0;z-index:9500;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:calc(36 * var(--vv-px));
+  background:rgba(0,0,0,.62);opacity:0;transition:opacity .7s;pointer-events:none}
+#end-btns.on{opacity:1;pointer-events:auto}
+.end-row{display:flex;gap:calc(57.54 * var(--vv-px));align-items:flex-start}
+.end-col{display:flex;flex-direction:column;align-items:center;gap:calc(12 * var(--vv-px))}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="map"></div>
+  <div id="scene-layer"></div>
+  <div id="overlay-layer"></div>
+  <div id="jaime-band">
+    <div id="jaime-band-text"></div>
+    <div id="jaime-band-botones">
+      <button id="band-next-btn" class="btn-mundo-verde" onclick="globalThis._onBandNext()" title="Siguiente">
+        <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+        <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+      </button>
+      <button type="button" id="jaime-voz-btn" class="boton-de-audio" title="Reproducir" aria-label="Reproducir" hidden>
+        <img src="imagenes/imagenes-aplicación/boton-audio-play.png" alt="">
+      </button>
+    </div>
+    <!-- El guante que recuerda pulsar el play en la página 1 (recordarConElGuante, js/utils.js), y la voz -->
+    <img id="jaime-guante" class="guante-del-play" src="imagenes/imagenes video intro/guantelete_mira_arriba.png" alt="">
+    <audio id="jaime-voz" preload="auto"></audio>
+  </div>
+  <img id="knight" src="" alt="">
+  <img id="knight2" src="" alt="">
+  <img id="gauntlet" src="" alt="">
+  <div id="end-fade"></div>
+  <button type="button" id="btn-skip" class="btn-cerrar-overlay" onclick="globalThis._skipVideoIntro()" title="Saltar intro" disabled></button>
+  <div id="end-btns">
+    <div class="end-row">
+      <div class="end-col">
+        <button class="btn-mundo-rojo" onclick="location.reload()">
+          <div class="contenedor-replay"><span class="icono-replay">↺</span></div>
+          <div class="contenedor-replay segunda"><span class="icono-replay">↺</span></div>
+        </button>
+      </div>
+      <div class="end-col">
+        <button class="btn-mundo-verde" onclick="globalThis._continuarVideo()">
+          <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+          <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+        </button>
+      </div>
+    </div>
+  </div>
+  <button type="button" id="restart" class="btn-mundo-rojo" onclick="location.reload()" title="Volver a empezar">
+    <div class="contenedor-replay"><span class="icono-replay">↺</span></div>
+    <div class="contenedor-replay segunda"><span class="icono-replay">↺</span></div>
+  </button>
+</div>
+
+<script src="js/vendor/page-flip.browser.js"></script>
+<script type="module">
+  import * as bus from './js/mensajeria.js';
+  import logger from './js/logger.js';
+  import { CONFIG } from './js/config.js';
+  import { TIPOS_MENSAJE } from './js/constants.js';
+  // js/utils.js, además de lo que da, instala al cargarse la captura de `error` y `unhandledrejection` de este frame, la que
+  // avisa al padre.
+  import { pedirJson, lanzarFuegosArtificiales, montarBotonDeAudio, recordarConElGuante, girarBoton } from './js/utils.js';
+  import { cargarMapLibre, mapaDelCallejero, lineaDebajoDeLosNombres, limitesDe, margenesDelHuecoLibre, BORDE_DE_LINEA, LINEA_DEL_BOTON_DE_UBICACION } from './js/estilos-mapa.js';
+  import { medirEmoji, pintarEmojiMedido } from './js/iconos-medidos.js';
+  import { LANG_ARCHIVO_PARRAFOS } from './js/data-loader.js';
+  import { MAPEO_IDIOMAS } from './js/indice-aventuras.js';
+  import './js/sin-zoom-de-pagina.js'; // la página entera no se acerca nunca: solo el mapa y las imágenes con su propio zoom
+  // El catálogo de idiomas, la única tabla de banderas: la ventana de la página del botón de idioma (sceneIdioma) está en
+  // el <script> clásico de abajo, que no puede importar.
+  globalThis.__vv_MAPEO_IDIOMAS = MAPEO_IDIOMAS;
+  // Las piezas de la voz de Jaime (Voz, en el <script> clásico de abajo, que no puede importar): el botón de play/pausa y
+  // el guante, los de P11 de la selección (js/utils.js), y el desbloqueo de un audio (desbloquearAudio, de
+  // js/efectos-sonido.js). El desbloqueo no es esencial, como los efectos (§12): llega con un import() que captura el
+  // fallo, y no se espera; sin él, la voz no se desbloquea al pasar de página (en Safari de iOS, la página 2 espera a
+  // que se pulse su play) y el vídeo sigue. Un import estático pararía este módulo entero, y con él el vídeo.
+  globalThis.__vv_VOZ = { montarBotonDeAudio, recordarConElGuante, desbloquearAudio: null };
+  import('./js/efectos-sonido.js')
+    .then((modulo) => { globalThis.__vv_VOZ.desbloquearAudio = modulo.desbloquearAudio; })
+    .catch((e) => logger.warn('[video-intro] No se pudo cargar js/efectos-sonido.js; la voz de Jaime sigue sin desbloquearse al pasar de página', e?.message));
+  // La gracia de la franja «fuera» del GPS (CONFIG.GPS.GRACIA_MS.fuera): la cuenta atrás de la página 14 (scene13) empieza
+  // en ella. El <script> clásico de abajo no puede importar.
+  globalThis.__vv_GRACIA_FUERA_MS = CONFIG.GPS.GRACIA_MS.fuera;
+  // Los textos de Jaime: la copia pública del idioma (publico/textos/<idioma>/jaime.json, la hace tools/build-demo.js), por
+  // pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga. Sin ellos no se sigue: el <script>
+  // clásico de abajo, que corre antes que este módulo, los espera (_textosJaimeListos) sin plazo. Se
+  // piden como lo que pide el usuario (conseguir, js/mensajeria.js): con el primer intento fallido sale el aviso de lo que
+  // no llega del padre, y si se rinden se siguen pidiendo; cuando llegan, el vídeo empieza. Sin ?lang= o sin su carpeta (un
+  // fallo de quien abre el vídeo, no de la red) no se piden: se dice como error y el vídeo sigue sin bocadillos.
+  const _idiomaJaime = new URLSearchParams(globalThis.location.search).get('lang');
+  const _carpetaJaime = _idiomaJaime ? LANG_ARCHIVO_PARRAFOS[_idiomaJaime] : null;
+  if (_carpetaJaime) {
+    bus.conseguir('textos-jaime', () => pedirJson(`publico/textos/${_carpetaJaime}/jaime.json`), {
+      alLlegarTarde: (jaime) => globalThis.__entregarTextosJaime(jaime),
+    }).then(
+      (jaime) => globalThis.__entregarTextosJaime(jaime),
+      (error) => logger.error('[video-intro] Los textos de Jaime no han llegado; el vídeo los espera:', error?.message),
+    );
+  } else {
+    // El idioma lo dice quien abre el vídeo, siempre: la selección (después de elegirlo en P2) y el asistente.
+    logger.error(`[video-intro] Sin los textos de Jaime: ${_idiomaJaime ? `sin carpeta pública para el idioma ${_idiomaJaime}` : 'Sin ?lang=: quien abre el vídeo tiene que decir el idioma'}`);
+    globalThis.__entregarTextosJaime(null);
+  }
+  // La librería del mapa —MapLibre, de js/vendor/, la de los otros dos mapas, que el service worker guarda al instalarse—,
+  // como los textos de Jaime: se pide como lo que pide el usuario (cargarMapLibre, js/estilos-mapa.js, por conseguir).
+  // Cuando llega, se entrega al <script> clásico de abajo las piezas del mapa (_piezasDelMapa): el mapa del callejero
+  // (mapaDelCallejero), con los topes de zoom de los otros dos; sus líneas, debajo de los nombres de calle
+  // (lineaDebajoDeLosNombres, con el borde blanco BORDE_DE_LINEA), la del botón de ubicación del padre
+  // (LINEA_DEL_BOTON_DE_UBICACION); y lo que necesitan sus encuadres: los límites de sus puntos (limitesDe) y el hueco
+  // libre, medido como el del padre (margenesDelHuecoLibre); y sus iconos, medidos y pintados como los del padre
+  // (medirEmoji y pintarEmojiMedido, js/iconos-medidos.js). Él las espera (_mapaListo) antes de la primera escena. Si
+  // no llega, sale el aviso de lo que no llega, y con su 🌐🔄 llega más tarde.
+  const _piezasDelMapa = { mapaDelCallejero, lineaDebajoDeLosNombres, limitesDe, margenesDelHuecoLibre, BORDE_DE_LINEA, LINEA_DEL_BOTON_DE_UBICACION, medirEmoji, pintarEmojiMedido };
+  bus.conseguir('maplibre', cargarMapLibre, {
+    alLlegarTarde: () => globalThis.__entregarElMapa(_piezasDelMapa),
+  }).then(
+    () => globalThis.__entregarElMapa(_piezasDelMapa),
+    (error) => logger.error('[video-intro] La librería del mapa no ha llegado; el vídeo la espera:', error?.message),
+  );
+  // La espera del vídeo no hace falta para arrancar: con import() sin esperar, si js/video-playback-utils.js
+  // no llega el vídeo arranca igual, sin esperar a que cargue, y la consola lo dice.
+  globalThis.reproducirVideoConBuffer = (video) => {
+    logger.warn('[video-intro] El vídeo arranca sin esperar a que cargue: js/video-playback-utils.js no ha llegado');
+    return video?.play?.()?.catch?.((e) => logger.warn('[video-intro] El vídeo no arranca:', e?.message));
+  };
+  import('./js/video-playback-utils.js')
+    .then((modulo) => { globalThis.reproducirVideoConBuffer = modulo.reproducirVideoConBuffer; })
+    .catch((e) => logger.error('[video-intro] No se pudo cargar js/video-playback-utils.js: el vídeo arrancará sin esperar a que cargue', e));
+  // El <script> clásico de abajo no puede importar: los toma de aquí.
+  globalThis.lanzarFuegosArtificiales = lanzarFuegosArtificiales;
+  globalThis.girarBoton = girarBoton;
+
+  // Este frame es un NIETO: lo incrusta la pantalla de seleccion (P4) o el asistente
+  // (el modal "ver de nuevo"). Su "padre" a efectos del bus es ese frame, y es a el a
+  // quien avisa de que el video ha terminado. Nada salta por encima de su contenedor.
+  //
+  // El envio vive en el <script> clasico de abajo, que no puede importar: usa
+  // `globalThis.mensajeria` —que el bus publica al cargarse— y este puente para los tipos,
+  // mismo patron que reproducirVideoConBuffer aqui arriba y que el de seleccion y el puzzle.
+  globalThis.TIPOS_MENSAJE = TIPOS_MENSAJE;
+  await bus.inicializarMensajeria({ id: 'video-intro' });
+  // El apretón de manos con el frame que lo contiene (la selección o hijo6), como el de cada hijo con el padre (§26.13): a PADRE_DATOS contesta con la serie de
+  // HIJO_LISTO, que para PADRE_CONFIRMA_HIJO_LISTO, y el «preparado» sale con el montaje entero (§2.7b). Así lo vigila:
+  // sus latidos y su recarga si deja de estar sano (§2.7); recargado, el vídeo empieza desde su primera escena.
+  let _hijoListo = null;
+  await bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, () => {
+    _hijoListo ??= bus.enviarHijoListoConReintento({ prefijoLog: '[video-intro]' });
+  });
+  await bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, () => { _hijoListo?.parar(); });
+  bus.declararMontaje({ piezas: {
+    'el escenario': document.getElementById('stage'),
+    'saltar la intro': document.getElementById('btn-skip'),
+    'los botones del final': document.getElementById('end-btns'),
+    'el mapa': document.getElementById('map'),
+  } });
+  await bus.anunciarPreparado();
+</script>
+<script>
+'use strict';
+const AI = 'imagenes/imagenes-aplicación/';
+const VI = 'imagenes/imagenes video intro/';
+// Lo que el vídeo enseña de las aventuras —la imagen de la ruta de la Aventura 1 (MR), una foto (IM) y el clip de sceneVid—
+// lo pide a su copia de la carpeta pública (los originales son del backend): el vídeo se ve en la demo gratis, antes del
+// pago (guía, §22.0 n.º 13 y n.º 29).
+const MR = 'publico/imagenes/mapas-de-ruta/';
+const IM = 'publico/imagenes/';
+
+// Reapertura desde chat-hijo6.html ("¿puedo ver el video-intro de nuevo?"): el usuario
+// ya lo ha visto antes, así que el botón de saltar se habilita desde el arranque en vez
+// de esperar a que termine la escena 4 — ver run().
+const _replay = new URLSearchParams(globalThis.location.search).get('replay') === '1';
+// Los textos de Jaime del idioma (un texto por pantalla; null en las que no llevan bocadillo) y su voz (la de cada
+// pantalla; null en la que no está grabada) los trae el <script type="module"> de arriba de su copia pública, jaime.json.
+// Este <script> clásico corre antes, así que se los entrega por __entregarTextosJaime, y run() los espera antes de la
+// primera escena, sin plazo.
+let _textosJaime = null;
+let _vocesJaime = null;
+const _textosJaimeListos = new Promise((entregados) => {
+  globalThis.__entregarTextosJaime = (jaime) => { _textosJaime = jaime?.escenas ?? null; _vocesJaime = jaime?.audios ?? null; entregados(); };
+});
+// La librería del mapa la pide el módulo de arriba, que entrega por __entregarElMapa las piezas del mapa de js/estilos-mapa.js (el mapa del callejero, sus líneas y lo que necesitan sus encuadres); run() las espera con los textos de Jaime y se las da al mapa (MC.init).
+const _mapaListo = new Promise((entregado) => { globalThis.__entregarElMapa = entregado; });
+
+/* ── ASSETS ──────────────────────────────────── */
+const K = {
+  saluda:      VI+'jaime_saluda.png',
+  mapaPerdido: VI+'jaime_mapa_perdido.png',
+  completo:    VI+'jaime_saluda.png',
+  cerca:    VI+'caballero_vista_cerca.png',
+  perdido:  VI+'caballero_perdido.png',
+  caminando:VI+'caballero_caminando.png',
+  up:       VI+'caballero_thumbs_up.png',
+  down:     VI+'caballero_thumbs_down.png',
+  llorando: VI+'caballero_llorando.png',
+  durmiendo:VI+'caballero_durmiendo.png',
+};
+const M = {
+  posa:   VI+'maria_posa.png',
+  saluda: VI+'maria_saluda.png',
+  up:     VI+'maria_thumbsup.png',
+  pareja: VI+'pareja_camara.png',
+};
+const FULLBODY_SRCS = new Set([K.saluda, K.completo, M.saluda, M.pareja]);
+const G = {
+  L: VI+'guantelete_mira_izquierda.png',
+  R: VI+'guantelete_mira_derecha.png',
+  DL:VI+'guantelete_mira_oblicuo_abajo_izquierda.png',
+  DR:VI+'guantelete_mira_oblicuo_abajo_derecha.png',
+  UR:VI+'guantelete_mira_oblicuo_arriba_derecha.png',
+  UL:VI+'guantelete_mira_oblicuo_arriba_izquierda.png',
+};
+const VIDEO_INTRO_SRC = 'publico/videos/video_intro_ejemplo.mp4';
+
+const B = {
+  b1:   AI+'H2-fotomapa-moderno.png',
+  b2:   AI+'H2-fotoidioma.png',
+  b3:   AI+'H2-fotodron.png',
+  b4:   AI+'H2-fotoproximo-monumento.png',
+  bAv:  AI+'fotoruta-A-B.png',
+  b6:   AI+'H2-fotodistancia.png',
+  chat: AI+'fotochat-boton.png',
+  aMain:AI+'boton-audio-central.png',
+  aPlay:AI+'boton-audio-play.png',
+  aPause:AI+'boton-audio-pausa.png',
+  aStop: AI+'boton-audio-stop.png',
+  aRep:  AI+'boton-audio-replay.png',
+  reto:  AI+'H4-fotoretos.png',
+  opts:  AI+'foto-opciones.png',
+  listado: AI+'boton_listado_paradas.png',
+  timer: AI+'foto-temporizador.png',
+  info:  AI+'foto-informacion.png',
+  pages: AI+'foto-paginas-oficiales.png',
+  gastro:  AI+'H1-fotogastronomia.png',
+  historia:AI+'H1-videohistoriavalencia.png',
+};
+// Cómo es cada botón de la app, encendido: las clases de .boton (en la hoja) que dicen su verde —el medio; sin decirlo, el vivo— y su
+// brillo —el activo o el suave; sin decirlo, ninguno—. El spec 310 los compara con los de verdad.
+const CLASES_DE_BOTON = {
+  b1:'verde-medio', b2:'verde-medio', b3:'brillo-activo', b4:'brillo-suave', bAv:'brillo-activo', b6:'brillo-activo', reto:'brillo-activo',
+  opts:'verde-medio brillo-suave', listado:'verde-medio', info:'verde-medio', gastro:'verde-medio',
+  historia:'verde-medio', pages:'verde-medio', timer:'verde-medio',
+  aMain:'brillo-activo', aPlay:'brillo-suave', aPause:'brillo-suave', aStop:'brillo-suave', aRep:'brillo-suave', chat:'verde-medio con-aro',
+};
+/** Un botón de la app, por su nombre en B, con su `id` y, `apagado`, en rojo: el único sitio que los dibuja. */
+const botonDeLaApp = (nombre, { id, apagado=false }={}) =>
+  `<button class="boton ${CLASES_DE_BOTON[nombre]}${apagado?' disabled':''}"${id?` id="${id}"`:''}><img src="${B[nombre]}" alt=""></button>`;
+
+/* ── ROUTES ──────────────────────────────────── */
+const RA = {
+  path:[
+    [39.47988,-0.37830],[39.47970,-0.37828],[39.47952,-0.37824],[39.47935,-0.37816],
+    [39.47918,-0.37804],[39.47903,-0.37792],[39.47889,-0.37777],[39.47877,-0.37761],
+    [39.47864,-0.37743],[39.47850,-0.37724],[39.47836,-0.37706],[39.47820,-0.37688],
+    [39.47805,-0.37671],[39.47789,-0.37654],[39.47773,-0.37637],[39.47757,-0.37620],
+    [39.47740,-0.37604],[39.47724,-0.37589],[39.47708,-0.37574],[39.47692,-0.37559],
+    [39.47677,-0.37546],[39.47663,-0.37534],[39.47649,-0.37524],[39.47635,-0.37518],
+    [39.47620,-0.37517],[39.47605,-0.37518],[39.47590,-0.37519],[39.47575,-0.37520],
+    [39.47560,-0.37521],[39.47545,-0.37522],[39.47530,-0.37523],[39.47518,-0.37524],
+  ],
+  user:[39.47988,-0.37830],dest:[39.47518,-0.37524],
+};
+const RB = {
+  path:[
+    [39.47518,-0.37524],[39.47510,-0.37538],[39.47500,-0.37554],[39.47488,-0.37572],
+    [39.47474,-0.37592],[39.47460,-0.37615],[39.47448,-0.37640],[39.47438,-0.37668],
+    [39.47430,-0.37697],[39.47425,-0.37728],[39.47422,-0.37758],[39.47421,-0.37788],
+    [39.47423,-0.37818],[39.47428,-0.37848],[39.47436,-0.37876],[39.47447,-0.37902],
+    [39.47460,-0.37926],
+  ],
+  user:[39.47518,-0.37524],dest:[39.47460,-0.37926],
+};
+
+/* ── UTILS ───────────────────────────────────── */
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const $    = id => document.getElementById(id);
+const stageR = () => $('stage').getBoundingClientRect();
+const setScene = h => {
+  _flushBandHide();
+  const sl=$('scene-layer');
+  const prevHTML = sl.innerHTML;
+  sl.innerHTML=h; sl.style.pointerEvents='auto';
+  sl.style.transition='none'; sl.style.opacity='0';
+  requestAnimationFrame(()=>{ sl.style.transition='opacity .22s ease-in'; sl.style.opacity='1' });
+  _flipTransition(prevHTML, h);
+};
+/* Capa decorativa StPageFlip por encima del fundido de #scene-layer: no gestiona el
+   contenido real (que ya se intercambió arriba de forma síncrona), solo simula el giro
+   con una foto del antes/después y se autodestruye. Cualquier fallo se dice en la consola y deja
+   el fundido CSS de siempre. */
+let _activeFlipCleanup = null;
+function _flipTransition(prevHTML, nextHTML) {
+  try {
+    if (!prevHTML || !globalThis.St?.PageFlip) return;
+    const rect = $('scene-layer').getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    /* Algunas escenas se encadenan sin esperar clic (avance automático). Si el giro
+       anterior sigue activo cuando arranca uno nuevo, se corta ya mismo — dos giros
+       a la vez, superpuestos, es lo que se veía "desacompasado". */
+    if (_activeFlipCleanup) { const prev = _activeFlipCleanup; _activeFlipCleanup = null; prev(); }
+
+    const container = document.createElement('div');
+    container.className = 'vv-flip-container';
+    $('stage').appendChild(container);
+
+    const pageA = document.createElement('div');
+    pageA.className = 'vv-flip-page'; pageA.innerHTML = `<div>${prevHTML}</div>`;
+    const pageB = document.createElement('div');
+    pageB.className = 'vv-flip-page'; pageB.innerHTML = `<div>${nextHTML}</div>`;
+    container.appendChild(pageA); container.appendChild(pageB);
+
+    const pf = new St.PageFlip(container, {
+      width: Math.round(rect.width), height: Math.round(rect.height),
+      size: 'fixed', autoSize: false, showCover: false,
+      usePortrait: true, drawShadow: true, maxShadowOpacity: 0.35,
+      flippingTime: 1400, useMouseEvents: true,
+      disableFlipByClick: true, showPageCorners: false,
+      mobileScrollSupport: true,
+    });
+    pf.loadFromHTML(container.querySelectorAll('.vv-flip-page'));
+
+    let done = false;
+    const cleanup = () => {
+      if (done) return; done = true;
+      if (_activeFlipCleanup === cleanup) _activeFlipCleanup = null;
+      try { pf.destroy(); } catch (e) { (globalThis.logger || console).debug('[video-intro] La librería del libro no se ha cerrado bien:', e?.message); }
+      container.remove();
+    };
+    _activeFlipCleanup = cleanup;
+    /* El estado 'read' de StPageFlip, el del giro acabado, llega antes de flippingTime si la
+       hoja recorre menos de 1000 px (en el móvil de referencia, algo más de 1 s de los 1400 ms
+       configurados): si se limpiara ahí, no habría margen garantizado para que la banda, que
+       se funde en .4s, y las imágenes nuevas (sin decodificar si es su primera aparición)
+       terminen de asentarse detrás del giro. Por eso se ignora 'read' y se limpia siempre a los
+       flippingTime completos: la hoja se queda asentada un instante de más en vez de arriesgar
+       una revelación prematura con la banda o las imágenes a medio ajustar. */
+    setTimeout(cleanup, 1400);
+    requestAnimationFrame(() => {
+      try { pf.flipNext(); } catch (e) {
+        (globalThis.logger || console).warn('[INTRO][FLIP] la hoja no gira, se queda el fundido normal:', e?.message);
+        cleanup();
+      }
+    });
+  } catch (e) {
+    (globalThis.logger || console).warn('[INTRO][FLIP] efecto de pasar página falló, se usa el fundido normal:', e && e.message);
+  }
+}
+const setOv     = h => { $('overlay-layer').innerHTML=h; $('overlay-layer').classList.add('active') };
+const clearOv   = () => { $('overlay-layer').innerHTML=''; $('overlay-layer').classList.remove('active') };
+// La banda de texto, por medir: desde que showBubble le pone su texto hasta que ajustarScena la mide, en el fotograma
+// siguiente. Mientras, el encuadre del mapa la espera (MC._tieneQueEsperar).
+let _bandaPorMedir = false;
+function ajustarScena() {
+  const h = $('jaime-band').offsetHeight;
+  $('stage').style.setProperty('--band-h', h + 'px');
+  _bandaPorMedir = false;
+  requestAnimationFrame(() => MC.huecoCambiado());
+}
+let _bandResolve = null;
+function waitForNextBtn() {
+  const band=$('jaime-band'); if(band) band.classList.add('next-ready');
+  return new Promise(resolve => { _bandResolve = resolve; });
+}
+globalThis._onBandNext = function() {
+  Voz.alPasar();
+  const band=$('jaime-band'); if(band) band.classList.remove('next-ready');
+  if (_bandResolve) { _bandResolve(); _bandResolve = null; }
+};
+let _bandHidePending = null;
+let _bandHideTimer = null;
+function _flushBandHide() {
+  if (_bandHideTimer) { clearTimeout(_bandHideTimer); _bandHideTimer = null; }
+  if (_bandHidePending) { const fn = _bandHidePending; _bandHidePending = null; fn(); }
+}
+/* ── LA VOZ DE JAIME ──────────────────────────── */
+// La de cada página, la de jaime.json (publico/audios/<idioma>/jaime-NN.mp3, que copia tools/build-demo.js de
+// audios-aventuras/; null en la página sin grabar, que lleva el botón apagado y no saca el guante). La página 1 espera
+// a que se pulse el play, en todos los dispositivos, y el guante lo recuerda; desde la 2, cada página habla sola, y el
+// botón, debajo de «Siguiente», la para o la vuelve a decir. «Siguiente», «Saltar» y el paso de página la cortan;
+// «Siguiente» nunca espera a la voz, y no hay barra de progreso. Decisiones del usuario: «así todos ven lo mismo y
+// aprenden el botón ahí»; y sin grabación, «el botón debe salir y estar deshabilitado», sin el guante.
+const Voz = {
+  el: $('jaime-voz'),
+  boton: $('jaime-voz-btn'),
+  guante: $('jaime-guante'),
+  piezas: null,
+  pararGuante: null,
+  // Si ya ha sonado alguna vez: entonces el navegador la deja sonar sin un gesto.
+  sonada: false,
+  // El botón, el común; las piezas las publica el módulo de arriba (__vv_VOZ). Lo llama run() antes de la primera escena.
+  montar() {
+    this.piezas = globalThis.__vv_VOZ;
+    this.piezas.montarBotonDeAudio(this.boton, this.el);
+    this.el.addEventListener('play', () => { this.sonada = true; });
+  },
+  // La de la página `indice`, al ponerse su texto (showBubble). Sin voz grabada, el botón sale apagado, y ni voz ni
+  // guante. Con el vídeo ya saltado (_skipRequested), una página que aún anima (la 10 espera 5 s a su zoom antes de su
+  // texto) lo pone detrás de la pantalla final: ni voz, ni botón, ni guante, porque «Saltar» corta la voz.
+  pagina(indice) {
+    this.cortar();
+    const fichero = _skipRequested ? null : (_vocesJaime?.[indice] ?? null);
+    this.boton.hidden = _skipRequested;
+    this.boton.disabled = !fichero;
+    if (!fichero) return;
+    this.el.src = fichero;
+    if (indice === 0) {
+      this.pararGuante = this.piezas.recordarConElGuante({ guante: this.guante, boton: this.boton, contenedor: $('jaime-band'), audio: this.el });
+      return;
+    }
+    // Si el navegador no la deja sonar sin un gesto, el botón se queda en play, para pulsarlo. Cortarla enseguida
+    // («Siguiente») deja esta promesa en AbortError: no es un fallo.
+    this.el.play().catch((e) => {
+      if (e?.name !== 'AbortError') (globalThis.logger || console).warn(`[video-intro] La voz de la página ${indice + 1} no ha sonado sola: ${e?.name || ''} ${e?.message || e}`);
+    });
+  },
+  // «Siguiente», un gesto del usuario: si la voz no ha sonado nunca, se desbloquea (desbloquearAudio, si ha llegado su
+  // módulo), para que la página siguiente pueda hablar sola también en un iPhone; y se corta.
+  alPasar() {
+    if (!this.sonada && this.el.getAttribute('src') && this.piezas.desbloquearAudio) void this.piezas.desbloquearAudio(this.el);
+    this.cortar();
+  },
+  cortar() {
+    this.el.pause();
+    this.pararGuante?.();
+    this.pararGuante = null;
+  },
+};
+function showBubble(idx) {
+  const entry = _textosJaime && _textosJaime[idx];
+  const band = $('jaime-band');
+  const txt  = $('jaime-band-text');
+  if (!entry || !band) return () => {};
+  // El texto es de la casa (PARRAFOS_VIDEO_INTRO, js/textos-aventuras.js, publicado en jaime.json por tools/build-demo.js) y
+  // puede llevar párrafos (<p>) y negrita (<strong>): se pinta como HTML.
+  txt.innerHTML = entry;
+  band.classList.add('on');
+  _bandaPorMedir = true;
+  requestAnimationFrame(ajustarScena);
+  Voz.pagina(idx);
+  return () => {
+    /* La ocultación real se difiere hasta que arranca la siguiente transición
+       (setScene → _flushBandHide), para que el cuadro de texto desaparezca a la
+       vez que pasa la página, no como un paso previo y suelto. Temporizador de
+       seguridad por si esta es la última escena y no llega otro setScene(). */
+    _bandHidePending = () => {
+      band.classList.remove('on');
+      txt.textContent = '';
+      $('stage').style.setProperty('--band-h', '0px');
+      requestAnimationFrame(() => MC.huecoCambiado());
+    };
+    if (_bandHideTimer) clearTimeout(_bandHideTimer);
+    _bandHideTimer = setTimeout(_flushBandHide, 2000);
+  };
+}
+function interp(pts,steps){
+  const out=[]; const per=Math.ceil(steps/(pts.length-1));
+  for(let i=0;i<pts.length-1;i++){
+    const a=pts[i],b=pts[i+1];
+    for(let s=0;s<per;s++){const t=s/per;out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}
+  }
+  return out;
+}
+
+/* ── KNIGHT ──────────────────────────────────── */
+const Knight = {
+  show(src,bounce=false){
+    const k=$('knight');
+    k.src=src; k.classList.remove('walk');
+    k.style.cssText='';
+    FULLBODY_SRCS.has(src) ? k.classList.add('knight-fullbody') : k.classList.remove('knight-fullbody');
+    requestAnimationFrame(()=>{
+      k.classList.add('show');
+      bounce ? k.classList.add('bounce') : k.classList.remove('bounce');
+    });
+  },
+  hide(){ const k=$('knight'); k.classList.remove('show','bounce') },
+  // El alto del caballero que anda (walk), 130 u, que pisa con los pies los puntos de su camino y sube eso por encima de
+  // ellos: el encuadre de las escenas en que anda le deja ese sitio arriba (MC.encuadrar, `andando`), y la cabeza no se le
+  // corta.
+  altoAndando(){ return 130*globalThis.escala.factor() },
+  async walk(route,ms){
+    const k=$('knight');
+    k.src=K.caminando; k.classList.remove('show','bounce'); k.classList.add('walk');
+    const pts=interp(route.path,55), step=ms/pts.length;
+    const kH=this.altoAndando();
+    const p0=MC.map.project([pts[0][1],pts[0][0]]);
+    k.style.cssText=`position:absolute;height:${kH}px;width:auto;max-width:18%;
+      left:${p0.x-kH*.28}px;top:${p0.y-kH}px;z-index:400;pointer-events:none;
+      filter:drop-shadow(calc(2 * var(--vv-px)) calc(3 * var(--vv-px)) calc(8 * var(--vv-px)) rgba(0,0,0,.55));transition:none;transform:none`;
+    await wait(80);
+    for(let i=1;i<pts.length;i++){
+      const p=MC.map.project([pts[i][1],pts[i][0]]);
+      k.style.transition=`left ${step*.9}ms linear,top ${step*.9}ms linear`;
+      k.style.left=(p.x-kH*.28)+'px'; k.style.top=(p.y-kH)+'px';
+      await wait(step);
+    }
+    k.style.cssText=''; k.classList.remove('walk');
+  }
+};
+
+/* ── KNIGHT2: el segundo personaje ───────────────── */
+const Knight2 = {
+  show(src){
+    const k=$('knight2');
+    k.src=src; k.style.cssText='';
+    FULLBODY_SRCS.has(src) ? k.classList.add('knight-fullbody') : k.classList.remove('knight-fullbody');
+    requestAnimationFrame(()=>k.classList.add('show'));
+  },
+  hide(){ const k=$('knight2'); k.classList.remove('show') }
+};
+
+/* ── ZOOM-SHOWCASE de botón: una copia suya, que crece hasta el centro y vuelve a su sitio ── */
+const ZOOM_DEL_BOTON_MS=5000; // lo que se queda en el centro
+async function zoomBtn(btnEl){
+  const sr=stageR(), br=btnEl.getBoundingClientRect();
+  const sl=$('scene-layer');
+  const ol=$('overlay-layer');
+  const bg=document.createElement('div');
+  bg.style.cssText='position:absolute;inset:0;background:rgba(0,0,0,.55);pointer-events:none;opacity:0;transition:opacity .3s';
+  sl.appendChild(bg);
+  const d=btnEl.cloneNode(true);
+  const w=br.width, h=br.height;
+  d.removeAttribute('id'); d.classList.add('btn-zoom');
+  d.style.cssText=`left:${br.left-sr.left}px;top:${br.top-sr.top}px;width:${w}px;height:${h}px`;
+  ol.appendChild(d); ol.classList.add('active');
+  await wait(60);
+  bg.style.opacity='1';
+  // Lo que crece el botón: hasta 280 u de lado, en el centro del hueco que deja la banda; y su vaivén, de 18 u.
+  const u=globalThis.escala.factor(), tw=280*u;
+  const bandH=parseInt($('stage').style.getPropertyValue('--band-h'))||0;
+  d.style.transition='all .55s cubic-bezier(.34,1.4,.64,1)';
+  d.style.left=(sr.width/2-tw/2)+'px';
+  d.style.top=((sr.height-bandH)/2-tw/2)+'px';
+  d.style.width=tw+'px'; d.style.height=tw+'px';
+  await wait(600);
+  const anim=d.animate([{marginTop:'0px'},{marginTop:`${-18*u}px`}],
+    {duration:500,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
+  await wait(ZOOM_DEL_BOTON_MS);
+  anim.cancel();
+  bg.style.opacity='0';
+  d.style.transition='all .38s cubic-bezier(.4,0,.2,1)';
+  d.style.left=(br.left-sr.left)+'px'; d.style.top=(br.top-sr.top)+'px';
+  d.style.width=w+'px'; d.style.height=h+'px';
+  d.style.opacity='0';
+  await wait(420);
+  d.remove(); bg.remove(); ol.classList.remove('active');
+}
+
+/* ── MAP CONTROLLER ──────────────────────────── */
+const MC = {
+  map:null,poly:null,poly2:null,polyB:null,uM:null,dM:null,sM:null,piezas:null,
+  init(piezas){ this.piezas=piezas },
+  // El mapa del callejero (mapaDelCallejero, js/estilos-mapa.js, que entrega el módulo de arriba), con sus teselas con
+  // reintentos, como los otros dos mapas (spec 253), y sus topes de zoom: ningún encuadre lo lleva más allá (encuadrar).
+  // Solo lo mueve la página: ni dedos, ni rueda, ni teclado. Nace la primera vez que se enseña (show), encuadrado en los
+  // puntos de la escena: escondido, MapLibre lo mediría de 400 × 300 y pediría sus teselas antes de hacer falta (spec 253,
+  // TS-2b). Su primer encuadre se hace de golpe (_deGolpe, encuadrar): no viene de ningún sitio. La atribución del
+  // callejero del IGN, a la vista: su licencia la pide junto al mapa, sin nada que pulsar (spec 276). Va arriba, en la
+  // banda de los tres mapas y por debajo del botón de saltar (su CSS y css/atribucion.css): abajo, en la escena del mapa,
+  // la tapan la barra de audio y el botón de volver a empezar de la maqueta, y los caballeros.
+  _montar(puntos){
+    if(this.map) return;
+    this.map=this.piezas.mapaDelCallejero('map',{limites:this.piezas.limitesDe(puntos),atribucion:'top-right',interactivo:false});
+    this._deGolpe=true;
+  },
+  // El encuadre de la escena: el último que se ha pedido, con sus puntos y sus opciones (encuadrar), para hacerlo cuando se
+  // pueda (_tieneQueEsperar) y rehacerlo cuando la banda de texto cambia el hueco del mapa (huecoCambiado). show y hide lo
+  // olvidan: el de una escena no se rehace en la siguiente.
+  _encuadre:null,
+  // Si un encuadre tiene que esperar a la banda de texto, por medir (en un aparato cargado, su fotograma tarda): uno hecho
+  // antes, con el mapa sin la banda, ya no cabría en su hueco (spec 284, VE-5). Lo hace huecoCambiado, al medirla. Uno que
+  // llega mientras el mapa se desliza hasta el anterior no espera: el mapa deja el que está en marcha y sale hacia el nuevo
+  // desde donde va (spec 284, VE-6). Así el que queda es siempre el último que se ha pedido, también en un aparato que da
+  // pocos fotogramas.
+  _tieneQueEsperar(){ return _bandaPorMedir },
+  // El mapa, a la vista (la primera vez nace: _montar), con los marcadores del camino `r`, y encuadrado en él y en los
+  // puntos `otros` (el usuario fuera de la ruta de scene13, scene14 y scene16), con las `opciones` de encuadrar, a los
+  // 100 ms: cuando ya se ve y la banda de la escena ya tiene, de ordinario, su alto (showBubble la mide en el fotograma
+  // siguiente).
+  show(r=RA, otros=[], opciones={}){
+    $('map').classList.add('on');
+    this._montar([...r.path, ...otros]);
+    this._encuadre=null;
+    setTimeout(()=>this.encuadrar([...r.path, ...otros],opciones),100);
+    this._mkM(r);
+  },
+  // El hueco del mapa cambia con la banda de texto (#map, bottom: var(--band-h)), al medirla (ajustarScena) y al ocultarla
+  // (_flushBandHide): el encuadre de la escena, si lo hay, se hace en el hueco nuevo, con el mapa medido otra vez; si no lo hay,
+  // el mapa solo se vuelve a medir. Así lo encuadrado queda entero en él aunque la banda llegue después del encuadre
+  // (scene11 la saca a los 5 s).
+  huecoCambiado(){
+    if(!this.map) return;
+    if(this._encuadre) this.encuadrar(this._encuadre.puntos,this._encuadre.opciones);
+    else this.map.resize();
+  },
+  // Los iconos del mapa (_mkM), cada uno con su emoji, su tamaño de letra y su sombra, los del móvil de referencia (_icono
+  // los dibuja por u): el 📍 del usuario (y el grande, al que crece en la página 16: agrandarUsuario), el 📌 del inicio del
+  // tramo y la 🎯 del destino. Su caja y el punto de ella que cae en el sitio del icono (su ancla, _marcador) los mide
+  // medirEmoji (js/iconos-medidos.js, el de los emojis de la ruta de los dos mapas) en el dibujo del emoji de este aparato:
+  // Android, iPhone y Windows dibujan cada emoji a su manera, y la punta de una chincheta cae en otro sitio de su cuadro.
+  // El encuadre deja sitio para ellos (_holgura).
+  ICONOS:{
+    usuario:{emoji:'📍',px:26,punta:true,sombra:'0 calc(2 * var(--vv-px)) calc(6 * var(--vv-px)) rgba(0,0,0,.5)'},
+    usuarioGrande:{emoji:'📍',px:44,punta:true,sombra:'0 calc(2 * var(--vv-px)) calc(6 * var(--vv-px)) rgba(0,0,0,.5)'},
+    inicio:{emoji:'📌',px:22,punta:true,sombra:'0 calc(2 * var(--vv-px)) calc(4 * var(--vv-px)) rgba(0,0,0,.4)'},
+    destino:{emoji:'🎯',px:24,punta:false,sombra:'0 calc(2 * var(--vv-px)) calc(4 * var(--vv-px)) rgba(0,0,0,.4)'},
+  },
+  // Las opciones de medirEmoji y pintarEmojiMedido (js/iconos-medidos.js) para un icono de ICONOS: su emoji, su letra a
+  // su tamaño por u, la letra del mapa, si su punto es la punta y su sombra; el registro, con el prefijo del vídeo.
+  _opcionesDelIcono(clave){
+    const ic=this.ICONOS[clave];
+    return {emoji:ic.emoji,px:ic.px*globalThis.escala.factor(),punta:ic.punta,fuente:getComputedStyle($('map')).fontFamily,quien:'[video-intro]',sombra:ic.sombra};
+  },
+  // Un icono de ICONOS, medido (medirEmoji): su imagen, su caja y su ancla.
+  _icono(clave){ return this.piezas.medirEmoji(this._opcionesDelIcono(clave)) },
+  // Un icono de ICONOS en el elemento de su marcador (pintarEmojiMedido): su imagen, del tamaño de su caja y con su sombra.
+  // Devuelve el desplazamiento del marcador que pone su ancla en el sitio del icono.
+  _pintarIcono(el,clave){ return this.piezas.pintarEmojiMedido(el,this._opcionesDelIcono(clave)) },
+  // El marcador de un icono de ICONOS en el punto `p` ([lat, lng]): su esquina de arriba a la izquierda, desplazada para que
+  // su ancla caiga en el punto. Es un dibujo: los lectores de pantalla no lo leen.
+  _marcador(clave,p){
+    const el=document.createElement('div');
+    el.setAttribute('aria-hidden','true');
+    return new maplibregl.Marker({element:el,anchor:'top-left',offset:this._pintarIcono(el,clave)}).setLngLat([p[1],p[0]]).addTo(this.map);
+  },
+  // Lo que más sobresale un icono de su punto por cada lado (_icono): la holgura del encuadre, para que ninguno quede debajo
+  // de una pieza de la maqueta. Con `usuarioGrande`, también el 📍 grande, que crece después de encuadrar (la página 16).
+  _holgura(usuarioGrande=false){
+    const ics=['usuario','inicio','destino',...(usuarioGrande?['usuarioGrande']:[])].map((c)=>this._icono(c));
+    return {top:Math.max(...ics.map(i=>i.ancla[1])),left:Math.max(...ics.map(i=>i.ancla[0])),
+      right:Math.max(...ics.map(i=>i.tamano[0]-i.ancla[0])),bottom:Math.max(...ics.map(i=>i.tamano[1]-i.ancla[1]))};
+  },
+  // El encuadre del mapa, el único: los puntos, con sus iconos enteros (_holgura), en el hueco que dejan las piezas de la
+  // maqueta —su franja de arriba, sus dos columnas y su barra de audio— y lo que la escena pone sobre el mapa por abajo
+  // (`encima`: la cuenta atrás de scene13), medido como el padre mide el suyo (margenesDelHuecoLibre, js/estilos-mapa.js).
+  // Las piezas se miden contra la capa de la maqueta (#scene-layer), a la que van ancladas: cuando cambia la banda de
+  // texto, el mapa y la capa la siguen al momento (bottom: var(--band-h)), y lo que tapa cada pieza, contado desde el
+  // borde de la capa al que va anclada, es lo mismo antes y después. Con `andando`, el caballero va a andar por
+  // los puntos (Knight.walk): arriba queda sitio para él entero (Knight.altoAndando). Con `usuarioGrande`, queda sitio para
+  // el 📍 grande, al que crece después (agrandarUsuario, la página 16). Si falta una pieza de la maqueta, o
+  // si el mapa no deja sitio dentro de los márgenes, la consola lo dice, y el mapa se queda donde estaba: no se encuadra en
+  // un hueco que no existe (spec 283). Es el encuadre de la escena
+  // (_encuadre): si ahora no se puede hacer (_tieneQueEsperar), se hace en cuanto se pueda; y si la banda cambia el hueco del
+  // mapa, huecoCambiado lo rehace.
+  encuadrar(puntos,{andando=false,encima=[],usuarioGrande=false}={}){
+    this._encuadre={puntos,opciones:{andando,encima,usuarioGrande}};
+    if(this._tieneQueEsperar()) return;
+    const capa=$('scene-layer'), mapa=$('map');
+    const pieza=(clase)=>{ const el=capa.querySelector(clase); if(!el) (globalThis.logger || console).error(`[video-intro] El encuadre del mapa no encuentra ${clase} en la maqueta: no la esquiva`); return el; };
+    const m=this.piezas.margenesDelHuecoLibre(capa.getBoundingClientRect(),
+      {arriba:[pieza('.top-strip')],izquierda:[pieza('.col-left')],derecha:[pieza('.col-wrap')],abajo:[pieza('.audio-bar'),...encima]},
+      this._holgura(usuarioGrande));
+    if(andando) m.top=Math.max(m.top,Knight.altoAndando());
+    this.map.resize();
+    if(mapa.clientWidth-m.left-m.right<=0||mapa.clientHeight-m.top-m.bottom<=0)
+      (globalThis.logger || console).error(`[video-intro] El encuadre del mapa no cabe: el mapa mide ${mapa.clientWidth} × ${mapa.clientHeight} px, y sus márgenes, ${m.left+m.right} × ${m.top+m.bottom}`);
+    // El primero, de golpe (_montar); los demás, deslizándose hasta él en 0,25 s, en línea recta.
+    const movimiento=this._deGolpe?{animate:false}:{linear:true,duration:250};
+    this._deGolpe=false;
+    this.map.fitBounds(this.piezas.limitesDe(puntos),{padding:{top:m.top,bottom:m.bottom,left:m.left,right:m.right},...movimiento});
+  },
+  hide(){ $('map').classList.remove('on'); this._encuadre=null; this._clr() },
+  _mkM(r){
+    this._clr();
+    // El 📍 del usuario, el 📌 del inicio del tramo y la 🎯 del destino, medidos en el dibujo de este aparato (_icono).
+    this.uM=this._marcador('usuario',r.user);
+    this.sM=this._marcador('inicio',r.path[0]);
+    this.dM=this._marcador('destino',r.dest);
+  },
+  // Las líneas (_linea) y los marcadores (_marcador).
+  _clr(){
+    ['poly','poly2','polyB'].forEach(k=>{ if(this[k]){this[k].remove();this[k]=null} });
+    ['uM','dM','sM'].forEach(k=>{ if(this[k]){this[k].remove();this[k]=null} });
+  },
+  // Una línea del mapa, debajo de sus nombres de calle, como en los otros dos mapas (lineaDebajoDeLosNombres,
+  // js/estilos-mapa.js): la del tramo, con el borde blanco del padre; las de rayas, sin él, como la línea de navegación del
+  // padre. Su grosor y su borde, los del móvil de referencia (lineaDebajoDeLosNombres los dibuja por u). Las rayas de
+  // MapLibre se miden en grosores de la línea: [1.2, .8] con 5 u son rayas de 6 u y huecos de 4.
+  _linea(puntos,pintura,borde=0){ return this.piezas.lineaDebajoDeLosNombres(this.map,puntos,pintura,{borde}) },
+  // El grosor de la línea de la ruta, que es también el de la línea del botón de ubicación (showSec), como en el padre.
+  GROSOR_DE_LA_RUTA:6,
+  showFull(r){ if(this.poly)this.poly.remove(); this.poly=this._linea(r.path,{'line-color':'#3388ff','line-width':this.GROSOR_DE_LA_RUTA,'line-opacity':.92},this.piezas.BORDE_DE_LINEA) },
+  // btn-mapa-completo: muestra TODA la aventura (ambas rutas juntas)
+  showAll(){
+    if(this.poly2)this.poly2.remove();
+    if(this.polyB)this.polyB.remove();
+    this.polyB=this._linea(RB.path,{'line-color':'#3388ff','line-width':5,'line-opacity':.75,'line-dasharray':[1.2,.8]});
+    this.encuadrar([...RA.path,...RB.path]);
+  },
+  hideAll(){ if(this.polyB){this.polyB.remove();this.polyB=null} },
+  // La línea del botón de ubicación, la del padre (LINEA_DEL_BOTON_DE_UBICACION, js/estilos-mapa.js): recta, de puntos
+  // verdes, sin borde y del grosor de la ruta.
+  showSec(a,b){
+    if(this.poly2)this.poly2.remove();
+    const l=this.piezas.LINEA_DEL_BOTON_DE_UBICACION;
+    this.poly2=this._linea([a,b],{'line-color':l.color,'line-width':this.GROSOR_DE_LA_RUTA,'line-opacity':l.opacity,'line-dasharray':[...l.dashArray]});
+  },
+  moveUser(ll){ if(this.uM) this.uM.setLngLat([ll[1],ll[0]]) },
+  // El 📍, al tamaño grande, con su punta en el mismo sitio (ICONOS.usuarioGrande): la página 16, al pulsar el botón de
+  // ubicación. Su encuadre ya le dejó sitio (MC.show con `usuarioGrande`).
+  agrandarUsuario(){ if(this.uM) this.uM.setOffset(this._pintarIcono(this.uM.getElement(),'usuarioGrande')) },
+};
+
+/* ── GAUNTLET ────────────────────────────────── */
+const Gauntlet = {
+  el: $('gauntlet'),
+  // offsets scaled to 180px gauntlet width (×1.636 from original 110px)
+  O:{
+    L: {tx:15, ty:41, sdx:213, sdy:0},
+    R: {tx:165,ty:41, sdx:-213,sdy:0},
+    DL:{tx:36, ty:105,sdx:147, sdy:-147},
+    DR:{tx:144,ty:105,sdx:-147,sdy:-147},
+    UR:{tx:144,ty:14, sdx:-147,sdy:147},
+    UL:{tx:36, ty:14, sdx:147, sdy:147},
+  },
+  _src(t){ return {L:G.L,R:G.R,DL:G.DL,DR:G.DR,UR:G.UR,UL:G.UL}[t] },
+  _o(type){ const s=(this.el.getBoundingClientRect().width||180)/180, b=this.O[type]; return {tx:b.tx*s,ty:b.ty*s,sdx:b.sdx*s,sdy:b.sdy*s}; },
+  async tapAt(px,py,type='DL',cb=null){
+    const o=this._o(type), e=this.el;
+    const iL=px-o.tx, iT=py-o.ty;
+    e.src=this._src(type);
+    e.style.transition='none';
+    e.style.left=(iL+o.sdx)+'px'; e.style.top=(iT+o.sdy)+'px'; e.style.opacity='1';
+    await wait(60);
+    e.style.transition='left .62s ease-out,top .62s ease-out';   // viaje más lento
+    e.style.left=iL+'px'; e.style.top=iT+'px';
+    await wait(680);                                               // espera viaje + pausa antes de tap
+    e.style.transition='transform .14s';
+    e.style.transform=type==='L'?'translateX(calc(8 * var(--vv-px)))':type==='R'?'translateX(calc(-8 * var(--vv-px)))':'scale(.90)';
+    if(cb) cb();
+    await wait(180); e.style.transform=''; await wait(120);       // press + release más visibles
+    e.style.transition='left .48s ease-in,top .48s ease-in,opacity .28s';
+    e.style.left=(iL+o.sdx)+'px'; e.style.top=(iT+o.sdy)+'px'; e.style.opacity='0';
+    await wait(520);
+  },
+  async tapEl(el,type='DL',cb=null){
+    const r=el.getBoundingClientRect(), sr=stageR();
+    await this.tapAt(r.left-sr.left+r.width/2, r.top-sr.top+r.height/2, type, cb);
+  },
+  // drag: approach pieceEl, grab, move both to targetEl, snap piece in
+  async drag(pieceEl,targetEl,type='DR'){
+    const sr=stageR();
+    const pr=pieceEl.getBoundingClientRect();
+    const tr=targetEl.getBoundingClientRect();
+    const px=pr.left-sr.left+pr.width/2, py=pr.top-sr.top+pr.height/2;
+    const tx=tr.left-sr.left+tr.width/2, ty=tr.top-sr.top+tr.height/2;
+    const o=this._o(type), e=this.el;
+
+    // Approach piece
+    e.src=this._src(type);
+    e.style.transition='none';
+    e.style.left=(px-o.tx+o.sdx)+'px'; e.style.top=(py-o.ty+o.sdy)+'px'; e.style.opacity='1';
+    await wait(60);
+    e.style.transition='left .62s ease-out,top .62s ease-out';
+    e.style.left=(px-o.tx)+'px'; e.style.top=(py-o.ty)+'px';
+    await wait(680);
+
+    // Grab — both pressed
+    e.style.transition='transform .1s';
+    e.style.transform='scale(.93)';
+    pieceEl.style.transition='transform .12s,box-shadow .12s';
+    pieceEl.style.transform='scale(1.08)';
+    pieceEl.style.boxShadow='0 calc(6 * var(--vv-px)) calc(20 * var(--vv-px)) rgba(0,0,0,.45)';
+    await wait(160); e.style.transform='';
+
+    // Move together to target (1s)
+    const dur=950;
+    const dx=tx-px, dy=ty-py;
+    const curL=parseFloat(pieceEl.style.left||0), curT=parseFloat(pieceEl.style.top||0);
+    pieceEl.style.transition=`left ${dur}ms cubic-bezier(.4,0,.2,1),top ${dur}ms cubic-bezier(.4,0,.2,1)`;
+    pieceEl.style.left=(curL+dx)+'px'; pieceEl.style.top=(curT+dy)+'px';
+    e.style.transition=`left ${dur}ms cubic-bezier(.4,0,.2,1),top ${dur}ms cubic-bezier(.4,0,.2,1)`;
+    e.style.left=(tx-o.tx)+'px'; e.style.top=(ty-o.ty)+'px';
+    await wait(dur+60);
+
+    // Drop
+    pieceEl.style.transform='scale(1)'; pieceEl.style.boxShadow='none';
+    await wait(80);
+    pieceEl.style.opacity='0';
+    targetEl.classList.add('filled','snap');
+    // Fill target with the piece's image source
+    const img=pieceEl.querySelector('img');
+    if(img){
+      const fi=document.createElement('img');
+      fi.src=img.src; fi.style.cssText=`width:100%;height:100%;object-fit:cover;object-position:${img.style.objectPosition}`;
+      targetEl.appendChild(fi);
+    }
+    await wait(100);
+
+    // Gauntlet retract
+    e.style.transition='left .28s ease-in,top .28s ease-in,opacity .2s';
+    e.style.left=(tx-o.tx+o.sdx)+'px'; e.style.top=(ty-o.ty+o.sdy)+'px'; e.style.opacity='0';
+    await wait(330);
+  },
+  // hover: sdx<0 → entra desde la izquierda; sdx>0 → entra desde la derecha
+  async hover(el, type='R', ms=600){
+    const r=el.getBoundingClientRect(), sr=stageR();
+    const bx=r.left-sr.left+r.width/2, by=r.top-sr.top+r.height/2;
+    const o=this._o(type), e=this.el;
+    const nx=bx-o.tx, ny=by-o.ty;
+    // El círculo que da alrededor del botón, de 53,43 u de radio, y de dónde entra, a 190 u fuera del vídeo.
+    const u=globalThis.escala.factor(), rad=53.43*u;
+    const startX = o.sdx < 0 ? -190*u : sr.width+190*u; // lado de entrada por tipo
+    const sideX  = o.sdx < 0 ? nx+rad*.75 : nx-rad*.75; // lado opuesto para el círculo
+    e.src=this._src(type);
+    e.style.transition='none';
+    e.style.left=startX+'px'; e.style.top=ny+'px'; e.style.opacity='1';
+    await wait(60);
+    e.style.transition='left .60s cubic-bezier(.4,0,.2,1),top .60s cubic-bezier(.4,0,.2,1)';
+    e.style.left=nx+'px'; e.style.top=(ny-rad)+'px';
+    await wait(640);
+    e.style.transition='left .40s ease-in-out,top .40s ease-in-out';
+    e.style.left=sideX+'px'; e.style.top=ny+'px';
+    await wait(440);
+    e.style.transition='left .40s ease-in-out,top .40s ease-in-out';
+    e.style.left=nx+'px'; e.style.top=(ny+rad*.5)+'px';
+    await wait(440);
+    e.style.transition='left .48s ease-out,top .48s ease-out';
+    e.style.left=nx+'px'; e.style.top=ny+'px';
+    await wait(ms);
+    e.style.transition='left .44s ease-in,top .44s ease-in,opacity .30s';
+    e.style.left=startX+'px'; e.style.top=ny+'px'; e.style.opacity='0';
+    await wait(480);
+  }
+};
+
+/* ── AUDIO HELPERS ───────────────────────────── */
+// La barra del audio de la maqueta al p %, como la de hijo3: su relleno, su pulgar (--bar-w) y el tiempo que lleva, de
+// los 3:22 que dice.
+const DURACION_DEL_AUDIO = 202;
+function setAP(p){
+  const b=$('ap'),f=$('af'),t=$('at'),s=Math.round(DURACION_DEL_AUDIO*p/100);
+  if(f)f.style.width=p+'%';
+  if(b)b.style.setProperty('--bar-w',String(p/100));
+  if(t)t.textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+}
+async function animAP(from,to,ms){
+  const steps=50,sm=ms/steps,delta=(to-from)/steps; let p=from;
+  for(let i=0;i<steps;i++){p+=delta;setAP(Math.round(p*10)/10);await wait(sm)}
+}
+
+/* ── SPIN HELPER ─────────────────────────────── */
+async function spin(el){
+  globalThis.girarBoton(el); // el giro de los botones de la app (js/utils.js)
+  await wait(950);
+}
+
+/* ── MAIN SCREEN HTML ──────────────────────────
+   La app con el usuario en la ruta, y cada botón como está en ella entonces: «Avanzar», apagado hasta que el elemento se completa
+   (`avState`, 'enabled'); la ubicación, hasta que el usuario sale de la ruta; y en un tramo, el vídeo, encendido, y los retos,
+   apagados: en una parada, con su audio acabado (`enParada`), al revés. */
+function mainHTML(avState='disabled', { enParada=false }={}){
+  return `<div class="main" id="ms">
+<div class="top-strip"><span class="top-name">· · · · ·</span>
+${botonDeLaApp('chat',{id:'chat-btn'})}</div>
+<div class="map-zone" id="mz">
+  <!-- hijo1: columna izquierda, de abajo arriba (opciones, listado, info, páginas, temporizador) -->
+  <div class="col-left">
+    ${botonDeLaApp('opts',{id:'bl-opts'})}
+    ${botonDeLaApp('listado',{id:'bl-listado'})}
+    ${botonDeLaApp('info',{id:'bl-info'})}
+    ${botonDeLaApp('pages',{id:'bl-pages'})}
+    ${botonDeLaApp('timer',{id:'bl-timer'})}
+  </div>
+  <!-- hijo2: columna derecha -->
+  <div class="col-wrap">
+    ${botonDeLaApp('b1',{id:'b1'})}
+    ${botonDeLaApp('b2',{id:'b2'})}
+    ${botonDeLaApp('b3',{id:'b3',apagado:enParada})}
+    ${botonDeLaApp('b4',{id:'b4'})}
+    ${botonDeLaApp('bAv',{id:'b-av',apagado:avState!=='enabled'})}
+    ${botonDeLaApp('b6',{id:'b6',apagado:true})}
+  </div>
+  <!-- audio-main: entre hijo3 (barra central) y hijo2 (derecha) -->
+  <div class="audio-toggle-wrap">
+    ${botonDeLaApp('aMain',{id:'amain'})}
+  </div>
+  <div class="red-badge"></div>
+  <div class="audio-strip" id="astrip">
+    ${botonDeLaApp('aPlay',{id:'aplay'})}
+    ${botonDeLaApp('aPause',{id:'apause'})}
+    ${botonDeLaApp('aStop',{id:'astop'})}
+    ${botonDeLaApp('aRep',{id:'arep'})}
+  </div>
+</div>
+<!-- hijo3: la barra del audio, abajo, entre la columna de la izquierda y el botón del audio, en dos filas, como en la app -->
+<div class="audio-bar">
+  <div class="audio-progreso" id="ap">
+    <div class="audio-relleno" id="af"></div>
+    <div class="audio-tiempo"><span id="at">00:00</span><span>/</span><span>03:22</span></div>
+  </div>
+  <div class="audio-abajo">
+    <div class="audio-rotulo"><span>♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬ ♪ ♫ ♩ ♬</span></div>
+    ${botonDeLaApp('reto',{id:'ar',apagado:!enParada})}
+  </div>
+</div></div>`;
+}
+
+/* ═══════════════════════════════════════
+   LAS PÁGINAS  (su orden, en la lista scenes de run())
+═══════════════════════════════════════ */
+
+/* ── P1: Pantalla de bienvenida ── */
+async function scene1(indice){
+  MC.hide();
+  Knight.show(K.saluda);
+  Knight2.show(M.saluda);
+  $('knight2').style.left = 'auto';
+  $('knight2').style.right = 'calc(3.288 * var(--vv-px))';
+  setScene(`<div class="sc" style="justify-content:flex-start;padding-top:calc(68 * var(--vv-px));gap:calc(20 * var(--vv-px))">
+    <img class="s1-w" src="${AI}logo-alargado-2.png" alt="" style="width:calc(310 * var(--vv-px))">
+    <img class="s1-r" src="${AI}logo-redondo.png" alt="" style="width:calc(164.4 * var(--vv-px))">
+  </div>`);
+  await wait(800);
+  const hideBubble = showBubble(indice);
+  await waitForNextBtn();
+  hideBubble();
+  Knight.hide();
+  Knight2.hide();
+}
+
+/* ── P3: Selección de aventura (7 tabs, como la app real) ── */
+async function scene3(indice){
+  MC.hide();
+  Knight2.show(M.up);
+  const AVS=[
+    ['Aventura 1','4 km','👣'],['Aventura 2','4 km','👣'],['Aventura 3','10 km','🚲🛴'],
+    ['Aventura 4','10 km','🚲🛴'],['Aventura 5','6 km','🚲🛴'],
+    ['Av. Fallas','4 km','👣'],['Av. 34 km','34 km','🚲🛴👣'],
+  ];
+  setScene(`<div class="sc" style="gap:0;padding:calc(14 * var(--vv-px)) calc(14 * var(--vv-px)) calc(14 * var(--vv-px)) 0;justify-content:center;align-items:flex-end">
+    <div class="adv-tabs" id="atabs" style="width:calc(210 * var(--vv-px));gap:calc(5 * var(--vv-px))">
+      ${AVS.map(([n,km,v],i)=>`<div class="adv-tab" id="at${i}" style="padding:calc(6 * var(--vv-px)) calc(10 * var(--vv-px))">
+        <span class="adv-tab-name">${n}</span>
+        <span class="adv-tab-km">${km}</span>
+        <span class="adv-tab-veh">${v}</span>
+      </div>`).join('')}
+    </div>
+  </div>`);
+  const hideBubble = showBubble(indice);
+  await wait(1400);
+  const t0=$('at0');
+  await Gauntlet.hover(t0,'R',320);
+  await Gauntlet.tapEl(t0,'R',()=>{ t0.classList.add('sel') });
+  await waitForNextBtn();
+  hideBubble();
+  Knight2.hide();
+}
+
+/* ── P4: La ruta de la aventura ── */
+async function scene4(indice){
+  MC.hide(); Knight2.show(K.up);
+  setScene(`<div class="sc" style="gap:0;padding:calc(18 * var(--vv-px)) calc(14 * var(--vv-px)) calc(18 * var(--vv-px)) 0;position:relative;align-items:flex-end">
+    <div class="ov-close btn-cerrar-overlay" id="oc5" style="position:absolute;top:calc(8 * var(--vv-px));right:calc(8 * var(--vv-px))"></div>
+    <img class="s5-map" src="${MR}aventura1.jpg" alt="">
+  </div>`);
+  const hideBubble = showBubble(indice);
+  await waitForNextBtn();
+  await Gauntlet.tapEl($('oc5'),'UR',()=>{});
+  await wait(600);
+  hideBubble();
+  Knight2.hide();
+}
+
+/* ── P5: Todos los botones, hasta que se pulsa «Siguiente» ── */
+async function scene5(indice){
+  MC.hide();
+  Knight2.show(M.posa);
+  const columna=(...nombres)=>`<div style="display:flex;flex-direction:column;gap:calc(8 * var(--vv-px))">${nombres.map((nombre)=>botonDeLaApp(nombre)).join('')}</div>`;
+  setScene(`<div class="sc todos-los-botones" style="background:#f8f9fa;padding:0 calc(14 * var(--vv-px)) 0 0;align-items:flex-end;justify-content:center">
+    <div style="display:flex;flex-direction:row;align-items:flex-start;gap:calc(8 * var(--vv-px))">
+      <!-- hijo2 y los retos · hijo1 · el audio y el asistente -->
+      ${columna('b1','b2','b3','b4','bAv','b6','reto')}
+      ${columna('opts','listado','info','gastro','historia','pages','timer')}
+      ${columna('aMain','aPlay','aPause','aStop','aRep','chat')}
+    </div>
+  </div>`);
+  const hideBubble = showBubble(indice);
+  await waitForNextBtn();
+  hideBubble();
+  Knight2.hide();
+}
+
+/* ── P2: Sin GPS / Sin internet ── */
+async function scene2(indice){
+  MC.hide();
+  setScene(`<div class="sc" style="background:#f9f9f9;padding:0">
+    <div style="position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;overflow:hidden">
+      <img src="${K.mapaPerdido}" alt=""
+           style="height:calc(164.4 * var(--vv-px));width:auto;flex-shrink:0;
+                  filter:drop-shadow(calc(2 * var(--vv-px)) calc(4 * var(--vv-px)) calc(12 * var(--vv-px)) rgba(0,0,0,.5))">
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:calc(24.66 * var(--vv-px));padding:0 calc(8.22 * var(--vv-px)) calc(65.76 * var(--vv-px)) 0;flex-shrink:0">
+        <img src="${AI}imagen-no-gps.jpg" alt=""
+             style="width:calc(187.416 * var(--vv-px));height:auto;object-fit:contain;transform:scaleY(1.20);transform-origin:bottom center">
+        <img src="${AI}imagen-no-internet.jpg" alt=""
+             style="width:calc(187.416 * var(--vv-px));height:auto;object-fit:contain;transform:scaleY(1.20);transform-origin:top center">
+      </div>
+    </div>
+  </div>`);
+  const hideBubble = showBubble(indice);
+  await waitForNextBtn();
+  hideBubble();
+}
+
+/* ── P6: Botón mapa-completo (b1) ── */
+async function scene8(indice){
+  setScene(mainHTML('disabled'));
+  MC.show(RA); MC.showFull(RA);
+  const hideBubble = showBubble(indice);
+  await wait(900);
+  const b1=$('b1');
+  spin(b1);
+  await zoomBtn(b1);
+  await Gauntlet.hover(b1,'R',350);
+  await Gauntlet.tapEl(b1,'R',()=>{ spin(b1); MC.showAll();
+    setOv(`<div style="position:absolute;inset:0;pointer-events:none">
+      <div class="ov-close btn-cerrar-overlay" id="oc8" style="pointer-events:auto"></div>
+      <div class="or-panel">
+        <div class="or-panel-header" style="display:flex;align-items:center;justify-content:center;padding:calc(10.275 * var(--vv-px));gap:calc(6.165 * var(--vv-px))">
+          <img src="${B.b1}" alt="" style="width:calc(57.54 * var(--vv-px));height:auto;border-radius:calc(4.11 * var(--vv-px))">
+        </div>
+        <svg class="or-svg" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+          <!-- Fondo tipo mapa claro -->
+          <rect width="220" height="170" fill="#eef2f7" rx="6"/>
+          <!-- Calles simuladas -->
+          <line x1="0" y1="55" x2="220" y2="55" stroke="#ccc" stroke-width="6"/>
+          <line x1="0" y1="110" x2="220" y2="110" stroke="#ccc" stroke-width="6"/>
+          <line x1="70" y1="0" x2="70" y2="170" stroke="#ccc" stroke-width="6"/>
+          <line x1="150" y1="0" x2="150" y2="170" stroke="#ccc" stroke-width="6"/>
+          <!-- Ruta principal -->
+          <polyline points="14,152 38,130 55,110 70,88 95,70 120,55 150,44 175,38 205,28"
+            stroke="#3388ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Desvío pequeño -->
+          <polyline points="95,70 105,80 120,72 120,55"
+            stroke="#3388ff" stroke-width="2.5" fill="none" stroke-dasharray="5 3" stroke-linecap="round"/>
+          <!-- Otra rama -->
+          <polyline points="150,44 158,58 165,72"
+            stroke="#80b4ff" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+          <!-- Pin inicio -->
+          <circle cx="14" cy="152" r="7" fill="#dc3545" stroke="#fff" stroke-width="1.5"/>
+          <text x="14" y="156" text-anchor="middle" fill="#fff" font-size="7" font-weight="bold">S</text>
+          <!-- Waypoints numerados -->
+          <circle cx="38" cy="130" r="9" fill="#28a745" stroke="#fff" stroke-width="2"/>
+          <text x="38" y="134" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">1</text>
+          <circle cx="70" cy="88" r="9" fill="#28a745" stroke="#fff" stroke-width="2"/>
+          <text x="70" y="92" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">2</text>
+          <circle cx="95" cy="70" r="9" fill="#28a745" stroke="#fff" stroke-width="2"/>
+          <text x="95" y="74" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">3</text>
+          <circle cx="120" cy="55" r="9" fill="#28a745" stroke="#fff" stroke-width="2"/>
+          <text x="120" y="59" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">4</text>
+          <circle cx="150" cy="44" r="9" fill="#28a745" stroke="#fff" stroke-width="2"/>
+          <text x="150" y="48" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">5</text>
+          <circle cx="175" cy="38" r="9" fill="#28a745" stroke="#fff" stroke-width="2"/>
+          <text x="175" y="42" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">6</text>
+          <circle cx="205" cy="28" r="9" fill="#28a745" stroke="#fff" stroke-width="2"/>
+          <text x="205" y="32" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">7</text>
+          <!-- Destino (bandera) -->
+          <line x1="205" y1="28" x2="205" y2="12" stroke="#333" stroke-width="1.5"/>
+          <polygon points="205,12 215,16 205,20" fill="#ffc107"/>
+          <!-- Distancias -->
+          <text x="50" y="148" fill="#666" font-size="6">0.5km</text>
+          <text x="100" y="88" fill="#666" font-size="6">2km</text>
+          <text x="162" y="56" fill="#666" font-size="6">3.5km</text>
+        </svg>
+      </div>
+    </div>`);
+  });
+  await waitForNextBtn();
+  await Gauntlet.tapEl($('oc8'),'UR',()=>{ clearOv(); MC.hideAll(); MC.show(RA); MC.showFull(RA) });
+  hideBubble(); Knight2.hide(); await wait(600);
+}
+
+/* ── P8: Botón imagen próximo monumento (b4 hijo2) ── */
+async function sceneImg(indice){
+  setScene(mainHTML('disabled'));
+  MC.show(RA); MC.showFull(RA);
+  const hideBubble = showBubble(indice);
+  await wait(900);
+  const b4=$('b4');
+  spin(b4);
+  await zoomBtn(b4);
+  await Gauntlet.hover(b4,'R',300);
+  await Gauntlet.tapEl(b4,'R',()=>{
+    setOv(`<div class="float-win">
+      <div class="float-card">
+        <div style="display:flex;align-items:center;justify-content:center;padding:calc(10.275 * var(--vv-px));background:#28a745">
+          <img src="${B.b4}" alt="" style="width:calc(57.54 * var(--vv-px));height:auto;border-radius:calc(4.11 * var(--vv-px))">
+        </div>
+        <div class="ov-close btn-cerrar-overlay" id="ocimg" style="pointer-events:auto"></div>
+        <img class="float-img" src="${IM}00_torres_de_serranos_back.jpg" alt="">
+        <div class="float-text">Blah, bla, blah, bla, blah, bla, blah, bla, blah, bla.</div>
+      </div>
+    </div>`);
+  });
+  await waitForNextBtn();
+  await Gauntlet.tapEl($('ocimg'),'UR',()=>clearOv());
+  await wait(500);
+  hideBubble();
+  Knight.hide();
+}
+
+// Cuando el vídeo llega a su final, o cuando su ventana ya no está: la cierran «Siguiente» y «Saltar».
+function waitForVideoEnd(videoEl) {
+  return new Promise(resolve => {
+    if (!videoEl || videoEl.ended) { resolve(); return; }
+    const done = () => { clearInterval(checker); resolve(); };
+    videoEl.addEventListener('ended', done, {once:true});
+    const checker = setInterval(()=>{ if (_skipRequested || !videoEl.isConnected) done(); }, 300);
+  });
+}
+
+/* ── P9: Botón dron (b3 hijo2) ── */
+async function sceneVid(indice){
+  setScene(mainHTML('disabled'));
+  MC.show(RA); MC.showFull(RA);
+  const hideBubble = showBubble(indice);
+  await wait(900);
+  const b3=$('b3');
+  spin(b3);
+  await zoomBtn(b3);
+  await Gauntlet.hover(b3,'R',300);
+  await Gauntlet.tapEl(b3,'R',()=>{
+    Knight.hide();
+    setOv(`<div class="float-win">
+      <div class="float-card" style="width:calc(394.56 * var(--vv-px))">
+        <div style="display:flex;align-items:center;justify-content:center;padding:calc(10.275 * var(--vv-px));background:#28a745">
+          <img src="${B.b3}" alt="" style="width:calc(57.54 * var(--vv-px));height:auto;border-radius:calc(4.11 * var(--vv-px))">
+        </div>
+        <div class="ov-close btn-cerrar-overlay" id="ocvid" style="pointer-events:auto"></div>
+        <div id="vid-loading" style="max-height:calc(493.2 * var(--vv-px));aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;background:#111;color:#fff;font-size:0.85rem">
+          <div style="width:2.2em;height:2.2em;border:calc(3 * var(--vv-px)) solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:spinA .8s linear infinite"></div>
+        </div>
+        <div id="vid-slot"></div>
+      </div>
+    </div>`);
+  });
+  // _vidPreload (creado al arrancar run(), ver más abajo) lleva descargándose de
+  // fondo desde el principio de la intro — para cuando el usuario llega aquí (ocho
+  // páginas después) ya suele estar bufferizado del todo. Reutilizarlo en vez de
+  // crear un <video src=...> nuevo evita tirar ese buffer y empezar de cero.
+  const _vidSlot = document.getElementById('vid-slot');
+  let _vid = globalThis._vidPreload;
+  if (_vidSlot && _vid) {
+    _vid.controls = true;
+    _vid.className = 'float-video';
+    _vid.style.cssText = 'max-height:calc(493.2 * var(--vv-px));display:none';
+    _vidSlot.replaceWith(_vid);
+  } else if (_vidSlot) {
+    // Fallback si la precarga no llegó a crearse (p.ej. error de arranque):
+    // mismo comportamiento que antes, crear el <video> desde cero aquí.
+    _vid = document.createElement('video');
+    _vid.className = 'float-video';
+    _vid.style.cssText = 'max-height:calc(493.2 * var(--vv-px));display:none';
+    _vid.muted = true; _vid.playsInline = true; _vid.controls = true; _vid.preload = 'auto';
+    _vid.src = VIDEO_INTRO_SRC;
+    _vidSlot.replaceWith(_vid);
+  }
+  // El clip que no llega —o cuya precarga falló antes de llegar a esta escena— va a lo que falta (guía §31.1; vigilarFichero,
+  // js/mensajeria.js) mientras dura la escena, que no se queda esperándolo: el botón de seguir funciona igual.
+  const _dejarDeVigilarClip = _vid ? globalThis.mensajeria.vigilarFichero('clip-jaime', _vid, VIDEO_INTRO_SRC) : () => {};
+  // La ruedecita, hasta que el clip puede arrancar (reproducirVideoConBuffer, js/video-playback-utils.js, expuesta en globalThis
+  // por el módulo de arriba): al momento, si la precarga ya lo trajo. «Siguiente» sirve desde que sale la ventana, sin esperarlo.
+  const clipVisto = Promise.resolve(_vid && globalThis.reproducirVideoConBuffer(_vid)).then(() => {
+    const _vidLoading = document.getElementById('vid-loading');
+    if (_vidLoading) _vidLoading.style.display = 'none';
+    if (_vid) _vid.style.display = '';
+    return waitForVideoEnd(_vid);
+  });
+  await Promise.race([clipVisto, waitForNextBtn()]);
+  if (!_skipRequested) {
+    await Gauntlet.tapEl($('ocvid'),'UR',()=>clearOv());
+  } else {
+    clearOv();
+  }
+  _dejarDeVigilarClip();
+  hideBubble();
+  Knight.hide();
+}
+
+/* ── P7: Botón avanzar (b-av) ── */
+async function scene10(indice){
+  setScene(mainHTML('disabled'));
+  // El caballero anda por la ruta (Knight.walk, abajo): el encuadre le deja sitio arriba para él entero.
+  MC.show(RA,[],{andando:true});
+  const hideBubble = showBubble(indice);
+  await wait(900);
+  const bav=$('b-av');
+  bav.classList.remove('disabled'); spin(bav);
+  await zoomBtn(bav);
+  await Gauntlet.hover(bav,'R',350);
+  await Gauntlet.tapEl(bav,'R',()=>{ spin(bav); MC.showFull(RA) });
+  await wait(600);
+  await Knight.walk(RA, 6500);
+  await waitForNextBtn();
+  hideBubble();
+  Knight.hide();
+}
+
+/* ── P10: Botón audio principal (amain) ── */
+async function scene11(indice){
+  setScene(mainHTML('disabled'));
+  MC.show(RA); MC.showFull(RA);
+  const amain=$('amain');
+  spin(amain);
+  await zoomBtn(amain);
+  Knight.show(K.completo);
+  const hideBubble = showBubble(indice);
+  // El caballero, por encima de la barra del audio (98,64 u de alto) y de la banda de texto (--band-h)
+  const kn=$('knight'); if(kn) kn.style.bottom='calc(112.64 * var(--vv-px) + var(--band-h,0px))';
+  await wait(300);
+  await Gauntlet.hover(amain,'R',350);
+  await Gauntlet.tapEl(amain,'R',()=>{ spin(amain); $('astrip').classList.add('open') });
+  // Espera a que la tira termine de desplegarse (.audio-strip, transition .32s) antes
+  // de ir a por el play: el guantelete debe caer sobre un botón ya colocado, no sobre
+  // uno a mitad de animación.
+  await wait(800);
+  // El play se pulsa de verdad, igual que el botón central de arriba: la barra de
+  // progreso (animAP) arranca COMO CONSECUENCIA de este toque, no
+  // por su cuenta. Misma dirección 'R' que el toque anterior — el guantelete entra por
+  // el mismo lado y solo sube, sin cambiar de mano a mitad de escena.
+  await Gauntlet.tapEl($('aplay'),'R',()=>{ spin($('aplay')) });
+  await animAP(0, 87, 6000);
+  await waitForNextBtn();
+  hideBubble();
+  Knight.hide();
+}
+
+/* ── P11: Reto — puzzle ── */
+async function scene12(indice){
+  setScene(mainHTML('disabled',{enParada:true}));
+  MC.show(RA); MC.showFull(RA);
+  setAP(100);
+  const hideBubble = showBubble(indice);
+  await wait(400);
+  spin($('ar'));
+  await zoomBtn($('ar'));
+  await wait(400);
+  // Tap reto button → challenge panel con puzzle
+  await Gauntlet.tapEl($('ar'),'UR',()=>{
+    setOv(`<div class="ch-panel" id="ch" style="align-items:flex-end;padding-top:0">
+      <div style="background:#28a745;width:calc(100% + 24 * var(--vv-px));margin:0 calc(-12 * var(--vv-px)) calc(8 * var(--vv-px));padding:calc(10 * var(--vv-px)) calc(12 * var(--vv-px));display:flex;align-items:center;justify-content:center;flex-shrink:0"><img class="ch-reto-icon" src="${B.reto}" alt="" style="filter:drop-shadow(0 calc(4 * var(--vv-px)) calc(10 * var(--vv-px)) rgba(0,0,0,.35))"></div>
+      <!-- Puzzle board: 2x2, cells 0(filled) 1(empty) 2(empty) 3(filled) -->
+      <div class="puzzle-board" id="pboard" style="align-self:flex-end">
+        <div class="pz-cell filled" id="pc0"><img src="${AI}H2-fotoproximo-monumento.png" style="object-position:0% 0%"></div>
+        <div class="pz-cell" id="pc1"></div>
+        <div class="pz-cell" id="pc2"></div>
+        <div class="pz-cell filled" id="pc3"><img src="${AI}H2-fotoproximo-monumento.png" style="object-position:100% 100%"></div>
+      </div>
+    </div>`);
+    Knight.show(K.perdido);
+  });
+  await wait(1200);
+
+  // Wait for layout, then place puzzle pieces and drag them
+  const pboard=$('pboard');
+  const pc1=$('pc1'); // top-right hole
+  const pc2=$('pc2'); // bottom-left hole
+
+  if(pboard && pc1 && pc2){
+    const sr=stageR();
+    const br=pboard.getBoundingClientRect();
+    // Cell dimensions
+    const u=globalThis.escala.factor(), cw=(br.width-4*u)/2, ch=(br.height-4*u)/2;
+
+    // Create scattered piece 1 (top-right section) — below board left half
+    const p1=document.createElement('div');
+    p1.id='pp1'; p1.className='pz-piece';
+    p1.style.cssText=`width:${cw}px;height:${ch}px;left:${br.left-sr.left}px;top:${br.bottom-sr.top+8*u}px`;
+    p1.innerHTML=`<img src="${AI}H2-fotoproximo-monumento.png" style="object-position:100% 0%">`;
+    $('overlay-layer').appendChild(p1);
+
+    // Create scattered piece 2 (bottom-left section) — below board right half
+    const p2=document.createElement('div');
+    p2.id='pp2'; p2.className='pz-piece';
+    p2.style.cssText=`width:${cw}px;height:${ch}px;left:${br.left-sr.left+cw+4*u}px;top:${br.bottom-sr.top+8*u}px`;
+    p2.innerHTML=`<img src="${AI}H2-fotoproximo-monumento.png" style="object-position:0% 100%">`;
+    $('overlay-layer').appendChild(p2);
+
+    await wait(700);
+
+    // Hover sobre pieza 1 antes de cogerla
+    await Gauntlet.hover(p1,'R',300);
+    // Drag piece 1 → pc1 (top-right hole): sube y va a la derecha
+    await Gauntlet.drag(p1,pc1,'UR');
+    await wait(600);
+
+    // Hover sobre pieza 2 antes de cogerla
+    await Gauntlet.hover(p2,'L',300);
+    // Drag piece 2 → pc2 (bottom-left hole): sube y va a la izquierda
+    await Gauntlet.drag(p2,pc2,'UL');
+    await wait(800);
+  }
+
+  // María thumbs up — puzzle complete!
+  Knight.hide(); await wait(200); Knight2.show(M.up);
+  await waitForNextBtn(); hideBubble(); clearOv(); Knight2.hide();
+}
+
+/* ── P12: Reto — preguntas de opción múltiple ── */
+async function sceneRetoMCQ(indice){
+  setScene(mainHTML('disabled',{enParada:true}));
+  MC.show(RA); MC.showFull(RA);
+  setAP(100);
+  const hideBubble = showBubble(indice);
+  await wait(400);
+  spin($('ar'));
+  await zoomBtn($('ar'));
+  await wait(200);
+
+  Knight2.show(M.posa);
+  setOv(`<div class="ch-mcq" style="align-items:flex-end;padding-top:0">
+    <div style="background:#28a745;width:calc(100% + 28 * var(--vv-px));margin:0 calc(-14 * var(--vv-px)) calc(8 * var(--vv-px));padding:calc(12 * var(--vv-px)) calc(14 * var(--vv-px));display:flex;align-items:center;justify-content:center;flex-shrink:0"><img class="ch-reto-icon" src="${B.reto}" alt=""></div>
+    <div class="ch-q" style="width:40%"></div>
+    <div class="ch-opts-bot" id="mopts" style="left:auto;right:calc(14 * var(--vv-px));transform:none;width:calc(240 * var(--vv-px))">
+      <div class="ch-opt"><div class="ch-radio" id="mr0"></div><div class="ch-text" style="width:60%"></div></div>
+      <div class="ch-opt"><div class="ch-radio" id="mr1"></div><div class="ch-text" style="width:50%"></div></div>
+      <div class="ch-opt"><div class="ch-radio" id="mr2"></div><div class="ch-text" style="width:38%"></div></div>
+    </div>
+    <div class="ch-send-center" style="left:auto;right:calc(14 * var(--vv-px));transform:none">
+      <button class="ch-send" id="mcs">🫵</button>
+    </div>
+  </div>`);
+  await wait(800);
+
+  await Gauntlet.tapEl($('mr0'),'R',()=>{ $('mr0').classList.add('on') });
+  await wait(600);
+  await Gauntlet.tapEl($('mcs'),'DR',()=>{
+    $('mcs').textContent='👎'; $('mcs').classList.add('mal');
+    $('mr0').classList.remove('on'); $('mr0').classList.add('wrong');
+    const ov=$('overlay-layer'); if(ov) ov.style.outline='calc(3 * var(--vv-px)) solid #dc3545';
+  });
+  Knight2.hide(); await wait(200); Knight.show(K.down);
+  await wait(1600);
+  const ov=$('overlay-layer'); if(ov) ov.style.outline='none';
+  $('mcs').textContent='🫵'; $('mcs').classList.remove('mal'); $('mr0').classList.remove('on','wrong');
+  await wait(400);
+  await Gauntlet.tapEl($('mr1'),'R',()=>{ $('mr1').classList.add('on') });
+  await wait(600);
+  await Gauntlet.tapEl($('mcs'),'DR',()=>{
+    $('mcs').textContent='👍'; $('mcs').classList.add('bien');
+    const ov2=$('overlay-layer'); if(ov2) ov2.style.outline='calc(3 * var(--vv-px)) solid #28a745';
+    $('b-av')?.classList.remove('disabled');
+  });
+  Knight.hide(); await wait(200); Knight2.show(M.up);
+  await waitForNextBtn(); Knight2.hide();
+  hideBubble(); clearOv();
+}
+
+/** Las banderas de la ventana del botón de idioma: las del catálogo de idiomas, en su orden (las pasa el módulo de arriba). */
+function _banderasDelCatalogo(){
+  const catalogo = globalThis.__vv_MAPEO_IDIOMAS;
+  if (!catalogo) { (globalThis.logger || console).error('[video-intro] Sin el catálogo de idiomas: la ventana del idioma sale sin banderas'); return ''; }
+  return Object.values(catalogo).map((i) => `<img src="${i.bandera}" alt="">`).join('');
+}
+
+/* ── P13: Botón cambio de idioma (b2 hijo2) ── */
+async function sceneIdioma(indice){
+  setScene(mainHTML('disabled'));
+  MC.show(RA); MC.showFull(RA);
+  const hideBubble = showBubble(indice);
+  await wait(900);
+  const b2=$('b2');
+  spin(b2);
+  await zoomBtn(b2);
+  await Gauntlet.hover(b2,'R',300);
+  await Gauntlet.tapEl(b2,'R',()=>{
+    // La ventana de las banderas, las del catálogo de idiomas (las mismas de P2 de la selección), en su orden.
+    setOv(`<div class="float-win con-banderas">
+      <div class="float-card">
+        <div style="display:flex;align-items:center;justify-content:center;padding:calc(10.275 * var(--vv-px));background:#28a745">
+          <img src="${B.b2}" alt="" style="width:calc(57.54 * var(--vv-px));height:auto;border-radius:calc(4.11 * var(--vv-px))">
+        </div>
+        <div class="ov-close btn-cerrar-overlay" id="ocidioma" style="pointer-events:auto"></div>
+        <div class="banderas-idioma">
+          ${_banderasDelCatalogo()}
+        </div>
+      </div>
+    </div>`);
+  });
+  await waitForNextBtn();
+  await Gauntlet.tapEl($('ocidioma'),'UR',()=>clearOv());
+  await wait(500);
+  hideBubble();
+  Knight.hide();
+}
+
+/* ── P19: Chat (hijo6) ── */
+async function scene18(indice){
+  setScene(mainHTML('disabled'));
+  MC.show(RA); MC.showFull(RA);
+  Knight.show(K.cerca);
+  const hideBubble = showBubble(indice);
+  await wait(700);
+  await Gauntlet.tapEl($('chat-btn'),'DL',()=>{
+    setOv(`<div class="chat-panel" id="cpanel">
+      <div class="chat-hdr"><div class="chat-x btn-cerrar-overlay btn-cerrar-en-linea"></div></div>
+      <div class="chat-body">
+        <div class="acc1" id="a1"><div class="acc1-text"></div><span class="arr" id="ar1">▶</span></div>
+        <div class="acc2-wrap" id="a2w">
+          <div class="acc2"><div class="acc2-text"></div><span class="arr" id="ar2">▶</span></div>
+          <div class="acc-content" id="acont"><div class="acc-line"></div><div class="acc-line"></div><div class="acc-line"></div></div>
+        </div>
+        <div class="acc1"><div class="acc1-text"></div><span class="arr">▶</span></div>
+        <div class="acc1"><div class="acc1-text"></div><span class="arr">▶</span></div>
+      </div>
+    </div>`);
+    setTimeout(()=>$('cpanel').classList.add('open'),60);
+  });
+  await wait(1300);
+  await Gauntlet.tapEl($('a1'),'L',()=>{ $('ar1').classList.add('open'); $('a2w').classList.add('open') });
+  await wait(1400);
+  await Gauntlet.tapEl($('a2w').querySelector('.acc2'),'L',()=>{ $('ar2').classList.add('open'); $('acont').classList.add('open') });
+  await wait(2000);
+  const cx=$('cpanel').querySelector('.chat-x');
+  await Gauntlet.tapEl(cx,'DL',()=>{ $('cpanel').classList.remove('open'); setTimeout(()=>clearOv(),440) });
+  await waitForNextBtn();
+  hideBubble();
+  Knight.hide();
+}
+
+/* ── P14: el mapa y la cuenta atrás de la gracia de «fuera» ── */
+async function scene13(indice){
+  setScene(mainHTML('disabled'));
+  // El usuario, a 120 m de la ruta y dentro de su encuadre; cuando sale la cuenta atrás, el mapa se encuadra otra vez
+  // por encima de ella (MC.encuadrar, `encima`), ya con la banda en su alto.
+  const offPt=[39.47848,-0.37531];
+  MC.show(RA,[offPt]); MC.showFull(RA);
+  MC.moveUser(offPt);
+  Knight2.show(M.pareja);
+  const hideBubble = showBubble(indice);
+  await wait(900);
+  // Con el usuario fuera de la ruta, la app enciende el botón de ubicación en el acto, sin esperar a la gracia (coordenadas-hijo2.html).
+  $('b6').classList.remove('disabled');
+  // La cuenta atrás: la gracia de la franja «fuera» del GPS (CONFIG.GPS.GRACIA_MS.fuera, que entrega el módulo de arriba),
+  // lo que la app espera con el usuario fuera de rango antes de restringirle la parada (coordenadas-hijo2.html), menos un
+  // segundo, en minutos y segundos.
+  const timerRef={iv:null}, gracia=globalThis.__vv_GRACIA_FUERA_MS;
+  if(gracia>0){
+    let s=Math.round(gracia/1000)-1;
+    const mmss=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
+    setOv(`<div class="gps-ov" style="background:transparent;pointer-events:none">
+      <div class="gps-cd" id="gcd-caja"><span class="gps-digits" id="gcd">${mmss(s)}</span></div>
+    </div>`);
+    MC.encuadrar([...RA.path,offPt],{encima:[$('gcd-caja')]});
+    timerRef.iv=setInterval(()=>{
+      s--; const e=$('gcd'); if(e) e.textContent=mmss(s);
+      if(s<=0) clearInterval(timerRef.iv);
+    },1000);
+  } else (globalThis.logger || console).error('[video-intro] Sin la gracia de «fuera» (CONFIG.GPS.GRACIA_MS.fuera): la página 14 sale sin su cuenta atrás');
+  await waitForNextBtn();
+  clearInterval(timerRef.iv); clearOv();
+  hideBubble(); Knight2.hide();
+}
+
+/* ── P15: Usuario fuera de rango → camina hasta la ruta por la línea del botón de ubicación → maria thumbsup ── */
+async function scene14(indice){
+  setScene(mainHTML('disabled'));
+  // El usuario, fuera de rango, abajo a la izquierda del 📌: el caballero va del uno al otro hacia la derecha, hacia donde
+  // mira, y por encima de la línea del botón de ubicación (MC.showSec).
+  const offPt=[39.4775,-0.38225];
+  // Mapa con polyline completa + usuario desviado, los dos enteros en el encuadre, con sitio arriba para el caballero que anda
+  MC.show(RA,[offPt],{andando:true}); MC.showFull(RA); MC.showSec(offPt, RA.path[0]);
+  setTimeout(()=>MC.moveUser(offPt),150);
+  // Caballero perdido + banda de texto visible desde el inicio (el botón de ubicación, apagado)
+  Knight.show(K.perdido);
+  const hideBubble = showBubble(indice);
+  await wait(600);
+  // Overlay foto-rango-fuera (+15% más grande) durante 5 segundos; con él, como en la app, se enciende el botón de ubicación
+  const b6=$('b6'); b6.classList.remove('disabled');
+  setOv(`<div class="gps-ov">
+    <img class="gps-img" src="${AI}foto-rango-fuera.jpg" alt="" style="width:calc(274.137 * var(--vv-px))">
+  </div>`);
+  await wait(5000);
+  clearOv(); spin(b6); await wait(400);
+  // Caballero perdido desaparece, caminando recorre la línea hasta el 📌
+  Knight.hide(); await wait(200);
+  await Knight.walk({path:[offPt,RA.path[0]]}, 8000);
+  await wait(200);
+  // Maria thumbsup aparece → ahora se habilita el botón verde
+  Knight.show(M.up);
+  await waitForNextBtn();
+  hideBubble();
+  Knight.hide();
+}
+
+/* ── P16: Error GPS + caballero_durmiendo ── */
+async function scene16(indice){
+  setScene(mainHTML('disabled'));
+  const farOff=[39.4785,-0.3895];  // lejos: a 1 km al oeste del 📌, para que el caballero ande hacia la derecha, hacia donde mira
+  MC.show(RA,[farOff],{andando:true,usuarioGrande:true}); MC.showFull(RA);
+  setTimeout(()=>MC.moveUser(farOff),150);
+  Knight.show(K.durmiendo);
+  const hideBubble = showBubble(indice);
+  await wait(3000);
+  Knight.hide(); await wait(400);
+  const b6p16=$('b6');
+  b6p16.classList.remove('disabled'); spin(b6p16);
+  await zoomBtn(b6p16);
+  await Gauntlet.hover(b6p16,'R',320);
+  await Gauntlet.tapEl(b6p16,'R',()=>{ spin(b6p16); MC.showSec(farOff, RA.path[0]) });
+  // El 📍, grande, con la punta en el inicio de la línea (MC.agrandarUsuario)
+  setTimeout(()=>MC.agrandarUsuario(),300);
+  await wait(600);
+  // El caballero, del usuario al 📌, por encima de la línea del botón de ubicación
+  await Knight.walk({path:[farOff,RA.path[0]]}, 10000);
+  Knight.hide(); await wait(200);
+  Knight.show(K.up, true);
+  await waitForNextBtn();
+  hideBubble(); Knight.hide();
+}
+
+/* ── P17: Botón listado de paradas ── */
+async function sceneListadoParadas(indice){
+  setScene(mainHTML('disabled'));
+  MC.show(RA); MC.showFull(RA);
+  const hideBubble = showBubble(indice);
+  await wait(700);
+  const bl=$('bl-listado');
+  spin(bl);
+  await zoomBtn(bl);
+  await Gauntlet.hover(bl,'L',320);
+  await Gauntlet.tapEl(bl,'L',()=>{ spin(bl);
+    // Las cuatro paradas, con los círculos del listado de la app (.listado-parada-circulo, codigo-padre.html): una completada, en
+    // rojo; la actual, en verde; y dos que faltan, vacías. De cada una, el borde y el fondo de su círculo (spec 263).
+    const circulos=[
+      ['#4d1b1b','radial-gradient(circle at 35% 35%, rgba(255, 77, 77, 0.85), rgba(48, 16, 16, 0.85))'],
+      ['#1b4d1b','radial-gradient(circle at 35% 35%, rgba(76, 175, 80, 0.85), rgba(13, 43, 13, 0.85))'],
+      ['#1e7e34','none'],
+      ['#1e7e34','none'],
+    ];
+    setOv(`<div class="ov-dark">
+      <div class="ov-close btn-cerrar-overlay" id="oclp"></div>
+      <div style="background:#fff8e7;border:calc(6 * var(--vv-px)) solid #F28500;border-radius:calc(14 * var(--vv-px));padding:calc(16 * var(--vv-px)) calc(20 * var(--vv-px));width:calc(300 * var(--vv-px));display:flex;flex-direction:column;gap:calc(9 * var(--vv-px))">
+        ${circulos.map(([borde,fondo])=>`<div style="display:flex;align-items:center;gap:calc(10 * var(--vv-px))">
+          <div class="circulo-parada" style="width:calc(20 * var(--vv-px));height:calc(20 * var(--vv-px));flex-shrink:0;border-radius:50%;border:calc(3 * var(--vv-px)) solid ${borde};background:${fondo};box-sizing:border-box"></div>
+          <div style="flex:1;height:calc(8 * var(--vv-px));background:#333;border-radius:calc(4 * var(--vv-px));filter:blur(calc(1 * var(--vv-px)))"></div>
+        </div>`).join('')}
+      </div>
+    </div>`);
+  });
+  await waitForNextBtn();
+  await Gauntlet.tapEl($('oclp'),'UR',()=>clearOv());
+  hideBubble(); await wait(600);
+}
+
+/* ── P18: Botón temporizador ── */
+async function scene17(indice){
+  setScene(mainHTML('disabled'));
+  MC.show(RA); MC.showFull(RA);
+  const hideBubble = showBubble(indice);
+  await wait(700);
+  const blt=$('bl-timer');
+  spin(blt);
+  await zoomBtn(blt);
+  await Gauntlet.hover(blt,'L',320);
+  await Gauntlet.tapEl(blt,'L',()=>{
+    spin(blt);
+    setOv(`<div class="timer-bg" id="tov">
+      <div class="timer-card"><span class="timer-digits" id="tdig">100:00:00</span></div>
+    </div>`);
+    let secs=360000;
+    const iv=setInterval(()=>{
+      secs=Math.max(0,secs-3600);
+      const h=Math.floor(secs/3600), m=Math.floor((secs%3600)/60), s=secs%60;
+      const td=$('tdig');
+      if(td) td.textContent=`${String(h).padStart(3,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      if(secs===0){
+        clearInterval(iv);
+        setTimeout(()=>{
+          const ov=$('tov');
+          if(ov) ov.innerHTML=`<div class="ov-close btn-cerrar-overlay" id="lcls"></div>
+            <img src="${K.llorando}" alt="" style="height:min(509.64 * var(--vv-px),62%);object-fit:contain;filter:drop-shadow(0 calc(4 * var(--vv-px)) calc(22 * var(--vv-px)) rgba(0,0,0,.65))">`;
+        },500);
+      }
+    },30);
+  });
+  await waitForNextBtn();
+  const lcls=$('lcls');
+  if(lcls) await Gauntlet.tapEl(lcls,'DR',()=>clearOv());
+  else clearOv();
+  await wait(400);
+  hideBubble();
+}
+
+/* ── P20: Pantalla de fin ── */
+async function scene19(indice){
+  setScene(mainHTML('enabled'));
+  MC.show(RB); MC.showFull(RB);
+  Knight.show(K.completo, true);
+  Knight2.show(M.saluda);
+  $('knight2').style.left='auto'; $('knight2').style.right='calc(8.22 * var(--vv-px))';
+  const hideBubble = showBubble(indice);
+  await wait(1400);
+  // Fuegos artificiales (canvas — se añade a #stage para que setOv no lo destruya)
+  (function launchFW(){
+    const cv=document.createElement('canvas');
+    const sr=stageR();
+    cv.width=sr.width; cv.height=sr.height;
+    cv.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:9999';
+    $('stage').appendChild(cv);
+    // El motor de fuegos artificiales de la app (js/utils.js; lo publica el módulo de arriba), con los números de esta
+    // escena; al acabar, el canvas se quita. Sin el motor, se dice como error y la escena sigue.
+    try {
+      globalThis.lanzarFuegosArtificiales(cv, {
+        duracionMs: 7000, colores: ['#ff2e2e','#ff7f50','#ffcc00','#3cff5f','#1e90ff','#9b30ff','#ff69b4','#00ffff'],
+        velocidad: 8, vida: 120, tamanoMinimo: 2, tamanoRango: 4,
+        maxParticulas: 200, porRafaga: 10, alturaRafaga: 0.6, gravedad: 0.12, brillo: 12,
+        alTerminar: () => cv.remove(),
+      });
+    } catch (e) { cv.remove(); (globalThis.logger || console).error('[video-intro] Sin fuegos artificiales:', e?.message || e); }
+  })();
+  setOv(`<div class="modal-bg" style="align-items:flex-start;padding-top:calc(123.3 * var(--vv-px))">
+    <div class="modal">
+      <div style="height:calc(8 * var(--vv-px));background:#555;border-radius:calc(3 * var(--vv-px));width:80%;margin:0 auto calc(8 * var(--vv-px))"></div>
+      <div style="height:calc(7 * var(--vv-px));background:#aaa;border-radius:calc(3 * var(--vv-px));width:60%;margin:0 auto calc(12 * var(--vv-px))"></div>
+      <button class="m-btn boton-con-palabras">🔄</button>
+      <button class="m-btn boton-con-palabras la-otra">⏹</button>
+    </div>
+  </div>`);
+  await waitForNextBtn(); hideBubble(); Knight.hide(); Knight2.hide(); await wait(400);
+  const ef=$('end-fade'); ef.classList.add('w'); await wait(80); ef.classList.add('on');
+  await wait(1800); ef.classList.remove('w'); ef.classList.add('b');
+  await wait(2500);
+}
+
+/* ── RUN ─────────────────────────────────────── */
+globalThis._continuarVideo = function() {
+  // Los tipos salen del puente que publica el modulo de arriba: este bloque es un
+  // <script> clasico y no puede importar. Si el puente faltara, el aviso saldria con
+  // `tipo: undefined`, el bus lo descartaria y el usuario se quedaria mirando el video
+  // terminado sin que la pantalla avanzara. Por eso se dice en voz alta.
+  const tipo = globalThis.TIPOS_MENSAJE?.SELECCION?.VIDEO_INTRO_TERMINADO;
+  if (!tipo) {
+    (globalThis.logger || console).error('[video-intro] globalThis.TIPOS_MENSAJE no disponible: el aviso de fin de video no saldra');
+    return;
+  }
+  // `enviarMensaje` no lanza: devuelve false y lo dice en el log si no hay contenedor
+  // a quien avisar. El try/catch que habia aqui no podia saltar.
+  void globalThis.mensajeria?.enviarMensaje?.({ tipo, destino: 'padre' });
+};
+let _skipRequested = false;
+globalThis._skipVideoIntro = function() {
+  _skipRequested = true;
+  Voz.cortar();
+  if (_bandResolve) { _bandResolve(); _bandResolve = null; }
+  $('btn-skip').disabled = true;
+  clearOv(); Knight.hide(); Knight2.hide();
+  $('end-btns').classList.add('on');
+};
+
+async function run(){
+  // La primera escena ya lleva bocadillo, y sin los textos no se sigue; y sin MapLibre no hay mapa (MC.init):
+  // espera a los dos, sin plazo. Mientras no llegan, sale el aviso de lo que no llega del padre (los pide el módulo de arriba).
+  const [, , piezasDelMapa] = await Promise.all([wait(350), _textosJaimeListos, _mapaListo]);
+  MC.init(piezasDelMapa);
+  Voz.montar();
+  if (_replay) $('btn-skip').disabled = false;
+  // Precarga en segundo plano desde el arranque de la intro: sceneVid (P9) es
+  // la página 9 de 20, así que el vídeo tiene 8 páginas de animación (varios
+  // segundos cada una) para descargarse antes de que el usuario llegue a verlo.
+  // Oculto y sin autoplay — preload solo descarga, nunca reproduce por sí solo.
+  // width/height:1px (no 0) — con tamaño real cero, varios navegadores móviles
+  // tratan el vídeo como "no visible de verdad" y pausan o ralentizan mucho su
+  // precarga para ahorrar datos; con opacity:0 sigue siendo invisible al ojo,
+  // 1px no se percibe.
+  try {
+    globalThis._vidPreload = document.createElement('video');
+    globalThis._vidPreload.muted = true;
+    globalThis._vidPreload.playsInline = true;
+    globalThis._vidPreload.preload = 'auto';
+    globalThis._vidPreload.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none';
+    globalThis._vidPreload.src = VIDEO_INTRO_SRC;
+    document.body.appendChild(globalThis._vidPreload);
+  } catch (e) {
+    (globalThis.logger || console).warn('[video-intro] No se pudo precargar el vídeo de sceneVid:', e);
+  }
+  // El orden de esta lista es lo único que numera las páginas: la página N es scenes[N − 1]. Cada escena recibe su
+  // índice y pide con él su texto (showBubble(indice) → el párrafo N − 1 de PARRAFOS_VIDEO_INTRO, js/textos-aventuras.js),
+  // así que una página nueva se mete aquí, y su párrafo, en el mismo sitio de esa lista.
+  const scenes=[scene1,scene2,scene3,scene4,scene5,scene8,
+    scene10,sceneImg,sceneVid,
+    scene11,scene12,sceneRetoMCQ,sceneIdioma,
+    scene13,scene14,scene16,sceneListadoParadas,scene17,scene18,scene19];
+  for(const [indice, fn] of scenes.entries()){
+    if (_skipRequested) break;
+    [$('knight'),$('knight2')].forEach(k=>{
+      if(k){ k.classList.remove('show','bounce','walk','knight-fullbody'); k.style.cssText='display:none'; }
+    });
+    clearOv(); await fn(indice); Voz.cortar(); await wait(650);
+    if(fn===scene4) $('btn-skip').disabled = false;
+  }
+  if (_skipRequested) return;
+  $('btn-skip').disabled = true;
+  clearOv(); Knight.show(K.completo);
+  $('end-btns').classList.add('on');
+}
+run();
+</script>
+</body>
+</html>

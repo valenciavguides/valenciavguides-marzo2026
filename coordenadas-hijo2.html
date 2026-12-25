@@ -1,0 +1,1174 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <title>coordenadas-hijo2</title>
+    <script src="js/almacenamiento.js"></script>
+    <script src="js/proteccion.js"></script>
+    <script src="js/suppress-warnings.js"></script>
+    <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+    <script src="js/escala.js"></script>
+    <link rel="stylesheet" href="css/textos.css">
+    <link rel="stylesheet" href="css/la-u.css">
+    <style>
+        /* La letra raíz (mide los rem): 16 px del móvil de referencia, por la regla de tres (js/escala.js). Los tamaños de texto, los de css/textos.css. */
+        html {
+            font-size: calc(16 * var(--vv-px));
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --icon-size: 1.3rem;
+            --trapecio-width: 100%; /* Ocupar todo el ancho del iframe */
+            --trapecio-bg: transparent;
+        }
+
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: transparent !important;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Contenedor principal con bordes redondeados */
+        .container {
+            width: var(--trapecio-width);
+            height: 100% !important;
+            max-height: 100% !important;
+            background: var(--trapecio-bg);
+            border-radius: 0.75rem 0 0 0.75rem; /* Bordes izquierdos redondeados (lado mapa) */
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            /* Los botones, pegados al lado del mapa, y lo que sobra del ancho de la columna (2 u en el móvil de referencia),
+               del lado de la pantalla. El navegador ajusta el marco a píxeles enteros (59 px en vez de 59,184 en el móvil de
+               referencia): pegados al otro lado con su hueco de 2 u, el diámetro de la U no cabría y se saldrían por el
+               lado del mapa. Lo que quita el redondeo sale del hueco, nunca de un botón (spec 297). */
+            align-items: flex-start;
+            justify-content: flex-end;
+            gap: calc(6 * var(--vv-px));
+            z-index: 1200;
+            padding: calc(3 * var(--vv-px)) 0;
+            box-sizing: border-box;
+            border: none;
+            margin: 0;
+            position: relative;
+        }
+
+        .boton {
+            /* El diámetro de todos los botones de la U (css/la-u.css). */
+            width: var(--boton-de-la-u);
+            height: var(--boton-de-la-u);
+            flex-shrink: 0;
+            position: relative;
+            border-radius: 50%;
+            border: none;
+            /* Verde medio #00BB77 por defecto — los dos que no siguen el progreso del usuario: el mapa completo y el idioma (en
+               rojo mientras el padre lo apaga: con el audio sonando o un reto abierto o pedido). */
+            background: linear-gradient(#00BB77, #00BB77);
+            color: var(--vv-color-sobre-oscuro);
+            font-size: var(--icon-size);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            /* Su halo, el del brillo y el del giro, lo pinta el padre, encima del marco, que lo cortaría (js/halos-de-la-u.js). Con
+               !important, porque el brillo y el giro lo animan. */
+            box-shadow: none !important;
+            padding: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        /* Verde vivo #00FF00 — los 4 botones que más cambian de estado según el progreso
+           real del usuario (dron/vídeo, imagen, ubicación, avanzar). :not(.disabled) y
+           :not(.activo) evitan competir con el rojo de .boton.disabled y con el azul de
+           .boton.activo, más abajo — sin ellos, un ID siempre gana a una clase por
+           especificidad. «Avanzar» y la ubicación no abren ninguna ventana: nunca llevan .activo. */
+        #btn-video:not(.disabled):not(.activo),
+        #btn-imagen:not(.disabled):not(.activo),
+        #btn-avanzar:not(.disabled),
+        #btn-ubicacion:not(.disabled) {
+            background: linear-gradient(#00FF00, #00FF00);
+        }
+
+        .boton.activo {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            transform: scale(1.05);
+        }
+
+        @media (hover: hover) {
+            .boton:hover {
+                transform: scale(1.05);
+            }
+        }
+
+        .boton:active {
+            transform: scale(0.93);
+        }
+
+        .boton.disabled {
+            background: linear-gradient(#ED2100, #ED2100);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .boton.disabled:hover {
+            transform: none;
+        }
+
+        /* El brillo: los keyframes, en css/la-u.css (glow-activo y glow-suave); su halo, en el padre (arriba). */
+        /* Los dos brillos, encendido y sin su ventana abierta. :not(.disabled) — no :not([disabled]) — para usar la MISMA
+           señal que .boton.disabled y el verde vivo (arriba): un botón apagado solo por clase (sin la propiedad disabled)
+           deja de brillar igual que uno apagado por completo. El brillo anima background hasta un cian #00F0FF a mitad de
+           ciclo, y una animación gana al background estático de .boton.disabled (docs/GUIA-COMPLETA.md §4.8).
+           El mapa completo y el idioma, sin brillo: el usuario no lo pidió para ellos. */
+        /* El suave: la imagen. */
+        #btn-imagen:not(.disabled):not(.activo) {
+            animation: glow-suave 3s ease-in-out infinite;
+        }
+        /* El prominente: los que piden la atención del usuario. */
+        #btn-video:not(.disabled):not(.activo),
+        #btn-avanzar:not(.disabled),
+        #btn-ubicacion:not(.disabled) {
+            animation: glow-activo 3s ease-in-out infinite;
+        }
+
+    </style>
+    <style>
+        /* Botón: imagen interna */
+        .boton img {
+            position: absolute;
+            top: -1.5%;
+            left: -1.5%;
+            width: 103%;
+            height: 103%;
+            min-width: 103%;
+            min-height: 103%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 0;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            pointer-events: none; /* evitar que la img bloquee clicks */
+        }
+
+        /* El overlay de fuera de rango y su cuenta atrás viven en el padre a pantalla completa
+           (#foto-fuera-rango-overlay), no en este iframe — ver GUIA-COMPLETA §31. */
+    </style>
+</head>
+<body>
+    <!-- Contenedor columna vertical con 6 botones -->
+    <div class="container">
+        <button id="btn-mapa-completo" class="boton" title="Mostrar Mapa Completo">
+            <img src="imagenes/imagenes-aplicación/H2-fotomapa-moderno.png" alt="Mapa moderno">
+        </button>
+        <button id="btn-idioma" class="boton" title="Cambiar idioma">
+            <img src="imagenes/imagenes-aplicación/H2-fotoidioma.png" alt="Idioma">
+        </button>
+        <button id="btn-video" class="boton" title="Reproducir Video">
+            <img src="imagenes/imagenes-aplicación/H2-fotodron.png" alt="Video">
+        </button>
+        <button id="btn-imagen" class="boton" title="Mostrar Imagen">
+            <img src="imagenes/imagenes-aplicación/H2-fotoproximo-monumento.png" alt="Parada">
+        </button>
+        <button id="btn-avanzar" class="boton" title="Avanzar">
+            <img src="imagenes/imagenes-aplicación/fotoruta-A-B.png" alt="Avanzar">
+        </button>
+        <button id="btn-ubicacion" class="boton" title="Centrar en Ubicación">
+            <img src="imagenes/imagenes-aplicación/H2-fotodistancia.png" alt="Ubicación">
+        </button>
+    </div>
+
+    <script type="module">
+        import * as bus from './js/mensajeria.js';
+        import logger from './js/logger.js';
+        import { CONFIG } from './js/config.js';
+        import { TIPOS_MENSAJE, MODOS, esModoValido } from './js/constants.js';
+        // js/utils.js, además de lo que da, instala al cargarse la captura de `error` y `unhandledrejection` de este frame, la que
+        // avisa al padre.
+        import { ajustarTimeoutPorConexion, girarHastaQueSePulse, ocultarInterfazHastaConfirmar, textoDeUnAviso } from './js/utils.js';
+        import { instalarLupaDelHijo } from './js/lupa.js';
+        import { instalarHalosDelHijo, girarConHalo } from './js/halos-de-la-u.js';
+        import './js/sin-zoom-de-pagina.js'; // la página entera no se acerca nunca: solo el mapa y las imágenes con su propio zoom
+
+        // Este frame no guarda datos de la aventura, ni coordenadas ni textos: sabe en qué
+        // elemento está (el id y el tipo, de NAVEGACION.CAMBIO_PARADA) y a qué distancia (de
+        // NAVEGACION.ACTUALIZAR_ESTADO). Sus botones solo piden, y lo que enseñan lo resuelve el
+        // padre con sus propios datos.
+
+// ==================== MENSAJERÍA ====================
+// Este frame habla por el mismo bus que el padre y que todos los demás: un solo camino, con
+// las mismas garantías en los dos sentidos (orden por tipo, acuse, descarte de fuentes no
+// autorizadas). Mandar con `parent.postMessage` a pelo desde aquí se salta todas ellas.
+
+// Ocultar la interfaz AQUI, antes del primer `await` de este modulo, y no mas abajo.
+//
+// Un modulo con await de nivel superior deja saltar el `load` del iframe mientras espera:
+// si el ocultado va despues del await del bus, la interfaz queda visible todo ese tiempo.
+// MEDIDO al migrar hijo1 al bus: el ocultado paso de ocurrir antes de `load` a ocurrir
+// despues (iphone12). Vale para CUALQUIER hijo que se pase al bus: el ocultado va antes.
+//
+// ocultarInterfazHastaConfirmar guarda el display propio del body, y mostrarInterfaz() se lo devuelve.
+const mostrarInterfaz = ocultarInterfazHastaConfirmar('block');
+
+// El MISMO id con el que el padre registra este iframe (los cargadores
+// de codigo-padre.html). Si no coinciden, el padre le escribe a un sitio y este frame se
+// presenta como otro, y ninguno de los dos se entera.
+await bus.inicializarMensajeria({ id: 'hijo2' });
+
+// La lupa de los botones: dos dedos o Ctrl+rueda sobre este hijo, y el padre lo agranda mientras dura (js/lupa.js).
+instalarLupaDelHijo();
+
+// El halo de sus botones lo pinta el padre, encima de su marco, que lo cortaría (js/halos-de-la-u.js).
+instalarHalosDelHijo();
+
+// Estado del componente
+const estadoComponente = {
+    modo: MODOS.CASA,
+    distanciaAlDestino: null,
+    tipoParadaActual: null, // 'parada' o 'tramo'
+    idPuntoActual: null,  // el número de punto del elemento que se mide (Av1-P-2, Av1-TR-1-2), del CAMBIO_PARADA
+    toleranciaGPS: 50, // Valor de arranque, solo vigente hasta el primer ACTUALIZAR_ESTADO.
+    // «Avanzar» lo decide el padre, en un solo sitio (_decidirAvanzar en codigo-padre.html): el
+    // modo, un reto abierto, el bloqueo de 5 km, el fuera de rango con la gracia agotada y el
+    // elemento completado. Aquí solo se obedece: CONTROL.HABILITAR lo enciende y
+    // CONTROL.DESHABILITAR lo apaga. Un elemento nuevo o un cambio de modo lo dejan apagado hasta
+    // que el padre diga otra cosa. Este frame no lo enciende por cercanía: con sus propios
+    // umbrales, se encendía en un tramo antes de la llegada.
+    avanzarHabilitadoPorPadre: false,
+    distanciaALoSiguiente: null, // con el elemento terminado, la distancia adonde sigue la aventura (el mapa, _haciaDondeSigue del padre); si no, null
+    // El idioma, igual: lo decide el padre en un solo sitio (_decidirIdioma en codigo-padre.html: apagado con el audio
+    // sonando, con un reto abierto o pedido sin llegar y mientras dura un cambio de idioma). Aquí solo se obedece
+    // (CONTROL.HABILITAR/DESHABILITAR con `control: 'btnIdioma'`); apagado hasta que el padre diga otra cosa.
+    idiomaHabilitadoPorPadre: false,
+    elementosDOM: {}, // Referencias a botones
+    retoActivo: false, // Flag para saber si hay un reto en progreso
+    posicionActualUsuario: null, // {lat, lng} Posición GPS recibida del padre
+    timestampSalioDeRango: null, // Timestamp cuando salió del rango real (rangoMaximo: 15m parada / toleranciaGPS tramo)
+    ayudaFueraDeRangoActiva: false, // Flag: true en cuanto se detecta fuera de rango real — habilita la ubicación AL INSTANTE, sin esperar la gracia (ver _habilitarAyudaFueraDeRango)
+    fueraDeRangoActivo: false, // Flag: true cuando la GRACIA de la franja ya expiró — vídeo deshabilitado y padre avisado (ver _procesarFueraDeRangoConfirmado)
+    _notificacionFueraRangoEnviada: false, // Evita reenviar NAVEGACION.USUARIO_FUERA_RANGO en cada tick mientras la restricción sigue activa
+    lecturaFiable: null, // Si la última lectura del mapa es fiable (`fiable` de ACTUALIZAR_ESTADO); null hasta la primera
+    _ventanaLlegada: { id: null, lecturas: [] }, // Las últimas lecturas dentro o fuera del radio de llegada, del elemento `id` (ver _confirmarPorVentana)
+    _ventanaRango: { id: null, lecturas: [] }, // Lo mismo para volver dentro de rango: pide la misma confirmación que la llegada
+    _ventanaSalida: { id: null, lecturas: [] }, // Y lo mismo para salir de rango: una lectura suelta fuera del radio no saca a nadie (spec 229)
+    _llegadaDeLaFicha: false // si la ficha del elemento actual (la del padre) tiene la llegada: solo entonces alejarse de una parada tiene la gracia de su franja. La traen el cambio de parada y, cuando entra en la ficha, ACTUALIZAR_ESTADO
+};
+
+// Referencias DOM
+const elementosDOM = {
+    btnAvanzar: document.getElementById('btn-avanzar'),
+    btnImagen: document.getElementById('btn-imagen'),
+    btnVideo: document.getElementById('btn-video'),
+    btnUbicacion: document.getElementById('btn-ubicacion'),
+    btnMapaCompleto: document.getElementById('btn-mapa-completo'),
+    btnIdioma: document.getElementById('btn-idioma')
+};
+
+// Asignar referencias DOM al estado
+estadoComponente.elementosDOM = elementosDOM;
+
+// El azul (`.activo`): el botón cuya ventana está pedida o abierta (la imagen, el vídeo o el mapa completo), uno como mucho. Lo
+// quitan el cierre de esa ventana (CONTROL.HABILITAR sin `control`), el cambio de elemento y el azul de otro.
+function setBotonActivo(botonId) {
+    Object.values(elementosDOM).forEach(btn => btn?.classList.remove('activo'));
+    if (elementosDOM[botonId]) {
+        elementosDOM[botonId].classList.add('activo');
+    }
+}
+
+// Apagar y encender un botón. Su rótulo (title), el de su marcado («Avanzar», «Cambiar idioma»…), es lo que dice al pasar el
+// ratón por encima: apagado dice que no está disponible, y al encenderse vuelve a ser el suyo.
+function desactivarBoton(boton) {
+    if (!boton) return;
+    boton.disabled = true;
+    boton.classList.add('disabled');
+    boton.setAttribute('aria-disabled', 'true');
+    boton.dataset.rotulo ??= boton.title;
+    boton.title = 'Función no disponible en este momento';
+}
+
+function activarBoton(boton) {
+    if (!boton) return;
+    boton.disabled = false;
+    boton.classList.remove('disabled');
+    boton.setAttribute('aria-disabled', 'false');
+    if (boton.dataset.rotulo) boton.title = boton.dataset.rotulo;
+}
+
+// Las pantallas de fuera de rango viven en el padre, a pantalla completa — este iframe solo
+// calcula la distancia y decide sus propios botones; ver GUIA-COMPLETA §31.4.
+
+// Actualizar los estados de todos los botones según reglas específicas
+// - «Avanzar»: lo que diga el padre (avanzarHabilitadoPorPadre); aquí no se mide nada para él.
+// - Fuera de rango (verificarDistanciaYActualizarBotones): 15 m en paradas; en tramos, la
+//   tolerancia DINÁMICA calculada en funciones-mapa.js (puede pasar de 150 m en tramos largos),
+//   porque el usuario sigue la polyline completa, con sus waypoints.
+
+function _actualizarBotonVideo(elementosDOM, retoActivo, tipoParadaActual, idPuntoActual) {
+    if (!elementosDOM.btnVideo) return;
+    const esTramo = tipoParadaActual === 'tramo';
+    if (retoActivo) {
+        desactivarBoton(elementosDOM.btnVideo);
+        logger.debug('🎥 Botón video DESACTIVADO: reto activo');
+    } else if (esTramo) {
+        activarBoton(elementosDOM.btnVideo);
+        logger.debug(`🎥 Botón video ACTIVADO: tramo seleccionado (${idPuntoActual})`);
+    } else {
+        desactivarBoton(elementosDOM.btnVideo);
+        logger.debug('🎥 Botón video DESACTIVADO: no es tramo');
+    }
+}
+
+function _actualizarBotonGps(elementosDOM) {
+    if (!elementosDOM.btnAvanzar) return;
+    if (estadoComponente.avanzarHabilitadoPorPadre) {
+        activarBoton(elementosDOM.btnAvanzar);
+        logger.debug('🛰️ Botón avanzar ACTIVADO: lo ha encendido el padre');
+    } else {
+        desactivarBoton(elementosDOM.btnAvanzar);
+        logger.debug('🛰️ Botón avanzar DESACTIVADO: el padre no lo ha encendido');
+    }
+}
+
+function _actualizarBotonIdioma(elementosDOM) {
+    if (!elementosDOM.btnIdioma) return;
+    if (estadoComponente.idiomaHabilitadoPorPadre) {
+        activarBoton(elementosDOM.btnIdioma);
+        logger.debug('🌐 Botón idioma ACTIVADO: lo ha encendido el padre');
+    } else {
+        desactivarBoton(elementosDOM.btnIdioma);
+        logger.debug('🌐 Botón idioma DESACTIVADO: el padre no lo ha encendido');
+    }
+}
+
+// Con el elemento terminado, la ubicación lleva adonde sigue la aventura mientras el usuario no esté ya allí.
+function _laUbicacionLlevaALoSiguiente() {
+    return typeof estadoComponente.distanciaALoSiguiente === 'number' && estadoComponente.distanciaALoSiguiente > CONFIG.GPS.RADIO_LLEGADA_M;
+}
+
+function _actualizarBotonUbicacion(elementosDOM, modo, retoActivo) {
+    if (!elementosDOM.btnUbicacion) return;
+    if (modo === MODOS.CASA) {
+        desactivarBoton(elementosDOM.btnUbicacion);
+        logger.debug('🧭 Botón ubicación DESACTIVADO: modo casa (forzado)');
+    } else if (typeof estadoComponente.distanciaALoSiguiente === 'number') {
+        // El elemento está terminado: la ubicación lleva adonde sigue la aventura, no de vuelta a lo terminado (decisión del
+        // usuario). Quien ya está allí no necesita línea: le toca pulsar «avanzar».
+        if (_laUbicacionLlevaALoSiguiente()) {
+            activarBoton(elementosDOM.btnUbicacion);
+            logger.debug('🧭 Botón ubicación ACTIVADO: lleva adonde sigue la aventura');
+        } else {
+            desactivarBoton(elementosDOM.btnUbicacion);
+            logger.debug('🧭 Botón ubicación DESACTIVADO: ya está donde sigue la aventura');
+        }
+    } else if (estadoComponente.avanzarHabilitadoPorPadre) {
+        // Con «avanzar» encendido el elemento ya está completado —por el rescate o andando— y
+        // hijo2 sigue teniendo como actual el que el usuario va a dejar atrás. Tras un rescate,
+        // la ubicación le dibujaría la ruta de vuelta a la valla de la que acaba de salir, que es
+        // lo contrario de ayudarle; tras completarlo andando, quien ya ha completado el punto no
+        // necesita que le guíen hasta donde está parado, necesita pulsar avanzar. En cuanto
+        // pulsa, el elemento cambia y el botón vuelve a su vida normal.
+        desactivarBoton(elementosDOM.btnUbicacion);
+        logger.debug('🧭 Botón ubicación DESACTIVADO: «avanzar» está encendido');
+    } else if (estadoComponente.fueraDeRangoActivo) {
+        // Con la gracia agotada, también con un reto abierto: orientarse es lo primero.
+        activarBoton(elementosDOM.btnUbicacion);
+        logger.debug('🧭 Botón ubicación ACTIVADO: fuera de rango, con la gracia agotada');
+    } else if (retoActivo) {
+        desactivarBoton(elementosDOM.btnUbicacion);
+        logger.debug('🧭 Botón ubicación DESACTIVADO: reto activo');
+    } else if (modo === MODOS.AVENTURA && estadoComponente.ayudaFueraDeRangoActiva) {
+        // Al instante en cuanto se detecta fuera de rango real, aunque la gracia de esa franja
+        // todavía no haya expirado: pedir el mapa no tiene coste, no hay motivo para esperar.
+        activarBoton(elementosDOM.btnUbicacion);
+        logger.debug('🧭 Botón ubicación ACTIVADO: fuera de rango');
+    }
+    // En lo demás no se toca: verificarDistanciaYActualizarBotones() manda.
+}
+
+// Habilita la ubicación al instante, nada más detectarse fuera de rango real —
+// independiente de la gracia (ver CONFIG.GPS.GRACIA_MS): pedir ayuda no tiene
+// coste, así que no espera a que la franja termine de dar margen. Llamada desde
+// verificarDistanciaYActualizarBotones() en cada posición fuera de rango.
+function _habilitarAyudaFueraDeRango(logPrefix) {
+    if (!estadoComponente.ayudaFueraDeRangoActiva) {
+        estadoComponente.ayudaFueraDeRangoActiva = true;
+        logger.info(`${logPrefix} ✅ Ayuda habilitada al instante: ubicación disponible (gracia en curso)`);
+        actualizarEstadoBotones();
+    }
+}
+
+function _desactivarBotonesRangoExcedido(elementosDOM) {
+    if (elementosDOM.btnVideo) desactivarBoton(elementosDOM.btnVideo);
+    // «Avanzar» no se toca aquí: lo apaga el padre en cuanto hijo2 confirma la salida (GPS.RESTRINGIDO), sin gracia.
+    // La ubicación, tampoco: la decide _actualizarBotonUbicacion. El mapa completo ayuda a un usuario
+    // perdido a orientarse, igual que ella: se queda habilitado en vez de bloquearse con el vídeo.
+    if (elementosDOM.btnMapaCompleto) activarBoton(elementosDOM.btnMapaCompleto);
+    logger.debug('⚠️ Fuera de rango real: mapa completo habilitado, vídeo deshabilitado');
+}
+
+function actualizarEstadoBotones() {
+    const {
+        modo,
+        tipoParadaActual,
+        idPuntoActual,
+        toleranciaGPS,
+        elementosDOM,
+        retoActivo
+    } = estadoComponente;
+
+    // El 50 es el valor de arranque de estadoComponente (arriba), no un umbral: esto solo
+    // evita registrar la traza mientras todavía no ha llegado ningún ACTUALIZAR_ESTADO.
+    if (tipoParadaActual === 'tramo' && toleranciaGPS !== 50) {
+        logger.debug(`[hijo2] 📏 Usando tolerancia GPS dinámica: ${toleranciaGPS}m para ${idPuntoActual}`);
+    }
+
+    // «Avanzar» y el idioma, antes que nada: no dependen de nada de este frame, tampoco del fuera de rango.
+    _actualizarBotonGps(elementosDOM);
+    _actualizarBotonIdioma(elementosDOM);
+    // Y la ubicación, que es la ayuda de quien está fuera de rango: mira la gracia ella misma.
+    _actualizarBotonUbicacion(elementosDOM, modo, retoActivo);
+
+    if (estadoComponente.fueraDeRangoActivo) {
+        _desactivarBotonesRangoExcedido(elementosDOM);
+        return;
+    }
+
+    _actualizarBotonVideo(elementosDOM, retoActivo, tipoParadaActual, idPuntoActual);
+
+    if (elementosDOM.btnImagen) {
+        if (retoActivo) {
+            desactivarBoton(elementosDOM.btnImagen);
+            logger.debug('📷 Botón imagen DESACTIVADO: reto activo');
+        } else {
+            activarBoton(elementosDOM.btnImagen);
+            logger.debug('📷 Botón imagen ACTIVADO: sin reto');
+        }
+    }
+
+    if (elementosDOM.btnMapaCompleto) activarBoton(elementosDOM.btnMapaCompleto);
+}
+
+// ============================================================
+// FUNCIONES HELPER PARA VALIDACIÓN GPS
+// ============================================================
+
+function _procesarDentroDeRango(btn, logPrefix) {
+    // desactivarBoton() (no un color puesto a mano) porque el fondo base de .boton es
+    // un degradado CSS (background, no background-color) — un background-color inline
+    // queda tapado por él y el botón se ve verde aunque disabled=true lo bloquee de
+    // verdad. La clase .disabled sí gana porque redefine el mismo shorthand `background`.
+    if (!_laUbicacionLlevaALoSiguiente()) desactivarBoton(btn);
+    if (estadoComponente.timestampSalioDeRango !== null) {
+        logger.info(`${logPrefix} ✅ Usuario volvió DENTRO de rango`);
+        estadoComponente.timestampSalioDeRango = null;
+        estadoComponente._notificacionFueraRangoEnviada = false;
+        // Vuelta confirmada: la salida siguiente empieza a contar de cero, sin las lecturas de antes.
+        estadoComponente._ventanaSalida.lecturas = [];
+        bus.enviarMensaje({
+            tipo: TIPOS_MENSAJE.NAVEGACION.GPS.DENTRO_DE_RANGO,
+            destino: 'padre',
+            datos: { timestamp: Date.now() }
+        });
+    }
+    let cambioBotones = false;
+    if (estadoComponente.ayudaFueraDeRangoActiva) {
+        estadoComponente.ayudaFueraDeRangoActiva = false;
+        cambioBotones = true;
+    }
+    if (estadoComponente.fueraDeRangoActivo) {
+        estadoComponente.fueraDeRangoActivo = false;
+        logger.info(`${logPrefix} ✅ Fuera de rango DESACTIVADO: usuario volvió a ruta`);
+        cambioBotones = true;
+    }
+    if (cambioBotones) actualizarEstadoBotones();
+}
+
+// El fuera de rango es de un elemento: el que se estaba midiendo. Cuando ese elemento deja de ser el actual —otro modo u
+// otro elemento—, lo que valía para él ya no vale: se olvidan la salida de rango, la gracia que corría, la ayuda y la
+// restricción, y la siguiente lectura decide para el elemento nuevo. Sin esto, quien continúa una aventura o avanza tras un
+// rescate arrastraba al elemento nuevo el fuera de rango del anterior, con su audio, sus retos y «avanzar» apagados
+// (spec 173). La precisión de la señal no es de un elemento: no se toca aquí.
+function _olvidarFueraDeRango(motivo, logPrefix) {
+    if (estadoComponente.timestampSalioDeRango !== null || estadoComponente.fueraDeRangoActivo || estadoComponente.ayudaFueraDeRangoActiva) {
+        logger.info(`${logPrefix} Fuera de rango olvidado: ${motivo}`);
+    }
+    estadoComponente.timestampSalioDeRango = null;
+    estadoComponente.ayudaFueraDeRangoActiva = false;
+    estadoComponente.distanciaALoSiguiente = null;
+    estadoComponente.fueraDeRangoActivo = false;
+    // Sin salida de rango pendiente, tampoco hay lecturas que confirmar para volver a él ni para salir.
+    estadoComponente._ventanaRango = { id: null, lecturas: [] };
+    estadoComponente._ventanaSalida = { id: null, lecturas: [] };
+    estadoComponente._notificacionFueraRangoEnviada = false;
+}
+
+// Aplica la RESTRICCIÓN (aquí, el vídeo deshabilitado; el padre, al recibir
+// USUARIO_FUERA_RANGO, apaga su audio y el retosBtn de hijo3) una vez agotada la gracia de la
+// franja — la ayuda (la ubicación) se habilita al instante en _habilitarAyudaFueraDeRango,
+// antes de llegar aquí, y «avanzar» lo apaga el padre con la salida confirmada, sin gracia.
+function _procesarFueraDeRangoConfirmado(logPrefix, franja, distanciaParaRango) {
+    if (!estadoComponente.fueraDeRangoActivo) {
+        estadoComponente.fueraDeRangoActivo = true;
+        actualizarEstadoBotones();
+        logger.info(`${logPrefix} ✅ Fuera de rango ACTIVADO (franja: ${franja}, gracia agotada): vídeo deshabilitado`);
+    }
+    if (!estadoComponente._notificacionFueraRangoEnviada) {
+        estadoComponente._notificacionFueraRangoEnviada = true;
+        bus.enviarMensaje({
+            tipo: TIPOS_MENSAJE.NAVEGACION.USUARIO_FUERA_RANGO,
+            destino: 'padre',
+            datos: { distancia: distanciaParaRango ?? estadoComponente.distanciaAlDestino, franja, idPunto: estadoComponente.idPuntoActual || null, timestamp: Date.now() }
+        });
+        // La polyline NO se envía sola aquí — solo al pulsar btn-ubicacion (ver su listener
+        // de click): así el GPS tiene tiempo de asentarse mientras el usuario reacciona.
+    }
+}
+
+/**
+ * Verifica si el usuario está dentro/fuera del rango real de la parada/tramo actual
+ * (15m parada / toleranciaGPS tramo) y actualiza
+ * el botón de ubicación. Fuera de ese rango, decide la franja (fuera/desviado/lejos/perdido)
+ * y se la manda al padre con la distancia real en cada posición (GPS.RESTRINGIDO): el padre
+ * enseña la pantalla de esa franja (§31.4 de la guía). Las 4 franjas habilitan ubicación
+ * al instante: es el usuario quien decide cuándo pulsarla, no un umbral de tiempo
+ * calculado por la app. Lo que SÍ espera un tiempo de gracia (7 min "fuera", 15 min las
+ * demás) es la RESTRICCIÓN de vídeo, audio y reto — ver CONFIG.GPS.GRACIA_MS. «Avanzar» no
+ * la espera: lo apaga el padre con la salida confirmada.
+ * Solo se ejecuta en modo aventura.
+ */
+function verificarDistanciaYActualizarBotones() {
+    const logPrefix = '[hijo2][verificarDistanciaYActualizarBotones]';
+    const { distanciaAlDestino, distanciaAlCamino, idPuntoActual, tipoParadaActual, toleranciaGPS } = estadoComponente;
+    if (distanciaAlDestino === undefined || distanciaAlDestino === null) {
+        logger.warn(`${logPrefix} No hay distancia a parada actual disponible`);
+        return;
+    }
+
+    const esTramo = tipoParadaActual === 'tramo';
+    // El aviso de "fuera de rango" mide, en un tramo, la desviación del CAMINO y no la cercanía
+    // al destino: el punto de inicio puede estar a varias decenas de metros del fin, y medir
+    // contra el fin daría "fuera de rango" nada más empezar a andar. distanciaAlCamino
+    // (js/funciones-mapa.js, la proyección sobre inicio->waypoints->fin) es ~0 en el punto de
+    // partida y crece solo si el usuario se aleja de la ruta; viaja con cada lectura. En una
+    // parada no hay camino: se mide a su punto. La llegada (_detectarLlegadaTramo y
+    // _detectarLlegadaParada) mide siempre contra distanciaAlDestino: llegar exige estar cerca
+    // del final, no solo del camino.
+    const distanciaParaRango = esTramo ? distanciaAlCamino : distanciaAlDestino;
+    const rangoMaximo = esTramo ? toleranciaGPS : CONFIG.GPS.RADIO_LLEGADA_M; // en paradas, el radio de llegada; en tramos, la tolerancia del tramo
+    // Con el elemento terminado, también está en su sitio quien ha llegado adonde sigue la aventura (decisión del usuario): la
+    // distancia la trae el mapa (distanciaALoSiguiente), y lejos de los dos sitios se mide a lo siguiente.
+    const haciaLoSiguiente = typeof estadoComponente.distanciaALoSiguiente === 'number';
+    const dentroDeRango = distanciaParaRango <= rangoMaximo || (haciaLoSiguiente && estadoComponente.distanciaALoSiguiente <= CONFIG.GPS.RADIO_LLEGADA_M);
+    const distanciaFuera = haciaLoSiguiente ? estadoComponente.distanciaALoSiguiente : distanciaParaRango;
+    const rangoFuera = haciaLoSiguiente ? CONFIG.GPS.RADIO_LLEGADA_M : rangoMaximo;
+    const ahora = Date.now();
+    const btn = elementosDOM.btnUbicacion;
+    if (!btn) {
+        logger.warn(`${logPrefix} Botón de ubicación no encontrado`);
+        return;
+    }
+
+    // Volver dentro de rango y salir de él piden la misma confirmación que la llegada: dos de las cuatro últimas lecturas,
+    // cada uno en su ventana. Con una sola, una lectura ruidosa estando a 30 m encendía el audio, y una que caía a 200 m
+    // de la parada daba el fuera de rango y hacía volver a empezar el elemento (spec 229).
+    // Quien no ha salido no necesita confirmar que está dentro. Cada cambio empieza a contar de cero: al confirmarse una
+    // salida se vacía la ventana de la vuelta (aquí abajo), y al confirmarse una vuelta, la de la salida
+    // (_procesarDentroDeRango): una lectura de antes del cambio no ayuda a confirmar el siguiente.
+    const confirmaDentro = _confirmarPorVentana(estadoComponente._ventanaRango, dentroDeRango, idPuntoActual);
+    const confirmaFuera = _confirmarPorVentana(estadoComponente._ventanaSalida, !dentroDeRango, idPuntoActual);
+    if (dentroDeRango) {
+        if (estadoComponente.timestampSalioDeRango === null || confirmaDentro) _procesarDentroDeRango(btn, logPrefix);
+        return;
+    }
+
+    if (estadoComponente.timestampSalioDeRango === null) {
+        // Una lectura suelta fuera del radio no saca a nadie: hasta que se confirme la salida, nada cambia. Confirmada, la
+        // vuelta empieza a contar de cero, y la llegada también si el usuario ya había llegado: con las lecturas de antes
+        // de irse, volver a llegar se confirmaba con una sola lectura nueva. Antes de llegar no se toca: la aproximación
+        // conserva la ventana deslizante que tolera la oscilación alrededor del radio (_confirmarPorVentana).
+        if (!confirmaFuera) return;
+        estadoComponente.timestampSalioDeRango = ahora;
+        estadoComponente._ventanaRango.lecturas = [];
+        if (estadoComponente._llegadaDeLaFicha || estadoComponente._llegadaNotificada === idPuntoActual) estadoComponente._ventanaLlegada.lecturas = [];
+        logger.info(`${logPrefix} ⚠️ Usuario SALIÓ de rango real (${rangoMaximo}m) de ${idPuntoActual}`);
+    }
+
+    // La franja la decide hijo2, y solo hijo2: el padre enseña la pantalla de la que le llega, sin volver a calcularla (spec 184).
+    let franja;
+    if (distanciaFuera > CONFIG.GPS.PERDIDO_M) franja = 'perdido';
+    else if (distanciaFuera > CONFIG.GPS.LEJOS_M) franja = 'lejos';
+    else if (distanciaFuera > CONFIG.GPS.CERCA_M) franja = 'desviado';
+    else franja = 'fuera';
+
+    // Informar al padre de la distancia real y de su franja en cada posición fuera de rango: con
+    // ellas mantiene el número visible actualizado y enseña la pantalla de esa franja (§31.4).
+    if (idPuntoActual) {
+        bus.enviarMensaje({
+            tipo: TIPOS_MENSAJE.NAVEGACION.GPS.RESTRINGIDO,
+            destino: 'padre',
+            datos: { idPunto: idPuntoActual, distancia: distanciaFuera, franja, rangoMaximo: rangoFuera, timestampSalioDeRango: estadoComponente.timestampSalioDeRango }
+        });
+    }
+
+    // La ayuda (la ubicación) se habilita al instante, en cualquier franja.
+    _habilitarAyudaFueraDeRango(logPrefix);
+
+    // La restricción (vídeo, audio y reto) espera la gracia de la franja. En una parada
+    // (y en el inicio), la gracia es para quien ya llegó y se aleja un rato, p. ej. a una
+    // tienda a 20 m: antes de la llegada no hay gracia, y el audio no se enciende hasta
+    // llegar. La llegada que cuenta es la de la ficha del padre, que se guarda y vuelve con
+    // una recarga (_llegadaDeLaFicha). En un tramo se va andando hacia la llegada, y la
+    // gracia, que es para desvíos como unas obras, corre durante el camino.
+    const esperaLaLlegada = !esTramo && !estadoComponente._llegadaDeLaFicha;
+    const gracia = esperaLaLlegada ? 0 : CONFIG.GPS.GRACIA_MS[franja];
+    const tiempoFuera = ahora - estadoComponente.timestampSalioDeRango;
+    if (tiempoFuera >= gracia) {
+        _procesarFueraDeRangoConfirmado(logPrefix, franja, distanciaFuera);
+    } else {
+        const segundosRestantes = Math.ceil((gracia - tiempoFuera) / 1000);
+        logger.debug(`${logPrefix} ⏳ ${idPuntoActual}: en gracia (franja ${franja}), ${segundosRestantes}s restantes antes de restringir el vídeo`);
+    }
+}
+
+// ── El giro de los botones, con su halo (girarConHalo, js/halos-de-la-u.js; y girarHastaQueSePulse, js/utils.js) ──
+// El vídeo, avanzar, la ubicación y la imagen giran cada 3 s, encendidos, hasta que se pulsan; con cada elemento
+// (CAMBIO_PARADA) vuelven a empezar. En los dos modos. Un botón que falte se salta, aquí y en todo lo que sigue: lo nombra
+// la autocomprobación (bus.declararMontaje, al final), y sin él no se dice «preparado» (spec 188, RO-3).
+const _volverAGirar = [elementosDOM.btnVideo, elementosDOM.btnAvanzar, elementosDOM.btnUbicacion, elementosDOM.btnImagen]
+    .filter(Boolean)
+    .map((btn) => girarHastaQueSePulse(btn, girarConHalo));
+
+// El mapa completo y el idioma no lo recuerdan: giran cada vez que se pulsan.
+for (const btn of [elementosDOM.btnMapaCompleto, elementosDOM.btnIdioma]) btn?.addEventListener('click', () => girarConHalo(btn));
+
+// Los botones de hijo2, conectados aquí, al cargar el módulo: un <script type="module"> corre con la página ya leída
+// entera, sin esperar a ningún evento, y el HIJO_PREPARADO de más abajo sale después, así que dice que funcionan (el
+// arranque de los seis hijos, guía §26.13; spec 187).
+    actualizarEstadoBotones();
+
+    // El idioma: solo pide la ventana de los idiomas. Si se puede cambiar, y a cuál, lo decide el padre (_decidirIdioma,
+    // codigo-padre.html), que es quien enciende y apaga este botón; apagado no se puede pulsar.
+    elementosDOM.btnIdioma?.addEventListener('click', async () => {
+        await bus.enviarMensaje({ tipo: TIPOS_MENSAJE.UI.ACCION_USUARIO, destino: 'padre', datos: { accion: 'cambiar-idioma' } });
+        logger.info('[hijo2] Ventana de los idiomas pedida al padre');
+    });
+
+    // Event listeners para los botones
+    elementosDOM.btnAvanzar?.addEventListener('click', async () => {
+    try {
+        // El plazo va explícito: el bus usa 5000 fijos si no se le pasa, y con él una conexión lenta perdería el margen de
+        // `ajustarTimeoutPorConexion`.
+        await bus.enviarMensajeConConfirmacion({
+        tipo: TIPOS_MENSAJE.NAVEGACION.GPS.ACTIVAR,
+        destino: 'padre',
+        timeout: ajustarTimeoutPorConexion(5000),
+        // Sin datos: el padre decide con lo suyo si se avanza (_decidirAvanzar).
+        datos: {}
+        });
+
+        logger.info(`[hijo2] «Avanzar» pedido al padre desde ${estadoComponente.idPuntoActual}`);
+    } catch (error) {
+        logger.error(`[hijo2] Error al pedir «avanzar» al padre:`, error);
+    }
+});
+
+elementosDOM.btnImagen?.addEventListener('click', async () => {
+    setBotonActivo('btnImagen');
+    // Solo pide la imagen: cuál, con qué texto y de qué elemento lo decide el padre, que tiene
+    // los datos de la aventura. Igual que el mapa completo.
+    await bus.enviarMensaje({ tipo: TIPOS_MENSAJE.UI.ACCION_USUARIO, destino: 'padre', datos: { accion: 'mostrar-imagen' } });
+    logger.info(`[hijo2] Imagen pedida al padre (elemento ${estadoComponente.idPuntoActual || 'ninguno'})`);
+});
+
+elementosDOM.btnVideo?.addEventListener('click', async () => {
+    setBotonActivo('btnVideo');
+    const esTramo = estadoComponente.tipoParadaActual === 'tramo';
+    // El vídeo es de los tramos, y no durante un reto: las mismas condiciones que encienden el botón.
+    if (!esTramo || estadoComponente.retoActivo) return;
+    // Solo pide el vídeo: cuál lo decide el padre.
+    await bus.enviarMensaje({ tipo: TIPOS_MENSAJE.UI.ACCION_USUARIO, destino: 'padre', datos: { accion: 'reproducir-video' } });
+    logger.info(`[hijo2] Vídeo pedido al padre (tramo ${estadoComponente.idPuntoActual})`);
+});
+
+elementosDOM.btnUbicacion?.addEventListener('click', async () => {
+    const logPrefix = '[hijo2][btnUbicacion.click]';
+    // La pantalla de la distancia que haya a la vista es del padre — al recibir
+    // MOSTRAR_UBICACION_POLYLINE, el propio padre la oculta (no
+    // hace falta pedirlo aparte). Hasta dónde va la línea también lo decide él: el elemento
+    // en el que está el usuario o, sin ninguno, el punto de inicio. Aquí solo va la
+    // posición que tiene este frame.
+    await bus.enviarMensaje({
+        tipo: TIPOS_MENSAJE.NAVEGACION.MOSTRAR_UBICACION_POLYLINE,
+        destino: 'padre',
+        datos: {
+            ubicacionUsuario: estadoComponente.posicionActualUsuario
+        }
+    });
+    logger.info(`${logPrefix} 📍 Línea de vuelta a la ruta pedida al padre`);
+});
+
+elementosDOM.btnMapaCompleto?.addEventListener('click', async () => {
+    setBotonActivo('btnMapaCompleto');
+    // Solo pide el mapa: de qué aventura lo decide el padre, que es quien sabe cuál eligió el usuario.
+    await bus.enviarMensaje({ tipo: TIPOS_MENSAJE.NAVEGACION.MOSTRAR_MAPA_COMPLETO, destino: 'padre', datos: {} });
+    logger.info(`[hijo2] Mapa completo pedido al padre`);
+});
+
+// ==================== CONTROLADORES DE MENSAJES ====================
+
+// El estado que manda el padre en NAVEGACION.ACTUALIZAR_ESTADO (la distancia y lo demás) lo aplica _aplicarDatosEstado.
+
+function _aplicarDatosEstado(datos, logPrefix) {
+    // El elemento (idPunto, tipoParada) no se toma de aquí: lo pone CAMBIO_PARADA, y una lectura de otro elemento ni llega.
+    const { distanciaAlDestino, distanciaAlCamino, tipoParada, toleranciaGPS, retoActivo, lat, lng, fiable } = datos;
+    if (datos.distanciaALoSiguiente !== undefined) estadoComponente.distanciaALoSiguiente = datos.distanciaALoSiguiente;
+    if (distanciaAlDestino !== undefined) estadoComponente.distanciaAlDestino = distanciaAlDestino;
+    // Si la lectura es fiable lo decide el mapa; un mensaje sin lectura (el del reto, del padre) no lo trae y no lo cambia.
+    if (typeof fiable === 'boolean') estadoComponente.lecturaFiable = fiable;
+    // distanciaAlCamino: distancia al punto más cercano del camino (inicio->waypoints->fin
+    // en tramos), no al destino final — solo la usa verificarDistanciaYActualizarBotones()
+    // para decidir "fuera de rango". La llegada real en tramos exige además
+    // recorridoSuficiente (distancia real recorrida ≥ 40% del camino, calculada en
+    // funciones-mapa.js) — distanciaAlCamino no sirve para esto: nunca puede ser mayor que
+    // distanciaAlDestino, porque el propio destino es parte del camino que mide.
+    if (distanciaAlCamino !== undefined) estadoComponente.distanciaAlCamino = distanciaAlCamino;
+    if (toleranciaGPS !== undefined) {
+        estadoComponente.toleranciaGPS = toleranciaGPS;
+        logger.debug(`${logPrefix} 📏 Tolerancia GPS actualizada: ${toleranciaGPS}m (${tipoParada})`);
+    }
+    if (retoActivo !== undefined) {
+        estadoComponente.retoActivo = retoActivo;
+        logger.info(`${logPrefix} 🎯 Estado de reto actualizado: ${retoActivo ? 'ACTIVO' : 'INACTIVO'}`);
+    }
+    if (lat !== undefined && lng !== undefined) {
+        estadoComponente.posicionActualUsuario = { lat, lng };
+    }
+}
+
+// Exige 2 de las últimas 4 lecturas GPS dentro de radio para el mismo elemento antes de
+// dar por confirmada la llegada, y lo mismo para volver dentro de rango (con una
+// sola lectura, el ruido encendía el audio a 30 m) — aun con
+// una lectura que el mapa da por fiable (las que no lo son no llegan aquí: ver el handler de ACTUALIZAR_ESTADO), una única lectura ruidosa podría caer
+// dentro del radio por casualidad aunque el usuario siga lejos de verdad, de ahí que una
+// sola lectura nunca baste. Ventana deslizante (no "2 SEGUIDAS" a secas): con GPS real en
+// calles estrechas del centro histórico, la distancia puede oscilar alrededor del radio
+// lectura a lectura — exigir 2 estrictamente consecutivas puede no cumplirse nunca mientras
+// ese patrón persista, aunque el usuario lleve un buen rato físicamente en el sitio (spec
+// 21). 2 de 4 conserva la misma protección contra una lectura suelta sin depender de que el
+// azar alinee dos lecturas consecutivas.
+function _confirmarPorVentana(ventana, dentro, idPunto) {
+    if (ventana.id !== idPunto) {
+        ventana.id = idPunto;
+        ventana.lecturas = [];
+    }
+    ventana.lecturas.push(dentro);
+    if (ventana.lecturas.length > CONFIG.GPS.VENTANA_LLEGADA) ventana.lecturas.shift();
+    return ventana.lecturas.filter(Boolean).length >= CONFIG.GPS.CONFIRMACION_LLEGADA;
+}
+
+async function _detectarLlegadaTramo(distanciaAlDestino, radioLlegada, recorridoSuficiente, idPunto, logPrefix) {
+    // radioLlegada son 15 m, los mismos que una parada y los mismos que el círculo naranja
+    // que el usuario ve alrededor de su flecha. NO es toleranciaGPS: ese valor (≥35 m en
+    // tramos) está dimensionado contra el ruido del GPS y lo siguen usando los botones y el
+    // aviso de fuera de rango, pero declarar una llegada con él ponía al usuario al otro
+    // lado de la manzana. Los dos números llegan juntos en ACTUALIZAR_ESTADO.
+    //
+    // recorridoSuficiente (calculada en funciones-mapa.js, ≥40% de la longitud real del
+    // camino recorrida) exige haber cubierto terreno real, no solo estar cerca del destino
+    // en línea recta — evita completar un tramo atravesando un obstáculo entre inicio y fin
+    // sin haber caminado la ruta ni un rodeo equivalente. Viaja con cada lectura.
+    const dentroDeRadio = distanciaAlDestino <= radioLlegada && recorridoSuficiente;
+    const confirmada = _confirmarPorVentana(estadoComponente._ventanaLlegada, dentroDeRadio, idPunto);
+    if (dentroDeRadio && confirmada) {
+        if (!estadoComponente._llegadaNotificada || estadoComponente._llegadaNotificada !== idPunto) {
+            estadoComponente._llegadaNotificada = idPunto;
+            logger.info(`${logPrefix} 🎯 Llegada detectada a tramo ${idPunto} (${distanciaAlDestino.toFixed(1)}m ≤ ${radioLlegada}m)`);
+            await bus.enviarMensaje({
+                tipo: TIPOS_MENSAJE.NAVEGACION.LLEGADA_DETECTADA,
+                destino: 'padre',
+                datos: { idPunto, distancia: distanciaAlDestino, timestamp: Date.now() }
+            });
+        }
+    } else if (!dentroDeRadio && estadoComponente._llegadaNotificada === idPunto && distanciaAlDestino > radioLlegada * CONFIG.GPS.MARGEN_SALIDA) {
+        logger.debug(`${logPrefix} 🔄 Usuario salió del rango de ${idPunto}, reseteando flag de llegada`);
+        estadoComponente._llegadaNotificada = null;
+    }
+}
+
+async function _detectarLlegadaParada(distanciaAlDestino, idPunto, logPrefix) {
+    const dentroDeRadio = distanciaAlDestino <= CONFIG.GPS.RADIO_LLEGADA_M;
+    const confirmada = _confirmarPorVentana(estadoComponente._ventanaLlegada, dentroDeRadio, idPunto);
+    if (dentroDeRadio && confirmada) {
+        if (!estadoComponente._llegadaNotificada || estadoComponente._llegadaNotificada !== idPunto) {
+            estadoComponente._llegadaNotificada = idPunto;
+            logger.info(`${logPrefix} 🎯 Llegada detectada a parada ${idPunto} (${distanciaAlDestino.toFixed(1)}m ≤ ${CONFIG.GPS.RADIO_LLEGADA_M}m)`);
+            await bus.enviarMensaje({
+                tipo: TIPOS_MENSAJE.NAVEGACION.LLEGADA_DETECTADA,
+                destino: 'padre',
+                datos: { idPunto, distancia: distanciaAlDestino, timestamp: Date.now() }
+            });
+        }
+    } else if (!dentroDeRadio && estadoComponente._llegadaNotificada === idPunto && distanciaAlDestino > CONFIG.GPS.RADIO_LLEGADA_M * CONFIG.GPS.MARGEN_SALIDA) {
+        estadoComponente._llegadaNotificada = null;
+    }
+}
+
+// 📡 NAVEGACION.ACTUALIZAR_ESTADO: cada lectura del mapa (js/funciones-mapa.js), con su distancia y si es fiable, y, sin
+// lectura, del padre: el reto que se abre, y la llegada cuando entra en la ficha del elemento.
+bus.registrarControlador(TIPOS_MENSAJE.NAVEGACION.ACTUALIZAR_ESTADO, async (mensaje) => {
+    const logPrefix = '[hijo2][ACTUALIZAR_ESTADO]';
+    try {
+        const datos = mensaje.datos;
+        const { distanciaAlDestino, idPunto, tipoParada, toleranciaGPS, radioLlegada, recorridoSuficiente } = datos;
+        // Una lectura medida contra otro elemento no habla del actual: el mapa mide contra el elemento del padre (spec 179),
+        // y una del elemento nuevo puede llegar antes que su CAMBIO_PARADA. De ella solo vale la posición. El elemento actual
+        // de este frame lo pone CAMBIO_PARADA, y solo él (spec 173).
+        if (idPunto !== undefined && idPunto !== estadoComponente.idPuntoActual) {
+            if (datos.lat !== undefined && datos.lng !== undefined) estadoComponente.posicionActualUsuario = { lat: datos.lat, lng: datos.lng };
+            logger.debug(`${logPrefix} Lectura de ${idPunto} descartada: el elemento actual es ${estadoComponente.idPuntoActual || 'ninguno'}`);
+            return;
+        }
+        // La llegada de la ficha (del padre) no es una lectura: la mira la gracia de la lectura siguiente.
+        if (typeof datos.llegada === 'boolean') {
+            estadoComponente._llegadaDeLaFicha = datos.llegada;
+            logger.info(`${logPrefix} La ficha de ${idPunto} ${datos.llegada ? 'tiene' : 'no tiene'} la llegada`);
+            return;
+        }
+        _aplicarDatosEstado(datos, logPrefix);
+
+        // De una lectura que el mapa no da por fiable (`fiable: false`: su círculo de error supera
+        // CONFIG.GPS.PRECISION_MINIMA) no se saca ninguna conclusión de distancia —ni llegada, ni rango, ni
+        // franja—: la posición real puede estar en cualquier punto de ese círculo. Vale hasta la lectura
+        // siguiente, también para el mensaje del reto, que no trae lectura (spec 185).
+        const distanciaFiable = estadoComponente.lecturaFiable !== false;
+
+        // Solo en AVENTURA: en CASA el usuario mira paradas con hijo5, y el elemento de este frame
+        // (idPunto) es el que mira, no uno que esté visitando. El mapa no manda lecturas en CASA
+        // (js/funciones-mapa.js; spec 30, CM-2); aquí se vuelve a mirar el modo para que ninguna
+        // declare la llegada a una parada que nadie ha visitado (CM-3; docs/GUIA-COMPLETA.md
+        // §24.0 y §25.5).
+        if (estadoComponente.modo === MODOS.AVENTURA && distanciaFiable && typeof distanciaAlDestino === 'number' && idPunto) {
+            // Se exige radioLlegada, no toleranciaGPS: son dos números distintos y este
+            // sensor decide LLEGADA. Sin el campo no se declara ninguna: mejor no detectarla
+            // que detectarla con el radio equivocado.
+            if (tipoParada === 'tramo' && typeof radioLlegada === 'number') {
+                await _detectarLlegadaTramo(distanciaAlDestino, radioLlegada, recorridoSuficiente, idPunto, logPrefix);
+            } else if (tipoParada !== 'tramo') {
+                await _detectarLlegadaParada(distanciaAlDestino, idPunto, logPrefix);
+            }
+        }
+
+        actualizarEstadoBotones();
+        if (estadoComponente.modo === MODOS.AVENTURA && distanciaFiable && estadoComponente.distanciaAlDestino !== null && estadoComponente.distanciaAlDestino !== undefined) {
+            verificarDistanciaYActualizarBotones();
+        }
+        logger.debug(`${logPrefix} 📍 Estado actualizado: distancia=${distanciaAlDestino}m, tolerancia=${toleranciaGPS}m, parada=${idPunto}, tipo=${tipoParada}, reto=${estadoComponente.retoActivo}`);
+    } catch (error) {
+        logger.error(`${logPrefix} Error procesando actualización de estado:`, error);
+    }
+});
+
+/**
+ * Controlador: CONTROL.HABILITAR
+ * El padre enciende «avanzar» o el idioma (con su `control`), o dice que se ha cerrado una ventana: la de la imagen, la del
+ * vídeo, la del mapa completo o la del reto (con su `motivo`).
+ */
+bus.registrarControlador(TIPOS_MENSAJE.CONTROL.HABILITAR, async (mensaje) => {
+    const logPrefix = '[hijo2][CONTROL.HABILITAR]';
+
+    try {
+        const { motivo, control, razon } = mensaje.datos || {};
+        logger.info(`${logPrefix} Recibido - control: ${control}, motivo: ${motivo}, razon: ${razon}`);
+
+        if (control === 'btnAvanzar') {
+            // Lo decide el padre (ver avanzarHabilitadoPorPadre): la `razon` solo viaja para la traza.
+            estadoComponente.avanzarHabilitadoPorPadre = true;
+            actualizarEstadoBotones();
+            return;
+        }
+        if (control === 'btnIdioma') {
+            estadoComponente.idiomaHabilitadoPorPadre = true;
+            _actualizarBotonIdioma(elementosDOM);
+            return;
+        }
+
+        // Actualizar estado interno
+        if (motivo === 'reto_cerrado') {
+            estadoComponente.retoActivo = false;
+        }
+
+        // Resetear botón activo al cerrar cualquier vista
+        setBotonActivo(null);
+
+        // Recalcular estados de todos los botones según reglas GPS
+        actualizarEstadoBotones();
+
+        logger.debug(`${logPrefix} Botones actualizados según reglas GPS`);
+    } catch (error) {
+        logger.error(`${logPrefix} Error habilitando controles:`, error);
+    }
+});
+
+/**
+ * Controlador: CONTROL.DESHABILITAR
+ * El padre apaga «avanzar» o el idioma (_sincronizarAvanzar y _sincronizarIdioma, codigo-padre.html). Los demás botones
+ * los decide este frame.
+ */
+bus.registrarControlador(TIPOS_MENSAJE.CONTROL.DESHABILITAR, async (mensaje) => {
+    const logPrefix = '[hijo2][CONTROL.DESHABILITAR]';
+
+    try {
+        const { control, razon } = mensaje.datos || {};
+        logger.info(`${logPrefix} Recibido - control: ${control}, razon: ${razon}`);
+
+        if (control === 'btnAvanzar') {
+            estadoComponente.avanzarHabilitadoPorPadre = false;
+            actualizarEstadoBotones();
+            return;
+        }
+        if (control === 'btnIdioma') {
+            estadoComponente.idiomaHabilitadoPorPadre = false;
+            _actualizarBotonIdioma(elementosDOM);
+            return;
+        }
+
+        logger.warn(`${logPrefix} Para un control que hijo2 no tiene: ${control}`);
+    } catch (error) {
+        logger.error(`${logPrefix} Error deshabilitando controles:`, error);
+    }
+});
+
+// ==================== CONTROLADORES ====================
+
+try {
+    // La serie de HIJO_LISTO en marcha (bus.enviarHijoListoConReintento), una sola: PADRE_CONFIRMA_HIJO_LISTO la para.
+    let _hijoListo = null;
+    // Ya oculto al principio del modulo, antes de los awaits: ver alli el porque. La enseñan solo la confirmación del
+    // padre y el último recurso del apretón de manos (alAgotarse): un solo camino, sin guarda.
+    function mostrarUI() {
+        mostrarInterfaz();
+        logger.info('[hijo2] UI visible tras PADRE_CONFIRMA_HIJO_LISTO');
+    }
+
+    // NOTA: HIJO_PREPARADO se envía MÁS ABAJO, DESPUÉS de registrar todos los controladores críticos.
+    // Esto garantiza que el padre no envíe PADRE_DATOS antes de que los controladores estén listos.
+    // Ver: «El montaje, entero, y el "preparado"», al final del arranque.
+
+    // ==================== CONTROLADORES DE ARRANQUE Y DE MODO ====================
+
+    // ============================================================
+    // CONTROLADOR 1: SISTEMA.PADRE_DATOS
+    // ============================================================
+
+    bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_DATOS, async (mensaje) => {
+        logger.info(`[hijo2][PADRE_DATOS] Datos del padre recibidos desde ${mensaje.origen}`);
+        _hijoListo ??= bus.enviarHijoListoConReintento({ prefijoLog: '[hijo2]', alAgotarse: mostrarUI });
+    });
+
+    /**
+     * Controlador: SISTEMA.PADRE_CONFIRMA_HIJO_LISTO
+     * Descripción: Recibe confirmación del padre de que los controladores están listos
+     * Origen esperado: padre
+     * Respuesta: ninguna
+     */
+    bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.PADRE_CONFIRMA_HIJO_LISTO, async (mensaje) => {
+        const logPrefix = `[hijo2][PADRE_CONFIRMA_HIJO_LISTO][${mensaje.origen}]`;
+
+        try {
+            logger.info(`${logPrefix} Confirmación recibida del padre - controladores listos`);
+            _hijoListo?.parar();
+
+            // El modo con el que lo conecta el padre, si lo trae.
+            const { modoInicial } = mensaje.datos || {};
+            if (modoInicial) {
+                logger.info(`${logPrefix} Modo inicial recibido: ${modoInicial}`);
+                estadoComponente.modo = modoInicial;
+                actualizarEstadoBotones(); // Actualiza botones según modo
+                logger.debug(`${logPrefix} Estado de botones actualizado según modo inicial`);
+            }
+
+            // El modo llega por `modoInicial` al conectarse y por CAMBIO_MODO después; aquí no se aparca nada (un solo camino: GUIA-COMPLETA.md §10.11).
+
+            // Mostrar UI ahora que el padre confirmó
+            mostrarUI();
+
+        } catch (error) {
+            logger.error(`${logPrefix} Error procesando confirmación del padre:`, error);
+        }
+    });
+
+    function _resetarEstadoParaModo(modo, logPrefix) {
+        // Un cambio de modo de verdad deja al padre sin elemento actual (limpiarRecursosPorModo, js/app.js), y a hijo2 sin
+        // el suyo; el reenvío del modo que ya tiene (manejarCambioModo, la rama «ya estamos») no: el padre conserva su
+        // elemento, y hijo2 el suyo (spec 220). El modo y los botones se ponen siempre.
+        const cambia = estadoComponente.modo !== modo;
+        estadoComponente.modo = modo;
+        if (cambia) {
+            estadoComponente.tipoParadaActual = null;
+            // El elemento de antes no es del modo nuevo: sin vaciarlo, actualizarEstadoBotones() (al final de esta función)
+            // encendería botones como si el usuario ya hubiera elegido algo, sin haber tocado nada (spec 38, PB-2).
+            estadoComponente.idPuntoActual = null;
+            estadoComponente.distanciaAlDestino = null;
+            estadoComponente.posicionActualUsuario = null;
+            estadoComponente.avanzarHabilitadoPorPadre = false;
+            estadoComponente.retoActivo = false;
+            // Un fuera de rango (ayuda o restricción) de antes del cambio de modo no vale en el modo nuevo: sin esto, la
+            // restricción de vídeo y avanzar podía reaplicarse al volver a AVENTURA, sin ninguna franja real detrás.
+            _olvidarFueraDeRango('cambio de modo', logPrefix);
+            estadoComponente.lecturaFiable = null;
+        } else {
+            logger.info(`${logPrefix} Ya estaba en ${modo}: conserva su elemento (${estadoComponente.idPuntoActual ?? 'ninguno'})`);
+        }
+        logger.debug(`${logPrefix} Estado puesto para ${modo}`);
+        actualizarEstadoBotones();
+    }
+
+    /**
+     * Controlador: SISTEMA.CAMBIO_MODO
+     * Protocolo bidireccional:
+     * 1. Padre → Hijo: CAMBIO_MODO
+     * 2. Hijo → Padre: CAMBIO_MODO_ENTENDIDO
+     * 3. Hijo procesa cambio
+     * 4. Hijo → Padre: CAMBIO_MODO_EFECTUADO
+     */
+    bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO, async (mensaje) => {
+        const logPrefix = `[hijo2][CAMBIO_MODO]`;
+
+        try {
+            // Paso 1: Extraer y validar datos
+            const { modo } = mensaje.datos || {};
+            if (!esModoValido(modo)) {
+                logger.error(`${logPrefix} Modo inválido: ${modo}`);
+                await bus.enviarMensaje({
+                    tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
+                    destino: 'padre',
+                    datos: { codigo: 'MODO_INVALIDO', mensaje: `Modo inválido: ${modo}` }
+                });
+                return;
+            }
+
+            // Paso 2: Enviar ENTENDIDO
+            logger.info(`${logPrefix} Cambio de modo a "${modo}" entendido`);
+
+            // El `origen` no se escribe aquí: lo pone el bus con el nombre que este frame le dio en inicializarMensajeria (GUIA-COMPLETA.md §26.8).
+            await bus.enviarMensaje({
+                destino: 'padre',
+                tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_ENTENDIDO,
+                datos: {
+                    timestamp: Date.now(),
+                    mensajeId: mensaje.datos?.mensajeId
+                }
+            });
+
+            // Paso 3: Procesar cambio
+            logger.info(`${logPrefix} Procesando cambio a modo: ${modo}`);
+            _resetarEstadoParaModo(modo, logPrefix);
+
+            // Paso 4: Enviar EFECTUADO
+            logger.info(`${logPrefix} Cambio de modo a "${modo}" efectuado`);
+            await bus.enviarMensaje({
+                destino: 'padre',
+                tipo: TIPOS_MENSAJE.SISTEMA.CAMBIO_MODO_EFECTUADO,
+                datos: {
+                    timestamp: Date.now(),
+                    mensajeId: mensaje.datos?.mensajeId
+                }
+            });
+
+        } catch (error) {
+            logger.error(`${logPrefix} Error:`, error);
+            await bus.enviarMensaje({
+                tipo: TIPOS_MENSAJE.SISTEMA.ERROR,
+                destino: 'padre',
+                datos: { codigo: 'CAMBIO_MODO_FALLIDO', mensaje: error.message }
+            });
+        }
+    });
+
+    // ============================================================
+    // CONTROLADOR CAMBIO_PARADA: actualizar estado local y botones
+    // ============================================================
+    bus.registrarControlador(TIPOS_MENSAJE.NAVEGACION.CAMBIO_PARADA, async (mensaje) => {
+        try {
+            const datos = mensaje?.datos || {};
+            const idPunto = datos.idPunto || null;
+            const tipoRecibido = datos.tipo;
+
+            // Otro elemento: el fuera de rango del anterior no es suyo. Reactivar el mismo elemento no lo toca. Un elemento que
+            // este frame no estaba midiendo (tras recargarse la app o este frame) puede traer del padre la hora en que el
+            // usuario salió de su rango (`fueraDesde`): la gracia sigue contando desde ella, no empieza otra (spec 229).
+            if (idPunto && idPunto !== estadoComponente.idPuntoActual) {
+                _olvidarFueraDeRango(`elemento nuevo, ${idPunto}`, '[hijo2][CAMBIO_PARADA]');
+                if (typeof datos.fueraDesde === 'number') {
+                    estadoComponente.timestampSalioDeRango = datos.fueraDesde;
+                    logger.info(`[hijo2][CAMBIO_PARADA] ${idPunto}: el usuario está fuera de su rango desde ${new Date(datos.fueraDesde).toLocaleTimeString()}; su gracia sigue desde ahí`);
+                }
+            }
+            if (idPunto) estadoComponente.idPuntoActual = idPunto;
+            estadoComponente.tipoParadaActual = tipoRecibido;
+            estadoComponente.distanciaAlDestino = null;
+            estadoComponente._llegadaNotificada = null;
+            // La llegada de la ficha del elemento, la que mira la gracia: la trae el cambio de parada.
+            estadoComponente._llegadaDeLaFicha = datos.llegada === true;
+            // Elemento nuevo: «avanzar» apagado hasta que el padre diga cómo queda (se lo dice al activarlo).
+            estadoComponente.avanzarHabilitadoPorPadre = false;
+
+            logger.debug(`[hijo2][CAMBIO_PARADA] parada=${idPunto} tipo=${tipoRecibido}`);
+
+            // Resetear botón activo al cambiar de parada
+            setBotonActivo(null);
+
+            // Refrescar estado de botones con el nuevo tipo
+            actualizarEstadoBotones();
+
+            // Los botones que giran vuelven a empezar con cada elemento
+            _volverAGirar.forEach((empezar) => empezar());
+        } catch (e) {
+            logger.error('[hijo2][CAMBIO_PARADA] Error:', e);
+        }
+    });
+
+    // Lo que el padre no ha podido hacer de lo que pide «avanzar» (NAVEGACION.GPS.ACTIVAR, _hdl_NAVEGACION_GPS_ACTIVAR en
+    // codigo-padre.html): se apunta en el registro.
+    bus.registrarControlador(TIPOS_MENSAJE.SISTEMA.ERROR, (mensaje) => {
+        logger.error(`[hijo2][SISTEMA.ERROR][${mensaje.origen}] ${textoDeUnAviso(mensaje.datos)}`);
+    });
+
+    // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): los seis botones de la columna de la derecha.
+    // Se conectan con `?.` más arriba: si falta uno, aquí no se dice «preparado» y el padre lo recarga; el bus lo vuelve a
+    // mirar en cada latido.
+    bus.declararMontaje({
+        piezas: {
+            'el botón de avanzar': elementosDOM.btnAvanzar,
+            'el botón de la imagen': elementosDOM.btnImagen,
+            'el botón del vídeo': elementosDOM.btnVideo,
+            'el botón de la ubicación': elementosDOM.btnUbicacion,
+            'el botón del mapa completo': elementosDOM.btnMapaCompleto,
+            'el botón del idioma': elementosDOM.btnIdioma,
+        },
+    });
+    if (await bus.anunciarPreparado()) {
+        logger.debug('[hijo2] HIJO_PREPARADO enviado, esperando PADRE_DATOS');
+    }
+} catch (error) {
+    logger.error('[hijo2] Error durante la inicialización:', error);
+}
+    </script>
+</body>
+</html>

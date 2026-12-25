@@ -1,0 +1,44 @@
+/*
+ * El botón con palabras de una ventana que pide decidir: el de seguir y el de la otra salida. Los mismos en
+ * «¡Aventura en curso!» y su advertencia, la vuelta rápida, los carteles con botón y la decisión del rescate
+ * (codigo-padre.html), las salidas del final de la aventura (En-busca-del-tesoro.html), el buzón y el rescate del
+ * asistente (chat-hijo6.html) y su dibujo en el final del vídeo de introducción (video-intro.html) (spec 330).
+ *
+ *   `.boton-con-palabras`          el de seguir: verde, a todo el ancho, con la letra destacada.
+ *   `.boton-con-palabras.la-otra`  la otra salida: sin fondo, con su borde naranja y la letra de su ventana (oscura en
+ *                                  las crema y blanca en las oscuras: la ventana oscura dice su color, y el botón lo hereda).
+ *
+ * El espacio entre uno y otro lo pone cada ventana.
+ */
+
+.boton-con-palabras {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1rem;
+  background: #27ae60;
+  color: var(--vv-color-sobre-oscuro);
+  border: none;
+  border-radius: 0.8rem;
+  font-size: var(--vv-texto-destacado);
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.2s, color 0.2s;
+}
+
+.boton-con-palabras.la-otra {
+  padding: 0.7rem;
+  background: transparent;
+  color: inherit;
+  border: calc(1 * var(--vv-px)) solid #f5a623;
+  border-radius: 0.6rem;
+  font-size: var(--vv-texto-cuerpo);
+  font-weight: normal;
+}
+
+/* Apagado mientras espera (el buzón mientras envía, el rescate mientras el padre contesta). */
+.boton-con-palabras:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

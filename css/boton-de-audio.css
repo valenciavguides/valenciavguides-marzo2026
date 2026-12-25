@@ -1,0 +1,44 @@
+/*
+ * El botón de play/pausa de un audio que la página reproduce ella misma, y el guante que recuerda pulsarlo: los montan
+ * montarBotonDeAudio y recordarConElGuante (js/utils.js). La enlazan la selección (el audio de introducción de P11) y el
+ * vídeo de introducción (la voz de Jaime): el mismo botón, para que el usuario lo reconozca.
+ *
+ *   `.boton-de-audio`  el botón, redondo, de 44 u: su `<img>` es el icono de play o el de pausa. Apagado (`disabled`:
+ *                      el de la página del vídeo sin voz grabada), transparente y en gris, como «Siguiente» mientras
+ *                      espera, en la misma banda.
+ *   `.guante-del-play` el guante (guantelete_mira_arriba.png), dentro del bloque posicionado que lo contiene: espera
+ *                      fuera de él, por la izquierda (el del vídeo) o, con `.desde-la-derecha`, por la derecha (el
+ *                      de P11), y entra volando (`left`) hasta dejar la punta del dedo sobre el botón; con `.visible`
+ *                      se ve.
+ *
+ * Cada medida, la del móvil de referencia por u (js/escala.js); la de fuera, la de la pantalla por la izquierda y la del
+ * contenedor por la derecha.
+ */
+.boton-de-audio {
+  width: calc(44 * var(--vv-px));
+  height: calc(44 * var(--vv-px));
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.boton-de-audio img { width: 100%; height: 100%; object-fit: contain; }
+.boton-de-audio:disabled { opacity: 0.35; filter: grayscale(1); cursor: not-allowed; }
+
+.guante-del-play {
+  position: absolute;
+  width: calc(80 * var(--vv-px));
+  top: 0;
+  left: -20vw;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  filter: drop-shadow(0 calc(4 * var(--vv-px)) calc(8 * var(--vv-px)) rgba(0,0,0,0.35));
+  transition: left 1.2s ease-out, opacity 0.6s ease-out;
+}
+.guante-del-play.desde-la-derecha { left: 100%; }
+.guante-del-play.visible { opacity: 1; }

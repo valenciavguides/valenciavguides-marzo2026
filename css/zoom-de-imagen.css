@@ -1,0 +1,14 @@
+.imagen-con-zoom {
+    touch-action: none;
+    cursor: grab;
+    overscroll-behavior: contain;
+}
+
+.imagen-con-zoom:active {
+    cursor: grabbing;
+}
+
+.imagen-con-zoom > img {
+    transform-origin: center center;
+    will-change: transform;
+}
