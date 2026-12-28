@@ -47,6 +47,32 @@ body {
 }
 @keyframes logo-gira { to { transform: rotate(360deg); } }
 .logo-alargado { width: calc(300 * var(--vv-px)); height: auto; }
+/* La barra de carga, de mentira, con el aspecto de la de la pantalla de carga de la app (codigo-padre.html). */
+.barra-de-carga {
+    width: calc(300 * var(--vv-px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+.barra-de-carga progress {
+    width: 100%;
+    height: 0.9rem;
+    border: none;
+    border-radius: 0.45rem;
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.28);
+}
+.barra-de-carga progress::-webkit-progress-bar { background: rgba(255, 255, 255, 0.28); border-radius: 0.45rem; }
+.barra-de-carga progress::-webkit-progress-value { background: linear-gradient(90deg, #ffd84d 0%, #ffb347 100%); border-radius: 0.45rem; }
+.barra-de-carga progress::-moz-progress-bar { background: linear-gradient(90deg, #ffd84d 0%, #ffb347 100%); border-radius: 0.45rem; }
+.barra-de-carga-porcentaje {
+    color: var(--vv-color-sobre-oscuro);
+    font-size: var(--vv-texto-destacado);
+    font-weight: 800;
+}
 /* Las tres frases fijas, debajo del logo: una línea, que corre en marquesina si no cabe (css/marquesina.css). */
 .frase-fija {
     width: calc(380 * var(--vv-px));

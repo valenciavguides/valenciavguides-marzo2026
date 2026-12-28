@@ -37,12 +37,15 @@
 // Son el esqueleto mínimo para que la app arranque sin red.
 const APP_SHELL = [
   '/index.html',
-  // La portada, la página de entrada (index.html lleva a ella), y lo suyo: su hoja, su módulo, las ciudades y los eventos.
+  // La portada, la página de entrada (index.html lleva a ella), y lo suyo: su hoja, su módulo, las ciudades, los eventos y los
+  // dos logos de España (el redondo, el icono de su pestaña).
   '/portada.html',
   '/css/portada.css',
   '/js/portada.js',
   '/js/ciudades.js',
   '/js/valencia/eventos.js',
+  '/imagenes/imagenes-aplicación/logo-espana-redondo.png',
+  '/imagenes/imagenes-aplicación/logo-espana-alargado.png',
   '/codigo-padre.html',
   '/En-busca-del-tesoro.html',
   '/mapa-completo.html',
@@ -115,6 +118,7 @@ const APP_SHELL = [
   '/js/sin-zoom-de-pagina.js',
   // La regla de tres de la PWA, un solo número para toda la app (lo cargan todas sus páginas, menos debug-brujula.html):
   '/js/escala.js',
+  '/js/boceto-paleta.js',     // solo del boceto: la paleta 08 (se va con la forma final)
   // El zoom de una imagen (lo cargan el padre, para las fotos de su ventana, y la selección, para la ruta de P7):
   '/js/zoom-de-imagen.js',
   '/css/zoom-de-imagen.css',
@@ -229,7 +233,7 @@ const APP_SHELL = [
 // Así, cualquier cambio real de shell actualiza la versión de caché
 // automáticamente en pre-commit y en dev:watch.
 // El navegador detecta el cambio byte-a-byte y re-registra el SW automáticamente.
-const CACHE_VERSION = 'v-d1544894402d';
+const CACHE_VERSION = 'v-d3fdd861015b';
 const IS_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = 'vvguides-media-v1';

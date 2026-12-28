@@ -18,6 +18,8 @@
   <script src="js/almacenamiento.js"></script>
   <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
   <script src="js/escala.js"></script>
+  <!-- Solo del boceto: la paleta 08 sobre los colores de hoy (js/boceto-paleta.js) -->
+  <script src="js/boceto-paleta.js"></script>
   <link rel="stylesheet" href="css/textos.css">
   <link rel="stylesheet" href="css/banderas.css">
   <link rel="stylesheet" href="css/boton-cerrar.css">
@@ -38,7 +40,13 @@
   <section class="paso visible" id="paso-logo">
     <div class="logo-que-gira"><img src="imagenes/imagenes-aplicación/logo-espana-redondo.png" alt=""></div>
     <img class="logo-alargado" src="imagenes/imagenes-aplicación/logo-espana-alargado.png" alt="">
-    <!-- Las tres frases fijas (TRADUCCIONES_PORTADA: frase1, frase2 y frase3), 2 s cada una; después, la bola verde -->
+    <!-- La barra de carga, de mentira: se llena mientras salen las tres frases fijas (js/portada.js) -->
+    <div class="barra-de-carga">
+      <progress max="100" value="0" aria-label="Carga"></progress>
+      <span class="barra-de-carga-porcentaje">0%</span>
+    </div>
+    <!-- Las tres frases fijas (TRADUCCIONES_PORTADA: frase1, frase2 y frase3), 2 s cada una; después, la bola verde y las
+         frases de carga, que rotan hasta que se pulsa -->
     <p class="frase-fija marquesina" aria-live="polite"></p>
     <button type="button" class="btn-mundo-verde esperando" id="seguir-del-logo" data-titulo="continuar">
       <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>

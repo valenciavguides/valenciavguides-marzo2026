@@ -3,7 +3,8 @@
  *
  * Cuatro pasos, uno a la vez (la clase `visible`):
  *   1. el logo de España, que gira, con las tres frases fijas (2 s cada una, o su vuelta entera si corre en marquesina)
- *      y, después, la bola verde para seguir;
+ *      y la barra de carga, de mentira, que se llena con ellas; después, la bola verde para seguir y, hasta que se pulsa,
+ *      las frases de carga, que rotan (rotarFrasesDeCarga);
  *   2. el idioma: las doce banderas del catálogo (MAPEO_IDIOMAS), con montarBanderas, como P2 de la selección; se
  *      guarda en la misma clave que lee la app (almacen.CLAVES.IDIOMA);
  *   3. la ciudad: las de js/ciudades.js; solo las activas se pueden elegir; se guarda en almacen.CLAVES.CIUDAD, y la
@@ -14,13 +15,24 @@
  * Lo que dice cada uno, en los doce idiomas: TRADUCCIONES_PORTADA (js/traducciones-ui.js).
  */
 import logger from './logger.js';
-import { montarBanderas, ponerEnMarquesina } from './utils.js';
+import { montarBanderas, ponerEnMarquesina, rotarFrasesDeCarga } from './utils.js';
 import { MAPEO_IDIOMAS } from './indice-aventuras.js';
-import { TRADUCCIONES_PORTADA } from './traducciones-ui.js';
+import { TRADUCCIONES_PORTADA, TRADUCCIONES_REANUDACION } from './traducciones-ui.js';
 import { CIUDADES } from './ciudades.js';
 import { EVENTOS } from './valencia/eventos.js';
+import { volverAlFinal } from './final-aventura.js';
 
 const almacen = globalThis.almacen;
+
+// Quien vuelve con su final sin cerrar, o con una aventura a medias, no pasa por la portada: lo mismo que hace el padre al
+// arrancar. El final, con volverAlFinal (js/final-aventura.js, el único que lee lo guardado de él), que se va a él; la
+// aventura a medias (CLAVES.AVENTURA_INICIADA), a la app, que le pregunta si sigue.
+if (volverAlFinal()) await new Promise(() => {});
+if (almacen.local.leer(almacen.CLAVES.AVENTURA_INICIADA) !== null) {
+    logger.info('[PORTADA] Hay una aventura a medias: a la app, que pregunta si sigue, sin pasar por la portada');
+    globalThis.location.replace('codigo-padre.html');
+    await new Promise(() => {});
+}
 let idioma = almacen.local.leer(almacen.CLAVES.IDIOMA) || 'es';
 if (!TRADUCCIONES_PORTADA[idioma]) idioma = 'es';
 
@@ -44,18 +56,58 @@ function mostrarPaso(id) {
 }
 
 // ── 1. El logo ──
-document.getElementById('seguir-del-logo').addEventListener('click', () => mostrarPaso('paso-idioma'));
+const lineaDelLogo = document.querySelector('#paso-logo .frase-fija');
+/** La que para las frases de carga del logo mientras rotan (la devuelve rotarFrasesDeCarga). */
+let pararLasFrasesDeCarga = null;
+document.getElementById('seguir-del-logo').addEventListener('click', () => {
+    pararLasFrasesDeCarga?.();
+    pararLasFrasesDeCarga = null;
+    mostrarPaso('paso-idioma');
+});
 
-/** Las tres frases fijas, una detrás de otra, 2 s cada una (o su vuelta entera, si no cabe y corre); después, la bola verde. */
+/** La barra de carga del logo, de mentira: `valor`, de 0 a 100, en la barra y en su porcentaje. */
+function ponerLaBarra(valor) {
+    const v = Math.round(Math.max(0, Math.min(100, valor)));
+    document.querySelector('#paso-logo .barra-de-carga progress').value = v;
+    document.querySelector('#paso-logo .barra-de-carga-porcentaje').textContent = `${v}%`;
+}
+/** Cuántas veces se ha empezado a llenar: el llenado que ya no es el último se para. */
+let llenados = 0;
+/** La barra, de `desde` a `hasta` en `ms` milisegundos, a cada fotograma. */
+function llenarLaBarra(desde, hasta, ms) {
+    const este = ++llenados;
+    const empieza = performance.now();
+    const paso = (ahora) => {
+        if (este !== llenados) return;
+        const hecho = Math.min(1, Math.max(0, (ahora - empieza) / ms));
+        ponerLaBarra(desde + (hasta - desde) * hecho);
+        if (hecho < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+}
+
+/**
+ * Las tres frases fijas, una detrás de otra, 2 s cada una (o su vuelta entera, si no cabe y corre), y la barra, que se
+ * llena un tercio con cada una; después, la barra llena, la bola verde y, hasta que se pulsa, las frases de carga, que
+ * rotan como en la pantalla de carga de la app.
+ */
 const FRASES_FIJAS = ['frase1', 'frase2', 'frase3'];
 const DURA_CADA_FRASE = 2000;
-async function decirLasFrasesFijas() {
-    const linea = document.querySelector('#paso-logo .frase-fija');
-    for (const clave of FRASES_FIJAS) {
-        const ciclo = await ponerEnMarquesina(linea, texto(clave));
-        await new Promise((seguir) => { setTimeout(seguir, Math.max(DURA_CADA_FRASE, ciclo)); });
+function decirLaFraseFija(i) {
+    if (i === FRASES_FIJAS.length) {
+        llenados++;
+        ponerLaBarra(100);
+        document.getElementById('seguir-del-logo').classList.remove('esperando');
+        if (!document.getElementById('paso-logo').classList.contains('visible')) return;
+        const frases = TRADUCCIONES_REANUDACION[idioma]?.frasesCarga ?? TRADUCCIONES_REANUDACION.es.frasesCarga;
+        pararLasFrasesDeCarga = rotarFrasesDeCarga(lineaDelLogo, frases);
+        return;
     }
-    document.getElementById('seguir-del-logo').classList.remove('esperando');
+    void ponerEnMarquesina(lineaDelLogo, texto(FRASES_FIJAS[i])).then((ciclo) => {
+        const dura = Math.max(DURA_CADA_FRASE, ciclo);
+        llenarLaBarra((i * 100) / FRASES_FIJAS.length, ((i + 1) * 100) / FRASES_FIJAS.length, dura);
+        setTimeout(() => decirLaFraseFija(i + 1), dura);
+    });
 }
 
 // ── 2. El idioma ──
@@ -270,4 +322,4 @@ function listaDeEventos() {
 
 ponerLosTextos();
 logger.info(`[PORTADA] lista, en ${idioma}`);
-void decirLasFrasesFijas();
+decirLaFraseFija(0);

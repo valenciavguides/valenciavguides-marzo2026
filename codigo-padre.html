@@ -45,6 +45,8 @@
     <!-- MapLibre GL JS — servido localmente desde js/vendor/ (build CSP-safe, sin dependencia CDN) -->
     <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
     <script src="js/escala.js"></script>
+    <!-- Solo del boceto: la paleta 08 sobre los colores de hoy (js/boceto-paleta.js) -->
+    <script src="js/boceto-paleta.js"></script>
     <link rel="stylesheet" href="css/textos.css" />
     <link rel="stylesheet" href="js/vendor/maplibre-gl.css" />
     <link rel="stylesheet" href="css/atribucion.css" />
@@ -3995,15 +3997,15 @@
         // «Elegir otra aventura», la misma salida desde los dos diálogos (el de reanudación, al abrir la app con una aventura
         // guardada, y el de vuelta, con la aventura en marcha):
         // borrar la aventura guardada (sus claves, en almacen.AVENTURA_GUARDADA, js/almacenamiento.js), con el idioma, porque la
-        // selección vuelve a empezar por él, y recargar la página. Con una aventura en marcha hay estado suyo en tres
+        // portada vuelve a preguntarlo, e ir a la portada (portada.html), como quien abre la app. Con una aventura en marcha hay estado suyo en tres
         // sitios —el padre, los hijos y la selección, que conserva su pantalla de carga y su marca de «arrancando»—, y
-        // reiniciarlo pieza a pieza se dejaba cosas (spec 128). Recargando, todo nace como en un arranque normal y la app se
-        // abre en la P1. El progreso de otra aventura descarta solo
+        // reiniciarlo pieza a pieza se dejaba cosas (spec 128). En otra página, todo nace como en un arranque normal y la app se
+        // abre en la portada, que lleva a la P1 con «Juegue ya». El progreso de otra aventura descarta solo
         // vv_progreso, y el final de la aventura vacía el dispositivo entero (limpiarDatosAventura, js/reciclaje-digital.js).
         function _elegirOtraAventura() {
             for (const clave of almacen.AVENTURA_GUARDADA) almacen.local.borrar(clave);
             almacen.local.borrar(almacen.CLAVES.IDIOMA);
-            globalThis.location.reload();
+            globalThis.location.replace('portada.html');
         }
 
         // El progreso de otra aventura no se aplica a esta. El idioma no se mira: el de la aventura vive en un solo sitio, la
