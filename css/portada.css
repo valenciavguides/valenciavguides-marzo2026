@@ -129,7 +129,11 @@ body {
     scrollbar-width: none;
 }
 .carrusel-pista::-webkit-scrollbar { display: none; }
+/* Cada banner es tan alto como la tarjeta más alta del carrusel (la del tesoro, con su texto largo): su tarjeta va en el
+   centro, a la altura de las flechas, y no arriba con un hueco debajo. */
 .banner {
+    display: flex;
+    align-items: center;
     flex: 0 0 100%;
     box-sizing: border-box;
     scroll-snap-align: center;
@@ -164,6 +168,13 @@ body {
 .banner-texto { margin: 0; font-size: var(--vv-texto-cuerpo); }
 .banner-juegue-ya .banner-tarjeta { background: #27ae60; color: var(--vv-color-sobre-oscuro); }
 .banner-juegue-ya .banner-titulo { color: var(--vv-color-sobre-oscuro); font-size: var(--vv-texto-titular); }
+/* La imagen de un banner que la lleva, en lugar del emoji y del título: entera, sin pasar del ancho de la tarjeta. */
+.banner-imagen { display: block; max-width: 100%; max-height: calc(170 * var(--vv-px)); object-fit: contain; }
+/* «¡Juegue ya!», debajo de su imagen, es lo que dice el botón: en grande. */
+.banner-juegue-ya .banner-texto { font-weight: bold; font-size: var(--vv-texto-titular); }
+/* El texto largo del tesoro, con la letra pequeña: con la del cuerpo, en el teléfono de referencia, la tarjeta pasa del
+   borde de abajo en francés, japonés, alemán, ruso y ucraniano, y se lleva los puntos del carrusel (medido; spec 339). */
+.banner-texto-largo .banner-texto { font-size: var(--vv-texto-pequeno); }
 
 .carrusel-flecha {
     position: absolute;

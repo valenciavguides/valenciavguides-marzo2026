@@ -11,12 +11,14 @@
  *      pestaña pasa a decir «<ciudad> be Guides»;
  *   4. los banners de la ciudad, que se deslizan con el dedo, con sus flechas y sus puntos. El primero, «En busca del
  *      tesoro», abre los tres de la aventura: «Juegue ya» (la app, codigo-padre.html), las instrucciones en vídeo y las
- *      instrucciones por escrito.
+ *      instrucciones por escrito. El tesoro, el vídeo y «Juegue ya» llevan su imagen (la `imagen` de su banner) en lugar
+ *      del emoji y del título, y su texto debajo; el del tesoro, con el nombre de la ciudad en el idioma elegido.
  * Lo que dice cada uno, en los doce idiomas: TRADUCCIONES_PORTADA (js/traducciones-ui.js).
  */
 import logger from './logger.js';
 import { montarBanderas, ponerEnMarquesina, rotarFrasesDeCarga } from './utils.js';
 import { MAPEO_IDIOMAS } from './indice-aventuras.js';
+import { LANG_ARCHIVO_PARRAFOS } from './data-loader.js';
 import { TRADUCCIONES_PORTADA, TRADUCCIONES_REANUDACION } from './traducciones-ui.js';
 import { CIUDADES } from './ciudades.js';
 import { EVENTOS } from './valencia/eventos.js';
@@ -39,6 +41,23 @@ if (!TRADUCCIONES_PORTADA[idioma]) idioma = 'es';
 /** Lo que dice `clave` en el idioma elegido (en español, si ese idioma no lo tiene). */
 function texto(clave) {
     return TRADUCCIONES_PORTADA[idioma]?.[clave] ?? TRADUCCIONES_PORTADA.es[clave] ?? '';
+}
+
+/**
+ * La carpeta del idioma elegido en LANG_ARCHIVO_PARRAFOS, la que da nombre a sus imágenes «En busca del tesoro»: la de
+ * dos líneas (`en-busca-<carpeta>.png`, la del banner del tesoro) y la de solo el título (`en-busca-titulo-<carpeta>.png`,
+ * la de «Juegue ya»), la regla de P5 de la selección y del listado de paradas del padre (spec 210). Un idioma sin carpeta
+ * deja esos banners con el emoji y el título, y lo dice el registro.
+ */
+function carpetaDelIdioma() {
+    const carpeta = LANG_ARCHIVO_PARRAFOS[idioma];
+    if (!carpeta) logger.error(`[PORTADA] Sin carpeta para el idioma ${idioma}: los banners salen sin su imagen «En busca del tesoro»`);
+    return carpeta;
+}
+
+/** El nombre de la ciudad `c` en el idioma elegido (sus `nombres`, js/ciudades.js), o el de su pestaña si no lo tiene. */
+function nombreEnElIdioma(c) {
+    return c.nombres?.[idioma] ?? c.nombre;
 }
 
 /** Lo que dice cada elemento con `data-texto` y el título de cada botón con `data-titulo`, en el idioma elegido. */
@@ -163,12 +182,23 @@ function abrirPagina(url) {
     globalThis.open(`${url}?lang=${encodeURIComponent(idioma)}`, '_blank');
 }
 
-const VIDEO = { id: 'video', icono: '🎬', abre: abrirVideo };
+// El vídeo, con Jaime y María con la cámara: la imagen del vídeo de introducción.
+const VIDEO = { id: 'video', icono: '🎬', imagen: () => 'imagenes/imagenes video intro/pareja_camara.png', abre: abrirVideo };
 const ESCRITAS = { id: 'escritas', icono: '📖', abre: () => abrirVentana(proximamente()) };
 
 function bannersDeLaCiudad(c) {
     return [
-        { id: 'tesoro', icono: '🗺️', abre: () => mostrarPaso('paso-aventura') },
+        {
+            id: 'tesoro',
+            icono: '🗺️',
+            clase: 'banner-texto-largo',
+            imagen: () => {
+                const carpeta = carpetaDelIdioma();
+                return carpeta && `imagenes/imagenes-aplicación/en-busca-${carpeta}.png`;
+            },
+            texto: () => texto('tesoroTexto').replace('{ciudad}', nombreEnElIdioma(c)),
+            abre: () => mostrarPaso('paso-aventura'),
+        },
         VIDEO,
         ESCRITAS,
         { id: 'informacion', icono: 'ℹ️', abre: () => abrirPagina(c.paginas.informacion) },
@@ -183,7 +213,16 @@ function bannersDeLaCiudad(c) {
 
 function bannersDeLaAventura() {
     return [
-        { id: 'juegueYa', icono: '▶️', clase: 'banner-juegue-ya', abre: () => { globalThis.location.href = 'codigo-padre.html'; } },
+        {
+            id: 'juegueYa',
+            icono: '▶️',
+            imagen: () => {
+                const carpeta = carpetaDelIdioma();
+                return carpeta && `imagenes/imagenes-aplicación/en-busca-titulo-${carpeta}.png`;
+            },
+            clase: 'banner-juegue-ya',
+            abre: () => { globalThis.location.href = 'codigo-padre.html'; },
+        },
         VIDEO,
         ESCRITAS,
     ];
@@ -205,16 +244,27 @@ function montarCarrusel(carrusel, banners) {
         const tarjeta = document.createElement('button');
         tarjeta.type = 'button';
         tarjeta.className = 'banner-tarjeta';
-        const icono = document.createElement('span');
-        icono.className = 'banner-icono';
-        icono.textContent = b.icono;
-        const titulo = document.createElement('p');
-        titulo.className = 'banner-titulo';
-        titulo.textContent = texto(`${b.id}Titulo`);
+        // Con imagen, la imagen dice lo que dirían el emoji y el título, que queda como su texto alternativo; sin ella, los dos.
+        const src = b.imagen?.();
+        if (src) {
+            const imagen = document.createElement('img');
+            imagen.className = 'banner-imagen';
+            imagen.src = src;
+            imagen.alt = texto(`${b.id}Titulo`);
+            tarjeta.append(imagen);
+        } else {
+            const icono = document.createElement('span');
+            icono.className = 'banner-icono';
+            icono.textContent = b.icono;
+            const titulo = document.createElement('p');
+            titulo.className = 'banner-titulo';
+            titulo.textContent = texto(`${b.id}Titulo`);
+            tarjeta.append(icono, titulo);
+        }
         const explica = document.createElement('p');
         explica.className = 'banner-texto';
-        explica.textContent = texto(`${b.id}Texto`);
-        tarjeta.append(icono, titulo, explica);
+        explica.textContent = b.texto ? b.texto() : texto(`${b.id}Texto`);
+        tarjeta.append(explica);
         tarjeta.addEventListener('click', b.abre);
         banner.append(tarjeta);
         return banner;
