@@ -11,7 +11,7 @@
  *   parada, el inicio o una referencia del mapa, su nombre; un tramo, «inicio → fin». Una referencia puede no tener nombre
  *   (las huellas v13 de la Aventura4): vacío, sin aviso.
  *
- * Los nombres salen de una tabla por idioma, por aventura y por id (js/traducciones-nombres.js, que genera
+ * Los nombres salen de una tabla por idioma, por aventura y por id (js/valencia/traducciones-nombres.js, que genera
  * tools/nombres-en-pantalla/generar.cjs desde los datos y las correcciones del usuario). Sin tabla para el idioma elegido,
  * o sin el punto en ella, se enseña el español y se dice en el registro: una vez por idioma, o por punto si es la tabla la
  * que no lo tiene. Un punto que no está ni en español no tiene nombre: null, y se dice.
@@ -19,7 +19,7 @@
  * Solo lo carga el padre (codigo-padre.html, Script 2: _nombreDe y _rotuloDe): los hijos y el mapa completo reciben el
  * nombre ya compuesto.
  */
-import { NOMBRES } from './traducciones-nombres.js';
+import { NOMBRES } from './valencia/traducciones-nombres.js';
 import { numerosDelId, numeroEnPantalla } from './constants.js';
 import logger from './logger.js';
 

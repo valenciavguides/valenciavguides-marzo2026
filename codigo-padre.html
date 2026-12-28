@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#ff8c00">
+    <meta name="theme-color" content="#F3E9D2">
     <!-- iOS PWA: pantalla de inicio nativa sin barra del navegador -->
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -511,7 +511,7 @@
             width: calc(361.68 * var(--vv-px));
             height: calc(86.31 * var(--vv-px));
             z-index: 3000;
-            object-fit: fill;
+            object-fit: contain;
             display: none; /* Initially hidden until adventure starts */
         }
         /* La banda blanca de detrás del logo: de ancho, el 90 % de la pantalla (decisión del usuario); de alto, el del móvil de
@@ -1726,8 +1726,8 @@
             _fotoQueFalta = null;
         }
 
-        // La marca de agua (spec 221), cuando la foto ya se ve: en las fotos de las aventuras (imagenes/imagenes-aventuras/) y
-        // en las imágenes de cada idioma (imagenes/imagenes-idiomas/; el usuario: «igual»).
+        // La marca de agua (spec 221), cuando la foto ya se ve: en las fotos de las aventuras (imagenes/imagenes-aventuras/valencia/) y
+        // en las imágenes de cada idioma (imagenes/imagenes-idiomas/valencia/; el usuario: «igual»).
         // Mientras carga una imagen, o si no llega, no se ve.
         function _mostrarMarcaDeAgua(wrapper, url) {
             const marca = wrapper?.querySelector('.galeria-marca-agua');
@@ -2249,7 +2249,16 @@
        semitransparente (rgba(0,0,0,0.85), no opaco), así que el botón, siempre
        visible por CSS desde la carga, se ve "sangrando" por debajo sin esta regla.
        Esta regla sí corta esa visibilidad de raíz, con !important, sin importar
-       qué JS la dispare ni en qué orden. */
+       qué JS la dispare ni en qué orden. Los iframes, todos: también hijo5, la
+       herramienta del modo desarrollo, cuyo display y cuya visibility pone
+       _aplicarVisibilidadHijo5. Con sus 1000000 de z-index quedaría encima de esta
+       pantalla (999999) y de los dos diálogos de vuelta (99999); con la regla, se
+       oculta mientras duran, como los demás marcos, y al quitarse la clase se ve
+       con lo que le haya puesto esa función (spec 131, BA-14). hijo2 e hijo3,
+       además, por su id: sus reglas (#hijo2, #hijo3) los dejan siempre a la vista
+       con `visibility: visible !important`, y entre dos !important gana el
+       selector más fuerte; con «body.loading iframe» solo, el de un id ganaría y
+       los dos se verían durante la carga (spec 131, BA-14; spec 315, HE-6). */
     body.loading #mapa,
     body.loading #logo-aventura,
     body.loading #selector-tipo-mapa,
@@ -2258,7 +2267,9 @@
     body.loading #audio-control-overlay,
     body.loading #avisos-dispositivo,
     body.loading .halos-de-la-u,
-    body.loading iframe:not(#hijo5) {
+    body.loading iframe,
+    body.loading #hijo2,
+    body.loading #hijo3 {
         visibility: hidden !important;
         opacity: 0 !important;
     }
@@ -2580,7 +2591,7 @@
         import { ajustarTimeoutPorConexion, calcularDistancia, debounce, direccionNueva, retryUntilAvailable, escaparHTML, importarConReintentos, transformRequestConReintentos, vigilarTesela, pedirPosicionPuntual, consultarPermisoGeolocalizacion, vibrar, rotarFrasesDeCarga, renderTextoConImagenes, volverAPedir, mostrarPulsoValoracion, montarBanderas } from './js/utils.js';
         import { esTelefonoMovil } from './js/device-detection.js';
         import { URL_TESELAS_PNOA, GLIFOS, PINTURA_SATELITE, PINTURA_NOMBRES_DE_CALLE, ATRIBUCION_CALLEJERO, TAMANO_TEXTO_CALLEJERO, TAMANO_TEXTO_POBLACIONES, fuentePNOA, fuenteIGN, capasCallejero, capaNombresSatelite, capaNombresDePoblacion, textoPorZoom, pinturaSateliteEnZoom, conLosNombresArriba, capasDeLosDibujos, fuenteDeLosDibujos, FUENTE_DE_LOS_DIBUJOS, IDS_DE_LOS_PLANOS, PINTURA_NOMBRES_DEL_CALLEJERO, POBLACIONES_HASTA_EL_ZOOM, capaNombresDeLosPlanos, fuenteDeLosNombresDeLosPlanos, FUENTE_DE_LOS_NOMBRES_DE_LOS_PLANOS, fuenteDelMar, capaNombreDelMar, FUENTE_DEL_MAR, PINTURA_DEL_MAR_DEL_CALLEJERO } from './js/estilos-mapa.js';
-        import { DATOS_PADRE } from './js/aventuras-ID-padre.js';
+        import { DATOS_PADRE } from './js/valencia/aventuras-ID-padre.js';
         import { cargarAudios, cargarCoordenadas, cargarTextos, LANG_ARCHIVO_PARRAFOS } from './js/data-loader.js';
         import { irAlFinal, volverAlFinal } from './js/final-aventura.js';
         import { tiempoDeLaAventura, problemaDelReloj, dejarDeVigilarElPlazo } from './js/reloj-aventura.js';
@@ -3678,7 +3689,7 @@
             const imagenes = fotosDe(entrada);
             if (Array.isArray(entrada.imagenes_idioma) && entrada.imagenes_idioma.length) {
                 const carpeta = LANG_ARCHIVO_PARRAFOS[globalThis.idiomaSeleccionado];
-                if (carpeta) imagenes.push(...entrada.imagenes_idioma.map((nombre) => `imagenes/imagenes-idiomas/${carpeta}/${nombre}.jpg`));
+                if (carpeta) imagenes.push(...entrada.imagenes_idioma.map((nombre) => `imagenes/imagenes-idiomas/valencia/${carpeta}/${nombre}.jpg`));
                 else logger.error(`${logPrefix} Sin carpeta de imágenes para el idioma ${globalThis.idiomaSeleccionado}: las de ${entrada.id} no se enseñan`);
             }
             return imagenes;
@@ -4672,7 +4683,9 @@
 
         // La entrada del historial que intercepta «atrás» con una aventura en marcha: la apila esta función, en la
         // activación (Script 2, _hdl_SELECCION_AVENTURA_ACTIVADA, por globalThis), en la reanudación y en cada «atrás»
-        // (el escucha de popstate, que la vuelve a apilar). Sin estado: el escucha no mira la entrada a la que se llega.
+        // (el escucha de popstate, que la vuelve a apilar) y al terminar de cargar un hijo con la aventura en marcha, si su carga
+        // ha dejado su página en el historial (cargarHijo).
+        // Sin estado: el escucha no mira la entrada a la que se llega.
         function _apilarEntradaDeAventura() {
             try { history.pushState(null, ''); } catch (e) { logger.warn('[PADRE][ATRAS] La entrada que intercepta «atrás» no se ha podido apilar:', e?.message); }
         }
@@ -6013,6 +6026,8 @@
         // Si se ve hijo5 lo decide este sitio, y solo este: con el modo desarrollo encendido y en CASA (§24). Lo llama el
         // cambio de modo, por el que pasan la activación, la reanudación, el temporizador de hijo1 y el botón 🛰️ de hijo5: al
         // empezar, con el modo pedido, y al terminar, con el que queda.
+        // Mientras una carga o un diálogo tapan la interfaz (`body.loading`), su regla lo oculta como a los demás marcos, y al
+        // quitarse se ve con lo que haya puesto este sitio (spec 131, BA-14).
         function _aplicarVisibilidadHijo5(modo) {
             const el = document.getElementById('hijo5');
             if (!el) return;
@@ -6397,9 +6412,20 @@
                 iframeEl.style.display = visible ? 'block' : 'none';
                 iframeEl.style.visibility = visible ? 'visible' : 'hidden';
             }
+            const entradasAntes = history.length; // para saber, cargado el hijo, si ha dejado su página en el historial
             logger.info(`[PADRE] Asignando src a ${iframe.id}: ${iframe.src}`);
             iframeEl.src = iframe.src;
             await globalThis.__vv_stateManager.crearPromiseHijoListo(iframe.id);
+            // Con una aventura en marcha, la carga de un hijo puede dejar su página en el historial encima de la entrada que
+            // intercepta «atrás»: WebKit la deja (medido en iphone12 con hijo5, cargado a media aventura con el modo desarrollo:
+            // el historial pasa de 3 entradas a 4, y el primer «atrás» devuelve hijo5 a la página en blanco sin abrir el diálogo).
+            // Chromium y Firefox no dejan nada, y WebKit tampoco con los hijos de P15, que se cargan antes de esa entrada. Si el
+            // historial ha crecido, se vuelve a apilar la entrada encima, y el primer «atrás» sigue siendo del padre (spec 131,
+            // BA-15); si no, se queda como lo ha dejado el navegador, sin una entrada de más (BA-16).
+            if (_hayAventuraEnMarcha() && history.length > entradasAntes) {
+                logger.info(`[PADRE][ATRAS] ${iframe.id} ha dejado su página en el historial con la aventura en marcha: se vuelve a apilar encima la entrada que intercepta «atrás»`);
+                _apilarEntradaDeAventura();
+            }
             if (visibilidad !== 'no-tocar') {
                 iframeEl.style.display = '';
                 iframeEl.style.visibility = 'visible';
@@ -7790,7 +7816,7 @@
 
         // A diferencia de obtenerAudioIdActivoPadre (solo mira si HAY una referencia de
         // audio asignada a la parada/tramo), esta comprueba si el fichero real detrás de
-        // esa referencia existe: campo .file no vacío en js/audios-aventuras.js, que lo
+        // esa referencia existe: campo .file no vacío en js/valencia/audios-aventuras.js, que lo
         // lleva vacío en los idiomas sin grabar.
         // Lee __vv_AUDIOS_AVENTURAS directamente (poblado en Fase 2, siempre síncrono e
         // independiente del modo de datos) en vez de pasar por data-loader.js/_resolverAudioData,
@@ -8760,7 +8786,7 @@
                 if (!siguiente || siguiente.tipo !== 'tramo') return;
 
                 // La URL del vídeo se lee de coordenadas-aventuras.js, NO de elementosIDpadre.
-                // Sus elementos (js/aventuras-ID-padre.js) solo llevan padreid/tipo/nombre/
+                // Sus elementos (js/valencia/aventuras-ID-padre.js) solo llevan padreid/tipo/nombre/
                 // tramo_id/numero_mapa/texto_id/audio_id — el campo `video` NO EXISTE ahí, así
                 // que la comprobación anterior (`!siguiente.video`) salía siempre por
                 // `undefined` y esta precarga no llegaba a ejecutarse nunca. En silencio
@@ -10516,7 +10542,7 @@
             const carpeta = LANG_ARCHIVO_PARRAFOS[idioma];
             if (!carpeta) logger.error(`[PADRE][LISTADO] Sin carpeta para el idioma ${idioma}: el listado sale sin la imagen «En busca del tesoro»`);
             scroll.innerHTML = `
-                <img class="listado-paradas-logo" src="imagenes/imagenes-aplicación/logo-alargado.png" alt="Valencia VGuides">
+                <img class="listado-paradas-logo" src="imagenes/imagenes-aplicación/logo_alargado_3.png" alt="València be Guides">
                 ${carpeta ? `<img class="listado-paradas-en-busca" src="imagenes/imagenes-aplicación/en-busca-${carpeta}.png" alt="En busca del tesoro">` : ''}
                 <div class="listado-paradas-filas">${filas.map(_renderizarFilaListadoParadas).join('')}</div>
             `;

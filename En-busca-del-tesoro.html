@@ -208,7 +208,7 @@
     .pulso-valoracion { z-index: 2147483000; }
     /* Pantalla 2 — selección de idioma: la rejilla de las 12 banderas (css/banderas.css), sin barra de desplazamiento */
     #pantalla2 { overflow: hidden; }
-    .reto-box { background: #fff8e7; color: var(--vv-color-texto); border-radius: 1.25rem; padding: calc(8.22 * var(--vv-px)); border: 0.3125rem solid blue; width: min(95vw, 92vmin); max-width: none; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .reto-box { background: #fff8e7; color: var(--vv-color-texto); border-radius: 1.25rem; padding: calc(8.22 * var(--vv-px)); border: 0.3125rem solid blue; width: calc(378.12 * var(--vv-px-ventana)); max-width: none; flex: 1; min-height: 0; display: flex; flex-direction: column; }
     /* Cada respuesta, de css/reto.css (montarRespuestas, js/utils.js), la misma que en los retos de la aventura; el espacio
        entre una y otra, el de esta caja. */
     .reto-box .respuesta { margin: calc(2.466 * var(--vv-px)) 0; }
@@ -290,7 +290,7 @@
         border-radius: 0.5rem;
       }
 
-    /* P10, P15, P18: sin padding lateral para que la caja ocupe el 95vw limpio */
+    /* P10, P15, P18: sin padding lateral para que la caja tenga su ancho entero */
     #pantalla18, #pantalla10, #pantalla15 {
       justify-content: flex-start;
       padding-top: 2.5rem;
@@ -304,8 +304,8 @@
     #pantalla18 #agradecimientos-contenido, #pantalla10 #terminos-contenido, #pantalla15 #normativa-contenido {
       flex: 1;
       min-height: 0;
-      width: 95vw;
-      max-width: 95vw;
+      width: calc(390.45 * var(--vv-px-ventana));
+      max-width: calc(390.45 * var(--vv-px-ventana));
       max-height: none;
       overflow-x: hidden;
       overflow-y: auto;
@@ -357,7 +357,7 @@
       flex: 1;
       min-height: 0;
       width: 100%;
-      max-width: 95vw;
+      max-width: calc(390.45 * var(--vv-px-ventana));
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -558,7 +558,7 @@
     </div>
   </div>
 
-  <!-- P10: Términos y Condiciones (carga dinámica desde publico/textos/<idioma>/terminos.json) -->
+  <!-- P10: Términos y Condiciones (carga dinámica desde publico/valencia/textos/<idioma>/terminos.json) -->
   <div class="pantalla" id="pantalla10">
     <div class="free-demo">FREE DEMO</div>
     <div id="terminos-contenido" class="texto-box" onscroll="comprobarLeidoHastaAbajo(this.id)">
@@ -632,7 +632,7 @@
   <!-- P14: Código de activación y email -->
   <div class="pantalla" id="pantalla14" style="background-color:orange;">
     <div class="free-demo">FREE DEMO</div>
-    <div style="background:#fff8e7; padding:1.5rem; border-radius:1.25rem; margin:0.5rem auto; max-width:95vw; width:95vw; box-sizing:border-box; box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.4);">
+    <div style="background:#fff8e7; padding:1.5rem; border-radius:1.25rem; margin:0.5rem auto; max-width:calc(390.45 * var(--vv-px-ventana)); width:calc(390.45 * var(--vv-px-ventana)); box-sizing:border-box; box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.4);">
       <div style="text-align:center; margin-bottom:1.25rem;">
         <div style="display:flex; justify-content:center; align-items:flex-start; margin-bottom:0.625rem;">
           <div style="font-size:3rem; margin-top:-0.125rem;">🔑</div>
@@ -785,7 +785,7 @@
 
   <!-- Overlay: Aviso de audios no disponibles -->
   <div id="audio-warning-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; height:100dvh; z-index:9999; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; padding-bottom:var(--gap-inferior);">
-    <div style="background:#fff8e7; padding:2rem; border-radius:1.25rem; margin:1.25rem; max-width:90vw; box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.5); text-align:center;">
+    <div style="background:#fff8e7; padding:2rem; border-radius:1.25rem; margin:1.25rem; max-width:calc(369.9 * var(--vv-px-ventana)); box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.5); text-align:center;">
       <div style="font-size:3rem; margin-bottom:1rem;">🔇</div>
       <p id="audio-warning-text" style="color:var(--vv-color-texto); margin:0 0 1.5rem 0;"></p>
       <!-- Sí o no, con las bolas, como P3: la ✗ que rueda dice que no (vuelve a las banderas) y la bola verde, que sí;
@@ -830,7 +830,7 @@
 
     let audioCargado = false;
     let textoCargado = false;
-    // La demo gratis (la selección hasta el código) lee lo que enseña de las aventuras de la carpeta pública, `publico/`:
+    // La demo gratis (la selección hasta el código) lee lo que enseña de las aventuras de la carpeta pública, `publico/valencia/`:
     // copias que hace tools/build-demo.js de los originales —solo de las piezas que enseña—, con una carpeta por tipo y, en
     // ella, una por idioma (la de su fichero de párrafos). Los originales son del backend y la demo no los pide (guía,
     // §22.0 n.º 26 y n.º 29). Todo pasa por _leerPublico(): el puzzle (P6), los retos R-1 (P8) y R-2 (P16), el aviso «sin
@@ -844,22 +844,22 @@
     globalThis._devModeActivo = globalThis._devModeActivo || false;
     let timerProgresoCarga = null;
     // La foto de fondo de cada tarjeta de aventura (P7, P9 y P13). La enseña la demo, antes del código: por eso pide su
-    // copia de la carpeta pública (el original, en imagenes/imagenes-aventuras/, es del backend; guía, §22.0 n.º 29).
+    // copia de la carpeta pública (el original, en imagenes/imagenes-aventuras/valencia/, es del backend; guía, §22.0 n.º 29).
     const IMAGENES_AVENTURAS = {
-      'Aventura1': 'publico/imagenes/plaza_de_la_almoina.jpg',
-      'Aventura2': 'publico/imagenes/plaza_de_la_virgen.jpg',
-      'Aventura3': 'publico/imagenes/pano_cac.jpg',
-      'Aventura4': 'publico/imagenes/parque_de_cabecera_lake_side.jpg',
-      'Aventura5': 'publico/imagenes/antiguo_orfanato.jpg',
-      'AventuraFallas': 'publico/imagenes/fallas_castillo.jpg',
-      'Aventura34km': 'publico/imagenes/aventura_34km.jpg',
+      'Aventura1': 'publico/valencia/imagenes/plaza_de_la_almoina.jpg',
+      'Aventura2': 'publico/valencia/imagenes/plaza_de_la_virgen.jpg',
+      'Aventura3': 'publico/valencia/imagenes/pano_cac.jpg',
+      'Aventura4': 'publico/valencia/imagenes/parque_de_cabecera_lake_side.jpg',
+      'Aventura5': 'publico/valencia/imagenes/antiguo_orfanato.jpg',
+      'AventuraFallas': 'publico/valencia/imagenes/fallas_castillo.jpg',
+      'Aventura34km': 'publico/valencia/imagenes/aventura_34km.jpg',
     };
 
     // ============================================================
     // LOS TEXTOS QUE HAY QUE LEER HASTA ABAJO: TÉRMINOS (P10), NORMATIVA (P15) Y AGRADECIMIENTOS (P18)
     // ============================================================
     // Las tres ventanas de texto y lo propio de cada una: su pantalla, su cuadro, su botón de seguir y lo que dice si su
-    // idioma no tiene texto. Su texto es el de publico/textos/<idioma>/<nombre>.json (_textoPublico), y su marca de «ya
+    // idioma no tiene texto. Su texto es el de publico/valencia/textos/<idioma>/<nombre>.json (_textoPublico), y su marca de «ya
     // cargado», la de su nombre en _textosCargados.
     const _VENTANAS_DE_TEXTO = {
       terminos: { pantalla: 10, cuadro: 'terminos-contenido', boton: 'btn-aceptar-terminos', sinTexto: 'Los términos para este idioma no están disponibles aún.' },
@@ -945,7 +945,7 @@
     }
 
     /**
-     * Un JSON de la carpeta pública, por su ruta entera (publico/…), una vez por ruta (un fallo no se guarda: se puede volver
+     * Un JSON de la carpeta pública, por su ruta entera (publico/valencia/…), una vez por ruta (un fallo no se guarda: se puede volver
      * a pedir). Por pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga. Con `deFondo`, lo que
      * se adelanta antes de que el usuario lo pida: sus intentos fallidos no enseñan el aviso. Si el usuario lo pide mientras
      * va de fondo, le sirve esa misma petición, sin otra, y el aviso sale si se rinde.
@@ -1050,7 +1050,7 @@
 
     /** El texto de una ventana (su nombre en _VENTANAS_DE_TEXTO) en un idioma: su HTML. Con `deFondo`, como en _leerPublico. */
     async function _textoPublico(nombre, idioma, { deFondo = false } = {}) {
-      return (await _leerPublico(`publico/textos/${await _carpetaIdioma(idioma)}/${nombre}.json`, { deFondo })).html;
+      return (await _leerPublico(`publico/valencia/textos/${await _carpetaIdioma(idioma)}/${nombre}.json`, { deFondo })).html;
     }
 
     /**
@@ -1061,8 +1061,8 @@
     async function _piezasDemo(aventura, idioma) {
       const carpeta = await _carpetaIdioma(idioma);
       const [retos, audios, parrafos, intro, { ensamblarTexto }] = await Promise.all([
-        _leerPublico(`publico/retos/${carpeta}/retos.json`), _leerPublico(`publico/audios/${carpeta}/audios.json`),
-        _leerPublico(`publico/textos/${carpeta}/parrafos.json`), _leerPublico('publico/textos/intro.json'),
+        _leerPublico(`publico/valencia/retos/${carpeta}/retos.json`), _leerPublico(`publico/valencia/audios/${carpeta}/audios.json`),
+        _leerPublico(`publico/valencia/textos/${carpeta}/parrafos.json`), _leerPublico('publico/valencia/textos/intro.json'),
         import('./js/data-loader.js'),
       ]);
       const audio = audios[aventura];
@@ -1232,7 +1232,7 @@
     }
 
     // ============================================================
-    // P11: CARGAR AUDIO INTRO DESDE publico/audios/<idioma>/
+    // P11: CARGAR AUDIO INTRO DESDE publico/valencia/audios/<idioma>/
     // (audio_id dinámico: audio-intro-xx según idioma)
     // ============================================================
     function _formatearTiempoAudioIntro(segundos) {
@@ -1314,7 +1314,7 @@
     }
 
     // ============================================================
-    // P8 Y P16: LOS DOS RETOS DE LA SELECCIÓN, DESDE publico/retos/<idioma>/retos.json
+    // P8 Y P16: LOS DOS RETOS DE LA SELECCIÓN, DESDE publico/valencia/retos/<idioma>/retos.json
     // (reto_id dinámico: R1-AvX-xx y R2-AvX-xx según aventura e idioma)
     // ============================================================
     // El R-1 (P8) y el R-2 (P16) se montan igual: la pregunta, una opción por radio con su ✓ y su ✗ escondidas, y el botón,
@@ -1430,7 +1430,7 @@
     }
 
     // ============================================================
-    // PUZZLE DE INTRODUCCIÓN (pantalla6): CARGAR DESDE publico/puzzles/puzzles.json
+    // PUZZLE DE INTRODUCCIÓN (pantalla6): CARGAR DESDE publico/valencia/puzzles/puzzles.json
     // ============================================================
     /*
      * El puzzle avisa por el bus, como todo lo demás.
@@ -1458,7 +1458,7 @@
       let puzzles;
       try {
         // Si no llega, la pantalla se queda sin el botón de continuar: el puzzle no se salta.
-        puzzles = await _conseguir('P6-puzzle', () => _leerPublico('publico/puzzles/puzzles.json'), () => { void cargarPuzzle(); });
+        puzzles = await _conseguir('P6-puzzle', () => _leerPublico('publico/valencia/puzzles/puzzles.json'), () => { void cargarPuzzle(); });
       } catch (error) {
         (globalThis.logger || console).error('[SELECCION] El puzzle no ha llegado: P6 lo espera', error);
         return;
@@ -1557,7 +1557,7 @@
       const overlay = document.createElement('div');
       overlay.id = '_p14-error-overlay';
       overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999999;display:flex;align-items:center;justify-content:center;padding:1rem;box-sizing:border-box;';
-      overlay.innerHTML = `<div style="background:#fff8e7;border-radius:1rem;padding:1.75rem 1.5rem;width:min(90vw,24rem);text-align:center;box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.4);">
+      overlay.innerHTML = `<div style="background:#fff8e7;border-radius:1rem;padding:1.75rem 1.5rem;width:min(calc(369.9 * var(--vv-px-ventana)),24rem);text-align:center;box-shadow:0 0.375rem 1.5625rem rgba(0,0,0,0.4);">
           <div style="font-size:2.5rem;margin-bottom:0.5rem;">🔒</div>
           <p class="vv-titulo" style="color:#c0392b;font-size:var(--vv-texto-titulo);font-weight:bold;margin:0 0 0.75rem 0;">${t.titulo}</p>
           <p style="color:var(--vv-color-texto);font-size:var(--vv-texto-cuerpo);margin:0 0 1.25rem 0;">${t.cuerpo}</p>
@@ -2027,22 +2027,22 @@
       if (!overlay || !img) return;
 
       const aventura = aventuraSeleccionada;
-      // La imagen sale de la tabla de las rutas (js/mapas-de-ruta.js), por el nombre de la aventura, y no del nombre del
+      // La imagen sale de la tabla de las rutas (js/valencia/mapas-de-ruta.js), por el nombre de la aventura, y no del nombre del
       // fichero adivinado a partir del de la aventura: `AventuraFallas` no lleva número y `Aventura34km` no sigue la forma de
       // las demás. La tabla y la imagen se piden como lo que pide el usuario (§31.1): con el primer intento fallido sale el
       // aviso de lo que no llega del padre, y si no llegan la pantalla se queda en P7, sin saltarse la ruta. La ventana se abre
       // con la pulsación siguiente, cuando ya han llegado, como las demás ventanas.
       let tabla;
       try {
-        tabla = await _conseguir('P7-mapas', async () => (await import('./js/utils.js')).importarConReintentos('./js/mapas-de-ruta.js'));
+        tabla = await _conseguir('P7-mapas', async () => (await import('./js/utils.js')).importarConReintentos('./js/valencia/mapas-de-ruta.js'));
       } catch (error) {
         (globalThis.logger || console).error('[SELECCION] La tabla de las rutas no ha llegado: P7 espera, y se vuelve a pedir:', error?.message || error);
         return;
       }
       // La tabla nombra el original; la selección enseña su copia pública, con el mismo nombre en
-      // publico/imagenes/mapas-de-ruta/ (la hace tools/build-demo.js).
+      // publico/valencia/imagenes/mapas-de-ruta/ (la hace tools/build-demo.js).
       const original = tabla.MAPAS_DE_RUTA?.[aventura] || null;
-      const rutaMapa = original ? `publico/imagenes/mapas-de-ruta/${original.split('/').pop()}` : null;
+      const rutaMapa = original ? `publico/valencia/imagenes/mapas-de-ruta/${original.split('/').pop()}` : null;
       if (!rutaMapa) {
         // Una aventura sin imagen no enseña la de otra: se sigue adelante, como al cerrarla.
         (globalThis.logger || console).warn('[SELECCION] No hay imagen de la ruta para', aventura, '— se continúa sin mostrarla');
@@ -2100,7 +2100,7 @@
     }
 
     // ============================================================
-    // P11: CARGAR TEXTO INTRO DESDE publico/textos/ (lo monta ensamblarTexto con la copia pública de sus párrafos)
+    // P11: CARGAR TEXTO INTRO DESDE publico/valencia/textos/ (lo monta ensamblarTexto con la copia pública de sus párrafos)
     // (texto_id dinámico: txt-intro-xx según idioma)
     // ============================================================
     async function cargarTextoIntro() {

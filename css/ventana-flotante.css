@@ -5,13 +5,18 @@
  * pantallas del final de la aventura), hijo4, hijo6 y mapa-completo, y ninguna ventana lleva su propio tamaño ni su propio
  * marco.
  *
- * Nada en px fijos: cada pantalla es distinta. El ancho y el alto salen de la pantalla; el grosor, las esquinas y la sombra,
+ * Nada en px fijos: cada pantalla es distinta. El alto sale de la pantalla; el ancho, de la unidad de las ventanas (abajo);
+ * y el grosor, las esquinas y la sombra,
  * de la letra raíz del padre, 18 px del móvil de referencia por la regla de tres (`calc(18 * var(--vv-px))`,
  * js/escala.js), que aquí se escribe entera para que mida lo mismo en cualquier documento (cada uno tiene la suya).
  *
  *   `--vv-naranja`          el naranja de los marcos (y de la ✗ común): el que más se repite en las ventanas y los carteles,
  *                           y el que deja ver el verde y el rojo de los retos.
- *   `--vv-ventana-ancho`    `min(99vw, 99vmin)`.
+ *   `--vv-ventana-ancho`    el 99 % del ancho del móvil de referencia, 406,89 de sus 411 px, en la unidad de las ventanas
+ *                           (`--vv-px-ventana`, js/escala.js): con la pantalla de pie, el 99 % de su ancho, también en una
+ *                           tableta o con las barras del navegador a la vista; tumbada (un ordenador, una tableta o el
+ *                           móvil en horizontal), la forma de la ventana del móvil de referencia, y no casi toda la
+ *                           pantalla (decisión del usuario, con fotos de las dos). Así miden también las demás ventanas.
  *   `--vv-ventana-alto`     la pantalla menos sus dos huecos: arriba, la muesca; abajo, 1,5 letras y la barra del sistema.
  *                           Un documento que ya está dentro de esa zona (mapa-completo, dentro de su capa del padre) pone
  *                           los dos huecos a 0.
@@ -30,7 +35,7 @@
     --vv-ventana-sombra: 0 calc(var(--vv-letra-padre) * 0.9375) calc(var(--vv-letra-padre) * 3.125) rgba(0, 0, 0, 0.7);
     --vv-hueco-arriba: env(safe-area-inset-top, 0px);
     --vv-hueco-abajo: calc(var(--vv-letra-padre) * 1.5 + env(safe-area-inset-bottom, 0px));
-    --vv-ventana-ancho: min(99vw, 99vmin);
+    --vv-ventana-ancho: calc(406.89 * var(--vv-px-ventana));
     --vv-ventana-alto: calc(100vh - var(--vv-hueco-arriba) - var(--vv-hueco-abajo));
 }
 

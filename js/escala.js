@@ -14,6 +14,12 @@
  *
  *   - `--vv-px`, en <html>: un píxel del móvil de referencia en esta pantalla, u px. Una medida se escribe
  *     `calc(N * var(--vv-px))`, con N lo que mide en el móvil de referencia.
+ *   - `--vv-px-ventana`, en <html>: la unidad del ancho de las ventanas. Con la pantalla de pie (tan alta como ancha, o
+ *     más), ancho ÷ 411 px: cada ventana ocupa la misma parte del ancho que en el móvil de referencia, también en una
+ *     tableta o en un móvil con las barras del navegador a la vista, donde u la estrecharía. Tumbada (más ancha que
+ *     alta: un ordenador, una tableta o el móvil en horizontal), u, y la ventana tiene la forma de la del móvil de
+ *     referencia en lugar de estirarse a lo ancho (decisión del usuario, con fotos de las dos pantallas). Un ancho de
+ *     ventana se escribe `calc(N * var(--vv-px-ventana))`, y nada más la usa (spec 286, ME-7).
  *   - `globalThis.escala.factor()`: u, para lo que se mide en JavaScript.
  *   - `globalThis.escala.alCambiar(fn)`: avisa a fn de cada cambio de tamaño de la pantalla o de este documento (el de
  *     su marco, en un iframe), después de poner el número, con la página colocada. Lo que tiene que enterarse de eso se
@@ -25,10 +31,19 @@
  * hasta que cabe; medido en Chrome de móvil, una página 9 px más ancha que una pantalla de 411 daba una ventana de 420),
  * y la caja de la raíz sigue siendo la de la pantalla (spec 285, ER-6).
  *
- * Se recalcula cuando cambia el tamaño de la pantalla, y de eso avisa un testigo: una caja invisible, fija y de borde a
- * borde, que cada documento pone en su raíz y mira con un ResizeObserver. El navegador da el tamaño nuevo del testigo
- * después de colocar la página con él, cuando la caja de la raíz ya lo tiene, así que el número se escribe con la página
- * colocada. Un iframe mira además el testigo de la ventana de arriba, con un ResizeObserver de esa ventana, que lo atiende
+ * Se recalcula cuando cambia el tamaño de la pantalla, y de eso avisa un testigo: una caja invisible que cada documento
+ * pone en su raíz, del tamaño de la caja de la raíz (absoluta, en su esquina y al 100 % de ancho y de alto: su bloque
+ * contenedor es esa caja), y que mira con un ResizeObserver. El navegador da el tamaño nuevo del testigo después de
+ * colocar la página con él, cuando la caja de la raíz ya lo tiene, así que el número se escribe con la página colocada.
+ * El testigo mide la misma caja que el número, y no la ventana fija (`position: fixed`): en un móvil no cambian siempre
+ * a la vez (la ventana fija crece con una página más ancha que la pantalla, como la ventana del párrafo anterior), y un
+ * testigo de la ventana fija no avisa cuando cambia solo la caja de la raíz: el número se queda con la pantalla anterior
+ * (medido en Chromium de móvil, con una página de 1000 px: de 411 × 822 a 400 × 800, la ventana fija seguía en
+ * 1000 × 2000 y el número, en 1, no en 0,973; spec 285, ER-9). En el móvil del usuario, con la app instalada, tras
+ * cerrarla y abrirla, el padre se había quedado con el número de una pantalla unos 56 px más baja, 0,93, y sus marcos
+ * tenían el de la pantalla, 1 (medido en su captura: los botones del desplegable del audio, que pinta el padre, al 93 %
+ * de los de las columnas, que pintan sus marcos): el botón de arriba de cada columna salía cortado.
+ * Un iframe mira además el testigo de la ventana de arriba, con un ResizeObserver de esa ventana, que lo atiende
  * cuando ella pinta: un iframe oculto no pinta ni cambia de tamaño cuando cambia la pantalla. Lo mira sin tocarlo (ningún
  * frame toca el DOM de otro, guía §10.22): lo pone el escala.js de la ventana de arriba, que corre en su <head>, antes de
  * que exista ningún iframe.
@@ -62,11 +77,21 @@
         return Math.min(caja.clientWidth / ANCHO, caja.clientHeight / ALTO);
     }
 
+    /**
+     * La unidad del ancho de las ventanas, con la misma caja que u (la de la raíz de la ventana de arriba): de pie (tan
+     * alta como ancha, o más), ancho ÷ 411; tumbada, u.
+     */
+    function factorDeVentana() {
+        const caja = arriba.document.documentElement;
+        return caja.clientWidth <= caja.clientHeight ? caja.clientWidth / ANCHO : factor();
+    }
+
     /** A quién se avisa de cada cambio de tamaño (alCambiar). */
     const avisos = new Set();
 
     function aplicar() {
         document.documentElement.style.setProperty('--vv-px', `${factor()}px`);
+        document.documentElement.style.setProperty('--vv-px-ventana', `${factorDeVentana()}px`);
         for (const aviso of avisos) {
             try {
                 aviso();
@@ -85,12 +110,16 @@
         avisos.add(fn);
     }
 
-    /** El testigo de este documento, en su raíz: su <body>, mientras corre su <head>, todavía no existe. */
+    /**
+     * El testigo de este documento, en su raíz (su <body>, mientras corre su <head>, todavía no existe), del tamaño de la caja
+     * de la raíz: absoluto, en su esquina y al 100 %, con esa caja de bloque contenedor (la única raíz que se coloca, la de
+     * hijo1, mide el 100 % de ancho y de alto, sin borde ni margen: la misma caja; spec 285, ER-10).
+     */
     function ponerTestigo() {
         const testigo = document.createElement('div');
         testigo.id = TESTIGO;
         testigo.setAttribute('aria-hidden', 'true');
-        testigo.style.cssText = 'position: fixed; inset: 0; visibility: hidden; pointer-events: none; contain: strict;';
+        testigo.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; contain: strict;';
         document.documentElement.appendChild(testigo);
         return testigo;
     }

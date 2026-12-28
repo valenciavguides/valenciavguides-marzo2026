@@ -41,7 +41,7 @@ export function modoDeInicio(dev) {
 
 /**
  * Los tipos de elemento que son puntos del recorrido de una aventura: los que tienen su entrada en la tabla del mapa
- * (js/coordenadas-aventuras.js). Las filas pre-intro1 e intro de js/aventuras-ID-padre.js no la tienen. Lo leen la lista
+ * (js/valencia/coordenadas-aventuras.js). Las filas pre-intro1 e intro de js/valencia/aventuras-ID-padre.js no la tienen. Lo leen la lista
  * de hijo5 y el listado de paradas (codigo-padre.html), el destino del GPS (js/funciones-mapa.js) y la comprobación de
  * los datos (tools/verificar-datos-aventuras.js).
  */
@@ -93,7 +93,7 @@ export function numeroEnPantalla(numero) {
 export const CAMPO_DE_FOTO = /^imagen(?:[2-9]|[1-9]\d+)?$/;
 
 /**
- * Las fotos de un punto del mapa (una entrada de js/coordenadas-aventuras.js), en el orden de su número: todas las que
+ * Las fotos de un punto del mapa (una entrada de js/valencia/coordenadas-aventuras.js), en el orden de su número: todas las que
  * lleve, sin tope (decisión del usuario); un campo vacío no cuenta, y las de detrás salen igual. Con ella las leen la
  * ventana de la imagen y la precarga que la adelanta (codigo-padre.html) y los guiones (tools/lib/guiones.js).
  */

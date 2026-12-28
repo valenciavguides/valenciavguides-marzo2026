@@ -147,3 +147,20 @@ h2 {
 h3 {
     font-size: var(--vv-texto-destacado);
 }
+
+/* BOCETO 1: el logo alargado dentro de un texto. Los nuevos llevan un margen transparente arriba y abajo (los alargados
+   de todas las ciudades miden lo mismo); con esta altura, lo que se ve del de València mide 1,6 veces la letra y lo del de
+   España, 1,9 (el suyo tiene letras más pequeñas), y los márgenes negativos dejan el renglón como estaba. Pisa el estilo
+   que lleva cada etiqueta (height: 1.4em) y el de .texto-imagen-inline. */
+img[src$="logo_alargado_3.png"][style*="1.4em"], img.texto-imagen-inline[src$="logo_alargado_3.png"] {
+    height: 2.524em !important;
+    vertical-align: -0.27em !important;
+    margin: -0.52em 0 -0.404em !important;
+    position: static !important;
+}
+img[src$="logo-espana-alargado.png"][style*="1.4em"], img.texto-imagen-inline[src$="logo-espana-alargado.png"] {
+    height: 2.436em !important;
+    vertical-align: -0.32em !important;
+    margin: -0.521em 0 -0.015em !important;
+    position: static !important;
+}

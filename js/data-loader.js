@@ -102,9 +102,9 @@ function getCacheKey(...parts) {
 // CÓMO SE PIDE (los dos modos)
 // ═══════════════════════════════════════════════════
 
-/** Un módulo de datos de js/, en modo 'local', con plazo y reintentos (importarConReintentos, js/utils.js). */
+/** Un módulo de datos de la ciudad (js/valencia/), en modo 'local', con plazo y reintentos (importarConReintentos, js/utils.js). */
 async function importarDatos(fichero) {
-    return importarConReintentos(new URL(`./${fichero}`, import.meta.url));
+    return importarConReintentos(new URL(`./valencia/${fichero}`, import.meta.url));
 }
 
 /** El cliente de la API, en modo 'api': cada método pide por fetchWithRetry, con el token de la sesión. */
@@ -140,7 +140,7 @@ export async function cargarCoordenadas(aventuraId) {
 }
 
 // Mapa idioma → nombre de archivo de párrafos. Es también el nombre de la carpeta de cada idioma en la carpeta pública de
-// la demo gratis (publico/<tipo>/<idioma>/): con él escribe tools/build-demo.js las copias y las lee la selección.
+// la demo gratis (publico/valencia/<tipo>/<idioma>/): con él escribe tools/build-demo.js las copias y las lee la selección.
 export const LANG_ARCHIVO_PARRAFOS = {
     es: 'espanol',        en: 'ingles',      fr: 'frances',
     it: 'italiano',       nl: 'neerlandes',  ja: 'japones',
@@ -156,7 +156,7 @@ async function cargarMapaParrafos(idioma) {
     if (parrafosCache.has(idioma)) return parrafosCache.get(idioma);
     const archivo = LANG_ARCHIVO_PARRAFOS[idioma];
     if (!archivo) return {};
-    const url = new URL(`./parrafos-textos/parrafos-texto-${archivo}.json`, import.meta.url);
+    const url = new URL(`./valencia/parrafos-textos/parrafos-texto-${archivo}.json`, import.meta.url);
     const mapa = await pedirJson(url);
     logger.info(`[DataLoader] Párrafos "${idioma}": ${Object.keys(mapa).length} entradas`);
     parrafosCache.set(idioma, mapa);

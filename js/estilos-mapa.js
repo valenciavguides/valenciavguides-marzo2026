@@ -27,7 +27,7 @@
 import { CONFIG } from './config.js';
 import { cargarScriptConReintentos, importarConReintentos, transformRequestConReintentos } from './utils.js';
 import logger from './logger.js';
-import { NOMBRES_DE_LOS_PLANOS, PLANOS_DE_PAJARO } from './planos-de-pajaro.js';
+import { NOMBRES_DE_LOS_PLANOS, PLANOS_DE_PAJARO } from './valencia/planos-de-pajaro.js';
 
 /** Las ortofotos del PNOA (máxima actualidad), en el servicio WMTS del IGN, con la rejilla de teselas de la web (z/x/y). */
 export const URL_TESELAS_PNOA = 'https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&version=1.0.0&layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}&format=image/jpeg';
@@ -649,7 +649,7 @@ export function dibujosDeLosMonumentosEn(mapa, opciones) {
 }
 
 /**
- * Los planos de pájaro (js/planos-de-pajaro.js): cada uno, una imagen con sus cuatro esquinas en el mapa (una fuente
+ * Los planos de pájaro (js/valencia/planos-de-pajaro.js): cada uno, una imagen con sus cuatro esquinas en el mapa (una fuente
  * `image`) y su capa `raster`, debajo de los dibujos de los monumentos y de lo que dibuja la app. En el mapa del padre se
  * ve entero hasta el zoom FUNDIDO_DE_LOS_PLANOS.desde, se desvanece hasta FUNDIDO_DE_LOS_PLANOS.hasta, un zoom entero, y
  * desde él no se pinta (su `maxzoom`): ahí salen los dibujos de lo que hay dentro (js/dibujos-del-mapa.js). El estilo no
@@ -659,7 +659,7 @@ export function dibujosDeLosMonumentosEn(mapa, opciones) {
  * o, el de una zona en la que la ruta no entra, sin ninguno: ese se ve a todas las distancias.
  */
 export const CAPAS_DE_LOS_PLANOS = 'planos-';
-export const FUNDIDO_DE_LOS_PLANOS = Object.freeze({ desde: 16.5, hasta: 17 });
+export const FUNDIDO_DE_LOS_PLANOS = Object.freeze({ desde: 18.5, hasta: 19 });
 /**
  * El mapa completo (decisión del usuario): de lejos, la ruta, sus planos de pájaro y sus píldoras, y ningún dibujo suelto;
  * al acercarse, del zoom `desde` al `hasta`, los planos se desvanecen y aparecen los dibujos (capasDeLosDibujos,
@@ -696,7 +696,7 @@ export function ponerElPlano(mapa, plano, url, fundido = FUNDIDO_DE_LOS_PLANOS) 
 export const FUENTE_DE_LOS_NOMBRES_DE_LOS_PLANOS = 'nombres-de-los-planos';
 export const CAPAS_DE_LOS_NOMBRES_DE_LOS_PLANOS = 'nombres-de-los-planos-';
 
-/** La fuente de los nombres de las poblaciones de los planos (NOMBRES_DE_LOS_PLANOS, js/planos-de-pajaro.js): un punto por nombre. */
+/** La fuente de los nombres de las poblaciones de los planos (NOMBRES_DE_LOS_PLANOS, js/valencia/planos-de-pajaro.js): un punto por nombre. */
 export function fuenteDeLosNombresDeLosPlanos() {
     return {
         type: 'geojson',
@@ -710,7 +710,7 @@ export function fuenteDeLosNombresDeLosPlanos() {
 }
 
 /**
- * Los nombres de las poblaciones de los planos de pájaro (NOMBRES_DE_LOS_PLANOS, js/planos-de-pajaro.js), en el mapa del
+ * Los nombres de las poblaciones de los planos de pájaro (NOMBRES_DE_LOS_PLANOS, js/valencia/planos-de-pajaro.js), en el mapa del
  * padre: desde donde se acaban los de las poblaciones de los tres modos (POBLACIONES_HASTA_EL_ZOOM) mientras se ven los
  * planos, y se desvanecen con ellos (FUNDIDO_DE_LOS_PLANOS); el que trae su `hasta`, hasta ese zoom. Con la letra, el
  * tamaño y el margen de los de las poblaciones, y la pintura de su modo (`pintura`). Van encima de todo

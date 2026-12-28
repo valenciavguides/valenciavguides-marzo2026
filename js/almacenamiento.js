@@ -25,6 +25,7 @@
     const CLAVES = Object.freeze({
         // ── localStorage ──
         IDIOMA: 'vv_idioma',                                    // el idioma elegido; la interfaz habla en él antes de elegir
+        CIUDAD: 'vv_ciudad',                                    // la ciudad elegida en la portada (portada.html): su id, de js/ciudades.js
         AVENTURA_INICIADA: 'vv_aventura_iniciada',              // la aventura arrancada: { aventura, idioma, modo, dev, timestamp }
         PROGRESO: 'vv_progreso',                                // por dónde va la aventura (persistProgressState)
         PARADAS_COMPLETADAS: 'vv_paradas_completadas',          // las paradas completadas de la aventura

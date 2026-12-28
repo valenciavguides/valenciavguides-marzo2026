@@ -1,0 +1,228 @@
+/*
+ * La portada (portada.html), BORRADOR: funciona, y su estética se decide después con el usuario. Las medidas, del móvil
+ * de referencia (calc(N * var(--vv-px)), js/escala.js); los tamaños de texto, los de css/textos.css.
+ */
+:root {
+    --gap-inferior: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    --gap-superior: env(safe-area-inset-top, 0px);
+}
+
+body {
+    margin: 0;
+    background: #ff8c00;
+    color: var(--vv-color-texto);
+    overflow: hidden;
+}
+
+/* Un paso a la vez: el que lleva `visible`. */
+.paso {
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    box-sizing: border-box;
+    padding: max(1rem, var(--gap-superior)) 1rem var(--gap-inferior);
+}
+.paso.visible { display: flex; }
+
+.paso h1 {
+    margin: 0;
+    text-align: center;
+    color: var(--vv-color-sobre-oscuro);
+}
+
+/* 1. El logo que gira */
+.logo-que-gira {
+    width: 20rem;
+    height: 20rem;
+}
+.logo-que-gira img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: logo-gira 6s linear infinite;
+}
+@keyframes logo-gira { to { transform: rotate(360deg); } }
+.logo-alargado { width: calc(300 * var(--vv-px)); height: auto; }
+/* Las tres frases fijas, debajo del logo: una línea, que corre en marquesina si no cabe (css/marquesina.css). */
+.frase-fija {
+    width: calc(380 * var(--vv-px));
+    min-height: 1.5em;
+    margin: 0;
+    text-align: center;
+    color: var(--vv-color-sobre-oscuro);
+    font-size: var(--vv-texto-destacado);
+}
+/* La bola verde, hasta que han salido las tres frases: guarda su sitio, sin verse. */
+.btn-mundo-verde.esperando { visibility: hidden; }
+
+/* 3. Las ciudades: una columna de botones con su imagen; la que aún no está, apagada y con su rótulo */
+.ciudades {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    overflow-y: auto;
+}
+.ciudad {
+    position: relative;
+    width: calc(300 * var(--vv-px));
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.ciudad img { display: block; width: 100%; height: auto; }
+.ciudad:disabled { cursor: default; filter: grayscale(1); opacity: 0.55; }
+.ciudad .en-proyecto {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.15rem 0.6rem;
+    border-radius: 0.6rem;
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--vv-color-sobre-oscuro);
+    font-size: var(--vv-texto-pequeno);
+}
+
+/* 4. El carrusel: una pista que se desliza de lado, una tarjeta por pantalla */
+.carrusel {
+    position: relative;
+    width: 100%;
+    max-width: calc(411 * var(--vv-px));
+}
+.carrusel-pista {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+.carrusel-pista::-webkit-scrollbar { display: none; }
+.banner {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    scroll-snap-align: center;
+    padding: 0 calc(44 * var(--vv-px));
+}
+.banner-tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: calc(330 * var(--vv-px));
+    box-sizing: border-box;
+    padding: 1.25rem 1rem;
+    border: none;
+    border-radius: 1.25rem;
+    background: #fff8e1;
+    box-shadow: 0 calc(6 * var(--vv-px)) calc(20 * var(--vv-px)) rgba(0, 0, 0, 0.3);
+    color: var(--vv-color-texto);
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.banner-icono { font-size: calc(72 * var(--vv-px)); line-height: 1; }
+.banner-titulo {
+    margin: 0;
+    font-weight: bold;
+    font-size: var(--vv-texto-titulo);
+    color: var(--vv-color-titulos);
+}
+.banner-texto { margin: 0; font-size: var(--vv-texto-cuerpo); }
+.banner-juegue-ya .banner-tarjeta { background: #27ae60; color: var(--vv-color-sobre-oscuro); }
+.banner-juegue-ya .banner-titulo { color: var(--vv-color-sobre-oscuro); font-size: var(--vv-texto-titular); }
+
+.carrusel-flecha {
+    position: absolute;
+    top: calc(50% - 1.5rem);
+    width: calc(40 * var(--vv-px));
+    height: calc(40 * var(--vv-px));
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: var(--vv-color-sobre-oscuro);
+    font-size: var(--vv-texto-titulo);
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.carrusel-flecha.anterior { left: calc(2 * var(--vv-px)); }
+.carrusel-flecha.siguiente { right: calc(2 * var(--vv-px)); }
+.carrusel-flecha:disabled { opacity: 0.25; cursor: default; }
+
+.carrusel-puntos {
+    display: flex;
+    justify-content: center;
+    gap: calc(8 * var(--vv-px));
+    margin-top: 1rem;
+}
+.carrusel-punto {
+    width: calc(12 * var(--vv-px));
+    height: calc(12 * var(--vv-px));
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+.carrusel-punto.actual { background: #fff; }
+
+#paso-aventura .volver-a-los-banners { position: absolute; top: max(1rem, var(--gap-superior)); right: 1rem; }
+
+/* La ventana de encima: el vídeo de introducción, o «Próximamente» */
+.ventana-portada {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.75);
+}
+.ventana-portada.visible { display: flex; }
+.ventana-portada-caja {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.ventana-portada-caja > .btn-cerrar-overlay {
+    position: absolute;
+    top: max(1rem, var(--gap-superior));
+    right: 1rem;
+    z-index: 1;
+}
+.ventana-portada-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 1rem;
+    color: var(--vv-color-sobre-oscuro);
+    text-align: center;
+}
+.ventana-portada-contenido iframe { width: 100%; height: 100%; border: none; }
+.evento {
+    width: 100%;
+    max-width: calc(380 * var(--vv-px));
+    box-sizing: border-box;
+    padding: 0.8rem 1rem;
+    border-radius: 0.8rem;
+    background: #fff8e1;
+    color: var(--vv-color-texto);
+    text-align: left;
+}
+.evento h2 { margin: 0 0 0.3rem; color: var(--vv-color-titulos); }
+.evento p { margin: 0; }
+.evento .evento-fechas { font-size: var(--vv-texto-pequeno); color: var(--vv-color-secundario); }
+.evento a { color: var(--vv-color-titulos); }

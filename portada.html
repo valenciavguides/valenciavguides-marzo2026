@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sin zoom de página (maximum-scale=1): es un documento de arriba, como el padre -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="theme-color" content="#F3E9D2">
+  <title>España be Guides</title>
+  <link rel="icon" type="image/png" href="imagenes/imagenes-aplicación/logo-espana-redondo.png">
+  <!--
+    BORRADOR de la portada (rama portada-borrador): funciona, y la estética se decide después con el usuario.
+    Cuatro pasos: el logo que gira, el idioma (las mismas banderas que P2 de la selección), la ciudad (solo València
+    activa) y los banners que se deslizan, con flechas y puntos. El primero abre los tres de la aventura: «Juegue ya»
+    (la app), las instrucciones en vídeo y las instrucciones por escrito. Lo que dice cada uno, en los doce idiomas:
+    TRADUCCIONES_PORTADA (js/traducciones-ui.js); las ciudades, js/ciudades.js; los eventos, js/valencia/eventos.js.
+  -->
+  <script src="js/almacenamiento.js"></script>
+  <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
+  <script src="js/escala.js"></script>
+  <link rel="stylesheet" href="css/textos.css">
+  <link rel="stylesheet" href="css/banderas.css">
+  <link rel="stylesheet" href="css/boton-cerrar.css">
+  <link rel="stylesheet" href="css/botones-mundo.css">
+  <link rel="stylesheet" href="css/boton-con-palabras.css">
+  <link rel="stylesheet" href="css/marquesina.css">
+  <link rel="stylesheet" href="css/portada.css">
+  <style>
+    /* La letra raíz (mide los rem): 16 px del móvil de referencia, por la regla de tres (js/escala.js). */
+    html { font-size: calc(16 * var(--vv-px)); }
+  </style>
+  <script type="module" src="js/sin-zoom-de-pagina.js"></script>
+  <script type="module" src="js/portada.js"></script>
+</head>
+<body>
+
+  <!-- 1. El logo, que gira -->
+  <section class="paso visible" id="paso-logo">
+    <div class="logo-que-gira"><img src="imagenes/imagenes-aplicación/logo-espana-redondo.png" alt=""></div>
+    <img class="logo-alargado" src="imagenes/imagenes-aplicación/logo-espana-alargado.png" alt="">
+    <!-- Las tres frases fijas (TRADUCCIONES_PORTADA: frase1, frase2 y frase3), 2 s cada una; después, la bola verde -->
+    <p class="frase-fija marquesina" aria-live="polite"></p>
+    <button type="button" class="btn-mundo-verde esperando" id="seguir-del-logo" data-titulo="continuar">
+      <div class="contenedor-flecha"><span class="flecha-v">➣</span></div>
+      <div class="contenedor-flecha segunda"><span class="flecha-v">➣</span></div>
+    </button>
+  </section>
+
+  <!-- 2. El idioma: las doce banderas del catálogo (MAPEO_IDIOMAS, js/indice-aventuras.js), con montarBanderas -->
+  <section class="paso" id="paso-idioma">
+    <div class="banderas"></div>
+  </section>
+
+  <!-- 3. La ciudad: las de js/ciudades.js; solo las activas se pueden elegir -->
+  <section class="paso" id="paso-ciudad">
+    <h1 data-texto="preguntaCiudad"></h1>
+    <div class="ciudades"></div>
+  </section>
+
+  <!-- 4. Los banners, que se deslizan con el dedo, con sus flechas y sus puntos -->
+  <section class="paso" id="paso-banners">
+    <img class="logo-alargado" id="logo-de-la-ciudad" src="imagenes/imagenes-aplicación/logo_alargado_3.png" alt="">
+    <div class="carrusel" data-carrusel="principal">
+      <div class="carrusel-pista"></div>
+      <button type="button" class="carrusel-flecha anterior" data-titulo="anterior">‹</button>
+      <button type="button" class="carrusel-flecha siguiente" data-titulo="siguiente">›</button>
+      <div class="carrusel-puntos"></div>
+    </div>
+  </section>
+
+  <!-- 4.1. Los tres de la aventura, al pulsar «En busca del tesoro» -->
+  <section class="paso" id="paso-aventura">
+    <button type="button" class="btn-cerrar-overlay btn-cerrar-en-linea volver-a-los-banners" data-titulo="cerrar"></button>
+    <div class="carrusel" data-carrusel="aventura">
+      <div class="carrusel-pista"></div>
+      <button type="button" class="carrusel-flecha anterior" data-titulo="anterior">‹</button>
+      <button type="button" class="carrusel-flecha siguiente" data-titulo="siguiente">›</button>
+      <div class="carrusel-puntos"></div>
+    </div>
+  </section>
+
+  <!-- Una ventana encima: el vídeo de introducción, o lo que aún no está hecho -->
+  <div class="ventana-portada" id="ventana-portada">
+    <div class="ventana-portada-caja">
+      <button type="button" class="btn-cerrar-overlay" id="cerrar-ventana" data-titulo="cerrar"></button>
+      <div class="ventana-portada-contenido"></div>
+    </div>
+  </div>
+
+</body>
+</html>

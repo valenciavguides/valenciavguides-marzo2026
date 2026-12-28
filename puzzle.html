@@ -186,7 +186,7 @@ await bus.inicializarMensajeria({ id: 'puzzle' });
 // busca nada en puzzles-aventuras.js (no es un camino que se salte data-loader.js, §22.12, ni repite la búsqueda del llamante):
 //   · desde hijo4  → el padre la añade al reto (reto.imagenPuzzle) al prepararlo para enseñarlo
 //                    (cargarRetoParaMostrar, js/data-loader.js)
-//   · desde P6     → En-busca-del-tesoro.html la lee de publico/puzzles/puzzles.json (cargarPuzzle)
+//   · desde P6     → En-busca-del-tesoro.html la lee de publico/valencia/puzzles/puzzles.json (cargarPuzzle)
 //                    y la pasa en la URL
 // Es lo único que hace falta: los 21 puzzles solo definen {id, imagen}.
 const urlParams = new URLSearchParams(globalThis.location.search);
@@ -221,6 +221,196 @@ let latido = null; // la recién encajada, que crece y encoge: { pieza, fotogram
 const LATIDO_FOTOGRAMAS = 20;
 let quitarFiesta = () => {}; // los fuegos o el confeti del último desenlace, si siguen
 
+// La forma de las piezas, la de un puzzle de cartón: lengüetas y huecos en los bordes de dentro, y rectos los de fuera. Cada
+// pieza se recorta de la foto con su forma, con el canto en relieve (luz arriba a la izquierda, sombra abajo a la derecha) y
+// una raya fina alrededor, en un lienzo suyo, cada vez que el tablero cambia de medida: dibujar el tablero es copiar nueve
+// lienzos. Las sueltas llevan debajo su sombra, hecha a un cuarto de resolución, que para algo borroso basta. El corte sale
+// del id del puzzle (el mismo puzzle, el mismo corte); dónde empieza cada pieza, del azar de cada partida.
+
+/** Un azar con semilla: de la misma semilla, los mismos números, entre 0 y 1. */
+function azarCon(semilla) {
+    let h = 1779033703 ^ semilla.length;
+    for (let i = 0; i < semilla.length; i++) {
+        h = Math.imul(h ^ semilla.charCodeAt(i), 3432918353);
+        h = (h << 13) | (h >>> 19);
+    }
+    let a = h >>> 0;
+    return () => {
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+/** Los bordes de dentro: hacia dónde sale cada lengüeta (+1, hacia la pieza de la derecha o la de abajo; -1, hacia la otra) y
+ *  sus pequeños desvíos, para que no salgan todas iguales. */
+function crearBordes(azar) {
+    const borde = () => ({ signo: azar() < 0.5 ? 1 : -1, j: [0, 0, 0, 0, 0].map(() => (azar() * 2 - 1) * 0.025) });
+    const verticales = [];
+    const horizontales = [];
+    for (let fila = 0; fila < LADO; fila++) verticales.push(Array.from({ length: LADO - 1 }, borde));
+    for (let fila = 0; fila < LADO - 1; fila++) horizontales.push(Array.from({ length: LADO }, borde));
+    return { verticales, horizontales };
+}
+const bordes = crearBordes(azarCon(puzzleId || ''));
+
+// Cuánto sale una pieza de su casilla por un lado con lengüeta, en casillas: la lengüeta sale entre 0,225 y 0,275 del lado
+// corto de la casilla, y su raya, 0,003 más. Con esto, las sueltas no se salen del tablero.
+const LENGUETA_EN_CASILLAS = 0.3;
+
+/** Por qué lados sale la pieza de su casilla (los de sus lengüetas), en casillas. */
+function margenesDe(col, fila) {
+    const sale = (borde, signo) => (borde.signo === signo ? LENGUETA_EN_CASILLAS : 0);
+    return {
+        izq: col > 0 ? sale(bordes.verticales[fila][col - 1], -1) : 0,
+        der: col < LADO - 1 ? sale(bordes.verticales[fila][col], 1) : 0,
+        arr: fila > 0 ? sale(bordes.horizontales[fila - 1][col], -1) : 0,
+        aba: fila < LADO - 1 ? sale(bordes.horizontales[fila][col], 1) : 0,
+    };
+}
+
+/** Los tramos de un borde de A a B (en puntos), con la lengüeta hacia la izquierda del camino si `sale` es +1, hacia la derecha
+ *  si es -1, y recto si es 0. La lengüeta mide lo mismo en todos los bordes: lo que da S, el lado corto de la casilla. */
+function puntosDelBorde(A, B, sale, j, S) {
+    const L = Math.hypot(B.x - A.x, B.y - A.y);
+    const u = { x: (B.x - A.x) / L, y: (B.y - A.y) / L };
+    const n = { x: u.y, y: -u.x }; // con el camino en el sentido de las agujas del reloj, hacia fuera de la pieza
+    const p = (l, w) => ({ x: A.x + u.x * l + n.x * w * sale, y: A.y + u.y * l + n.y * w * sale });
+    if (!sale) return [{ tipo: 'L', q: p(L, 0) }];
+    const [a, b, c, d, e] = j;
+    const t = 0.1;
+    const m = L / 2;
+    return [
+        { tipo: 'C', c1: p(0.2 * L, a * S), c2: p(m + (b + d) * S, (-t + c) * S), q: p(m + (-t + b) * S, (t + c) * S) },
+        { tipo: 'C', c1: p(m + (-2.5 * t + b - d) * S, (3 * t + c) * S), c2: p(m + (2.5 * t + b - d) * S, (3 * t + c) * S), q: p(m + (t + b) * S, (t + c) * S) },
+        { tipo: 'C', c1: p(m + (b + e) * S, (-t + c) * S), c2: p(0.8 * L, e * S), q: p(L, 0) },
+    ];
+}
+
+/** El mismo borde recorrido al revés, de B a A: así lo recorre la pieza vecina, y encajan sin un punto de diferencia. */
+function alReves(A, tramos) {
+    const puntos = [A, ...tramos.map((s) => s.q)];
+    const vuelta = [];
+    for (let i = tramos.length - 1; i >= 0; i--) {
+        const s = tramos[i];
+        vuelta.push(s.tipo === 'C' ? { tipo: 'C', c1: s.c2, c2: s.c1, q: puntos[i] } : { tipo: 'L', q: puntos[i] });
+    }
+    return vuelta;
+}
+
+/** La forma de la pieza (col, fila), en puntos del lienzo de su recorte (su esquina, en `origen` del tablero): sus cuatro
+ *  bordes en el sentido de las agujas del reloj. Cada borde de dentro sale de las mismas cuentas en las dos piezas que separa. */
+function formaDe(col, fila, cw, ch, origen) {
+    const S = Math.min(cw, ch);
+    const esquina = (c, f) => ({ x: c * cw - origen.x, y: f * ch - origen.y });
+    const tramos = [];
+    // Arriba, de izquierda a derecha: el borde con la pieza de encima (hacia fuera, si la lengüeta es de esta).
+    const arriba = fila === 0 ? null : bordes.horizontales[fila - 1][col];
+    tramos.push(...puntosDelBorde(esquina(col, fila), esquina(col + 1, fila), arriba ? -arriba.signo : 0, arriba?.j, S));
+    // Derecha, de arriba abajo.
+    const derecha = col === LADO - 1 ? null : bordes.verticales[fila][col];
+    tramos.push(...puntosDelBorde(esquina(col + 1, fila), esquina(col + 1, fila + 1), derecha ? derecha.signo : 0, derecha?.j, S));
+    // Abajo, de derecha a izquierda: el borde que la de debajo recorre de izquierda a derecha, al revés.
+    const abajo = fila === LADO - 1 ? null : bordes.horizontales[fila][col];
+    if (abajo) tramos.push(...alReves(esquina(col, fila + 1), puntosDelBorde(esquina(col, fila + 1), esquina(col + 1, fila + 1), -abajo.signo, abajo.j, S)));
+    else tramos.push({ tipo: 'L', q: esquina(col, fila + 1) });
+    // Izquierda, de abajo arriba: el borde que la de la izquierda recorre de arriba abajo, al revés.
+    const izquierda = col === 0 ? null : bordes.verticales[fila][col - 1];
+    if (izquierda) tramos.push(...alReves(esquina(col, fila), puntosDelBorde(esquina(col, fila), esquina(col, fila + 1), izquierda.signo, izquierda.j, S)));
+    else tramos.push({ tipo: 'L', q: esquina(col, fila) });
+    const camino = new Path2D();
+    const inicio = esquina(col, fila);
+    camino.moveTo(inicio.x, inicio.y);
+    for (const s of tramos) {
+        if (s.tipo === 'C') camino.bezierCurveTo(s.c1.x, s.c1.y, s.c2.x, s.c2.y, s.q.x, s.q.y);
+        else camino.lineTo(s.q.x, s.q.y);
+    }
+    camino.closePath();
+    return camino;
+}
+
+// Los recortes de las piezas, por pieza (fila × LADO + columna): { lienzo, sombra, forma, fx, fy, caida }. `fx` y `fy`, dónde
+// cae la esquina de su casilla dentro del lienzo, en puntos; `caida`, cuánto baja la sombra de una suelta.
+let cortes = [];
+let fotoLista = false;
+const SOMBRA_REDUCIDA = 4; // la sombra, a un cuarto de resolución
+
+/** Recorta las nueve piezas de la foto a la medida del tablero (en puntos de la pantalla). El lienzo de cada una empieza en un
+ *  punto entero del tablero y lleva alrededor sitio para sus lengüetas: en su sitio, cada pieza va justo donde la deja su
+ *  recorte, y la vecina encaja con ella sin un punto de diferencia. */
+function recortarPiezas() {
+    if (!fotoLista) return;
+    const W = canvas.width;
+    const H = canvas.height;
+    const cw = W / LADO;
+    const ch = H / LADO;
+    const S = Math.min(cw, ch);
+    const M = Math.ceil(0.32 * S);
+    const ex = img.naturalWidth / W;
+    const ey = img.naturalHeight / H;
+    // Los lienzos de la medida anterior, vaciados: WebKit no devuelve su memoria hasta recoger la basura, y al girar el móvil
+    // varias veces seguidas puede pasarse del tope que pone a la de todos los lienzos juntos.
+    for (const c of cortes) for (const l of [c.lienzo, c.sombra]) { l.width = 0; l.height = 0; }
+    cortes = [];
+    for (let fila = 0; fila < LADO; fila++) {
+        for (let col = 0; col < LADO; col++) {
+            const x0 = Math.floor(col * cw) - M;
+            const y0 = Math.floor(fila * ch) - M;
+            const x1 = Math.ceil((col + 1) * cw) + M;
+            const y1 = Math.ceil((fila + 1) * ch) + M;
+            const forma = formaDe(col, fila, cw, ch, { x: x0, y: y0 });
+            const lienzo = document.createElement('canvas');
+            lienzo.width = x1 - x0;
+            lienzo.height = y1 - y0;
+            const g = lienzo.getContext('2d');
+            g.save();
+            g.clip(forma);
+            // La foto de su casilla y de lo que la rodea (las lengüetas), sin salirse de la foto, estirada al tablero como
+            // siempre. Con la calidad alta: la foto es mayor que el tablero y, encogida con la normal, salen dientes.
+            const sx = Math.max(0, x0);
+            const sy = Math.max(0, y0);
+            const sw = Math.min(W, x1) - sx;
+            const sh = Math.min(H, y1) - sy;
+            g.imageSmoothingQuality = 'high';
+            g.drawImage(img, sx * ex, sy * ey, sw * ex, sh * ey, sx - x0, sy - y0, sw, sh);
+            // El canto en relieve: la raya de la forma, corrida, en tres pasadas que se funden; recortada a la pieza, la clara
+            // queda arriba y a la izquierda, y la oscura, abajo y a la derecha.
+            const o = S * 0.022;
+            for (const [k, alfa] of [[1, 0.16], [0.66, 0.2], [0.33, 0.26]]) {
+                g.lineWidth = 2 * o * k;
+                g.save();
+                g.translate(o * k, o * k);
+                g.strokeStyle = `rgba(255, 255, 255, ${alfa * 1.5})`;
+                g.stroke(forma);
+                g.restore();
+                g.save();
+                g.translate(-o * k, -o * k);
+                g.strokeStyle = `rgba(0, 0, 0, ${alfa * 1.2})`;
+                g.stroke(forma);
+                g.restore();
+            }
+            g.restore();
+            g.lineWidth = S * 0.006;
+            g.strokeStyle = 'rgba(0, 0, 0, 0.35)';
+            g.stroke(forma);
+            // La sombra: la forma, borrosa. Se rellena fuera del lienzo y dentro solo cae su sombra, corrida lo mismo hacia
+            // dentro (el corrimiento de una sombra no depende de la escala del dibujo).
+            const sombra = document.createElement('canvas');
+            sombra.width = Math.ceil(lienzo.width / SOMBRA_REDUCIDA);
+            sombra.height = Math.ceil(lienzo.height / SOMBRA_REDUCIDA);
+            const gs = sombra.getContext('2d');
+            const lejos = 2 * sombra.width;
+            gs.shadowColor = 'rgba(0, 0, 0, 0.4)';
+            gs.shadowBlur = 0.07 * S / SOMBRA_REDUCIDA;
+            gs.shadowOffsetX = lejos;
+            gs.setTransform(1 / SOMBRA_REDUCIDA, 0, 0, 1 / SOMBRA_REDUCIDA, -lejos, 0);
+            gs.fill(forma);
+            cortes.push({ lienzo, sombra, forma, fx: col * cw - x0, fy: fila * ch - y0, caida: 0.035 * S });
+        }
+    }
+}
+
 /** Cambia de fase: el reloj corre solo en el juego, y las piezas cogidas se sueltan donde están. */
 function pasarA(nueva) {
     fase = nueva;
@@ -237,12 +427,14 @@ function pasarA(nueva) {
     }
 }
 
-/** Las nueve piezas, por filas, cada una en un sitio al azar del tablero. */
+/** Las nueve piezas, por filas, cada una en un sitio al azar del tablero, con sitio alrededor para sus lengüetas: al empezar,
+ *  ninguna asoma fuera. */
 function repartirPiezas() {
     piezas = [];
+    const alAzar = () => LENGUETA_EN_CASILLAS + Math.random() * (LADO - 1 - 2 * LENGUETA_EN_CASILLAS);
     for (let fila = 0; fila < LADO; fila++) {
         for (let col = 0; col < LADO; col++) {
-            piezas.push({ col, fila, x: Math.random() * (LADO - 1), y: Math.random() * (LADO - 1), colocada: false });
+            piezas.push({ col, fila, x: alAzar(), y: alAzar(), colocada: false });
         }
     }
 }
@@ -274,6 +466,7 @@ function medirTablero() {
     ctx.imageSmoothingQuality = 'high'; // la foto es mayor que el tablero: con la normal, al encogerla, salen dientes
     efectos.width = width;
     efectos.height = height;
+    recortarPiezas(); // las piezas, recortadas otra vez a la medida nueva
     draw(); // en el acto: cambiar la medida de un lienzo lo vacía
 }
 
@@ -285,8 +478,16 @@ function pedirDibujo() {
     fotogramaPendiente ??= requestAnimationFrame(() => { fotogramaPendiente = null; draw(); });
 }
 
+/** Montado: las nueve en su sitio y acabado el latido de la última. El tablero enseña entonces la foto entera, sin los
+ *  cantos ni las rayas de las piezas, mientras duran los fuegos y hasta que el puzzle se cierra o empieza de nuevo (↺). */
+const estaMontado = () => fotoLista && !latido && piezas.length > 0 && piezas.every((p) => p.colocada);
+
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (estaMontado()) {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height); // estirada al tablero, como en el recorte de cada pieza
+        return;
+    }
     // Las colocadas primero, para que las sueltas se vean encima
     for (const p of piezas.filter((p) => p.colocada)) drawPiece(p);
     for (const p of piezas.filter((p) => !p.colocada)) drawPiece(p);
@@ -298,14 +499,33 @@ function draw() {
 }
 
 function drawPiece(p) {
-    // Los bordes caen en puntos enteros: entre dos piezas colocadas no queda raya.
-    const punto = (casillas, medida) => Math.round(casillas * medida / LADO);
-    const ancho = punto(p.col + 1, canvas.width) - punto(p.col, canvas.width);
-    const alto = punto(p.fila + 1, canvas.height) - punto(p.fila, canvas.height);
-    const x = punto(p.x, canvas.width), y = punto(p.y, canvas.height);
+    const corte = cortes[p.fila * LADO + p.col];
+    if (!corte) return; // la foto aún no ha llegado
+    const { x, y } = origenDe(p, corte);
+    const { width: w, height: h } = corte.lienzo;
+    // La recién encajada late: crece desde su centro y vuelve.
     const crece = p === latido?.pieza ? 0.05 * Math.min(latido.fotograma, LATIDO_FOTOGRAMAS - latido.fotograma) : 0;
-    ctx.drawImage(img, p.col * img.width / LADO, p.fila * img.height / LADO, img.width / LADO, img.height / LADO,
-        x - ancho * crece / 2, y - alto * crece / 2, ancho * (1 + crece), alto * (1 + crece));
+    const dx = x - w * crece / 2;
+    const dy = y - h * crece / 2;
+    if (!p.colocada) ctx.drawImage(corte.sombra, dx, dy + corte.caida, w * (1 + crece), h * (1 + crece));
+    ctx.drawImage(corte.lienzo, dx, dy, w * (1 + crece), h * (1 + crece));
+}
+
+/** Dónde va en el tablero el lienzo del recorte de una pieza, en puntos: en su sitio, justo donde empieza su recorte (un
+ *  punto entero), y suelta, en el punto entero más cercano, para que la foto se vea nítida. */
+function origenDe(p, corte) {
+    return {
+        x: Math.round(p.x * canvas.width / LADO - corte.fx),
+        y: Math.round(p.y * canvas.height / LADO - corte.fy),
+    };
+}
+
+/** Si el punto (en casillas) cae dentro de la forma de la pieza: una lengüeta la coge, y un hueco deja coger la de debajo. */
+function tocaLaPieza(p, x, y) {
+    const corte = cortes[p.fila * LADO + p.col];
+    if (!corte) return false;
+    const o = origenDe(p, corte);
+    return ctx.isPointInPath(corte.forma, x * canvas.width / LADO - o.x, y * canvas.height / LADO - o.y);
 }
 
 /** Dónde está el puntero, en casillas. */
@@ -319,7 +539,7 @@ function onPointerDown(e) {
     const { x, y } = enCasillas(e);
     for (let i = piezas.length - 1; i >= 0; i--) {
         const pieza = piezas[i];
-        if (!pieza.colocada && x >= pieza.x && x <= pieza.x + 1 && y >= pieza.y && y <= pieza.y + 1) {
+        if (!pieza.colocada && tocaLaPieza(pieza, x, y)) {
             for (const [dedo, cogida] of cogidas) if (cogida.pieza === pieza) cogidas.delete(dedo); // la lleva el último que la toca
             cogidas.set(e.pointerId, { pieza, x: x - pieza.x, y: y - pieza.y });
             piezas.push(...piezas.splice(i, 1)); // la última se pinta encima de las demás
@@ -334,8 +554,9 @@ function onPointerMove(e) {
     const cogida = cogidas.get(e.pointerId);
     if (!cogida) return;
     const { x, y } = enCasillas(e);
-    cogida.pieza.x = Math.min(Math.max(x - cogida.x, 0), LADO - 1);
-    cogida.pieza.y = Math.min(Math.max(y - cogida.y, 0), LADO - 1);
+    const m = margenesDe(cogida.pieza.col, cogida.pieza.fila); // ni ella ni sus lengüetas se salen del tablero
+    cogida.pieza.x = Math.min(Math.max(x - cogida.x, m.izq), LADO - 1 - m.der);
+    cogida.pieza.y = Math.min(Math.max(y - cogida.y, m.arr), LADO - 1 - m.aba);
     pedirDibujo();
 }
 
@@ -485,6 +706,8 @@ if (puzzleConfigValido) {
 
     img.onload = () => {
         restartBtn.disabled = false; // hasta aquí, ↺ y ⏸️ no tienen nada que reiniciar ni que parar
+        fotoLista = true;
+        recortarPiezas();
         if (fase === 'fin') { // saltado antes de que llegara: el reto ya está cumplido, y solo queda enseñar el puzzle montado
             repartirPiezas();
             colocarTodas();

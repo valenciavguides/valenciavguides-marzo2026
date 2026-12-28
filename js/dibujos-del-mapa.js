@@ -1,10 +1,10 @@
 /**
- * dibujos-del-mapa.js — los dibujos de los monumentos (js/monumentos.js) sobre un mapa de MapLibre: el del padre, en el
+ * dibujos-del-mapa.js — los dibujos de los monumentos (js/valencia/monumentos.js) sobre un mapa de MapLibre: el del padre, en el
  * callejero y en el nocturno, con todos y con el nombre de cada uno en su placa; y el mapa completo, con los de su ruta y sin
  * placa. Un solo constructor para los dos, `dibujosEnElMapa`; las capas las lleva cada estilo desde que nace, con las piezas
  * de js/estilos-mapa.js (capasDeLosDibujos), y aquí está lo que decide qué se ve y dónde:
  *
- *   - EL TAMAÑO. Cada dibujo tiene su talla (`talla`, de la XS a la XL, en js/monumentos.js), la que le toca por lo que
+ *   - EL TAMAÑO. Cada dibujo tiene su talla (`talla`, de la XS a la XL, en js/valencia/monumentos.js), la que le toca por lo que
  *     enseña —una puerta, pequeña; una catedral o una plaza, grande—, no por lo que mide el monumento (decisión del
  *     usuario). Cada talla es un cuadrado, el mismo para todos sus dibujos, que de lejos crece como el mapa y de cerca
  *     menos, para dejar ver las calles; el dibujo cabe dentro: una torre llena su alto, y un puente, su ancho
@@ -21,9 +21,9 @@
  *     la que su letra se lee (zoomDeLaPlaca) y a la que el dibujo con su placa no pisa a ninguno de los que se ven
  *     (placasSinPisar). El dibujo con su placa es una sola imagen, que se pinta en un lienzo la primera vez que hace falta
  *     (dibujoConPlaca).
- *   - LOS PLANOS DE PÁJARO (js/planos-de-pajaro.js): de lejos, cada zona con muchos monumentos se ve entera, dibujada
+ *   - LOS PLANOS DE PÁJARO (js/valencia/planos-de-pajaro.js): de lejos, cada zona con muchos monumentos se ve entera, dibujada
  *     desde arriba, y al acercarse se desvanece. En el mapa del padre (FUNDIDO_DE_LOS_PLANOS, js/estilos-mapa.js), los
- *     dibujos que tapa (js/planos-medidas.js) no salen hasta que se ha ido; el mapa pide cada plano al acercarse a su zona
+ *     dibujos que tapa (js/valencia/planos-medidas.js) no salen hasta que se ha ido; el mapa pide cada plano al acercarse a su zona
  *     y lo suelta al alejarse (mirarLosPlanos), y tras un gesto del usuario no deja el zoom a medio fundido de uno que se
  *     ve. En el mapa completo (APARECEN_LOS_DIBUJOS_DEL_MAPA_COMPLETO), los de la zona de su ruta, desde que se abre: de
  *     lejos no sale ningún dibujo suelto, que aparecen mientras los planos se van, y tras un gesto del usuario el zoom no
@@ -42,19 +42,19 @@
 
 import { CONFIG } from './config.js';
 import { APARECEN_LOS_DIBUJOS_DEL_MAPA_COMPLETO, CAPAS_DE_LOS_DIBUJOS, CAPAS_DE_LOS_PLANOS, FUENTE_DE_LOS_DIBUJOS, FUNDIDO_DE_LOS_PLANOS, ZOOMS_DE_LA_PLACA, alCambiarLasLineas, lineasALaVista, ponerElPlano, ponerLosDibujos, quitarElPlano } from './estilos-mapa.js';
-import { PLANOS_DE_PAJARO } from './planos-de-pajaro.js';
+import { PLANOS_DE_PAJARO } from './valencia/planos-de-pajaro.js';
 import { importarConReintentos, pedirTesela } from './utils.js';
 import logger from './logger.js';
 
 /** La carpeta de las copias ligeras de los dibujos y del letrero (tools/build-monumentos.js), vista desde este módulo. */
-const CARPETA = '../imagenes/monumentos/';
+const CARPETA = '../imagenes/monumentos/valencia/';
 /** Las tres copias de cada dibujo, de la de menos píxeles a la de más: el nombre de cada una es el de su carpeta. */
 const COPIAS = ['lejos', 'medio', 'cerca'];
 /** Hasta qué ancho en la pantalla basta la copia de lejos de un dibujo, y hasta cuál la de media distancia. */
 const BASTA_LA_DE_LEJOS = 64;
 const BASTA_LA_DE_MEDIO = 128;
 /** La carpeta de las copias ligeras de los planos de pájaro (tools/build-planos.js), vista desde este módulo. */
-const CARPETA_DE_LOS_PLANOS = '../imagenes/planos/';
+const CARPETA_DE_LOS_PLANOS = '../imagenes/planos/valencia/';
 /** La dirección de la copia ligera de un plano de pájaro. */
 const urlDelPlano = (plano) => new URL(`${CARPETA_DE_LOS_PLANOS}${plano.id}.png`, import.meta.url).href;
 /** ¿Está el punto dentro del plano, entre sus cuatro esquinas en el mapa ([lng, lat]), girado o no? */
@@ -70,7 +70,7 @@ function dentroDelPlano(plano, { lat, lng }) {
 }
 
 /**
- * El cuadrado de la talla M (las demás, en veces el suyo: TALLAS, js/monumentos.js), en px del móvil de referencia: de lado
+ * El cuadrado de la talla M (las demás, en veces el suyo: TALLAS, js/valencia/monumentos.js), en px del móvil de referencia: de lado
  * LADO_DE_LEJOS hasta el zoom CRECE_DESDE; después, el doble con cada nivel, como el mapa, hasta llegar a lo que mide de
  * cerca: LADO_AL_ANDAR al andar (ZOOM_AL_ANDAR), y CRECE_DE_CERCA veces más con cada nivel, menos que el mapa.
  */
@@ -90,7 +90,7 @@ const ZOOM_AL_ANDAR = CONFIG.MAPA.ZOOM_ACERCADO;
 const LETRA_AL_ANDAR = 14;
 const LETRA_MINIMA = 12;
 /** La parte de la placa que monta sobre el borde de abajo del dibujo; el resto cuelga por debajo. */
-const PLACA_SOBRE_EL_DIBUJO = 0.35;
+const PLACA_SOBRE_EL_DIBUJO = 0.1;
 /** La placa, junto a su dibujo: como poco, esta parte de su ancho; como mucho, esta parte del ancho del móvil de referencia. */
 const PLACA_MINIMA = 0.36;
 const PLACA_MAXIMA = 0.9;
@@ -131,14 +131,28 @@ const METROS_POR_PIXEL_EN_EL_ZOOM_0 = 78271.517 * Math.cos(LATITUD * Math.PI / 1
 export const pixelesPorMetro = (zoom) => 2 ** zoom / METROS_POR_PIXEL_EN_EL_ZOOM_0;
 
 /** El lado del cuadrado de la talla M en el zoom `zoom`, en px del móvil de referencia. */
-const ladoDeLaM = (zoom) => Math.max(LADO_DE_LEJOS, Math.min(LADO_DE_LEJOS * 2 ** (zoom - CRECE_DESDE), LADO_AL_ANDAR * CRECE_DE_CERCA ** (zoom - ZOOM_AL_ANDAR)));
+/**
+ * Lo que crecen los dibujos sobre esa medida, por zoom (decisión del usuario, boceto 1): un 35 % hasta el zoom 16, un 20 % en
+ * el 17 y en el 18, y un 35 % en el 19; entre dos de estos zooms, seguido. Crece también su tope (ANCHO_MAXIMO).
+ */
+const CRECEN_POR_ZOOM = [[16, 1.35], [17, 1.2], [18, 1.2], [19, 1.35]];
+function cuantoCrecen(zoom) {
+    if (zoom <= CRECEN_POR_ZOOM[0][0]) return CRECEN_POR_ZOOM[0][1];
+    for (let i = 1; i < CRECEN_POR_ZOOM.length; i++) {
+        const [hasta, alli] = CRECEN_POR_ZOOM[i];
+        const [desde, aqui] = CRECEN_POR_ZOOM[i - 1];
+        if (zoom <= hasta) return aqui + (alli - aqui) * (zoom - desde) / (hasta - desde);
+    }
+    return CRECEN_POR_ZOOM.at(-1)[1];
+}
+const ladoDeLaM = (zoom) => cuantoCrecen(zoom) * Math.max(LADO_DE_LEJOS, Math.min(LADO_DE_LEJOS * 2 ** (zoom - CRECE_DESDE), LADO_AL_ANDAR * CRECE_DE_CERCA ** (zoom - ZOOM_AL_ANDAR)));
 
 /**
  * Lo que mide de ancho en la pantalla, en px, un dibujo (con su `ancho` y su `alto`) en el zoom `zoom`, con la regla de tres
  * `u`: el lado del cuadrado de la M por sus `lados` (dibujosQueSeVen), y su lado mayor, como mucho, ANCHO_MAXIMO.
  */
 export function anchoDelDibujo(dibujo, zoom, u) {
-    return Math.min(ANCHO_MAXIMO * globalThis.escala.ANCHO * u * dibujo.ancho / Math.max(dibujo.ancho, dibujo.alto), Math.max(ANCHO_MINIMO * u, ladoDeLaM(zoom) * u * dibujo.lados));
+    return Math.min(ANCHO_MAXIMO * cuantoCrecen(zoom) * globalThis.escala.ANCHO * u * dibujo.ancho / Math.max(dibujo.ancho, dibujo.alto), Math.max(ANCHO_MINIMO * u, ladoDeLaM(zoom) * u * dibujo.lados));
 }
 
 /**
@@ -153,7 +167,7 @@ export function tamanoDelDibujoPorZoom(u) {
     const maximo = ANCHO_MAXIMO * globalThis.escala.ANCHO * u;
     const expresion = ['interpolate', ['exponential', CRECE_DE_CERCA], ['zoom']];
     for (let zoom = CONFIG.MAPA.ZOOM_MIN; zoom <= CONFIG.MAPA.ZOOM_MAX; zoom += 0.5) {
-        expresion.push(zoom, ['/', ['max', minimo, ['min', ['/', maximo, ['get', 'aLoAlto']], ['*', ladoDeLaM(zoom) * u, ['get', 'lados']]]], ['get', 'ancho']]);
+        expresion.push(zoom, ['/', ['max', minimo, ['min', ['/', maximo * cuantoCrecen(zoom), ['get', 'aLoAlto']], ['*', ladoDeLaM(zoom) * u, ['get', 'lados']]]], ['get', 'ancho']]);
     }
     return expresion;
 }
@@ -183,8 +197,8 @@ export function zoomsDeLasCopias(dibujo, u, placaDesde) {
 
 let _tabla = null;
 /**
- * Los datos de los dibujos: la tabla (js/monumentos.js), las medidas de las copias de cerca y del letrero
- * (js/monumentos-medidas.js) y los dibujos que tapa cada plano de pájaro (js/planos-medidas.js), con plazo y reintentos
+ * Los datos de los dibujos: la tabla (js/valencia/monumentos.js), las medidas de las copias de cerca y del letrero
+ * (js/valencia/monumentos-medidas.js) y los dibujos que tapa cada plano de pájaro (js/valencia/planos-medidas.js), con plazo y reintentos
  * (importarConReintentos), en segundo plano: los dibujos adornan el
  * mapa, y si no llegan no sale el aviso de lo que falta. Una vez por documento; si no llegan, la próxima vez se vuelven a
  * pedir.
@@ -192,9 +206,9 @@ let _tabla = null;
  */
 export function tablaDeLosDibujos() {
     _tabla ??= Promise.all([
-        importarConReintentos(new URL('./monumentos.js', import.meta.url), { deFondo: true }),
-        importarConReintentos(new URL('./monumentos-medidas.js', import.meta.url), { deFondo: true }),
-        importarConReintentos(new URL('./planos-medidas.js', import.meta.url), { deFondo: true }),
+        importarConReintentos(new URL('./valencia/monumentos.js', import.meta.url), { deFondo: true }),
+        importarConReintentos(new URL('./valencia/monumentos-medidas.js', import.meta.url), { deFondo: true }),
+        importarConReintentos(new URL('./valencia/planos-medidas.js', import.meta.url), { deFondo: true }),
     ]).then(([{ MONUMENTOS, TALLAS }, { MEDIDAS_DE_LOS_DIBUJOS, MEDIDAS_DE_LA_PLACA }, { TAPADOS_POR_LOS_PLANOS }]) => ({
         monumentos: MONUMENTOS, tallas: TALLAS, medidas: MEDIDAS_DE_LOS_DIBUJOS, placa: MEDIDAS_DE_LA_PLACA, tapados: TAPADOS_POR_LOS_PLANOS,
     }), (error) => {
@@ -209,7 +223,7 @@ export function tablaDeLosDibujos() {
  * cuadrado de la M (`lados`: el de su talla, y uno más alto que ancho, lo que cabe en su cuadrado): los de la tabla que
  * tienen sus copias y su talla, cada uno en su sitio.
  * @param {{monumentos: Array<object>, tallas: Record<string, number>, medidas: Record<string, number[]>}} tabla - tablaDeLosDibujos
- * @returns {Array<object>} Cada dibujo de js/monumentos.js con `ancho`, `alto` y `lados`
+ * @returns {Array<object>} Cada dibujo de js/valencia/monumentos.js con `ancho`, `alto` y `lados`
  */
 export function dibujosQueSeVen({ monumentos, tallas, medidas }) {
     const vistos = [];
@@ -220,7 +234,7 @@ export function dibujosQueSeVen({ monumentos, tallas, medidas }) {
             continue;
         }
         if (!(tallas[dibujo.talla] > 0)) {
-            logger.warn(`[DIBUJOS] ${dibujo.id}: sin talla (la suya es «${dibujo.talla}», js/monumentos.js); no se dibuja`);
+            logger.warn(`[DIBUJOS] ${dibujo.id}: sin talla (la suya es «${dibujo.talla}», js/valencia/monumentos.js); no se dibuja`);
             continue;
         }
         const [ancho, alto] = suyas;
@@ -230,7 +244,7 @@ export function dibujosQueSeVen({ monumentos, tallas, medidas }) {
 }
 
 /**
- * Los dibujos de una ruta: los que nombra ella (js/coordenadas-aventuras.js), cada uno con la entrada que lo nombra.
+ * Los dibujos de una ruta: los que nombra ella (js/valencia/coordenadas-aventuras.js), cada uno con la entrada que lo nombra.
  * Primero los de sus números (`dibujo` de una referencia: el número va en el sitio de su dibujo, que en el mapa completo
  * sale de pie sobre su píldora), y después los que van sin número (`dibujos` de una parada o un tramo), cada uno en el
  * suyo. Un dibujo sin sus copias no sale (dibujosQueSeVen lo dice), y uno que no está en la tabla tampoco: npm run
@@ -299,7 +313,7 @@ function enSuOrden(dibujos, deLaRuta) {
 export const LAS_PARTES_DESDE = 19;
 
 /**
- * En el mapa del padre, un dibujo que abarca a otros (`partes`, js/monumentos.js) se ve de lejos y, desde LAS_PARTES_DESDE,
+ * En el mapa del padre, un dibujo que abarca a otros (`partes`, js/valencia/monumentos.js) se ve de lejos y, desde LAS_PARTES_DESDE,
  * sus partes en su lugar (decisión del usuario: «a 18 debería verse la de la plaza y a 19 desaparecer la de la plaza»):
  * él, hasta ese zoom (`hastaZoom`), y cada parte, no antes (`noAntesDe`). Así sus partes no le disputan el sitio antes
  * de salir, y él no se lo disputa a nadie desde que se va (repartirDeLejos, placasSinPisar).

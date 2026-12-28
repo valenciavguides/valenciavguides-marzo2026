@@ -6,10 +6,10 @@
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     <!-- El único camino hacia la app. La regla de HTTPS y el registro del service worker los hace codigo-padre.html al cargar;
          aquí no se repiten. El enlace del cuerpo queda para quien no tiene JavaScript. -->
-    <script>globalThis.location.replace('codigo-padre.html');</script>
+    <script>globalThis.location.replace('portada.html');</script>
     <title>Valencia VGuides - Redirigiendo...</title>
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#ff8c00">
+    <meta name="theme-color" content="#F3E9D2">
     <!-- La regla de tres, antes que las hojas: un píxel del móvil de referencia en esta pantalla (js/escala.js) -->
     <script src="js/escala.js"></script>
     <link rel="stylesheet" href="css/textos.css">
@@ -124,7 +124,7 @@
             <div class="carga-progreso-porcentaje" id="index-progreso-porcentaje">0%</div>
         </div>
         <p>Redirigiendo a la aventura...</p>
-        <p><small>Si no eres redirigido automáticamente, <a href="codigo-padre.html">haz clic aquí</a>.</small></p>
+        <p><small>Si no eres redirigido automáticamente, <a href="portada.html">haz clic aquí</a>.</small></p>
     </div>
     <script>
         // Progreso decorativo (no hay nada real que medir en un redirect) — solo

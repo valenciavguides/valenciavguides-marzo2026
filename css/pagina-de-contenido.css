@@ -16,6 +16,10 @@
  * El cuerpo ocupa al menos el alto de lo que se ve de la pantalla (`100dvh`, que descuenta las barras del navegador
  * cuando están a la vista; `100vh` en el navegador que no lo tiene).
  *
+ * Las dos que enlazan vídeos de YouTube (la gastronomía y la historia) dicen, justo debajo del título, «(créditos a los
+ * autores del video)», con la regla del final (`.creditos-de-los-videos`); el texto, en el idioma de la app, lo pone
+ * js/creditos-de-los-videos.js.
+ *
  * Cada medida, en la letra raíz de la página (`rem`): la del móvil de referencia por la regla de tres (js/escala.js).
  */
 body {
@@ -45,4 +49,16 @@ body {
     overflow-y: auto;
     flex-grow: 1;
     box-shadow: 0 0 0.9375rem var(--vv-recuadro-sombra);
+}
+
+/* Los créditos de los vídeos: la línea de debajo del título, centrada también donde el recuadro alinea a la izquierda, y
+   un bloque, también en la gastronomía, cuyos apartados son filas flexibles; en blanco y en negrita, con el tamaño de su
+   nivel (css/textos.css) y su hueco debajo. */
+.creditos-de-los-videos {
+    display: block;
+    color: var(--vv-color-sobre-oscuro);
+    font-weight: bold;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 1.875rem;
 }

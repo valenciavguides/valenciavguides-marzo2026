@@ -453,7 +453,7 @@ html { font-size: calc(16 * var(--vv-px)); }
   // La gracia de la franja «fuera» del GPS (CONFIG.GPS.GRACIA_MS.fuera): la cuenta atrás de la página 14 (scene13) empieza
   // en ella. El <script> clásico de abajo no puede importar.
   globalThis.__vv_GRACIA_FUERA_MS = CONFIG.GPS.GRACIA_MS.fuera;
-  // Los textos de Jaime: la copia pública del idioma (publico/textos/<idioma>/jaime.json, la hace tools/build-demo.js), por
+  // Los textos de Jaime: la copia pública del idioma (publico/valencia/textos/<idioma>/jaime.json, la hace tools/build-demo.js), por
   // pedirJson (js/utils.js): el plazo y los reintentos de todo lo que la app descarga. Sin ellos no se sigue: el <script>
   // clásico de abajo, que corre antes que este módulo, los espera (_textosJaimeListos) sin plazo. Se
   // piden como lo que pide el usuario (conseguir, js/mensajeria.js): con el primer intento fallido sale el aviso de lo que
@@ -462,7 +462,7 @@ html { font-size: calc(16 * var(--vv-px)); }
   const _idiomaJaime = new URLSearchParams(globalThis.location.search).get('lang');
   const _carpetaJaime = _idiomaJaime ? LANG_ARCHIVO_PARRAFOS[_idiomaJaime] : null;
   if (_carpetaJaime) {
-    bus.conseguir('textos-jaime', () => pedirJson(`publico/textos/${_carpetaJaime}/jaime.json`), {
+    bus.conseguir('textos-jaime', () => pedirJson(`publico/valencia/textos/${_carpetaJaime}/jaime.json`), {
       alLlegarTarde: (jaime) => globalThis.__entregarTextosJaime(jaime),
     }).then(
       (jaime) => globalThis.__entregarTextosJaime(jaime),
@@ -534,8 +534,8 @@ const VI = 'imagenes/imagenes video intro/';
 // Lo que el vídeo enseña de las aventuras —la imagen de la ruta de la Aventura 1 (MR), una foto (IM) y el clip de sceneVid—
 // lo pide a su copia de la carpeta pública (los originales son del backend): el vídeo se ve en la demo gratis, antes del
 // pago (guía, §22.0 n.º 13 y n.º 29).
-const MR = 'publico/imagenes/mapas-de-ruta/';
-const IM = 'publico/imagenes/';
+const MR = 'publico/valencia/imagenes/mapas-de-ruta/';
+const IM = 'publico/valencia/imagenes/';
 
 // Reapertura desde chat-hijo6.html ("¿puedo ver el video-intro de nuevo?"): el usuario
 // ya lo ha visto antes, así que el botón de saltar se habilita desde el arranque en vez
@@ -581,7 +581,7 @@ const G = {
   UR:VI+'guantelete_mira_oblicuo_arriba_derecha.png',
   UL:VI+'guantelete_mira_oblicuo_arriba_izquierda.png',
 };
-const VIDEO_INTRO_SRC = 'publico/videos/video_intro_ejemplo.mp4';
+const VIDEO_INTRO_SRC = 'publico/valencia/videos/video_intro_ejemplo.mp4';
 
 const B = {
   b1:   AI+'H2-fotomapa-moderno.png',
@@ -745,8 +745,8 @@ function _flushBandHide() {
   if (_bandHidePending) { const fn = _bandHidePending; _bandHidePending = null; fn(); }
 }
 /* ── LA VOZ DE JAIME ──────────────────────────── */
-// La de cada página, la de jaime.json (publico/audios/<idioma>/jaime-NN.mp3, que copia tools/build-demo.js de
-// audios-aventuras/; null en la página sin grabar, que lleva el botón apagado y no saca el guante). La página 1 espera
+// La de cada página, la de jaime.json (publico/valencia/audios/<idioma>/jaime-NN.mp3, que copia tools/build-demo.js de
+// audios-aventuras/valencia/; null en la página sin grabar, que lleva el botón apagado y no saca el guante). La página 1 espera
 // a que se pulse el play, en todos los dispositivos, y el guante lo recuerda; desde la 2, cada página habla sola, y el
 // botón, debajo de «Siguiente», la para o la vuelve a decir. «Siguiente», «Saltar» y el paso de página la cortan;
 // «Siguiente» nunca espera a la voz, y no hay barra de progreso. Decisiones del usuario: «así todos ven lo mismo y
@@ -802,7 +802,7 @@ function showBubble(idx) {
   const band = $('jaime-band');
   const txt  = $('jaime-band-text');
   if (!entry || !band) return () => {};
-  // El texto es de la casa (PARRAFOS_VIDEO_INTRO, js/textos-aventuras.js, publicado en jaime.json por tools/build-demo.js) y
+  // El texto es de la casa (PARRAFOS_VIDEO_INTRO, js/valencia/textos-aventuras.js, publicado en jaime.json por tools/build-demo.js) y
   // puede llevar párrafos (<p>) y negrita (<strong>): se pinta como HTML.
   txt.innerHTML = entry;
   band.classList.add('on');
@@ -929,11 +929,15 @@ const MC = {
   // TS-2b). Su primer encuadre se hace de golpe (_deGolpe, encuadrar): no viene de ningún sitio. La atribución del
   // callejero del IGN, a la vista: su licencia la pide junto al mapa, sin nada que pulsar (spec 276). Va arriba, en la
   // banda de los tres mapas y por debajo del botón de saltar (su CSS y css/atribucion.css): abajo, en la escena del mapa,
-  // la tapan la barra de audio y el botón de volver a empezar de la maqueta, y los caballeros.
+  // la tapan la barra de audio y el botón de volver a empezar de la maqueta, y los caballeros. El encuadre la esquiva
+  // (_atribucion), y la atribución tiene alto cuando el mapa le da su texto, que puede llegar después del encuadre:
+  // entonces el encuadre se rehace en el hueco que deja (huecoCambiado), como cuando cambia la banda de texto.
   _montar(puntos){
     if(this.map) return;
     this.map=this.piezas.mapaDelCallejero('map',{limites:this.piezas.limitesDe(puntos),atribucion:'top-right',interactivo:false});
     this._deGolpe=true;
+    const atribucion=this._atribucion();
+    if(atribucion) new ResizeObserver(()=>this.huecoCambiado()).observe(atribucion);
   },
   // El encuadre de la escena: el último que se ha pedido, con sus puntos y sus opciones (encuadrar), para hacerlo cuando se
   // pueda (_tieneQueEsperar) y rehacerlo cuando la banda de texto cambia el hueco del mapa (huecoCambiado). show y hide lo
@@ -945,6 +949,10 @@ const MC = {
   // desde donde va (spec 284, VE-6). Así el que queda es siempre el último que se ha pedido, también en un aparato que da
   // pocos fotogramas.
   _tieneQueEsperar(){ return _bandaPorMedir },
+  // La atribución del mapa: su esquina de arriba, con la banda de los tres mapas (css/atribucion.css), a todo el ancho y
+  // por debajo del botón de saltar. Tapa lo que el mapa pinta debajo: el encuadre la esquiva como a una pieza de arriba.
+  // Sin el mapa todavía, ninguna (margenesDelHuecoLibre no cuenta lo que no está).
+  _atribucion(){ return this.map?.getContainer().querySelector('.maplibregl-ctrl-top-right') ?? null },
   // El mapa, a la vista (la primera vez nace: _montar), con los marcadores del camino `r`, y encuadrado en él y en los
   // puntos `otros` (el usuario fuera de la ruta de scene13, scene14 y scene16), con las `opciones` de encuadrar, a los
   // 100 ms: cuando ya se ve y la banda de la escena ya tiene, de ordinario, su alto (showBubble la mide en el fotograma
@@ -959,7 +967,7 @@ const MC = {
   // El hueco del mapa cambia con la banda de texto (#map, bottom: var(--band-h)), al medirla (ajustarScena) y al ocultarla
   // (_flushBandHide): el encuadre de la escena, si lo hay, se hace en el hueco nuevo, con el mapa medido otra vez; si no lo hay,
   // el mapa solo se vuelve a medir. Así lo encuadrado queda entero en él aunque la banda llegue después del encuadre
-  // (scene11 la saca a los 5 s).
+  // (scene11 la saca a los 5 s). Lo llama también la atribución del mapa al recibir su texto (_montar).
   huecoCambiado(){
     if(!this.map) return;
     if(this._encuadre) this.encuadrar(this._encuadre.puntos,this._encuadre.opciones);
@@ -1003,7 +1011,8 @@ const MC = {
       right:Math.max(...ics.map(i=>i.tamano[0]-i.ancla[0])),bottom:Math.max(...ics.map(i=>i.tamano[1]-i.ancla[1]))};
   },
   // El encuadre del mapa, el único: los puntos, con sus iconos enteros (_holgura), en el hueco que dejan las piezas de la
-  // maqueta —su franja de arriba, sus dos columnas y su barra de audio— y lo que la escena pone sobre el mapa por abajo
+  // maqueta —su franja de arriba, sus dos columnas y su barra de audio—, la atribución del mapa (_atribucion), arriba, y lo
+  // que la escena pone sobre el mapa por abajo
   // (`encima`: la cuenta atrás de scene13), medido como el padre mide el suyo (margenesDelHuecoLibre, js/estilos-mapa.js).
   // Las piezas se miden contra la capa de la maqueta (#scene-layer), a la que van ancladas: cuando cambia la banda de
   // texto, el mapa y la capa la siguen al momento (bottom: var(--band-h)), y lo que tapa cada pieza, contado desde el
@@ -1020,7 +1029,7 @@ const MC = {
     const capa=$('scene-layer'), mapa=$('map');
     const pieza=(clase)=>{ const el=capa.querySelector(clase); if(!el) (globalThis.logger || console).error(`[video-intro] El encuadre del mapa no encuentra ${clase} en la maqueta: no la esquiva`); return el; };
     const m=this.piezas.margenesDelHuecoLibre(capa.getBoundingClientRect(),
-      {arriba:[pieza('.top-strip')],izquierda:[pieza('.col-left')],derecha:[pieza('.col-wrap')],abajo:[pieza('.audio-bar'),...encima]},
+      {arriba:[pieza('.top-strip'),this._atribucion()],izquierda:[pieza('.col-left')],derecha:[pieza('.col-wrap')],abajo:[pieza('.audio-bar'),...encima]},
       this._holgura(usuarioGrande));
     if(andando) m.top=Math.max(m.top,Knight.altoAndando());
     this.map.resize();
@@ -1280,7 +1289,7 @@ async function scene1(indice){
   $('knight2').style.left = 'auto';
   $('knight2').style.right = 'calc(3.288 * var(--vv-px))';
   setScene(`<div class="sc" style="justify-content:flex-start;padding-top:calc(68 * var(--vv-px));gap:calc(20 * var(--vv-px))">
-    <img class="s1-w" src="${AI}logo-alargado-2.png" alt="" style="width:calc(310 * var(--vv-px))">
+    <img class="s1-w" src="${AI}logo_alargado_3.png" alt="" style="width:calc(310 * var(--vv-px))">
     <img class="s1-r" src="${AI}logo-redondo.png" alt="" style="width:calc(164.4 * var(--vv-px))">
   </div>`);
   await wait(800);
@@ -2047,7 +2056,7 @@ async function run(){
     (globalThis.logger || console).warn('[video-intro] No se pudo precargar el vídeo de sceneVid:', e);
   }
   // El orden de esta lista es lo único que numera las páginas: la página N es scenes[N − 1]. Cada escena recibe su
-  // índice y pide con él su texto (showBubble(indice) → el párrafo N − 1 de PARRAFOS_VIDEO_INTRO, js/textos-aventuras.js),
+  // índice y pide con él su texto (showBubble(indice) → el párrafo N − 1 de PARRAFOS_VIDEO_INTRO, js/valencia/textos-aventuras.js),
   // así que una página nueva se mete aquí, y su párrafo, en el mismo sitio de esa lista.
   const scenes=[scene1,scene2,scene3,scene4,scene5,scene8,
     scene10,sceneImg,sceneVid,

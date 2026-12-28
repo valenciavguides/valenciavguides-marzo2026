@@ -786,7 +786,7 @@ export function pedirCodigoDev({ titulo, prefijoId, zIndex, fondo = 0.8, registr
     if (document.getElementById(`${prefijoId}-input`)) return;
     const overlay = document.createElement('div');
     overlay.style.cssText = `position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,${fondo});z-index:${zIndex};display:flex;align-items:center;justify-content:center;font-family:Arial,Helvetica,sans-serif;`;
-    overlay.innerHTML = `<div style="background:#1a1a2e;border-radius:1rem;padding:2rem 1.5rem;width:min(90vw,22rem);text-align:center;border:calc(2 * var(--vv-px)) solid #f5a623;">
+    overlay.innerHTML = `<div style="background:#1a1a2e;border-radius:1rem;padding:2rem 1.5rem;width:min(calc(369.9 * var(--vv-px-ventana)),22rem);text-align:center;border:calc(2 * var(--vv-px)) solid #f5a623;">
         <p style="color:#f5a623;font-size:1.1rem;font-weight:bold;margin:0 0 1rem 0;">${titulo}</p>
         <form autocomplete="off" onsubmit="return false" style="margin:0;">
         <input id="${prefijoId}-input" type="password" maxlength="20" autocomplete="off"

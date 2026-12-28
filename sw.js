@@ -12,16 +12,19 @@
  * ║  ESTRATEGIAS DE CACHÉ:                                           ║
  * ║  · Shell (HTML/JS/manifest): Network First con plazo (5 s) →     ║
  * ║    copia guardada, o la página «sin internet» (redPrimero)       ║
- * ║  · Imágenes (/imagenes/imagenes-aventuras/, /imagenes/imagenes-  ║
- * ║    idiomas/ y /publico/imagenes/): Cache First, con 100 entradas ║
+ * ║  · Imágenes (/imagenes/imagenes-aventuras/valencia/,             ║
+ * ║    /imagenes/imagenes-idiomas/valencia/ y                        ║
+ * ║    /publico/valencia/imagenes/): Cache First, con 100 entradas   ║
  * ║    como mucho (salen las guardadas hace más tiempo); la guardada ║
  * ║    sale solo si su huella es la de esta versión                  ║
- * ║  · Dibujos de los monumentos (/imagenes/monumentos/) y planos    ║
- * ║    de pájaro (/imagenes/planos/): Cache First con su huella,     ║
- * ║    como las fotos, en su caché y sin límite de entradas          ║
- * ║  · Audios y vídeos (/audios-aventuras/, /videos-aventuras/,      ║
- * ║    /publico/audios/ y /publico/videos/): sin interceptar, van    ║
- * ║    directos a red (por las peticiones Range)                     ║
+ * ║  · Dibujos de los monumentos (/imagenes/monumentos/valencia/) y  ║
+ * ║    planos de pájaro (/imagenes/planos/valencia/): Cache First    ║
+ * ║    con su huella, como las fotos, en su caché y sin límite de    ║
+ * ║    entradas                                                      ║
+ * ║  · Audios y vídeos (/audios-aventuras/valencia/,                 ║
+ * ║    /videos-aventuras/valencia/, /publico/valencia/audios/ y      ║
+ * ║    /publico/valencia/videos/): sin interceptar, van directos a   ║
+ * ║    red (por las peticiones Range)                                ║
  * ║  · API (/api/): Network Only, sin caché                          ║
  * ╚══════════════════════════════════════════════════════════════════╝
  */
@@ -34,6 +37,12 @@
 // Son el esqueleto mínimo para que la app arranque sin red.
 const APP_SHELL = [
   '/index.html',
+  // La portada, la página de entrada (index.html lleva a ella), y lo suyo: su hoja, su módulo, las ciudades y los eventos.
+  '/portada.html',
+  '/css/portada.css',
+  '/js/portada.js',
+  '/js/ciudades.js',
+  '/js/valencia/eventos.js',
   '/codigo-padre.html',
   '/En-busca-del-tesoro.html',
   '/mapa-completo.html',
@@ -74,12 +83,12 @@ const APP_SHELL = [
   '/js/iconos-medidos.js',
   // Los dibujos de los monumentos del mapa: su constructor y sus datos, que el mapa pide la primera vez que se ven.
   '/js/dibujos-del-mapa.js',
-  '/js/monumentos.js',
-  '/js/monumentos-medidas.js',
+  '/js/valencia/monumentos.js',
+  '/js/valencia/monumentos-medidas.js',
   // Los planos de pájaro del mapa del padre: su tabla, que lleva el módulo de los estilos, y lo que tapa cada uno, que el mapa
   // pide con los datos de los dibujos.
-  '/js/planos-de-pajaro.js',
-  '/js/planos-medidas.js',
+  '/js/valencia/planos-de-pajaro.js',
+  '/js/valencia/planos-medidas.js',
   '/js/api-client.js',
   '/js/suppress-warnings.js',
   '/js/proteccion.js',
@@ -100,6 +109,8 @@ const APP_SHELL = [
   '/js/halos-de-la-u.js',
   // El idioma de las páginas que se abren fuera del bus, por su `?lang=` (las cuatro de hijo1 y el vídeo de introducción):
   '/js/idioma-por-direccion.js',
+  // Los créditos de los vídeos, en el idioma de la app (las dos páginas de hijo1 que enlazan vídeos de YouTube):
+  '/js/creditos-de-los-videos.js',
   // Que la página entera no se acerque nunca (lo importan los once documentos, las cuatro páginas de hijo1 y la de «sin internet»):
   '/js/sin-zoom-de-pagina.js',
   // La regla de tres de la PWA, un solo número para toda la app (lo cargan todas sus páginas, menos debug-brujula.html):
@@ -152,10 +163,10 @@ const APP_SHELL = [
   // SW-3).
   '/js/indice-aventuras.js',
   '/js/terminos-aventuras.js',
-  '/js/aventuras-ID-padre.js',
-  '/js/traducciones-nombres.js',
-  '/js/agradecimientos-aventuras.js',
-  '/js/mapas-de-ruta.js',
+  '/js/valencia/aventuras-ID-padre.js',
+  '/js/valencia/traducciones-nombres.js',
+  '/js/valencia/agradecimientos-aventuras.js',
+  '/js/valencia/mapas-de-ruta.js',
   // Iconos
   '/imagenes/imagenes-aplicación/logo-redondo.png',
   '/imagenes/imagenes-aplicación/logo-splash-192.png',
@@ -196,7 +207,7 @@ const APP_SHELL = [
   // La página «sin internet» (redPrimero, más abajo): el worker la sirve en lugar de una página de la app que no llega y
   // de la que no tiene copia, así que tiene que estar guardada antes (spec 165, SWR-10). Enseña la imagen de arriba.
   '/sin-conexion.html',
-  // Efectos de sonido (js/efectos-sonido.js). No son /audios-aventuras/: esa ruta no la intercepta
+  // Efectos de sonido (js/efectos-sonido.js). No son /audios-aventuras/valencia/: esa ruta no la intercepta
   // el SW y el servidor la protege como contenido de pago, y estos suenan antes de pagar.
   '/audios-efectos/sonido_eleccion_respuesta_reto.mp3',
   '/audios-efectos/sonido_pieza_colocada.mp3',
@@ -218,7 +229,7 @@ const APP_SHELL = [
 // Así, cualquier cambio real de shell actualiza la versión de caché
 // automáticamente en pre-commit y en dev:watch.
 // El navegador detecta el cambio byte-a-byte y re-registra el SW automáticamente.
-const CACHE_VERSION = 'v-634b11eb4575';
+const CACHE_VERSION = 'v-d1544894402d';
 const IS_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 const CACHE_NAME = `vvguides-shell-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = 'vvguides-media-v1';
@@ -252,16 +263,16 @@ const redColgada = () => ultimoPlazoVencido > ultimaRespuestaDeLaRed && Date.now
 function esMedia(url) {
   const p = url.pathname;
   return (
-    p.startsWith('/imagenes/imagenes-aventuras/') ||
-    p.startsWith('/imagenes/imagenes-idiomas/') ||
-    p.startsWith('/publico/imagenes/') ||
-    p.startsWith('/imagenes/monumentos/') ||
-    p.startsWith('/imagenes/planos/')
+    p.startsWith('/imagenes/imagenes-aventuras/valencia/') ||
+    p.startsWith('/imagenes/imagenes-idiomas/valencia/') ||
+    p.startsWith('/publico/valencia/imagenes/') ||
+    p.startsWith('/imagenes/monumentos/valencia/') ||
+    p.startsWith('/imagenes/planos/valencia/')
   );
 }
 
 /** Los dibujos de los monumentos del mapa y los planos de pájaro: de las imágenes de esMedia(), las que van en su caché (cacheDe). */
-const esDibujo = (url) => url.pathname.startsWith('/imagenes/monumentos/') || url.pathname.startsWith('/imagenes/planos/');
+const esDibujo = (url) => url.pathname.startsWith('/imagenes/monumentos/valencia/') || url.pathname.startsWith('/imagenes/planos/valencia/');
 
 /** La caché de una imagen de esMedia() y cuántas guarda como mucho: los dibujos, la suya, todos; las demás, la de las fotos, con su límite. */
 function cacheDe(url) {
@@ -604,10 +615,10 @@ self.addEventListener('fetch', event => {
   // parciales. Ya está aceptado que el audio requiere conexión en el momento de
   // reproducirse (§25.17); esta exclusión lo hace cierto sin excepción, en vez de
   // depender de si esa parada ya se cacheó antes por casualidad.
-  if (url.pathname.startsWith('/videos-aventuras/')) return;
-  if (url.pathname.startsWith('/audios-aventuras/')) return;
-  if (url.pathname.startsWith('/publico/audios/')) return;
-  if (url.pathname.startsWith('/publico/videos/')) return;
+  if (url.pathname.startsWith('/videos-aventuras/valencia/')) return;
+  if (url.pathname.startsWith('/audios-aventuras/valencia/')) return;
+  if (url.pathname.startsWith('/publico/valencia/audios/')) return;
+  if (url.pathname.startsWith('/publico/valencia/videos/')) return;
 
   // API: Network Only (sin caché)
   if (esApi(url)) {
