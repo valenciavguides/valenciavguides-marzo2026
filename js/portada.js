@@ -13,9 +13,12 @@
  *      tesoro», abre los tres de la aventura: «Juegue ya» (la app, codigo-padre.html), las instrucciones en vídeo y las
  *      instrucciones por escrito. El tesoro, el vídeo y «Juegue ya» llevan su imagen (la `imagen` de su banner) en lugar
  *      del emoji y del título, y su texto debajo; el del tesoro, con el nombre de la ciudad en el idioma elegido.
+ * El vídeo de introducción se abre en la ventana de encima, sin su ✗ de saltar (la única ✗ es la de la ventana); habla
+ * por el bus, como en el asistente, y su bola verde del final cierra la ventana.
  * Lo que dice cada uno, en los doce idiomas: TRADUCCIONES_PORTADA (js/traducciones-ui.js).
  */
 import logger from './logger.js';
+import * as bus from './mensajeria.js';
 import { montarBanderas, ponerEnMarquesina, rotarFrasesDeCarga } from './utils.js';
 import { MAPEO_IDIOMAS } from './indice-aventuras.js';
 import { LANG_ARCHIVO_PARRAFOS } from './data-loader.js';
@@ -23,6 +26,7 @@ import { TRADUCCIONES_PORTADA, TRADUCCIONES_REANUDACION } from './traducciones-u
 import { CIUDADES } from './ciudades.js';
 import { EVENTOS } from './valencia/eventos.js';
 import { volverAlFinal } from './final-aventura.js';
+import { TIPOS_MENSAJE } from './constants.js';
 
 const almacen = globalThis.almacen;
 
@@ -35,6 +39,12 @@ if (almacen.local.leer(almacen.CLAVES.AVENTURA_INICIADA) !== null) {
     globalThis.location.replace('codigo-padre.html');
     await new Promise(() => {});
 }
+// El vídeo de introducción de la ventana de encima habla por el bus, como en el asistente (chat-hijo6.html): la portada
+// lo registra al abrirlo, lo vigila como el padre vigila a sus hijos y, con el aviso de su bola verde del final, cierra
+// la ventana (abrirVideo y cerrarVentana, más abajo).
+await bus.inicializarMensajeria({ id: 'portada' });
+await bus.vigilarMisIframes();
+
 let idioma = almacen.local.leer(almacen.CLAVES.IDIOMA) || 'es';
 if (!TRADUCCIONES_PORTADA[idioma]) idioma = 'es';
 
@@ -308,16 +318,27 @@ function abrirVentana(...hijos) {
     contenido.replaceChildren(...hijos);
     ventana.classList.add('visible');
 }
-// Al cerrar se vacía: el vídeo de introducción, si estaba, deja de sonar.
-document.getElementById('cerrar-ventana').addEventListener('click', () => {
+// Al cerrar se vacía: el vídeo de introducción, si estaba, deja de sonar; antes, se da de baja en el bus, como en el
+// asistente (un registro que apunta a un marco que ya no está se quedaría ahí).
+function cerrarVentana() {
     ventana.classList.remove('visible');
+    bus.desregistrarIframe('video-intro');
     contenido.replaceChildren();
+}
+document.getElementById('cerrar-ventana').addEventListener('click', cerrarVentana);
+// La bola verde del final del vídeo avisa por el bus (SELECCION.VIDEO_INTRO_TERMINADO, que el bus solo acepta del marco
+// registrado) y cierra la ventana: el usuario vuelve a las tarjetas desde las que lo abrió (decisión del usuario).
+void bus.registrarControlador(TIPOS_MENSAJE.SELECCION.VIDEO_INTRO_TERMINADO, async () => {
+    cerrarVentana();
+    return true;
 });
 document.querySelector('.volver-a-los-banners').addEventListener('click', () => mostrarPaso('paso-banners'));
 
 function abrirVideo() {
     const marco = document.createElement('iframe');
-    marco.src = `video-intro.html?lang=${encodeURIComponent(idioma)}`;
+    // Registrado ANTES del src: el bus solo acepta mensajes de un marco registrado. Con ?portada=1, sin su ✗ de saltar.
+    bus.registrarIframe('video-intro', marco, { supervisado: true });
+    marco.src = `video-intro.html?lang=${encodeURIComponent(idioma)}&portada=1`;
     marco.allow = 'autoplay; fullscreen';
     marco.title = texto('videoTitulo');
     abrirVentana(marco);

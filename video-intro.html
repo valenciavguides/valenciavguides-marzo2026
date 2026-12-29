@@ -369,6 +369,8 @@ html { font-size: calc(16 * var(--vv-px)); }
    enciende quitándole el `disabled`, con un fundido más lento que el de la ✗ (0,6 s); lo demás, el de la ✗. */
 #btn-skip{position:absolute;top:var(--margen-del-boton-saltar);left:var(--margen-del-boton-saltar);z-index:9600 !important;
   transition:all .2s ease,opacity .6s,filter .6s}
+/* Abierto desde la portada (?portada=1) no se enseña: la única ✗ es la de su ventana, que lo cierra. */
+#btn-skip[hidden]{display:none}
 
 /* ── END SCREEN ── */
 #end-btns{position:absolute;inset:0;z-index:9500;display:flex;flex-direction:column;
@@ -504,16 +506,16 @@ html { font-size: calc(16 * var(--vv-px)); }
   globalThis.lanzarFuegosArtificiales = lanzarFuegosArtificiales;
   globalThis.girarBoton = girarBoton;
 
-  // Este frame es un NIETO: lo incrusta la pantalla de seleccion (P4) o el asistente
-  // (el modal "ver de nuevo"). Su "padre" a efectos del bus es ese frame, y es a el a
-  // quien avisa de que el video ha terminado. Nada salta por encima de su contenedor.
+  // Este frame va dentro de otro: la portada (la tarjeta del vídeo) o el asistente (el modal "ver de nuevo"). Su
+  // "padre" a efectos del bus es ese frame, y es a él a quien avisa de que el vídeo ha terminado. Nada salta por encima
+  // de su contenedor.
   //
   // El envio vive en el <script> clasico de abajo, que no puede importar: usa
   // `globalThis.mensajeria` —que el bus publica al cargarse— y este puente para los tipos,
   // mismo patron que reproducirVideoConBuffer aqui arriba y que el de seleccion y el puzzle.
   globalThis.TIPOS_MENSAJE = TIPOS_MENSAJE;
   await bus.inicializarMensajeria({ id: 'video-intro' });
-  // El apretón de manos con el frame que lo contiene (la selección o hijo6), como el de cada hijo con el padre (§26.13): a PADRE_DATOS contesta con la serie de
+  // El apretón de manos con el frame que lo contiene (la portada o hijo6), como el de cada hijo con el padre (§26.13): a PADRE_DATOS contesta con la serie de
   // HIJO_LISTO, que para PADRE_CONFIRMA_HIJO_LISTO, y el «preparado» sale con el montaje entero (§2.7b). Así lo vigila:
   // sus latidos y su recarga si deja de estar sano (§2.7); recargado, el vídeo empieza desde su primera escena.
   let _hijoListo = null;
@@ -543,6 +545,9 @@ const IM = 'publico/valencia/imagenes/';
 // ya lo ha visto antes, así que el botón de saltar se habilita desde el arranque en vez
 // de esperar a que termine la escena 4 — ver run().
 const _replay = new URLSearchParams(globalThis.location.search).get('replay') === '1';
+// Abierto desde la portada (js/portada.js, ?portada=1): la única ✗ es la de su ventana, que lo cierra, y la bola verde
+// del final le devuelve a sus tarjetas (decisión del usuario); la ✗ de saltar no se enseña.
+if (new URLSearchParams(globalThis.location.search).get('portada') === '1') document.getElementById('btn-skip').hidden = true;
 // Los textos de Jaime del idioma (un texto por pantalla; null en las que no llevan bocadillo) y su voz (la de cada
 // pantalla; null en la que no está grabada) los trae el <script type="module"> de arriba de su copia pública, jaime.json.
 // Este <script> clásico corre antes, así que se los entrega por __entregarTextosJaime, y run() los espera antes de la

@@ -241,11 +241,11 @@
     /* De muestra, en la última pantalla del final: a lo ancho de su ventana, y no se pulsa. */
     .aventuras-lista.de-muestra { justify-content: center; width: 100%; max-width: none; pointer-events: none; }
     #pantalla7 { justify-content: flex-start; padding-top: 3rem; }
-    #pantalla4, #pantalla12 {
+    #pantalla12 {
       justify-content: flex-start;
       padding-top: 0.4rem;
     }
-    #pantalla4 .logo-alargado, #pantalla12 .logo-alargado {
+    #pantalla12 .logo-alargado {
       width: calc(220 * var(--vv-px));
       margin-top: 0;
     }
@@ -493,10 +493,7 @@
     </div>
   </div>
 
-  <!-- P4: Video intro — video-intro.html en iframe (postMessage SELECCION.VIDEO_INTRO_TERMINADO → mostrar(5)) -->
-  <div class="pantalla" id="pantalla4" style="padding:0; overflow:hidden;">
-    <div id="video-intro-container" style="width:100%;height:100%;"></div>
-  </div>
+  <!-- No hay P4: el vídeo de introducción tiene su tarjeta en la portada y su enlace en el asistente; tras P3, P5. -->
 
   <!-- P5: Imagen "En Busca del Tesoro" según idioma -->
   <div class="pantalla" id="pantalla5">
@@ -1165,7 +1162,6 @@
       1:  () => { categoriaPagada = null; },
       2:  () => void _pintarBanderasDeP2(),
       3:  () => _mostrarBotonesP3(true),
-      4:  () => cargarVideoIntroIframe(),
       6:  () => void cargarPuzzle(),
       7:  () => void cargarAventurasDinamicamente(),
       8:  () => { if (!_retos.r1.cargado) void cargarReto('r1'); },
@@ -1664,9 +1660,9 @@
           .then((carpeta) => { imgEl.src = `imagenes/imagenes-aplicación/en-busca-${carpeta}.png`; })
           .catch((error) => (globalThis.logger || console).error('[SELECCION] P5 se queda sin la imagen «En busca del tesoro»:', error?.message || error));
       }
-      // El «Sí»: antes del vídeo de introducción, el padre enseña las dos pantallas del dispositivo (guía §4.7n), y al
-      // cerrarlas avisa (SELECCION.AVISOS_DISPOSITIVO_CERRADOS), que es lo que lleva al vídeo. Mientras, los dos botones de P3
-      // se esconden. Va con acuse: sin el del padre no se sigue, los botones vuelven y al pulsar otra vez se repite.
+      // El «Sí»: el padre enseña las dos pantallas del dispositivo (guía §4.7n), y al cerrarlas avisa
+      // (SELECCION.AVISOS_DISPOSITIVO_CERRADOS), que es lo que lleva a P5. Mientras, los dos botones de P3 se esconden. Va
+      // con acuse: sin el del padre no se sigue, los botones vuelven y al pulsar otra vez se repite.
       _mostrarBotonesP3(false);
       globalThis.mensajeria.enviarMensajeConConfirmacion({
         tipo: globalThis.TIPOS_MENSAJE.SELECCION.IDIOMA_CONFIRMADO,
@@ -2080,28 +2076,6 @@
     }
 
     // ============================================================
-    // P4: CARGAR VIDEO INTRO (video-intro.html en iframe)
-    // ============================================================
-    // El iframe se crea al entrar en P4 y se quita cuando el vídeo acaba (quitarVideoIntroIframe): quien vuelve a P4 —por el
-    // «No» del aviso sin audio, que lleva a elegir otro idioma, o por el «no» del R-2— ve el vídeo desde el principio y en el
-    // idioma que ha elegido, y el resto de la selección no carga con él (su mapa, sus dibujos) en la memoria.
-    function cargarVideoIntroIframe() {
-      const iframe = document.createElement('iframe');
-      // Registrar ANTES del `src`: el bus solo acepta mensajes de un iframe que esta
-      // pantalla haya registrado, y el video avisa al terminar. Vigilado por esta pantalla (vigilarMisIframes).
-      globalThis.mensajeria.registrarIframe('video-intro', iframe, { supervisado: true });
-      iframe.src = 'video-intro.html?lang=' + encodeURIComponent(idiomaSeleccionado);
-      iframe.style.cssText = 'width:100%;height:100%;border:none;';
-      iframe.title = 'Video intro';
-      document.getElementById('video-intro-container').replaceChildren(iframe);
-    }
-
-    function quitarVideoIntroIframe() { // eslint-disable-line no-unused-vars -- lo usa el <script type="module"> de abajo, que lo declara en su /* global */
-      globalThis.mensajeria.desregistrarIframe('video-intro');
-      document.getElementById('video-intro-container').replaceChildren();
-    }
-
-    // ============================================================
     // P11: CARGAR TEXTO INTRO DESDE publico/valencia/textos/ (lo monta ensamblarTexto con la copia pública de sus párrafos)
     // (texto_id dinámico: txt-intro-xx según idioma)
     // ============================================================
@@ -2189,7 +2163,7 @@
 
     // El único envío de SELECCION.REINICIAR: el padre baja sus indicadores de P14/P15 y borra el idioma guardado
     // (_hdl_SELECCION_REINICIAR). Lo usan el «no» del reto R-2 y la vuelta a las banderas. `destino: 'padre'` es
-    // obligatorio: sin destino, `enviarMensaje` lo manda a los iframes que registra esta pantalla (video-intro, puzzle),
+    // obligatorio: sin destino, `enviarMensaje` lo manda al iframe que registra esta pantalla (el puzzle),
     // nunca al padre. El `origen` lo pone el bus (`'seleccion'`), y sin él el padre descartaría el aviso y
     // _hdl_SELECCION_REINICIAR no llegaría a ejecutarse (spec 74).
     function _avisarReinicioAlPadre() {
@@ -2255,7 +2229,7 @@
   <script type="module">
     /* global aventuraIniciando,
        mostrarOverlayCargaAventura, actualizarProgresoCargaAventura, timerProgresoCarga,
-       ocultarOverlayCargaAventura, continuarTrasElegirAventura, quitarVideoIntroIframe, _catalogoDeIdiomas, _datosDeAventura,
+       ocultarOverlayCargaAventura, continuarTrasElegirAventura, _catalogoDeIdiomas, _datosDeAventura,
        cargarAventurasDinamicamente */
     import * as bus from './js/mensajeria.js';
     import logger from './js/logger.js';
@@ -2294,8 +2268,8 @@
     // El MISMO id con el que el padre registra este iframe. Si no coinciden, el padre le escribe
     // a un sitio y este frame se presenta como otro, y ninguno de los dos se entera.
     await bus.inicializarMensajeria({ id: 'seleccion' });
-    // Sus nietos (el puzzle de P6 y el vídeo de introducción de P4), vigilados como el padre vigila a sus hijos: su apretón de manos, sus latidos y su recarga
-    // si dejan de estar sanos (vigilarMisIframes, js/mensajeria.js; §2.7).
+    // Su nieto, el puzzle de P6, vigilado como el padre vigila a sus hijos: su apretón de manos, sus latidos y su recarga
+    // si deja de estar sano (vigilarMisIframes, js/mensajeria.js; §2.7).
     await bus.vigilarMisIframes();
 
     // El <script> clásico de más arriba no puede hacer `import`: sin esta línea tendría que comparar los tipos de mensaje
@@ -2321,12 +2295,12 @@
     // ============================================================
     // FUNCIÓN DE INICIALIZACIÓN PRINCIPAL
     // ============================================================
-    // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): sus dieciocho pantallas y las tres del final. Que cada botón de
+    // El montaje, entero, y el «preparado» (la autocomprobación, guía §2.7): sus pantallas, de la 1 a la 18 sin la 4 (no hay P4), y las tres del final. Que cada botón de
     // ellas llame a una función que existe (sus `onclick` del HTML) lo mira el bus por su cuenta. Si falta algo no se dice
     // «preparado», y el padre la recarga; el bus lo vuelve a mirar en cada latido.
     async function _anunciarPreparado(logPrefix) {
         bus.declararMontaje({
-            piezas: Object.fromEntries([...Array.from({ length: 18 }, (_, i) => i + 1), 'Tiempo', 'Valoracion', 'Salidas'].map((id) => [`la pantalla ${id}`, document.getElementById(`pantalla${id}`)])),
+            piezas: Object.fromEntries([...Array.from({ length: 18 }, (_, i) => i + 1).filter((n) => n !== 4), 'Tiempo', 'Valoracion', 'Salidas'].map((id) => [`la pantalla ${id}`, document.getElementById(`pantalla${id}`)])),
         });
         if (await bus.anunciarPreparado()) {
             logger.info(`${logPrefix} HIJO_PREPARADO enviado al padre`);
@@ -2675,24 +2649,15 @@
         });
     }
 
-    // El aviso que mueve esta pantalla desde fuera, por el bus: el fin del vídeo de introducción, que llega de su propio
-    // video-intro (el bus solo acepta a su padre y a los iframes que esta pantalla registra).
-    void bus.registrarControlador(TIPOS_MENSAJE.SELECCION.VIDEO_INTRO_TERMINADO, async () => {
-        logger.info('[SELECCION][P4] video-intro terminado → mostrando P5');
-        void mostrar(5);
-        quitarVideoIntroIframe();
-        return true;
-    });
-
-    // El otro aviso que mueve esta pantalla desde fuera: las pantallas del dispositivo, cerradas. Las enseña el padre tras el
-    // «Sí» de P3 (SELECCION.IDIOMA_CONFIRMADO, en confirmarIdioma), antes del vídeo de introducción (guía §4.7n).
+    // El aviso que mueve esta pantalla desde fuera, por el bus: las pantallas del dispositivo, cerradas. Las enseña el padre
+    // tras el «Sí» de P3 (SELECCION.IDIOMA_CONFIRMADO, en confirmarIdioma), y al cerrarlas sigue P5 (guía §4.7n).
     void bus.registrarControlador(TIPOS_MENSAJE.SELECCION.AVISOS_DISPOSITIVO_CERRADOS, async () => {
         if (getComputedStyle(document.getElementById('pantalla3')).display === 'none') {
-            logger.error('[SELECCION][P3] Las pantallas del dispositivo se han cerrado y P3 ya no está a la vista: no se va al vídeo');
+            logger.error('[SELECCION][P3] Las pantallas del dispositivo se han cerrado y P3 ya no está a la vista: no se va a P5');
             return false;
         }
-        logger.info('[SELECCION][P3] Pantallas del dispositivo cerradas → mostrando P4 (vídeo)');
-        void mostrar(4);
+        logger.info('[SELECCION][P3] Pantallas del dispositivo cerradas → mostrando P5');
+        void mostrar(5);
         return true;
     });
   </script>
