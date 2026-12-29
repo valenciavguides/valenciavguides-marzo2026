@@ -68,15 +68,24 @@ const porZoom = (...paradas) => ['interpolate', ['linear'], ['zoom'], ...paradas
 /**
  * La pintura del satélite, más viva que la foto tal cual, cambia con el zoom (las muestras elegidas por el usuario): de
  * lejos, hasta el zoom 12, el tope T2, casi la foto tal cual (con la D, del 9 al 12 el mapa tiene demasiado tinte, a juicio
- * del usuario sobre las muestras); del 13 al 15,5, la muestra D; de cerca, desde el 17,5, la B; entre cada dos, la mezcla,
+ * del usuario sobre las muestras); del 13 al 15,5, la muestra D; de cerca, del 17,5 al 18, la B, y en el zoom máximo, la de
+ * muy cerca (abajo); entre cada dos, la mezcla,
  * que MapLibre calcula a cada zoom (PINTURA_SATELITE). Las imágenes de la ruta de P7 (tools/build-mapas-de-ruta.js), que se
  * ven enteras y pequeñas, llevan la D.
  */
 const PINTURA_SATELITE_TOPE = { 'raster-saturation': 0.15, 'raster-contrast': 0.05, 'raster-brightness-min': 0.02 };
 export const PINTURA_SATELITE_LEJOS = { 'raster-saturation': 0.65, 'raster-contrast': 0.3, 'raster-brightness-min': 0.05 };
 const PINTURA_SATELITE_CERCA = { 'raster-saturation': 0.7, 'raster-contrast': 0.2, 'raster-brightness-min': 0.08 };
+/**
+ * En el zoom máximo, la pintura de muy cerca, menos viva (decisión del usuario: «tiene mucha intensidad de color en su zoom
+ * al máximo, bájele a la misma intensidad que tiene el zoom un poco más alejado»). Medida sobre el mismo suelo, la foto sale
+ * igual de saturada en el 18 que en el 19, pero en el 19 cada color ocupa el doble de pantalla y se ve más intenso: del 18
+ * al 19, la saturación baja de 0,7 a 0,55.
+ */
+const PINTURA_SATELITE_DE_MUY_CERCA = { 'raster-saturation': 0.55, 'raster-contrast': 0.2, 'raster-brightness-min': 0.08 };
 /** Las paradas de la pintura del satélite, [zoom, pintura], de lejos a cerca: entre dos seguidas, la mezcla en línea recta. */
-const PARADAS_DEL_SATELITE = [[12, PINTURA_SATELITE_TOPE], [13, PINTURA_SATELITE_LEJOS], [15.5, PINTURA_SATELITE_LEJOS], [17.5, PINTURA_SATELITE_CERCA]];
+const PARADAS_DEL_SATELITE = [[12, PINTURA_SATELITE_TOPE], [13, PINTURA_SATELITE_LEJOS], [15.5, PINTURA_SATELITE_LEJOS], [17.5, PINTURA_SATELITE_CERCA],
+    [18, PINTURA_SATELITE_CERCA], [CONFIG.MAPA.ZOOM_MAX, PINTURA_SATELITE_DE_MUY_CERCA]];
 export const PINTURA_SATELITE = Object.fromEntries(Object.keys(PINTURA_SATELITE_LEJOS)
     .map((clave) => [clave, porZoom(...PARADAS_DEL_SATELITE.flatMap(([zoom, pintura]) => [zoom, pintura[clave]]))]));
 
@@ -659,7 +668,9 @@ export function dibujosDeLosMonumentosEn(mapa, opciones) {
  * o, el de una zona en la que la ruta no entra, sin ninguno: ese se ve a todas las distancias.
  */
 export const CAPAS_DE_LOS_PLANOS = 'planos-';
-export const FUNDIDO_DE_LOS_PLANOS = Object.freeze({ desde: 18.5, hasta: 19 });
+// Del 17,5 al 18 (decisión del usuario): el punto medio entre el 16,5–17, con los dibujos de dentro desde muy lejos, y el
+// 18,5–19, con los dibujos de dentro solo en el zoom máximo, donde ya no se ve cada uno con los de su alrededor.
+export const FUNDIDO_DE_LOS_PLANOS = Object.freeze({ desde: 17.5, hasta: 18 });
 /**
  * El mapa completo (decisión del usuario): de lejos, la ruta, sus planos de pájaro y sus píldoras, y ningún dibujo suelto;
  * al acercarse, del zoom `desde` al `hasta`, los planos se desvanecen y aparecen los dibujos (capasDeLosDibujos,

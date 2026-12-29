@@ -13,7 +13,8 @@
  * al cargar y cada vez que cambia. Y la letra que, aun así, no se lee sobre su fondo pasa al oscuro o al claro de la
  * paleta, el que más se lea. Los matices (la ✗ y las flechas de la galería con su aro naranja, la placa del logo y las
  * píldoras del audio en crema, los botones de elegir aventura sin velo y con la letra crema perfilada, los círculos del
- * listado y los números del mapa completo, y el borde de las tarjetas de la portada), en su hoja, que no se cambia.
+ * listado y los números del mapa completo, y el borde del recuadro de las tarjetas de la portada), en su hoja, que no se
+ * cambia.
  */
 (function bocetoPaleta() {
     'use strict';
@@ -231,7 +232,7 @@
         .monumento-marker { --vv-fondo-de-pildora: #F3E9D2 !important; }
         .monumento-marker.completado { --vv-fondo-de-pildora: radial-gradient(circle at 35% 35%, #E53935, #800020) !important; }
         .monumento-marker.actual { --vv-fondo-de-pildora: radial-gradient(circle at 35% 35%, #CCFF33, #76B900) !important; }
-        .banner-tarjeta { border: calc(4 * var(--vv-px)) solid #F4BD9F !important; }
+        .banner-recuadro { border: calc(4 * var(--vv-px)) solid #F4BD9F !important; }
     `;
     function ponerMatices() {
         if (document.querySelector('style[data-boceto-paleta]')) return;

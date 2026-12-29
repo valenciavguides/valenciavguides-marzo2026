@@ -9,10 +9,12 @@
  *      guarda en la misma clave que lee la app (almacen.CLAVES.IDIOMA);
  *   3. la ciudad: las de js/ciudades.js; solo las activas se pueden elegir; se guarda en almacen.CLAVES.CIUDAD, y la
  *      pestaña pasa a decir «<ciudad> be Guides»;
- *   4. los banners de la ciudad, que se deslizan con el dedo, con sus flechas y sus puntos. El primero, «En busca del
- *      tesoro», abre los tres de la aventura: «Juegue ya» (la app, codigo-padre.html), las instrucciones en vídeo y las
- *      instrucciones por escrito. El tesoro, el vídeo y «Juegue ya» llevan su imagen (la `imagen` de su banner) en lugar
- *      del emoji y del título, y su texto debajo; el del tesoro, con el nombre de la ciudad en el idioma elegido.
+ *   4. los banners de la ciudad, que se deslizan con el dedo, con su logo encima y, debajo, sus flechas a los lados de
+ *      sus puntos. El primero, «En busca del tesoro», abre los tres de la aventura: «Juegue ya» (la app,
+ *      codigo-padre.html), las instrucciones en vídeo y las instrucciones por escrito. Cada banner es una tarjeta: arriba,
+ *      su imagen o su emoji, y debajo, su recuadro, solo con el texto. El tesoro, el vídeo y «Juegue ya» llevan su imagen
+ *      (la `imagen` de su banner) en lugar del emoji y del título; el texto del tesoro, con el nombre de la ciudad en el
+ *      idioma elegido. El vídeo y las instrucciones por escrito llevan encima, además, la imagen del tesoro (`cabecera`).
  * El vídeo de introducción se abre en la ventana de encima, sin su ✗ de saltar (la única ✗ es la de la ventana); habla
  * por el bus, como en el asistente, y su bola verde del final cierra la ventana.
  * Lo que dice cada uno, en los doce idiomas: TRADUCCIONES_PORTADA (js/traducciones-ui.js).
@@ -55,9 +57,10 @@ function texto(clave) {
 
 /**
  * La carpeta del idioma elegido en LANG_ARCHIVO_PARRAFOS, la que da nombre a sus imágenes «En busca del tesoro»: la de
- * dos líneas (`en-busca-<carpeta>.png`, la del banner del tesoro) y la de solo el título (`en-busca-titulo-<carpeta>.png`,
- * la de «Juegue ya»), la regla de P5 de la selección y del listado de paradas del padre (spec 210). Un idioma sin carpeta
- * deja esos banners con el emoji y el título, y lo dice el registro.
+ * dos líneas (`en-busca-<carpeta>.png`, la del banner del tesoro y la de encima del vídeo y de las instrucciones por
+ * escrito) y la de solo el título (`en-busca-titulo-<carpeta>.png`, la de «Juegue ya»), la regla de P5 de la selección y
+ * del listado de paradas del padre (spec 210). Un idioma sin carpeta deja esos banners con el emoji y el título (y sin
+ * la imagen de encima), y lo dice el registro.
  */
 function carpetaDelIdioma() {
     const carpeta = LANG_ARCHIVO_PARRAFOS[idioma];
@@ -177,9 +180,10 @@ function pintarCiudades() {
 function elegirCiudad(c) {
     almacen.local.escribir(almacen.CLAVES.CIUDAD, c.id);
     document.title = `${c.nombre} be Guides`;
-    // La pestaña y el logo de los banners, los de la ciudad; hasta elegirla, los de España.
+    // La pestaña y el logo de los banners (los de la ciudad y los de la aventura), los de la ciudad; hasta elegirla, los de
+    // España.
     document.querySelector('link[rel="icon"]')?.setAttribute('href', c.logoRedondo);
-    document.getElementById('logo-de-la-ciudad').src = c.imagen;
+    for (const logo of document.querySelectorAll('.logo-de-la-ciudad')) logo.src = c.imagen;
     logger.info(`[PORTADA] ciudad: ${c.id}`);
     montarCarrusel(document.querySelector('[data-carrusel="principal"]'), bannersDeLaCiudad(c));
     montarCarrusel(document.querySelector('[data-carrusel="aventura"]'), bannersDeLaAventura());
@@ -192,9 +196,16 @@ function abrirPagina(url) {
     globalThis.open(`${url}?lang=${encodeURIComponent(idioma)}`, '_blank');
 }
 
+// La imagen «Presenta sus Aventuras / En busca del tesoro» del idioma: la del banner del tesoro, y la que llevan encima
+// el vídeo y las instrucciones por escrito, que son del juego, como él (decisión del usuario).
+function imagenDelTesoro() {
+    const carpeta = carpetaDelIdioma();
+    return carpeta && `imagenes/imagenes-aplicación/en-busca-${carpeta}.png`;
+}
+
 // El vídeo, con Jaime y María con la cámara: la imagen del vídeo de introducción.
-const VIDEO = { id: 'video', icono: '🎬', imagen: () => 'imagenes/imagenes video intro/pareja_camara.png', abre: abrirVideo };
-const ESCRITAS = { id: 'escritas', icono: '📖', abre: () => abrirVentana(proximamente()) };
+const VIDEO = { id: 'video', icono: '🎬', cabecera: imagenDelTesoro, imagen: () => 'imagenes/imagenes video intro/pareja_camara.png', abre: abrirVideo };
+const ESCRITAS = { id: 'escritas', icono: '📖', cabecera: imagenDelTesoro, abre: () => abrirVentana(proximamente()) };
 
 function bannersDeLaCiudad(c) {
     return [
@@ -202,10 +213,7 @@ function bannersDeLaCiudad(c) {
             id: 'tesoro',
             icono: '🗺️',
             clase: 'banner-texto-largo',
-            imagen: () => {
-                const carpeta = carpetaDelIdioma();
-                return carpeta && `imagenes/imagenes-aplicación/en-busca-${carpeta}.png`;
-            },
+            imagen: imagenDelTesoro,
             texto: () => texto('tesoroTexto').replace('{ciudad}', nombreEnElIdioma(c)),
             abre: () => mostrarPaso('paso-aventura'),
         },
@@ -254,7 +262,20 @@ function montarCarrusel(carrusel, banners) {
         const tarjeta = document.createElement('button');
         tarjeta.type = 'button';
         tarjeta.className = 'banner-tarjeta';
-        // Con imagen, la imagen dice lo que dirían el emoji y el título, que queda como su texto alternativo; sin ella, los dos.
+        // Lo que no es texto, la imagen o el emoji, va encima; debajo, el recuadro, solo con el texto (decisión del usuario:
+        // «el recuadro verde es solamente para el texto»). Con imagen, la imagen dice lo que dirían el emoji y el título, que
+        // queda como su texto alternativo; sin ella, los dos. Los del juego llevan, encima de todo, la imagen del tesoro
+        // (`cabecera`), de adorno: lo que es cada banner lo dicen su imagen o su título.
+        const recuadro = document.createElement('div');
+        recuadro.className = 'banner-recuadro';
+        const cabecera = b.cabecera?.();
+        if (cabecera) {
+            const imagen = document.createElement('img');
+            imagen.className = 'banner-cabecera';
+            imagen.src = cabecera;
+            imagen.alt = '';
+            tarjeta.append(imagen);
+        }
         const src = b.imagen?.();
         if (src) {
             const imagen = document.createElement('img');
@@ -269,12 +290,14 @@ function montarCarrusel(carrusel, banners) {
             const titulo = document.createElement('p');
             titulo.className = 'banner-titulo';
             titulo.textContent = texto(`${b.id}Titulo`);
-            tarjeta.append(icono, titulo);
+            tarjeta.append(icono);
+            recuadro.append(titulo);
         }
         const explica = document.createElement('p');
         explica.className = 'banner-texto';
         explica.textContent = b.texto ? b.texto() : texto(`${b.id}Texto`);
-        tarjeta.append(explica);
+        recuadro.append(explica);
+        tarjeta.append(recuadro);
         tarjeta.addEventListener('click', b.abre);
         banner.append(tarjeta);
         return banner;

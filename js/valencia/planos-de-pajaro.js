@@ -36,7 +36,7 @@ export const PLANOS_DE_PAJARO = [
 // Los nombres de las poblaciones de los planos (decisión del usuario: «asegura que los nombres de los pueblos/ciudades
 // aparecen por encima de estas imagenes también»): el de cada pueblo y cada sitio de la costa, sobre su plano, y el de
 // València, sobre los del centro. Los pinta, encima de todo, capaNombresDeLosPlanos (js/estilos-mapa.js): desde el zoom
-// en que se acaban los de las poblaciones del mapa (el 14) mientras se ven los planos (hasta el 17); el de València, hasta
+// en que se acaban los de las poblaciones del mapa (el 14) mientras se ven los planos (hasta el 18); el de València, hasta
 // el 16 (`hasta`), porque más cerca, en el centro de la ciudad, mandan los nombres de calle. Cada uno, como lo escribe el
 // IGN, en su punto (`punto`, [lng, lat]): el de las teselas que pintan los nombres de las poblaciones hasta el 14, para
 // que el nombre no salte al pasar de una capa a la otra, y en los de la costa, que esas no escriben, el punto del IGN con

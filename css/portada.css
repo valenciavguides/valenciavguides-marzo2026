@@ -27,6 +27,9 @@ body {
     padding: max(1rem, var(--gap-superior)) 1rem var(--gap-inferior);
 }
 .paso.visible { display: flex; }
+/* Los dos pasos con carrusel van de arriba abajo, sin huecos: arriba, el logo de la ciudad (o la ✗), y pegado a él, el
+   carrusel, con todo lo que queda (decisión del usuario: poco espacio entre el logo y la imagen de la tarjeta). */
+#paso-banners, #paso-aventura { justify-content: flex-start; gap: 0; }
 
 .paso h1 {
     margin: 0;
@@ -116,69 +119,102 @@ body {
     font-size: var(--vv-texto-pequeno);
 }
 
-/* 4. El carrusel: una pista que se desliza de lado, una tarjeta por pantalla */
+/* 4. El carrusel: una pista que se desliza de lado, una tarjeta por pantalla. Ocupa lo que queda de la pantalla debajo del
+   logo (o de la ✗), y debajo de la tarjeta, en una fila, van las flechas a los lados de los puntos (decisión del usuario:
+   la tarjeta gana el ancho que se llevaban las flechas y el alto de los huecos de arriba y de abajo, y su letra crece). */
 .carrusel {
-    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
     width: 100%;
     max-width: calc(411 * var(--vv-px));
+    gap: calc(12 * var(--vv-px));
 }
 .carrusel-pista {
     display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
 }
 .carrusel-pista::-webkit-scrollbar { display: none; }
-/* Cada banner es tan alto como la tarjeta más alta del carrusel (la del tesoro, con su texto largo): su tarjeta va en el
-   centro, a la altura de las flechas, y no arriba con un hueco debajo. */
+/* Cada banner, del alto de la pista, con su tarjeta entera dentro: arriba, lo que no es texto (su imagen o su emoji), y
+   debajo, su recuadro, solo con el texto, con todo el alto que queda (decisión del usuario: «el recuadro verde es
+   solamente para el texto»). Lo que queda alrededor es para el borde y la sombra del recuadro, que la pista, que se
+   desliza, recortaría. */
 .banner {
     display: flex;
-    align-items: center;
     flex: 0 0 100%;
     box-sizing: border-box;
     scroll-snap-align: center;
-    padding: 0 calc(44 * var(--vv-px));
+    padding: 0 calc(10 * var(--vv-px)) calc(14 * var(--vv-px));
 }
+/* La tarjeta es el botón: la imagen y el recuadro, que se pulsan los dos. */
 .banner-tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(10 * var(--vv-px));
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.banner-recuadro {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    width: 100%;
-    min-height: calc(330 * var(--vv-px));
+    flex: 1 1 auto;
+    align-self: stretch;
+    min-height: 0;
     box-sizing: border-box;
     padding: 1.25rem 1rem;
-    border: none;
     border-radius: 1.25rem;
     background: #fff8e1;
-    box-shadow: 0 calc(6 * var(--vv-px)) calc(20 * var(--vv-px)) rgba(0, 0, 0, 0.3);
+    box-shadow: 0 calc(4 * var(--vv-px)) calc(8 * var(--vv-px)) rgba(0, 0, 0, 0.3);
     color: var(--vv-color-texto);
     text-align: center;
-    cursor: pointer;
-    touch-action: manipulation;
 }
-.banner-icono { font-size: calc(72 * var(--vv-px)); line-height: 1; }
+.banner-icono { font-size: calc(110 * var(--vv-px)); line-height: 1; }
 .banner-titulo {
     margin: 0;
     font-weight: bold;
-    font-size: var(--vv-texto-titulo);
+    font-size: var(--vv-texto-titular);
     color: var(--vv-color-titulos);
 }
-.banner-texto { margin: 0; font-size: var(--vv-texto-cuerpo); }
-.banner-juegue-ya .banner-tarjeta { background: #27ae60; color: var(--vv-color-sobre-oscuro); }
-.banner-juegue-ya .banner-titulo { color: var(--vv-color-sobre-oscuro); font-size: var(--vv-texto-titular); }
-/* La imagen de un banner que la lleva, en lugar del emoji y del título: entera, sin pasar del ancho de la tarjeta. */
-.banner-imagen { display: block; max-width: 100%; max-height: calc(170 * var(--vv-px)); object-fit: contain; }
+.banner-texto { margin: 0; font-size: var(--vv-texto-titulo); }
+.banner-juegue-ya .banner-recuadro { background: #27ae60; color: var(--vv-color-sobre-oscuro); }
+.banner-juegue-ya .banner-titulo { color: var(--vv-color-sobre-oscuro); }
+/* La imagen de un banner que la lleva, en lugar del emoji y del título, encima del recuadro: entera, sin pasar del
+   ancho de la tarjeta. Y la de encima de todo de los banners del juego (el vídeo y las instrucciones por escrito), la
+   del tesoro, del mismo tamaño que en el suyo; con ella, la imagen del banner, más baja, para dejar sitio al recuadro. */
+.banner-imagen, .banner-cabecera { display: block; max-width: 100%; max-height: calc(280 * var(--vv-px)); object-fit: contain; }
+.banner-cabecera ~ .banner-imagen { max-height: calc(200 * var(--vv-px)); }
+/* La imagen del tesoro, en su banner y encima de los del juego, como mucho de 140 de alto: la alemana (677 × 369), el doble
+   de alta que la española, dejaba sin sitio el recuadro de los tres de la aventura (medido; spec 339). */
+[data-banner="tesoro"] .banner-imagen, .banner-cabecera { max-height: calc(140 * var(--vv-px)); }
 /* «¡Juegue ya!», debajo de su imagen, es lo que dice el botón: en grande. */
 .banner-juegue-ya .banner-texto { font-weight: bold; font-size: var(--vv-texto-titular); }
-/* El texto largo del tesoro, con la letra pequeña: con la del cuerpo, en el teléfono de referencia, la tarjeta pasa del
-   borde de abajo en francés, japonés, alemán, ruso y ucraniano, y se lleva los puntos del carrusel (medido; spec 339). */
+/* El texto largo del tesoro, con la letra pequeña: con la del cuerpo, en el teléfono de referencia, no cabe en su
+   recuadro en francés, japonés, alemán, ruso y ucraniano (medido; spec 339). */
 .banner-texto-largo .banner-texto { font-size: var(--vv-texto-pequeno); }
 
+/* Las flechas y los puntos, en una fila debajo de la tarjeta: ‹ • • • › */
+.carrusel-mandos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(14 * var(--vv-px));
+}
 .carrusel-flecha {
-    position: absolute;
-    top: calc(50% - 1.5rem);
+    flex: 0 0 auto;
     width: calc(40 * var(--vv-px));
     height: calc(40 * var(--vv-px));
     border: none;
@@ -190,15 +226,12 @@ body {
     cursor: pointer;
     touch-action: manipulation;
 }
-.carrusel-flecha.anterior { left: calc(2 * var(--vv-px)); }
-.carrusel-flecha.siguiente { right: calc(2 * var(--vv-px)); }
 .carrusel-flecha:disabled { opacity: 0.25; cursor: default; }
 
 .carrusel-puntos {
     display: flex;
     justify-content: center;
     gap: calc(8 * var(--vv-px));
-    margin-top: 1rem;
 }
 .carrusel-punto {
     width: calc(12 * var(--vv-px));
@@ -211,7 +244,8 @@ body {
 }
 .carrusel-punto.actual { background: #fff; }
 
-#paso-aventura .volver-a-los-banners { position: absolute; top: max(1rem, var(--gap-superior)); right: 1rem; }
+/* La ✗ de los tres de la aventura, arriba a la derecha y en su fila: el carrusel empieza debajo de ella. */
+#paso-aventura .volver-a-los-banners { align-self: flex-end; }
 
 /* La ventana de encima: el vídeo de introducción, o «Próximamente» */
 .ventana-portada {

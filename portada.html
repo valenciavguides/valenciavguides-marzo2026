@@ -6,10 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   <meta name="theme-color" content="#2F6F6D">
+  <!-- El manifiesto de la app: la portada es su entrada (start_url). Sin él, el móvil no puede instalar la app desde aquí y
+       la guarda como un acceso directo, que se abre con la barra del navegador encima (el título y la dirección). -->
+  <link rel="manifest" href="/manifest.json">
   <title>España be Guides</title>
   <link rel="icon" type="image/png" href="imagenes/imagenes-aplicación/logo-espana-redondo.png">
   <!--
-    BORRADOR de la portada (rama portada-borrador): funciona, y la estética se decide después con el usuario.
+    BORRADOR de la portada: funciona, y la estética se decide después con el usuario.
     Cuatro pasos: el logo que gira, el idioma (las mismas banderas que P2 de la selección), la ciudad (solo València
     activa) y los banners que se deslizan, con flechas y puntos. El primero abre los tres de la aventura: «Juegue ya»
     (la app), las instrucciones en vídeo y las instrucciones por escrito. Lo que dice cada uno, en los doce idiomas:
@@ -65,25 +68,30 @@
     <div class="ciudades"></div>
   </section>
 
-  <!-- 4. Los banners, que se deslizan con el dedo, con sus flechas y sus puntos -->
+  <!-- 4. Los banners, que se deslizan con el dedo, y debajo, sus flechas a los lados de sus puntos -->
   <section class="paso" id="paso-banners">
-    <img class="logo-alargado" id="logo-de-la-ciudad" src="imagenes/imagenes-aplicación/logo_alargado_3.png" alt="">
+    <img class="logo-alargado logo-de-la-ciudad" id="logo-de-la-ciudad" src="imagenes/imagenes-aplicación/logo_alargado_3.png" alt="">
     <div class="carrusel" data-carrusel="principal">
       <div class="carrusel-pista"></div>
-      <button type="button" class="carrusel-flecha anterior" data-titulo="anterior">‹</button>
-      <button type="button" class="carrusel-flecha siguiente" data-titulo="siguiente">›</button>
-      <div class="carrusel-puntos"></div>
+      <div class="carrusel-mandos">
+        <button type="button" class="carrusel-flecha anterior" data-titulo="anterior">‹</button>
+        <div class="carrusel-puntos"></div>
+        <button type="button" class="carrusel-flecha siguiente" data-titulo="siguiente">›</button>
+      </div>
     </div>
   </section>
 
-  <!-- 4.1. Los tres de la aventura, al pulsar «En busca del tesoro» -->
+  <!-- 4.1. Los tres de la aventura, al pulsar «En busca del tesoro», con el logo de la ciudad encima, como los banners -->
   <section class="paso" id="paso-aventura">
     <button type="button" class="btn-cerrar-overlay btn-cerrar-en-linea volver-a-los-banners" data-titulo="cerrar"></button>
+    <img class="logo-alargado logo-de-la-ciudad" src="imagenes/imagenes-aplicación/logo_alargado_3.png" alt="">
     <div class="carrusel" data-carrusel="aventura">
       <div class="carrusel-pista"></div>
-      <button type="button" class="carrusel-flecha anterior" data-titulo="anterior">‹</button>
-      <button type="button" class="carrusel-flecha siguiente" data-titulo="siguiente">›</button>
-      <div class="carrusel-puntos"></div>
+      <div class="carrusel-mandos">
+        <button type="button" class="carrusel-flecha anterior" data-titulo="anterior">‹</button>
+        <div class="carrusel-puntos"></div>
+        <button type="button" class="carrusel-flecha siguiente" data-titulo="siguiente">›</button>
+      </div>
     </div>
   </section>
 
